@@ -21,9 +21,9 @@ struct daKpaFire_c : dEnemyBase_c {
     s32 m_tick_count;
     u16 m_frame_count;
     u16 m_phase_offset;
-    u8  m_sub_variant;
-    u8  m_drops_shadow;
-    u8  pad_37a[0x2];
+    u8 m_sub_variant;
+    u8 m_drops_shadow;
+    u8 pad_37a[0x2];
     s32 m_particle_handle;
     s32 m_particle_handle2;
     s32 m_sound_handle;

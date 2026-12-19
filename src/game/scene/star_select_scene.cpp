@@ -10,9 +10,9 @@
 #include "game/game_decls.h"
 #include "nitro/fx/fx_types.h"
 
-extern const VecFx32 s_star_select_camera_up = {0, 0x1000, 0};
-extern const VecFx32 s_star_select_camera_pos = {0, 0, 0x00f60000};
-extern const VecFx32 s_star_select_camera_target = {0, 0, 0};
+extern const VecFx32 s_star_select_camera_up = { 0, 0x1000, 0 };
+extern const VecFx32 s_star_select_camera_pos = { 0, 0, 0x00f60000 };
+extern const VecFx32 s_star_select_camera_target = { 0, 0, 0 };
 #include "engine/display/fader_brightness.h"
 #include "engine/display/fader_color.h"
 #include "engine/render/sprite_oam.h"
@@ -144,29 +144,31 @@ extern unsigned short s_star_select_decimal_divisors[];
 
 extern int g_frame_step;
 extern PadData g_pad_data[];
-void oam_render10_d_s_star_sel_methods(int, void *, int, int, int, int, int, int, int, int);
+void oam_render10_d_s_star_sel_methods(int, void*, int, int, int, int, int, int, int, int);
 extern s8 g_next_sublevel;
 extern s32 g_global_timer;
 extern u8 g_player_characters[];
 extern signed char g_num_lives;
 extern OamAttr g_star_sel_plate_mark_selected;
 extern OamAttr g_star_sel_plate_mark_unselected;
-extern OamAttr *g_star_sel_plate_numbers[];
-extern OamAttr *g_star_sel_char_sprites[];
+extern OamAttr* g_star_sel_plate_numbers[];
+extern OamAttr* g_star_sel_char_sprites[];
 extern OamAttr g_star_sel_bottom_bar_main_course[];
 extern OamAttr g_star_sel_bottom_bar_secret_course[];
 }
 extern unsigned char NumStars(void);
 int is_star_collected_in_level(s8 level_id, s32 star_id);
 
-void copy_to_view_mat(const Matrix4x3 *);
+void copy_to_view_mat(const Matrix4x3*);
 
-dScStarSel_c::~dScStarSel_c() {}
+dScStarSel_c::~dScStarSel_c()
+{ }
 
-int dScStarSel_c::get_character_slot(unsigned int chr) {
+int dScStarSel_c::get_character_slot(unsigned int chr)
+{
     unsigned char mode = m_strip_mode;
     if (mode == STAR_SEL_STRIP_FIXED_ORDER) {
-        unsigned char *p = s_star_select_character_order;
+        unsigned char* p = s_star_select_character_order;
         int i;
         for (i = 0; i < STAR_SEL_NUM_STRIP_CHARS; i++) {
             if (chr == *p) {
@@ -189,7 +191,8 @@ int dScStarSel_c::get_character_slot(unsigned int chr) {
     return 0;
 }
 
-int dScStarSel_c::get_cursor_character() {
+int dScStarSel_c::get_cursor_character()
+{
     unsigned char mode = m_strip_mode;
     if (mode == STAR_SEL_STRIP_FIXED_ORDER) {
         return s_star_select_character_order[m_char_cursor];
@@ -209,7 +212,8 @@ int dScStarSel_c::get_cursor_character() {
     return 0;
 }
 
-void dScStarSel_c::render_coin_score() {
+void dScStarSel_c::render_coin_score()
+{
     int x = STAR_SEL_COIN_NUMBER_RIGHT_X;
     int lvl = sublevel_to_level(g_next_sublevel);
     int coin = SaveData::get_coin_record(lvl);
@@ -226,7 +230,8 @@ void dScStarSel_c::render_coin_score() {
     OAM::Render(0, &OAM::COIN, x - STAR_SEL_ICON_DX, STAR_SEL_COIN_ROW_Y, -1, -1, 0);
 }
 
-void dScStarSel_c::render_star_count() {
+void dScStarSel_c::render_star_count()
+{
     int x;
     int y;
     if (sublevel_to_level(g_next_sublevel) >= COURSE_KOOPA1) {
@@ -252,7 +257,8 @@ void dScStarSel_c::render_star_count() {
     OAM::Render(0, &OAM::POWER_STAR, x - STAR_SEL_ICON_DX, y + STAR_SEL_TIMES_DY, -1, -1, 0);
 }
 
-void dScStarSel_c::calculate_digits(int value) {
+void dScStarSel_c::calculate_digits(int value)
+{
     int found = 0;
     int i;
     for (i = 0; i < STAR_SEL_NUM_DIGITS; i++) {
@@ -268,7 +274,8 @@ void dScStarSel_c::calculate_digits(int value) {
     }
 }
 
-void dScStarSel_c::render_life_count() {
+void dScStarSel_c::render_life_count()
+{
     int x;
     int y;
     if (sublevel_to_level(g_next_sublevel) >= COURSE_KOOPA1) {
@@ -295,7 +302,8 @@ void dScStarSel_c::render_life_count() {
     }
 }
 
-void dScStarSel_c::update_character_select() {
+void dScStarSel_c::update_character_select()
+{
     int idx = g_active_player_slot;
     int valid = 0;
     int i;
@@ -303,8 +311,9 @@ void dScStarSel_c::update_character_select() {
         valid = g_touch_info[idx].edge != 0;
     }
     if (valid != 0) {
-        if ((((unsigned char)(g_touch_info[idx].x - STAR_SEL_FACE_TOUCH_X)) < STAR_SEL_FACE_TOUCH_WIDTH) &&
-            (((unsigned char)((g_touch_info[idx].y - m_face_y) + STAR_SEL_FACE_TOUCH_HALF_HEIGHT)) < STAR_SEL_FACE_TOUCH_HEIGHT)) {
+        if ((((unsigned char)(g_touch_info[idx].x - STAR_SEL_FACE_TOUCH_X)) < STAR_SEL_FACE_TOUCH_WIDTH)
+            && (((unsigned char)((g_touch_info[idx].y - m_face_y) + STAR_SEL_FACE_TOUCH_HALF_HEIGHT))
+                < STAR_SEL_FACE_TOUCH_HEIGHT)) {
             m_cursor_target = STAR_SEL_CURSOR_FACE;
             m_picked_char = STAR_SEL_PICKED_FACE;
             m_pick_press_timer = (g_frame_step * STAR_SEL_FACE_PRESS_FRAMES);
@@ -322,8 +331,12 @@ void dScStarSel_c::update_character_select() {
         for (i = 0; i < STAR_SEL_NUM_STRIP_CHARS; i++) {
             if (SaveData::is_character_unlocked(i) != 0) {
                 int ri = g_active_player_slot;
-                if (((unsigned short)((g_touch_info[g_active_player_slot].x - m_char_x[i]) + STAR_SEL_CHAR_TOUCH_HALF_WIDTH)) < STAR_SEL_CHAR_TOUCH_WIDTH) {
-                    if (((unsigned short)((g_touch_info[ri].y - m_char_y[i]) + STAR_SEL_CHAR_TOUCH_HALF_WIDTH)) < STAR_SEL_CHAR_TOUCH_HEIGHT) {
+                if (((unsigned short)((g_touch_info[g_active_player_slot].x - m_char_x[i])
+                                      + STAR_SEL_CHAR_TOUCH_HALF_WIDTH))
+                    < STAR_SEL_CHAR_TOUCH_WIDTH) {
+                    if (((unsigned short)((g_touch_info[ri].y - m_char_y[i]) + STAR_SEL_CHAR_TOUCH_HALF_WIDTH)
+                        )
+                        < STAR_SEL_CHAR_TOUCH_HEIGHT) {
                         m_cursor_target = STAR_SEL_CURSOR_CHARS;
                         m_char_cursor = get_character_slot(i);
                         g_player_characters[0] = i;
@@ -362,14 +375,18 @@ void dScStarSel_c::update_character_select() {
             next = m_char_cursor;
             if (ctrl & PAD_KEY_LEFT) {
                 if (((g_pad_data[0].pressed & PAD_KEY_LEFT) != 0) || (timer == 0)) {
-                    m_char_repeat_timer = (g_pad_data[idx].pressed & PAD_KEY_LEFT) ? (STAR_SEL_REPEAT_FIRST_FRAMES) : (STAR_SEL_REPEAT_HELD_FRAMES);
+                    m_char_repeat_timer = (g_pad_data[idx].pressed & PAD_KEY_LEFT)
+                            ? (STAR_SEL_REPEAT_FIRST_FRAMES)
+                            : (STAR_SEL_REPEAT_HELD_FRAMES);
                     if (m_char_cursor != 0) {
                         next = next - 1;
                     }
                 }
             } else if (ctrl & PAD_KEY_RIGHT) {
                 if (((g_pad_data[0].pressed & PAD_KEY_RIGHT) != 0) || (timer == 0)) {
-                    m_char_repeat_timer = (g_pad_data[idx].pressed & PAD_KEY_RIGHT) ? (STAR_SEL_REPEAT_FIRST_FRAMES) : (STAR_SEL_REPEAT_HELD_FRAMES);
+                    m_char_repeat_timer = (g_pad_data[idx].pressed & PAD_KEY_RIGHT)
+                            ? (STAR_SEL_REPEAT_FIRST_FRAMES)
+                            : (STAR_SEL_REPEAT_HELD_FRAMES);
                     if (m_char_cursor != (m_strip_mode - STAR_SEL_STRIP_MODE_ONE_CHAR)) {
                         next = next + 1;
                     }
@@ -387,13 +404,15 @@ void dScStarSel_c::update_character_select() {
     m_char_repeat_timer = 0;
 }
 
-void dScStarSel_c::on_pending_destroy() {}
+void dScStarSel_c::on_pending_destroy()
+{ }
 
-s32 dScStarSel_c::Render() {
+s32 dScStarSel_c::Render()
+{
     s32 x;
     s32 i;
     s32 idx;
-    dExtSimpleModel_c *plate;
+    dExtSimpleModel_c* plate;
     s32 press_y;
     Matrix4x3 mtx;
 
@@ -407,19 +426,49 @@ s32 dScStarSel_c::Render() {
         level_num = sublevel_to_level(g_next_sublevel) + 1;
         if (level_num <= STAR_SEL_LAST_LEVEL_NUMBER) {
             if (level_num >= STAR_SEL_TWO_DIGIT_LEVEL) {
-                OAM::Render(0, OAM::NUMBERS[level_num / STAR_SEL_TWO_DIGIT_LEVEL], num_x = STAR_SEL_LEVEL_NUM_X_TWO_DIGITS, STAR_SEL_LEVEL_NUM_Y, STAR_SEL_DIGIT_PALETTE, -1, 0);
+                OAM::Render(
+                        0,
+                        OAM::NUMBERS[level_num / STAR_SEL_TWO_DIGIT_LEVEL],
+                        num_x = STAR_SEL_LEVEL_NUM_X_TWO_DIGITS,
+                        STAR_SEL_LEVEL_NUM_Y,
+                        STAR_SEL_DIGIT_PALETTE,
+                        -1,
+                        0
+                );
                 num_x += STAR_SEL_DIGIT_WIDTH;
             } else {
                 num_x = STAR_SEL_LEVEL_NUM_X;
             }
-            OAM::Render(0, OAM::NUMBERS[level_num % STAR_SEL_TWO_DIGIT_LEVEL], num_x, STAR_SEL_LEVEL_NUM_Y, STAR_SEL_DIGIT_PALETTE, -1, 0);
+            OAM::Render(
+                    0,
+                    OAM::NUMBERS[level_num % STAR_SEL_TWO_DIGIT_LEVEL],
+                    num_x,
+                    STAR_SEL_LEVEL_NUM_Y,
+                    STAR_SEL_DIGIT_PALETTE,
+                    -1,
+                    0
+            );
         }
     }
 
     if (sublevel_to_level(g_next_sublevel) <= COURSE_RAINBOW_CRUISE) {
-        G3i_PerspectiveW_(FX_SinIdx(STAR_SEL_FOV_IDX), FX_CosIdx(STAR_SEL_FOV_IDX), FX32_CONST(4.0 / 3.0), FX32_ONE, FX32_CONST(5000), FX32_ONE, 1, 0);
-        G3i_LookAt_(&s_star_select_camera_pos, &s_star_select_camera_up, &s_star_select_camera_target, true,
-                    (MtxFx43 *)&mtx);
+        G3i_PerspectiveW_(
+                FX_SinIdx(STAR_SEL_FOV_IDX),
+                FX_CosIdx(STAR_SEL_FOV_IDX),
+                FX32_CONST(4.0 / 3.0),
+                FX32_ONE,
+                FX32_CONST(5000),
+                FX32_ONE,
+                1,
+                0
+        );
+        G3i_LookAt_(
+                &s_star_select_camera_pos,
+                &s_star_select_camera_up,
+                &s_star_select_camera_target,
+                true,
+                (MtxFx43*)&mtx
+        );
         copy_to_view_mat(&mtx);
 
         x = -((m_plate_count - 1) * STAR_SEL_PLATE_PITCH_3D / 2);
@@ -427,7 +476,9 @@ s32 dScStarSel_c::Render() {
             matrix4_x3_from_translation(&g_scratch_mtx, x, FX32_CONST(40), 0);
             if (i - 1 == m_selected_plate) {
                 matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, (g_global_timer * DEG(4.21875)));
-                matrix4_x3_apply_in_place_to_scale(&g_scratch_mtx, FX32_CONST(1.25), FX32_CONST(1.25), FX32_CONST(1.25));
+                matrix4_x3_apply_in_place_to_scale(
+                        &g_scratch_mtx, FX32_CONST(1.25), FX32_CONST(1.25), FX32_CONST(1.25)
+                );
             }
             idx = is_star_collected_in_level(g_next_sublevel, i) == 0;
             plate = &models[idx];
@@ -452,44 +503,51 @@ s32 dScStarSel_c::Render() {
                 OAM::render_sub(&OAM::POINTER_DOWN, m_plate_x[m_selected_plate], STAR_SEL_PLATE_POINTER_Y);
             } else if (m_cursor_target == STAR_SEL_CURSOR_CHARS) {
                 int slot = get_cursor_character();
-                OAM::render_sub(&OAM::POINTER_RIGHT, m_char_x[slot] - STAR_SEL_CHAR_POINTER_DX, m_char_y[slot] - STAR_SEL_CHAR_POINTER_DY);
+                OAM::render_sub(
+                        &OAM::POINTER_RIGHT,
+                        m_char_x[slot] - STAR_SEL_CHAR_POINTER_DX,
+                        m_char_y[slot] - STAR_SEL_CHAR_POINTER_DY
+                );
             } else {
-                OAM::render_sub(&OAM::POINTER_RIGHT, STAR_SEL_FACE_POINTER_X, m_face_y + STAR_SEL_FACE_POINTER_DY);
+                OAM::render_sub(
+                        &OAM::POINTER_RIGHT, STAR_SEL_FACE_POINTER_X, m_face_y + STAR_SEL_FACE_POINTER_DY
+                );
             }
         }
 
         if (m_anim_mode != STAR_SEL_ANIM_NONE) {
             if (m_anim_mode == STAR_SEL_ANIM_FACE) {
                 switch (m_face_anim_step) {
-                case 0:
-                    m_face_scale_x += FX32_CONST(0.25);
-                    if (m_face_scale_x >= FX32_CONST(1.5)) {
-                        m_face_scale_x = FX32_CONST(1.5);
-                        m_face_anim_step = 1;
-                    }
-                    break;
-                case 1:
-                    m_face_scale_x -= FX32_CONST(0.25);
-                    if (m_face_scale_x <= FX32_CONST(1.0)) {
-                        m_face_scale_x = FX32_CONST(1.0);
-                        m_face_anim_step = STAR_SEL_FACE_STEP_SHRINK;
-                    }
-                    break;
-                case STAR_SEL_FACE_STEP_SHRINK:
-                    m_face_scale_x -= FX32_CONST(0.03125);
-                    if (m_exit_delay == 0) {
-                        m_face_anim_step = STAR_SEL_FACE_STEP_SPIN;
-                    }
-                    break;
-                case STAR_SEL_FACE_STEP_SPIN:
-                    m_face_scale_x += FX32_CONST(0.0625);
-                    m_face_angle += DEG(22.5);
-                    break;
+                    case 0:
+                        m_face_scale_x += FX32_CONST(0.25);
+                        if (m_face_scale_x >= FX32_CONST(1.5)) {
+                            m_face_scale_x = FX32_CONST(1.5);
+                            m_face_anim_step = 1;
+                        }
+                        break;
+                    case 1:
+                        m_face_scale_x -= FX32_CONST(0.25);
+                        if (m_face_scale_x <= FX32_CONST(1.0)) {
+                            m_face_scale_x = FX32_CONST(1.0);
+                            m_face_anim_step = STAR_SEL_FACE_STEP_SHRINK;
+                        }
+                        break;
+                    case STAR_SEL_FACE_STEP_SHRINK:
+                        m_face_scale_x -= FX32_CONST(0.03125);
+                        if (m_exit_delay == 0) {
+                            m_face_anim_step = STAR_SEL_FACE_STEP_SPIN;
+                        }
+                        break;
+                    case STAR_SEL_FACE_STEP_SPIN:
+                        m_face_scale_x += FX32_CONST(0.0625);
+                        m_face_angle += DEG(22.5);
+                        break;
                 }
                 m_face_scale_y = m_face_scale_x;
             } else if (m_anim_mode == STAR_SEL_ANIM_CHARACTER) {
-                m_icon_scale_x =
-                    (FX32_ONE - FX_CosIdx((u16)(s16)(m_pulse_angle - DEG(90)) >> 4)) * STAR_SEL_PULSE_MUL + FX32_ONE;
+                m_icon_scale_x = (FX32_ONE - FX_CosIdx((u16)(s16)(m_pulse_angle - DEG(90)) >> 4))
+                                * STAR_SEL_PULSE_MUL
+                        + FX32_ONE;
                 m_icon_scale_y = FX32_CONST(1.0);
                 m_pulse_angle = (m_pulse_angle + DEG(22.5)) & 0x7fff;
                 if (m_pulse_angle == DEG(90)) {
@@ -505,60 +563,164 @@ s32 dScStarSel_c::Render() {
         }
 
         switch (g_save_block.file.m_character) {
-        case SEL_CHAR_MARIO:
-            OAM::Render(1, OAM::PLAYER_SELECT_MARIO, STAR_SEL_FACE_X, m_face_y, -1, -1, m_face_scale_x, m_face_scale_y,
-                        (u16)m_face_angle, -1);
-            break;
-        case SEL_CHAR_LUIGI:
-            OAM::Render(1, OAM::PLAYER_SELECT_LUIGI, STAR_SEL_FACE_X, m_face_y, -1, -1, m_face_scale_x, m_face_scale_y,
-                        (u16)m_face_angle, -1);
-            break;
-        case SEL_CHAR_WARIO:
-            OAM::Render(1, OAM::PLAYER_SELECT_WARIO, STAR_SEL_FACE_X, m_face_y, -1, -1, m_face_scale_x, m_face_scale_y,
-                        (u16)m_face_angle, -1);
-            break;
-        case SEL_CHAR_YOSHI:
-            OAM::Render(1, OAM::PLAYER_SELECT_YOSHI, STAR_SEL_FACE_X, m_face_y, -1, -1, m_face_scale_x, m_face_scale_y,
-                        (u16)m_face_angle, -1);
-            for (i = 0; i < STAR_SEL_NUM_STRIP_CHARS; i++) {
-                press_y = 0;
-                if (m_picked_char == i && m_pick_press_timer != 0) {
-                    press_y = STAR_SEL_PRESS_DEPTH;
-                }
-                if (SaveData::is_character_unlocked(i) != 0) {
-                    if (m_anim_mode == STAR_SEL_ANIM_CHARACTER) {
-                        if (i == get_cursor_character()) {
-                            if (m_anim_flip == 0) {
-                                OAM::Render(1, g_star_sel_char_sprites[i + STAR_SEL_NUM_STRIP_CHARS], m_char_x[i], m_char_y[i], -1,
-                                            -1, m_icon_scale_x, m_icon_scale_y, 0, -1);
-                                OAM::Render(1, g_star_sel_char_sprites[m_char_sprite[i]], m_char_x[i],
-                                            m_char_y[i], -1, -1, m_icon_scale_x, m_icon_scale_y, 0, -1);
-                            } else {
+            case SEL_CHAR_MARIO:
+                OAM::Render(
+                        1,
+                        OAM::PLAYER_SELECT_MARIO,
+                        STAR_SEL_FACE_X,
+                        m_face_y,
+                        -1,
+                        -1,
+                        m_face_scale_x,
+                        m_face_scale_y,
+                        (u16)m_face_angle,
+                        -1
+                );
+                break;
+            case SEL_CHAR_LUIGI:
+                OAM::Render(
+                        1,
+                        OAM::PLAYER_SELECT_LUIGI,
+                        STAR_SEL_FACE_X,
+                        m_face_y,
+                        -1,
+                        -1,
+                        m_face_scale_x,
+                        m_face_scale_y,
+                        (u16)m_face_angle,
+                        -1
+                );
+                break;
+            case SEL_CHAR_WARIO:
+                OAM::Render(
+                        1,
+                        OAM::PLAYER_SELECT_WARIO,
+                        STAR_SEL_FACE_X,
+                        m_face_y,
+                        -1,
+                        -1,
+                        m_face_scale_x,
+                        m_face_scale_y,
+                        (u16)m_face_angle,
+                        -1
+                );
+                break;
+            case SEL_CHAR_YOSHI:
+                OAM::Render(
+                        1,
+                        OAM::PLAYER_SELECT_YOSHI,
+                        STAR_SEL_FACE_X,
+                        m_face_y,
+                        -1,
+                        -1,
+                        m_face_scale_x,
+                        m_face_scale_y,
+                        (u16)m_face_angle,
+                        -1
+                );
+                for (i = 0; i < STAR_SEL_NUM_STRIP_CHARS; i++) {
+                    press_y = 0;
+                    if (m_picked_char == i && m_pick_press_timer != 0) {
+                        press_y = STAR_SEL_PRESS_DEPTH;
+                    }
+                    if (SaveData::is_character_unlocked(i) != 0) {
+                        if (m_anim_mode == STAR_SEL_ANIM_CHARACTER) {
+                            if (i == get_cursor_character()) {
+                                if (m_anim_flip == 0) {
+                                    OAM::Render(
+                                            1,
+                                            g_star_sel_char_sprites[i + STAR_SEL_NUM_STRIP_CHARS],
+                                            m_char_x[i],
+                                            m_char_y[i],
+                                            -1,
+                                            -1,
+                                            m_icon_scale_x,
+                                            m_icon_scale_y,
+                                            0,
+                                            -1
+                                    );
+                                    OAM::Render(
+                                            1,
+                                            g_star_sel_char_sprites[m_char_sprite[i]],
+                                            m_char_x[i],
+                                            m_char_y[i],
+                                            -1,
+                                            -1,
+                                            m_icon_scale_x,
+                                            m_icon_scale_y,
+                                            0,
+                                            -1
+                                    );
+                                } else {
+                                    OAM::Render(
+                                            1,
+                                            g_star_sel_char_sprites[m_char_sprite[i ^ ((i != 0) ? 3 : 0)]],
+                                            m_char_x[i],
+                                            m_char_y[i],
+                                            -1,
+                                            -1,
+                                            m_icon_scale_x,
+                                            m_icon_scale_y,
+                                            0,
+                                            -1
+                                    );
+                                }
+                            } else if (m_idle_icon_scale != 0) {
                                 OAM::Render(
-                                    1, g_star_sel_char_sprites[m_char_sprite[i ^ ((i != 0) ? 3 : 0)]],
-                                    m_char_x[i], m_char_y[i], -1, -1, m_icon_scale_x, m_icon_scale_y, 0, -1);
+                                        1,
+                                        g_star_sel_char_sprites[i + STAR_SEL_NUM_STRIP_CHARS],
+                                        m_char_x[i],
+                                        m_char_y[i],
+                                        -1,
+                                        -1,
+                                        m_idle_icon_scale,
+                                        m_idle_icon_scale,
+                                        0,
+                                        -1
+                                );
+                                OAM::Render(
+                                        1,
+                                        g_star_sel_char_sprites[m_char_sprite[i]],
+                                        m_char_x[i],
+                                        m_char_y[i],
+                                        -1,
+                                        -1,
+                                        m_idle_icon_scale,
+                                        m_idle_icon_scale,
+                                        0,
+                                        -1
+                                );
                             }
-                        } else if (m_idle_icon_scale != 0) {
-                            OAM::Render(1, g_star_sel_char_sprites[i + STAR_SEL_NUM_STRIP_CHARS], m_char_x[i], m_char_y[i], -1, -1,
-                                        m_idle_icon_scale, m_idle_icon_scale, 0, -1);
-                            OAM::Render(1, g_star_sel_char_sprites[m_char_sprite[i]], m_char_x[i],
-                                        m_char_y[i], -1, -1, m_idle_icon_scale, m_idle_icon_scale, 0, -1);
+                        } else {
+                            OAM::render_sub(
+                                    g_star_sel_char_sprites[i + STAR_SEL_NUM_STRIP_CHARS],
+                                    m_char_x[i],
+                                    press_y + m_char_y[i]
+                            );
+                            OAM::render_sub(
+                                    g_star_sel_char_sprites[m_char_sprite[i]],
+                                    m_char_x[i],
+                                    press_y + m_char_y[i]
+                            );
                         }
-                    } else {
-                        OAM::render_sub(g_star_sel_char_sprites[i + STAR_SEL_NUM_STRIP_CHARS], m_char_x[i], press_y + m_char_y[i]);
-                        OAM::render_sub(g_star_sel_char_sprites[m_char_sprite[i]], m_char_x[i],
-                                       press_y + m_char_y[i]);
                     }
                 }
-            }
-            break;
+                break;
         }
 
         if (m_strip_mode <= 1 || g_save_block.file.m_character != SEL_CHAR_YOSHI) {
             if (sublevel_to_level(g_next_sublevel) <= COURSE_RAINBOW_CRUISE) {
-                OAM::render_sub(g_star_sel_bottom_bar_main_course, STAR_SEL_FACE_X, (m_prompt_y_offset >> 8) + STAR_SEL_BOTTOM_BAR_Y);
+                OAM::render_sub(
+                        g_star_sel_bottom_bar_main_course,
+                        STAR_SEL_FACE_X,
+                        (m_prompt_y_offset >> 8) + STAR_SEL_BOTTOM_BAR_Y
+                );
             } else {
-                OAM::render_sub(g_star_sel_bottom_bar_secret_course, STAR_SEL_FACE_X, (m_prompt_y_offset >> 8) + STAR_SEL_BOTTOM_BAR_Y);
+                OAM::render_sub(
+                        g_star_sel_bottom_bar_secret_course,
+                        STAR_SEL_FACE_X,
+                        (m_prompt_y_offset >> 8) + STAR_SEL_BOTTOM_BAR_Y
+                );
             }
         }
     }
@@ -566,11 +728,12 @@ s32 dScStarSel_c::Render() {
 }
 
 extern "C" {
-extern dFdBrightness_c *g_scene_fader;
+extern dFdBrightness_c* g_scene_fader;
 extern dFdColor_c g_scene_color_fader;
 }
 
-s32 dScStarSel_c::Behavior() {
+s32 dScStarSel_c::Behavior()
+{
     u8 hit;
     int pressed;
     s32 cur;
@@ -584,13 +747,14 @@ s32 dScStarSel_c::Behavior() {
     if (g_scene_fader->is_at_start() != 0) {
         dec_if_above0_byte(&m_plate_press_timer);
         dec_if_above0_byte(&m_pick_press_timer);
-        if (m_exit_delay != 0 ||
-            (sublevel_to_level(g_next_sublevel) > COURSE_RAINBOW_CRUISE && is_button_input_valid() != 0)) {
+        if (m_exit_delay != 0
+            || (sublevel_to_level(g_next_sublevel) > COURSE_RAINBOW_CRUISE && is_button_input_valid() != 0)) {
             if (m_exit_delay != 0) {
                 m_exit_delay -= g_frame_step;
             }
-            if (m_exit_delay == 0 ||
-                (sublevel_to_level(g_next_sublevel) > COURSE_RAINBOW_CRUISE && is_button_input_valid() != 0)) {
+            if (m_exit_delay == 0
+                || (sublevel_to_level(g_next_sublevel) > COURSE_RAINBOW_CRUISE && is_button_input_valid() != 0
+                )) {
                 start_scene_fade(PROFILE_STAGE, 0, FADE_COLOR_BLACK);
                 g_scene_color_fader.color = GX_RGB(31, 31, 31);
                 if (sublevel_to_level(g_next_sublevel) <= COURSE_RAINBOW_CRUISE) {
@@ -630,11 +794,11 @@ s32 dScStarSel_c::Behavior() {
                 num = m_plate_count;
                 i = 0;
                 if (num > 0) {
-                    TouchInfo *touch = &g_touch_info[idx];
+                    TouchInfo* touch = &g_touch_info[idx];
                     tx = touch->x;
                     do {
-                        if ((u8)(tx - m_plate_x[i] + 8) < 16 && g_touch_info[idx].y < 40 &&
-                            ((m_plate_mask >> i) & 1)) {
+                        if ((u8)(tx - m_plate_x[i] + 8) < 16 && g_touch_info[idx].y < 40
+                            && ((m_plate_mask >> i) & 1)) {
                             hit = (val != 0 && g_touch_info[idx].edge != 0);
                             if (hit != 0 || cur != i) {
                                 m_plate_press_timer = g_frame_step * STAR_SEL_PRESS_FRAMES;
@@ -651,12 +815,14 @@ s32 dScStarSel_c::Behavior() {
                     } while (i < num);
                 }
             }
-            if (found == 0 && m_cursor_shown == STAR_SEL_POINTER_SHOWN && m_cursor_target == STAR_SEL_CURSOR_PLATES &&
-                g_save_block.file.controller_mode == CONTROLLER_MODE_STANDARD) {
+            if (found == 0 && m_cursor_shown == STAR_SEL_POINTER_SHOWN
+                && m_cursor_target == STAR_SEL_CURSOR_PLATES
+                && g_save_block.file.controller_mode == CONTROLLER_MODE_STANDARD) {
                 if (g_pad_data[0].held & PAD_KEY_LEFT) {
                     pressed = g_pad_data[0].pressed & PAD_KEY_LEFT;
                     if (pressed != 0 || m_plate_repeat_timer == 0) {
-                        m_plate_repeat_timer = pressed ? STAR_SEL_REPEAT_FIRST_FRAMES : STAR_SEL_REPEAT_HELD_FRAMES;
+                        m_plate_repeat_timer
+                                = pressed ? STAR_SEL_REPEAT_FIRST_FRAMES : STAR_SEL_REPEAT_HELD_FRAMES;
                         if (cur != 0) {
                             u8 mask = m_plate_mask;
                             cur--;
@@ -669,7 +835,8 @@ s32 dScStarSel_c::Behavior() {
                 } else if (g_pad_data[0].held & PAD_KEY_RIGHT) {
                     pressed = g_pad_data[0].pressed & PAD_KEY_RIGHT;
                     if (pressed != 0 || m_plate_repeat_timer == 0) {
-                        m_plate_repeat_timer = pressed ? STAR_SEL_REPEAT_FIRST_FRAMES : STAR_SEL_REPEAT_HELD_FRAMES;
+                        m_plate_repeat_timer
+                                = pressed ? STAR_SEL_REPEAT_FIRST_FRAMES : STAR_SEL_REPEAT_HELD_FRAMES;
                         if (cur < m_plate_count - 1) {
                             u8 mask = m_plate_mask;
                             cur++;
@@ -693,11 +860,12 @@ s32 dScStarSel_c::Behavior() {
 
         if (sublevel_to_level(g_next_sublevel) <= COURSE_RAINBOW_CRUISE) {
             if (m_cursor_shown == STAR_SEL_POINTER_HIDDEN) {
-                if (is_button_input_valid() != 0 ||
-                    (g_save_block.file.controller_mode == CONTROLLER_MODE_STANDARD &&
-                     (g_pad_data[g_active_player_slot].pressed & PAD_PLUS_KEY_MASK))) {
+                if (is_button_input_valid() != 0
+                    || (g_save_block.file.controller_mode == CONTROLLER_MODE_STANDARD
+                        && (g_pad_data[g_active_player_slot].pressed & PAD_PLUS_KEY_MASK))) {
                     sound_play_bank2_2_d(NCS_SE_COURSE_IN_STAR_CURSOR);
-                    if (g_save_block.file.controller_mode == CONTROLLER_MODE_STANDARD && (g_pad_data[0].pressed & (PAD_KEY_LEFT | PAD_KEY_RIGHT))) {
+                    if (g_save_block.file.controller_mode == CONTROLLER_MODE_STANDARD
+                        && (g_pad_data[0].pressed & (PAD_KEY_LEFT | PAD_KEY_RIGHT))) {
                         m_cursor_shown = STAR_SEL_POINTER_WOKEN;
                     } else {
                         m_cursor_shown = STAR_SEL_POINTER_SHOWN;
@@ -719,7 +887,8 @@ s32 dScStarSel_c::Behavior() {
                 if (g_pad_data[0].pressed != 0) {
                     m_cursor_shown = STAR_SEL_POINTER_SHOWN;
                 }
-            } else if (g_save_block.file.controller_mode == CONTROLLER_MODE_STANDARD && (g_pad_data[0].held & (PAD_KEY_UP | PAD_KEY_DOWN))) {
+            } else if (g_save_block.file.controller_mode == CONTROLLER_MODE_STANDARD
+                       && (g_pad_data[0].held & (PAD_KEY_UP | PAD_KEY_DOWN))) {
                 u16 keys = g_pad_data[0].pressed;
                 if (keys & PAD_KEY_UP) {
                     if (m_cursor_target != STAR_SEL_CURSOR_PLATES) {
@@ -798,7 +967,8 @@ s32 dScStarSel_c::Behavior() {
     return 1;
 }
 
-s32 dScStarSel_c::cleanup_resources() {
+s32 dScStarSel_c::cleanup_resources()
+{
     clean_common_model_data_arr();
     Sound::unset_player_voice_group();
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
@@ -841,16 +1011,17 @@ enum ZN12DScStarSelC13InitResourcesEvAssetId {
 
 extern "C" {
 void enable3_d_engines(void);
-void *load_file(int);
-void decompress_lz16(void *, void *);
+void* load_file(int);
+void decompress_lz16(void*, void*);
 
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
 }
 int is_star_collected(int, int);
 
-s32 dScStarSel_c::init_resources() {
-    void *file;
+s32 dScStarSel_c::init_resources()
+{
+    void* file;
     s32 star_no;
     u8 collected;
     s32 any_missing;
@@ -867,7 +1038,7 @@ s32 dScStarSel_c::init_resources() {
     u8 char_sprite;
     s32 placed;
     s32 step_idx;
-    s8 *y_step;
+    s8* y_step;
     s32 next_chr;
     u8 char_x;
 
@@ -875,8 +1046,8 @@ s32 dScStarSel_c::init_resources() {
     load_archive(ARCHIVE_AR0);
     enable3_d_engines();
     Sound::load_initial_group(STAR_SEL_SOUND_GROUP);
-    if (g_next_sublevel == SUBLEVEL_KOOPA1_BOSS || g_next_sublevel == SUBLEVEL_KOOPA2_BOSS ||
-        g_next_sublevel == SUBLEVEL_KOOPA3_BOSS) {
+    if (g_next_sublevel == SUBLEVEL_KOOPA1_BOSS || g_next_sublevel == SUBLEVEL_KOOPA2_BOSS
+        || g_next_sublevel == SUBLEVEL_KOOPA3_BOSS) {
         Sound::load_and_set_music_layer1(NCS_BGM_KUPPAMSG);
         sound_play_bank3_2_d(NCS_SE_SCT_KPP_MESSAGE_MUTE);
     } else {
@@ -908,14 +1079,16 @@ s32 dScStarSel_c::init_resources() {
     G2_SetBG0Priority(STAR_SEL_BG0_PRIORITY);
     g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     G2_SetBG3Priority(0);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb800,
-                         GX_BG_CHARBASE_0x00000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb800, GX_BG_CHARBASE_0x00000
+    );
     G2_BG3Mosaic(0);
     load_font(0);
     if (sublevel_to_level(g_next_sublevel) >= COURSE_KOOPA1) {
         G2_SetBG2Priority(1);
-        G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000,
-                             GX_BG_CHARBASE_0x10000);
+        G2_SetBG2ControlText(
+                GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000, GX_BG_CHARBASE_0x10000
+        );
         G2_BG2Mosaic(0);
         file = load_file(ASSET_D_2D_PLAYER_SELECT_KOOPA_BG_NCG_BIN);
         decompress_lz16(file, G2_GetBG2CharPtr());
@@ -932,8 +1105,9 @@ s32 dScStarSel_c::init_resources() {
         g_main_screen_layers &= ~DISPLAY_LAYER_BG0;
     } else {
         G2_SetBG2Priority(1);
-        G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000,
-                             GX_BG_CHARBASE_0x10000);
+        G2_SetBG2ControlText(
+                GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000, GX_BG_CHARBASE_0x10000
+        );
         G2_BG2Mosaic(0);
         if (get_owner_language() == OS_LANGUAGE_SPANISH) {
             file = load_file(ASSET_D_2D_SCENARIO_PLAYER_SELECT_COURSE_NUMBER_BG_S_NCG_BIN);
@@ -972,7 +1146,7 @@ s32 dScStarSel_c::init_resources() {
     decompress_lz16(file, G2_GetOBJCharPtr());
     deallocate(file);
     file = load_file(ASSET_D_2D_BTM_ICON_NCG_BIN);
-    decompress_lz16(file, (u8 *)G2_GetOBJCharPtr() + STAR_SEL_OBJ_CHAR_OFFSET);
+    decompress_lz16(file, (u8*)G2_GetOBJCharPtr() + STAR_SEL_OBJ_CHAR_OFFSET);
     deallocate(file);
     if (get_owner_language() == OS_LANGUAGE_SPANISH) {
         file = load_file(STAR_SEL_ARCHIVE_ES + STAR_SEL_PLTT_FILE_INDEX);
@@ -1008,46 +1182,46 @@ s32 dScStarSel_c::init_resources() {
     deallocate(file);
     g_player_characters[0] = g_save_block.file.m_character;
     switch (g_save_block.file.m_character) {
-    case SEL_CHAR_MARIO:
-        file = load_file(ASSET_D_2D_PLAYER_SELECT_MARIO_8BIT_NCG_BIN);
-        decompress_lz16(file, (u8 *)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
-        deallocate(file);
-        file = load_file(ASSET_D_2D_PLAYER_SELECT_MARIO_8BIT_NCL_BIN);
-        GXS_BeginLoadOBJExtPltt();
-        GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
-        GXS_EndLoadOBJExtPltt();
-        deallocate(file);
-        break;
-    case SEL_CHAR_LUIGI:
-        file = load_file(ASSET_D_2D_PLAYER_SELECT_LUIGI_8BIT_NCG_BIN);
-        decompress_lz16(file, (u8 *)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
-        deallocate(file);
-        file = load_file(ASSET_D_2D_PLAYER_SELECT_LUIGI_8BIT_NCL_BIN);
-        GXS_BeginLoadOBJExtPltt();
-        GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
-        GXS_EndLoadOBJExtPltt();
-        deallocate(file);
-        break;
-    case SEL_CHAR_WARIO:
-        file = load_file(ASSET_D_2D_PLAYER_SELECT_WARIO_8BIT_NCG_BIN);
-        decompress_lz16(file, (u8 *)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
-        deallocate(file);
-        file = load_file(ASSET_D_2D_PLAYER_SELECT_WARIO_8BIT_NCL_BIN);
-        GXS_BeginLoadOBJExtPltt();
-        GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
-        GXS_EndLoadOBJExtPltt();
-        deallocate(file);
-        break;
-    case SEL_CHAR_YOSHI:
-        file = load_file(ASSET_D_2D_PLAYER_SELECT_YOSHI_8BIT_NCG_BIN);
-        decompress_lz16(file, (u8 *)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
-        deallocate(file);
-        file = load_file(ASSET_D_2D_PLAYER_SELECT_YOSHI_8BIT_NCL_BIN);
-        GXS_BeginLoadOBJExtPltt();
-        GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
-        GXS_EndLoadOBJExtPltt();
-        deallocate(file);
-        break;
+        case SEL_CHAR_MARIO:
+            file = load_file(ASSET_D_2D_PLAYER_SELECT_MARIO_8BIT_NCG_BIN);
+            decompress_lz16(file, (u8*)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
+            deallocate(file);
+            file = load_file(ASSET_D_2D_PLAYER_SELECT_MARIO_8BIT_NCL_BIN);
+            GXS_BeginLoadOBJExtPltt();
+            GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
+            GXS_EndLoadOBJExtPltt();
+            deallocate(file);
+            break;
+        case SEL_CHAR_LUIGI:
+            file = load_file(ASSET_D_2D_PLAYER_SELECT_LUIGI_8BIT_NCG_BIN);
+            decompress_lz16(file, (u8*)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
+            deallocate(file);
+            file = load_file(ASSET_D_2D_PLAYER_SELECT_LUIGI_8BIT_NCL_BIN);
+            GXS_BeginLoadOBJExtPltt();
+            GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
+            GXS_EndLoadOBJExtPltt();
+            deallocate(file);
+            break;
+        case SEL_CHAR_WARIO:
+            file = load_file(ASSET_D_2D_PLAYER_SELECT_WARIO_8BIT_NCG_BIN);
+            decompress_lz16(file, (u8*)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
+            deallocate(file);
+            file = load_file(ASSET_D_2D_PLAYER_SELECT_WARIO_8BIT_NCL_BIN);
+            GXS_BeginLoadOBJExtPltt();
+            GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
+            GXS_EndLoadOBJExtPltt();
+            deallocate(file);
+            break;
+        case SEL_CHAR_YOSHI:
+            file = load_file(ASSET_D_2D_PLAYER_SELECT_YOSHI_8BIT_NCG_BIN);
+            decompress_lz16(file, (u8*)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
+            deallocate(file);
+            file = load_file(ASSET_D_2D_PLAYER_SELECT_YOSHI_8BIT_NCL_BIN);
+            GXS_BeginLoadOBJExtPltt();
+            GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
+            GXS_EndLoadOBJExtPltt();
+            deallocate(file);
+            break;
     }
 
     level = sublevel_to_level(g_next_sublevel);
@@ -1177,20 +1351,21 @@ s32 dScStarSel_c::init_resources() {
     return 1;
 }
 
-dScStarSel_c *d_sc_star_sel_c_class_init(void) {
+dScStarSel_c* d_sc_star_sel_c_class_init(void)
+{
     return new dScStarSel_c;
 }
 
 extern "C" {
 u16 s_star_select_sub_backdrop_color = 32767;
-u8 s_star_select_character_order[3] = {1, 0, 2};
+u8 s_star_select_character_order[3] = { 1, 0, 2 };
 
-u8 s_star_select_char_y_start[4] = {0, 72, 72, 72};
-u8 s_star_select_char_sprite_start[4] = {0, 0, 1, 0};
-u8 s_star_select_char_x_start[4] = {0, 128, 92, 128};
-u16 s_star_select_decimal_divisors[3] = {100, 10, 1};
+u8 s_star_select_char_y_start[4] = { 0, 72, 72, 72 };
+u8 s_star_select_char_sprite_start[4] = { 0, 0, 1, 0 };
+u8 s_star_select_char_x_start[4] = { 0, 128, 92, 128 };
+u16 s_star_select_decimal_divisors[3] = { 100, 10, 1 };
 
-s8 s_star_select_char_y_step[12] = {0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0};
-s16 s_star_select_char_x_step[12] = {0, 0, 0, 0, 72, 0, 0, 0, -68, 136, 0, 0};
-BaseSpawnInfo<dScStarSel_c> g_profile_star_select = {d_sc_star_sel_c_class_init, 4, 7};
+s8 s_star_select_char_y_step[12] = { 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0 };
+s16 s_star_select_char_x_step[12] = { 0, 0, 0, 0, 72, 0, 0, 0, -68, 136, 0, 0 };
+BaseSpawnInfo<dScStarSel_c> g_profile_star_select = { d_sc_star_sel_c_class_init, 4, 7 };
 }

@@ -13,7 +13,7 @@ struct Trmp2Spinner {
     Vector3 m_pos;
     Vector3 m_vel;
     s16 m_angle_z;
-    s16 m_life_timer; 
+    s16 m_life_timer;
 };
 
 typedef char Trmp2SpinnerSizeMustBe0x78[sizeof(Trmp2Spinner) == 0x78 ? 1 : -1];

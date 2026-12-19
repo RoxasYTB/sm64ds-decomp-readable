@@ -27,7 +27,6 @@ struct DMg3DEspAnimSetC {
     u8 pad_17e[0x02];
 };
 
-typedef char DMg3DEspAnimSetCSizeMustBe0x180[
-    sizeof(DMg3DEspAnimSetC) == 0x180 ? 1 : -1];
+typedef char DMg3DEspAnimSetCSizeMustBe0x180[sizeof(DMg3DEspAnimSetC) == 0x180 ? 1 : -1];
 
 #endif

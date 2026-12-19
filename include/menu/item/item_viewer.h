@@ -46,6 +46,6 @@ void choice_open(int kind);
 }
 #endif
 
-Ov007Sprite *number_sprite_create(int index);
+Ov007Sprite* number_sprite_create(int index);
 
 #endif

@@ -19,10 +19,10 @@ struct dActor_c;
 #define CAPICON_FLASH_TOGGLE_FRAMES 10
 
 struct dCapIcon_c {
-    struct dActor_c *m_owner;
+    struct dActor_c* m_owner;
     u32 m_owner_unique_id;
-    struct dCapIcon_c *m_prev;
-    struct dCapIcon_c *m_next;
+    struct dCapIcon_c* m_prev;
+    struct dCapIcon_c* m_next;
     s32 m_slot;
     u8 m_character;
 
@@ -35,7 +35,7 @@ struct dCapIcon_c {
     virtual ~dCapIcon_c();
     void unlink();
 
-    void Link(dActor_c *owner, int character, int icon_kind, unsigned char bank);
+    void Link(dActor_c* owner, int character, int icon_kind, unsigned char bank);
 };
 
 typedef dCapIcon_c CapIcon;

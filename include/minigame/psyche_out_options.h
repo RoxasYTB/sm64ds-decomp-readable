@@ -27,9 +27,7 @@ struct dMgPsOpt_c {
     int is_idle();
 };
 
-typedef char DMgPsOptTouchIconCSizeMustBe0x24[
-    sizeof(dMgPsOpt_c::TouchIcon_c) == 0x24 ? 1 : -1];
-typedef char DMgPsOptCSizeMustBe0x128[
-    sizeof(dMgPsOpt_c) == 0x128 ? 1 : -1];
+typedef char DMgPsOptTouchIconCSizeMustBe0x24[sizeof(dMgPsOpt_c::TouchIcon_c) == 0x24 ? 1 : -1];
+typedef char DMgPsOptCSizeMustBe0x128[sizeof(dMgPsOpt_c) == 0x128 ? 1 : -1];
 
 #endif

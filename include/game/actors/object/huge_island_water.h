@@ -10,12 +10,13 @@ struct daObjTdWater_c : dBgActor_c {
 
     dExtAnmTexSRT_c m_texture_transformer;
 
-    virtual ~daObjTdWater_c() {}
+    virtual ~daObjTdWater_c()
+    { }
 
-    virtual s32   init_resources();
-    virtual s32   cleanup_resources();
-    virtual s32   Behavior();
-    virtual s32   Render();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
 };
 
 typedef char DaObjTdWaterCSizeMustBe0x334[sizeof(daObjTdWater_c) == 0x334 ? 1 : -1];

@@ -20,10 +20,10 @@ struct BCAFile {
     u16 num_frames;
     u8 looping;
     u8 pad_05[3];
-    s32 *scale_values;
-    s16 *rotation_values;
-    s32 *translation_values;
-    struct BCABoneTrack *bone_tracks;
+    s32* scale_values;
+    s16* rotation_values;
+    s32* translation_values;
+    struct BCABoneTrack* bone_tracks;
 };
 
 #endif

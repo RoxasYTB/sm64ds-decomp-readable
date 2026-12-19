@@ -3,8 +3,9 @@
 #include "menu/core/menu.h"
 #include "menu/title/title_screen.h"
 
-void title_on_leave_faded(void) {
-    Ov007Work *work = g_menu_work;
+void title_on_leave_faded(void)
+{
+    Ov007Work* work = g_menu_work;
     int choice = work->pending_choice;
     if (choice == MENU_CHOICE_FILE_SELECT) {
         work->choice_ready = 0;

@@ -9,16 +9,17 @@ struct dActor_c;
 
 struct daObjHmBskt_c : dBgActor_c {
     dBgCh_Actr m_with_mesh_clsn;
-    dActor_c *m_star_actor;
+    dActor_c* m_star_actor;
 
-    virtual ~daObjHmBskt_c() {}
+    virtual ~daObjHmBskt_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void check_landing(dBgCh_Actr *);
+    void check_landing(dBgCh_Actr*);
 };
 
 typedef char DaObjHmBsktCSizeMustBe0x4e0[sizeof(daObjHmBskt_c) == 0x4e0 ? 1 : -1];

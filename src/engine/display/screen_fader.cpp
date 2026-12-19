@@ -15,19 +15,17 @@
 #define FADER_BRIGHTNESS_MAX   16
 #define FADER_BACKDROP_BYTES   2
 #define FADER_BLEND_ALL_PLANES (GX_PLANEMASK_ALL | GX_BLEND_PLANEMASK_BD)
-int approach_linear(fx32 &value, fx32 target, fx32 step);
+int approach_linear(fx32& value, fx32 target, fx32 step);
 
 extern "C" {
 char s_fader_black_backdrop[4];
 }
 
 dFader_c::~dFader_c()
-{
-}
+{ }
 
 dFdBrightness_c::~dFdBrightness_c()
-{
-}
+{ }
 
 void dFdBrightness_c::advance_fade()
 {
@@ -49,7 +47,8 @@ void dFdBrightness_c::advance_fade()
     GXS_LoadBGPltt(s_fader_black_backdrop, 0, FADER_BACKDROP_BYTES);
 }
 
-int dFdBrightness_c::set_backward_time(u32 frames, u32 extra) {
+int dFdBrightness_c::set_backward_time(u32 frames, u32 extra)
+{
     if (frames == 0) {
         speed = -FX32_ONE;
     } else {
@@ -58,7 +57,8 @@ int dFdBrightness_c::set_backward_time(u32 frames, u32 extra) {
     return is_at_start();
 }
 
-int dFdBrightness_c::set_forward_time(u32 frames, u32 extra) {
+int dFdBrightness_c::set_forward_time(u32 frames, u32 extra)
+{
     if (frames == 0) {
         speed = FX32_ONE;
     } else {
@@ -104,14 +104,14 @@ void dFader_c::advance_interp()
 }
 
 dFdColor_c::~dFdColor_c()
-{
-}
+{ }
 
 void dFdColor_c::advance_fade()
 {
     int old = curr_interp;
     advance_interp();
-    if (curr_interp == old) return;
+    if (curr_interp == old)
+        return;
     {
         unsigned short color = this->color;
         int m = color ? FADER_BRIGHTNESS_MAX : -FADER_BRIGHTNESS_MAX;
@@ -127,12 +127,10 @@ void dFdColor_c::advance_fade()
 }
 
 dFdWipe_c::dFdWipe_c()
-{
-}
+{ }
 
 dFdWipe_c::~dFdWipe_c()
-{
-}
+{ }
 
 void dFdWipe_c::advance_fade()
 {
@@ -140,7 +138,8 @@ void dFdWipe_c::advance_fade()
     fx32 cur;
     advance_interp();
     cur = curr_interp;
-    if (cur == 0 && cur == old) return;
+    if (cur == 0 && cur == old)
+        return;
     if (cur == FX32_ONE) {
         G2_SetBlendBrightness(FADER_BLEND_ALL_PLANES, -FADER_BRIGHTNESS_MAX);
     } else {
@@ -178,24 +177,24 @@ void dFdWipe_c::load_and_set_file(u16 ov0_id)
 }
 
 dFdDummy_c::dFdDummy_c()
-{
-}
+{ }
 
 dFdDummy_c::~dFdDummy_c()
-{
-}
+{ }
 
 void dFdDummy_c::advance_fade()
 {
     advance_interp();
 }
 
-int dFdDummy_c::set_backward_time(u32, u32) {
+int dFdDummy_c::set_backward_time(u32, u32)
+{
     speed = -FX32_ONE;
     return is_at_start();
 }
 
-int dFdDummy_c::set_forward_time(u32, u32) {
+int dFdDummy_c::set_forward_time(u32, u32)
+{
     speed = FX32_ONE;
     return is_at_end();
 }

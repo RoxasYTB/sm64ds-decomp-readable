@@ -7,7 +7,7 @@
 
 struct dScMB_c : dScene_c {
     class graphCallback_c;
-    dFdColor_c fader; 
+    dFdColor_c fader;
     s32 m_step;
     s32 m_timeout;
 
@@ -23,17 +23,19 @@ struct dScMB_c : dScene_c {
 
 class dScMB_c::graphCallback_c : public dGraph_c::callback_c {
 public:
-    void *m_owner;
-    s32 m_spin_angle; 
+    void* m_owner;
+    s32 m_spin_angle;
 
-    u8 m_still_timer; 
+    u8 m_still_timer;
     u8 m_enabled;
     u8 m_advancing;
-    u8 m_unused_flag; 
+    u8 m_unused_flag;
 
-    void Init(void *owner);
+    void Init(void* owner);
 
-    graphCallback_c() : m_owner(0) {}
+    graphCallback_c()
+        : m_owner(0)
+    { }
 
     virtual int graph_callback0();
     virtual int graph_callback2();

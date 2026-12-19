@@ -9,7 +9,8 @@ void SetFIQState(bool);
 void SetIRQState(bool);
 }
 
-extern "C" void Isd_UnlockCartridge(u32 flags) {
+extern "C" void Isd_UnlockCartridge(u32 flags)
+{
     if (flags & ISD_LOCK_FLAG_TOOK) {
         OS_UnLockCartridge(ISD_CARTRIDGE_LOCK_ID);
     }

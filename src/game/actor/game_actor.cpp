@@ -48,14 +48,16 @@
 #ifdef SM64DS_MOD_OPT
 #include "msl/msl_core.h"
 
-static inline s64 DistSq(const Vector3 &a, fx32 x, fx32 y, fx32 z) {
+static inline s64 DistSq(const Vector3& a, fx32 x, fx32 y, fx32 z)
+{
     s64 dx = (s64)(fx32)(a.x - x);
     s64 dy = (s64)(fx32)(a.y - y);
     s64 dz = (s64)(fx32)(a.z - z);
     return dx * dx + dy * dy + dz * dz;
 }
 
-static inline bool within_dist(const Vector3 &a, const Vector3 &b, s32 max_dist) {
+static inline bool within_dist(const Vector3& a, const Vector3& b, s32 max_dist)
+{
     s32 limit = max_dist << 12;
     return limit > 0 && DistSq(a, b.x, b.y, b.z) < (s64)limit * limit;
 }
@@ -74,38 +76,44 @@ namespace cstd {
 s16 atan2(s32, s32);
 }
 
-extern Vector3 *g_spawn_pos;
-extern const Vector316 *g_spawn_rot;
+extern Vector3* g_spawn_pos;
+extern const Vector316* g_spawn_rot;
 extern "C" {
-int linked_list_push_back(void *list, void *node);
-int linked_list_remove(void *list, void *node);
+int linked_list_push_back(void* list, void* node);
+int linked_list_remove(void* list, void* node);
 s16 g_spawn_death_table_id = -1;
 int g_farthest_player_dist = (int)0x80000000;
 int g_closest_player_dist = 0x7fffffff;
 }
 
-extern void *g_actor_info_table;
+extern void* g_actor_info_table;
 extern unsigned char g_game_mode;
 
 struct ActorList {
-    FLiNdBaC *first;
-    FLiNdBaC *last;
+    FLiNdBaC* first;
+    FLiNdBaC* last;
 
-    ActorList() : first(0), last(0) {}
+    ActorList()
+        : first(0)
+        , last(0)
+    { }
 
-    FLiNdBaC *find_by_unique_id(unsigned int key);
-    FLiNdBaC *find_next_by_actor_id(unsigned int key, FLiNdBaC *after);
+    FLiNdBaC* find_by_unique_id(unsigned int key);
+    FLiNdBaC* find_next_by_actor_id(unsigned int key, FLiNdBaC* after);
 };
 ActorList s_actor_list;
 
-static inline int is_game_mode(int mode) {
+static inline int is_game_mode(int mode)
+{
     return g_game_mode == mode;
 }
 
-dActor_c::dActor_c() : m_actor_list_node(this) {
+dActor_c::dActor_c()
+    : m_actor_list_node(this)
+{
     linked_list_push_back(&s_actor_list, &m_actor_list_node);
     {
-        Vector3 *spawn_pos = g_spawn_pos;
+        Vector3* spawn_pos = g_spawn_pos;
         if (spawn_pos) {
             m_pos.x = spawn_pos->x;
             m_pos.y = spawn_pos->y;
@@ -113,7 +121,7 @@ dActor_c::dActor_c() : m_actor_list_node(this) {
         }
     }
     {
-        const Vector316 *spawn_rot = g_spawn_rot;
+        const Vector316* spawn_rot = g_spawn_rot;
         if (spawn_rot) {
             m_angle.x = spawn_rot->x;
             m_angle.y = spawn_rot->y;
@@ -127,9 +135,9 @@ dActor_c::dActor_c() : m_actor_list_node(this) {
     m_area_id = g_spawn_area_id;
     m_death_table_id = g_spawn_death_table_id;
     {
-        void **table = (void **)g_actor_info_table;
+        void** table = (void**)g_actor_info_table;
         int actorID = this->actorID;
-        SpawnInfo<void> *info = (SpawnInfo<void> *)table[actorID];
+        SpawnInfo<void>* info = (SpawnInfo<void>*)table[actorID];
         m_flags = info->actor_flags;
         {
             int clip_distance;
@@ -146,11 +154,13 @@ dActor_c::dActor_c() : m_actor_list_node(this) {
     }
 }
 
-dActor_c::~dActor_c() {
+dActor_c::~dActor_c()
+{
     linked_list_remove(&s_actor_list, &m_actor_list_node);
 }
 
-static inline int is_flag_set(dActor_c *actor, u32 bit) {
+static inline int is_flag_set(dActor_c* actor, u32 bit)
+{
     return (actor->m_flags & bit) != 0;
 }
 
@@ -193,8 +203,8 @@ extern u8 g_game_paused;
 extern u8 g_level_clear_screen_active;
 extern u8 g_vs_exit_screen_active;
 extern u32 g_actor_update_mask;
-extern daPly_c *g_closest_player_cache;
-extern daPly_c *g_farthest_player_cache;
+extern daPly_c* g_closest_player_cache;
+extern daPly_c* g_farthest_player_cache;
 
 int dActor_c::before_behavior()
 {
@@ -238,9 +248,11 @@ int dActor_c::before_behavior()
         }
     }
 
-    if (((g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) & 0xff) != 0 ||
-        (((m_flags & (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN)) == (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN) || (g_actor_update_mask != 0 && (m_flags & g_actor_update_mask) == 0)) &&
-         g_session_state == SESSION_NONE))
+    if (((g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) & 0xff) != 0
+        || (((m_flags & (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN))
+                     == (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN)
+             || (g_actor_update_mask != 0 && (m_flags & g_actor_update_mask) == 0))
+            && g_session_state == SESSION_NONE))
         return 0;
 
     m_prev_pos.x = m_pos.x;
@@ -262,7 +274,8 @@ int dActor_c::before_render()
         return 0;
 
     flags = m_flags;
-    if ((flags & ACTOR_MFLAG_AREA_HIDDEN) || ((flags & ACTOR_MFLAG_OFF_SCREEN) && (flags & ACTOR_MFLAG_CLIP_RENDER)))
+    if ((flags & ACTOR_MFLAG_AREA_HIDDEN)
+        || ((flags & ACTOR_MFLAG_OFF_SCREEN) && (flags & ACTOR_MFLAG_CLIP_RENDER)))
         return 0;
     return 1;
 }
@@ -272,66 +285,71 @@ void dActor_c::after_render(u32 vf_success)
     fBase_c::after_render(vf_success);
 }
 
-dActor_c *dActor_c::find_with_id(u32 id)
+dActor_c* dActor_c::find_with_id(u32 id)
 {
-    FLiNdBaC *node = s_actor_list.find_by_unique_id(id);
+    FLiNdBaC* node = s_actor_list.find_by_unique_id(id);
     if (node)
-        return static_cast<dActor_c *>(node->owner);
+        return static_cast<dActor_c*>(node->owner);
     return 0;
 }
 
-dActor_c *dActor_c::find_with_actor_id(u32 actorID, dActor_c *after) {
-    FLiNdBaC *node;
+dActor_c* dActor_c::find_with_actor_id(u32 actorID, dActor_c* after)
+{
+    FLiNdBaC* node;
     if (after)
         node = s_actor_list.find_next_by_actor_id(actorID, &after->m_actor_list_node);
     else
         node = s_actor_list.find_next_by_actor_id(actorID, 0);
     if (node)
-        return static_cast<dActor_c *>(node->owner);
+        return static_cast<dActor_c*>(node->owner);
     return 0;
 }
 
-dActor_c *dActor_c::Next(const dActor_c *after)
+dActor_c* dActor_c::Next(const dActor_c* after)
 {
-    FLiNdBaC *node;
+    FLiNdBaC* node;
     if (after)
         node = after->m_actor_list_node.next;
     else
         node = s_actor_list.first;
     if (node)
-        return static_cast<dActor_c *>(node->owner);
+        return static_cast<dActor_c*>(node->owner);
     return 0;
 }
 
 struct SpawnArg {
-    void stage_next_spawn(const Vector316 *rot, s8 areaID, s16 death_table_id);
+    void stage_next_spawn(const Vector316* rot, s8 areaID, s16 death_table_id);
 };
 
-void SpawnArg::stage_next_spawn(const Vector316 *rot, s8 areaID, s16 death_table_id) {
-    g_spawn_pos = (Vector3 *)this;
+void SpawnArg::stage_next_spawn(const Vector316* rot, s8 areaID, s16 death_table_id)
+{
+    g_spawn_pos = (Vector3*)this;
     g_spawn_rot = rot;
     g_spawn_area_id = areaID;
     g_spawn_death_table_id = death_table_id;
     g_closest_player_cache = 0;
 }
 
-extern fBase_c *g_current_scene;
+extern fBase_c* g_current_scene;
 
-dActor_c *dActor_c::spawn(u32 actorID, u32 spawn_param, const Vector3 &pos,
-                    const Vector316 *rot, s8 areaID, s16 death_table_id)
+dActor_c* dActor_c::spawn(
+        u32 actorID, u32 spawn_param, const Vector3& pos, const Vector316* rot, s8 areaID, s16 death_table_id
+)
 {
-    ((SpawnArg *)&pos)->stage_next_spawn(rot, areaID, death_table_id);
-    return (dActor_c *)dBase_c::spawn(actorID, g_current_scene, spawn_param, 2);
+    ((SpawnArg*)&pos)->stage_next_spawn(rot, areaID, death_table_id);
+    return (dActor_c*)dBase_c::spawn(actorID, g_current_scene, spawn_param, 2);
 }
 
-void dActor_c::set_ranges(fx32 clip_offset_y, fx32 clip_radius, fx32 clip_distance, fx32 far_distance) {
+void dActor_c::set_ranges(fx32 clip_offset_y, fx32 clip_radius, fx32 clip_distance, fx32 far_distance)
+{
     m_clip_offset_y = clip_offset_y;
     m_clip_radius = clip_radius >> 3;
     m_clip_distance = clip_distance >> 3;
     m_far_distance = far_distance >> 3;
 }
 
-void dActor_c::clamp_pos_to_world_bounds() {
+void dActor_c::clamp_pos_to_world_bounds()
+{
     s32 v;
     v = m_pos.x;
     if (v < -ACTOR_WORLD_LIMIT)
@@ -350,7 +368,8 @@ void dActor_c::clamp_pos_to_world_bounds() {
         m_pos.z = ACTOR_WORLD_LIMIT;
 }
 
-void dActor_c::update_pos_with_only_speed(dCc_c *clsn) {
+void dActor_c::update_pos_with_only_speed(dCc_c* clsn)
+{
     VEC_Add(&m_pos, &m_speed, &m_pos);
     if (clsn != 0) {
         m_pos.x += clsn->pushback.x;
@@ -359,7 +378,8 @@ void dActor_c::update_pos_with_only_speed(dCc_c *clsn) {
     clamp_pos_to_world_bounds();
 }
 
-void dActor_c::update_pos_with_horz_speed_and_ang() {
+void dActor_c::update_pos_with_horz_speed_and_ang()
+{
     s32 horz_speed = m_horz_speed;
     if (horz_speed == 0) {
         s32 vert_speed = m_speed.y + m_vert_accel;
@@ -394,36 +414,41 @@ void dActor_c::update_pos_with_horz_speed_and_ang() {
     }
 }
 
-void dActor_c::update_pos(dCc_c *clsn)
+void dActor_c::update_pos(dCc_c* clsn)
 {
     update_pos_with_horz_speed_and_ang();
     update_pos_with_only_speed(clsn);
 }
 
-void dActor_c::drop_shadow_rad_height(dExtShadowModel_c &shadow, Matrix4x3 &matrix, fx32 radius,
-                                   fx32 depth, u8 opacity) {
+void dActor_c::drop_shadow_rad_height(
+        dExtShadowModel_c& shadow, Matrix4x3& matrix, fx32 radius, fx32 depth, u8 opacity
+)
+{
     if (m_flags & 0x10)
         return;
     shadow.init_model(&matrix, radius, depth, radius, opacity);
 }
 
-void dActor_c::drop_shadow_scale_xyz(dExtShadowModel_c &shadow, Matrix4x3 &matrix, fx32 scale_x,
-                                  fx32 scale_y, fx32 scale_z, u8 opacity) {
+void dActor_c::drop_shadow_scale_xyz(
+        dExtShadowModel_c& shadow, Matrix4x3& matrix, fx32 scale_x, fx32 scale_y, fx32 scale_z, u8 opacity
+)
+{
     if (m_flags & ACTOR_MFLAG_BEYOND_FAR)
         return;
     shadow.init_model(&matrix, scale_x, scale_y, scale_z, opacity);
 }
 
 extern unsigned char g_num_players;
-extern daPly_c *g_players[];
+extern daPly_c* g_players[];
 
-daPly_c *dActor_c::closest_player() {
+daPly_c* dActor_c::closest_player()
+{
     if (!g_closest_player_cache) {
         g_closest_player_dist = ACTOR_DIST_MAX;
         g_farthest_player_dist = ACTOR_DIST_MIN;
         int i;
         for (i = 0; i < g_num_players; i++) {
-            daPly_c *player = g_players[i];
+            daPly_c* player = g_players[i];
             if (!player)
                 continue;
             int dist = vec3_dist(&m_pos, &player->m_pos);
@@ -440,13 +465,14 @@ daPly_c *dActor_c::closest_player() {
     return g_closest_player_cache;
 }
 
-daPly_c *dActor_c::closest_non_vanish_player() {
+daPly_c* dActor_c::closest_non_vanish_player()
+{
     if (!g_closest_player_cache) {
         g_closest_player_dist = ACTOR_DIST_MAX;
         g_farthest_player_dist = ACTOR_DIST_MIN;
         int i;
         for (i = 0; i < g_num_players; i++) {
-            daPly_c *player = g_players[i];
+            daPly_c* player = g_players[i];
             if (!player)
                 continue;
             if (player->m_is_vanish)
@@ -479,7 +505,7 @@ s16 dActor_c::horz_angle_to_c_player()
 
 s16 dActor_c::horz_angle_to_c_player_or_ang()
 {
-    dActor_c *player;
+    dActor_c* player;
 
     closest_player();
     player = g_closest_player_cache;
@@ -489,7 +515,8 @@ s16 dActor_c::horz_angle_to_c_player_or_ang()
     return vec3_horz_angle(&m_pos, &player->m_pos);
 }
 
-daPly_c *dActor_c::farthest_player() {
+daPly_c* dActor_c::farthest_player()
+{
     closest_player();
     return g_farthest_player_cache;
 }
@@ -500,10 +527,10 @@ s16 dActor_c::horz_angle_to_f_player()
     return vec3_horz_angle(&m_pos, &g_farthest_player_cache->m_pos);
 }
 
-dActor_c *dActor_c::closest_with_actor_id(u32 actorID)
+dActor_c* dActor_c::closest_with_actor_id(u32 actorID)
 {
-    dActor_c *actor = 0;
-    dActor_c *closest = 0;
+    dActor_c* actor = 0;
+    dActor_c* closest = 0;
 #ifdef SM64DS_MOD_OPT
     fx32 closest_dist = ACTOR_DIST_MAX;
     s64 closest_bound = (s64)closest_dist * closest_dist;
@@ -543,7 +570,8 @@ dActor_c *dActor_c::closest_with_actor_id(u32 actorID)
 #endif
 }
 
-s16 dActor_c::get_pitch_along_heading(Vector3 *v, s16 angle) {
+s16 dActor_c::get_pitch_along_heading(Vector3* v, s16 angle)
+{
     s32 dir;
     s32 horz_len;
 
@@ -553,14 +581,15 @@ s16 dActor_c::get_pitch_along_heading(Vector3 *v, s16 angle) {
     return cstd::atan2(FX_MUL(horz_len, FX_CosIdx((u16)angle >> 4)), v->y);
 }
 
-void dActor_c::spawn_coins(const Vector3 &pos, s32 count, fx32 spread, s16 angle) {
-    dActor_c *actor;
+void dActor_c::spawn_coins(const Vector3& pos, s32 count, fx32 spread, s16 angle)
+{
+    dActor_c* actor;
     s32 ang;
     s32 prev;
     s32 i;
     u32 r;
     s16 ang0;
-    Vector316 *rot;
+    Vector316* rot;
     s32 death_id;
     u32 id;
     u32 param;
@@ -589,7 +618,8 @@ void dActor_c::spawn_coins(const Vector3 &pos, s32 count, fx32 spread, s16 angle
             r >>= 16;
 
             actor->m_prev_angle.x = 0;
-            spread = ((u32)spread * ((r % COIN_SPREAD_RANGE_PERCENT) + COIN_SPREAD_MIN_PERCENT)) / COIN_SPREAD_MIN_PERCENT;
+            spread = ((u32)spread * ((r % COIN_SPREAD_RANGE_PERCENT) + COIN_SPREAD_MIN_PERCENT))
+                    / COIN_SPREAD_MIN_PERCENT;
             prev = ang;
             actor->m_prev_angle.y = (s16)(ang0 + ang);
             actor->m_prev_angle.z = 0;
@@ -598,11 +628,12 @@ void dActor_c::spawn_coins(const Vector3 &pos, s32 count, fx32 spread, s16 angle
     }
 }
 
-extern const u16 s_coin_actor_i_ds[4] = {0x120, 0x121, 0x122, 0};
-extern const u32 s_coin_values[3] = {1, 2, 5};
+extern const u16 s_coin_actor_i_ds[4] = { 0x120, 0x121, 0x122, 0 };
+extern const u32 s_coin_values[3] = { 1, 2, 5 };
 void give_coins(s32 playerNo, s32 amount);
 
-void dActor_c::give_player_coins(daPly_c &player, u8 count, u32 coin_kind) {
+void dActor_c::give_player_coins(daPly_c& player, u8 count, u32 coin_kind)
+{
     if (&player == 0)
         return;
     if (count == 0)
@@ -619,20 +650,22 @@ void dActor_c::give_player_coins(daPly_c &player, u8 count, u32 coin_kind) {
     give_coins(player.m_player_no, amount);
     player.heal(amount << 8);
 
-    const Vector3 *src = &player.m_pos;
+    const Vector3* src = &player.m_pos;
     Vector3 spawn_pos;
     spawn_pos.x = src->x;
     spawn_pos.y = src->y;
     spawn_pos.z = src->z;
     spawn_pos.y = spawn_pos.y + FX32_CONST(150);
 
-    daCoin_c *coin =
-        static_cast<daCoin_c *>(spawn(s_coin_actor_i_ds[coin_kind], 8, spawn_pos, 0, player.m_area_id, -1));
+    daCoin_c* coin = static_cast<daCoin_c*>(
+            spawn(s_coin_actor_i_ds[coin_kind], 8, spawn_pos, 0, player.m_area_id, -1)
+    );
     if (coin != 0)
         coin->m_follow_target = &player;
 }
 
-void dActor_c::play_landing_sound(u32 flags) {
+void dActor_c::play_landing_sound(u32 flags)
+{
     if (flags & LANDING_FLAGS_HEAVY) {
         Sound::play_bank0(NCS_SE_PT_HIT_H, m_cam_space_pos);
         return;
@@ -643,7 +676,8 @@ void dActor_c::play_landing_sound(u32 flags) {
     }
 }
 
-int dActor_c::jumped_on_by_player(dCc_c &clsn, daPly_c &player) {
+int dActor_c::jumped_on_by_player(dCc_c& clsn, daPly_c& player)
+{
     s32 vel = player.m_speed.y;
 
     if (clsn.flags & (DCC_CHAR_MOVEMENT | DCC_CHAR_PROJECTILE)) {
@@ -658,7 +692,8 @@ int dActor_c::jumped_on_by_player(dCc_c &clsn, daPly_c &player) {
     }
 }
 
-int dActor_c::bumped_underneath_by_player(daPly_c &player) {
+int dActor_c::bumped_underneath_by_player(daPly_c& player)
+{
     if (player.m_is_airborne != 0 && player.m_speed.y > 0 && player.m_pos.y < m_pos.y)
         return 1;
 
@@ -670,15 +705,16 @@ bool dActor_c::is_player_in_range(s32 max_dist)
 #ifdef SM64DS_MOD_OPT
     return within_dist(m_pos, closest_player()->m_pos, max_dist);
 #else
-    daPly_c *closest = closest_player();
+    daPly_c* closest = closest_player();
 
     return vec3_dist(&m_pos, &closest->m_pos) < (max_dist << 12);
 #endif
 }
 
-bool dActor_c::is_player_in_range(fx32 posX, fx32 posY, fx32 pos_z, s32 max_dist) {
+bool dActor_c::is_player_in_range(fx32 posX, fx32 posY, fx32 pos_z, s32 max_dist)
+{
 #ifdef SM64DS_MOD_OPT
-    const Vector3 &p = closest_player()->m_pos;
+    const Vector3& p = closest_player()->m_pos;
     s32 limit = max_dist << 12;
     return limit > 0 && DistSq(p, posX, posY, pos_z) < (s64)limit * limit;
 #else
@@ -686,23 +722,24 @@ bool dActor_c::is_player_in_range(fx32 posX, fx32 posY, fx32 pos_z, s32 max_dist
     pos.x = posX;
     pos.y = posY;
     pos.z = pos_z;
-    daPly_c *closest = closest_player();
+    daPly_c* closest = closest_player();
     return vec3_dist(&pos, &closest->m_pos) < (max_dist << 12);
 #endif
 }
 
-bool dActor_c::is_player_in_range(const Vector3 &pos, s32 max_dist)
+bool dActor_c::is_player_in_range(const Vector3& pos, s32 max_dist)
 {
 #ifdef SM64DS_MOD_OPT
     return within_dist(pos, closest_player()->m_pos, max_dist);
 #else
-    daPly_c *closest = closest_player();
+    daPly_c* closest = closest_player();
 
     return vec3_dist(&pos, &closest->m_pos) < (max_dist << 12);
 #endif
 }
 
-s16 dActor_c::reflect_angle(fx32 normal_x, fx32 normal_z, s16 ang_to_reflect) {
+s16 dActor_c::reflect_angle(fx32 normal_x, fx32 normal_z, s16 ang_to_reflect)
+{
     s16 normal_angle = cstd::atan2(normal_x, normal_z);
     s16 delta = (s16)((ang_to_reflect + DEG(180)) - normal_angle);
     return (s16)(normal_angle - delta);
@@ -718,7 +755,7 @@ int dActor_c::get_subtraction(short a, short b)
     return d;
 }
 
-dActor_c *dActor_c::find_egg(dCc_c &clsn)
+dActor_c* dActor_c::find_egg(dCc_c& clsn)
 {
     u32 id = clsn.other_owner;
     u32 flags;
@@ -731,7 +768,7 @@ dActor_c *dActor_c::find_egg(dCc_c &clsn)
     return 0;
 }
 
-dActor_c *dActor_c::find_explosion_actor(dCc_c &clsn)
+dActor_c* dActor_c::find_explosion_actor(dCc_c& clsn)
 {
     u32 id = clsn.other_owner;
     u32 flags;
@@ -744,34 +781,38 @@ dActor_c *dActor_c::find_explosion_actor(dCc_c &clsn)
     return 0;
 }
 
-daPly_c *dActor_c::get_grabbing_player(dCc_c *clsn) {
+daPly_c* dActor_c::get_grabbing_player(dCc_c* clsn)
+{
     u32 id = clsn->other_owner;
-    dActor_c *found;
+    dActor_c* found;
     if (id != 0 && (found = dActor_c::find_with_id(id)) != 0 && (clsn->hit_flags & DCC_GRAB)) {
         int isPlayer = found->actorID == ACTOR_ID_PLAYER;
-        if (isPlayer && ((daPly_c *)found)->try_grab(*this))
-            return (daPly_c *)found;
+        if (isPlayer && ((daPly_c*)found)->try_grab(*this))
+            return (daPly_c*)found;
     }
     return 0;
 }
 
-dActor_c *dActor_c::spawn_fireball(const Vector3 &pos, const Vector316 *rot, fx32 horz_speed,
-                                  fx32 target_speed, u32 param1) {
-    dActor_c *ball = dActor_c::spawn(ACTOR_ID_FPAKUN_BALL, param1, pos, rot, m_area_id, -1);
+dActor_c* dActor_c::spawn_fireball(
+        const Vector3& pos, const Vector316* rot, fx32 horz_speed, fx32 target_speed, u32 param1
+)
+{
+    dActor_c* ball = dActor_c::spawn(ACTOR_ID_FPAKUN_BALL, param1, pos, rot, m_area_id, -1);
     if (ball != 0) {
         ball->m_horz_speed = horz_speed;
-        static_cast<daFPknBall_c *>(ball)->m_target_speed = target_speed;
+        static_cast<daFPknBall_c*>(ball)->m_target_speed = target_speed;
     }
     return ball;
 }
 
-Matrix4x3 *dActor_c::update_carry(daPly_c &player, const Vector3 &vec) {
+Matrix4x3* dActor_c::update_carry(daPly_c& player, const Vector3& vec)
+{
     Vector3 t;
     t.x = 0;
     t.y = 0;
     t.z = 0;
-    dExtSimpleModel_c *body = (dExtSimpleModel_c *)player.get_body_model();
-    Matrix4x3 *bones = body->data.transforms;
+    dExtSimpleModel_c* body = (dExtSimpleModel_c*)player.get_body_model();
+    Matrix4x3* bones = body->data.transforms;
     g_scratch_mtx = body->mat4x3;
     MTX_Concat43(&bones[14], &g_scratch_mtx, &g_scratch_mtx);
     t.x = g_scratch_mtx.t.x;
@@ -782,7 +823,7 @@ Matrix4x3 *dActor_c::update_carry(daPly_c &player, const Vector3 &vec) {
     matrix4_x3_from_translation(&g_scratch_mtx, t.x, t.y, t.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
     Vector3 asr;
-    vec3_asr(&asr, const_cast<Vector3 *>(&vec), 3);
+    vec3_asr(&asr, const_cast<Vector3*>(&vec), 3);
     matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, asr.x, asr.y, asr.z);
     m_pos.x = g_scratch_mtx.t.x;
     m_pos.y = g_scratch_mtx.t.y;
@@ -795,9 +836,10 @@ Matrix4x3 *dActor_c::update_carry(daPly_c &player, const Vector3 &vec) {
     return &g_scratch_mtx;
 }
 
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 
-void dActor_c::earthquake(const Vector3 &pos, fx32 magnitude) {
+void dActor_c::earthquake(const Vector3& pos, fx32 magnitude)
+{
     g_camera->shake_from_point(&pos, magnitude);
 }
 
@@ -806,7 +848,8 @@ int dActor_c::on_yoshi_try_eat()
     return 0;
 }
 
-void dActor_c::on_turn_into_egg(daPly_c &player) {
+void dActor_c::on_turn_into_egg(daPly_c& player)
+{
     kill_and_track_in_death_table();
 }
 
@@ -815,25 +858,29 @@ int dActor_c::virtual50()
     return 1;
 }
 
-void dActor_c::on_ground_pounded(dActor_c &pounder)
-{
-}
+void dActor_c::on_ground_pounded(dActor_c& pounder)
+{ }
 
-void dActor_c::on_attacked1(dActor_c &attacker) {}
+void dActor_c::on_attacked1(dActor_c& attacker)
+{ }
 
-void dActor_c::on_attacked2(dActor_c &attacker) {}
+void dActor_c::on_attacked2(dActor_c& attacker)
+{ }
 
-void dActor_c::on_kicked(dActor_c &kicker)
-{
-}
+void dActor_c::on_kicked(dActor_c& kicker)
+{ }
 
-void dActor_c::on_pushed(dActor_c &pusher) {}
+void dActor_c::on_pushed(dActor_c& pusher)
+{ }
 
-void dActor_c::on_hit_by_cannon_blasted_char(dActor_c &attacker) {}
+void dActor_c::on_hit_by_cannon_blasted_char(dActor_c& attacker)
+{ }
 
-void dActor_c::on_hit_by_mega_char(daPly_c &player) {}
+void dActor_c::on_hit_by_mega_char(daPly_c& player)
+{ }
 
-void dActor_c::on_hit_from_underneath(dActor_c &attacker) {}
+void dActor_c::on_hit_from_underneath(dActor_c& attacker)
+{ }
 
 int dActor_c::on_aimed_at_with_egg()
 {
@@ -850,15 +897,22 @@ Vector3 dActor_c::on_aimed_at_with_egg_return_vec()
     return result;
 }
 
-dActor_c *dActor_c::spawn_number(const Vector3 &pos, u32 value, bool pack_low_nibble, u16 delay,
-                                dActor_c *owner) {
-    daObjNumber_c *number;
+dActor_c*
+dActor_c::spawn_number(const Vector3& pos, u32 value, bool pack_low_nibble, u16 delay, dActor_c* owner)
+{
+    daObjNumber_c* number;
 
     if (pack_low_nibble)
-        number =
-            static_cast<daObjNumber_c *>(spawn(ACTOR_ID_OBJ_NUMBER, (value & OBJ_NUMBER_VALUE_MASK) | OBJ_NUMBER_SHOWN_PARAM, pos, 0, m_area_id, -1));
+        number = static_cast<daObjNumber_c*>(
+                spawn(ACTOR_ID_OBJ_NUMBER,
+                      (value & OBJ_NUMBER_VALUE_MASK) | OBJ_NUMBER_SHOWN_PARAM,
+                      pos,
+                      0,
+                      m_area_id,
+                      -1)
+        );
     else
-        number = static_cast<daObjNumber_c *>(spawn(ACTOR_ID_OBJ_NUMBER, value, pos, 0, m_area_id, -1));
+        number = static_cast<daObjNumber_c*>(spawn(ACTOR_ID_OBJ_NUMBER, value, pos, 0, m_area_id, -1));
 
     if (number == 0)
         return number;
@@ -869,8 +923,8 @@ dActor_c *dActor_c::spawn_number(const Vector3 &pos, u32 value, bool pack_low_ni
 
 extern u8 g_current_star_id;
 extern s8 g_current_sublevel;
-extern dActor_c *STAR_MARKERS[12];
-void set_star_marker(s32 slot, dActor_c *actor, s32 marker_type);
+extern dActor_c* STAR_MARKERS[12];
+void set_star_marker(s32 slot, dActor_c* actor, s32 marker_type);
 int is_star_collected_in_cur_level(s32 star_idx);
 
 s32 dActor_c::track_star(u32 star_idx, u32 marker_type)
@@ -896,7 +950,7 @@ s32 dActor_c::track_star(u32 star_idx, u32 marker_type)
     return -1;
 }
 
-void dActor_c::untrack_star(s8 &star_id)
+void dActor_c::untrack_star(s8& star_id)
 {
     s8 slot = star_id;
     if (slot < 0)
@@ -906,13 +960,13 @@ void dActor_c::untrack_star(s8 &star_id)
     star_id = -1;
 }
 
-dActor_c *dActor_c::untrack_and_spawn_star(s8 &track_star_id, u32 star_id,
-                                  const Vector3 &spawn_pos, u8 how_to_spawn_star)
+dActor_c* dActor_c::untrack_and_spawn_star(
+        s8& track_star_id, u32 star_id, const Vector3& spawn_pos, u8 how_to_spawn_star
+)
 {
     untrack_star(track_star_id);
 
-    return spawn(ACTOR_ID_STAR, star_id | (how_to_spawn_star << 4), spawn_pos, 0,
-                 m_area_id, -1);
+    return spawn(ACTOR_ID_STAR, star_id | (how_to_spawn_star << 4), spawn_pos, 0, m_area_id, -1);
 }
 
 extern unsigned char g_level_entry_band;
@@ -937,12 +991,14 @@ s32 dActor_c::get_water_height_wdw()
 extern ModelFile g_coin_blue_poly4_model_file;
 extern ModelFile g_coin_blue_poly32_model_file;
 
-void dActor_c::load_blue_coin_model() {
+void dActor_c::load_blue_coin_model()
+{
     dExtSimpleModel_c::load_file(g_coin_blue_poly4_model_file);
     dExtSimpleModel_c::load_file(g_coin_blue_poly32_model_file);
 }
 
-void dActor_c::unload_blue_coin_model() {
+void dActor_c::unload_blue_coin_model()
+{
     g_coin_blue_poly4_model_file.Release();
     g_coin_blue_poly32_model_file.Release();
 }
@@ -956,7 +1012,7 @@ void dActor_c::poof_dust()
     poof_dust_at(pos);
 }
 
-void dActor_c::poof_dust_at(const Vector3 &pos)
+void dActor_c::poof_dust_at(const Vector3& pos)
 {
     Particle::System::new_simple(PTCL_POOF_DUST_A, pos.x, pos.y, pos.z);
     Particle::System::new_simple(PTCL_POOF_DUST_B, pos.x, pos.y, pos.z);
@@ -971,7 +1027,7 @@ void dActor_c::triple_poof_dust()
     triple_poof_dust_at(pos);
 }
 
-void dActor_c::triple_poof_dust_at(const Vector3 &pos)
+void dActor_c::triple_poof_dust_at(const Vector3& pos)
 {
     Particle::System::new_simple(PTCL_TRIPLE_POOF_A, pos.x, pos.y, pos.z);
     Particle::System::new_simple(PTCL_TRIPLE_POOF_B, pos.x, pos.y, pos.z);
@@ -987,13 +1043,14 @@ void dActor_c::small_poof_dust()
     disappear_poof_dust_at(pos);
 }
 
-void dActor_c::disappear_poof_dust_at(const Vector3 &pos)
+void dActor_c::disappear_poof_dust_at(const Vector3& pos)
 {
     Particle::System::new_simple(PTCL_DISAPPEAR_POOF_A, pos.x, pos.y, pos.z);
     Particle::System::new_simple(PTCL_DISAPPEAR_POOF_B, pos.x, pos.y, pos.z);
 }
 
-int dActor_c::spawn_ground_puff_here(int do_raycast) {
+int dActor_c::spawn_ground_puff_here(int do_raycast)
+{
     Vector3 pos;
     pos.x = m_pos.x;
     pos.y = m_pos.y;
@@ -1001,7 +1058,8 @@ int dActor_c::spawn_ground_puff_here(int do_raycast) {
     return spawn_ground_puff(&pos, do_raycast);
 }
 
-int dActor_c::spawn_ground_puff(Vector3 *pos, int do_raycast) {
+int dActor_c::spawn_ground_puff(Vector3* pos, int do_raycast)
+{
     if (do_raycast) {
         dBgCh_Gnd rc;
         pos->y += FX32_CONST(50);
@@ -1022,7 +1080,8 @@ void dActor_c::landing_dust(bool do_raycast)
     huge_landing_dust_at(pos, do_raycast);
 }
 
-void dActor_c::huge_landing_dust_at(Vector3 &pos, bool do_raycast) {
+void dActor_c::huge_landing_dust_at(Vector3& pos, bool do_raycast)
+{
     if (do_raycast) {
         dBgCh_Gnd rc;
         pos.y += FX32_CONST(50);
@@ -1043,7 +1102,8 @@ void dActor_c::huge_landing_dust(bool do_raycast)
     landing_dust_at(pos, do_raycast);
 }
 
-void dActor_c::landing_dust_at(Vector3 &pos, bool do_raycast) {
+void dActor_c::landing_dust_at(Vector3& pos, bool do_raycast)
+{
     if (do_raycast) {
         dBgCh_Gnd rc;
         pos.y += FX32_CONST(50);
@@ -1055,7 +1115,8 @@ void dActor_c::landing_dust_at(Vector3 &pos, bool do_raycast) {
     Particle::System::new_simple(PTCL_HUGE_LANDING_DUST, pos.x, pos.y, pos.z);
 }
 
-void dActor_c::spawn_boss_landing_dust_here(int do_raycast) {
+void dActor_c::spawn_boss_landing_dust_here(int do_raycast)
+{
     Vector3 pos;
     pos.x = m_pos.x;
     pos.y = m_pos.y;
@@ -1063,7 +1124,8 @@ void dActor_c::spawn_boss_landing_dust_here(int do_raycast) {
     spawn_boss_landing_dust(&pos, do_raycast);
 }
 
-void *dActor_c::spawn_boss_landing_dust(Vector3 *pos, int do_raycast) {
+void* dActor_c::spawn_boss_landing_dust(Vector3* pos, int do_raycast)
+{
     if (do_raycast) {
         dBgCh_Gnd rc;
         pos->y += FX32_CONST(50);
@@ -1102,13 +1164,15 @@ void dActor_c::kill_and_track_in_death_table()
     mark_for_destruction();
 }
 
-dActor_c *dActor_c::spawn_sound_obj(u32 sound_obj_param) {
+dActor_c* dActor_c::spawn_sound_obj(u32 sound_obj_param)
+{
     return spawn(ACTOR_ID_SOUND_OBJ, sound_obj_param, m_pos, 0, m_area_id, -1);
 }
 
 static const int POOL_DIST = 0x8777;
 namespace Sound {
-int play_secret_sound(dActor_c *actor, u16 *counter) {
+int play_secret_sound(dActor_c* actor, u16* counter)
+{
     if (*counter < SECRET_JINGLE_FRAMES) {
         Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
@@ -1120,7 +1184,8 @@ int play_secret_sound(dActor_c *actor, u16 *counter) {
 }
 
 namespace Sound {
-int play_small_secret_sound(dActor_c *actor, u16 *counter) {
+int play_small_secret_sound(dActor_c* actor, u16* counter)
+{
     if (*counter < SMALL_SECRET_JINGLE_FRAMES) {
         Sound::play_sub(NCS_BGM_HAPPY, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
@@ -1131,7 +1196,8 @@ int play_small_secret_sound(dActor_c *actor, u16 *counter) {
 }
 }
 
-int play_star_sound(dActor_c *actor, u16 *counter) {
+int play_star_sound(dActor_c* actor, u16* counter)
+{
     if (*counter < STAR_JINGLE_FRAMES) {
         Sound::play_sub(NCS_BGM_STAR, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
@@ -1141,9 +1207,9 @@ int play_star_sound(dActor_c *actor, u16 *counter) {
     return 0;
 }
 
-void dActor_c::make_vanish_luigi_work(dCc_c &clsn)
+void dActor_c::make_vanish_luigi_work(dCc_c& clsn)
 {
-    daPly_c *player;
+    daPly_c* player;
 
     clsn.flags &= ~DCC_CHAR_MOVEMENT;
 
@@ -1155,8 +1221,9 @@ void dActor_c::make_vanish_luigi_work(dCc_c &clsn)
         clsn.flags |= DCC_CHAR_MOVEMENT;
 }
 
-void dActor_c::make_vanish_luigi_work_by_ptr(dCc_c *clsn) {
-    daPly_c *player;
+void dActor_c::make_vanish_luigi_work_by_ptr(dCc_c* clsn)
+{
+    daPly_c* player;
 
     clsn->flags &= ~DCC_CHAR_MOVEMENT;
     player = closest_player();
@@ -1166,7 +1233,8 @@ void dActor_c::make_vanish_luigi_work_by_ptr(dCc_c *clsn) {
         clsn->flags |= DCC_CHAR_MOVEMENT;
 }
 
-int dActor_c::is_too_far_away_from_player(fx32 threshold) {
+int dActor_c::is_too_far_away_from_player(fx32 threshold)
+{
     if (g_session_state == SESSION_NONE) {
         int off_screen = (m_flags & ACTOR_MFLAG_OFF_SCREEN) != 0;
         if (off_screen != 0) {
@@ -1179,14 +1247,14 @@ int dActor_c::is_too_far_away_from_player(fx32 threshold) {
 
 int surface_info_get_normal(int surface);
 
-bool dActor_c::detect_raycast_clsn(Vector3 &start, Vector3 &end, bool store_hit_pos)
+bool dActor_c::detect_raycast_clsn(Vector3& start, Vector3& end, bool store_hit_pos)
 {
     dBgCh_Lin ray;
     ray.set_obj_and_line(start, end, 0);
     if (ray.detect_clsn()) {
         if (store_hit_pos) {
-            Vector3 *hit_pos = &ray.line_end;
-            Vector3 *normal = (Vector3 *)surface_info_get_normal((int)&ray.surface);
+            Vector3* hit_pos = &ray.line_end;
+            Vector3* normal = (Vector3*)surface_info_get_normal((int)&ray.surface);
             int x = hit_pos->x + normal->x;
             int z = hit_pos->z + normal->z;
             int y = hit_pos->y + normal->y;
@@ -1200,4 +1268,3 @@ bool dActor_c::detect_raycast_clsn(Vector3 &start, Vector3 &end, bool store_hit_
 }
 
 u8 g_vs_course_index[0x184];
-

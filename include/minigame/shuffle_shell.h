@@ -51,10 +51,8 @@ struct DScMgCurlingBit {
     u8 pad23;
 };
 
-typedef char
-    DScMgCurlingStoneSizeMustBe0x2c[sizeof(struct DScMgCurlingStone) == 0x2c ? 1 : -1];
-typedef char
-    DScMgCurlingPopupSizeMustBe0x10[sizeof(struct DScMgCurlingPopup) == 0x10 ? 1 : -1];
+typedef char DScMgCurlingStoneSizeMustBe0x2c[sizeof(struct DScMgCurlingStone) == 0x2c ? 1 : -1];
+typedef char DScMgCurlingPopupSizeMustBe0x10[sizeof(struct DScMgCurlingPopup) == 0x10 ? 1 : -1];
 typedef char DScMgCurlingBitSizeMustBe0x24[sizeof(struct DScMgCurlingBit) == 0x24 ? 1 : -1];
 
 struct dScMgCurling_c : dScMgBase_c {

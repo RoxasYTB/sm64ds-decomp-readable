@@ -12,7 +12,7 @@
 #define MUSIC_TRACK_MODE_DUNGEON_ALT  5
 #define MUSIC_TRACK_MODE_DUNGEON_MAIN 6
 
-typedef void (*CaptureEffectCallback)(void *, void *, unsigned int, int, int);
+typedef void (*CaptureEffectCallback)(void*, void*, unsigned int, int, int);
 
 typedef struct EchoChan {
     int l;
@@ -40,9 +40,9 @@ extern "C" {
 #endif
 extern CaptureEffect g_capture_effect;
 
-void capture_effect_callback(short *, short *, unsigned int, int, CaptureEffect *);
-void capture_effect_apply_surround(short *, short *, unsigned int, CaptureEffect *);
-void capture_effect_apply_echo(short *, short *, unsigned int, CaptureEffect *);
+void capture_effect_callback(short*, short*, unsigned int, int, CaptureEffect*);
+void capture_effect_apply_surround(short*, short*, unsigned int, CaptureEffect*);
+void capture_effect_apply_echo(short*, short*, unsigned int, CaptureEffect*);
 #ifdef __cplusplus
 }
 #endif

@@ -21,15 +21,18 @@ Vector3 s_kurumajiku_cart_mount_offsets[4] = {
     Vector3(-0x190000, 0, 0x12c000),
 };
 
-void da_obj_kurumajiku_c_emit_deleting_destructor(daObjKurumajiku_c *p) {
+void da_obj_kurumajiku_c_emit_deleting_destructor(daObjKurumajiku_c* p)
+{
     delete p;
 }
 
-void da_obj_kurumajiku_c_emit_destructor(daObjKurumajiku_c *p) {
+void da_obj_kurumajiku_c_emit_destructor(daObjKurumajiku_c* p)
+{
     p->~daObjKurumajiku_c();
 }
 
-int daObjKurumajiku_c::update_model_transform() {
+int daObjKurumajiku_c::update_model_transform()
+{
     matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, 0, m_angle.y, m_angle.z);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;
@@ -38,7 +41,8 @@ int daObjKurumajiku_c::update_model_transform() {
     return z;
 }
 
-int daObjKurumajiku_c::cleanup_resources_from(Resources *resources) {
+int daObjKurumajiku_c::cleanup_resources_from(Resources* resources)
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     resources->model->Release();
@@ -46,12 +50,14 @@ int daObjKurumajiku_c::cleanup_resources_from(Resources *resources) {
     return 1;
 }
 
-s32 daObjKurumajiku_c::Render() {
+s32 daObjKurumajiku_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjKurumajiku_c::Behavior() {
+s32 daObjKurumajiku_c::Behavior()
+{
     int i;
     Vector3 mid;
     Vector3 res;
@@ -61,7 +67,7 @@ s32 daObjKurumajiku_c::Behavior() {
         return 1;
     for (i = 0; i < OBJ_KURUMAJIKU_NUM_MOUNTED_ACTOR_IDS; i++) {
         if (m_mounted_actor_ids[i]) {
-            dActor_c *rider = dActor_c::find_with_id(m_mounted_actor_ids[i]);
+            dActor_c* rider = dActor_c::find_with_id(m_mounted_actor_ids[i]);
             if (rider) {
                 mid.x = 0;
                 mid.y = 0;
@@ -81,19 +87,22 @@ s32 daObjKurumajiku_c::Behavior() {
     return 1;
 }
 
-int daObjKurumajiku_c::init_resources_from(Resources *resources, unsigned int rider_actor_id) {
+int daObjKurumajiku_c::init_resources_from(Resources* resources, unsigned int rider_actor_id)
+{
     int i;
-    void *file;
+    void* file;
 
     file = dExtSimpleModel_c::load_file(*resources->model);
-    m_model.set_file(static_cast<BMDFile *>(file), 1, -1);
+    m_model.set_file(static_cast<BMDFile*>(file), 1, -1);
     update_model_transform();
     update_clsn_pos_and_rot();
     file = dBgW_Kc::load_file(*resources->collision);
-    m_mesh_collider.set_file((KCLFile *)file, m_clsn_mat, OBJ_KURUMAJIKU_CLSN_SCALE, m_angle.y, *resources->clps);
+    m_mesh_collider.set_file(
+            (KCLFile*)file, m_clsn_mat, OBJ_KURUMAJIKU_CLSN_SCALE, m_angle.y, *resources->clps
+    );
     for (i = 0; i < OBJ_KURUMAJIKU_NUM_MOUNTED_ACTOR_IDS; i++) {
         m_mounted_actor_ids[i] = 0;
-        dActor_c *rider = dActor_c::spawn(rider_actor_id, 0, m_pos, 0, m_area_id, -1);
+        dActor_c* rider = dActor_c::spawn(rider_actor_id, 0, m_pos, 0, m_area_id, -1);
         if (rider != 0)
             m_mounted_actor_ids[i] = rider->unique_id;
     }

@@ -6,11 +6,12 @@
 #define OS_MAC_ADDRESS_SIZE 6
 #define WORD_ALIGN_MASK    3
 
-void OS_GetMacAddress(unsigned char *macAddress) {
-    u8 *src;
+void OS_GetMacAddress(unsigned char* macAddress)
+{
+    u8* src;
 
-    src = (u8 *)((u32)(OS_GetSystemWork()->nvramUserInfo) +
-                 ((sizeof(NVRAMConfig) + WORD_ALIGN_MASK) & ~WORD_ALIGN_MASK));
+    src = (u8*)((u32)(OS_GetSystemWork()->nvramUserInfo)
+                + ((sizeof(NVRAMConfig) + WORD_ALIGN_MASK) & ~WORD_ALIGN_MASK));
     MI_CpuCopy8(src, macAddress, OS_MAC_ADDRESS_SIZE);
 }
 
@@ -25,9 +26,10 @@ typedef struct OSOwnerInfo {
     unsigned short commentLength;
 } OSOwnerInfo;
 
-void OS_GetOwnerInfo(unsigned char *dst) {
-    NVRAMConfig *src = (NVRAMConfig *)(OS_GetSystemWork()->nvramUserInfo);
-    OSOwnerInfo *info = (OSOwnerInfo *)dst;
+void OS_GetOwnerInfo(unsigned char* dst)
+{
+    NVRAMConfig* src = (NVRAMConfig*)(OS_GetSystemWork()->nvramUserInfo);
+    OSOwnerInfo* info = (OSOwnerInfo*)dst;
 
     info->language = src->ncd.option.language;
     info->favouriteColour = src->ncd.owner.favoriteColor;

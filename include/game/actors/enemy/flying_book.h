@@ -13,38 +13,38 @@
 struct daBook_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
     dExtSimpleModel_c m_model;
-    dExtShadowModel_c                  m_shadow_model;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3                    m_shadow_mat;
-    dCcAcPos_c    md_cc_ac_pos_c;
-    dBgCh_Actr                 m_with_mesh_clsn;
+    Matrix4x3 m_shadow_mat;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    u32                          m_linked_actor_id;
+    u32 m_linked_actor_id;
 
-    daPly_c *m_touched_player;
-    s32                          m_kind;
-    s32                          m_state;
-    s32                          m_saved_state;
+    daPly_c* m_touched_player;
+    s32 m_kind;
+    s32 m_state;
+    s32 m_saved_state;
 
-    s32                          m_home_pos_x;
-    s32                          m_home_pos_y;
-    s32                          m_home_pos_z;
-    Vector3                      m_clsn_offset;
+    s32 m_home_pos_x;
+    s32 m_home_pos_y;
+    s32 m_home_pos_z;
+    Vector3 m_clsn_offset;
 
-    s16                          m_aim_pitch;
-    s16                          m_aim_yaw;
-    s16                          m_aim_roll;
-    u8  pad_44a[0x2];
+    s16 m_aim_pitch;
+    s16 m_aim_yaw;
+    s16 m_aim_roll;
+    u8 pad_44a[0x2];
 
-    s32                          m_uniform_scale;
+    s32 m_uniform_scale;
 
     u8 m_uses_anm_model;
-    u8  pad_451[0x3];
+    u8 pad_451[0x3];
 
     virtual ~daBook_c();
 
-    virtual s32   on_yoshi_try_eat();
-    virtual s32   on_aimed_at_with_egg();
+    virtual s32 on_yoshi_try_eat();
+    virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
     int cleanup_resources();

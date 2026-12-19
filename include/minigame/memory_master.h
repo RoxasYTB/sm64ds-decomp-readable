@@ -57,7 +57,13 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     s32 Behavior();
     s32 Render();
 
-    enum SceneState { STATE_SETUP = 0, STATE_PLAY, STATE_JUDGE_PAIRS, STATE_RESULT, STATE_EXIT };
+    enum SceneState {
+        STATE_SETUP = 0,
+        STATE_PLAY,
+        STATE_JUDGE_PAIRS,
+        STATE_RESULT,
+        STATE_EXIT
+    };
 
     enum CardState {
         CARD_MOVE = 0,
@@ -69,7 +75,11 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
         CARD_FLY_AWAY
     };
 
-    enum PlayerState { PLAYER_DROP = 0, PLAYER_MOVE, PLAYER_WAIT };
+    enum PlayerState {
+        PLAYER_DROP = 0,
+        PLAYER_MOVE,
+        PLAYER_WAIT
+    };
 
     enum RoundState {
         ROUND_START = 0,
@@ -84,7 +94,12 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
         ROUND_REVEAL
     };
 
-    enum ResultState { RESULT_WAIT = 0, RESULT_REWARD, RESULT_TURN_CARDS, RESULT_FINISH };
+    enum ResultState {
+        RESULT_WAIT = 0,
+        RESULT_REWARD,
+        RESULT_TURN_CARDS,
+        RESULT_FINISH
+    };
 
     void draw_message();
     void draw_cursor();

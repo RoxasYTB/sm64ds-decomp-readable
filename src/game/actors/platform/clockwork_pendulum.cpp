@@ -39,16 +39,18 @@ extern ModelFile g_ct_mecha_obj03_model_file;
 extern ClsnFile g_ct_mecha_obj03_collision_file;
 extern CLPSBlock s_obj_ct_mecha03_clps;
 
-daObjCtMecha03_c *da_obj_ct_mecha03_c_class_init() {
+daObjCtMecha03_c* da_obj_ct_mecha03_c_class_init()
+{
     return new daObjCtMecha03_c();
 }
 
-int daObjCtMecha03_c::init_resources() {
-    void *bmd;
-    void *kcl;
+int daObjCtMecha03_c::init_resources()
+{
+    void* bmd;
+    void* kcl;
 
     bmd = dExtSimpleModel_c::load_file(g_ct_mecha_obj03_model_file);
-    m_model.set_file((BMDFile *)bmd, 1, -1);
+    m_model.set_file((BMDFile*)bmd, 1, -1);
     m_shadow_model.init_cuboid();
 
     m_swing_dir = 1;
@@ -60,7 +62,7 @@ int daObjCtMecha03_c::init_resources() {
     update_clsn_pos_and_rot();
 
     kcl = dBgW_Kc::load_file(g_ct_mecha_obj03_collision_file);
-    m_mesh_collider.set_file((KCLFile *)kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_ct_mecha03_clps);
+    m_mesh_collider.set_file((KCLFile*)kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_ct_mecha03_clps);
 
     m_mesh_collider.set_clip_radius(FX32_CONST(768));
     m_mesh_collider.set_clip_offset_y(-FX32_CONST(512));
@@ -71,7 +73,8 @@ int daObjCtMecha03_c::init_resources() {
     return 1;
 }
 
-int daObjCtMecha03_c::Behavior() {
+int daObjCtMecha03_c::Behavior()
+{
     if (g_level_entry_band != CLOCK_SETTING_STOPPED) {
         if (m_sound_timer != 0) {
             if (dec_if_above0_short(&m_sound_timer) == 0) {
@@ -113,12 +116,14 @@ int daObjCtMecha03_c::Behavior() {
     return 1;
 }
 
-int daObjCtMecha03_c::Render() {
+int daObjCtMecha03_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjCtMecha03_c::cleanup_resources() {
+int daObjCtMecha03_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     g_ct_mecha_obj03_model_file.Release();
@@ -126,7 +131,8 @@ int daObjCtMecha03_c::cleanup_resources() {
     return 1;
 }
 
-int daObjCtMecha03_c::update_model_matrix() {
+int daObjCtMecha03_c::update_model_matrix()
+{
     matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, 0, m_angle.y, m_angle.z);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;
@@ -135,7 +141,8 @@ int daObjCtMecha03_c::update_model_matrix() {
     return z;
 }
 
-void daObjCtMecha03_c::update_shadow() {
+void daObjCtMecha03_c::update_shadow()
+{
     Vector3 arm_offset;
     Vector3 bob_pos;
     Vector3 pos;
@@ -165,7 +172,14 @@ void daObjCtMecha03_c::update_shadow() {
     m_shadow_mat.t.x = bob_pos.x >> 3;
     m_shadow_mat.t.y = m_ground_y >> 3;
     m_shadow_mat.t.z = bob_pos.z >> 3;
-    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(300), FX32_CONST(300), FX32_CONST(120), OBJ_CT_MECHA03_SHADOW_ALPHA);
+    drop_shadow_scale_xyz(
+            m_shadow_model,
+            m_shadow_mat,
+            FX32_CONST(300),
+            FX32_CONST(300),
+            FX32_CONST(120),
+            OBJ_CT_MECHA03_SHADOW_ALPHA
+    );
 }
 
 ModelFile g_ct_mecha_obj03_model_file(ASSET_CT_MECHA_OBJ03_BMD);

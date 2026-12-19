@@ -9,7 +9,8 @@ struct daObjEmmLog_c : dBgActor_c {
     s32 m_base_pos_y;
     s32 m_bob_amplitude;
 
-    virtual ~daObjEmmLog_c() {}
+    virtual ~daObjEmmLog_c()
+    { }
 
     s32 init_resources();
     s32 cleanup_resources();

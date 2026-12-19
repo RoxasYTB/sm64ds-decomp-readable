@@ -12,16 +12,21 @@
 
 extern ModelFile g_bombhei_model_file;
 
-daESwitch_c *da_e_switch_c_class_init() {
+daESwitch_c* da_e_switch_c_class_init()
+{
     return new daESwitch_c;
 }
 
-daECreate_c *da_e_create_c_class_init() {
+daECreate_c* da_e_create_c_class_init()
+{
     return new daECreate_c;
 }
 
-int daESwitch_c::init_resources() {
-    md_cc_ac_c.Init(this, ((m_angle.x + 1) * 100) << 12 , ((m_angle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER);
+int daESwitch_c::init_resources()
+{
+    md_cc_ac_c.Init(
+            this, ((m_angle.x + 1) * 100) << 12, ((m_angle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER
+    );
     mEventID = param1 & ESWITCH_EVENT_MASK;
     m_is_reusable = (param1 >> 5) & 1;
     if (m_angle.z <= 0)
@@ -33,7 +38,8 @@ int daESwitch_c::init_resources() {
     return 1;
 }
 
-int daECreate_c::init_resources() {
+int daECreate_c::init_resources()
+{
     m_actor_to_spawn = ESWITCH_ACTOR_BOMBHEI;
     m_event_bit = m_angle.z & ESWITCH_EVENT_MASK;
     m_previous_event_bit = Event::get_bit(m_event_bit);
@@ -41,12 +47,14 @@ int daECreate_c::init_resources() {
     return 1;
 }
 
-int daECreate_c::cleanup_resources() {
+int daECreate_c::cleanup_resources()
+{
     g_bombhei_model_file.Release();
     return 1;
 }
 
-int daESwitch_c::Behavior() {
+int daESwitch_c::Behavior()
+{
     if (m_hold_timer != 0) {
         --m_hold_timer;
         if (m_hold_timer == 0) {
@@ -67,10 +75,12 @@ int daESwitch_c::Behavior() {
     return 1;
 }
 
-int daECreate_c::Behavior() {
+int daECreate_c::Behavior()
+{
     if (Event::get_bit(m_event_bit) && m_previous_event_bit == 0) {
-        daBmb_c *actor =
-            (daBmb_c *)dActor_c::spawn(m_actor_to_spawn, ESWITCH_SPAWN_PARAM, m_pos, &m_prev_angle, m_area_id, -1);
+        daBmb_c* actor = (daBmb_c*)dActor_c::spawn(
+                m_actor_to_spawn, ESWITCH_SPAWN_PARAM, m_pos, &m_prev_angle, m_area_id, -1
+        );
         if (actor != 0)
             actor->chase_closest_player();
     }
@@ -78,7 +88,8 @@ int daECreate_c::Behavior() {
     return 1;
 }
 
-int daESwitch_c::cleanup_resources() {
+int daESwitch_c::cleanup_resources()
+{
     Event::clear_bit(mEventID);
     return 1;
 }

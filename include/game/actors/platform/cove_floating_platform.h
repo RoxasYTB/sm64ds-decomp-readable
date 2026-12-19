@@ -10,7 +10,8 @@
 struct daObjKi_Ita_c : daObjFloatBoard_c {
     int init_resources();
 
-    virtual ~daObjKi_Ita_c() {}
+    virtual ~daObjKi_Ita_c()
+    { }
 };
 
 typedef char DaObjKiItaCSizeMustBe0x348[sizeof(daObjKi_Ita_c) == 0x348 ? 1 : -1];

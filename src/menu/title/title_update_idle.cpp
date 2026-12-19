@@ -18,9 +18,10 @@
 #define TITLE_IDLE_WIGGLE_MINIGAMES_PHASE 210
 #define TITLE_WIGGLE_FRAMES 60
 
-void title_update_idle(void) {
-    Ov007Model *model = g_menu_work->model;
-    Ov007MenuState *step = g_menu_work->states[STATES_STEP];
+void title_update_idle(void)
+{
+    Ov007Model* model = g_menu_work->model;
+    Ov007MenuState* step = g_menu_work->states[STATES_STEP];
     int previous_step = step->previous_state;
     int ticks = step->state_ticks;
     int leave = 0;
@@ -34,39 +35,40 @@ void title_update_idle(void) {
 
     if (ticks >= TITLE_IDLE_WIGGLE_FIRST_TICK) {
         int phase = FX_ModS32(ticks - TITLE_IDLE_WIGGLE_FIRST_TICK, TITLE_IDLE_WIGGLE_CYCLE);
-        Ov007Item *item;
+        Ov007Item* item;
         switch (phase) {
-        case 0:
-            item = g_menu_work->item_nodes[ITEM_NODE_BANNER]->item;
-            item->wiggle_frames = TITLE_WIGGLE_FRAMES;
-            item->wiggle_timer = item->wiggle_frames;
-            break;
-        case TITLE_IDLE_WIGGLE_VS_PHASE:
-            item = g_menu_work->item_views[BUTTON_VS]->item;
-            item->wiggle_frames = TITLE_WIGGLE_FRAMES;
-            item->wiggle_timer = item->wiggle_frames;
-            break;
-        case TITLE_IDLE_WIGGLE_FILE_SELECT_PHASE:
-            item = g_menu_work->item_views[BUTTON_FILE_SELECT]->item;
-            item->wiggle_frames = TITLE_WIGGLE_FRAMES;
-            item->wiggle_timer = item->wiggle_frames;
-            break;
-        case TITLE_IDLE_WIGGLE_MINIGAMES_PHASE:
-            item = g_menu_work->item_views[BUTTON_MINIGAMES]->item;
-            item->wiggle_frames = TITLE_WIGGLE_FRAMES;
-            item->wiggle_timer = item->wiggle_frames;
-            break;
+            case 0:
+                item = g_menu_work->item_nodes[ITEM_NODE_BANNER]->item;
+                item->wiggle_frames = TITLE_WIGGLE_FRAMES;
+                item->wiggle_timer = item->wiggle_frames;
+                break;
+            case TITLE_IDLE_WIGGLE_VS_PHASE:
+                item = g_menu_work->item_views[BUTTON_VS]->item;
+                item->wiggle_frames = TITLE_WIGGLE_FRAMES;
+                item->wiggle_timer = item->wiggle_frames;
+                break;
+            case TITLE_IDLE_WIGGLE_FILE_SELECT_PHASE:
+                item = g_menu_work->item_views[BUTTON_FILE_SELECT]->item;
+                item->wiggle_frames = TITLE_WIGGLE_FRAMES;
+                item->wiggle_timer = item->wiggle_frames;
+                break;
+            case TITLE_IDLE_WIGGLE_MINIGAMES_PHASE:
+                item = g_menu_work->item_views[BUTTON_MINIGAMES]->item;
+                item->wiggle_frames = TITLE_WIGGLE_FRAMES;
+                item->wiggle_timer = item->wiggle_frames;
+                break;
         }
     }
 
-    if (g_menu_work->item_views[BUTTON_SETTINGS]->item->fade == FX32_CONST(1.0) && input_lock_is_set(0) == 0) {
-        Ov007Touch *touch = g_menu_work->touch;
+    if (g_menu_work->item_views[BUTTON_SETTINGS]->item->fade == FX32_CONST(1.0)
+        && input_lock_is_set(0) == 0) {
+        Ov007Touch* touch = g_menu_work->touch;
         if (touch->cur.touch != 0 && touch->prev.touch == 0 && touch->released_frames >= 1) {
             leave = 1;
             g_menu_work->transition_mode = 1;
             title_start_model_anim(MENU_MODEL_ANIM_TAP, 0, MENU_MODEL_ANIM_FADE_FRAMES);
         } else {
-            Ov007Pad *pad = g_menu_work->pad;
+            Ov007Pad* pad = g_menu_work->pad;
             if (pad->keys & PAD_BUTTON_B) {
                 if (!(pad->prev_keys & PAD_BUTTON_B)) {
                     g_menu_work->transition_mode = 0;
@@ -82,7 +84,7 @@ void title_update_idle(void) {
     }
 
     {
-        Ov007AnimPlayer *anim = model->bone_anim;
+        Ov007AnimPlayer* anim = model->bone_anim;
         if (anim->anim == -1)
             return;
         if (anim->frame != anim->frameCount - 0x22)

@@ -16,7 +16,7 @@ void request_screen_fade(int kind, int flags, void (*on_end)(void));
 
 void screen_fade_create(void);
 void screen_fade_destroy(void);
-void screen_fade_draw(Ov007Camera *cam);
+void screen_fade_draw(Ov007Camera* cam);
 void screen_fade_start(void);
 void screen_fade_update(void);
 

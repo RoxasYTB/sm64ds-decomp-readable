@@ -14,7 +14,8 @@ struct daObjPathLift_c : dPathLiftActor_c {
     s32 m_ground_y;
     u8 m_timer;
 
-    virtual ~daObjPathLift_c() {}
+    virtual ~daObjPathLift_c()
+    { }
 
     int init_resources();
     int cleanup_resources();

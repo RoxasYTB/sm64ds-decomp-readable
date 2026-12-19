@@ -17,7 +17,7 @@ typedef enum OSLanguage {
 extern "C" {
 #endif
 
-void OS_GetOwnerInfo(unsigned char *dst);
+void OS_GetOwnerInfo(unsigned char* dst);
 
 #ifdef __cplusplus
 }

@@ -8,7 +8,8 @@
 struct daObjWanwanShutter_c : dBgActor_c {
     u8 m_disabled;
 
-    virtual ~daObjWanwanShutter_c() {}
+    virtual ~daObjWanwanShutter_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
@@ -18,7 +19,6 @@ struct daObjWanwanShutter_c : dBgActor_c {
     void Break();
 };
 
-typedef char
-    DaObjWanwanShutterCSizeMustBe0x320[sizeof(daObjWanwanShutter_c) == 0x320 ? 1 : -1];
+typedef char DaObjWanwanShutterCSizeMustBe0x320[sizeof(daObjWanwanShutter_c) == 0x320 ? 1 : -1];
 
 #endif

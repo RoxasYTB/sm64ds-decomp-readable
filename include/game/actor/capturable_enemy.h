@@ -20,13 +20,13 @@ struct Vector3;
 struct Vector316;
 
 struct dCapEnemy_c : dEnemyBase_c {
-    u8  m_cap_bank;
+    u8 m_cap_bank;
 
-    u8  m_is_dormant;
+    u8 m_is_dormant;
 
-    u8  m_had_bank1_cap;
+    u8 m_had_bank1_cap;
 
-    u8  m_cap_id;
+    u8 m_cap_id;
     dExtSimpleModel_c m_model;
     dCapIcon_c m_cap_icon;
 
@@ -35,14 +35,14 @@ struct dCapEnemy_c : dEnemyBase_c {
 
     int add_cap(unsigned int param);
     int destroy_if_cap_not_needed();
-    int get_cap_eaten_off_it(const Vector3 & v_);
+    int get_cap_eaten_off_it(const Vector3& v_);
     int get_cap_state();
-    struct dActor_c * release_cap(const Vector3 & v_);
-    struct dActor_c * respawn_if_has_cap();
-    void render_cap_model(const Vector3 * v);
+    struct dActor_c* release_cap(const Vector3& v_);
+    struct dActor_c* respawn_if_has_cap();
+    void render_cap_model(const Vector3* v);
     void unload_cap_model();
     void refresh_cap_ownership();
-    void update_cap_pos(const Vector3 & pos, const Vector316 & rot);
+    void update_cap_pos(const Vector3& pos, const Vector316& rot);
 
     int is_cap_character_in_play();
     void unlink_cap_icon();

@@ -234,8 +234,8 @@ struct Entry {
 #define PACHINKO_RAND(n) (((((u32)random_int_internal(&g_minigame_rng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 extern "C" {
-extern void mg_render_sprite_both(OamAttr *a0, int a1, int a2, int a3, int a4);
-extern int mg_render_sprite_both_scaled(OamAttr *a, int b, int c, int d, int e, int f, int g);
+extern void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern int mg_render_sprite_both_scaled(OamAttr* a, int b, int c, int d, int e, int f, int g);
 extern void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
 extern int mg_get_submitted_score(void);
 extern int mg_is_new_record(void);
@@ -248,146 +248,151 @@ extern void mg_set_top_screen_y_offset(int);
 extern void mg_set_shared_state(int);
 extern void free_gfx_slots_by_id(int n);
 extern void play_bank2_at_screen_x(int, int);
-extern void *load_file(int handle);
-extern void deallocate(void *);
-extern void decompress_lz16(void *src, void *dst);
+extern void* load_file(int handle);
+extern void deallocate(void*);
+extern void decompress_lz16(void* src, void* dst);
 
-extern void GX_LoadBG3Scr(void *, u32, u32);
+extern void GX_LoadBG3Scr(void*, u32, u32);
 
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
-extern OamAttr *s_pachinko_pipe_sprites[];
+extern OamAttr* s_pachinko_pipe_sprites[];
 OamAttr s_pachinko2_spark_sprite0[11] = {
-    {0x00f0, 0x41e9, 0x501a, 0x0000}, {0x00f4, 0x41f4, 0x501c, 0x0000},
-    {0x80f4, 0x0004, 0x501e, 0x0000}, {0x4004, 0x01f4, 0x505c, 0x0000},
-    {0x0004, 0x0004, 0x505e, 0x0000}, {0x00e9, 0x41fc, 0x5018, 0x0000},
-    {0x00ef, 0x4001, 0x501c, 0x0000}, {0x80ef, 0x0011, 0x501e, 0x0000},
-    {0x40ff, 0x0001, 0x505c, 0x0000}, {0x00ff, 0x0011, 0x505e, 0x0000},
-    {0x00ed, 0x41f2, 0x501a, 0xffff},
+    { 0x00f0, 0x41e9, 0x501a, 0x0000 }, { 0x00f4, 0x41f4, 0x501c, 0x0000 },
+    { 0x80f4, 0x0004, 0x501e, 0x0000 }, { 0x4004, 0x01f4, 0x505c, 0x0000 },
+    { 0x0004, 0x0004, 0x505e, 0x0000 }, { 0x00e9, 0x41fc, 0x5018, 0x0000 },
+    { 0x00ef, 0x4001, 0x501c, 0x0000 }, { 0x80ef, 0x0011, 0x501e, 0x0000 },
+    { 0x40ff, 0x0001, 0x505c, 0x0000 }, { 0x00ff, 0x0011, 0x505e, 0x0000 },
+    { 0x00ed, 0x41f2, 0x501a, 0xffff },
 };
 OamAttr s_pachinko2_spark_sprite1[9] = {
-    {0x00f3, 0x41f8, 0x501a, 0x0000}, {0x00ea, 0x41e8, 0x5018, 0x0000},
-    {0x00e9, 0x0001, 0x5058, 0x0000}, {0x00ed, 0x4007, 0x501a, 0x0000},
-    {0x00e4, 0x61f3, 0x5018, 0x0000}, {0x00e7, 0x41f1, 0x501c, 0x0000},
-    {0x80e7, 0x0001, 0x501e, 0x0000}, {0x40f7, 0x01f1, 0x505c, 0x0000},
-    {0x00f7, 0x0001, 0x505e, 0xffff},
+    { 0x00f3, 0x41f8, 0x501a, 0x0000 }, { 0x00ea, 0x41e8, 0x5018, 0x0000 },
+    { 0x00e9, 0x0001, 0x5058, 0x0000 }, { 0x00ed, 0x4007, 0x501a, 0x0000 },
+    { 0x00e4, 0x61f3, 0x5018, 0x0000 }, { 0x00e7, 0x41f1, 0x501c, 0x0000 },
+    { 0x80e7, 0x0001, 0x501e, 0x0000 }, { 0x40f7, 0x01f1, 0x505c, 0x0000 },
+    { 0x00f7, 0x0001, 0x505e, 0xffff },
 };
 OamAttr s_pachinko2_spark_sprite2[5] = {
-    {0x00ee, 0x41f9, 0x5018, 0x0000}, {0x00e6, 0x01ea, 0x5058, 0x0000},
-    {0x00e1, 0x0002, 0x5078, 0x0000}, {0x00e5, 0x4009, 0x5018, 0x0000},
-    {0x00e0, 0x31f6, 0x5078, 0xffff},
+    { 0x00ee, 0x41f9, 0x5018, 0x0000 }, { 0x00e6, 0x01ea, 0x5058, 0x0000 },
+    { 0x00e1, 0x0002, 0x5078, 0x0000 }, { 0x00e5, 0x4009, 0x5018, 0x0000 },
+    { 0x00e0, 0x31f6, 0x5078, 0xffff },
 };
 OamAttr s_pachinko2_spark_sprite3[5] = {
-    {0x00f1, 0x01fe, 0x5058, 0x0000}, {0x00e5, 0x01eb, 0x5078, 0x0000},
-    {0x00e1, 0x0004, 0x5059, 0x0000}, {0x00ea, 0x000c, 0x5078, 0x0000},
-    {0x00df, 0x01f6, 0x5059, 0xffff},
+    { 0x00f1, 0x01fe, 0x5058, 0x0000 }, { 0x00e5, 0x01eb, 0x5078, 0x0000 },
+    { 0x00e1, 0x0004, 0x5059, 0x0000 }, { 0x00ea, 0x000c, 0x5078, 0x0000 },
+    { 0x00df, 0x01f6, 0x5059, 0xffff },
 };
-OamAttr *s_pachinko2_spark_sprites[] = {s_pachinko2_spark_sprite0, s_pachinko2_spark_sprite1, s_pachinko2_spark_sprite2,
-                                     s_pachinko2_spark_sprite3};
+OamAttr* s_pachinko2_spark_sprites[] = {
+    s_pachinko2_spark_sprite0, s_pachinko2_spark_sprite1, s_pachinko2_spark_sprite2, s_pachinko2_spark_sprite3
+};
 OamAttr s_pachinko2_paddle_oam[4] = {
-    {0x0000, 0x8008, 0x1090, 0x0000},
-    {0x4001, 0x91d8, 0x1090, 0x0000},
-    {0x4011, 0x81d8, 0x10d0, 0x0000},
-    {0x40ee, 0xc1e0, 0x3098, 0xffff},
+    { 0x0000, 0x8008, 0x1090, 0x0000 },
+    { 0x4001, 0x91d8, 0x1090, 0x0000 },
+    { 0x4011, 0x81d8, 0x10d0, 0x0000 },
+    { 0x40ee, 0xc1e0, 0x3098, 0xffff },
 };
-OamAttr *s_pachinko2_paddle_sprite = s_pachinko2_paddle_oam;
-OamAttr s_pachinko2_ball_oam = {0x00f0, 0x81f0, 0x7158, 0xffff};
-OamAttr *s_pachinko2_ball_sprite = &s_pachinko2_ball_oam;
+OamAttr* s_pachinko2_paddle_sprite = s_pachinko2_paddle_oam;
+OamAttr s_pachinko2_ball_oam = { 0x00f0, 0x81f0, 0x7158, 0xffff };
+OamAttr* s_pachinko2_ball_sprite = &s_pachinko2_ball_oam;
 OamAttr s_pachinko2_ball_count_sprite0[3] = {
-    {0x40f0, 0x81f0, 0x716c, 0x0000},
-    {0x4000, 0x41f0, 0x71ac, 0x0000},
-    {0x4000, 0x81f0, 0x61cc, 0xffff},
+    { 0x40f0, 0x81f0, 0x716c, 0x0000 },
+    { 0x4000, 0x41f0, 0x71ac, 0x0000 },
+    { 0x4000, 0x81f0, 0x61cc, 0xffff },
 };
 OamAttr s_pachinko2_ball_count_sprite1[3] = {
-    {0x40f1, 0x81f0, 0x7174, 0x0000},
-    {0x4001, 0x41f0, 0x71b4, 0x0000},
-    {0x4000, 0x81f0, 0x61d0, 0xffff},
+    { 0x40f1, 0x81f0, 0x7174, 0x0000 },
+    { 0x4001, 0x41f0, 0x71b4, 0x0000 },
+    { 0x4000, 0x81f0, 0x61d0, 0xffff },
 };
 OamAttr s_pachinko2_ball_count_sprite2[3] = {
-    {0x40f0, 0x81f0, 0x7170, 0x0000},
-    {0x4000, 0x41f0, 0x71b0, 0x0000},
-    {0x40fe, 0x81f0, 0x61d4, 0xffff},
+    { 0x40f0, 0x81f0, 0x7170, 0x0000 },
+    { 0x4000, 0x41f0, 0x71b0, 0x0000 },
+    { 0x40fe, 0x81f0, 0x61d4, 0xffff },
 };
 OamAttr s_pachinko2_ball_count_sprite3[3] = {
-    {0x40f2, 0x81f0, 0x7174, 0x0000},
-    {0x4002, 0x41f0, 0x71b4, 0x0000},
-    {0x4000, 0x81f0, 0x61d8, 0xffff},
+    { 0x40f2, 0x81f0, 0x7174, 0x0000 },
+    { 0x4002, 0x41f0, 0x71b4, 0x0000 },
+    { 0x4000, 0x81f0, 0x61d8, 0xffff },
 };
 OamAttr s_pachinko2_ball_count_sprite4[3] = {
-    {0x40f0, 0x91f0, 0x716c, 0x0000},
-    {0x4000, 0x51f0, 0x71ac, 0x0000},
-    {0x4000, 0x91f0, 0x61cc, 0xffff},
+    { 0x40f0, 0x91f0, 0x716c, 0x0000 },
+    { 0x4000, 0x51f0, 0x71ac, 0x0000 },
+    { 0x4000, 0x91f0, 0x61cc, 0xffff },
 };
 OamAttr s_pachinko2_ball_count_sprite5[3] = {
-    {0x40f1, 0x91f0, 0x7174, 0x0000},
-    {0x4001, 0x51f0, 0x71b4, 0x0000},
-    {0x4000, 0x91f0, 0x61d0, 0xffff},
+    { 0x40f1, 0x91f0, 0x7174, 0x0000 },
+    { 0x4001, 0x51f0, 0x71b4, 0x0000 },
+    { 0x4000, 0x91f0, 0x61d0, 0xffff },
 };
 OamAttr s_pachinko2_ball_count_sprite6[3] = {
-    {0x40f0, 0x91f0, 0x7170, 0x0000},
-    {0x4000, 0x51f0, 0x71b0, 0x0000},
-    {0x40fe, 0x91f0, 0x61d4, 0xffff},
+    { 0x40f0, 0x91f0, 0x7170, 0x0000 },
+    { 0x4000, 0x51f0, 0x71b0, 0x0000 },
+    { 0x40fe, 0x91f0, 0x61d4, 0xffff },
 };
 OamAttr s_pachinko2_ball_count_sprite7[3] = {
-    {0x40f2, 0x91f0, 0x7174, 0x0000},
-    {0x4002, 0x51f0, 0x71b4, 0x0000},
-    {0x4000, 0x91f0, 0x61d8, 0xffff},
+    { 0x40f2, 0x91f0, 0x7174, 0x0000 },
+    { 0x4002, 0x51f0, 0x71b4, 0x0000 },
+    { 0x4000, 0x91f0, 0x61d8, 0xffff },
 };
-OamAttr *s_pachinko2_ball_count_sprites[] = {
-    s_pachinko2_ball_count_sprite0, s_pachinko2_ball_count_sprite1, s_pachinko2_ball_count_sprite2, s_pachinko2_ball_count_sprite3,
-    s_pachinko2_ball_count_sprite4, s_pachinko2_ball_count_sprite5, s_pachinko2_ball_count_sprite6, s_pachinko2_ball_count_sprite7,
+OamAttr* s_pachinko2_ball_count_sprites[] = {
+    s_pachinko2_ball_count_sprite0, s_pachinko2_ball_count_sprite1, s_pachinko2_ball_count_sprite2,
+    s_pachinko2_ball_count_sprite3, s_pachinko2_ball_count_sprite4, s_pachinko2_ball_count_sprite5,
+    s_pachinko2_ball_count_sprite6, s_pachinko2_ball_count_sprite7,
 };
-extern const u8 s_pachinko2_cup_hop_right_start_frames[4] = {6, 5, 4, 0};
-extern const u8 s_pachinko2_cup_hop_left_start_frames[4] = {4, 5, 6, 0};
-extern const unsigned char s_pachinko2_ball_walk_off_sprites[4] = {1, 2, 3, 4};
-extern const unsigned char s_pachinko2_paddle_count_per_lanes[8] = {2, 2, 2, 2, 2, 2, 0, 0};
-extern const u8 s_pachinko2_cup_hop_left_frames[8] = {0, 1, 2, 3, 2, 1, 0, 0};
-extern const u8 s_pachinko2_cup_hop_right_frames[8] = {7, 8, 9, 10, 9, 8, 0, 0};
-extern const unsigned char s_pachinko2_cup_wait_frames[8] = {11, 12, 13, 14, 15, 14, 13, 12};
-extern const unsigned char s_pachinko2_cup_wait_times[8] = {4, 2, 3, 2, 4, 2, 3, 2};
-extern const int s_pachinko2_cup_x[2] = {0x40, 0xc0};
-extern const int s_pachinko2_cross_row_y[2] = {0xffffff98, 0xffffff68};
-extern const int s_pachinko2_paddle_fly_away_vx[3] = {0x400, 0xfffffc00, 0x0};
+extern const u8 s_pachinko2_cup_hop_right_start_frames[4] = { 6, 5, 4, 0 };
+extern const u8 s_pachinko2_cup_hop_left_start_frames[4] = { 4, 5, 6, 0 };
+extern const unsigned char s_pachinko2_ball_walk_off_sprites[4] = { 1, 2, 3, 4 };
+extern const unsigned char s_pachinko2_paddle_count_per_lanes[8] = { 2, 2, 2, 2, 2, 2, 0, 0 };
+extern const u8 s_pachinko2_cup_hop_left_frames[8] = { 0, 1, 2, 3, 2, 1, 0, 0 };
+extern const u8 s_pachinko2_cup_hop_right_frames[8] = { 7, 8, 9, 10, 9, 8, 0, 0 };
+extern const unsigned char s_pachinko2_cup_wait_frames[8] = { 11, 12, 13, 14, 15, 14, 13, 12 };
+extern const unsigned char s_pachinko2_cup_wait_times[8] = { 4, 2, 3, 2, 4, 2, 3, 2 };
+extern const int s_pachinko2_cup_x[2] = { 0x40, 0xc0 };
+extern const int s_pachinko2_cross_row_y[2] = { 0xffffff98, 0xffffff68 };
+extern const int s_pachinko2_paddle_fly_away_vx[3] = { 0x400, 0xfffffc00, 0x0 };
 
-extern const unsigned short s_pachinko2_cup_wait_frames_cup0[8] = {16, 19, 20, 19, 20, 19, 16, 0};
-extern const unsigned short s_pachinko2_cup_wait_frames_cup1[8] = {16, 17, 18, 17, 18, 17, 16, 0};
-extern const unsigned short s_pachinko2_cup_wait_times_alt[8] = {5, 5, 80, 8, 80, 5, 75, 0};
-extern const s32 s_pachinko2_cup_right_stops[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
-extern const s32 s_pachinko2_cup_left_stops[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
+extern const unsigned short s_pachinko2_cup_wait_frames_cup0[8] = { 16, 19, 20, 19, 20, 19, 16, 0 };
+extern const unsigned short s_pachinko2_cup_wait_frames_cup1[8] = { 16, 17, 18, 17, 18, 17, 16, 0 };
+extern const unsigned short s_pachinko2_cup_wait_times_alt[8] = { 5, 5, 80, 8, 80, 5, 75, 0 };
+extern const s32 s_pachinko2_cup_right_stops[6] = { 0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0 };
+extern const s32 s_pachinko2_cup_left_stops[6] = { 0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0 };
 
-extern const int s_pachinko2_paddle_descend_limits_lane_config5[2] = {0xffffff98, 0xffffff68};
-extern const int s_pachinko2_paddle_sweep_limits_lane_config5[2] = {0x00000c00, 0x00000c00};
-extern const int s_pachinko2_paddle_sweep_limits_lane_config2[2] = {0x00002000, 0x00000800};
-extern const int s_pachinko2_paddle_gather_targets_lane_config3[2] = {0xffffffb0, 0xffffff70};
-extern const int s_pachinko2_paddle_descend_limits_lane_config4[2] = {0xffffff98, 0xffffff68};
-extern const int s_pachinko2_paddle_gather_targets_lane_config4[2] = {0xffffffb0, 0xffffff70};
-extern const int s_pachinko2_paddle_gather_targets_lane_config2[2] = {0xffffffb0, 0xffffff70};
-extern const int s_pachinko2_paddle_gather_targets_lane_config1[2] = {0xffffffb0, 0xffffff70};
-extern const int s_pachinko2_paddle_gather_targets_lane_config0[2] = {0xffffffb0, 0xffffff70};
-extern const int s_pachinko2_paddle_gather_targets_lane_config5[2] = {0xffffffb0, 0xffffff70};
-extern const int s_pachinko2_paddle_sweep_limits_lane_config4[2] = {0x00000c00, 0x00000c00};
-extern const int s_pachinko2_paddle_sweep_limits_lane_config3[2] = {0x00000c00, 0x00000c00};
-extern const int s_pachinko2_paddle_sweep_limits_lane_config1[2] = {0x00000c00, 0x00000c00};
-extern const int s_pachinko2_paddle_sweep_limits_lane_config0[2] = {0x00000c00, 0x00000c00};
-extern const int s_pachinko2_paddle_descend_limits_lane_config3[2] = {0xffffff80, 0xffffff80};
-extern const int s_pachinko2_paddle_descend_limits_lane_config2[2] = {0xffffffb8, 0xffffff58};
-extern const int s_pachinko2_paddle_descend_limits_lane_config1[2] = {0xffffff80, 0xffffff80};
-extern const int s_pachinko2_paddle_descend_limits_lane_config0[2] = {0xffffffb8, 0xffffff58};
-const int *s_pachinko2_paddle_descend_limits[6] = {
-    s_pachinko2_paddle_descend_limits_lane_config0, s_pachinko2_paddle_descend_limits_lane_config1, s_pachinko2_paddle_descend_limits_lane_config2,
-    s_pachinko2_paddle_descend_limits_lane_config3, s_pachinko2_paddle_descend_limits_lane_config4, s_pachinko2_paddle_descend_limits_lane_config5,
+extern const int s_pachinko2_paddle_descend_limits_lane_config5[2] = { 0xffffff98, 0xffffff68 };
+extern const int s_pachinko2_paddle_sweep_limits_lane_config5[2] = { 0x00000c00, 0x00000c00 };
+extern const int s_pachinko2_paddle_sweep_limits_lane_config2[2] = { 0x00002000, 0x00000800 };
+extern const int s_pachinko2_paddle_gather_targets_lane_config3[2] = { 0xffffffb0, 0xffffff70 };
+extern const int s_pachinko2_paddle_descend_limits_lane_config4[2] = { 0xffffff98, 0xffffff68 };
+extern const int s_pachinko2_paddle_gather_targets_lane_config4[2] = { 0xffffffb0, 0xffffff70 };
+extern const int s_pachinko2_paddle_gather_targets_lane_config2[2] = { 0xffffffb0, 0xffffff70 };
+extern const int s_pachinko2_paddle_gather_targets_lane_config1[2] = { 0xffffffb0, 0xffffff70 };
+extern const int s_pachinko2_paddle_gather_targets_lane_config0[2] = { 0xffffffb0, 0xffffff70 };
+extern const int s_pachinko2_paddle_gather_targets_lane_config5[2] = { 0xffffffb0, 0xffffff70 };
+extern const int s_pachinko2_paddle_sweep_limits_lane_config4[2] = { 0x00000c00, 0x00000c00 };
+extern const int s_pachinko2_paddle_sweep_limits_lane_config3[2] = { 0x00000c00, 0x00000c00 };
+extern const int s_pachinko2_paddle_sweep_limits_lane_config1[2] = { 0x00000c00, 0x00000c00 };
+extern const int s_pachinko2_paddle_sweep_limits_lane_config0[2] = { 0x00000c00, 0x00000c00 };
+extern const int s_pachinko2_paddle_descend_limits_lane_config3[2] = { 0xffffff80, 0xffffff80 };
+extern const int s_pachinko2_paddle_descend_limits_lane_config2[2] = { 0xffffffb8, 0xffffff58 };
+extern const int s_pachinko2_paddle_descend_limits_lane_config1[2] = { 0xffffff80, 0xffffff80 };
+extern const int s_pachinko2_paddle_descend_limits_lane_config0[2] = { 0xffffffb8, 0xffffff58 };
+const int* s_pachinko2_paddle_descend_limits[6] = {
+    s_pachinko2_paddle_descend_limits_lane_config0, s_pachinko2_paddle_descend_limits_lane_config1,
+    s_pachinko2_paddle_descend_limits_lane_config2, s_pachinko2_paddle_descend_limits_lane_config3,
+    s_pachinko2_paddle_descend_limits_lane_config4, s_pachinko2_paddle_descend_limits_lane_config5,
 };
-const int *s_pachinko2_paddle_sweep_limits[6] = {
-    s_pachinko2_paddle_sweep_limits_lane_config0, s_pachinko2_paddle_sweep_limits_lane_config1, s_pachinko2_paddle_sweep_limits_lane_config2,
-    s_pachinko2_paddle_sweep_limits_lane_config3, s_pachinko2_paddle_sweep_limits_lane_config4, s_pachinko2_paddle_sweep_limits_lane_config5,
+const int* s_pachinko2_paddle_sweep_limits[6] = {
+    s_pachinko2_paddle_sweep_limits_lane_config0, s_pachinko2_paddle_sweep_limits_lane_config1,
+    s_pachinko2_paddle_sweep_limits_lane_config2, s_pachinko2_paddle_sweep_limits_lane_config3,
+    s_pachinko2_paddle_sweep_limits_lane_config4, s_pachinko2_paddle_sweep_limits_lane_config5,
 };
-const unsigned short *s_pachinko2_cup_wait_frames_per_cup[2] = {
+const unsigned short* s_pachinko2_cup_wait_frames_per_cup[2] = {
     s_pachinko2_cup_wait_frames_cup0,
     s_pachinko2_cup_wait_frames_cup1,
 };
-const int *s_pachinko2_paddle_gather_targets[6] = {
-    s_pachinko2_paddle_gather_targets_lane_config0, s_pachinko2_paddle_gather_targets_lane_config1, s_pachinko2_paddle_gather_targets_lane_config2,
-    s_pachinko2_paddle_gather_targets_lane_config3, s_pachinko2_paddle_gather_targets_lane_config4, s_pachinko2_paddle_gather_targets_lane_config5,
+const int* s_pachinko2_paddle_gather_targets[6] = {
+    s_pachinko2_paddle_gather_targets_lane_config0, s_pachinko2_paddle_gather_targets_lane_config1,
+    s_pachinko2_paddle_gather_targets_lane_config2, s_pachinko2_paddle_gather_targets_lane_config3,
+    s_pachinko2_paddle_gather_targets_lane_config4, s_pachinko2_paddle_gather_targets_lane_config5,
 };
 
 extern Entry s_pachinko2_cup_state_table[];
@@ -398,19 +403,23 @@ extern int sound_play_if_not_active(int a, int b, int c, short d);
 extern int screen_x_to_pan(int a);
 extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
 
-dScMgPachinko2_c::~dScMgPachinko2_c() {}
+dScMgPachinko2_c::~dScMgPachinko2_c()
+{ }
 
-void dScMgPachinko2_c::cup_slot_draw_all() {
+void dScMgPachinko2_c::cup_slot_draw_all()
+{
     int i;
     for (i = 0; i < PACHINKO2_NUM_CUPS; i++) {
         if (m_cups[i].visible) {
-            mg_render_sprite_both(s_pachinko_pipe_sprites[m_cups[i].frame], m_cups[i].x >> 12,
-                                m_cups[i].y >> 12, -1, 2);
+            mg_render_sprite_both(
+                    s_pachinko_pipe_sprites[m_cups[i].frame], m_cups[i].x >> 12, m_cups[i].y >> 12, -1, 2
+            );
         }
     }
 }
 
-void dScMgPachinko2_c::cup_slot_reset_all() {
+void dScMgPachinko2_c::cup_slot_reset_all()
+{
     int i;
 
     for (i = 0; i < PACHINKO2_NUM_CUPS; i++) {
@@ -421,7 +430,8 @@ void dScMgPachinko2_c::cup_slot_reset_all() {
     }
 }
 
-void dScMgPachinko2_c::cup_pick_target(int k) {
+void dScMgPachinko2_c::cup_pick_target(int k)
+{
     int found = 0;
     int i;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
@@ -464,7 +474,8 @@ void dScMgPachinko2_c::cup_pick_target(int k) {
     }
 }
 
-void dScMgPachinko2_c::cup_state_decide(int n) {
+void dScMgPachinko2_c::cup_state_decide(int n)
+{
     int move_sideways;
     move_sideways = 0;
     if (PACHINKO_COIN_FLIP()) {
@@ -518,7 +529,8 @@ void dScMgPachinko2_c::cup_state_decide(int n) {
     m_cups[n].dir = 1;
 }
 
-void dScMgPachinko2_c::cup_state_hop_right(int i) {
+void dScMgPachinko2_c::cup_state_hop_right(int i)
+{
     int screen_x;
 
     if (m_cups[i].phase == 1) {
@@ -585,7 +597,8 @@ void dScMgPachinko2_c::cup_state_hop_right(int i) {
     m_cups[i].frame = s_pachinko2_cup_hop_right_start_frames[0];
 }
 
-void dScMgPachinko2_c::cup_state_hop_left(int i) {
+void dScMgPachinko2_c::cup_state_hop_left(int i)
+{
     int screen_x;
 
     if (m_cups[i].phase == 1) {
@@ -652,7 +665,8 @@ void dScMgPachinko2_c::cup_state_hop_left(int i) {
     m_cups[i].frame = s_pachinko2_cup_hop_left_start_frames[0];
 }
 
-void dScMgPachinko2_c::cup_state_wait(int k) {
+void dScMgPachinko2_c::cup_state_wait(int k)
+{
     if (m_cups[k].armed != 0) {
         m_cups[k].timer++;
         if (m_cups[k].timer >= s_pachinko2_cup_wait_times[m_cups[k].anim_step]) {
@@ -683,7 +697,8 @@ void dScMgPachinko2_c::cup_state_wait(int k) {
     }
 }
 
-void dScMgPachinko2_c::cup_state_init(int i) {
+void dScMgPachinko2_c::cup_state_init(int i)
+{
     m_cups[i].frame = CUP_IDLE_FRAME;
     m_cups[i].anim_step = 0;
     m_cups[i].timer = 0;
@@ -691,14 +706,16 @@ void dScMgPachinko2_c::cup_state_init(int i) {
     m_cups[i].state = CUP_WAIT;
 }
 
-void dScMgPachinko2_c::cup_draw_all() {
+void dScMgPachinko2_c::cup_draw_all()
+{
     for (int i = 0; i < PACHINKO2_NUM_CUPS; i++) {
         if (m_cups[i].active != 0)
             (this->*s_pachinko2_cup_state_table[m_cups[i].state].pmf)(i);
     }
 }
 
-void dScMgPachinko2_c::cup_show_all() {
+void dScMgPachinko2_c::cup_show_all()
+{
     int i;
     for (i = 0; i < PACHINKO2_NUM_CUPS; i++) {
         m_cups[i].active = 1;
@@ -713,7 +730,8 @@ void dScMgPachinko2_c::cup_show_all() {
     }
 }
 
-void dScMgPachinko2_c::cup_hide_all() {
+void dScMgPachinko2_c::cup_hide_all()
+{
     for (int i = 0; i < PACHINKO2_NUM_CUPS; i++) {
         m_cups[i].active = 0;
         m_cups[i].visible = 0;
@@ -721,7 +739,8 @@ void dScMgPachinko2_c::cup_hide_all() {
     }
 }
 
-void dScMgPachinko2_c::choose_lane_config() {
+void dScMgPachinko2_c::choose_lane_config()
+{
     s32 next_config;
     unsigned int config_offset;
     if (m_level != 0) {
@@ -738,16 +757,19 @@ void dScMgPachinko2_c::choose_lane_config() {
     m_lane_config = PACHINKO_RAND(PACHINKO2_NUM_LANE_CONFIGS);
 }
 
-void dScMgPachinko2_c::popup_draw_all() {
+void dScMgPachinko2_c::popup_draw_all()
+{
     for (int i = 0; i < PACHINKO2_NUM_POPUPS; i++) {
         if (m_score_pops[i].visible != 0) {
-            mg_draw_big_number(m_score_pops[i].x >> 12, m_score_pops[i].y >> 12, m_score_pops[i].score, -1,
-                             -1, 0, 0);
+            mg_draw_big_number(
+                    m_score_pops[i].x >> 12, m_score_pops[i].y >> 12, m_score_pops[i].score, -1, -1, 0, 0
+            );
         }
     }
 }
 
-void dScMgPachinko2_c::popup_update_all() {
+void dScMgPachinko2_c::popup_update_all()
+{
     for (int i = 0; i < PACHINKO2_NUM_POPUPS; i++) {
         if (m_score_pops[i].active != 0) {
             if (m_score_pops[i].settled == 0) {
@@ -767,7 +789,8 @@ void dScMgPachinko2_c::popup_update_all() {
     }
 }
 
-void dScMgPachinko2_c::popup_spawn(int ball_x, int ball_y, int value) {
+void dScMgPachinko2_c::popup_spawn(int ball_x, int ball_y, int value)
+{
     for (int i = 0; i < PACHINKO2_NUM_POPUPS; i++) {
         if (m_score_pops[i].active == 0) {
             m_score_pops[i].active = 1;
@@ -787,16 +810,23 @@ void dScMgPachinko2_c::popup_spawn(int ball_x, int ball_y, int value) {
     }
 }
 
-void dScMgPachinko2_c::spark_draw_all() {
+void dScMgPachinko2_c::spark_draw_all()
+{
     for (int i = 0; i < PACHINKO2_NUM_SPARKS; i++) {
         if (m_hit_fx[i].visible != 0) {
-            mg_render_sprite_both(s_pachinko2_spark_sprites[m_hit_fx[i].frame], m_hit_fx[i].x >> 12,
-                                m_hit_fx[i].y >> 12, -1, -1);
+            mg_render_sprite_both(
+                    s_pachinko2_spark_sprites[m_hit_fx[i].frame],
+                    m_hit_fx[i].x >> 12,
+                    m_hit_fx[i].y >> 12,
+                    -1,
+                    -1
+            );
         }
     }
 }
 
-void dScMgPachinko2_c::spark_update_all() {
+void dScMgPachinko2_c::spark_update_all()
+{
     for (int i = 0; i < PACHINKO2_NUM_SPARKS; i++) {
         if (m_hit_fx[i].active == 0)
             continue;
@@ -812,7 +842,8 @@ void dScMgPachinko2_c::spark_update_all() {
     }
 }
 
-void dScMgPachinko2_c::spark_spawn(int x, int y) {
+void dScMgPachinko2_c::spark_spawn(int x, int y)
+{
     int i = 0;
     do {
         if (m_hit_fx[i].active == 0) {
@@ -830,32 +861,36 @@ void dScMgPachinko2_c::spark_spawn(int x, int y) {
     } while (i < PACHINKO2_NUM_SPARKS);
 }
 
-void dScMgPachinko2_c::draw_score() {
+void dScMgPachinko2_c::draw_score()
+{
     if (m_phase < PACHINKO2_TIME_UP)
         return;
-    mg_draw_top_right_counter(mg_get_submitted_score(), 6 );
+    mg_draw_top_right_counter(mg_get_submitted_score(), 6);
 }
 
-void dScMgPachinko2_c::draw_top_record() {
+void dScMgPachinko2_c::draw_top_record()
+{
     if (m_phase < PACHINKO2_TIME_UP)
         return;
     mg_draw_top_left_counter(mg_get_top_record());
 }
 
-void dScMgPachinko2_c::start_round_end(int a) {
-    char *dst;
+void dScMgPachinko2_c::start_round_end(int a)
+{
+    char* dst;
 
     volatile unsigned short v;
     m_phase = PACHINKO2_RESULTS;
     m_end_timer = PACHINKO2_END_DELAY;
-    dst = (char *)G2S_GetBG2CharPtr();
+    dst = (char*)G2S_GetBG2CharPtr();
     v = 0;
     MI_CpuFill16(dst, v, PACHINKO2_BG2_BYTES);
     m_result = a;
     ball_clear_all();
 }
 
-void dScMgPachinko2_c::check_round_over() {
+void dScMgPachinko2_c::check_round_over()
+{
     int count;
     int i;
 
@@ -889,17 +924,20 @@ void dScMgPachinko2_c::check_round_over() {
     paddle_hide_all();
 }
 
-void dScMgPachinko2_c::paddle_draw_all() {
+void dScMgPachinko2_c::paddle_draw_all()
+{
     int i;
     for (i = 0; i < PACHINKO2_NUM_PADDLES; i++) {
         if (m_paddles[i].visible) {
-            mg_render_sprite_both(s_pachinko2_paddle_sprite, m_paddles[i].x >> 12, m_paddles[i].y >> 12,
-                                -1, -1);
+            mg_render_sprite_both(
+                    s_pachinko2_paddle_sprite, m_paddles[i].x >> 12, m_paddles[i].y >> 12, -1, -1
+            );
         }
     }
 }
 
-void dScMgPachinko2_c::paddle_hide_all() {
+void dScMgPachinko2_c::paddle_hide_all()
+{
     for (int i = 0; i < PACHINKO2_NUM_PADDLES; i++) {
         if (m_paddles[i].active != 0) {
             m_paddles[i].state = PADDLE_FLY_AWAY;
@@ -908,7 +946,8 @@ void dScMgPachinko2_c::paddle_hide_all() {
     }
 }
 
-void dScMgPachinko2_c::paddle_stop(int idx) {
+void dScMgPachinko2_c::paddle_stop(int idx)
+{
     if (m_paddles[idx].active == 0)
         return;
     m_paddles[idx].angle = 0;
@@ -917,7 +956,8 @@ void dScMgPachinko2_c::paddle_stop(int idx) {
     m_paddles[idx].state = PADDLE_GATHER;
 }
 
-void dScMgPachinko2_c::paddle_check_ball_hits(int idx) {
+void dScMgPachinko2_c::paddle_check_ball_hits(int idx)
+{
     if (m_paddles[idx].state == PADDLE_SPAWN)
         return;
     if (m_paddles[idx].state >= PADDLE_GATHER)
@@ -929,7 +969,8 @@ void dScMgPachinko2_c::paddle_check_ball_hits(int idx) {
                 if (m_balls[i].vy > FX32_CONST(2)) {
                     int dx = (m_paddles[idx].x - m_balls[i].x) >> 12;
                     int dy = (m_paddles[idx].y - m_balls[i].y) >> 12;
-                    if (dx >= -PADDLE_HIT_HALF_WIDTH && dx <= PADDLE_HIT_HALF_WIDTH && dy >= 0 && dy <= PADDLE_HIT_DEPTH) {
+                    if (dx >= -PADDLE_HIT_HALF_WIDTH && dx <= PADDLE_HIT_HALF_WIDTH && dy >= 0
+                        && dy <= PADDLE_HIT_DEPTH) {
                         if (dx >= -PADDLE_CATCH_HALF_WIDTH && dx <= PADDLE_CATCH_HALF_WIDTH) {
                             m_paddles[idx].balls_held++;
                             m_balls[i].visible = 0;
@@ -959,7 +1000,8 @@ void dScMgPachinko2_c::paddle_check_ball_hits(int idx) {
     }
 }
 
-void dScMgPachinko2_c::paddle_state_fly_away(int i) {
+void dScMgPachinko2_c::paddle_state_fly_away(int i)
+{
     int screen_y;
     u8 dir;
 
@@ -992,7 +1034,8 @@ void dScMgPachinko2_c::paddle_state_fly_away(int i) {
     }
 }
 
-void dScMgPachinko2_c::paddle_state_drop_balls(int idx) {
+void dScMgPachinko2_c::paddle_state_drop_balls(int idx)
+{
     if (m_paddles[idx].timer != 0) {
         m_paddles[idx].timer -= 1;
         if ((short)m_paddles[idx].timer < 0) {
@@ -1012,7 +1055,8 @@ void dScMgPachinko2_c::paddle_state_drop_balls(int idx) {
     }
 }
 
-void dScMgPachinko2_c::paddle_state_gather(int i) {
+void dScMgPachinko2_c::paddle_state_gather(int i)
+{
     if (m_paddles[i].timer != 0) {
         m_paddles[i].timer--;
         if ((s16)m_paddles[i].timer < 0)
@@ -1063,7 +1107,8 @@ void dScMgPachinko2_c::paddle_state_gather(int i) {
     }
 }
 
-void dScMgPachinko2_c::paddle_state_rise_home(int idx) {
+void dScMgPachinko2_c::paddle_state_rise_home(int idx)
+{
     if (m_paddles[idx].timer != 0) {
         m_paddles[idx].timer -= 1;
         return;
@@ -1080,7 +1125,8 @@ void dScMgPachinko2_c::paddle_state_rise_home(int idx) {
     m_paddles[idx].vy = m_paddles[idx].saved_vy;
 }
 
-void dScMgPachinko2_c::paddle_state_swing(int idx) {
+void dScMgPachinko2_c::paddle_state_swing(int idx)
+{
     m_paddles[idx].x += m_paddles[idx].vx;
 
     if (m_paddles[idx].swing == 0) {
@@ -1114,7 +1160,8 @@ void dScMgPachinko2_c::paddle_state_swing(int idx) {
     m_paddles[idx].vx = 0;
 }
 
-void dScMgPachinko2_c::paddle_state_fall_to_ground(int i) {
+void dScMgPachinko2_c::paddle_state_fall_to_ground(int i)
+{
     int screen_y;
     m_paddles[i].y += m_paddles[i].vy;
     screen_y = m_paddles[i].y >> 12;
@@ -1135,7 +1182,8 @@ void dScMgPachinko2_c::paddle_state_fall_to_ground(int i) {
     }
 }
 
-void dScMgPachinko2_c::paddle_state_knocked_down(int i) {
+void dScMgPachinko2_c::paddle_state_knocked_down(int i)
+{
     int distance_below_home;
     m_paddles[i].y += m_paddles[i].vy;
     distance_below_home = (m_paddles[i].y - m_paddles[i].home_y) >> 12;
@@ -1152,7 +1200,8 @@ void dScMgPachinko2_c::paddle_state_knocked_down(int i) {
     m_paddles[i].state = PADDLE_RISE_HOME;
 }
 
-void dScMgPachinko2_c::paddle_hit(int i) {
+void dScMgPachinko2_c::paddle_hit(int i)
+{
     if ((int)m_paddles[i].state >= PADDLE_KNOCKED_DOWN)
         return;
 
@@ -1180,8 +1229,10 @@ void dScMgPachinko2_c::paddle_hit(int i) {
     m_paddles[i].flip ^= 1;
 }
 
-void dScMgPachinko2_c::paddle_state_pause(int i) {
-    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+void dScMgPachinko2_c::paddle_state_pause(int i)
+{
+    m_paddles[i].sound
+            = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 
     if (m_paddles[i].timer != 0) {
         m_paddles[i].timer -= 1;
@@ -1196,7 +1247,8 @@ void dScMgPachinko2_c::paddle_state_pause(int i) {
         m_paddles[i].state = PADDLE_SWEEP;
 }
 
-void dScMgPachinko2_c::paddle_state_cross(int i) {
+void dScMgPachinko2_c::paddle_state_cross(int i)
+{
     int screen_x;
     int screen_y;
     u8 step;
@@ -1288,10 +1340,12 @@ void dScMgPachinko2_c::paddle_state_cross(int i) {
         }
     }
 
-    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+    m_paddles[i].sound
+            = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 }
 
-void dScMgPachinko2_c::paddle_state_weave(int i) {
+void dScMgPachinko2_c::paddle_state_weave(int i)
+{
     int screen_x;
     u8 dir;
 
@@ -1353,12 +1407,16 @@ void dScMgPachinko2_c::paddle_state_weave(int i) {
         }
     }
 
-    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+    m_paddles[i].sound
+            = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 }
 
-void dScMgPachinko2_c::paddle_state_orbit(int i) {
-    m_paddles[i].x = FX_MUL(FX_CosIdx(m_paddles[i].angle >> 4), FX32_CONST(PADDLE_ORBIT_RADIUS)) + FX32_CONST(128.0);
-    m_paddles[i].y = FX_MUL(FX_SinIdx(m_paddles[i].angle >> 4), FX32_CONST(PADDLE_ORBIT_RADIUS)) - FX32_CONST(128.0);
+void dScMgPachinko2_c::paddle_state_orbit(int i)
+{
+    m_paddles[i].x
+            = FX_MUL(FX_CosIdx(m_paddles[i].angle >> 4), FX32_CONST(PADDLE_ORBIT_RADIUS)) + FX32_CONST(128.0);
+    m_paddles[i].y
+            = FX_MUL(FX_SinIdx(m_paddles[i].angle >> 4), FX32_CONST(PADDLE_ORBIT_RADIUS)) - FX32_CONST(128.0);
 
     if (m_paddles[i].step != 0) {
         m_paddles[i].angle -= DEG(0.3515625);
@@ -1366,10 +1424,12 @@ void dScMgPachinko2_c::paddle_state_orbit(int i) {
         m_paddles[i].angle += DEG(0.3515625);
     }
 
-    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+    m_paddles[i].sound
+            = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 }
 
-void dScMgPachinko2_c::paddle_state_box_loop(int i) {
+void dScMgPachinko2_c::paddle_state_box_loop(int i)
+{
     int pos;
     u8 step;
 
@@ -1452,10 +1512,12 @@ void dScMgPachinko2_c::paddle_state_box_loop(int i) {
         }
     }
 
-    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+    m_paddles[i].sound
+            = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 }
 
-void dScMgPachinko2_c::paddle_state_sweep(int i) {
+void dScMgPachinko2_c::paddle_state_sweep(int i)
+{
     int screen_x;
     u8 dir;
 
@@ -1476,7 +1538,8 @@ void dScMgPachinko2_c::paddle_state_sweep(int i) {
             m_paddles[i].x = FX32_CONST(224);
             m_paddles[i].vx = 0;
             m_paddles[i].dir ^= 1;
-            m_paddles[i].timer = PACHINKO_RAND(PADDLE_SWEEP_JITTER_STEPS) * PADDLE_SWEEP_JITTER_UNIT + PADDLE_TURN_DELAY;
+            m_paddles[i].timer
+                    = PACHINKO_RAND(PADDLE_SWEEP_JITTER_STEPS) * PADDLE_SWEEP_JITTER_UNIT + PADDLE_TURN_DELAY;
             m_paddles[i].state = PADDLE_PAUSE;
         }
     } else {
@@ -1492,15 +1555,18 @@ void dScMgPachinko2_c::paddle_state_sweep(int i) {
             m_paddles[i].x = FX32_CONST(32);
             m_paddles[i].vx = 0;
             m_paddles[i].dir ^= 1;
-            m_paddles[i].timer = PACHINKO_RAND(PADDLE_SWEEP_JITTER_STEPS) * PADDLE_SWEEP_JITTER_UNIT + PADDLE_TURN_DELAY;
+            m_paddles[i].timer
+                    = PACHINKO_RAND(PADDLE_SWEEP_JITTER_STEPS) * PADDLE_SWEEP_JITTER_UNIT + PADDLE_TURN_DELAY;
             m_paddles[i].state = PADDLE_PAUSE;
         }
     }
 
-    m_paddles[i].sound = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
+    m_paddles[i].sound
+            = sound_play_if_not_active(m_paddles[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 0);
 }
 
-void dScMgPachinko2_c::paddle_state_descend(int i) {
+void dScMgPachinko2_c::paddle_state_descend(int i)
+{
     int limit;
 
     m_paddles[i].y += m_paddles[i].vy;
@@ -1561,7 +1627,8 @@ void dScMgPachinko2_c::paddle_state_descend(int i) {
     paddle_state_sweep(i);
 }
 
-void dScMgPachinko2_c::paddle_state_spawn(int idx) {
+void dScMgPachinko2_c::paddle_state_spawn(int idx)
+{
     int bit;
 
     if (m_paddles[idx].timer != 0) {
@@ -1616,11 +1683,20 @@ void dScMgPachinko2_c::paddle_state_spawn(int idx) {
     m_paddles[idx].balls_held = 0;
     m_paddles[idx].vy = FX32_CONST(2);
 
-    m_paddles[idx].sound =
-        sound_keep_looping_with_track_params(m_paddles[idx].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 4 , 0, 0, screen_x_to_pan(m_paddles[idx].x), 0);
+    m_paddles[idx].sound = sound_keep_looping_with_track_params(
+            m_paddles[idx].sound,
+            NCS_SEQARC_SYSTEM,
+            NCS_SE_MGM_JUGEM_FLOAT,
+            4,
+            0,
+            0,
+            screen_x_to_pan(m_paddles[idx].x),
+            0
+    );
 }
 
-void dScMgPachinko2_c::paddle_update_all() {
+void dScMgPachinko2_c::paddle_update_all()
+{
     for (int i = 0; i < PACHINKO2_NUM_PADDLES; i++) {
         if (m_paddles[i].active) {
             (this->*s_pachinko2_paddle_state_table[m_paddles[i].state])(i);
@@ -1629,7 +1705,8 @@ void dScMgPachinko2_c::paddle_update_all() {
     }
 }
 
-void dScMgPachinko2_c::paddle_spawn_for_lanes() {
+void dScMgPachinko2_c::paddle_spawn_for_lanes()
+{
     int n = s_pachinko2_paddle_count_per_lanes[m_lane_config];
     for (int i = 0; i < n; i++) {
         m_paddles[i].active = 1;
@@ -1644,16 +1721,18 @@ void dScMgPachinko2_c::paddle_spawn_for_lanes() {
     }
 }
 
-void dScMgPachinko2_c::paddle_clear_all() {
+void dScMgPachinko2_c::paddle_clear_all()
+{
     for (int i = 0; i < PACHINKO2_NUM_PADDLES; i++) {
         m_paddles[i].active = 0;
         m_paddles[i].visible = 0;
     }
 }
 
-void dScMgPachinko2_c::check_countdown_end() {
+void dScMgPachinko2_c::check_countdown_end()
+{
     volatile unsigned short v;
-    char *dst;
+    char* dst;
     if (m_countdown != 0)
         return;
     paddle_stop(0);
@@ -1661,20 +1740,22 @@ void dScMgPachinko2_c::check_countdown_end() {
     paddle_stop(PACHINKO2_NUM_PADDLES - 1);
     m_phase = PACHINKO2_TIME_UP;
     m_end_timer = PACHINKO2_END_DELAY;
-    dst = (char *)G2S_GetBG2CharPtr();
+    dst = (char*)G2S_GetBG2CharPtr();
     v = 0;
     MI_CpuFill16(dst, v, PACHINKO2_BG2_BYTES);
     m_result = 0;
     ball_clear_all();
 }
 
-void dScMgPachinko2_c::draw_countdown() {
+void dScMgPachinko2_c::draw_countdown()
+{
     if (m_countdown_shown == 0)
         return;
     mg_draw_top_center_counter(m_countdown);
 }
 
-void dScMgPachinko2_c::update_countdown() {
+void dScMgPachinko2_c::update_countdown()
+{
     if (m_countdown == 0)
         return;
     m_countdown_tick++;
@@ -1692,7 +1773,8 @@ void dScMgPachinko2_c::update_countdown() {
         m_countdown_shown = 0;
 }
 
-void dScMgPachinko2_c::clear_aim_line() {
+void dScMgPachinko2_c::clear_aim_line()
+{
     volatile unsigned short fill;
     int n = m_held_ball;
     int dx, dy;
@@ -1716,7 +1798,7 @@ void dScMgPachinko2_c::clear_aim_line() {
 
     m_held_ball = 0;
     {
-        char *dst = (char *)G2S_GetBG2CharPtr();
+        char* dst = (char*)G2S_GetBG2CharPtr();
         fill = 0;
         MI_CpuFill16(dst, fill, PACHINKO2_BG2_BYTES);
     }
@@ -1725,9 +1807,10 @@ void dScMgPachinko2_c::clear_aim_line() {
 #pragma push
 
 #pragma opt_loop_invariants off
-void dScMgPachinko2_c::plot_sub_bg2_pixels(int a1, int a2, int a3) {
+void dScMgPachinko2_c::plot_sub_bg2_pixels(int a1, int a2, int a3)
+{
     int i, j, x, lo, hi, col, row, yb, s;
-    u32 *bp;
+    u32* bp;
     s = a1;
     for (i = 0; i < PLOT_DOT_SIZE; i++) {
         x = a2 - 1 + i;
@@ -1738,15 +1821,16 @@ void dScMgPachinko2_c::plot_sub_bg2_pixels(int a1, int a2, int a3) {
             row = hi * 32;
             yb = s - 1;
             a1 = yb + j;
-            bp = (u32 *)G2S_GetBG2CharPtr();
-            u32 *cell = (u32 *)((char *)(bp + (row + (a1 >> 3)) * 8) + col);
+            bp = (u32*)G2S_GetBG2CharPtr();
+            u32* cell = (u32*)((char*)(bp + (row + (a1 >> 3)) * 8) + col);
             *cell |= a3 << ((a1 & PACHINKO2_TILE_PIXEL_MASK) * 4);
         }
     }
 }
 #pragma pop
 
-void dScMgPachinko2_c::draw_aim_line() {
+void dScMgPachinko2_c::draw_aim_line()
+{
     int k;
     int tx;
     int ty;
@@ -1763,7 +1847,7 @@ void dScMgPachinko2_c::draw_aim_line() {
         return;
     idx = m_held_ball - 1;
     if (m_balls[idx].x != m_balls[idx].prev_x || m_balls[idx].y != m_balls[idx].prev_y) {
-        char *dst = (char *)G2S_GetBG2CharPtr();
+        char* dst = (char*)G2S_GetBG2CharPtr();
         fill = 0;
         MI_CpuFill16(dst, fill, PACHINKO2_BG2_BYTES);
 
@@ -1874,7 +1958,8 @@ void dScMgPachinko2_c::draw_aim_line() {
     m_balls[idx].prev_y = m_balls[idx].y;
 }
 
-void dScMgPachinko2_c::ball_hit_at(int x, int z, int d) {
+void dScMgPachinko2_c::ball_hit_at(int x, int z, int d)
+{
     int i;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
         if (m_balls[i].active == 0) {
@@ -1898,7 +1983,8 @@ void dScMgPachinko2_c::ball_hit_at(int x, int z, int d) {
     }
 }
 
-void dScMgPachinko2_c::ball_bounce(int i) {
+void dScMgPachinko2_c::ball_bounce(int i)
+{
     m_balls[i].state = BALL_HOP;
     m_balls[i].vy = -m_balls[i].vy >> 2;
     m_balls[i].vx = 0;
@@ -1908,14 +1994,16 @@ void dScMgPachinko2_c::ball_bounce(int i) {
     play_bank2_at_screen_x(NCS_SE_MGM_BALL_GRND, m_balls[i].x);
 }
 
-void dScMgPachinko2_c::ball_clear_all() {
+void dScMgPachinko2_c::ball_clear_all()
+{
     for (int i = 0; i < PACHINKO2_NUM_BALLS; i++) {
         m_balls[i].visible = 0;
         m_balls[i].active = 0;
     }
 }
 
-void dScMgPachinko2_c::ball_draw_all() {
+void dScMgPachinko2_c::ball_draw_all()
+{
     int i;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
         if (m_balls[i].visible != 0) {
@@ -1925,14 +2013,16 @@ void dScMgPachinko2_c::ball_draw_all() {
             if (t != 0) {
                 mg_render_sprite_both(s_pachinko2_ball_count_sprites[t - 1], x, y, -1, -1);
             } else {
-                mg_render_sprite_both_scaled(s_pachinko2_ball_sprite, x, y, -1, -1, FX32_CONST(1.0),
-                                          m_balls[i].rotation);
+                mg_render_sprite_both_scaled(
+                        s_pachinko2_ball_sprite, x, y, -1, -1, FX32_CONST(1.0), m_balls[i].rotation
+                );
             }
         }
     }
 }
 
-void dScMgPachinko2_c::ball_update_all() {
+void dScMgPachinko2_c::ball_update_all()
+{
     int i;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
         if (m_balls[i].active != 0) {
@@ -1942,7 +2032,8 @@ void dScMgPachinko2_c::ball_update_all() {
     }
 }
 
-void dScMgPachinko2_c::start_countdown() {
+void dScMgPachinko2_c::start_countdown()
+{
     if (m_countdown_armed != 0)
         return;
     m_countdown = PACHINKO2_ROUND_SECONDS;
@@ -1951,7 +2042,8 @@ void dScMgPachinko2_c::start_countdown() {
     m_countdown_armed++;
 }
 
-void dScMgPachinko2_c::ball_state_wait_grab(int i) {
+void dScMgPachinko2_c::ball_state_wait_grab(int i)
+{
     u8 slot;
     int touched;
     int dx, dy;
@@ -1973,7 +2065,8 @@ void dScMgPachinko2_c::ball_state_wait_grab(int i) {
     draw_aim_line();
 }
 
-void dScMgPachinko2_c::ball_state_aim(int i) {
+void dScMgPachinko2_c::ball_state_aim(int i)
+{
     int idx = g_active_player_slot;
 
     if (g_touch_info[idx].held != 0) {
@@ -1985,7 +2078,7 @@ void dScMgPachinko2_c::ball_state_aim(int i) {
         int sq;
         int prev;
 
-        int tx = ((volatile u8 *)&g_touch_info->x)[idx * 4];
+        int tx = ((volatile u8*)&g_touch_info->x)[idx * 4];
         int ty = g_touch_info[idx].y;
 
         this->m_balls[i].x = this->m_balls[i].px + (tx << 12);
@@ -2005,8 +2098,7 @@ void dScMgPachinko2_c::ball_state_aim(int i) {
             this->m_balls[i].y = FX32_CONST(8);
         }
         {
-            int nx =
-                (this->m_balls[i].x >> 12) - ((volatile u8 *)&g_touch_info->x)[g_active_player_slot * 4];
+            int nx = (this->m_balls[i].x >> 12) - ((volatile u8*)&g_touch_info->x)[g_active_player_slot * 4];
             int ny = (this->m_balls[i].y >> 12) - g_touch_info[idx].y;
             this->m_balls[i].px = nx << 12;
             this->m_balls[i].py = ny << 12;
@@ -2020,9 +2112,13 @@ void dScMgPachinko2_c::ball_state_aim(int i) {
         this->m_balls[i].prev_dist = sq;
         if (sq > prev) {
             if (sq > prev + BALL_PULL_FAST_DELTA) {
-                this->m_balls[i].sound = sound_play_if_not_active(this->m_balls[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_PCH_HIKU, 0);
+                this->m_balls[i].sound = sound_play_if_not_active(
+                        this->m_balls[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_PCH_HIKU, 0
+                );
             } else {
-                this->m_balls[i].sound = sound_play_if_not_active(this->m_balls[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_PCH_TAME, 0);
+                this->m_balls[i].sound = sound_play_if_not_active(
+                        this->m_balls[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_PCH_TAME, 0
+                );
             }
         }
     } else {
@@ -2073,7 +2169,8 @@ void dScMgPachinko2_c::ball_state_aim(int i) {
     draw_aim_line();
 }
 
-void dScMgPachinko2_c::ball_state_flying(int i) {
+void dScMgPachinko2_c::ball_state_flying(int i)
+{
     int screen_x, screen_y;
 
     if (FX_SinIdx((u16)m_balls[i].angle >> 4) <= 0) {
@@ -2146,7 +2243,8 @@ void dScMgPachinko2_c::ball_state_flying(int i) {
     }
 }
 
-void dScMgPachinko2_c::ball_state_tumble(int i) {
+void dScMgPachinko2_c::ball_state_tumble(int i)
+{
     int screen_x, screen_y;
     m_balls[i].x += m_balls[i].vx;
     m_balls[i].y += m_balls[i].vy;
@@ -2165,7 +2263,8 @@ void dScMgPachinko2_c::ball_state_tumble(int i) {
         ball_bounce(i);
 }
 
-void dScMgPachinko2_c::ball_state_hop(int i) {
+void dScMgPachinko2_c::ball_state_hop(int i)
+{
     int prev_vy;
     int screen_x;
     int screen_y;
@@ -2205,7 +2304,8 @@ void dScMgPachinko2_c::ball_state_hop(int i) {
     }
 }
 
-void dScMgPachinko2_c::ball_state_walk_off(int i) {
+void dScMgPachinko2_c::ball_state_walk_off(int i)
+{
     m_balls[i].timer++;
     if (m_balls[i].timer >= BALL_WALK_TICKS) {
         m_balls[i].timer = 0;
@@ -2225,12 +2325,14 @@ void dScMgPachinko2_c::ball_state_walk_off(int i) {
         m_balls[i].state = BALL_REMOVE;
 }
 
-void dScMgPachinko2_c::ball_state_remove(int idx) {
+void dScMgPachinko2_c::ball_state_remove(int idx)
+{
     m_balls[idx].active = 0;
     m_balls[idx].visible = 0;
 }
 
-void dScMgPachinko2_c::ball_state_scored(int i) {
+void dScMgPachinko2_c::ball_state_scored(int i)
+{
     m_balls[i].x += m_balls[i].vx;
     m_balls[i].y += m_balls[i].vy;
     m_balls[i].gravity += BALL_GRAVITY_STEP;
@@ -2253,7 +2355,8 @@ void dScMgPachinko2_c::ball_state_scored(int i) {
     ball_bounce(i);
 }
 
-void dScMgPachinko2_c::update_next_ball() {
+void dScMgPachinko2_c::update_next_ball()
+{
     int i;
     if (m_next_ball_delay == 0)
         return;
@@ -2293,7 +2396,8 @@ void dScMgPachinko2_c::update_next_ball() {
     }
 }
 
-void dScMgPachinko2_c::reset_round() {
+void dScMgPachinko2_c::reset_round()
+{
     int i;
     int j;
     m_phase = PACHINKO2_SETUP;
@@ -2326,8 +2430,9 @@ void dScMgPachinko2_c::reset_round() {
     cup_hide_all();
 }
 
-void dScMgPachinko2_c::start_round(int n) {
-    const dScMgPachinko2_c *ro = this;
+void dScMgPachinko2_c::start_round(int n)
+{
+    const dScMgPachinko2_c* ro = this;
 
     m_phase = PACHINKO2_SETUP;
     if (n == MG_STATE_RESULTS) {
@@ -2343,7 +2448,8 @@ void dScMgPachinko2_c::start_round(int n) {
     reset_round();
 }
 
-s32 dScMgPachinko2_c::Render() {
+s32 dScMgPachinko2_c::Render()
+{
     draw_top_record();
     draw_score();
     draw_countdown();
@@ -2355,63 +2461,65 @@ s32 dScMgPachinko2_c::Render() {
     return 1;
 }
 
-s32 dScMgPachinko2_c::Behavior() {
+s32 dScMgPachinko2_c::Behavior()
+{
     switch (m_phase) {
-    case PACHINKO2_SETUP:
-        choose_lane_config();
-        paddle_spawn_for_lanes();
-        cup_show_all();
-        m_next_ball_delay = PACHINKO2_FIRST_BALL_DELAY;
-        m_phase = PACHINKO2_PLAY;
-        break;
-    case PACHINKO2_PLAY:
-        if (m_prompt_blink_count == 0) {
-            m_prompt_enabled = 1;
-            m_prompt_blink_count = 1;
-            m_prompt_blink_timer = 0;
-        }
-        update_countdown();
-        start_countdown();
-        update_next_ball();
-        ball_update_all();
-        paddle_update_all();
-        cup_draw_all();
-        spark_update_all();
-        check_countdown_end();
-        break;
-    case PACHINKO2_TIME_UP:
-        ball_update_all();
-        paddle_update_all();
-        cup_draw_all();
-        spark_update_all();
-        check_round_over();
-        popup_update_all();
-        break;
-    case PACHINKO2_RESULTS:
-        ball_update_all();
-        paddle_update_all();
-        cup_draw_all();
-        popup_update_all();
-        if (m_end_timer != 0) {
-            m_end_timer--;
-            if ((s16)m_end_timer <= 0) {
-                mg_set_shared_state(MG_STATE_RESULTS);
-                m_prompt_enabled = 0;
+        case PACHINKO2_SETUP:
+            choose_lane_config();
+            paddle_spawn_for_lanes();
+            cup_show_all();
+            m_next_ball_delay = PACHINKO2_FIRST_BALL_DELAY;
+            m_phase = PACHINKO2_PLAY;
+            break;
+        case PACHINKO2_PLAY:
+            if (m_prompt_blink_count == 0) {
+                m_prompt_enabled = 1;
+                m_prompt_blink_count = 1;
+                m_prompt_blink_timer = 0;
             }
-        }
-        break;
+            update_countdown();
+            start_countdown();
+            update_next_ball();
+            ball_update_all();
+            paddle_update_all();
+            cup_draw_all();
+            spark_update_all();
+            check_countdown_end();
+            break;
+        case PACHINKO2_TIME_UP:
+            ball_update_all();
+            paddle_update_all();
+            cup_draw_all();
+            spark_update_all();
+            check_round_over();
+            popup_update_all();
+            break;
+        case PACHINKO2_RESULTS:
+            ball_update_all();
+            paddle_update_all();
+            cup_draw_all();
+            popup_update_all();
+            if (m_end_timer != 0) {
+                m_end_timer--;
+                if ((s16)m_end_timer <= 0) {
+                    mg_set_shared_state(MG_STATE_RESULTS);
+                    m_prompt_enabled = 0;
+                }
+            }
+            break;
     }
     return 1;
 }
 
-s32 dScMgPachinko2_c::init_resources() {
-    char *b;
-    char *dst;
+s32 dScMgPachinko2_c::init_resources()
+{
+    char* b;
+    char* dst;
     volatile u16 fill;
     volatile u16 tile;
-    void *obj_char;
-    void *obj_pltt;
-    void *f;
+    void* obj_char;
+    void* obj_pltt;
+    void* f;
     int n;
     int y;
     int x;
@@ -2420,8 +2528,9 @@ s32 dScMgPachinko2_c::init_resources() {
     G2_SetBG3Priority(1);
     G2_BG3Mosaic(0);
     G2_SetBG3Offset(0, 0);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                         GX_BG_CHARBASE_0x10000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x10000
+    );
 
     f = load_file(ASSET_D_2D_MG_BG_PACHINKO_UP_NCG_BIN);
     decompress_lz16(f, G2_GetBG3CharPtr());
@@ -2444,17 +2553,18 @@ s32 dScMgPachinko2_c::init_resources() {
     G2S_SetBG2Priority(0);
     G2S_BG2Mosaic(0);
     G2S_SetBG2Offset(0, 0);
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
-                          GX_BG_CHARBASE_0x18000);
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000, GX_BG_CHARBASE_0x18000
+    );
 
-    b = (char *)G2S_GetBG2CharPtr();
+    b = (char*)G2S_GetBG2CharPtr();
     fill = 0;
     MI_CpuFill16(b, fill, PACHINKO2_BG2_BYTES);
 
     n = 0;
     for (y = 0; y < PACHINKO2_SCREEN_ROWS; y++) {
         for (x = 0; x < PACHINKO2_SCREEN_COLS; x++) {
-            dst = (char *)((u16 *)G2S_GetBG2ScrPtr() + x + y * 0x20);
+            dst = (char*)((u16*)G2S_GetBG2ScrPtr() + x + y * 0x20);
             tile = n;
             MI_CpuFill16(dst, tile, sizeof(u16));
             n++;
@@ -2463,11 +2573,12 @@ s32 dScMgPachinko2_c::init_resources() {
 
     init_brush(0, MG_BRUSH_BG2, 0);
 
-    G2S_SetBG3Priority(2) ;
+    G2S_SetBG3Priority(2);
     G2S_BG3Mosaic(0);
     G2S_SetBG3Offset(0, 0);
-    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
-                          GX_BG_CHARBASE_0x08000);
+    G2S_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000, GX_BG_CHARBASE_0x08000
+    );
 
     f = load_file(ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN);
     decompress_lz16(f, G2S_GetBG3CharPtr());
@@ -2484,8 +2595,13 @@ s32 dScMgPachinko2_c::init_resources() {
     G2S_SetBG0Priority(1);
     G2S_BG0Mosaic(0);
     G2S_SetBG0Offset(0, 0);
-    G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000,
-                      GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
+    G2S_SetBG0Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x3000,
+            GX_BG_CHARBASE_0x08000,
+            GX_BG_EXTPLTT_01
+    );
 
     f = load_file(ASSET_D_2D_HEI_TOP_DOWN_NSC_BIN);
     GXS_LoadBG0Scr(f, 0, PACHINKO2_SCREEN_BYTES);
@@ -2508,32 +2624,33 @@ s32 dScMgPachinko2_c::init_resources() {
     return 1;
 }
 
-dScMgPachinko2_c *d_sc_mg_pachinko2_c_class_init(void) {
+dScMgPachinko2_c* d_sc_mg_pachinko2_c_class_init(void)
+{
     return new dScMgPachinko2_c;
 }
 
-BaseSpawnInfo<dScMgPachinko2_c> g_profile_mg_tamaire = {d_sc_mg_pachinko2_c_class_init, 0x171, 0x171};
+BaseSpawnInfo<dScMgPachinko2_c> g_profile_mg_tamaire = { d_sc_mg_pachinko2_c_class_init, 0x171, 0x171 };
 
 Entry s_pachinko2_ball_state_table[8] = {
-    {&dScMgPachinko2_c::ball_state_wait_grab}, {&dScMgPachinko2_c::ball_state_aim},
-    {&dScMgPachinko2_c::ball_state_flying},   {&dScMgPachinko2_c::ball_state_tumble},
-    {&dScMgPachinko2_c::ball_state_hop},      {&dScMgPachinko2_c::ball_state_walk_off},
-    {&dScMgPachinko2_c::ball_state_remove},   {&dScMgPachinko2_c::ball_state_scored},
+    { &dScMgPachinko2_c::ball_state_wait_grab }, { &dScMgPachinko2_c::ball_state_aim },
+    { &dScMgPachinko2_c::ball_state_flying },    { &dScMgPachinko2_c::ball_state_tumble },
+    { &dScMgPachinko2_c::ball_state_hop },       { &dScMgPachinko2_c::ball_state_walk_off },
+    { &dScMgPachinko2_c::ball_state_remove },    { &dScMgPachinko2_c::ball_state_scored },
 };
 PMF s_pachinko2_paddle_state_table[15] = {
-    &dScMgPachinko2_c::paddle_state_spawn,       &dScMgPachinko2_c::paddle_state_descend,
-    &dScMgPachinko2_c::paddle_state_sweep,       &dScMgPachinko2_c::paddle_state_box_loop,
-    &dScMgPachinko2_c::paddle_state_orbit,       &dScMgPachinko2_c::paddle_state_weave,
-    &dScMgPachinko2_c::paddle_state_cross,       &dScMgPachinko2_c::paddle_state_pause,
+    &dScMgPachinko2_c::paddle_state_spawn,        &dScMgPachinko2_c::paddle_state_descend,
+    &dScMgPachinko2_c::paddle_state_sweep,        &dScMgPachinko2_c::paddle_state_box_loop,
+    &dScMgPachinko2_c::paddle_state_orbit,        &dScMgPachinko2_c::paddle_state_weave,
+    &dScMgPachinko2_c::paddle_state_cross,        &dScMgPachinko2_c::paddle_state_pause,
     &dScMgPachinko2_c::paddle_state_knocked_down, &dScMgPachinko2_c::paddle_state_fall_to_ground,
-    &dScMgPachinko2_c::paddle_state_swing,       &dScMgPachinko2_c::paddle_state_rise_home,
-    &dScMgPachinko2_c::paddle_state_gather,      &dScMgPachinko2_c::paddle_state_drop_balls,
+    &dScMgPachinko2_c::paddle_state_swing,        &dScMgPachinko2_c::paddle_state_rise_home,
+    &dScMgPachinko2_c::paddle_state_gather,       &dScMgPachinko2_c::paddle_state_drop_balls,
     &dScMgPachinko2_c::paddle_state_fly_away,
 };
 Entry s_pachinko2_cup_state_table[5] = {
-    {&dScMgPachinko2_c::cup_state_init},    {&dScMgPachinko2_c::cup_state_wait},
-    {&dScMgPachinko2_c::cup_state_hop_left}, {&dScMgPachinko2_c::cup_state_hop_right},
-    {&dScMgPachinko2_c::cup_state_decide},
+    { &dScMgPachinko2_c::cup_state_init },     { &dScMgPachinko2_c::cup_state_wait },
+    { &dScMgPachinko2_c::cup_state_hop_left }, { &dScMgPachinko2_c::cup_state_hop_right },
+    { &dScMgPachinko2_c::cup_state_decide },
 };
 
 int s_panel_puzzle3[4];

@@ -26,19 +26,19 @@ struct Ov007Camera;
 #define NORMALS_PER_CELL 2
 
 typedef struct Ov007Mesh {
-    VecFx32 *verts;
-    Ov007Grid *grid;
+    VecFx32* verts;
+    Ov007Grid* grid;
 
-    Ov007Link **cell_links;
+    Ov007Link** cell_links;
     Ov007MeshParams params;
     s16 cell_width;
     s16 cell_height;
-    Vector316 *face_normals;
-    Vector316 *vertex_normals;
-    int *tex_offset_s;
-    int *tex_offset_t;
+    Vector316* face_normals;
+    Vector316* vertex_normals;
+    int* tex_offset_s;
+    int* tex_offset_t;
 #ifdef __cplusplus
-    int pick_vertex(struct Ov007Camera *camera, int x, int y, int max_dist);
+    int pick_vertex(struct Ov007Camera* camera, int x, int y, int max_dist);
 #endif
 } Ov007Mesh;
 
@@ -49,7 +49,7 @@ struct Ov007Texture;
 #define NORMALS_PER_CELL 2
 
 typedef struct Ov007MeshMaterial {
-    struct Ov007Texture *texture;
+    struct Ov007Texture* texture;
     s32 tex_s;
     s32 tex_t;
     s32 warp_s;
@@ -85,13 +85,13 @@ typedef char Ov007MeshWaveParamsSizeMustBe0x14[sizeof(Ov007MeshWaveParams) == 0x
 typedef struct Ov007MeshWave {
     int frame;
     int delay;
-    Ov007MenuState *waves[4];
-    Ov007MeshWaveParams *params;
+    Ov007MenuState* waves[4];
+    Ov007MeshWaveParams* params;
 #ifdef __cplusplus
-    static Ov007MeshWave *create(Ov007MeshWaveParams *params);
+    static Ov007MeshWave* create(Ov007MeshWaveParams* params);
     void destroy();
-    void Step(Ov007Mesh *mesh, int i);
-    void Update(Ov007Mesh *mesh);
+    void Step(Ov007Mesh* mesh, int i);
+    void Update(Ov007Mesh* mesh);
 #endif
 } Ov007MeshWave;
 

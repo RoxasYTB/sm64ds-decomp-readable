@@ -43,7 +43,7 @@ typedef struct Ov007Sprite {
     s32 polygon_attr;
     u16 frameCount;
     u16 frame;
-    void **frames;
+    void** frames;
     u16 repeat_u;
     u16 repeat_v;
     s32 tex_repeat;
@@ -56,16 +56,16 @@ typedef struct Ov007Sprite {
     u8 shadow_alpha_drop;
     u8 shadow_polygon_id;
     VecFx16 shadow_offset;
-    u16 *tilemap;
+    u16* tilemap;
 #ifdef __cplusplus
     void destroy();
     void Draw();
-    void draw_quad(u16 color, int alpha, int polygon_id, int flags, s16 *offset);
-    void draw_relative(Ov007Sprite *child, struct Ov007Camera *camera);
+    void draw_quad(u16 color, int alpha, int polygon_id, int flags, s16* offset);
+    void draw_relative(Ov007Sprite* child, struct Ov007Camera* camera);
     void load_transform();
-    void place_in_world(Ov007Camera *camera);
-    void size_for_camera(Ov007Camera *camera);
-    void size_relative(Ov007Sprite *sprite, struct Ov007Camera *camera);
+    void place_in_world(Ov007Camera* camera);
+    void size_for_camera(Ov007Camera* camera);
+    void size_relative(Ov007Sprite* sprite, struct Ov007Camera* camera);
 #endif
 } Ov007Sprite;
 
@@ -77,7 +77,7 @@ extern "C" {
 
 struct Ov007Camera;
 
-Ov007Sprite *sprite_create(int frameCount);
+Ov007Sprite* sprite_create(int frameCount);
 
 #ifdef __cplusplus
 }

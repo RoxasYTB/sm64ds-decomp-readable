@@ -28,25 +28,20 @@
 
 extern ModelFile g_feather_model_file;
 extern unsigned char g_game_mode;
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 
-daFeather_c *da_feather_c_class_init(void) {
+daFeather_c* da_feather_c_class_init(void)
+{
     return new daFeather_c();
 }
 
 extern "C" SpawnInfo<daFeather_c> g_profile_feather = {
-    da_feather_c_class_init,
-    0x0159,
-    0x0159,
-    0x00000002,
-    0x00060000,
-    0x00200000,
-    0x01000000,
-    0x01000000,
+    da_feather_c_class_init, 0x0159, 0x0159, 0x00000002, 0x00060000, 0x00200000, 0x01000000, 0x01000000,
 };
 
-int daFeather_c::init_resources() {
-    BMDFile *bmd;
+int daFeather_c::init_resources()
+{
+    BMDFile* bmd;
     int b;
 
     bmd = dExtSimpleModel_c::load_file(g_feather_model_file);
@@ -72,18 +67,21 @@ int daFeather_c::init_resources() {
     return 1;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-static inline int IsVsMode(void) {
+static inline int IsVsMode(void)
+{
     return g_game_mode == GAME_MODE_VS;
 }
 
-int daFeather_c::Behavior() {
+int daFeather_c::Behavior()
+{
     {
         if (!IsVsMode()) {
-            daPly_c *p = closest_player();
+            daPly_c* p = closest_player();
             if (p->param1 != PLAYER_CHAR_MARIO || p->is_collecting_cap() != 0) {
                 small_poof_dust();
                 mark_for_destruction();
@@ -122,10 +120,10 @@ int daFeather_c::Behavior() {
 
     u32 id = md_cc_ac_c.other_owner;
     if (id != 0) {
-        dActor_c *a = dActor_c::find_with_id(id);
+        dActor_c* a = dActor_c::find_with_id(id);
         if (a != 0) {
             if (is_player_actor(a)) {
-                ((daPly_c *)a)->init_wing_feathers(true);
+                ((daPly_c*)a)->init_wing_feathers(true);
                 Particle::System::new_simple(PTCL_ITEM_VANISH, m_pos.x, m_pos.y, m_pos.z);
                 mark_for_destruction();
                 return 1;
@@ -139,7 +137,8 @@ int daFeather_c::Behavior() {
     return 1;
 }
 
-int daFeather_c::Render() {
+int daFeather_c::Render()
+{
     u8 b = m_life_timer;
     if (b < FEATHER_BLINK_FRAMES && (b & 1) != 0)
         return 1;
@@ -147,12 +146,14 @@ int daFeather_c::Render() {
     return 1;
 }
 
-int daFeather_c::cleanup_resources() {
+int daFeather_c::cleanup_resources()
+{
     g_feather_model_file.Release();
     return 1;
 }
 
-void daFeather_c::update_model_and_shadow() {
+void daFeather_c::update_model_and_shadow()
+{
     Vector3 pos;
     Vector3 v;
     int b;
@@ -170,7 +171,9 @@ void daFeather_c::update_model_and_shadow() {
         m_shadow_mtx.t.x = m_pos.x >> 3;
         m_shadow_mtx.t.y = m_pos.y >> 3;
         m_shadow_mtx.t.z = m_pos.z >> 3;
-        drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, FX32_CONST(150), FX32_CONST(800), FEATHER_SHADOW_ALPHA);
+        drop_shadow_rad_height(
+                m_shadow_model, m_shadow_mtx, FX32_CONST(150), FX32_CONST(800), FEATHER_SHADOW_ALPHA
+        );
         return;
     }
 

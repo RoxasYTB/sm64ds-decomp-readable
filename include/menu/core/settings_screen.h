@@ -29,19 +29,18 @@ typedef struct Ov007BootArgs {
     u8 level1_d_stars[MENU_NUM_FILES];
     char pad_9b;
 
-    void *messages;
+    void* messages;
 #ifdef __cplusplus
     void draw_sound_and_backlight_text();
 #endif
 } Ov007BootArgs;
 
-typedef char
-    Ov007BootArgsMessagesMustBeAt0x9c[(int)&((Ov007BootArgs *)0)->messages == 0x9c ? 1 : -1];
+typedef char Ov007BootArgsMessagesMustBeAt0x9c[(int)&((Ov007BootArgs*)0)->messages == 0x9c ? 1 : -1];
 
 typedef char Ov007BootArgsSizeMustBe0xa0[sizeof(Ov007BootArgs) == 0xa0 ? 1 : -1];
 
 typedef struct Ov007Settings {
-    Ov007BootArgs *boot_args;
+    Ov007BootArgs* boot_args;
 
     s16 star_counts[MENU_NUM_FILES];
     char pad_0a[0x2d];
@@ -64,7 +63,7 @@ struct Ov007MenuHooks {
     int file_release;
     int (*callback)(int id);
 #ifdef __cplusplus
-    int start_menu(Ov007BootArgs *boot_args);
+    int start_menu(Ov007BootArgs* boot_args);
 #endif
 };
 

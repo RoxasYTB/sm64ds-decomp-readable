@@ -11,12 +11,13 @@
 struct dScMgTrampoline2_c : dScMgD3DBase_c {
     typedef void (dScMgTrampoline2_c::*State)();
 
-    virtual ~dScMgTrampoline2_c() {}
+    virtual ~dScMgTrampoline2_c()
+    { }
     virtual void start_round(int arg);
-    virtual int  can_end_state(int mode);
-    virtual int  on_graph_callback0();
-    virtual int  on_graph_callback2();
-    virtual int  on_graph_callback3();
+    virtual int can_end_state(int mode);
+    virtual int on_graph_callback0();
+    virtual int on_graph_callback2();
+    virtual int on_graph_callback3();
     virtual void paint_square(int cx, int cy, int colour, int size);
 
     void state_done();
@@ -41,8 +42,8 @@ struct dScMgTrampoline2_c : dScMgD3DBase_c {
     Jump2Popup m_popups[0xa];
     Trmp2Spinner m_spinners[0x14];
     u32 mParticleID;
-    int m_ramp;                
-    u8  pad_7acc[0x4];
+    int m_ramp;
+    u8 pad_7acc[0x4];
     TrmpScorePopup m_score_popups[5];
     int m_timer;
     int m_pattern;
@@ -51,12 +52,12 @@ struct dScMgTrampoline2_c : dScMgD3DBase_c {
     int m_script_done;
     int m_wave_step;
     Vec2S m_touch;
-    Vec2S m_touch_start;        
-    s16 m_input_enabled;        
-    u8  pad_7ba6[2];
+    Vec2S m_touch_start;
+    s16 m_input_enabled;
+    u8 pad_7ba6[2];
     s16 m_round_over;
-    u8  m_touching;
-    u8  m_touch_released;
+    u8 m_touching;
+    u8 m_touch_released;
 
     s32 init_resources();
     s32 cleanup_resources();
@@ -64,8 +65,7 @@ struct dScMgTrampoline2_c : dScMgD3DBase_c {
     s32 Render();
 };
 
-typedef char
-    DScMgTrampoline2CStateSizeMustBe0x8[sizeof(dScMgTrampoline2_c::State) == 0x8 ? 1 : -1];
+typedef char DScMgTrampoline2CStateSizeMustBe0x8[sizeof(dScMgTrampoline2_c::State) == 0x8 ? 1 : -1];
 typedef char DScMgTrampoline2CSizeMustBe0x7bac[sizeof(dScMgTrampoline2_c) == 0x7bac ? 1 : -1];
 
 #endif

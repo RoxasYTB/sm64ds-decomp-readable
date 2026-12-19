@@ -23,16 +23,18 @@ extern ModelFile gda_bg_snwmn_big_snowman_head_model_file;
 extern TexSeqFile gda_bg_snwmn_big_snowman_smile_texture_sequence_file;
 extern Vector3 s_big_snowman_body_offset;
 
-daBgSnwmn_c *da_bg_snwmn_c_class_init() {
+daBgSnwmn_c* da_bg_snwmn_c_class_init()
+{
     return new daBgSnwmn_c();
 }
 
-extern "C" SpawnInfo<daBgSnwmn_c> g_profile_big_snowman = {
-    da_bg_snwmn_c_class_init, 0x0110, 0x0083, 3, 1, 0x0012c000, 0x01000000, 0x00001000};
+extern "C" SpawnInfo<daBgSnwmn_c> g_profile_big_snowman
+        = { da_bg_snwmn_c_class_init, 0x0110, 0x0083, 3, 1, 0x0012c000, 0x01000000, 0x00001000 };
 
-s32 daBgSnwmn_c::init_resources() {
+s32 daBgSnwmn_c::init_resources()
+{
     Vector3 pos;
-    void *model;
+    void* model;
 
     if (is_star_collected_in_level(SUBLEVEL_SNOW_MT, 5) == 0) {
         dActor_c::spawn(ACTOR_BIG_SNOWMAN_HEAD, 0, m_pos, &m_angle, m_area_id, -1);
@@ -40,20 +42,30 @@ s32 daBgSnwmn_c::init_resources() {
     }
 
     model = dExtSimpleModel_c::load_file(gda_bg_snwmn_big_snowman_head_model_file);
-    m_model1.set_file((BMDFile *)model, 1, 1);
+    m_model1.set_file((BMDFile*)model, 1, 1);
     model = dExtSimpleModel_c::load_file(gda_bg_snwmn_big_snowman_body_model_file);
-    m_model2.set_file((BMDFile *)model, 1, 1);
+    m_model2.set_file((BMDFile*)model, 1, 1);
 
     dExtAnmTexPat_c::load_file(gda_bg_snwmn_big_snowman_smile_texture_sequence_file);
-    dExtAnmTexPat_c::prepare(*(BMDFile *)gda_bg_snwmn_big_snowman_head_model_file.file_ptr,
-                             *(BTPFile *)gda_bg_snwmn_big_snowman_smile_texture_sequence_file.file_ptr);
-    m_tex_seq.set_file(*(BTPFile *)gda_bg_snwmn_big_snowman_smile_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE,
-                    0);
+    dExtAnmTexPat_c::prepare(
+            *(BMDFile*)gda_bg_snwmn_big_snowman_head_model_file.file_ptr,
+            *(BTPFile*)gda_bg_snwmn_big_snowman_smile_texture_sequence_file.file_ptr
+    );
+    m_tex_seq.set_file(
+            *(BTPFile*)gda_bg_snwmn_big_snowman_smile_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+    );
 
     if (m_shadow.init_cylinder() == 0)
         return 0;
 
-    m_cyl_clsn.Init(this, s_big_snowman_body_offset, FX32_CONST(195), FX32_CONST(380), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    m_cyl_clsn.Init(
+            this,
+            s_big_snowman_body_offset,
+            FX32_CONST(195),
+            FX32_CONST(380),
+            DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT,
+            0
+    );
 
     pos.x = m_pos.x;
     pos.y = m_pos.y;
@@ -75,7 +87,8 @@ s32 daBgSnwmn_c::init_resources() {
     return 1;
 }
 
-s32 daBgSnwmn_c::Behavior() {
+s32 daBgSnwmn_c::Behavior()
+{
     m_tex_seq.Advance();
     m_cyl_clsn.set_pos_relative_to_actor(s_big_snowman_body_offset);
     m_cyl_clsn.clear();
@@ -83,23 +96,27 @@ s32 daBgSnwmn_c::Behavior() {
     return 1;
 }
 
-s32 daBgSnwmn_c::Render() {
+s32 daBgSnwmn_c::Render()
+{
     m_tex_seq.Update(m_model1.data);
     m_model1.Render(&m_scale);
     m_model2.Render(&m_scale);
     return 1;
 }
 
-void daBgSnwmn_c::on_pending_destroy() {}
+void daBgSnwmn_c::on_pending_destroy()
+{ }
 
-s32 daBgSnwmn_c::cleanup_resources() {
+s32 daBgSnwmn_c::cleanup_resources()
+{
     gda_bg_snwmn_big_snowman_head_model_file.Release();
     gda_bg_snwmn_big_snowman_body_model_file.Release();
     gda_bg_snwmn_big_snowman_smile_texture_sequence_file.Release();
     return 1;
 }
 
-void daBgSnwmn_c::update_model_transform() {
+void daBgSnwmn_c::update_model_transform()
+{
     matrix4_x3_from_rotation_y(&m_model1.mat4x3, m_angle.y);
     m_model1.mat4x3.t.x = m_pos.x >> 3;
     m_model1.mat4x3.t.y = (m_pos.y + FX32_CONST(315)) >> 3;

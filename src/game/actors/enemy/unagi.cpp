@@ -83,7 +83,7 @@ int AngleDiff(int a, int b);
 int sublevel_to_level(int sub);
 }
 int is_star_collected(int level, int star);
-void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
+void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
 
 struct MorayRenderStep {
     s32 pad_00;
@@ -92,24 +92,24 @@ struct MorayRenderStep {
 };
 
 MorayRenderStep s_moray_render_steps[6] = {
-    {0, 0, 1}, {0, 0, 1}, {0, 0, 1}, {0, 0, 1}, {0, 0, -1}, {0, 0, 0},
+    { 0, 0, 1 }, { 0, 0, 1 }, { 0, 0, 1 }, { 0, 0, 1 }, { 0, 0, -1 }, { 0, 0, 0 },
 };
 
 daMoray_c::~daMoray_c()
-{
-}
+{ }
 
-void daMoray_c::update_hit_cylinders() {
+void daMoray_c::update_hit_cylinders()
+{
     Vector3 va;
     Vector3 vb;
     Vector3 out;
     Vector3 hv;
     int r4;
-    dActor_c *p;
+    dActor_c* p;
     int t;
     u32 id;
     int idx;
-    int *px;
+    int* px;
 
     va.x = this->m_pos.x;
     va.y = this->m_pos.y;
@@ -163,17 +163,20 @@ void daMoray_c::update_hit_cylinders() {
     MTX_MultVec43(&vb, &g_scratch_mtx, &out);
 
     {
-        int *p448 = &this->m_segment_pos[0].x;
-        int *p44c = &this->m_segment_pos[0].y;
-        int *p450 = &this->m_segment_pos[0].z;
+        int* p448 = &this->m_segment_pos[0].x;
+        int* p44c = &this->m_segment_pos[0].y;
+        int* p450 = &this->m_segment_pos[0].z;
         int idx2 = this->m_cyl_segment;
-        ((int *)((char *)p448 + idx2 * sizeof(Vector3)))[0] = ((int *)((char *)p448 + idx2 * sizeof(Vector3)))[0] + out.x;
+        ((int*)((char*)p448 + idx2 * sizeof(Vector3)))[0]
+                = ((int*)((char*)p448 + idx2 * sizeof(Vector3)))[0] + out.x;
         idx2 = this->m_cyl_segment;
-        ((int *)((char *)p44c + idx2 * sizeof(Vector3)))[0] = ((int *)((char *)p44c + idx2 * sizeof(Vector3)))[0] + out.y;
+        ((int*)((char*)p44c + idx2 * sizeof(Vector3)))[0]
+                = ((int*)((char*)p44c + idx2 * sizeof(Vector3)))[0] + out.y;
         idx2 = this->m_cyl_segment;
-        ((int *)((char *)p450 + idx2 * sizeof(Vector3)))[0] = ((int *)((char *)p450 + idx2 * sizeof(Vector3)))[0] + out.z;
+        ((int*)((char*)p450 + idx2 * sizeof(Vector3)))[0]
+                = ((int*)((char*)p450 + idx2 * sizeof(Vector3)))[0] + out.z;
         idx2 = this->m_cyl_segment;
-        px = (int *)((char *)p448 + idx2 * sizeof(Vector3));
+        px = (int*)((char*)p448 + idx2 * sizeof(Vector3));
         this->md_cc_ac_pos_c1.pos.x = px[0];
         this->md_cc_ac_pos_c1.pos.y = px[1];
         this->md_cc_ac_pos_c1.pos.z = px[2];
@@ -194,10 +197,11 @@ void daMoray_c::update_hit_cylinders() {
     hv.x = this->m_pos.x;
     hv.y = this->m_pos.y;
     hv.z = this->m_pos.z;
-    ((daPly_c *)p)->Hurt(hv, MORAY_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c*)p)->Hurt(hv, MORAY_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
-int daMoray_c::state_retreat_main() {
+int daMoray_c::state_retreat_main()
+{
     if (this->m_state_timer == 0) {
         this->m_horz_speed = 0;
         this->m_prev_angle.x = this->m_init_angle_x;
@@ -211,13 +215,15 @@ int daMoray_c::state_retreat_main() {
     return 1;
 }
 
-int daMoray_c::state_retreat_init() {
+int daMoray_c::state_retreat_init()
+{
     this->m_state_timer = MORAY_STATE_RETREAT_INIT_STATE_TIMER_FRAMES;
     this->m_horz_speed = FX32_CONST(20);
     return 1;
 }
 
-int daMoray_c::state_path_swim_main() {
+int daMoray_c::state_path_swim_main()
+{
     PathPtr path;
     Vector3 node;
     Vector3 diff;
@@ -256,16 +262,24 @@ int daMoray_c::state_path_swim_main() {
     return 1;
 }
 
-int daMoray_c::state_path_swim_init() {
-    this->m_blend_anm_model.set_anim(*(BCAFile *)g_moray_swim_animation_file.file_ptr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+int daMoray_c::state_path_swim_init()
+{
+    this->m_blend_anm_model.set_anim(
+            *(BCAFile*)g_moray_swim_animation_file.file_ptr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0
+    );
     return 1;
 }
 
-int daMoray_c::state_lunge_main() {
+int daMoray_c::state_lunge_main()
+{
     Vector3 local_offset;
     Vector3 world_target;
-    local_offset.x = 0; local_offset.y = 0; local_offset.z = 0;
-    world_target.x = 0; world_target.y = 0; world_target.z = 0;
+    local_offset.x = 0;
+    local_offset.y = 0;
+    local_offset.z = 0;
+    world_target.x = 0;
+    world_target.y = 0;
+    world_target.z = 0;
     unsigned int frame = (unsigned int)this->m_blend_anm_model.curr_frame << 4 >> 16;
     if (frame >= MORAY_STAR_ANIM_FIRST && frame <= MORAY_STAR_ANIM_LAST) {
         if (g_current_star_id == 1) {
@@ -288,18 +302,25 @@ int daMoray_c::state_lunge_main() {
     return 1;
 }
 
-int daMoray_c::state_lunge_init() {
-    this->m_blend_anm_model.set_anim(*(BCAFile *)g_moray_search_animation_file.file_ptr, MORAY_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE,
-                                 0);
+int daMoray_c::state_lunge_init()
+{
+    this->m_blend_anm_model.set_anim(
+            *(BCAFile*)g_moray_search_animation_file.file_ptr, MORAY_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0
+    );
     play_bank3_sound_at_position(NCS_SE_SCT_UTU_VOICE, &this->m_cam_space_pos);
     return 1;
 }
 
-int daMoray_c::state_swim_out_main() {
+int daMoray_c::state_swim_out_main()
+{
     Vector3 local_offset;
     Vector3 world_target;
-    local_offset.x = 0; local_offset.y = 0; local_offset.z = 0;
-    world_target.x = 0; world_target.y = 0; world_target.z = 0;
+    local_offset.x = 0;
+    local_offset.y = 0;
+    local_offset.z = 0;
+    world_target.x = 0;
+    world_target.y = 0;
+    world_target.z = 0;
     local_offset.z = FX32_CONST(1900);
     matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_angle.y);
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, this->m_angle.x);
@@ -315,17 +336,21 @@ int daMoray_c::state_swim_out_main() {
     return 1;
 }
 
-int daMoray_c::state_swim_out_init() {
+int daMoray_c::state_swim_out_init()
+{
     this->m_unused_idle_word = 0;
     play_bank3_sound_at_position(NCS_SE_SCT_UTU_VOICE, &this->m_cam_space_pos);
-    this->m_blend_anm_model.set_anim(*(BCAFile *)g_moray_swim_start_animation_file.file_ptr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    this->m_blend_anm_model.set_anim(
+            *(BCAFile*)g_moray_swim_start_animation_file.file_ptr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0
+    );
     return 1;
 }
 
 #pragma push
 #pragma opt_propagation off
-int daMoray_c::state_den_wait_main() {
-    daPly_c *player;
+int daMoray_c::state_den_wait_main()
+{
+    daPly_c* player;
     Vector3 player_pos;
     Vector3 local;
     Vector3 world;
@@ -346,7 +371,7 @@ int daMoray_c::state_den_wait_main() {
 
     player = this->closest_player();
     if (player != 0) {
-        const Vector3 *pos = &player->m_pos;
+        const Vector3* pos = &player->m_pos;
         player_pos.x = pos->x;
         player_pos.y = pos->y;
         player_pos.z = pos->z;
@@ -391,26 +416,31 @@ int daMoray_c::state_den_wait_main() {
 }
 #pragma pop
 
-int daMoray_c::state_den_wait_init() {
+int daMoray_c::state_den_wait_init()
+{
     this->m_unused_idle_word = 0;
-    this->m_blend_anm_model.set_anim(*(BCAFile *)g_moray_swim_start_animation_file.file_ptr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    this->m_blend_anm_model.set_anim(
+            *(BCAFile*)g_moray_swim_start_animation_file.file_ptr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0
+    );
     return 1;
 }
 
-int daMoray_c::set_state(State *state) {
+int daMoray_c::set_state(State* state)
+{
     this->m_state = state;
-    const daMoray_c::State *installed = this->m_state;
+    const daMoray_c::State* installed = this->m_state;
     if (installed->init == 0)
         return 1;
     return (this->*installed->init)();
 }
 
-void daMoray_c::update_pose() {
+void daMoray_c::update_pose()
+{
     Vector3 local_offset;
     Vector3 world_target;
     Vector3 asr;
-    Matrix4x3 *model_mtx;
-    dActor_c *star;
+    Matrix4x3* model_mtx;
+    dActor_c* star;
     u32 star_unique_id;
 
     vec3_asr(&asr, &this->m_pos, MORAY_POS_SHIFT);
@@ -424,16 +454,23 @@ void daMoray_c::update_pose() {
     world_target.z = 0;
     matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_angle.y);
     MTX_MultVec43(&local_offset, &g_scratch_mtx, &world_target);
-    matrix4_x3_from_translation(&g_scratch_mtx, (this->m_pos.x + world_target.x) >> 3, this->m_pos.y >> 3,
-                              (this->m_pos.z + world_target.z) >> 3);
-    matrix4_x3_apply_in_place_to_rotation_zxy_ext(&g_scratch_mtx, this->m_angle.x, this->m_angle.y,
-                                           this->m_angle.z);
+    matrix4_x3_from_translation(
+            &g_scratch_mtx,
+            (this->m_pos.x + world_target.x) >> 3,
+            this->m_pos.y >> 3,
+            (this->m_pos.z + world_target.z) >> 3
+    );
+    matrix4_x3_apply_in_place_to_rotation_zxy_ext(
+            &g_scratch_mtx, this->m_angle.x, this->m_angle.y, this->m_angle.z
+    );
     this->m_blend_anm_model.mat4x3 = g_scratch_mtx;
-    approach_linear(this->m_segment_angle[6], this->m_segment_angle[MORAY_SEGMENT_TARGET], MORAY_SEGMENT_TURN_STEP);
+    approach_linear(
+            this->m_segment_angle[6], this->m_segment_angle[MORAY_SEGMENT_TARGET], MORAY_SEGMENT_TURN_STEP
+    );
     model_mtx = &this->m_blend_anm_model.mat4x3;
     this->m_segment_angle[5] = this->m_segment_angle[6];
     for (int i = 0; i < MORAY_NUM_SEGMENT_POS; i++) {
-        Matrix4x3 *dst;
+        Matrix4x3* dst;
         m_segment_pos[i].x = 0;
         m_segment_pos[i].y = 0;
         m_segment_pos[i].z = 0;
@@ -441,7 +478,7 @@ void daMoray_c::update_pose() {
         *dst = *model_mtx;
         MTX_Concat43(&m_blend_anm_model.data.transforms[i], dst, dst);
 
-        Vector3 &pos = m_segment_pos[i];
+        Vector3& pos = m_segment_pos[i];
         pos.x = dst->t.x;
         pos.y = dst->t.y;
         pos.z = dst->t.z;
@@ -460,10 +497,15 @@ void daMoray_c::update_pose() {
     this->m_star_pos.x = 0;
     this->m_star_pos.y = 0;
     this->m_star_pos.z = 0;
-    MTX_Concat43(&this->m_blend_anm_model.data.transforms[MORAY_STAR_JOINT], &this->m_blend_anm_model.mat4x3,
-                 &this->m_star_mtx);
+    MTX_Concat43(
+            &this->m_blend_anm_model.data.transforms[MORAY_STAR_JOINT],
+            &this->m_blend_anm_model.mat4x3,
+            &this->m_star_mtx
+    );
     matrix4_x3_from_translation(&g_scratch_mtx, FX32_CONST(40), 0, 0);
-    matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, DEG(90), -DEG(180), this->m_star_spin_angle);
+    matrix4_x3_apply_in_place_to_rotation_xyz_ext(
+            &g_scratch_mtx, DEG(90), -DEG(180), this->m_star_spin_angle
+    );
     MTX_Concat43(&g_scratch_mtx, &this->m_star_mtx, &this->m_star_mtx);
     g_scratch_mtx = this->m_star_mtx;
     this->m_star_pos.x = g_scratch_mtx.t.x;
@@ -485,21 +527,20 @@ s32 daMoray_c::cleanup_resources()
 }
 
 void daMoray_c::on_pending_destroy()
-{
-}
+{ }
 
 s32 daMoray_c::Render()
 {
     int i;
-    MorayRenderStep *step;
-    ModelBone *bone;
+    MorayRenderStep* step;
+    ModelBone* bone;
 
     m_blend_anm_model.update_bones_only();
     bone = m_blend_anm_model.data.bones + 1;
     step = s_moray_render_steps;
     for (i = 1; i < MORAY_NUM_SEGMENT_POS; i++) {
         s16 movement = m_segment_angle[i];
-        u16 *angle = &bone->rot_z;
+        u16* angle = &bone->rot_z;
         *angle = *angle + (u16)(s16)(movement * step->angle_scale);
         step++;
         bone++;
@@ -511,7 +552,7 @@ s32 daMoray_c::Render()
 
 s32 daMoray_c::Behavior()
 {
-    dActor_c *star;
+    dActor_c* star;
     unsigned star_unique_id;
 
     dec_if_above0_short(&m_state_timer);
@@ -528,7 +569,7 @@ s32 daMoray_c::Behavior()
         star = find_with_id(star_unique_id);
         if (star != 0) {
             if (m_variant == 1) {
-                daPly_c *player = closest_player();
+                daPly_c* player = closest_player();
                 if (player != 0 && vec3_dist(&m_star_pos, &player->m_pos) < FX32_CONST(250)) {
                     star->mark_for_destruction();
                     spawn(ACTOR_STAR, m_star_param | MORAY_STAR_PARAM_RELEASE, m_star_pos, 0, m_area_id, -1);
@@ -563,11 +604,11 @@ s32 daMoray_c::init_resources()
     Vector3 cyl_offset1;
     Vector3 cyl_offset2;
     int i;
-    void *file;
-    dActor_c *spawned;
+    void* file;
+    dActor_c* spawned;
 
     file = dExtSimpleModel_c::load_file(g_moray_model_file);
-    m_blend_anm_model.set_file((BMDFile *)file, 1, -1);
+    m_blend_anm_model.set_file((BMDFile*)file, 1, -1);
     dExtFrameCtrl_c::load_file(g_moray_search_animation_file);
     dExtFrameCtrl_c::load_file(g_moray_swim_animation_file);
     dExtFrameCtrl_c::load_file(g_moray_swim_start_animation_file);
@@ -593,7 +634,9 @@ s32 daMoray_c::init_resources()
     cyl_offset1.x = s_moray_cylinder_offset.x;
     cyl_offset1.y = s_moray_cylinder_offset.y;
     cyl_offset1.z = s_moray_cylinder_offset.z;
-    md_cc_ac_pos_c1.Init(this, cyl_offset1, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    md_cc_ac_pos_c1.Init(
+            this, cyl_offset1, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0
+    );
     cyl_offset2.x = s_moray_cylinder_offset.x;
     cyl_offset2.y = s_moray_cylinder_offset.y;
     cyl_offset2.z = s_moray_cylinder_offset.z;
@@ -618,7 +661,8 @@ s32 daMoray_c::init_resources()
         } else {
             return 0;
         }
-    } else if (g_current_star_id == MORAY_STAR_INDEX_2 || is_star_collected(sublevel_to_level(SUBLEVEL_KAIZOKU_IRIE), MORAY_STAR_INDEX_2) == 0) {
+    } else if (g_current_star_id == MORAY_STAR_INDEX_2
+               || is_star_collected(sublevel_to_level(SUBLEVEL_KAIZOKU_IRIE), MORAY_STAR_INDEX_2) == 0) {
         if (m_variant == MORAY_VARIANT_STAR_2) {
             spawned = spawn(ACTOR_STAR, m_star_param | MORAY_STAR_PARAM_HELD, m_pos, 0, m_area_id, -1);
             if (spawned != 0) {
@@ -658,15 +702,16 @@ s32 daMoray_c::init_resources()
     return 1;
 }
 
-daMoray_c *da_moray_c_class_init() {
+daMoray_c* da_moray_c_class_init()
+{
     return new daMoray_c;
 }
 
-extern "C" SpawnInfo<daMoray_c> g_profile_moray = {
-    da_moray_c_class_init, 242, 98, 0x00000000, 0x00000000, 0x003e8000, 0x01f40000, 0x01f40000};
+extern "C" SpawnInfo<daMoray_c> g_profile_moray
+        = { da_moray_c_class_init, 242, 98, 0x00000000, 0x00000000, 0x003e8000, 0x01f40000, 0x01f40000 };
 
 #pragma explicit_zero_data on
-extern "C" u32 s_moray_zero_data[3] = {0, 0, 0};
+extern "C" u32 s_moray_zero_data[3] = { 0, 0, 0 };
 #pragma explicit_zero_data off
 
 ModelFile g_moray_model_file(ASSET_MORAY_BMD);
@@ -674,11 +719,10 @@ AnimFile g_moray_search_animation_file(ASSET_MORAY_SEARCH_BCA);
 AnimFile g_moray_swim_animation_file(ASSET_MORAY_SWIM_BCA);
 AnimFile g_moray_swim_start_animation_file(ASSET_MORAY_SWIM_START_BCA);
 
-daMoray_c::State s_den_wait_state = {&daMoray_c::state_den_wait_init, &daMoray_c::state_den_wait_main};
-daMoray_c::State s_lunge_state = {&daMoray_c::state_lunge_init, &daMoray_c::state_lunge_main};
-daMoray_c::State s_swim_out_state = {&daMoray_c::state_swim_out_init, &daMoray_c::state_swim_out_main};
-daMoray_c::State s_path_swim_state = {&daMoray_c::state_path_swim_init,
-                                        &daMoray_c::state_path_swim_main};
-daMoray_c::State s_retreat_state = {&daMoray_c::state_retreat_init, &daMoray_c::state_retreat_main};
+daMoray_c::State s_den_wait_state = { &daMoray_c::state_den_wait_init, &daMoray_c::state_den_wait_main };
+daMoray_c::State s_lunge_state = { &daMoray_c::state_lunge_init, &daMoray_c::state_lunge_main };
+daMoray_c::State s_swim_out_state = { &daMoray_c::state_swim_out_init, &daMoray_c::state_swim_out_main };
+daMoray_c::State s_path_swim_state = { &daMoray_c::state_path_swim_init, &daMoray_c::state_path_swim_main };
+daMoray_c::State s_retreat_state = { &daMoray_c::state_retreat_init, &daMoray_c::state_retreat_main };
 
 VecFx32 s_moray_cylinder_offset;

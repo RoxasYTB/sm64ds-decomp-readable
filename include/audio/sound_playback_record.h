@@ -8,7 +8,6 @@ struct SoundPlayerRecord {
     u32 m_playable_seq_count;
 };
 
-typedef char SoundPlayerRecordSizeMustBe0x1c[
-    sizeof(struct SoundPlayerRecord) == 0x1c ? 1 : -1];
+typedef char SoundPlayerRecordSizeMustBe0x1c[sizeof(struct SoundPlayerRecord) == 0x1c ? 1 : -1];
 
 #endif

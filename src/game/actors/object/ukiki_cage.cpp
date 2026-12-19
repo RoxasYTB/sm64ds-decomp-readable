@@ -1,4 +1,7 @@
-enum DAObjHmBsktAssetId { ASSET_HM_BASKET_BMD = 0x0618, ASSET_HM_BASKET_KCL = 0x0619 };
+enum DAObjHmBsktAssetId {
+    ASSET_HM_BASKET_BMD = 0x0618,
+    ASSET_HM_BASKET_KCL = 0x0619
+};
 
 #include "engine/collision/surface_params.h"
 #include "game/actors/object/ukiki_cage.h"
@@ -23,12 +26,14 @@ extern ClsnFile g_hm_basket_collision_file;
 extern ModelFile g_hm_basket_model_file;
 extern CLPSBlock s_obj_hm_bskt_clps;
 
-daObjHmBskt_c *da_obj_hm_bskt_c_class_init() {
+daObjHmBskt_c* da_obj_hm_bskt_c_class_init()
+{
     return new daObjHmBskt_c();
 }
 
-s32 daObjHmBskt_c::init_resources() {
-    BMDFile *model_file = dExtSimpleModel_c::load_file(g_hm_basket_model_file);
+s32 daObjHmBskt_c::init_resources()
+{
+    BMDFile* model_file = dExtSimpleModel_c::load_file(g_hm_basket_model_file);
     m_model.set_file(model_file, 1, -1);
 
     m_vert_accel = 0;
@@ -42,7 +47,7 @@ s32 daObjHmBskt_c::init_resources() {
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
-    KCLFile *clsn_file = dBgW_Kc::load_file(g_hm_basket_collision_file);
+    KCLFile* clsn_file = dBgW_Kc::load_file(g_hm_basket_collision_file);
     m_mesh_collider.set_file(clsn_file, m_clsn_mat, OBJ_HM_BSKT_CLSN_SCALE, m_angle.y, s_obj_hm_bskt_clps);
 
     Vector3 star_pos;
@@ -50,12 +55,20 @@ s32 daObjHmBskt_c::init_resources() {
     star_pos.y = m_pos.y;
     star_pos.z = m_pos.z;
     star_pos.y += FX32_CONST(60);
-    m_star_actor = dActor_c::spawn(ACTOR_STAR, (u8)(param1 & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_HELD, star_pos, 0, m_area_id, -1);
+    m_star_actor = dActor_c::spawn(
+            ACTOR_STAR,
+            (u8)(param1 & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_HELD,
+            star_pos,
+            0,
+            m_area_id,
+            -1
+    );
 
     return 1;
 }
 
-s32 daObjHmBskt_c::Behavior() {
+s32 daObjHmBskt_c::Behavior()
+{
     is_clsn_in_range_on_screen(0, 0);
     m_angle.y = m_angle.y + m_horz_speed;
 
@@ -66,7 +79,7 @@ s32 daObjHmBskt_c::Behavior() {
 
         Vector3 pos = m_pos;
         pos.y += FX32_CONST(60);
-        dActor_c *star = m_star_actor;
+        dActor_c* star = m_star_actor;
         star->m_pos.x = pos.x;
         star->m_pos.y = pos.y;
         star->m_pos.z = pos.z;
@@ -75,14 +88,16 @@ s32 daObjHmBskt_c::Behavior() {
     return 1;
 }
 
-s32 daObjHmBskt_c::Render() {
+s32 daObjHmBskt_c::Render()
+{
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjHmBskt_c::cleanup_resources() {
+s32 daObjHmBskt_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
@@ -91,7 +106,8 @@ s32 daObjHmBskt_c::cleanup_resources() {
     return 1;
 }
 
-void daObjHmBskt_c::check_landing(dBgCh_Actr *clsn) {
+void daObjHmBskt_c::check_landing(dBgCh_Actr* clsn)
+{
     d_bg_ch_actr_update_continuous_veneer(clsn);
     if (!clsn->is_on_ground())
         return;
@@ -100,7 +116,14 @@ void daObjHmBskt_c::check_landing(dBgCh_Actr *clsn) {
     int pz = m_pos.z;
     int py = m_pos.y + FX32_CONST(150);
     Vector3 p(px, py, pz);
-    dActor_c::spawn(ACTOR_STAR, (unsigned char)(param1 & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_RELEASED, p, 0, m_area_id, -1);
+    dActor_c::spawn(
+            ACTOR_STAR,
+            (unsigned char)(param1 & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_RELEASED,
+            p,
+            0,
+            m_area_id,
+            -1
+    );
     Particle::System::new_simple(PTCL_BLOCK_BREAK_A, m_pos.x, m_pos.y, m_pos.z);
     Particle::System::new_simple(PTCL_BLOCK_BREAK_B, m_pos.x, m_pos.y, m_pos.z);
     mark_for_destruction();

@@ -14,7 +14,11 @@ struct ZeroVector3s {
     short y;
     short z;
 
-    ZeroVector3s() : x(0), y(0), z(0) {}
+    ZeroVector3s()
+        : x(0)
+        , y(0)
+        , z(0)
+    { }
     ~ZeroVector3s();
 };
 

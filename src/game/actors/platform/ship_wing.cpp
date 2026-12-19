@@ -1,4 +1,6 @@
-enum DAObjRcHaneAssetId { ASSET_RC_HANE_BMD = 0x06a6 };
+enum DAObjRcHaneAssetId {
+    ASSET_RC_HANE_BMD = 0x06a6
+};
 
 #include "game/actor/spawn_params.h"
 #include "game/game_common.h"
@@ -20,12 +22,14 @@ enum DAObjRcHaneAssetId { ASSET_RC_HANE_BMD = 0x06a6 };
 
 extern ModelFile g_rc_hane_model_file;
 
-daObjRc_Hane_c *da_obj_rc_hane_c_class_init() {
+daObjRc_Hane_c* da_obj_rc_hane_c_class_init()
+{
     return new daObjRc_Hane_c();
 }
 
-s32 daObjRc_Hane_c::init_resources() {
-    BMDFile *file = dExtSimpleModel_c::load_file(g_rc_hane_model_file);
+s32 daObjRc_Hane_c::init_resources()
+{
+    BMDFile* file = dExtSimpleModel_c::load_file(g_rc_hane_model_file);
     m_model.set_file(file, 1, -1);
 
     m_reverse_motion = param1 & 1;
@@ -43,7 +47,8 @@ s32 daObjRc_Hane_c::init_resources() {
     return 1;
 }
 
-s32 daObjRc_Hane_c::Behavior() {
+s32 daObjRc_Hane_c::Behavior()
+{
     s16 a = mFrame << 10;
     if (m_reverse_motion == 0) {
         m_angle.y = m_base_angle_y + FX_MUL(FX_SinIdx((u16)a >> 4), OBJ_RC_HANE_YAW_SWING);
@@ -66,12 +71,14 @@ s32 daObjRc_Hane_c::Behavior() {
     return 1;
 }
 
-s32 daObjRc_Hane_c::Render() {
+s32 daObjRc_Hane_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-void daObjRc_Hane_c::update_model_transform() {
+void daObjRc_Hane_c::update_model_transform()
+{
     Vector3 v;
 
     vec3_asr(&v, &m_pos, OBJ_RC_HANE_POS_SHIFT);
@@ -84,7 +91,8 @@ void daObjRc_Hane_c::update_model_transform() {
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-s32 daObjRc_Hane_c::cleanup_resources() {
+s32 daObjRc_Hane_c::cleanup_resources()
+{
     g_rc_hane_model_file.Release();
     return 1;
 }
@@ -92,4 +100,5 @@ s32 daObjRc_Hane_c::cleanup_resources() {
 ModelFile g_rc_hane_model_file(ASSET_RC_HANE_BMD);
 
 extern "C" SpawnInfo<daObjRc_Hane_c> g_profile_rc_hane = {
-    da_obj_rc_hane_c_class_init, 125, 255, 0x00000002, 0x00000000, 0x001f4000, 0x01f40000, 0x01f40000};
+    da_obj_rc_hane_c_class_init, 125, 255, 0x00000002, 0x00000000, 0x001f4000, 0x01f40000, 0x01f40000
+};

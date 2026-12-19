@@ -6,7 +6,8 @@
 
 #define GX_DMA_NOT_USE ((u32)~0)
 
-static inline void GXi_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size) {
+static inline void GXi_DmaCopy16(u32 dmaNo, const void* src, void* dest, u32 size)
+{
     if (dmaNo != GX_DMA_NOT_USE) {
         MI_DmaCopy16(dmaNo, src, dest, size);
     } else {
@@ -14,7 +15,8 @@ static inline void GXi_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 siz
     }
 }
 
-static inline void GXi_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
+static inline void GXi_DmaCopy32(u32 dmaNo, const void* src, void* dest, u32 size)
+{
     if (dmaNo != GX_DMA_NOT_USE) {
         MI_DmaCopy32(dmaNo, src, dest, size);
     } else {
@@ -22,8 +24,9 @@ static inline void GXi_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 siz
     }
 }
 
-static inline void GXi_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size,
-                                      MIDmaCallback callback, void *arg) {
+static inline void
+GXi_DmaCopy32Async(u32 dmaNo, const void* src, void* dest, u32 size, MIDmaCallback callback, void* arg)
+{
     if (dmaNo != GX_DMA_NOT_USE) {
         MI_DmaCopy32Async(dmaNo, src, dest, size, callback, arg);
     } else {
@@ -31,7 +34,8 @@ static inline void GXi_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u3
     }
 }
 
-static inline void GXi_WaitDma(u32 dmaNo) {
+static inline void GXi_WaitDma(u32 dmaNo)
+{
     if (dmaNo != GX_DMA_NOT_USE) {
         MI_WaitDma(dmaNo);
     }

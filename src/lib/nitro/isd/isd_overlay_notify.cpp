@@ -33,8 +33,9 @@ struct OverlayInfoWords {
     u32 w[4];
 };
 
-inline void CopyInfo(struct OverlayInfo *d, const struct OverlayInfo *s) {
-    *(struct OverlayInfoWords *)d = *(const struct OverlayInfoWords *)s;
+inline void CopyInfo(struct OverlayInfo* d, const struct OverlayInfo* s)
+{
+    *(struct OverlayInfoWords*)d = *(const struct OverlayInfoWords*)s;
 }
 
 struct OverlayTableHeader {
@@ -61,7 +62,7 @@ struct SavedIntState {
     void LeaveEdit() const;
 };
 
-extern struct OverlayTable *sIsdOverlayTables[2];
+extern struct OverlayTable* sIsdOverlayTables[2];
 extern const char sIsdOverlayFileName[0x15c];
 extern const char sIsdAssertVmaAtOrBelow;
 extern const char sIsdAssertEndAboveVma;
@@ -74,9 +75,10 @@ extern const char sIsdAssertIndexAtMostCount[40];
 
 extern int DisableIrqGetPrevious(void);
 extern int DisableFiqGetPrevious(void);
-extern u32 AtomicSwap(u32 value, void *lock);
+extern u32 AtomicSwap(u32 value, void* lock);
 
-void OverlayTable::InsertSlot(u32 nIndex) {
+void OverlayTable::InsertSlot(u32 nIndex)
+{
     unsigned int n;
     int i;
     if (nIndex > this->m_header.m_nInfoCount) {
@@ -90,7 +92,8 @@ void OverlayTable::InsertSlot(u32 nIndex) {
     this->m_header.m_nInfoCount++;
 }
 
-void OverlayTable::DeleteSlot(u32 nIndex) {
+void OverlayTable::DeleteSlot(u32 nIndex)
+{
     unsigned int n;
     if (nIndex >= this->m_header.m_nInfoCount) {
         cstd::__assert(sIsdOverlayFileName, 85, sIsdAssertIndexBelowCount, 1);
@@ -100,20 +103,23 @@ void OverlayTable::DeleteSlot(u32 nIndex) {
         CopyInfo(&this->m_info[nIndex], &this->m_info[nIndex + 1]);
 }
 
-void SavedIntState::EnterEdit() {
+void SavedIntState::EnterEdit()
+{
     this->irqState = DisableIrqGetPrevious();
     this->fiqState = DisableFiqGetPrevious();
     this->mpuRegion7 = CP15::MPUGetDataRegion7();
     CP15::MPUDataRegion7(ISD_EDIT_MPU_REGION);
 }
 
-void SavedIntState::LeaveEdit() const {
+void SavedIntState::LeaveEdit() const
+{
     CP15::MPUDataRegion7(this->mpuRegion7);
     ((void (*)(int))IRQ::SetFIQState)(this->fiqState);
     ((void (*)(int))IRQ::SetIRQState)(this->irqState);
 }
 
-int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
+int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
+{
     unsigned long long end;
     unsigned long long addr64;
     int found;
@@ -122,7 +128,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
     u32 k;
     u32 j;
     SavedIntState state;
-    struct OverlayTable *pInfo;
+    struct OverlayTable* pInfo;
 
     pInfo = ((unsigned)type >= ISD_NUM_OVERLAY_TABLES) ? 0 : sIsdOverlayTables[type];
     if (!pInfo)
@@ -183,14 +189,13 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
                 if (!(ea <= nVMA)) {
                     cstd::__assert(sIsdOverlayFileName, 302, &sIsdAssertVmaAtOrBelow, 1);
                 }
-                if (!((unsigned long long)(u32)pInfo->m_info[i].m_VMA + pInfo->m_info[i].m_SIZE >
-                      vma64)) {
+                if (!((unsigned long long)(u32)pInfo->m_info[i].m_VMA + pInfo->m_info[i].m_SIZE > vma64)) {
                     cstd::__assert(sIsdOverlayFileName, 303, &sIsdAssertEndAboveVma, 1);
                 }
                 if (nVMA != pInfo->m_info[i].m_VMA) {
                     u32 ni;
-                    struct OverlayTable *dstb;
-                    struct OverlayTable *srcb;
+                    struct OverlayTable* dstb;
+                    struct OverlayTable* srcb;
                     pInfo->InsertSlot(i);
                     ni = i + 1;
                     dstb = EB(pInfo, i);
@@ -258,13 +263,14 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
     return 1;
 }
 
-int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size) {
+int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size)
+{
     unsigned long long end;
     unsigned long long addr64;
     int found;
     u32 i;
     SavedIntState state;
-    struct OverlayTable *pInfo;
+    struct OverlayTable* pInfo;
 
     pInfo = ((unsigned)type >= ISD_NUM_OVERLAY_TABLES) ? 0 : sIsdOverlayTables[type];
     if (!pInfo)
@@ -310,8 +316,8 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size) {
 
         if (nVMA != pInfo->m_info[i].m_VMA) {
             u32 ni;
-            struct OverlayTable *dstb;
-            struct OverlayTable *srcb;
+            struct OverlayTable* dstb;
+            struct OverlayTable* srcb;
             pInfo->InsertSlot(i);
             ni = i + 1;
             dstb = EB(pInfo, i);
@@ -350,7 +356,7 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size) {
                 }
             }
         } else {
-            struct OverlayTable *eb = EB(pInfo, i);
+            struct OverlayTable* eb = EB(pInfo, i);
             eb->m_info[0].m_VMA += size;
             eb->m_info[0].romOffset += size;
             eb->m_info[0].m_SIZE -= size;
@@ -364,11 +370,11 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size) {
 }
 }
 
-extern const char sIsdOverlayFileName[0x15c] =
-    "isdoverlay.c\0\0\0\0pInfo->m_info[i].m_VMA <= nVMA\0"
-    "\0(u64)pInfo->m_info[i].m_VMA + pInfo->m_info[i].m_SIZE > nVMA\0"
-    "\0\0\0pInfo->m_info[i].m_VMA == nVMA\0\0"
-    "pInfo->m_info[i + j].m_SIZE > (u32)nWrapSize\0"
-    "\0\0\0pInfo->m_info[i + j].m_SIZE > 0\0pInfo->m_info[i + j].m_SIZE < 0xf0000000\0"
-    "\0\0\0nIndex < pInfo->m_header.m_nInfoCount\0"
-    "\0\0nIndex <= pInfo->m_header.m_nInfoCount\0";
+extern const char sIsdOverlayFileName[0x15c]
+        = "isdoverlay.c\0\0\0\0pInfo->m_info[i].m_VMA <= nVMA\0"
+          "\0(u64)pInfo->m_info[i].m_VMA + pInfo->m_info[i].m_SIZE > nVMA\0"
+          "\0\0\0pInfo->m_info[i].m_VMA == nVMA\0\0"
+          "pInfo->m_info[i + j].m_SIZE > (u32)nWrapSize\0"
+          "\0\0\0pInfo->m_info[i + j].m_SIZE > 0\0pInfo->m_info[i + j].m_SIZE < 0xf0000000\0"
+          "\0\0\0nIndex < pInfo->m_header.m_nInfoCount\0"
+          "\0\0nIndex <= pInfo->m_header.m_nInfoCount\0";

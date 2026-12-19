@@ -58,7 +58,7 @@
 #define DSMT_MUSIC_DELAY_FRAMES 8
 
 extern "C" {
-extern FileSaveData *g_dsmt_save_files;
+extern FileSaveData* g_dsmt_save_files;
 extern u8 g_dsmt_boot_args_file_used[];
 extern u8 g_dsmt_boot_args_highest_unlocked_plus_one[];
 extern u8 g_dsmt_boot_args_level1_d_stars[];
@@ -66,7 +66,7 @@ extern u8 g_backlight_enabled;
 extern MinigameSaveData g_minigame_save;
 extern u8 g_soft_reset_pending;
 
-extern dGraph_c::callback_c *g_graph_callback;
+extern dGraph_c::callback_c* g_graph_callback;
 extern int g_frame_step;
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
@@ -77,8 +77,8 @@ void set_sound_mode(int mode);
 void turn_backlight_on(void);
 void turn_backlight_off(void);
 }
-FileSaveData *dsmt_get_file_buffer(int slot);
-void dsmt_set_file_buffers(FileSaveData *files);
+FileSaveData* dsmt_get_file_buffer(int slot);
+void dsmt_set_file_buffers(FileSaveData* files);
 int dsmt_set_pending_music(int music_id, unsigned int delay_frames);
 void dsmt_update_boot_args(u32 save_slot);
 int menu_update(u16 x, u16 y, u16 touch, u16 validity, int keys);
@@ -89,33 +89,40 @@ void start_minigame_menu(u8 return_to_rec_room);
 extern Ov007BootArgs g_dsmt_boot_args;
 extern Ov007MenuHooks s_dsmt_menu_hooks;
 
-dScDSMT_c *d_sc_dsmt_c_class_init(void) {
+dScDSMT_c* d_sc_dsmt_c_class_init(void)
+{
     return new dScDSMT_c;
 }
 
-void *dsmt_menu_alloc(u32 size) {
+void* dsmt_menu_alloc(u32 size)
+{
     return Memory::default_heap_ptr->allocate(size);
 }
 
-void dsmt_menu_free(void *ptr) {
+void dsmt_menu_free(void* ptr)
+{
     Memory::default_heap_ptr->_Deallocate(ptr);
 }
 
-void dsmt_menu_max_alloc_size(void) {
+void dsmt_menu_max_alloc_size(void)
+{
     Memory::default_heap_ptr->max_allocation_unit_size();
 }
 
 #pragma long_calls on
-extern "C" void *load_file(int);
-void *dsmt_menu_load_file(int fileId) {
+extern "C" void* load_file(int);
+void* dsmt_menu_load_file(int fileId)
+{
     return load_file(fileId);
 }
-void dsmt_menu_release_file(void *file) {
+void dsmt_menu_release_file(void* file)
+{
     deallocate(file);
 }
 #pragma long_calls off
 
-u8 dsmt_menu_callback(s32 command) {
+u8 dsmt_menu_callback(s32 command)
+{
     u8 failed = 0;
 
     if (command == DSMT_CMD_SOUND_ITEM_0) {
@@ -129,41 +136,41 @@ u8 dsmt_menu_callback(s32 command) {
     } else if (command == DSMT_CMD_BACKLIGHT_OFF) {
         turn_backlight_off();
     } else if (command == DSMT_CMD_ERASE_FILE_0) {
-        SaveData::erase_save_file(0, (char *)dsmt_get_file_buffer(0));
+        SaveData::erase_save_file(0, (char*)dsmt_get_file_buffer(0));
         copy_file_save_data(0, dsmt_get_file_buffer(0), -1, &g_save_block.file);
     } else if (command == DSMT_CMD_ERASE_FILE_1) {
-        SaveData::erase_save_file(1, (char *)dsmt_get_file_buffer(1));
+        SaveData::erase_save_file(1, (char*)dsmt_get_file_buffer(1));
         copy_file_save_data(1, dsmt_get_file_buffer(1), -1, &g_save_block.file);
     } else if (command == DSMT_CMD_ERASE_FILE_2) {
-        SaveData::erase_save_file(DSMT_FILE_2, (char *)dsmt_get_file_buffer(DSMT_FILE_2));
+        SaveData::erase_save_file(DSMT_FILE_2, (char*)dsmt_get_file_buffer(DSMT_FILE_2));
         copy_file_save_data(DSMT_FILE_2, dsmt_get_file_buffer(DSMT_FILE_2), -1, &g_save_block.file);
     } else if (command == DSMT_CMD_COPY_FILE_0_TO_1) {
-        FileSaveData *file_buffer = dsmt_get_file_buffer(0);
+        FileSaveData* file_buffer = dsmt_get_file_buffer(0);
         if (copy_file_save_data(0, file_buffer, 1, dsmt_get_file_buffer(1)) == 0)
             failed = 1;
         copy_file_save_data(1, dsmt_get_file_buffer(1), -1, &g_save_block.file);
     } else if (command == DSMT_CMD_COPY_FILE_0_TO_2) {
-        FileSaveData *file_buffer = dsmt_get_file_buffer(0);
+        FileSaveData* file_buffer = dsmt_get_file_buffer(0);
         if (copy_file_save_data(0, file_buffer, DSMT_FILE_2, dsmt_get_file_buffer(DSMT_FILE_2)) == 0)
             failed = 1;
         copy_file_save_data(DSMT_FILE_2, dsmt_get_file_buffer(DSMT_FILE_2), -1, &g_save_block.file);
     } else if (command == DSMT_CMD_COPY_FILE_1_TO_0) {
-        FileSaveData *file_buffer = dsmt_get_file_buffer(1);
+        FileSaveData* file_buffer = dsmt_get_file_buffer(1);
         if (copy_file_save_data(1, file_buffer, 0, dsmt_get_file_buffer(0)) == 0)
             failed = 1;
         copy_file_save_data(0, dsmt_get_file_buffer(0), -1, &g_save_block.file);
     } else if (command == DSMT_CMD_COPY_FILE_1_TO_2) {
-        FileSaveData *file_buffer = dsmt_get_file_buffer(1);
+        FileSaveData* file_buffer = dsmt_get_file_buffer(1);
         if (copy_file_save_data(1, file_buffer, DSMT_FILE_2, dsmt_get_file_buffer(DSMT_FILE_2)) == 0)
             failed = 1;
         copy_file_save_data(DSMT_FILE_2, dsmt_get_file_buffer(DSMT_FILE_2), -1, &g_save_block.file);
     } else if (command == DSMT_CMD_COPY_FILE_2_TO_0) {
-        FileSaveData *file_buffer = dsmt_get_file_buffer(DSMT_FILE_2);
+        FileSaveData* file_buffer = dsmt_get_file_buffer(DSMT_FILE_2);
         if (copy_file_save_data(DSMT_FILE_2, file_buffer, 0, dsmt_get_file_buffer(0)) == 0)
             failed = 1;
         copy_file_save_data(0, dsmt_get_file_buffer(0), -1, &g_save_block.file);
     } else if (command == DSMT_CMD_COPY_FILE_2_TO_1) {
-        FileSaveData *file_buffer = dsmt_get_file_buffer(DSMT_FILE_2);
+        FileSaveData* file_buffer = dsmt_get_file_buffer(DSMT_FILE_2);
         if (copy_file_save_data(DSMT_FILE_2, file_buffer, 1, dsmt_get_file_buffer(1)) == 0)
             failed = 1;
         copy_file_save_data(1, dsmt_get_file_buffer(1), -1, &g_save_block.file);
@@ -172,7 +179,7 @@ u8 dsmt_menu_callback(s32 command) {
     } else if (command == DSMT_CMD_SELECT_MUSIC) {
         dsmt_set_pending_music(NCS_BGM_SELECT, DSMT_MUSIC_DELAY_FRAMES);
     } else if (command == DSMT_CMD_READ_FILES) {
-        FileSaveData *files = new FileSaveData[NUM_SAVE_FILES];
+        FileSaveData* files = new FileSaveData[NUM_SAVE_FILES];
         u32 save_slot;
         dsmt_set_file_buffers(files);
         for (save_slot = 0; (s32)save_slot < NUM_SAVE_FILES; save_slot++, files++) {
@@ -187,9 +194,9 @@ u8 dsmt_menu_callback(s32 command) {
     } else if (command == DSMT_CMD_ERASE_UNUSED_FILES) {
         s32 save_slot;
         for (save_slot = 0; save_slot < NUM_SAVE_FILES; save_slot++) {
-            FileSaveData *file_buffer = dsmt_get_file_buffer(save_slot);
+            FileSaveData* file_buffer = dsmt_get_file_buffer(save_slot);
             if ((file_buffer->flags1 & FILE_FLAGS1_SAVED) == 0)
-                SaveData::erase_save_file(save_slot, (char *)file_buffer);
+                SaveData::erase_save_file(save_slot, (char*)file_buffer);
         }
     } else if (command == DSMT_CMD_SAVE_MINIGAMES) {
         SaveData::save_minigames(&g_minigame_save);
@@ -200,7 +207,8 @@ u8 dsmt_menu_callback(s32 command) {
     return failed;
 }
 
-s32 dScDSMT_c::init_resources() {
+s32 dScDSMT_c::init_resources()
+{
     if (g_soft_reset_pending != 0)
         g_dsmt_boot_args.status = DSMT_STATUS_SOFT_RESET;
 
@@ -212,7 +220,7 @@ s32 dScDSMT_c::init_resources() {
     if (g_overlay_gap_heap != 0)
         destroy_overlay_gap_heap();
 
-    g_dsmt_boot_args.messages = (void *)g_message_bank_base;
+    g_dsmt_boot_args.messages = (void*)g_message_bank_base;
     GX_SetPower(GX_POWER_ALL);
     GX_DispOn();
     GXS_DispOn();
@@ -229,7 +237,8 @@ s32 dScDSMT_c::init_resources() {
     return 1;
 }
 
-s32 dScDSMT_c::cleanup_resources() {
+s32 dScDSMT_c::cleanup_resources()
+{
     g_graph_callback = 0;
     dScene_c::set_and_stop_color_fader();
     g_dsmt_boot_args.boot_flags = menu_shutdown();
@@ -240,7 +249,8 @@ s32 dScDSMT_c::cleanup_resources() {
     return 1;
 }
 
-s32 dScDSMT_c::Behavior() {
+s32 dScDSMT_c::Behavior()
+{
     int result;
 
     if (s_pending_music_id >= 0 && dec_if_above0_short(&g_pending_music_delay) == 0) {
@@ -249,9 +259,10 @@ s32 dScDSMT_c::Behavior() {
     }
 
     {
-        TPData *tp = link_get_player_touch(get_local_player_id());
-        result = menu_update(tp->x, tp->y, tp->touch, tp->validity,
-                                     link_get_player_keys(get_local_player_id()));
+        TPData* tp = link_get_player_touch(get_local_player_id());
+        result = menu_update(
+                tp->x, tp->y, tp->touch, tp->validity, link_get_player_keys(get_local_player_id())
+        );
     }
 
     if ((unsigned int)(result - DSMT_RESULT_START_FILE_0) <= DSMT_FILE_2) {
@@ -265,8 +276,8 @@ s32 dScDSMT_c::Behavior() {
         start_file(SUBLEVEL_MAIN_CASTLE, 0);
     } else if (result == DSMT_RESULT_VS) {
         if (g_overlay_gap_heap == 0) {
-            Heap *archive_heap = (Heap *)create_overlay_gap_heap();
-            Heap *previous_heap = archive_heap->SetDefault();
+            Heap* archive_heap = (Heap*)create_overlay_gap_heap();
+            Heap* previous_heap = archive_heap->SetDefault();
             load_archive(ARCHIVE_EN1);
             load_text_narcs();
             archive_heap->rescue();
@@ -285,14 +296,17 @@ s32 dScDSMT_c::Behavior() {
     return 1;
 }
 
-s32 dScDSMT_c::Render() {
+s32 dScDSMT_c::Render()
+{
     menu_draw();
     return 1;
 }
 
-void dScDSMT_c::on_pending_destroy() {}
+void dScDSMT_c::on_pending_destroy()
+{ }
 
-void dsmt_update_boot_args(u32 save_slot) {
+void dsmt_update_boot_args(u32 save_slot)
+{
     int highest_unlocked_plus_one;
     int character;
     int course;
@@ -319,15 +333,16 @@ void dsmt_update_boot_args(u32 save_slot) {
     g_dsmt_boot_args_highest_unlocked_plus_one[save_slot] = highest_unlocked_plus_one;
     for (course = 0; course < SAVE_NUM_MAIN_COURSES; course++) {
         g_dsmt_boot_args.first_star[save_slot][course] = is_star_collected(course, 0) != 0;
-        g_dsmt_boot_args.other_stars[save_slot][course] =
-            count_stars_collected_in_level_to_display(course) - g_dsmt_boot_args.first_star[save_slot][course];
+        g_dsmt_boot_args.other_stars[save_slot][course] = count_stars_collected_in_level_to_display(course)
+                - g_dsmt_boot_args.first_star[save_slot][course];
         g_dsmt_boot_args.coin_records[save_slot][course] = SaveData::get_coin_record(course);
     }
 
     g_dsmt_boot_args_level1_d_stars[save_slot] = count_stars_collected_in_level_to_display(0x1d);
 }
 
-int dsmt_set_pending_music(int music_id, unsigned int delay_frames) {
+int dsmt_set_pending_music(int music_id, unsigned int delay_frames)
+{
     if (s_pending_music_id >= 0) {
         return 0;
     }
@@ -337,29 +352,33 @@ int dsmt_set_pending_music(int music_id, unsigned int delay_frames) {
     return 1;
 }
 
-int dScDSMT_c::graphCallback_c::graph_callback0() {
+int dScDSMT_c::graphCallback_c::graph_callback0()
+{
     return 0;
 }
 
-int dScDSMT_c::graphCallback_c::graph_callback2() {
+int dScDSMT_c::graphCallback_c::graph_callback2()
+{
     menu_update_display();
     return 0;
 }
 
-void dsmt_set_file_buffers(FileSaveData *files) {
+void dsmt_set_file_buffers(FileSaveData* files)
+{
     g_dsmt_save_files = files;
 }
 
-FileSaveData *dsmt_get_file_buffer(int slot) {
+FileSaveData* dsmt_get_file_buffer(int slot)
+{
     return &g_dsmt_save_files[slot];
 }
 
 extern "C" {
 int s_pending_music_id = -1;
-BaseSpawnInfo<dScDSMT_c> g_profile_dsmt = {d_sc_dsmt_c_class_init, 1, 3};
+BaseSpawnInfo<dScDSMT_c> g_profile_dsmt = { d_sc_dsmt_c_class_init, 1, 3 };
 
 Ov007MenuHooks s_dsmt_menu_hooks = {
-    (int)dsmt_menu_alloc,    (int)dsmt_menu_free,        (int)dsmt_menu_max_alloc_size,
+    (int)dsmt_menu_alloc,     (int)dsmt_menu_free,         (int)dsmt_menu_max_alloc_size,
     (int)dsmt_menu_load_file, (int)dsmt_menu_release_file, (int (*)(int))dsmt_menu_callback,
 };
 
@@ -372,21 +391,21 @@ extern "C" const u8 s_item_node_anim_indices[40] = {
 };
 
 extern "C" const Ov007NodeSprites s_item_node_sprites[9] = {
-    {5, 1, {0}, s_item_node_anim_indices},      {0, 10, {0}, &s_item_node_anim_indices[28]},
-    {0, 1, {0}, &s_item_node_anim_indices[20]}, {3, 1, {0}, &s_item_node_anim_indices[16]},
-    {3, 1, {0}, &s_item_node_anim_indices[8]},  {3, 1, {0}, &s_item_node_anim_indices[24]},
-    {3, 1, {0}, &s_item_node_anim_indices[16]}, {4, 1, {0}, &s_item_node_anim_indices[4]},
-    {0, 1, {0}, &s_item_node_anim_indices[12]},
+    { 5, 1, { 0 }, s_item_node_anim_indices },      { 0, 10, { 0 }, &s_item_node_anim_indices[28] },
+    { 0, 1, { 0 }, &s_item_node_anim_indices[20] }, { 3, 1, { 0 }, &s_item_node_anim_indices[16] },
+    { 3, 1, { 0 }, &s_item_node_anim_indices[8] },  { 3, 1, { 0 }, &s_item_node_anim_indices[24] },
+    { 3, 1, { 0 }, &s_item_node_anim_indices[16] }, { 4, 1, { 0 }, &s_item_node_anim_indices[4] },
+    { 0, 1, { 0 }, &s_item_node_anim_indices[12] },
 };
 
 extern "C" const Ov007ItemLayout s_item_node_layouts[9] = {
-    {1, 12, 176, 0, 64}, {1, 128, 164, 0, 64}, {1, 232, 11, 0, -32},
-    {5, 33, 93, 0, 0},   {5, 162, 61, 0, 0},   {5, 230, 78, 0, 0},
-    {5, 213, 67, 0, 0},  {7, 14, 40, 0, -256}, {9, 128, 136, 0, 100},
+    { 1, 12, 176, 0, 64 }, { 1, 128, 164, 0, 64 }, { 1, 232, 11, 0, -32 },
+    { 5, 33, 93, 0, 0 },   { 5, 162, 61, 0, 0 },   { 5, 230, 78, 0, 0 },
+    { 5, 213, 67, 0, 0 },  { 7, 14, 40, 0, -256 }, { 9, 128, 136, 0, 100 },
 };
 
 extern "C" const int s_copy_target_item_ids[9] = {
     0, 11, 12, 13, 0, 14, 15, 16, 0,
 };
 
-extern "C" const u8 s_settings_row_palettes[4] = {3, 4, 0, 0};
+extern "C" const u8 s_settings_row_palettes[4] = { 3, 4, 0, 0 };

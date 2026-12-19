@@ -8,7 +8,8 @@
 #include "game/actors/platform/rolling_log.h"
 
 struct daObjHmMaruta_c : daObjMaruta_c {
-    virtual ~daObjHmMaruta_c() {}
+    virtual ~daObjHmMaruta_c()
+    { }
 
     int Behavior();
     int cleanup_resources();

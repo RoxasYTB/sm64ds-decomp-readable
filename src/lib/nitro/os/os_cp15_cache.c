@@ -34,7 +34,7 @@ seg:
     bx lr
 }
 
-asm void DC_InvalidateRange(void *addr, u32 size)
+asm void DC_InvalidateRange(void* addr, u32 size)
 {
     add r1, r1, r0
     bic r0, r0, #0x1f
@@ -46,7 +46,7 @@ loop:
     bx lr
 }
 
-asm void DC_StoreRange(void *addr, u32 size)
+asm void DC_StoreRange(void* addr, u32 size)
 {
     add r1, r1, r0
     bic r0, r0, #0x1f
@@ -58,7 +58,7 @@ loop:
     bx lr
 }
 
-asm void DC_FlushRange(const void *addr, u32 size)
+asm void DC_FlushRange(const void* addr, u32 size)
 {
     add r1, r1, r0
     bic r0, r0, #0x1f
@@ -77,7 +77,7 @@ asm void DC_WaitWriteBufferEmpty(void)
     bx lr
 }
 
-asm void IC_InvalidateRange(void *addr, u32 size)
+asm void IC_InvalidateRange(void* addr, u32 size)
 {
     add r1, r1, r0
     bic r0, r0, #0x1f

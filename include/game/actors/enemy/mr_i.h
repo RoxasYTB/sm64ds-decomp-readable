@@ -20,9 +20,9 @@ struct daEykn_c : dActor_c {
 
     dCcAcPos_c md_cc_ac_pos_c;
     Matrix4x3 m_shadow_mat;
-    const State *m_state;
+    const State* m_state;
     s32 mStateID;
-    daPly_c *m_target;
+    daPly_c* m_target;
 
     s32 m_scale;
     s32 m_circle_angle;
@@ -34,12 +34,12 @@ struct daEykn_c : dActor_c {
     s16 m_turn_ref_angle_y;
     s16 m_death_spin_speed;
     u16 m_wobble_phase;
-    u8  m_unused_timer;
-    u8  m_shot_timer;
-    u8  m_sub_state;
-    u8  m_sub_timer;
-    u8  m_circle_timer;
-    s8  m_star_track_id;
+    u8 m_unused_timer;
+    u8 m_shot_timer;
+    u8 m_sub_state;
+    u8 m_sub_timer;
+    u8 m_circle_timer;
+    s8 m_star_track_id;
 #ifdef __cplusplus
     virtual ~daEykn_c();
     virtual s32 init_resources();
@@ -48,19 +48,19 @@ struct daEykn_c : dActor_c {
     virtual s32 Render();
     virtual void on_pending_destroy();
 
-    int  update_circling();
-    int  update_eye_anim();
+    int update_circling();
+    int update_eye_anim();
     void reset_eye_anim();
-    int  start_eye_anim();
+    int start_eye_anim();
     void look_for_player();
     void check_attacks();
     void update_model_transform();
-    int  st_die_main();
-    int  st_die_init();
-    int  st_attack_main();
-    int  st_attack_init();
-    int  st_wait_main();
-    int  st_wait_init();
+    int st_die_main();
+    int st_die_init();
+    int st_attack_main();
+    int st_attack_init();
+    int st_wait_main();
+    int st_wait_init();
     void run_state();
     void run_state_init();
     void set_state(int state);

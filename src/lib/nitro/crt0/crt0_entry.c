@@ -2,7 +2,7 @@
 #include "nitro/hw/memory_map.h"
 #include "nitro/hw/memory_map_tcm.h"
 extern void init_cp15(void);
-extern void MIi_UncompressBackward(void *bottom);
+extern void MIi_UncompressBackward(void* bottom);
 extern void do_autoload(void);
 extern void _fp_init(void);
 extern void NitroStartUp(void);

@@ -10,13 +10,14 @@ void render_all();
 }
 
 struct dScMgSingle3DBase_c : dScMgBase_c {
-    virtual ~dScMgSingle3DBase_c() {}
+    virtual ~dScMgSingle3DBase_c()
+    { }
 
     virtual void after_init_resources(u32 vf_success);
     virtual void after_cleanup_resources(u32 vf_success);
-    virtual int  before_behavior();
-    virtual int  before_render();
-    virtual int  get_display_mode();
+    virtual int before_behavior();
+    virtual int before_render();
+    virtual int get_display_mode();
     virtual void init_engines();
 
     MgCamera m_camera;

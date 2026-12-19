@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-int MBi_SendMP(const void *, int, int);
+int MBi_SendMP(const void*, int, int);
 
 #ifdef __cplusplus
 }

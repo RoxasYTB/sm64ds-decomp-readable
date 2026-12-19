@@ -9,7 +9,7 @@ extern "C" {
 
 typedef struct TouchInfo {
     u8 held;
-    u8 edge; 
+    u8 edge;
     u8 x;
     u8 y;
 } TouchInfo;

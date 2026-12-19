@@ -386,25 +386,25 @@ struct daPly_c : dActor_c {
         int (daPly_c::*m_cleanup)();
     };
 
-    u8  pad_0d4[0x8];
+    u8 pad_0d4[0x8];
 
     struct Models {
-        dExtAnm2Model_c *m_body_models[5];
+        dExtAnm2Model_c* m_body_models[5];
 
         dExtAnmModel_c m_anm_model1;
 
-        dExtSimpleModel_c *m_head_models[8];
+        dExtSimpleModel_c* m_head_models[8];
 
         dExtAnmModel_c m_anm_model2;
 
-        dExtSimpleModel_c *m_sleep_bubble_model;
+        dExtSimpleModel_c* m_sleep_bubble_model;
 
         dExtAnmTexPat_c m_tex_seq_body[4];
         dExtAnmMaterial_c m_mat_changer[2];
         dExtAnmTexPat_c m_tex_seq_player[2];
 
-        int *m_body_tex_params[4];
-        int *m_head_tex_params[8];
+        int* m_body_tex_params[4];
+        int* m_head_tex_params[8];
     } m_models;
 
     dExtShadowModel_c m_shadow_model;
@@ -412,23 +412,23 @@ struct daPly_c : dActor_c {
     dCcAcPos_c md_cc_ac_pos_c;
 
     dCcAcPos_c m_attack_clsn;
-    daShl_c *m_riding_shell;
-    dActor_c *m_held_obj;
-    dActor_c *m_grabbed_by_actor;
-    dActor_c *m_obj_in_mouth;
-    dActor_c *m_attached_actor;
+    daShl_c* m_riding_shell;
+    dActor_c* m_held_obj;
+    dActor_c* m_grabbed_by_actor;
+    dActor_c* m_obj_in_mouth;
+    dActor_c* m_attached_actor;
 
-    fBase_c *m_talk_actor;
+    fBase_c* m_talk_actor;
 
-    dActor_c *m_line_clsn_actor;
+    dActor_c* m_line_clsn_actor;
 
-    State *m_state;
+    State* m_state;
 
-    State *m_prev_state;
+    State* m_prev_state;
 
-    State *m_requested_state;
+    State* m_requested_state;
 
-    dCc_c *m_climb_clsn;
+    dCc_c* m_climb_clsn;
 
     dBgCh_Actr m_mesh_clsn;
 
@@ -441,12 +441,12 @@ struct daPly_c : dActor_c {
 
     Vector3 m_sleep_bubble_scale;
 
-    Vector3 *m_trail_pos;
-    u8 *m_trail_flags;
+    Vector3* m_trail_pos;
+    u8* m_trail_flags;
 
     u16 m_head_bone_rot[3];
     u8 pad_586[0x2];
-    dActor_c **m_held_obj_queue;
+    dActor_c** m_held_obj_queue;
 
     union Matrix4x3 m_held_obj_matrix;
 
@@ -539,25 +539,25 @@ struct daPly_c : dActor_c {
     s16 m_desired_angle_y;
     s16 m_prev_desired_angle_y;
     s16 m_pre_clsn_angle_y;
-    u8  m_player_no;
-    u8  m_character;
-    u8  pad_6da[0x1];
-    u8  m_body_model_id;
-    u8  m_prev_character;
-    u8  m_hat_character;
-    u8  m_is_airborne;
-    u8  m_land_sound_played;
+    u8 m_player_no;
+    u8 m_character;
+    u8 pad_6da[0x1];
+    u8 m_body_model_id;
+    u8 m_prev_character;
+    u8 m_hat_character;
+    u8 m_is_airborne;
+    u8 m_land_sound_played;
 
     u8 m_is_braking;
-    u8  m_jump_combo_stage;
-    u8  m_punch_kick_step;
-    u8  m_state_step;
-    u8  m_is_sliding_on_ground;
-    u8  m_state_work;
-    u8  m_state_phase;
-    u8  m_slide_stopped_timer;
-    u8  m_teleport_id;
-    u8  m_clsn_flags;
+    u8 m_jump_combo_stage;
+    u8 m_punch_kick_step;
+    u8 m_state_step;
+    u8 m_is_sliding_on_ground;
+    u8 m_state_work;
+    u8 m_state_phase;
+    u8 m_slide_stopped_timer;
+    u8 m_teleport_id;
+    u8 m_clsn_flags;
 
     u8 m_water_run_latch;
     u8 m_quicksand_run_flags;
@@ -566,7 +566,7 @@ struct daPly_c : dActor_c {
 
     u8 m_dash_boost_timer;
 
-    u8  m_unused_yoshi_power_flag;
+    u8 m_unused_yoshi_power_flag;
     u8 pad_6ef[0x1];
 
     u16 m_turn_ramp;
@@ -575,54 +575,54 @@ struct daPly_c : dActor_c {
     u8 m_scale_anim_kind;
 
     u8 m_fire_breaths;
-    u8  m_opacity;
-    u8  m_is_control_disabled;
-    u8  m_swim_music_pushed;
+    u8 m_opacity;
+    u8 m_is_control_disabled;
+    u8 m_swim_music_pushed;
 
     u8 m_is_fire;
-    u8  m_is_metal;
+    u8 m_is_metal;
 
     u8 m_drawn_is_metal;
-    u8  m_is_vanish;
-    u8  m_player_tex_frame;
-    u8  m_is_balloon;
+    u8 m_is_vanish;
+    u8 m_player_tex_frame;
+    u8 m_is_balloon;
     u8 m_drawn_is_balloon;
-    u8  m_has_wings;
+    u8 m_has_wings;
     u8 m_drawn_has_wings;
     u8 m_drawn_has_no_cap;
 
     u8 m_powerup_blink_on;
-    u8  m_is_mega;
-    u8  m_egg_params;
-    u8  pad_705[0x1];
-    u8  m_is_underwater;
-    u8  m_is_in_shallow_water;
+    u8 m_is_mega;
+    u8 m_egg_params;
+    u8 pad_705[0x1];
+    u8 m_is_underwater;
+    u8 m_is_in_shallow_water;
 
     u8 m_is_taking_damage;
-    u8  m_is_no_control;
-    u8  m_no_ctrl_kind;
-    u8  m_is_opening_big_door;
-    u8  m_state_arg;
-    u8  m_is_fall_screaming;
-    u8  m_slide_type;
+    u8 m_is_no_control;
+    u8 m_no_ctrl_kind;
+    u8 m_is_opening_big_door;
+    u8 m_state_arg;
+    u8 m_is_fall_screaming;
+    u8 m_slide_type;
 
     u8 m_snap_to_floor;
 
     u8 m_is_walk_pace;
 
     u8 m_level_entry_done;
-    u8  m_is_in_air_state;
-    u8  m_is_body_clsn_enabled;
-    u8  m_use_alt_body_model;
-    u8  m_use_far_camera;
+    u8 m_is_in_air_state;
+    u8 m_is_body_clsn_enabled;
+    u8 m_use_alt_body_model;
+    u8 m_use_far_camera;
 
     u8 m_skip_ground_update;
 
     u8 m_hide_shadow;
-    u8  m_loaded_resource_flags;
-    s8  m_key_model_id;
-    u8  m_has_no_cap;
-    u8  m_jumped_from_quicksand;
+    u8 m_loaded_resource_flags;
+    s8 m_key_model_id;
+    u8 m_has_no_cap;
+    u8 m_jumped_from_quicksand;
 
     u8 m_ground_sub_sound_active;
 
@@ -631,7 +631,7 @@ struct daPly_c : dActor_c {
     u8 mEventId;
     u8 m_event_step;
     u8 m_event_wait;
-    u8  m_sleep_stage;
+    u8 m_sleep_stage;
 
     u8 m_restore_music_volume;
 
@@ -647,7 +647,7 @@ struct daPly_c : dActor_c {
     u8 m_anim_script_step;
     u8 pad_729[0x3];
 
-    dActor_c *m_cap_actor;
+    dActor_c* m_cap_actor;
 
     u8 m_spline_keyframe;
     u8 pad_731[0x3];
@@ -676,12 +676,12 @@ struct daPly_c : dActor_c {
 
     daPly_c();
     virtual ~daPly_c();
-    virtual s32  init_resources();
-    virtual s32  cleanup_resources();
-    virtual s32  Behavior();
-    virtual s32  Render();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
     virtual void on_pending_destroy();
-    virtual int  on_yoshi_try_eat();       
+    virtual int on_yoshi_try_eat();
 
     int burn();
     int can_enter_door(const u8 door);
@@ -695,7 +695,7 @@ struct daPly_c : dActor_c {
     int has_finished_talking();
     int has_no_cap();
     int heal(const int amt);
-    int Hurt(const Vector3 &, const u32, const fx32, const u8, const u8, const u8);
+    int Hurt(const Vector3&, const u32, const fx32, const u8, const u8, const u8);
     int is_anim(const u32 a);
     int is_being_shot_out_of_cannon();
     int is_collecting_cap();
@@ -707,16 +707,16 @@ struct daPly_c : dActor_c {
     int is_on_shell();
     int is_opening_door_with_star();
 
-    int change_state(State &state);
-    bool is_state(State &state);
+    int change_state(State& state);
+    bool is_state(State& state);
     int is_state_entering_level();
-    int jump_into_boo_cage(Vector3 & v_);
+    int jump_into_boo_cage(Vector3& v_);
     int lost_grabbed_object();
     int set_no_control_state(const u8 a_, const int b, const u8 c_);
     int shock(const u32 j);
 
-    int show_message(fBase_c &a_, const u32 b, const Vector3 *v, const u8 d_, const u8 e_);
-    int show_message2(fBase_c &actor_, const u32 msg, const Vector3 *pos, const u8 d_, const u8 e_);
+    int show_message(fBase_c& a_, const u32 b, const Vector3* v, const u8 d_, const u8 e_);
+    int show_message2(fBase_c& actor_, const u32 msg, const Vector3* pos, const u8 d_, const u8 e_);
     int st_back_flip_init();
     int st_balloon_cleanup();
     int st_balloon_init();
@@ -740,7 +740,7 @@ struct daPly_c : dActor_c {
     int st_ceiling_grate_init();
     int st_ceiling_grate_main();
 
-    int start_climb(dCc_c *);
+    int start_climb(dCc_c*);
     int st_climb_cleanup();
     int st_climb_init();
     int st_climb_main();
@@ -895,10 +895,10 @@ struct daPly_c : dActor_c {
     int st_yoshi_power_cleanup();
     int st_yoshi_power_init();
     int st_yoshi_power_main();
-    int start_talk(fBase_c &actor_, const bool b_);
-    int try_enter_star_door(Vector3 &pos_, const s16 kind);
+    int start_talk(fBase_c& actor_, const bool b_);
+    int try_enter_star_door(Vector3& pos_, const s16 kind);
     int try_exit_white_door_with_star();
-    int try_grab(dActor_c & actor_);
+    int try_grab(dActor_c& actor_);
     int try_talk_to_door(const u8 a);
     int try_talk_to_key_door();
     int release_from_talk(const u16 x);
@@ -912,11 +912,11 @@ struct daPly_c : dActor_c {
     void Bounce(const fx32);
     void spin_bounce(const fx32);
     void enter_whirlpool();
-    int enter_tornado(dActor_c *);
-    int eaten_by_bubba(dActor_c *);
-    int eaten_by_yoshi(daPly_c *);
+    int enter_tornado(dActor_c*);
+    int eaten_by_bubba(dActor_c*);
+    int eaten_by_yoshi(daPly_c*);
     int is_ground_pounding();
-    dExtAnm2Model_c *get_body_model();
+    dExtAnm2Model_c* get_body_model();
     void inc_mega_kill_count();
     void init_balloon_mario();
     void init_fire_yoshi();
@@ -931,22 +931,22 @@ struct daPly_c : dActor_c {
     void set_real_character(const u32 chr_);
     void turn_off_toon_shading(const u32 j);
 
-    int despawn(u8 *, const int, const int);
-    int set_walk_speed(u8 *, const int, const int);
-    int turn_to_angle(u8 *, const int, const int);
+    int despawn(u8*, const int, const int);
+    int set_walk_speed(u8*, const int, const int);
+    int turn_to_angle(u8*, const int, const int);
     void change_anim_script(const u32);
-    int set_anim_script(u8 *, const int, const int);
-    int knock_away(u8 *, const int, const int);
-    int give_wings_command(u8 *, const int, const int);
-    int press_buttons(u8 *, const int, const int);
-    int play_bank3_sound(u8 *, const int, const int);
-    int play_bank0_sound(u8 *, const int, const int);
-    int play_voice(u8 *, const int, const int);
-    int fall_asleep_command(u8 *, const int, const int);
-    int set_actor_flags_command(u8 *, const int, const int);
-    int walk_to_pos(u8 *, const int, const int);
-    int set_pose_from_record(u8 *, const int, const int);
-    int run_command(u8 *, const int, const int);
+    int set_anim_script(u8*, const int, const int);
+    int knock_away(u8*, const int, const int);
+    int give_wings_command(u8*, const int, const int);
+    int press_buttons(u8*, const int, const int);
+    int play_bank3_sound(u8*, const int, const int);
+    int play_bank0_sound(u8*, const int, const int);
+    int play_voice(u8*, const int, const int);
+    int fall_asleep_command(u8*, const int, const int);
+    int set_actor_flags_command(u8*, const int, const int);
+    int walk_to_pos(u8*, const int, const int);
+    int set_pose_from_record(u8*, const int, const int);
+    int run_command(u8*, const int, const int);
 
     void end_state_music(const u32);
     void start_state_music(const u32);
@@ -956,10 +956,10 @@ struct daPly_c : dActor_c {
     void update_walk_anim();
     int hide_in_yoshi_mouth();
     int try_enter_burn_lava_state();
-    int get_egg_wobble(u8 *, u8 *);
+    int get_egg_wobble(u8*, u8*);
     int is_inside_egg();
     int check_tongue_hit();
-    dActor_c *find_eat_target();
+    dActor_c* find_eat_target();
     void clear_mouth_object();
     void reset_yoshi_mouth_anim();
     int blow_off_cap();
@@ -968,7 +968,7 @@ struct daPly_c : dActor_c {
     int throw_held_obj();
     void set_tongue_attack_clsn();
 
-    void spline_get_weights(fx32 *);
+    void spline_get_weights(fx32*);
     void clear_climb_collider();
     void leave_shell_ride();
     void start_paddle_end();
@@ -998,7 +998,7 @@ struct daPly_c : dActor_c {
     int get_head_model_id(const int, const int);
     void update_yoshi_trail();
     void set_vert_speed_by_char_factor(const fx32);
-    void update_pos_with_surface_forces(dCc_c *);
+    void update_pos_with_surface_forces(dCc_c*);
     int loop_endless_stairs();
     void spawn_mega_footstep();
     void spawn_ground_dust();
@@ -1021,7 +1021,7 @@ struct daPly_c : dActor_c {
     void update_ground_sub_sound();
     void update_toxic_damage();
     void probe_surfaces();
-    void set_floor_surface_info(const dBgPi &);
+    void set_floor_surface_info(const dBgPi&);
     int is_wall_ahead(const int, const int);
     int try_enter_on_wall(const int);
     int try_enter_wall_slide(const int);
@@ -1035,9 +1035,9 @@ struct daPly_c : dActor_c {
     void update_ground_collision();
     void check_warp_request();
     void play_landing_sound_once();
-    int anim_spline_poll(int *);
+    int anim_spline_poll(int*);
     void anim_spline_init();
-    void spawn_jumbo_star_fly_particles(const Vector3 *);
+    void spawn_jumbo_star_fly_particles(const Vector3*);
     void jumbo_star_cutscene_flying();
     int jumbo_star_cutscene_taking_off();
     void jumbo_star_cutscene_falling();
@@ -1051,7 +1051,7 @@ struct daPly_c : dActor_c {
     int check_death_barrier();
     void check_fell_out_of_world();
     int die(const int);
-    int cast_vertical_line(const int, const int, int *);
+    int cast_vertical_line(const int, const int, int*);
     int try_enter_squish_state();
     int get_ceiling_height(const int);
     int try_snap_to_ground();
@@ -1110,7 +1110,7 @@ struct daPly_c : dActor_c {
     int is_water_below_surface();
     void play_balloon_bounce_sound();
     int release_owl();
-    int grab_owl(dActor_c *, Vector3 *);
+    int grab_owl(dActor_c*, Vector3*);
 
     int has_control();
     void apply_pending_hat_character();
@@ -1121,12 +1121,12 @@ struct daPly_c : dActor_c {
     int scale_by_stick_mag(const int, const int);
     int scale_gravity_by_char_factor(const int);
     fx32 scale_by_char_factor(const fx32);
-    void add_clamped(int *, const int, const int);
+    void add_clamped(int*, const int, const int);
     int get_slope_decel(const int);
     void spawn_current_flow_particle(const Vector316f);
     int get_slope_angle(const int);
     void tilt_to_floor(const int);
-    int snap_to_floor_along_line(Vector3 *, Vector3 *);
+    int snap_to_floor_along_line(Vector3*, Vector3*);
     int try_unused_cancel();
     int show_star_count_message();
     void disable_interaction();
@@ -1142,7 +1142,7 @@ struct daPly_c : dActor_c {
     int try_fall_off_climb();
     void update_climb_turn(const u16);
     void update_shell_lean(const int);
-    void split_speed_by_pitch(const int, int *, int *);
+    void split_speed_by_pitch(const int, int*, int*);
     void start_swim_attack();
     void update_swim_tilt();
     void update_swim_pitch();
@@ -1163,7 +1163,7 @@ struct daPly_c : dActor_c {
     void stop_moving();
     int has_ledge_wall();
     int check_ledge_hang_fall();
-    int line_hits_actor_collider(Vector3 *, Vector3 *);
+    int line_hits_actor_collider(Vector3*, Vector3*);
     int is_ledge_unstable();
     int find_ledge(const int, const int);
     int try_grab_ledge();
@@ -1189,24 +1189,24 @@ struct daPly_c : dActor_c {
     void update_run_dust();
     int update_ground_speed(const int, const int);
     int try_resume_mouthful();
-    int add_to_held_obj_queue(dActor_c *);
+    int add_to_held_obj_queue(dActor_c*);
     void spawn_egg();
     int has_swallowable_mouth_obj();
     int release_mouthful();
-    int try_swallow_player(daPly_c *);
-    int take_into_mouth(dActor_c *);
+    int try_swallow_player(daPly_c*);
+    int take_into_mouth(dActor_c*);
     void end_tongue(const int);
     void end_fire();
     void init_fire();
     void try_become_fire_yoshi();
     int is_vulnerable();
-    int take_player_attack(daPly_c *, const u32);
-    int is_open_to_attack_from(dActor_c *);
+    int take_player_attack(daPly_c*, const u32);
+    int is_open_to_attack_from(dActor_c*);
     int update_player_contact();
     void handle_attack_hit();
-    int clash_attacks(daPly_c *, daPly_c *);
+    int clash_attacks(daPly_c*, daPly_c*);
     void update_punch_kick_attack(const int);
-    void spawn_attack_hit_effect(Vector3 *);
+    void spawn_attack_hit_effect(Vector3*);
     void play_hurt_voice(const int);
     int take_damage(const int, const int);
     void check_hurt_land_frame();
@@ -1215,7 +1215,7 @@ struct daPly_c : dActor_c {
     int try_start_swing_player();
     int drop_held_object();
     int release_held_actor();
-    int start_holding(dActor_c *);
+    int start_holding(dActor_c*);
     void start_scale_anim(const u8);
     void set_stomach_slide_attack_clsn();
     void set_slide_kick_attack_clsn();
@@ -1225,7 +1225,7 @@ struct daPly_c : dActor_c {
     void set_second_punch_attack_clsn();
     void set_first_punch_attack_clsn();
     void set_punch_attack_clsn();
-    void set_attack_clsn(const Vector3 *, const fx32, const fx32, const u32, const u32);
+    void set_attack_clsn(const Vector3*, const fx32, const fx32, const u32, const u32);
     void update_slide_steering();
     void tilt_body_butt_slide();
     int deflect_slide_off_wall();
@@ -1234,14 +1234,14 @@ struct daPly_c : dActor_c {
     void fall_off_climb();
     void knock_off_climbing_players();
     int begin_attack();
-    void update_balloon_wobble(s16 *, s16 *);
+    void update_balloon_wobble(s16*, s16*);
     void end_balloon();
     int try_enter_wind_carry();
     void end_wings();
     int is_flying();
     void spawn_landing_run_dust();
     int get_landing_anim();
-    int try_enter_crazed_crate_state(dActor_c *);
+    int try_enter_crazed_crate_state(dActor_c*);
     void bounce_on_crazed_crate(const int);
     void update_yoshi_flutter();
     void play_jump_sound(const int);
@@ -1253,9 +1253,9 @@ struct daPly_c : dActor_c {
     int try_steep_jump();
     int check_fall_damage();
     void shake_camera_on_wario_landing();
-    int was_state(void *);
+    int was_state(void*);
     int update_grabbed_pose();
-    void get_shadow_size(int *, int *);
+    void get_shadow_size(int*, int*);
     void update_player_matrices();
     void update_bone_matrices();
     int update_carry_hand_pose();
@@ -1271,11 +1271,11 @@ struct daPly_c : dActor_c {
     void start_ending_fly();
     void start_walk();
     void start_opening_wake_up();
-    int set_talk_look_target(Vector3 *);
+    int set_talk_look_target(Vector3*);
     int hit_by_bowser_landing(unsigned char);
     int is_state_no_control();
     int try_start_character_intro();
-    int start_shell_ride(daShl_c *);
+    int start_shell_ride(daShl_c*);
     void update_mega_water_surface_effect();
     int start_swim_carry();
     int is_hanging_from_ceiling();
@@ -1283,11 +1283,11 @@ struct daPly_c : dActor_c {
     int turn_into_yoshi_egg();
     int be_spit_out();
     int is_hidden_in_yoshi_mouth();
-    int try_grabbed_by_wario(daPly_c *, int);
+    int try_grabbed_by_wario(daPly_c*, int);
     void mark_hit_level_object();
     int bounce_off_player();
     void be_thrown(int, int, short);
-    int grabbed_by(dActor_c *);
+    int grabbed_by(dActor_c*);
     int knock_back(int, int, int);
     void set_fire_breath_attack_clsn();
     int is_tornado_spinning();
@@ -1301,6 +1301,6 @@ typedef char PlayerSizeMustBe0x768[sizeof(struct daPly_c) == 0x768 ? 1 : -1];
 typedef char PlayerModelsSizeMustBe0x1d0[sizeof(daPly_c::Models) == 0x1d0 ? 1 : -1];
 typedef char PlayerStateSizeMustBe0x18[sizeof(daPly_c::State) == 0x18 ? 1 : -1];
 
-extern "C" daPly_c *da_ply_c_class_init();
+extern "C" daPly_c* da_ply_c_class_init();
 
 #endif

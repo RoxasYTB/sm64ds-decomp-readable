@@ -33,7 +33,7 @@ typedef struct Ov007AnimPlayer {
     s32 frame_pos;
     s32 speed;
 #ifdef __cplusplus
-    static Ov007AnimPlayer *create(void);
+    static Ov007AnimPlayer* create(void);
     void Reset();
     void Start(int anim, int loopMode, int frameCount, int start_frame, int speed);
     void Update();
@@ -45,21 +45,21 @@ typedef struct Ov007AnimPlayer {
 #define OV007_MODEL_SKIP_TEXPAL    0x08
 
 typedef struct Ov007Model {
-    struct ModelComponents *model;
+    struct ModelComponents* model;
 
-    union Matrix4x3 *transforms;
+    union Matrix4x3* transforms;
 
-    union Matrix4x3 *next_transforms;
-    void *blend_buffer;
+    union Matrix4x3* next_transforms;
+    void* blend_buffer;
     s32 num_bone_anims;
-    struct BCAFile **bone_anims;
-    Ov007AnimPlayer *bone_anim;
+    struct BCAFile** bone_anims;
+    Ov007AnimPlayer* bone_anim;
     s32 num_tex_srt_anims;
-    struct BTAFile **tex_srt_anims;
-    Ov007AnimPlayer *tex_srt_anim;
+    struct BTAFile** tex_srt_anims;
+    Ov007AnimPlayer* tex_srt_anim;
     s32 num_tex_seq_anims;
-    struct BTPFile **tex_seq_anims;
-    Ov007AnimPlayer *tex_seq_anim;
+    struct BTPFile** tex_seq_anims;
+    Ov007AnimPlayer* tex_seq_anim;
     Vector3 pos;
     Vector3 scale;
     u16 rot_x;
@@ -69,8 +69,8 @@ typedef struct Ov007Model {
 
     union Matrix4x3 matrix;
 
-    s32 *material_tex_params;
-    Ov007AnimPlayer *blend_anim;
+    s32* material_tex_params;
+    Ov007AnimPlayer* blend_anim;
 
     s16 blend_frames;
     s16 blend_frame_count;

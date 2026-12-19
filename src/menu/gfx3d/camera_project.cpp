@@ -5,9 +5,10 @@
 #include "engine/math/matrix_stack.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void camera_project(Ov007Camera *camera, void *world_pos, int *out_x, int *out_y) {
+void camera_project(Ov007Camera* camera, void* world_pos, int* out_x, int* out_y)
+{
     Vector3 view_pos;
-    MTX_MultVec43((Vector3 *)world_pos, &camera->view_matrix, &view_pos);
+    MTX_MultVec43((Vector3*)world_pos, &camera->view_matrix, &view_pos);
     int depth = view_pos.z;
     if (depth < 0)
         depth = -depth;

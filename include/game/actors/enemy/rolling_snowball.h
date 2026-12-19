@@ -25,7 +25,7 @@ struct daSnowball_c : dEnemyBase_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtSimpleModel_c m_model;
     dExtShadowModel_c m_shadow_model;
-    DaSnowballStateRec *m_state_rec;
+    DaSnowballStateRec* m_state_rec;
 
     Vector3 m_spawn_pos;
 
@@ -42,7 +42,7 @@ struct daSnowball_c : dEnemyBase_c {
     void handle_contact();
     int State0();
     int init_state0();
-    int set_state(DaSnowballStateRec *);
+    int set_state(DaSnowballStateRec*);
     void update_model_matrix();
 };
 

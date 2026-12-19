@@ -35,9 +35,11 @@ short s_ttc_spinner_speeds[4] = {
     0,
 };
 
-daObjCtMecha11_c::~daObjCtMecha11_c() {}
+daObjCtMecha11_c::~daObjCtMecha11_c()
+{ }
 
-void daObjCtMecha11_c::update_shadow() {
+void daObjCtMecha11_c::update_shadow()
+{
     int d1 = m_pos.y - m_floor_pos_y;
     int ad = d1 < 0 ? -d1 : d1;
     if (ad > OBJ_CT_MECHA11_CLIP_MAX_DIST)
@@ -55,17 +57,26 @@ void daObjCtMecha11_c::update_shadow() {
     int s = FX_CosIdx((u16)m_angle.x >> 4);
     int sa = s < 0 ? -s : s;
     int scaled = FX_MUL(sa, FX32_CONST(620));
-    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(300), FX32_CONST(50), scaled + FX32_CONST(80.0), OBJ_CT_MECHA11_SHADOW_ALPHA);
+    drop_shadow_scale_xyz(
+            m_shadow_model,
+            m_shadow_mat,
+            FX32_CONST(300),
+            FX32_CONST(50),
+            scaled + FX32_CONST(80.0),
+            OBJ_CT_MECHA11_SHADOW_ALPHA
+    );
 }
 
-void daObjCtMecha11_c::update_model() {
+void daObjCtMecha11_c::update_model()
+{
     matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daObjCtMecha11_c::cleanup_resources() {
+int daObjCtMecha11_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
@@ -74,12 +85,14 @@ int daObjCtMecha11_c::cleanup_resources() {
     return 1;
 }
 
-int daObjCtMecha11_c::Render() {
+int daObjCtMecha11_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjCtMecha11_c::Behavior() {
+int daObjCtMecha11_c::Behavior()
+{
     unsigned char idx = g_level_entry_band;
     m_prev_angle.x = s_ttc_spinner_speeds[idx];
     if (idx == CLOCK_SETTING_RANDOM) {
@@ -109,13 +122,14 @@ int daObjCtMecha11_c::Behavior() {
     return 1;
 }
 
-int daObjCtMecha11_c::init_resources() {
-    BMDFile *mf = dExtSimpleModel_c::load_file(rotating_clock_hand_model_file);
+int daObjCtMecha11_c::init_resources()
+{
+    BMDFile* mf = dExtSimpleModel_c::load_file(rotating_clock_hand_model_file);
     m_model.set_file(mf, 1, -1);
     m_shadow_model.init_cuboid();
     update_model();
     update_clsn_pos_and_rot();
-    KCLFile *kf = dBgW_Kc::load_file(rotating_clock_hand_clsn_file);
+    KCLFile* kf = dBgW_Kc::load_file(rotating_clock_hand_clsn_file);
     m_mesh_collider.set_file(kf, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_ct_mecha11_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_mesh_collider.set_edge_tolerance_shift(0);
@@ -132,7 +146,8 @@ int daObjCtMecha11_c::init_resources() {
     return 1;
 }
 
-daObjCtMecha11_c *da_obj_ct_mecha11_c_class_init() {
+daObjCtMecha11_c* da_obj_ct_mecha11_c_class_init()
+{
     return new daObjCtMecha11_c();
 }
 

@@ -12,7 +12,7 @@
 #define MG_BRUSH_BG3            3
 
 struct dScMgBase_c;
-extern "C" dScMgBase_c *g_mg_scene;
+extern "C" dScMgBase_c* g_mg_scene;
 
 struct dScMgBase_c : dScene_c {
     class graphCallback_c;
@@ -20,7 +20,8 @@ struct dScMgBase_c : dScene_c {
 
     virtual ~dScMgBase_c();
 
-    void operator delete(void *ptr) {
+    void operator delete(void* ptr)
+    {
         Memory::deallocate(ptr, GAME_HEAP_PTR);
     }
 
@@ -31,29 +32,29 @@ struct dScMgBase_c : dScene_c {
     virtual bool before_init_resources();
     virtual void after_init_resources(u32 vf_success);
     virtual void after_cleanup_resources(u32 vf_success);
-    virtual s32  Behavior();
-    virtual int  before_behavior();
-    virtual s32  Render();
-    virtual int  before_render();
+    virtual s32 Behavior();
+    virtual int before_behavior();
+    virtual s32 Render();
+    virtual int before_render();
     virtual void on_pending_destroy();
 
     virtual void start_round(int arg);
 
-    virtual int  can_end_state(int mode);
+    virtual int can_end_state(int mode);
 
     virtual void on_new_record();
 
     virtual void on_deal_done();
 
-    virtual int  on_graph_callback1();
+    virtual int on_graph_callback1();
 
-    virtual int  on_graph_callback0();
+    virtual int on_graph_callback0();
 
-    virtual int  on_graph_callback2();
+    virtual int on_graph_callback2();
 
-    virtual int  on_graph_callback3();
+    virtual int on_graph_callback3();
 
-    virtual int  get_display_mode();
+    virtual int get_display_mode();
 
     virtual void open_menu();
 
@@ -67,7 +68,7 @@ struct dScMgBase_c : dScene_c {
 
     virtual void paint_square(int cx, int cy, int colour, int size);
 
-    virtual int  is_alt_variant();
+    virtual int is_alt_variant();
 
     void mg_draw_line(int x0, int y0, int x1, int y1, int colour, int size);
     void draw_menu();
@@ -106,26 +107,26 @@ struct dScMgBase_c : dScene_c {
     s32 m_credits;
     s32 m_credits_shown;
     s32 m_unused_hud_word;
-    s32 m_hud_score;          
+    s32 m_hud_score;
 
     s32 m_best_hud_score;
     u32 m_level;
-    u16 m_prompt_blink_timer;  
-    u8  m_unused_prompt_flag;
-    u8  m_prompt_enabled;
-    u8  m_prompt_blink_count;  
-    u8  pad_0c5[0x3];
+    u16 m_prompt_blink_timer;
+    u8 m_unused_prompt_flag;
+    u8 m_prompt_enabled;
+    u8 m_prompt_blink_count;
+    u8 pad_0c5[0x3];
     s32 m_music_track;
     DMgStateC m_state_controller;
     dMgPsOpt_c m_touch_options;
-    u32 m_saved_main_bg_bits;     
+    u32 m_saved_main_bg_bits;
     u32 m_saved_sub_bg_bits;
-    u32 m_saved_screen_swap;   
+    u32 m_saved_screen_swap;
     u8 pad_228[0x2000];
-    u8 m_saved_sub_obj_chars[0x2000]; 
+    u8 m_saved_sub_obj_chars[0x2000];
 
-    u8 m_saved_bg_pltt[0x400];       
-    s32 m_menu_open;          
+    u8 m_saved_bg_pltt[0x400];
+    s32 m_menu_open;
 
     s32 m_menu_screen_saved;
     s32 m_menu_disabled;
@@ -136,7 +137,7 @@ struct dScMgBase_c : dScene_c {
     s16 m_menu_item2_x;
     s16 m_menu_item2_y;
     s32 m_menu_cursor_phase;
-    s16 m_menu_pick_delay;     
+    s16 m_menu_pick_delay;
 
     s16 m_menu_cursor;
     s32 m_quit_fade_started;
@@ -144,14 +145,14 @@ struct dScMgBase_c : dScene_c {
     s32 m_top_record;
     s32 m_session_best;
     s32 m_ranked_score;
-    u8  m_new_record;
-    u8  pad_465d[0x1];
+    u8 m_new_record;
+    u8 pad_465d[0x1];
     s16 m_scene_kind;
 };
 
 class dScMgBase_c::graphCallback_c : public dGraph_c::callback_c {
 public:
-    dScMgBase_c *m_scene;
+    dScMgBase_c* m_scene;
 
     graphCallback_c();
 

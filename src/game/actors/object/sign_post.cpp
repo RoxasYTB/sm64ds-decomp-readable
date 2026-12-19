@@ -54,7 +54,10 @@ enum DaObjTatefudaCAssetId {
 
 typedef int s32;
 
-enum Bool { FALSE, TRUE };
+enum Bool {
+    FALSE,
+    TRUE
+};
 
 struct BMDFile;
 struct KCLFile;
@@ -62,13 +65,14 @@ struct dActor_c;
 struct Vector3;
 union Matrix4x3;
 
-struct CLPSBlock; struct Vector316;
+struct CLPSBlock;
+struct Vector316;
 
 extern "C" ModelFile sign_post_model_file;
 extern "C" ClsnFile sign_post_clsn_file;
 
 enum {
-    ACTOR_PLAYER  = 191,
+    ACTOR_PLAYER = 191,
     ACTOR_BOMBHEI = 206
 };
 
@@ -82,15 +86,16 @@ extern u8 g_show_touch_screen_arrows;
 extern unsigned int g_next_actor_update_mask;
 extern CLPSBlock g_tatefuda_clps;
 }
-extern void play_bank3_sound_at_position(unsigned int a, const Vector3 *b);
+extern void play_bank3_sound_at_position(unsigned int a, const Vector3* b);
 
-daObjTatefuda_c *da_obj_tatefuda_c_class_init(void) {
+daObjTatefuda_c* da_obj_tatefuda_c_class_init(void)
+{
     return new daObjTatefuda_c;
 }
 
 int daObjTatefuda_c::init_resources()
 {
-    BMDFile *mf = dExtSimpleModel_c::load_file(sign_post_model_file);
+    BMDFile* mf = dExtSimpleModel_c::load_file(sign_post_model_file);
     m_model.set_file(mf, 1, -1);
     m_shadow_model.init_cuboid();
 
@@ -108,10 +113,16 @@ int daObjTatefuda_c::init_resources()
     update_clsn_pos_and_rot();
     update_shadow_matrix();
 
-    KCLFile *kf = dBgW_Kc::load_file(sign_post_clsn_file);
+    KCLFile* kf = dBgW_Kc::load_file(sign_post_clsn_file);
     m_mesh_collider.set_file(kf, m_clsn_mat, OBJ_TATEFUDA_CLSN_SCALE, m_angle.y, g_tatefuda_clps);
 
-    md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, DCC_GRAB | DCC_FIRE);
+    md_cc_ac_c.Init(
+            this,
+            FX32_CONST(100),
+            FX32_CONST(100),
+            DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT,
+            DCC_GRAB | DCC_FIRE
+    );
 
     m_pounds_left = OBJ_TATEFUDA_POUNDS_LEFT;
     m_home_pos.x = m_pos.x;
@@ -137,21 +148,22 @@ int daObjTatefuda_c::Behavior()
     {
         enum Bool b = (enum Bool)((m_flags & ACTOR_UPDATE_MASK_STAR_CUTSCENE) != 0);
 
-        if (b != FALSE && (g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) && m_holding_player != 0)
+        if (b != FALSE && (g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAR_CUTSCENE)
+            && m_holding_player != 0)
             m_holding_player->drop_actor();
     }
 
     {
-        void *p = m_holding_player;
-        if (p != 0 && (enum Bool)((m_flags & ACTOR_FLAG_CARRIED) != 0) != FALSE &&
-            ((dActor_c *)p)->m_carry_matrix != 0) {
-            u32 *fp;
+        void* p = m_holding_player;
+        if (p != 0 && (enum Bool)((m_flags & ACTOR_FLAG_CARRIED) != 0) != FALSE
+            && ((dActor_c*)p)->m_carry_matrix != 0) {
+            u32* fp;
             attach_to_holder();
             m_clip_radius = FX32_CONST(32);
             fp = &m_flags;
             *fp = *fp | ACTOR_UPDATE_MASK_STAR_CUTSCENE;
         } else {
-            u32 *fp;
+            u32* fp;
             m_clip_radius = FX32_CONST(16);
             fp = &m_flags;
             *fp = *fp & ~ACTOR_UPDATE_MASK_STAR_CUTSCENE;
@@ -167,7 +179,8 @@ int daObjTatefuda_c::Behavior()
 
     if (m_pounds_left == 0) {
         enum Bool b = (enum Bool)((m_flags & MFLAG_OFF_SCREEN) != 0);
-        if (b != FALSE && dec_if_above0_byte(&m_respawn_delay) == 0 && dist_to_c_player() > FX32_CONST(2000)) {
+        if (b != FALSE && dec_if_above0_byte(&m_respawn_delay) == 0
+            && dist_to_c_player() > FX32_CONST(2000)) {
             m_pounds_left = OBJ_TATEFUDA_POUNDS_LEFT;
             m_pos.y = m_home_pos.y;
             update_model_pos_and_rot_y();
@@ -190,10 +203,10 @@ int daObjTatefuda_c::Behavior()
         v.y = y;
         v.z = z;
         if (dec_if_above0_byte(&m_break_timer) != 0) {
-            m_particle_handle1 =
-                Particle::System::New(m_particle_handle1, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
-            m_particle_handle2 =
-                Particle::System::new_clean_particle(m_particle_handle2, PTCL_DEATH_B, v.x, v.y, v.z, 0);
+            m_particle_handle1 = Particle::System::New(m_particle_handle1, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
+            m_particle_handle2 = Particle::System::new_clean_particle(
+                    m_particle_handle2, PTCL_DEATH_B, v.x, v.y, v.z, 0
+            );
         } else {
             int x2, y2, z2;
             x2 = m_pos.x;
@@ -207,7 +220,14 @@ int daObjTatefuda_c::Behavior()
             Reset();
             return 1;
         }
-        drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), OBJ_TATEFUDA_SHADOW_ALPHA);
+        drop_shadow_scale_xyz(
+                m_shadow_model,
+                m_shadow_mat,
+                FX32_CONST(80),
+                FX32_CONST(40),
+                FX32_CONST(40),
+                OBJ_TATEFUDA_SHADOW_ALPHA
+        );
         return 1;
     }
 
@@ -222,19 +242,27 @@ int daObjTatefuda_c::Behavior()
         if (s == STATE_THROWN) {
             rebuild_model_matrix();
         } else if (m_pounds_left == 2 && (u32)s <= 1) {
-            drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), OBJ_TATEFUDA_SHADOW_ALPHA);
+            drop_shadow_scale_xyz(
+                    m_shadow_model,
+                    m_shadow_mat,
+                    FX32_CONST(80),
+                    FX32_CONST(40),
+                    FX32_CONST(40),
+                    OBJ_TATEFUDA_SHADOW_ALPHA
+            );
         }
     }
     return 1;
 }
 
-int daObjTatefuda_c::Render() {
+int daObjTatefuda_c::Render()
+{
     if (m_hidden != 0)
         return 1;
-    void *r = m_holding_player;
+    void* r = m_holding_player;
     if (r != 0) {
         int b = (m_flags & ACTOR_FLAG_CARRIED) != 0;
-        if (b && ((dActor_c *)r)->m_carry_matrix != 0) {
+        if (b && ((dActor_c*)r)->m_carry_matrix != 0) {
             attach_to_holder();
         }
     }
@@ -253,11 +281,22 @@ int daObjTatefuda_c::cleanup_resources()
 }
 
 typedef void (daObjTatefuda_c::*PMF)();
-struct Entry { PMF pmf[2]; };
+struct Entry {
+    PMF pmf[2];
+};
 extern Entry s_tatefuda_states[];
-void daObjTatefuda_c::update_state() { int j = m_state; (this->*s_tatefuda_states[j].pmf[1])(); }
+void daObjTatefuda_c::update_state()
+{
+    int j = m_state;
+    (this->*s_tatefuda_states[j].pmf[1])();
+}
 
-void daObjTatefuda_c::set_state(int state) { m_state = state; int j = m_state; (this->*s_tatefuda_states[j].pmf[0])(); }
+void daObjTatefuda_c::set_state(int state)
+{
+    m_state = state;
+    int j = m_state;
+    (this->*s_tatefuda_states[j].pmf[0])();
+}
 
 void daObjTatefuda_c::init_carried()
 {
@@ -296,7 +335,7 @@ void daObjTatefuda_c::init_thrown()
     m_last_holder = m_holding_player;
     m_holding_player = 0;
     {
-        u32 *p = &md_cc_ac_c.flags;
+        u32* p = &md_cc_ac_c.flags;
         *p |= DCC_EGG;
         *p &= ~ACTOR_UPDATE_MASK_STAR_CUTSCENE;
     }
@@ -306,22 +345,22 @@ void daObjTatefuda_c::Thrown()
 {
     int b;
     struct Vector3 vec;
-    daPly_c *found;
+    daPly_c* found;
     unsigned id;
 
     m_angle.x += DEG(45);
     update_pos(0);
     d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
 
-    if (m_with_mesh_clsn.is_on_ground() != 0 || m_with_mesh_clsn.is_on_wall() != 0 ||
-        m_with_mesh_clsn.touches_water() != 0) {
+    if (m_with_mesh_clsn.is_on_ground() != 0 || m_with_mesh_clsn.is_on_wall() != 0
+        || m_with_mesh_clsn.touches_water() != 0) {
         kill();
         return;
     }
 
     id = md_cc_ac_c.other_owner;
     if (id != 0) {
-        found = static_cast<daPly_c *>(dActor_c::find_with_id(id));
+        found = static_cast<daPly_c*>(dActor_c::find_with_id(id));
         if (found != 0) {
             if (found != m_last_holder) {
                 b = (found)->actorID;
@@ -353,9 +392,9 @@ void daObjTatefuda_c::Thrown()
 
 void daObjTatefuda_c::init_dropped()
 {
-    daPly_c *other;
+    daPly_c* other;
     int* py;
-    Vector3 *src;
+    Vector3* src;
     m_horz_speed = 0;
     m_speed.y = 0;
     other = m_holding_player;
@@ -369,11 +408,13 @@ void daObjTatefuda_c::init_dropped()
     m_holding_player = 0;
 }
 
-void daObjTatefuda_c::Dropped(){
+void daObjTatefuda_c::Dropped()
+{
     approach_linear(m_angle.x, DEG(90), DEG(22.5));
     update_pos(0);
     d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
-    if (m_with_mesh_clsn.is_on_ground() || m_with_mesh_clsn.is_on_wall() || m_with_mesh_clsn.touches_water()) {
+    if (m_with_mesh_clsn.is_on_ground() || m_with_mesh_clsn.is_on_wall()
+        || m_with_mesh_clsn.touches_water()) {
         kill();
     } else {
         rebuild_model_matrix();
@@ -383,12 +424,13 @@ void daObjTatefuda_c::Dropped(){
 }
 
 void daObjTatefuda_c::init_idle()
-{
-}
+{ }
 
-void daObjTatefuda_c::Idle(){
-  if(try_start_talk()!=0) return;
-  check_grab_or_break();
+void daObjTatefuda_c::Idle()
+{
+    if (try_start_talk() != 0)
+        return;
+    check_grab_or_break();
 }
 
 void daObjTatefuda_c::init_talk()
@@ -401,9 +443,9 @@ void daObjTatefuda_c::Talk()
     struct Vector3 msg_pos;
     struct Vector3 tgt;
     struct Vector3 pl_pos;
-    daPly_c *player;
+    daPly_c* player;
     u16 msgId;
-    u8 *talk_step;
+    u8* talk_step;
     s32 scale;
     s32 talk;
     u8 st;
@@ -449,7 +491,7 @@ void daObjTatefuda_c::Talk()
     tgt.z = tz;
 
     {
-        s32 *p_pos = &player->m_pos.x;
+        s32* p_pos = &player->m_pos.x;
         pl_pos.x = p_pos[0];
         pl_pos.y = p_pos[1];
         pl_pos.z = p_pos[2];
@@ -457,58 +499,66 @@ void daObjTatefuda_c::Talk()
 
     talk = player->get_talk_state();
     switch (talk) {
-    case 0:
-        st = m_talk_step;
-        switch (st) {
         case 0:
-            if (vec3_horz_dist(&pl_pos, &tgt) < FX32_CONST(50)) {
-                talk_step = &m_talk_step;
-                *talk_step = (*talk_step + 1);
-            } else if (approach_linear(player->m_angle.y, vec3_horz_angle(&pl_pos, &tgt), DEG(11.25)) != 0) {
-                talk_step = &m_talk_step;
-                *talk_step = (*talk_step + 1);
-                player->set_sign_anim(SIGN_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
+            st = m_talk_step;
+            switch (st) {
+                case 0:
+                    if (vec3_horz_dist(&pl_pos, &tgt) < FX32_CONST(50)) {
+                        talk_step = &m_talk_step;
+                        *talk_step = (*talk_step + 1);
+                    } else if (approach_linear(player->m_angle.y, vec3_horz_angle(&pl_pos, &tgt), DEG(11.25))
+                               != 0) {
+                        talk_step = &m_talk_step;
+                        *talk_step = (*talk_step + 1);
+                        player->set_sign_anim(SIGN_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
+                    }
+                    break;
+                case 1:
+                    if (vec3_approach_horz(&player->m_pos, &tgt, FX32_CONST(10)) != 0) {
+                        talk_step = &m_talk_step;
+                        *talk_step = (*talk_step + 1);
+                    }
+                    break;
+                case OBJ_TATEFUDA_TALK_STEP_READ:
+                    if (approach_linear(player->m_angle.y, (m_angle.y + DEG(180)), DEG(11.25)) != 0) {
+                        if (m_pounds_left == 1) {
+                            if ((player)->is_sign_anim(SIGN_ANIM_WALK) != 0
+                                || (player)->is_sign_anim(SIGN_ANIM_WAIT) != 0) {
+                                player->set_sign_anim(
+                                        SIGN_ANIM_SQUAT_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0
+                                );
+                            } else if ((player)->is_sign_anim(SIGN_ANIM_SQUAT_START) != 0
+                                       && player->finished_anim() != 0) {
+                                player->set_sign_anim(
+                                        SIGN_ANIM_CRAWL_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0
+                                );
+                            } else if ((player)->is_sign_anim(SIGN_ANIM_CRAWL_START) != 0
+                                       && player->finished_anim() != 0) {
+                                player->show_message2(*this, (s16)msgId, &msg_pos, 0, 1);
+                            }
+                        } else {
+                            player->set_sign_anim(SIGN_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
+                            player->show_message2(*this, (s16)msgId, &msg_pos, 0, 1);
+                        }
+                    }
+                    break;
             }
             break;
         case 1:
-            if (vec3_approach_horz(&player->m_pos, &tgt, FX32_CONST(10)) != 0) {
-                talk_step = &m_talk_step;
-                *talk_step = (*talk_step + 1);
-            }
             break;
-        case OBJ_TATEFUDA_TALK_STEP_READ:
-            if (approach_linear(player->m_angle.y, (m_angle.y + DEG(180)), DEG(11.25)) != 0) {
-                if (m_pounds_left == 1) {
-                    if ((player)->is_sign_anim(SIGN_ANIM_WALK) != 0 || (player)->is_sign_anim(SIGN_ANIM_WAIT) != 0) {
-                        player->set_sign_anim(SIGN_ANIM_SQUAT_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-                    } else if ((player)->is_sign_anim(SIGN_ANIM_SQUAT_START) != 0 && player->finished_anim() != 0) {
-                        player->set_sign_anim(SIGN_ANIM_CRAWL_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-                    } else if ((player)->is_sign_anim(SIGN_ANIM_CRAWL_START) != 0 && player->finished_anim() != 0) {
-                        player->show_message2(*this, (s16)msgId, &msg_pos, 0, 1);
-                    }
-                } else {
-                    player->set_sign_anim(SIGN_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-                    player->show_message2(*this, (s16)msgId, &msg_pos, 0, 1);
-                }
-            }
+        default:
+            set_state(STATE_IDLE);
             break;
-        }
-        break;
-    case 1:
-        break;
-    default:
-        set_state(STATE_IDLE);
-        break;
     }
 
     if (g_msg_box_open != 0 && msgId == OBJ_TATEFUDA_MSG_TOUCH_HINT) {
         switch (g_msg_state) {
-        case OBJ_TATEFUDA_MSG_STATE_SCROLL:
-            g_show_touch_screen_arrows = 1;
-            break;
-        case OBJ_TATEFUDA_MSG_STATE_CLOSED:
-            g_show_touch_screen_arrows = 0;
-            break;
+            case OBJ_TATEFUDA_MSG_STATE_SCROLL:
+                g_show_touch_screen_arrows = 1;
+                break;
+            case OBJ_TATEFUDA_MSG_STATE_CLOSED:
+                g_show_touch_screen_arrows = 0;
+                break;
         }
     }
 
@@ -518,11 +568,13 @@ void daObjTatefuda_c::Talk()
     m_flag_seen = g_show_touch_screen_arrows;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-int daObjTatefuda_c::try_start_talk() {
+int daObjTatefuda_c::try_start_talk()
+{
     unsigned int id = md_cc_ac_c.other_owner;
     if (id == 0)
         return 0;
@@ -530,7 +582,7 @@ int daObjTatefuda_c::try_start_talk() {
         return 0;
     if (m_pounds_left == 0)
         return 0;
-    daPly_c *other = static_cast<daPly_c *>(dActor_c::find_with_id(id));
+    daPly_c* other = static_cast<daPly_c*>(dActor_c::find_with_id(id));
     if (other == 0 || !is_player_actor(other))
         return 0;
     int ang = vec3_horz_angle(&m_pos, &other->m_pos);
@@ -543,12 +595,13 @@ int daObjTatefuda_c::try_start_talk() {
     return 1;
 }
 
-void daObjTatefuda_c::check_grab_or_break() {
-    daPly_c *other;
+void daObjTatefuda_c::check_grab_or_break()
+{
+    daPly_c* other;
     unsigned int id = md_cc_ac_c.other_owner;
     if (id == 0)
         return;
-    other = static_cast<daPly_c *>(dActor_c::find_with_id(id));
+    other = static_cast<daPly_c*>(dActor_c::find_with_id(id));
     if (other == 0)
         return;
     {
@@ -593,19 +646,22 @@ void daObjTatefuda_c::kill()
     Reset();
 }
 
-void daObjTatefuda_c::on_hit_by_mega_char(daPly_c &player) {
+void daObjTatefuda_c::on_hit_by_mega_char(daPly_c& player)
+{
     player.inc_mega_kill_count();
     play_bank3_sound_at_position(NCS_SE_SCT_HIT_SMALL, &m_cam_space_pos);
     kill_by_mega_char(player);
     m_angle.y = m_prev_angle.y;
 }
 
-void daObjTatefuda_c::on_ground_pounded(dActor_c &other)
+void daObjTatefuda_c::on_ground_pounded(dActor_c& other)
 {
-    if (m_pounds_left == 0) return;
-    if (m_pound_cooldown != 0) return;
+    if (m_pounds_left == 0)
+        return;
+    if (m_pound_cooldown != 0)
+        return;
     Sound::play_bank3(NCS_SE_SCT_PILE_HIT, m_cam_space_pos);
-    if (other.param1 == PLAYER_CHAR_WARIO || ((daPly_c &)other).m_is_mega != 0) {
+    if (other.param1 == PLAYER_CHAR_WARIO || ((daPly_c&)other).m_is_mega != 0) {
         m_pos.y -= (m_pounds_left * OBJ_TATEFUDA_SINK_PER_POUND) << 12;
         m_pounds_left = 0;
         update_model_pos_and_rot_y();
@@ -621,21 +677,24 @@ void daObjTatefuda_c::on_ground_pounded(dActor_c &other)
     }
 }
 
-static inline int is_actor_id(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
-void daObjTatefuda_c::on_attacked1(dActor_c &other) {
+void daObjTatefuda_c::on_attacked1(dActor_c& other)
+{
     if (is_actor_id(&other, ACTOR_BOMBHEI)) {
         kill();
     }
 }
 
-void daObjTatefuda_c::attach_to_holder() {
+void daObjTatefuda_c::attach_to_holder()
+{
     Vector3 v;
     Vector3 lo;
-    dExtAnmModel_c *body = (dExtAnmModel_c *)m_holding_player->get_body_model();
-    Matrix4x3 *bones = body->data.transforms;
+    dExtAnmModel_c* body = (dExtAnmModel_c*)m_holding_player->get_body_model();
+    Matrix4x3* bones = body->data.transforms;
     int r4 = 0;
 
     if (m_holding_player->is_front_sliding())
@@ -663,8 +722,12 @@ void daObjTatefuda_c::attach_to_holder() {
     matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, FX32_CONST(8.75), 0);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
     matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, -FX32_CONST(8.75), 0);
-    matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, s_tatefuda_held_pose_offsets[r4].x,
-                                        s_tatefuda_held_pose_offsets[r4].y, s_tatefuda_held_pose_offsets[r4].z);
+    matrix4_x3_apply_in_place_to_translation(
+            &g_scratch_mtx,
+            s_tatefuda_held_pose_offsets[r4].x,
+            s_tatefuda_held_pose_offsets[r4].y,
+            s_tatefuda_held_pose_offsets[r4].z
+    );
 
     m_pos.x = g_scratch_mtx.t.x;
     m_pos.y = g_scratch_mtx.t.y;
@@ -676,7 +739,8 @@ void daObjTatefuda_c::attach_to_holder() {
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-void daObjTatefuda_c::rebuild_model_matrix() {
+void daObjTatefuda_c::rebuild_model_matrix()
+{
     struct Vector3 v;
     vec3_asr(&v, &m_pos, OBJ_TATEFUDA_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
@@ -696,43 +760,49 @@ void daObjTatefuda_c::update_shadow_matrix()
 
 void daObjTatefuda_c::Reset()
 {
-  m_hidden = 1;
-  m_respawn_delay = OBJ_TATEFUDA_RESET_RESPAWN_DELAY_FRAMES;
-  m_break_timer = 0;
-  m_particle_handle1 = 0;
-  m_particle_handle2 = 0;
-  m_pos.x = m_home_pos.x;
-  m_pos.y = m_home_pos.y;
-  m_pos.z = m_home_pos.z;
-  m_angle.x = m_home_angle_x;
-  m_angle.y = m_home_angle_y;
-  m_angle.z = m_home_angle_z;
-  m_pounds_left = OBJ_TATEFUDA_POUNDS_LEFT;
-  update_model_pos_and_rot_y();
-  update_clsn_pos_and_rot();
-  update_shadow_matrix();
-  set_state(STATE_IDLE);
-  m_mega_knockback = 0;
-  md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, DCC_GRAB | DCC_FIRE);
-  if (m_mesh_collider.is_enabled()) {
-      m_mesh_collider.disable();
-  }
-  md_cc_ac_c.clear();
+    m_hidden = 1;
+    m_respawn_delay = OBJ_TATEFUDA_RESET_RESPAWN_DELAY_FRAMES;
+    m_break_timer = 0;
+    m_particle_handle1 = 0;
+    m_particle_handle2 = 0;
+    m_pos.x = m_home_pos.x;
+    m_pos.y = m_home_pos.y;
+    m_pos.z = m_home_pos.z;
+    m_angle.x = m_home_angle_x;
+    m_angle.y = m_home_angle_y;
+    m_angle.z = m_home_angle_z;
+    m_pounds_left = OBJ_TATEFUDA_POUNDS_LEFT;
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    update_shadow_matrix();
+    set_state(STATE_IDLE);
+    m_mega_knockback = 0;
+    md_cc_ac_c.Init(
+            this,
+            FX32_CONST(100),
+            FX32_CONST(100),
+            DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT,
+            DCC_GRAB | DCC_FIRE
+    );
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
+    }
+    md_cc_ac_c.clear();
 }
 
 ModelFile sign_post_model_file(ASSET_OBJ_TATEFUDA_BMD);
 ClsnFile sign_post_clsn_file(ASSET_OBJ_TATEFUDA_KCL);
 Entry s_tatefuda_states[5] = {
-    { &daObjTatefuda_c::init_idle,    &daObjTatefuda_c::Idle    },
-    { &daObjTatefuda_c::init_talk,    &daObjTatefuda_c::Talk    },
+    { &daObjTatefuda_c::init_idle, &daObjTatefuda_c::Idle },
+    { &daObjTatefuda_c::init_talk, &daObjTatefuda_c::Talk },
     { &daObjTatefuda_c::init_carried, &daObjTatefuda_c::Carried },
-    { &daObjTatefuda_c::init_thrown,  &daObjTatefuda_c::Thrown  },
+    { &daObjTatefuda_c::init_thrown, &daObjTatefuda_c::Thrown },
     { &daObjTatefuda_c::init_dropped, &daObjTatefuda_c::Dropped },
 };
 
-const short s_tatefuda_held_pose_angles_x[2] = {(short)0x8000, (short)0xc000};
+const short s_tatefuda_held_pose_angles_x[2] = { (short)0x8000, (short)0xc000 };
 
 const VecFx32 s_tatefuda_held_pose_offsets[2] = {
-    {0x6000, 0xa00, 0x0},
-    {0x6000, -0xa000, -0xa000},
+    { 0x6000, 0xa00, 0x0 },
+    { 0x6000, -0xa000, -0xa000 },
 };

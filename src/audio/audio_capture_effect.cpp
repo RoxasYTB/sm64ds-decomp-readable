@@ -24,8 +24,9 @@
 #define DUNGEON_TRACKS_MAIN 0x0008
 #define DUNGEON_TRACKS_ALT  0x0100
 
-extern "C" int NNS_SndCaptureStartEffect(void *buffer, unsigned int size, int format, int rate,
-                                         int interval, void *callback, void *arg);
+extern "C" int NNS_SndCaptureStartEffect(
+        void* buffer, unsigned int size, int format, int rate, int interval, void* callback, void* arg
+);
 
 u16 s_track_fade_tracks[NUM_MUSIC_TRACK_FADES];
 int s_track_fade_steps[NUM_MUSIC_TRACK_FADES];
@@ -33,16 +34,20 @@ int s_track_fade_targets[NUM_MUSIC_TRACK_FADES];
 int s_track_fade_volumes[NUM_MUSIC_TRACK_FADES];
 CaptureEffect g_capture_effect;
 
-extern "C" void capture_effect_start(void *buffer, int size, int mode) {
+extern "C" void capture_effect_start(void* buffer, int size, int mode)
+{
     volatile unsigned short fill = 0;
     MI_CpuFill16(&g_capture_effect.work, fill, sizeof(g_capture_effect.work));
     g_capture_effect.kind = mode;
     if (mode == CAPTURE_EFFECT_SURROUND)
         SNDi_SetSurroundDecay(CAPTURE_SURROUND_DECAY);
-    NNS_SndCaptureStartEffect(buffer, size, 0, CAPTURE_SAMPLE_RATE, 2, (void *)capture_effect_callback, &g_capture_effect);
+    NNS_SndCaptureStartEffect(
+            buffer, size, 0, CAPTURE_SAMPLE_RATE, 2, (void*)capture_effect_callback, &g_capture_effect
+    );
 }
 
-void capture_effect_set_kind(int kind) {
+void capture_effect_set_kind(int kind)
+{
     int current = g_capture_effect.kind;
     volatile unsigned short fill;
     OSIntrMode saved_irq;
@@ -61,23 +66,25 @@ void capture_effect_set_kind(int kind) {
     }
 }
 
-extern "C" void capture_effect_callback(s16 *left, s16 *right, unsigned int len, int format,
-                              CaptureEffect *ctx) {
+extern "C" void
+capture_effect_callback(s16* left, s16* right, unsigned int len, int format, CaptureEffect* ctx)
+{
     if (ctx->fn)
         ctx->fn(left, right, len, format, ctx->arg);
     switch (ctx->kind) {
-    case CAPTURE_EFFECT_NONE:
-        return;
-    case CAPTURE_EFFECT_SURROUND:
-        capture_effect_apply_surround(left, right, len, ctx);
-        return;
-    case CAPTURE_EFFECT_ECHO:
-        capture_effect_apply_echo(left, right, len, ctx);
-        return;
+        case CAPTURE_EFFECT_NONE:
+            return;
+        case CAPTURE_EFFECT_SURROUND:
+            capture_effect_apply_surround(left, right, len, ctx);
+            return;
+        case CAPTURE_EFFECT_ECHO:
+            capture_effect_apply_echo(left, right, len, ctx);
+            return;
     }
 }
 
-extern "C" void capture_effect_apply_surround(s16 *left, s16 *right, unsigned int len, CaptureEffect *ctx) {
+extern "C" void capture_effect_apply_surround(s16* left, s16* right, unsigned int len, CaptureEffect* ctx)
+{
     s16 carry[2];
     int n = len >> 1;
     int i;
@@ -136,7 +143,8 @@ extern "C" void capture_effect_apply_surround(s16 *left, s16 *right, unsigned in
     DC_FlushRange(right, len);
 }
 
-extern "C" void capture_effect_apply_echo(s16 *p0, s16 *p1, u32 len, CaptureEffect *st) {
+extern "C" void capture_effect_apply_echo(s16* p0, s16* p1, u32 len, CaptureEffect* st)
+{
     int n = len >> 1;
     int j;
     int pos = 0;
@@ -206,7 +214,8 @@ extern "C" void capture_effect_apply_echo(s16 *p0, s16 *p1, u32 len, CaptureEffe
     DC_FlushRange(p1, len);
 }
 
-extern "C" void music_track_fades_reset(void) {
+extern "C" void music_track_fades_reset(void)
+{
     s_track_fade_volumes[0] = MUSIC_TRACK_VOLUME_MAX;
     s_track_fade_targets[0] = MUSIC_TRACK_VOLUME_MAX;
     s_track_fade_steps[0] = 0;
@@ -221,8 +230,9 @@ extern const int s_track_fade_step_mode2;
 extern const int s_track_fade_step_modes0_and1;
 extern const int s_track_fade_step_mode3;
 
-extern "C" void music_track_fades_fade_to_mode(NNSSndHandle *a, int mode) {
-    NNSSndSeqPlayer *p;
+extern "C" void music_track_fades_fade_to_mode(NNSSndHandle* a, int mode)
+{
+    NNSSndSeqPlayer* p;
     int id;
 
     if (a == 0)
@@ -301,10 +311,11 @@ const int s_track_fade_step_mode2 = 0x0a28;
 const int s_track_fade_step_modes0_and1 = 0x1451;
 const int s_track_fade_step_mode3 = 0xcb33;
 
-extern "C" void music_track_fades_set_mode(NNSSndHandle *a, int mode) {
+extern "C" void music_track_fades_set_mode(NNSSndHandle* a, int mode)
+{
     int i;
     int id;
-    NNSSndSeqPlayer *p;
+    NNSSndSeqPlayer* p;
 
     if (a == 0)
         return;
@@ -390,7 +401,8 @@ extern "C" void music_track_fades_set_mode(NNSSndHandle *a, int mode) {
     }
 }
 
-void music_track_fades_update(NNSSndHandle *c) {
+void music_track_fades_update(NNSSndHandle* c)
+{
     s32 t[4];
     s32 i;
     s32 a;

@@ -20,14 +20,15 @@ struct daPgDfdr_c : dBgActor_c {
     dExtAnmModel_c m_anm_model;
     dExtAnmTexPat_c m_texture_sequence;
     dCcAc_c md_cc_ac_c;
-    State *m_state_table;
+    State* m_state_table;
     s32 m_is_walking;
     s32 m_distance_left;
     u8 m_timer;
     u8 m_step_index;
     u8 pad_3da[0x2];
 
-    virtual ~daPgDfdr_c() {}
+    virtual ~daPgDfdr_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

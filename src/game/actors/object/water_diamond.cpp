@@ -17,11 +17,13 @@ enum DAObjWcObj03ActorId {
 
 extern ModelFile g_wc_obj03_model_file;
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-daObjWc_Obj03_c *da_obj_wc_obj03_c_class_init() {
+daObjWc_Obj03_c* da_obj_wc_obj03_c_class_init()
+{
     return new daObjWc_Obj03_c();
 }
 
@@ -39,11 +41,12 @@ int daObjWc_Obj03_c::init_resources()
 int daObjWc_Obj03_c::Behavior()
 {
     set_water_id();
-    if (m_water_id == 0) return 1;
+    if (m_water_id == 0)
+        return 1;
     check_clsn_with_player();
     if (m_active != 0) {
         m_angle.y += DEG(5.625);
-        daObjWc_Mizu_c *water = (daObjWc_Mizu_c *)dActor_c::find_with_id(m_water_id);
+        daObjWc_Mizu_c* water = (daObjWc_Mizu_c*)dActor_c::find_with_id(m_water_id);
         if (water != 0) {
             if (m_pos.y == water->m_pos.y) {
                 if (m_angle.y == 0)
@@ -83,20 +86,22 @@ void daObjWc_Obj03_c::update_model_transform()
 
 void daObjWc_Obj03_c::set_water_id()
 {
-  dActor_c *water;
-  if (m_water_id != 0) return;
-  water = 0;
-  for (;;) {
-    water = dActor_c::find_with_actor_id(ACTOR_WC_MIZU, water);
-    if (water == 0)
-        break;
-    if (m_water_param == ((daObjWc_Mizu_c *)water)->m_use_spawn_pos_y) {
-        m_water_id = water->unique_id;
-        break;
+    dActor_c* water;
+    if (m_water_id != 0)
+        return;
+    water = 0;
+    for (;;) {
+        water = dActor_c::find_with_actor_id(ACTOR_WC_MIZU, water);
+        if (water == 0)
+            break;
+        if (m_water_param == ((daObjWc_Mizu_c*)water)->m_use_spawn_pos_y) {
+            m_water_id = water->unique_id;
+            break;
+        }
     }
-  }
-  if (m_water_id != 0) return;
-  mark_for_destruction();
+    if (m_water_id != 0)
+        return;
+    mark_for_destruction();
 }
 
 void daObjWc_Obj03_c::check_clsn_with_player()
@@ -106,12 +111,12 @@ void daObjWc_Obj03_c::check_clsn_with_player()
     u32 id = m_cylinder.other_owner;
     if (id == 0)
         return;
-    dActor_c *actor = dActor_c::find_with_id(id);
+    dActor_c* actor = dActor_c::find_with_id(id);
     if (actor == 0)
         return;
     if (!is_player_actor(actor))
         return;
-    daObjWc_Mizu_c *water = (daObjWc_Mizu_c *)dActor_c::find_with_id(m_water_id);
+    daObjWc_Mizu_c* water = (daObjWc_Mizu_c*)dActor_c::find_with_id(m_water_id);
     int target_pos_y = water->m_target_pos_y;
     if (target_pos_y != water->m_pos.y)
         return;
@@ -125,4 +130,5 @@ void daObjWc_Obj03_c::check_clsn_with_player()
 ModelFile g_wc_obj03_model_file(ASSET_WC_OBJ03_BMD);
 
 extern "C" SpawnInfo<daObjWc_Obj03_c> g_profile_wc_obj03 = {
-    da_obj_wc_obj03_c_class_init, 97, 273, 0x00000002, 0x00000000, 0x00040000, 0x01000000, 0x00000000};
+    da_obj_wc_obj03_c_class_init, 97, 273, 0x00000002, 0x00000000, 0x00040000, 0x01000000, 0x00000000
+};

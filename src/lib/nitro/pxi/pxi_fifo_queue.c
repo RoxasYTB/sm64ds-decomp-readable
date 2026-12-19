@@ -43,13 +43,14 @@ typedef int BOOL;
 static u16 FifoCtrlInit = 0;
 static PXIFifoCallback FifoRecvCallbackTable[PXI_MAX_FIFO_TAG];
 
-static inline PXIFifoStatus PXIi_GetFromFifo(u32 *data_buf);
+static inline PXIFifoStatus PXIi_GetFromFifo(u32* data_buf);
 static inline PXIFifoStatus PXIi_SetToFifo(u32 data);
 
-void PXI_InitFifo(void) {
+void PXI_InitFifo(void)
+{
     int i;
     OSIntrMode enabled;
-    OSSystemWork *p = OS_GetSystemWork();
+    OSSystemWork* p = OS_GetSystemWork();
 
     enabled = OS_DisableInterrupts();
 
@@ -65,8 +66,9 @@ void PXI_InitFifo(void) {
         OS_SetIrqFunction(OS_IE_SPFIFO_RECV, PXIi_HandlerRecvFifoNotEmpty);
         OS_EnableIrqMask(OS_IE_SPFIFO_RECV);
 
-        reg_PXI_FIFO_CNT = (REG_PXI_FIFO_CNT_SEND_CL_MASK | REG_PXI_FIFO_CNT_RECV_RI_MASK |
-                            REG_PXI_FIFO_CNT_E_MASK | REG_PXI_FIFO_CNT_ERR_MASK);
+        reg_PXI_FIFO_CNT
+                = (REG_PXI_FIFO_CNT_SEND_CL_MASK | REG_PXI_FIFO_CNT_RECV_RI_MASK | REG_PXI_FIFO_CNT_E_MASK
+                   | REG_PXI_FIFO_CNT_ERR_MASK);
 
         {
             int timeout;
@@ -92,9 +94,10 @@ void PXI_InitFifo(void) {
     OS_RestoreInterrupts(enabled);
 }
 
-void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback) {
+void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback)
+{
     OSIntrMode enabled;
-    OSSystemWork *p = OS_GetSystemWork();
+    OSSystemWork* p = OS_GetSystemWork();
 
     enabled = OS_DisableInterrupts();
 
@@ -107,12 +110,14 @@ void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback) {
     OS_RestoreInterrupts(enabled);
 }
 
-BOOL PXI_IsCallbackReady(int fifotag, PXIProc proc) {
-    OSSystemWork *p = OS_GetSystemWork();
+BOOL PXI_IsCallbackReady(int fifotag, PXIProc proc)
+{
+    OSSystemWork* p = OS_GetSystemWork();
     return (p->pxiHandleChecker[proc] & (1UL << fifotag)) ? TRUE : FALSE;
 }
 
-int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err) {
+int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err)
+{
     PXIFifoMessage fifomsg;
 
     fifomsg.e.tag = fifotag;
@@ -122,7 +127,8 @@ int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err) {
     return PXIi_SetToFifo(fifomsg.raw);
 }
 
-static inline PXIFifoStatus PXIi_SetToFifo(u32 data) {
+static inline PXIFifoStatus PXIi_SetToFifo(u32 data)
+{
     OSIntrMode enabled;
 
     if (reg_PXI_FIFO_CNT & REG_PXI_FIFO_CNT_ERR_MASK) {
@@ -141,7 +147,8 @@ static inline PXIFifoStatus PXIi_SetToFifo(u32 data) {
     return PXI_FIFO_SUCCESS;
 }
 
-static inline PXIFifoStatus PXIi_GetFromFifo(u32 *data_buf) {
+static inline PXIFifoStatus PXIi_GetFromFifo(u32* data_buf)
+{
     OSIntrMode enabled;
 
     if (reg_PXI_FIFO_CNT & REG_PXI_FIFO_CNT_ERR_MASK) {
@@ -161,7 +168,8 @@ static inline PXIFifoStatus PXIi_GetFromFifo(u32 *data_buf) {
     return PXI_FIFO_SUCCESS;
 }
 
-void PXIi_HandlerRecvFifoNotEmpty(void) {
+void PXIi_HandlerRecvFifoNotEmpty(void)
+{
     PXIFifoMessage fifomsg;
     PXIFifoStatus ret_code;
     PXIFifoTag tag;

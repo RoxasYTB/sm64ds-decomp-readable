@@ -16,29 +16,29 @@ struct daTor_c : dActor_c {
 
     dExtAnmTexSRT_c m_texture_transformer;
 
-    dActor_c *m_caught_actor;
+    dActor_c* m_caught_actor;
 
     Vector3 m_home_pos;
-    s32 m_chase_range;             
+    s32 m_chase_range;
 
-    u16 m_state_timer;             
+    u16 m_state_timer;
 
-    u16 m_unused_timer;                 
-    u16 m_chase_timer;             
+    u16 m_unused_timer;
+    u16 m_chase_timer;
 
-    s16 m_angle_to_home;            
+    s16 m_angle_to_home;
 
-    s16 m_angle_to_player;          
-    s16 m_spin_phase;              
+    s16 m_angle_to_player;
+    s16 m_spin_phase;
 
-    s32 m_state;                  
-    u8  m_trigger_count;           
+    s32 m_state;
+    u8 m_trigger_count;
 
-    u8  pad_361[0x3];
-    s32 m_particle_handle0;        
+    u8 pad_361[0x3];
+    s32 m_particle_handle0;
 
     s32 m_particle_handle1;
-    s32 m_sound_handle;            
+    s32 m_sound_handle;
 
     virtual ~daTor_c();
 

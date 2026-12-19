@@ -10,16 +10,16 @@
 struct ModelComponents;
 struct BMDFile;
 struct dExtAnmMaterial_c : dExtFrameCtrl_c {
-    BMAFile *file;
+    BMAFile* file;
 
     virtual ~dExtAnmMaterial_c();
 
     dExtAnmMaterial_c();
 
-    void Update(ModelComponents &model);
-    void set_file(BMAFile &anim_file, int flags, fx32 speed, u16 start_frame);
+    void Update(ModelComponents& model);
+    void set_file(BMAFile& anim_file, int flags, fx32 speed, u16 start_frame);
 
-    static void prepare(BMDFile &model, BMAFile &anim_file);
+    static void prepare(BMDFile& model, BMAFile& anim_file);
 };
 
 typedef char DExtAnmMaterialCSizeMustBe0x14[sizeof(dExtAnmMaterial_c) == 0x14 ? 1 : -1];

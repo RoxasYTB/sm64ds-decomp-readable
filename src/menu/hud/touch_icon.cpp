@@ -7,7 +7,8 @@ extern int g_frame_step;
 #define DTHICON_TOUCH_ON_BEGIN 1
 #define DTHICON_TOUCH_ON_ENTER 2
 
-void dThIcon_c::Place(int kind, s16 x, s16 y, s16 half_w, s16 half_h) {
+void dThIcon_c::Place(int kind, s16 x, s16 y, s16 half_w, s16 half_h)
+{
     m_touch_kind = kind;
     m_x = x;
     m_y = y;
@@ -21,7 +22,8 @@ void dThIcon_c::Place(int kind, s16 x, s16 y, s16 half_w, s16 half_h) {
     m_press_time = 10;
 }
 
-void dThIcon_c::Behavior() {
+void dThIcon_c::Behavior()
+{
     if (m_press_timer <= 0)
         return;
 
@@ -38,9 +40,11 @@ void dThIcon_c::Behavior() {
         m_ready = 1;
 }
 
-void dThIcon_c::Render() {}
+void dThIcon_c::Render()
+{ }
 
-int dThIcon_c::touch_area_update(int player) {
+int dThIcon_c::touch_area_update(int player)
+{
     int fired;
     int inside;
     int dx, dy;
@@ -60,15 +64,16 @@ int dThIcon_c::touch_area_update(int player) {
     }
     if (inside != 0) {
         kind = this->m_touch_kind;
-        if ((kind == DTHICON_TOUCH_ON_BEGIN && g_touch_info[player].edge != 0) ||
-            (kind == DTHICON_TOUCH_ON_ENTER && this->m_pen_inside == 0))
+        if ((kind == DTHICON_TOUCH_ON_BEGIN && g_touch_info[player].edge != 0)
+            || (kind == DTHICON_TOUCH_ON_ENTER && this->m_pen_inside == 0))
             fired = 1;
     }
     this->m_pen_inside = inside;
     return fired;
 }
 
-void dThIcon_c::select() {
+void dThIcon_c::select()
+{
     if (m_on == 0) {
         m_on = 1;
         return;

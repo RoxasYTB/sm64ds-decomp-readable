@@ -16,23 +16,28 @@ enum DaObjFireCActorId {
     ACTOR_OBJ_BLUE_FIRE = 317,
 };
 
-static inline int is_blue_flame(dActor_c *actor) {
+static inline int is_blue_flame(dActor_c* actor)
+{
     return actor->actorID == ACTOR_OBJ_BLUE_FIRE;
 }
 
-static inline int is_being_eaten(dActor_c *actor) {
+static inline int is_being_eaten(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-daObjFire_c *da_obj_fire_c_class_init_obj_red_fire() {
+daObjFire_c* da_obj_fire_c_class_init_obj_red_fire()
+{
     return new daObjFire_c();
 }
 
-daObjFire_c *da_obj_fire_c_class_init_obj_blue_fire() {
+daObjFire_c* da_obj_fire_c_class_init_obj_blue_fire()
+{
     return new daObjFire_c();
 }
 
@@ -58,13 +63,16 @@ extern "C" SpawnInfo<daObjFire_c> g_profile_obj_blue_fire = {
     0x00000000,
 };
 
-s32 daObjFire_c::on_yoshi_try_eat() {
+s32 daObjFire_c::on_yoshi_try_eat()
+{
     return YOSHI_EAT_FIRE;
 }
 
-void daObjFire_c::on_turn_into_egg(daPly_c &player) {}
+void daObjFire_c::on_turn_into_egg(daPly_c& player)
+{ }
 
-int daObjFire_c::init_resources() {
+int daObjFire_c::init_resources()
+{
     md_cc_ac_c.Init(this, FX32_CONST(65), FX32_CONST(65), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     m_flame_pos.x = m_pos.x;
     m_flame_pos.y = m_pos.y;
@@ -72,7 +80,8 @@ int daObjFire_c::init_resources() {
     return 1;
 }
 
-int daObjFire_c::Behavior() {
+int daObjFire_c::Behavior()
+{
     Vector3 pos;
     Vector3 particle_pos;
     Vector3 dust;
@@ -115,11 +124,11 @@ int daObjFire_c::Behavior() {
     {
         int id = md_cc_ac_c.other_owner;
         if (id != 0) {
-            dActor_c *actor = find_with_id(id);
+            dActor_c* actor = find_with_id(id);
             if (actor != 0) {
                 if (is_player_actor(actor)) {
                     if ((md_cc_ac_c.hit_flags & DCC_YOSHI_TONGUE) == 0) {
-                        ((daPly_c *)actor)->burn();
+                        ((daPly_c*)actor)->burn();
                     }
                 }
             }

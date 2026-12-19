@@ -10,9 +10,10 @@ typedef struct {
     int x, y, z, w;
 } quat;
 
-extern const quat s_identity_quat = {0, 0, 0, 0x1000};
+extern const quat s_identity_quat = { 0, 0, 0, 0x1000 };
 
-void quaternion_from_vector3(quat *out, Vector3 *a, Vector3 *b) {
+void quaternion_from_vector3(quat* out, Vector3* a, Vector3* b)
+{
     Vector3 vb, va, vb2, vcross;
     int r4, absr4, q;
 

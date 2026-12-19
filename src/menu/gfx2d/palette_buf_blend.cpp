@@ -4,10 +4,11 @@
 
 #define PALETTE_BUF_COLORS 32
 
-void palette_buf_blend(int fraction, Ov007PaletteBuf *from, Ov007PaletteBuf *to, Ov007PaletteBuf *out) {
+void palette_buf_blend(int fraction, Ov007PaletteBuf* from, Ov007PaletteBuf* to, Ov007PaletteBuf* out)
+{
     int i = 0;
-    u16 *from_colors = from->colors;
-    u16 *to_colors = to->colors;
+    u16* from_colors = from->colors;
+    u16* to_colors = to->colors;
     do {
         out->colors[i] = color_blend(fraction, from_colors[i], to_colors[i]);
         i++;

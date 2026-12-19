@@ -8,21 +8,25 @@
 
 #define G3I_ROUND_HALF_32 0x80000000LL
 
-static inline void FX_DivAsyncImm(fx32 numer, fx32 denom) {
+static inline void FX_DivAsyncImm(fx32 numer, fx32 denom)
+{
     reg_CP_DIV_NUMER = (u64)(u32)numer << 32;
     reg_CP_DIV_DENOM = (u32)denom;
 }
 
-static inline void FX_InvAsyncImm(fx32 denom) {
+static inline void FX_InvAsyncImm(fx32 denom)
+{
     reg_CP_DIV_NUMER = (u64)FX32_ONE << 32;
     reg_CP_DIV_DENOM = (u32)denom;
 }
 
-void G3i_PerspectiveW_(fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 n, fx32 f, fx32 scaleW,
-                       int draw, Matrix4x3 *mtxp) {
-    MtxFx44 *mtx = (MtxFx44 *)mtxp;
+void G3i_PerspectiveW_(
+        fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 n, fx32 f, fx32 scaleW, int draw, Matrix4x3* mtxp
+)
+{
+    MtxFx44* mtx = (MtxFx44*)mtxp;
     fx32 fovyCot;
-    volatile s32 *port;
+    volatile s32* port;
     fx32 xScale;
     fx64c invNearMinusFar;
     fx32 zScale;
@@ -90,15 +94,15 @@ void G3i_PerspectiveW_(fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 n, fx32 f, 
     }
 }
 
-void G3i_LookAt_(const VecFx32 *camPos, const VecFx32 *camUp, const VecFx32 *target, int draw,
-                 MtxFx43 *mtx) {
+void G3i_LookAt_(const VecFx32* camPos, const VecFx32* camUp, const VecFx32* target, int draw, MtxFx43* mtx)
+{
     VecFx32 vLook;
     VecFx32 vRight;
     VecFx32 vUp;
     fx32 tx;
     fx32 ty;
     fx32 tz;
-    volatile s32 *port;
+    volatile s32* port;
 
     vLook.x = camPos->x - target->x;
     vLook.y = camPos->y - target->y;
@@ -152,7 +156,8 @@ void G3i_LookAt_(const VecFx32 *camPos, const VecFx32 *camUp, const VecFx32 *tar
     mtx->m[3][2] = tz;
 }
 
-extern void G3_LoadTexMtxEnv(int *m) {
+extern void G3_LoadTexMtxEnv(int* m)
+{
     reg_G3_MTX_MODE = GX_MTXMODE_TEXTURE;
     reg_G3_MTX_LOAD_4x4 = m[0] << 4;
     reg_G3_MTX_LOAD_4x4 = m[1] << 4;

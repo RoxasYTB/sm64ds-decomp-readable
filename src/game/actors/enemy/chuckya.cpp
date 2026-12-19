@@ -38,9 +38,9 @@ struct HolheiState {
     holhei_state_fn update;
 };
 
-extern void play_bank3_sound_at_position(unsigned int a, const Vector3 *p);
+extern void play_bank3_sound_at_position(unsigned int a, const Vector3* p);
 extern int g_level_min_y;
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 extern signed char g_current_sublevel;
 extern "C" int AngleDiff(int a, int b);
 
@@ -65,33 +65,37 @@ Vector3 s_holhei_carry_offsets[2] = {
     Vector3(0x44000, -0x14000, -0x78000),
 };
 
-HolheiState s_turn_home_state = {&daHolhei_c::st_turn_home_init, &daHolhei_c::st_turn_home_main};
-HolheiState s_walk_state = {&daHolhei_c::st_walk_init, &daHolhei_c::st_walk_main};
-HolheiState s_wall_turn_state = {&daHolhei_c::st_wall_turn_init, &daHolhei_c::st_wall_turn_main};
-HolheiState s_slope_turn_state = {&daHolhei_c::st_slope_turn_init, &daHolhei_c::st_slope_turn_main};
-HolheiState s_charge_state = {&daHolhei_c::st_charge_init, &daHolhei_c::st_charge_main};
-HolheiState s_grabbed_state = {&daHolhei_c::st_grabbed_init, &daHolhei_c::st_grabbed_main};
-HolheiState s_holhei_thrown_state = {&daHolhei_c::st_thrown_init, &daHolhei_c::st_thrown_main};
-HolheiState s_lift_state = {&daHolhei_c::st_lift_init, &daHolhei_c::st_lift_main};
-HolheiState s_lift_loop_state = {&daHolhei_c::st_lift_loop_init, &daHolhei_c::st_lift_loop_main};
-HolheiState s_throw_state = {&daHolhei_c::st_throw_init, &daHolhei_c::st_throw_main};
+HolheiState s_turn_home_state = { &daHolhei_c::st_turn_home_init, &daHolhei_c::st_turn_home_main };
+HolheiState s_walk_state = { &daHolhei_c::st_walk_init, &daHolhei_c::st_walk_main };
+HolheiState s_wall_turn_state = { &daHolhei_c::st_wall_turn_init, &daHolhei_c::st_wall_turn_main };
+HolheiState s_slope_turn_state = { &daHolhei_c::st_slope_turn_init, &daHolhei_c::st_slope_turn_main };
+HolheiState s_charge_state = { &daHolhei_c::st_charge_init, &daHolhei_c::st_charge_main };
+HolheiState s_grabbed_state = { &daHolhei_c::st_grabbed_init, &daHolhei_c::st_grabbed_main };
+HolheiState s_holhei_thrown_state = { &daHolhei_c::st_thrown_init, &daHolhei_c::st_thrown_main };
+HolheiState s_lift_state = { &daHolhei_c::st_lift_init, &daHolhei_c::st_lift_main };
+HolheiState s_lift_loop_state = { &daHolhei_c::st_lift_loop_init, &daHolhei_c::st_lift_loop_main };
+HolheiState s_throw_state = { &daHolhei_c::st_throw_init, &daHolhei_c::st_throw_main };
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-static inline int is_flag_set(dActor_c *actor, u32 bit) {
+static inline int is_flag_set(dActor_c* actor, u32 bit)
+{
     return (actor->m_flags & bit) != 0;
 }
 
-daHolhei_c *da_holhei_c_class_init(void) {
+daHolhei_c* da_holhei_c_class_init(void)
+{
     return new daHolhei_c();
 }
 
-SpawnInfo<daHolhei_c> g_profile_holhei = {
-    da_holhei_c_class_init, 0x00be, 0x0064, 0x10000003, 0xc8000, 0x320000, 0x01000000, 0x01000000};
+SpawnInfo<daHolhei_c> g_profile_holhei
+        = { da_holhei_c_class_init, 0x00be, 0x0064, 0x10000003, 0xc8000, 0x320000, 0x01000000, 0x01000000 };
 
-s32 daHolhei_c::on_aimed_at_with_egg() {
+s32 daHolhei_c::on_aimed_at_with_egg()
+{
     return FX32_CONST(202);
 }
 
@@ -106,7 +110,13 @@ int daHolhei_c::init_resources()
     dExtFrameCtrl_c::load_file(g_horuhei_walk_animation_file);
     m_vert_accel = -FX32_CONST(3);
     m_terminal_velocity = -FX32_CONST(30);
-    md_cc_c.Init(this, FX32_CONST(200), FX32_CONST(250), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_GRAB | DCC_EGG);
+    md_cc_c.Init(
+            this,
+            FX32_CONST(200),
+            FX32_CONST(250),
+            DCC_CHAR_PROJECTILE | DCC_ENEMY,
+            DCC_MEGA_CHARACTER | DCC_GRAB | DCC_EGG
+    );
     m_model.speed = FX32_ONE;
     m_mesh_clsn.Init(this, FX32_CONST(280), FX32_CONST(280), 0, 0);
     m_home_pos.x = m_pos.x;
@@ -152,8 +162,9 @@ int daHolhei_c::Behavior()
                 if (m_pos.z < -FX32_CONST(3340))
                     at_edge = 1;
             }
-            if (at_edge != 0 ||
-                (m_horz_speed != 0 && is_going_off_cliff(m_mesh_clsn, FX32_CONST(60), DEG(56.997), 0, 1, FX32_CONST(50)))) {
+            if (at_edge != 0
+                || (m_horz_speed != 0
+                    && is_going_off_cliff(m_mesh_clsn, FX32_CONST(60), DEG(56.997), 0, 1, FX32_CONST(50)))) {
                 m_horz_speed = 0;
                 m_edge_stop = 1;
                 m_pos.x = m_prev_pos_x;
@@ -170,8 +181,8 @@ int daHolhei_c::Behavior()
         update_wm_clsn(m_mesh_clsn, HOLHEI_WM_CLSN_MODE);
     }
 
-    if (m_state == &s_turn_home_state || m_state == &s_walk_state ||
-        m_state == &s_charge_state || m_state == &s_wall_turn_state) {
+    if (m_state == &s_turn_home_state || m_state == &s_walk_state || m_state == &s_charge_state
+        || m_state == &s_wall_turn_state) {
         handle_cylinder_hit();
     }
 
@@ -179,7 +190,7 @@ int daHolhei_c::Behavior()
     m_model.Advance();
     m_model.update_verts();
 
-    dActor_c *held = m_held;
+    dActor_c* held = m_held;
     if (held != 0 && is_flag_set(this, ACTOR_FLAG_CARRIED) && held->m_carry_matrix != 0) {
         update_held_shadow();
     } else {
@@ -195,16 +206,15 @@ int daHolhei_c::Behavior()
 
 int daHolhei_c::Render()
 {
-    dActor_c *held = m_held;
+    dActor_c* held = m_held;
     if (held != 0 && is_flag_set(this, ACTOR_FLAG_CARRIED) && held->m_carry_matrix != 0)
         home_carry_offset();
-    m_model.dExtSimpleModel_c::Render((const Vector3 *)0);
+    m_model.dExtSimpleModel_c::Render((const Vector3*)0);
     return 1;
 }
 
 void daHolhei_c::on_pending_destroy()
-{
-}
+{ }
 
 int daHolhei_c::cleanup_resources()
 {
@@ -217,18 +227,38 @@ int daHolhei_c::cleanup_resources()
     return 1;
 }
 
-void daHolhei_c::home_carry_offset() {
+void daHolhei_c::home_carry_offset()
+{
     int idx = 0;
     if (m_held->param1 == PLAYER_CHAR_WARIO)
         idx = 1;
-    approach_asymptotic_min_step(&m_carry_offs.x, s_holhei_carry_offsets[idx].x, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
-    approach_asymptotic_min_step(&m_carry_offs.y, s_holhei_carry_offsets[idx].y, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
-    approach_asymptotic_min_step(&m_carry_offs.z, s_holhei_carry_offsets[idx].z, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
-    Matrix4x3 *r = update_carry(*m_held, m_carry_offs);
+    approach_asymptotic_min_step(
+            &m_carry_offs.x,
+            s_holhei_carry_offsets[idx].x,
+            FX32_CONST(0.5),
+            FX32_CONST(1000),
+            FX32_CONST(0.0010)
+    );
+    approach_asymptotic_min_step(
+            &m_carry_offs.y,
+            s_holhei_carry_offsets[idx].y,
+            FX32_CONST(0.5),
+            FX32_CONST(1000),
+            FX32_CONST(0.0010)
+    );
+    approach_asymptotic_min_step(
+            &m_carry_offs.z,
+            s_holhei_carry_offsets[idx].z,
+            FX32_CONST(0.5),
+            FX32_CONST(1000),
+            FX32_CONST(0.0010)
+    );
+    Matrix4x3* r = update_carry(*m_held, m_carry_offs);
     m_model.mat4x3 = *r;
 }
 
-void daHolhei_c::build_hold_matrix() {
+void daHolhei_c::build_hold_matrix()
+{
     matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;
@@ -237,44 +267,55 @@ void daHolhei_c::build_hold_matrix() {
     m_carry_matrix = &m_hold_mtx;
 }
 
-void daHolhei_c::update_shadow() {
+void daHolhei_c::update_shadow()
+{
     m_shadow_mtx = IDENTITY_MATRIX4X3;
     m_shadow_mtx.t.x = m_pos.x >> 3;
     m_shadow_mtx.t.y = m_pos.y >> 3;
     m_shadow_mtx.t.z = m_pos.z >> 3;
     if (m_mesh_clsn.is_on_ground() != 0) {
-        drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, FX32_CONST(300), FX32_CONST(50), HOLHEI_SHADOW_ALPHA);
+        drop_shadow_rad_height(
+                m_shadow_model, m_shadow_mtx, FX32_CONST(300), FX32_CONST(50), HOLHEI_SHADOW_ALPHA
+        );
     } else {
-        drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, FX32_CONST(300), FX32_CONST(1000), HOLHEI_SHADOW_ALPHA);
+        drop_shadow_rad_height(
+                m_shadow_model, m_shadow_mtx, FX32_CONST(300), FX32_CONST(1000), HOLHEI_SHADOW_ALPHA
+        );
     }
 }
 
-void daHolhei_c::update_held_shadow() {
+void daHolhei_c::update_held_shadow()
+{
     m_shadow_mtx = IDENTITY_MATRIX4X3;
     m_shadow_mtx.t.x = m_held->m_pos.x >> 3;
     m_shadow_mtx.t.y = m_held->m_pos.y >> 3;
     m_shadow_mtx.t.z = m_held->m_pos.z >> 3;
-    drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, FX32_CONST(300), FX32_CONST(50), HOLHEI_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_shadow_mtx, FX32_CONST(300), FX32_CONST(50), HOLHEI_SHADOW_ALPHA
+    );
 }
 
-int daHolhei_c::change_state(HolheiState *p) {
+int daHolhei_c::change_state(HolheiState* p)
+{
     m_state = p;
-    HolheiState *q = m_state;
+    HolheiState* q = m_state;
     if (q->enter == 0)
         return 1;
     return (this->*q->enter)();
 }
 
-int daHolhei_c::st_turn_home_init() {
+int daHolhei_c::st_turn_home_init()
+{
     m_turn_wait = HOLHEI_TURN_WAIT_FRAMES;
     m_charge_step = 0;
     m_model.speed = FX32_ONE;
-    m_model.set_anim((BCAFile *)(g_horuhei_walk_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
+    m_model.set_anim((BCAFile*)(g_horuhei_walk_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
     m_target_ang_y = vec3_horz_angle(&m_pos, &m_home_pos);
     return 1;
 }
 
-int daHolhei_c::st_turn_home_main() {
+int daHolhei_c::st_turn_home_main()
+{
     approach_linear(m_horz_speed, 0, FX32_CONST(2));
     if (m_turn_wait == 0) {
         approach_angle(&m_prev_angle.y, m_target_ang_y, HOLHEI_TURN_DIV, DEG(2.8125), DEG(1.40625));
@@ -284,20 +325,22 @@ int daHolhei_c::st_turn_home_main() {
     return 1;
 }
 
-int daHolhei_c::st_walk_init() {
+int daHolhei_c::st_walk_init()
+{
     m_target_ang_y = (short)(((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) << 0xc);
-    m_state_timer =
-        (short)((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & 0x3f) + HOLHEI_WALK_MIN_FRAMES);
+    m_state_timer = (short)((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & 0x3f)
+                            + HOLHEI_WALK_MIN_FRAMES);
     m_model.speed = FX32_ONE;
-    m_model.set_anim((BCAFile *)(g_horuhei_walk_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
+    m_model.set_anim((BCAFile*)(g_horuhei_walk_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daHolhei_c::st_walk_main() {
+int daHolhei_c::st_walk_main()
+{
     Vector3 unused(0, 0, 0);
     Vector3 pl_pos;
     int r;
-    dActor_c *pl;
+    dActor_c* pl;
 
     vec3_dist(&m_pos, &m_home_pos);
 
@@ -318,7 +361,7 @@ int daHolhei_c::st_walk_main() {
     m_move_sound = Sound::play_long(m_move_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_HRU_MOVE, m_cam_space_pos, 0);
 
     if (pl != 0 && m_chase_cooldown == 0) {
-        Vector3 *pos = &pl->m_pos;
+        Vector3* pos = &pl->m_pos;
         pl_pos = *pos;
 
         if (vec3_dist(&m_home_pos, &pl_pos) < FX32_CONST(1000)) {
@@ -334,7 +377,8 @@ int daHolhei_c::st_walk_main() {
     return 1;
 }
 
-int daHolhei_c::st_wall_turn_init() {
+int daHolhei_c::st_wall_turn_init()
+{
     m_pos.x = m_prev_pos_x;
     m_pos.y = m_prev_pos_y;
     m_pos.z = m_prev_pos_z;
@@ -347,7 +391,8 @@ int daHolhei_c::st_wall_turn_init() {
     return 1;
 }
 
-int daHolhei_c::st_wall_turn_main() {
+int daHolhei_c::st_wall_turn_main()
+{
     if (m_state_timer != 0)
         return 1;
     if (m_horz_speed != 0) {
@@ -367,7 +412,8 @@ int daHolhei_c::st_wall_turn_main() {
     return 1;
 }
 
-int daHolhei_c::st_slope_turn_init() {
+int daHolhei_c::st_slope_turn_init()
+{
     m_speed.y = 0;
     m_target_ang_y = vec3_horz_angle(&m_pos, &m_home_pos);
     m_state_timer = HOLHEI_SLOPE_TURN_FRAMES;
@@ -375,7 +421,8 @@ int daHolhei_c::st_slope_turn_init() {
     return 1;
 }
 
-int daHolhei_c::st_slope_turn_main() {
+int daHolhei_c::st_slope_turn_main()
+{
     approach_angle(&m_prev_angle.y, m_target_ang_y, HOLHEI_TURN_DIV, DEG(2.8125), DEG(1.40625));
     if (AngleDiff(m_target_ang_y, m_angle.y) < DEG(1.40625))
         m_horz_speed = FX32_CONST(10);
@@ -388,14 +435,16 @@ int daHolhei_c::st_slope_turn_main() {
     return 1;
 }
 
-int daHolhei_c::st_charge_init() {
+int daHolhei_c::st_charge_init()
+{
     m_charge_step = 0;
-    m_model.set_anim((BCAFile *)(g_horuhei_walk_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
+    m_model.set_anim((BCAFile*)(g_horuhei_walk_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daHolhei_c::st_charge_main() {
-    daPly_c *player;
+int daHolhei_c::st_charge_main()
+{
+    daPly_c* player;
     int r;
     Vector3 pos;
 
@@ -413,7 +462,7 @@ int daHolhei_c::st_charge_main() {
         return 1;
 
     {
-        const Vector3 &p = player->m_pos;
+        const Vector3& p = player->m_pos;
         pos = p;
     }
 
@@ -446,17 +495,20 @@ int daHolhei_c::st_charge_main() {
     return 1;
 }
 
-int daHolhei_c::st_grabbed_init() {
+int daHolhei_c::st_grabbed_init()
+{
     return 1;
 }
 
-int daHolhei_c::st_grabbed_main() {
+int daHolhei_c::st_grabbed_main()
+{
     if (m_grab_anim == 0 && is_flag_set(this, ACTOR_FLAG_CARRIED)) {
-        m_model.set_anim((BCAFile *)(g_horuhei_struggle_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
+        m_model.set_anim((BCAFile*)(g_horuhei_struggle_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
         m_grab_anim = 1;
     }
-    if (is_flag_set(this, ACTOR_FLAG_THROWN) || is_flag_set(this, ACTOR_FLAG_DROPPED) || !is_flag_set(this, ACTOR_FLAG_HELD)) {
-        dActor_c *held = m_held;
+    if (is_flag_set(this, ACTOR_FLAG_THROWN) || is_flag_set(this, ACTOR_FLAG_DROPPED)
+        || !is_flag_set(this, ACTOR_FLAG_HELD)) {
+        dActor_c* held = m_held;
         m_prev_angle.y = held->m_angle.y;
         md_cc_c.flags |= DCC_CHAR_MOVEMENT;
         change_state(&s_holhei_thrown_state);
@@ -469,7 +521,8 @@ int daHolhei_c::st_grabbed_main() {
     return 1;
 }
 
-int daHolhei_c::st_thrown_init() {
+int daHolhei_c::st_thrown_init()
+{
     m_vert_accel = -FX32_CONST(4);
     m_speed.y = FX32_CONST(60);
     m_horz_speed = FX32_CONST(10);
@@ -479,7 +532,8 @@ int daHolhei_c::st_thrown_init() {
     return 1;
 }
 
-int daHolhei_c::st_thrown_main() {
+int daHolhei_c::st_thrown_main()
+{
     Vector3 v[2];
     if (g_level_min_y > m_pos.y) {
         kill_and_track_in_death_table();
@@ -502,13 +556,15 @@ int daHolhei_c::st_thrown_main() {
     return 1;
 }
 
-int daHolhei_c::st_lift_init() {
-    m_model.set_anim((BCAFile *)(g_horuhei_lift_animation_file.file_ptr), ANIM_PLAY_ONCE, FX32_ONE, 0);
+int daHolhei_c::st_lift_init()
+{
+    m_model.set_anim((BCAFile*)(g_horuhei_lift_animation_file.file_ptr), ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_charge_step = 0;
     return 1;
 }
 
-int daHolhei_c::st_lift_main() {
+int daHolhei_c::st_lift_main()
+{
     if (m_model.Finished()) {
         m_charge_step = 0;
         change_state(&s_lift_loop_state);
@@ -516,27 +572,31 @@ int daHolhei_c::st_lift_main() {
     return 1;
 }
 
-int daHolhei_c::st_lift_loop_init() {
-    m_model.set_anim((BCAFile *)(g_horuhei_lift_loop_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
-    m_state_timer =
-        (short)((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & 0x1f) + HOLHEI_LIFT_MIN_FRAMES);
+int daHolhei_c::st_lift_loop_init()
+{
+    m_model.set_anim((BCAFile*)(g_horuhei_lift_loop_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
+    m_state_timer = (short)((((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) & 0x1f)
+                            + HOLHEI_LIFT_MIN_FRAMES);
     m_target_ang_y = (short)(((unsigned int)random_int_internal(&g_actor_rng.value) >> 8) << 0xc);
     return 1;
 }
 
-int daHolhei_c::st_lift_loop_main() {
+int daHolhei_c::st_lift_loop_main()
+{
     m_prev_angle.y += DEG(7.03);
     if (m_state_timer == 0)
         change_state(&s_throw_state);
     return 1;
 }
 
-int daHolhei_c::st_throw_init() {
-    m_model.set_anim((BCAFile *)(g_horuhei_throw_animation_file.file_ptr), ANIM_PLAY_ONCE, FX32_ONE, 0);
+int daHolhei_c::st_throw_init()
+{
+    m_model.set_anim((BCAFile*)(g_horuhei_throw_animation_file.file_ptr), ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 
-int daHolhei_c::st_throw_main() {
+int daHolhei_c::st_throw_main()
+{
     if (m_held != 0 && m_model.will_hit_frame(HOLHEI_THROW_FRAME)) {
         (m_held)->be_thrown(FX32_CONST(40), FX32_CONST(80), m_angle.y);
         m_held = 0;
@@ -549,9 +609,10 @@ int daHolhei_c::st_throw_main() {
     return 1;
 }
 
-void daHolhei_c::handle_cylinder_hit() {
+void daHolhei_c::handle_cylinder_hit()
+{
     u32 id;
-    dActor_c *a;
+    dActor_c* a;
     int angle;
     struct Vector316 v;
 
@@ -560,7 +621,7 @@ void daHolhei_c::handle_cylinder_hit() {
         v.x = FX32_ONE;
         v.y = 0;
         v.z = 0;
-        kill_by_invincible_char(v, *(daPly_c *)a, 0);
+        kill_by_invincible_char(v, *(daPly_c*)a, 0);
         play_bank3_sound_at_position(NCS_SE_SCT_HRU_DOWN, &m_cam_space_pos);
         return;
     }
@@ -575,7 +636,7 @@ void daHolhei_c::handle_cylinder_hit() {
         return;
     if (!is_player_actor(a))
         return;
-    daPly_c *player = static_cast<daPly_c *>(a);
+    daPly_c* player = static_cast<daPly_c*>(a);
     angle = horz_angle_to_c_player();
     angle = AngleDiff(angle, m_angle.y);
     if (angle > DEG(45)) {
@@ -597,11 +658,12 @@ void daHolhei_c::handle_cylinder_hit() {
     change_state(&s_lift_state);
 }
 
-int daHolhei_c::classify_obstruction() {
+int daHolhei_c::classify_obstruction()
+{
     Vector3 v;
     short slope = 0;
     if (m_mesh_clsn.is_on_ground()) {
-        dBgPi *floor = m_mesh_clsn.get_floor_result();
+        dBgPi* floor = m_mesh_clsn.get_floor_result();
         floor->surface.copy_normal_to(v);
         slope = get_pitch_along_heading(&v, m_angle.y);
     }

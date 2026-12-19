@@ -15,7 +15,7 @@ struct daWater_Hakidasi_c : dEnemyBase_c {
 
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
-    State *m_state;
+    State* m_state;
     s32 m_particle;
     u8 pad_308[0x4];
     s32 m_rings_passed;
@@ -35,14 +35,12 @@ struct daWater_Hakidasi_c : dEnemyBase_c {
 
     int State0();
     int init_state0();
-    int set_state(State *);
+    int set_state(State*);
     void empty_hakidasi_step();
 
-    dActor_c *
-        m_passed_ring;
+    dActor_c* m_passed_ring;
     static const int SPAWNED_RING_NUM = 20;
-    u32 m_spawned_i_ds
-        [SPAWNED_RING_NUM];
+    u32 m_spawned_i_ds[SPAWNED_RING_NUM];
     s32 m_spawned_head;
     s32 m_matched_slot;
 };

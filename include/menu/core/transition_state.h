@@ -7,7 +7,7 @@ typedef struct Ov007Transition {
     s32 effect;
     u32 screens;
     s32 state;
-    s32 end_action;       
+    s32 end_action;
     s32 curve;
     s32 t;
     s32 step;
@@ -39,7 +39,7 @@ typedef struct Ov007Transition {
     void apply_mosaic(int t);
     void Begin();
     void clear();
-    static Ov007Transition *create(void);
+    static Ov007Transition* create(void);
     void finish();
     void start_backward(int v);
     void start_forward(int v);

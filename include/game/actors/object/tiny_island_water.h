@@ -8,7 +8,7 @@
 #include "engine/model/model_texture_srt.h"
 
 struct daObjTtWater_c : dBgActor_c {
-    u8  pad_31e[0x2];
+    u8 pad_31e[0x2];
     dExtAnmTexSRT_c m_texture_transformer;
     s32 m_min_pos_y;
 

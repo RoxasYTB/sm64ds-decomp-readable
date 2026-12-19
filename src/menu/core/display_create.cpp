@@ -3,8 +3,9 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/core/menu.h"
 
-Ov007Display *Ov007Display::create(int mask_main, int mask_sub) {
-    Ov007Display *display = (Ov007Display *)menu_mem_alloc(0, sizeof(Ov007Display));
+Ov007Display* Ov007Display::create(int mask_main, int mask_sub)
+{
+    Ov007Display* display = (Ov007Display*)menu_mem_alloc(0, sizeof(Ov007Display));
     display->oam_main = menu_mem_alloc(0, MENU_OAM_BYTES);
     display->oam_sub = menu_mem_alloc(0, MENU_OAM_BYTES);
     oam_clear_entries((int(*)[2])display->oam_main, MENU_OAM_ENTRIES);

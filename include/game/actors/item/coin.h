@@ -26,41 +26,41 @@ struct daCoin_c : dActor_c {
     Matrix4x3 m_shadow_mat;
     s32 m_floor_pos_y;
 
-    dActor_c *m_follow_target;
+    dActor_c* m_follow_target;
     s32 m_coin_type;
     s32 m_behavior_type;
     u16 m_disappear_timer;
-    u8  m_no_clsn_timer;
+    u8 m_no_clsn_timer;
 
-    u8  m_spawn_filter;
-    s8  m_track_star_id;
-    u8  pad_3ad[0x1];
+    u8 m_spawn_filter;
+    s8 m_track_star_id;
+    u8 pad_3ad[0x1];
 
-    u8  m_coin_flags;
+    u8 m_coin_flags;
 
-    u8  m_block_scanned;
-    u8  m_in_brick_block;
+    u8 m_block_scanned;
+    u8 m_in_brick_block;
 
     virtual ~daCoin_c();
 
-    virtual s32  init_resources();
-    virtual s32  cleanup_resources();
-    virtual s32  Behavior();
-    virtual s32  Render();
-    virtual s32  on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
+    virtual s32 on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
 
     void link_to_block();
     int kill_if_collected();
     void ProbeFloor();
     int check_in_yoshi_mouth();
-    daStarBase_c *find_star_marker();
+    daStarBase_c* find_star_marker();
     void bounce_off_wall();
     void Step();
     void update_model_matrix();
-    void collect_blue_coin(daPly_c *player);
-    void collect_red_coin(daPly_c *player);
-    void collect_yellow_coin(daPly_c *player);
+    void collect_blue_coin(daPly_c* player);
+    void collect_red_coin(daPly_c* player);
+    void collect_yellow_coin(daPly_c* player);
     int check_player_hit();
     void state_follow_target();
     void state_launch_near_player();

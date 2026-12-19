@@ -25,8 +25,9 @@
 #define TITLE_ZOOM_FADE_PALETTE             2
 #define TITLE_ZOOM_FADE_FRAMES              15
 
-void title_update_zoom(void) {
-    Ov007Model *model = g_menu_work->model;
+void title_update_zoom(void)
+{
+    Ov007Model* model = g_menu_work->model;
     int palette_fade_frame;
     int ticks;
     int done = 0;
@@ -45,88 +46,91 @@ void title_update_zoom(void) {
 
     mode = g_menu_work->transition_mode;
     switch (mode) {
-    case 1: {
-        Ov007AnimPlayer *bone_anim = model->bone_anim;
-        int progress, curve, bounce;
-        Ov007AnimPlayer *tap_anim;
+        case 1: {
+            Ov007AnimPlayer* bone_anim = model->bone_anim;
+            int progress, curve, bounce;
+            Ov007AnimPlayer* tap_anim;
 
-        blend_frames = TITLE_ZOOM_TAP_BLEND_FRAMES;
-        palette_fade_frame = bone_anim->frame - (bone_anim->frameCount - TITLE_ZOOM_PALETTE_LEAD_FRAMES);
+            blend_frames = TITLE_ZOOM_TAP_BLEND_FRAMES;
+            palette_fade_frame = bone_anim->frame - (bone_anim->frameCount - TITLE_ZOOM_PALETTE_LEAD_FRAMES);
 
-        if (ticks < TITLE_ZOOM_BOUNCE_FRAMES) {
-            progress = progress_ratio(ticks, TITLE_ZOOM_BOUNCE_FRAMES);
-            curve = progress << 2;
+            if (ticks < TITLE_ZOOM_BOUNCE_FRAMES) {
+                progress = progress_ratio(ticks, TITLE_ZOOM_BOUNCE_FRAMES);
+                curve = progress << 2;
 
-            if (curve <= FX32_CONST(1.0))
-                bounce = FX_MUL(curve, FX32_CONST(1.0));
-            else if (curve <= FX32_CONST(3.0))
-                bounce = FX_MUL((curve - FX32_CONST(1.0)), (-FX32_CONST(0.25))) + FX32_CONST(1.0);
+                if (curve <= FX32_CONST(1.0))
+                    bounce = FX_MUL(curve, FX32_CONST(1.0));
+                else if (curve <= FX32_CONST(3.0))
+                    bounce = FX_MUL((curve - FX32_CONST(1.0)), (-FX32_CONST(0.25))) + FX32_CONST(1.0);
+                else
+                    bounce = (int)((((s64)1 - (curve - FX32_CONST(3.0))) * FX32_CONST(0.5)) >> 12)
+                            + FX32_CONST(0.5);
+
+                g_menu_work->model_growth = FX32_CONST(1.0) - (bounce >> 2);
+            } else {
+                g_menu_work->model_growth = FX32_CONST(1.0);
+            }
+
+            tap_anim = model->bone_anim;
+            if (tap_anim->anim != -1) {
+                if (tap_anim->frame == tap_anim->frameCount - TITLE_ZOOM_TAP_END_MARGIN) {
+                    if (tap_anim->state == 0)
+                        tap_anim->state = 1;
+                    done = 1;
+                }
+            }
+            break;
+        }
+        case 0: {
+            Ov007Camera* camera = g_menu_work->cameras[0];
+            int progress, ease, glide_squared, curve, glide;
+
+            if (ticks == 0) {
+                Ov007VecTween* target_tween;
+                Ov007Tween* distance_tween;
+                title_hold_anims();
+                target_tween = camera->target_tween;
+                target_tween->to = camera->target;
+                target_tween = camera->target_tween;
+                target_tween->from = target_tween->to;
+                camera->distance_tween->to = camera->distance;
+                distance_tween = camera->distance_tween;
+                distance_tween->from = distance_tween->to;
+                title_get_zoom_target(&camera->target_tween->to, &camera->distance_tween->to);
+            }
+
+            progress = progress_ratio(ticks, TITLE_ZOOM_GLIDE_EASE_FRAMES);
+            ease = (int)(((s64)progress * (FX32_CONST(2.0) - progress)) >> 12);
+            glide = (int)(((s64)ease * (FX32_CONST(2.0) - ease)) >> 12);
+            glide_squared = (int)(((s64)glide * glide) >> 12);
+            if (glide_squared >= FX32_CONST(0.5))
+                curve = FX32_CONST(1.0) - ((glide_squared - FX32_CONST(0.5)) << 1);
             else
-                bounce = (int)((((s64)1 - (curve - FX32_CONST(3.0))) * FX32_CONST(0.5)) >> 12) + FX32_CONST(0.5);
+                curve = glide_squared << 1;
 
-            g_menu_work->model_growth = FX32_CONST(1.0) - (bounce >> 2);
-        } else {
-            g_menu_work->model_growth = FX32_CONST(1.0);
-        }
-
-        tap_anim = model->bone_anim;
-        if (tap_anim->anim != -1) {
-            if (tap_anim->frame == tap_anim->frameCount - TITLE_ZOOM_TAP_END_MARGIN) {
-                if (tap_anim->state == 0)
-                    tap_anim->state = 1;
-                done = 1;
-            }
-        }
-        break;
-    }
-    case 0: {
-        Ov007Camera *camera = g_menu_work->cameras[0];
-        int progress, ease, glide_squared, curve, glide;
-
-        if (ticks == 0) {
-            Ov007VecTween *target_tween;
-            Ov007Tween *distance_tween;
-            title_hold_anims();
-            target_tween = camera->target_tween;
-            target_tween->to = camera->target;
-            target_tween = camera->target_tween;
-            target_tween->from = target_tween->to;
-            camera->distance_tween->to = camera->distance;
-            distance_tween = camera->distance_tween;
-            distance_tween->from = distance_tween->to;
-            title_get_zoom_target(&camera->target_tween->to, &camera->distance_tween->to);
-        }
-
-        progress = progress_ratio(ticks, TITLE_ZOOM_GLIDE_EASE_FRAMES);
-        ease = (int)(((s64)progress * (FX32_CONST(2.0) - progress)) >> 12);
-        glide = (int)(((s64)ease * (FX32_CONST(2.0) - ease)) >> 12);
-        glide_squared = (int)(((s64)glide * glide) >> 12);
-        if (glide_squared >= FX32_CONST(0.5))
-            curve = FX32_CONST(1.0) - ((glide_squared - FX32_CONST(0.5)) << 1);
-        else
-            curve = glide_squared << 1;
-
-        palette_fade_frame = ticks - TITLE_ZOOM_PALETTE_FADE_START_TICK;
-        blend_frames = TITLE_ZOOM_GLIDE_FRAMES;
-        {
-            int eased = (unsigned int)glide;
-            camera->target.x = (int)(((s64)(FX32_CONST(1.0) - glide) * camera->target_tween->from.x +
-                                 (s64)eased * camera->target_tween->to.x) >>
-                                FX32_SHIFT);
+            palette_fade_frame = ticks - TITLE_ZOOM_PALETTE_FADE_START_TICK;
+            blend_frames = TITLE_ZOOM_GLIDE_FRAMES;
             {
-                Ov007VecTween *tween = camera->target_tween;
-                curve = glide - (int)(((s64)curve * (FX32_CONST(2.0) - curve)) >> 12);
-                camera->target.y = (int)(((s64)(FX32_CONST(1.0) - curve) * tween->from.y + (s64)curve * tween->to.y) >> 12);
+                int eased = (unsigned int)glide;
+                camera->target.x = (int)(((s64)(FX32_CONST(1.0) - glide) * camera->target_tween->from.x
+                                          + (s64)eased * camera->target_tween->to.x)
+                                         >> FX32_SHIFT);
+                {
+                    Ov007VecTween* tween = camera->target_tween;
+                    curve = glide - (int)(((s64)curve * (FX32_CONST(2.0) - curve)) >> 12);
+                    camera->target.y = (int)(((s64)(FX32_CONST(1.0) - curve) * tween->from.y
+                                              + (s64)curve * tween->to.y)
+                                             >> 12);
+                }
+                progress = (int)(((s64)glide * (FX32_CONST(2.0) - glide)) >> 12);
+                camera->distance = (int)(((s64)(FX32_CONST(1.0) - progress) * camera->distance_tween->from
+                                          + (s64)progress * camera->distance_tween->to)
+                                         >> FX32_SHIFT);
             }
-            progress = (int)(((s64)glide * (FX32_CONST(2.0) - glide)) >> 12);
-            camera->distance = (int)(((s64)(FX32_CONST(1.0) - progress) * camera->distance_tween->from +
-                                 (s64)progress * camera->distance_tween->to) >>
-                                FX32_SHIFT);
+            if (ticks >= TITLE_ZOOM_GLIDE_FRAMES)
+                done = 1;
+            break;
         }
-        if (ticks >= TITLE_ZOOM_GLIDE_FRAMES)
-            done = 1;
-        break;
-    }
     }
 
     if (done != 0) {

@@ -6,15 +6,16 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/gfx2d/menu_texture_loader.h"
 
-void Ov007Sprite::draw_quad(u16 color, int alpha, int polygon_id, int flags, s16 *offset) {
+void Ov007Sprite::draw_quad(u16 color, int alpha, int polygon_id, int flags, s16* offset)
+{
     int texel_width = 0;
-    u16 *tilemap;
+    u16* tilemap;
     u16 repeat_u = this->repeat_u;
     u16 repeat_v = this->repeat_v;
     int tex_s = this->tex_s << 12;
     int texel_height = 0;
     int tex_t = this->tex_t << 12;
-    Ov007Texture *texture;
+    Ov007Texture* texture;
     int texture_width;
     int quad_width;
     int quad_height;
@@ -28,7 +29,7 @@ void Ov007Sprite::draw_quad(u16 color, int alpha, int polygon_id, int flags, s16
     if (alpha == 0) {
         return;
     }
-    texture = (Ov007Texture *)frames[frame];
+    texture = (Ov007Texture*)frames[frame];
     G3_Color(color);
     if (texture != 0) {
         texel_width = 8 << texture->sizeS;
@@ -52,7 +53,9 @@ void Ov007Sprite::draw_quad(u16 color, int alpha, int polygon_id, int flags, s16
     G3_Translate(offset[0] + -quad_width / 2, offset[1] + -quad_height / 2, offset[2]);
     G3_Scale(FX_MUL(quad_width, g_sprite_quad_scale), FX_MUL(quad_height, g_sprite_quad_scale), FX32_ONE);
     if (((flags & 1) == 0) && ((flags & 2) == 0)) {
-        sprite_emit_cells(texel_width, texel_height, tex_s, tex_t, repeat_u, repeat_v, tilemap, texture_width);
+        sprite_emit_cells(
+                texel_width, texel_height, tex_s, tex_t, repeat_u, repeat_v, tilemap, texture_width
+        );
     } else {
         use_colors = draw_flags & 2;
         G3_Begin(GX_BEGIN_QUADS);

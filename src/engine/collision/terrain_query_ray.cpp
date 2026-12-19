@@ -10,11 +10,9 @@ dBgCh_Lin::dBgCh_Lin()
 }
 
 dBgCh_Lin::~dBgCh_Lin()
-{
-}
+{ }
 
-void dBgCh_Lin::set_obj_and_line(const Vector3 &start, const Vector3 &end,
-                              dActor_c *actor)
+void dBgCh_Lin::set_obj_and_line(const Vector3& start, const Vector3& end, dActor_c* actor)
 {
     Vector3 midpoint;
     dM3dGLin::Set(start, end);
@@ -29,7 +27,8 @@ void dBgCh_Lin::set_obj_and_line(const Vector3 &start, const Vector3 &end,
     m_bound_sphere.Set(midpoint, (clsn_dist >> 1) + FX32_ONE);
 }
 
-void dBgCh_Lin::reset_result() {
+void dBgCh_Lin::reset_result()
+{
     has_clsn = 0;
     line_end = dM3dGLin::get_end();
     Vector3 start_point = dM3dGLin::get_start();
@@ -37,7 +36,7 @@ void dBgCh_Lin::reset_result() {
     dBgPi::Reset();
 }
 
-void dBgCh_Lin::set_clsn_pos(const Vector3 &pos)
+void dBgCh_Lin::set_clsn_pos(const Vector3& pos)
 {
     line_end = pos;
 }

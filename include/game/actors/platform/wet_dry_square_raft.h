@@ -10,7 +10,8 @@
 struct daObjWcObj01_c : daObjFloatBoard_c {
     int init_resources();
 
-    virtual ~daObjWcObj01_c() {}
+    virtual ~daObjWcObj01_c()
+    { }
 };
 
 typedef char DaObjWcObj01CSizeMustBe0x348[sizeof(daObjWcObj01_c) == 0x348 ? 1 : -1];

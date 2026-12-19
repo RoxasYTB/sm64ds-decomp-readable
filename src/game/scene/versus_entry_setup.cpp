@@ -37,36 +37,45 @@ enum EntryMeshFileId {
 
 #pragma defer_codegen off
 
-void *d_sc_entry_c_class_init_entry(void) {
+void* d_sc_entry_c_class_init_entry(void)
+{
     return new dScEntry_c;
 }
 
 extern "C" {
-void G3_LoadMtx43(void *);
+void G3_LoadMtx43(void*);
 }
-unsigned int vram_alloc_palette(const void *, unsigned int);
-unsigned int vram_alloc_palette_from_end(const void *, unsigned int);
+unsigned int vram_alloc_palette(const void*, unsigned int);
+unsigned int vram_alloc_palette_from_end(const void*, unsigned int);
 
 extern Matrix4x3 g_view_mtx;
 
 extern ModelFileB entry_mesh_texture_file;
 extern entry_mesh_handler entry_mesh_handlers[3];
 
-void EntryMesh::send_material() {
+void EntryMesh::send_material()
+{
     REG_DIF_AMB = m_material.dif_amb;
     REG_SPE_EMI = m_material.spe_emi;
-    G3_TexImageParam((GXTexFmt)ENTRY_MAT_TEX_FMT(m_material.param), GX_TEXGEN_NONE,
-                     (GXTexSizeS)ENTRY_MAT_TEX_SIZE_S(m_material.param),
-                     (GXTexSizeT)ENTRY_MAT_TEX_SIZE_T(m_material.param), GX_TEXREPEAT_NONE,
-                     GX_TEXFLIP_NONE, (GXTexPlttColor0)((m_material.param >> 0x1d) & 1),
-                     m_material.texAddr);
+    G3_TexImageParam(
+            (GXTexFmt)ENTRY_MAT_TEX_FMT(m_material.param),
+            GX_TEXGEN_NONE,
+            (GXTexSizeS)ENTRY_MAT_TEX_SIZE_S(m_material.param),
+            (GXTexSizeT)ENTRY_MAT_TEX_SIZE_T(m_material.param),
+            GX_TEXREPEAT_NONE,
+            GX_TEXFLIP_NONE,
+            (GXTexPlttColor0)((m_material.param >> 0x1d) & 1),
+            m_material.texAddr
+    );
     G3_TexPlttBase(m_material.pltAddr, (GXTexFmt)ENTRY_MAT_TEX_FMT(m_material.param));
     REG_POLYGON_ATTR = ENTRY_MESH_POLYGON_ATTR;
 }
 
-void EntryMesh::calc_matrix() {
-    matrix4_x3_from_translation(&g_scratch_mtx, (m_pos.x - FX32_CONST(250)) >> 3, (m_pos.y - FX32_CONST(250)) >> 3,
-                              m_pos.z >> 3);
+void EntryMesh::calc_matrix()
+{
+    matrix4_x3_from_translation(
+            &g_scratch_mtx, (m_pos.x - FX32_CONST(250)) >> 3, (m_pos.y - FX32_CONST(250)) >> 3, m_pos.z >> 3
+    );
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle_y);
     m_mtx = g_scratch_mtx;
     MTX_Inverse43(&g_scratch_mtx, &g_scratch_mtx);
@@ -80,32 +89,34 @@ struct BMDMaterialColors {
 };
 typedef char BMDMaterialColorsSizeMustBe0x30[sizeof(BMDMaterialColors) == 0x30 ? 1 : -1];
 
-int EntryMesh::load_texture(BMDFile *file) {
-    char *d;
-    BMDTexture *tex;
-    BMDPalette *pal;
+int EntryMesh::load_texture(BMDFile* file)
+{
+    char* d;
+    BMDTexture* tex;
+    BMDPalette* pal;
     int sz;
 
     tex = file->textures;
-    d = (char *)file->materials;
+    d = (char*)file->materials;
     pal = file->palettes;
 
-    m_material.texAddr =
-        dExtSimpleModel_c::load_compressed_texture_to_vram(tex->data, tex->size, tex->data + tex->size);
+    m_material.texAddr
+            = dExtSimpleModel_c::load_compressed_texture_to_vram(tex->data, tex->size, tex->data + tex->size);
     sz = pal->size;
     if (sz <= ENTRY_SMALL_PALETTE_BYTES)
         m_material.pltAddr = vram_alloc_palette(pal->data, sz);
     else
         m_material.pltAddr = vram_alloc_palette_from_end(pal->data, sz);
-    m_material.dif_amb = ((BMDMaterialColors *)d)->dif_amb;
-    m_material.spe_emi = ((BMDMaterialColors *)d)->spe_emi;
+    m_material.dif_amb = ((BMDMaterialColors*)d)->dif_amb;
+    m_material.spe_emi = ((BMDMaterialColors*)d)->spe_emi;
     m_material.param = tex->flags;
     if (m_material.texAddr == 0 || m_material.pltAddr == 0)
         return 0;
     return 1;
 }
 
-void EntryMesh::touch_at(Vector3 *touch) {
+void EntryMesh::touch_at(Vector3* touch)
+{
     Vector3 origin;
     Vector3 r;
     Vector3 out;
@@ -119,11 +130,12 @@ void EntryMesh::touch_at(Vector3 *touch) {
     start_ripple(r.x, r.y);
 }
 
-void EntryMesh::calc_normals() {
+void EntryMesh::calc_normals()
+{
     VecFx32 ej;
     VecFx32 ei;
     VecFx32 n;
-    EntryMeshVertex *p;
+    EntryMeshVertex* p;
     int i;
     int j;
 
@@ -131,17 +143,17 @@ void EntryMesh::calc_normals() {
 
     for (i = 0; i < m_grid_dim[1]; i++) {
         for (j = 0; j < m_grid_dim[0]; j++) {
-            int *q;
+            int* q;
             int z = 0;
-            q = (int *)&ej;
+            q = (int*)&ej;
             q[0] = z;
             q[1] = z;
             q[2] = z;
-            q = (int *)&ei;
+            q = (int*)&ei;
             q[0] = z;
             q[1] = z;
             q[2] = z;
-            q = (int *)&n;
+            q = (int*)&n;
             q[0] = z;
             q[1] = z;
             q[2] = z;
@@ -163,23 +175,25 @@ void EntryMesh::calc_normals() {
             VEC_CrossProduct(&ej, &ei, &n);
             n.z >>= 1;
             VEC_Normalize(&n, &n);
-            p->normal =
-                ENTRY_NORMAL_AXIS(n.x) | (ENTRY_NORMAL_AXIS(n.y) << 10) | (ENTRY_NORMAL_AXIS(n.z) << 20);
+            p->normal = ENTRY_NORMAL_AXIS(n.x) | (ENTRY_NORMAL_AXIS(n.y) << 10)
+                    | (ENTRY_NORMAL_AXIS(n.z) << 20);
             p++;
         }
     }
 }
 
-void EntryMesh::pin_border() {
+void EntryMesh::pin_border()
+{
     int i;
     for (i = 0; i < m_num_vertices; i++) {
-        EntryMeshVertex *v = &m_vertices[i];
+        EntryMeshVertex* v = &m_vertices[i];
         if (v->pos.x == 0 || v->pos.x == FX32_CONST(500) || v->pos.y == 0 || v->pos.y == FX32_CONST(500))
             v->pos.z = 0;
     }
 }
 
-int EntryMesh::ripple_height(int dist) {
+int EntryMesh::ripple_height(int dist)
+{
     int cnt = m_ripple_timer;
     int amp, slope, decay, envelope, idx, sine;
     short phase;
@@ -199,27 +213,31 @@ int EntryMesh::ripple_height(int dist) {
     return FX_MUL(sine, envelope);
 }
 
-int EntryMesh::ripple_amplitude(int age) {
+int EntryMesh::ripple_amplitude(int age)
+{
     return ENTRY_RIPPLE_AMPLITUDE - age * ENTRY_RIPPLE_DECAY;
 }
 
-short EntryMesh::ripple_phase(int dist) {
+short EntryMesh::ripple_phase(int dist)
+{
     int t = FX_Div(DEG(360) - 1, FX32_CONST(ENTRY_RIPPLE_WAVELENGTH));
     int v = FX_MUL(dist, t);
     return (v - m_ripple_phase);
 }
 
-void EntryMesh::calc_distances() {
+void EntryMesh::calc_distances()
+{
     int i;
     for (i = 0; i < m_num_vertices; i++) {
-        EntryMeshVertex *v = &m_vertices[i];
+        EntryMeshVertex* v = &m_vertices[i];
         VecFx32 flat = v->pos;
         flat.z = 0;
         v->dist = vec3_dist(&m_ripple_center, &flat);
     }
 }
 
-void EntryMesh::start_ripple(int x, int y) {
+void EntryMesh::start_ripple(int x, int y)
+{
     m_ripple_center.x = x;
     m_ripple_center.y = y;
     m_ripple_center.z = 0;
@@ -227,7 +245,8 @@ void EntryMesh::start_ripple(int x, int y) {
     m_ripple_timer = ENTRY_RIPPLE_FRAMES;
 }
 
-void EntryMesh::draw_grid() {
+void EntryMesh::draw_grid()
+{
     Matrix4x3 mtx;
     int i, j;
 
@@ -246,8 +265,8 @@ void EntryMesh::draw_grid() {
     for (i = 0; i < m_grid_dim[0] - 1; i++) {
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
         for (j = 0; j < m_grid_dim[1]; j++) {
-            EntryMeshVertex *p0 = &m_vertices[i + j * m_grid_dim[1]];
-            EntryMeshVertex *p1 = &m_vertices[i + 1 + j * m_grid_dim[1]];
+            EntryMeshVertex* p0 = &m_vertices[i + j * m_grid_dim[1]];
+            EntryMeshVertex* p1 = &m_vertices[i + 1 + j * m_grid_dim[1]];
 
             REG_TEXCOORD = p0->tex_coord;
             REG_NORMAL = p0->normal;
@@ -261,12 +280,13 @@ void EntryMesh::draw_grid() {
     G3_PopMtx(1);
 }
 
-void EntryMesh::update_ripple() {
+void EntryMesh::update_ripple()
+{
     int i;
     if (dec_if_above0_short(&m_ripple_timer) == 0)
         return;
     for (i = 0; i < m_num_vertices; i++) {
-        EntryMeshVertex *v = &m_vertices[i];
+        EntryMeshVertex* v = &m_vertices[i];
         v->pos.z = ripple_height(v->dist);
     }
     calc_normals();
@@ -274,14 +294,15 @@ void EntryMesh::update_ripple() {
     m_ripple_phase = m_ripple_phase + DEG(24);
 }
 
-void EntryMesh::init_grid() {
+void EntryMesh::init_grid()
+{
     int x = 0;
     int y = 0;
     int row, col;
 
     for (row = 0; row < m_grid_dim[1]; row++) {
         for (col = 0; col < m_grid_dim[0]; col++) {
-            EntryMeshVertex *v = &m_vertices[row * m_grid_dim[1] + col];
+            EntryMeshVertex* v = &m_vertices[row * m_grid_dim[1] + col];
             v->pos.x = x;
             v->pos.y = y;
             v->pos.z = 0;
@@ -304,27 +325,31 @@ void EntryMesh::init_grid() {
     }
 }
 
-int EntryMesh::destroy() {
+int EntryMesh::destroy()
+{
     ::operator delete[](m_vertices);
     return 1;
 }
 
-int EntryMesh::Render() {
+int EntryMesh::Render()
+{
     (this->*m_state[ENTRY_MESH_HANDLER_RENDER])();
     return 1;
 }
 
-int EntryMesh::Behavior() {
+int EntryMesh::Behavior()
+{
     (this->*m_state[ENTRY_MESH_HANDLER_BEHAVIOR])();
     return 1;
 }
 
-int EntryMesh::Init(const Vector3 *pos, int angle_y) {
+int EntryMesh::Init(const Vector3* pos, int angle_y)
+{
     m_grid_dim[0] = ENTRY_GRID_DIM;
     m_grid_dim[1] = ENTRY_GRID_DIM;
     m_num_vertices = m_grid_dim[0] * m_grid_dim[1];
-    m_vertices = (EntryMeshVertex *)::operator new[](m_num_vertices * sizeof(EntryMeshVertex));
-    load_texture((BMDFile *)entry_mesh_texture_file.load_bmd_rebased());
+    m_vertices = (EntryMeshVertex*)::operator new[](m_num_vertices * sizeof(EntryMeshVertex));
+    load_texture((BMDFile*)entry_mesh_texture_file.load_bmd_rebased());
     entry_mesh_texture_file.Release();
     m_state = entry_mesh_handlers;
     (this->*(*m_state))();

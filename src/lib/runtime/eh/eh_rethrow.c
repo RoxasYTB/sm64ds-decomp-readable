@@ -1,5 +1,5 @@
 struct ThrowContext;
-extern void EH_HandleThrow(struct ThrowContext *context);
+extern void EH_HandleThrow(struct ThrowContext* context);
 
 asm void __rethrow(void) {
     mov ip, sp

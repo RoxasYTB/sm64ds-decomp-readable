@@ -4,7 +4,7 @@
 
 struct Timer {
     s64 m_time;
-    u8  m_is_running;
+    u8 m_is_running;
 #ifdef __cplusplus
     Timer();
     s64 get_time();

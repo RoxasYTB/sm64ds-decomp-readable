@@ -15,9 +15,9 @@
 
 #ifdef __cplusplus
 struct dWipe_c : dFdColor_c {
-    u8  unused_flag;
+    u8 unused_flag;
 
-    u8  needs_cleanup;
+    u8 needs_cleanup;
     s32 state;
     s32 type;
 
@@ -35,9 +35,9 @@ struct dWipe_c : dFdColor_c {
 
     virtual int set_backward_time(u32 frames, u32);
     virtual int set_forward_time(u32 frames, u32);
-    virtual int  is_at_start();
-    virtual int  is_at_end();
-    virtual int  is_between_start_and_end();
+    virtual int is_at_start();
+    virtual int is_at_end();
+    virtual int is_between_start_and_end();
     virtual void set_to_end();
     virtual void set_to_start();
 

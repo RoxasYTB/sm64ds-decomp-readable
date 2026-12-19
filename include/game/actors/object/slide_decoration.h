@@ -8,7 +8,8 @@ struct daObjHsBillboard_c : dActor_c {
     dExtSimpleModel_c m_model;
     u8 m_variant;
 
-    virtual ~daObjHsBillboard_c() {}
+    virtual ~daObjHsBillboard_c()
+    { }
 
     virtual int init_resources();
     virtual int Render();

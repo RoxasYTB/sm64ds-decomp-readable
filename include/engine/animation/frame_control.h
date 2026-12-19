@@ -21,7 +21,7 @@ struct dExtFrameCtrl_c {
     dExtFrameCtrl_c();
 
     void set_animation(u16 num_frames, int flags, fx32 speed, u16 start_frame);
-    void Copy(const dExtFrameCtrl_c &anim);
+    void Copy(const dExtFrameCtrl_c& anim);
     void Advance();
     int Finished();
     int get_flags();
@@ -29,8 +29,8 @@ struct dExtFrameCtrl_c {
     u32 get_frame_count() const;
     bool will_hit_frame(int frame) const;
 
-    static BCAFile *load_file(SharedFilePtr &ptr);
-    static void update_file_offsets(BCAFile &file);
+    static BCAFile* load_file(SharedFilePtr& ptr);
+    static void update_file_offsets(BCAFile& file);
 };
 
 typedef char DExtFrameCtrlCSizeMustBe0x10[sizeof(dExtFrameCtrl_c) == 0x10 ? 1 : -1];

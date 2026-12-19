@@ -5,8 +5,9 @@
 #include "nitro/hw/memory_map_tcm.h"
 #include "nitro/os/os_interrupts.h"
 
-static inline void OS_SetIrqCheckFlag(OSIrqMask intr) {
-    *(vu32 *)HW_INTR_CHECK_BUF |= (u32)intr;
+static inline void OS_SetIrqCheckFlag(OSIrqMask intr)
+{
+    *(vu32*)HW_INTR_CHECK_BUF |= (u32)intr;
 }
 
 #endif

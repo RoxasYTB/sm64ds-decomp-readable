@@ -99,17 +99,20 @@ extern "C" void wait_for_next_frame(void);
 extern "C" int on_card_pulled_out(void);
 
 extern "C" {
-void sleep_until_lid_opens(void) {
+void sleep_until_lid_opens(void)
+{
     g_is_sleeping = 1;
     PM_GoSleepMode(PM_TRIGGER_COVER_OPEN | PM_TRIGGER_CARD, 0, 0);
     g_is_sleeping = 0;
 }
 
-void register_card_pulled_out_callback(void) {
+void register_card_pulled_out_callback(void)
+{
     CARD_SetPulledOutCallback(on_card_pulled_out);
 }
 
-void turn_backlights_off_for_lid(void) {
+void turn_backlights_off_for_lid(void)
+{
     if (g_backlights_off_for_lid[0])
         return;
     PM_GetBackLight(&g_saved_top_backlight, &g_saved_bottom_backlight);
@@ -117,7 +120,8 @@ void turn_backlights_off_for_lid(void) {
     g_backlights_off_for_lid[0] = 1;
 }
 
-void restore_backlights(void) {
+void restore_backlights(void)
+{
     if (g_backlights_off_for_lid[0] == 0)
         return;
     PM_SetBackLight(PM_LCD_TOP, g_saved_top_backlight);
@@ -125,11 +129,13 @@ void restore_backlights(void) {
     g_backlights_off_for_lid[0] = 0;
 }
 
-static inline int is_skip_requested(void) {
+static inline int is_skip_requested(void)
+{
     return (link_get_mode() != LINK_MODE_LOCAL || g_soft_reset_disabled != 0) ? 1 : 0;
 }
 
-void update_lid_state(void) {
+void update_lid_state(void)
+{
     int skip;
     int delta;
     int closed;
@@ -243,7 +249,8 @@ void update_lid_state(void) {
     }
 }
 
-void turn_screens_back_on(void) {
+void turn_screens_back_on(void)
+{
     while (PM_GetLCDPower() != PM_LCD_POWER_ON && PM_SetLCDPower(PM_LCD_POWER_ON) != true) {
         wait_for_v_blank();
     }
@@ -256,7 +263,8 @@ void turn_screens_back_on(void) {
     g_lid_state = LID_SCREENS_FORCED_ON;
 }
 
-void run_link_error_loop(void) {
+void run_link_error_loop(void)
+{
     int sl = LINK_ERROR_LOOP_DELAY;
     if (g_lid_state == LID_SCREENS_FORCED_ON)
         g_lid_state = LID_OPEN;
@@ -282,7 +290,8 @@ void run_link_error_loop(void) {
 }
 }
 
-void run_main_loop(void) {
+void run_main_loop(void)
+{
     G2_SetBlendBrightness(BLEND_ALL_PLANES, BRIGHTNESS_FULL_WHITE);
     G2S_SetBlendBrightness(BLEND_ALL_PLANES, BRIGHTNESS_FULL_WHITE);
     do {
@@ -317,7 +326,7 @@ void run_main_loop(void) {
         g_waiting_for_frame = 0;
         g_main_loop_step = MAIN_LOOP_STEP_LINK;
         link_run_frame();
-        if ((*(int *)(g_debug_settings + DEBUG_SETTINGS_FLAGS_OFFSET) & DEBUG_KEEP_VBLANK_COUNT) == 0)
+        if ((*(int*)(g_debug_settings + DEBUG_SETTINGS_FLAGS_OFFSET) & DEBUG_KEEP_VBLANK_COUNT) == 0)
             g_v_blanks_this_frame = 0;
         g_main_loop_step = MAIN_LOOP_STEP_SOUND;
         if (g_sound_initialized != 0)

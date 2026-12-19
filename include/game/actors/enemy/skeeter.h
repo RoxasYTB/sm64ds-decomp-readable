@@ -11,10 +11,10 @@
 struct daMenbo_c : dEnemyBase_c {
     typedef int (daMenbo_c::*state_fn)();
 
-    dCcAcPos_c    md_cc_ac_pos_c;
-    dBgCh_Actr                 m_with_mesh_clsn;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
-    state_fn *m_state;
+    state_fn* m_state;
 
     Vector3 m_anchor_pos;
 
@@ -37,7 +37,7 @@ struct daMenbo_c : dEnemyBase_c {
     u8 m_probe_latch;
 
     u8 m_death_tumble;
-    u8  pad_3a2[0x2];
+    u8 pad_3a2[0x2];
 
     s32 m_anim_speed;
 
@@ -47,9 +47,9 @@ struct daMenbo_c : dEnemyBase_c {
 
     virtual ~daMenbo_c();
 
-    virtual s32   on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
-    virtual s32   on_aimed_at_with_egg();
+    virtual s32 on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
+    virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
     int cleanup_resources();
@@ -69,7 +69,7 @@ struct daMenbo_c : dEnemyBase_c {
     int st_water_rest_init();
     int st_water_chase_main();
     int st_water_chase_init();
-    int set_state(state_fn *state);
+    int set_state(state_fn* state);
     void update_model_matrix();
 };
 

@@ -9,9 +9,10 @@
 
 extern double _dmul(double x, double y);
 
-double frexp(double x, int *eptr) {
-    int hi = ((int *)(&x))[1];
-    int lo = ((int *)(&x))[0];
+double frexp(double x, int* eptr)
+{
+    int hi = ((int*)(&x))[1];
+    int lo = ((int*)(&x))[0];
     int ix;
     *eptr = 0;
     ix = hi & F64_HI_ABS_MASK;
@@ -20,12 +21,12 @@ double frexp(double x, int *eptr) {
     }
     if (ix < F64_HI_IMPLICIT_BIT) {
         x = _dmul(x, 0x1.0p54);
-        hi = ((int *)(&x))[1];
+        hi = ((int*)(&x))[1];
         *eptr = -F64_SUBNORMAL_SCALE;
         ix = hi & F64_HI_ABS_MASK;
     }
     *eptr += (ix >> F64_EXP_SHIFT) - F64_EXP_BIAS_HALF;
     hi = (hi & F64_HI_KEEP_SIGN_MANT) | F64_HI_EXP_HALF;
-    ((int *)(&x))[1] = hi;
+    ((int*)(&x))[1] = hi;
     return x;
 }

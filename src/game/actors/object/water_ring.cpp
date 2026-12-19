@@ -43,12 +43,14 @@ int AngleDiff(int a, int b);
 
 extern ModelFile g_w_ring_model_file;
 
-daWater_Ring_c::~daWater_Ring_c() {}
+daWater_Ring_c::~daWater_Ring_c()
+{ }
 
-void daWater_Ring_c::check_player_pass() {
+void daWater_Ring_c::check_player_pass()
+{
     Vector3 other_pos;
     Vector3 offset;
-    dActor_c *other;
+    dActor_c* other;
     int isPlayer;
     u32 id;
 
@@ -66,17 +68,17 @@ void daWater_Ring_c::check_player_pass() {
         return;
 
     {
-        const Vector3 &pos = other->m_pos;
+        const Vector3& pos = other->m_pos;
         other_pos.x = pos.x;
         other_pos.y = pos.y;
         other_pos.z = pos.z;
     }
     if (AngleDiff(m_angle.x, vec3_vert_angle(&m_pos, &other_pos)) >= DEG(67.5))
         return;
-    if ((m_ring_type == 1 && ((m_prev_player_angle >> 16) & 1) != ((horz_angle_to_c_player() >> 16) & 1)) ||
-        m_ring_type != 1) {
+    if ((m_ring_type == 1 && ((m_prev_player_angle >> 16) & 1) != ((horz_angle_to_c_player() >> 16) & 1))
+        || m_ring_type != 1) {
         if (m_ring_type == 1)
-            static_cast<daPly_c *>(other)->heal(WATER_RING_HEAL_AMOUNT);
+            static_cast<daPly_c*>(other)->heal(WATER_RING_HEAL_AMOUNT);
         m_texture_transformer.speed = FX32_CONST(4);
         set_state(&s_passed_state);
     } else {
@@ -84,7 +86,8 @@ void daWater_Ring_c::check_player_pass() {
     }
 }
 
-int daWater_Ring_c::state_passed() {
+int daWater_Ring_c::state_passed()
+{
     m_opacity -= WATER_RING_PASSED_FADE_STEP;
     if (m_opacity < WATER_RING_ALPHA_MIN)
         m_opacity = WATER_RING_ALPHA_MIN;
@@ -96,31 +99,34 @@ int daWater_Ring_c::state_passed() {
     return 1;
 }
 
-int daWater_Ring_c::init_state_passed() {
+int daWater_Ring_c::init_state_passed()
+{
     m_opacity = WATER_RING_ALPHA_FULL;
     m_state_timer = WATER_RING_PASSED_FRAMES;
     int type = m_ring_type;
     if (type == WATER_RING_TYPE_MANTA || type == WATER_RING_TYPE_HAKIDASI) {
-        dActor_c *spawner = m_spawner;
+        dActor_c* spawner = m_spawner;
         if (spawner != 0) {
             if (type == WATER_RING_TYPE_MANTA) {
-                static_cast<daManta_c *>(spawner)->m_hit_ring = this;
+                static_cast<daManta_c*>(spawner)->m_hit_ring = this;
             } else {
-                static_cast<daWater_Hakidasi_c *>(spawner)->m_passed_ring = this;
+                static_cast<daWater_Hakidasi_c*>(spawner)->m_passed_ring = this;
             }
         }
     }
     return 1;
 }
 
-int daWater_Ring_c::state_active() {
+int daWater_Ring_c::state_active()
+{
     int spd;
     check_player_pass();
     if (m_state_timer < WATER_RING_FADE_START_FRAMES) {
         if (m_opacity >= WATER_RING_ALPHA_MIN)
             m_opacity--;
     }
-    spd = (m_ring_type == WATER_RING_TYPE_MANTA) ? WATER_RING_BASE_SCALE_STEP_MANTA : WATER_RING_BASE_SCALE_STEP;
+    spd = (m_ring_type == WATER_RING_TYPE_MANTA) ? WATER_RING_BASE_SCALE_STEP_MANTA
+                                                 : WATER_RING_BASE_SCALE_STEP;
     m_wobble_phase += WATER_RING_WOBBLE_PHASE_STEP;
     {
         s16 phase = m_wobble_phase;
@@ -141,20 +147,23 @@ int daWater_Ring_c::state_active() {
     return 1;
 }
 
-s32 daWater_Ring_c::init_state_active() {
+s32 daWater_Ring_c::init_state_active()
+{
     m_state_timer = WATER_RING_ACTIVE_FRAMES;
     m_prev_player_angle = horz_angle_to_c_player();
     return 1;
 }
 
-int daWater_Ring_c::set_state(const State *state) {
+int daWater_Ring_c::set_state(const State* state)
+{
     m_state = state;
     if (m_state->init == 0)
         return 1;
     return (this->*m_state->init)();
 }
 
-void daWater_Ring_c::update_model() {
+void daWater_Ring_c::update_model()
+{
     Vector3 v;
     vec3_asr(&v, &m_pos, 3);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
@@ -163,20 +172,24 @@ void daWater_Ring_c::update_model() {
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-int daWater_Ring_c::cleanup_resources() {
+int daWater_Ring_c::cleanup_resources()
+{
     g_w_ring_model_file.Release();
     return 1;
 }
 
-void daWater_Ring_c::on_pending_destroy() {}
+void daWater_Ring_c::on_pending_destroy()
+{ }
 
-int daWater_Ring_c::Render() {
+int daWater_Ring_c::Render()
+{
     m_texture_transformer.Update(m_model.data);
     m_model.Render(&m_scale);
     return 1;
 }
 
-int daWater_Ring_c::Behavior() {
+int daWater_Ring_c::Behavior()
+{
     dec_if_above0_short(&m_state_timer);
     if (m_state->execute)
         (this->*m_state->execute)();
@@ -191,8 +204,9 @@ int daWater_Ring_c::Behavior() {
     return 1;
 }
 
-int daWater_Ring_c::init_resources() {
-    BMDFile *f = dExtSimpleModel_c::load_file(g_w_ring_model_file);
+int daWater_Ring_c::init_resources()
+{
+    BMDFile* f = dExtSimpleModel_c::load_file(g_w_ring_model_file);
     if (m_model.set_file(f, 1, -1) == 0)
         return 0;
 
@@ -201,7 +215,7 @@ int daWater_Ring_c::init_resources() {
         m_ring_type = 0;
     }
 
-    dExtAnmTexSRT_c::prepare(*(BMDFile *)g_w_ring_model_file.file_ptr, g_w_ring_bta);
+    dExtAnmTexSRT_c::prepare(*(BMDFile*)g_w_ring_model_file.file_ptr, g_w_ring_bta);
     m_texture_transformer.set_file(g_w_ring_bta, ANIM_LOOP, FX32_ONE, 0);
 
     m_texture_transformer.speed = FX32_ONE;
@@ -210,14 +224,22 @@ int daWater_Ring_c::init_resources() {
     m_scale.z = FX32_ONE;
 
     Vector3 v = s_water_ring_collider_offset;
-    md_cc_ac_pos_c.Init(this, v, FX32_CONST(136), FX32_CONST(232), DCC_CHAR_MOVEMENT | DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    md_cc_ac_pos_c.Init(
+            this,
+            v,
+            FX32_CONST(136),
+            FX32_CONST(232),
+            DCC_CHAR_MOVEMENT | DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT,
+            0
+    );
 
     m_opacity = WATER_RING_ALPHA_FULL;
     set_state(&s_active_state);
     return 1;
 }
 
-daWater_Ring_c *da_water_ring_c_class_init() {
+daWater_Ring_c* da_water_ring_c_class_init()
+{
     return new daWater_Ring_c();
 }
 

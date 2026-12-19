@@ -24,7 +24,9 @@ enum DaChoropuCAssetId {
 #include "audio/sound_ids.h"
 
 typedef void (daChoropu_c::*choropu_state_fn)();
-struct ChoropuStateRow { choropu_state_fn fn[1]; };
+struct ChoropuStateRow {
+    choropu_state_fn fn[1];
+};
 
 extern ModelFile g_choropu_model_file;
 extern ModelFile g_rock_model_file;
@@ -51,7 +53,7 @@ extern ChoropuStateRow s_choropu_states[6];
 #define CHOROPU_NUM_ANIMS 4
 #define CHOROPU_NIBBLE_MASK 15
 
-void play_bank3_sound_at_position(unsigned int a, const Vector3 *p);
+void play_bank3_sound_at_position(unsigned int a, const Vector3* p);
 
 extern const int s_choropu_leap_cylinder_heights[18] = {
     90, 78, 62, 116, 176, 228, 252, 264, 288, 288, 288, 248, 208, 128, 32, 0, 0, 0,
@@ -60,7 +62,7 @@ extern const int s_choropu_emerge_cylinder_heights[20] = {
     24, 32, 40, 48, 56, 68, 76, 80, 88, 94, 100, 100, 100, 100, 100, 100, 100, 100, 90, 80,
 };
 extern ModelFile g_one_up_mushroom_model_file;
-extern SharedFilePtr *const s_choropu_anim_files[4] = {
+extern SharedFilePtr* const s_choropu_anim_files[4] = {
     &g_choropu_end_animation_file,
     &g_choropu_search_animation_file,
     &g_choropu_start_animation_file,
@@ -70,19 +72,18 @@ extern SharedFilePtr *const s_choropu_anim_files[4] = {
 #pragma defer_codegen off
 
 daChoropu_c::~daChoropu_c()
-{
-}
+{ }
 
 daChoro_Rock_c::~daChoro_Rock_c()
-{
-}
+{ }
 
 s32 daChoropu_c::on_aimed_at_with_egg()
 {
     return FX32_CONST(40);
 }
 
-void daChoropu_c::update_leap() {
+void daChoropu_c::update_leap()
+{
     unsigned int idx;
 
     m_anm_model.Advance();
@@ -97,7 +98,7 @@ void daChoropu_c::update_leap() {
     }
     {
         int raw = m_anm_model.curr_frame;
-        int *tbl = (int *)(int)(s_choropu_leap_cylinder_heights);
+        int* tbl = (int*)(int)(s_choropu_leap_cylinder_heights);
         idx = (unsigned int)(raw << 4) >> 16;
         md_cc_ac_c.height = tbl[idx] << 12;
     }
@@ -107,19 +108,21 @@ void daChoropu_c::update_leap() {
     pass_turn();
 }
 
-void daChoropu_c::update_wait() {
+void daChoropu_c::update_wait()
+{
     m_anm_model.Advance();
     if (m_anm_model.Finished()) {
         m_state = da_choropu_st_leap;
-        m_anm_model.set_anim((BCAFile *)g_choropu_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_choropu_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         return;
     }
     {
-        daPly_c *p = closest_player();
+        daPly_c* p = closest_player();
         Vector3 v;
-        fx32 *q;
-        if (p == 0) return;
-        q = (fx32 *)((int)&p->m_pos.x);
+        fx32* q;
+        if (p == 0)
+            return;
+        q = (fx32*)((int)&p->m_pos.x);
         v.x = q[0];
         v.y = q[1];
         v.z = q[2];
@@ -128,28 +131,29 @@ void daChoropu_c::update_wait() {
         if (vec3_horz_dist(&m_pos, &v) >= FX32_CONST(500))
             return;
         m_state = da_choropu_st_leap;
-        m_anm_model.set_anim((BCAFile *)g_choropu_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_choropu_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
 }
 
-void daChoropu_c::update_throw_rock() {
+void daChoropu_c::update_throw_rock()
+{
     m_anm_model.Advance();
     if (m_anm_model.will_hit_frame(CHOROPU_THROW_FRAME)) {
         Vector316 v16;
         Vector3 pos;
         unsigned short ax, ay;
-        dActor_c *a;
+        dActor_c* a;
         int d;
         short s;
         int px, py, pz;
-        Vector316 *p_ang = &v16;
+        Vector316* p_ang = &v16;
 
-        ax = *(unsigned short *)&m_angle.x;
-        ay = *(unsigned short *)&m_angle.y;
+        ax = *(unsigned short*)&m_angle.x;
+        ay = *(unsigned short*)&m_angle.y;
         v16.y = ay;
         v16.x = ax;
         {
-            unsigned short z = *(unsigned short *)&m_angle.z;
+            unsigned short z = *(unsigned short*)&m_angle.z;
             p_ang->z = z;
             short yv = v16.y;
             px = m_pos.x;
@@ -169,8 +173,9 @@ void daChoropu_c::update_throw_rock() {
         s = FX_CosIdx((u16)(s16)(m_angle.y - DEG(90)) >> 4);
         pos.z = s * CHOROPU_ROCK_OFFSET + pz;
 
-        a = dActor_c::spawn(py ? da_choro_rock_actor_id : da_choro_rock_actor_id, 0, pos, p_ang,
-                            m_area_id, -1);
+        a = dActor_c::spawn(
+                py ? da_choro_rock_actor_id : da_choro_rock_actor_id, 0, pos, p_ang, m_area_id, -1
+        );
         d = dist_to_c_player();
         if (d >= FX32_CONST(600))
             d = FX32_CONST(600);
@@ -186,14 +191,15 @@ void daChoropu_c::update_throw_rock() {
 
     if (dist_to_c_player() < FX32_CONST(1000)) {
         m_state = da_choropu_st_leap;
-        m_anm_model.set_anim((BCAFile *)g_choropu_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_choropu_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     } else {
         m_state = da_choropu_st_wait;
-        m_anm_model.set_anim((BCAFile *)g_choropu_search_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_choropu_search_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
 }
 
-void daChoropu_c::update_emerge() {
+void daChoropu_c::update_emerge()
+{
     int amt;
     unsigned int state;
     u32 raw;
@@ -204,8 +210,8 @@ void daChoropu_c::update_emerge() {
     state = (raw << 4) >> 16;
 
     if (state == CHOROPU_EMERGE_FIRST_FRAME) {
-        u32 *p150 = (u32 *)((int)&md_cc_ac_c.flags);
-        u32 *pb0 = (u32 *)((int)&m_flags);
+        u32* p150 = (u32*)((int)&md_cc_ac_c.flags);
+        u32* pb0 = (u32*)((int)&m_flags);
         *p150 = *p150 & ~da_choropu_cc_disabled;
         *pb0 = *pb0 | da_choropu_flag_emerged;
     }
@@ -215,8 +221,9 @@ void daChoropu_c::update_emerge() {
             amt = FX32_CONST(80);
         } else {
             amt = s_choropu_emerge_cylinder_heights[state - CHOROPU_EMERGE_FIRST_FRAME] << 12;
-            m_emerge_system_id = Particle::System::New(m_emerge_system_id, PTCL_MONTY_MOLE_EMERGE, m_pos.x,
-                                                    m_pos.y, m_pos.z, 0, 0);
+            m_emerge_system_id = Particle::System::New(
+                    m_emerge_system_id, PTCL_MONTY_MOLE_EMERGE, m_pos.x, m_pos.y, m_pos.z, 0, 0
+            );
         }
     }
 
@@ -229,34 +236,40 @@ void daChoropu_c::update_emerge() {
 
     if (m_group_mode == da_choropu_group_random) {
         unsigned int rv = (unsigned int)random_int_internal(&g_actor_rng.value) >> 8;
-        unsigned int rem = (rv % CHOROPU_ROCK_ODDS ) & 0xff;
+        unsigned int rem = (rv % CHOROPU_ROCK_ODDS) & 0xff;
         if (rem == 0) {
             m_state = da_choropu_st_throw_rock;
-            m_anm_model.set_anim((BCAFile *)g_choropu_throw_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+            m_anm_model.set_anim(
+                    (BCAFile*)g_choropu_throw_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+            );
             return;
         }
         if (rem == 1) {
             m_state = da_choropu_st_wait;
-            m_anm_model.set_anim((BCAFile *)g_choropu_search_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+            m_anm_model.set_anim(
+                    (BCAFile*)g_choropu_search_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+            );
             return;
         }
         m_state = da_choropu_st_leap;
-        m_anm_model.set_anim((BCAFile *)g_choropu_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_choropu_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         return;
     }
 
     {
-        daPly_c *player = closest_player();
+        daPly_c* player = closest_player();
         if (player == 0) {
             m_state = da_choropu_st_throw_rock;
-            m_anm_model.set_anim((BCAFile *)g_choropu_throw_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+            m_anm_model.set_anim(
+                    (BCAFile*)g_choropu_throw_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+            );
             return;
         }
         {
             Vector3 pos;
             short horz;
             int diff;
-            Vector3 *pb = &player->m_pos;
+            Vector3* pb = &player->m_pos;
             pos.x = pb->x;
             pos.y = pb->y;
             pos.z = pb->z;
@@ -264,31 +277,39 @@ void daChoropu_c::update_emerge() {
             diff = (short)AngleDiff(m_angle.y, horz);
             if (diff < DEG(90)) {
                 m_state = da_choropu_st_throw_rock;
-                m_anm_model.set_anim((BCAFile *)g_choropu_throw_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                m_anm_model.set_anim(
+                        (BCAFile*)g_choropu_throw_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+                );
             } else {
                 m_state = da_choropu_st_wait;
-                m_anm_model.set_anim((BCAFile *)g_choropu_search_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                m_anm_model.set_anim(
+                        (BCAFile*)g_choropu_search_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+                );
             }
         }
     }
 }
 
-void daChoropu_c::update_hidden() {
-    daPly_c *p = closest_player();
+void daChoropu_c::update_hidden()
+{
+    daPly_c* p = closest_player();
     int dist;
-    if (p == 0) dist = FX32_CONST(1500);
+    if (p == 0)
+        dist = FX32_CONST(1500);
     else
         dist = vec3_horz_dist(&m_pos, &p->m_pos);
-    if (dist >= FX32_CONST(1500)) return;
-    if (*(signed char *)&m_has_turn != 1) return;
+    if (dist >= FX32_CONST(1500))
+        return;
+    if (*(signed char*)&m_has_turn != 1)
+        return;
     if (dist >= FX32_CONST(250)) {
         m_state = da_choropu_st_emerge;
-        m_anm_model.set_anim((BCAFile *)g_choropu_start_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-        daPly_c *p2 = closest_player();
+        m_anm_model.set_anim((BCAFile*)g_choropu_start_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        daPly_c* p2 = closest_player();
         m_angle.y = vec3_horz_angle(&m_pos, &p2->m_pos);
         {
-            u32 *a = (u32 *)((int)&md_cc_ac_c.flags);
-            u32 *b = (u32 *)((int)&m_flags);
+            u32* a = (u32*)((int)&md_cc_ac_c.flags);
+            u32* b = (u32*)((int)&m_flags);
             m_prev_angle.y = m_angle.y;
             *a = *a & ~da_choropu_cc_disabled;
             *b = *b | da_choropu_flag_emerged;
@@ -299,23 +320,26 @@ void daChoropu_c::update_hidden() {
     pass_turn();
 }
 
-void daChoropu_c::update_setup() {
+void daChoropu_c::update_setup()
+{
     {
-        u32 *p150 = (u32 *)((int)&md_cc_ac_c.flags);
-        u32 *pb0 = (u32 *)((int)&m_flags);
+        u32* p150 = (u32*)((int)&md_cc_ac_c.flags);
+        u32* pb0 = (u32*)((int)&m_flags);
         *p150 = *p150 | da_choropu_cc_disabled;
         *pb0 = *pb0 & ~da_choropu_flag_emerged;
     }
     if (m_group_mode != 0) {
-        dActor_c *a = 0;
+        dActor_c* a = 0;
         while (1) {
             a = dActor_c::find_with_actor_id(da_choropu_actor_id, a);
-            if (a == 0) break;
+            if (a == 0)
+                break;
             if (a != this) {
-                if (m_group_id == ((daChoropu_c *)a)->m_group_id) {
-                    m_partner_i_ds[m_num_partners] = ((daChoropu_c *)a)->unique_id;
+                if (m_group_id == ((daChoropu_c*)a)->m_group_id) {
+                    m_partner_i_ds[m_num_partners] = ((daChoropu_c*)a)->unique_id;
                     (m_num_partners)++;
-                    if (m_num_partners == CHOROPU_MAX_PARTNERS) break;
+                    if (m_num_partners == CHOROPU_MAX_PARTNERS)
+                        break;
                 }
             }
         }
@@ -325,24 +349,25 @@ void daChoropu_c::update_setup() {
     m_state = da_choropu_st_hidden;
 }
 
-void daChoropu_c::knock_underground() {
+void daChoropu_c::knock_underground()
+{
     Vector3 v1;
     Vector3 v3;
     Vector3 v2;
     u8 acc;
     int i;
-    daChoropu_c *a;
+    daChoropu_c* a;
 
     m_state = da_choropu_st_hidden;
-    m_anm_model.set_anim((BCAFile *)g_choropu_start_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_choropu_start_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
     m_anm_model.curr_frame = 0;
     {
-        u32 *p150 = (u32 *)LAUND(&md_cc_ac_c.flags);
+        u32* p150 = (u32*)LAUND(&md_cc_ac_c.flags);
         *p150 |= da_choropu_cc_disabled;
     }
     {
-        u32 *pb0 = (u32 *)LAUND(&m_flags);
+        u32* pb0 = (u32*)LAUND(&m_flags);
         *pb0 &= ~da_choropu_flag_emerged;
     }
 
@@ -365,7 +390,7 @@ void daChoropu_c::knock_underground() {
     acc = m_times_hit;
     i = 0;
     while (i < m_num_partners) {
-        a = (daChoropu_c *)dActor_c::find_with_id(m_partner_i_ds[i]);
+        a = (daChoropu_c*)dActor_c::find_with_id(m_partner_i_ds[i]);
         i = i + 1;
         if (a != 0) {
             acc = (u8)(acc + a->m_times_hit);
@@ -390,19 +415,20 @@ void daChoropu_c::knock_underground() {
     }
 
     {
-        u8 *p184 = (u8 *)LAUND(&m_times_hit);
+        u8* p184 = (u8*)LAUND(&m_times_hit);
         (*p184)++;
     }
 }
 
-void daChoropu_c::handle_collision() {
-    daPly_c *p;
+void daChoropu_c::handle_collision()
+{
+    daPly_c* p;
     unsigned int id = md_cc_ac_c.other_owner;
 
     if (id == 0)
         return;
 
-    p = (daPly_c *)dActor_c::find_with_id(id);
+    p = (daPly_c*)dActor_c::find_with_id(id);
     if (p == 0)
         return;
 
@@ -444,18 +470,19 @@ void daChoropu_c::handle_collision() {
     }
 }
 
-void *daChoropu_c::pass_turn() {
+void* daChoropu_c::pass_turn()
+{
     unsigned char n = m_group_mode;
-    daChoropu_c *obj;
+    daChoropu_c* obj;
     if (n == 0)
-        return (void *)(unsigned int)n;
+        return (void*)(unsigned int)n;
     m_has_turn = 0;
     for (;;) {
         unsigned int r = ((unsigned int)random_int_internal(&g_actor_rng.value)) >> 8;
         unsigned int cnt = m_num_partners;
         unsigned int idx = r % cnt;
         unsigned int id = m_partner_i_ds[idx];
-        obj = (daChoropu_c *)dActor_c::find_with_id(id);
+        obj = (daChoropu_c*)dActor_c::find_with_id(id);
         if (obj == 0)
             continue;
         if (obj->m_has_turn != 0)
@@ -465,14 +492,16 @@ void *daChoropu_c::pass_turn() {
     }
 }
 
-void daChoropu_c::update_model_matrix() {
+void daChoropu_c::update_model_matrix()
+{
     matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
     m_anm_model.mat4x3.t.x = m_pos.x >> 3;
     m_anm_model.mat4x3.t.y = m_pos.y >> 3;
     m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void daChoro_Rock_c::update_model_matrix() {
+void daChoro_Rock_c::update_model_matrix()
+{
     matrix4_x3_from_rotation_y(&this->m_model.mat4x3, this->m_angle.y);
     this->m_model.mat4x3.t.x = this->m_pos.x >> 3;
     this->m_model.mat4x3.t.y = this->m_pos.y >> 3;
@@ -527,7 +556,7 @@ s32 daChoro_Rock_c::Behavior()
 
     u32 id = md_cc_ac_c.other_owner;
     if (id != 0) {
-        daPly_c *player = (daPly_c *)find_with_id(id);
+        daPly_c* player = (daPly_c*)find_with_id(id);
         if (player != 0 && (md_cc_ac_c.hit_flags & da_choropu_hit_player)) {
             if (player->m_is_metal) {
                 Vector3 pos;
@@ -547,7 +576,7 @@ s32 daChoro_Rock_c::Behavior()
 
     if (m_with_mesh_clsn.is_on_ground()) {
         if (!m_is_small) {
-            dActor_c *s;
+            dActor_c* s;
             u32 r;
 
             s = dActor_c::spawn(da_choro_rock_actor_id, 1, m_pos, 0, m_area_id, -1);
@@ -584,20 +613,24 @@ s32 daChoro_Rock_c::Behavior()
 s32 daChoropu_c::init_resources()
 {
     int i;
-    for (i = 0; i < CHOROPU_NUM_ANIMS; i++) dExtFrameCtrl_c::load_file(*s_choropu_anim_files[i]);
+    for (i = 0; i < CHOROPU_NUM_ANIMS; i++)
+        dExtFrameCtrl_c::load_file(*s_choropu_anim_files[i]);
     dExtSimpleModel_c::load_file(g_one_up_mushroom_model_file);
     dExtSimpleModel_c::load_file(g_rock_model_file);
     m_anm_model.set_file(dExtSimpleModel_c::load_file(g_choropu_model_file), 1, -1);
-    m_anm_model.set_anim((BCAFile *)g_choropu_start_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_choropu_start_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     md_cc_ac_c.Init(this, FX32_CONST(80), FX32_CONST(100), DCC_ENEMY, CHOROPU_HIT_FLAGS);
     m_group_mode = param1 & CHOROPU_NIBBLE_MASK;
     m_state = da_choropu_st_setup;
-    if (m_group_mode == da_choropu_group_solo) m_has_turn = 1;
-    else m_has_turn = (param1 >> 8) & 1;
+    if (m_group_mode == da_choropu_group_solo)
+        m_has_turn = 1;
+    else
+        m_has_turn = (param1 >> 8) & 1;
     m_group_id = (param1 >> 4) & CHOROPU_NIBBLE_MASK;
     m_times_hit = 0;
     m_num_partners = 0;
-    for (i = 0; i < CHOROPU_MAX_PARTNERS; i++) m_partner_i_ds[i] = 0;
+    for (i = 0; i < CHOROPU_MAX_PARTNERS; i++)
+        m_partner_i_ds[i] = 0;
     m_emerge_system_id = 0;
     return 1;
 }
@@ -623,11 +656,13 @@ s32 daChoro_Rock_c::init_resources()
     return 1;
 }
 
-daChoro_Rock_c *da_choro_rock_c_class_init() {
+daChoro_Rock_c* da_choro_rock_c_class_init()
+{
     return new daChoro_Rock_c();
 }
 
-daChoropu_c *da_choropu_c_class_init() {
+daChoropu_c* da_choropu_c_class_init()
+{
     return new daChoropu_c();
 }
 
@@ -639,10 +674,7 @@ AnimFile g_choropu_start_animation_file(ASSET_CHOROPU_START_BCA);
 AnimFile g_choropu_throw_animation_file(ASSET_CHOROPU_THROW_BCA);
 
 ChoropuStateRow s_choropu_states[6] = {
-    {{&daChoropu_c::update_setup}},
-    {{&daChoropu_c::update_hidden}},
-    {{&daChoropu_c::update_emerge}},
-    {{&daChoropu_c::update_throw_rock}},
-    {{&daChoropu_c::update_wait}},
-    {{&daChoropu_c::update_leap}},
+    { { &daChoropu_c::update_setup } },  { { &daChoropu_c::update_hidden } },
+    { { &daChoropu_c::update_emerge } }, { { &daChoropu_c::update_throw_rock } },
+    { { &daChoropu_c::update_wait } },   { { &daChoropu_c::update_leap } },
 };

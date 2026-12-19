@@ -1,4 +1,7 @@
-enum DaObjSmLiftCAssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x06b4 };
+enum DaObjSmLiftCAssetId {
+    ASSET_SM_LIFT_BMD = 0x06b3,
+    ASSET_SM_LIFT_KCL = 0x06b4
+};
 
 #include "game/actors/platform/ski_lift.h"
 #include "game/player/player_actor.h"
@@ -38,15 +41,18 @@ extern ClsnFile g_sm_lift_collision_file;
 
 #pragma defer_codegen off
 
-daObjSm_Lift_c::~daObjSm_Lift_c() {}
+daObjSm_Lift_c::~daObjSm_Lift_c()
+{ }
 
-void daObjSm_Lift_c::on_hit_by_mega_char(daPly_c &player) {
+void daObjSm_Lift_c::on_hit_by_mega_char(daPly_c& player)
+{
     player.inc_mega_kill_count();
     kill_by_mega_char(player);
     m_angle.y = m_prev_angle.y + DEG(90);
 }
 
-void daObjSm_Lift_c::update_model_transform() {
+void daObjSm_Lift_c::update_model_transform()
+{
     Vector3 t;
     vec3_asr(&t, &m_pos, OBJ_SM_LIFT_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, t.x, t.y, t.z);
@@ -56,7 +62,8 @@ void daObjSm_Lift_c::update_model_transform() {
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-s32 daObjSm_Lift_c::cleanup_resources() {
+s32 daObjSm_Lift_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
@@ -65,15 +72,17 @@ s32 daObjSm_Lift_c::cleanup_resources() {
     return 1;
 }
 
-s32 daObjSm_Lift_c::Render() {
+s32 daObjSm_Lift_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjSm_Lift_c::Behavior() {
+int daObjSm_Lift_c::Behavior()
+{
     Vector3 node_a, node_b, diff, scaled;
     s16 target;
-    dActor_c *other;
+    dActor_c* other;
 
     if (update_kill_by_mega_char(OBJ_SM_LIFT_MEGA_KILL_ANGLE, 0, 0, 0) != 0)
         return 1;
@@ -83,12 +92,13 @@ int daObjSm_Lift_c::Behavior() {
 
     other = m_touching_player;
     if (other != 0) {
-        Vector3 *other_pos = &other->m_pos;
+        Vector3* other_pos = &other->m_pos;
         int dist = vec3_horz_dist(&m_pos, other_pos);
-        target =
-            (s16)(FX_MUL(dist,
-                         FX_CosIdx((u16)(s16)AngleDiff(vec3_horz_angle(&m_pos, other_pos), m_angle.y) >> 4)) /
-                  256);
+        target = (s16)(FX_MUL(dist,
+                              FX_CosIdx(
+                                      (u16)(s16)AngleDiff(vec3_horz_angle(&m_pos, other_pos), m_angle.y) >> 4
+                              ))
+                       / 256);
     } else {
         if (m_node_step > 0 && m_node_index == 1) {
             if (vec3_horz_dist(&m_pos, &m_base_pos) < FX32_CONST(16)) {
@@ -104,7 +114,8 @@ int daObjSm_Lift_c::Behavior() {
         int idx2;
         int reached;
 
-        m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_LIFTROLLER, m_cam_space_pos, 0);
+        m_sound_id
+                = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_LIFTROLLER, m_cam_space_pos, 0);
 
         PathPtr path;
         path.from_id(mPathId);
@@ -125,7 +136,9 @@ int daObjSm_Lift_c::Behavior() {
         }
         path.get_node(node_b, idx2);
 
-        approach_asymptotic_min_step(&m_horz_speed, FX32_CONST(10), FX32_CONST(0.125), FX32_CONST(2), FX32_CONST(0.125));
+        approach_asymptotic_min_step(
+                &m_horz_speed, FX32_CONST(10), FX32_CONST(0.125), FX32_CONST(2), FX32_CONST(0.125)
+        );
 
         vec3_sub(&diff, &m_pos, &node_a);
         {
@@ -178,16 +191,17 @@ int daObjSm_Lift_c::Behavior() {
     return 1;
 }
 
-s32 daObjSm_Lift_c::init_resources() {
+s32 daObjSm_Lift_c::init_resources()
+{
     mPathId = param1 & OBJ_SM_LIFT_PATH_ID_PARAM_MASK;
     if (mPathId == OBJ_SM_LIFT_NO_PATH)
         return 0;
-    BMDFile *f = dExtSimpleModel_c::load_file(g_sm_lift_model_file);
+    BMDFile* f = dExtSimpleModel_c::load_file(g_sm_lift_model_file);
     m_model.set_file(f, 1, -1);
     update_model_transform();
     update_clsn_pos_and_rot();
-    KCLFile *kf = dBgW_Kc::load_file(g_sm_lift_collision_file);
-    m_mesh_collider.set_file(kf, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *(CLPSBlock *)&s_obj_sm_lift_clps);
+    KCLFile* kf = dBgW_Kc::load_file(g_sm_lift_collision_file);
+    m_mesh_collider.set_file(kf, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *(CLPSBlock*)&s_obj_sm_lift_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
     m_pause_timer = OBJ_SM_LIFT_INIT_RESOURCES_PAUSE_TIMER_FRAMES;
@@ -204,17 +218,20 @@ s32 daObjSm_Lift_c::init_resources() {
     return 1;
 }
 
-void daObjSm_Lift_c::handle_player_contact(dActor_c *other) {
+void daObjSm_Lift_c::handle_player_contact(dActor_c* other)
+{
     int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         m_touching_player = other;
 }
 
-void daObjSm_Lift_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *other) {
-    static_cast<daObjSm_Lift_c *>(self)->handle_player_contact(other);
+void daObjSm_Lift_c::StoodOnCallback(dBgW* collider, dActor_c* self, dActor_c* other)
+{
+    static_cast<daObjSm_Lift_c*>(self)->handle_player_contact(other);
 }
 
-daObjSm_Lift_c *da_obj_sm_lift_c_class_init(void) {
+daObjSm_Lift_c* da_obj_sm_lift_c_class_init(void)
+{
     return new daObjSm_Lift_c;
 }
 

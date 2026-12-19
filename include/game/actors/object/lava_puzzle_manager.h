@@ -17,7 +17,8 @@ struct daObjFl_Coin_c : dActor_c {
     u8 m_live_coin_count;
     u8 pad_0d7;
 
-    virtual ~daObjFl_Coin_c() {}
+    virtual ~daObjFl_Coin_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 Behavior();

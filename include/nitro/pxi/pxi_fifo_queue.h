@@ -7,7 +7,10 @@
 extern "C" {
 #endif
 
-typedef enum PXIProc { PXI_PROC_ARM9 = 0, PXI_PROC_ARM7 = 1 } PXIProc;
+typedef enum PXIProc {
+    PXI_PROC_ARM9 = 0,
+    PXI_PROC_ARM7 = 1
+} PXIProc;
 
 typedef enum PXIFifoTag {
     PXI_FIFO_TAG_EX = 0,

@@ -15,7 +15,8 @@ struct daObjShell_c : dActor_c {
     u16 m_state_timer;
     u16 m_shut_timer;
 
-    virtual ~daObjShell_c() {}
+    virtual ~daObjShell_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();

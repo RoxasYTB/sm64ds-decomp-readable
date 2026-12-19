@@ -7,15 +7,15 @@
 #include "engine/math/matrix_types.h"
 
 struct dExtCommonModel_c : dExtModel_c {
-    ModelComponents *data;
+    ModelComponents* data;
     Matrix4x3 mat4x3;
 
     dExtCommonModel_c();
 
     virtual ~dExtCommonModel_c();
-    virtual int do_set_file(char *file, int a, int b);
+    virtual int do_set_file(char* file, int a, int b);
 
-    void Render(const VecFx32 *scale);
+    void Render(const VecFx32* scale);
     void set_polygon_id(u32 id);
     void set_material_flags(u32 flags);
 };

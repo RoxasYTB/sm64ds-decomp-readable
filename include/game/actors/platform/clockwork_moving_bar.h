@@ -25,7 +25,8 @@ struct daObjCtMecha05_c : dBgActor_c {
     void update_shadow();
     void reset_to_home();
 
-    virtual ~daObjCtMecha05_c() {}
+    virtual ~daObjCtMecha05_c()
+    { }
 };
 
 typedef char DaObjCtMecha05CSizeMustBe0x394[sizeof(daObjCtMecha05_c) == 0x394 ? 1 : -1];

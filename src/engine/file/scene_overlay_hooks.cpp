@@ -17,36 +17,39 @@
 #define SCENE_HOOK_STOP          3
 #define SCENE_HOOK_CONTINUE      2
 
-int is_minigame_actor_id(unsigned int id) {
+int is_minigame_actor_id(unsigned int id)
+{
     if (id >= MG_PROFILE_FIRST && id <= MG_PROFILE_LAST)
         return 1;
     return 0;
 }
 
-int get_scene_overlay_id(int id) {
+int get_scene_overlay_id(int id)
+{
     if (is_minigame_actor_id(id))
         return (int)&OVERLAY_6_ID;
 
     switch (id) {
-    case SCENE_PROFILE_STAGE:
-    case SCENE_PROFILE_ENTRY:
-    case SCENE_PROFILE_RESULT:
-        return (int)&OVERLAY_2_ID;
-    case SCENE_PROFILE_MINIGAME:
-        return (int)&OVERLAY_5_ID;
-    case SCENE_PROFILE_DSMT:
-        return (int)&OVERLAY_7_ID;
-    case SCENE_PROFILE_TITLE:
-    case SCENE_PROFILE_STAR_SELECT:
-    case SCENE_PROFILE_GAME_OVER:
-        return (int)&OVERLAY_3_ID;
-    case SCENE_PROFILE_MULTIBOOT:
-        break;
+        case SCENE_PROFILE_STAGE:
+        case SCENE_PROFILE_ENTRY:
+        case SCENE_PROFILE_RESULT:
+            return (int)&OVERLAY_2_ID;
+        case SCENE_PROFILE_MINIGAME:
+            return (int)&OVERLAY_5_ID;
+        case SCENE_PROFILE_DSMT:
+            return (int)&OVERLAY_7_ID;
+        case SCENE_PROFILE_TITLE:
+        case SCENE_PROFILE_STAR_SELECT:
+        case SCENE_PROFILE_GAME_OVER:
+            return (int)&OVERLAY_3_ID;
+        case SCENE_PROFILE_MULTIBOOT:
+            break;
     }
     return -1;
 }
 
-void load_overlay_group(int id) {
+void load_overlay_group(int id)
+{
     if (id == -1)
         return;
     if (id == (int)&OVERLAY_6_ID)
@@ -54,7 +57,8 @@ void load_overlay_group(int id) {
     load_overlay(id);
 }
 
-void unload_overlay_group(int id) {
+void unload_overlay_group(int id)
+{
     if (id == -1)
         return;
     unload_overlay(id);
@@ -63,7 +67,8 @@ void unload_overlay_group(int id) {
     unload_overlay((int)&OVERLAY_4_ID);
 }
 
-int load_scene_overlay_before_create(int id) {
+int load_scene_overlay_before_create(int id)
+{
     int ov;
     int old;
 
@@ -93,7 +98,8 @@ int load_scene_overlay_before_create(int id) {
     return SCENE_HOOK_CONTINUE;
 }
 
-void keep_scene_overlay_after_delete(int id) {
+void keep_scene_overlay_after_delete(int id)
+{
     if (id == SCENE_PROFILE_DSMT && g_overlay75_loaded != 0) {
         unload_overlay_group((int)&OVERLAY_75_ID);
         g_overlay75_loaded = 0;
@@ -108,12 +114,14 @@ void keep_scene_overlay_after_delete(int id) {
     g_kept_scene_overlay = id;
 }
 
-void run_scene_overlay_hooks(int actorID) {
+void run_scene_overlay_hooks(int actorID)
+{
     load_scene_overlay_before_create(actorID);
     keep_scene_overlay_after_delete(actorID);
 }
 
-void install_scene_overlay_hooks(void) {
+void install_scene_overlay_hooks(void)
+{
     g_before_create_hook = load_scene_overlay_before_create;
     g_after_delete_hook = keep_scene_overlay_after_delete;
 }

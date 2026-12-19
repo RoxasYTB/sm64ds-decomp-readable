@@ -15,7 +15,8 @@ struct daObjFlamethrower_c : dActor_c {
     u16 m_timer;
     u32 m_sound_handle;
 
-    virtual ~daObjFlamethrower_c() {}
+    virtual ~daObjFlamethrower_c()
+    { }
     virtual int init_resources();
     virtual int Behavior();
 };

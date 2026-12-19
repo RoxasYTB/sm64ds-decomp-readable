@@ -21,15 +21,16 @@
 #define MSL_SIG_DIGITS_MAX        32
 #define MSL_ROUND_HALF            5
 
-extern double frexp(double, int *);
+extern double frexp(double, int*);
 extern double ldexp(double, int);
 
-int __count_trailing_zerol(int w0, ...) {
-    unsigned char *p;
+int __count_trailing_zerol(int w0, ...)
+{
+    unsigned char* p;
     int count;
     unsigned int c;
     if (w0 != 0) {
-        p = (unsigned char *)&w0;
+        p = (unsigned char*)&w0;
         count = 0;
         c = *p;
         if (c == 0) {
@@ -46,16 +47,17 @@ int __count_trailing_zerol(int w0, ...) {
         do {
             count++;
             *p = ((int)*p >> 1);
-        } while (*(volatile unsigned char *)p & 1);
+        } while (*(volatile unsigned char*)p & 1);
         return count;
     }
     return MSL_WORD_BITS;
 }
 
-int __must_round(const Decimal *d, int digits) {
-    const u8 *p = d->sig.text + digits;
+int __must_round(const Decimal* d, int digits)
+{
+    const u8* p = d->sig.text + digits;
     u8 e = *p;
-    const u8 *end;
+    const u8* end;
     if (e > MSL_ROUND_HALF)
         return 1;
     if (e < MSL_ROUND_HALF)
@@ -70,9 +72,10 @@ int __must_round(const Decimal *d, int digits) {
     return (d->sig.text[digits - 1] & 1) ? 1 : -1;
 }
 
-void __dorounddecup(Decimal *d, int len) {
-    unsigned char *base = d->sig.text;
-    unsigned char *p = base + len - 1;
+void __dorounddecup(Decimal* d, int len)
+{
+    unsigned char* base = d->sig.text;
+    unsigned char* p = base + len - 1;
     for (;;) {
         unsigned char c = *p;
         if (c < MSL_DECIMAL_MAX_DIGIT) {
@@ -88,7 +91,8 @@ void __dorounddecup(Decimal *d, int len) {
     }
 }
 
-void __rounddec(Decimal *value, int length) {
+void __rounddec(Decimal* value, int length)
+{
     int r;
     if (length <= 0)
         return;
@@ -101,7 +105,8 @@ void __rounddec(Decimal *value, int length) {
     __dorounddecup(value, length);
 }
 
-void __ull2dec(Decimal *result, unsigned long long v) {
+void __ull2dec(Decimal* result, unsigned long long v)
+{
     result->sign = 0;
     result->sig.length = 0;
     if (v != 0) {
@@ -112,8 +117,8 @@ void __ull2dec(Decimal *result, unsigned long long v) {
     }
     {
         unsigned char len = result->sig.length;
-        unsigned char *s = result->sig.text;
-        unsigned char *e = (s + len) - 1;
+        unsigned char* s = result->sig.text;
+        unsigned char* e = (s + len) - 1;
         while (s < e) {
             unsigned char t = *s;
             *s = *e;
@@ -125,12 +130,13 @@ void __ull2dec(Decimal *result, unsigned long long v) {
     result->exp = (result->sig.length - 1);
 }
 
-void __timesdec(Decimal *result, const Decimal *x, const Decimal *y) {
+void __timesdec(Decimal* result, const Decimal* x, const Decimal* y)
+{
     unsigned int accumulator = 0;
     unsigned char mantissa[2 * MSL_SIG_DIGITS_MAX];
     int i = x->sig.length + y->sig.length - 1;
-    unsigned char *ip = mantissa + i + 1;
-    unsigned char *ep = ip;
+    unsigned char* ip = mantissa + i + 1;
+    unsigned char* ep = ip;
 
     result->sign = 0;
 
@@ -139,8 +145,8 @@ void __timesdec(Decimal *result, const Decimal *x, const Decimal *y) {
         int j = i - k - 1;
         int l;
         int t;
-        const unsigned char *jp;
-        const unsigned char *kp;
+        const unsigned char* jp;
+        const unsigned char* kp;
 
         if (j < 0) {
             j = 0;
@@ -178,7 +184,7 @@ void __timesdec(Decimal *result, const Decimal *x, const Decimal *y) {
 
     if (ip < ep && *ip >= MSL_ROUND_HALF) {
         if (*ip == MSL_ROUND_HALF) {
-            unsigned char *jp = ip + 1;
+            unsigned char* jp = ip + 1;
             for (; jp < ep; jp++) {
                 if (*jp != 0) {
                     goto round;
@@ -193,7 +199,8 @@ void __timesdec(Decimal *result, const Decimal *x, const Decimal *y) {
     }
 }
 
-void __str2dec(Decimal *result, const char *digits, short exp) {
+void __str2dec(Decimal* result, const char* digits, short exp)
+{
     int i;
     char c;
     result->exp = exp;
@@ -222,90 +229,92 @@ docall:
     __dorounddecup(result, result->sig.length);
 }
 
-void __two_exp(Decimal *out, int n) {
+void __two_exp(Decimal* out, int n)
+{
     Decimal half;
     Decimal copy;
 
     switch (n) {
-    case -64:
-        __str2dec(out, "542101086242752217003726400434970855712890625", -20);
-        return;
-    case -53:
-        __str2dec(out, "11102230246251565404236316680908203125", -16);
-        return;
-    case -32:
-        __str2dec(out, "23283064365386962890625", -10);
-        return;
-    case -16:
-        __str2dec(out, "152587890625", -5);
-        return;
-    case -8:
-        __str2dec(out, "390625", -3);
-        return;
-    case -7:
-        __str2dec(out, "78125", -3);
-        return;
-    case -6:
-        __str2dec(out, "15625", -2);
-        return;
-    case -5:
-        __str2dec(out, "3125", -2);
-        return;
-    case -4:
-        __str2dec(out, "625", -2);
-        return;
-    case -3:
-        __str2dec(out, "125", -1);
-        return;
-    case -2:
-        __str2dec(out, "25", -1);
-        return;
-    case -1:
-        __str2dec(out, "5", -1);
-        return;
-    case 0:
-        __str2dec(out, "1", 0);
-        return;
-    case 1:
-        __str2dec(out, "2", 0);
-        return;
-    case 2:
-        __str2dec(out, "4", 0);
-        return;
-    case 3:
-        __str2dec(out, "8", 0);
-        return;
-    case 4:
-        __str2dec(out, "16", 1);
-        return;
-    case 5:
-        __str2dec(out, "32", 1);
-        return;
-    case 6:
-        __str2dec(out, "64", 1);
-        return;
-    case 7:
-        __str2dec(out, "128", 2);
-        return;
-    case 8:
-        __str2dec(out, "256", 2);
-        return;
-    default:
-        __two_exp(&half, (int)(n + ((n & MSL_DOUBLE_SIGN_BIT) >> 31)) >> 1);
-        __timesdec(out, &half, &half);
-        if (n & 1) {
-            copy = *out;
-            if (n > 0)
-                __str2dec(&half, "2", 0);
-            else
-                __str2dec(&half, "5", -1);
-            __timesdec(out, &copy, &half);
-        }
-        return;
+        case -64:
+            __str2dec(out, "542101086242752217003726400434970855712890625", -20);
+            return;
+        case -53:
+            __str2dec(out, "11102230246251565404236316680908203125", -16);
+            return;
+        case -32:
+            __str2dec(out, "23283064365386962890625", -10);
+            return;
+        case -16:
+            __str2dec(out, "152587890625", -5);
+            return;
+        case -8:
+            __str2dec(out, "390625", -3);
+            return;
+        case -7:
+            __str2dec(out, "78125", -3);
+            return;
+        case -6:
+            __str2dec(out, "15625", -2);
+            return;
+        case -5:
+            __str2dec(out, "3125", -2);
+            return;
+        case -4:
+            __str2dec(out, "625", -2);
+            return;
+        case -3:
+            __str2dec(out, "125", -1);
+            return;
+        case -2:
+            __str2dec(out, "25", -1);
+            return;
+        case -1:
+            __str2dec(out, "5", -1);
+            return;
+        case 0:
+            __str2dec(out, "1", 0);
+            return;
+        case 1:
+            __str2dec(out, "2", 0);
+            return;
+        case 2:
+            __str2dec(out, "4", 0);
+            return;
+        case 3:
+            __str2dec(out, "8", 0);
+            return;
+        case 4:
+            __str2dec(out, "16", 1);
+            return;
+        case 5:
+            __str2dec(out, "32", 1);
+            return;
+        case 6:
+            __str2dec(out, "64", 1);
+            return;
+        case 7:
+            __str2dec(out, "128", 2);
+            return;
+        case 8:
+            __str2dec(out, "256", 2);
+            return;
+        default:
+            __two_exp(&half, (int)(n + ((n & MSL_DOUBLE_SIGN_BIT) >> 31)) >> 1);
+            __timesdec(out, &half, &half);
+            if (n & 1) {
+                copy = *out;
+                if (n > 0)
+                    __str2dec(&half, "2", 0);
+                else
+                    __str2dec(&half, "5", -1);
+                __timesdec(out, &copy, &half);
+            }
+            return;
     }
 }
 
-void __num2dec_internal(Decimal *d, double x) {
+void __num2dec_internal(Decimal* d, double x)
+{
     int e;
     double t1;
     double t2;
@@ -313,7 +322,7 @@ void __num2dec_internal(Decimal *d, double x) {
     Decimal dec;
     Decimal big;
     double v = x;
-    unsigned char neg = (((int *)&x)[1] & MSL_DOUBLE_SIGN_BIT) != 0;
+    unsigned char neg = (((int*)&x)[1] & MSL_DOUBLE_SIGN_BIT) != 0;
     int cls;
     int cls2;
 
@@ -327,22 +336,22 @@ void __num2dec_internal(Decimal *d, double x) {
 
     t1 = v;
 
-    switch (((int *)&t1)[1] & MSL_DOUBLE_EXP_MASK_HI) {
-    case MSL_DOUBLE_EXP_MASK_HI:
-        if ((((int *)&t1)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int *)&t1)[0] != 0)
-            cls = 1;
-        else
-            cls = MSL_FP_INFINITE;
-        break;
-    case 0:
-        if ((((int *)&t1)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int *)&t1)[0] != 0)
-            cls = MSL_FP_SUBNORMAL;
-        else
-            cls = MSL_FP_ZERO;
-        break;
-    default:
-        cls = MSL_FP_NORMAL;
-        break;
+    switch (((int*)&t1)[1] & MSL_DOUBLE_EXP_MASK_HI) {
+        case MSL_DOUBLE_EXP_MASK_HI:
+            if ((((int*)&t1)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int*)&t1)[0] != 0)
+                cls = 1;
+            else
+                cls = MSL_FP_INFINITE;
+            break;
+        case 0:
+            if ((((int*)&t1)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int*)&t1)[0] != 0)
+                cls = MSL_FP_SUBNORMAL;
+            else
+                cls = MSL_FP_ZERO;
+            break;
+        default:
+            cls = MSL_FP_NORMAL;
+            break;
     }
     if (cls <= MSL_FP_INFINITE) {
         d->sign = neg;
@@ -350,34 +359,34 @@ void __num2dec_internal(Decimal *d, double x) {
         d->sig.length = 1;
 
         t2 = x;
-        switch (((int *)&t2)[1] & MSL_DOUBLE_EXP_MASK_HI) {
-        case MSL_DOUBLE_EXP_MASK_HI:
-            if ((((int *)&t2)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int *)&t2)[0] != 0)
-                cls2 = 1;
-            else
-                cls2 = MSL_FP_INFINITE;
-            break;
-        case 0:
-            if ((((int *)&t2)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int *)&t2)[0] != 0)
-                cls2 = MSL_FP_SUBNORMAL;
-            else
-                cls2 = MSL_FP_ZERO;
-            break;
-        default:
-            cls2 = MSL_FP_NORMAL;
-            break;
+        switch (((int*)&t2)[1] & MSL_DOUBLE_EXP_MASK_HI) {
+            case MSL_DOUBLE_EXP_MASK_HI:
+                if ((((int*)&t2)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int*)&t2)[0] != 0)
+                    cls2 = 1;
+                else
+                    cls2 = MSL_FP_INFINITE;
+                break;
+            case 0:
+                if ((((int*)&t2)[1] & MSL_DOUBLE_MANT_MASK_HI) != 0 || ((int*)&t2)[0] != 0)
+                    cls2 = MSL_FP_SUBNORMAL;
+                else
+                    cls2 = MSL_FP_ZERO;
+                break;
+            default:
+                cls2 = MSL_FP_NORMAL;
+                break;
         }
         d->sig.text[0] = (cls2 == MSL_FP_NAN) ? 'N' : 'I';
     } else {
         double m;
         int nbits, k;
-        int *mp;
+        int* mp;
 
         if (neg)
             x = -v;
         m = frexp(x, &e);
         mm = m;
-        mp = (int *)&mm;
+        mp = (int*)&mm;
         if (mp[0] != 0)
             nbits = __count_trailing_zerol(mp[0]);
         else
@@ -390,11 +399,12 @@ void __num2dec_internal(Decimal *d, double x) {
     }
 }
 
-void __num2dec(void *a0, double x, void *d) {
+void __num2dec(void* a0, double x, void* d)
+{
     int n;
-    Decimal *c = (Decimal *)d;
+    Decimal* c = (Decimal*)d;
     int i;
-    n = ((decform *)a0)->digits;
+    n = ((decform*)a0)->digits;
     __num2dec_internal(c, x);
     if (c->sig.text[0] > 9)
         return;

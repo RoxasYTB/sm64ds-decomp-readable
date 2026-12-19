@@ -37,8 +37,8 @@ typedef enum MBCommUserReq {
 extern "C" {
 #endif
 
-int MBi_BlockHeaderEnd(int, u16, u32 *);
-u16 MBi_calc_cksum(const u16 *, int);
+int MBi_BlockHeaderEnd(int, u16, u32*);
+u16 MBi_calc_cksum(const u16*, int);
 
 #ifdef __cplusplus
 }

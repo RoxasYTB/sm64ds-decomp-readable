@@ -36,7 +36,7 @@ void clear_pad_data(void);
 void update_pad_data(void);
 
 void init_touch_panel(void);
-void read_touch_panel(TPData *);
+void read_touch_panel(TPData*);
 void clear_touch_info(void);
 void update_touch_info(void);
 

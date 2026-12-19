@@ -59,7 +59,7 @@ typedef struct Ov007NodeSprites {
     u8 bank;
     u8 anim_count;
     char pad_02[2];
-    const u8 *anim_indices;
+    const u8* anim_indices;
 } Ov007NodeSprites;
 
 typedef struct Ov007HitBox {
@@ -73,7 +73,7 @@ typedef struct Ov007HitBox {
 typedef struct Ov007Item {
     u16 id;
     s16 half02;
-    Ov007MenuState *state;
+    Ov007MenuState* state;
     s32 posX;
     s32 posY;
 
@@ -84,10 +84,10 @@ typedef struct Ov007Item {
     s32 wiggle_frames;
 
     s32 visible;
-    Ov007ItemLayout *layout;
-    Ov007HitBox *hit_box;
+    Ov007ItemLayout* layout;
+    Ov007HitBox* hit_box;
 #ifdef __cplusplus
-    static Ov007Item *create(int id, Ov007ItemLayout *layout, Ov007HitBox *hit_box);
+    static Ov007Item* create(int id, Ov007ItemLayout* layout, Ov007HitBox* hit_box);
     void destroy();
     int get_state_progress(int flag, int lo, int hi);
     void reset_position();
@@ -97,10 +97,10 @@ typedef struct Ov007Item {
 } Ov007Item;
 
 typedef struct Ov007ItemNode {
-    Ov007Item *item;
-    Ov007OamNode *node;
+    Ov007Item* item;
+    Ov007OamNode* node;
 #ifdef __cplusplus
-    static Ov007ItemNode *create(int index);
+    static Ov007ItemNode* create(int index);
     void destroy();
     int pick_next_state();
     void play_mode_anim();
@@ -116,24 +116,24 @@ struct Ov007Tween;
 struct Ov007Camera;
 
 typedef struct Ov007ItemView {
-    Ov007Item *item;
-    struct Ov007Sprite *sprite;
+    Ov007Item* item;
+    struct Ov007Sprite* sprite;
     s32 pad_08;
     s32 slide_t;
-    struct Ov007Tween *slide_tween;
+    struct Ov007Tween* slide_tween;
     s16 slide_from_x;
     s16 slide_from_y;
     s16 slide_to_x;
     s16 slide_to_y;
 #ifdef __cplusplus
-    void item_view_handle_touch(void *touch);
+    void item_view_handle_touch(void* touch);
     void choose();
-    static Ov007ItemView *create(int id);
+    static Ov007ItemView* create(int id);
     void destroy();
-    void Draw(Ov007Camera *camera);
+    void Draw(Ov007Camera* camera);
     void draw_number(int number);
     int pick_item_state();
-    void reset_sprite(Ov007Camera *camera);
+    void reset_sprite(Ov007Camera* camera);
     void try_choose();
     void Update();
     void update_chosen();

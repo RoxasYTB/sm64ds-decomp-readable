@@ -1,4 +1,7 @@
-enum DaObjCasketCAssetId { ASSET_CASKET_BMD = 0x05b4, ASSET_CASKET_KCL = 0x05b5 };
+enum DaObjCasketCAssetId {
+    ASSET_CASKET_BMD = 0x05b4,
+    ASSET_CASKET_KCL = 0x05b5
+};
 
 #include "game/actors/enemy/coffin.h"
 #include "engine/file/shared_file_ref.h"
@@ -26,7 +29,7 @@ typedef void (daObjCasket_c::*StateFunc)();
 struct CasketState {
     StateFunc init;
     StateFunc exec;
-    const char *name;
+    const char* name;
 };
 
 extern StateFunc s_wait_init_pmf;
@@ -45,11 +48,13 @@ extern ModelFile g_casket_model_file;
 extern ClsnFile g_casket_collision_file;
 extern CLPSBlock s_casket_clps_block;
 
-daObjCasket_c *da_obj_casket_c_class_init() {
+daObjCasket_c* da_obj_casket_c_class_init()
+{
     return new daObjCasket_c();
 }
 
-int daObjCasket_c::init_resources() {
+int daObjCasket_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(g_casket_model_file), 1, -1);
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
@@ -72,13 +77,19 @@ int daObjCasket_c::init_resources() {
 
     update_model_transform();
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(g_casket_collision_file), m_clsn_mat, OBJ_CASKET_CLSN_SCALE, m_angle.y,
-                          s_casket_clps_block);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(g_casket_collision_file),
+            m_clsn_mat,
+            OBJ_CASKET_CLSN_SCALE,
+            m_angle.y,
+            s_casket_clps_block
+    );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     return 1;
 }
 
-int daObjCasket_c::Behavior() {
+int daObjCasket_c::Behavior()
+{
     if ((param1 & OBJ_CASKET_KIND_PARAM_MASK) == OBJ_CASKET_FIXED_SETTING) {
         update_model_transform();
         if (is_clsn_in_range(0, 0))
@@ -94,12 +105,14 @@ int daObjCasket_c::Behavior() {
     return 1;
 }
 
-int daObjCasket_c::Render() {
+int daObjCasket_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjCasket_c::cleanup_resources() {
+int daObjCasket_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
@@ -108,21 +121,25 @@ int daObjCasket_c::cleanup_resources() {
     return 1;
 }
 
-void daObjCasket_c::run_state() {
+void daObjCasket_c::run_state()
+{
     (this->*s_casket_states[m_state].exec)();
 }
 
-void daObjCasket_c::set_state(int state) {
+void daObjCasket_c::set_state(int state)
+{
     m_state = state;
     (this->*s_casket_states[m_state].init)();
 }
 
-void daObjCasket_c::st_wait_init() {
+void daObjCasket_c::st_wait_init()
+{
     m_angle_step = 0;
     m_state_timer = OBJ_CASKET_ST_WAIT_INIT_STATE_TIMER_FRAMES;
 }
 
-void daObjCasket_c::st_wait_main() {
+void daObjCasket_c::st_wait_main()
+{
     Vector3 land_local, land_world;
     Vector3 player_pos;
     Vector3 reach_local, reach_world;
@@ -153,8 +170,8 @@ void daObjCasket_c::st_wait_main() {
         landing_dust_at(dust_pos, true);
         Sound::play_bank3(NCS_SE_SCT_COFFIN_FALL, m_cam_space_pos);
     } else {
-        Vector3 *player_pos_ptr;
-        daPly_c *closest = closest_player();
+        Vector3* player_pos_ptr;
+        daPly_c* closest = closest_player();
         if (closest == 0)
             return;
         player_pos_ptr = &closest->m_pos;
@@ -178,13 +195,15 @@ void daObjCasket_c::st_wait_main() {
     }
 }
 
-void daObjCasket_c::st_stand_up_init() {
+void daObjCasket_c::st_stand_up_init()
+{
     m_angle_step = 0;
     m_state_timer = OBJ_CASKET_ST_STAND_UP_INIT_STATE_TIMER_FRAMES;
     Sound::play_bank3(NCS_SE_SCT_COFFIN_UP, m_cam_space_pos);
 }
 
-void daObjCasket_c::st_stand_up_main() {
+void daObjCasket_c::st_stand_up_main()
+{
     if (m_angle.x != DEG(90)) {
         approach_linear(m_angle_step, OBJ_CASKET_RISE_ANG_SPEED, OBJ_CASKET_ANG_ACCEL);
         approach_linear(m_angle.x, DEG(90), m_angle_step);
@@ -203,7 +222,8 @@ void daObjCasket_c::st_stand_up_main() {
     m_angle.z = (m_behavior_timer & 1) * (OBJ_CASKET_SHAKE * 2) - OBJ_CASKET_SHAKE;
 }
 
-void daObjCasket_c::update_model_transform() {
+void daObjCasket_c::update_model_transform()
+{
     matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;
@@ -217,6 +237,6 @@ char s_casket_wait_name[8] = "WAIT";
 char s_casket_stand_up_name[8] = "STANDUP";
 
 CasketState s_casket_states[] = {
-    {s_wait_init_pmf, s_wait_main_pmf, s_casket_wait_name},
-    {s_stand_up_init_pmf, s_stand_up_main_pmf, s_casket_stand_up_name},
+    { s_wait_init_pmf, s_wait_main_pmf, s_casket_wait_name },
+    { s_stand_up_init_pmf, s_stand_up_main_pmf, s_casket_stand_up_name },
 };

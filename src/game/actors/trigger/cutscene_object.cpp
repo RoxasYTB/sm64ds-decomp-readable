@@ -112,15 +112,14 @@ typedef void (daDemo_c::*PMF3)(unsigned char*, int, int);
 typedef void (StaffRoll::*staff_roll_step)(int);
 typedef void (StaffRoll::*staff_roll_cue)();
 
-struct Ent
-{
-  int out0;
-  int out4;
-  char pad8[8];
-  int vx;
-  char pad14[0x1a];
-  u16 angle;
-  char pad30[0x1c];
+struct Ent {
+    int out0;
+    int out4;
+    char pad8[8];
+    int vx;
+    char pad14[0x1a];
+    u16 angle;
+    char pad30[0x1c];
 };
 
 struct BMDFile;
@@ -136,10 +135,10 @@ extern unsigned char g_sub_screen_layers;
 extern OamAttr g_scroll_center_sprite;
 extern void set_sub_bg0_offset(int a, int b);
 extern void set_sub_bg1_offset(int a, int b);
-extern dFdBrightness_c *g_scene_fader;
+extern dFdBrightness_c* g_scene_fader;
 extern u8 g_map_intro_zooming;
 extern int g_global_timer;
-extern struct OamAttr *s_sparkle_sprites[];
+extern struct OamAttr* s_sparkle_sprites[];
 
 extern const int s_star_burst_times[];
 }
@@ -153,8 +152,8 @@ enum OwnerLanguage {
     OS_LANGUAGE_SPANISH = 5
 };
 extern "C" {
-extern void oam_render10_d_a_demo(int a, struct OamAttr *attr, int x, int y, int e, int f, int g,
-                                 int h, int i, int j);
+extern void
+oam_render10_d_a_demo(int a, struct OamAttr* attr, int x, int y, int e, int f, int g, int h, int i, int j);
 extern struct OamAttr* s_the_end_sprites_by_language[];
 }
 
@@ -326,11 +325,11 @@ extern struct OamAttr* s_the_end_sprites_by_language[];
 #define DEMO_ORBIT_PHASE_DIV 0x14
 
 extern "C" {
-extern struct OamAttr *g_staff_roll_doll_sprites[];
+extern struct OamAttr* g_staff_roll_doll_sprites[];
 }
 
 extern "C" {
-extern const int *s_doll_layout_by_character_count[];
+extern const int* s_doll_layout_by_character_count[];
 }
 
 extern "C" {
@@ -371,17 +370,17 @@ extern staff_roll_step s_star_states[];
 extern "C" {
 extern staff_roll_cue s_window_cues[];
 extern void set_sub_bg3_offset(int a, int b);
-extern void *load_file(int handle);
-extern void decompress_lz16(void *src, void *dst);
+extern void* load_file(int handle);
+extern void decompress_lz16(void* src, void* dst);
 }
 
-extern "C" void deallocate(void *p);
+extern "C" void deallocate(void* p);
 
-extern void play_bank3_sound_at_position(unsigned int, const Vector3 *);
+extern void play_bank3_sound_at_position(unsigned int, const Vector3*);
 extern "C" {
 extern daDemo_c::anmModel_c::AnimEntry g_demo_anim_entries[];
 extern u16 g_kuppa_script_frame;
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 extern VecFx32 s_camera_flight_view_target;
 }
 
@@ -391,7 +390,7 @@ extern void approach_asymptotic(int* p, int target, int scale, int max);
 extern int g_frame_step;
 extern int s_fly_out_camera_offset[3];
 extern unsigned char g_local_player_id;
-extern daPly_c *g_players[];
+extern daPly_c* g_players[];
 extern int s_orbit_center[3];
 extern Matrix4x3 g_inv_view_mtx;
 extern unsigned char g_game_mode;
@@ -402,13 +401,13 @@ extern ModelFile g_demo_pipe_model_file;
 extern ModelFile g_demo_cloud_model_file;
 extern ModelFile g_demo_peach_high_model_file;
 extern ModelFile g_demo_peach_low_model_file;
-extern SharedFilePtr *s_demo_peach_opening_tex_seq_list[1];
-extern SharedFilePtr *s_demo_bird_anim_list[1];
-extern SharedFilePtr *s_demo_lakitu_tex_seq_list[1];
-extern SharedFilePtr *s_demo_lakitu_anim_list[1];
-extern SharedFilePtr *s_demo_peach_opening_anim_list[1];
-extern SharedFilePtr *s_demo_peach_ending_anim_list[];
-extern SharedFilePtr *s_demo_peach_ending_tex_seq_list[];
+extern SharedFilePtr* s_demo_peach_opening_tex_seq_list[1];
+extern SharedFilePtr* s_demo_bird_anim_list[1];
+extern SharedFilePtr* s_demo_lakitu_tex_seq_list[1];
+extern SharedFilePtr* s_demo_lakitu_anim_list[1];
+extern SharedFilePtr* s_demo_peach_opening_anim_list[1];
+extern SharedFilePtr* s_demo_peach_ending_anim_list[];
+extern SharedFilePtr* s_demo_peach_ending_tex_seq_list[];
 extern int s_last_camera_flight_sound_frame;
 extern TexSeqFile g_c_jugem_wait_c_texture_sequence_file;
 extern AnimFile g_c_jugem_wait_animation_file;
@@ -417,10 +416,10 @@ int s_orbit_offset[3];
 }
 
 daDemo_c::~daDemo_c()
-{
-}
+{ }
 
-void daDemo_c::step_fade() {
+void daDemo_c::step_fade()
+{
     int i, v;
     if (m_scroll->fade_level == 0)
         return;
@@ -443,9 +442,10 @@ void daDemo_c::step_fade() {
     }
 }
 
-extern "C" struct OamAttr *g_scroll_sprites[];
+extern "C" struct OamAttr* g_scroll_sprites[];
 
-void daDemo_c::step_sprites() {
+void daDemo_c::step_sprites()
+{
     for (int i = 0; i < SCROLL_NUM_SPRITES; i++) {
         if (m_scroll->sprite_active[i] != 0) {
             if ((g_global_timer & 1) == 0) {
@@ -461,18 +461,26 @@ void daDemo_c::step_sprites() {
                     m_scroll->sprite_delay[i] = (i + 1) << 5;
                 }
             }
-            OAM::render_sub(g_scroll_sprites[i], m_scroll->sprite_x[i], m_scroll->sprite_y[i], -1, SCROLL_SPRITE_PRIORITY);
+            OAM::render_sub(
+                    g_scroll_sprites[i],
+                    m_scroll->sprite_x[i],
+                    m_scroll->sprite_y[i],
+                    -1,
+                    SCROLL_SPRITE_PRIORITY
+            );
         }
     }
 }
 
-void daDemo_c::respawn_sprites() {
+void daDemo_c::respawn_sprites()
+{
     int i;
     int base;
     u8 state;
     state = m_scroll->state;
 
-    if (state >= SCROLL_STATE_FADE && state > SCROLL_STATE_SCROLL_OUT) return;
+    if (state >= SCROLL_STATE_FADE && state > SCROLL_STATE_SCROLL_OUT)
+        return;
     i = 0;
     base = 0;
     for (; i < SCROLL_NUM_SPRITES; i++) {
@@ -497,83 +505,87 @@ void daDemo_c::respawn_sprites() {
     }
 }
 
-void daDemo_c::draw_center_sprites() {
+void daDemo_c::draw_center_sprites()
+{
     OAM::render_sub(&g_scroll_center_sprite, SCROLL_CENTER_SPRITE_X, m_scroll->center_sprite_y[0]);
     OAM::render_sub(&g_scroll_center_sprite, SCROLL_CENTER_SPRITE_X, m_scroll->center_sprite_y[1]);
 }
 
-void daDemo_c::scroll_backgrounds() {
+void daDemo_c::scroll_backgrounds()
+{
     m_scroll->bg1_x -= 1;
     m_scroll->bg0_x += 1;
     set_sub_bg0_offset(m_scroll->bg0_x, m_scroll->bg0_y);
     set_sub_bg1_offset(m_scroll->bg1_x, m_scroll->bg1_y);
 }
 
-int daDemo_c::free_scroll() {
+int daDemo_c::free_scroll()
+{
     ::operator delete(this->m_scroll);
     return 1;
 }
 
-int daDemo_c::update_scroll() {
+int daDemo_c::update_scroll()
+{
     switch (m_scroll->state) {
-    case SCROLL_STATE_SLIDE_IN:
-        if (g_scene_fader->is_at_start() != 0) {
-            m_scroll->center_sprite_y[0]++;
-            m_scroll->center_sprite_y[1]--;
-            if (m_scroll->center_sprite_y[0] == SCROLL_CENTER_SLIDE_END_Y) {
-                m_scroll->state++;
-            }
-        }
-        break;
-    case SCROLL_STATE_WAIT_ZOOM:
-        if (this->m_cue == SCROLL_CUE_ZOOM) {
-            g_map_intro_zooming = 1;
-            m_scroll->state++;
-        }
-        break;
-    case SCROLL_STATE_SCROLL_UP:
-        if ((g_global_timer & 1) == 0) {
-            m_scroll->bg1_y++;
-            m_scroll->bg0_y--;
-            if (m_scroll->bg1_y >= SCROLL_BG_FADE_Y) {
-                int i;
-                int v;
-                m_scroll->state++;
-                i = 0;
-                v = 1;
-                for (; i < SCROLL_NUM_SPRITES; i++) {
-                    m_scroll->sprite_delay[i] = v;
-                    v += SCROLL_SPRITE_DELAY_STEP;
+        case SCROLL_STATE_SLIDE_IN:
+            if (g_scene_fader->is_at_start() != 0) {
+                m_scroll->center_sprite_y[0]++;
+                m_scroll->center_sprite_y[1]--;
+                if (m_scroll->center_sprite_y[0] == SCROLL_CENTER_SLIDE_END_Y) {
+                    m_scroll->state++;
                 }
             }
-        }
-        scroll_backgrounds();
-        step_fade();
-        break;
-    case SCROLL_STATE_FADE:
-        step_fade();
-        scroll_backgrounds();
-        break;
-    case SCROLL_STATE_WAIT_CUE:
-        if (this->m_cue == SCROLL_CUE_SCROLL_OUT) {
-            m_scroll->state++;
-        }
-        scroll_backgrounds();
-        break;
-    case SCROLL_STATE_SCROLL_OUT:
-        if ((g_global_timer & 1) == 0) {
-            m_scroll->bg1_y++;
-            m_scroll->bg0_y--;
-            if (m_scroll->bg1_y >= SCROLL_BG_END_Y) {
+            break;
+        case SCROLL_STATE_WAIT_ZOOM:
+            if (this->m_cue == SCROLL_CUE_ZOOM) {
+                g_map_intro_zooming = 1;
                 m_scroll->state++;
-                g_sub_screen_layers = g_sub_screen_layers & ~(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
-                GXS_SetVisiblePlane(g_sub_screen_layers);
             }
-        }
-        scroll_backgrounds();
-        break;
-    case SCROLL_STATE_DONE:
-        break;
+            break;
+        case SCROLL_STATE_SCROLL_UP:
+            if ((g_global_timer & 1) == 0) {
+                m_scroll->bg1_y++;
+                m_scroll->bg0_y--;
+                if (m_scroll->bg1_y >= SCROLL_BG_FADE_Y) {
+                    int i;
+                    int v;
+                    m_scroll->state++;
+                    i = 0;
+                    v = 1;
+                    for (; i < SCROLL_NUM_SPRITES; i++) {
+                        m_scroll->sprite_delay[i] = v;
+                        v += SCROLL_SPRITE_DELAY_STEP;
+                    }
+                }
+            }
+            scroll_backgrounds();
+            step_fade();
+            break;
+        case SCROLL_STATE_FADE:
+            step_fade();
+            scroll_backgrounds();
+            break;
+        case SCROLL_STATE_WAIT_CUE:
+            if (this->m_cue == SCROLL_CUE_SCROLL_OUT) {
+                m_scroll->state++;
+            }
+            scroll_backgrounds();
+            break;
+        case SCROLL_STATE_SCROLL_OUT:
+            if ((g_global_timer & 1) == 0) {
+                m_scroll->bg1_y++;
+                m_scroll->bg0_y--;
+                if (m_scroll->bg1_y >= SCROLL_BG_END_Y) {
+                    m_scroll->state++;
+                    g_sub_screen_layers = g_sub_screen_layers & ~(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
+                    GXS_SetVisiblePlane(g_sub_screen_layers);
+                }
+            }
+            scroll_backgrounds();
+            break;
+        case SCROLL_STATE_DONE:
+            break;
     }
 
     draw_center_sprites();
@@ -582,8 +594,9 @@ int daDemo_c::update_scroll() {
     return 1;
 }
 
-int daDemo_c::create_scroll() {
-    this->m_scroll = (daDemo_c::ScrollState *)::operator new(SCROLL_STATE_BYTES);
+int daDemo_c::create_scroll()
+{
+    this->m_scroll = (daDemo_c::ScrollState*)::operator new(SCROLL_STATE_BYTES);
     this->m_scroll->bg0_x = SCROLL_BG0_START_X;
     this->m_scroll->bg0_y = SCROLL_BG0_START_Y;
     this->m_scroll->bg1_x = 0;
@@ -596,17 +609,20 @@ int daDemo_c::create_scroll() {
     return 1;
 }
 
-int daDemo_c::set_cue(unsigned char *src) {
+int daDemo_c::set_cue(unsigned char* src)
+{
     this->m_cue = src[0];
     return 1;
 }
 
-int daDemo_c::start_scroll() {
+int daDemo_c::start_scroll()
+{
     return create_scroll();
 }
 
-void StaffRoll::draw_sparkles() {
-    struct OamEnt *e = (struct OamEnt *)this->kira.tracking_records;
+void StaffRoll::draw_sparkles()
+{
+    struct OamEnt* e = (struct OamEnt*)this->kira.tracking_records;
     int i;
     for (i = 0; i < STAFF_NUM_SPARKLES; i++, e++) {
         int idx;
@@ -621,18 +637,22 @@ void StaffRoll::draw_sparkles() {
             s = SPARKLE_MAX_STEP;
         if (s == 0)
             continue;
-        OAM::Render(1, s_sparkle_sprites[idx], e->x, e->y, -1, 1, ((SPARKLE_MAX_STEP - s) << 10) + FX32_ONE, 0);
+        OAM::Render(
+                1, s_sparkle_sprites[idx], e->x, e->y, -1, 1, ((SPARKLE_MAX_STEP - s) << 10) + FX32_ONE, 0
+        );
     }
 }
 
-void StaffRoll::spawn_sparkle(int p1, int p2, int p3, s16 p4) {
+void StaffRoll::spawn_sparkle(int p1, int p2, int p3, s16 p4)
+{
     kira.m_definition_callback_param = p3;
     kira.m_system_callback_param = p4;
-    kira_particle = Particle::System::New(kira_particle, PTCL_ENDING_STAR_SPARKLE, p1 << 12, p2 << 12,
-                                         0, 0, &kira);
+    kira_particle
+            = Particle::System::New(kira_particle, PTCL_ENDING_STAR_SPARKLE, p1 << 12, p2 << 12, 0, 0, &kira);
 }
 
-int StaffRoll::update_burst() {
+int StaffRoll::update_burst()
+{
     if (burst_active == 0)
         return burst_active;
 
@@ -668,7 +688,8 @@ int StaffRoll::update_burst() {
     return stop_burst();
 }
 
-void StaffRoll::start_burst() {
+void StaffRoll::start_burst()
+{
     burst_active = 1;
     burst_def_param = KIRA_PARAM_START;
     burst_sys_param = KIRA_PARAM_START;
@@ -676,12 +697,14 @@ void StaffRoll::start_burst() {
     burst_periods = 0;
 }
 
-int StaffRoll::stop_burst() {
+int StaffRoll::stop_burst()
+{
     burst_active = 0;
     return (int)this;
 }
 
-void StaffRoll::draw_the_end() {
+void StaffRoll::draw_the_end()
+{
     int x, y;
     int idx;
 
@@ -691,30 +714,37 @@ void StaffRoll::draw_the_end() {
     x = end_x >> 0xc;
     y = end_y >> 0xc;
     idx = 0;
-    if (get_owner_language() == OS_LANGUAGE_GERMAN) idx = 1;
-    else if (get_owner_language() == OS_LANGUAGE_FRENCH || get_owner_language() == OS_LANGUAGE_SPANISH) idx = THE_END_SPRITE_FRENCH_SPANISH;
-    else if (get_owner_language() == OS_LANGUAGE_ITALIAN) idx = THE_END_SPRITE_ITALIAN;
+    if (get_owner_language() == OS_LANGUAGE_GERMAN)
+        idx = 1;
+    else if (get_owner_language() == OS_LANGUAGE_FRENCH || get_owner_language() == OS_LANGUAGE_SPANISH)
+        idx = THE_END_SPRITE_FRENCH_SPANISH;
+    else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
+        idx = THE_END_SPRITE_ITALIAN;
 
     OAM::Render(0, s_the_end_sprites_by_language[idx], x, y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-void StaffRoll::show_the_end() {
+void StaffRoll::show_the_end()
+{
     end_active = 1;
     end_visible = 1;
     end_x = FX32_CONST(128);
     end_y = FX32_CONST(96);
 }
 
-void StaffRoll::hide_the_end() {
+void StaffRoll::hide_the_end()
+{
     end_active = 0;
     end_visible = 0;
 }
 
-void StaffRoll::finish_credit(int i) {
+void StaffRoll::finish_credit(int i)
+{
     this->credit[i].active = 0;
 }
 
-void StaffRoll::wait_credit_before_finish(int i) {
+void StaffRoll::wait_credit_before_finish(int i)
+{
     this->credit[i].timer++;
     if (this->credit[i].timer < CREDIT_HOLD_FRAMES)
         return;
@@ -722,7 +752,8 @@ void StaffRoll::wait_credit_before_finish(int i) {
     this->credit[i].step++;
 }
 
-void StaffRoll::fade_in_credit(int idx) {
+void StaffRoll::fade_in_credit(int idx)
+{
     if (credit[idx].timer == 0) {
         g_sub_screen_layers |= GX_PLANEMASK_BG0;
     }
@@ -744,7 +775,8 @@ void StaffRoll::fade_in_credit(int idx) {
     G2S_BlendNone();
 }
 
-void StaffRoll::fade_out_credit(int idx) {
+void StaffRoll::fade_out_credit(int idx)
+{
     credit[idx].timer++;
     credit[idx].blend_timer++;
 
@@ -767,7 +799,8 @@ void StaffRoll::fade_out_credit(int idx) {
     Message::display_credit_text(credit[idx].message);
 }
 
-void StaffRoll::wait_credit_before_fade_out(int i) {
+void StaffRoll::wait_credit_before_fade_out(int i)
+{
     this->credit[i].timer++;
     if (this->credit[i].timer < CREDIT_HOLD_FRAMES)
         return;
@@ -775,7 +808,8 @@ void StaffRoll::wait_credit_before_fade_out(int i) {
     this->credit[i].step++;
 }
 
-void StaffRoll::wait_credit_start(int i) {
+void StaffRoll::wait_credit_start(int i)
+{
     this->credit[i].timer++;
     if (this->credit[i].timer < CREDIT_START_FRAMES)
         return;
@@ -784,15 +818,19 @@ void StaffRoll::wait_credit_start(int i) {
 }
 
 extern staff_roll_step s_credit_steps[];
-void StaffRoll::update_credit() {
+void StaffRoll::update_credit()
+{
     if (this->credit[0].active == 0)
         return;
     (this->*s_credit_steps[this->credit[0].step])(0);
 }
 
-void StaffRoll::start_credit(int n) {
-    if (n == 0) return;
-    if (n == CREDIT_NO_TEXT) return;
+void StaffRoll::start_credit(int n)
+{
+    if (n == 0)
+        return;
+    if (n == CREDIT_NO_TEXT)
+        return;
     credit[0].active = 1;
     credit[0].step = 0;
     credit[0].timer = 0;
@@ -805,21 +843,29 @@ void StaffRoll::start_credit(int n) {
     g_sub_screen_layers |= GX_PLANEMASK_BG0;
 }
 
-void StaffRoll::stop_credit() {
+void StaffRoll::stop_credit()
+{
     credit[0].active = 0;
 }
 
-void StaffRoll::draw_dolls() {
+void StaffRoll::draw_dolls()
+{
     int i;
     for (i = 0; i < STAFF_NUM_DOLLS; i++) {
         if (dolls[i].visible != 0) {
-            OAM::render_sub(g_staff_roll_doll_sprites[dolls[i].frame], dolls[i].x >> 12, dolls[i].y >> 12,
-                           -1, dolls[i].priority);
+            OAM::render_sub(
+                    g_staff_roll_doll_sprites[dolls[i].frame],
+                    dolls[i].x >> 12,
+                    dolls[i].y >> 12,
+                    -1,
+                    dolls[i].priority
+            );
         }
     }
 }
 
-void StaffRoll::move_dolls(int a, int b) {
+void StaffRoll::move_dolls(int a, int b)
+{
     int i = 0;
     do {
         if (dolls[i].active != 0) {
@@ -830,7 +876,8 @@ void StaffRoll::move_dolls(int a, int b) {
     } while (i < STAFF_NUM_DOLLS);
 }
 
-void StaffRoll::advance_doll_frames() {
+void StaffRoll::advance_doll_frames()
+{
     int i;
     for (i = 0; i < STAFF_NUM_DOLLS; i++) {
         if (dolls[i].active != 0) {
@@ -839,10 +886,12 @@ void StaffRoll::advance_doll_frames() {
     }
 }
 
-void StaffRoll::place_dolls(int count) {
+void StaffRoll::place_dolls(int count)
+{
     int i;
     int idx = count_unlocked_characters() - DOLL_LAYOUT_MIN_CHARACTERS;
-    if (idx < 0) idx = 0;
+    if (idx < 0)
+        idx = 0;
     for (i = 0; i < count + 1; i++) {
         int ok = 0;
         if (i == 0 || i == 1 || i == STAFF_NUM_DOLLS - 1) {
@@ -855,7 +904,7 @@ void StaffRoll::place_dolls(int count) {
                 ok++;
         }
         if (ok) {
-            const int *p;
+            const int* p;
             dolls[i].active = 1;
             dolls[i].visible = 1;
             p = s_doll_layout_by_character_count[idx];
@@ -867,7 +916,8 @@ void StaffRoll::place_dolls(int count) {
     }
 }
 
-void StaffRoll::clear_dolls() {
+void StaffRoll::clear_dolls()
+{
     int i;
     for (i = 0; i < STAFF_NUM_DOLLS; i++) {
         dolls[i].active = 0;
@@ -875,7 +925,8 @@ void StaffRoll::clear_dolls() {
     }
 }
 
-void StaffRoll::widen_window(int i) {
+void StaffRoll::widen_window(int i)
+{
     unsigned short t;
     int old_a, old_b;
     int cc, dd, ee, ff;
@@ -925,19 +976,22 @@ void StaffRoll::widen_window(int i) {
     set_sub_bg2_offset(this->window[i].bg_x >> 12, this->window[i].bg_y >> 12);
 }
 
-void StaffRoll::setup_widen_window(int i) {
+void StaffRoll::setup_widen_window(int i)
+{
     this->window[i].delay = WINDOW_WIDEN_DELAY_FRAMES;
     this->window[i].step_x = WINDOW_STEP;
     this->window[i].step_y = WINDOW_STEP;
     this->window[i].step = 1;
 }
 
-void StaffRoll::update_widen_window(int idx) {
+void StaffRoll::update_widen_window(int idx)
+{
     unsigned char sel = this->window[idx].step;
     (this->*s_widen_window_steps[sel])(idx);
 }
 
-void StaffRoll::shrink_window_top_unused(int i) {
+void StaffRoll::shrink_window_top_unused(int i)
+{
     this->window[i].top += WINDOW_STEP;
     if (this->window[i].top >= WINDOW_CENTER_Y) {
         this->window[i].top = WINDOW_CENTER_Y;
@@ -951,7 +1005,8 @@ void StaffRoll::shrink_window_top_unused(int i) {
     G2S_SetWnd1Position(left, top, right, bottom);
 }
 
-void StaffRoll::shrink_window_top(int i) {
+void StaffRoll::shrink_window_top(int i)
+{
     this->window[i].top += WINDOW_STEP;
     if (this->window[i].top >= WINDOW_CENTER_Y) {
         this->window[i].top = WINDOW_CENTER_Y;
@@ -965,7 +1020,8 @@ void StaffRoll::shrink_window_top(int i) {
     G2S_SetWnd1Position(left, top, right, bottom);
 }
 
-void StaffRoll::grow_window(int idx) {
+void StaffRoll::grow_window(int idx)
+{
     int flag;
     int a, b, c, d;
     int bs, cs, ds, as_;
@@ -997,15 +1053,16 @@ void StaffRoll::grow_window(int idx) {
     G2S_SetWnd1Position(bs, as_, cs, ds);
 }
 
-void StaffRoll::begin_open_window(int i) {
+void StaffRoll::begin_open_window(int i)
+{
     this->window[i].left = WINDOW_CENTER_X;
     this->window[i].top = WINDOW_CENTER_Y;
     this->window[i].right = WINDOW_CENTER_X;
     this->window[i].bottom = WINDOW_CENTER_Y;
     GXS_SetVisibleWnd(GX_WNDMASK_W1);
-    G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 |
-                               GX_WND_PLANEMASK_OBJ,
-                           true);
+    G2S_SetWnd1InsidePlane(
+            GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_OBJ, true
+    );
     G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, true);
     {
         int a = this->window[i].left >> 12;
@@ -1022,38 +1079,43 @@ void StaffRoll::begin_open_window(int i) {
     this->window[i].step = this->window[i].step + 1;
 }
 
-void StaffRoll::update_open_window(int idx) {
+void StaffRoll::update_open_window(int idx)
+{
     unsigned char sel = this->window[idx].step;
     (this->*s_open_window_steps[sel])(idx);
 }
 
-void StaffRoll::reset_window_step(int idx) {
+void StaffRoll::reset_window_step(int idx)
+{
     this->window[idx].step = 0;
 }
 
 extern staff_roll_step s_window_steps[];
-void StaffRoll::update_window() {
+void StaffRoll::update_window()
+{
     if (this->window[0].active == 0)
         return;
     (this->*s_window_steps[this->window[0].kind])(0);
 }
 
-void StaffRoll::start_widen_window() {
+void StaffRoll::start_widen_window()
+{
     setup_window();
     window[0].active = 1;
     window[0].kind = WINDOW_KIND_WIDEN;
     window[0].step = 0;
 }
 
-void StaffRoll::setup_window() {
+void StaffRoll::setup_window()
+{
     window[0].left = WINDOW_OPEN_LEFT;
     window[0].top = WINDOW_CENTER_Y;
     window[0].right = WINDOW_OPEN_RIGHT;
     window[0].bottom = WINDOW_OPEN_BOTTOM;
     GXS_SetVisibleWnd(GX_WNDMASK_W1);
-    G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 |
-                               GX_WND_PLANEMASK_OBJ,
-                           true);
+    G2S_SetWnd1InsidePlane(
+            GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_OBJ, true
+    );
     G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0, true);
     {
         int a = window[0].left >> 12;
@@ -1069,22 +1131,25 @@ void StaffRoll::setup_window() {
     g_sub_screen_layers |= (GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
 }
 
-void StaffRoll::start_open_window() {
+void StaffRoll::start_open_window()
+{
     window[0].active = 1;
     window[0].kind = 1;
     window[0].step = 0;
 }
 
-void StaffRoll::stop_window() {
+void StaffRoll::stop_window()
+{
     window[0].active = 0;
 }
 
 extern "C" {
-extern OamAttr *s_star_sprites[];
+extern OamAttr* s_star_sprites[];
 }
 
-void StaffRoll::draw_stars() {
-    Star *star = stars;
+void StaffRoll::draw_stars()
+{
+    Star* star = stars;
     int i;
     for (i = 0; i < STAFF_NUM_STARS; i++) {
         if (star->visible) {
@@ -1094,7 +1159,8 @@ void StaffRoll::draw_stars() {
     }
 }
 
-void StaffRoll::update_star_frame(int idx) {
+void StaffRoll::update_star_frame(int idx)
+{
     stars[idx].frame_timer++;
     if (stars[idx].frame_timer < STAR_FRAME_TICKS)
         return;
@@ -1112,13 +1178,18 @@ void StaffRoll::update_star_frame(int idx) {
         int src = i * STAR_CHAR_ROW_STRIDE + ((v & STAR_TILE_COLUMN_MASK) << 8);
         if (v & STAR_TILE_SECOND_BANK)
             src += STAR_CHAR_BANK_BYTES;
-        MI_CpuCopy16(star_chars + src, (u8 *)G2S_GetOBJCharPtr() + STAR_OBJ_CHAR_OFFSET + idx * STAR_OBJ_SLOT_BYTES + i * STAR_OBJ_ROW_BYTES,
-                     STAR_TILE_COPY_BYTES);
+        MI_CpuCopy16(
+                star_chars + src,
+                (u8*)G2S_GetOBJCharPtr() + STAR_OBJ_CHAR_OFFSET + idx * STAR_OBJ_SLOT_BYTES
+                        + i * STAR_OBJ_ROW_BYTES,
+                STAR_TILE_COPY_BYTES
+        );
     }
 }
 
-void StaffRoll::orbit_star_at_swoop_end(int idx) {
-    StaffRoll::Star *arr = this->stars;
+void StaffRoll::orbit_star_at_swoop_end(int idx)
+{
+    StaffRoll::Star* arr = this->stars;
     int a;
     int b;
     a = FX_SinCosTable_[((arr[idx].heading >> 4) * 2) + 1];
@@ -1133,7 +1204,8 @@ void StaffRoll::orbit_star_at_swoop_end(int idx) {
     arr[idx].heading += DEG(2.8125);
 }
 
-void StaffRoll::fly_star_to_target(int i) {
+void StaffRoll::fly_star_to_target(int i)
+{
     int idx, dx, dy;
     unsigned short ang;
     unsigned short target;
@@ -1157,7 +1229,8 @@ void StaffRoll::fly_star_to_target(int i) {
     dx = STAR_SWOOP_TARGET_X - (this->stars[i].x >> 12);
     dy = STAR_SWOOP_TARGET_Y - (this->stars[i].y >> 12);
 
-    if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST && dy <= STAR_ARRIVE_DIST) {
+    if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST
+        && dy <= STAR_ARRIVE_DIST) {
         this->stars[i].step += 1;
         this->stars[i].delay = 0;
         this->stars[i].heading = DEG(270);
@@ -1182,7 +1255,8 @@ void StaffRoll::fly_star_to_target(int i) {
     }
 }
 
-void StaffRoll::start_star_swoop(int i) {
+void StaffRoll::start_star_swoop(int i)
+{
     if (this->stars[i].delay != 0) {
         this->stars[i].delay = this->stars[i].delay - 1;
         return;
@@ -1195,12 +1269,14 @@ void StaffRoll::start_star_swoop(int i) {
     this->stars[i].step = this->stars[i].step + 1;
 }
 
-void StaffRoll::update_star_swoop(int idx) {
+void StaffRoll::update_star_swoop(int idx)
+{
     unsigned char sel = this->stars[idx].step;
     (this->*s_star_swoop_steps[sel])(idx);
 }
 
-void StaffRoll::star_step8_fly_in_and_orbit(int i) {
+void StaffRoll::star_step8_fly_in_and_orbit(int i)
+{
     int idx, dx, dy;
     unsigned short ang;
     unsigned short target;
@@ -1234,7 +1310,8 @@ void StaffRoll::star_step8_fly_in_and_orbit(int i) {
         dx = (this->stars[i].target_x - this->stars[i].x) >> 12;
         dy = (this->stars[i].target_y - this->stars[i].y) >> 12;
 
-        if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST && dy <= STAR_ARRIVE_DIST) {
+        if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST
+            && dy <= STAR_ARRIVE_DIST) {
             this->stars[i].phase += 1;
             this->stars[i].orbit_travel = 0;
             this->stars[i].heading = DEG(270);
@@ -1290,7 +1367,8 @@ void StaffRoll::star_step8_fly_in_and_orbit(int i) {
     }
 }
 
-void StaffRoll::star_step7_orbit_and_leave(int i) {
+void StaffRoll::star_step7_orbit_and_leave(int i)
+{
     if (this->stars[i].frame == 0) {
         if (this->stars[i].frame_timer == 0) {
             this->stars[i].loops += 1;
@@ -1325,8 +1403,8 @@ void StaffRoll::star_step7_orbit_and_leave(int i) {
             }
         }
 
-        if ((unsigned int)this->stars[i].orbit_travel >= (unsigned int)s_star_step7_orbit_arcs[i] &&
-            this->hold_orbit == 0) {
+        if ((unsigned int)this->stars[i].orbit_travel >= (unsigned int)s_star_step7_orbit_arcs[i]
+            && this->hold_orbit == 0) {
             this->stars[i].phase += 1;
             this->stars[i].fly_timer = 0;
             this->stars[i].speed = FX32_CONST(2);
@@ -1367,7 +1445,8 @@ void StaffRoll::star_step7_orbit_and_leave(int i) {
     }
 }
 
-void StaffRoll::star_step6_fly_in_and_orbit(int idx) {
+void StaffRoll::star_step6_fly_in_and_orbit(int idx)
+{
     {
         unsigned short v = this->stars[idx].delay;
         if (v != 0) {
@@ -1396,7 +1475,8 @@ void StaffRoll::star_step6_fly_in_and_orbit(int idx) {
         {
             int dx = (this->stars[idx].target_x - this->stars[idx].x) >> 12;
             int dy = (this->stars[idx].target_y - this->stars[idx].y) >> 12;
-            if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST && dy <= STAR_ARRIVE_DIST) {
+            if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST
+                && dy <= STAR_ARRIVE_DIST) {
                 this->stars[idx].phase++;
                 this->stars[idx].orbit_travel = 0;
                 this->stars[idx].heading = DEG(270);
@@ -1467,7 +1547,8 @@ void StaffRoll::star_step6_fly_in_and_orbit(int idx) {
     }
 }
 
-void StaffRoll::star_step5_orbit_and_leave(int i) {
+void StaffRoll::star_step5_orbit_and_leave(int i)
+{
     if (this->stars[i].phase == 0) {
         int idx;
 
@@ -1555,7 +1636,8 @@ void StaffRoll::star_step5_orbit_and_leave(int i) {
     this->stars[i].target_y = FX32_CONST(40);
 }
 
-void StaffRoll::star_step4_fly_in_and_orbit(int i) {
+void StaffRoll::star_step4_fly_in_and_orbit(int i)
+{
     int idx, dx, dy;
     unsigned short ang;
     unsigned short target;
@@ -1588,7 +1670,8 @@ void StaffRoll::star_step4_fly_in_and_orbit(int i) {
         dx = (this->stars[i].target_x - this->stars[i].x) >> 12;
         dy = (this->stars[i].target_y - this->stars[i].y) >> 12;
 
-        if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST && dy <= STAR_ARRIVE_DIST) {
+        if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST
+            && dy <= STAR_ARRIVE_DIST) {
             this->stars[i].phase++;
             this->stars[i].orbit_travel = 0;
             this->stars[i].heading = DEG(270);
@@ -1660,7 +1743,8 @@ void StaffRoll::star_step4_fly_in_and_orbit(int i) {
     }
 }
 
-void StaffRoll::star_step3_orbit_and_leave(int i) {
+void StaffRoll::star_step3_orbit_and_leave(int i)
+{
     if (this->stars[i].frame == 0) {
         if (this->stars[i].frame_timer == 0)
             this->stars[i].loops++;
@@ -1737,7 +1821,8 @@ void StaffRoll::star_step3_orbit_and_leave(int i) {
     this->stars[i].target_y = FX32_CONST(40);
 }
 
-void StaffRoll::star_step2_fly_in_and_orbit(int i) {
+void StaffRoll::star_step2_fly_in_and_orbit(int i)
+{
     int idx, dx, dy;
     unsigned short ang;
     unsigned short target;
@@ -1770,7 +1855,8 @@ void StaffRoll::star_step2_fly_in_and_orbit(int i) {
         dx = (this->stars[i].target_x - this->stars[i].x) >> 12;
         dy = (this->stars[i].target_y - this->stars[i].y) >> 12;
 
-        if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST && dy <= STAR_ARRIVE_DIST) {
+        if (dx >= -STAR_ARRIVE_DIST && dx <= STAR_ARRIVE_DIST && dy >= -STAR_ARRIVE_DIST
+            && dy <= STAR_ARRIVE_DIST) {
             this->stars[i].phase++;
             this->stars[i].orbit_travel = 0;
             this->stars[i].heading = DEG(270);
@@ -1838,7 +1924,8 @@ void StaffRoll::star_step2_fly_in_and_orbit(int i) {
     }
 }
 
-void StaffRoll::star_step1_orbit_and_leave(int i) {
+void StaffRoll::star_step1_orbit_and_leave(int i)
+{
     if (this->stars[i].phase == 0) {
         int idx;
         {
@@ -1908,7 +1995,8 @@ void StaffRoll::star_step1_orbit_and_leave(int i) {
     }
 }
 
-void StaffRoll::rearm_star_orbit(int i) {
+void StaffRoll::rearm_star_orbit(int i)
+{
     if (this->stars[i].frame != STAR_FRAME_HOLD)
         return;
     this->stars[i].step++;
@@ -1922,18 +2010,21 @@ void StaffRoll::rearm_star_orbit(int i) {
     this->stars[i].kira_sys_param = KIRA_SYS_PARAM_FLIGHT;
 }
 
-void StaffRoll::update_star_orbit(int idx) {
+void StaffRoll::update_star_orbit(int idx)
+{
     unsigned char sel = this->stars[idx].step;
     (this->*s_star_orbit_steps[sel])(idx);
 }
 
-void StaffRoll::dim_star_sparkle(int i) {
-    StaffRoll::Star *e = this->stars + i;
+void StaffRoll::dim_star_sparkle(int i)
+{
+    StaffRoll::Star* e = this->stars + i;
     e->kira_def_param = KIRA_DEF_PARAM_DIM;
     e->kira_sys_param = KIRA_SYS_PARAM_DIM;
 }
 
-void StaffRoll::move_star_to_target(int i) {
+void StaffRoll::move_star_to_target(int i)
+{
     int ax;
     int by;
     int tx;
@@ -1974,14 +2065,14 @@ void StaffRoll::move_star_to_target(int i) {
     ax = this->stars[i].x >> 12;
     by = this->stars[i].y >> 12;
 
-    if (ax == tx && by == ty)
-    {
+    if (ax == tx && by == ty) {
         this->stars[i].step = this->stars[i].step + 1;
     }
 }
 
-void StaffRoll::start_star_fly_in(int idx) {
-    StaffRoll::Star *arr = this->stars;
+void StaffRoll::start_star_fly_in(int idx)
+{
+    StaffRoll::Star* arr = this->stars;
     if (arr[idx].frame != 0)
         return;
     if (arr[idx].frame_timer != 0)
@@ -1997,13 +2088,16 @@ void StaffRoll::start_star_fly_in(int idx) {
         arr[idx].delay = STAR_FLYIN_DELAY;
 }
 
-void StaffRoll::update_star_fly_in(int idx) {
+void StaffRoll::update_star_fly_in(int idx)
+{
     unsigned char sel = this->stars[idx].step;
     (this->*s_star_fly_in_steps[sel])(idx);
 }
 
-void StaffRoll::ease_star_sparkle(int i) {
-    if (i != 0) return;
+void StaffRoll::ease_star_sparkle(int i)
+{
+    if (i != 0)
+        return;
     this->stars[i].kira_timer++;
     if (this->stars[i].kira_def_param != KIRA_DEF_PARAM_MAX) {
         unsigned short v = this->stars[i].kira_timer;
@@ -2028,7 +2122,8 @@ void StaffRoll::ease_star_sparkle(int i) {
     this->stars[i].kira_periods++;
 }
 
-void StaffRoll::update_stars() {
+void StaffRoll::update_stars()
+{
     int i;
     this->kira_star++;
     this->kira_star &= STAFF_NUM_STARS - 1;
@@ -2041,13 +2136,18 @@ void StaffRoll::update_stars() {
             continue;
         if (i != this->kira_star)
             continue;
-        this->spawn_sparkle((s16)(this->stars[i].x >> 12), (s16)(this->stars[i].y >> 12),
-                           this->stars[i].kira_def_param, this->stars[i].kira_sys_param);
+        this->spawn_sparkle(
+                (s16)(this->stars[i].x >> 12),
+                (s16)(this->stars[i].y >> 12),
+                this->stars[i].kira_def_param,
+                this->stars[i].kira_sys_param
+        );
     }
 }
 
-void StaffRoll::deactivate_stars() {
-    Star *star = stars;
+void StaffRoll::deactivate_stars()
+{
+    Star* star = stars;
     int i;
     for (i = 0; i < STAFF_NUM_STARS; i++) {
         star->active = 0;
@@ -2057,7 +2157,8 @@ void StaffRoll::deactivate_stars() {
     }
 }
 
-int StaffRoll::count_unlocked_characters() {
+int StaffRoll::count_unlocked_characters()
+{
     unsigned char count = 0;
     int i;
     for (i = 0; i < STAFF_NUM_STARS; i++) {
@@ -2067,7 +2168,8 @@ int StaffRoll::count_unlocked_characters() {
     return count;
 }
 
-void StaffRoll::Reset() {
+void StaffRoll::Reset()
+{
     unused_word_a = 0;
     unused_word_b = 0;
     kira_star = 0;
@@ -2080,7 +2182,8 @@ void StaffRoll::Reset() {
     this->stop_burst();
 }
 
-void StaffRoll::end_staff_roll() {
+void StaffRoll::end_staff_roll()
+{
     g_sub_screen_layers &= ~(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
     g_sub_screen_layers |= GX_PLANEMASK_BG3;
     advance_doll_frames();
@@ -2089,20 +2192,26 @@ void StaffRoll::end_staff_roll() {
     show_the_end();
 }
 
-void StaffRoll::empty_star_cue11() {}
+void StaffRoll::empty_star_cue11()
+{ }
 
-void StaffRoll::empty_star_cue10() {}
+void StaffRoll::empty_star_cue10()
+{ }
 
-void StaffRoll::empty_star_cue9() {}
+void StaffRoll::empty_star_cue9()
+{ }
 
-void StaffRoll::empty_star_cue8() {}
+void StaffRoll::empty_star_cue8()
+{ }
 
-void StaffRoll::set_hold_orbit() {
+void StaffRoll::set_hold_orbit()
+{
     this->hold_orbit = 1;
 }
 
-void StaffRoll::orbit_active_stars() {
-    StaffRoll::Star *e = this->stars;
+void StaffRoll::orbit_active_stars()
+{
+    StaffRoll::Star* e = this->stars;
     int i;
     for (i = 0; i < STAFF_NUM_STARS; i++) {
         if (e->active != 0) {
@@ -2114,7 +2223,8 @@ void StaffRoll::orbit_active_stars() {
     }
 }
 
-void StaffRoll::hold_star_frames() {
+void StaffRoll::hold_star_frames()
+{
     int i;
     for (i = 0; i < STAFF_NUM_STARS; i++) {
         if (this->stars[i].active)
@@ -2122,7 +2232,8 @@ void StaffRoll::hold_star_frames() {
     }
 }
 
-void StaffRoll::center_star3() {
+void StaffRoll::center_star3()
+{
     if (this->stars[3].active == 0)
         return;
     this->stars[3].x = FX32_CONST(128);
@@ -2133,7 +2244,8 @@ void StaffRoll::center_star3() {
     this->stars[3].kira_sys_param = KIRA_SYS_PARAM_DIM;
 }
 
-void StaffRoll::center_star2() {
+void StaffRoll::center_star2()
+{
     if (!this->stars[2].active)
         return;
     this->stars[2].x = FX32_CONST(128);
@@ -2144,7 +2256,8 @@ void StaffRoll::center_star2() {
     this->stars[2].kira_sys_param = KIRA_SYS_PARAM_DIM;
 }
 
-void StaffRoll::center_star1() {
+void StaffRoll::center_star1()
+{
     if (this->stars[1].active == 0)
         return;
     this->stars[1].x = FX32_CONST(128);
@@ -2155,8 +2268,9 @@ void StaffRoll::center_star1() {
     this->stars[1].kira_sys_param = KIRA_SYS_PARAM_DIM;
 }
 
-void StaffRoll::center_star0() {
-    StaffRoll::Star *c = this->stars;
+void StaffRoll::center_star0()
+{
+    StaffRoll::Star* c = this->stars;
     int i;
     if (c->active == 0)
         return;
@@ -2173,7 +2287,8 @@ void StaffRoll::center_star0() {
     }
 }
 
-void StaffRoll::activate_stars() {
+void StaffRoll::activate_stars()
+{
     int n = this->count_unlocked_characters();
     int i;
     for (i = 0; i < n; i++) {
@@ -2198,86 +2313,102 @@ void StaffRoll::activate_stars() {
 }
 
 extern staff_roll_cue s_star_cues[];
-void StaffRoll::set_cue(int idx) {
+void StaffRoll::set_cue(int idx)
+{
     (this->*s_star_cues[idx])();
 }
 
-void StaffRoll::widen_window_place_dolls4() {
+void StaffRoll::widen_window_place_dolls4()
+{
     this->start_widen_window();
     this->place_dolls(4);
 }
 
-void StaffRoll::setup_window_place_dolls4() {
+void StaffRoll::setup_window_place_dolls4()
+{
     this->setup_window();
     this->place_dolls(4);
 }
 
-void StaffRoll::setup_window_place_dolls3() {
+void StaffRoll::setup_window_place_dolls3()
+{
     this->setup_window();
     this->place_dolls(3);
 }
 
-void StaffRoll::setup_window_place_dolls2() {
+void StaffRoll::setup_window_place_dolls2()
+{
     this->setup_window();
     this->place_dolls(2);
 }
 
-void StaffRoll::setup_window_place_dolls1() {
+void StaffRoll::setup_window_place_dolls1()
+{
     this->setup_window();
     this->place_dolls(1);
 }
 
-void StaffRoll::setup_window_place_dolls0() {
+void StaffRoll::setup_window_place_dolls0()
+{
     this->setup_window();
     this->place_dolls(0);
 }
 
-void StaffRoll::setup_window_cue3() {
+void StaffRoll::setup_window_cue3()
+{
     this->setup_window();
 }
 
-void StaffRoll::setup_window_cue2() {
+void StaffRoll::setup_window_cue2()
+{
     this->setup_window();
 }
 
-void StaffRoll::open_window_cue() {
+void StaffRoll::open_window_cue()
+{
     this->start_open_window();
 }
 
-void StaffRoll::load_font_cue() {
+void StaffRoll::load_font_cue()
+{
     load_font(0);
 }
 
-void StaffRoll::apply_cue(int idx) {
+void StaffRoll::apply_cue(int idx)
+{
     (this->*s_window_cues[idx])();
     this->start_credit(idx);
 }
 
-void StaffRoll::free_star_chars() {
-    void *p = star_chars;
+void StaffRoll::free_star_chars()
+{
+    void* p = star_chars;
     if (p == 0)
         return;
     ::operator delete(p);
     star_chars = 0;
 }
 
-void StaffRoll::Draw() {
+void StaffRoll::Draw()
+{
     draw_sparkles();
     draw_stars();
     draw_dolls();
     draw_the_end();
 }
 
-int StaffRoll::Update() {
+int StaffRoll::Update()
+{
     update_stars();
     update_window();
     update_credit();
     return update_burst();
 }
 
-void StaffRoll::Init() {
-    void *f;
-    void *r5;
+void StaffRoll::Init()
+{
+    void* f;
+    void* r5;
 
     set_sub_bg0_offset(0, 0);
     set_sub_bg1_offset(0, 0);
@@ -2296,21 +2427,33 @@ void StaffRoll::Init() {
     deallocate(f);
 
     G2_SetBG3Priority(0);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
-                         GX_BG_CHARBASE_0x00000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800, GX_BG_CHARBASE_0x00000
+    );
     G2S_SetBG0Priority(0);
-    G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000,
-                      GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
+    G2S_SetBG0Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x7000,
+            GX_BG_CHARBASE_0x08000,
+            GX_BG_EXTPLTT_01
+    );
     G2S_SetBG1Priority(STAFF_BG_PRIORITY_BACK);
-    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x4000,
-                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
+    G2S_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x4000,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
 
     f = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_4BIT_NCG_BIN);
-    decompress_lz16(f, (void *)G2S_GetBG1CharPtr());
+    decompress_lz16(f, (void*)G2S_GetBG1CharPtr());
     deallocate(f);
 
     f = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_4BIT_NCL_BIN);
-    GX_LoadBGPltt(f, 0, 2); ;
+    GX_LoadBGPltt(f, 0, 2);
+    ;
     GXS_LoadBGPltt(f, 0, PALETTE_BYTES);
     deallocate(f);
 
@@ -2319,8 +2462,9 @@ void StaffRoll::Init() {
     deallocate(f);
 
     G2S_SetBG3Priority(STAFF_BG_PRIORITY_BACK);
-    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_256, GX_BG_SCRBASE_0x6000,
-                          GX_BG_CHARBASE_0x10000);
+    G2S_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_256, GX_BG_SCRBASE_0x6000, GX_BG_CHARBASE_0x10000
+    );
 
     if (get_owner_language() == OS_LANGUAGE_SPANISH) {
         r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_S_NCG_BIN);
@@ -2334,7 +2478,7 @@ void StaffRoll::Init() {
         r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_NCG_BIN);
     }
 
-    decompress_lz16(r5, (void *)G2S_GetBG3CharPtr());
+    decompress_lz16(r5, (void*)G2S_GetBG3CharPtr());
     deallocate(r5);
 
     r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_NCL_BIN);
@@ -2351,8 +2495,9 @@ void StaffRoll::Init() {
     deallocate(f);
 
     G2S_SetBG2Priority(STAFF_BG_PRIORITY_BACK);
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_256, GX_BG_SCRBASE_0x5000,
-                          GX_BG_CHARBASE_0x10000);
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_256, GX_BG_SCRBASE_0x5000, GX_BG_CHARBASE_0x10000
+    );
 
     f = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DARK2_NSC_BIN);
     GXS_LoadBG2Scr(f, 0, SCREEN_DATA_BYTES);
@@ -2361,7 +2506,7 @@ void StaffRoll::Init() {
     g_sub_screen_layers |= GX_PLANEMASK_OBJ;
 
     {
-        void *f6 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCG_BIN);
+        void* f6 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCG_BIN);
         r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCL_BIN);
         decompress_lz16(f6, G2S_GetOBJCharPtr());
         GXS_LoadOBJPltt(r5, 0, PALETTE_BYTES);
@@ -2371,7 +2516,7 @@ void StaffRoll::Init() {
 
     star_chars = 0;
     if (star_chars == 0) {
-        star_chars = (u8 *)::operator new[](STAR_CHARS_BYTES);
+        star_chars = (u8*)::operator new[](STAR_CHARS_BYTES);
     }
     f = load_file(ASSET_D_2D_ED_STAR_NCG_BIN);
     decompress_lz16(f, star_chars);
@@ -2380,7 +2525,8 @@ void StaffRoll::Init() {
     Reset();
 }
 
-int daDemo_c::free_staff_roll() {
+int daDemo_c::free_staff_roll()
+{
     this->m_staff_roll->free_star_chars();
     if (this->m_staff_roll != 0) {
         ::operator delete(this->m_staff_roll);
@@ -2389,25 +2535,29 @@ int daDemo_c::free_staff_roll() {
     return 1;
 }
 
-int daDemo_c::update_staff_roll() {
+int daDemo_c::update_staff_roll()
+{
     this->m_staff_roll->Update();
     this->m_staff_roll->Draw();
     return 1;
 }
 
-int daDemo_c::set_staff_roll_cue(unsigned char *src) {
+int daDemo_c::set_staff_roll_cue(unsigned char* src)
+{
     this->m_cue = *src;
     this->m_staff_roll->set_cue(this->m_cue);
     return 1;
 }
 
-int daDemo_c::apply_staff_roll_cue() {
+int daDemo_c::apply_staff_roll_cue()
+{
     this->m_staff_roll->apply_cue(this->m_cue);
     return 1;
 }
 
-int daDemo_c::create_staff_roll(unsigned char *src) {
-    StaffRoll *p;
+int daDemo_c::create_staff_roll(unsigned char* src)
+{
+    StaffRoll* p;
     this->m_cue = *src;
     p = new StaffRoll;
     this->m_staff_roll = p;
@@ -2417,7 +2567,8 @@ int daDemo_c::create_staff_roll(unsigned char *src) {
     return apply_staff_roll_cue();
 }
 
-void daDemo_c::anmModel_c::update_anim(const AnimEntry *table) {
+void daDemo_c::anmModel_c::update_anim(const AnimEntry* table)
+{
     Advance();
     if (!Finished())
         return;
@@ -2427,37 +2578,49 @@ void daDemo_c::anmModel_c::update_anim(const AnimEntry *table) {
     set_anim_entry(table, next);
 }
 
-void daDemo_c::anmModel_c::set_anim_entry(const AnimEntry *table, unsigned char entry) {
-    const AnimEntry *e;
+void daDemo_c::anmModel_c::set_anim_entry(const AnimEntry* table, unsigned char entry)
+{
+    const AnimEntry* e;
     int flags;
     m_anim_entry = entry;
     e = &table[m_anim_entry];
     flags = (e->loop == 0) ? ANIM_PLAY_ONCE : 0;
-    ((dExtAnmModel_c *)this)->set_anim((BCAFile *)(m_anim_files[e->anim]->file_ptr), flags, FX32_ONE, 0);
+    ((dExtAnmModel_c*)this)->set_anim((BCAFile*)(m_anim_files[e->anim]->file_ptr), flags, FX32_ONE, 0);
     {
-        dExtAnmTexPat_c *ts = m_tex_seq;
+        dExtAnmTexPat_c* ts = m_tex_seq;
         s8 idx;
-        if (ts == 0) return;
+        if (ts == 0)
+            return;
         idx = e->tex_seq;
-        if (idx < 0) return;
-        ts->set_file(*(BTPFile *)m_tex_seq_files[idx]->file_ptr, flags, FX32_ONE, 0);
+        if (idx < 0)
+            return;
+        ts->set_file(*(BTPFile*)m_tex_seq_files[idx]->file_ptr, flags, FX32_ONE, 0);
     }
 }
 
-void daDemo_c::anmModel_c::update_tex_seq() {
+void daDemo_c::anmModel_c::update_tex_seq()
+{
     if (m_tex_seq == 0)
         return;
     m_tex_seq->Update(data);
 }
 
-void daDemo_c::anmModel_c::advance_tex_seq() {
+void daDemo_c::anmModel_c::advance_tex_seq()
+{
     if (m_tex_seq != 0)
         m_tex_seq->Advance();
 }
 
-int daDemo_c::anmModel_c::load_files(SharedFilePtr *mdl, int n_anims, SharedFilePtr **anims,
-                                    int snapToFloor, unsigned char tex_byte, SharedFilePtr **texs,
-                                    int ts_data) {
+int daDemo_c::anmModel_c::load_files(
+        SharedFilePtr* mdl,
+        int n_anims,
+        SharedFilePtr** anims,
+        int snapToFloor,
+        unsigned char tex_byte,
+        SharedFilePtr** texs,
+        int ts_data
+)
+{
     int i;
     m_model_file = mdl;
     if (set_file(dExtSimpleModel_c::load_file(*m_model_file), 1, ts_data) == 0)
@@ -2467,7 +2630,7 @@ int daDemo_c::anmModel_c::load_files(SharedFilePtr *mdl, int n_anims, SharedFile
     for (i = 0; i < m_num_anim_files; i++) {
         dExtFrameCtrl_c::load_file(*m_anim_files[i]);
     }
-    set_anim((BCAFile *)(m_anim_files[0]->file_ptr), ANIM_LOOP, FX32_ONE, 0);
+    set_anim((BCAFile*)(m_anim_files[0]->file_ptr), ANIM_LOOP, FX32_ONE, 0);
     if (tex_byte) {
         m_tex_seq = new dExtAnmTexPat_c;
         if (m_tex_seq == 0)
@@ -2475,11 +2638,11 @@ int daDemo_c::anmModel_c::load_files(SharedFilePtr *mdl, int n_anims, SharedFile
         m_num_tex_seq_files = tex_byte;
         m_tex_seq_files = texs;
         for (i = 0; i < m_num_tex_seq_files; i++) {
-            void *bmd = m_model_file->file_ptr;
-            BTPFile *btp = dExtAnmTexPat_c::load_file(*m_tex_seq_files[i]);
-            dExtAnmTexPat_c::prepare(*(BMDFile *)bmd, *btp);
+            void* bmd = m_model_file->file_ptr;
+            BTPFile* btp = dExtAnmTexPat_c::load_file(*m_tex_seq_files[i]);
+            dExtAnmTexPat_c::prepare(*(BMDFile*)bmd, *btp);
         }
-        m_tex_seq->set_file(*(BTPFile *)m_tex_seq_files[0]->file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_tex_seq->set_file(*(BTPFile*)m_tex_seq_files[0]->file_ptr, ANIM_LOOP, FX32_ONE, 0);
     }
     m_snap_to_floor = (u8)snapToFloor;
     return 1;
@@ -2487,7 +2650,7 @@ int daDemo_c::anmModel_c::load_files(SharedFilePtr *mdl, int n_anims, SharedFile
 
 daDemo_c::anmModel_c::~anmModel_c()
 {
-    SharedFilePtr *file;
+    SharedFilePtr* file;
     int i;
 
     file = m_model_file;
@@ -2508,52 +2671,59 @@ daDemo_c::anmModel_c::~anmModel_c()
     }
 }
 
-int daDemo_c::simpleModel_c::load_model(SharedFilePtr *fp, int n) {
+int daDemo_c::simpleModel_c::load_model(SharedFilePtr* fp, int n)
+{
     m_file = fp;
-    BMDFile *f = dExtSimpleModel_c::load_file(*m_file);
-    return ((dExtModel_c *)this)->set_file(f, 1, n) != 0;
+    BMDFile* f = dExtSimpleModel_c::load_file(*m_file);
+    return ((dExtModel_c*)this)->set_file(f, 1, n) != 0;
 }
 
 #pragma defer_codegen on
 daDemo_c::simpleModel_c::~simpleModel_c()
 {
-    SharedFilePtr *file = m_file;
+    SharedFilePtr* file = m_file;
     if (file != 0) {
         file->Release();
     }
 }
 #pragma defer_codegen off
 
-daDemo_c::param_c::param_c() {
+daDemo_c::param_c::param_c()
+{
     m_scale[0].x = 0;
     m_scale[0].y = 0;
     m_scale[0].z = 0;
 }
 
-int daDemo_c::despawn() {
+int daDemo_c::despawn()
+{
     mark_for_destruction();
     return 1;
 }
 
-int daDemo_c::play_bank1_sound(unsigned char *p) {
+int daDemo_c::play_bank1_sound(unsigned char* p)
+{
     unsigned int id = read_unaligned_int(p);
     Sound::Play(NCS_SEQARC_VOICE, id, m_cam_space_pos);
     return 1;
 }
 
-int daDemo_c::play_long_sound(unsigned char *p) {
+int daDemo_c::play_long_sound(unsigned char* p)
+{
     unsigned int id = read_unaligned_int(p);
     m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, id, m_cam_space_pos, 0);
     return 1;
 }
 
-int daDemo_c::play_bank3_sound(unsigned char *p) {
+int daDemo_c::play_bank3_sound(unsigned char* p)
+{
     unsigned int v = read_unaligned_int(p);
     play_bank3_sound_at_position(v, &m_cam_space_pos);
     return 1;
 }
 
-int daDemo_c::face_target_and_move(unsigned char *p) {
+int daDemo_c::face_target_and_move(unsigned char* p)
+{
     Vector3 target;
     int y, z;
     z = read_unaligned_short(p + DEMO_REC_POS_Z) << 12;
@@ -2567,7 +2737,8 @@ int daDemo_c::face_target_and_move(unsigned char *p) {
     return 1;
 }
 
-s32 daDemo_c::set_pose_from_record(unsigned char *data) {
+s32 daDemo_c::set_pose_from_record(unsigned char* data)
+{
     s32 x, y, z;
     z = read_unaligned_short(data + DEMO_REC_POS_Z) << 12;
     y = read_unaligned_short(data + DEMO_REC_POS_Y) << 12;
@@ -2580,25 +2751,29 @@ s32 daDemo_c::set_pose_from_record(unsigned char *data) {
     return 1;
 }
 
-int daDemo_c::set_opacity(unsigned char *src) {
+int daDemo_c::set_opacity(unsigned char* src)
+{
     this->m_opacity = src[0];
     return 1;
 }
 
-int daDemo_c::play_animation_entry(unsigned char *src) {
+int daDemo_c::play_animation_entry(unsigned char* src)
+{
     unsigned char v = *src;
-    ((anmModel_c *)this->m_anm_model)->set_anim_entry(g_demo_anim_entries, v);
+    ((anmModel_c*)this->m_anm_model)->set_anim_entry(g_demo_anim_entries, v);
     return 1;
 }
 
 extern "C" {
-inline unsigned int inline_fn(unsigned int value) {
+inline unsigned int inline_fn(unsigned int value)
+{
     return value;
 }
 }
 
-int daDemo_c::fly_from_camera(void *src, int first, int last) {
-    u8 *flag = (u8 *)src;
+int daDemo_c::fly_from_camera(void* src, int first, int last)
+{
+    u8* flag = (u8*)src;
     Vector3 v;
     if (first == g_kuppa_script_frame) {
         if ((*flag) != 0) {
@@ -2621,7 +2796,8 @@ int daDemo_c::fly_from_camera(void *src, int first, int last) {
     }
     this->m_opacity = DEMO_OPACITY_FULL;
     if ((*flag) == 0) {
-        static __attribute__((aligned(8))) Vector3 s_look_target(-FX32_CONST(554), FX32_CONST(3044), FX32_CONST(686));
+        static __attribute__((aligned(8))
+        ) Vector3 s_look_target(-FX32_CONST(554), FX32_CONST(3044), FX32_CONST(686));
         steer_toward_point(&s_look_target, DEMO_STEER_SLOW);
     } else {
         MTX_MultVec43(&s_camera_flight_view_target, &g_inv_view_mtx, &v);
@@ -2634,7 +2810,8 @@ int daDemo_c::fly_from_camera(void *src, int first, int last) {
     return 1;
 }
 
-int daDemo_c::place_from_record(unsigned char *p) {
+int daDemo_c::place_from_record(unsigned char* p)
+{
     int b;
     int c0;
     int d;
@@ -2667,8 +2844,9 @@ int daDemo_c::place_from_record(unsigned char *p) {
     return 1;
 }
 
-void daDemo_c::steer_toward_point(struct Vector3 *v, int amt) {
-    Matrix4x3 *m;
+void daDemo_c::steer_toward_point(struct Vector3* v, int amt)
+{
+    Matrix4x3* m;
     approach_angle(&this->m_angle.x, vec3_vert_angle((&this->m_pos), v), amt, DEG(90), 0);
     approach_angle(&this->m_angle.y, vec3_horz_angle((&this->m_pos), v), amt, DEG(90), 0);
     m = &this->m_anm_model->mat4x3;
@@ -2677,12 +2855,14 @@ void daDemo_c::steer_toward_point(struct Vector3 *v, int amt) {
     this->m_speed.z = FX_MUL(this->m_magnitude, m->r.m[2][2]);
 }
 
-int daDemo_c::disable_render_clip() {
+int daDemo_c::disable_render_clip()
+{
     this->m_flags &= ~MFLAG_CLIP_RENDER;
     return 1;
 }
 
-int daDemo_c::update_descent(int a, int arg) {
+int daDemo_c::update_descent(int a, int arg)
+{
     if (arg == g_kuppa_script_frame) {
         mParticleID[0] = 0;
         mParticleID[1] = 0;
@@ -2698,7 +2878,7 @@ int daDemo_c::update_descent(int a, int arg) {
         }
     }
     {
-        anmModel_c *obj = (anmModel_c *)this->m_anm_model;
+        anmModel_c* obj = (anmModel_c*)this->m_anm_model;
         if (obj->m_anim_entry == 0 && (this->m_ground_flags & 1)) {
             obj->set_anim_entry(g_demo_anim_entries, 1);
         }
@@ -2712,17 +2892,18 @@ int daDemo_c::update_descent(int a, int arg) {
         pos.x = x;
         pos.y = y;
         pos.z = z;
-        mParticleID[0] =
-            Particle::System::New(mParticleID[0], PTCL_DEMO_DESCEND_A, pos.x, pos.y, pos.z, 0, 0);
-        mParticleID[1] =
-            Particle::System::New(mParticleID[1], PTCL_DEMO_DESCEND_B, pos.x, pos.y, pos.z, 0, 0);
-        mParticleID[2] =
-            Particle::System::New(mParticleID[2], PTCL_DEMO_DESCEND_C, pos.x, pos.y, pos.z, 0, 0);
+        mParticleID[0]
+                = Particle::System::New(mParticleID[0], PTCL_DEMO_DESCEND_A, pos.x, pos.y, pos.z, 0, 0);
+        mParticleID[1]
+                = Particle::System::New(mParticleID[1], PTCL_DEMO_DESCEND_B, pos.x, pos.y, pos.z, 0, 0);
+        mParticleID[2]
+                = Particle::System::New(mParticleID[2], PTCL_DEMO_DESCEND_C, pos.x, pos.y, pos.z, 0, 0);
     }
     return 1;
 }
 
-int daDemo_c::update_fade_in(int a, int arg) {
+int daDemo_c::update_fade_in(int a, int arg)
+{
     if (arg == 0) {
         if (arg == g_kuppa_script_frame) {
             this->m_magnitude = FX32_CONST(16);
@@ -2738,33 +2919,32 @@ int daDemo_c::update_fade_in(int a, int arg) {
         pos.x = x;
         pos.y = y;
         pos.z = z;
-        mParticleID[0] =
-            Particle::System::New(mParticleID[0], PTCL_DEMO_FADE_IN_A, pos.x, pos.y, pos.z, 0, 0);
-        mParticleID[1] =
-            Particle::System::New(mParticleID[1], PTCL_DEMO_FADE_IN_B, pos.x, pos.y, pos.z, 0, 0);
-        mParticleID[2] =
-            Particle::System::New(mParticleID[2], PTCL_DEMO_FADE_IN_C, pos.x, pos.y, pos.z, 0, 0);
+        mParticleID[0]
+                = Particle::System::New(mParticleID[0], PTCL_DEMO_FADE_IN_A, pos.x, pos.y, pos.z, 0, 0);
+        mParticleID[1]
+                = Particle::System::New(mParticleID[1], PTCL_DEMO_FADE_IN_B, pos.x, pos.y, pos.z, 0, 0);
+        mParticleID[2]
+                = Particle::System::New(mParticleID[2], PTCL_DEMO_FADE_IN_C, pos.x, pos.y, pos.z, 0, 0);
     }
     return 1;
 }
 
-int daDemo_c::update_spin() {
+int daDemo_c::update_spin()
+{
     this->m_scale.x = FX32_CONST(3);
     this->m_scale.y = FX32_CONST(3);
     this->m_scale.z = FX32_CONST(3);
     this->m_angle.y += DEG(5.625);
     this->m_opacity = DEMO_OPACITY_FULL;
 
-    mParticleID[0] =
-        Particle::System::New(mParticleID[0], PTCL_DEMO_SPIN_A, m_pos.x, m_pos.y, m_pos.z, 0, 0);
-    mParticleID[1] =
-        Particle::System::New(mParticleID[1], PTCL_DEMO_SPIN_B, m_pos.x, m_pos.y, m_pos.z, 0, 0);
-    mParticleID[2] =
-        Particle::System::New(mParticleID[2], PTCL_DEMO_SPIN_C, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+    mParticleID[0] = Particle::System::New(mParticleID[0], PTCL_DEMO_SPIN_A, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+    mParticleID[1] = Particle::System::New(mParticleID[1], PTCL_DEMO_SPIN_B, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+    mParticleID[2] = Particle::System::New(mParticleID[2], PTCL_DEMO_SPIN_C, m_pos.x, m_pos.y, m_pos.z, 0, 0);
     return 1;
 }
 
-int daDemo_c::update_rise_or_sink(unsigned char *flag, int val) {
+int daDemo_c::update_rise_or_sink(unsigned char* flag, int val)
+{
     if (*flag != 0) {
         if (val == g_kuppa_script_frame)
             sound_play_bank2_2_d(NCS_SE_SYS_POWER_UP);
@@ -2779,12 +2959,13 @@ int daDemo_c::update_rise_or_sink(unsigned char *flag, int val) {
     return 1;
 }
 
-int daDemo_c::update_view_space_message(unsigned char *in, int sel) {
+int daDemo_c::update_view_space_message(unsigned char* in, int sel)
+{
     int a = in[0] << 12;
     int b = in[1] << 8;
     int t;
     if (a != 0 && sel == g_kuppa_script_frame) {
-        Vector3 *p = ((simpleModel_c *)this->m_model)->m_scale;
+        Vector3* p = ((simpleModel_c*)this->m_model)->m_scale;
         p->x = -FX32_CONST(5.8125);
         p->y = FX32_CONST(1.5);
         p->z = -FX32_CONST(22);
@@ -2793,7 +2974,7 @@ int daDemo_c::update_view_space_message(unsigned char *in, int sel) {
         this->m_angle.z = 0;
         Message::open_demo_message();
     }
-    MTX_MultVec43(((simpleModel_c *)this->m_model)->m_scale, &g_inv_view_mtx, (&this->m_pos));
+    MTX_MultVec43(((simpleModel_c*)this->m_model)->m_scale, &g_inv_view_mtx, (&this->m_pos));
     vec3_lsl_in_place(&this->m_pos, DEMO_POS_SHIFT);
     if (approach_linear(this->m_magnitude, a, b) != 0 && a == 0 && b != 0)
         Message::close_demo_message();
@@ -2802,19 +2983,21 @@ int daDemo_c::update_view_space_message(unsigned char *in, int sel) {
         unsigned char r = *(&this->m_opacity);
         if (r != 0 || a != 0) {
             t = (r * FX32_CONST(0.625)) >> 12;
-            if (t > DEMO_BLEND_LEVELS) t = DEMO_BLEND_LEVELS;
+            if (t > DEMO_BLEND_LEVELS)
+                t = DEMO_BLEND_LEVELS;
             G2_SetBlendAlpha(GX_PLANEMASK_BG3, GX_PLANEMASK_BG0, t, DEMO_BLEND_LEVELS - t);
         }
     }
     return 1;
 }
 
-int daDemo_c::update_view_space_slide(unsigned char *src, int first) {
+int daDemo_c::update_view_space_slide(unsigned char* src, int first)
+{
     int a = src[0];
     int b = src[1];
     int f1 = a << 0xc;
     int f2 = b << 8;
-    const Vector3 *base;
+    const Vector3* base;
     int scale;
     Vector3 delta, diff, scaled, sum;
 
@@ -2846,21 +3029,21 @@ int daDemo_c::update_view_space_slide(unsigned char *src, int first) {
     vec3_add(&sum, base, &scaled);
 
     {
-        Vector3 *dp = ((anmModel_c *)this->m_anm_model)->m_scale;
+        Vector3* dp = ((anmModel_c*)this->m_anm_model)->m_scale;
         dp->x = sum.x;
         dp->y = sum.y;
         dp->z = sum.z;
     }
-    MTX_MultVec43(((anmModel_c *)this->m_anm_model)->m_scale, &g_inv_view_mtx, &this->m_pos);
+    MTX_MultVec43(((anmModel_c*)this->m_anm_model)->m_scale, &g_inv_view_mtx, &this->m_pos);
     vec3_lsl_in_place(&this->m_pos, DEMO_POS_SHIFT);
     approach_linear(this->m_magnitude, f1, f2);
     this->m_opacity = this->m_magnitude >> 0xc;
     return 1;
 }
 
-int daDemo_c::fly_out_behind_player(void *unused, int mode)
+int daDemo_c::fly_out_behind_player(void* unused, int mode)
 {
-    dCamera_c *cam = g_camera;
+    dCamera_c* cam = g_camera;
 
     if (mode == g_kuppa_script_frame) {
         if (mode == 0) {
@@ -2877,7 +3060,7 @@ int daDemo_c::fly_out_behind_player(void *unused, int mode)
 
             idx = g_local_player_id;
             {
-                short ang = ((dActor_c *)g_players[idx])->m_angle.y;
+                short ang = ((dActor_c*)g_players[idx])->m_angle.y;
 
                 vec3_rotate_y_and_translate(&this->m_pos, &cam->pos, (ang + DEG(180)), &v);
             }
@@ -2891,7 +3074,9 @@ int daDemo_c::fly_out_behind_player(void *unused, int mode)
         short state = *&this->m_phase;
         if (state <= DEMO_FLYOUT_STAGE2_FRAME) {
             if (state > DEMO_FLYOUT_TURN_FRAME) {
-                approach_asymptotic(&this->m_magnitude, -FX32_CONST(10), FX32_CONST(0.0498), ASYMPTOTIC_NO_MAX);
+                approach_asymptotic(
+                        &this->m_magnitude, -FX32_CONST(10), FX32_CONST(0.0498), ASYMPTOTIC_NO_MAX
+                );
                 this->m_prev_angle.y += DEG(0.66);
                 this->m_prev_angle.x += DEG(0.35);
 
@@ -2935,7 +3120,8 @@ int daDemo_c::fly_out_behind_player(void *unused, int mode)
     return 1;
 }
 
-int daDemo_c::update_orbit(void *unused, int mode) {
+int daDemo_c::update_orbit(void* unused, int mode)
+{
     if (mode == g_kuppa_script_frame) {
         this->m_magnitude = FX32_CONST(1400);
         *&this->m_phase = -DEG(22.5);
@@ -2956,7 +3142,9 @@ int daDemo_c::update_orbit(void *unused, int mode) {
 
         this->m_angle.x = cstd::atan2(this->m_pos.y - FX32_CONST(400.0), FX32_CONST(200));
 
-        approach_angle(&this->m_angle.y, (short)(this->m_prev_angle.y + DEG(180)), DEMO_ORBIT_TURN_DIV, DEG(90), 0);
+        approach_angle(
+                &this->m_angle.y, (short)(this->m_prev_angle.y + DEG(180)), DEMO_ORBIT_TURN_DIV, DEG(90), 0
+        );
 
         s_orbit_offset[2] = this->m_magnitude;
         v.x = s_orbit_center[0];
@@ -2980,12 +3168,13 @@ int daDemo_c::update_orbit(void *unused, int mode) {
     return 1;
 }
 
-int daDemo_c::move_along_splines(unsigned char *p, u16 id) {
+int daDemo_c::move_along_splines(unsigned char* p, u16 id)
+{
     Vector3 v0, v1;
     Vector3 src;
     fx32 dist;
     s16 vert_angle, heading;
-    dCamera_c *cam;
+    dCamera_c* cam;
     unsigned int tbl1, tbl2;
     int i;
 
@@ -2998,10 +3187,10 @@ int daDemo_c::move_along_splines(unsigned char *p, u16 id) {
     tbl1 = read_unaligned_int(p);
     tbl2 = read_unaligned_int(p + DEMO_SPLINE_REC_SECOND);
 
-    if (move_point_along_spline(&v1, &this->m_phase, &this->m_magnitude, (CutsceneSpline *)tbl1) != 0) {
+    if (move_point_along_spline(&v1, &this->m_phase, &this->m_magnitude, (CutsceneSpline*)tbl1) != 0) {
         return 0;
     }
-    if (move_point_along_spline(&v0, &this->m_phase, &this->m_magnitude, (CutsceneSpline *)tbl2) != 0) {
+    if (move_point_along_spline(&v0, &this->m_phase, &this->m_magnitude, (CutsceneSpline*)tbl2) != 0) {
         return 0;
     }
 
@@ -3034,7 +3223,8 @@ int daDemo_c::move_along_splines(unsigned char *p, u16 id) {
     return 1;
 }
 
-void daDemo_c::run_command(unsigned char *command, int first, int last) {
+void daDemo_c::run_command(unsigned char* command, int first, int last)
+{
     static PMF3 s_command_table[DEMO_NUM_COMMANDS] = {
         (PMF3)&daDemo_c::move_along_splines,
         (PMF3)&daDemo_c::update_orbit,
@@ -3079,21 +3269,21 @@ int daDemo_c::cleanup_resources()
 }
 
 void daDemo_c::on_pending_destroy()
-{
-}
+{ }
 
-int daDemo_c::Render() {
+int daDemo_c::Render()
+{
     if (param1 == DEMO_CLOUDS) {
         struct {
-            Matrix4x3 *p;
-            Matrix4x3 *cur;
-            Matrix4x3 *src;
+            Matrix4x3* p;
+            Matrix4x3* cur;
+            Matrix4x3* src;
         } s;
         s.src = &g_inv_view_mtx;
         s.p = &m_model->mat4x3;
         s.cur = s.p;
         *s.cur = *s.src;
-        int *tbl = s_demo_cloud_view_positions;
+        int* tbl = s_demo_cloud_view_positions;
         int i = 0;
         do {
             s.p->t.x = tbl[0];
@@ -3112,7 +3302,7 @@ int daDemo_c::Render() {
         m_model->apply_opacity(op, 0);
         m_model->Render(&m_scale);
     } else if (m_anm_model != 0) {
-        ((anmModel_c *)m_anm_model)->update_tex_seq();
+        ((anmModel_c*)m_anm_model)->update_tex_seq();
         m_anm_model->apply_opacity(m_opacity, 0);
         m_anm_model->Render(&m_scale);
     }
@@ -3138,7 +3328,7 @@ int daDemo_c::Behavior()
         update_pos(0);
     }
     {
-        anmModel_c *g = (anmModel_c *)this->m_anm_model;
+        anmModel_c* g = (anmModel_c*)this->m_anm_model;
         if ((g != 0) && (g->m_snap_to_floor != 0)) {
             {
                 s32 xx = this->m_pos.x;
@@ -3164,19 +3354,21 @@ int daDemo_c::Behavior()
     matrix4_x3_from_translation(&g_scratch_mtx, asr.x, asr.y, asr.z);
     t = this->param1;
     if ((t >= DEMO_BIRD_FIRST) && (t <= DEMO_BIRD_LAST)) {
-        matrix4_x3_apply_in_place_to_rotation_zxy_ext(&g_scratch_mtx, this->m_angle.x, this->m_angle.y,
-                                               this->m_angle.z);
+        matrix4_x3_apply_in_place_to_rotation_zxy_ext(
+                &g_scratch_mtx, this->m_angle.x, this->m_angle.y, this->m_angle.z
+        );
     } else {
-        matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, this->m_angle.x, this->m_angle.y,
-                                               this->m_angle.z);
+        matrix4_x3_apply_in_place_to_rotation_xyz_ext(
+                &g_scratch_mtx, this->m_angle.x, this->m_angle.y, this->m_angle.z
+        );
     }
     if (this->m_model != 0) {
         this->m_model->mat4x3 = g_scratch_mtx;
     }
     if (this->m_anm_model != 0) {
         this->m_anm_model->mat4x3 = g_scratch_mtx;
-        (((anmModel_c *)this->m_anm_model))->update_anim(g_demo_anim_entries);
-        (((anmModel_c *)this->m_anm_model))->advance_tex_seq();
+        (((anmModel_c*)this->m_anm_model))->update_anim(g_demo_anim_entries);
+        (((anmModel_c*)this->m_anm_model))->advance_tex_seq();
     }
     return 1;
 }
@@ -3189,9 +3381,17 @@ int daDemo_c::init_resources()
         this->m_anm_model = new anmModel_c;
         if (this->m_anm_model == 0)
             return 0;
-        if (((anmModel_c *)this->m_anm_model)
-                ->load_files(&g_c_jugem_model_file, 1, s_demo_lakitu_anim_list, 1, 1, s_demo_lakitu_tex_seq_list,
-                            -1) == 0)
+        if (((anmModel_c*)this->m_anm_model)
+                    ->load_files(
+                            &g_c_jugem_model_file,
+                            1,
+                            s_demo_lakitu_anim_list,
+                            1,
+                            1,
+                            s_demo_lakitu_tex_seq_list,
+                            -1
+                    )
+            == 0)
             return 0;
     } else if (param1 == DEMO_PEACH) {
         this->m_anm_model = new anmModel_c;
@@ -3199,42 +3399,63 @@ int daDemo_c::init_resources()
             return 0;
         t = (g_game_mode == GAME_MODE_CASTLE_FALL);
         if (t == 0) {
-            if (((anmModel_c *)this->m_anm_model)
-                    ->load_files(&g_demo_peach_high_model_file, 1, s_demo_peach_opening_anim_list, 1, 1,
-                                s_demo_peach_opening_tex_seq_list, DEMO_PEACH_TEXSEQ_COUNT) == 0)
+            if (((anmModel_c*)this->m_anm_model)
+                        ->load_files(
+                                &g_demo_peach_high_model_file,
+                                1,
+                                s_demo_peach_opening_anim_list,
+                                1,
+                                1,
+                                s_demo_peach_opening_tex_seq_list,
+                                DEMO_PEACH_TEXSEQ_COUNT
+                        )
+                == 0)
                 return 0;
         } else {
-            if (((anmModel_c *)this->m_anm_model)
-                    ->load_files(&g_demo_peach_low_model_file, DEMO_PEACH_ENDING_ANIMS, s_demo_peach_ending_anim_list, 1, DEMO_PEACH_ENDING_ANIMS,
-                                s_demo_peach_ending_tex_seq_list, DEMO_PEACH_TEXSEQ_COUNT) == 0)
+            if (((anmModel_c*)this->m_anm_model)
+                        ->load_files(
+                                &g_demo_peach_low_model_file,
+                                DEMO_PEACH_ENDING_ANIMS,
+                                s_demo_peach_ending_anim_list,
+                                1,
+                                DEMO_PEACH_ENDING_ANIMS,
+                                s_demo_peach_ending_tex_seq_list,
+                                DEMO_PEACH_TEXSEQ_COUNT
+                        )
+                == 0)
                 return 0;
         }
     } else if (param1 >= DEMO_PIPE_FIRST && param1 <= DEMO_PIPE_LAST) {
         this->m_model = new simpleModel_c;
-        if (this->m_model == 0) return 0;
-        if (((simpleModel_c *)this->m_model)->load_model(&g_demo_pipe_model_file, -1) == 0)
+        if (this->m_model == 0)
+            return 0;
+        if (((simpleModel_c*)this->m_model)->load_model(&g_demo_pipe_model_file, -1) == 0)
             return 0;
     } else if (param1 == DEMO_LETTER) {
         this->m_model = new simpleModel_c;
-        if (this->m_model == 0) return 0;
-        if (((simpleModel_c *)this->m_model)->load_model(&g_demo_peach_letter_model_file, 0x19)  == 0)
+        if (this->m_model == 0)
+            return 0;
+        if (((simpleModel_c*)this->m_model)->load_model(&g_demo_peach_letter_model_file, 0x19) == 0)
             return 0;
     } else if (param1 == DEMO_POWER_STAR) {
         this->m_model = new simpleModel_c;
-        if (this->m_model == 0) return 0;
-        if (((simpleModel_c *)this->m_model)->load_model(&g_power_star_model_file, -1) == 0)
+        if (this->m_model == 0)
+            return 0;
+        if (((simpleModel_c*)this->m_model)->load_model(&g_power_star_model_file, -1) == 0)
             return 0;
     } else if (param1 == DEMO_CLOUDS) {
         this->m_model = new simpleModel_c;
-        if (this->m_model == 0) return 0;
-        if (((simpleModel_c *)this->m_model)->load_model(&g_demo_cloud_model_file, 0x13)  == 0)
+        if (this->m_model == 0)
+            return 0;
+        if (((simpleModel_c*)this->m_model)->load_model(&g_demo_cloud_model_file, 0x13) == 0)
             return 0;
     } else if (param1 >= DEMO_BIRD_FIRST && param1 <= DEMO_BIRD_LAST) {
         this->m_anm_model = new anmModel_c;
         if (this->m_anm_model == 0)
             return 0;
-        if (((anmModel_c *)this->m_anm_model)
-                ->load_files(&g_bird_model_file, 1, s_demo_bird_anim_list, 0, 0, 0, -1) == 0)
+        if (((anmModel_c*)this->m_anm_model)
+                    ->load_files(&g_bird_model_file, 1, s_demo_bird_anim_list, 0, 0, 0, -1)
+            == 0)
             return 0;
     }
     m_scale.x = FX32_ONE;
@@ -3243,18 +3464,19 @@ int daDemo_c::init_resources()
     return 1;
 }
 
-daDemo_c *da_demo_c_class_init(void) {
+daDemo_c* da_demo_c_class_init(void)
+{
     return new daDemo_c;
 }
 
 extern "C" {
-OamAttr s_star_sprite0[1] = {{0x20f0, 0x81f0, 0x0100, 0xffff}};
-OamAttr s_star_sprite3[1] = {{0x20f0, 0x81f0, 0x0118, 0xffff}};
-OamAttr s_sparkle_sprite0[1] = {{0x00f8, 0x41f8, 0x701e, 0xffff}};
-OamAttr s_sparkle_sprite1[1] = {{0x00f8, 0x41f8, 0x705e, 0xffff}};
+OamAttr s_star_sprite0[1] = { { 0x20f0, 0x81f0, 0x0100, 0xffff } };
+OamAttr s_star_sprite3[1] = { { 0x20f0, 0x81f0, 0x0118, 0xffff } };
+OamAttr s_sparkle_sprite0[1] = { { 0x00f8, 0x41f8, 0x701e, 0xffff } };
+OamAttr s_sparkle_sprite1[1] = { { 0x00f8, 0x41f8, 0x705e, 0xffff } };
 }
 
-struct OamAttr *s_sparkle_sprites[2] = {s_sparkle_sprite0, s_sparkle_sprite1};
+struct OamAttr* s_sparkle_sprites[2] = { s_sparkle_sprite0, s_sparkle_sprite1 };
 extern "C" {
 ModelFile g_demo_peach_letter_model_file(ASSET_PEACH_LETTER_US_BMD);
 ModelFile g_demo_peach_high_model_file(ASSET_PEACH_HIGH_BMD);
@@ -3291,84 +3513,90 @@ TexSeqFile g_demo_peach_walk_texture_sequence_file(ASSET_PEACH_WALK_BTP);
 ModelFile g_demo_pipe_model_file(ASSET_OBJ_DOKAN_BMD);
 ModelFile g_demo_cloud_model_file(ASSET_OBJ_KUMO_BMD);
 
-SharedFilePtr *s_demo_peach_opening_tex_seq_list[1] = {&g_demo_peach_opening_wink_texture_sequence_file};
-SharedFilePtr *s_demo_bird_anim_list[1] = {&g_bird_fly_animation_file};
-SharedFilePtr *s_demo_lakitu_tex_seq_list[1] = {&g_c_jugem_wait_c_texture_sequence_file};
-SharedFilePtr *s_demo_lakitu_anim_list[1] = {&g_c_jugem_wait_animation_file};
-SharedFilePtr *s_demo_peach_opening_anim_list[1] = {&g_demo_peach_opening_wait_animation_file};
+SharedFilePtr* s_demo_peach_opening_tex_seq_list[1] = { &g_demo_peach_opening_wink_texture_sequence_file };
+SharedFilePtr* s_demo_bird_anim_list[1] = { &g_bird_fly_animation_file };
+SharedFilePtr* s_demo_lakitu_tex_seq_list[1] = { &g_c_jugem_wait_c_texture_sequence_file };
+SharedFilePtr* s_demo_lakitu_anim_list[1] = { &g_c_jugem_wait_animation_file };
+SharedFilePtr* s_demo_peach_opening_anim_list[1] = { &g_demo_peach_opening_wait_animation_file };
 int s_last_camera_flight_sound_frame = -1;
-OamAttr s_star_sprite1[1] = {{0x20f0, 0x81f0, 0x0108, 0xffff}};
-OamAttr s_star_sprite2[1] = {{0x20f0, 0x81f0, 0x0110, 0xffff}};
+OamAttr s_star_sprite1[1] = { { 0x20f0, 0x81f0, 0x0108, 0xffff } };
+OamAttr s_star_sprite2[1] = { { 0x20f0, 0x81f0, 0x0110, 0xffff } };
 
-staff_roll_cue s_window_cues[22] = {&StaffRoll::load_font_cue,
-                                        &StaffRoll::open_window_cue,
-                                        &StaffRoll::setup_window_cue2,
-                                        &StaffRoll::setup_window_cue3,
-                                        &StaffRoll::setup_window_place_dolls0,
-                                        &StaffRoll::setup_window_place_dolls1,
-                                        &StaffRoll::setup_window_place_dolls1,
-                                        &StaffRoll::setup_window_place_dolls1,
-                                        &StaffRoll::setup_window_place_dolls1,
-                                        &StaffRoll::setup_window_place_dolls2,
-                                        &StaffRoll::setup_window_place_dolls2,
-                                        &StaffRoll::setup_window_place_dolls2,
-                                        &StaffRoll::setup_window_place_dolls2,
-                                        &StaffRoll::setup_window_place_dolls3,
-                                        &StaffRoll::setup_window_place_dolls3,
-                                        &StaffRoll::setup_window_place_dolls3,
-                                        &StaffRoll::setup_window_place_dolls3,
-                                        &StaffRoll::setup_window_place_dolls4,
-                                        &StaffRoll::setup_window_place_dolls4,
-                                        &StaffRoll::setup_window_place_dolls4,
-                                        &StaffRoll::setup_window_place_dolls4,
-                                        &StaffRoll::widen_window_place_dolls4};
-staff_roll_cue s_star_cues[13] = {
-    &StaffRoll::activate_stars,       &StaffRoll::center_star0,
-    &StaffRoll::center_star1,         &StaffRoll::center_star2,
-    &StaffRoll::center_star3,         &StaffRoll::hold_star_frames,
-    &StaffRoll::orbit_active_stars,    &StaffRoll::set_hold_orbit,
-    &StaffRoll::empty_star_cue8, &StaffRoll::empty_star_cue9,
-    &StaffRoll::empty_star_cue10, &StaffRoll::empty_star_cue11,
-    &StaffRoll::end_staff_roll};
-staff_roll_step s_star_states[4] = {&StaffRoll::ease_star_sparkle, &StaffRoll::update_star_fly_in,
-                                        &StaffRoll::update_star_orbit, &StaffRoll::update_star_swoop};
-staff_roll_step s_star_fly_in_steps[3] = {&StaffRoll::start_star_fly_in, &StaffRoll::move_star_to_target,
-                                        &StaffRoll::dim_star_sparkle};
-staff_roll_step s_star_orbit_steps[9] = {
-    &StaffRoll::rearm_star_orbit,      &StaffRoll::star_step1_orbit_and_leave,
-    &StaffRoll::star_step2_fly_in_and_orbit, &StaffRoll::star_step3_orbit_and_leave,
-    &StaffRoll::star_step4_fly_in_and_orbit, &StaffRoll::star_step5_orbit_and_leave,
-    &StaffRoll::star_step6_fly_in_and_orbit, &StaffRoll::star_step7_orbit_and_leave,
-    &StaffRoll::star_step8_fly_in_and_orbit};
-staff_roll_step s_star_swoop_steps[3] = {&StaffRoll::start_star_swoop, &StaffRoll::fly_star_to_target,
-                                        &StaffRoll::orbit_star_at_swoop_end};
-staff_roll_step s_window_steps[3] = {&StaffRoll::reset_window_step, &StaffRoll::update_open_window,
-                                        &StaffRoll::update_widen_window};
-staff_roll_step s_open_window_steps[4] = {&StaffRoll::begin_open_window, &StaffRoll::grow_window,
-                                        &StaffRoll::shrink_window_top,
-                                        &StaffRoll::shrink_window_top_unused};
-staff_roll_step s_widen_window_steps[2] = {&StaffRoll::setup_widen_window, &StaffRoll::widen_window};
-staff_roll_step s_credit_steps[6] = {
-    &StaffRoll::wait_credit_start, &StaffRoll::wait_credit_before_fade_out, &StaffRoll::fade_out_credit,
-    &StaffRoll::fade_in_credit,    &StaffRoll::wait_credit_before_finish,  &StaffRoll::finish_credit};
+staff_roll_cue s_window_cues[22] = { &StaffRoll::load_font_cue,
+                                     &StaffRoll::open_window_cue,
+                                     &StaffRoll::setup_window_cue2,
+                                     &StaffRoll::setup_window_cue3,
+                                     &StaffRoll::setup_window_place_dolls0,
+                                     &StaffRoll::setup_window_place_dolls1,
+                                     &StaffRoll::setup_window_place_dolls1,
+                                     &StaffRoll::setup_window_place_dolls1,
+                                     &StaffRoll::setup_window_place_dolls1,
+                                     &StaffRoll::setup_window_place_dolls2,
+                                     &StaffRoll::setup_window_place_dolls2,
+                                     &StaffRoll::setup_window_place_dolls2,
+                                     &StaffRoll::setup_window_place_dolls2,
+                                     &StaffRoll::setup_window_place_dolls3,
+                                     &StaffRoll::setup_window_place_dolls3,
+                                     &StaffRoll::setup_window_place_dolls3,
+                                     &StaffRoll::setup_window_place_dolls3,
+                                     &StaffRoll::setup_window_place_dolls4,
+                                     &StaffRoll::setup_window_place_dolls4,
+                                     &StaffRoll::setup_window_place_dolls4,
+                                     &StaffRoll::setup_window_place_dolls4,
+                                     &StaffRoll::widen_window_place_dolls4 };
+staff_roll_cue s_star_cues[13]
+        = { &StaffRoll::activate_stars,     &StaffRoll::center_star0,     &StaffRoll::center_star1,
+            &StaffRoll::center_star2,       &StaffRoll::center_star3,     &StaffRoll::hold_star_frames,
+            &StaffRoll::orbit_active_stars, &StaffRoll::set_hold_orbit,   &StaffRoll::empty_star_cue8,
+            &StaffRoll::empty_star_cue9,    &StaffRoll::empty_star_cue10, &StaffRoll::empty_star_cue11,
+            &StaffRoll::end_staff_roll };
+staff_roll_step s_star_states[4] = { &StaffRoll::ease_star_sparkle,
+                                     &StaffRoll::update_star_fly_in,
+                                     &StaffRoll::update_star_orbit,
+                                     &StaffRoll::update_star_swoop };
+staff_roll_step s_star_fly_in_steps[3]
+        = { &StaffRoll::start_star_fly_in, &StaffRoll::move_star_to_target, &StaffRoll::dim_star_sparkle };
+staff_roll_step s_star_orbit_steps[9] = { &StaffRoll::rearm_star_orbit,
+                                          &StaffRoll::star_step1_orbit_and_leave,
+                                          &StaffRoll::star_step2_fly_in_and_orbit,
+                                          &StaffRoll::star_step3_orbit_and_leave,
+                                          &StaffRoll::star_step4_fly_in_and_orbit,
+                                          &StaffRoll::star_step5_orbit_and_leave,
+                                          &StaffRoll::star_step6_fly_in_and_orbit,
+                                          &StaffRoll::star_step7_orbit_and_leave,
+                                          &StaffRoll::star_step8_fly_in_and_orbit };
+staff_roll_step s_star_swoop_steps[3] = { &StaffRoll::start_star_swoop,
+                                          &StaffRoll::fly_star_to_target,
+                                          &StaffRoll::orbit_star_at_swoop_end };
+staff_roll_step s_window_steps[3]
+        = { &StaffRoll::reset_window_step, &StaffRoll::update_open_window, &StaffRoll::update_widen_window };
+staff_roll_step s_open_window_steps[4] = { &StaffRoll::begin_open_window,
+                                           &StaffRoll::grow_window,
+                                           &StaffRoll::shrink_window_top,
+                                           &StaffRoll::shrink_window_top_unused };
+staff_roll_step s_widen_window_steps[2] = { &StaffRoll::setup_widen_window, &StaffRoll::widen_window };
+staff_roll_step s_credit_steps[6]
+        = { &StaffRoll::wait_credit_start,         &StaffRoll::wait_credit_before_fade_out,
+            &StaffRoll::fade_out_credit,           &StaffRoll::fade_in_credit,
+            &StaffRoll::wait_credit_before_finish, &StaffRoll::finish_credit };
 }
 
-const unsigned short s_star_step6_arrival_headings[4] = {0xc000, 0x4000, 0x8000, 0x0};
-const unsigned short s_star_step8_arrival_headings[4] = {0xc000, 0x4000, 0x8000, 0x0};
-const unsigned short s_star_step4_arrival_headings[4] = {0xc000, 0x4000, 0x8000, 0x0};
-const unsigned short s_star_step2_arrival_headings[4] = {0xc000, 0x4000, 0x8000, 0x0};
-const unsigned short s_star_orbit_start_headings[4] = {0xc000, 0x4000, 0x8000, 0x0};
-const int s_star_step3_orbit_arcs[4] = {0x8000, 0x10000, 0xc000, 0x14000};
-const int s_star_step3_return_order[4] = {0, 2, 3, 1};
-const int s_star_step5_orbit_arcs[4] = {0xc000, 0xc000, 0x10000, 0x10000};
-const int s_star_step5_return_order[4] = {0, 2, 3, 1};
-const int s_star_step7_orbit_arcs[4] = {0x8000, 0x10000, 0x14000, 0xc000};
-const int s_star_step7_return_order[4] = {0, 2, 1, 3};
-const int s_star_burst_times[4] = {45, 30, 15, 0};
-const int s_star_step1_orbit_arcs[4] = {0xc000, 0xc000, 0x10000, 0x10000};
-const int s_star_step1_return_order[4] = {0, 2, 1, 3};
-const int s_star_fly_in_velocities[8] = {0x0, -0x1000, 0x0, 0x1000, -0x1000, 0x0, 0x1000, 0x0};
-const int s_star_fly_in_targets[8] = {128, 40, 128, 152, 72, 96, 184, 96};
+const unsigned short s_star_step6_arrival_headings[4] = { 0xc000, 0x4000, 0x8000, 0x0 };
+const unsigned short s_star_step8_arrival_headings[4] = { 0xc000, 0x4000, 0x8000, 0x0 };
+const unsigned short s_star_step4_arrival_headings[4] = { 0xc000, 0x4000, 0x8000, 0x0 };
+const unsigned short s_star_step2_arrival_headings[4] = { 0xc000, 0x4000, 0x8000, 0x0 };
+const unsigned short s_star_orbit_start_headings[4] = { 0xc000, 0x4000, 0x8000, 0x0 };
+const int s_star_step3_orbit_arcs[4] = { 0x8000, 0x10000, 0xc000, 0x14000 };
+const int s_star_step3_return_order[4] = { 0, 2, 3, 1 };
+const int s_star_step5_orbit_arcs[4] = { 0xc000, 0xc000, 0x10000, 0x10000 };
+const int s_star_step5_return_order[4] = { 0, 2, 3, 1 };
+const int s_star_step7_orbit_arcs[4] = { 0x8000, 0x10000, 0x14000, 0xc000 };
+const int s_star_step7_return_order[4] = { 0, 2, 1, 3 };
+const int s_star_burst_times[4] = { 45, 30, 15, 0 };
+const int s_star_step1_orbit_arcs[4] = { 0xc000, 0xc000, 0x10000, 0x10000 };
+const int s_star_step1_return_order[4] = { 0, 2, 1, 3 };
+const int s_star_fly_in_velocities[8] = { 0x0, -0x1000, 0x0, 0x1000, -0x1000, 0x0, 0x1000, 0x0 };
+const int s_star_fly_in_targets[8] = { 128, 40, 128, 152, 72, 96, 184, 96 };
 const int s_doll_layout2_characters[20] = {
     -19, 36, 1, 0, 19, 36, 1, 2, 0, 36, 1, 4, 0, 36, 1, 6, 0, 36, 1, 8,
 };
@@ -3382,44 +3610,44 @@ const int s_star_frame_tiles[32] = {
     0,  1,  2,  3,  4,  5,  6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
     15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5,  4,  3,  2,  1,  0,
 };
-VecFx32 s_camera_flight_view_target = {-0x29dc00, 0x0, -0x650c00};
-int s_orbit_center[3] = {-0x468000, 0x230000, 0x1a08000};
-int s_fly_out_camera_offset[3] = {-0x64000, 0x64000, -0x12c000};
-const int *s_doll_layout_by_character_count[3] = {
+VecFx32 s_camera_flight_view_target = { -0x29dc00, 0x0, -0x650c00 };
+int s_orbit_center[3] = { -0x468000, 0x230000, 0x1a08000 };
+int s_fly_out_camera_offset[3] = { -0x64000, 0x64000, -0x12c000 };
+const int* s_doll_layout_by_character_count[3] = {
     s_doll_layout2_characters,
     s_doll_layout3_characters,
     s_doll_layout4_characters,
 };
 OamAttr s_the_end_sprites_french_spanish[3] = {
-    {0x00f0, 0x81df, 0x1019, 0x0000},
-    {0x80f0, 0x81f8, 0x101d, 0x0000},
-    {0x00f0, 0x8000, 0x1011, 0xffff},
+    { 0x00f0, 0x81df, 0x1019, 0x0000 },
+    { 0x80f0, 0x81f8, 0x101d, 0x0000 },
+    { 0x00f0, 0x8000, 0x1011, 0xffff },
 };
 OamAttr s_the_end_sprites_german[4] = {
-    {0x00f0, 0x81d1, 0x100d, 0x0000},
-    {0x00f0, 0x81e5, 0x1011, 0x0000},
-    {0x00f0, 0x81fa, 0x1015, 0x0000},
-    {0x00f0, 0x800f, 0x100d, 0xffff},
+    { 0x00f0, 0x81d1, 0x100d, 0x0000 },
+    { 0x00f0, 0x81e5, 0x1011, 0x0000 },
+    { 0x00f0, 0x81fa, 0x1015, 0x0000 },
+    { 0x00f0, 0x800f, 0x100d, 0xffff },
 };
 OamAttr s_the_end_sprites_italian[4] = {
-    {0x00f0, 0x81d5, 0x1019, 0x0000},
-    {0x80f0, 0x81ee, 0x101d, 0x0000},
-    {0x00f0, 0x81f6, 0x1011, 0x0000},
-    {0x00f0, 0x800b, 0x100d, 0xffff},
+    { 0x00f0, 0x81d5, 0x1019, 0x0000 },
+    { 0x80f0, 0x81ee, 0x101d, 0x0000 },
+    { 0x00f0, 0x81f6, 0x1011, 0x0000 },
+    { 0x00f0, 0x800b, 0x100d, 0xffff },
 };
 OamAttr s_the_end_sprites_english[4] = {
-    {0x40f8, 0x81cc, 0x0000, 0x0000},
-    {0x40f8, 0x81ec, 0x0004, 0x0000},
-    {0x40f8, 0x800c, 0x0008, 0x0000},
-    {0x80f8, 0x002c, 0x000c, 0xffff},
+    { 0x40f8, 0x81cc, 0x0000, 0x0000 },
+    { 0x40f8, 0x81ec, 0x0004, 0x0000 },
+    { 0x40f8, 0x800c, 0x0008, 0x0000 },
+    { 0x80f8, 0x002c, 0x000c, 0xffff },
 };
-OamAttr *s_the_end_sprites_by_language[4] = {
+OamAttr* s_the_end_sprites_by_language[4] = {
     s_the_end_sprites_english,
     s_the_end_sprites_german,
     s_the_end_sprites_french_spanish,
     s_the_end_sprites_italian,
 };
-OamAttr *s_star_sprites[4] = {
+OamAttr* s_star_sprites[4] = {
     s_star_sprite0,
     s_star_sprite1,
     s_star_sprite2,

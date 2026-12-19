@@ -9,9 +9,9 @@ struct dMgTrmpln3DMario_c : dMgTrmpObjAdapter_c {
     dMgTrmpln3DMario_c();
     ~dMgTrmpln3DMario_c();
 
-    virtual Vector3 *get_pos();
-    virtual Vector3 *get_prev_pos();
-    virtual Vector3 *get_velocity();
+    virtual Vector3* get_pos();
+    virtual Vector3* get_prev_pos();
+    virtual Vector3* get_velocity();
     virtual int is_active();
 
     void Render();
@@ -63,7 +63,7 @@ struct dMgTrmpln3DMario_c : dMgTrmpObjAdapter_c {
     s16 m_timer;
     u8 pad_62[0x2];
     void (dMgTrmpln3DMario_c::*m_state)();
-    dExtAnmModel_c m_anm_model; 
+    dExtAnmModel_c m_anm_model;
 };
 
 typedef char DMgTrmpln3DMarioCSizeMustBe0xd0[sizeof(dMgTrmpln3DMario_c) == 0xd0 ? 1 : -1];

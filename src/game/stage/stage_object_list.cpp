@@ -26,15 +26,15 @@
 #define NUM_ENTRANCE_KINDS            19
 
 extern "C" {
-extern fBase_c *g_current_scene;
+extern fBase_c* g_current_scene;
 
 extern u8 g_num_players;
 extern u8 g_current_star_id;
 extern u8 g_local_player_id;
 extern u8 g_game_mode;
-extern dCamera_c *g_camera;
-extern void *g_unused_type13_objs;
-extern daPly_c *g_players[];
+extern dCamera_c* g_camera;
+extern void* g_unused_type13_objs;
+extern daPly_c* g_players[];
 extern u8 g_session_slot_present[];
 extern unsigned int g_star_camera_settings;
 extern u8 g_player_characters[];
@@ -50,30 +50,10 @@ u8 s_door_variants[] = {
 };
 
 u16 s_door_actor_ids[] = {
-    PROFILE_CH_ROOM,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_STAR_GATE,
-    PROFILE_STAR_GATE,
-    PROFILE_STAR_GATE,
-    PROFILE_STAR_GATE,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
-    PROFILE_DOOR,
+    PROFILE_CH_ROOM,   PROFILE_DOOR, PROFILE_DOOR, PROFILE_DOOR,      PROFILE_DOOR,      PROFILE_DOOR,
+    PROFILE_DOOR,      PROFILE_DOOR, PROFILE_DOOR, PROFILE_STAR_GATE, PROFILE_STAR_GATE, PROFILE_STAR_GATE,
+    PROFILE_STAR_GATE, PROFILE_DOOR, PROFILE_DOOR, PROFILE_DOOR,      PROFILE_DOOR,      PROFILE_DOOR,
+    PROFILE_DOOR,      PROFILE_DOOR, PROFILE_DOOR, PROFILE_DOOR,      PROFILE_DOOR,      PROFILE_DOOR,
 };
 
 u16 s_obj_to_actor_id_table[] = {
@@ -406,30 +386,32 @@ u16 s_obj_to_actor_id_table[] = {
 };
 }
 
-void set_minimap_scale_objs(short *entries, int count);
-void set_minimap_tile_objs(unsigned short *entries, int count);
-void set_fog_objs(char *entries, int count);
-void set_teleport_dest_objs(void *entries, s32 count);
-void set_view_objs(void *entries, s32 count);
+void set_minimap_scale_objs(short* entries, int count);
+void set_minimap_tile_objs(unsigned short* entries, int count);
+void set_fog_objs(char* entries, int count);
+void set_teleport_dest_objs(void* entries, s32 count);
+void set_view_objs(void* entries, s32 count);
 void start_entrance_fader_wipe(int index);
 extern "C" {
 struct KCLFile;
-void *load_file(int handle);
+void* load_file(int handle);
 }
 
-typedef void (*ObjectLoader)(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param);
+typedef void (*ObjectLoader)(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param);
 
-static inline int is_game_mode(int mode) {
+static inline int is_game_mode(int mode)
+{
     return g_game_mode == mode;
 }
 
-static inline int intro_allowed() {
-    return is_game_mode(GAME_MODE_ADVENTURE) &&
-           (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0;
+static inline int intro_allowed()
+{
+    return is_game_mode(GAME_MODE_ADVENTURE) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0;
 }
 
-void load_simple_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
-    LVLOverlay::SimpleEntry *entry = (LVLOverlay::SimpleEntry *)table.entries;
+void load_simple_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
+    LVLOverlay::SimpleEntry* entry = (LVLOverlay::SimpleEntry*)table.entries;
     for (int object_index = 0; object_index < table.count; object_index++, entry++) {
         Vector3 position(entry->x << 12, entry->y << 12, entry->z << 12);
         u16 actor_index = entry->raw & OBJ_SIMPLE_ID_MASK;
@@ -437,25 +419,39 @@ void load_simple_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
         if (actor_index == OBJ_SIMPLE_ID_MINIMAP_CHANGE) {
             load_minimap_change_object(areaID, position.y, actor_param & OBJ_MINIMAP_AREA_MASK);
         } else {
-            dActor_c::spawn(s_obj_to_actor_id_table[actor_index], actor_param, position, 0, areaID,
-                            s_next_death_table_id++);
+            dActor_c::spawn(
+                    s_obj_to_actor_id_table[actor_index],
+                    actor_param,
+                    position,
+                    0,
+                    areaID,
+                    s_next_death_table_id++
+            );
         }
     }
 }
 
-void load_standard_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
-    LVLOverlay::StandardEntry *entry = (LVLOverlay::StandardEntry *)table.entries;
+void load_standard_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
+    LVLOverlay::StandardEntry* entry = (LVLOverlay::StandardEntry*)table.entries;
     for (int object_index = 0; object_index < table.count; object_index++, entry++) {
         u32 actorID = s_obj_to_actor_id_table[entry->raw];
         Vector3 position(entry->x << 12, entry->y << 12, entry->z << 12);
-        dActor_c::spawn(actorID, entry->param, position, (const Vector316 *)&entry->rot, areaID,
-                        s_next_death_table_id++);
+        dActor_c::spawn(
+                actorID,
+                entry->param,
+                position,
+                (const Vector316*)&entry->rot,
+                areaID,
+                s_next_death_table_id++
+        );
     }
 }
 
-void load_entrance_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 entrance_index) {
+void load_entrance_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 entrance_index)
+{
     u32 entrance_kind;
-    LVLOverlay::StandardEntry *entry = (LVLOverlay::StandardEntry *)table.entries;
+    LVLOverlay::StandardEntry* entry = (LVLOverlay::StandardEntry*)table.entries;
     entry->set_entrance_objs(table.count);
     entry += entrance_index;
     entrance_kind = 0;
@@ -473,12 +469,17 @@ void load_entrance_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 entran
             saved_character = SAVE_CHAR_YOSHI;
             player_character = SAVE_CHAR_YOSHI;
         }
-        u32 spawn_param =
-            saved_character | (player_character << 3) | (player_index << 6) | (entrance_kind << 8);
+        u32 spawn_param
+                = saved_character | (player_character << 3) | (player_index << 6) | (entrance_kind << 8);
 
-        daPly_c *player =
-            (daPly_c *)dActor_c::spawn(s_obj_to_actor_id_table[entry->raw], spawn_param, pos,
-                                       (const Vector316 *)&entry->rot, param & ENTRANCE_AREA_MASK, -1);
+        daPly_c* player = (daPly_c*)dActor_c::spawn(
+                s_obj_to_actor_id_table[entry->raw],
+                spawn_param,
+                pos,
+                (const Vector316*)&entry->rot,
+                param & ENTRANCE_AREA_MASK,
+                -1
+        );
 
         if (g_session_slot_present[player_index] == 0)
             g_players[player_index] = 0;
@@ -489,7 +490,7 @@ void load_entrance_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 entran
             camera_param = (entry->param >> 3) & ENTRANCE_CAMERA_MASK;
     }
 
-    g_camera = (dCamera_c *)dBase_c::spawn(PROFILE_CAMERA, g_current_scene, camera_param, 0);
+    g_camera = (dCamera_c*)dBase_c::spawn(PROFILE_CAMERA, g_current_scene, camera_param, 0);
 
     if (is_game_mode(GAME_MODE_CASTLE_FALL))
         return;
@@ -503,20 +504,24 @@ void load_entrance_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 entran
     start_entrance_fader_wipe(wipe_type);
 }
 
-void load_path_node_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
+void load_path_node_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
     PathPtr::set_node_table(table.entries);
 }
 
-void load_path_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
-    PathPtr::set_path_table((PathDef *)table.entries, table.count);
+void load_path_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
+    PathPtr::set_path_table((PathDef*)table.entries, table.count);
 }
 
-void load_view_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
+void load_view_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
     set_view_objs(table.entries, table.count);
 }
 
-void load_teleport_source_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
-    LVLOverlay::TeleportSourceEntry *entry = (LVLOverlay::TeleportSourceEntry *)table.entries;
+void load_teleport_source_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
+    LVLOverlay::TeleportSourceEntry* entry = (LVLOverlay::TeleportSourceEntry*)table.entries;
 
     for (s32 object_index = 0; object_index < table.count; object_index++, entry++) {
         Vector3 pos(entry->x << 12, entry->y << 12, entry->z << 12);
@@ -525,16 +530,19 @@ void load_teleport_source_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32
     }
 }
 
-void load_teleport_dest_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
+void load_teleport_dest_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
     set_teleport_dest_objs(table.entries, table.count);
 }
 
-void load_fog_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
-    set_fog_objs((char *)table.entries, table.count);
+void load_fog_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
+    set_fog_objs((char*)table.entries, table.count);
 }
 
-void load_door_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
-    LVLOverlay::DoorEntry *entry = (LVLOverlay::DoorEntry *)table.entries;
+void load_door_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
+    LVLOverlay::DoorEntry* entry = (LVLOverlay::DoorEntry*)table.entries;
     for (int object_index = 0; object_index < table.count; object_index++, entry++) {
         Vector3 pos(entry->x << 12, entry->y << 12, entry->z << 12);
 
@@ -552,8 +560,9 @@ void load_door_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
     }
 }
 
-void load_exit_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
-    LVLOverlay::ExitEntry *entry = (LVLOverlay::ExitEntry *)table.entries;
+void load_exit_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
+    LVLOverlay::ExitEntry* entry = (LVLOverlay::ExitEntry*)table.entries;
 
     for (int object_index = 0; object_index < table.count; object_index++, entry++) {
         Vector3 pos(entry->x << 12, entry->y << 12, entry->z << 12);
@@ -562,39 +571,59 @@ void load_exit_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
         rot.x = -entry->rot_x;
         rot.y = -entry->rot_y;
 
-        dActor_c::spawn(PROFILE_CH_SCENE,
-                        ((u32)entry->param[0] << 24) | ((u32)entry->param[1] << 16) |
-                            ((u32)entry->param[2] << 8) | (u32)entry->param[3],
-                        pos, (const Vector316 *)&rot, -1, -1);
+        dActor_c::spawn(
+                PROFILE_CH_SCENE,
+                ((u32)entry->param[0] << 24) | ((u32)entry->param[1] << 16) | ((u32)entry->param[2] << 8)
+                        | (u32)entry->param[3],
+                pos,
+                (const Vector316*)&rot,
+                -1,
+                -1
+        );
     }
 }
 
-void load_minimap_tile_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
-    set_minimap_tile_objs((unsigned short *)table.entries, table.count);
+void load_minimap_tile_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
+    set_minimap_tile_objs((unsigned short*)table.entries, table.count);
 }
 
-void load_minimap_scale_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
-    set_minimap_scale_objs((short *)table.entries, table.count);
+void load_minimap_scale_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
+    set_minimap_scale_objs((short*)table.entries, table.count);
 }
 
-void load_unused_type13_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
+void load_unused_type13_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
     g_unused_type13_objs = table.entries;
 }
 
-void load_star_camera_objects(LVLOverlay::ObjSubTable &table, s8 areaID, u32 param) {
-    g_star_camera_settings = *(unsigned int *)table.entries;
+void load_star_camera_objects(LVLOverlay::ObjSubTable& table, s8 areaID, u32 param)
+{
+    g_star_camera_settings = *(unsigned int*)table.entries;
 }
 
 extern "C" ObjectLoader s_object_loaders[] = {
-    load_standard_objects,       load_entrance_objects,     load_path_node_objects,
-    load_path_objects,           load_view_objects,         load_simple_objects,
-    load_teleport_source_objects, load_teleport_dest_objects, load_fog_objects,
-    load_door_objects,           load_exit_objects,         load_minimap_tile_objects,
-    load_minimap_scale_objects,   load_unused_type13_objects, load_star_camera_objects,
+    load_standard_objects,
+    load_entrance_objects,
+    load_path_node_objects,
+    load_path_objects,
+    load_view_objects,
+    load_simple_objects,
+    load_teleport_source_objects,
+    load_teleport_dest_objects,
+    load_fog_objects,
+    load_door_objects,
+    load_exit_objects,
+    load_minimap_tile_objects,
+    load_minimap_scale_objects,
+    load_unused_type13_objects,
+    load_star_camera_objects,
 };
 
-void load_objects(LVLOverlay::ObjTable &table, s8 areaID, u32 param) {
-    LVLOverlay::ObjSubTable *entry = (LVLOverlay::ObjSubTable *)table.entries;
+void load_objects(LVLOverlay::ObjTable& table, s8 areaID, u32 param)
+{
+    LVLOverlay::ObjSubTable* entry = (LVLOverlay::ObjSubTable*)table.entries;
     for (int table_index = 0; table_index < table.count; table_index++) {
         u8 category_and_star = entry->category_and_star;
         int star_filter = (category_and_star >> 5) & OBJ_STAR_FILTER_MASK;
@@ -607,13 +636,13 @@ void load_objects(LVLOverlay::ObjTable &table, s8 areaID, u32 param) {
     }
 }
 
-void dScStage_c::load_clsn_and_objects(LVLOverlay &overlay, u32 entrance_index,
-                                    dBgW_Kc &mesh_collider) {
+void dScStage_c::load_clsn_and_objects(LVLOverlay& overlay, u32 entrance_index, dBgW_Kc& mesh_collider)
+{
     PathPtr::set_node_table(0);
     PathPtr::set_path_table(0, 0);
 
     if (overlay.kcl_file_id != 0) {
-        KCLFile *collision_file = static_cast<KCLFile *>(load_file(overlay.kcl_file_id));
+        KCLFile* collision_file = static_cast<KCLFile*>(load_file(overlay.kcl_file_id));
         dBgW_Kc::update_file_offsets(*collision_file);
         mesh_collider.set_file(collision_file, *overlay.clps);
         set_level_height_bounds(mesh_collider.get_octree_origin_y(), mesh_collider.get_unk_octree_y());
@@ -623,7 +652,7 @@ void dScStage_c::load_clsn_and_objects(LVLOverlay &overlay, u32 entrance_index,
     s_next_death_table_id = 0;
     load_objects(*overlay.obj_table, -1, entrance_index);
 
-    LVLOverlay::Area *area = overlay.areas;
+    LVLOverlay::Area* area = overlay.areas;
     for (s8 area_index = 0; area_index < overlay.area_count; area_index++, area++) {
         if (area->obj_table != 0)
             load_objects(*area->obj_table, area_index, entrance_index);

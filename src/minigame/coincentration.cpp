@@ -160,57 +160,57 @@ extern "C" {
 extern const int s_coin_bag_row_top_y[];
 extern const int s_coin_bag_row_height[];
 extern const int s_coin_bag_hop_vx[];
-OamAttr s_coin_caption_sprite0 = {0x00f0, 0x81f0, 0x40a5, 0xffff};
+OamAttr s_coin_caption_sprite0 = { 0x00f0, 0x81f0, 0x40a5, 0xffff };
 OamAttr s_coin_caption_sprite1[3] = {
-    {0x00f0, 0x81f0, 0x40ae, 0x0000},
-    {0x40e8, 0x01f8, 0x408f, 0x0000},
-    {0x8000, 0x0010, 0x40f2, 0xffff},
+    { 0x00f0, 0x81f0, 0x40ae, 0x0000 },
+    { 0x40e8, 0x01f8, 0x408f, 0x0000 },
+    { 0x8000, 0x0010, 0x40f2, 0xffff },
 };
 OamAttr s_coin_caption_sprite2[3] = {
-    {0x00f0, 0x81f0, 0x40a9, 0x0000},
-    {0x40e8, 0x01f8, 0x408a, 0x0000},
-    {0x8000, 0x0010, 0x40ed, 0xffff},
+    { 0x00f0, 0x81f0, 0x40a9, 0x0000 },
+    { 0x40e8, 0x01f8, 0x408a, 0x0000 },
+    { 0x8000, 0x0010, 0x40ed, 0xffff },
 };
-OamAttr s_coin_caption_sprite3 = {0x00f0, 0x81f0, 0x40b3, 0xffff};
+OamAttr s_coin_caption_sprite3 = { 0x00f0, 0x81f0, 0x40b3, 0xffff };
 OamAttr s_coin_caption_sprite4[10] = {
-    {0x00f0, 0x01f9, 0x40b4, 0x0000}, {0x00f8, 0x01f9, 0x40d4, 0x0000},
-    {0x0000, 0x01f9, 0x40f4, 0x0000}, {0x0008, 0x01f9, 0x4118, 0x0000},
-    {0x00ee, 0x4001, 0x40b5, 0x0000}, {0x40fe, 0x0001, 0x40f5, 0x0000},
-    {0x4006, 0x0001, 0x4119, 0x0000}, {0x0006, 0x0011, 0x411b, 0x0000},
-    {0x8000, 0x01f1, 0x40f7, 0x0000}, {0x00f0, 0x01f1, 0x40b7, 0xffff},
+    { 0x00f0, 0x01f9, 0x40b4, 0x0000 }, { 0x00f8, 0x01f9, 0x40d4, 0x0000 },
+    { 0x0000, 0x01f9, 0x40f4, 0x0000 }, { 0x0008, 0x01f9, 0x4118, 0x0000 },
+    { 0x00ee, 0x4001, 0x40b5, 0x0000 }, { 0x40fe, 0x0001, 0x40f5, 0x0000 },
+    { 0x4006, 0x0001, 0x4119, 0x0000 }, { 0x0006, 0x0011, 0x411b, 0x0000 },
+    { 0x8000, 0x01f1, 0x40f7, 0x0000 }, { 0x00f0, 0x01f1, 0x40b7, 0xffff },
 };
 OamAttr s_coin_caption_sprite5[9] = {
-    {0x80e8, 0x800c, 0x40bc, 0x0000}, {0x80e8, 0x81f9, 0x4098, 0x0000},
-    {0x80e8, 0x4009, 0x409a, 0x0000}, {0x4008, 0x01f9, 0x4118, 0x0000},
-    {0x0008, 0x0009, 0x411a, 0x0000}, {0x80f0, 0x4011, 0x40bb, 0x0000},
-    {0x80f8, 0x01f1, 0x40d7, 0x0000}, {0x0008, 0x01f1, 0x4117, 0x0000},
-    {0x00f0, 0x01f1, 0x40b7, 0xffff},
+    { 0x80e8, 0x800c, 0x40bc, 0x0000 }, { 0x80e8, 0x81f9, 0x4098, 0x0000 },
+    { 0x80e8, 0x4009, 0x409a, 0x0000 }, { 0x4008, 0x01f9, 0x4118, 0x0000 },
+    { 0x0008, 0x0009, 0x411a, 0x0000 }, { 0x80f0, 0x4011, 0x40bb, 0x0000 },
+    { 0x80f8, 0x01f1, 0x40d7, 0x0000 }, { 0x0008, 0x01f1, 0x4117, 0x0000 },
+    { 0x00f0, 0x01f1, 0x40b7, 0xffff },
 };
 OamAttr s_coin_caption_sprite6[8] = {
-    {0x80e8, 0x81f9, 0x4098, 0x0000}, {0x80e8, 0x4009, 0x409a, 0x0000},
-    {0x4008, 0x01f9, 0x4118, 0x0000}, {0x0008, 0x0009, 0x411a, 0x0000},
-    {0x80f0, 0x4011, 0x40bb, 0x0000}, {0x80f8, 0x01f1, 0x40d7, 0x0000},
-    {0x0008, 0x01f1, 0x4117, 0x0000}, {0x00f0, 0x01f1, 0x40b7, 0xffff},
+    { 0x80e8, 0x81f9, 0x4098, 0x0000 }, { 0x80e8, 0x4009, 0x409a, 0x0000 },
+    { 0x4008, 0x01f9, 0x4118, 0x0000 }, { 0x0008, 0x0009, 0x411a, 0x0000 },
+    { 0x80f0, 0x4011, 0x40bb, 0x0000 }, { 0x80f8, 0x01f1, 0x40d7, 0x0000 },
+    { 0x0008, 0x01f1, 0x4117, 0x0000 }, { 0x00f0, 0x01f1, 0x40b7, 0xffff },
 };
 OamAttr s_coin_caption_sprite7[7] = {
-    {0x80e5, 0x81f9, 0x4121, 0x0000}, {0x80e5, 0x4009, 0x4123, 0x0000},
-    {0x4005, 0x01f9, 0x41a1, 0x0000}, {0x0005, 0x0009, 0x41a3, 0x0000},
-    {0x80e5, 0x41f1, 0x4120, 0x0000}, {0x80ed, 0x0011, 0x4144, 0x0000},
-    {0x00fd, 0x0011, 0x4184, 0xffff},
+    { 0x80e5, 0x81f9, 0x4121, 0x0000 }, { 0x80e5, 0x4009, 0x4123, 0x0000 },
+    { 0x4005, 0x01f9, 0x41a1, 0x0000 }, { 0x0005, 0x0009, 0x41a3, 0x0000 },
+    { 0x80e5, 0x41f1, 0x4120, 0x0000 }, { 0x80ed, 0x0011, 0x4144, 0x0000 },
+    { 0x00fd, 0x0011, 0x4184, 0xffff },
 };
 OamAttr s_coin_caption_sprite8[4] = {
-    {0x40f8, 0x81fa, 0x4166, 0x0000},
-    {0x4008, 0x41fa, 0x41a6, 0x0000},
-    {0x0008, 0x001a, 0x41aa, 0x0000},
-    {0x8000, 0x01f2, 0x4185, 0xffff},
+    { 0x40f8, 0x81fa, 0x4166, 0x0000 },
+    { 0x4008, 0x41fa, 0x41a6, 0x0000 },
+    { 0x0008, 0x001a, 0x41aa, 0x0000 },
+    { 0x8000, 0x01f2, 0x4185, 0xffff },
 };
 OamAttr s_coin_caption_sprite9[7] = {
-    {0x00f8, 0x400a, 0x4168, 0x0000}, {0x4008, 0x000a, 0x41a8, 0x0000},
-    {0x0008, 0x001a, 0x41aa, 0x0000}, {0x00f8, 0x41fa, 0x4126, 0x0000},
-    {0x4008, 0x01f2, 0x41a5, 0x0000}, {0x0008, 0x0002, 0x41a7, 0x0000},
-    {0x0000, 0x01f2, 0x4185, 0xffff},
+    { 0x00f8, 0x400a, 0x4168, 0x0000 }, { 0x4008, 0x000a, 0x41a8, 0x0000 },
+    { 0x0008, 0x001a, 0x41aa, 0x0000 }, { 0x00f8, 0x41fa, 0x4126, 0x0000 },
+    { 0x4008, 0x01f2, 0x41a5, 0x0000 }, { 0x0008, 0x0002, 0x41a7, 0x0000 },
+    { 0x0000, 0x01f2, 0x4185, 0xffff },
 };
-OamAttr *s_coin_caption_sprites[] = {
+OamAttr* s_coin_caption_sprites[] = {
     &s_coin_caption_sprite0, s_coin_caption_sprite1, s_coin_caption_sprite2, &s_coin_caption_sprite3,
     s_coin_caption_sprite4,  s_coin_caption_sprite5, s_coin_caption_sprite6, s_coin_caption_sprite7,
     s_coin_caption_sprite8,  s_coin_caption_sprite9,
@@ -224,42 +224,42 @@ extern const u8 s_coin_caption_count_in_sprites[];
 extern void mg_draw_big_number(int a1, int a2, int num, int a4, int a5, int sel, int idx);
 extern const int s_coin_sparkle_spawn_offsets[];
 extern const u16 s_coin_sparkle_angles[];
-OamAttr s_coin_popup_sprite0 = {0x40f8, 0x81f0, 0x100a, 0xffff};
-OamAttr *s_coin_popup_sprites = &s_coin_popup_sprite0;
+OamAttr s_coin_popup_sprite0 = { 0x40f8, 0x81f0, 0x100a, 0xffff };
+OamAttr* s_coin_popup_sprites = &s_coin_popup_sprite0;
 extern const int s_coin_popup_y[];
-extern "C" OamAttr *s_mg_text_sprites_english[];
-extern "C" OamAttr *s_mg_text_sprites_spanish[];
-extern "C" OamAttr *s_mg_text_sprites_french[];
-extern "C" OamAttr *s_mg_text_sprites_german[];
-extern "C" OamAttr *s_mg_text_sprites_italian[];
-OamAttr **s_coin_score_player_sprites[] = {
+extern "C" OamAttr* s_mg_text_sprites_english[];
+extern "C" OamAttr* s_mg_text_sprites_spanish[];
+extern "C" OamAttr* s_mg_text_sprites_french[];
+extern "C" OamAttr* s_mg_text_sprites_german[];
+extern "C" OamAttr* s_mg_text_sprites_italian[];
+OamAttr** s_coin_score_player_sprites[] = {
     s_mg_text_sprites_english, s_mg_text_sprites_spanish, s_mg_text_sprites_french,
     s_mg_text_sprites_german,  s_mg_text_sprites_italian,
 };
 extern int get_game_language(void);
 extern void mg_draw_credits_icon(int r0, int r1, int r2, int r3);
 struct OamAttr;
-extern void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
-extern void mg_render_sprite_both(OamAttr *a0, int a1, int a2, int a3, int a4);
-OamAttr s_coin_values_sprite1 = {0x00f0, 0x81f0, 0x10a0, 0xffff};
-OamAttr s_coin_values_sprite0 = {0x00f0, 0x81f0, 0x1004, 0xffff};
-OamAttr *s_coin_values_sprites[] = {&s_coin_values_sprite0, &s_coin_values_sprite1};
-OamAttr s_coin_sparkle_sprite1 = {0x00fc, 0x01fc, 0x1031, 0xffff};
-OamAttr s_coin_sparkle_sprite0 = {0x00fc, 0x01fc, 0x1030, 0xffff};
-OamAttr *s_coin_sparkle_sprites[] = {&s_coin_sparkle_sprite0, &s_coin_sparkle_sprite1};
-OamAttr s_coin_bag_sprite1 = {0x00f0, 0x81f0, 0x512b, 0xffff};
-OamAttr s_coin_bag_sprite0 = {0x00f0, 0x81f0, 0x512f, 0xffff};
-OamAttr *s_coin_bag_sprites[] = {&s_coin_bag_sprite0, &s_coin_bag_sprite1};
-extern void mg_render_sprite_both_pal_mtx(OamAttr *obj, int x, int y, int w, Matrix2x2 *mtx);
+extern void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
+extern void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4);
+OamAttr s_coin_values_sprite1 = { 0x00f0, 0x81f0, 0x10a0, 0xffff };
+OamAttr s_coin_values_sprite0 = { 0x00f0, 0x81f0, 0x1004, 0xffff };
+OamAttr* s_coin_values_sprites[] = { &s_coin_values_sprite0, &s_coin_values_sprite1 };
+OamAttr s_coin_sparkle_sprite1 = { 0x00fc, 0x01fc, 0x1031, 0xffff };
+OamAttr s_coin_sparkle_sprite0 = { 0x00fc, 0x01fc, 0x1030, 0xffff };
+OamAttr* s_coin_sparkle_sprites[] = { &s_coin_sparkle_sprite0, &s_coin_sparkle_sprite1 };
+OamAttr s_coin_bag_sprite1 = { 0x00f0, 0x81f0, 0x512b, 0xffff };
+OamAttr s_coin_bag_sprite0 = { 0x00f0, 0x81f0, 0x512f, 0xffff };
+OamAttr* s_coin_bag_sprites[] = { &s_coin_bag_sprite0, &s_coin_bag_sprite1 };
+extern void mg_render_sprite_both_pal_mtx(OamAttr* obj, int x, int y, int w, Matrix2x2* mtx);
 extern const int s_coin_row_y[];
-extern void render_oam_both_screens(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
-extern void render_oam_main_screen(OamAttr *a, int b, int c, int d, int e);
+extern void render_oam_both_screens(void* a0, int a1, int a2, int a3, int a4, Matrix2x2* a5);
+extern void render_oam_main_screen(OamAttr* a, int b, int c, int d, int e);
 extern const u16 s_coin_block_frame_sprites[];
 
 extern OamAttr s_coin_blocks_sprite2[];
 extern OamAttr s_coin_blocks_sprite1[];
 extern OamAttr s_coin_blocks_sprite0[];
-OamAttr *s_coin_blocks_sprites[] = {s_coin_blocks_sprite0, s_coin_blocks_sprite1, s_coin_blocks_sprite2};
+OamAttr* s_coin_blocks_sprites[] = { s_coin_blocks_sprite0, s_coin_blocks_sprite1, s_coin_blocks_sprite2 };
 extern const int s_coin_block_fall_row_y[];
 extern const int s_coin_block_drop_row_y[];
 extern const int s_coin_block_wander_row_y[];
@@ -269,15 +269,15 @@ extern const int s_coin_block_hop_row_height[];
 extern const int s_coin_block_hop_vx[];
 extern const u16 s_coin_block_frame_times[];
 extern void free_gfx_slots_by_id(int n);
-extern void mg_play_jingle(void *c);
+extern void mg_play_jingle(void* c);
 extern int mg_get_top_record(void);
-extern void *load_file(int handle);
-extern void decompress_lz16(void *src, void *dst);
+extern void* load_file(int handle);
+extern void decompress_lz16(void* src, void* dst);
 
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
 extern int g_frame_step;
-extern void random_state_seed(int *p, int v);
+extern void random_state_seed(int* p, int v);
 }
 extern void play_sound_with_track_pan(int a, int b, int c, int d);
 
@@ -290,33 +290,35 @@ struct EntryBehavior {
     pmf_behavior pmf;
 };
 extern "C" {
-EntryBehavior s_coin_phase_state_table[6] = {
-    {&dScMgCoin_c::phase_state_idle},       {&dScMgCoin_c::phase_state_intro},
-    {&dScMgCoin_c::phase_state_play},       {&dScMgCoin_c::phase_state_settle},
-    {&dScMgCoin_c::phase_state_score_delay}, {&dScMgCoin_c::phase_state_result}};
-CoinPmfEntry s_coin_block_state_table[6] = {
-    {&dScMgCoin_c::block_state_waiting}, {&dScMgCoin_c::block_state_hop_down},
-    {&dScMgCoin_c::block_state_wander},  {&dScMgCoin_c::block_state_drop_on_coin},
-    {&dScMgCoin_c::block_state_resting}, {&dScMgCoin_c::block_state_fall_in}};
-CoinPmfEntry s_coin_coin_state_table[3] = {{&dScMgCoin_c::coin_state_wait_touch},
-                                       {&dScMgCoin_c::coin_state_hop},
-                                       {&dScMgCoin_c::coin_state_settled}};
-CoinPmfEntry s_coin_caption_state_table[5] = {{&dScMgCoin_c::caption_state_delay},
-                                          {&dScMgCoin_c::caption_state_count_in},
-                                          {&dScMgCoin_c::caption_state_blink},
-                                          {&dScMgCoin_c::caption_state_hidden},
-                                          {&dScMgCoin_c::caption_state_loop}};
-CoinPmfEntry s_coin_bag_state_table[4] = {{&dScMgCoin_c::bag_state_idle},
-                                      {&dScMgCoin_c::bag_state_rise},
-                                      {&dScMgCoin_c::bag_state_parked},
-                                      {&dScMgCoin_c::bag_state_bounce_down}};
+EntryBehavior s_coin_phase_state_table[6]
+        = { { &dScMgCoin_c::phase_state_idle },        { &dScMgCoin_c::phase_state_intro },
+            { &dScMgCoin_c::phase_state_play },        { &dScMgCoin_c::phase_state_settle },
+            { &dScMgCoin_c::phase_state_score_delay }, { &dScMgCoin_c::phase_state_result } };
+CoinPmfEntry s_coin_block_state_table[6]
+        = { { &dScMgCoin_c::block_state_waiting }, { &dScMgCoin_c::block_state_hop_down },
+            { &dScMgCoin_c::block_state_wander },  { &dScMgCoin_c::block_state_drop_on_coin },
+            { &dScMgCoin_c::block_state_resting }, { &dScMgCoin_c::block_state_fall_in } };
+CoinPmfEntry s_coin_coin_state_table[3] = { { &dScMgCoin_c::coin_state_wait_touch },
+                                            { &dScMgCoin_c::coin_state_hop },
+                                            { &dScMgCoin_c::coin_state_settled } };
+CoinPmfEntry s_coin_caption_state_table[5] = { { &dScMgCoin_c::caption_state_delay },
+                                               { &dScMgCoin_c::caption_state_count_in },
+                                               { &dScMgCoin_c::caption_state_blink },
+                                               { &dScMgCoin_c::caption_state_hidden },
+                                               { &dScMgCoin_c::caption_state_loop } };
+CoinPmfEntry s_coin_bag_state_table[4] = { { &dScMgCoin_c::bag_state_idle },
+                                           { &dScMgCoin_c::bag_state_rise },
+                                           { &dScMgCoin_c::bag_state_parked },
+                                           { &dScMgCoin_c::bag_state_bounce_down } };
 }
 
-dScMgCoin_c::~dScMgCoin_c() {}
+dScMgCoin_c::~dScMgCoin_c()
+{ }
 
 #pragma push
 #pragma opt_propagation off
-void dScMgCoin_c::bag_draw() {
+void dScMgCoin_c::bag_draw()
+{
     if (m_bouncer[0].shown == 0)
         return;
     {
@@ -337,7 +339,8 @@ void dScMgCoin_c::bag_draw() {
 }
 #pragma pop
 
-void dScMgCoin_c::bag_state_bounce_down(int i) {
+void dScMgCoin_c::bag_state_bounce_down(int i)
+{
     int height;
     int stage_index;
 
@@ -374,7 +377,8 @@ void dScMgCoin_c::bag_state_bounce_down(int i) {
     }
 }
 
-void dScMgCoin_c::bag_state_parked(int index) {
+void dScMgCoin_c::bag_state_parked(int index)
+{
     if (m_bouncer[index].countdown != 0) {
         m_bouncer[index].countdown--;
         return;
@@ -386,7 +390,8 @@ void dScMgCoin_c::bag_state_parked(int index) {
     this->spawn_blocks();
 }
 
-void dScMgCoin_c::bag_state_rise(int index) {
+void dScMgCoin_c::bag_state_rise(int index)
+{
     m_bouncer[index].y += m_bouncer[index].vy;
     m_bouncer[index].vy -= FALL_STEP;
     m_bouncer[index].spin += kSpinStep;
@@ -398,16 +403,19 @@ void dScMgCoin_c::bag_state_rise(int index) {
     this->spawn_blocks();
 }
 
-void dScMgCoin_c::bag_release() {
+void dScMgCoin_c::bag_release()
+{
     m_bouncer[0].state = BAG_RISE;
     m_bouncer[0].sprite = 1;
     m_bouncer[0].vx = 0;
     m_bouncer[0].vy = KICK_VY;
 }
 
-void dScMgCoin_c::bag_state_idle(int) {}
+void dScMgCoin_c::bag_state_idle(int)
+{ }
 
-void dScMgCoin_c::bag_update() {
+void dScMgCoin_c::bag_update()
+{
     if (this->m_bouncer[0].active == 0)
         return;
 
@@ -415,7 +423,8 @@ void dScMgCoin_c::bag_update() {
     (this->*s_coin_bag_state_table[state].pmf)(0);
 }
 
-void dScMgCoin_c::bag_show() {
+void dScMgCoin_c::bag_show()
+{
     m_bouncer[0].active = 1;
     m_bouncer[0].shown = 1;
     m_bouncer[0].sprite = 0;
@@ -425,19 +434,22 @@ void dScMgCoin_c::bag_show() {
     m_bouncer[0].y = BAG_REST_Y;
 }
 
-void dScMgCoin_c::bag_hide() {
+void dScMgCoin_c::bag_hide()
+{
     m_bouncer[0].active = 0;
     m_bouncer[0].shown = 0;
 }
 
-void dScMgCoin_c::caption_finish() {
+void dScMgCoin_c::caption_finish()
+{
     m_caption[0].state = CAPTION_LOOP;
     m_caption[0].frame = 0;
     m_caption[0].frame_time = 0;
     m_caption_latch = 1;
 }
 
-void dScMgCoin_c::caption_trigger() {
+void dScMgCoin_c::caption_trigger()
+{
     if (m_caption_latch != 0)
         return;
 
@@ -452,15 +464,18 @@ void dScMgCoin_c::caption_trigger() {
     m_caption[0].frame_time = 0;
 }
 
-void dScMgCoin_c::caption_draw() {
+void dScMgCoin_c::caption_draw()
+{
     if (m_caption[0].visible == 0)
         return;
 
-    render_oam_main_screen(s_coin_caption_sprites[m_caption[0].sprite], m_caption[0].x >> 12,
-                        m_caption[0].y >> 12, -1, -1);
+    render_oam_main_screen(
+            s_coin_caption_sprites[m_caption[0].sprite], m_caption[0].x >> 12, m_caption[0].y >> 12, -1, -1
+    );
 }
 
-void dScMgCoin_c::caption_state_loop(int index) {
+void dScMgCoin_c::caption_state_loop(int index)
+{
     m_caption[index].frame_time++;
     if (m_caption[index].frame_time < s_coin_caption_loop_times[m_caption[index].frame])
         return;
@@ -473,11 +488,13 @@ void dScMgCoin_c::caption_state_loop(int index) {
         m_caption[index].sprite = s_coin_caption_loop_sprites[m_caption[index].frame];
 }
 
-void dScMgCoin_c::caption_state_hidden(int index) {
+void dScMgCoin_c::caption_state_hidden(int index)
+{
     m_caption[index].sprite = 0;
 }
 
-void dScMgCoin_c::caption_state_blink(int index) {
+void dScMgCoin_c::caption_state_blink(int index)
+{
     m_caption[index].frame_time++;
     if (m_caption[index].frame_time >= s_coin_caption_blink_times[m_caption[index].frame]) {
         m_caption[index].frame_time = 0;
@@ -497,7 +514,8 @@ void dScMgCoin_c::caption_state_blink(int index) {
     m_caption[index].delay = 0;
 }
 
-void dScMgCoin_c::caption_state_count_in(int index) {
+void dScMgCoin_c::caption_state_count_in(int index)
+{
     m_caption[index].frame_time++;
     if (m_caption[index].frame_time < s_coin_caption_count_in_times[m_caption[index].frame])
         return;
@@ -518,7 +536,8 @@ void dScMgCoin_c::caption_state_count_in(int index) {
     }
 }
 
-void dScMgCoin_c::caption_state_delay(int index) {
+void dScMgCoin_c::caption_state_delay(int index)
+{
     if (m_caption[index].delay != 0) {
         m_caption[index].delay--;
         if (m_caption[index].delay == CHIME_AT)
@@ -529,7 +548,8 @@ void dScMgCoin_c::caption_state_delay(int index) {
     m_caption[index].frame_time = 0;
 }
 
-void dScMgCoin_c::caption_update() {
+void dScMgCoin_c::caption_update()
+{
     if (this->m_caption[0].active == 0)
         return;
 
@@ -537,7 +557,8 @@ void dScMgCoin_c::caption_update() {
     (this->*s_coin_caption_state_table[state].pmf)(0);
 }
 
-void dScMgCoin_c::caption_show() {
+void dScMgCoin_c::caption_show()
+{
     m_caption[0].active = 1;
     m_caption[0].state = CAPTION_DELAY;
     m_caption[0].visible = 1;
@@ -549,12 +570,14 @@ void dScMgCoin_c::caption_show() {
     m_caption[0].y = CAPTION_Y;
 }
 
-void dScMgCoin_c::caption_reset() {
+void dScMgCoin_c::caption_reset()
+{
     m_caption[0].active = 0;
     m_caption[0].visible = 1;
 }
 
-void dScMgCoin_c::draw_result_prompt() {
+void dScMgCoin_c::draw_result_prompt()
+{
     if (m_phase != RESULT_PHASE)
         return;
     if (m_countdown > COIN_COUNT_IN_FRAMES)
@@ -565,7 +588,8 @@ void dScMgCoin_c::draw_result_prompt() {
     draw_blink_sprite(COIN_BLINK_X, COIN_BLINK_Y);
 }
 
-void dScMgCoin_c::draw_result_numbers() {
+void dScMgCoin_c::draw_result_numbers()
+{
     int i;
     if (m_phase == RESULT_PHASE) {
         if (m_countdown == 0)
@@ -578,7 +602,8 @@ void dScMgCoin_c::draw_result_numbers() {
     }
 }
 
-void dScMgCoin_c::popup_update_all() {
+void dScMgCoin_c::popup_update_all()
+{
     int i;
     for (i = 0; i < POPUP_COUNT; i++) {
         if (m_popups[i].live != 0 && m_popups[i].timer != 0) {
@@ -589,7 +614,8 @@ void dScMgCoin_c::popup_update_all() {
     }
 }
 
-void dScMgCoin_c::popup_spawn(int index) {
+void dScMgCoin_c::popup_spawn(int index)
+{
     m_popups[index].x = m_coins[index].x;
     m_popups[index].y = m_coins[index].y;
     m_popups[index].value = m_coins[index].value;
@@ -597,7 +623,8 @@ void dScMgCoin_c::popup_spawn(int index) {
     m_popups[index].timer = COIN_POPUP_FRAMES;
 }
 
-void dScMgCoin_c::sparkle_draw_all() {
+void dScMgCoin_c::sparkle_draw_all()
+{
     int i;
     for (i = 0; i < SPARKLE_COUNT; i++) {
         if (m_sparkles[i].visible != 0) {
@@ -609,7 +636,8 @@ void dScMgCoin_c::sparkle_draw_all() {
     }
 }
 
-void dScMgCoin_c::sparkle_update_all() {
+void dScMgCoin_c::sparkle_update_all()
+{
     int i;
     for (i = 0; i < SPARKLE_COUNT; i++) {
         if (m_sparkles[i].active != 0) {
@@ -631,7 +659,8 @@ void dScMgCoin_c::sparkle_update_all() {
     }
 }
 
-void dScMgCoin_c::sparkle_burst(int coin_index) {
+void dScMgCoin_c::sparkle_burst(int coin_index)
+{
     int i;
     for (i = 0; i < COIN_BURST_SPARKLES; i++) {
         if (m_sparkles[i].active == 0) {
@@ -648,7 +677,8 @@ void dScMgCoin_c::sparkle_burst(int coin_index) {
     }
 }
 
-void dScMgCoin_c::popup_draw_all() {
+void dScMgCoin_c::popup_draw_all()
+{
     int i;
     int x, y, j;
     for (i = 0; i < TILE_ROWS; i++) {
@@ -661,30 +691,56 @@ void dScMgCoin_c::popup_draw_all() {
     }
 }
 
-void dScMgCoin_c::draw_score_player() {
+void dScMgCoin_c::draw_score_player()
+{
     int lang;
     if (m_phase < PHASE_PLAY)
         return;
 
     lang = get_game_language();
-    render_oam_main_screen(s_coin_score_player_sprites[lang][COIN_SCORE_LABEL_PLAYER], COIN_SCORE_LABEL_X, COIN_SCORE_PLAYER_LABEL_Y, -1, -1);
+    render_oam_main_screen(
+            s_coin_score_player_sprites[lang][COIN_SCORE_LABEL_PLAYER],
+            COIN_SCORE_LABEL_X,
+            COIN_SCORE_PLAYER_LABEL_Y,
+            -1,
+            -1
+    );
     mg_draw_credits_icon(COIN_SCORE_PLAYER_ICON_X, COIN_SCORE_PLAYER_ROW_Y, 1, -1);
     lang = get_game_language();
-    draw_oam_sprite(s_coin_score_player_sprites[lang][COIN_SCORE_LABEL_CREDITS], COIN_SCORE_PLAYER_CREDITS_X, COIN_SCORE_PLAYER_CREDITS_Y, 0);
-    mg_draw_big_number(COIN_SCORE_PLAYER_NUM_X, COIN_SCORE_PLAYER_ROW_Y, m_player_score, 1, -1, MG_BIGNUM_START, 0);
+    draw_oam_sprite(
+            s_coin_score_player_sprites[lang][COIN_SCORE_LABEL_CREDITS],
+            COIN_SCORE_PLAYER_CREDITS_X,
+            COIN_SCORE_PLAYER_CREDITS_Y,
+            0
+    );
+    mg_draw_big_number(
+            COIN_SCORE_PLAYER_NUM_X, COIN_SCORE_PLAYER_ROW_Y, m_player_score, 1, -1, MG_BIGNUM_START, 0
+    );
 }
 
-void dScMgCoin_c::draw_score_rival() {
+void dScMgCoin_c::draw_score_rival()
+{
     int lang;
     int count;
     if (m_phase < PHASE_PLAY)
         return;
 
     lang = get_game_language();
-    render_oam_main_screen(s_coin_score_player_sprites[lang][COIN_SCORE_LABEL_RIVAL], COIN_SCORE_LABEL_X, COIN_SCORE_RIVAL_LABEL_Y, -1, -1);
+    render_oam_main_screen(
+            s_coin_score_player_sprites[lang][COIN_SCORE_LABEL_RIVAL],
+            COIN_SCORE_LABEL_X,
+            COIN_SCORE_RIVAL_LABEL_Y,
+            -1,
+            -1
+    );
     mg_draw_credits_icon(COIN_SCORE_RIVAL_ICON_X, COIN_SCORE_RIVAL_ROW_Y, 1, -1);
     lang = get_game_language();
-    draw_oam_sprite(s_coin_score_player_sprites[lang][COIN_SCORE_LABEL_CREDITS], COIN_SCORE_RIVAL_CREDITS_X, COIN_SCORE_RIVAL_CREDITS_Y, 0);
+    draw_oam_sprite(
+            s_coin_score_player_sprites[lang][COIN_SCORE_LABEL_CREDITS],
+            COIN_SCORE_RIVAL_CREDITS_X,
+            COIN_SCORE_RIVAL_CREDITS_Y,
+            0
+    );
     if (g_mg_scene != 0)
         count = g_mg_scene->m_credits_shown;
     else
@@ -692,7 +748,8 @@ void dScMgCoin_c::draw_score_rival() {
     mg_draw_big_number(COIN_SCORE_RIVAL_NUM_X, COIN_SCORE_RIVAL_ROW_Y, count, 1, -1, MG_BIGNUM_START, 0);
 }
 
-void dScMgCoin_c::score_update() {
+void dScMgCoin_c::score_update()
+{
     if (m_score.running == 0)
         return;
     if (m_score.total == m_score.shown)
@@ -704,7 +761,8 @@ void dScMgCoin_c::score_update() {
     m_score.shown++;
 }
 
-void dScMgCoin_c::draw_coin_values() {
+void dScMgCoin_c::draw_coin_values()
+{
     int i;
     int v1, v2;
     if (m_phase == RESULT_PHASE && m_countdown == 0)
@@ -732,9 +790,11 @@ void dScMgCoin_c::draw_coin_values() {
     }
 }
 
-void dScMgCoin_c::coin_state_settled(int) {}
+void dScMgCoin_c::coin_state_settled(int)
+{ }
 
-void dScMgCoin_c::coin_state_hop(int index) {
+void dScMgCoin_c::coin_state_hop(int index)
+{
     m_coins[index].y += m_coins[index].vy;
     m_coins[index].vy += kGravity;
     if (m_coins[index].y < m_coins[index].land_y)
@@ -751,7 +811,8 @@ void dScMgCoin_c::coin_state_hop(int index) {
     this->kick_block_under_coin(index);
 }
 
-void dScMgCoin_c::coin_state_wait_touch(int idx) {
+void dScMgCoin_c::coin_state_wait_touch(int idx)
+{
     int touched;
     int dx, dy;
     int pan;
@@ -801,7 +862,8 @@ void dScMgCoin_c::coin_state_wait_touch(int idx) {
         m_won_last = 0;
 }
 
-void dScMgCoin_c::coin_update_all() {
+void dScMgCoin_c::coin_update_all()
+{
     int i;
     for (i = 0; i < COIN_NUM; i++) {
         unsigned char k = this->m_coins[i].state;
@@ -809,7 +871,8 @@ void dScMgCoin_c::coin_update_all() {
     }
 }
 
-void dScMgCoin_c::lay_out_coins() {
+void dScMgCoin_c::lay_out_coins()
+{
     int a[3];
     int b[3];
     int k;
@@ -847,7 +910,8 @@ void dScMgCoin_c::lay_out_coins() {
     m_coins[b[2] + (COIN_NUM_ROWS_EMPTY - 1) * COIN_COLS].keep_empty = 1;
 }
 
-void dScMgCoin_c::kick_block_under_coin(int id) {
+void dScMgCoin_c::kick_block_under_coin(int id)
+{
     int i;
     for (i = 0; i < BLOCK_NUM; i++) {
         if (m_blocks[i].active != 0 && m_blocks[i].state == BLOCK_RESTING && id == m_blocks[i].coin) {
@@ -867,7 +931,8 @@ void dScMgCoin_c::kick_block_under_coin(int id) {
     }
 }
 
-void dScMgCoin_c::draw_blocks() {
+void dScMgCoin_c::draw_blocks()
+{
     int i;
     if (m_phase == PHASE_RESULT && m_countdown == 0)
         return;
@@ -884,15 +949,15 @@ void dScMgCoin_c::draw_blocks() {
             screen_y = posY >> 12;
             priority = (state >= BLOCK_DROP_ON_COIN) ? 1 : 0;
             sprite_index = s_coin_block_frame_sprites[m_blocks[i].anim_frame];
-            render_oam_both_screens(s_coin_blocks_sprites[sprite_index], screen_x, screen_y, -1, priority,
-                                 0);
+            render_oam_both_screens(s_coin_blocks_sprites[sprite_index], screen_x, screen_y, -1, priority, 0);
         }
     }
 }
 
-extern "C" void mg_spawn_fx(short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB);
+extern "C" void mg_spawn_fx(short state, short timer, Vector2* pos, Vector2* vecA, Vector2* vecB);
 
-void dScMgCoin_c::block_state_fall_in(int i) {
+void dScMgCoin_c::block_state_fall_in(int i)
+{
     int old_vy;
     Vector2 pa;
     Vector2 pb;
@@ -935,9 +1000,11 @@ void dScMgCoin_c::block_state_fall_in(int i) {
     }
 }
 
-void dScMgCoin_c::block_state_resting(int) {}
+void dScMgCoin_c::block_state_resting(int)
+{ }
 
-void dScMgCoin_c::block_state_drop_on_coin(int index) {
+void dScMgCoin_c::block_state_drop_on_coin(int index)
+{
     m_blocks[index].y += m_blocks[index].vy;
     m_blocks[index].vy += FX32_CONST(0.25);
     int row_y = s_coin_block_drop_row_y[m_blocks[index].row];
@@ -951,7 +1018,8 @@ void dScMgCoin_c::block_state_drop_on_coin(int index) {
     m_blocks[index].visible = 0;
 }
 
-void dScMgCoin_c::block_state_wander(int i) {
+void dScMgCoin_c::block_state_wander(int i)
+{
     int row;
     int row_y;
     int first;
@@ -1002,7 +1070,8 @@ void dScMgCoin_c::block_state_wander(int i) {
     }
 }
 
-void dScMgCoin_c::block_state_hop_down(int i) {
+void dScMgCoin_c::block_state_hop_down(int i)
+{
     u8 hops;
     int y;
     u8 stage;
@@ -1046,7 +1115,8 @@ void dScMgCoin_c::block_state_hop_down(int i) {
     }
 }
 
-void dScMgCoin_c::block_state_waiting(int i) {
+void dScMgCoin_c::block_state_waiting(int i)
+{
     if (m_blocks[i].delay != 0) {
         m_blocks[i].delay--;
         if ((s16)m_blocks[i].delay < 0)
@@ -1057,7 +1127,8 @@ void dScMgCoin_c::block_state_waiting(int i) {
     m_blocks[i].hops = 1;
 }
 
-void dScMgCoin_c::block_clamp_to_walls(int idx) {
+void dScMgCoin_c::block_clamp_to_walls(int idx)
+{
     if ((m_blocks[idx].x >> 12) < COIN_WALL_MARGIN) {
         m_blocks[idx].x = FX32_CONST(8);
         m_blocks[idx].vx = -m_blocks[idx].vx;
@@ -1069,7 +1140,8 @@ void dScMgCoin_c::block_clamp_to_walls(int idx) {
     }
 }
 
-void dScMgCoin_c::block_update_all() {
+void dScMgCoin_c::block_update_all()
+{
     int n = 0;
     int i;
     for (i = 0; i < BLOCK_NUM; i++) {
@@ -1087,7 +1159,8 @@ void dScMgCoin_c::block_update_all() {
     Sound::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
 }
 
-void dScMgCoin_c::block_animate(int index) {
+void dScMgCoin_c::block_animate(int index)
+{
     m_blocks[index].anim_timer++;
     if (m_blocks[index].anim_timer < s_coin_block_frame_times[m_blocks[index].anim_frame])
         return;
@@ -1096,7 +1169,8 @@ void dScMgCoin_c::block_animate(int index) {
     m_blocks[index].anim_timer = 0;
 }
 
-void dScMgCoin_c::spawn_blocks() {
+void dScMgCoin_c::spawn_blocks()
+{
     int n;
     u8 row = 0;
     int i;
@@ -1114,7 +1188,8 @@ void dScMgCoin_c::spawn_blocks() {
     }
 }
 
-void dScMgCoin_c::reset_round() {
+void dScMgCoin_c::reset_round()
+{
     int i, j, k, l;
     for (i = 0; i < BLOCK_NUM; i++) {
         m_blocks[i].x = 0;
@@ -1171,7 +1246,8 @@ void dScMgCoin_c::reset_round() {
     m_cleared_all = 0;
 }
 
-void dScMgCoin_c::phase_state_result() {
+void dScMgCoin_c::phase_state_result()
+{
     if (m_countdown == 0)
         return;
     m_countdown--;
@@ -1196,7 +1272,8 @@ void dScMgCoin_c::phase_state_result() {
     m_prompt_enabled = 0;
 }
 
-void dScMgCoin_c::phase_state_score_delay() {
+void dScMgCoin_c::phase_state_score_delay()
+{
     if (m_countdown != 0) {
         m_countdown--;
         if (m_countdown < 0)
@@ -1211,11 +1288,12 @@ void dScMgCoin_c::phase_state_score_delay() {
     m_phase = PHASE_RESULT;
 }
 
-void dScMgCoin_c::phase_state_settle() {
+void dScMgCoin_c::phase_state_settle()
+{
     int count;
     int i;
     int j;
-    dScMgBase_c *g;
+    dScMgBase_c* g;
 
     count = 0;
     for (i = 0; i < BLOCK_NUM; i++) {
@@ -1243,7 +1321,7 @@ void dScMgCoin_c::phase_state_settle() {
             this->caption_finish();
         if (m_countdown == COIN_PERFECT_BANNER_AT && m_cleared_all != 0) {
             mg_show_banner(MG_BANNER_PERFECT, COIN_BANNER_X, -COIN_BANNER_X, -1, -1, MG_BANNER_STYLE_AUTO);
-            mg_play_jingle((void *)NCS_BGM_PERFECT);
+            mg_play_jingle((void*)NCS_BGM_PERFECT);
         }
         if (m_countdown <= 0)
             m_countdown = 0;
@@ -1255,7 +1333,8 @@ void dScMgCoin_c::phase_state_settle() {
     m_phase = PHASE_SCORE_DELAY;
 }
 
-void dScMgCoin_c::phase_state_play() {
+void dScMgCoin_c::phase_state_play()
+{
     int i;
     for (i = 0; i < BLOCK_NUM; i++) {
         if (m_blocks[i].active != 0) {
@@ -1288,7 +1367,7 @@ void dScMgCoin_c::phase_state_play() {
     m_cleared_all = 1;
     {
         int t;
-        dScMgBase_c *g = g_mg_scene;
+        dScMgBase_c* g = g_mg_scene;
         if (g != 0) {
             t = g->m_credits;
         } else {
@@ -1302,7 +1381,8 @@ void dScMgCoin_c::phase_state_play() {
     }
 }
 
-void dScMgCoin_c::phase_state_intro() {
+void dScMgCoin_c::phase_state_intro()
+{
     if (m_prompt_blink_count == 0) {
         m_prompt_enabled = 1;
         m_prompt_blink_count = 1;
@@ -1311,9 +1391,11 @@ void dScMgCoin_c::phase_state_intro() {
     block_update_all();
 }
 
-void dScMgCoin_c::phase_state_idle() {}
+void dScMgCoin_c::phase_state_idle()
+{ }
 
-void dScMgCoin_c::start_round(int arg) {
+void dScMgCoin_c::start_round(int arg)
+{
     if (m_won_last != 0) {
         m_wins += 1;
     } else {
@@ -1330,7 +1412,8 @@ void dScMgCoin_c::start_round(int arg) {
     m_phase = PHASE_IDLE;
 }
 
-int dScMgCoin_c::Render() {
+int dScMgCoin_c::Render()
+{
     this->draw_score_player();
     this->draw_score_rival();
     this->draw_result_prompt();
@@ -1344,7 +1427,8 @@ int dScMgCoin_c::Render() {
     return 1;
 }
 
-int dScMgCoin_c::Behavior() {
+int dScMgCoin_c::Behavior()
+{
     int idx = m_phase;
     (this->*s_coin_phase_state_table[idx].pmf)();
     this->caption_update();
@@ -1354,16 +1438,18 @@ int dScMgCoin_c::Behavior() {
     return 1;
 }
 
-int dScMgCoin_c::init_resources() {
+int dScMgCoin_c::init_resources()
+{
     void *a, *b, *d;
 
     g_main_screen_layers |= DISPLAY_LAYER_BG3;
     G2_SetBG3Priority(0);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                         GX_BG_CHARBASE_0x10000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x10000
+    );
 
     a = load_file(ASSET_D_2D_MG_BG_WRECKING_CREW_NCG_BIN);
-    decompress_lz16(a, (void *)((int)G2_GetBG3CharPtr() + COIN_BG3_CHAR_OFFSET));
+    decompress_lz16(a, (void*)((int)G2_GetBG3CharPtr() + COIN_BG3_CHAR_OFFSET));
     deallocate(a);
 
     a = load_file(ASSET_D_2D_MG_BG_WRECKING_CREW_NCL_BIN);
@@ -1381,11 +1467,12 @@ int dScMgCoin_c::init_resources() {
 
     g_sub_screen_layers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3Priority(COIN_BG3_PRIORITY);
-    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                          GX_BG_CHARBASE_0x10000);
+    G2S_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x10000
+    );
 
     d = load_file(ASSET_D_2D_MG_BG_WRECKING_CREW_NCG_BIN);
-    decompress_lz16(d, ((char *)G2S_GetBG3CharPtr() + COIN_BG3_CHAR_OFFSET));
+    decompress_lz16(d, ((char*)G2S_GetBG3CharPtr() + COIN_BG3_CHAR_OFFSET));
     deallocate(d);
 
     d = load_file(ASSET_D_2D_MG_BG_WRECKING_CREW_NCL_BIN);
@@ -1416,37 +1503,39 @@ int dScMgCoin_c::init_resources() {
     return 1;
 }
 
-inline dScMgCoin_c::dScMgCoin_c() {
+inline dScMgCoin_c::dScMgCoin_c()
+{
     random_state_seed(&m_seed, 1);
 }
 
-void *d_sc_mg_coin_c_class_init() {
+void* d_sc_mg_coin_c_class_init()
+{
     return new dScMgCoin_c;
 }
 
-BaseSpawnInfo<void> g_profile_mg_coin = {d_sc_mg_coin_c_class_init, 0x17a, 0x17a};
+BaseSpawnInfo<void> g_profile_mg_coin = { d_sc_mg_coin_c_class_init, 0x17a, 0x17a };
 
 extern "C" {
-extern const unsigned char s_coin_caption_blink_times[2] = {7, 9};
-extern const unsigned char s_coin_caption_blink_sprites[2] = {2, 1};
-extern const u8 s_coin_caption_count_in_sprites[4] = {3, 4, 5, 6};
-extern const u16 s_coin_block_frame_sprites[4] = {0, 1, 2, 1};
-extern const unsigned char s_coin_caption_loop_sprites[8] = {7, 8, 9, 8, 9, 8, 9, 8};
-extern const unsigned char s_coin_caption_loop_times[8] = {10, 60, 7, 45, 6, 7, 6, 3};
-extern const u16 s_coin_block_frame_times[4] = {10, 8, 6, 8};
-extern const u16 s_coin_sparkle_angles[4] = {0xb000, 0xd000, 0x9000, 0xf000};
-extern const u16 s_coin_caption_count_in_times[4] = {30, 3, 10, 60};
-extern const int s_coin_bag_hop_vx[2] = {0xc00, -0xc00};
-extern const int s_coin_block_hop_vx[3] = {0, 0xc00, -0xc00};
-extern const int s_coin_row_y[3] = {48, 112, 176};
-extern const int s_coin_popup_y[3] = {-168, -108, -48};
-extern const int s_coin_bag_row_top_y[6] = {-168, -108, -48, 48, 112, 176};
-extern const int s_coin_bag_row_height[6] = {18, 18, 18, 26, 26, 26};
-extern const int s_coin_block_hop_row_y[6] = {-168, -108, -48, 48, 112, 176};
-extern const int s_coin_block_hop_row_height[6] = {16, 16, 16, 24, 24, 24};
-extern const int s_coin_block_wander_row_y[6] = {-168, -108, -48, 48, 112, 176};
-extern const int s_coin_block_wander_row_height[6] = {16, 16, 16, 24, 24, 24};
-extern const int s_coin_block_drop_row_y[6] = {-168, -108, -48, 48, 112, 176};
-extern const int s_coin_block_fall_row_y[6] = {-168, -108, -48, 48, 112, 176};
-extern const int s_coin_sparkle_spawn_offsets[8] = {-4, -4, 4, -4, -4, 4, 4, 4};
+extern const unsigned char s_coin_caption_blink_times[2] = { 7, 9 };
+extern const unsigned char s_coin_caption_blink_sprites[2] = { 2, 1 };
+extern const u8 s_coin_caption_count_in_sprites[4] = { 3, 4, 5, 6 };
+extern const u16 s_coin_block_frame_sprites[4] = { 0, 1, 2, 1 };
+extern const unsigned char s_coin_caption_loop_sprites[8] = { 7, 8, 9, 8, 9, 8, 9, 8 };
+extern const unsigned char s_coin_caption_loop_times[8] = { 10, 60, 7, 45, 6, 7, 6, 3 };
+extern const u16 s_coin_block_frame_times[4] = { 10, 8, 6, 8 };
+extern const u16 s_coin_sparkle_angles[4] = { 0xb000, 0xd000, 0x9000, 0xf000 };
+extern const u16 s_coin_caption_count_in_times[4] = { 30, 3, 10, 60 };
+extern const int s_coin_bag_hop_vx[2] = { 0xc00, -0xc00 };
+extern const int s_coin_block_hop_vx[3] = { 0, 0xc00, -0xc00 };
+extern const int s_coin_row_y[3] = { 48, 112, 176 };
+extern const int s_coin_popup_y[3] = { -168, -108, -48 };
+extern const int s_coin_bag_row_top_y[6] = { -168, -108, -48, 48, 112, 176 };
+extern const int s_coin_bag_row_height[6] = { 18, 18, 18, 26, 26, 26 };
+extern const int s_coin_block_hop_row_y[6] = { -168, -108, -48, 48, 112, 176 };
+extern const int s_coin_block_hop_row_height[6] = { 16, 16, 16, 24, 24, 24 };
+extern const int s_coin_block_wander_row_y[6] = { -168, -108, -48, 48, 112, 176 };
+extern const int s_coin_block_wander_row_height[6] = { 16, 16, 16, 24, 24, 24 };
+extern const int s_coin_block_drop_row_y[6] = { -168, -108, -48, 48, 112, 176 };
+extern const int s_coin_block_fall_row_y[6] = { -168, -108, -48, 48, 112, 176 };
+extern const int s_coin_sparkle_spawn_offsets[8] = { -4, -4, 4, -4, -4, 4, 4, 4 };
 }

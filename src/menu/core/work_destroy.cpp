@@ -13,7 +13,8 @@
 #include "menu/doodle/doodle_stage.h"
 #include "menu/core/menu_touch_input.h"
 
-void work_destroy(void) {
+void work_destroy(void)
+{
     int i;
 
     if (g_menu_work->states[STATES_SCREEN] != 0) {

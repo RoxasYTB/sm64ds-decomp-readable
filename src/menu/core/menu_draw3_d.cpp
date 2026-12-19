@@ -15,16 +15,17 @@
 #include "menu/core/menu_screen_fade.h"
 #include "menu/title/title_screen.h"
 
-void menu_draw3_d(void) {
-    Ov007MenuState *screen;
-    Ov007MenuState *step;
+void menu_draw3_d(void)
+{
+    Ov007MenuState* screen;
+    Ov007MenuState* step;
     int i;
     int j;
     int draw_model = 1;
     screen = g_menu_work->states[STATES_SCREEN];
     step = g_menu_work->states[STATES_STEP];
-    if (screen->current_state != SCREEN_TITLE &&
-        (screen->current_state != SCREEN_PICKER_ENTRY || step->current_state != 0)) {
+    if (screen->current_state != SCREEN_TITLE
+        && (screen->current_state != SCREEN_PICKER_ENTRY || step->current_state != 0)) {
         draw_model = 0;
     }
     g_menu_work->palette_bufs[0]->load_toon_table();
@@ -33,26 +34,26 @@ void menu_draw3_d(void) {
     G3X_SetClearColor(GX_RGB(31, 31, 31), 0, GX_RGB(31, 31, 31), GX_RGB(31, 1, 0), true);
     camera_load(1);
     switch (screen->current_state) {
-    case 0:
-        break;
-    case 1:
-        if (step->current_state == PICKER_ENTRY_RUN) {
+        case 0:
+            break;
+        case 1:
+            if (step->current_state == PICKER_ENTRY_RUN) {
+                picker_scene_draw_sprites(g_menu_work->cameras[1]);
+            }
+            break;
+        case SCREEN_PICKER_SHOW:
+        case SCREEN_PICKER_DRAW:
+        case SCREEN_PICKER_EXIT:
             picker_scene_draw_sprites(g_menu_work->cameras[1]);
-        }
-        break;
-    case SCREEN_PICKER_SHOW:
-    case SCREEN_PICKER_DRAW:
-    case SCREEN_PICKER_EXIT:
-        picker_scene_draw_sprites(g_menu_work->cameras[1]);
-        break;
-    case SCREEN_FILE_SELECT:
-        for (i = BUTTON_FILE_A; i <= BUTTON_FILE_C; i++) {
-            s16 *total = &g_menu_work->settings->star_counts[i - BUTTON_FILE_A];
-            g_menu_work->item_views[i]->draw_number(*total);
-        }
-        break;
-    case SCREEN_TITLE_RESTART:
-        break;
+            break;
+        case SCREEN_FILE_SELECT:
+            for (i = BUTTON_FILE_A; i <= BUTTON_FILE_C; i++) {
+                s16* total = &g_menu_work->settings->star_counts[i - BUTTON_FILE_A];
+                g_menu_work->item_views[i]->draw_number(*total);
+            }
+            break;
+        case SCREEN_TITLE_RESTART:
+            break;
     }
 
     if (draw_model != 0) {
@@ -70,25 +71,25 @@ void menu_draw3_d(void) {
     light_update_direction(g_menu_work->lights[0]);
     light_load(g_menu_work->lights[0]);
     switch (screen->current_state) {
-    case 0:
-        light_update_direction(g_menu_work->lights[1]);
-        light_load(g_menu_work->lights[1]);
-        break;
-    case 1:
-        if (step->current_state == PICKER_ENTRY_RUN) {
+        case 0:
+            light_update_direction(g_menu_work->lights[1]);
+            light_load(g_menu_work->lights[1]);
+            break;
+        case 1:
+            if (step->current_state == PICKER_ENTRY_RUN) {
+                picker_scene_update_display();
+            }
+            break;
+        case SCREEN_PICKER_SHOW:
+        case SCREEN_PICKER_DRAW:
+        case SCREEN_PICKER_EXIT:
             picker_scene_update_display();
-        }
-        break;
-    case SCREEN_PICKER_SHOW:
-    case SCREEN_PICKER_DRAW:
-    case SCREEN_PICKER_EXIT:
-        picker_scene_update_display();
-        break;
-    case SCREEN_FILE_SELECT:
-        mesh_scene_draw();
-        break;
-    case SCREEN_TITLE_RESTART:
-        break;
+            break;
+        case SCREEN_FILE_SELECT:
+            mesh_scene_draw();
+            break;
+        case SCREEN_TITLE_RESTART:
+            break;
     }
 
     menu_effect_update_and_draw(&g_menu_work->cameras[0]->view_matrix, 1);

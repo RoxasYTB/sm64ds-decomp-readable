@@ -12,14 +12,15 @@ struct dScDSMT_c : dScene_c {
     };
 
     graphCallback_c m_graph_callback;
-    dFdDummy_c fader;  
+    dFdDummy_c fader;
 
-    virtual ~dScDSMT_c() {}
+    virtual ~dScDSMT_c()
+    { }
 
-    virtual s32  init_resources();
-    virtual s32  cleanup_resources();
-    virtual s32  Behavior();
-    virtual s32  Render();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
     virtual void on_pending_destroy();
 };
 

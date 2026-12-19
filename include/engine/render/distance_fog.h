@@ -3,12 +3,12 @@
 #include "base_types.h"
 
 struct Fog {
-    u8  m_density[0x20];
-    u8  m_enabled;
-    u8  m_shift;
+    u8 m_density[0x20];
+    u8 m_enabled;
+    u8 m_shift;
     u16 m_offset;
     u16 m_color;
-    u8  pad_026[0x2];
+    u8 pad_026[0x2];
 #ifdef __cplusplus
     void Init(unsigned short, fx32, fx32);
 #endif

@@ -82,7 +82,7 @@ AnimFile g_pakkun_fire_ed_animation_file(ASSET_PAKKUN_FIRE_ED_BCA);
 
 extern ModelFile g_abuku_model_file;
 
-extern SharedFilePtr *const s_pkn_anim_files[6];
+extern SharedFilePtr* const s_pkn_anim_files[6];
 
 typedef void (daPkn_c::*pkn_state_pmf)();
 
@@ -92,32 +92,24 @@ pkn_state_pmf s_pkn_states[9] = {
     &daPkn_c::state_shrink, &daPkn_c::state_gone,  &daPkn_c::state_regrow,
 };
 
-extern void play_bank3_sound_at_position(u32 id, const Vector3 *pos);
+extern void play_bank3_sound_at_position(u32 id, const Vector3* pos);
 
-extern const u8 s_pose_bones[8] = {0, 3, 4, 5, 6, 0, 0, 0};
-SharedFilePtr *const s_pkn_anim_files[6] = {
-    &g_pakkun_attack_animation_file, &g_pakkun_dead_animation_file, &g_pakkun_sleep_animation_file,
+extern const u8 s_pose_bones[8] = { 0, 3, 4, 5, 6, 0, 0, 0 };
+SharedFilePtr* const s_pkn_anim_files[6] = {
+    &g_pakkun_attack_animation_file,     &g_pakkun_dead_animation_file, &g_pakkun_sleep_animation_file,
     &g_pakkun_sleep_loop_animation_file, &g_pakkun_fire_animation_file, &g_pakkun_fire_ed_animation_file,
 };
-extern const int s_die_slide_curve[5] = {0x78, 0x70, 0x40, 0x10, 0};
-extern const int s_die_unused_curve[5] = {-8, -0x20, -0x30, -0x40, -0x40};
-extern const int s_die_rise_curve[10] = {0x40, 0x80, 0xc0, 0xd0, 0xd0,
-                                            0xd0, 0xd0, 0xc8, 0xc0, 0xc0};
+extern const int s_die_slide_curve[5] = { 0x78, 0x70, 0x40, 0x10, 0 };
+extern const int s_die_unused_curve[5] = { -8, -0x20, -0x30, -0x40, -0x40 };
+extern const int s_die_rise_curve[10] = { 0x40, 0x80, 0xc0, 0xd0, 0xd0, 0xd0, 0xd0, 0xc8, 0xc0, 0xc0 };
 
-daPkn_c *da_pkn_c_class_init() {
+daPkn_c* da_pkn_c_class_init()
+{
     return new daPkn_c();
 }
 
-SpawnInfo<daPkn_c> g_profile_pakun = {
-    da_pkn_c_class_init,
-    0x00fa,
-    0x006c,
-    0x10000002,
-    0x64000,
-    0xc8000,
-    0x1000000,
-    0x1000000
-};
+SpawnInfo<daPkn_c> g_profile_pakun
+        = { da_pkn_c_class_init, 0x00fa, 0x006c, 0x10000002, 0x64000, 0xc8000, 0x1000000, 0x1000000 };
 
 int daPkn_c::init_resources()
 {
@@ -128,13 +120,15 @@ int daPkn_c::init_resources()
     load_blue_coin_model();
     dExtSimpleModel_c::load_file(g_pakkun_model_model_file);
     dExtSimpleModel_c::load_file(g_abuku_model_file);
-    if (m_anm_model.set_file((BMDFile *)g_pakkun_model_model_file.file_ptr, 1, -1) == 0)
+    if (m_anm_model.set_file((BMDFile*)g_pakkun_model_model_file.file_ptr, 1, -1) == 0)
         return 0;
-    if (m_model.set_file((BMDFile *)g_abuku_model_file.file_ptr, 1, -1) == 0)
+    if (m_model.set_file((BMDFile*)g_abuku_model_file.file_ptr, 1, -1) == 0)
         return 0;
     md_cc_ac_c1.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, PKN_VULN_FLAGS);
     md_cc_ac_c2.Init(this, FX32_CONST(130), FX32_CONST(100), DCC_CHAR_MOVEMENT, PKN_VULN_FLAGS);
-    v.x = 0; v.y = 0; v.z = 0;
+    v.x = 0;
+    v.y = 0;
+    v.z = 0;
     md_cc_ac_pos_c.Init(this, v, FX32_CONST(70), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
@@ -153,7 +147,7 @@ int daPkn_c::init_resources()
     m_head_clsn_offset.y = m_pos.y;
     m_head_clsn_offset.z = m_pos.z;
     {
-        Vector3 *home = &m_head_clsn_offset;
+        Vector3* home = &m_head_clsn_offset;
         m_home_pos = *home;
 
         int ang = (u16)m_angle.y >> 4;
@@ -171,7 +165,7 @@ int daPkn_c::init_resources()
     m_particle_handle2 = 0;
     m_particle_handle = m_particle_handle2;
     m_loop_sound_handle = 0;
-    m_anm_model.set_anim((BCAFile *)g_pakkun_sleep_loop_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_pakkun_sleep_loop_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -234,8 +228,7 @@ int daPkn_c::Render()
 }
 
 void daPkn_c::on_pending_destroy()
-{
-}
+{ }
 
 int daPkn_c::cleanup_resources()
 {
@@ -255,7 +248,7 @@ void daPkn_c::state_wait()
     m_scale.z = FX32_ONE;
     m_clsn_enabled = 1;
     m_flags |= PKN_FLAGS_BASE;
-    m_anm_model.set_anim((BCAFile *)g_pakkun_sleep_loop_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_pakkun_sleep_loop_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     if (m_player_dist < FX32_CONST(1200))
         m_state = STATE_SLEEP;
     check_hits();
@@ -265,17 +258,19 @@ void daPkn_c::state_sleep()
 {
     m_clsn_enabled = 1;
     if (m_anm_model.Finished() || m_anm_model.will_hit_frame(0))
-        m_anm_model.set_anim((BCAFile *)g_pakkun_sleep_loop_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_pakkun_sleep_loop_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     int thr = (m_player_airborne != 0) ? FX32_CONST(300) : FX32_CONST(400);
     if (m_player_dist < thr && player_moving_fast()) {
-        m_anm_model.set_anim((BCAFile *)g_pakkun_sleep_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_pakkun_sleep_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         m_state = STATE_WAKE;
         play_bank3_sound_at_position(NCS_SE_SCT_PKF_AWAKE, &m_cam_space_pos);
         Particle::System::new_simple(PTCL_PIRANHA_WAKE_A, m_bubble_pos.x, m_bubble_pos.y, m_bubble_pos.z);
         Particle::System::new_simple(PTCL_PIRANHA_WAKE_B, m_bubble_pos.x, m_bubble_pos.y, m_bubble_pos.z);
         return;
     }
-    m_loop_sound_handle = Sound::play_long(m_loop_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_PKF_SLEEP_LV, m_cam_space_pos, 0);
+    m_loop_sound_handle = Sound::play_long(
+            m_loop_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_PKF_SLEEP_LV, m_cam_space_pos, 0
+    );
     if (m_player_dist < FX32_CONST(850)) {
         Sound::play_sub(NCS_BGM_PUKKUN, 0, SOUND_VOLUME_MAX, PKN_BGM_FADE_RATE, 0);
         m_sub_sound_faded_out = 0;
@@ -286,25 +281,27 @@ void daPkn_c::state_sleep()
     check_hits();
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-static inline int is_actor_id(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
 void daPkn_c::state_bite()
 {
-    dActor_c *actor;
+    dActor_c* actor;
     u32 flags;
     Vector3 pos1;
     Vector3 pos2;
 
     m_clsn_enabled = 1;
 
-    if (m_anm_model.will_hit_frame(PKN_BITE_FRAME_1) || m_anm_model.will_hit_frame(PKN_BITE_FRAME_2) ||
-        m_anm_model.will_hit_frame(PKN_BITE_FRAME_3) || m_anm_model.will_hit_frame(PKN_BITE_FRAME_4)) {
+    if (m_anm_model.will_hit_frame(PKN_BITE_FRAME_1) || m_anm_model.will_hit_frame(PKN_BITE_FRAME_2)
+        || m_anm_model.will_hit_frame(PKN_BITE_FRAME_3) || m_anm_model.will_hit_frame(PKN_BITE_FRAME_4)) {
         play_bank3_sound_at(NCS_SE_SCT_PKF_ATTACK, &m_cam_space_pos);
     }
 
@@ -330,20 +327,20 @@ void daPkn_c::state_bite()
             if (is_player_actor(actor)) {
                 flags = md_cc_ac_c1.hit_flags;
                 if (flags & DCC_MEGA_CHARACTER) {
-                    ((daPly_c *)actor)->inc_mega_kill_count();
+                    ((daPly_c*)actor)->inc_mega_kill_count();
                     play_bank3_sound_at_position(NCS_SE_SCT_HIT_SMALL, &m_cam_space_pos);
                     die();
                     return;
                 }
-                if (((daPly_c *)actor)->m_is_metal != 0) {
+                if (((daPly_c*)actor)->m_is_metal != 0) {
                     die();
                     return;
                 }
-                if (((daPly_c *)actor)->m_is_vanish == 0) {
+                if (((daPly_c*)actor)->m_is_vanish == 0) {
                     pos1.x = m_pos.x;
                     pos1.y = m_pos.y;
                     pos1.z = m_pos.z;
-                    ((daPly_c *)actor)->Hurt(pos1, PKN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                    ((daPly_c*)actor)->Hurt(pos1, PKN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     return;
                 }
                 if ((flags & DCC_FIRE) == 0)
@@ -365,12 +362,12 @@ void daPkn_c::state_bite()
         if (actor != 0) {
             if (is_player_actor(actor)) {
                 if ((md_cc_ac_c1.hit_flags & DCC_MEGA_CHARACTER) != 0) {
-                    ((daPly_c *)actor)->inc_mega_kill_count();
+                    ((daPly_c*)actor)->inc_mega_kill_count();
                     play_bank3_sound_at_position(NCS_SE_SCT_HIT_SMALL, &m_cam_space_pos);
                     die();
                     return;
                 }
-                if (((daPly_c *)actor)->m_is_metal != 0) {
+                if (((daPly_c*)actor)->m_is_metal != 0) {
                     die();
                     return;
                 }
@@ -396,28 +393,29 @@ void daPkn_c::state_bite()
     if (!is_player_actor(actor))
         return;
     if ((md_cc_ac_pos_c.hit_flags & DCC_MEGA_CHARACTER) != 0) {
-        ((daPly_c *)actor)->inc_mega_kill_count();
+        ((daPly_c*)actor)->inc_mega_kill_count();
         play_bank3_sound_at_position(NCS_SE_SCT_HIT_SMALL, &m_cam_space_pos);
         die();
         return;
     }
-    if (((daPly_c *)actor)->m_is_metal != 0)
+    if (((daPly_c*)actor)->m_is_metal != 0)
         return;
     pos2.x = m_pos.x;
     pos2.y = m_pos.y;
     pos2.z = m_pos.z;
-    ((daPly_c *)actor)->Hurt(pos2, PKN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c*)actor)->Hurt(pos2, PKN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 void daPkn_c::state_wake()
 {
     Sound::play_sub(NCS_BGM_PUKKUN, SOUND_VOLUME_MAX, 0, FX32_CONST(12.7), 0);
-    if (check_hits() != 0) return;
+    if (check_hits() != 0)
+        return;
     if (m_state_timer <= PKN_STATE_WAKE_STATE_TIMER_FRAMES_LIMIT)
         return;
     if (!m_anm_model.Finished())
         return;
-    m_anm_model.set_anim((BCAFile *)g_pakkun_attack_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_pakkun_attack_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_state = STATE_BITE;
 }
 
@@ -425,7 +423,7 @@ void daPkn_c::state_doze()
 {
     m_clsn_enabled = 1;
     if (m_anm_model.Finished()) {
-        m_anm_model.set_anim((BCAFile *)g_pakkun_sleep_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_pakkun_sleep_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         m_state = STATE_SLEEP;
     } else {
         int thresh = (m_player_airborne != 0) ? FX32_CONST(300) : FX32_CONST(400);
@@ -451,8 +449,9 @@ void daPkn_c::state_die()
         pos.x += s_die_slide_curve[m_state_timer] * FX_SinIdx((u16)m_angle.y >> 4);
         pos.z += s_die_slide_curve[m_state_timer] * FX_CosIdx((u16)m_angle.y >> 4);
         pos.y += s_die_rise_curve[m_state_timer] << 12;
-        m_particle_handle = Particle::System::New(m_particle_handle, PTCL_PIRANHA_DEATH_BURST, pos.x,
-                                                pos.y, pos.z, 0, 0);
+        m_particle_handle = Particle::System::New(
+                m_particle_handle, PTCL_PIRANHA_DEATH_BURST, pos.x, pos.y, pos.z, 0, 0
+        );
     }
     if (m_anm_model.Finished() == 0)
         return;
@@ -472,10 +471,12 @@ void daPkn_c::state_shrink()
         scale = FX32_CONST(1.0);
     }
 
-    m_particle_handle = Particle::System::New(m_particle_handle, PTCL_PIRANHA_DEATH_SMOKE_A, m_pos.x,
-                                            m_pos.y + FX32_CONST(30), m_pos.z, 0, 0);
-    m_particle_handle2 = Particle::System::New(m_particle_handle2, PTCL_PIRANHA_DEATH_SMOKE_B, m_pos.x,
-                                             m_pos.y + FX32_CONST(30), m_pos.z, 0, 0);
+    m_particle_handle = Particle::System::New(
+            m_particle_handle, PTCL_PIRANHA_DEATH_SMOKE_A, m_pos.x, m_pos.y + FX32_CONST(30), m_pos.z, 0, 0
+    );
+    m_particle_handle2 = Particle::System::New(
+            m_particle_handle2, PTCL_PIRANHA_DEATH_SMOKE_B, m_pos.x, m_pos.y + FX32_CONST(30), m_pos.z, 0, 0
+    );
 
     if (scale > 0) {
         scale = scale - PKN_SHRINK_STEP;
@@ -496,11 +497,12 @@ void daPkn_c::state_shrink()
 void daPkn_c::state_gone()
 {
     m_clsn_enabled = 0;
-    if (m_player_dist <= FX32_CONST(1200)) return;
+    if (m_player_dist <= FX32_CONST(1200))
+        return;
     m_state = STATE_REGROW;
     m_particle_handle2 = 0;
     m_particle_handle = m_particle_handle2;
-    m_anm_model.set_anim((BCAFile *)g_pakkun_sleep_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_pakkun_sleep_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 }
 
 void daPkn_c::state_regrow()
@@ -525,9 +527,9 @@ void daPkn_c::track_closest_player()
 {
     Vector3 v;
     m_closest_player = closest_player();
-    daPly_c *p = m_closest_player;
+    daPly_c* p = m_closest_player;
     if (p != 0) {
-        Vector3 *pos = &p->m_pos;
+        Vector3* pos = &p->m_pos;
         v.x = pos->x;
         v.y = pos->y;
         v.z = pos->z;
@@ -542,8 +544,9 @@ void daPkn_c::track_closest_player()
 
 int daPkn_c::player_moving_fast()
 {
-    daPly_c *p = m_closest_player;
-    if (p == 0) return 0;
+    daPly_c* p = m_closest_player;
+    if (p == 0)
+        return 0;
     if (p->m_speed.y > FX32_CONST(10))
         return 1;
     return p->m_horz_speed > FX32_CONST(10);
@@ -551,13 +554,13 @@ int daPkn_c::player_moving_fast()
 
 int daPkn_c::check_hits()
 {
-    daPly_c *actor;
+    daPly_c* actor;
     u32 flags;
     u32 id;
 
     id = md_cc_ac_c1.other_owner;
     if (id != 0) {
-        actor = static_cast<daPly_c *>(dActor_c::find_with_id(id));
+        actor = static_cast<daPly_c*>(dActor_c::find_with_id(id));
         if (actor != 0) {
             if (is_player_actor(actor)) {
                 flags = md_cc_ac_c1.hit_flags & PKN_HIT_MASK;
@@ -579,7 +582,9 @@ int daPkn_c::check_hits()
                     v.y = m_pos.y;
                     v.z = m_pos.z;
                     actor->Hurt(v, PKN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
-                    m_anm_model.set_anim((BCAFile *)g_pakkun_sleep_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+                    m_anm_model.set_anim(
+                            (BCAFile*)g_pakkun_sleep_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+                    );
                     m_anm_model.set_flags(ANIM_PLAY_ONCE);
                     m_state = STATE_WAKE;
                     play_bank3_sound_at_position(NCS_SE_SCT_PKF_AWAKE, &m_cam_space_pos);
@@ -597,7 +602,7 @@ int daPkn_c::check_hits()
 
     id = md_cc_ac_c2.other_owner;
     if (id != 0) {
-        actor = static_cast<daPly_c *>(dActor_c::find_with_id(id));
+        actor = static_cast<daPly_c*>(dActor_c::find_with_id(id));
         if (actor != 0) {
             if (is_player_actor(actor)) {
                 flags = md_cc_ac_c2.hit_flags & PKN_HIT_MASK;
@@ -649,7 +654,7 @@ void daPkn_c::update_pose()
     ang.y = 0;
     ang.z = 0;
     {
-        ModelBone *bones = m_anm_model.data.bones;
+        ModelBone* bones = m_anm_model.data.bones;
         for (i = 0; i < PKN_NUM_POSE_BONES; i++)
             ang.y += (s16)bones[s_pose_bones[i]].rot_y;
     }
@@ -701,7 +706,7 @@ s32 daPkn_c::on_aimed_at_with_egg()
 void daPkn_c::enter_lunge(int frame)
 {
     m_state = STATE_BITE;
-    m_anm_model.set_anim((BCAFile *)g_pakkun_attack_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_pakkun_attack_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_anm_model.curr_frame = (u16)frame << 12;
 }
 
@@ -709,7 +714,7 @@ void daPkn_c::die()
 {
     play_bank3_sound_at(NCS_SE_SCT_PKF_DOWN, &m_cam_space_pos);
     m_state = STATE_DIE;
-    m_anm_model.set_anim((BCAFile *)g_pakkun_dead_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_pakkun_dead_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 }
 
 u32 s_pkn_bss_tail[6];

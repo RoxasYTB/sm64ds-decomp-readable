@@ -40,21 +40,25 @@ extern u8 g_msg_box_open;
 
 #pragma defer_codegen off
 
-daObjCloset_c::~daObjCloset_c() {}
+daObjCloset_c::~daObjCloset_c()
+{ }
 
-s32 daObjCloset_c::cleanup_resources() {
+s32 daObjCloset_c::cleanup_resources()
+{
     return 1;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == PLAYER_ACTOR;
 }
 
-s32 daObjCloset_c::Behavior() {
+s32 daObjCloset_c::Behavior()
+{
     Vector3 self_pos, front_pos, player_pos;
     Vector3 actorPos;
     Vector3 collider_pos;
-    daPly_c *target = m_talking_player;
+    daPly_c* target = m_talking_player;
 
     if (target) {
         self_pos = m_pos;
@@ -62,52 +66,52 @@ s32 daObjCloset_c::Behavior() {
         front_pos.x += FX_MUL(FX_SinIdx((u16)m_angle.y >> 4), FRONT_REACH);
         front_pos.z += FX_MUL(FX_CosIdx((u16)m_angle.y >> 4), FRONT_REACH);
         {
-            const Vector3 &ply_pos = target->m_pos;
+            const Vector3& ply_pos = target->m_pos;
             player_pos = ply_pos;
         }
 
         switch (target->get_talk_state()) {
-        case PLAYER_TALK_STARTING: {
-            short facing = (m_angle.y + HALF_TURN);
-            if (approach_linear(target->m_angle.y, facing, TURN_STEP) != 0) {
-                mMessageID = MENU_MESSAGE;
-                Message::prepare_talk();
-                target->show_message2(*this, (s16)mMessageID, 0, 1, 0);
+            case PLAYER_TALK_STARTING: {
+                short facing = (m_angle.y + HALF_TURN);
+                if (approach_linear(target->m_angle.y, facing, TURN_STEP) != 0) {
+                    mMessageID = MENU_MESSAGE;
+                    Message::prepare_talk();
+                    target->show_message2(*this, (s16)mMessageID, 0, 1, 0);
+                }
+                break;
             }
-            break;
-        }
-        case PLAYER_TALK_ACTIVE:
-            break;
-        default: {
-            u8 result = g_msg_choice_result;
-            if (mMessageID == MENU_MESSAGE) {
-                if (result == kResultFinish) {
-                    if (m_sound_started == 0) {
-                        sound_play_bank2_2_d(MENU_JINGLE);
-                        m_sound_started = 1;
-                    }
-                    if (target->has_finished_talking() != 0) {
-                        Message::end_talk();
+            case PLAYER_TALK_ACTIVE:
+                break;
+            default: {
+                u8 result = g_msg_choice_result;
+                if (mMessageID == MENU_MESSAGE) {
+                    if (result == kResultFinish) {
+                        if (m_sound_started == 0) {
+                            sound_play_bank2_2_d(MENU_JINGLE);
+                            m_sound_started = 1;
+                        }
+                        if (target->has_finished_talking() != 0) {
+                            Message::end_talk();
+                            m_talking_player = 0;
+                            m_sound_started = 0;
+                        }
+                    } else if (result == RESULT_SAVING) {
+                        if (m_sound_started == 0) {
+                            sound_play_bank2_2_d(SAVE_JINGLE);
+                            m_sound_started = 1;
+                        }
+                        Message::display_saving(SAVING_MESSAGE);
+                    } else if (g_msg_box_open == 0) {
+                        start_minigame_menu(1);
                         m_talking_player = 0;
                         m_sound_started = 0;
                     }
-                } else if (result == RESULT_SAVING) {
-                    if (m_sound_started == 0) {
-                        sound_play_bank2_2_d(SAVE_JINGLE);
-                        m_sound_started = 1;
-                    }
-                    Message::display_saving(SAVING_MESSAGE);
-                } else if (g_msg_box_open == 0) {
-                    start_minigame_menu(1);
+                } else {
                     m_talking_player = 0;
                     m_sound_started = 0;
                 }
-            } else {
-                m_talking_player = 0;
-                m_sound_started = 0;
+                break;
             }
-            break;
-        }
         }
     } else {
         int i;
@@ -115,7 +119,7 @@ s32 daObjCloset_c::Behavior() {
             if ((m_colliders[i].hit_flags & TOUCHED) == 0)
                 continue;
             u32 id = m_colliders[i].other_owner;
-            dActor_c *actor = dActor_c::find_with_id(id);
+            dActor_c* actor = dActor_c::find_with_id(id);
             if (actor == 0)
                 continue;
             if (!is_player_actor(actor))
@@ -123,14 +127,14 @@ s32 daObjCloset_c::Behavior() {
             short angle_to_actor;
             int diff;
             {
-                const Vector3 &ap = actor->m_pos;
+                const Vector3& ap = actor->m_pos;
                 actorPos = ap;
             }
             angle_to_actor = vec3_horz_angle(&m_pos, &actorPos);
             diff = AngleDiff(angle_to_actor, m_angle.y);
             if (diff < QUARTER_TURN) {
-                if (((daPly_c *)actor)->start_talk(*this, 0) != 0) {
-                    m_talking_player = (daPly_c *)actor;
+                if (((daPly_c*)actor)->start_talk(*this, 0) != 0) {
+                    m_talking_player = (daPly_c*)actor;
                     break;
                 }
             }
@@ -156,12 +160,14 @@ s32 daObjCloset_c::Behavior() {
     return 1;
 }
 
-s32 daObjCloset_c::init_resources() {
+s32 daObjCloset_c::init_resources()
+{
     for (int i = 0; i < CYLINDER_COUNT; i++)
         m_colliders[i].Init(this, m_pos, CYLINDER_RADIUS, CYLINDER_HEIGHT, CYLINDER_FLAGS, 0);
     return 1;
 }
 
-daObjCloset_c *da_obj_closet_c_class_init() {
+daObjCloset_c* da_obj_closet_c_class_init()
+{
     return new daObjCloset_c();
 }

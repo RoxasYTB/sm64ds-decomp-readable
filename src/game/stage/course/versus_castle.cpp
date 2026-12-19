@@ -35,171 +35,187 @@ extern CLPSBlock192 s_vs_main_clps;
 extern SimpleEntry s_vs_main_area0_simple_objects[25];
 extern StandardEntry s_vs_main_area0_objects[15];
 
-s16 s_vs_main_minimap_scales[1] = {0x0bea};
+s16 s_vs_main_minimap_scales[1] = { 0x0bea };
 
-u16 s_vs_main_minimap_tiles[1] = {0x8801};
+u16 s_vs_main_minimap_tiles[1] = { 0x8801 };
 
 const u16 s_vs_main_area0_tex_anim_rotations[2] = {
     0x0000,
     0x0000,
 };
 
-int s_vs_main_star_camera[1] = {0x00000004};
+int s_vs_main_star_camera[1] = { 0x00000004 };
 
-const fx32 s_vs_main_area0_tex_anim_scales[1] = {0x00001000};
+const fx32 s_vs_main_area0_tex_anim_scales[1] = { 0x00001000 };
 
-ObjTable s_vs_main_area0_obj_table = {0x0002, {0x00, 0x00}, &s_vs_main_area0_obj_sub_tables[0]};
+ObjTable s_vs_main_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_vs_main_area0_obj_sub_tables[0] };
 
-ObjTable s_vs_main_obj_table = {0x0007, {0x00, 0x00}, &s_vs_main_obj_sub_tables[0]};
+ObjTable s_vs_main_obj_table = { 0x0007, { 0x00, 0x00 }, &s_vs_main_obj_sub_tables[0] };
 
 char s_vs_main_area0_tex_anim_material_name0[] = "water_mat";
 
 struct PathDef s_vs_main_paths[2] = {
-    {0x0000, 0x02, 0xff, 0xff, 0x7f},
-    {0x0002, 0x1c, 0xff, 0xff, 0xff},
+    { 0x0000, 0x02, 0xff, 0xff, 0x7f },
+    { 0x0002, 0x1c, 0xff, 0xff, 0xff },
 };
 
 Area s_vs_main_areas[1] = {
-    {(struct ObjTable *)&s_vs_main_area0_obj_table, &s_vs_main_area0_tex_anim, 0x00, {0x00, 0x98, 0x3a}}};
+    { (struct ObjTable*)&s_vs_main_area0_obj_table, &s_vs_main_area0_tex_anim, 0x00, { 0x00, 0x98, 0x3a } }
+};
 
 char s_vs_main_area0_tex_anim_material_name1[] = "water_sl_mat";
 
-ViewEntry s_vs_main_views[1] = {
-    {0x02, 0xff, (s16)0xfb50, 0x028a, 0x1d4c, {0x00, 0x00}, (s16)0x8000, 0x0000}};
+ViewEntry s_vs_main_views[1]
+        = { { 0x02, 0xff, (s16)0xfb50, 0x028a, 0x1d4c, { 0x00, 0x00 }, (s16)0x8000, 0x0000 } };
 
 ObjSubTable s_vs_main_area0_obj_sub_tables[2] = {
-    {LVL_OBJ_STANDARD, 15, {0, 0}, &s_vs_main_area0_objects[0]},
-    {LVL_OBJ_SIMPLE, 25, {0, 0}, &s_vs_main_area0_simple_objects[0]},
+    { LVL_OBJ_STANDARD, 15, { 0, 0 }, &s_vs_main_area0_objects[0] },
+    { LVL_OBJ_SIMPLE, 25, { 0, 0 }, &s_vs_main_area0_simple_objects[0] },
 };
 
-BTAFile s_vs_main_area0_tex_anim = {0x005b,
-                                0,
-                                (fx32 *)&s_vs_main_area0_tex_anim_scales[0],
-                                (u16 *)&s_vs_main_area0_tex_anim_rotations[0],
-                                (fx32 *)&s_vs_main_area0_tex_anim_translations[0],
-                                0x0002,
-                                0,
-                                (BTAMaterialRecord *)&s_vs_main_area0_tex_anim_materials[0]};
+BTAFile s_vs_main_area0_tex_anim = { 0x005b,
+                                     0,
+                                     (fx32*)&s_vs_main_area0_tex_anim_scales[0],
+                                     (u16*)&s_vs_main_area0_tex_anim_rotations[0],
+                                     (fx32*)&s_vs_main_area0_tex_anim_translations[0],
+                                     0x0002,
+                                     0,
+                                     (BTAMaterialRecord*)&s_vs_main_area0_tex_anim_materials[0] };
 
-LevelRec s_vs_main_level_info = {(struct CLPSBlock *)&s_vs_main_clps,
-                                (struct ObjTable *)&s_vs_main_obj_table,
-                                FILE_VS_MAIN_ALL_BMD,
-                                FILE_VS_MAIN_KCL,
-                                FILE_VS_MAIN_ICG_BIN,
-                                FILE_VS_MAIN_ICL_BIN,
-                                (struct Area *)&s_vs_main_areas[0],
-                                0x01,
-                                0x00,
-                                0x0640,
-                                0x0000001f};
+LevelRec s_vs_main_level_info = { (struct CLPSBlock*)&s_vs_main_clps,
+                                  (struct ObjTable*)&s_vs_main_obj_table,
+                                  FILE_VS_MAIN_ALL_BMD,
+                                  FILE_VS_MAIN_KCL,
+                                  FILE_VS_MAIN_ICG_BIN,
+                                  FILE_VS_MAIN_ICL_BIN,
+                                  (struct Area*)&s_vs_main_areas[0],
+                                  0x01,
+                                  0x00,
+                                  0x0640,
+                                  0x0000001f };
 
 ObjSubTable s_vs_main_obj_sub_tables[7] = {
-    {LVL_OBJ_PATH_NODE, 30, {0, 0}, &s_vs_main_path_nodes[0]},
-    {LVL_OBJ_PATH, 2, {0, 0}, &s_vs_main_paths[0]},
-    {LVL_OBJ_VIEW, 1, {0, 0}, &s_vs_main_views[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_vs_main_minimap_tiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_vs_main_entrances[0]},
-    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &s_vs_main_minimap_scales[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_vs_main_star_camera[0]},
+    { LVL_OBJ_PATH_NODE, 30, { 0, 0 }, &s_vs_main_path_nodes[0] },
+    { LVL_OBJ_PATH, 2, { 0, 0 }, &s_vs_main_paths[0] },
+    { LVL_OBJ_VIEW, 1, { 0, 0 }, &s_vs_main_views[0] },
+    { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_vs_main_minimap_tiles[0] },
+    { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_vs_main_entrances[0] },
+    { LVL_OBJ_MINIMAP_SCALE, 1, { 0, 0 }, &s_vs_main_minimap_scales[0] },
+    { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_vs_main_star_camera[0] },
 };
 
 const BTAMaterialRecord s_vs_main_area0_tex_anim_materials[2] = {
-    {0xffff,
-     0x0000,
-     (char *)&s_vs_main_area0_tex_anim_material_name0[0],
-     {0x0001, 0x0000},
-     {0x0001, 0x0000},
-     {0x0001, 0x0000},
-     {0x005b, 0x0000},
-     {0x005b, 0x0000}},
-    {0xffff,
-     0x0000,
-     (char *)&s_vs_main_area0_tex_anim_material_name1[0],
-     {0x0001, 0x0000},
-     {0x0001, 0x0000},
-     {0x0001, 0x0000},
-     {0x005b, 0x005b},
-     {0x005b, 0x005b}},
+    { 0xffff,
+      0x0000,
+      (char*)&s_vs_main_area0_tex_anim_material_name0[0],
+      { 0x0001, 0x0000 },
+      { 0x0001, 0x0000 },
+      { 0x0001, 0x0000 },
+      { 0x005b, 0x0000 },
+      { 0x005b, 0x0000 } },
+    { 0xffff,
+      0x0000,
+      (char*)&s_vs_main_area0_tex_anim_material_name1[0],
+      { 0x0001, 0x0000 },
+      { 0x0001, 0x0000 },
+      { 0x0001, 0x0000 },
+      { 0x005b, 0x005b },
+      { 0x005b, 0x005b } },
 };
 
 StandardEntry s_vs_main_entrances[4] = {
-    {0x0000, (s16)0xfb50, 0x00fe, 0x1a90, 0x0000, (s16)0x8000, 0x0000, 0x0000},
-    {0x0000, (s16)0xfa95, 0x00fe, 0x1a0b, 0x0000, (s16)0x8000, 0x0000, 0x0000},
-    {0x0000, (s16)0xfc25, 0x00fe, 0x19a7, 0x0000, (s16)0x8000, 0x0000, 0x0000},
-    {0x0000, (s16)0xf9cd, 0x00fe, 0x1943, 0x0000, (s16)0x8000, 0x0000, 0x0000},
+    { 0x0000, (s16)0xfb50, 0x00fe, 0x1a90, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
+    { 0x0000, (s16)0xfa95, 0x00fe, 0x1a0b, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
+    { 0x0000, (s16)0xfc25, 0x00fe, 0x19a7, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
+    { 0x0000, (s16)0xf9cd, 0x00fe, 0x1943, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
 };
 
 PathNode s_vs_main_path_nodes[30] = {
-    {0x0ad2, 0x00af, 0x14ac},      {0x0dba, 0x00af, 0x1659},      {(s16)0xebd1, 0x01ce, 0x02c2},
-    {(s16)0xed7f, 0x01a8, 0x097a}, {(s16)0xf075, 0x01c0, 0x0b52}, {(s16)0xf413, 0x0211, 0x0bc2},
-    {(s16)0xf99a, 0x02b9, 0x08ea}, {0x005e, 0x0378, 0x090c},      {0x06b1, 0x0249, 0x08f3},
-    {0x0cde, 0x01ef, 0x06ba},      {0x11e5, 0x01ef, 0x06ba},      {0x12b9, 0x01ee, 0x064b},
-    {0x1463, 0x01ce, (s16)0xfffe}, {0x11f7, 0x0277, (s16)0xf99d}, {0x1368, 0x02a0, (s16)0xf64e},
-    {0x16b9, 0x0326, (s16)0xf5d8}, {0x19b2, 0x036f, (s16)0xf7e4}, {0x1a79, 0x031d, (s16)0xfb8d},
-    {0x18aa, 0x024e, 0x02ac},      {0x11d6, 0x01ef, 0x06c1},      {0x0cdf, 0x01ef, 0x06b8},
-    {0x083c, 0x01d4, 0x08ef},      {0x005d, 0x0378, 0x08f5},      {(s16)0xf7d3, 0x0261, 0x08fc},
-    {(s16)0xeca9, 0x01bb, 0x07a9}, {(s16)0xe902, 0x01a0, 0x06bf}, {(s16)0xe6c3, 0x0197, 0x04d4},
-    {(s16)0xe6c4, 0x01b1, 0x027d}, {(s16)0xe825, 0x01c7, 0x0111}, {(s16)0xea3e, 0x01cc, 0x0143},
+    { 0x0ad2, 0x00af, 0x14ac },      { 0x0dba, 0x00af, 0x1659 },      { (s16)0xebd1, 0x01ce, 0x02c2 },
+    { (s16)0xed7f, 0x01a8, 0x097a }, { (s16)0xf075, 0x01c0, 0x0b52 }, { (s16)0xf413, 0x0211, 0x0bc2 },
+    { (s16)0xf99a, 0x02b9, 0x08ea }, { 0x005e, 0x0378, 0x090c },      { 0x06b1, 0x0249, 0x08f3 },
+    { 0x0cde, 0x01ef, 0x06ba },      { 0x11e5, 0x01ef, 0x06ba },      { 0x12b9, 0x01ee, 0x064b },
+    { 0x1463, 0x01ce, (s16)0xfffe }, { 0x11f7, 0x0277, (s16)0xf99d }, { 0x1368, 0x02a0, (s16)0xf64e },
+    { 0x16b9, 0x0326, (s16)0xf5d8 }, { 0x19b2, 0x036f, (s16)0xf7e4 }, { 0x1a79, 0x031d, (s16)0xfb8d },
+    { 0x18aa, 0x024e, 0x02ac },      { 0x11d6, 0x01ef, 0x06c1 },      { 0x0cdf, 0x01ef, 0x06b8 },
+    { 0x083c, 0x01d4, 0x08ef },      { 0x005d, 0x0378, 0x08f5 },      { (s16)0xf7d3, 0x0261, 0x08fc },
+    { (s16)0xeca9, 0x01bb, 0x07a9 }, { (s16)0xe902, 0x01a0, 0x06bf }, { (s16)0xe6c3, 0x0197, 0x04d4 },
+    { (s16)0xe6c4, 0x01b1, 0x027d }, { (s16)0xe825, 0x01c7, 0x0111 }, { (s16)0xea3e, 0x01cc, 0x0143 },
 };
 
 CLPSBlock192 s_vs_main_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0016,
-    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
-     {CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 9, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 3, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH},
-     {CLPS_W0(0, 3, 3, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 8, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 2, 8, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
-     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH},
-     {CLPS_W0(0, 3, 5, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 2, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
-     {CLPS_W0(0, 3, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
-     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 1, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 1, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
-     {CLPS_W0(0, 3, 1, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 9, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 3, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH },
+      { CLPS_W0(0, 3, 3, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 8, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 2, 8, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 3, 5, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      { CLPS_W0(0, 2, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 3, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 0, 1, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 3, 1, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH },
+      { CLPS_W0(0, 3, 1, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
 SimpleEntry s_vs_main_area0_simple_objects[25] = {
-    {0xfe29, (s16)0xe882, 0x016d, (s16)0xfd27},
-    {0xfe29, (s16)0xea08, 0x015c, 0x02e5},
-    {0xfe29, (s16)0xeec9, 0x0164, 0x087c},
-    {0xfe29, (s16)0xf583, 0x0227, 0x0f34},
-    {0xfe29, (s16)0xf9d7, 0x02c3, 0x0f12},
-    {0xfe29, (s16)0xf8bd, 0x01c1, 0x1286},
-    {0xfe29, 0x05a7, 0x0133, 0x0ea2},
-    {0xfe29, 0x09ba, 0x011d, 0x0a06},
-    {0xfe29, 0x15e3, 0x0190, 0x02d1},
-    {0xfe29, 0x173f, 0x0231, (s16)0xfc1b},
-    {0xfe29, 0x15a2, 0x0283, (s16)0xf7dd},
-    {0xfe29, 0x17b5, 0x02f2, (s16)0xf4a9},
-    {0xe343, (s16)0xe4b8, 0x0c46, (s16)0xe6d6},
-    {0xe543, 0x1adb, 0x09f6, (s16)0xe66a},
-    {0xe743, 0x1a6f, (s16)0xfb50, 0x1c20},
-    {0xe943, (s16)0xe6fa, 0x0226, 0x17e5},
-    {0xeb43, (s16)0xeb0c, (s16)0xfd6a, (s16)0xf22e},
-    {0x283f, 0x0dba, 0x0190, 0x1659},
-    {0x683d, 0x0dba, 0x0190, 0x1659},
-    {0x243f, (s16)0xe993, 0x027d, 0x1307},
-    {0x643d, (s16)0xe993, 0x027d, 0x1307},
-    {0x223f, 0x15e3, 0x0514, 0x02d1},
-    {0x623d, 0x15e3, 0x0514, 0x02d1},
-    {0x203f, 0x0000, 0x0409, 0x0c1c},
-    {0x603d, 0x0000, 0x0409, 0x0c1c},
+    { 0xfe29, (s16)0xe882, 0x016d, (s16)0xfd27 },
+    { 0xfe29, (s16)0xea08, 0x015c, 0x02e5 },
+    { 0xfe29, (s16)0xeec9, 0x0164, 0x087c },
+    { 0xfe29, (s16)0xf583, 0x0227, 0x0f34 },
+    { 0xfe29, (s16)0xf9d7, 0x02c3, 0x0f12 },
+    { 0xfe29, (s16)0xf8bd, 0x01c1, 0x1286 },
+    { 0xfe29, 0x05a7, 0x0133, 0x0ea2 },
+    { 0xfe29, 0x09ba, 0x011d, 0x0a06 },
+    { 0xfe29, 0x15e3, 0x0190, 0x02d1 },
+    { 0xfe29, 0x173f, 0x0231, (s16)0xfc1b },
+    { 0xfe29, 0x15a2, 0x0283, (s16)0xf7dd },
+    { 0xfe29, 0x17b5, 0x02f2, (s16)0xf4a9 },
+    { 0xe343, (s16)0xe4b8, 0x0c46, (s16)0xe6d6 },
+    { 0xe543, 0x1adb, 0x09f6, (s16)0xe66a },
+    { 0xe743, 0x1a6f, (s16)0xfb50, 0x1c20 },
+    { 0xe943, (s16)0xe6fa, 0x0226, 0x17e5 },
+    { 0xeb43, (s16)0xeb0c, (s16)0xfd6a, (s16)0xf22e },
+    { 0x283f, 0x0dba, 0x0190, 0x1659 },
+    { 0x683d, 0x0dba, 0x0190, 0x1659 },
+    { 0x243f, (s16)0xe993, 0x027d, 0x1307 },
+    { 0x643d, (s16)0xe993, 0x027d, 0x1307 },
+    { 0x223f, 0x15e3, 0x0514, 0x02d1 },
+    { 0x623d, 0x15e3, 0x0514, 0x02d1 },
+    { 0x203f, 0x0000, 0x0409, 0x0c1c },
+    { 0x603d, 0x0000, 0x0409, 0x0c1c },
 };
 
 StandardEntry s_vs_main_area0_objects[15] = {
-    {0x0009, 0x0ad2, 0x00af, 0x14ac, 0x0000, 0x2aaa, 0x0000, 0x3f00},
-    {0x0030, (s16)0xebd1, 0x0552, 0x02c1, 0x0000, 0x09f4, 0x0000, 0x0301},
-    {0x00fe, (s16)0xfaed, 0x02d9, 0x0ca4, 0x0000, 0x2000, 0x0000, 0x0204},
-    {0x00fe, 0x17a0, 0x01c1, 0x019e, 0x0000, 0x0000, 0x0000, 0x1004},
-    {0x00fe, 0x08f4, 0x002b, 0x11c0, 0x0c16, 0x4e38, 0x0000, 0x1104},
-    {0x00fe, (s16)0xee2e, 0x01f4, 0x1214, 0x0000, 0x0000, 0x0000, 0x1204},
-    {0x00fe, 0x0096, 0x03c4, 0x02d5, 0x0000, 0x0000, 0x0000, 0x0004},
-    {0x00fe, 0x0324, 0x0287, 0x0b9e, 0x0000, 0x0000, 0x0000, 0x0104},
-    {0x0090, (s16)0xeb2e, (s16)0xfb82, (s16)0xf6a0, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0090, (s16)0xebf6, (s16)0xfb82, (s16)0xf5ce, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0090, (s16)0xec96, (s16)0xfb82, (s16)0xf4e8, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0090, (s16)0xed0e, (s16)0xfb82, (s16)0xf3ee, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0090, (s16)0xed7c, (s16)0xfb82, (s16)0xf2f4, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0090, (s16)0xed9a, (s16)0xfb82, (s16)0xf1e6, 0x0000, 0x0000, 0x0000, 0xffff},
-    {0x0090, (s16)0xed72, (s16)0xfb82, (s16)0xf0ce, 0x0000, 0x0000, 0x0000, 0xffff},
+    { 0x0009, 0x0ad2, 0x00af, 0x14ac, 0x0000, 0x2aaa, 0x0000, 0x3f00 },
+    { 0x0030, (s16)0xebd1, 0x0552, 0x02c1, 0x0000, 0x09f4, 0x0000, 0x0301 },
+    { 0x00fe, (s16)0xfaed, 0x02d9, 0x0ca4, 0x0000, 0x2000, 0x0000, 0x0204 },
+    { 0x00fe, 0x17a0, 0x01c1, 0x019e, 0x0000, 0x0000, 0x0000, 0x1004 },
+    { 0x00fe, 0x08f4, 0x002b, 0x11c0, 0x0c16, 0x4e38, 0x0000, 0x1104 },
+    { 0x00fe, (s16)0xee2e, 0x01f4, 0x1214, 0x0000, 0x0000, 0x0000, 0x1204 },
+    { 0x00fe, 0x0096, 0x03c4, 0x02d5, 0x0000, 0x0000, 0x0000, 0x0004 },
+    { 0x00fe, 0x0324, 0x0287, 0x0b9e, 0x0000, 0x0000, 0x0000, 0x0104 },
+    { 0x0090, (s16)0xeb2e, (s16)0xfb82, (s16)0xf6a0, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0090, (s16)0xebf6, (s16)0xfb82, (s16)0xf5ce, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0090, (s16)0xec96, (s16)0xfb82, (s16)0xf4e8, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0090, (s16)0xed0e, (s16)0xfb82, (s16)0xf3ee, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0090, (s16)0xed7c, (s16)0xfb82, (s16)0xf2f4, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0090, (s16)0xed9a, (s16)0xfb82, (s16)0xf1e6, 0x0000, 0x0000, 0x0000, 0xffff },
+    { 0x0090, (s16)0xed72, (s16)0xfb82, (s16)0xf0ce, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
 const fx32 s_vs_main_area0_tex_anim_translations[182] = {

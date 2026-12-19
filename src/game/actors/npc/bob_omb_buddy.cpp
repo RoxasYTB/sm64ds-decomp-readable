@@ -50,19 +50,19 @@
 struct BCAFile;
 
 enum {
-    kPlayerActorID        = 0xbf,
+    kPlayerActorID = 0xbf,
     CANNON_SHUTTER_ACTOR_ID = 0x0e,
 };
 
 enum {
     VARIANT_CANNON_PAN = 1,
     VARIANT_CANNON_CUT = 2,
-    VARIANT_RED_COINS  = 3,
+    VARIANT_RED_COINS = 3,
 };
 
 enum {
-    kStateIdle   = 0,
-    kStateTalk   = 1,
+    kStateIdle = 0,
+    kStateTalk = 1,
     STATE_CANNON = 2,
 };
 
@@ -78,62 +78,60 @@ struct RedBombheiState {
     red_bombhei_state_pmf update;
 };
 
-enum DaRedBombheiCAssetId { ASSET_RED_BOMBHEI_BMD = 0x02b9, ASSET_RED_WAIT_BCA = 0x02ba };
+enum DaRedBombheiCAssetId {
+    ASSET_RED_BOMBHEI_BMD = 0x02b9,
+    ASSET_RED_WAIT_BCA = 0x02ba
+};
 
 ModelFile g_red_bombhei_model_file(ASSET_RED_BOMBHEI_BMD);
 AnimFile g_red_bombhei_wait_anim_file(ASSET_RED_WAIT_BCA);
 
 RedBombheiState s_red_bombhei_states[3] = {
-    {&daRedBombhei_c::enter_idle, &daRedBombhei_c::update_idle},
-    {&daRedBombhei_c::enter_talk, &daRedBombhei_c::update_talk},
-    {&daRedBombhei_c::enter_cannon_opening, &daRedBombhei_c::update_cannon_opening},
+    { &daRedBombhei_c::enter_idle, &daRedBombhei_c::update_idle },
+    { &daRedBombhei_c::enter_talk, &daRedBombhei_c::update_talk },
+    { &daRedBombhei_c::enter_cannon_opening, &daRedBombhei_c::update_cannon_opening },
 };
 
 extern "C" {
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 extern s8 g_current_sublevel;
 extern u8 g_current_star_id;
 extern u8 g_show_touch_screen_arrows;
 extern u8 g_show_red_coin_markers;
-extern u8  g_msg_box_open;
-extern u8  g_msg_state;
+extern u8 g_msg_box_open;
+extern u8 g_msg_state;
 extern s16 g_current_msg_id;
 
-int  is_cannon_open_in_cur_level(void);
+int is_cannon_open_in_cur_level(void);
 void open_cannon_in_cur_level(void);
 int object_message_id_to_actual_message_id(s16);
 int sublevel_to_level(int sublevel);
 
-int approach_asymptotic_min_step(int *value, int target, int a, int b, int c);
+int approach_asymptotic_min_step(int* value, int target, int a, int b, int c);
 }
-int  is_star_collected(int level, int star);
-s8   num_red_coins(void);
-void play_bank3_sound_at_position(unsigned int soundID, const Vector3 *cam_space_pos);
+int is_star_collected(int level, int star);
+s8 num_red_coins(void);
+void play_bank3_sound_at_position(unsigned int soundID, const Vector3* cam_space_pos);
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == kPlayerActorID;
 }
 
-daRedBombhei_c *da_red_bombhei_c_class_init() {
+daRedBombhei_c* da_red_bombhei_c_class_init()
+{
     return new daRedBombhei_c();
 }
 
 SpawnInfo<daRedBombhei_c> g_profile_red_bombhei = {
-    da_red_bombhei_c_class_init,
-    0x00b5,
-    0x002e,
-    0x00000003,
-    0x40000,
-    0x80000,
-    0x01000000,
-    0x01000000
+    da_red_bombhei_c_class_init, 0x00b5, 0x002e, 0x00000003, 0x40000, 0x80000, 0x01000000, 0x01000000
 };
 
 s32 daRedBombhei_c::init_resources()
 {
     Vector3 pos;
 
-    BMDFile *model_file = dExtSimpleModel_c::load_file(g_red_bombhei_model_file);
+    BMDFile* model_file = dExtSimpleModel_c::load_file(g_red_bombhei_model_file);
     m_anm_model.set_file(model_file, 1, -1);
     m_shadow_model.init_cylinder();
     dExtFrameCtrl_c::load_file(g_red_bombhei_wait_anim_file);
@@ -156,14 +154,13 @@ s32 daRedBombhei_c::init_resources()
 
     if (is_character_specific() != 0) {
         u8 character = closest_player()->m_character;
-        if ((character == 0 && param1 == PARAM_MARIO) ||
-            (character == 1 && param1 == PARAM_LUIGI) ||
-            (character == PLAYER_CHAR_WARIO && param1 == PARAM_WARIO) || SaveData::has_player_lost_cap())
+        if ((character == 0 && param1 == PARAM_MARIO) || (character == 1 && param1 == PARAM_LUIGI)
+            || (character == PLAYER_CHAR_WARIO && param1 == PARAM_WARIO) || SaveData::has_player_lost_cap())
             return 0;
     }
 
-    if (is_cannon_role() != 0 && g_current_sublevel == SUBLEVEL_KAIZOKU_IRIE &&
-        (g_current_star_id == 1 || is_star_collected(sublevel_to_level(SUBLEVEL_KAIZOKU_IRIE), 1) == 0))
+    if (is_cannon_role() != 0 && g_current_sublevel == SUBLEVEL_KAIZOKU_IRIE
+        && (g_current_star_id == 1 || is_star_collected(sublevel_to_level(SUBLEVEL_KAIZOKU_IRIE), 1) == 0))
         return 0;
     return 1;
 }
@@ -171,11 +168,11 @@ s32 daRedBombhei_c::init_resources()
 s32 daRedBombhei_c::Behavior()
 {
     Vector3 player_pos;
-    daPly_c *player;
+    daPly_c* player;
     update_state();
     player = closest_player();
     if (player != 0) {
-        Vector3 *src = &player->m_pos;
+        Vector3* src = &player->m_pos;
         player_pos = *src;
         if (vec3_horz_dist(&m_pos, &player_pos) < FX32_CONST(300)) {
             short angle = vec3_horz_angle(&m_pos, &player_pos);
@@ -204,7 +201,8 @@ s32 daRedBombhei_c::cleanup_resources()
     return 1;
 }
 
-void daRedBombhei_c::update_model_transform() {
+void daRedBombhei_c::update_model_transform()
+{
     matrix4_x3_from_rotation_y(&this->m_anm_model.mat4x3, this->m_angle.y);
     this->m_anm_model.mat4x3.t.x = this->m_pos.x >> 3;
     this->m_anm_model.mat4x3.t.y = (this->m_pos.y + FX32_CONST(4)) >> 3;
@@ -213,17 +211,25 @@ void daRedBombhei_c::update_model_transform() {
     this->m_shadow_mat.t.x = this->m_pos.x >> 3;
     this->m_shadow_mat.t.y = (this->m_pos.y - FX32_CONST(8)) >> 3;
     this->m_shadow_mat.t.z = this->m_pos.z >> 3;
-    drop_shadow_rad_height(this->m_shadow_model, this->m_shadow_mat, FX32_CONST(100), FX32_CONST(50), RED_BOMBHEI_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            this->m_shadow_model,
+            this->m_shadow_mat,
+            FX32_CONST(100),
+            FX32_CONST(50),
+            RED_BOMBHEI_SHADOW_ALPHA
+    );
 }
 
-int daRedBombhei_c::step_camera_point(Vector3 *cur, Vector3 *target) {
+int daRedBombhei_c::step_camera_point(Vector3* cur, Vector3* target)
+{
     Vector3 delta;
     int len;
     int remaining;
     int new_len;
     vec3_sub(&delta, cur, target);
     len = VEC_Mag(&delta);
-    if (len == 0) return 1;
+    if (len == 0)
+        return 1;
     new_len = len;
     remaining = approach_asymptotic_min_step(&new_len, 0, FX32_CONST(0.25), FX32_CONST(256), FX32_CONST(1));
     vec3_mul_scalar_in_place(&delta, FX_Div(new_len, len));
@@ -237,17 +243,18 @@ int daRedBombhei_c::step_camera_point(Vector3 *cur, Vector3 *target) {
     return remaining == 0;
 }
 
-int daRedBombhei_c::pan_camera_back() {
-    dCamera_c *cam = g_camera;
+int daRedBombhei_c::pan_camera_back()
+{
+    dCamera_c* cam = g_camera;
     int pos_done;
     Vector3 lookAt;
     Vector3 pos;
     {
-        const Vector3 &l = cam->lookAt;
+        const Vector3& l = cam->lookAt;
         lookAt = l;
     }
     {
-        const Vector3 &p = cam->pos;
+        const Vector3& p = cam->pos;
         pos = p;
     }
     int look_at_done = step_camera_point(&lookAt, &this->m_saved_cam_look_at);
@@ -261,14 +268,16 @@ int daRedBombhei_c::pan_camera_back() {
         cam->set_look_at(lookAt);
         cam->set_pos(pos);
     }
-    if (look_at_done != 0 && pos_done != 0) return 1;
+    if (look_at_done != 0 && pos_done != 0)
+        return 1;
     return 0;
 }
 
-int daRedBombhei_c::pan_camera_to_shutter() {
+int daRedBombhei_c::pan_camera_to_shutter()
+{
     int pos_done, look_at_done;
-    dCamera_c *cam;
-    dActor_c *shutter;
+    dCamera_c* cam;
+    dActor_c* shutter;
     Vector3 lookAt, pos, target_look_at, target_pos, offset, sum, sum2;
     unsigned id = this->m_shutter_id;
     cam = g_camera;
@@ -295,11 +304,11 @@ int daRedBombhei_c::pan_camera_to_shutter() {
             vec3_add(&sum2, &shutter->m_pos, &offset);
             target_pos = sum2;
             {
-                const Vector3 &l = cam->lookAt;
+                const Vector3& l = cam->lookAt;
                 lookAt = l;
             }
             {
-                const Vector3 &p = cam->pos;
+                const Vector3& p = cam->pos;
                 pos = p;
             }
             look_at_done = step_camera_point(&lookAt, &target_look_at);
@@ -318,20 +327,25 @@ int daRedBombhei_c::pan_camera_to_shutter() {
     return look_at_done != 0 && pos_done != 0;
 }
 
-int daRedBombhei_c::is_cannon_role() {
+int daRedBombhei_c::is_cannon_role()
+{
     int variant = this->m_angle.x;
     int result = 1;
     variant = variant & RED_BOMBHEI_VARIANT_MASK;
-    if (variant == VARIANT_CANNON_PAN) return result;
-    if (variant != VARIANT_CANNON_CUT) result = 0;
+    if (variant == VARIANT_CANNON_PAN)
+        return result;
+    if (variant != VARIANT_CANNON_CUT)
+        result = 0;
     return result;
 }
 
-int daRedBombhei_c::is_red_coin_role() {
+int daRedBombhei_c::is_red_coin_role()
+{
     return (this->m_angle.x & RED_BOMBHEI_VARIANT_MASK) == VARIANT_RED_COINS;
 }
 
-int daRedBombhei_c::is_character_specific() {
+int daRedBombhei_c::is_character_specific()
+{
     int result = 1;
     int is_mario_or_luigi = result;
     int param = this->param1;
@@ -346,8 +360,9 @@ int daRedBombhei_c::is_character_specific() {
     return result;
 }
 
-void daRedBombhei_c::show_talk_message(int msgID, u8 msg_flag) {
-    daPly_c *player = this->m_talk_player;
+void daRedBombhei_c::show_talk_message(int msgID, u8 msg_flag)
+{
+    daPly_c* player = this->m_talk_player;
     Vector3 pos;
     int x = this->m_pos.x;
     int z = this->m_pos.z;
@@ -359,23 +374,27 @@ void daRedBombhei_c::show_talk_message(int msgID, u8 msg_flag) {
     player->show_message(*this, (s16)msgID, &pos, msg_flag, 0);
 }
 
-void daRedBombhei_c::update_state() {
+void daRedBombhei_c::update_state()
+{
     int j = this->m_state;
     (this->*s_red_bombhei_states[j].update)();
 }
 
-void daRedBombhei_c::change_state(int state) {
+void daRedBombhei_c::change_state(int state)
+{
     this->m_state = state;
     int j = this->m_state;
     (this->*s_red_bombhei_states[j].enter)();
 }
 
-void daRedBombhei_c::enter_idle() {
-    m_anm_model.set_anim((BCAFile *)g_red_bombhei_wait_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+void daRedBombhei_c::enter_idle()
+{
+    m_anm_model.set_anim((BCAFile*)g_red_bombhei_wait_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 }
 
-void daRedBombhei_c::update_idle() {
-    dActor_c *other;
+void daRedBombhei_c::update_idle()
+{
+    dActor_c* other;
     if ((this->md_cc_ac_c.hit_flags & DCC_TOUCHED) == 0)
         return;
     other = dActor_c::find_with_id(this->md_cc_ac_c.other_owner);
@@ -383,19 +402,21 @@ void daRedBombhei_c::update_idle() {
         return;
     if (!is_player_actor(other))
         return;
-    this->m_talk_player = (daPly_c *)other;
+    this->m_talk_player = (daPly_c*)other;
     if (this->m_talk_player->start_talk(*this, false) == 0)
         return;
     change_state(kStateTalk);
 }
 
-void daRedBombhei_c::enter_talk() {
+void daRedBombhei_c::enter_talk()
+{
     this->m_msg_page = 0;
     this->m_prev_msg_page_state = 0;
 }
 
-void daRedBombhei_c::update_talk() {
-    daPly_c *player = this->m_talk_player;
+void daRedBombhei_c::update_talk()
+{
+    daPly_c* player = this->m_talk_player;
     int msgID = 0;
     int param = this->param1;
     s16 angle;
@@ -405,7 +426,7 @@ void daRedBombhei_c::update_talk() {
     if (param != RED_BOMBHEI_NO_MSG_PARAM)
         msgID = (u16)param;
     {
-        Vector3 *p = &player->m_pos;
+        Vector3* p = &player->m_pos;
         int a = p->x;
         player_pos.x = a;
         int b = p->y;
@@ -423,49 +444,49 @@ void daRedBombhei_c::update_talk() {
     }
 
     switch (player->get_talk_state()) {
-    case PLAYER_TALK_STARTING:
-        if (approach_linear(this->m_angle.y, angle, DEG(11.25)) != 0) {
-            if (is_red_coin_role() != 0) {
-                if ((g_save_block.file.flags2 & FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE) == 0) {
-                    g_save_block.file.flags2 |= FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE;
-                    msg = RED_BOMBHEI_MSG_UPDATE_TALK;
-                } else if (num_red_coins() <= RED_BOMBHEI_RED_COINS_FEW) {
-                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_2;
-                } else if (num_red_coins() <= RED_BOMBHEI_RED_COINS_MANY) {
-                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_3;
-                } else if (num_red_coins() == RED_BOMBHEI_RED_COINS_ONE_LEFT) {
-                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_4;
+        case PLAYER_TALK_STARTING:
+            if (approach_linear(this->m_angle.y, angle, DEG(11.25)) != 0) {
+                if (is_red_coin_role() != 0) {
+                    if ((g_save_block.file.flags2 & FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE) == 0) {
+                        g_save_block.file.flags2 |= FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE;
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK;
+                    } else if (num_red_coins() <= RED_BOMBHEI_RED_COINS_FEW) {
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_2;
+                    } else if (num_red_coins() <= RED_BOMBHEI_RED_COINS_MANY) {
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_3;
+                    } else if (num_red_coins() == RED_BOMBHEI_RED_COINS_ONE_LEFT) {
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_4;
+                    } else {
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_5;
+                    }
+                    show_talk_message(msg, 0);
+                    g_show_red_coin_markers = 1;
+                } else if (is_cannon_role() != 0 && is_cannon_open_in_cur_level() != 0) {
+                    if (this->m_cannon_opened == 0) {
+                        if (g_current_sublevel == SUBLEVEL_BOMBHEI_MAP)
+                            msg = RED_BOMBHEI_MSG_UPDATE_TALK_6;
+                        else
+                            msg = RED_BOMBHEI_MSG_UPDATE_TALK_7;
+                    } else {
+                        if (g_current_sublevel == SUBLEVEL_BOMBHEI_MAP)
+                            msg = RED_BOMBHEI_MSG_UPDATE_TALK_8;
+                        else
+                            msg = RED_BOMBHEI_MSG_UPDATE_TALK_9;
+                    }
+                    this->m_cannon_opened = 1;
+                    show_talk_message(msg, 0);
                 } else {
-                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_5;
+                    msg = object_message_id_to_actual_message_id(msgID);
+                    msg = msg + player->param1;
+                    show_talk_message((u16)msg, 0);
                 }
-                show_talk_message(msg, 0);
-                g_show_red_coin_markers = 1;
-            } else if (is_cannon_role() != 0 && is_cannon_open_in_cur_level() != 0) {
-                if (this->m_cannon_opened == 0) {
-                    if (g_current_sublevel == SUBLEVEL_BOMBHEI_MAP)
-                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_6;
-                    else
-                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_7;
-                } else {
-                    if (g_current_sublevel == SUBLEVEL_BOMBHEI_MAP)
-                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_8;
-                    else
-                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_9;
-                }
-                this->m_cannon_opened = 1;
-                show_talk_message(msg, 0);
-            } else {
-                msg = object_message_id_to_actual_message_id(msgID);
-                msg = msg + player->param1;
-                show_talk_message((u16)msg, 0);
             }
-        }
-        break;
-    case PLAYER_TALK_ACTIVE:
-        break;
-    default:
-        change_state(kStateIdle);
-        break;
+            break;
+        case PLAYER_TALK_ACTIVE:
+            break;
+        default:
+            change_state(kStateIdle);
+            break;
     }
 
     if (g_msg_box_open == 0)
@@ -486,7 +507,8 @@ void daRedBombhei_c::update_talk() {
     }
 
     shown_msg = g_current_msg_id;
-    if (shown_msg == RED_BOMBHEI_MSG_UPDATE_TALK_2 || shown_msg == RED_BOMBHEI_MSG_UPDATE_TALK_4 || is_character_specific() != 0) {
+    if (shown_msg == RED_BOMBHEI_MSG_UPDATE_TALK_2 || shown_msg == RED_BOMBHEI_MSG_UPDATE_TALK_4
+        || is_character_specific() != 0) {
         if (this->m_msg_page == 0)
             g_show_touch_screen_arrows = 1;
         else
@@ -514,12 +536,13 @@ void daRedBombhei_c::update_talk() {
     this->m_prev_msg_page_state = g_msg_state;
 }
 
-void daRedBombhei_c::enter_cannon_opening() {
-    dActor_c *actor;
+void daRedBombhei_c::enter_cannon_opening()
+{
+    dActor_c* actor;
     actor = dActor_c::find_with_actor_id(CANNON_SHUTTER_ACTOR_ID, 0);
     while (actor) {
         if ((actor->param1 & RED_BOMBHEI_SHUTTER_PARAM_MASK) == 1) {
-            if (((daObjCannonShutter_c *)actor)->m_cannon_open == 0) {
+            if (((daObjCannonShutter_c*)actor)->m_cannon_open == 0) {
                 this->m_shutter_id = actor->unique_id;
             }
         }
@@ -528,12 +551,13 @@ void daRedBombhei_c::enter_cannon_opening() {
     this->m_cutscene_step = CANNON_STEP_SHOW_MESSAGE;
 }
 
-void daRedBombhei_c::update_cannon_opening() {
-    daPly_c *player = this->m_talk_player;
-    dCamera_c *cam = g_camera;
+void daRedBombhei_c::update_cannon_opening()
+{
+    daPly_c* player = this->m_talk_player;
+    dCamera_c* cam = g_camera;
     Vector3 player_pos;
     s16 angle;
-    int *src = &player->m_pos.x;
+    int* src = &player->m_pos.x;
 
     player_pos.x = src[0];
     player_pos.y = src[1];
@@ -541,80 +565,82 @@ void daRedBombhei_c::update_cannon_opening() {
     angle = vec3_horz_angle(&this->m_pos, &player_pos);
 
     switch (this->m_cutscene_step) {
-    case CANNON_STEP_SHOW_MESSAGE:
-        switch (player->get_talk_state()) {
-        case PLAYER_TALK_STARTING: {
-            int msg;
-            if (approach_linear(this->m_angle.y, angle, DEG(11.25)) == 0)
-                return;
-            msg = g_current_sublevel == SUBLEVEL_BOMBHEI_MAP ? RED_BOMBHEI_MSG_UPDATE_TALK_6 : RED_BOMBHEI_MSG_UPDATE_TALK_7;
-            if (this->m_shutter_id != 0)
-                show_talk_message(msg, 1);
-            else
-                show_talk_message(msg, 0);
+        case CANNON_STEP_SHOW_MESSAGE:
+            switch (player->get_talk_state()) {
+                case PLAYER_TALK_STARTING: {
+                    int msg;
+                    if (approach_linear(this->m_angle.y, angle, DEG(11.25)) == 0)
+                        return;
+                    msg = g_current_sublevel == SUBLEVEL_BOMBHEI_MAP ? RED_BOMBHEI_MSG_UPDATE_TALK_6
+                                                                     : RED_BOMBHEI_MSG_UPDATE_TALK_7;
+                    if (this->m_shutter_id != 0)
+                        show_talk_message(msg, 1);
+                    else
+                        show_talk_message(msg, 0);
+                    return;
+                }
+                case PLAYER_TALK_HELD: {
+                    Vector3* lookAt = &cam->lookAt;
+                    Vector3* pos = &cam->pos;
+                    this->m_saved_cam_look_at.x = lookAt->x;
+                    this->m_saved_cam_look_at.y = lookAt->y;
+                    this->m_saved_cam_look_at.z = lookAt->z;
+                    this->m_saved_cam_pos.x = pos->x;
+                    this->m_saved_cam_pos.y = pos->y;
+                    this->m_saved_cam_pos.z = pos->z;
+                    cam->set_flag_3();
+                    this->m_flags &= ~MFLAG_CLIP_BEHAVIOR;
+                    this->m_cutscene_step += 1;
+                    return;
+                }
+                case PLAYER_TALK_NONE:
+                    open_cannon_in_cur_level();
+                    this->m_cannon_opened = 1;
+                    change_state(kStateIdle);
+                    return;
+            }
             return;
-        }
-        case PLAYER_TALK_HELD: {
-            Vector3 *lookAt = &cam->lookAt;
-            Vector3 *pos = &cam->pos;
-            this->m_saved_cam_look_at.x = lookAt->x;
-            this->m_saved_cam_look_at.y = lookAt->y;
-            this->m_saved_cam_look_at.z = lookAt->z;
-            this->m_saved_cam_pos.x = pos->x;
-            this->m_saved_cam_pos.y = pos->y;
-            this->m_saved_cam_pos.z = pos->z;
-            cam->set_flag_3();
-            this->m_flags &= ~MFLAG_CLIP_BEHAVIOR;
+        case CANNON_STEP_OPEN_SHUTTER: {
+            dActor_c* shutter;
+            if (this->m_shutter_id == 0)
+                return;
+            if (pan_camera_to_shutter() == 0)
+                return;
+            shutter = dActor_c::find_with_id(this->m_shutter_id);
+            if (shutter == 0)
+                return;
+            ((daObjCannonShutter_c*)shutter)->start_opening();
             this->m_cutscene_step += 1;
             return;
         }
-        case PLAYER_TALK_NONE:
+        case CANNON_STEP_WAIT_SHUTTER: {
+            unsigned int id = this->m_shutter_id;
+            if (id == 0)
+                return;
+            if (((daObjCannonShutter_c*)dActor_c::find_with_id(id))->m_cannon_open == 1)
+                this->m_cutscene_step += 1;
+            return;
+        }
+        case CANNON_STEP_PAN_BACK:
+            if (pan_camera_back() != 0)
+                this->m_cutscene_step += 1;
+            return;
+        case CANNON_STEP_FINISH: {
+            int talk_state = player->get_talk_state();
+            if (talk_state == PLAYER_TALK_ACTIVE)
+                return;
+            if (talk_state == PLAYER_TALK_HELD) {
+                int msg = g_current_sublevel == SUBLEVEL_BOMBHEI_MAP ? RED_BOMBHEI_MSG_UPDATE_TALK_8
+                                                                     : RED_BOMBHEI_MSG_UPDATE_TALK_9;
+                show_talk_message(msg, 0);
+                return;
+            }
+            this->m_flags |= MFLAG_CLIP_BEHAVIOR;
             open_cannon_in_cur_level();
             this->m_cannon_opened = 1;
+            cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
             change_state(kStateIdle);
             return;
         }
-        return;
-    case CANNON_STEP_OPEN_SHUTTER: {
-        dActor_c *shutter;
-        if (this->m_shutter_id == 0)
-            return;
-        if (pan_camera_to_shutter() == 0)
-            return;
-        shutter = dActor_c::find_with_id(this->m_shutter_id);
-        if (shutter == 0)
-            return;
-        ((daObjCannonShutter_c *)shutter)->start_opening();
-        this->m_cutscene_step += 1;
-        return;
-    }
-    case CANNON_STEP_WAIT_SHUTTER: {
-        unsigned int id = this->m_shutter_id;
-        if (id == 0)
-            return;
-        if (((daObjCannonShutter_c *)dActor_c::find_with_id(id))->m_cannon_open == 1)
-            this->m_cutscene_step += 1;
-        return;
-    }
-    case CANNON_STEP_PAN_BACK:
-        if (pan_camera_back() != 0)
-            this->m_cutscene_step += 1;
-        return;
-    case CANNON_STEP_FINISH: {
-        int talk_state = player->get_talk_state();
-        if (talk_state == PLAYER_TALK_ACTIVE)
-            return;
-        if (talk_state == PLAYER_TALK_HELD) {
-            int msg = g_current_sublevel == SUBLEVEL_BOMBHEI_MAP ? RED_BOMBHEI_MSG_UPDATE_TALK_8 : RED_BOMBHEI_MSG_UPDATE_TALK_9;
-            show_talk_message(msg, 0);
-            return;
-        }
-        this->m_flags |= MFLAG_CLIP_BEHAVIOR;
-        open_cannon_in_cur_level();
-        this->m_cannon_opened = 1;
-        cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-        change_state(kStateIdle);
-        return;
-    }
     }
 }

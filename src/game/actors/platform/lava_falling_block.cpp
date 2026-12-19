@@ -9,15 +9,18 @@ struct CLPSBlock;
 extern "C" ResourceDescriptor s_fl_fall_block_resources;
 extern CLPSBlock s_fl_fall_block_clps_block;
 
-daObjFl_Fall_Block_c *da_obj_fl_fall_block_c_class_init() {
+daObjFl_Fall_Block_c* da_obj_fl_fall_block_c_class_init()
+{
     return new daObjFl_Fall_Block_c();
 }
 
-int daObjFl_Fall_Block_c::init_resources() {
+int daObjFl_Fall_Block_c::init_resources()
+{
     return init_resources_from(&s_fl_fall_block_resources);
 }
 
-int daObjFl_Fall_Block_c::cleanup_resources() {
+int daObjFl_Fall_Block_c::cleanup_resources()
+{
     return cleanup_resources_from(&s_fl_fall_block_resources);
 }
 
@@ -34,11 +37,6 @@ ResourceDescriptor s_fl_fall_block_resources = {
     &s_fl_fall_block_clps_block,
 };
 
-extern "C" SpawnInfo<daObjFl_Fall_Block_c> g_profile_fl_kuzure = {da_obj_fl_fall_block_c_class_init,
-                                                                  83,
-                                                                  291,
-                                                                  0x00000002,
-                                                                  0x00060000,
-                                                                  0x00150000,
-                                                                  0x01000000,
-                                                                  0x00000000};
+extern "C" SpawnInfo<daObjFl_Fall_Block_c> g_profile_fl_kuzure = {
+    da_obj_fl_fall_block_c_class_init, 83, 291, 0x00000002, 0x00060000, 0x00150000, 0x01000000, 0x00000000
+};

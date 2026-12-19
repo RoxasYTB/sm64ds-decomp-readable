@@ -14,7 +14,7 @@ struct DScMgCoinCoin {
     u8 value;
 
     u8 keep_empty;
-    u8 collected; 
+    u8 collected;
     u8 bounces;
     u8 pad17;
 };

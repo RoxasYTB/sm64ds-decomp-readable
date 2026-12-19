@@ -7,16 +7,17 @@ struct cMgSmartball_propeller_c : cMgSmartball_object_c {
     virtual void save_snapshot();
     virtual void Update();
     virtual void restore_initial();
-    cMgSmartball_propeller_c(dScMgSmartball_c *manager, int index, Vector2 pos);
-    ~cMgSmartball_propeller_c() {}
+    cMgSmartball_propeller_c(dScMgSmartball_c* manager, int index, Vector2 pos);
+    ~cMgSmartball_propeller_c()
+    { }
 
-    int hit_test(Vector2 *pos);
+    int hit_test(Vector2* pos);
     void rebuild_verts();
 
-    s16 m_angle;           
-    s16 m_spin_speed_target; 
+    s16 m_angle;
+    s16 m_spin_speed_target;
 
-    s16 m_spin_speed;       
+    s16 m_spin_speed;
 
     struct CollisionVertex {
         s32 x, y;
@@ -25,7 +26,7 @@ struct cMgSmartball_propeller_c : cMgSmartball_object_c {
 };
 
 typedef char CMgSmartballPropellerCollisionVertexSizeMustBe0x8
-    [sizeof(cMgSmartball_propeller_c::CollisionVertex) == 0x8 ? 1 : -1];
+        [sizeof(cMgSmartball_propeller_c::CollisionVertex) == 0x8 ? 1 : -1];
 typedef char CMgSmartballPropellerCSizeMustBe0x78[sizeof(cMgSmartball_propeller_c) == 0x78 ? 1 : -1];
 
 #endif

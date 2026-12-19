@@ -15,7 +15,7 @@ struct daShark_c : dEnemyBase_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
 
-    state_fn *m_state;
+    state_fn* m_state;
     Vector3 m_clsn_offset;
     u8 pad_380[0x4];
 
@@ -34,9 +34,9 @@ struct daShark_c : dEnemyBase_c {
 
     void check_player_hit();
 
-    static int state_swim(daShark_c *);
-    static int init_state_swim(daShark_c *);
-    int set_state(state_fn *);
+    static int state_swim(daShark_c*);
+    static int init_state_swim(daShark_c*);
+    int set_state(state_fn*);
     void update_model_matrix();
 
     u8 pad_394[0xc];

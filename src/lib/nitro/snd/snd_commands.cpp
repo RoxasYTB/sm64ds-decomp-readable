@@ -34,31 +34,31 @@ typedef struct {
 } SNDSharedWork;
 
 #pragma cplusplus off
-SNDCommand *sSndFreeList;
+SNDCommand* sSndFreeList;
 u32 sFinishedTag;
-SNDCommand *sReserveList;
-SNDCommand *sReserveListEnd;
-SNDCommand *sFreeListEnd;
+SNDCommand* sReserveList;
+SNDCommand* sReserveListEnd;
+SNDCommand* sFreeListEnd;
 s32 sWaitingCommandListQueueRead;
 s32 sWaitingCommandListQueueWrite;
 s32 sWaitingCommandListCount;
 u32 sCurrentTag;
-SNDCommand *sWaitingCommandListQueue[SND_CMD_WAIT_QUEUE_COUNT + 1];
+SNDCommand* sWaitingCommandListQueue[SND_CMD_WAIT_QUEUE_COUNT + 1];
 SNDSharedWork sSharedWork __attribute__((aligned(32)));
 SNDCommand sCommandArray[SND_CMD_COUNT];
 #pragma cplusplus on
 
 extern SNDCommand sCommandArrayLast;
-extern SNDSharedWork *SNDi_SharedWork;
+extern SNDSharedWork* SNDi_SharedWork;
 
 void SNDi_CallAlarmHandler(s32 idx);
-void SNDi_InitSharedWork(SNDSharedWork *sw);
+void SNDi_InitSharedWork(SNDSharedWork* sw);
 u32 SNDi_GetFinishedCommandTag(void);
 
-SNDCommand *SND_AllocCommand(u32 flags);
-void SND_PushCommand(SNDCommand *cmd);
+SNDCommand* SND_AllocCommand(u32 flags);
+void SND_PushCommand(SNDCommand* cmd);
 int SND_FlushCommand(u32 flags);
-const SNDCommand *SND_RecvCommandReply(u32 flags);
+const SNDCommand* SND_RecvCommandReply(u32 flags);
 int SND_IsFinishedCommandTag(u32 tag);
 s32 SND_CountFreeCommand(void);
 s32 SND_CountReservedCommand(void);
@@ -66,11 +66,12 @@ s32 SND_CountWaitingCommand(void);
 
 void InitPXI(void);
 void RequestCommandProc(void);
-SNDCommand *AllocCommand(void);
+SNDCommand* AllocCommand(void);
 
-void SND_CommandInit(void) {
+void SND_CommandInit(void)
+{
     int i;
-    SNDCommand *cmd;
+    SNDCommand* cmd;
 
     InitPXI();
 
@@ -101,9 +102,10 @@ void SND_CommandInit(void) {
     SND_FlushCommand(SND_CMD_FLAG_BLOCK);
 }
 
-const SNDCommand *SND_RecvCommandReply(u32 flags) {
-    SNDCommand *queueRead;
-    SNDCommand *cur;
+const SNDCommand* SND_RecvCommandReply(u32 flags)
+{
+    SNDCommand* queueRead;
+    SNDCommand* cur;
     s32 read;
 
     if (flags == SND_CMD_FLAG_NOBLOCK) {
@@ -135,8 +137,9 @@ const SNDCommand *SND_RecvCommandReply(u32 flags) {
     return queueRead;
 }
 
-SNDCommand *SND_AllocCommand(u32 flags) {
-    SNDCommand *cmd;
+SNDCommand* SND_AllocCommand(u32 flags)
+{
+    SNDCommand* cmd;
 
     if (OS_IsRunOnEmulator())
         return 0;
@@ -168,7 +171,8 @@ SNDCommand *SND_AllocCommand(u32 flags) {
     return cmd;
 }
 
-void SND_PushCommand(SNDCommand *cmd) {
+void SND_PushCommand(SNDCommand* cmd)
+{
     if (sReserveListEnd == 0) {
         sReserveListEnd = cmd;
         sReserveList = cmd;
@@ -180,7 +184,8 @@ void SND_PushCommand(SNDCommand *cmd) {
     cmd->next = 0;
 }
 
-int SND_FlushCommand(u32 flags) {
+int SND_FlushCommand(u32 flags)
+{
     if (sReserveList == 0)
         return 1;
 
@@ -214,7 +219,8 @@ int SND_FlushCommand(u32 flags) {
     return 1;
 }
 
-void SND_WaitForCommandProc(u32 tag) {
+void SND_WaitForCommandProc(u32 tag)
+{
     if (SND_IsFinishedCommandTag(tag))
         return;
 
@@ -234,7 +240,8 @@ void SND_WaitForCommandProc(u32 tag) {
     } while (SND_IsFinishedCommandTag(tag) == 0);
 }
 
-u32 SND_GetCurrentCommandTag(void) {
+u32 SND_GetCurrentCommandTag(void)
+{
     u32 retval;
     if (sReserveList == 0)
         retval = sFinishedTag;
@@ -243,38 +250,44 @@ u32 SND_GetCurrentCommandTag(void) {
     return retval;
 }
 
-int SND_IsFinishedCommandTag(u32 tag) {
+int SND_IsFinishedCommandTag(u32 tag)
+{
     if (tag > sFinishedTag)
         return tag - sFinishedTag >= SND_TAG_HALF_RANGE;
     else
         return sFinishedTag - tag < SND_TAG_HALF_RANGE;
 }
 
-s32 SND_CountFreeCommand(void) {
+s32 SND_CountFreeCommand(void)
+{
     s32 count = 0;
-    for (SNDCommand *cmd = sSndFreeList; cmd != 0; cmd = cmd->next)
+    for (SNDCommand* cmd = sSndFreeList; cmd != 0; cmd = cmd->next)
         count++;
     return count;
 }
 
-s32 SND_CountReservedCommand(void) {
+s32 SND_CountReservedCommand(void)
+{
     s32 count = 0;
-    for (SNDCommand *cmd = sReserveList; cmd != 0; cmd = cmd->next)
+    for (SNDCommand* cmd = sReserveList; cmd != 0; cmd = cmd->next)
         count++;
     return count;
 }
 
-s32 SND_CountWaitingCommand(void) {
+s32 SND_CountWaitingCommand(void)
+{
     return SND_CMD_COUNT - SND_CountFreeCommand() - SND_CountReservedCommand();
 }
 
-void PxiFifoCallback(PXIFifoTag tag, u32 data, BOOL err) {
+void PxiFifoCallback(PXIFifoTag tag, u32 data, BOOL err)
+{
     OSIntrMode saved = OS_DisableInterrupts();
     SNDi_CallAlarmHandler(data);
     OS_RestoreInterrupts(saved);
 }
 
-void InitPXI(void) {
+void InitPXI(void)
+{
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_SOUND, PxiFifoCallback);
 
     if (OS_IsRunOnEmulator())
@@ -288,13 +301,15 @@ void InitPXI(void) {
     } while (!PXI_IsCallbackReady(PXI_FIFO_TAG_SOUND, PXI_PROC_ARM7));
 }
 
-void RequestCommandProc(void) {
+void RequestCommandProc(void)
+{
     while (PXI_SendWordByFifo(PXI_FIFO_TAG_SOUND, 0, FALSE) < 0) {
     }
 }
 
-SNDCommand *AllocCommand(void) {
-    SNDCommand *retval = sSndFreeList;
+SNDCommand* AllocCommand(void)
+{
+    SNDCommand* retval = sSndFreeList;
     if (retval == 0)
         return 0;
 

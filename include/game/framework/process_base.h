@@ -4,11 +4,12 @@
 #include "game/framework/process_root.h"
 
 struct dBase_c : fBase_c {
-    virtual ~dBase_c() {}
+    virtual ~dBase_c()
+    { }
 
     virtual void after_init_resources(u32 vf_success);
 
-    static fBase_c *spawn(u32 actorID, fBase_c *parent, int a, int b);
+    static fBase_c* spawn(u32 actorID, fBase_c* parent, int a, int b);
 };
 
 typedef char DBaseCSizeMustBe0x50[sizeof(dBase_c) == 0x50 ? 1 : -1];

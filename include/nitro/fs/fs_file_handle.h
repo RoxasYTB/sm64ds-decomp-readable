@@ -18,17 +18,17 @@ extern "C" {
 #define FS_DMA_NOT_USE ((u32)~0)
 
 void FS_Init(u32);
-void FS_InitFile(FSFile *);
-int FS_ConvertPathToFileID(FSFileID *, const char *);
-int FS_OpenFileDirect(FSFile *, FSArchive *, u32, u32, u32);
-int FS_OpenFileFast(FSFile *, FSFileID);
-int FS_OpenFile(FSFile *, const char *);
-int FS_CloseFile(FSFile *);
-int FS_GetPathName(FSFile *, char *, u32);
-int FS_WaitAsync(FSFile *);
-s32 FS_ReadFileAsync(FSFile *, void *, s32);
-s32 FS_ReadFile(FSFile *, void *, s32);
-int FS_SeekFile(FSFile *, s32, FSSeekFileMode);
+void FS_InitFile(FSFile*);
+int FS_ConvertPathToFileID(FSFileID*, const char*);
+int FS_OpenFileDirect(FSFile*, FSArchive*, u32, u32, u32);
+int FS_OpenFileFast(FSFile*, FSFileID);
+int FS_OpenFile(FSFile*, const char*);
+int FS_CloseFile(FSFile*);
+int FS_GetPathName(FSFile*, char*, u32);
+int FS_WaitAsync(FSFile*);
+s32 FS_ReadFileAsync(FSFile*, void*, s32);
+s32 FS_ReadFile(FSFile*, void*, s32);
+int FS_SeekFile(FSFile*, s32, FSSeekFileMode);
 
 #ifdef __cplusplus
 }

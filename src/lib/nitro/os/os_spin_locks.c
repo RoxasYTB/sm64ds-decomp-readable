@@ -18,7 +18,7 @@ u32 sIsLockInitialized;
 
 void OS_InitLock(void)
 {
-    OSLockWord *lockp;
+    OSLockWord* lockp;
     volatile u32 zero;
 
     if (sIsLockInitialized) {
@@ -26,7 +26,7 @@ void OS_InitLock(void)
     }
     sIsLockInitialized = 1;
 
-    lockp = (OSLockWord *)HW_INIT_LOCK_BUF;
+    lockp = (OSLockWord*)HW_INIT_LOCK_BUF;
     lockp->lockFlag = 0;
 
     OS_TryLockByWord(OS_LOCK_ID_INIT, lockp, 0);
@@ -35,11 +35,11 @@ void OS_InitLock(void)
         OSi_WaitByLoop();
     }
 
-    ((u32 *)HW_LOCK_ID_FLAG_MAIN)[0] = OS_LOCK_ID_FLAGS_INIT_0;
-    ((u32 *)HW_LOCK_ID_FLAG_MAIN)[1] = OS_LOCK_ID_FLAGS_INIT_1;
+    ((u32*)HW_LOCK_ID_FLAG_MAIN)[0] = OS_LOCK_ID_FLAGS_INIT_0;
+    ((u32*)HW_LOCK_ID_FLAG_MAIN)[1] = OS_LOCK_ID_FLAGS_INIT_1;
 
     zero = 0;
-    MI_CpuFill32((void *)HW_SHARED_LOCK_BUF, zero, OS_SHARED_LOCK_BUF_SIZE);
+    MI_CpuFill32((void*)HW_SHARED_LOCK_BUF, zero, OS_SHARED_LOCK_BUF_SIZE);
 
     REG_EXMEMCNT |= OS_EXMEMCNT_CARD_ARM7;
     REG_EXMEMCNT |= OS_EXMEMCNT_CART_ARM7;
@@ -48,7 +48,7 @@ void OS_InitLock(void)
     OS_TryLockByWord(OS_LOCK_ID_KEPT, lockp, 0);
 }
 
-s32 OSi_DoLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), u32 disableFiq)
+s32 OSi_DoLockByWord(u16 lockID, OSLockWord* lockp, void (*ctrlFuncp)(void), u32 disableFiq)
 {
     s32 lastLockFlag;
 
@@ -59,12 +59,12 @@ s32 OSi_DoLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), u32
     return lastLockFlag;
 }
 
-s32 OS_TryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void))
+s32 OS_TryLockByWord(u16 lockID, OSLockWord* lockp, void (*ctrlFuncp)(void))
 {
     return OSi_DoLockByWord(lockID, lockp, ctrlFuncp, 0);
 }
 
-s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), u32 disableFiq)
+s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord* lockp, void (*ctrlFuncp)(void), u32 disableFiq)
 {
     OSIntrMode lastIntrMode;
 
@@ -89,12 +89,12 @@ s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), u
     return 0;
 }
 
-s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void))
+s32 OS_UnlockByWord(u16 lockID, OSLockWord* lockp, void (*ctrlFuncp)(void))
 {
     return OSi_DoUnlockByWord(lockID, lockp, ctrlFuncp, 0);
 }
 
-s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), u32 disableFiq)
+s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord* lockp, void (*ctrlFuncp)(void), u32 disableFiq)
 {
     OSIntrMode lastIntrMode = disableFiq ? OS_DisableInterrupts_IrqAndFiq() : OS_DisableInterrupts();
 
@@ -118,12 +118,12 @@ s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), 
 
 s32 OS_UnlockCartridge(u16 lockID)
 {
-    return OSi_DoUnlockByWord(lockID, (OSLockWord *)HW_CTRDG_LOCK_BUF, OSi_FreeCartridgeBus, 1);
+    return OSi_DoUnlockByWord(lockID, (OSLockWord*)HW_CTRDG_LOCK_BUF, OSi_FreeCartridgeBus, 1);
 }
 
 s32 OS_TryLockCartridge(u16 lockID)
 {
-    return OSi_DoTryLockByWord(lockID, (OSLockWord *)HW_CTRDG_LOCK_BUF, OSi_AllocateCartridgeBus, 1);
+    return OSi_DoTryLockByWord(lockID, (OSLockWord*)HW_CTRDG_LOCK_BUF, OSi_AllocateCartridgeBus, 1);
 }
 
 void OSi_AllocateCartridgeBus(void)
@@ -138,12 +138,12 @@ void OSi_FreeCartridgeBus(void)
 
 s32 OS_TryLockCard(u16 lockID)
 {
-    return OS_TryLockByWord(lockID, (OSLockWord *)HW_CARD_LOCK_BUF, OSi_AllocateCardBus);
+    return OS_TryLockByWord(lockID, (OSLockWord*)HW_CARD_LOCK_BUF, OSi_AllocateCardBus);
 }
 
 s32 OS_UnlockCard(u16 lockID)
 {
-    return OS_UnlockByWord(lockID, (OSLockWord *)HW_CARD_LOCK_BUF, OSi_FreeCardBus);
+    return OS_UnlockByWord(lockID, (OSLockWord*)HW_CARD_LOCK_BUF, OSi_FreeCardBus);
 }
 
 void OSi_AllocateCardBus(void)
@@ -156,7 +156,7 @@ void OSi_FreeCardBus(void)
     REG_EXMEMCNT |= OS_EXMEMCNT_CARD_ARM7;
 }
 
-u16 OS_ReadOwnerOfLockWord(OSLockWord *lock)
+u16 OS_ReadOwnerOfLockWord(OSLockWord* lock)
 {
     return lock->ownerID;
 }

@@ -13,30 +13,31 @@
 struct daPkn_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
     dExtSimpleModel_c m_model;
-    dBgCh_Actr      m_with_mesh_clsn;
-    dCcAc_c         md_cc_ac_c1;
-    dCcAc_c         md_cc_ac_c2;
-    dCcAcPos_c      md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dCcAc_c md_cc_ac_c1;
+    dCcAc_c md_cc_ac_c2;
+    dCcAcPos_c md_cc_ac_pos_c;
     Vector3 m_bubble_scale;
-    Vector3         m_bubble_pos;
-    Vector3         m_head_clsn_offset;
-    Vector3         m_home_pos;
-    s32             m_state;
-    u8              m_clsn_enabled;
-    u8              m_sub_sound_faded_out;
-    u8              pad_45e[0x2];
-    daPly_c *m_closest_player;
-    s32             m_player_dist;
-    s16             m_target_angle_y;
-    u8              pad_46a[0x2];
+    Vector3 m_bubble_pos;
+    Vector3 m_head_clsn_offset;
+    Vector3 m_home_pos;
+    s32 m_state;
+    u8 m_clsn_enabled;
+    u8 m_sub_sound_faded_out;
+    u8 pad_45e[0x2];
+    daPly_c* m_closest_player;
+    s32 m_player_dist;
+    s16 m_target_angle_y;
+    u8 pad_46a[0x2];
     s32 m_player_airborne;
-    s32             m_particle_handle;
-    s32             m_particle_handle2;
-    s32             m_loop_sound_handle;
+    s32 m_particle_handle;
+    s32 m_particle_handle2;
+    s32 m_loop_sound_handle;
 
-    virtual ~daPkn_c() {}
+    virtual ~daPkn_c()
+    { }
 
-    virtual s32   on_aimed_at_with_egg();
+    virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
     int cleanup_resources();
@@ -57,8 +58,8 @@ struct daPkn_c : dEnemyBase_c {
     void die();
     void enter_lunge(int frame);
     void update_pose();
-    int  check_hits();
-    int  player_moving_fast();
+    int check_hits();
+    int player_moving_fast();
     void track_closest_player();
 };
 

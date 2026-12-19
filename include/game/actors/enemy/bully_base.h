@@ -11,7 +11,7 @@
 struct SharedFilePtr;
 
 struct BullyResourceConfig {
-    SharedFilePtr *files[5];
+    SharedFilePtr* files[5];
 
     s32 cylinder_radius;
     s32 cylinder_height;
@@ -28,7 +28,7 @@ typedef char BullyResourceConfigSizeMustBe0x34[sizeof(BullyResourceConfig) == 0x
 
 struct daOts_c : dEnemyBase_c {
     struct Tail {
-        u8  pad_000[0x398];
+        u8 pad_000[0x398];
         s32 m_state;
 
         Vector3 m_pos_before_move;
@@ -38,30 +38,34 @@ struct daOts_c : dEnemyBase_c {
         Matrix4x3 m_shadow_mtx;
 
         s16 m_home_angle;
-        u8  pad_3e6[0x2];
+        u8 pad_3e6[0x2];
 
         s32 m_horz_decel;
         s32 m_model_y_offset;
         s32 m_shadow_radius;
         s32 m_floor_y;
-        u8  pad_3f8[0x1];
+        u8 pad_3f8[0x1];
 
-        u8  m_hop_count;
+        u8 m_hop_count;
     };
 
-    Tail &tail() { return *(Tail *)this; }
+    Tail& tail()
+    {
+        return *(Tail*)this;
+    }
 
     dExtAnmModel_c m_anm_model;
-    dBgCh_Actr        m_with_mesh_clsn;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    BullyResourceConfig *m_file_table;
+    BullyResourceConfig* m_file_table;
 
-    u32                 m_particle0;
-    u32                 m_particle1;
-    dCcAc_c  md_cc_ac_c;
-    dExtShadowModel_c         m_shadow_model;
+    u32 m_particle0;
+    u32 m_particle1;
+    dCcAc_c md_cc_ac_c;
+    dExtShadowModel_c m_shadow_model;
 
-    virtual ~daOts_c() {}
+    virtual ~daOts_c()
+    { }
 
     virtual int cleanup_resources();
     virtual int Render();
@@ -79,7 +83,7 @@ struct daOts_c : dEnemyBase_c {
 
     int init_resources_common();
     int behavior_common();
-    void spawn_hit_particles(char *a1);
+    void spawn_hit_particles(char* a1);
     int turn_toward_player(short step);
     int update_death_sink();
     void update_model_and_shadow();

@@ -4,15 +4,15 @@
 #include "nitro/wm/wm_work_area.h"
 
 typedef struct WMArm9Buf {
-    void *WM7;
-    WMStatus *status;
+    void* WM7;
+    WMStatus* status;
     char pad_08[0xc - 0x8];
-    void *fifo9to7;
-    void *fifo7to9;
+    void* fifo9to7;
+    void* fifo7to9;
     WMCallbackFunc callbackTable[WM_NUM_OF_CALLBACK];
     WMCallbackFunc indCallback;
     WMCallbackFunc portCallbackTable[WM_NUM_OF_PORT];
-    void *portCallbackArgument[WM_NUM_OF_PORT];
+    void* portCallbackArgument[WM_NUM_OF_PORT];
     char pad_12c[0x13c - 0x12c];
     int initCleared;
     char pad_140[0x560 - 0x140];
@@ -34,13 +34,13 @@ typedef struct WMPortRecvCallback {
     unsigned short errcode;
     unsigned short state;
     unsigned short port;
-    void *recvBuf;
-    unsigned short *data;
+    void* recvBuf;
+    unsigned short* data;
     unsigned short length;
     unsigned short aid;
     unsigned char macAddress[6];
     unsigned short seqNo;
-    void *arg;
+    void* arg;
     unsigned short myAid;
     unsigned short connectedAidBitmap;
     unsigned char ssid[24];
@@ -80,16 +80,16 @@ typedef char WMDataSharingInfo_size_must_be_0x420[sizeof(WMDataSharingInfo) == 0
 #ifdef __cplusplus
 extern "C" {
 #endif
-WMArm9Buf *WM_GetSystemWork(void);
+WMArm9Buf* WM_GetSystemWork(void);
 WMErrCode WM_CheckStateEx(int paramNum, ...);
 WMErrCode WM_SendCommand(WMApiid id, unsigned short paramNum, ...);
 void WM_SetCallbackTable(WMApiid id, WMCallbackFunc callback);
 WMErrCode WMi_CheckIdle(void);
 WMErrCode WMi_CheckInitialized(void);
 
-WMErrCode WM_StartDataSharing(WMDataSharingInfo *, unsigned short, int, int, int);
-WMErrCode WM_StepDataSharing(WMDataSharingInfo *, const void *, WMDataSet *);
-unsigned short *WM_GetSharedDataAddress(WMDataSharingInfo *, WMDataSet *, int);
+WMErrCode WM_StartDataSharing(WMDataSharingInfo*, unsigned short, int, int, int);
+WMErrCode WM_StepDataSharing(WMDataSharingInfo*, const void*, WMDataSet*);
+unsigned short* WM_GetSharedDataAddress(WMDataSharingInfo*, WMDataSet*, int);
 #ifdef __cplusplus
 }
 #endif

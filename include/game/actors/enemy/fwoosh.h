@@ -21,13 +21,14 @@ struct daHyuhyu_c : dEnemyBase_c {
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
-    DaHyuhyuCState *m_state;
+    DaHyuhyuCState* m_state;
     u32 m_gust_particle;
     u32 m_gust_particle2;
     u8 pad_370[0x4];
     s32 m_variant;
 
-    virtual ~daHyuhyu_c() {}
+    virtual ~daHyuhyu_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();
@@ -35,7 +36,7 @@ struct daHyuhyu_c : dEnemyBase_c {
     virtual int Render();
     virtual void on_pending_destroy();
     virtual int on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
+    virtual void on_turn_into_egg(daPly_c& player);
     virtual int on_aimed_at_with_egg();
 
     void handle_cylinder_hit();
@@ -45,7 +46,7 @@ struct daHyuhyu_c : dEnemyBase_c {
     int state_blow_init();
     int state_wait_main();
     int state_wait_init();
-    int set_state(DaHyuhyuCState *state);
+    int set_state(DaHyuhyuCState* state);
     void update_model_transform();
 };
 

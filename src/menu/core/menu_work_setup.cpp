@@ -3,8 +3,9 @@
 #include "menu/core/menu_memory.h"
 #include "menu/core/menu.h"
 
-void work_create(void) {
-    g_menu_work = (Ov007Work *)menu_mem_alloc(g_work_heap_name, sizeof(Ov007Work));
+void work_create(void)
+{
+    g_menu_work = (Ov007Work*)menu_mem_alloc(g_work_heap_name, sizeof(Ov007Work));
     work_create_systems();
     work_create_textures();
     work_create_palettes();

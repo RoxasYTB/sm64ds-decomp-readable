@@ -34,7 +34,9 @@ enum {
     SFX_DEATH = 0xce
 };
 
-enum { PARTICLE_HIT = 0xf6 };
+enum {
+    PARTICLE_HIT = 0xf6
+};
 #define OTS_HOME_TURN_STEP 0x140
 #define OTS_CLIFF_MAX_SLOPE 0x2888
 #define OTS_RECOVER_FRAMES_BIG 20
@@ -53,7 +55,10 @@ enum {
     kAnimWalk = 4
 };
 
-enum { kAnimSpeedNormal = 0x1000, ANIM_SPEED_DOUBLE = 0x2000 };
+enum {
+    kAnimSpeedNormal = 0x1000,
+    ANIM_SPEED_DOUBLE = 0x2000
+};
 
 enum {
     HIT_ATTACK_MASK = 0x7c0,
@@ -78,13 +83,14 @@ enum {
     HOP_SPEED = 0xf000
 };
 
-static inline int is_actor_id(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
 int daOts_c::init_resources_common()
 {
-    BMDFile *bmd;
+    BMDFile* bmd;
 
     dExtFrameCtrl_c::load_file(*m_file_table->files[ANIM_DEATH]);
     dExtFrameCtrl_c::load_file(*m_file_table->files[ANIM_HIT]);
@@ -95,9 +101,14 @@ int daOts_c::init_resources_common()
         return 0;
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    m_anm_model.set_anim((BCAFile *)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0);
-    md_cc_ac_c.Init(this, m_file_table->cylinder_radius, m_file_table->cylinder_height, DCC_ENEMY,
-                  HIT_ATTACK_MASK | kHitEgg);
+    m_anm_model.set_anim((BCAFile*)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0);
+    md_cc_ac_c.Init(
+            this,
+            m_file_table->cylinder_radius,
+            m_file_table->cylinder_height,
+            DCC_ENEMY,
+            HIT_ATTACK_MASK | kHitEgg
+    );
     {
         if (is_actor_id(this, CHILL_BULLY_ACTOR_ID)) {
             md_cc_ac_c.vuln_flags |= HIT_BIT40000;
@@ -136,38 +147,39 @@ int daOts_c::behavior_common()
     check_mario_collision();
 
     switch (tail().m_state) {
-    case STATE_RETURN_HOME:
-        m_horz_speed = WALK_SPEED;
-        if (return_home_if_safe() != 0) {
-            tail().m_state = STATE_CHASE;
-            m_anm_model.set_anim((BCAFile *)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP,
-                              ANIM_SPEED_DOUBLE, 0);
-        }
-        Step();
-        m_angle.y = m_prev_angle.y;
-        break;
-    case STATE_CHASE:
-        act_chase_mario();
-        Step();
-        m_angle.y = m_prev_angle.y;
-        m_anm_model.speed = ANIM_SPEED_DOUBLE;
-        break;
-    case STATE_KNOCKED_BACK:
-        act_knockback();
-        Step();
-        break;
-    case STATE_LEDGE_TURN:
-        act_back_up();
-        Step();
-        break;
-    case STATE_DYING:
-        update_death_state();
-        break;
-    case STATE_REMOVE:
-        mark_for_destruction();
-        break;
-    default:
-        break;
+        case STATE_RETURN_HOME:
+            m_horz_speed = WALK_SPEED;
+            if (return_home_if_safe() != 0) {
+                tail().m_state = STATE_CHASE;
+                m_anm_model.set_anim(
+                        (BCAFile*)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP, ANIM_SPEED_DOUBLE, 0
+                );
+            }
+            Step();
+            m_angle.y = m_prev_angle.y;
+            break;
+        case STATE_CHASE:
+            act_chase_mario();
+            Step();
+            m_angle.y = m_prev_angle.y;
+            m_anm_model.speed = ANIM_SPEED_DOUBLE;
+            break;
+        case STATE_KNOCKED_BACK:
+            act_knockback();
+            Step();
+            break;
+        case STATE_LEDGE_TURN:
+            act_back_up();
+            Step();
+            break;
+        case STATE_DYING:
+            update_death_state();
+            break;
+        case STATE_REMOVE:
+            mark_for_destruction();
+            break;
+        default:
+            break;
     }
 
     m_anm_model.Advance();
@@ -196,7 +208,8 @@ int daOts_c::cleanup_resources()
     return 1;
 }
 
-void daOts_c::update_model_and_shadow() {
+void daOts_c::update_model_and_shadow()
+{
     matrix4_x3_from_rotation_y(&this->m_anm_model.mat4x3, this->m_angle.y);
     this->m_anm_model.mat4x3.t.x = this->m_pos.x >> 3;
     this->m_anm_model.mat4x3.t.y = (this->m_pos.y + tail().m_model_y_offset) >> 3;
@@ -212,15 +225,19 @@ void daOts_c::update_model_and_shadow() {
     tail().m_shadow_mtx.t.x = this->m_pos.x >> 3;
     tail().m_shadow_mtx.t.y = this->m_pos.y >> 3;
     tail().m_shadow_mtx.t.z = this->m_pos.z >> 3;
-    drop_shadow_rad_height(this->m_shadow_model, tail().m_shadow_mtx, h, d + FX32_CONST(40), OTS_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            this->m_shadow_model, tail().m_shadow_mtx, h, d + FX32_CONST(40), OTS_SHADOW_ALPHA
+    );
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == kPlayerActorId;
 }
 
-void daOts_c::check_mario_collision() {
-    daPly_c *hitPlayer;
+void daOts_c::check_mario_collision()
+{
+    daPly_c* hitPlayer;
     s32 hit_flags;
     u32 id;
 
@@ -230,7 +247,7 @@ void daOts_c::check_mario_collision() {
     if (id == 0)
         return;
 
-    hitPlayer = static_cast<daPly_c *>(dActor_c::find_with_id(id));
+    hitPlayer = static_cast<daPly_c*>(dActor_c::find_with_id(id));
     if (!hitPlayer)
         return;
 
@@ -246,9 +263,10 @@ void daOts_c::check_mario_collision() {
             this->m_horz_speed = HIT_SPEED_HEAVY;
         else
             this->m_horz_speed = HIT_SPEED_LIGHT;
-        this->m_anm_model.set_anim((BCAFile *)m_file_table->files[ANIM_HIT]->file_ptr, ANIM_LOOP,
-                                kAnimSpeedNormal, 0);
-        spawn_hit_particles((char *)hitPlayer);
+        this->m_anm_model.set_anim(
+                (BCAFile*)m_file_table->files[ANIM_HIT]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0
+        );
+        spawn_hit_particles((char*)hitPlayer);
         tail().m_state = STATE_KNOCKED_BACK;
         tail().m_hop_count = 0;
         this->play_hit_sound();
@@ -258,9 +276,10 @@ void daOts_c::check_mario_collision() {
     if (hit_flags & kHitEgg) {
         this->m_prev_angle.y = hitPlayer->m_prev_angle.y;
         this->m_horz_speed = HIT_SPEED_LIGHT;
-        this->m_anm_model.set_anim((BCAFile *)m_file_table->files[ANIM_HIT]->file_ptr, ANIM_LOOP,
-                                kAnimSpeedNormal, 0);
-        spawn_hit_particles((char *)hitPlayer);
+        this->m_anm_model.set_anim(
+                (BCAFile*)m_file_table->files[ANIM_HIT]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0
+        );
+        spawn_hit_particles((char*)hitPlayer);
         tail().m_state = STATE_KNOCKED_BACK;
         tail().m_hop_count = 0;
         this->play_hit_sound();
@@ -282,9 +301,10 @@ void daOts_c::check_mario_collision() {
     if (hit_flags & HIT_BIT40000) {
         this->m_prev_angle.y = hitPlayer->m_angle.y;
         this->m_horz_speed = HIT_SPEED_BIT40000;
-        this->m_anm_model.set_anim((BCAFile *)m_file_table->files[ANIM_HIT]->file_ptr, ANIM_LOOP,
-                                kAnimSpeedNormal, 0);
-        spawn_hit_particles((char *)hitPlayer);
+        this->m_anm_model.set_anim(
+                (BCAFile*)m_file_table->files[ANIM_HIT]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0
+        );
+        spawn_hit_particles((char*)hitPlayer);
         tail().m_state = STATE_KNOCKED_BACK;
         tail().m_hop_count = 0;
         this->play_hit_sound();
@@ -297,9 +317,10 @@ void daOts_c::check_mario_collision() {
             this->m_horz_speed = HIT_SPEED_HEAVY;
         else
             this->m_horz_speed = HIT_SPEED_LIGHT;
-        this->m_anm_model.set_anim((BCAFile *)m_file_table->files[ANIM_HIT]->file_ptr, ANIM_LOOP,
-                                kAnimSpeedNormal, 0);
-        spawn_hit_particles((char *)hitPlayer);
+        this->m_anm_model.set_anim(
+                (BCAFile*)m_file_table->files[ANIM_HIT]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0
+        );
+        spawn_hit_particles((char*)hitPlayer);
         tail().m_state = STATE_KNOCKED_BACK;
         tail().m_hop_count = 0;
         this->play_hit_sound();
@@ -310,10 +331,11 @@ void daOts_c::check_mario_collision() {
         hitPlayer->m_horz_speed = -this->m_horz_speed;
         this->m_prev_angle.y = (s16)(this->m_angle.y + DEG(180));
         this->m_horz_speed = HIT_SPEED_LIGHT;
-        this->m_anm_model.set_anim((BCAFile *)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP,
-                                kAnimSpeedNormal, 0);
+        this->m_anm_model.set_anim(
+                (BCAFile*)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0
+        );
         this->play_shell_hit_sound();
-        spawn_hit_particles((char *)hitPlayer);
+        spawn_hit_particles((char*)hitPlayer);
         tail().m_state = STATE_KNOCKED_BACK;
         tail().m_hop_count = 0;
         this->play_hit_sound();
@@ -333,7 +355,7 @@ void daOts_c::check_mario_collision() {
         v.y = this->m_pos.y;
         v.z = this->m_pos.z;
         if (hitPlayer->Hurt(v, 0, FX32_CONST(20), 1, 0, 1) != 0) {
-            spawn_hit_particles((char *)hitPlayer);
+            spawn_hit_particles((char*)hitPlayer);
         }
     }
 
@@ -344,12 +366,14 @@ void daOts_c::check_mario_collision() {
         else
             this->m_horz_speed = HURT_RECOIL_SPEED_BIG_BULLY;
     }
-    this->m_anm_model.set_anim((BCAFile *)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP, kAnimSpeedNormal,
-                            0);
+    this->m_anm_model.set_anim(
+            (BCAFile*)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0
+    );
     this->play_shell_hit_sound();
 }
 
-int daOts_c::return_home_if_safe() {
+int daOts_c::return_home_if_safe()
+{
     Vector3 v;
     tail().m_home_angle = vec3_horz_angle(&this->m_pos, &tail().m_home_pos);
     approach_linear(this->m_prev_angle.y, tail().m_home_angle, OTS_HOME_TURN_STEP);
@@ -359,17 +383,20 @@ int daOts_c::return_home_if_safe() {
     return this->is_player_in_range(v, START_CHASE_RANGE);
 }
 
-void daOts_c::Step() {
+void daOts_c::Step()
+{
     this->update_pos(0);
 
-    if (this->is_going_off_cliff(this->m_with_mesh_clsn, m_file_table->cliff_down, OTS_CLIFF_MAX_SLOPE, 0, 1, FX32_CONST(50)) !=
-            0 &&
-        tail().m_state != STATE_KNOCKED_BACK && tail().m_state != STATE_LEDGE_TURN) {
+    if (this->is_going_off_cliff(
+                this->m_with_mesh_clsn, m_file_table->cliff_down, OTS_CLIFF_MAX_SLOPE, 0, 1, FX32_CONST(50)
+        ) != 0
+        && tail().m_state != STATE_KNOCKED_BACK && tail().m_state != STATE_LEDGE_TURN) {
         this->m_pos.x = tail().m_pos_before_move.x;
         this->m_pos.z = tail().m_pos_before_move.z;
         tail().m_state = STATE_LEDGE_TURN;
-        this->m_anm_model.set_anim((BCAFile *)m_file_table->files[ANIM_LEDGE_TURN]->file_ptr, ANIM_LOOP,
-                                kAnimSpeedNormal, 0);
+        this->m_anm_model.set_anim(
+                (BCAFile*)m_file_table->files[ANIM_LEDGE_TURN]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0
+        );
     }
 
     this->update_wm_clsn(this->m_with_mesh_clsn, 0);
@@ -385,22 +412,25 @@ void daOts_c::Step() {
     check_floor_death();
 }
 
-void daOts_c::update_run_state() {}
+void daOts_c::update_run_state()
+{ }
 
-void daOts_c::act_chase_mario() {
+void daOts_c::act_chase_mario()
+{
     this->update_run_state();
     if (is_player_in_range(tail().m_home_pos.x, this->m_pos.y, tail().m_home_pos.z, KEEP_CHASE_RANGE))
         return;
     tail().m_state = STATE_RETURN_HOME;
-    m_anm_model.set_anim((BCAFile *)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0);
+    m_anm_model.set_anim((BCAFile*)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0);
 }
 
-void daOts_c::act_knockback() {
+void daOts_c::act_knockback()
+{
     if (approach_linear(this->m_horz_speed, 0, tail().m_horz_decel) != 0) {
         u32 lim = is_actor_id(this, BIG_BULLY_ACTOR_ID) ? OTS_RECOVER_FRAMES_BIG : OTS_RECOVER_FRAMES;
         if (tail().m_hop_count < OTS_KNOCKBACK_HOPS) {
             if (this->m_with_mesh_clsn.is_on_ground()) {
-                unsigned char *p = &tail().m_hop_count;
+                unsigned char* p = &tail().m_hop_count;
                 this->m_speed.y = HOP_SPEED;
                 *p = *p + 1;
             }
@@ -412,7 +442,7 @@ void daOts_c::act_knockback() {
         tail().m_state = STATE_CHASE;
         this->m_prev_angle.y = this->m_angle.y;
         {
-            BCAFile *anim = (BCAFile *)m_file_table->files[kAnimWalk]->file_ptr;
+            BCAFile* anim = (BCAFile*)m_file_table->files[kAnimWalk]->file_ptr;
             this->m_anm_model.set_anim(anim, ANIM_LOOP, ANIM_SPEED_DOUBLE, 0);
         }
         return;
@@ -420,7 +450,8 @@ void daOts_c::act_knockback() {
     m_state_timer = 0;
 }
 
-void daOts_c::act_back_up() {
+void daOts_c::act_back_up()
+{
     if (m_state_timer == 0) {
         if (m_with_mesh_clsn.is_on_ground()) {
             m_prev_angle.y += DEG(180);
@@ -432,14 +463,13 @@ void daOts_c::act_back_up() {
         return;
     m_prev_angle.y = m_angle.y;
     tail().m_state = STATE_RETURN_HOME;
-    BCAFile *f = (BCAFile *)m_file_table->files[kAnimWalk]->file_ptr;
+    BCAFile* f = (BCAFile*)m_file_table->files[kAnimWalk]->file_ptr;
     m_anm_model.set_anim(f, ANIM_LOOP, kAnimSpeedNormal, 0);
     return;
 }
 
 void daOts_c::update_death_state()
-{
-}
+{ }
 
 void daOts_c::play_step_sound()
 {
@@ -456,15 +486,15 @@ void daOts_c::play_hit_sound()
 }
 
 void daOts_c::play_shell_hit_sound()
-{
-}
+{ }
 
 void daOts_c::play_death_sound()
 {
     play_bank3_sound_at(SFX_DEATH, &m_cam_space_pos);
 }
 
-void daOts_c::check_floor_death() {
+void daOts_c::check_floor_death()
+{
     dBgCh_Gnd rg;
     Vector3 v;
     int y = this->m_pos.y;
@@ -486,8 +516,9 @@ void daOts_c::check_floor_death() {
                 tail().m_state = STATE_REMOVE;
             } else if (r == SURFACE_TYPE_LAVA) {
                 tail().m_state = STATE_DYING;
-                this->m_anm_model.set_anim((BCAFile *)m_file_table->files[ANIM_DEATH]->file_ptr, ANIM_LOOP,
-                                        kAnimSpeedNormal, 0);
+                this->m_anm_model.set_anim(
+                        (BCAFile*)m_file_table->files[ANIM_DEATH]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0
+                );
                 this->m_flags &= ~MFLAG_CLIP_BEHAVIOR;
                 this->play_death_sound();
                 tail().m_home_pos.x = this->m_pos.x;
@@ -499,24 +530,38 @@ void daOts_c::check_floor_death() {
     }
 }
 
-int daOts_c::update_death_sink() {
+int daOts_c::update_death_sink()
+{
     if (m_state_timer > OTS_UPDATE_DEATH_SINK_STATE_TIMER_FRAMES_LIMIT) {
         this->mark_for_destruction();
         return 1;
     }
     this->m_pos.y = this->m_pos.y - FX32_CONST(5);
-    this->m_particle0 =
-        Particle::System::New(this->m_particle0, m_file_table->particle_id, tail().m_home_pos.x,
-                              tail().m_home_pos.y, tail().m_home_pos.z, 0, 0);
-    this->m_particle1 =
-        Particle::System::New(this->m_particle1, m_file_table->particle_id + 1, tail().m_home_pos.x,
-                              tail().m_home_pos.y, tail().m_home_pos.z, 0, 0);
+    this->m_particle0 = Particle::System::New(
+            this->m_particle0,
+            m_file_table->particle_id,
+            tail().m_home_pos.x,
+            tail().m_home_pos.y,
+            tail().m_home_pos.z,
+            0,
+            0
+    );
+    this->m_particle1 = Particle::System::New(
+            this->m_particle1,
+            m_file_table->particle_id + 1,
+            tail().m_home_pos.x,
+            tail().m_home_pos.y,
+            tail().m_home_pos.z,
+            0,
+            0
+    );
     return 0;
 }
 
-int daOts_c::turn_toward_player(short step) {
-    dActor_c *p = (dActor_c *)this->closest_player();
-    if(p != 0){
+int daOts_c::turn_toward_player(short step)
+{
+    dActor_c* p = (dActor_c*)this->closest_player();
+    if (p != 0) {
         short ang = vec3_horz_angle(&this->m_pos, &p->m_pos);
         if (approach_linear(this->m_prev_angle.y, ang, step))
             return 1;
@@ -524,7 +569,8 @@ int daOts_c::turn_toward_player(short step) {
     return 0;
 }
 
-void daOts_c::spawn_hit_particles(char *a1) {
+void daOts_c::spawn_hit_particles(char* a1)
+{
     Vector3 scratch;
     Vector3 pos0;
     Vector3 pos1;
@@ -539,7 +585,7 @@ void daOts_c::spawn_hit_particles(char *a1) {
     int* p1;
     int tmpy;
 
-    p1 = &((dActor_c *)a1)->m_pos.x;
+    p1 = &((dActor_c*)a1)->m_pos.x;
     pos0.x = this->m_pos.x;
     y0 = this->m_pos.y;
     pos0.y = y0;
@@ -587,7 +633,7 @@ void daOts_c::spawn_hit_particles(char *a1) {
 
 int daOts_c::on_aimed_at_with_egg()
 {
-    BullyResourceConfig *config = m_file_table;
+    BullyResourceConfig* config = m_file_table;
     fx32 aim_height = FX32_CONST(20);
     if (config != 0)
         aim_height = config->egg_aim_height;

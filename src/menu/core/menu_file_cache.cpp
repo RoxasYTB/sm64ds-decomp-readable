@@ -7,16 +7,17 @@
 #include "menu/core/menu_file_ids.h"
 #include "menu/core/menu_file_cache.h"
 
-typedef void *(*Ov007FileLoad)(u16 id);
-typedef void (*Ov007FileRelease)(void *file);
+typedef void* (*Ov007FileLoad)(u16 id);
+typedef void (*Ov007FileRelease)(void* file);
 
 Ov007FileLoad g_file_cache_load_hook;
 Ov007FileRelease g_file_cache_release_hook;
-void *g_file_cache_slots[FILE_CACHE_SLOT_COUNT];
+void* g_file_cache_slots[FILE_CACHE_SLOT_COUNT];
 
-extern "C" void decompress_lz16(void *src, void *dst);
+extern "C" void decompress_lz16(void* src, void* dst);
 
-void file_cache_init(int load, int release) {
+void file_cache_init(int load, int release)
+{
     int i;
     for (i = 0; i < FILE_CACHE_SLOT_COUNT; i++) {
         g_file_cache_slots[i] = 0;
@@ -25,7 +26,8 @@ void file_cache_init(int load, int release) {
     g_file_cache_release_hook = (Ov007FileRelease)release;
 }
 
-void file_cache_release_all(void) {
+void file_cache_release_all(void)
+{
     int i;
     for (i = 0; i < FILE_CACHE_SLOT_COUNT; i++)
         file_cache_release(i);
@@ -33,74 +35,76 @@ void file_cache_release_all(void) {
     g_file_cache_release_hook = 0;
 }
 
-void *file_cache_get(int idx) {
+void* file_cache_get(int idx)
+{
     if (idx == FILE_CACHE_NONE) {
         return 0;
     }
     if (g_file_cache_slots[idx] == 0) {
-        void *obj;
+        void* obj;
         g_file_cache_slots[idx] = g_file_cache_load_hook(g_file_cache_file_ids[idx]);
         obj = g_file_cache_slots[idx];
         switch (idx) {
-        case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN:
-        case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN:
-        case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN:
-        case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN:
-        case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN:
-        case FILE_CACHE_D_2D_BTM_ICON_NCG_BIN: {
-            u32 hv = (*((u32 *)obj)) >> 8;
-            void *dst = menu_mem_alloc(0, hv);
-            decompress_lz16(obj, dst);
-            g_file_cache_release_hook(obj);
-            DC_StoreRange(dst, hv);
-            g_file_cache_slots[idx] = dst;
-        } break;
+            case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN:
+            case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN:
+            case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN:
+            case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN:
+            case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN:
+            case FILE_CACHE_D_2D_BTM_ICON_NCG_BIN: {
+                u32 hv = (*((u32*)obj)) >> 8;
+                void* dst = menu_mem_alloc(0, hv);
+                decompress_lz16(obj, dst);
+                g_file_cache_release_hook(obj);
+                DC_StoreRange(dst, hv);
+                g_file_cache_slots[idx] = dst;
+            } break;
 
-        case FILE_CACHE_FACE_DEMO_MARIO_BMD:
-        case FILE_CACHE_FACE_DEMO_YOSHI_BMD:
-        case FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD:
-        case FILE_CACHE_TEXBANK_E_BMD:
-        case FILE_CACHE_TEXBANK_F_BMD:
-        case FILE_CACHE_TEXBANK_G_BMD:
-        case FILE_CACHE_TEXBANK_S_BMD:
-        case FILE_CACHE_TEXBANK_I_BMD:
-        case FILE_CACHE_WIPE_STAR_BMD:
-            dExtSimpleModel_c::update_file_offsets(*(BMDFile *)obj);
-            break;
+            case FILE_CACHE_FACE_DEMO_MARIO_BMD:
+            case FILE_CACHE_FACE_DEMO_YOSHI_BMD:
+            case FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD:
+            case FILE_CACHE_TEXBANK_E_BMD:
+            case FILE_CACHE_TEXBANK_F_BMD:
+            case FILE_CACHE_TEXBANK_G_BMD:
+            case FILE_CACHE_TEXBANK_S_BMD:
+            case FILE_CACHE_TEXBANK_I_BMD:
+            case FILE_CACHE_WIPE_STAR_BMD:
+                dExtSimpleModel_c::update_file_offsets(*(BMDFile*)obj);
+                break;
 
-        case FILE_CACHE_FACE_DEMO_MARIO_BCA:
-        case FILE_CACHE_FACE_DEMO_BLEND_MARIO_BCA:
-        case FILE_CACHE_FACE_DEMO_BLEND_MARIO_F_BCA:
-        case FILE_CACHE_FACE_DEMO_WAIT_MARIO_BCA:
-        case FILE_CACHE_FACE_DEMO_YOSHI_BCA:
-        case FILE_CACHE_FACE_DEMO_BLEND_YOSHI_BCA:
-        case FILE_CACHE_FACE_DEMO_WAIT_YOSHI_BCA:
-        case FILE_CACHE_FACE_DEMO_MARIOSTAR_BCA:
-        case FILE_CACHE_FACE_DEMO_SMALL_YOSHISTAR_BCA:
-        case FILE_CACHE_FACE_DEMO_BIG_YOSHISTAR_U_BCA:
-        case FILE_CACHE_OPENING_STAR_BCA:
-        case FILE_CACHE_OPENING_STAR_SHORT_BCA:
-            dExtFrameCtrl_c::update_file_offsets(*(BCAFile *)obj);
-            break;
+            case FILE_CACHE_FACE_DEMO_MARIO_BCA:
+            case FILE_CACHE_FACE_DEMO_BLEND_MARIO_BCA:
+            case FILE_CACHE_FACE_DEMO_BLEND_MARIO_F_BCA:
+            case FILE_CACHE_FACE_DEMO_WAIT_MARIO_BCA:
+            case FILE_CACHE_FACE_DEMO_YOSHI_BCA:
+            case FILE_CACHE_FACE_DEMO_BLEND_YOSHI_BCA:
+            case FILE_CACHE_FACE_DEMO_WAIT_YOSHI_BCA:
+            case FILE_CACHE_FACE_DEMO_MARIOSTAR_BCA:
+            case FILE_CACHE_FACE_DEMO_SMALL_YOSHISTAR_BCA:
+            case FILE_CACHE_FACE_DEMO_BIG_YOSHISTAR_U_BCA:
+            case FILE_CACHE_OPENING_STAR_BCA:
+            case FILE_CACHE_OPENING_STAR_SHORT_BCA:
+                dExtFrameCtrl_c::update_file_offsets(*(BCAFile*)obj);
+                break;
 
-        case FILE_CACHE_FACE_DEMO_MARIO_BTP:
-        case FILE_CACHE_FACE_DEMO_BLEND_MARIO_BTP:
-        case FILE_CACHE_FACE_DEMO_WAIT_MARIO_BTP:
-        case FILE_CACHE_FACE_DEMO_YOSHI_BTP:
-        case FILE_CACHE_FACE_DEMO_BLEND_YOSHI_BTP:
-        case FILE_CACHE_FACE_DEMO_WAIT_YOSHI_BTP:
-            dExtAnmTexPat_c::update_file_offsets(*(BTPFile *)obj);
-            break;
+            case FILE_CACHE_FACE_DEMO_MARIO_BTP:
+            case FILE_CACHE_FACE_DEMO_BLEND_MARIO_BTP:
+            case FILE_CACHE_FACE_DEMO_WAIT_MARIO_BTP:
+            case FILE_CACHE_FACE_DEMO_YOSHI_BTP:
+            case FILE_CACHE_FACE_DEMO_BLEND_YOSHI_BTP:
+            case FILE_CACHE_FACE_DEMO_WAIT_YOSHI_BTP:
+                dExtAnmTexPat_c::update_file_offsets(*(BTPFile*)obj);
+                break;
 
-        default:
-            break;
+            default:
+                break;
         }
     }
     return g_file_cache_slots[idx];
 }
 
-void file_cache_release(int idx) {
-    void *file = g_file_cache_slots[idx];
+void file_cache_release(int idx)
+{
+    void* file = g_file_cache_slots[idx];
     if (file == 0)
         return;
     g_file_cache_release_hook(file);

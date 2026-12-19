@@ -4,7 +4,8 @@
 #include "menu/core/menu_input_lock.h"
 #include "menu/item/menu_item.h"
 
-void Ov007ItemView::choose() {
+void Ov007ItemView::choose()
+{
     int id = item->id;
     if (id == BUTTON_SOUND_PREVIOUS || id == BUTTON_SOUND_NEXT) {
         g_menu_work->item_views[BUTTON_SOUND_MODE]->item->state->requested_state = ITEM_PRESSED;

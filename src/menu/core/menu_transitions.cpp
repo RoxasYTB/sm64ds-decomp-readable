@@ -11,7 +11,8 @@
 #define TRANSITION_MOSAIC_V_MASK  0xf0
 #define TRANSITION_MOSAIC_V_SHIFT 4
 
-void Ov007Transition::apply_mosaic(int t) {
+void Ov007Transition::apply_mosaic(int t)
+{
     unsigned char from = fx.mosaic.from;
     unsigned char to = fx.mosaic.to;
     int lo_from = from & TRANSITION_MOSAIC_H_MASK;
@@ -39,8 +40,8 @@ void Ov007Transition::apply_mosaic(int t) {
 
     if (screens & TRANSITION_SCREEN_MAIN) {
         REG_MOSAIC;
-        if ((flags & GX_WND_PLANEMASK_BG0) || (flags & GX_WND_PLANEMASK_BG1) ||
-            (flags & GX_WND_PLANEMASK_BG2) || (flags & GX_WND_PLANEMASK_BG3))
+        if ((flags & GX_WND_PLANEMASK_BG0) || (flags & GX_WND_PLANEMASK_BG1) || (flags & GX_WND_PLANEMASK_BG2)
+            || (flags & GX_WND_PLANEMASK_BG3))
             REG_MOSAIC_BG = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
         if (flags & GX_WND_PLANEMASK_OBJ)
             REG_MOSAIC_OBJ = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
@@ -52,12 +53,13 @@ void Ov007Transition::apply_mosaic(int t) {
     if (flags & GX_WND_PLANEMASK_OBJ)
         REG_DB_MOSAIC_OBJ = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
 
-    if ((flags & GX_WND_PLANEMASK_BG0) || (flags & GX_WND_PLANEMASK_BG1) ||
-            (flags & GX_WND_PLANEMASK_BG2) || (flags & GX_WND_PLANEMASK_BG3))
+    if ((flags & GX_WND_PLANEMASK_BG0) || (flags & GX_WND_PLANEMASK_BG1) || (flags & GX_WND_PLANEMASK_BG2)
+        || (flags & GX_WND_PLANEMASK_BG3))
         REG_DB_MOSAIC_BG = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
 }
 
-void Ov007Transition::apply_alpha(int t) {
+void Ov007Transition::apply_alpha(int t)
+{
     unsigned char c1 = fx.alpha.eva_to;
     unsigned char c0 = fx.alpha.eva_from;
     int v2 = c1;
@@ -86,7 +88,8 @@ void Ov007Transition::apply_alpha(int t) {
     }
 }
 
-void Ov007Transition::apply_brightness(int t) {
+void Ov007Transition::apply_brightness(int t)
+{
     int brightness = fx.brightness.to;
     int from = fx.brightness.from;
 
@@ -94,8 +97,9 @@ void Ov007Transition::apply_brightness(int t) {
         if (t <= 0) {
             brightness = from;
         } else {
-            brightness =
-                (int)(((s64)(FX32_CONST(1.0) - t) * (from << 12) + (s64)t * (brightness << 12)) >> 12) >> 12;
+            brightness
+                    = (int)(((s64)(FX32_CONST(1.0) - t) * (from << 12) + (s64)t * (brightness << 12)) >> 12)
+                    >> 12;
         }
     }
     if (screens & TRANSITION_SCREEN_MAIN)
@@ -104,17 +108,20 @@ void Ov007Transition::apply_brightness(int t) {
         G2S_ChangeBlendBrightness(brightness);
 }
 
-Ov007Transition *Ov007Transition::create(void) {
-    Ov007Transition *tr = (Ov007Transition *)menu_mem_alloc(0, sizeof(Ov007Transition));
+Ov007Transition* Ov007Transition::create(void)
+{
+    Ov007Transition* tr = (Ov007Transition*)menu_mem_alloc(0, sizeof(Ov007Transition));
     tr->clear();
     return tr;
 }
 
-void transition_destroy(void *p) {
+void transition_destroy(void* p)
+{
     menu_mem_free(p);
 }
 
-void Ov007Transition::clear() {
+void Ov007Transition::clear()
+{
     screens = 0;
     effect = TRANSITION_EFFECT_NONE;
     state = TRANSITION_IDLE;
@@ -130,134 +137,144 @@ void Ov007Transition::clear() {
     planes = fx.brightness.from;
 }
 
-void Ov007Transition::finish() {
+void Ov007Transition::finish()
+{
     state = TRANSITION_IDLE;
     t = FX32_CONST(1.0);
     request = 0;
     switch (effect) {
-    case TRANSITION_EFFECT_MOSAIC:
-        if (screens & TRANSITION_SCREEN_MAIN) {
-            G2_BG0Mosaic(0);
-            G2_BG1Mosaic(0);
-            G2_BG2Mosaic(0);
-            G2_BG3Mosaic(0);
-        }
-        if (screens & TRANSITION_SCREEN_SUB) {
-            G2S_BG0Mosaic(0);
-            G2S_BG1Mosaic(0);
-            G2S_BG2Mosaic(0);
-            G2S_BG3Mosaic(0);
-        }
-        break;
-    case TRANSITION_EFFECT_ALPHA:
-    case TRANSITION_EFFECT_CROSSFADE:
-    case TRANSITION_EFFECT_BRIGHTNESS:
-        if (screens & TRANSITION_SCREEN_MAIN) {
-            G2_BlendNone();
-        }
-        if (screens & TRANSITION_SCREEN_SUB) {
-            G2S_BlendNone();
-        }
-        break;
+        case TRANSITION_EFFECT_MOSAIC:
+            if (screens & TRANSITION_SCREEN_MAIN) {
+                G2_BG0Mosaic(0);
+                G2_BG1Mosaic(0);
+                G2_BG2Mosaic(0);
+                G2_BG3Mosaic(0);
+            }
+            if (screens & TRANSITION_SCREEN_SUB) {
+                G2S_BG0Mosaic(0);
+                G2S_BG1Mosaic(0);
+                G2S_BG2Mosaic(0);
+                G2S_BG3Mosaic(0);
+            }
+            break;
+        case TRANSITION_EFFECT_ALPHA:
+        case TRANSITION_EFFECT_CROSSFADE:
+        case TRANSITION_EFFECT_BRIGHTNESS:
+            if (screens & TRANSITION_SCREEN_MAIN) {
+                G2_BlendNone();
+            }
+            if (screens & TRANSITION_SCREEN_SUB) {
+                G2S_BlendNone();
+            }
+            break;
     }
 }
 
-void Ov007Transition::Stop() {
+void Ov007Transition::Stop()
+{
     finish();
 }
 
-void Ov007Transition::Begin() {
+void Ov007Transition::Begin()
+{
     state = TRANSITION_RUNNING;
     t = 0;
     request = 0;
 
     switch (effect) {
-    case TRANSITION_EFFECT_NONE:
-        break;
+        case TRANSITION_EFFECT_NONE:
+            break;
 
-    case TRANSITION_EFFECT_MOSAIC: {
-        s32 mask = planes;
-        if (screens & TRANSITION_SCREEN_MAIN) {
+        case TRANSITION_EFFECT_MOSAIC: {
+            s32 mask = planes;
+            if (screens & TRANSITION_SCREEN_MAIN) {
+                if (mask & GX_WND_PLANEMASK_BG0)
+                    REG_BG0CNT |= BG_CONTROL_MOSAIC;
+                else
+                    REG_BG0CNT &= ~BG_CONTROL_MOSAIC;
+                if (mask & GX_WND_PLANEMASK_BG1)
+                    REG_BG1CNT |= BG_CONTROL_MOSAIC;
+                else
+                    REG_BG1CNT &= ~BG_CONTROL_MOSAIC;
+                if (mask & GX_WND_PLANEMASK_BG2)
+                    REG_BG2CNT |= BG_CONTROL_MOSAIC;
+                else
+                    REG_BG2CNT &= ~BG_CONTROL_MOSAIC;
+                if (mask & GX_WND_PLANEMASK_BG3)
+                    REG_BG3CNT |= BG_CONTROL_MOSAIC;
+                else
+                    REG_BG3CNT &= ~BG_CONTROL_MOSAIC;
+            }
+            if (!(screens & TRANSITION_SCREEN_SUB))
+                return;
             if (mask & GX_WND_PLANEMASK_BG0)
-                REG_BG0CNT |= BG_CONTROL_MOSAIC;
+                REG_DB_BG0CNT |= BG_CONTROL_MOSAIC;
             else
-                REG_BG0CNT &= ~BG_CONTROL_MOSAIC;
+                REG_DB_BG0CNT &= ~BG_CONTROL_MOSAIC;
             if (mask & GX_WND_PLANEMASK_BG1)
-                REG_BG1CNT |= BG_CONTROL_MOSAIC;
+                REG_DB_BG1CNT |= BG_CONTROL_MOSAIC;
             else
-                REG_BG1CNT &= ~BG_CONTROL_MOSAIC;
+                REG_DB_BG1CNT &= ~BG_CONTROL_MOSAIC;
             if (mask & GX_WND_PLANEMASK_BG2)
-                REG_BG2CNT |= BG_CONTROL_MOSAIC;
+                REG_DB_BG2CNT |= BG_CONTROL_MOSAIC;
             else
-                REG_BG2CNT &= ~BG_CONTROL_MOSAIC;
+                REG_DB_BG2CNT &= ~BG_CONTROL_MOSAIC;
             if (mask & GX_WND_PLANEMASK_BG3)
-                REG_BG3CNT |= BG_CONTROL_MOSAIC;
+                REG_DB_BG3CNT |= BG_CONTROL_MOSAIC;
             else
-                REG_BG3CNT &= ~BG_CONTROL_MOSAIC;
-        }
-        if (!(screens & TRANSITION_SCREEN_SUB))
+                REG_DB_BG3CNT &= ~BG_CONTROL_MOSAIC;
             return;
-        if (mask & GX_WND_PLANEMASK_BG0)
-            REG_DB_BG0CNT |= BG_CONTROL_MOSAIC;
-        else
-            REG_DB_BG0CNT &= ~BG_CONTROL_MOSAIC;
-        if (mask & GX_WND_PLANEMASK_BG1)
-            REG_DB_BG1CNT |= BG_CONTROL_MOSAIC;
-        else
-            REG_DB_BG1CNT &= ~BG_CONTROL_MOSAIC;
-        if (mask & GX_WND_PLANEMASK_BG2)
-            REG_DB_BG2CNT |= BG_CONTROL_MOSAIC;
-        else
-            REG_DB_BG2CNT &= ~BG_CONTROL_MOSAIC;
-        if (mask & GX_WND_PLANEMASK_BG3)
-            REG_DB_BG3CNT |= BG_CONTROL_MOSAIC;
-        else
-            REG_DB_BG3CNT &= ~BG_CONTROL_MOSAIC;
-        return;
-    }
+        }
 
-    case TRANSITION_EFFECT_ALPHA:
-    case TRANSITION_EFFECT_CROSSFADE:
-        if (screens & TRANSITION_SCREEN_MAIN) {
-            G2_SetBlendAlpha(planes, fx.alpha.planes2,
-                             reversed ? fx.alpha.eva_to : fx.alpha.eva_from,
-                             reversed ? fx.alpha.evb_to : fx.alpha.evb_from);
-        }
-        if (!(screens & TRANSITION_SCREEN_SUB))
+        case TRANSITION_EFFECT_ALPHA:
+        case TRANSITION_EFFECT_CROSSFADE:
+            if (screens & TRANSITION_SCREEN_MAIN) {
+                G2_SetBlendAlpha(
+                        planes,
+                        fx.alpha.planes2,
+                        reversed ? fx.alpha.eva_to : fx.alpha.eva_from,
+                        reversed ? fx.alpha.evb_to : fx.alpha.evb_from
+                );
+            }
+            if (!(screens & TRANSITION_SCREEN_SUB))
+                return;
+            G2S_SetBlendAlpha(
+                    planes,
+                    fx.alpha.planes2,
+                    reversed ? fx.alpha.eva_to : fx.alpha.eva_from,
+                    reversed ? fx.alpha.evb_to : fx.alpha.evb_from
+            );
             return;
-        G2S_SetBlendAlpha(planes, fx.alpha.planes2,
-                          reversed ? fx.alpha.eva_to : fx.alpha.eva_from,
-                          reversed ? fx.alpha.evb_to : fx.alpha.evb_from);
-        return;
 
-    case TRANSITION_EFFECT_BRIGHTNESS:
-        if (screens & TRANSITION_SCREEN_MAIN) {
-            G2_SetBlendBrightness(planes,
-                                  reversed ? fx.brightness.to : fx.brightness.from);
-        }
-        if (!(screens & TRANSITION_SCREEN_SUB))
+        case TRANSITION_EFFECT_BRIGHTNESS:
+            if (screens & TRANSITION_SCREEN_MAIN) {
+                G2_SetBlendBrightness(planes, reversed ? fx.brightness.to : fx.brightness.from);
+            }
+            if (!(screens & TRANSITION_SCREEN_SUB))
+                return;
+            G2S_SetBlendBrightness(planes, reversed ? fx.brightness.to : fx.brightness.from);
             return;
-        G2S_SetBlendBrightness(planes,
-                               reversed ? fx.brightness.to : fx.brightness.from);
-        return;
     }
 }
 
-void Ov007Transition::start_forward(int v) {
+void Ov007Transition::start_forward(int v)
+{
     reversed = 0;
     screens = v;
     t = 0;
     Begin();
 }
 
-void Ov007Transition::start_backward(int v) {
+void Ov007Transition::start_backward(int v)
+{
     reversed = 1;
     screens = v;
     t = 0;
     Begin();
 }
 
-void Ov007Transition::Update() {
+void Ov007Transition::Update()
+{
     int eased = 0;
     void (*on_end)(void);
 
@@ -271,29 +288,29 @@ void Ov007Transition::Update() {
         return;
 
     if (state == TRANSITION_RUNNING) {
-        int *progress = &t;
+        int* progress = &t;
         *progress += step;
         if (t > FX32_CONST(1.0)) {
             t = FX32_CONST(1.0);
             switch (end_action) {
-            case TRANSITION_END_STOP:
-                Stop();
-                break;
-            case TRANSITION_END_HOLD:
-                state = TRANSITION_HELD;
-                break;
-            case TRANSITION_END_LOOP:
-                if (reversed == 1)
-                    start_backward(screens);
-                else
-                    start_forward(screens);
-                break;
-            case TRANSITION_END_PING_PONG:
-                if (reversed == 1)
-                    start_forward(screens);
-                else
-                    start_backward(screens);
-                break;
+                case TRANSITION_END_STOP:
+                    Stop();
+                    break;
+                case TRANSITION_END_HOLD:
+                    state = TRANSITION_HELD;
+                    break;
+                case TRANSITION_END_LOOP:
+                    if (reversed == 1)
+                        start_backward(screens);
+                    else
+                        start_forward(screens);
+                    break;
+                case TRANSITION_END_PING_PONG:
+                    if (reversed == 1)
+                        start_forward(screens);
+                    else
+                        start_backward(screens);
+                    break;
             }
 
             on_end = this->on_end;
@@ -309,36 +326,36 @@ void Ov007Transition::Update() {
         return;
 
     switch (curve) {
-    case TRANSITION_CURVE_LINEAR:
-        eased = t;
-        break;
-    case TRANSITION_CURVE_OUT_AND_BACK:
-        eased = t << 1;
-        if (eased > FX32_CONST(1.0))
-            eased = -(eased - FX32_CONST(2.0));
-        break;
-    case TRANSITION_CURVE_SQUARED:
-        eased = (int)(((long long)t * t) >> 12);
-        break;
-    case TRANSITION_CURVE_NONE:
-        break;
+        case TRANSITION_CURVE_LINEAR:
+            eased = t;
+            break;
+        case TRANSITION_CURVE_OUT_AND_BACK:
+            eased = t << 1;
+            if (eased > FX32_CONST(1.0))
+                eased = -(eased - FX32_CONST(2.0));
+            break;
+        case TRANSITION_CURVE_SQUARED:
+            eased = (int)(((long long)t * t) >> 12);
+            break;
+        case TRANSITION_CURVE_NONE:
+            break;
     }
 
     if (reversed == 1)
         eased = FX32_CONST(1.0) - eased;
 
     switch (effect) {
-    case TRANSITION_EFFECT_MOSAIC:
-        apply_mosaic(eased);
-        break;
-    case TRANSITION_EFFECT_ALPHA:
-    case TRANSITION_EFFECT_CROSSFADE:
-        apply_alpha(eased);
-        break;
-    case TRANSITION_EFFECT_BRIGHTNESS:
-        apply_brightness(eased);
-        break;
-    default:
-        break;
+        case TRANSITION_EFFECT_MOSAIC:
+            apply_mosaic(eased);
+            break;
+        case TRANSITION_EFFECT_ALPHA:
+        case TRANSITION_EFFECT_CROSSFADE:
+            apply_alpha(eased);
+            break;
+        case TRANSITION_EFFECT_BRIGHTNESS:
+            apply_brightness(eased);
+            break;
+        default:
+            break;
     }
 }

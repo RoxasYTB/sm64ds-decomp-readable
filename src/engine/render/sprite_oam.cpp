@@ -50,8 +50,9 @@ extern const unsigned char s_obj_heights[12] = {
     8, 16, 32, 64, 8, 8, 16, 32, 16, 32, 32, 64,
 };
 
-void OamAnimation::Init(int *src, int screen, int loops, u8 enabled, u8 affine) {
-    this->frames = (const OamAnimFrame *)src[0];
+void OamAnimation::Init(int* src, int screen, int loops, u8 enabled, u8 affine)
+{
+    this->frames = (const OamAnimFrame*)src[0];
     this->frameCount = src[1];
     oam_animation_restart(this);
     this->palette = -1;
@@ -65,14 +66,15 @@ void OamAnimation::Init(int *src, int screen, int loops, u8 enabled, u8 affine) 
     this->screen = screen;
 }
 
-static inline void set_affine_params(OamAttr *oam, const Matrix2x2 *mtx) {
+static inline void set_affine_params(OamAttr* oam, const Matrix2x2* mtx)
+{
     oam[0].attr3 = mtx->m00 >> 4;
     oam[1].attr3 = mtx->m01 >> 4;
     oam[2].attr3 = mtx->m10 >> 4;
     oam[3].attr3 = mtx->m11 >> 4;
 }
 
-int OAM::load_affine_params(OamAttr *oam, int *count, Matrix2x2 *mtx)
+int OAM::load_affine_params(OamAttr* oam, int* count, Matrix2x2* mtx)
 {
     u16 pa = mtx->m00 >> 4;
     u16 pb = mtx->m01 >> 4;
@@ -81,8 +83,8 @@ int OAM::load_affine_params(OamAttr *oam, int *count, Matrix2x2 *mtx)
     int i;
 
     for (i = 0; i < *count; i += OAM_ENTRIES_PER_AFFINE) {
-        if (pa == (oam + i)[0].attr3 && pb == (oam + i)[1].attr3 && pc == (oam + i)[2].attr3 &&
-            pd == (oam + i)[3].attr3)
+        if (pa == (oam + i)[0].attr3 && pb == (oam + i)[1].attr3 && pc == (oam + i)[2].attr3
+            && pd == (oam + i)[3].attr3)
             return i >> 2;
     }
     if (*count >= OAM_NUM_ATTRS)
@@ -96,23 +98,34 @@ int OAM::load_affine_params(OamAttr *oam, int *count, Matrix2x2 *mtx)
 
 u8 OAM::get_obj_height(int shape, int size_bits)
 {
-    return *(unsigned char *)&((int *)(s_obj_heights + size_bits))[shape];
+    return *(unsigned char*)&((int*)(s_obj_heights + size_bits))[shape];
 }
 
 u8 OAM::get_obj_width(int shape, int size_bits)
 {
-    return *(unsigned char *)&((int *)(s_obj_widths + size_bits))[shape];
+    return *(unsigned char*)&((int*)(s_obj_widths + size_bits))[shape];
 }
 
 #pragma opt_propagation off
 
-void OAM::Render(bool sub, struct OamAttr *attr_, int x_off, int y_off, int palette, int priority,
-                 int scale_x, int scale_y, int rotation, int mode) {
-    GXOamAttr *attr = (GXOamAttr *)attr_;
+void OAM::Render(
+        bool sub,
+        struct OamAttr* attr_,
+        int x_off,
+        int y_off,
+        int palette,
+        int priority,
+        int scale_x,
+        int scale_y,
+        int rotation,
+        int mode
+)
+{
+    GXOamAttr* attr = (GXOamAttr*)attr_;
     int pri_val;
     int pal_val;
-    int *p_count;
-    int *p_aff;
+    int* p_count;
+    int* p_aff;
     int sinIdx;
     int cosIdx;
     int mtx_idx;
@@ -125,7 +138,7 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int x_off, int y_off, int pale
     struct Matrix2x2 m;
     int y;
     int w;
-    GXOamAttr *dst;
+    GXOamAttr* dst;
     int x;
     int om;
 
@@ -177,10 +190,12 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int x_off, int y_off, int pale
                         tcx = (s64)c * x;
                         tsy = (s64)s * y;
                         tsx = (s64)s * x;
-                        x = (((int)((tcx + FX32_CONST(0.5)) >> 12) - (int)((tsy + FX32_CONST(0.5)) >> 12)) >> 12) -
-                            half_w;
-                        y = (((int)((tcy + FX32_CONST(0.5)) >> 12) + (int)((tsx + FX32_CONST(0.5)) >> 12)) >> 12) -
-                            half_h;
+                        x = (((int)((tcx + FX32_CONST(0.5)) >> 12) - (int)((tsy + FX32_CONST(0.5)) >> 12))
+                             >> 12)
+                                - half_w;
+                        y = (((int)((tcy + FX32_CONST(0.5)) >> 12) + (int)((tsx + FX32_CONST(0.5)) >> 12))
+                             >> 12)
+                                - half_h;
                     } else {
                         x = (x >> 12) - half_w;
                         y = (y >> 12) - half_h;
@@ -260,7 +275,7 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int x_off, int y_off, int pale
                     m.m10 = -m.m10;
                     m.m11 = -m.m11;
                 }
-                aff = load_affine_params((struct OamAttr *)(dst - *p_count), p_aff, &m);
+                aff = load_affine_params((struct OamAttr*)(dst - *p_count), p_aff, &m);
                 if (aff == -1) {
                     if (attr->attr3 == OAM_ATTR3_LAST)
                         return;
@@ -276,7 +291,7 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int x_off, int y_off, int pale
                 aff = 0;
             }
             {
-                u32 a23 = *(u32 *)&attr->attr2;
+                u32 a23 = *(u32*)&attr->attr2;
                 u32 a01 = attr->attr01;
                 u32 tile, mosaic, maskbits;
                 int color;
@@ -287,23 +302,25 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int x_off, int y_off, int pale
                 mosaic = (a01 << 19) >> 31;
                 if (ip_val == OAM_ATTR01_AFFINE || ip_val == OAM_ATTR01_AFFINE_DOUBLE) {
                     if (om == OAM_MODE_BITMAP)
-                        dst->attr01 =
-                            ip_val |
-                            ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (aff << 25) | (om << 10) | (mosaic << 12))) |
-                             ((x & OAM_ATTR1_X_MASK) << 16));
+                        dst->attr01 = ip_val
+                                | ((maskbits
+                                    | ((y & OAM_ATTR0_Y_MASK) | (aff << 25) | (om << 10) | (mosaic << 12)))
+                                   | ((x & OAM_ATTR1_X_MASK) << 16));
                     else
-                        dst->attr01 =
-                            ip_val | ((maskbits | ((y & OAM_ATTR0_Y_MASK) | ((aff << 25) | (color << 13)) |
-                                                  (om << 10) | (mosaic << 12))) |
-                                     ((x & OAM_ATTR1_X_MASK) << 16));
+                        dst->attr01 = ip_val
+                                | ((maskbits
+                                    | ((y & OAM_ATTR0_Y_MASK) | ((aff << 25) | (color << 13)) | (om << 10)
+                                       | (mosaic << 12)))
+                                   | ((x & OAM_ATTR1_X_MASK) << 16));
                 } else if (om == OAM_MODE_BITMAP)
-                    dst->attr01 = ip_val | ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (om << 10) | (mosaic << 12))) |
-                                           ((x & OAM_ATTR1_X_MASK) << 16));
+                    dst->attr01 = ip_val
+                            | ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (om << 10) | (mosaic << 12)))
+                               | ((x & OAM_ATTR1_X_MASK) << 16));
                 else
-                    dst->attr01 =
-                        ip_val |
-                        ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (color << 13) | (om << 10) | (mosaic << 12))) |
-                         ((x & OAM_ATTR1_X_MASK) << 16));
+                    dst->attr01 = ip_val
+                            | ((maskbits
+                                | ((y & OAM_ATTR0_Y_MASK) | (color << 13) | (om << 10) | (mosaic << 12)))
+                               | ((x & OAM_ATTR1_X_MASK) << 16));
                 dst->attr2 = (u16)((tile | (pri_val << 10)) | (pal_val << 12));
             }
         }
@@ -317,18 +334,18 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int x_off, int y_off, int pale
 #pragma cplusplus on
 #pragma opt_propagation on
 
-OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, int scale0,
-                     int rot0) {
-    GXOamAttr *obj = (GXOamAttr *)obj_;
-    int *counter;
-    int *affctr;
+OamAttr* OAM::Render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio, int scale0, int rot0)
+{
+    GXOamAttr* obj = (GXOamAttr*)obj_;
+    int* counter;
+    int* affctr;
     int cnt;
     int h;
     int idx;
     int scale;
     int rot;
     int w;
-    GXOamAttr *res;
+    GXOamAttr* res;
     int x;
     int y;
     Matrix2x2 mtx;
@@ -423,7 +440,7 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
                 mtx.m10 = -mtx.m10;
                 mtx.m11 = -mtx.m11;
             }
-            idx = OAM::load_affine_params((OamAttr *)(res - *counter), affctr, &mtx);
+            idx = OAM::load_affine_params((OamAttr*)(res - *counter), affctr, &mtx);
             if (idx == (-1)) {
                 return 0;
             }
@@ -451,37 +468,39 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
             }
             if ((flags == OAM_ATTR01_AFFINE) || (flags == OAM_ATTR01_AFFINE_DOUBLE)) {
                 if (mode == OAM_MODE_BITMAP) {
-                    res->attr01 =
-                        flags |
-                        ((mask | ((((y & OAM_ATTR0_Y_MASK) | (idx << 25)) | (mode << 10)) | (mosaic << 12))) |
-                         ((x & OAM_ATTR1_X_MASK) << 16));
+                    res->attr01 = flags
+                            | ((mask
+                                | ((((y & OAM_ATTR0_Y_MASK) | (idx << 25)) | (mode << 10)) | (mosaic << 12)))
+                               | ((x & OAM_ATTR1_X_MASK) << 16));
                 } else {
-                    res->attr01 =
-                        flags |
-                        ((mask | ((((y & OAM_ATTR0_Y_MASK) | ((idx << 25) | (dep << 13))) | (mode << 10)) |
-                                  (mosaic << 12))) |
-                         ((x & OAM_ATTR1_X_MASK) << 16));
+                    res->attr01 = flags
+                            | ((mask
+                                | ((((y & OAM_ATTR0_Y_MASK) | ((idx << 25) | (dep << 13))) | (mode << 10))
+                                   | (mosaic << 12)))
+                               | ((x & OAM_ATTR1_X_MASK) << 16));
                 }
             } else if (mode == OAM_MODE_BITMAP) {
-                res->attr01 = flags | ((mask | (((y & OAM_ATTR0_Y_MASK) | (mode << 10)) | (mosaic << 12))) |
-                                       ((x & OAM_ATTR1_X_MASK) << 16));
+                res->attr01 = flags
+                        | ((mask | (((y & OAM_ATTR0_Y_MASK) | (mode << 10)) | (mosaic << 12)))
+                           | ((x & OAM_ATTR1_X_MASK) << 16));
             } else {
-                res->attr01 =
-                    flags | ((mask | (((y & OAM_ATTR0_Y_MASK) | (dep << 13) | (mode << 10)) | (mosaic << 12))) |
-                             ((x & OAM_ATTR1_X_MASK) << 16));
+                res->attr01 = flags
+                        | ((mask | (((y & OAM_ATTR0_Y_MASK) | (dep << 13) | (mode << 10)) | (mosaic << 12)))
+                           | ((x & OAM_ATTR1_X_MASK) << 16));
             }
             res->attr2 = (tiles | (prio << 10)) | (pal << 12);
         }
     }
     *counter += 1;
-    return (OamAttr *)res;
+    return (OamAttr*)res;
 }
 
-void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Matrix2x2 *mtx) {
-    GXOamAttr *obj = (GXOamAttr *)obj_;
-    GXOamAttr *res;
-    int *counter;
-    int *affctr;
+void OAM::Render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio, Matrix2x2* mtx)
+{
+    GXOamAttr* obj = (GXOamAttr*)obj_;
+    GXOamAttr* res;
+    int* counter;
+    int* affctr;
     int cnt;
     int h;
     int idx;
@@ -540,7 +559,7 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
     {
         u32 flags;
         if (mtx != 0) {
-            idx = load_affine_params((OamAttr *)(res - *counter), affctr, mtx);
+            idx = load_affine_params((OamAttr*)(res - *counter), affctr, mtx);
             if (idx == -1)
                 return;
             if (obj->rsMode == 1)
@@ -562,22 +581,24 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
 
             if (flags == OAM_ATTR0_ROTSCALE || flags == (OAM_ATTR0_ROTSCALE | OAM_ATTR0_DOUBLE)) {
                 if (mode == OAM_MODE_BITMAP)
-                    res->attr01 =
-                        flags | (mask | ((y & OAM_ATTR0_Y_MASK) | (idx << 25) | (mode << 10) | (mosaic << 12)) |
-                                 ((x & OAM_ATTR1_X_MASK) << 16));
+                    res->attr01 = flags
+                            | (mask | ((y & OAM_ATTR0_Y_MASK) | (idx << 25) | (mode << 10) | (mosaic << 12))
+                               | ((x & OAM_ATTR1_X_MASK) << 16));
                 else
-                    res->attr01 = flags | (mask |
-                                           ((y & OAM_ATTR0_Y_MASK) | ((idx << 25) | (dep << 13)) |
-                                            (mode << 10) | (mosaic << 12)) |
-                                           ((x & OAM_ATTR1_X_MASK) << 16));
+                    res->attr01 = flags
+                            | (mask
+                               | ((y & OAM_ATTR0_Y_MASK) | ((idx << 25) | (dep << 13)) | (mode << 10)
+                                  | (mosaic << 12))
+                               | ((x & OAM_ATTR1_X_MASK) << 16));
             } else {
                 if (mode == OAM_MODE_BITMAP)
-                    res->attr01 = flags | (mask | ((y & OAM_ATTR0_Y_MASK) | (mode << 10) | (mosaic << 12)) |
-                                           ((x & OAM_ATTR1_X_MASK) << 16));
+                    res->attr01 = flags
+                            | (mask | ((y & OAM_ATTR0_Y_MASK) | (mode << 10) | (mosaic << 12))
+                               | ((x & OAM_ATTR1_X_MASK) << 16));
                 else
-                    res->attr01 =
-                        flags | (mask | ((y & OAM_ATTR0_Y_MASK) | (dep << 13) | (mode << 10) | (mosaic << 12)) |
-                                 ((x & OAM_ATTR1_X_MASK) << 16));
+                    res->attr01 = flags
+                            | (mask | ((y & OAM_ATTR0_Y_MASK) | (dep << 13) | (mode << 10) | (mosaic << 12))
+                               | ((x & OAM_ATTR1_X_MASK) << 16));
             }
             res->attr2 = tiles | (prio << 10) | (pal << 12);
         }
@@ -585,7 +606,8 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
     *counter += 1;
 }
 
-void OAM::Reset() {
+void OAM::Reset()
+{
     int i;
     if (g_oam_main_screen_only[0] != 0) {
         for (i = 0; i < OAM_NUM_ENTRIES; i++) {
@@ -626,17 +648,18 @@ void OAM::Load()
     }
 }
 
-void OAM::render_sub(OamAttr *data, s32 x, s32 y)
+void OAM::render_sub(OamAttr* data, s32 x, s32 y)
 {
     OAM::Render(1, data, x, y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-void OAM::render_sub(OamAttr *data, s32 x, s32 y, s32 palette, s32 priority)
+void OAM::render_sub(OamAttr* data, s32 x, s32 y, s32 palette, s32 priority)
 {
     OAM::Render(1, data, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-u32 OAM::enable_sub_oam(OamTmp *tmp) {
+u32 OAM::enable_sub_oam(OamTmp* tmp)
+{
     g_oam_main_screen_only[0] = (long)0;
 }
 

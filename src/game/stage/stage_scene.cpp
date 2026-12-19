@@ -1,4 +1,6 @@
-enum DScStageCAssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a };
+enum DScStageCAssetId {
+    ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a
+};
 
 #include "game/cutscene/cutscene_script.h"
 #include "game/game_mode.h"
@@ -401,7 +403,7 @@ extern "C" int is_button_input_valid(void);
 extern "C" int sublevel_to_level(int lv);
 extern "C" int get_owner_language(void);
 extern "C" void give_lives(int n);
-extern "C" void deallocate(void *ptr);
+extern "C" void deallocate(void* ptr);
 int can_local_player_pause(void);
 void set_controller_mode(unsigned char m);
 int is_star_collected(int lv, int star);
@@ -411,8 +413,8 @@ void set_bg3_offset(int x, int y);
 void set_bg1_offset(int x, int y);
 void set_sub_bg0_offset(int x, int y);
 void set_sub_bg1_offset(int x, int y);
-void *load_file(int handle);
-unsigned int load_compressed_file_at(int id, void *dst);
+void* load_file(int handle);
+unsigned int load_compressed_file_at(int id, void* dst);
 int get_sound_mode(void);
 void set_sound_mode(int m);
 void turn_backlight_on(void);
@@ -443,10 +445,10 @@ extern int g_global_timer;
 extern u8 g_vs_exiting_course;
 extern u8 g_meter_counter_slide_state;
 extern u8 g_zoom_button_active_timer;
-extern OamAttr *g_controller_mode_texts_es[];
-extern OamAttr *g_controller_mode_texts_it[];
-extern OamAttr *g_controller_mode_texts_de[];
-extern OamAttr *g_controller_mode_texts_fr[];
+extern OamAttr* g_controller_mode_texts_es[];
+extern OamAttr* g_controller_mode_texts_it[];
+extern OamAttr* g_controller_mode_texts_de[];
+extern OamAttr* g_controller_mode_texts_fr[];
 }
 
 struct MinimapDesc {
@@ -463,7 +465,7 @@ struct OvTbl {
 
 struct LevelTexAnim {
     int x;
-    BTAFile *bta;
+    BTAFile* bta;
     s8 minimap_id;
     char pad[3];
 };
@@ -473,7 +475,7 @@ struct LevelInfo {
     char pad_0a[2];
     u16 minimap_tiles_file;
     u16 minimap_palette_file;
-    LevelTexAnim *entries;
+    LevelTexAnim* entries;
     unsigned char count;
     u8 camera_flags;
     s16 minimap_scale;
@@ -491,7 +493,7 @@ extern u16 s_vs_wipe_file_ids[7];
 extern u16 s_skybox_file_ids[];
 extern struct LevelReturnEntry s_level_return_table[];
 extern s16 s_d_pad_angles[];
-extern SharedFilePtr *const s_stage_common_model_files[NUM_STAGE_COMMON_MODEL_FILES];
+extern SharedFilePtr* const s_stage_common_model_files[NUM_STAGE_COMMON_MODEL_FILES];
 extern const unsigned char s_stage_sound_groups[];
 extern u8 s_stage_sound_banks[];
 extern s8 s_stage_music_ids[];
@@ -506,16 +508,16 @@ s8 g_checkpoint_sublevel = -1;
 s8 g_return_sublevel = -1;
 s8 g_current_area_id = -1;
 s8 g_last_course_sublevel = SUBLEVEL_BOMBHEI_MAP;
-u8 g_player_characters[4] = {0, 1, 2, 3};
+u8 g_player_characters[4] = { 0, 1, 2, 3 };
 int g_level_max_y = 0x7fffffff;
 int s_loaded_level_overlay = -1;
 unsigned int g_star_camera_settings = STAR_CAMERA_SETTINGS_ALL_DEFAULT;
 int g_level_min_y = (int)0x80000000;
-extern u16 *g_button_maps_by_control_mode[];
-extern LevelInfo *g_level_info_table[];
+extern u16* g_button_maps_by_control_mode[];
+extern LevelInfo* g_level_info_table[];
 extern s32 g_stage_resources_ready;
 
-extern dGraph_c::callback_c *g_graph_callback;
+extern dGraph_c::callback_c* g_graph_callback;
 
 static u8 s_next_pause_state;
 u8 g_next_star_id;
@@ -626,9 +628,9 @@ extern s8 g_num_red_coins_of_player1;
 
 s8 g_num_stage_stars[4];
 extern s8 g_num_stage_stars_of_player1;
-static StageArea *s_stage_areas;
+static StageArea* s_stage_areas;
 
-dCamera_c *g_camera;
+dCamera_c* g_camera;
 struct FogObjEntry {
     u8 enabled;
     u8 red;
@@ -638,25 +640,25 @@ struct FogObjEntry {
     u16 farv;
 };
 
-static char *s_fog_objs;
+static char* s_fog_objs;
 
 static int s_level_model_data;
-static dFdWipe_c *s_wipes;
-static LVLOverlay::StandardEntry *s_entrance_objs;
+static dFdWipe_c* s_wipes;
+static LVLOverlay::StandardEntry* s_entrance_objs;
 s32 g_water_height;
-static void *s_teleport_dest_objs;
-u16 *g_minimap_tile_objs;
-void *g_unused_type13_objs;
+static void* s_teleport_dest_objs;
+u16* g_minimap_tile_objs;
+void* g_unused_type13_objs;
 
-dActor_c *g_castle_key_rabbit;
-static LevelInfo *s_level_info;
+dActor_c* g_castle_key_rabbit;
+static LevelInfo* s_level_info;
 
-u8 *g_vs_star_spawn_order;
-static short *s_minimap_scale_objs;
+u8* g_vs_star_spawn_order;
+static short* s_minimap_scale_objs;
 static s32 s_event_flags;
 
 u8 g_camera_press_state[4];
-static void *s_view_objs;
+static void* s_view_objs;
 short g_num_coins[4];
 
 static u16 s_menu_button_tile_offsets[4];
@@ -666,42 +668,48 @@ static u16 s_camera_touch_masks[4];
 u8 g_map_cap_icon_characters[9];
 
 u8 g_star_marker_types[12];
-daPly_c *g_players[4];
+daPly_c* g_players[4];
 
-dActor_c *g_spike_bombs[8];
+dActor_c* g_spike_bombs[8];
 
 int g_map_cap_icon_owners[9];
 
-dActor_c *STAR_MARKERS[12];
+dActor_c* STAR_MARKERS[12];
 
 ControllerInput g_controller_inputs[4];
 
 static u32 s_actor_death_table[3][16];
-extern dFdBrightness_c *g_scene_fader;
+extern dFdBrightness_c* g_scene_fader;
 extern dFdColor_c g_scene_color_fader;
 extern int g_running_kuppa_script;
 
-static inline int IsVsMode() {
+static inline int IsVsMode()
+{
     return g_game_mode == GAME_MODE_VS;
 }
 
-static inline int is_game_mode(int mode) {
+static inline int is_game_mode(int mode)
+{
     return g_game_mode == mode;
 }
 
-static inline int is_castle_fall_cutscene_running() {
+static inline int is_castle_fall_cutscene_running()
+{
     return g_game_mode == GAME_MODE_CASTLE_FALL;
 }
 
-static inline int is_kuppa_script_running() {
+static inline int is_kuppa_script_running()
+{
     return g_running_kuppa_script != 0;
 }
 
-static inline int is_level_entry_done(daPly_c *player) {
+static inline int is_level_entry_done(daPly_c* player)
+{
     return player->m_level_entry_done != 0;
 }
 
-static inline int is_touch_just_begun(int slot) {
+static inline int is_touch_just_begun(int slot)
+{
     return g_touch_info[slot].held != 0 && g_touch_info[slot].edge != 0;
 }
 
@@ -713,7 +721,7 @@ extern u16 g_vs_timer_tick_timer;
 
 struct ObjTeleport;
 int is_actor_on_current_minimap(int x);
-void update_minimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d);
+void update_minimap(MinimapDesc* desc, u32 a, u32 b, u32 c, u32 d);
 void start_entrance_fader_wipe(int index);
 void start_exit_character_wipe(void);
 void close_circle_wipe(void);
@@ -727,7 +735,7 @@ void death_table_set_bit(s32 id);
 u32 death_table_get_bit(s32 id);
 void give_vs_stars(int idx, int delta);
 void clear_spike_bomb(int idx);
-void set_star_marker(int i, dActor_c *actor, int marker_type);
+void set_star_marker(int i, dActor_c* actor, int marker_type);
 void collect_star_in_cur_level(s32 star_id);
 s32 is_star_collected_in_cur_level(s32 star_id);
 signed char num_red_coins(void);
@@ -748,13 +756,13 @@ void prepare_vs_mode(void);
 int start_with_far_camera(void);
 unsigned char get_star_camera_setting(int idx);
 int get_minimap_scale(int idx);
-void set_minimap_scale_objs(short *table, int count);
-int get_minimap_id(dActor_c *actor, int arg);
-void set_minimap_tile_objs(u16 *table, int count);
-void set_fog_objs(char *table, int count);
-struct ObjTeleport *get_teleport_dest_obj(int i);
-void set_teleport_dest_objs(void *table, int count);
-void set_view_objs(void *table, int count);
+void set_minimap_scale_objs(short* table, int count);
+int get_minimap_id(dActor_c* actor, int arg);
+void set_minimap_tile_objs(u16* table, int count);
+void set_fog_objs(char* table, int count);
+struct ObjTeleport* get_teleport_dest_obj(int i);
+void set_teleport_dest_objs(void* table, int count);
+void set_view_objs(void* table, int count);
 void set_touch_screen_delay(void);
 void reset_input(void);
 int is_level_tiny_huge_island_outside(int sublevel);
@@ -766,7 +774,7 @@ void open_cannon_in_level(s8 level_id);
 int is_cannon_open_in_level(s8 level_id);
 void collect_star_in_level(s8 level_id, s32 star_id);
 int is_star_collected_in_level(s8 level_id, s32 star_id);
-void spawn_hundred_coin_star(char *a);
+void spawn_hundred_coin_star(char* a);
 void unload_level_overlays(int level_id);
 void load_level_overlays(int level);
 void load_or_unload_object_overlays(void (*fn)(int), int level_id);
@@ -783,9 +791,11 @@ void set_music(u32 player, u32 music);
 
 #pragma defer_codegen off
 
-dScStage_c::~dScStage_c() {}
+dScStage_c::~dScStage_c()
+{ }
 
-void dScStage_c::ve_update() {
+void dScStage_c::ve_update()
+{
     u8 t = s_menu_highlight_delay;
     u8 t2;
     u8 s;
@@ -802,79 +812,87 @@ void dScStage_c::ve_update() {
     }
     s = s_vs_exit_screen_step;
     switch (s) {
-    case VS_EXIT_STEP_MENU: {
-        int ok = 0;
-        u8 idx2;
-        u8 a;
-        if (g_touch_info[g_active_player_slot].held) {
-            if (g_touch_info[g_active_player_slot].edge)
-                ok = 1;
-        }
-        if (ok == 0) {
-            if (is_button_input_valid() == 0)
+        case VS_EXIT_STEP_MENU: {
+            int ok = 0;
+            u8 idx2;
+            u8 a;
+            if (g_touch_info[g_active_player_slot].held) {
+                if (g_touch_info[g_active_player_slot].edge)
+                    ok = 1;
+            }
+            if (ok == 0) {
+                if (is_button_input_valid() == 0)
+                    return;
+            }
+            idx2 = g_active_player_slot;
+            a = g_touch_info[idx2].x;
+            if (((u8)(a - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                 && (u8)(g_touch_info[idx2].y - VS_EXIT_RETRY_Y) < MENU_BUTTON_HEIGHT)
+                || is_button_input_valid() != 0) {
+                if (s_selected_menu_button == 0) {
+                    s_menu_highlight_delay = g_frame_step << 2;
+                }
+                s_selected_menu_button = 0;
+                s_menu_wait_timer = g_frame_step << 3;
+                dScStage_c::update_menu_buttons(0);
+                s_vs_exit_screen_step = VS_EXIT_STEP_FADE;
+                g_vs_exiting_course = 1;
+                sound_play_bank2_2_d(NCS_SE_SYS_GAMEOVER_RETRY);
+                if ((u8)(g_touch_info[g_active_player_slot].x - 40) < 176)
+                    return;
                 return;
+            } else {
+                u8 idx3 = g_active_player_slot;
+                if ((u8)(g_touch_info[idx3].x - MENU_BUTTON_X) >= MENU_BUTTON_WIDTH)
+                    return;
+                if ((u8)(g_touch_info[idx3].y - VS_EXIT_QUIT_Y) >= MENU_BUTTON_HEIGHT)
+                    return;
+                if (s_selected_menu_button == 1) {
+                    s_menu_highlight_delay = g_frame_step << 2;
+                }
+                s_selected_menu_button = 1;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                s_vs_exit_screen_step = VS_EXIT_STEP_FADE;
+                g_vs_exiting_course = 1;
+                sound_play_bank2_2_d(NCS_SE_SYS_GAMEOVER_QUIT);
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                    return;
+                return;
+            }
         }
-        idx2 = g_active_player_slot;
-        a = g_touch_info[idx2].x;
-        if (((u8)(a - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[idx2].y - VS_EXIT_RETRY_Y) < MENU_BUTTON_HEIGHT) ||
-            is_button_input_valid() != 0) {
+        case VS_EXIT_STEP_FADE: {
             if (s_selected_menu_button == 0) {
-                s_menu_highlight_delay = g_frame_step << 2;
+                dScene_c::start_scene_fade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
+            } else {
+                dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
             }
-            s_selected_menu_button = 0;
-            s_menu_wait_timer = g_frame_step << 3;
-            dScStage_c::update_menu_buttons(0);
-            s_vs_exit_screen_step = VS_EXIT_STEP_FADE;
-            g_vs_exiting_course = 1;
-            sound_play_bank2_2_d(NCS_SE_SYS_GAMEOVER_RETRY);
-            if ((u8)(g_touch_info[g_active_player_slot].x - 40) < 176)
-                return;
-            return;
-        } else {
-            u8 idx3 = g_active_player_slot;
-            if ((u8)(g_touch_info[idx3].x - MENU_BUTTON_X) >= MENU_BUTTON_WIDTH)
-                return;
-            if ((u8)(g_touch_info[idx3].y - VS_EXIT_QUIT_Y) >= MENU_BUTTON_HEIGHT)
-                return;
-            if (s_selected_menu_button == 1) {
-                s_menu_highlight_delay = g_frame_step << 2;
-            }
-            s_selected_menu_button = 1;
-            dScStage_c::update_menu_buttons(0);
-            s_menu_wait_timer = g_frame_step << 3;
-            s_vs_exit_screen_step = VS_EXIT_STEP_FADE;
-            g_vs_exiting_course = 1;
-            sound_play_bank2_2_d(NCS_SE_SYS_GAMEOVER_QUIT);
-            if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                return;
-            return;
+            s_vs_exit_screen_step = VS_EXIT_STEP_DONE;
+            g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
+            g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+            G2_BlendNone();
+            G2S_BlendNone();
+            break;
         }
-    }
-    case VS_EXIT_STEP_FADE: {
-        if (s_selected_menu_button == 0) {
-            dScene_c::start_scene_fade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
-        } else {
-            dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-        }
-        s_vs_exit_screen_step = VS_EXIT_STEP_DONE;
-        g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
-        g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
-        G2_BlendNone();
-        G2S_BlendNone();
-        break;
-    }
     }
 }
-void dScStage_c::ve_init() {
+void dScStage_c::ve_init()
+{
     unsigned int a;
     unsigned int b;
 
     a = g_main_screen_layers ^ DISPLAY_LAYER_OBJ;
     b = g_sub_screen_layers ^ DISPLAY_LAYER_OBJ;
-    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
-                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
-                         GX_BG_CHARBASE_0x10000);
+    G2S_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x8800,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
+    G2_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000, GX_BG_CHARBASE_0x10000
+    );
     Message::display_vs_exit_text(MSG_VS_EXIT);
     s_menu_button_tile_offsets[0] = BG_TILE_OFFSET(VS_EXIT_RETRY_Y);
     s_menu_button_tile_offsets[1] = BG_TILE_OFFSET(VS_EXIT_QUIT_Y);
@@ -894,7 +912,8 @@ void dScStage_c::ve_init() {
     G2S_SetBlendBrightness(b | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
 }
 
-void dScStage_c::render_bouncing_arrows() {
+void dScStage_c::render_bouncing_arrows()
+{
     int arrow_y;
     unsigned char paused;
     if (g_frame_step == 1) {
@@ -903,17 +922,39 @@ void dScStage_c::render_bouncing_arrows() {
         arrow_y = (g_global_timer & BOUNCING_ARROW_TOGGLE_FAST) ? BOUNCING_ARROW_Y_UP : BOUNCING_ARROW_Y_DOWN;
     }
     paused = g_game_paused;
-    if ((paused == 0 && g_show_touch_screen_arrows != 0 && !IsVsMode()) ||
-        (paused != 0 && (unsigned char)(s_pause_state + (u8)-PAUSE_STATE_OPTIONS_INIT) <= (unsigned)(PAUSE_STATE_NO_MENU - PAUSE_STATE_OPTIONS_INIT))) {
-        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_LEFT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, STAGE_SCREEN_CENTER_X, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_RIGHT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    if ((paused == 0 && g_show_touch_screen_arrows != 0 && !IsVsMode())
+        || (paused != 0
+            && (unsigned char)(s_pause_state + (u8)-PAUSE_STATE_OPTIONS_INIT)
+                    <= (unsigned)(PAUSE_STATE_NO_MENU - PAUSE_STATE_OPTIONS_INIT))) {
+        OAM::Render(
+                0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_LEFT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+        );
+        OAM::Render(
+                0, OAM::BOUNCING_ARROW, STAGE_SCREEN_CENTER_X, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+        );
+        OAM::Render(
+                0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_RIGHT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+        );
     } else {
-        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_EDGE_LEFT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_EDGE_RIGHT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(
+                0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_EDGE_LEFT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+        );
+        OAM::Render(
+                0,
+                OAM::BOUNCING_ARROW,
+                BOUNCING_ARROW_X_EDGE_RIGHT,
+                arrow_y,
+                -1,
+                -1,
+                FX32_ONE,
+                FX32_ONE,
+                0,
+                -1
+        );
     }
 }
-void dScStage_c::lc_render() {
+void dScStage_c::lc_render()
+{
     s_level_clear_palette_timer = s_level_clear_palette_timer + g_frame_step;
     if (s_level_clear_palette_timer >= LC_PALETTE_CYCLE_FRAMES)
         s_level_clear_palette_timer = 0;
@@ -922,56 +963,225 @@ void dScStage_c::lc_render() {
         return;
 
     {
-        void *p = load_file(ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN);
-        GX_LoadOBJPltt(((char *)p + (((unsigned int)s_level_clear_palette_timer >> LC_PALETTE_STEP_SHIFT) << 5)), LC_MESSAGE_PLTT_OFFSET,
-                       LC_MESSAGE_PLTT_SIZE);
+        void* p = load_file(ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN);
+        GX_LoadOBJPltt(
+                ((char*)p + (((unsigned int)s_level_clear_palette_timer >> LC_PALETTE_STEP_SHIFT) << 5)),
+                LC_MESSAGE_PLTT_OFFSET,
+                LC_MESSAGE_PLTT_SIZE
+        );
         deallocate(p);
     }
 
-    if (sublevel_to_level(g_last_course_sublevel) >= COURSE_KOOPA1 &&
-        sublevel_to_level(g_last_course_sublevel) < COURSE_PEACH_SLIDER) {
+    if (sublevel_to_level(g_last_course_sublevel) >= COURSE_KOOPA1
+        && sublevel_to_level(g_last_course_sublevel) < COURSE_PEACH_SLIDER) {
         if (get_owner_language() == OS_LANGUAGE_SPANISH)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_ES, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::LC_CONGRATULATIONS_ES,
+                    STAGE_SCREEN_CENTER_X,
+                    LC_CONGRATULATIONS_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_IT, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::LC_CONGRATULATIONS_IT,
+                    STAGE_SCREEN_CENTER_X,
+                    LC_CONGRATULATIONS_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_DE, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::LC_CONGRATULATIONS_DE,
+                    STAGE_SCREEN_CENTER_X,
+                    LC_CONGRATULATIONS_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_FR, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::LC_CONGRATULATIONS_FR,
+                    STAGE_SCREEN_CENTER_X,
+                    LC_CONGRATULATIONS_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::LC_CONGRATULATIONS,
+                    STAGE_SCREEN_CENTER_X,
+                    LC_CONGRATULATIONS_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
     }
 
     if (s_level_clear_new_record != 0) {
         if (g_level_clear_screen_active != 0 && sublevel_to_level(g_last_course_sublevel) >= COURSE_KOOPA1) {
             if (get_owner_language() == OS_LANGUAGE_SPANISH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::LC_HIGH_SCORE_ES,
+                        STAGE_SCREEN_CENTER_X,
+                        LC_HIGH_SCORE_BELOW_CONGRATS_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
             else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::LC_HIGH_SCORE_IT,
+                        STAGE_SCREEN_CENTER_X,
+                        LC_HIGH_SCORE_BELOW_CONGRATS_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
             else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::LC_HIGH_SCORE_DE,
+                        STAGE_SCREEN_CENTER_X,
+                        LC_HIGH_SCORE_BELOW_CONGRATS_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
             else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::LC_HIGH_SCORE_FR,
+                        STAGE_SCREEN_CENTER_X,
+                        LC_HIGH_SCORE_BELOW_CONGRATS_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
             else
-                OAM::Render(0, &OAM::LC_HIGH_SCORE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::LC_HIGH_SCORE,
+                        STAGE_SCREEN_CENTER_X,
+                        LC_HIGH_SCORE_BELOW_CONGRATS_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
         } else {
             if (get_owner_language() == OS_LANGUAGE_SPANISH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::LC_HIGH_SCORE_ES,
+                        STAGE_SCREEN_CENTER_X,
+                        LC_HIGH_SCORE_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
             else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::LC_HIGH_SCORE_IT,
+                        STAGE_SCREEN_CENTER_X,
+                        LC_HIGH_SCORE_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
             else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::LC_HIGH_SCORE_DE,
+                        STAGE_SCREEN_CENTER_X,
+                        LC_HIGH_SCORE_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
             else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::LC_HIGH_SCORE_FR,
+                        STAGE_SCREEN_CENTER_X,
+                        LC_HIGH_SCORE_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
             else
-                OAM::Render(0, &OAM::LC_HIGH_SCORE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::LC_HIGH_SCORE,
+                        STAGE_SCREEN_CENTER_X,
+                        LC_HIGH_SCORE_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
         }
     }
 
     if (g_level_clear_step == LC_STEP_MENU)
         render_bouncing_arrows();
 }
-void dScStage_c::lc_update() {
+void dScStage_c::lc_update()
+{
     if (s_menu_highlight_delay != 0) {
         s_menu_highlight_delay = s_menu_highlight_delay - g_frame_step;
         if (s_menu_highlight_delay == 0)
@@ -983,235 +1193,266 @@ void dScStage_c::lc_update() {
     }
 
     switch (g_level_clear_step) {
-    case LC_STEP_INIT:
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        Message::display_level_clear_text(MSG_LEVEL_CLEAR, sublevel_to_level(g_last_course_sublevel));
-        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
-        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
-        s_menu_button_tile_offsets[LC_BUTTON_NO_SAVE] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, LC_BUTTON_NO_SAVE);
-        s_num_menu_buttons = LC_NUM_BUTTONS;
-        s_level_clear_new_record = 0;
-        s_selected_menu_button = 0;
-        dScStage_c::update_menu_buttons(1);
-        set_bg3_offset(0, 0);
-        g_main_screen_layers |= DISPLAY_LAYER_BG3;
-        s_level_clear_coin_count = 0;
-        g_level_clear_step = LC_STEP_COUNT_COINS;
-        s_stop_music_during_fade = 0;
-        if (g_num_coins[0] != 0)
-            return;
-        if (g_new_star_collected != 0) {
-            Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
-            s_stop_music_during_fade = 1;
-        }
-        s_menu_wait_timer = LC_COINS_DONE_WAIT_FRAMES;
-        return;
-    case LC_STEP_COUNT_COINS: {
-        int level = sublevel_to_level(g_last_course_sublevel);
-        if (g_num_coins[0] > s_level_clear_coin_count) {
-            s_level_clear_coin_count += 1;
-            if (s_level_clear_coin_count % COINS_PER_LIFE == 0) {
-                give_lives(1);
-                Sound::play_bank3_2_d(NCS_SE_SCT_1UP);
-            }
-            if (g_num_coins[0] == s_level_clear_coin_count) {
-                if (g_new_star_collected != 0) {
-                    Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
-                    s_stop_music_during_fade = 1;
-                }
-                s_menu_wait_timer = LC_COINS_DONE_WAIT_FRAMES;
-                if (level < COURSE_KOOPA1) {
-                    u8 coins = s_level_clear_coin_count;
-                    if (SaveData::get_coin_record(level) >= coins)
-                        return;
-                    SaveData::set_coin_record_if_higher(level, coins);
-                    s_level_clear_new_record = 1;
-                    sound_play_bank2_2_d(NCS_SE_SYS_HIGH_SCORE);
-                    return;
-                }
-                if (level < COURSE_KOOPA1)
-                    return;
-                if (level >= COURSE_PEACH_SLIDER)
-                    return;
-                sound_play_bank2_2_d(NCS_SE_SYS_HIGH_SCORE);
+        case LC_STEP_INIT:
+            G2S_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x6800,
+                    GX_BG_CHARBASE_0x00000,
+                    GX_BG_EXTPLTT_01
+            );
+            Message::display_level_clear_text(MSG_LEVEL_CLEAR, sublevel_to_level(g_last_course_sublevel));
+            s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
+            s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
+            s_menu_button_tile_offsets[LC_BUTTON_NO_SAVE]
+                    = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, LC_BUTTON_NO_SAVE);
+            s_num_menu_buttons = LC_NUM_BUTTONS;
+            s_level_clear_new_record = 0;
+            s_selected_menu_button = 0;
+            dScStage_c::update_menu_buttons(1);
+            set_bg3_offset(0, 0);
+            g_main_screen_layers |= DISPLAY_LAYER_BG3;
+            s_level_clear_coin_count = 0;
+            g_level_clear_step = LC_STEP_COUNT_COINS;
+            s_stop_music_during_fade = 0;
+            if (g_num_coins[0] != 0)
+                return;
+            if (g_new_star_collected != 0) {
                 Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
                 s_stop_music_during_fade = 1;
+            }
+            s_menu_wait_timer = LC_COINS_DONE_WAIT_FRAMES;
+            return;
+        case LC_STEP_COUNT_COINS: {
+            int level = sublevel_to_level(g_last_course_sublevel);
+            if (g_num_coins[0] > s_level_clear_coin_count) {
+                s_level_clear_coin_count += 1;
+                if (s_level_clear_coin_count % COINS_PER_LIFE == 0) {
+                    give_lives(1);
+                    Sound::play_bank3_2_d(NCS_SE_SCT_1UP);
+                }
+                if (g_num_coins[0] == s_level_clear_coin_count) {
+                    if (g_new_star_collected != 0) {
+                        Sound::play_sub(
+                                NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0
+                        );
+                        s_stop_music_during_fade = 1;
+                    }
+                    s_menu_wait_timer = LC_COINS_DONE_WAIT_FRAMES;
+                    if (level < COURSE_KOOPA1) {
+                        u8 coins = s_level_clear_coin_count;
+                        if (SaveData::get_coin_record(level) >= coins)
+                            return;
+                        SaveData::set_coin_record_if_higher(level, coins);
+                        s_level_clear_new_record = 1;
+                        sound_play_bank2_2_d(NCS_SE_SYS_HIGH_SCORE);
+                        return;
+                    }
+                    if (level < COURSE_KOOPA1)
+                        return;
+                    if (level >= COURSE_PEACH_SLIDER)
+                        return;
+                    sound_play_bank2_2_d(NCS_SE_SYS_HIGH_SCORE);
+                    Sound::play_sub(
+                            NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0
+                    );
+                    s_stop_music_during_fade = 1;
+                    return;
+                }
+                sound_play_bank2_2_d(NCS_SE_SYS_COUNTUP);
                 return;
             }
-            sound_play_bank2_2_d(NCS_SE_SYS_COUNTUP);
+            if (s_level_clear_coin_count == 0 && level >= COURSE_KOOPA1 && level < COURSE_PEACH_SLIDER) {
+                Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+                s_stop_music_during_fade = 1;
+            }
+            s_menu_wait_timer = LC_MENU_WAIT_FRAMES;
+            g_num_coins[0] = 0;
+            g_level_clear_step = LC_STEP_MENU_INIT;
             return;
         }
-        if (s_level_clear_coin_count == 0 && level >= COURSE_KOOPA1 && level < COURSE_PEACH_SLIDER) {
-            Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
-            s_stop_music_during_fade = 1;
-        }
-        s_menu_wait_timer = LC_MENU_WAIT_FRAMES;
-        g_num_coins[0] = 0;
-        g_level_clear_step = LC_STEP_MENU_INIT;
-        return;
-    }
-    case LC_STEP_MENU_INIT: {
-        int t6;
-        int t5;
-        if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
-            G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
-                                 GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x10000);
-        } else {
-            G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
-                                 GX_BG_SCRBASE_0x8000, GX_BG_CHARBASE_0x10000);
-        }
-        g_num_coins[0] = 0;
-        t6 = g_main_screen_layers ^ (DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ);
-        t5 = g_sub_screen_layers ^ DISPLAY_LAYER_OBJ;
-        set_bg2_offset(0, 0);
-        set_sub_bg0_offset(0, 0);
-        set_sub_bg1_offset(0, 0);
-        g_main_screen_layers |= DISPLAY_LAYER_BG2;
-        g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
-        G2_SetBlendBrightness(t6 | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
-        G2S_SetBlendBrightness(t5 | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
-        g_level_clear_step = LC_STEP_MENU;
-        return;
-    }
-    case LC_STEP_MENU: {
-        {
-            int touched = 0;
-            u8 slot = g_active_player_slot;
-            if (g_touch_info[slot].held != 0) {
-                if (g_touch_info[slot].edge != 0)
-                    touched = 1;
+        case LC_STEP_MENU_INIT: {
+            int t6;
+            int t5;
+            if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
+                G2_SetBG2ControlText(
+                        GX_BG_SCRSIZE_TEXT_256x256,
+                        GX_BG_COLORMODE_16,
+                        GX_BG_SCRBASE_0x9000,
+                        GX_BG_CHARBASE_0x10000
+                );
+            } else {
+                G2_SetBG2ControlText(
+                        GX_BG_SCRSIZE_TEXT_256x256,
+                        GX_BG_COLORMODE_16,
+                        GX_BG_SCRBASE_0x8000,
+                        GX_BG_CHARBASE_0x10000
+                );
             }
-            if (!touched) {
-                if (is_button_input_valid() == 0)
-                    return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == LC_BUTTON_SAVE_CONTINUE && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == LC_BUTTON_SAVE_CONTINUE)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = LC_BUTTON_SAVE_CONTINUE;
-                dScStage_c::update_menu_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_SAVE);
-                g_level_clear_step = LC_STEP_SAVE_INIT;
-                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == LC_BUTTON_SAVE_QUIT && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == LC_BUTTON_SAVE_QUIT)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = LC_BUTTON_SAVE_QUIT;
-                dScStage_c::update_menu_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_SAVE_QUIT);
-                g_level_clear_step = LC_STEP_SAVE_INIT;
-                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, LC_BUTTON_NO_SAVE)) < MENU_BUTTON_HEIGHT) &&
-                (s_selected_menu_button != LC_BUTTON_NO_SAVE || is_button_input_valid() == 0))
-                return;
-            if (s_selected_menu_button == LC_BUTTON_NO_SAVE)
-                s_menu_highlight_delay = g_frame_step << 2;
-            s_selected_menu_button = LC_BUTTON_NO_SAVE;
-            dScStage_c::update_menu_buttons(0);
-            s_menu_wait_timer = g_frame_step << 3;
-            sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_NOSAVE);
-            g_level_clear_step = LC_STEP_CLOSE;
-            if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                return;
+            g_num_coins[0] = 0;
+            t6 = g_main_screen_layers ^ (DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ);
+            t5 = g_sub_screen_layers ^ DISPLAY_LAYER_OBJ;
+            set_bg2_offset(0, 0);
+            set_sub_bg0_offset(0, 0);
+            set_sub_bg1_offset(0, 0);
+            g_main_screen_layers |= DISPLAY_LAYER_BG2;
+            g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+            G2_SetBlendBrightness(t6 | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
+            G2S_SetBlendBrightness(t5 | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
+            g_level_clear_step = LC_STEP_MENU;
             return;
         }
-    }
-    case LC_STEP_SAVE_INIT:
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        g_level_clear_step = LC_STEP_SAVING;
-        g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
-        Message::display_save_status_text(MSG_SAVING);
-        s_save_menu_timer = SAVE_STATUS_FRAMES;
-        return;
-    case LC_STEP_SAVING:
-        if (s_save_menu_timer == 0)
-            return;
-        if (s_save_menu_timer == SAVE_STATUS_FRAMES) {
-            SaveData::save_current_file();
-        } else if (s_save_menu_timer == SAVE_STATUS_FRAMES / 2) {
-            Message::display_save_status_text(MSG_SAVED);
-        }
-        s_save_menu_timer = s_save_menu_timer - g_frame_step;
-        if (s_save_menu_timer == 0)
-            g_level_clear_step = LC_STEP_CLOSE;
-        return;
-    case LC_STEP_CLOSE:
-        if (s_stop_music_during_fade != 0) {
-            Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
-            s_stop_music_during_fade = 0;
-        }
-        g_main_screen_layers &= ~(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
-        g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
-        G2_BlendNone();
-        if (s_selected_menu_button != LC_BUTTON_SAVE_QUIT) {
-            g_meter_counter_slide_state = COUNTER_SLIDE_OUT;
-        } else {
-            dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-            g_meter_counter_slide_state = COUNTER_SLIDE_IDLE;
-            Sound::stop_loaded_music_layer1(MUSIC_QUIT_FADE_FRAMES);
+        case LC_STEP_MENU: {
             {
-                int t = g_next_actor_update_mask | ACTOR_UPDATE_MASK_STAGE_ENDING;
-                g_next_actor_update_mask = t;
-                g_actor_update_mask = t;
+                int touched = 0;
+                u8 slot = g_active_player_slot;
+                if (g_touch_info[slot].held != 0) {
+                    if (g_touch_info[slot].edge != 0)
+                        touched = 1;
+                }
+                if (!touched) {
+                    if (is_button_input_valid() == 0)
+                        return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == LC_BUTTON_SAVE_CONTINUE && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == LC_BUTTON_SAVE_CONTINUE)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = LC_BUTTON_SAVE_CONTINUE;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_SAVE);
+                    g_level_clear_step = LC_STEP_SAVE_INIT;
+                    if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == LC_BUTTON_SAVE_QUIT && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == LC_BUTTON_SAVE_QUIT)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = LC_BUTTON_SAVE_QUIT;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_SAVE_QUIT);
+                    g_level_clear_step = LC_STEP_SAVE_INIT;
+                    if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                      && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, LC_BUTTON_NO_SAVE))
+                              < MENU_BUTTON_HEIGHT)
+                    && (s_selected_menu_button != LC_BUTTON_NO_SAVE || is_button_input_valid() == 0))
+                    return;
+                if (s_selected_menu_button == LC_BUTTON_NO_SAVE)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = LC_BUTTON_NO_SAVE;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_NOSAVE);
+                g_level_clear_step = LC_STEP_CLOSE;
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                    return;
+                return;
             }
         }
-        s_selected_menu_button = 0;
-        g_level_clear_step = LC_STEP_INIT;
-        s_level_clear_new_record = 0;
-        g_level_clear_screen_active = 0;
-        return;
-    default:
-        return;
+        case LC_STEP_SAVE_INIT:
+            G2S_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x7000,
+                    GX_BG_CHARBASE_0x00000,
+                    GX_BG_EXTPLTT_01
+            );
+            g_level_clear_step = LC_STEP_SAVING;
+            g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
+            Message::display_save_status_text(MSG_SAVING);
+            s_save_menu_timer = SAVE_STATUS_FRAMES;
+            return;
+        case LC_STEP_SAVING:
+            if (s_save_menu_timer == 0)
+                return;
+            if (s_save_menu_timer == SAVE_STATUS_FRAMES) {
+                SaveData::save_current_file();
+            } else if (s_save_menu_timer == SAVE_STATUS_FRAMES / 2) {
+                Message::display_save_status_text(MSG_SAVED);
+            }
+            s_save_menu_timer = s_save_menu_timer - g_frame_step;
+            if (s_save_menu_timer == 0)
+                g_level_clear_step = LC_STEP_CLOSE;
+            return;
+        case LC_STEP_CLOSE:
+            if (s_stop_music_during_fade != 0) {
+                Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
+                s_stop_music_during_fade = 0;
+            }
+            g_main_screen_layers &= ~(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
+            g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+            G2_BlendNone();
+            if (s_selected_menu_button != LC_BUTTON_SAVE_QUIT) {
+                g_meter_counter_slide_state = COUNTER_SLIDE_OUT;
+            } else {
+                dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
+                g_meter_counter_slide_state = COUNTER_SLIDE_IDLE;
+                Sound::stop_loaded_music_layer1(MUSIC_QUIT_FADE_FRAMES);
+                {
+                    int t = g_next_actor_update_mask | ACTOR_UPDATE_MASK_STAGE_ENDING;
+                    g_next_actor_update_mask = t;
+                    g_actor_update_mask = t;
+                }
+            }
+            s_selected_menu_button = 0;
+            g_level_clear_step = LC_STEP_INIT;
+            s_level_clear_new_record = 0;
+            g_level_clear_screen_active = 0;
+            return;
+        default:
+            return;
     }
 }
 
 #pragma opt_strength_reduction off
 
-void dScStage_c::check_camera_input() {
-    ControllerInput *cam = g_controller_inputs;
-    if ((u8)(g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) == 0 && g_msg_box_open == 0) {
+void dScStage_c::check_camera_input()
+{
+    ControllerInput* cam = g_controller_inputs;
+    if ((u8)(g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) == 0
+        && g_msg_box_open == 0) {
         int i = 0;
         int n1 = g_num_players;
         if (n1 > 0) {
-            u8 *st = g_camera_press_state;
+            u8* st = g_camera_press_state;
             do {
                 cam->pressed = 0;
                 cam->held = 0;
                 if (g_touch_info[i].held != 0) {
                     if (g_camera->m_flags & CAMERA_FLAG_USER_TURN) {
                         u8 state = g_controller_inputs[i].mode;
-                        if ((state == CONTROLLER_MODE_STANDARD && ((g_touch_info[i].x <= 88 && g_touch_info[i].y >= 138) ||
-                                            (g_touch_info[i].x >= 167 && g_touch_info[i].y >= 138))) ||
-                            (state == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 167 && g_touch_info[i].y >= 154)) {
+                        if ((state == CONTROLLER_MODE_STANDARD
+                             && ((g_touch_info[i].x <= 88 && g_touch_info[i].y >= 138)
+                                 || (g_touch_info[i].x >= 167 && g_touch_info[i].y >= 138)))
+                            || (state == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 167
+                                && g_touch_info[i].y >= 154)) {
                             if (is_touch_just_begun(i) || *st == CAMERA_TOUCH_ARROWS) {
                                 u16 mask;
-                                if ((state == CONTROLLER_MODE_STANDARD && g_touch_info[i].x < 43) ||
-                                    (g_touch_info[i].x >= 167 && g_touch_info[i].x < 209))
+                                if ((state == CONTROLLER_MODE_STANDARD && g_touch_info[i].x < 43)
+                                    || (g_touch_info[i].x >= 167 && g_touch_info[i].x < 209))
                                     mask = PAD_BUTTON_L;
-                                else if ((state == CONTROLLER_MODE_STANDARD && g_touch_info[i].x >= 48 &&
-                                          g_touch_info[i].x <= 88) ||
-                                         g_touch_info[i].x >= 214)
+                                else if ((state == CONTROLLER_MODE_STANDARD && g_touch_info[i].x >= 48
+                                          && g_touch_info[i].x <= 88)
+                                         || g_touch_info[i].x >= 214)
                                     mask = PAD_BUTTON_R;
                                 else {
                                     mask = s_camera_touch_masks[i];
@@ -1239,18 +1480,20 @@ void dScStage_c::check_camera_input() {
                 {
                     u8 state2 = g_controller_inputs[i].mode;
                     if (state2 != CONTROLLER_MODE_STANDARD) {
-                        if (is_touch_just_begun(i) &&
-                            ((state2 == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 215 && g_touch_info[i].y >= 141) ||
-                             (state2 == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 215 && g_touch_info[i].y >= 115 &&
-                              g_touch_info[i].y < 151))) {
+                        if (is_touch_just_begun(i)
+                            && ((state2 == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 215
+                                 && g_touch_info[i].y >= 141)
+                                || (state2 == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 215
+                                    && g_touch_info[i].y >= 115 && g_touch_info[i].y < 151))) {
                             g_zoom_button_active_timer = ZOOM_BUTTON_ACTIVE_FRAMES;
                             cam->pressed |= PLAYER_INPUT_CAMERA_VIEW;
                             *st = CAMERA_TOUCH_ZOOM;
                             cam->touching = 0;
                         } else if (*st == CAMERA_TOUCH_ZOOM) {
-                            if ((state2 == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 213 && g_touch_info[i].y >= 141) ||
-                                (state2 == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 213 && g_touch_info[i].y >= 115 &&
-                                 g_touch_info[i].y < 151)) {
+                            if ((state2 == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 213
+                                 && g_touch_info[i].y >= 141)
+                                || (state2 == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 213
+                                    && g_touch_info[i].y >= 115 && g_touch_info[i].y < 151)) {
                                 cam->touching = 0;
                             } else {
                                 *st = CAMERA_TOUCH_NONE;
@@ -1265,7 +1508,7 @@ void dScStage_c::check_camera_input() {
         }
     } else {
         int i = 0;
-        u8 *st;
+        u8* st;
         int n = g_num_players;
         if (n > 0) {
             st = g_camera_press_state;
@@ -1281,9 +1524,10 @@ void dScStage_c::check_camera_input() {
     }
 }
 #pragma opt_strength_reduction on
-void dScStage_c::render_number(unsigned char num, int x, int y, bool b, int p5) {
+void dScStage_c::render_number(unsigned char num, int x, int y, bool b, int p5)
+{
     int leading = 0;
-    Matrix2x2 *mtx = 0;
+    Matrix2x2* mtx = 0;
     int i;
 
     for (i = 0; i < RENDER_NUMBER_MAX_DIGITS; i++) {
@@ -1300,16 +1544,24 @@ void dScStage_c::render_number(unsigned char num, int x, int y, bool b, int p5) 
         num = num % s_decimal_divisors[i];
     }
 }
-void dScStage_c::ps_render() {
-    if (can_local_player_pause() != 0 && g_player_health[g_local_player_id] != 0 && s_pause_state != PAUSE_STATE_NO_MENU &&
-        s_pause_state != PAUSE_STATE_SAVE_INIT && s_pause_state != PAUSE_STATE_SAVING && (s_pause_state < (unsigned)PAUSE_STATE_CONTROLS_INIT || s_pause_state > (unsigned)PAUSE_STATE_CONTROLS)) {
+void dScStage_c::ps_render()
+{
+    if (can_local_player_pause() != 0 && g_player_health[g_local_player_id] != 0
+        && s_pause_state != PAUSE_STATE_NO_MENU && s_pause_state != PAUSE_STATE_SAVE_INIT
+        && s_pause_state != PAUSE_STATE_SAVING
+        && (s_pause_state < (unsigned)PAUSE_STATE_CONTROLS_INIT
+            || s_pause_state > (unsigned)PAUSE_STATE_CONTROLS)) {
         dScStage_c::render_bouncing_arrows();
     }
 
     if (IsVsMode() && g_session_state == SESSION_NONE) {
-        OAM::Render(0, &OAM::VS_PAUSE, STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-    } else if (s_pause_state == PAUSE_STATE_CASTLE || (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE &&
-                                    (s_pause_state < (unsigned)PAUSE_STATE_CONTROLS_INIT || s_pause_state > (unsigned)PAUSE_STATE_CONTROLS))) {
+        OAM::Render(
+                0, &OAM::VS_PAUSE, STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+        );
+    } else if (s_pause_state == PAUSE_STATE_CASTLE
+               || (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE
+                   && (s_pause_state < (unsigned)PAUSE_STATE_CONTROLS_INIT
+                       || s_pause_state > (unsigned)PAUSE_STATE_CONTROLS))) {
         int star;
         unsigned char x;
         unsigned char star_count;
@@ -1323,17 +1575,61 @@ void dScStage_c::ps_render() {
         }
         if (s_pause_state == PAUSE_STATE_CASTLE && s_course_arrows_hidden == 0) {
             if (s_pressed_pause_arrow == PAUSE_ARROW_PREV_PAGE) {
-                OAM::Render(0, &OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X_PRESSED, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::ARROW_POINTING_LEFT,
+                        PAUSE_ARROW_LEFT_X_PRESSED,
+                        PAUSE_ARROW_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
                 OAM::render_sub(&OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X_PRESSED, PAUSE_ARROW_SUB_Y);
             } else {
-                OAM::Render(0, &OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::ARROW_POINTING_LEFT,
+                        PAUSE_ARROW_LEFT_X,
+                        PAUSE_ARROW_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
                 OAM::render_sub(&OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X, PAUSE_ARROW_SUB_Y);
             }
             if (s_pressed_pause_arrow == PAUSE_ARROW_NEXT_PAGE) {
-                OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X_PRESSED, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::ARROW_POINTING_RIGHT,
+                        PAUSE_ARROW_RIGHT_X_PRESSED,
+                        PAUSE_ARROW_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
                 OAM::render_sub(&OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X_PRESSED, PAUSE_ARROW_SUB_Y);
             } else {
-                OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(
+                        0,
+                        &OAM::ARROW_POINTING_RIGHT,
+                        PAUSE_ARROW_RIGHT_X,
+                        PAUSE_ARROW_Y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        FX32_ONE,
+                        0,
+                        -1
+                );
                 OAM::render_sub(&OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X, PAUSE_ARROW_SUB_Y);
             }
         }
@@ -1385,48 +1681,95 @@ void dScStage_c::ps_render() {
     }
 
     unsigned char f248b = s_pause_state;
-    if ((unsigned char)(f248b + (u8)-PAUSE_STATE_CONTROLS_INIT) <= PAUSE_STATE_CONTROLS - PAUSE_STATE_CONTROLS_INIT) {
+    if ((unsigned char)(f248b + (u8)-PAUSE_STATE_CONTROLS_INIT)
+        <= PAUSE_STATE_CONTROLS - PAUSE_STATE_CONTROLS_INIT) {
         if (s_selected_menu_button == CONTROLS_ROW_OK_BACK) {
             if (s_back_button_selected == 0) {
                 if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-                    OAM::Render(true, &OAM::TINY_STAR, 70, ((s_selected_menu_button * 5) + 6) * 8, -1,
-                                -1, 0);
+                    OAM::Render(true, &OAM::TINY_STAR, 70, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0);
                 } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-                    OAM::Render(true, &OAM::TINY_STAR, 78, ((s_selected_menu_button * 5) + 6) * 8, -1,
-                                -1, 0);
+                    OAM::Render(true, &OAM::TINY_STAR, 78, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0);
                 } else {
-                    OAM::Render(true, &OAM::TINY_STAR, 86, ((s_selected_menu_button * 5) + 6) * 8, -1,
-                                -1, 0);
+                    OAM::Render(true, &OAM::TINY_STAR, 86, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0);
                 }
             } else {
-                OAM::Render(true, &OAM::TINY_STAR, 206, ((s_selected_menu_button * 5) + 6) * 8, -1, -1,
-                            0);
+                OAM::Render(true, &OAM::TINY_STAR, 206, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0);
             }
         } else {
             OAM::Render(true, &OAM::TINY_STAR, 38, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0);
         }
         if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-            OAM::Render(0, g_controller_mode_texts_es[s_selected_controller_mode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
-                        FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    g_controller_mode_texts_es[s_selected_controller_mode],
+                    STAGE_SCREEN_CENTER_X,
+                    PAUSE_LABEL_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
             return;
         }
         if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
-            OAM::Render(0, g_controller_mode_texts_it[s_selected_controller_mode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
-                        FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    g_controller_mode_texts_it[s_selected_controller_mode],
+                    STAGE_SCREEN_CENTER_X,
+                    PAUSE_LABEL_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
             return;
         }
         if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-            OAM::Render(0, g_controller_mode_texts_de[s_selected_controller_mode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
-                        FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    g_controller_mode_texts_de[s_selected_controller_mode],
+                    STAGE_SCREEN_CENTER_X,
+                    PAUSE_LABEL_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
             return;
         }
         if (get_owner_language() == OS_LANGUAGE_FRENCH) {
-            OAM::Render(0, g_controller_mode_texts_fr[s_selected_controller_mode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
-                        FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    g_controller_mode_texts_fr[s_selected_controller_mode],
+                    STAGE_SCREEN_CENTER_X,
+                    PAUSE_LABEL_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
             return;
         }
-        OAM::Render(0, OAM::CONTROLLER_MODE_TEXTS[s_selected_controller_mode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
-                    FX32_ONE, 0, -1);
+        OAM::Render(
+                0,
+                OAM::CONTROLLER_MODE_TEXTS[s_selected_controller_mode],
+                STAGE_SCREEN_CENTER_X,
+                PAUSE_LABEL_Y,
+                -1,
+                -1,
+                FX32_ONE,
+                FX32_ONE,
+                0,
+                -1
+        );
         return;
     }
 
@@ -1463,7 +1806,8 @@ void dScStage_c::ps_render() {
     OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 244, 56, -1, -1, 0);
 }
 
-void dScStage_c::ps_update_ok_and_back_buttons(bool b) {
+void dScStage_c::ps_update_ok_and_back_buttons(bool b)
+{
     int sl;
     int i;
     int base;
@@ -1485,8 +1829,8 @@ void dScStage_c::ps_update_ok_and_back_buttons(bool b) {
             sl = normal_palette;
         } else {
             int v;
-            if (s_num_menu_buttons == s_selected_menu_button && s_back_button_selected == i &&
-                s_menu_highlight_delay == 0)
+            if (s_num_menu_buttons == s_selected_menu_button && s_back_button_selected == i
+                && s_menu_highlight_delay == 0)
                 v = highlight_palette;
             else
                 v = normal_palette;
@@ -1494,7 +1838,7 @@ void dScStage_c::ps_update_ok_and_back_buttons(bool b) {
         }
 
         idx = i + base;
-        u16 *scr = (u16 *)G2S_GetBG1ScrPtr() + s_ok_back_button_tile_offsets[idx];
+        u16* scr = (u16*)G2S_GetBG1ScrPtr() + s_ok_back_button_tile_offsets[idx];
         for (j = 0; j < s_ok_back_button_tile_widths[idx]; j++) {
             scr[0] = (scr[0] & BG_SCR_TILE_MASK) | sl;
             scr[BG_SCR_ROW_1] = (scr[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | sl;
@@ -1504,12 +1848,13 @@ void dScStage_c::ps_update_ok_and_back_buttons(bool b) {
         }
     }
 }
-void dScStage_c::ps_update_save_menu(bool b) {
+void dScStage_c::ps_update_save_menu(bool b)
+{
     u16 v;
     int i;
     for (i = 0; i < SAVE_MENU_NUM_BUTTONS; i++) {
         int j;
-        u16 *p;
+        u16* p;
         if (b != 0) {
             v = MENU_PLTT_NORMAL;
         } else {
@@ -1520,7 +1865,7 @@ void dScStage_c::ps_update_save_menu(bool b) {
                 t = MENU_PLTT_NORMAL;
             v = t;
         }
-        p = (u16 *)G2S_GetBG1ScrPtr() + s_save_menu_button_tile_offsets[i];
+        p = (u16*)G2S_GetBG1ScrPtr() + s_save_menu_button_tile_offsets[i];
         for (j = 0; j < SAVE_MENU_BUTTON_TILES; j++) {
             p[0] = (p[0] & BG_SCR_TILE_MASK) | v;
             p[BG_SCR_ROW_1] = (p[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | v;
@@ -1530,16 +1875,17 @@ void dScStage_c::ps_update_save_menu(bool b) {
         }
     }
 }
-void dScStage_c::ps_update_options_menu() {
+void dScStage_c::ps_update_options_menu()
+{
     int i;
     int j;
     int counter;
     u16 sel;
-    u16 *scr;
+    u16* scr;
     u16 v;
 
     sel = (s_sound_box_flash_timer != 0) ? OPTIONS_PLTT_BOX_NORMAL : OPTIONS_PLTT_BOX_HIGHLIGHT;
-    scr = (u16 *)G2S_GetBG1ScrPtr() + OPTIONS_SOUND_BOX_TILE_OFFSET;
+    scr = (u16*)G2S_GetBG1ScrPtr() + OPTIONS_SOUND_BOX_TILE_OFFSET;
     for (j = 0; j < OPTIONS_SOUND_BOX_TILES; j++) {
         scr[0] = (scr[0] & BG_SCR_TILE_MASK) | sel;
         scr[BG_SCR_ROW_1] = (scr[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | sel;
@@ -1549,7 +1895,7 @@ void dScStage_c::ps_update_options_menu() {
     }
 
     for (j = 0; j < OPTIONS_NUM_ROWS; j++) {
-        scr = (u16 *)G2S_GetBG1ScrPtr() + s_options_menu_button_tile_offsets[j];
+        scr = (u16*)G2S_GetBG1ScrPtr() + s_options_menu_button_tile_offsets[j];
         v = (s_selected_menu_button == j) ? OPTIONS_PLTT_ROW_HIGHLIGHT : OPTIONS_PLTT_ROW_NORMAL;
         counter = 0;
         for (; counter < OPTIONS_ROW_TILES; counter++) {
@@ -1560,8 +1906,9 @@ void dScStage_c::ps_update_options_menu() {
     }
 
     for (i = 0; i < OPTIONS_NUM_BACKLIGHT_BUTTONS; i++) {
-        scr = (u16 *)G2S_GetBG1ScrPtr() + s_backlight_button_tile_offsets[i];
-        v = (s_selected_backlight_button == i && s_backlight_flash_timer == 0) ? OPTIONS_PLTT_BOX_HIGHLIGHT : OPTIONS_PLTT_BOX_NORMAL;
+        scr = (u16*)G2S_GetBG1ScrPtr() + s_backlight_button_tile_offsets[i];
+        v = (s_selected_backlight_button == i && s_backlight_flash_timer == 0) ? OPTIONS_PLTT_BOX_HIGHLIGHT
+                                                                               : OPTIONS_PLTT_BOX_NORMAL;
         counter = 0;
         for (; counter < OPTIONS_BACKLIGHT_BUTTON_TILES; counter++) {
             scr[0] = (scr[0] & BG_SCR_TILE_MASK) | v;
@@ -1572,13 +1919,14 @@ void dScStage_c::ps_update_options_menu() {
         }
     }
 }
-void dScStage_c::update_menu_buttons(bool b) {
+void dScStage_c::update_menu_buttons(bool b)
+{
     int i;
     for (i = 0; i < s_num_menu_buttons; i++) {
         unsigned int v;
         int j;
-        u16 *p;
-        p = (u16 *)G2S_GetBG1ScrPtr() + s_menu_button_tile_offsets[i];
+        u16* p;
+        p = (u16*)G2S_GetBG1ScrPtr() + s_menu_button_tile_offsets[i];
         if (b == 0) {
             if (s_selected_menu_button == i && s_menu_highlight_delay == 0) {
                 v = MENU_PLTT_HIGHLIGHT;
@@ -1606,7 +1954,8 @@ void dScStage_c::update_menu_buttons(bool b) {
     }
 }
 
-void dScStage_c::ps_cleanup() {
+void dScStage_c::ps_cleanup()
+{
     if (s_paused_during_timer) {
         g_race_timer.start_timer();
         s_paused_during_timer = 0;
@@ -1623,12 +1972,14 @@ void dScStage_c::ps_cleanup() {
     s_stop_music_during_fade = 0;
     g_game_paused = GAME_PAUSE_NONE;
 }
-static inline int is_touch_pressed(u8 held, u8 slot) {
+static inline int is_touch_pressed(u8 held, u8 slot)
+{
     return held != 0 && g_touch_info[slot].edge != 0;
 }
 
 #pragma opt_common_subs off
-void dScStage_c::ps_update() {
+void dScStage_c::ps_update()
+{
     u8 found;
     u8 changed;
     s32 pressed;
@@ -1654,7 +2005,8 @@ void dScStage_c::ps_update() {
                 } else if (st == PAUSE_STATE_CONTROLS) {
                     dScStage_c::update_menu_buttons(0);
                 }
-            } else if ((u8)(st + (u8)-PAUSE_STATE_DONT_SAVE) <= PAUSE_STATE_DONT_SAVE_DONE - PAUSE_STATE_DONT_SAVE) {
+            } else if ((u8)(st + (u8)-PAUSE_STATE_DONT_SAVE)
+                       <= PAUSE_STATE_DONT_SAVE_DONE - PAUSE_STATE_DONT_SAVE) {
                 dScStage_c::ps_update_save_menu(0);
             } else {
                 dScStage_c::update_menu_buttons(0);
@@ -1684,1140 +2036,1267 @@ void dScStage_c::ps_update() {
     }
 
     switch (s_pause_state) {
-    case PAUSE_STATE_CASTLE_INIT: {
-        u8 i;
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6000,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                         GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
-        G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
-                             GX_BG_CHARBASE_0x10000);
-        i = 0;
-        do {
-            if (count_stars_collected_in_level_to_display(i) != 0)
-                break;
-            i = (i + 1);
-        } while (i < PAUSE_PAGE_TOTAL);
-        if (i == PAUSE_PAGE_TOTAL) {
-            s_pause_displayed_course = i;
-            s_course_arrows_hidden = 1;
-        } else {
-            if (sublevel_to_level(g_last_course_sublevel) >= COURSE_KOOPA1) {
-                s_pause_displayed_course = COURSE_KOOPA1;
-            } else {
-                s_pause_displayed_course = sublevel_to_level(g_last_course_sublevel);
-            }
-            s_course_arrows_hidden = 0;
-        }
-        Message::Display(s_course_name_message_ids[s_pause_displayed_course]);
-        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
-        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
-        s_menu_button_tile_offsets[PAUSE_BUTTON_OPTIONS] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_OPTIONS);
-        s_menu_button_tile_offsets[PAUSE_BUTTON_QUIT] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_QUIT);
-        s_num_menu_buttons = PAUSE_NUM_BUTTONS;
-        s_selected_menu_button = 0;
-        dScStage_c::update_menu_buttons(1);
-        s_ok_back_row_pressed = 0;
-        dScStage_c::ps_update_ok_and_back_buttons(1);
-        set_bg1_offset(0, 0);
-        set_bg2_offset(0, 0);
-        set_bg3_offset(0, 0);
-        set_sub_bg0_offset(0, 0);
-        set_sub_bg1_offset(0, 0);
-        g_main_screen_layers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
-        g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
-        s_next_pause_state = PAUSE_STATE_CASTLE;
-        return;
-    }
-    case PAUSE_STATE_CASTLE: {
-        if (s_pause_input_lockout != 0)
-            return;
-        {
-            int touched = 0;
-            u8 slot = g_active_player_slot;
-            if (g_touch_info[slot].held != 0) {
-                if (g_touch_info[slot].edge != 0)
-                    touched = 1;
-            }
-            if (!touched) {
-                if (is_button_input_valid() == 0)
-                    return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 0)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == PAUSE_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == PAUSE_BUTTON_CONTINUE)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = PAUSE_BUTTON_CONTINUE;
-                s_menu_wait_timer = g_frame_step << 3;
-                dScStage_c::update_menu_buttons(0);
-                g_game_paused = GAME_PAUSE_CLOSING;
-                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(g_touch_info[g_active_player_slot].x - 40) < 176)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 1)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == PAUSE_BUTTON_CONTROLS && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == PAUSE_BUTTON_CONTROLS)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = PAUSE_BUTTON_CONTROLS;
-                dScStage_c::update_menu_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                s_next_pause_state = PAUSE_STATE_CONTROLS_INIT;
-                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_KEY);
-                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_OPTIONS)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == PAUSE_BUTTON_OPTIONS && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == PAUSE_BUTTON_OPTIONS)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = PAUSE_BUTTON_OPTIONS;
-                dScStage_c::update_menu_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                s_next_pause_state = PAUSE_STATE_OPTIONS_INIT;
-                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OPTION);
-                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_QUIT)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == PAUSE_BUTTON_QUIT && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == PAUSE_BUTTON_QUIT)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = PAUSE_BUTTON_QUIT;
-                s_menu_wait_timer = g_frame_step << 3;
-                dScStage_c::update_menu_buttons(0);
-                s_next_pause_state = PAUSE_STATE_QUIT_INIT;
-                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_QUIT);
-                if ((u8)(g_touch_info[g_active_player_slot].x - 40) < 176)
-                    return;
-                return;
-            }
-        }
-        if (s_course_arrows_hidden != 0)
-            return;
-        {
-            found = 0;
-            changed = 0;
+        case PAUSE_STATE_CASTLE_INIT: {
+            u8 i;
+            G2S_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x6000,
+                    GX_BG_CHARBASE_0x00000,
+                    GX_BG_EXTPLTT_01
+            );
+            G2_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x9000,
+                    GX_BG_CHARBASE_0x10000,
+                    GX_BG_EXTPLTT_01
+            );
+            G2_SetBG2ControlText(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x8000,
+                    GX_BG_CHARBASE_0x10000
+            );
+            i = 0;
             do {
-                u8 sl2;
-                u8 a;
-                u8 vx;
-                pressed = 0;
-                sl2 = g_active_player_slot;
-                {
-                    u8 aa = g_touch_info[sl2].held;
-                    a = aa;
-                }
-                if ((a != 0) && (g_touch_info[sl2].edge != 0)) {
-                    pressed = 1;
-                }
-                if ((pressed != 0) && ((vx = g_touch_info[sl2].x) < PAUSE_ARROW_ZONE_WIDTH) &&
-                    (g_touch_info[sl2].y < PAUSE_ARROW_ZONE_HEIGHT)) {
-                    s_pause_displayed_course = (s_pause_displayed_course - 1);
-                    changed = 1;
-                    if (s_pause_displayed_course == PAUSE_PAGE_UNDERFLOW)
-                        s_pause_displayed_course = PAUSE_PAGE_TOTAL;
-
-                    {
-                        u8 *p0 = &s_pause_arrow_press_timer;
-                        u8 *p1 = &s_pause_arrow_press_timer;
-                        u8 *p = ((vx & 0xff) < PAUSE_ARROW_ZONE_WIDTH) ? p0 : p1;
-                        s_pressed_pause_arrow = PAUSE_ARROW_PREV_PAGE;
-                        *p = (g_frame_step * PAUSE_ARROW_PRESS_FRAMES);
-                    }
+                if (count_stars_collected_in_level_to_display(i) != 0)
+                    break;
+                i = (i + 1);
+            } while (i < PAUSE_PAGE_TOTAL);
+            if (i == PAUSE_PAGE_TOTAL) {
+                s_pause_displayed_course = i;
+                s_course_arrows_hidden = 1;
+            } else {
+                if (sublevel_to_level(g_last_course_sublevel) >= COURSE_KOOPA1) {
+                    s_pause_displayed_course = COURSE_KOOPA1;
                 } else {
-                    if (is_touch_pressed(a, sl2)) {
-                        if (((u8)(g_touch_info[sl2].x - PAUSE_ARROW_RIGHT_ZONE_X) < PAUSE_ARROW_ZONE_WIDTH) && (g_touch_info[sl2].y < PAUSE_ARROW_ZONE_HEIGHT)) {
-                            s_pause_displayed_course = (s_pause_displayed_course + 1);
-                            s_pressed_pause_arrow = PAUSE_ARROW_NEXT_PAGE;
-                            changed = 1;
-                            if (s_pause_displayed_course == PAUSE_NUM_PAGES) {
-                                s_pause_displayed_course = 0;
-                            }
-                            s_pause_arrow_press_timer = (g_frame_step * PAUSE_ARROW_PRESS_FRAMES);
-                        }
-                    }
+                    s_pause_displayed_course = sublevel_to_level(g_last_course_sublevel);
                 }
-                if ((s_pause_displayed_course == PAUSE_PAGE_TOTAL) ||
-                    (count_stars_collected_in_level_to_display(s_pause_displayed_course) != 0)) {
-                    found = 1;
-                    if (s_pressed_pause_arrow == PAUSE_ARROW_PREV_PAGE) {
-                        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_L);
-                    } else if (s_pressed_pause_arrow == PAUSE_ARROW_NEXT_PAGE) {
-                        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_R);
-                    }
-                }
-            } while (found == 0);
-        }
-        if (changed == 0)
-            return;
-        Message::display_text(s_course_name_message_ids[s_pause_displayed_course]);
-        return;
-    }
-    case PAUSE_STATE_COURSE_INIT: {
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6000,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
-                             GX_BG_CHARBASE_0x10000);
-        s_next_pause_state = PAUSE_STATE_COURSE;
-        s_pause_displayed_course = sublevel_to_level(g_current_sublevel);
-        Message::display_pause_text(MSG_PAUSE_COURSE, s_pause_displayed_course);
-        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 0);
-        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 1);
-        s_menu_button_tile_offsets[PAUSE_BUTTON_OPTIONS] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_OPTIONS);
-        s_menu_button_tile_offsets[PAUSE_BUTTON_EXIT_COURSE] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_EXIT_COURSE);
-        s_num_menu_buttons = PAUSE_NUM_BUTTONS;
-        s_selected_menu_button = 0;
-        dScStage_c::update_menu_buttons(1);
-        set_bg3_offset(0, 0);
-        g_main_screen_layers |= DISPLAY_LAYER_BG3;
-        if (can_local_player_pause() != 0 && g_player_health[g_local_player_id] != 0) {
+                s_course_arrows_hidden = 0;
+            }
+            Message::Display(s_course_name_message_ids[s_pause_displayed_course]);
+            s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
+            s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
+            s_menu_button_tile_offsets[PAUSE_BUTTON_OPTIONS]
+                    = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_OPTIONS);
+            s_menu_button_tile_offsets[PAUSE_BUTTON_QUIT]
+                    = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_QUIT);
+            s_num_menu_buttons = PAUSE_NUM_BUTTONS;
+            s_selected_menu_button = 0;
+            dScStage_c::update_menu_buttons(1);
+            s_ok_back_row_pressed = 0;
+            dScStage_c::ps_update_ok_and_back_buttons(1);
+            set_bg1_offset(0, 0);
             set_bg2_offset(0, 0);
+            set_bg3_offset(0, 0);
             set_sub_bg0_offset(0, 0);
             set_sub_bg1_offset(0, 0);
-            g_main_screen_layers |= DISPLAY_LAYER_BG2;
+            g_main_screen_layers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
             g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+            s_next_pause_state = PAUSE_STATE_CASTLE;
             return;
         }
-        s_next_pause_state = PAUSE_STATE_NO_MENU;
-        return;
-    }
-    case PAUSE_STATE_COURSE: {
-        if (s_pause_input_lockout != 0)
+        case PAUSE_STATE_CASTLE: {
+            if (s_pause_input_lockout != 0)
+                return;
+            {
+                int touched = 0;
+                u8 slot = g_active_player_slot;
+                if (g_touch_info[slot].held != 0) {
+                    if (g_touch_info[slot].edge != 0)
+                        touched = 1;
+                }
+                if (!touched) {
+                    if (is_button_input_valid() == 0)
+                        return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 0)) < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == PAUSE_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == PAUSE_BUTTON_CONTINUE)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = PAUSE_BUTTON_CONTINUE;
+                    s_menu_wait_timer = g_frame_step << 3;
+                    dScStage_c::update_menu_buttons(0);
+                    g_game_paused = GAME_PAUSE_CLOSING;
+                    sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - 40) < 176)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 1)) < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == PAUSE_BUTTON_CONTROLS && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == PAUSE_BUTTON_CONTROLS)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = PAUSE_BUTTON_CONTROLS;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    s_next_pause_state = PAUSE_STATE_CONTROLS_INIT;
+                    sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_KEY);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_OPTIONS))
+                             < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == PAUSE_BUTTON_OPTIONS && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == PAUSE_BUTTON_OPTIONS)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = PAUSE_BUTTON_OPTIONS;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    s_next_pause_state = PAUSE_STATE_OPTIONS_INIT;
+                    sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OPTION);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_QUIT))
+                             < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == PAUSE_BUTTON_QUIT && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == PAUSE_BUTTON_QUIT)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = PAUSE_BUTTON_QUIT;
+                    s_menu_wait_timer = g_frame_step << 3;
+                    dScStage_c::update_menu_buttons(0);
+                    s_next_pause_state = PAUSE_STATE_QUIT_INIT;
+                    sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_QUIT);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - 40) < 176)
+                        return;
+                    return;
+                }
+            }
+            if (s_course_arrows_hidden != 0)
+                return;
+            {
+                found = 0;
+                changed = 0;
+                do {
+                    u8 sl2;
+                    u8 a;
+                    u8 vx;
+                    pressed = 0;
+                    sl2 = g_active_player_slot;
+                    {
+                        u8 aa = g_touch_info[sl2].held;
+                        a = aa;
+                    }
+                    if ((a != 0) && (g_touch_info[sl2].edge != 0)) {
+                        pressed = 1;
+                    }
+                    if ((pressed != 0) && ((vx = g_touch_info[sl2].x) < PAUSE_ARROW_ZONE_WIDTH)
+                        && (g_touch_info[sl2].y < PAUSE_ARROW_ZONE_HEIGHT)) {
+                        s_pause_displayed_course = (s_pause_displayed_course - 1);
+                        changed = 1;
+                        if (s_pause_displayed_course == PAUSE_PAGE_UNDERFLOW)
+                            s_pause_displayed_course = PAUSE_PAGE_TOTAL;
+
+                        {
+                            u8* p0 = &s_pause_arrow_press_timer;
+                            u8* p1 = &s_pause_arrow_press_timer;
+                            u8* p = ((vx & 0xff) < PAUSE_ARROW_ZONE_WIDTH) ? p0 : p1;
+                            s_pressed_pause_arrow = PAUSE_ARROW_PREV_PAGE;
+                            *p = (g_frame_step * PAUSE_ARROW_PRESS_FRAMES);
+                        }
+                    } else {
+                        if (is_touch_pressed(a, sl2)) {
+                            if (((u8)(g_touch_info[sl2].x - PAUSE_ARROW_RIGHT_ZONE_X) < PAUSE_ARROW_ZONE_WIDTH
+                                )
+                                && (g_touch_info[sl2].y < PAUSE_ARROW_ZONE_HEIGHT)) {
+                                s_pause_displayed_course = (s_pause_displayed_course + 1);
+                                s_pressed_pause_arrow = PAUSE_ARROW_NEXT_PAGE;
+                                changed = 1;
+                                if (s_pause_displayed_course == PAUSE_NUM_PAGES) {
+                                    s_pause_displayed_course = 0;
+                                }
+                                s_pause_arrow_press_timer = (g_frame_step * PAUSE_ARROW_PRESS_FRAMES);
+                            }
+                        }
+                    }
+                    if ((s_pause_displayed_course == PAUSE_PAGE_TOTAL)
+                        || (count_stars_collected_in_level_to_display(s_pause_displayed_course) != 0)) {
+                        found = 1;
+                        if (s_pressed_pause_arrow == PAUSE_ARROW_PREV_PAGE) {
+                            sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_L);
+                        } else if (s_pressed_pause_arrow == PAUSE_ARROW_NEXT_PAGE) {
+                            sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_R);
+                        }
+                    }
+                } while (found == 0);
+            }
+            if (changed == 0)
+                return;
+            Message::display_text(s_course_name_message_ids[s_pause_displayed_course]);
             return;
-        {
-            int touched = 0;
-            u8 slot = g_active_player_slot;
-            if (g_touch_info[slot].held != 0) {
-                if (g_touch_info[slot].edge != 0)
-                    touched = 1;
-            }
-            if (!touched) {
-                if (is_button_input_valid() == 0)
-                    return;
-            }
         }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 0)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == PAUSE_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == PAUSE_BUTTON_CONTINUE)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = PAUSE_BUTTON_CONTINUE;
-                dScStage_c::update_menu_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                g_game_paused = GAME_PAUSE_CLOSING;
-                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
+        case PAUSE_STATE_COURSE_INIT: {
+            G2S_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x6000,
+                    GX_BG_CHARBASE_0x00000,
+                    GX_BG_EXTPLTT_01
+            );
+            G2_SetBG2ControlText(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x8000,
+                    GX_BG_CHARBASE_0x10000
+            );
+            s_next_pause_state = PAUSE_STATE_COURSE;
+            s_pause_displayed_course = sublevel_to_level(g_current_sublevel);
+            Message::display_pause_text(MSG_PAUSE_COURSE, s_pause_displayed_course);
+            s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 0);
+            s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 1);
+            s_menu_button_tile_offsets[PAUSE_BUTTON_OPTIONS]
+                    = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_OPTIONS);
+            s_menu_button_tile_offsets[PAUSE_BUTTON_EXIT_COURSE]
+                    = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_EXIT_COURSE);
+            s_num_menu_buttons = PAUSE_NUM_BUTTONS;
+            s_selected_menu_button = 0;
+            dScStage_c::update_menu_buttons(1);
+            set_bg3_offset(0, 0);
+            g_main_screen_layers |= DISPLAY_LAYER_BG3;
+            if (can_local_player_pause() != 0 && g_player_health[g_local_player_id] != 0) {
+                set_bg2_offset(0, 0);
+                set_sub_bg0_offset(0, 0);
+                set_sub_bg1_offset(0, 0);
+                g_main_screen_layers |= DISPLAY_LAYER_BG2;
+                g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
                 return;
             }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 1)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == PAUSE_BUTTON_CONTROLS && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == PAUSE_BUTTON_CONTROLS)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = PAUSE_BUTTON_CONTROLS;
-                dScStage_c::update_menu_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                s_next_pause_state = PAUSE_STATE_CONTROLS_INIT;
-                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_KEY);
-                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_OPTIONS)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == PAUSE_BUTTON_OPTIONS && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == PAUSE_BUTTON_OPTIONS)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = PAUSE_BUTTON_OPTIONS;
-                dScStage_c::update_menu_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                s_next_pause_state = PAUSE_STATE_OPTIONS_INIT;
-                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OPTION);
-                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_EXIT_COURSE)) < MENU_BUTTON_HEIGHT) &&
-                (s_selected_menu_button != PAUSE_BUTTON_EXIT_COURSE || is_button_input_valid() == 0))
-                return;
-            if (s_selected_menu_button == PAUSE_BUTTON_EXIT_COURSE)
-                s_menu_highlight_delay = g_frame_step << 2;
-            s_selected_menu_button = PAUSE_BUTTON_EXIT_COURSE;
-            dScStage_c::update_menu_buttons(0);
-            s_menu_wait_timer = g_frame_step << 3;
-            s_next_pause_state = PAUSE_STATE_EXIT_COURSE;
-            sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_EXIT_COURSE);
-            return;
-        }
-    }
-    case PAUSE_STATE_VS_INIT: {
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
-                             GX_BG_CHARBASE_0x10000);
-        s_next_pause_state = PAUSE_STATE_VS;
-        Message::display_pause_text_vs(0);
-        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
-        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
-        s_menu_button_tile_offsets[VS_PAUSE_BUTTON_QUIT] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, VS_PAUSE_BUTTON_QUIT);
-        s_num_menu_buttons = VS_PAUSE_NUM_BUTTONS;
-        s_selected_menu_button = 0;
-        dScStage_c::update_menu_buttons(1);
-        if (can_local_player_pause() == 0) {
             s_next_pause_state = PAUSE_STATE_NO_MENU;
             return;
         }
-        set_bg2_offset(0, 0);
-        set_bg3_offset(0, 0);
-        g_main_screen_layers |= DISPLAY_LAYER_BG2;
-        g_main_screen_layers &= ~DISPLAY_LAYER_BG3;
-        set_sub_bg0_offset(0, 0);
-        set_sub_bg1_offset(0, 0);
-        g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
-        return;
-    }
-    case PAUSE_STATE_VS: {
-        if (s_pause_input_lockout != 0)
-            return;
-        {
-            int touched = 0;
-            u8 slot = g_active_player_slot;
-            if (g_touch_info[slot].held != 0) {
-                if (g_touch_info[slot].edge != 0)
-                    touched = 1;
-            }
-            if (!touched) {
-                if (is_button_input_valid() == 0)
-                    return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == VS_PAUSE_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == VS_PAUSE_BUTTON_CONTINUE)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = VS_PAUSE_BUTTON_CONTINUE;
-                dScStage_c::update_menu_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                g_game_paused = GAME_PAUSE_CLOSING;
-                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
+        case PAUSE_STATE_COURSE: {
+            if (s_pause_input_lockout != 0)
                 return;
+            {
+                int touched = 0;
+                u8 slot = g_active_player_slot;
+                if (g_touch_info[slot].held != 0) {
+                    if (g_touch_info[slot].edge != 0)
+                        touched = 1;
+                }
+                if (!touched) {
+                    if (is_button_input_valid() == 0)
+                        return;
+                }
             }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == VS_PAUSE_BUTTON_EXIT_COURSE && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == VS_PAUSE_BUTTON_EXIT_COURSE)
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 0)) < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == PAUSE_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == PAUSE_BUTTON_CONTINUE)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = PAUSE_BUTTON_CONTINUE;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    g_game_paused = GAME_PAUSE_CLOSING;
+                    sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 1)) < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == PAUSE_BUTTON_CONTROLS && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == PAUSE_BUTTON_CONTROLS)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = PAUSE_BUTTON_CONTROLS;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    s_next_pause_state = PAUSE_STATE_CONTROLS_INIT;
+                    sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_KEY);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_OPTIONS))
+                             < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == PAUSE_BUTTON_OPTIONS && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == PAUSE_BUTTON_OPTIONS)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = PAUSE_BUTTON_OPTIONS;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    s_next_pause_state = PAUSE_STATE_OPTIONS_INIT;
+                    sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OPTION);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                      && (u8)(g_touch_info[slot].y
+                              - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_EXIT_COURSE))
+                              < MENU_BUTTON_HEIGHT)
+                    && (s_selected_menu_button != PAUSE_BUTTON_EXIT_COURSE || is_button_input_valid() == 0))
+                    return;
+                if (s_selected_menu_button == PAUSE_BUTTON_EXIT_COURSE)
                     s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = VS_PAUSE_BUTTON_EXIT_COURSE;
+                s_selected_menu_button = PAUSE_BUTTON_EXIT_COURSE;
                 dScStage_c::update_menu_buttons(0);
                 s_menu_wait_timer = g_frame_step << 3;
                 s_next_pause_state = PAUSE_STATE_EXIT_COURSE;
-                g_vs_exiting_course = 1;
                 sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_EXIT_COURSE);
                 return;
             }
         }
-        {
-            u8 slot = g_active_player_slot;
-            if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, VS_PAUSE_BUTTON_QUIT)) < MENU_BUTTON_HEIGHT) &&
-                (s_selected_menu_button != VS_PAUSE_BUTTON_QUIT || is_button_input_valid() == 0))
+        case PAUSE_STATE_VS_INIT: {
+            G2S_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x6800,
+                    GX_BG_CHARBASE_0x00000,
+                    GX_BG_EXTPLTT_01
+            );
+            G2_SetBG2ControlText(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x8000,
+                    GX_BG_CHARBASE_0x10000
+            );
+            s_next_pause_state = PAUSE_STATE_VS;
+            Message::display_pause_text_vs(0);
+            s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
+            s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
+            s_menu_button_tile_offsets[VS_PAUSE_BUTTON_QUIT]
+                    = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, VS_PAUSE_BUTTON_QUIT);
+            s_num_menu_buttons = VS_PAUSE_NUM_BUTTONS;
+            s_selected_menu_button = 0;
+            dScStage_c::update_menu_buttons(1);
+            if (can_local_player_pause() == 0) {
+                s_next_pause_state = PAUSE_STATE_NO_MENU;
                 return;
-            if (s_selected_menu_button == VS_PAUSE_BUTTON_QUIT)
-                s_menu_highlight_delay = g_frame_step << 2;
-            s_selected_menu_button = VS_PAUSE_BUTTON_QUIT;
-            dScStage_c::update_menu_buttons(0);
-            s_menu_wait_timer = g_frame_step << 3;
-            s_next_pause_state = PAUSE_STATE_VS_QUIT;
-            g_vs_exiting_course = 1;
-            sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_QUIT);
+            }
+            set_bg2_offset(0, 0);
+            set_bg3_offset(0, 0);
+            g_main_screen_layers |= DISPLAY_LAYER_BG2;
+            g_main_screen_layers &= ~DISPLAY_LAYER_BG3;
+            set_sub_bg0_offset(0, 0);
+            set_sub_bg1_offset(0, 0);
+            g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
             return;
         }
-    }
-    case PAUSE_STATE_VS_QUIT: {
-        dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-        g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
-        g_actor_update_mask = g_next_actor_update_mask;
-        s_stop_music_during_fade = 1;
-        dScStage_c::ps_cleanup();
-        return;
-    }
-    case PAUSE_STATE_CONTROLS_INIT: {
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7800,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        if (s_paused_with_select != 0) {
-            if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-                load_compressed_file_at(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
-                                     G2S_GetBG1ScrPtr());
-            } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
-                load_compressed_file_at(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
-                                     G2S_GetBG1ScrPtr());
-            } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-                load_compressed_file_at(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
-                                     G2S_GetBG1ScrPtr());
-            } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
-                load_compressed_file_at(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
-                                     G2S_GetBG1ScrPtr());
-            } else {
-                load_compressed_file_at(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
-                                     G2S_GetBG1ScrPtr());
-            }
-        } else {
-            if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-                load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
-                                     G2S_GetBG1ScrPtr());
-            } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
-                load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
-                                     G2S_GetBG1ScrPtr());
-            } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-                load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
-                                     G2S_GetBG1ScrPtr());
-            } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
-                load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
-                                     G2S_GetBG1ScrPtr());
-            } else {
-                load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
-                                     G2S_GetBG1ScrPtr());
-            }
-        }
-        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
-        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
-        s_menu_button_tile_offsets[CONTROLLER_MODE_DUAL_HAND] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, CONTROLLER_MODE_DUAL_HAND);
-        s_num_menu_buttons = CONTROLS_NUM_MODE_ROWS;
-        s_next_pause_state = PAUSE_STATE_CONTROLS;
-        {
-            u8 cur = g_controller_inputs[g_active_player_slot].mode;
-            s_selected_controller_mode = cur;
-            s_selected_menu_button = cur;
-        }
-        dScStage_c::update_menu_buttons(0);
-        Message::display_controller_mode_text(MSG_CONTROLLER_MODE);
-        REG_BG2CNT = (((s_selected_controller_mode + CONTROLS_BG2_MAP_BASE) << 8) | (REG_BG2CNT & CONTROLS_BG2CNT_KEEP_MASK)) | CONTROLS_BG2CNT_CHAR_BASE;
-        set_sub_bg0_offset(0, 0);
-        set_sub_bg1_offset(0, 0);
-        G2S_SetBG0Offset(0, 0);
-        G2S_SetBG1Offset(0, 0);
-        s_back_button_selected = 0;
-        s_ok_back_row_pressed = 0;
-        dScStage_c::ps_update_ok_and_back_buttons(1);
-        set_bg2_offset(0, 0);
-        g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
-        g_main_screen_layers |= DISPLAY_LAYER_BG2;
-        g_main_screen_layers &= ~DISPLAY_LAYER_BG3;
-        g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
-        return;
-    }
-    case PAUSE_STATE_CONTROLS: {
-        u8 slot;
-        u8 ty;
-        u8 tx;
-        u8 relx;
-        u8 firstw;
-        if (s_pause_input_lockout != 0)
-            return;
-        if (g_touch_info[g_active_player_slot].held == 0) {
-            if (is_button_input_valid() == 0)
+        case PAUSE_STATE_VS: {
+            if (s_pause_input_lockout != 0)
                 return;
-        }
-        if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-            slot = g_active_player_slot;
-            firstw = CONTROLS_OK_WIDTH_ES;
-            tx = g_touch_info[slot].x;
-            relx = (tx - CONTROLS_OK_X_ES);
-        } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-            slot = g_active_player_slot;
-            firstw = CONTROLS_OK_WIDTH_DE;
-            tx = g_touch_info[slot].x;
-            relx = (tx - CONTROLS_OK_X_DE);
-        } else {
-            slot = g_active_player_slot;
-            firstw = CONTROLS_OK_WIDTH;
-            tx = g_touch_info[slot].x;
-            relx = (tx - CONTROLS_OK_X);
-        }
-        ty = g_touch_info[slot].y;
-        if ((u8)(ty - CONTROLS_ROW_Y(0)) < CONTROLS_ROW_HIT_HEIGHT) {
-            if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(0)) >= MENU_BUTTON_HEIGHT)
-                return;
-            if (s_last_small_button == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_STANDARD)) {
-                int t = 0;
+            {
+                int touched = 0;
+                u8 slot = g_active_player_slot;
                 if (g_touch_info[slot].held != 0) {
                     if (g_touch_info[slot].edge != 0)
-                        t = 1;
+                        touched = 1;
                 }
-                if (t == 0)
-                    return;
-            }
-            s_last_small_button = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_STANDARD);
-            G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
-                                 GX_BG_SCRBASE_0x6800, GX_BG_CHARBASE_0x10000);
-            s_menu_highlight_delay = g_frame_step << 2;
-            {
-                u8 a = g_touch_info[slot].held;
-                if (a == 0 || (is_touch_pressed(a, slot) && s_selected_controller_mode == CONTROLLER_MODE_STANDARD)) {
-                    s_selected_controller_mode = CONTROLLER_MODE_STANDARD;
-                    set_controller_mode(CONTROLLER_MODE_STANDARD);
-                    s_menu_wait_timer = g_frame_step << 3;
-                    sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
-                    g_game_paused = GAME_PAUSE_CLOSING;
-                } else {
-                    s_selected_controller_mode = CONTROLLER_MODE_STANDARD;
-                    s_ok_back_row_pressed = 0;
-                    dScStage_c::ps_update_ok_and_back_buttons(0);
-                    sound_play_bank2_2_d(NCS_SE_SYS_KEY_SELECT);
-                }
-                s_selected_menu_button = CONTROLLER_MODE_STANDARD;
-                dScStage_c::update_menu_buttons(0);
-                return;
-            }
-        } else if ((u8)(ty - CONTROLS_ROW_Y(CONTROLLER_MODE_TOUCH)) < CONTROLS_ROW_HIT_HEIGHT) {
-            if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(CONTROLLER_MODE_TOUCH)) >= MENU_BUTTON_HEIGHT)
-                return;
-            if (s_last_small_button == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_TOUCH)) {
-                int t = 0;
-                if (g_touch_info[slot].held != 0) {
-                    if (g_touch_info[slot].edge != 0)
-                        t = 1;
-                }
-                if (t == 0)
-                    return;
-            }
-            s_last_small_button = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_TOUCH);
-            G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
-                                 GX_BG_SCRBASE_0x7000, GX_BG_CHARBASE_0x10000);
-            s_menu_highlight_delay = g_frame_step << 2;
-            {
-                u8 a = g_touch_info[slot].held;
-                if (a == 0 || (is_touch_pressed(a, slot) && s_selected_controller_mode == CONTROLLER_MODE_TOUCH)) {
-                    s_selected_controller_mode = CONTROLLER_MODE_TOUCH;
-                    set_controller_mode(CONTROLLER_MODE_TOUCH);
-                    s_menu_wait_timer = g_frame_step << 3;
-                    sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
-                    g_game_paused = GAME_PAUSE_CLOSING;
-                } else {
-                    s_selected_controller_mode = CONTROLLER_MODE_TOUCH;
-                    s_ok_back_row_pressed = 0;
-                    dScStage_c::ps_update_ok_and_back_buttons(0);
-                    sound_play_bank2_2_d(NCS_SE_SYS_KEY_SELECT);
-                }
-                s_selected_menu_button = CONTROLLER_MODE_TOUCH;
-                dScStage_c::update_menu_buttons(0);
-                return;
-            }
-        } else if ((u8)(ty - CONTROLS_ROW_Y(CONTROLLER_MODE_DUAL_HAND)) < CONTROLS_ROW_HIT_HEIGHT) {
-            if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(CONTROLLER_MODE_DUAL_HAND)) >= MENU_BUTTON_HEIGHT)
-                return;
-            if (s_last_small_button == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_DUAL_HAND)) {
-                int t = 0;
-                if (g_touch_info[slot].held != 0) {
-                    if (g_touch_info[slot].edge != 0)
-                        t = 1;
-                }
-                if (t == 0)
-                    return;
-            }
-            s_last_small_button = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_DUAL_HAND);
-            G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
-                                 GX_BG_SCRBASE_0x7800, GX_BG_CHARBASE_0x10000);
-            s_menu_highlight_delay = g_frame_step << 2;
-            {
-                u8 a = g_touch_info[slot].held;
-                if (a == 0 || (is_touch_pressed(a, slot) && s_selected_controller_mode == CONTROLLER_MODE_DUAL_HAND)) {
-                    s_selected_controller_mode = CONTROLLER_MODE_DUAL_HAND;
-                    set_controller_mode(CONTROLLER_MODE_DUAL_HAND);
-                    s_menu_wait_timer = g_frame_step << 3;
-                    sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
-                    g_game_paused = GAME_PAUSE_CLOSING;
-                } else {
-                    s_selected_controller_mode = CONTROLLER_MODE_DUAL_HAND;
-                    s_ok_back_row_pressed = 0;
-                    dScStage_c::ps_update_ok_and_back_buttons(0);
-                    sound_play_bank2_2_d(NCS_SE_SYS_KEY_SELECT);
-                }
-                s_selected_menu_button = CONTROLLER_MODE_DUAL_HAND;
-                dScStage_c::update_menu_buttons(0);
-                return;
-            }
-        } else {
-            int t = 0;
-            u8 touch_held = g_touch_info[slot].held;
-            if (touch_held != 0) {
-                if (g_touch_info[slot].edge != 0)
-                    t = 1;
-            }
-            if ((t != 0 && relx < firstw && (u8)(ty - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
-                (s_paused_with_select == 0 && is_touch_pressed(touch_held, slot) &&
-                 (u8)(tx - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(ty - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
-                is_button_input_valid() != 0) {
-                if (relx < firstw && (u8)(g_touch_info[g_active_player_slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT &&
-                    is_button_input_valid() != 0) {
-                    s_back_button_selected = 0;
-                } else {
-                    u8 slot2 = g_active_player_slot;
-                    if ((u8)(g_touch_info[slot2].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT &&
-                        (u8)(g_touch_info[slot2].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
-                        s_back_button_selected = 1;
-                    }
-                }
-                s_selected_menu_button = CONTROLS_ROW_OK_BACK;
-                set_controller_mode(s_selected_controller_mode);
-                s_ok_back_row_pressed = 1;
-                s_menu_highlight_delay = g_frame_step << 2;
-                dScStage_c::ps_update_ok_and_back_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                if (s_back_button_selected == 0) {
-                    g_game_paused = GAME_PAUSE_CLOSING;
-                    sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
-                    return;
-                }
-                sound_play_bank2_2_d(NCS_SE_SYS_KEY_BACK);
-                if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
-                    s_next_pause_state = PAUSE_STATE_CASTLE_INIT;
-                } else {
-                    s_next_pause_state = PAUSE_STATE_COURSE_INIT;
-                }
-                return;
-            }
-            s_last_small_button = 0;
-            return;
-        }
-    }
-    case PAUSE_STATE_OPTIONS_INIT: {
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        s_next_pause_state = PAUSE_STATE_OPTIONS;
-        s_selected_sound_mode = get_sound_mode();
-        s_selected_backlight_button = g_backlight_enabled ^ 1;
-        s_selected_hidden_setting = g_options_hidden_setting;
-        s_pressed_pause_arrow = 0;
-        Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
-        s_num_menu_buttons = OPTIONS_NUM_ROWS;
-        s_selected_menu_button = 0;
-        dScStage_c::ps_update_options_menu();
-        s_back_button_selected = 0;
-        s_ok_back_row_pressed = 0;
-        dScStage_c::ps_update_ok_and_back_buttons(1);
-        if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
-            g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
-        } else {
-            g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
-        }
-        set_sub_bg0_offset(0, 0);
-        set_sub_bg1_offset(0, 0);
-        return;
-    }
-    case PAUSE_STATE_OPTIONS: {
-        u8 slot;
-        u8 ty;
-        u8 tx;
-        u8 relx;
-        u8 firstw;
-        if (g_touch_info[g_active_player_slot].held == 0) {
-            if (is_button_input_valid() == 0)
-                return;
-        }
-        if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-            slot = g_active_player_slot;
-            firstw = OPTIONS_OK_WIDTH_ES;
-            tx = g_touch_info[slot].x;
-            relx = (tx - OPTIONS_OK_X_ES);
-        } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-            slot = g_active_player_slot;
-            firstw = OPTIONS_OK_WIDTH_DE;
-            tx = g_touch_info[slot].x;
-            relx = (tx - OPTIONS_OK_X_DE);
-        } else {
-            slot = g_active_player_slot;
-            firstw = OPTIONS_OK_WIDTH;
-            tx = g_touch_info[slot].x;
-            relx = (tx - OPTIONS_OK_X);
-        }
-        if ((u8)(tx - 0x5a) < 0x14) {
-            ty = g_touch_info[slot].y;
-            if ((u8)(ty - 46) < 20) {
-                if ((u8)(tx - 0x5c) >= 0x10)
-                    return;
-                if ((u8)(ty - 0x30) >= 0x10)
-                    return;
-                if (s_last_small_button == OPTIONS_LAST_SOUND_LEFT) {
-                    int t = 0;
-                    if (g_touch_info[slot].held != 0) {
-                        if (g_touch_info[slot].edge != 0)
-                            t = 1;
-                    }
-                    if (t == 0)
-                        return;
-                }
-                s_last_small_button = OPTIONS_LAST_SOUND_LEFT;
-                s_selected_sound_mode = s_selected_sound_mode - 1;
-                if (s_selected_sound_mode == (u8)-1)
-                    s_selected_sound_mode = NUM_SOUND_MODES - 1;
-                s_pressed_pause_arrow = OPTIONS_ARROW_LEFT;
-                s_pause_arrow_press_timer = g_frame_step * PAUSE_ARROW_PRESS_FRAMES;
-                s_selected_menu_button = OPTIONS_ROW_SOUND;
-                Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
-                s_sound_box_flash_timer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
-                dScStage_c::ps_update_options_menu();
-                set_sound_mode(s_selected_sound_mode);
-                sound_play_bank2_2_d(NCS_SE_SYS_OPTION_SOUNDMODE);
-                if ((u8)(g_touch_info[g_active_player_slot].x - 92) < 16)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 ty2;
-            int t6;
-            int tmpv;
-            if (((u8)(tx - 234) < 20 && (u8)((ty2 = g_touch_info[slot].y) - 46) < 20) ||
-                ((u8)(tmpv = tx - 110) < 124 && (u8)((ty2 = g_touch_info[slot].y) - 38) < 36) ||
-                ((u8)(t6 = tx - 6) < 60 && (u8)((ty2 = g_touch_info[slot].y) - 38) < 36)) {
-                if (!((u8)(tx - 0xec) < 0x10 && (u8)(ty2 - 0x30) < 0x10) &&
-                    !((u8)(tx - 0x70) < 0x78 && (u8)(ty2 - 40) < 32) &&
-                    ((u8)(tx - 8) >= 0x38 || (u8)(ty2 - 0x28) >= 0x20))
-                    return;
-                if (s_last_small_button == OPTIONS_LAST_SOUND_RIGHT) {
-                    int t = 0;
-                    if (g_touch_info[slot].held != 0) {
-                        if (g_touch_info[slot].edge != 0)
-                            t = 1;
-                    }
-                    if (t == 0)
-                        return;
-                }
-                s_last_small_button = OPTIONS_LAST_SOUND_RIGHT;
-                s_selected_sound_mode = s_selected_sound_mode + 1;
-                if (s_selected_sound_mode == NUM_SOUND_MODES)
-                    s_selected_sound_mode = 0;
-                s_pressed_pause_arrow = OPTIONS_ARROW_RIGHT;
-                s_pause_arrow_press_timer = g_frame_step * PAUSE_ARROW_PRESS_FRAMES;
-                s_selected_menu_button = OPTIONS_ROW_SOUND;
-                set_sound_mode(s_selected_sound_mode);
-                sound_play_bank2_2_d(NCS_SE_SYS_OPTION_SOUNDMODE);
-                s_sound_box_flash_timer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
-                dScStage_c::ps_update_options_menu();
-                Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
-                {
-                    u8 s3 = g_active_player_slot;
-                    u8 x3 = g_touch_info[s3].x;
-                    if ((u8)(x3 - 0xec) < 0x10) {
-                        if ((u8)(g_touch_info[s3].y - 40) < 16)
-                            return;
-                    }
-                    if ((u8)(x3 - 0x70) < 0x78) {
-                        if ((u8)(g_touch_info[s3].y - 32) < 32)
-                            return;
-                    }
-                    if ((u8)(x3 - 8) < 0x38)
-                        return;
-                    return;
-                }
-            }
-            if ((u8)tmpv < 0x3c) {
-                u8 ty2b = g_touch_info[slot].y;
-                if ((u8)(ty2b - 0x56) < 0x24) {
-                    tmpv = tx - 0x70;
-                    if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
-                        return;
-                    tmpv = ty2b - 0x58;
-                    if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
-                        return;
-                    if (s_last_small_button == OPTIONS_LAST_BACKLIGHT_ON) {
-                        int t = 0;
-                        if (g_touch_info[slot].held != 0) {
-                            if (g_touch_info[slot].edge != 0)
-                                t = 1;
-                        }
-                        if (t == 0)
-                            return;
-                    }
-                    s_last_small_button = OPTIONS_LAST_BACKLIGHT_ON;
-                    if (s_selected_backlight_button != 0) {
-                        sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACKLIGHT);
-                        turn_backlight_on();
-                    } else {
-                        s_backlight_flash_timer = g_frame_step << 2;
-                        sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BL_NOCHG);
-                    }
-                    s_selected_backlight_button = 0;
-                    s_selected_menu_button = OPTIONS_ROW_BACKLIGHT;
-                    dScStage_c::ps_update_options_menu();
-                    if ((u8)(g_touch_info[g_active_player_slot].x - 112) < 56)
-                        return;
-                    return;
-                }
-            }
-            if ((u8)(tx - 0xae) < 0x3c) {
-                u8 ty3 = g_touch_info[slot].y;
-                if ((u8)(ty3 - 0x56) < 0x24) {
-                    tmpv = tx - 0xb0;
-                    if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
-                        return;
-                    tmpv = ty3 - 0x58;
-                    if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
-                        return;
-                    if (s_last_small_button == OPTIONS_LAST_BACKLIGHT_OFF) {
-                        int t = 0;
-                        if (g_touch_info[slot].held != 0) {
-                            if (g_touch_info[slot].edge != 0)
-                                t = 1;
-                        }
-                        if (t == 0)
-                            return;
-                    }
-                    s_last_small_button = OPTIONS_LAST_BACKLIGHT_OFF;
-                    if (s_selected_backlight_button == 0) {
-                        sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACKLIGHT);
-                        turn_backlight_off();
-                    } else {
-                        s_backlight_flash_timer = g_frame_step << 2;
-                        sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BL_NOCHG);
-                    }
-                    s_selected_backlight_button = 1;
-                    s_selected_menu_button = OPTIONS_ROW_BACKLIGHT;
-                    dScStage_c::ps_update_options_menu();
-                    if ((u8)(g_touch_info[g_active_player_slot].x - 176) < 56)
-                        return;
-                    return;
-                }
-            }
-            if ((u8)t6 < 0x4c) {
-                u8 ty4 = g_touch_info[slot].y;
-                if ((u8)(ty4 - 0x56) < 0x24) {
-                    tmpv = tx - 8;
-                    if ((u8)tmpv >= OPTIONS_BACKLIGHT_FLIP_WIDTH)
-                        return;
-                    tmpv = ty4 - 0x58;
-                    if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
-                        return;
-                    if (s_last_small_button == OPTIONS_LAST_BACKLIGHT_FLIP) {
-                        int t = 0;
-                        if (g_touch_info[slot].held != 0) {
-                            if (g_touch_info[slot].edge != 0)
-                                t = 1;
-                        }
-                        if (t == 0)
-                            return;
-                    }
-                    s_last_small_button = OPTIONS_LAST_BACKLIGHT_FLIP;
-                    if (s_selected_menu_button != OPTIONS_ROW_BACKLIGHT) {
-                        s_selected_menu_button = OPTIONS_ROW_BACKLIGHT;
-                        dScStage_c::ps_update_options_menu();
-                    }
-                    s_selected_backlight_button = s_selected_backlight_button ^ 1;
-                    if (s_selected_backlight_button == 0) {
-                        turn_backlight_on();
-                    } else {
-                        turn_backlight_off();
-                    }
-                    s_backlight_flash_timer = g_frame_step << 2;
-                    dScStage_c::ps_update_options_menu();
-                    sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACKLIGHT);
-                    return;
-                }
-            }
-            {
-                int t = 0;
-                if (g_touch_info[slot].held != 0) {
-                    if (g_touch_info[slot].edge != 0)
-                        t = 1;
-                }
-                if (t == 0 || !((relx < firstw && (u8)(g_touch_info[slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
-                                ((u8)(tx - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(g_touch_info[slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT))) {
+                if (!touched) {
                     if (is_button_input_valid() == 0)
                         return;
                 }
-                if ((relx < firstw && (u8)(g_touch_info[g_active_player_slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
-                    is_button_input_valid() != 0) {
-                    s_back_button_selected = 0;
-                } else {
-                    u8 s4 = g_active_player_slot;
-                    if ((u8)(g_touch_info[s4].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(g_touch_info[s4].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
-                        s_back_button_selected = 1;
-                    }
-                }
-                s_selected_menu_button = OPTIONS_ROW_OK_BACK;
-                s_menu_wait_timer = g_frame_step << 3;
-                dScStage_c::ps_update_options_menu();
-                s_ok_back_row_pressed = 1;
-                s_menu_highlight_delay = g_frame_step << 2;
-                dScStage_c::ps_update_ok_and_back_buttons(0);
-                if (s_back_button_selected == 0) {
-                    set_sound_mode(s_selected_sound_mode);
-                    if (s_selected_hidden_setting != 0) {
-                        g_options_hidden_setting = 1;
-                    } else {
-                        g_options_hidden_setting = 0;
-                    }
-                    g_game_paused = GAME_PAUSE_CLOSING;
-                    sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
-                    return;
-                }
-                sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACK);
-                if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
-                    s_next_pause_state = PAUSE_STATE_CASTLE_INIT;
-                } else {
-                    s_next_pause_state = PAUSE_STATE_COURSE_INIT;
-                }
-                return;
             }
-        }
-    }
-    case PAUSE_STATE_NO_MENU: {
-        if (is_button_input_valid() == 0)
-            return;
-        s_menu_highlight_delay = g_frame_step << 2;
-        g_game_paused = GAME_PAUSE_CLOSING;
-        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
-        return;
-    }
-    case PAUSE_STATE_QUIT_INIT: {
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        Message::display_save_menu_text(MSG_QUIT_MENU);
-        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
-        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
-        s_menu_button_tile_offsets[QUIT_BUTTON_DONT_SAVE] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, QUIT_BUTTON_DONT_SAVE);
-        s_num_menu_buttons = QUIT_NUM_BUTTONS;
-        s_selected_menu_button = 0;
-        dScStage_c::update_menu_buttons(1);
-        set_sub_bg0_offset(0, 0);
-        set_sub_bg1_offset(0, 0);
-        s_next_pause_state = PAUSE_STATE_QUIT;
-        return;
-    }
-    case PAUSE_STATE_QUIT: {
-        {
-            int touched = 0;
-            u8 slot = g_active_player_slot;
-            if (g_touch_info[slot].held != 0) {
-                if (g_touch_info[slot].edge != 0)
-                    touched = 1;
-            }
-            if (!touched) {
-                if (is_button_input_valid() == 0)
-                    return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == QUIT_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == QUIT_BUTTON_CONTINUE)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = QUIT_BUTTON_CONTINUE;
-                dScStage_c::update_menu_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                g_game_paused = GAME_PAUSE_CLOSING;
-                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
-                (s_selected_menu_button == QUIT_BUTTON_SAVE && is_button_input_valid() != 0)) {
-                if (s_selected_menu_button == QUIT_BUTTON_SAVE)
-                    s_menu_highlight_delay = g_frame_step << 2;
-                s_selected_menu_button = QUIT_BUTTON_SAVE;
-                dScStage_c::update_menu_buttons(0);
-                s_menu_wait_timer = g_frame_step << 3;
-                s_next_pause_state = PAUSE_STATE_SAVE_INIT;
-                sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
-                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = g_active_player_slot;
-            if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, QUIT_BUTTON_DONT_SAVE)) < MENU_BUTTON_HEIGHT) &&
-                (s_selected_menu_button != QUIT_BUTTON_DONT_SAVE || is_button_input_valid() == 0))
-                return;
-            if (s_selected_menu_button == QUIT_BUTTON_DONT_SAVE)
-                s_menu_highlight_delay = g_frame_step << 2;
-            s_selected_menu_button = QUIT_BUTTON_DONT_SAVE;
-            dScStage_c::update_menu_buttons(0);
-            s_menu_wait_timer = g_frame_step << 3;
-            s_next_pause_state = PAUSE_STATE_DONT_SAVE_INIT;
-            sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITHOUT_SAVE);
-            if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                return;
-            return;
-        }
-    }
-    case PAUSE_STATE_SAVE_INIT: {
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        s_next_pause_state = PAUSE_STATE_SAVING;
-        Message::display_save_status_text(MSG_SAVING);
-        g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
-        s_save_menu_timer = SAVE_STATUS_FRAMES;
-        return;
-    }
-    case PAUSE_STATE_SAVING: {
-        if (s_save_menu_timer == 0)
-            return;
-        if (s_save_menu_timer == SAVE_STATUS_FRAMES)
-            SaveData::save_current_file();
-        if (s_save_menu_timer == SAVE_STATUS_FRAMES / 2)
-            Message::display_save_status_text(MSG_SAVED);
-        s_save_menu_timer = s_save_menu_timer - g_frame_step;
-        if (s_save_menu_timer != 0)
-            return;
-        if (s_selected_menu_button != QUIT_BUTTON_SAVE) {
-            g_game_paused = GAME_PAUSE_CLOSING;
-            return;
-        }
-        dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-        s_stop_music_during_fade = 1;
-        dScStage_c::ps_cleanup();
-        g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
-        g_actor_update_mask = g_next_actor_update_mask;
-        Sound::stop_loaded_music_layer1(MUSIC_QUIT_FADE_FRAMES);
-        return;
-    }
-    case PAUSE_STATE_DONT_SAVE_INIT: {
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        s_next_pause_state = PAUSE_STATE_DONT_SAVE;
-        Message::display_dont_save_text(MSG_DONT_SAVE);
-        s_selected_menu_button = DONT_SAVE_BUTTON_BACK;
-        dScStage_c::ps_update_save_menu(1);
-        return;
-    }
-    case PAUSE_STATE_DONT_SAVE: {
-        {
-            int touched = 0;
-            u8 slot = g_active_player_slot;
-            if (g_touch_info[slot].held != 0) {
-                if (g_touch_info[slot].edge != 0)
-                    touched = 1;
-            }
-            if (!touched) {
-                if (is_button_input_valid() == 0)
-                    return;
-            }
-        }
-        {
-            u8 slot;
-            u8 tx;
-            int rel;
-            int rely;
-            slot = g_active_player_slot;
-            tx = g_touch_info[slot].x;
-            rel = tx - DONT_SAVE_QUIT_X;
-            if ((u8)rel < DONT_SAVE_BUTTON_WIDTH) {
-                rely = g_touch_info[slot].y - MENU_OK_BACK_Y;
-                if ((u8)rely < MENU_BUTTON_HEIGHT) {
-                    if (s_selected_menu_button == DONT_SAVE_BUTTON_QUIT)
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == VS_PAUSE_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == VS_PAUSE_BUTTON_CONTINUE)
                         s_menu_highlight_delay = g_frame_step << 2;
-                    if ((u8)rel < DONT_SAVE_BUTTON_WIDTH && (u8)rely < MENU_BUTTON_HEIGHT) {
-                        s_menu_wait_timer = g_frame_step << 3;
-                        s_next_pause_state = PAUSE_STATE_DONT_SAVE_DONE;
-                        sound_play_bank2_2_d(NCS_SE_SYS_QUIT);
-                    } else {
-                        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_L);
-                    }
-                    s_selected_menu_button = DONT_SAVE_BUTTON_QUIT;
-                    dScStage_c::ps_update_save_menu(0);
+                    s_selected_menu_button = VS_PAUSE_BUTTON_CONTINUE;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    g_game_paused = GAME_PAUSE_CLOSING;
+                    sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                        return;
                     return;
                 }
             }
             {
-                rel = tx - DONT_SAVE_BACK_X;
-                if ((u8)rel >= DONT_SAVE_BUTTON_WIDTH)
-                    return;
-                {
-                    rely = g_touch_info[slot].y - MENU_OK_BACK_Y;
-                    if ((u8)rely >= MENU_BUTTON_HEIGHT)
-                        return;
-                    if (s_selected_menu_button == DONT_SAVE_BUTTON_BACK)
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == VS_PAUSE_BUTTON_EXIT_COURSE && is_button_input_valid() != 0
+                    )) {
+                    if (s_selected_menu_button == VS_PAUSE_BUTTON_EXIT_COURSE)
                         s_menu_highlight_delay = g_frame_step << 2;
-                    if ((u8)rel < DONT_SAVE_BUTTON_WIDTH && (u8)rely < MENU_BUTTON_HEIGHT) {
-                        s_menu_wait_timer = g_frame_step << 3;
-                        s_next_pause_state = PAUSE_STATE_DONT_SAVE_DONE;
-                        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
-                    } else {
-                        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_R);
+                    s_selected_menu_button = VS_PAUSE_BUTTON_EXIT_COURSE;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    s_next_pause_state = PAUSE_STATE_EXIT_COURSE;
+                    g_vs_exiting_course = 1;
+                    sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_EXIT_COURSE);
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                      && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, VS_PAUSE_BUTTON_QUIT))
+                              < MENU_BUTTON_HEIGHT)
+                    && (s_selected_menu_button != VS_PAUSE_BUTTON_QUIT || is_button_input_valid() == 0))
+                    return;
+                if (s_selected_menu_button == VS_PAUSE_BUTTON_QUIT)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = VS_PAUSE_BUTTON_QUIT;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                s_next_pause_state = PAUSE_STATE_VS_QUIT;
+                g_vs_exiting_course = 1;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_QUIT);
+                return;
+            }
+        }
+        case PAUSE_STATE_VS_QUIT: {
+            dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
+            g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
+            g_actor_update_mask = g_next_actor_update_mask;
+            s_stop_music_during_fade = 1;
+            dScStage_c::ps_cleanup();
+            return;
+        }
+        case PAUSE_STATE_CONTROLS_INIT: {
+            G2S_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x7800,
+                    GX_BG_CHARBASE_0x00000,
+                    GX_BG_EXTPLTT_01
+            );
+            if (s_paused_with_select != 0) {
+                if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+                    load_compressed_file_at(
+                            FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN, G2S_GetBG1ScrPtr()
+                    );
+                } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+                    load_compressed_file_at(
+                            FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN, G2S_GetBG1ScrPtr()
+                    );
+                } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+                    load_compressed_file_at(
+                            FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN, G2S_GetBG1ScrPtr()
+                    );
+                } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+                    load_compressed_file_at(
+                            FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN, G2S_GetBG1ScrPtr()
+                    );
+                } else {
+                    load_compressed_file_at(
+                            FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN, G2S_GetBG1ScrPtr()
+                    );
+                }
+            } else {
+                if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+                    load_compressed_file_at(
+                            FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN, G2S_GetBG1ScrPtr()
+                    );
+                } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+                    load_compressed_file_at(
+                            FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN, G2S_GetBG1ScrPtr()
+                    );
+                } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+                    load_compressed_file_at(
+                            FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN, G2S_GetBG1ScrPtr()
+                    );
+                } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+                    load_compressed_file_at(
+                            FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN, G2S_GetBG1ScrPtr()
+                    );
+                } else {
+                    load_compressed_file_at(
+                            FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN, G2S_GetBG1ScrPtr()
+                    );
+                }
+            }
+            s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
+            s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
+            s_menu_button_tile_offsets[CONTROLLER_MODE_DUAL_HAND]
+                    = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, CONTROLLER_MODE_DUAL_HAND);
+            s_num_menu_buttons = CONTROLS_NUM_MODE_ROWS;
+            s_next_pause_state = PAUSE_STATE_CONTROLS;
+            {
+                u8 cur = g_controller_inputs[g_active_player_slot].mode;
+                s_selected_controller_mode = cur;
+                s_selected_menu_button = cur;
+            }
+            dScStage_c::update_menu_buttons(0);
+            Message::display_controller_mode_text(MSG_CONTROLLER_MODE);
+            REG_BG2CNT = (((s_selected_controller_mode + CONTROLS_BG2_MAP_BASE) << 8)
+                          | (REG_BG2CNT & CONTROLS_BG2CNT_KEEP_MASK))
+                    | CONTROLS_BG2CNT_CHAR_BASE;
+            set_sub_bg0_offset(0, 0);
+            set_sub_bg1_offset(0, 0);
+            G2S_SetBG0Offset(0, 0);
+            G2S_SetBG1Offset(0, 0);
+            s_back_button_selected = 0;
+            s_ok_back_row_pressed = 0;
+            dScStage_c::ps_update_ok_and_back_buttons(1);
+            set_bg2_offset(0, 0);
+            g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
+            g_main_screen_layers |= DISPLAY_LAYER_BG2;
+            g_main_screen_layers &= ~DISPLAY_LAYER_BG3;
+            g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+            return;
+        }
+        case PAUSE_STATE_CONTROLS: {
+            u8 slot;
+            u8 ty;
+            u8 tx;
+            u8 relx;
+            u8 firstw;
+            if (s_pause_input_lockout != 0)
+                return;
+            if (g_touch_info[g_active_player_slot].held == 0) {
+                if (is_button_input_valid() == 0)
+                    return;
+            }
+            if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+                slot = g_active_player_slot;
+                firstw = CONTROLS_OK_WIDTH_ES;
+                tx = g_touch_info[slot].x;
+                relx = (tx - CONTROLS_OK_X_ES);
+            } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+                slot = g_active_player_slot;
+                firstw = CONTROLS_OK_WIDTH_DE;
+                tx = g_touch_info[slot].x;
+                relx = (tx - CONTROLS_OK_X_DE);
+            } else {
+                slot = g_active_player_slot;
+                firstw = CONTROLS_OK_WIDTH;
+                tx = g_touch_info[slot].x;
+                relx = (tx - CONTROLS_OK_X);
+            }
+            ty = g_touch_info[slot].y;
+            if ((u8)(ty - CONTROLS_ROW_Y(0)) < CONTROLS_ROW_HIT_HEIGHT) {
+                if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(0)) >= MENU_BUTTON_HEIGHT)
+                    return;
+                if (s_last_small_button == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_STANDARD)) {
+                    int t = 0;
+                    if (g_touch_info[slot].held != 0) {
+                        if (g_touch_info[slot].edge != 0)
+                            t = 1;
                     }
-                    s_selected_menu_button = DONT_SAVE_BUTTON_BACK;
-                    dScStage_c::ps_update_save_menu(0);
+                    if (t == 0)
+                        return;
+                }
+                s_last_small_button = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_STANDARD);
+                G2_SetBG2ControlText(
+                        GX_BG_SCRSIZE_TEXT_256x256,
+                        GX_BG_COLORMODE_16,
+                        GX_BG_SCRBASE_0x6800,
+                        GX_BG_CHARBASE_0x10000
+                );
+                s_menu_highlight_delay = g_frame_step << 2;
+                {
+                    u8 a = g_touch_info[slot].held;
+                    if (a == 0
+                        || (is_touch_pressed(a, slot)
+                            && s_selected_controller_mode == CONTROLLER_MODE_STANDARD)) {
+                        s_selected_controller_mode = CONTROLLER_MODE_STANDARD;
+                        set_controller_mode(CONTROLLER_MODE_STANDARD);
+                        s_menu_wait_timer = g_frame_step << 3;
+                        sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
+                        g_game_paused = GAME_PAUSE_CLOSING;
+                    } else {
+                        s_selected_controller_mode = CONTROLLER_MODE_STANDARD;
+                        s_ok_back_row_pressed = 0;
+                        dScStage_c::ps_update_ok_and_back_buttons(0);
+                        sound_play_bank2_2_d(NCS_SE_SYS_KEY_SELECT);
+                    }
+                    s_selected_menu_button = CONTROLLER_MODE_STANDARD;
+                    dScStage_c::update_menu_buttons(0);
+                    return;
+                }
+            } else if ((u8)(ty - CONTROLS_ROW_Y(CONTROLLER_MODE_TOUCH)) < CONTROLS_ROW_HIT_HEIGHT) {
+                if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(CONTROLLER_MODE_TOUCH)) >= MENU_BUTTON_HEIGHT)
+                    return;
+                if (s_last_small_button == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_TOUCH)) {
+                    int t = 0;
+                    if (g_touch_info[slot].held != 0) {
+                        if (g_touch_info[slot].edge != 0)
+                            t = 1;
+                    }
+                    if (t == 0)
+                        return;
+                }
+                s_last_small_button = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_TOUCH);
+                G2_SetBG2ControlText(
+                        GX_BG_SCRSIZE_TEXT_256x256,
+                        GX_BG_COLORMODE_16,
+                        GX_BG_SCRBASE_0x7000,
+                        GX_BG_CHARBASE_0x10000
+                );
+                s_menu_highlight_delay = g_frame_step << 2;
+                {
+                    u8 a = g_touch_info[slot].held;
+                    if (a == 0
+                        || (is_touch_pressed(a, slot) && s_selected_controller_mode == CONTROLLER_MODE_TOUCH
+                        )) {
+                        s_selected_controller_mode = CONTROLLER_MODE_TOUCH;
+                        set_controller_mode(CONTROLLER_MODE_TOUCH);
+                        s_menu_wait_timer = g_frame_step << 3;
+                        sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
+                        g_game_paused = GAME_PAUSE_CLOSING;
+                    } else {
+                        s_selected_controller_mode = CONTROLLER_MODE_TOUCH;
+                        s_ok_back_row_pressed = 0;
+                        dScStage_c::ps_update_ok_and_back_buttons(0);
+                        sound_play_bank2_2_d(NCS_SE_SYS_KEY_SELECT);
+                    }
+                    s_selected_menu_button = CONTROLLER_MODE_TOUCH;
+                    dScStage_c::update_menu_buttons(0);
+                    return;
+                }
+            } else if ((u8)(ty - CONTROLS_ROW_Y(CONTROLLER_MODE_DUAL_HAND)) < CONTROLS_ROW_HIT_HEIGHT) {
+                if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(CONTROLLER_MODE_DUAL_HAND)) >= MENU_BUTTON_HEIGHT)
+                    return;
+                if (s_last_small_button == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_DUAL_HAND)) {
+                    int t = 0;
+                    if (g_touch_info[slot].held != 0) {
+                        if (g_touch_info[slot].edge != 0)
+                            t = 1;
+                    }
+                    if (t == 0)
+                        return;
+                }
+                s_last_small_button = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_DUAL_HAND);
+                G2_SetBG2ControlText(
+                        GX_BG_SCRSIZE_TEXT_256x256,
+                        GX_BG_COLORMODE_16,
+                        GX_BG_SCRBASE_0x7800,
+                        GX_BG_CHARBASE_0x10000
+                );
+                s_menu_highlight_delay = g_frame_step << 2;
+                {
+                    u8 a = g_touch_info[slot].held;
+                    if (a == 0
+                        || (is_touch_pressed(a, slot)
+                            && s_selected_controller_mode == CONTROLLER_MODE_DUAL_HAND)) {
+                        s_selected_controller_mode = CONTROLLER_MODE_DUAL_HAND;
+                        set_controller_mode(CONTROLLER_MODE_DUAL_HAND);
+                        s_menu_wait_timer = g_frame_step << 3;
+                        sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
+                        g_game_paused = GAME_PAUSE_CLOSING;
+                    } else {
+                        s_selected_controller_mode = CONTROLLER_MODE_DUAL_HAND;
+                        s_ok_back_row_pressed = 0;
+                        dScStage_c::ps_update_ok_and_back_buttons(0);
+                        sound_play_bank2_2_d(NCS_SE_SYS_KEY_SELECT);
+                    }
+                    s_selected_menu_button = CONTROLLER_MODE_DUAL_HAND;
+                    dScStage_c::update_menu_buttons(0);
+                    return;
+                }
+            } else {
+                int t = 0;
+                u8 touch_held = g_touch_info[slot].held;
+                if (touch_held != 0) {
+                    if (g_touch_info[slot].edge != 0)
+                        t = 1;
+                }
+                if ((t != 0 && relx < firstw && (u8)(ty - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT)
+                    || (s_paused_with_select == 0 && is_touch_pressed(touch_held, slot)
+                        && (u8)(tx - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT
+                        && (u8)(ty - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT)
+                    || is_button_input_valid() != 0) {
+                    if (relx < firstw
+                        && (u8)(g_touch_info[g_active_player_slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT
+                        && is_button_input_valid() != 0) {
+                        s_back_button_selected = 0;
+                    } else {
+                        u8 slot2 = g_active_player_slot;
+                        if ((u8)(g_touch_info[slot2].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT
+                            && (u8)(g_touch_info[slot2].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
+                            s_back_button_selected = 1;
+                        }
+                    }
+                    s_selected_menu_button = CONTROLS_ROW_OK_BACK;
+                    set_controller_mode(s_selected_controller_mode);
+                    s_ok_back_row_pressed = 1;
+                    s_menu_highlight_delay = g_frame_step << 2;
+                    dScStage_c::ps_update_ok_and_back_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    if (s_back_button_selected == 0) {
+                        g_game_paused = GAME_PAUSE_CLOSING;
+                        sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
+                        return;
+                    }
+                    sound_play_bank2_2_d(NCS_SE_SYS_KEY_BACK);
+                    if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
+                        s_next_pause_state = PAUSE_STATE_CASTLE_INIT;
+                    } else {
+                        s_next_pause_state = PAUSE_STATE_COURSE_INIT;
+                    }
+                    return;
+                }
+                s_last_small_button = 0;
+                return;
+            }
+        }
+        case PAUSE_STATE_OPTIONS_INIT: {
+            G2S_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x8000,
+                    GX_BG_CHARBASE_0x00000,
+                    GX_BG_EXTPLTT_01
+            );
+            s_next_pause_state = PAUSE_STATE_OPTIONS;
+            s_selected_sound_mode = get_sound_mode();
+            s_selected_backlight_button = g_backlight_enabled ^ 1;
+            s_selected_hidden_setting = g_options_hidden_setting;
+            s_pressed_pause_arrow = 0;
+            Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
+            s_num_menu_buttons = OPTIONS_NUM_ROWS;
+            s_selected_menu_button = 0;
+            dScStage_c::ps_update_options_menu();
+            s_back_button_selected = 0;
+            s_ok_back_row_pressed = 0;
+            dScStage_c::ps_update_ok_and_back_buttons(1);
+            if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
+                g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
+            } else {
+                g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
+            }
+            set_sub_bg0_offset(0, 0);
+            set_sub_bg1_offset(0, 0);
+            return;
+        }
+        case PAUSE_STATE_OPTIONS: {
+            u8 slot;
+            u8 ty;
+            u8 tx;
+            u8 relx;
+            u8 firstw;
+            if (g_touch_info[g_active_player_slot].held == 0) {
+                if (is_button_input_valid() == 0)
+                    return;
+            }
+            if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+                slot = g_active_player_slot;
+                firstw = OPTIONS_OK_WIDTH_ES;
+                tx = g_touch_info[slot].x;
+                relx = (tx - OPTIONS_OK_X_ES);
+            } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+                slot = g_active_player_slot;
+                firstw = OPTIONS_OK_WIDTH_DE;
+                tx = g_touch_info[slot].x;
+                relx = (tx - OPTIONS_OK_X_DE);
+            } else {
+                slot = g_active_player_slot;
+                firstw = OPTIONS_OK_WIDTH;
+                tx = g_touch_info[slot].x;
+                relx = (tx - OPTIONS_OK_X);
+            }
+            if ((u8)(tx - 0x5a) < 0x14) {
+                ty = g_touch_info[slot].y;
+                if ((u8)(ty - 46) < 20) {
+                    if ((u8)(tx - 0x5c) >= 0x10)
+                        return;
+                    if ((u8)(ty - 0x30) >= 0x10)
+                        return;
+                    if (s_last_small_button == OPTIONS_LAST_SOUND_LEFT) {
+                        int t = 0;
+                        if (g_touch_info[slot].held != 0) {
+                            if (g_touch_info[slot].edge != 0)
+                                t = 1;
+                        }
+                        if (t == 0)
+                            return;
+                    }
+                    s_last_small_button = OPTIONS_LAST_SOUND_LEFT;
+                    s_selected_sound_mode = s_selected_sound_mode - 1;
+                    if (s_selected_sound_mode == (u8)-1)
+                        s_selected_sound_mode = NUM_SOUND_MODES - 1;
+                    s_pressed_pause_arrow = OPTIONS_ARROW_LEFT;
+                    s_pause_arrow_press_timer = g_frame_step * PAUSE_ARROW_PRESS_FRAMES;
+                    s_selected_menu_button = OPTIONS_ROW_SOUND;
+                    Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
+                    s_sound_box_flash_timer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
+                    dScStage_c::ps_update_options_menu();
+                    set_sound_mode(s_selected_sound_mode);
+                    sound_play_bank2_2_d(NCS_SE_SYS_OPTION_SOUNDMODE);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - 92) < 16)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 ty2;
+                int t6;
+                int tmpv;
+                if (((u8)(tx - 234) < 20 && (u8)((ty2 = g_touch_info[slot].y) - 46) < 20)
+                    || ((u8)(tmpv = tx - 110) < 124 && (u8)((ty2 = g_touch_info[slot].y) - 38) < 36)
+                    || ((u8)(t6 = tx - 6) < 60 && (u8)((ty2 = g_touch_info[slot].y) - 38) < 36)) {
+                    if (!((u8)(tx - 0xec) < 0x10 && (u8)(ty2 - 0x30) < 0x10)
+                        && !((u8)(tx - 0x70) < 0x78 && (u8)(ty2 - 40) < 32)
+                        && ((u8)(tx - 8) >= 0x38 || (u8)(ty2 - 0x28) >= 0x20))
+                        return;
+                    if (s_last_small_button == OPTIONS_LAST_SOUND_RIGHT) {
+                        int t = 0;
+                        if (g_touch_info[slot].held != 0) {
+                            if (g_touch_info[slot].edge != 0)
+                                t = 1;
+                        }
+                        if (t == 0)
+                            return;
+                    }
+                    s_last_small_button = OPTIONS_LAST_SOUND_RIGHT;
+                    s_selected_sound_mode = s_selected_sound_mode + 1;
+                    if (s_selected_sound_mode == NUM_SOUND_MODES)
+                        s_selected_sound_mode = 0;
+                    s_pressed_pause_arrow = OPTIONS_ARROW_RIGHT;
+                    s_pause_arrow_press_timer = g_frame_step * PAUSE_ARROW_PRESS_FRAMES;
+                    s_selected_menu_button = OPTIONS_ROW_SOUND;
+                    set_sound_mode(s_selected_sound_mode);
+                    sound_play_bank2_2_d(NCS_SE_SYS_OPTION_SOUNDMODE);
+                    s_sound_box_flash_timer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
+                    dScStage_c::ps_update_options_menu();
+                    Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
+                    {
+                        u8 s3 = g_active_player_slot;
+                        u8 x3 = g_touch_info[s3].x;
+                        if ((u8)(x3 - 0xec) < 0x10) {
+                            if ((u8)(g_touch_info[s3].y - 40) < 16)
+                                return;
+                        }
+                        if ((u8)(x3 - 0x70) < 0x78) {
+                            if ((u8)(g_touch_info[s3].y - 32) < 32)
+                                return;
+                        }
+                        if ((u8)(x3 - 8) < 0x38)
+                            return;
+                        return;
+                    }
+                }
+                if ((u8)tmpv < 0x3c) {
+                    u8 ty2b = g_touch_info[slot].y;
+                    if ((u8)(ty2b - 0x56) < 0x24) {
+                        tmpv = tx - 0x70;
+                        if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
+                            return;
+                        tmpv = ty2b - 0x58;
+                        if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
+                            return;
+                        if (s_last_small_button == OPTIONS_LAST_BACKLIGHT_ON) {
+                            int t = 0;
+                            if (g_touch_info[slot].held != 0) {
+                                if (g_touch_info[slot].edge != 0)
+                                    t = 1;
+                            }
+                            if (t == 0)
+                                return;
+                        }
+                        s_last_small_button = OPTIONS_LAST_BACKLIGHT_ON;
+                        if (s_selected_backlight_button != 0) {
+                            sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACKLIGHT);
+                            turn_backlight_on();
+                        } else {
+                            s_backlight_flash_timer = g_frame_step << 2;
+                            sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BL_NOCHG);
+                        }
+                        s_selected_backlight_button = 0;
+                        s_selected_menu_button = OPTIONS_ROW_BACKLIGHT;
+                        dScStage_c::ps_update_options_menu();
+                        if ((u8)(g_touch_info[g_active_player_slot].x - 112) < 56)
+                            return;
+                        return;
+                    }
+                }
+                if ((u8)(tx - 0xae) < 0x3c) {
+                    u8 ty3 = g_touch_info[slot].y;
+                    if ((u8)(ty3 - 0x56) < 0x24) {
+                        tmpv = tx - 0xb0;
+                        if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
+                            return;
+                        tmpv = ty3 - 0x58;
+                        if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
+                            return;
+                        if (s_last_small_button == OPTIONS_LAST_BACKLIGHT_OFF) {
+                            int t = 0;
+                            if (g_touch_info[slot].held != 0) {
+                                if (g_touch_info[slot].edge != 0)
+                                    t = 1;
+                            }
+                            if (t == 0)
+                                return;
+                        }
+                        s_last_small_button = OPTIONS_LAST_BACKLIGHT_OFF;
+                        if (s_selected_backlight_button == 0) {
+                            sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACKLIGHT);
+                            turn_backlight_off();
+                        } else {
+                            s_backlight_flash_timer = g_frame_step << 2;
+                            sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BL_NOCHG);
+                        }
+                        s_selected_backlight_button = 1;
+                        s_selected_menu_button = OPTIONS_ROW_BACKLIGHT;
+                        dScStage_c::ps_update_options_menu();
+                        if ((u8)(g_touch_info[g_active_player_slot].x - 176) < 56)
+                            return;
+                        return;
+                    }
+                }
+                if ((u8)t6 < 0x4c) {
+                    u8 ty4 = g_touch_info[slot].y;
+                    if ((u8)(ty4 - 0x56) < 0x24) {
+                        tmpv = tx - 8;
+                        if ((u8)tmpv >= OPTIONS_BACKLIGHT_FLIP_WIDTH)
+                            return;
+                        tmpv = ty4 - 0x58;
+                        if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
+                            return;
+                        if (s_last_small_button == OPTIONS_LAST_BACKLIGHT_FLIP) {
+                            int t = 0;
+                            if (g_touch_info[slot].held != 0) {
+                                if (g_touch_info[slot].edge != 0)
+                                    t = 1;
+                            }
+                            if (t == 0)
+                                return;
+                        }
+                        s_last_small_button = OPTIONS_LAST_BACKLIGHT_FLIP;
+                        if (s_selected_menu_button != OPTIONS_ROW_BACKLIGHT) {
+                            s_selected_menu_button = OPTIONS_ROW_BACKLIGHT;
+                            dScStage_c::ps_update_options_menu();
+                        }
+                        s_selected_backlight_button = s_selected_backlight_button ^ 1;
+                        if (s_selected_backlight_button == 0) {
+                            turn_backlight_on();
+                        } else {
+                            turn_backlight_off();
+                        }
+                        s_backlight_flash_timer = g_frame_step << 2;
+                        dScStage_c::ps_update_options_menu();
+                        sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACKLIGHT);
+                        return;
+                    }
+                }
+                {
+                    int t = 0;
+                    if (g_touch_info[slot].held != 0) {
+                        if (g_touch_info[slot].edge != 0)
+                            t = 1;
+                    }
+                    if (t == 0
+                        || !((relx < firstw
+                              && (u8)(g_touch_info[slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT)
+                             || ((u8)(tx - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT
+                                 && (u8)(g_touch_info[slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT))) {
+                        if (is_button_input_valid() == 0)
+                            return;
+                    }
+                    if ((relx < firstw
+                         && (u8)(g_touch_info[g_active_player_slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT)
+                        || is_button_input_valid() != 0) {
+                        s_back_button_selected = 0;
+                    } else {
+                        u8 s4 = g_active_player_slot;
+                        if ((u8)(g_touch_info[s4].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT
+                            && (u8)(g_touch_info[s4].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
+                            s_back_button_selected = 1;
+                        }
+                    }
+                    s_selected_menu_button = OPTIONS_ROW_OK_BACK;
+                    s_menu_wait_timer = g_frame_step << 3;
+                    dScStage_c::ps_update_options_menu();
+                    s_ok_back_row_pressed = 1;
+                    s_menu_highlight_delay = g_frame_step << 2;
+                    dScStage_c::ps_update_ok_and_back_buttons(0);
+                    if (s_back_button_selected == 0) {
+                        set_sound_mode(s_selected_sound_mode);
+                        if (s_selected_hidden_setting != 0) {
+                            g_options_hidden_setting = 1;
+                        } else {
+                            g_options_hidden_setting = 0;
+                        }
+                        g_game_paused = GAME_PAUSE_CLOSING;
+                        sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
+                        return;
+                    }
+                    sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACK);
+                    if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
+                        s_next_pause_state = PAUSE_STATE_CASTLE_INIT;
+                    } else {
+                        s_next_pause_state = PAUSE_STATE_COURSE_INIT;
+                    }
                     return;
                 }
             }
         }
-    }
-    case PAUSE_STATE_DONT_SAVE_DONE: {
-        if (s_selected_menu_button != DONT_SAVE_BUTTON_QUIT) {
+        case PAUSE_STATE_NO_MENU: {
+            if (is_button_input_valid() == 0)
+                return;
+            s_menu_highlight_delay = g_frame_step << 2;
             g_game_paused = GAME_PAUSE_CLOSING;
+            sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
             return;
         }
-        dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-        s_stop_music_during_fade = 1;
-        dScStage_c::ps_cleanup();
-        g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
-        g_actor_update_mask = g_next_actor_update_mask;
-        return;
-    }
-    case PAUSE_STATE_EXIT_COURSE: {
-        if (IsVsMode() && g_session_state == SESSION_NONE) {
-            dScene_c::start_scene_fade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
+        case PAUSE_STATE_QUIT_INIT: {
+            G2S_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x6800,
+                    GX_BG_CHARBASE_0x00000,
+                    GX_BG_EXTPLTT_01
+            );
+            Message::display_save_menu_text(MSG_QUIT_MENU);
+            s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
+            s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
+            s_menu_button_tile_offsets[QUIT_BUTTON_DONT_SAVE]
+                    = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, QUIT_BUTTON_DONT_SAVE);
+            s_num_menu_buttons = QUIT_NUM_BUTTONS;
+            s_selected_menu_button = 0;
+            dScStage_c::update_menu_buttons(1);
+            set_sub_bg0_offset(0, 0);
+            set_sub_bg1_offset(0, 0);
+            s_next_pause_state = PAUSE_STATE_QUIT;
+            return;
+        }
+        case PAUSE_STATE_QUIT: {
+            {
+                int touched = 0;
+                u8 slot = g_active_player_slot;
+                if (g_touch_info[slot].held != 0) {
+                    if (g_touch_info[slot].edge != 0)
+                        touched = 1;
+                }
+                if (!touched) {
+                    if (is_button_input_valid() == 0)
+                        return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == QUIT_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == QUIT_BUTTON_CONTINUE)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = QUIT_BUTTON_CONTINUE;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    g_game_paused = GAME_PAUSE_CLOSING;
+                    sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                     && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT)
+                    || (s_selected_menu_button == QUIT_BUTTON_SAVE && is_button_input_valid() != 0)) {
+                    if (s_selected_menu_button == QUIT_BUTTON_SAVE)
+                        s_menu_highlight_delay = g_frame_step << 2;
+                    s_selected_menu_button = QUIT_BUTTON_SAVE;
+                    dScStage_c::update_menu_buttons(0);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    s_next_pause_state = PAUSE_STATE_SAVE_INIT;
+                    sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
+                    if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                        return;
+                    return;
+                }
+            }
+            {
+                u8 slot = g_active_player_slot;
+                if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH
+                      && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, QUIT_BUTTON_DONT_SAVE))
+                              < MENU_BUTTON_HEIGHT)
+                    && (s_selected_menu_button != QUIT_BUTTON_DONT_SAVE || is_button_input_valid() == 0))
+                    return;
+                if (s_selected_menu_button == QUIT_BUTTON_DONT_SAVE)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = QUIT_BUTTON_DONT_SAVE;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                s_next_pause_state = PAUSE_STATE_DONT_SAVE_INIT;
+                sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITHOUT_SAVE);
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                    return;
+                return;
+            }
+        }
+        case PAUSE_STATE_SAVE_INIT: {
+            G2S_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x7000,
+                    GX_BG_CHARBASE_0x00000,
+                    GX_BG_EXTPLTT_01
+            );
+            s_next_pause_state = PAUSE_STATE_SAVING;
+            Message::display_save_status_text(MSG_SAVING);
+            g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
+            s_save_menu_timer = SAVE_STATUS_FRAMES;
+            return;
+        }
+        case PAUSE_STATE_SAVING: {
+            if (s_save_menu_timer == 0)
+                return;
+            if (s_save_menu_timer == SAVE_STATUS_FRAMES)
+                SaveData::save_current_file();
+            if (s_save_menu_timer == SAVE_STATUS_FRAMES / 2)
+                Message::display_save_status_text(MSG_SAVED);
+            s_save_menu_timer = s_save_menu_timer - g_frame_step;
+            if (s_save_menu_timer != 0)
+                return;
+            if (s_selected_menu_button != QUIT_BUTTON_SAVE) {
+                g_game_paused = GAME_PAUSE_CLOSING;
+                return;
+            }
+            dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
+            s_stop_music_during_fade = 1;
+            dScStage_c::ps_cleanup();
+            g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
+            g_actor_update_mask = g_next_actor_update_mask;
+            Sound::stop_loaded_music_layer1(MUSIC_QUIT_FADE_FRAMES);
+            return;
+        }
+        case PAUSE_STATE_DONT_SAVE_INIT: {
+            G2S_SetBG1Control(
+                    GX_BG_SCRSIZE_TEXT_256x256,
+                    GX_BG_COLORMODE_16,
+                    GX_BG_SCRBASE_0x8800,
+                    GX_BG_CHARBASE_0x00000,
+                    GX_BG_EXTPLTT_01
+            );
+            s_next_pause_state = PAUSE_STATE_DONT_SAVE;
+            Message::display_dont_save_text(MSG_DONT_SAVE);
+            s_selected_menu_button = DONT_SAVE_BUTTON_BACK;
+            dScStage_c::ps_update_save_menu(1);
+            return;
+        }
+        case PAUSE_STATE_DONT_SAVE: {
+            {
+                int touched = 0;
+                u8 slot = g_active_player_slot;
+                if (g_touch_info[slot].held != 0) {
+                    if (g_touch_info[slot].edge != 0)
+                        touched = 1;
+                }
+                if (!touched) {
+                    if (is_button_input_valid() == 0)
+                        return;
+                }
+            }
+            {
+                u8 slot;
+                u8 tx;
+                int rel;
+                int rely;
+                slot = g_active_player_slot;
+                tx = g_touch_info[slot].x;
+                rel = tx - DONT_SAVE_QUIT_X;
+                if ((u8)rel < DONT_SAVE_BUTTON_WIDTH) {
+                    rely = g_touch_info[slot].y - MENU_OK_BACK_Y;
+                    if ((u8)rely < MENU_BUTTON_HEIGHT) {
+                        if (s_selected_menu_button == DONT_SAVE_BUTTON_QUIT)
+                            s_menu_highlight_delay = g_frame_step << 2;
+                        if ((u8)rel < DONT_SAVE_BUTTON_WIDTH && (u8)rely < MENU_BUTTON_HEIGHT) {
+                            s_menu_wait_timer = g_frame_step << 3;
+                            s_next_pause_state = PAUSE_STATE_DONT_SAVE_DONE;
+                            sound_play_bank2_2_d(NCS_SE_SYS_QUIT);
+                        } else {
+                            sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_L);
+                        }
+                        s_selected_menu_button = DONT_SAVE_BUTTON_QUIT;
+                        dScStage_c::ps_update_save_menu(0);
+                        return;
+                    }
+                }
+                {
+                    rel = tx - DONT_SAVE_BACK_X;
+                    if ((u8)rel >= DONT_SAVE_BUTTON_WIDTH)
+                        return;
+                    {
+                        rely = g_touch_info[slot].y - MENU_OK_BACK_Y;
+                        if ((u8)rely >= MENU_BUTTON_HEIGHT)
+                            return;
+                        if (s_selected_menu_button == DONT_SAVE_BUTTON_BACK)
+                            s_menu_highlight_delay = g_frame_step << 2;
+                        if ((u8)rel < DONT_SAVE_BUTTON_WIDTH && (u8)rely < MENU_BUTTON_HEIGHT) {
+                            s_menu_wait_timer = g_frame_step << 3;
+                            s_next_pause_state = PAUSE_STATE_DONT_SAVE_DONE;
+                            sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
+                        } else {
+                            sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_R);
+                        }
+                        s_selected_menu_button = DONT_SAVE_BUTTON_BACK;
+                        dScStage_c::ps_update_save_menu(0);
+                        return;
+                    }
+                }
+            }
+        }
+        case PAUSE_STATE_DONT_SAVE_DONE: {
+            if (s_selected_menu_button != DONT_SAVE_BUTTON_QUIT) {
+                g_game_paused = GAME_PAUSE_CLOSING;
+                return;
+            }
+            dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
             s_stop_music_during_fade = 1;
             dScStage_c::ps_cleanup();
             g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
             g_actor_update_mask = g_next_actor_update_mask;
             return;
         }
-        load_level_no_return(SUBLEVEL_CASTLE_1F, 0, -1, LEVEL_RETURN_NONE);
-        g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
-        g_actor_update_mask = g_next_actor_update_mask;
-        s_stop_music_during_fade = 1;
-        g_game_paused = GAME_PAUSE_CLOSING;
-        return;
-    }
-    default:
-        return;
+        case PAUSE_STATE_EXIT_COURSE: {
+            if (IsVsMode() && g_session_state == SESSION_NONE) {
+                dScene_c::start_scene_fade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
+                s_stop_music_during_fade = 1;
+                dScStage_c::ps_cleanup();
+                g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
+                g_actor_update_mask = g_next_actor_update_mask;
+                return;
+            }
+            load_level_no_return(SUBLEVEL_CASTLE_1F, 0, -1, LEVEL_RETURN_NONE);
+            g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
+            g_actor_update_mask = g_next_actor_update_mask;
+            s_stop_music_during_fade = 1;
+            g_game_paused = GAME_PAUSE_CLOSING;
+            return;
+        }
+        default:
+            return;
     }
 }
 #pragma opt_common_subs on
 
-int can_local_player_pause(void) {
+int can_local_player_pause(void)
+{
     return g_players[g_local_player_id]->can_pause();
 }
 
-void dScStage_c::ps_init() {
+void dScStage_c::ps_init()
+{
     int isVsMode;
     u8 special_pause_state;
     u8 main_layers;
@@ -2875,22 +3354,24 @@ void dScStage_c::ps_init() {
     G2S_SetBlendBrightness(sub_blend_targets | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
 }
 
-int is_actor_on_current_minimap(int actor) {
+int is_actor_on_current_minimap(int actor)
+{
     if (!is_castle_fall_cutscene_running()) {
         unsigned char saved = *&g_current_minimap_id;
-        int r = get_minimap_id((dActor_c *)actor, -1);
+        int r = get_minimap_id((dActor_c*)actor, -1);
         if (r == saved)
             return 1;
     }
     return 0;
 }
 
-extern "C" int is_button_input_valid(void) {
+extern "C" int is_button_input_valid(void)
+{
     int mode;
     int val;
 
-    if (((g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) & 0xff) == 0 && g_game_over_screen_active == 0 &&
-        g_vs_exit_screen_active == 0) {
+    if (((g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) & 0xff) == 0
+        && g_game_over_screen_active == 0 && g_vs_exit_screen_active == 0) {
         mode = g_save_block.file.controller_mode;
         if (mode == CONTROLLER_MODE_STANDARD) {
             val = g_pad_data_pressed[g_active_player_slot * 2];
@@ -2899,12 +3380,16 @@ extern "C" int is_button_input_valid(void) {
         }
         if (mode == CONTROLLER_MODE_TOUCH) {
             val = g_pad_data_pressed[g_active_player_slot * 2];
-            if (val & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START | PAD_BUTTON_X | PAD_BUTTON_Y))
+            if (val
+                & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START | PAD_BUTTON_X
+                   | PAD_BUTTON_Y))
                 return 1;
         }
         if (mode == CONTROLLER_MODE_DUAL_HAND) {
             val = g_pad_data_pressed[g_active_player_slot * 2];
-            if (val & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START | PAD_PLUS_KEY_MASK | PAD_BUTTON_X | PAD_BUTTON_Y))
+            if (val
+                & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START | PAD_PLUS_KEY_MASK
+                   | PAD_BUTTON_X | PAD_BUTTON_Y))
                 return 1;
         }
         return 0;
@@ -2925,42 +3410,49 @@ extern "C" int is_button_input_valid(void) {
     return 0;
 }
 
-int dScStage_c::graphCallback_c::graph_callback2() {
+int dScStage_c::graphCallback_c::graph_callback2()
+{
     G2S_SetBG3Affine(&matrix, origin_x, origin_y, target_x, target_y);
     return 1;
 }
 
-int dScStage_c::graphCallback_c::graph_callback1() {
+int dScStage_c::graphCallback_c::graph_callback1()
+{
     Particle::render_all();
     return 1;
 }
 
-void update_minimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d) {
-    *(MinimapDesc *)(&s_stage_graph_callback.matrix) = *desc;
+void update_minimap(MinimapDesc* desc, u32 a, u32 b, u32 c, u32 d)
+{
+    *(MinimapDesc*)(&s_stage_graph_callback.matrix) = *desc;
     s_stage_graph_callback.origin_x = a;
     s_stage_graph_callback.origin_y = b;
     s_stage_graph_callback.target_x = c;
     s_stage_graph_callback.target_y = d;
 }
 
-void start_entrance_fader_wipe(int index) {
-    dFdWipe_c *f = &s_wipes[index];
+void start_entrance_fader_wipe(int index)
+{
+    dFdWipe_c* f = &s_wipes[index];
     dScene_c::set_faders(f);
     f->set_to_end();
 }
 
-void start_exit_character_wipe(void) {
+void start_exit_character_wipe(void)
+{
     start_exit_fader_wipe(s_character_exit_wipes[g_save_block.file.m_character]);
 }
 
-extern "C" void start_exit_fader_wipe(int index) {
-    dFdWipe_c *f = &s_wipes[index];
+extern "C" void start_exit_fader_wipe(int index)
+{
+    dFdWipe_c* f = &s_wipes[index];
     dScene_c::set_faders(f);
     f->set_to_start();
 }
 
-extern "C" void release_transition_fader_if_idle(void) {
-    dFdBrightness_c *o = g_scene_fader;
+extern "C" void release_transition_fader_if_idle(void)
+{
+    dFdBrightness_c* o = g_scene_fader;
     if (o->is_between_start_and_end() == 0) {
         g_transition_fader = 0;
         G2_BlendNone();
@@ -2979,27 +3471,30 @@ struct WipeFader {
     virtual void set_to_end();
     virtual void set_to_start();
 };
-extern "C" void open_circle_wipe(void) {
+extern "C" void open_circle_wipe(void)
+{
     if (g_scene_fader->is_between_start_and_end() != 0)
         return;
-    dFdWipe_c *wipe = s_wipes + WIPE_CIRCLE;
-    WipeFader *o2 = (WipeFader *)wipe;
+    dFdWipe_c* wipe = s_wipes + WIPE_CIRCLE;
+    WipeFader* o2 = (WipeFader*)wipe;
     g_transition_fader = wipe;
     o2->set_to_end();
     o2->set_backward_time(CIRCLE_WIPE_FRAMES, 0);
 }
 
-void close_circle_wipe(void) {
+void close_circle_wipe(void)
+{
     if (g_scene_fader->is_between_start_and_end() != 0)
         return;
-    dFdWipe_c *wipe = s_wipes + WIPE_CIRCLE;
-    WipeFader *o2 = (WipeFader *)wipe;
+    dFdWipe_c* wipe = s_wipes + WIPE_CIRCLE;
+    WipeFader* o2 = (WipeFader*)wipe;
     g_transition_fader = wipe;
     o2->set_to_start();
     o2->set_forward_time(CIRCLE_WIPE_FRAMES, 0);
 }
 
-extern "C" void end_cannon_view_wipe(void) {
+extern "C" void end_cannon_view_wipe(void)
+{
     if (g_transition_fader == s_wipes + WIPE_CIRCLE) {
         g_transition_fader = 0;
         G2_BlendNone();
@@ -3013,22 +3508,25 @@ typedef struct WipeEntry {
     u32 speed;
 } WipeEntry;
 
-void start_cannon_view_wipe(void) {
-    WipeEntry *entry;
+void start_cannon_view_wipe(void)
+{
+    WipeEntry* entry;
     dScene_c::set_and_stop_color_fader();
-    dFdWipe_c *wipe = s_wipes + WIPE_CIRCLE;
-    entry = (WipeEntry *)wipe;
+    dFdWipe_c* wipe = s_wipes + WIPE_CIRCLE;
+    entry = (WipeEntry*)wipe;
     g_transition_fader = wipe;
     entry->curr_interp = CANNON_WIPE_START_INTERP;
     entry->speed = 0;
     g_in_cannon_view = 1;
 }
 
-void enter_big_boos_haunt(void) {
+void enter_big_boos_haunt(void)
+{
     load_level(SUBLEVEL_TERESA_HOUSE, 0, 0, LEVEL_RETURN_NONE, 0);
 }
 
-extern "C" void kill_player(void) {
+extern "C" void kill_player(void)
+{
     if (g_num_lives != 0)
         set_next_level(LEVEL_RETURN_DEATH);
     else
@@ -3037,7 +3535,8 @@ extern "C" void kill_player(void) {
     sound_play_bank2_2_d(NCS_SE_SYS_KUPPA_LAUGH);
 }
 
-void hit_death_plane(int return_state) {
+void hit_death_plane(int return_state)
+{
     if (g_num_lives != 0 || return_state == LEVEL_RETURN_NONE)
         set_next_level(return_state);
     else
@@ -3045,15 +3544,17 @@ void hit_death_plane(int return_state) {
     start_exit_fader_wipe(WIPE_CIRCLE);
 }
 
-void exit_level(void) {
+void exit_level(void)
+{
     set_next_level(LEVEL_RETURN_EXIT);
     start_exit_character_wipe();
 }
 
-void set_next_level(int return_state) {
+void set_next_level(int return_state)
+{
     int v = g_current_sublevel;
     unsigned int i;
-    struct LevelReturnEntry *p;
+    struct LevelReturnEntry* p;
 
     if (v == SUBLEVEL_RAINBOW_MARIO) {
         if (return_state != LEVEL_RETURN_EXIT) {
@@ -3086,7 +3587,8 @@ void set_next_level(int return_state) {
     s_return_state = return_state;
 }
 
-void set_next_star(void) {
+void set_next_star(void)
+{
     int level = sublevel_to_level(g_next_sublevel);
     if (g_next_star_id == 1)
         return;
@@ -3101,32 +3603,35 @@ void set_next_star(void) {
     g_next_star_id = 1;
 }
 
-extern "C" void death_table_clear_bit(s32 id) {
+extern "C" void death_table_clear_bit(s32 id)
+{
     if (id < 0)
         return;
     s32 level = get_level_part(g_current_sublevel);
-    u32 *table = s_actor_death_table[level];
+    u32* table = s_actor_death_table[level];
     u32 bit_mask = ~(1u << (id & 0x1f));
     s32 word = id >> 5;
     table[word] = table[word] & bit_mask;
 }
 
-void death_table_set_bit(s32 id) {
+void death_table_set_bit(s32 id)
+{
     if (id < 0)
         return;
     s32 level = get_level_part(g_current_sublevel);
-    u32 *table = s_actor_death_table[level];
+    u32* table = s_actor_death_table[level];
     s32 word = id >> 5;
     u32 val = table[word];
     u32 bit_mask = 1u << (id & DEATH_TABLE_BIT_MASK);
     table[word] = val | bit_mask;
 }
 
-u32 death_table_get_bit(s32 id) {
+u32 death_table_get_bit(s32 id)
+{
     if (id < 0)
         return 0;
     s32 level = get_level_part(g_current_sublevel);
-    u32 *table = s_actor_death_table[level];
+    u32* table = s_actor_death_table[level];
     s32 word = id >> 5;
     s32 bit = id & DEATH_TABLE_BIT_MASK;
     u32 bit_mask = 1u << bit;
@@ -3134,20 +3639,24 @@ u32 death_table_get_bit(s32 id) {
 }
 
 namespace Event {
-s32 clear_bit(u32 bit) {
+s32 clear_bit(u32 bit)
+{
     return s_event_flags &= ~(1 << bit);
 }
 
-void set_bit(u32 bit) {
+void set_bit(u32 bit)
+{
     s_event_flags |= 1 << bit;
 }
 
-s32 get_bit(u32 bit) {
+s32 get_bit(u32 bit)
+{
     return s_event_flags & (1 << bit);
 }
 }
 
-void dScStage_c::render_vs_mode_new_star() {
+void dScStage_c::render_vs_mode_new_star()
+{
     u16 timer = s_vs_new_star_timer;
     if (timer == 0)
         return;
@@ -3156,15 +3665,70 @@ void dScStage_c::render_vs_mode_new_star() {
     s_vs_new_star_timer = timer - g_frame_step;
     if (s_vs_new_star_timer % VS_NEW_STAR_BLINK_PERIOD >= VS_NEW_STAR_BLINK_OFF_FRAMES) {
         if (get_owner_language() == OS_LANGUAGE_SPANISH)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_ES, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_NEW_STAR_APPEARED_ES,
+                    STAGE_SCREEN_CENTER_X,
+                    VS_BANNER_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_IT, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_NEW_STAR_APPEARED_IT,
+                    STAGE_SCREEN_CENTER_X,
+                    VS_BANNER_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_DE, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_NEW_STAR_APPEARED_DE,
+                    STAGE_SCREEN_CENTER_X,
+                    VS_BANNER_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_FR, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_NEW_STAR_APPEARED_FR,
+                    STAGE_SCREEN_CENTER_X,
+                    VS_BANNER_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_NEW_STAR_APPEARED,
+                    STAGE_SCREEN_CENTER_X,
+                    VS_BANNER_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         if (s_vs_new_star_sound_played != 0)
             return;
         sound_play_bank2_2_d(NCS_SE_SYS_ATTENTION);
@@ -3174,14 +3738,16 @@ void dScStage_c::render_vs_mode_new_star() {
     s_vs_new_star_sound_played = 0;
 }
 
-extern "C" void show_vs_new_star_banner(void) {
+extern "C" void show_vs_new_star_banner(void)
+{
     if (g_vs_countdown_number != 0)
         return;
     s_vs_new_star_timer = VS_NEW_STAR_BANNER_FRAMES;
     s_vs_new_star_sound_played = 0;
 }
 
-void dScStage_c::render_vs_mode_countdown() {
+void dScStage_c::render_vs_mode_countdown()
+{
     int count = 0;
     int i;
     for (i = 0; i < NUM_PLAYERS_MAX; i++) {
@@ -3196,37 +3762,111 @@ void dScStage_c::render_vs_mode_countdown() {
         return;
     if (g_vs_countdown_number != 0) {
         if (get_owner_language() == OS_LANGUAGE_SPANISH)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_ES, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_GET_THE_STAR_ES,
+                    STAGE_SCREEN_CENTER_X,
+                    VS_BANNER_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_IT, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_GET_THE_STAR_IT,
+                    STAGE_SCREEN_CENTER_X,
+                    VS_BANNER_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_DE, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_GET_THE_STAR_DE,
+                    STAGE_SCREEN_CENTER_X,
+                    VS_BANNER_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_FR, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_GET_THE_STAR_FR,
+                    STAGE_SCREEN_CENTER_X,
+                    VS_BANNER_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         else
-            OAM::Render(0, &OAM::VS_GET_THE_STAR, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::VS_RED_NUMBERS[VS_COUNTDOWN_START - g_vs_countdown_number], STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
-                    -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_GET_THE_STAR,
+                    STAGE_SCREEN_CENTER_X,
+                    VS_BANNER_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
+        OAM::Render(
+                0,
+                OAM::VS_RED_NUMBERS[VS_COUNTDOWN_START - g_vs_countdown_number],
+                STAGE_SCREEN_CENTER_X,
+                VS_COUNTDOWN_Y,
+                -1,
+                -1,
+                FX32_ONE,
+                FX32_ONE,
+                0,
+                -1
+        );
         return;
     }
     if (s_vs_countdown_timer == 0)
         return;
     if (get_owner_language() == OS_LANGUAGE_SPANISH)
-        OAM::Render(0, &OAM::VS_GO_ES, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(
+                0, &OAM::VS_GO_ES, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+        );
     else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-        OAM::Render(0, &OAM::VS_GO_IT, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(
+                0, &OAM::VS_GO_IT, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+        );
     else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-        OAM::Render(0, &OAM::VS_GO_DE, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(
+                0, &OAM::VS_GO_DE, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+        );
     else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-        OAM::Render(0, &OAM::VS_GO_FR, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(
+                0, &OAM::VS_GO_FR, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+        );
     else
         OAM::Render(0, &OAM::VS_GO, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-extern "C" s32 num_vs_stars_obtained(void) {
+extern "C" s32 num_vs_stars_obtained(void)
+{
     int i = 1;
     signed char sum = g_num_stage_stars[0];
-    signed char *p;
+    signed char* p;
     if (i >= g_num_players)
         return sum;
     p = &g_num_stage_stars_of_player1;
@@ -3238,25 +3878,29 @@ extern "C" s32 num_vs_stars_obtained(void) {
     return sum;
 }
 
-void give_vs_stars(int idx, int delta) {
+void give_vs_stars(int idx, int delta)
+{
     g_num_stage_stars[idx] += delta;
 }
 
-int dScStage_c::is_pause_disabled() {
-    daPly_c *p = g_players[0];
+int dScStage_c::is_pause_disabled()
+{
+    daPly_c* p = g_players[0];
     if (p != 0 && p->has_control() == 0)
         return 1;
     return 0;
 }
 
-void clear_spike_bomb(int idx) {
+void clear_spike_bomb(int idx)
+{
     if (idx < 0)
         return;
     if (idx < MAX_SPIKE_BOMBS)
         g_spike_bombs[idx] = 0;
 }
 
-extern "C" int add_spike_bomb(dActor_c *p) {
+extern "C" int add_spike_bomb(dActor_c* p)
+{
     int i;
     for (i = 0; i < 8; i++) {
         if (g_spike_bombs[i] == 0) {
@@ -3267,31 +3911,37 @@ extern "C" int add_spike_bomb(dActor_c *p) {
     return -1;
 }
 
-void set_star_marker(int i, dActor_c *actor, int marker_type) {
+void set_star_marker(int i, dActor_c* actor, int marker_type)
+{
     STAR_MARKERS[i] = actor;
     g_star_marker_types[i] = marker_type;
 }
 
-extern "C" void open_cannon_in_cur_level(void) {
+extern "C" void open_cannon_in_cur_level(void)
+{
     open_cannon_in_level(g_current_sublevel);
 }
 
-extern "C" int is_cannon_open_in_cur_level(void) {
+extern "C" int is_cannon_open_in_cur_level(void)
+{
     return is_cannon_open_in_level(g_current_sublevel);
 }
 
-void collect_star_in_cur_level(s32 star_id) {
+void collect_star_in_cur_level(s32 star_id)
+{
     collect_star_in_level(g_current_sublevel, star_id);
 }
 
-s32 is_star_collected_in_cur_level(s32 star_id) {
+s32 is_star_collected_in_cur_level(s32 star_id)
+{
     return is_star_collected_in_level(g_current_sublevel, star_id);
 }
 
-signed char num_red_coins(void) {
+signed char num_red_coins(void)
+{
     int i = 1;
     signed char sum = g_num_red_coins[0];
-    signed char *p;
+    signed char* p;
     if (i >= g_num_players)
         return sum;
     p = &g_num_red_coins_of_player1;
@@ -3303,8 +3953,9 @@ signed char num_red_coins(void) {
     return sum;
 }
 
-int give_red_coins(int i, int amt) {
-    signed char *p = &g_num_red_coins[i];
+int give_red_coins(int i, int amt)
+{
+    signed char* p = &g_num_red_coins[i];
     g_num_red_coins[i] = (g_num_red_coins[i] + amt);
     int v = g_num_red_coins[i];
     if (v > MAX_NUM_RED_COINS) {
@@ -3320,10 +3971,11 @@ int give_red_coins(int i, int amt) {
     return v;
 }
 
-short num_coins(void) {
+short num_coins(void)
+{
     int i = 1;
     int n = g_num_players;
-    short *p = g_num_coins;
+    short* p = g_num_coins;
     short sum = p[0];
     if (n <= 1)
         return sum;
@@ -3334,8 +3986,9 @@ short num_coins(void) {
     return sum;
 }
 
-void give_coins(int idx, int amount) {
-    short *p = g_num_coins;
+void give_coins(int idx, int amount)
+{
+    short* p = g_num_coins;
     short cur = p[idx];
     short v = cur + amount;
     p[idx] = v;
@@ -3345,10 +3998,11 @@ void give_coins(int idx, int amount) {
     } else if (v < 0) {
         p[idx] = 0;
     }
-    spawn_hundred_coin_star((char *)g_players[idx]);
+    spawn_hundred_coin_star((char*)g_players[idx]);
 }
 
-extern "C" int give_health(int idx, int amt) {
+extern "C" int give_health(int idx, int amt)
+{
     int v;
     g_player_health[idx] += amt;
     v = g_player_health[idx];
@@ -3364,25 +4018,29 @@ extern "C" int give_health(int idx, int amt) {
     return v;
 }
 
-extern "C" void set_level_height_bounds(int minY, int maxY) {
+extern "C" void set_level_height_bounds(int minY, int maxY)
+{
     g_level_min_y = minY;
     g_level_max_y = maxY;
     g_level_min_y -= 100 * FX32_ONE;
     g_level_max_y += 100 * FX32_ONE;
 }
 
-void init_controller_mode(int idx, u8 val) {
+void init_controller_mode(int idx, u8 val)
+{
     g_controller_inputs[idx].mode = val;
     if (idx == g_active_player_slot)
         g_save_block.file.controller_mode = val;
 }
 
-void set_controller_mode(unsigned char mode) {
+void set_controller_mode(unsigned char mode)
+{
     g_controller_inputs[g_active_player_slot].mode = mode;
     g_save_block.file.controller_mode = mode;
 }
 
-int claim_map_cap_icon_slot(int owner, unsigned char character) {
+int claim_map_cap_icon_slot(int owner, unsigned char character)
+{
     int i;
     for (i = 0; i < NUM_MAP_CAP_ICONS; i++) {
         if (g_map_cap_icon_owners[i] == 0) {
@@ -3394,20 +4052,24 @@ int claim_map_cap_icon_slot(int owner, unsigned char character) {
     return -1;
 }
 
-int dScStage_c::get_skybox_id() {
-    unsigned int *p = (unsigned int *)s_level_info;
+int dScStage_c::get_skybox_id()
+{
+    unsigned int* p = (unsigned int*)s_level_info;
     return (p[LEVEL_INFO_SKYBOX_WORD] >> LEVEL_INFO_SKYBOX_SHIFT) & LEVEL_INFO_SKYBOX_MASK;
 }
 
-int get_level_minimap_scale(void) {
+int get_level_minimap_scale(void)
+{
     return s_level_info->minimap_scale;
 }
 
-int get_minimap_palette_file(void) {
+int get_minimap_palette_file(void)
+{
     return s_level_info->minimap_palette_file;
 }
 
-int get_minimap_tiles_file(void) {
+int get_minimap_tiles_file(void)
+{
     return s_level_info->minimap_tiles_file;
 }
 
@@ -3415,15 +4077,16 @@ struct MinimapChangeNode {
     int height;
     s8 minimap_id;
     char pad5[3];
-    struct MinimapChangeNode *prev;
-    struct MinimapChangeNode *next;
+    struct MinimapChangeNode* prev;
+    struct MinimapChangeNode* next;
 };
 
-void load_minimap_change_object(int idx, fx32 val, s8 h) {
-    struct MinimapChangeNode *nn = (MinimapChangeNode *)::operator new(sizeof(MinimapChangeNode));
-    StageArea *e = &s_stage_areas[idx];
-    struct MinimapChangeNode *cur = (MinimapChangeNode *)e->m_block_list;
-    struct MinimapChangeNode *prev = cur;
+void load_minimap_change_object(int idx, fx32 val, s8 h)
+{
+    struct MinimapChangeNode* nn = (MinimapChangeNode*)::operator new(sizeof(MinimapChangeNode));
+    StageArea* e = &s_stage_areas[idx];
+    struct MinimapChangeNode* cur = (MinimapChangeNode*)e->m_block_list;
+    struct MinimapChangeNode* prev = cur;
     if (cur != 0) {
         for (;;) {
             prev = cur;
@@ -3452,26 +4115,31 @@ void load_minimap_change_object(int idx, fx32 val, s8 h) {
     }
 }
 
-void hide_area(int idx) {
+void hide_area(int idx)
+{
     s_stage_areas[idx].m_showing = 0;
 }
 
-void show_area(int idx) {
+void show_area(int idx)
+{
     s_stage_areas[idx].m_showing = 1;
 }
 
-unsigned char is_area_showing(int idx) {
+unsigned char is_area_showing(int idx)
+{
     return s_stage_areas[idx].m_showing;
 }
 
-extern "C" void change_area(int areaID) {
+extern "C" void change_area(int areaID)
+{
     if (g_current_area_id >= 0)
         hide_area(g_current_area_id);
     g_current_area_id = areaID;
     show_area(areaID);
 }
 
-extern "C" void give_lives(int delta) {
+extern "C" void give_lives(int delta)
+{
     int v = g_num_lives + delta;
     if (v < 0)
         v = 0;
@@ -3480,7 +4148,8 @@ extern "C" void give_lives(int delta) {
     g_num_lives = v;
 }
 
-void load_level(int level_id, u32 entrance_id, int star_id, u32 load_mode, s8 return_entrance_id) {
+void load_level(int level_id, u32 entrance_id, int star_id, u32 load_mode, s8 return_entrance_id)
+{
     int cur;
     int chk;
 
@@ -3513,8 +4182,8 @@ void load_level(int level_id, u32 entrance_id, int star_id, u32 load_mode, s8 re
         g_next_star_id = s_checkpoint_star_id;
     } else {
         cur = sublevel_to_level(g_current_sublevel);
-        if (g_return_sublevel >= 0 &&
-            (cur == COURSE_FIRE_LAND || cur == COURSE_DESERT_LAND || cur == COURSE_HIGH_MT)) {
+        if (g_return_sublevel >= 0
+            && (cur == COURSE_FIRE_LAND || cur == COURSE_DESERT_LAND || cur == COURSE_HIGH_MT)) {
             g_checkpoint_sublevel = g_next_sublevel;
             s_checkpoint_entrance_id = s_next_entrance_id;
             s_checkpoint_star_id = g_next_star_id;
@@ -3524,13 +4193,15 @@ void load_level(int level_id, u32 entrance_id, int star_id, u32 load_mode, s8 re
     }
 }
 
-extern "C" void load_level_no_return(int level_id, u32 entrance_id, u32 star_id, u32 load_mode) {
+extern "C" void load_level_no_return(int level_id, u32 entrance_id, u32 star_id, u32 load_mode)
+{
     load_level(level_id, entrance_id, star_id, load_mode, -1);
     g_return_sublevel = -1;
     g_checkpoint_sublevel = -1;
 }
 
-extern "C" void set_player_globals(void) {
+extern "C" void set_player_globals(void)
+{
     g_num_lives = START_NUM_LIVES;
     s32 i = 0;
     do {
@@ -3540,11 +4211,12 @@ extern "C" void set_player_globals(void) {
         i++;
     } while (i < NUM_PLAYERS_MAX);
 
-    *(s8 *)&g_star_select_picked_character = -1;
+    *(s8*)&g_star_select_picked_character = -1;
     g_carried_yoshi_egg_params = 0;
 }
 
-extern "C" void exit_minigame_menu(void) {
+extern "C" void exit_minigame_menu(void)
+{
     if (s_return_to_rec_room) {
         load_level_no_return(SUBLEVEL_PLAYROOM, PLAYROOM_REC_ROOM_ENTRANCE, 1, LEVEL_RETURN_NONE);
         g_current_sublevel = SUBLEVEL_BOMBHEI_MAP;
@@ -3554,24 +4226,28 @@ extern "C" void exit_minigame_menu(void) {
     }
 }
 
-void start_minigame_menu(u8 return_to_rec_room) {
+void start_minigame_menu(u8 return_to_rec_room)
+{
     s_return_to_rec_room = return_to_rec_room;
     dScene_c::set_and_stop_color_fader();
     dScene_c::start_scene_fade(PROFILE_MINIGAME, 0, FADE_COLOR_WHITE);
 }
 
-void prepare_vs_mode(void) {
+void prepare_vs_mode(void)
+{
     g_game_mode = GAME_MODE_VS;
     set_player_globals();
     dScene_c::start_scene_fade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
     SaveData::set_default_values(&g_save_block.file);
 }
 
-extern "C" void continue_after_game_over(void) {
+extern "C" void continue_after_game_over(void)
+{
     start_file(SUBLEVEL_MAIN_CASTLE, 0);
 }
 
-extern "C" void start_file(s8 level_id, u8 entrance_id) {
+extern "C" void start_file(s8 level_id, u8 entrance_id)
+{
     g_game_mode = GAME_MODE_ADVENTURE;
     load_level_no_return(level_id, entrance_id, 1, LEVEL_RETURN_NONE);
     set_player_globals();
@@ -3582,15 +4258,18 @@ extern "C" void start_file(s8 level_id, u8 entrance_id) {
     dScene_c::start_scene_fade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
 }
 
-int start_with_far_camera(void) {
+int start_with_far_camera(void)
+{
     return (s_level_info->camera_flags & 1) != 0;
 }
 
-unsigned char get_star_camera_setting(int idx) {
+unsigned char get_star_camera_setting(int idx)
+{
     return (g_star_camera_settings >> (idx * STAR_CAMERA_SETTING_BITS)) & STAR_CAMERA_SETTING_MASK;
 }
 
-int get_minimap_scale(int idx) {
+int get_minimap_scale(int idx)
+{
     if (idx >= 0) {
         if (idx < s_num_minimap_scale_objs)
             return s_minimap_scale_objs[idx];
@@ -3598,21 +4277,23 @@ int get_minimap_scale(int idx) {
     return FX32_CONST(0.625);
 }
 
-void set_minimap_scale_objs(short *table, int count) {
+void set_minimap_scale_objs(short* table, int count)
+{
     s_minimap_scale_objs = table;
     s_num_minimap_scale_objs = count;
 }
 
-int get_minimap_id(dActor_c *actor, int arg) {
+int get_minimap_id(dActor_c* actor, int arg)
+{
     int idx = actor->m_area_id;
-    StageArea *areas;
+    StageArea* areas;
     int val;
-    struct MinimapChangeNode *node;
+    struct MinimapChangeNode* node;
     if (idx < 0)
         idx = g_current_area_id;
     areas = s_stage_areas;
     if (areas != 0) {
-        node = (MinimapChangeNode *)areas[idx].m_block_list;
+        node = (MinimapChangeNode*)areas[idx].m_block_list;
         if (node != 0) {
             val = actor->m_pos.y;
             while (node != 0) {
@@ -3631,12 +4312,14 @@ int get_minimap_id(dActor_c *actor, int arg) {
     return s_level_info->entries[idx].minimap_id;
 }
 
-void set_minimap_tile_objs(u16 *table, int count) {
+void set_minimap_tile_objs(u16* table, int count)
+{
     g_minimap_tile_objs = table;
     g_num_minimap_tile_objs = count;
 }
 
-void set_fog_objs(char *table, int count) {
+void set_fog_objs(char* table, int count)
+{
     s_fog_objs = table;
     s_num_fog_objs = count;
 }
@@ -3645,11 +4328,13 @@ struct ObjTeleport {
     int a;
     int b;
 };
-struct ObjTeleport *get_teleport_dest_obj(int i) {
-    return (ObjTeleport *)s_teleport_dest_objs + i;
+struct ObjTeleport* get_teleport_dest_obj(int i)
+{
+    return (ObjTeleport*)s_teleport_dest_objs + i;
 }
 
-void set_teleport_dest_objs(void *table, int count) {
+void set_teleport_dest_objs(void* table, int count)
+{
     s_teleport_dest_objs = table;
     s_num_teleport_dest_objs = count;
 }
@@ -3657,21 +4342,25 @@ void set_teleport_dest_objs(void *table, int count) {
 struct ViewObj {
     unsigned char d[0xe];
 };
-struct ViewObj *get_view_obj(int idx) {
-    return &((ViewObj *)s_view_objs)[idx];
+struct ViewObj* get_view_obj(int idx)
+{
+    return &((ViewObj*)s_view_objs)[idx];
 }
 
-void set_view_objs(void *table, int count) {
+void set_view_objs(void* table, int count)
+{
     s_view_objs = table;
     g_num_view_objs = count;
 }
 
-void LVLOverlay::StandardEntry::set_entrance_objs(int count) {
+void LVLOverlay::StandardEntry::set_entrance_objs(int count)
+{
     s_entrance_objs = this;
     s_num_entrance_objs = count;
 }
 
-void dScStage_c::load_skybox() {
+void dScStage_c::load_skybox()
+{
     u32 skybox_id = get_skybox_id();
     if (!skybox_id)
         return;
@@ -3683,7 +4372,7 @@ void dScStage_c::load_skybox() {
 struct Inner {
     char pad[0x30];
     u16 count;
-    u8 *ids;
+    u8* ids;
     char pad38[0x8];
 };
 
@@ -3694,21 +4383,22 @@ struct Component {
 };
 
 struct LocalModelComponents {
-    void *sub;
-    Component *components;
+    void* sub;
+    Component* components;
 };
 
-void dScStage_c::render_model_transparent() {
-    ModelComponents *components = &m_model.data;
-    BMDBone *bone = components->model_file->bones;
-    StageArea *area = m_areas;
+void dScStage_c::render_model_transparent()
+{
+    ModelComponents* components = &m_model.data;
+    BMDBone* bone = components->model_file->bones;
+    StageArea* area = m_areas;
     int area_index;
     for (area_index = 0; area_index < s_level_info->count; area_index++, area++, bone++) {
         if (area->m_showing != 0) {
-            u8 *material_ids = bone->material_ids;
+            u8* material_ids = bone->material_ids;
             u16 material_index;
             for (material_index = 0; material_index < bone->num_materials; material_index++) {
-                BMDMaterial *material = &components->materials[*material_ids];
+                BMDMaterial* material = &components->materials[*material_ids];
                 if ((material->flags & BMD_MATERIAL_POLYGON_ID_MASK) != BMD_MATERIAL_POLYGON_ID_MASK)
                     material->flags &= ~BMD_MATERIAL_FLAG_HIDDEN;
                 else
@@ -3720,28 +4410,29 @@ void dScStage_c::render_model_transparent() {
     m_model.Render(&s_stage_model_scale);
 }
 
-void dScStage_c::render_model() {
-    ModelComponents *components = &m_model.data;
-    BMDBone *bone = components->model_file->bones;
-    StageArea *area = m_areas;
+void dScStage_c::render_model()
+{
+    ModelComponents* components = &m_model.data;
+    BMDBone* bone = components->model_file->bones;
+    StageArea* area = m_areas;
     int area_index;
 
     for (area_index = 0; area_index < s_level_info->count; area_index++) {
         u8 showing = area->m_showing;
-        u8 *material_ids = bone->material_ids;
+        u8* material_ids = bone->material_ids;
 
         if (showing != 0) {
             u16 material_index;
             for (material_index = 0; material_index < bone->num_materials; material_index++) {
                 u8 material_id = *material_ids;
-                BMDMaterial *material = &components->materials[material_id];
+                BMDMaterial* material = &components->materials[material_id];
                 material_ids++;
                 u32 flags_test = material->flags;
                 if ((flags_test & BMD_MATERIAL_POLYGON_ID_MASK) == BMD_MATERIAL_POLYGON_ID_MASK) {
-                    u32 *flags = &material->flags;
+                    u32* flags = &material->flags;
                     *flags &= ~BMD_MATERIAL_FLAG_HIDDEN;
                 } else {
-                    u32 *flags = &material->flags;
+                    u32* flags = &material->flags;
                     *flags |= BMD_MATERIAL_FLAG_HIDDEN;
                 }
             }
@@ -3751,7 +4442,7 @@ void dScStage_c::render_model() {
             u16 material_index;
             for (material_index = 0; material_index < bone->num_materials; material_index++) {
                 u8 material_id = *material_ids;
-                BMDMaterial *material = &components->materials[material_id];
+                BMDMaterial* material = &components->materials[material_id];
                 material->flags |= BMD_MATERIAL_FLAG_HIDDEN;
                 material_ids++;
             }
@@ -3765,11 +4456,11 @@ void dScStage_c::render_model() {
 }
 
 struct Tex {
-    char *name;
+    char* name;
     char pad[0x10];
 };
 struct Pal {
-    char *name;
+    char* name;
     char pad[0xc];
 };
 
@@ -3784,40 +4475,41 @@ struct TexPalEntry {
 
 struct TexPalModel {
     char pad0[0x18];
-    struct Tex *tex_arr;
+    struct Tex* tex_arr;
     char pad1[4];
-    struct Pal *pal_arr;
+    struct Pal* pal_arr;
     u32 count;
 };
 
 struct Arg {
-    struct TexPalModel *model;
-    struct TexPalEntry *entries;
+    struct TexPalModel* model;
+    struct TexPalEntry* entries;
 };
 
-extern "C" int copy_tex_pal_from_level_model(void *p) {
-    struct Arg *arg = (struct Arg *)p;
-    struct Arg *level = (struct Arg *)s_level_model_data;
+extern "C" int copy_tex_pal_from_level_model(void* p)
+{
+    struct Arg* arg = (struct Arg*)p;
+    struct Arg* level = (struct Arg*)s_level_model_data;
     int ret = 1;
-    struct TexPalEntry *sbase = level->entries;
-    struct TexPalModel *a = arg->model;
-    struct Tex *atex = a->tex_arr;
-    struct TexPalModel *sm = level->model;
-    struct Tex *mtex = sm->tex_arr;
-    struct Pal *mpal = sm->pal_arr;
-    struct Pal *apal = a->pal_arr;
-    struct TexPalEntry *e = arg->entries;
+    struct TexPalEntry* sbase = level->entries;
+    struct TexPalModel* a = arg->model;
+    struct Tex* atex = a->tex_arr;
+    struct TexPalModel* sm = level->model;
+    struct Tex* mtex = sm->tex_arr;
+    struct Pal* mpal = sm->pal_arr;
+    struct Pal* apal = a->pal_arr;
+    struct TexPalEntry* e = arg->entries;
     u32 i;
 
     for (i = 0; i < a->count; i++) {
-        char *tex_name = atex[e->tex_idx].name;
-        char *pal_name = apal[e->pal_idx].name;
-        struct TexPalEntry *s = sbase;
+        char* tex_name = atex[e->tex_idx].name;
+        char* pal_name = apal[e->pal_idx].name;
+        struct TexPalEntry* s = sbase;
         int found = 0;
         u32 j;
         for (j = 0; j < sm->count; j++) {
-            if (strcmp(tex_name, mtex[s->tex_idx].name) == 0 &&
-                strcmp(pal_name, mpal[s->pal_idx].name) == 0) {
+            if (strcmp(tex_name, mtex[s->tex_idx].name) == 0
+                && strcmp(pal_name, mpal[s->pal_idx].name) == 0) {
                 e->f1c = s->f1c;
                 e->f20 = s->f20;
                 found = 1;
@@ -3831,10 +4523,11 @@ extern "C" int copy_tex_pal_from_level_model(void *p) {
     return ret;
 }
 
-void dScStage_c::load_texture_transformers() {
-    struct LevelTexAnim *entry = s_level_info->entries;
-    StageArea *area = m_areas;
-    BMDFile *model_file = m_model.data.model_file;
+void dScStage_c::load_texture_transformers()
+{
+    struct LevelTexAnim* entry = s_level_info->entries;
+    StageArea* area = m_areas;
+    BMDFile* model_file = m_model.data.model_file;
     int area_index;
     for (area_index = 0; area_index < s_level_info->count; area_index++) {
         if (entry->bta) {
@@ -3847,13 +4540,14 @@ void dScStage_c::load_texture_transformers() {
     }
 }
 
-void dScStage_c::load_model() {
+void dScStage_c::load_model()
+{
     m_model.load_and_set_file(s_level_info->model_file, 1, -1);
-    BMDFile *model_file;
+    BMDFile* model_file;
     unsigned int material_count;
-    BMDMaterial *material;
+    BMDMaterial* material;
     unsigned int material_index;
-    ModelComponents *components;
+    ModelComponents* components;
 
     components = &m_model.data;
     model_file = components->model_file;
@@ -3871,12 +4565,13 @@ void dScStage_c::load_model() {
     s_level_model_data = (int)components;
 }
 
-void dScStage_c::render_fog() {
-    Fog *fog = 0;
+void dScStage_c::render_fog()
+{
+    Fog* fog = 0;
     if (g_current_sublevel == SUBLEVEL_CASTLE_2F)
         fog = daMugenBGM_c::get_active_fog();
     if (fog == 0) {
-        dCamera_c *camera = g_camera;
+        dCamera_c* camera = g_camera;
         fog = m_fog;
         if (camera->is_underwater())
             fog++;
@@ -3886,7 +4581,8 @@ void dScStage_c::render_fog() {
     G3X_SetFogTable(fog);
 }
 
-void dScStage_c::load_fog() {
+void dScStage_c::load_fog()
+{
     unsigned char normal_density = 0;
     unsigned char underwater_density = FOG_DEFAULT_UNDERWATER_DENSITY;
     int density_index;
@@ -3905,15 +4601,15 @@ void dScStage_c::load_fog() {
         return;
     }
     {
-        FogObjEntry *fog_record = (FogObjEntry *)s_fog_objs;
-        Fog *fog = m_fog;
+        FogObjEntry* fog_record = (FogObjEntry*)s_fog_objs;
+        Fog* fog = m_fog;
         int fog_index;
         for (fog_index = 0; fog_index < s_num_fog_objs; fog_index++) {
             if (fog_record->enabled != 1) {
                 fog->m_enabled = 0;
             } else {
-                unsigned short color = ((fog_record->red >> 3) | ((fog_record->green >> 3) << 5)) |
-                                       ((fog_record->blue >> 3) << 10);
+                unsigned short color = ((fog_record->red >> 3) | ((fog_record->green >> 3) << 5))
+                        | ((fog_record->blue >> 3) << 10);
                 fog->Init(color, fog_record->nearv, fog_record->farv);
             }
             fog_record++;
@@ -3922,7 +4618,8 @@ void dScStage_c::load_fog() {
     }
 }
 
-int dScStage_c::can_pause() {
+int dScStage_c::can_pause()
+{
     if (!IsVsMode())
         return 1;
     if (g_session_state != SESSION_NONE)
@@ -3932,15 +4629,16 @@ int dScStage_c::can_pause() {
     return 1;
 }
 
-void dScStage_c::on_pending_destroy() {
-}
+void dScStage_c::on_pending_destroy()
+{ }
 
 void stage_render_hook_stub(void);
 extern "C" void session_draw_link_icon(void);
 void cap_icon_mgr_update(void);
-int dScStage_c::Render() {
+int dScStage_c::Render()
+{
     if (((g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) & 0xff) == 0) {
-        StageArea *area = m_areas;
+        StageArea* area = m_areas;
         int area_index;
         for (area_index = 0; area_index < s_level_info->count; area_index++, area++) {
             if (area->m_showing != 0 && area->m_transformer != 0)
@@ -3951,10 +4649,10 @@ int dScStage_c::Render() {
     stage_render_hook_stub();
     render_fog();
     {
-        dExtSimpleModel_c *skybox = m_skybox_model;
+        dExtSimpleModel_c* skybox = m_skybox_model;
         if (skybox != 0) {
-            Matrix4x3 *transform = &skybox->mat4x3;
-            Vector3 *camera_position = &g_camera->pos;
+            Matrix4x3* transform = &skybox->mat4x3;
+            Vector3* camera_position = &g_camera->pos;
             transform->t.x = camera_position->x >> 3;
             transform->t.y = camera_position->y >> 3;
             transform->t.z = camera_position->z >> 3;
@@ -3983,10 +4681,10 @@ int dScStage_c::Render() {
         int player_index = 0;
         int player_count = g_num_players;
         for (; player_index < player_count; player_index++) {
-            daPly_c *player = g_players[player_index];
+            daPly_c* player = g_players[player_index];
             if (player != 0) {
                 u8 has_wings = player->m_has_wings;
-                Vector3 *position = &player->m_pos;
+                Vector3* position = &player->m_pos;
                 position_xor ^= (u8)(position->z ^ (position->x ^ position->y));
                 wing_bits |= (u8)((has_wings & 1) << player_index);
             }
@@ -3998,7 +4696,9 @@ int dScStage_c::Render() {
     if (g_game_paused != GAME_PAUSE_NONE) {
         ps_render();
     } else if (g_level_clear_screen_active != 0 && g_level_clear_step != LC_STEP_INIT) {
-        int coin_counter_y = (sublevel_to_level(g_last_course_sublevel) < COURSE_KOOPA1) ? LC_COIN_COUNTER_Y : LC_COIN_COUNTER_Y_BELOW_CONGRATS;
+        int coin_counter_y = (sublevel_to_level(g_last_course_sublevel) < COURSE_KOOPA1)
+                ? LC_COIN_COUNTER_Y
+                : LC_COIN_COUNTER_Y_BELOW_CONGRATS;
         if (s_level_clear_new_record != 0)
             coin_counter_y += LC_NEW_RECORD_SHIFT_Y;
         OAM::Render(0, &OAM::COIN, LC_COIN_ICON_X, coin_counter_y, -1, -1, 0);
@@ -4018,15 +4718,18 @@ void turn_screens_back_on();
 void session_leave();
 }
 
-static inline int has_connection_error() {
+static inline int has_connection_error()
+{
     return g_session_state == SESSION_CONNECTION_ERROR;
 }
 
-static inline u32 mask_off(u32 x, u32 m) {
+static inline u32 mask_off(u32 x, u32 m)
+{
     return x & ~m;
 }
 
-int dScStage_c::Behavior() {
+int dScStage_c::Behavior()
+{
     g_actor_update_mask = g_next_actor_update_mask;
     check_camera_input();
     check_input();
@@ -4066,14 +4769,15 @@ int dScStage_c::Behavior() {
                 int cnt = 0;
                 int i;
                 for (i = 0; i < NUM_PLAYERS_MAX; i++) {
-                    daPly_c *p = g_players[i];
+                    daPly_c* p = g_players[i];
                     if (p != 0) {
                         if (is_level_entry_done(p) == 1)
                             cnt++;
                     }
                 }
                 if (cnt >= g_session_player_count) {
-                    if (s_vs_countdown_timer == VS_COUNTDOWN_STEP_FRAMES && g_vs_countdown_number == VS_COUNTDOWN_START)
+                    if (s_vs_countdown_timer == VS_COUNTDOWN_STEP_FRAMES
+                        && g_vs_countdown_number == VS_COUNTDOWN_START)
                         sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
                     if (g_game_paused == GAME_PAUSE_NONE) {
                         if (s_vs_countdown_timer != 0 || g_vs_countdown_number != 0) {
@@ -4112,17 +4816,17 @@ int dScStage_c::Behavior() {
     if (g_next_sublevel >= 0) {
         int lvl = sublevel_to_level(g_next_sublevel);
         int lvl2 = sublevel_to_level(g_current_sublevel);
-        if (!is_castle_fall_cutscene_running() && lvl <= COURSE_RAINBOW_CRUISE && lvl != lvl2 &&
-            g_checkpoint_sublevel < 0 &&
-            (g_next_sublevel != SUBLEVEL_TERESA_HOUSE || s_next_entrance_id != TERESA_HOUSE_MAIN_ENTRANCE)) {
+        if (!is_castle_fall_cutscene_running() && lvl <= COURSE_RAINBOW_CRUISE && lvl != lvl2
+            && g_checkpoint_sublevel < 0
+            && (g_next_sublevel != SUBLEVEL_TERESA_HOUSE || s_next_entrance_id != TERESA_HOUSE_MAIN_ENTRANCE
+            )) {
             dScene_c::set_scene_to_spawn(PROFILE_STAR_SELECT, 0);
         } else {
             dScene_c::set_scene_to_spawn(PROFILE_STAGE, 0);
         }
-        if ((is_level_inside_castle(g_current_sublevel) == 0 ||
-             is_level_inside_castle(g_next_sublevel) == 0) &&
-            (is_level_tiny_huge_island_outside(g_current_sublevel) == 0 ||
-             is_level_tiny_huge_island_outside(g_next_sublevel) == 0)) {
+        if ((is_level_inside_castle(g_current_sublevel) == 0 || is_level_inside_castle(g_next_sublevel) == 0)
+            && (is_level_tiny_huge_island_outside(g_current_sublevel) == 0
+                || is_level_tiny_huge_island_outside(g_next_sublevel) == 0)) {
             if (!is_castle_fall_cutscene_running())
                 Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
         }
@@ -4133,21 +4837,22 @@ int dScStage_c::Behavior() {
     } else {
         u32 pi = g_active_player_slot;
         u16 h1 = g_pad_data[pi].held;
-        if ((((h1 & PAD_BUTTON_L) == 0 && (h1 & PAD_BUTTON_R) == 0) || (g_pad_data[pi].pressed & PAD_BUTTON_START) == 0) &&
-            g_msg_box_open == 0 && g_transition_fader == 0 && can_pause() != 0 && is_pause_disabled() == 0 &&
-            (u8)(g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) == 0 &&
-            mask_off(g_next_actor_update_mask, 0) == 0) {
+        if ((((h1 & PAD_BUTTON_L) == 0 && (h1 & PAD_BUTTON_R) == 0)
+             || (g_pad_data[pi].pressed & PAD_BUTTON_START) == 0)
+            && g_msg_box_open == 0 && g_transition_fader == 0 && can_pause() != 0 && is_pause_disabled() == 0
+            && (u8)(g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) == 0
+            && mask_off(g_next_actor_update_mask, 0) == 0) {
             int isVsMode = IsVsMode();
-            if ((isVsMode && g_session_state == SESSION_NONE) ||
-                (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
+            if ((isVsMode && g_session_state == SESSION_NONE)
+                || (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
                 if (!is_castle_fall_cutscene_running()) {
                     if (!is_kuppa_script_running()) {
                         if (s_pause_input_lockout == 0) {
                             u32 pj = g_active_player_slot;
                             int h2 = g_pad_data[pj].pressed;
                             int t8 = h2 & PAD_BUTTON_START;
-                            if ((t8 != 0 && (g_pad_data[pj].held & PAD_BUTTON_SELECT) == 0) ||
-                                (!isVsMode && t8 == 0 && (h2 & PAD_BUTTON_SELECT) != 0)) {
+                            if ((t8 != 0 && (g_pad_data[pj].held & PAD_BUTTON_SELECT) == 0)
+                                || (!isVsMode && t8 == 0 && (h2 & PAD_BUTTON_SELECT) != 0)) {
                                 g_game_paused = GAME_PAUSE_OPEN;
                                 sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_ON);
                                 if (g_race_timer.m_is_running != 0) {
@@ -4174,12 +4879,13 @@ int dScStage_c::Behavior() {
     return 1;
 }
 
-void dScStage_c::check_input() {
+void dScStage_c::check_input()
+{
     if (!IsVsMode()) {
-        if (is_castle_fall_cutscene_running() || !(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
-            (g_msg_box_open == 0 && is_kuppa_script_running())) {
+        if (is_castle_fall_cutscene_running() || !(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)
+            || (g_msg_box_open == 0 && is_kuppa_script_running())) {
             {
-                ControllerInput *control = g_controller_inputs;
+                ControllerInput* control = g_controller_inputs;
                 int player_index;
                 for (player_index = 0; player_index < NUM_PLAYERS_MAX; player_index++) {
                     control->touching = 0;
@@ -4197,12 +4903,12 @@ void dScStage_c::check_input() {
             return;
         }
     }
-    ControllerInput *control = g_controller_inputs;
+    ControllerInput* control = g_controller_inputs;
     int player_index = 0;
     int player_count = g_num_players;
     int touch_x;
     int touch_y;
-    u8 *player_input_state;
+    u8* player_input_state;
     if (player_count <= 0)
         return;
     player_input_state = g_camera_press_state;
@@ -4214,8 +4920,8 @@ void dScStage_c::check_input() {
             control->touching = 1;
             dec_if_above0_byte(&control->cnt);
             {
-                int touch_started =
-                    (g_touch_info[player_index].held != 0 && g_touch_info[player_index].edge != 0);
+                int touch_started
+                        = (g_touch_info[player_index].held != 0 && g_touch_info[player_index].edge != 0);
                 if (touch_started != false) {
                     if (control->cnt != 0) {
                         int origin_y = g_touch_info[player_index].y - control->dy;
@@ -4301,7 +5007,7 @@ void dScStage_c::check_input() {
         }
         {
             if (!is_kuppa_script_running()) {
-                u16 *button_map = g_button_maps_by_control_mode[control->mode];
+                u16* button_map = g_button_maps_by_control_mode[control->mode];
                 u32 button_index = 0;
                 do {
                     if (held & 1)
@@ -4313,7 +5019,8 @@ void dScStage_c::check_input() {
                     button_map++;
                     button_index++;
                 } while (button_index < NUM_PAD_BUTTON_BITS);
-                if (control->mode != CONTROLLER_MODE_DUAL_HAND && (control->held & (PAD_BUTTON_L | PAD_BUTTON_R)) == (PAD_BUTTON_L | PAD_BUTTON_R)) {
+                if (control->mode != CONTROLLER_MODE_DUAL_HAND
+                    && (control->held & (PAD_BUTTON_L | PAD_BUTTON_R)) == (PAD_BUTTON_L | PAD_BUTTON_R)) {
                     control->held |= PLAYER_INPUT_CAM_CENTER;
                     if (control->pressed & (PAD_BUTTON_L | PAD_BUTTON_R)) {
                         control->pressed |= PLAYER_INPUT_CAM_CENTER;
@@ -4327,11 +5034,12 @@ void dScStage_c::check_input() {
     } while (player_index < g_num_players);
 }
 
-void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
+void Fog::Init(unsigned short color, fx32 nearv, fx32 farv)
+{
     int dist;
     int step;
     int i;
-    u8 *p;
+    u8* p;
 
     this->m_enabled = 1;
     dist = FX32_CONST(40) - (nearv << 4);
@@ -4355,8 +5063,9 @@ void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
     }
 }
 
-void set_touch_screen_delay(void) {
-    ControllerInput *p = g_controller_inputs;
+void set_touch_screen_delay(void)
+{
+    ControllerInput* p = g_controller_inputs;
     int i;
     for (i = 0; i < g_num_players; i++) {
         p->delay = TOUCH_DELAY_FRAMES;
@@ -4364,8 +5073,9 @@ void set_touch_screen_delay(void) {
     }
 }
 
-void reset_input(void) {
-    ControllerInput *p = g_controller_inputs;
+void reset_input(void)
+{
+    ControllerInput* p = g_controller_inputs;
     int i;
     for (i = 0; i < g_num_players; i++) {
         u8 mode;
@@ -4384,12 +5094,14 @@ extern "C" {
 void unload_archive(int);
 }
 
-static inline void destroy_virt(void **o) {
+static inline void destroy_virt(void** o)
+{
     if (o)
-        ((void (*)(void *))((void **)o[0])[1])(o);
+        ((void (*)(void*))((void**)o[0])[1])(o);
 }
 
-int dScStage_c::cleanup_resources() {
+int dScStage_c::cleanup_resources()
+{
     u32 fileIndex;
 
     for (fileIndex = 0; fileIndex < NUM_STAGE_COMMON_MODEL_FILES; fileIndex++)
@@ -4403,22 +5115,22 @@ int dScStage_c::cleanup_resources() {
     g_graph_callback = 0;
 
     {
-        dExtSimpleModel_c *skybox = m_skybox_model;
+        dExtSimpleModel_c* skybox = m_skybox_model;
         if (skybox)
             delete skybox;
     }
 
     {
-        StageArea *area = m_areas;
+        StageArea* area = m_areas;
         int area_index;
         for (area_index = 0; area_index < s_level_info->count; area_index++, area++) {
-            dExtAnmTexSRT_c *transformer = area->m_transformer;
+            dExtAnmTexSRT_c* transformer = area->m_transformer;
             if (transformer)
                 delete transformer;
             {
-                MinimapChangeNode *block = (MinimapChangeNode *)area->m_block_list;
+                MinimapChangeNode* block = (MinimapChangeNode*)area->m_block_list;
                 while (block) {
-                    MinimapChangeNode *next = block->next;
+                    MinimapChangeNode* next = block->next;
                     ::operator delete(block);
                     block = next;
                 }
@@ -4484,11 +5196,12 @@ void unload_archive(int i);
 void load_text_narcs(void);
 int load_archive(int idx);
 int session_is_handshake_done(void);
-void random_state_seed(int *p, int v);
+void random_state_seed(int* p, int v);
 }
 void cap_icon_mgr_reset_lists(void);
 
-int dScStage_c::init_resources() {
+int dScStage_c::init_resources()
+{
     if (m_waiting_for_load == 0) {
         if (IsVsMode()) {
             Sound::Player::set_playable_seq_count(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_VS);
@@ -4511,8 +5224,8 @@ int dScStage_c::init_resources() {
                 is_boss_fight = 1;
         }
 
-        if (IsVsMode() || s_return_state == LEVEL_RETURN_DEATH || is_boss_fight ||
-            next_level == COURSE_CASTLE || next_level != previous_level) {
+        if (IsVsMode() || s_return_state == LEVEL_RETURN_DEATH || is_boss_fight || next_level == COURSE_CASTLE
+            || next_level != previous_level) {
             int row = 0;
             s_event_flags = 0;
             do {
@@ -4527,8 +5240,8 @@ int dScStage_c::init_resources() {
             if ((s32)g_num_players > 0) {
                 int count = g_num_players;
                 int idx = 0;
-                s8 *p1 = g_num_red_coins;
-                s8 *vs_stars = g_num_stage_stars;
+                s8* p1 = g_num_red_coins;
+                s8* vs_stars = g_num_stage_stars;
 
                 int vs_mode_counters = is_game_mode(GAME_MODE_VS);
                 u8 load_mode = s_return_state;
@@ -4582,7 +5295,7 @@ int dScStage_c::init_resources() {
         load_text_narcs();
         load_archive(ARCHIVE_AR0);
         if (g_current_sublevel == SUBLEVEL_MAIN_CASTLE) {
-            mHeap::Heap_t *previous_heap = GAME_HEAP_PTR->SetDefault();
+            mHeap::Heap_t* previous_heap = GAME_HEAP_PTR->SetDefault();
             load_archive(ARCHIVE_AR1);
             previous_heap->SetDefault();
         }
@@ -4605,8 +5318,13 @@ int dScStage_c::init_resources() {
         initialise_vram_globals();
 
         G2_SetBG1Priority(0);
-        G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
-                         GX_BG_CHARBASE_0x1c000, GX_BG_EXTPLTT_01);
+        G2_SetBG1Control(
+                GX_BG_SCRSIZE_TEXT_256x256,
+                GX_BG_COLORMODE_16,
+                GX_BG_SCRBASE_0xf800,
+                GX_BG_CHARBASE_0x1c000,
+                GX_BG_EXTPLTT_01
+        );
         G2_BG1Mosaic(false);
         g_sub_screen_layers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
         g_game_over_screen_active = 0;
@@ -4685,7 +5403,7 @@ int dScStage_c::init_resources() {
             }
         }
 
-        u16 *fader_file_ids;
+        u16* fader_file_ids;
         if (IsVsMode() && level_archive != ARCHIVE_NONE) {
             fader_file_ids = s_vs_wipe_file_ids;
         } else if (g_current_sublevel == SUBLEVEL_CASTLE_2F) {
@@ -4698,7 +5416,7 @@ int dScStage_c::init_resources() {
         int fader_index = 0;
         int fader_offset = 0;
         do {
-            ((dFdWipe_c *)((char *)s_wipes + fader_offset))->load_and_set_file(fader_file_ids[fader_index]);
+            ((dFdWipe_c*)((char*)s_wipes + fader_offset))->load_and_set_file(fader_file_ids[fader_index]);
             fader_index += 1;
             fader_offset += sizeof(dFdWipe_c);
         } while (fader_index < NUM_STAGE_WIPES);
@@ -4706,18 +5424,20 @@ int dScStage_c::init_resources() {
         s_level_info = g_level_info_table[g_current_sublevel];
         load_model();
         g_frame_step = STAGE_START_FRAME_STEP;
-        LVLOverlay *level = (LVLOverlay *)s_level_info;
+        LVLOverlay* level = (LVLOverlay*)s_level_info;
         dScStage_c::load_clsn_and_objects(*level, g_current_entrance_id, m_mesh_collider);
 
         if (!IsVsMode()) {
             if (!is_kuppa_script_running()) {
-                if (!is_level_inside_castle(g_current_sublevel) ||
-                    !is_level_inside_castle(previous_sublevel)) {
-                    if (!is_level_tiny_huge_island_outside(g_current_sublevel) ||
-                        !is_level_tiny_huge_island_outside(previous_sublevel)) {
-                        if (g_current_sublevel != SUBLEVEL_CASTLE_1F ||
-                            (g_save_block.file.flags2 & SAVE_FLAG2_CASTLE_MUSIC)) {
-                            Sound::load_and_set_music_layer1(s_stage_music_ids[g_current_sublevel * STAGE_SOUND_ENTRIES_PER_LEVEL]);
+                if (!is_level_inside_castle(g_current_sublevel)
+                    || !is_level_inside_castle(previous_sublevel)) {
+                    if (!is_level_tiny_huge_island_outside(g_current_sublevel)
+                        || !is_level_tiny_huge_island_outside(previous_sublevel)) {
+                        if (g_current_sublevel != SUBLEVEL_CASTLE_1F
+                            || (g_save_block.file.flags2 & SAVE_FLAG2_CASTLE_MUSIC)) {
+                            Sound::load_and_set_music_layer1(
+                                    s_stage_music_ids[g_current_sublevel * STAGE_SOUND_ENTRIES_PER_LEVEL]
+                            );
                             u8 local_player = g_local_player_id;
                             if (g_players[local_player]->m_has_wings != 0) {
                                 Sound::set_music(local_player, NCS_BGM_MUTEKI);
@@ -4771,7 +5491,7 @@ int dScStage_c::init_resources() {
     random_state_seed(&g_actor_rng.value, link_get_frame_counter());
     g_num_vs_stars_collected = 0;
     u32 idx = link_get_frame_counter() % NUM_VS_STAR_SPAWN_ORDERS;
-    g_vs_star_spawn_order = (u8 *)VS_STAR_SPAWN_ORDERS[idx];
+    g_vs_star_spawn_order = (u8*)VS_STAR_SPAWN_ORDERS[idx];
 
     return 1;
 }
@@ -4794,27 +5514,30 @@ void load_controller_mode_text(int a);
 void load_font3_d(void);
 extern "C" {
 void set_bg0_offset(int a, int b);
-u32 load_compressed_file_at(int fileID, void *target);
-int load_file_at(int handle, void *dest);
+u32 load_compressed_file_at(int fileID, void* target);
+int load_file_at(int handle, void* dest);
 void set_sub_bg0_offset(int a, int b);
 void set_sub_bg1_offset(int a, int b);
 void set_sub_bg2_offset(int a, int b);
 }
 
-void dScStage_c::load_graphics2_d(bool vs_mode, int sublevel) {
-    char *screen_map;
-    char *sub_bg2_screen;
+void dScStage_c::load_graphics2_d(bool vs_mode, int sublevel)
+{
+    char* screen_map;
+    char* sub_bg2_screen;
 
     G2_SetBG3Priority(0);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
-                         GX_BG_CHARBASE_0x00000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800, GX_BG_CHARBASE_0x00000
+    );
     G2_BG3Mosaic(0);
     set_bg0_offset(0, 0);
 
     G2_SetBG2Priority(1);
     G2_BG2Mosaic(0);
-    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
-                         GX_BG_CHARBASE_0x10000);
+    G2_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800, GX_BG_CHARBASE_0x10000
+    );
 
     if (vs_mode == 0) {
         load_font(0);
@@ -4829,8 +5552,8 @@ void dScStage_c::load_graphics2_d(bool vs_mode, int sublevel) {
         } else {
             load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN, G2_GetBG2CharPtr());
         }
-        load_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void *)HW_BG_PLTT);
-        screen_map = (char *)G2_GetBG2ScrPtr();
+        load_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void*)HW_BG_PLTT);
+        screen_map = (char*)G2_GetBG2ScrPtr();
         load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODEA_SELECT_NSC_BIN, screen_map);
         load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN, screen_map + BG1_MAP_SELECT);
         load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN, screen_map + BG1_MAP_SAVE);
@@ -4839,34 +5562,44 @@ void dScStage_c::load_graphics2_d(bool vs_mode, int sublevel) {
         load_font3_d();
     }
 
-    if (is_game_mode(GAME_MODE_ADVENTURE) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 &&
-        !is_kuppa_script_running()) {
+    if (is_game_mode(GAME_MODE_ADVENTURE) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0
+        && !is_kuppa_script_running()) {
         G2S_SetBG0Priority(0);
         G2S_BG0Mosaic(0);
-        G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_512x512, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
+        G2S_SetBG0Control(
+                GX_BG_SCRSIZE_TEXT_512x512,
+                GX_BG_COLORMODE_16,
+                GX_BG_SCRBASE_0x8000,
+                GX_BG_CHARBASE_0x00000,
+                GX_BG_EXTPLTT_01
+        );
         G2S_SetBG1Priority(0);
         G2S_BG1Mosaic(0);
-        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_512x512, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
-                          GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
+        G2S_SetBG1Control(
+                GX_BG_SCRSIZE_TEXT_512x512,
+                GX_BG_COLORMODE_16,
+                GX_BG_SCRBASE_0xa000,
+                GX_BG_CHARBASE_0x00000,
+                GX_BG_EXTPLTT_01
+        );
         G2S_SetBG1Priority(0);
         G2S_BG1Mosaic(0);
-        G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xc000,
-                              GX_BG_CHARBASE_0x00000);
+        G2S_SetBG2ControlText(
+                GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xc000, GX_BG_CHARBASE_0x00000
+        );
 
         load_compressed_file_at(ASSET_D_2D_OP_BG_CL01_NCG_BIN, G2S_GetBG0CharPtr());
-        load_file_at(ASSET_D_2D_OP_BG_CL_NCL_BIN, (void *)HW_DB_BG_PLTT);
+        load_file_at(ASSET_D_2D_OP_BG_CL_NCL_BIN, (void*)HW_DB_BG_PLTT);
         load_compressed_file_at(ASSET_D_2D_OP_BG_CL02_NSC_BIN, G2S_GetBG0ScrPtr());
         load_compressed_file_at(ASSET_D_2D_OP_BG_CL01_NSC_BIN, G2S_GetBG1ScrPtr());
         load_compressed_file_at(ASSET_D_2D_OP_OBJ_CL_NCG_BIN, G2S_GetOBJCharPtr());
-        load_file_at(ASSET_D_2D_OP_OBJ_CL_NCL_BIN, (void *)HW_DB_OBJ_PLTT);
+        load_file_at(ASSET_D_2D_OP_OBJ_CL_NCL_BIN, (void*)HW_DB_OBJ_PLTT);
         {
-            char *clear_screen_map = (char *)G2S_GetBG2ScrPtr();
+            char* clear_screen_map = (char*)G2S_GetBG2ScrPtr();
             volatile u16 fill_tile = CLEAR_SCREEN_FILL_TILE;
             MI_CpuFill16(clear_screen_map, fill_tile, BG_SCREEN_MAP_SIZE);
         }
-        g_sub_screen_layers =
-            DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
+        g_sub_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
         set_sub_bg0_offset(0, 0);
         set_sub_bg1_offset(0, 0);
         set_sub_bg2_offset(0, 0);
@@ -4875,16 +5608,27 @@ void dScStage_c::load_graphics2_d(bool vs_mode, int sublevel) {
 
     G2S_SetBG0Priority(0);
     G2S_BG0Mosaic(0);
-    G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
+    G2S_SetBG0Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x9000,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
     G2S_SetBG1Priority(0);
     G2S_BG1Mosaic(0);
-    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6000,
-                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
+    G2S_SetBG1Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0x6000,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
     G2S_SetBG2Priority(STAGE_BG2_PRIORITY);
     G2S_BG2Mosaic(0);
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
-                          GX_BG_CHARBASE_0x00000);
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800, GX_BG_CHARBASE_0x00000
+    );
 
     if (get_owner_language() == OS_LANGUAGE_SPANISH) {
         load_compressed_file_at(FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN, G2S_GetBG0CharPtr());
@@ -4898,34 +5642,39 @@ void dScStage_c::load_graphics2_d(bool vs_mode, int sublevel) {
         load_compressed_file_at(FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN, G2S_GetBG0CharPtr());
     }
 
-    load_file_at(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN, (void *)HW_DB_BG_PLTT);
-    screen_map = (char *)G2S_GetBG1ScrPtr();
+    load_file_at(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN, (void*)HW_DB_BG_PLTT);
+    screen_map = (char*)G2S_GetBG1ScrPtr();
     load_compressed_file_at(FILE_D_2D_FRAMEWORK_SELECT_NSC_BIN, screen_map + BG1_MAP_SELECT);
     load_compressed_file_at(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN, screen_map + BG1_MAP_SAVE);
 
     if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-        load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
-                             screen_map + BG1_MAP_PLAY_MODE);
+        load_compressed_file_at(
+                FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN, screen_map + BG1_MAP_PLAY_MODE
+        );
         load_compressed_file_at(FILE_D_2D_FRAMEWORK_OPTION_S_NSC_BIN, screen_map + BG1_MAP_OPTION);
     } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
-        load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
-                             screen_map + BG1_MAP_PLAY_MODE);
+        load_compressed_file_at(
+                FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN, screen_map + BG1_MAP_PLAY_MODE
+        );
         load_compressed_file_at(FILE_D_2D_FRAMEWORK_OPTION_I_NSC_BIN, screen_map + BG1_MAP_OPTION);
     } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-        load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
-                             screen_map + BG1_MAP_PLAY_MODE);
+        load_compressed_file_at(
+                FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN, screen_map + BG1_MAP_PLAY_MODE
+        );
         load_compressed_file_at(FILE_D_2D_FRAMEWORK_OPTION_G_NSC_BIN, screen_map + BG1_MAP_OPTION);
     } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
-        load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
-                             screen_map + BG1_MAP_PLAY_MODE);
+        load_compressed_file_at(
+                FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN, screen_map + BG1_MAP_PLAY_MODE
+        );
         load_compressed_file_at(FILE_D_2D_FRAMEWORK_OPTION_F_NSC_BIN, screen_map + BG1_MAP_OPTION);
     } else {
-        load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
-                             screen_map + BG1_MAP_PLAY_MODE);
+        load_compressed_file_at(
+                FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN, screen_map + BG1_MAP_PLAY_MODE
+        );
         load_compressed_file_at(FILE_D_2D_FRAMEWORK_OPTION_E_NSC_BIN, screen_map + BG1_MAP_OPTION);
     }
 
-    sub_bg2_screen = (char *)G2S_GetBG2ScrPtr();
+    sub_bg2_screen = (char*)G2S_GetBG2ScrPtr();
     load_compressed_file_at(FILE_D_2D_TOUCH_AREA_MODEAB_NSC_BIN, sub_bg2_screen);
     load_compressed_file_at(FILE_D_2D_TOUCH_AREA_MODEC_NSC_BIN, sub_bg2_screen + BG2_MAP_TOUCH_AREA_MODEC);
 
@@ -4944,9 +5693,11 @@ void dScStage_c::load_graphics2_d(bool vs_mode, int sublevel) {
         } else {
             load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN, G2_GetBG2CharPtr());
         }
-        load_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void *)HW_BG_PLTT);
-        load_compressed_file_at(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
-                             (char *)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT);
+        load_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void*)HW_BG_PLTT);
+        load_compressed_file_at(
+                ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
+                (char*)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT
+        );
         load_compressed_file_at(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN, screen_map + BG1_MAP_GAMEOVER_NO_SAVE);
         return;
     }
@@ -4955,34 +5706,43 @@ void dScStage_c::load_graphics2_d(bool vs_mode, int sublevel) {
         volatile u16 blank_tile = 0;
         MI_CpuFill16(screen_map, blank_tile, BG_SCREEN_ROW_BYTES);
         load_compressed_file_at(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screen_map + BG_SCREEN_ROW_BYTES);
-        load_compressed_file_at(ASSET_D_2D_FRAMEWORK_PAGE_NSC_BIN, (char *)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT);
-        load_compressed_file_at(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
-                             (char *)G2_GetBG2ScrPtr() + BG2_MAP_TOUCH_TO_SELECT_CASTLE);
+        load_compressed_file_at(
+                ASSET_D_2D_FRAMEWORK_PAGE_NSC_BIN, (char*)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT
+        );
+        load_compressed_file_at(
+                ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
+                (char*)G2_GetBG2ScrPtr() + BG2_MAP_TOUCH_TO_SELECT_CASTLE
+        );
         load_compressed_file_at(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN, screen_map + BG1_MAP_GAMEOVER_NO_SAVE);
         return;
     }
 
-    load_compressed_file_at(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
-                         (char *)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT);
+    load_compressed_file_at(
+            ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN, (char*)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT
+    );
     load_compressed_file_at(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screen_map);
 }
 
-bool dScStage_c::before_init_resources() {
+bool dScStage_c::before_init_resources()
+{
     return reset_faders_and_sound();
 }
 
-int is_level_tiny_huge_island_outside(int sublevel) {
+int is_level_tiny_huge_island_outside(int sublevel)
+{
     return sublevel == SUBLEVEL_TIBI_DEKA_D || sublevel == SUBLEVEL_TIBI_DEKA_T;
 }
 
-int is_level_inside_castle(int sublevel) {
-    if (sublevel == SUBLEVEL_CASTLE_1F || sublevel == SUBLEVEL_CASTLE_B1 ||
-        sublevel == SUBLEVEL_CASTLE_2F || sublevel == SUBLEVEL_PLAYROOM)
+int is_level_inside_castle(int sublevel)
+{
+    if (sublevel == SUBLEVEL_CASTLE_1F || sublevel == SUBLEVEL_CASTLE_B1 || sublevel == SUBLEVEL_CASTLE_2F
+        || sublevel == SUBLEVEL_PLAYROOM)
         return 1;
     return 0;
 }
 
-int get_sound_group_id(int group, int sub) {
+int get_sound_group_id(int group, int sub)
+{
     unsigned char v = s_stage_sound_groups[group * STAGE_SOUND_ENTRIES_PER_LEVEL];
     if (group != SUBLEVEL_BOMBHEI_MAP)
         return v;
@@ -4995,7 +5755,8 @@ int get_sound_group_id(int group, int sub) {
 
 extern "C" void unload_overlay(int ov_id);
 
-void unload_level_overlays(int level_id) {
+void unload_level_overlays(int level_id)
+{
     if (s_loaded_level_overlay != -1) {
         unload_overlay(s_loaded_level_overlay);
         s_loaded_level_overlay = -1;
@@ -5003,12 +5764,14 @@ void unload_level_overlays(int level_id) {
     load_or_unload_object_overlays(unload_overlay, level_id);
 }
 
-void preload_level_overlays(int level_id) {
+void preload_level_overlays(int level_id)
+{
     load_level_overlays(level_id);
     s_level_overlays_preloaded = 1;
 }
 
-void load_level_overlays(int level) {
+void load_level_overlays(int level)
+{
     if (s_level_overlays_preloaded) {
         if (s_loaded_level_overlay != s_level_overlay_ids[level])
             OS_Terminate();
@@ -5023,7 +5786,8 @@ void load_level_overlays(int level) {
     load_or_unload_object_overlays(load_overlay, level);
 }
 
-void load_or_unload_object_overlays(void (*fn)(int), int idx) {
+void load_or_unload_object_overlays(void (*fn)(int), int idx)
+{
     unsigned int i;
     if (IsVsMode())
         return;
@@ -5045,7 +5809,8 @@ void load_or_unload_object_overlays(void (*fn)(int), int idx) {
     fn((int)&OVERLAY_102_ID);
 }
 
-dScStage_c *d_sc_stage_c_class_init() {
+dScStage_c* d_sc_stage_c_class_init()
+{
     return new dScStage_c();
 }
 
@@ -5057,26 +5822,25 @@ extern const u8 s_decimal_divisors[4] = {
     0x00,
 };
 extern const u8 s_character_exit_wipes[308] = {
-    0x00, 0x01, 0x02, 0x03, 0xc3, 0x00, 0x83, 0x01, 0x6e, 0x01, 0x76, 0x01, 0x65, 0x02, 0x71, 0x02,
-    0x6c, 0x02, 0x7b, 0x02, 0x6a, 0x02, 0x7b, 0x02, 0x00, 0xd0, 0x07, 0x00, 0x00, 0xd0, 0x07, 0x00,
-    0x00, 0xd0, 0x07, 0x00, 0x05, 0x08, 0x04, 0x08, 0x07, 0x08, 0x08, 0x08, 0x03, 0x08, 0x06, 0x08,
-    0xc5, 0x80, 0x00, 0x00, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0x03, 0x08, 0x06, 0x08,
-    0xc5, 0x80, 0x00, 0x00, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80,
-    0xc5, 0x80, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00,
-    0x04, 0x00, 0x00, 0x00, 0xf8, 0x07, 0xf9, 0x07, 0xfa, 0x07, 0xfb, 0x07, 0xfc, 0x07, 0xfd, 0x07,
-    0xfe, 0x07, 0xff, 0x07, 0x00, 0x08, 0x01, 0x08, 0x02, 0x08, 0x00, 0x00, 0x23, 0x02, 0x0a, 0x25,
-    0x04, 0x09, 0x27, 0x05, 0x09, 0x27, 0x05, 0x09, 0x2c, 0x32, 0x03, 0x2e, 0x0c, 0x04, 0x30, 0x05,
-    0x0b, 0x0c, 0x03, 0x00, 0x01, 0x00, 0x02, 0x00, 0x04, 0x00, 0x08, 0x00, 0x10, 0x00, 0x20, 0x00,
-    0x40, 0x00, 0x80, 0x00, 0x00, 0x04, 0x00, 0x40, 0x00, 0x80, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x02, 0x00, 0x04, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x40, 0x00, 0x01, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x04, 0x04, 0x00, 0x08, 0x00, 0x01, 0x00, 0x00, 0x40,
-    0x02, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0xc0, 0x00, 0x40, 0x00, 0x80, 0x00, 0x60,
-    0x00, 0xa0, 0x00, 0x60, 0x00, 0x00, 0x00, 0x20, 0x00, 0xe0, 0x00, 0x20, 0x00, 0x80, 0x00, 0x60,
-    0x00, 0xa0, 0x00, 0x60, 0x96, 0x01, 0x97, 0x01, 0x98, 0x01, 0x99, 0x01, 0x9a, 0x01, 0x9b, 0x01,
-    0x9c, 0x01, 0x9d, 0x01, 0x9e, 0x01, 0x9f, 0x01, 0xa0, 0x01, 0xa1, 0x01, 0xa2, 0x01, 0xa3, 0x01,
-    0xa4, 0x01, 0xb3, 0x01,
+    0x00, 0x01, 0x02, 0x03, 0xc3, 0x00, 0x83, 0x01, 0x6e, 0x01, 0x76, 0x01, 0x65, 0x02, 0x71, 0x02, 0x6c,
+    0x02, 0x7b, 0x02, 0x6a, 0x02, 0x7b, 0x02, 0x00, 0xd0, 0x07, 0x00, 0x00, 0xd0, 0x07, 0x00, 0x00, 0xd0,
+    0x07, 0x00, 0x05, 0x08, 0x04, 0x08, 0x07, 0x08, 0x08, 0x08, 0x03, 0x08, 0x06, 0x08, 0xc5, 0x80, 0x00,
+    0x00, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0x03, 0x08, 0x06, 0x08, 0xc5, 0x80, 0x00, 0x00,
+    0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0xc5, 0x80, 0x00, 0x00, 0x08,
+    0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xf8, 0x07,
+    0xf9, 0x07, 0xfa, 0x07, 0xfb, 0x07, 0xfc, 0x07, 0xfd, 0x07, 0xfe, 0x07, 0xff, 0x07, 0x00, 0x08, 0x01,
+    0x08, 0x02, 0x08, 0x00, 0x00, 0x23, 0x02, 0x0a, 0x25, 0x04, 0x09, 0x27, 0x05, 0x09, 0x27, 0x05, 0x09,
+    0x2c, 0x32, 0x03, 0x2e, 0x0c, 0x04, 0x30, 0x05, 0x0b, 0x0c, 0x03, 0x00, 0x01, 0x00, 0x02, 0x00, 0x04,
+    0x00, 0x08, 0x00, 0x10, 0x00, 0x20, 0x00, 0x40, 0x00, 0x80, 0x00, 0x00, 0x04, 0x00, 0x40, 0x00, 0x80,
+    0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x02, 0x00, 0x04, 0x00, 0x08,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x40, 0x00, 0x01, 0x00, 0x02,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x04, 0x04, 0x00, 0x08, 0x00, 0x01,
+    0x00, 0x00, 0x40, 0x02, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x40, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0xc0, 0x00, 0x40, 0x00, 0x80, 0x00,
+    0x60, 0x00, 0xa0, 0x00, 0x60, 0x00, 0x00, 0x00, 0x20, 0x00, 0xe0, 0x00, 0x20, 0x00, 0x80, 0x00, 0x60,
+    0x00, 0xa0, 0x00, 0x60, 0x96, 0x01, 0x97, 0x01, 0x98, 0x01, 0x99, 0x01, 0x9a, 0x01, 0x9b, 0x01, 0x9c,
+    0x01, 0x9d, 0x01, 0x9e, 0x01, 0x9f, 0x01, 0xa0, 0x01, 0xa1, 0x01, 0xa2, 0x01, 0xa3, 0x01, 0xa4, 0x01,
+    0xb3, 0x01,
 };
 extern ModelFile g_coin_yellow_poly4_model_file;
 extern ModelFile g_coin_yellow_poly32_model_file;
@@ -5090,24 +5854,16 @@ extern ModelFile g_yoshi_cube_egg_model_file;
 extern ModelFile g_power_star_model_file;
 extern ModelFile g_transparent_star_model_file;
 extern ModelFile g_number_model_file;
-extern SharedFilePtr *const s_stage_common_model_files[12] = {
-    &g_coin_yellow_poly4_model_file,
-    &g_coin_yellow_poly32_model_file,
-    &g_coin_red_poly4_model_file,
-    &g_coin_red_poly32_model_file,
-    &g_mario_cap_model_file,
-    &g_luigi_cap_model_file,
-    &g_wario_cap_model_file,
-    &g_yoshi_egg_model_file,
-    &g_yoshi_cube_egg_model_file,
-    &g_power_star_model_file,
-    &g_transparent_star_model_file,
-    &g_number_model_file,
+extern SharedFilePtr* const s_stage_common_model_files[12] = {
+    &g_coin_yellow_poly4_model_file, &g_coin_yellow_poly32_model_file, &g_coin_red_poly4_model_file,
+    &g_coin_red_poly32_model_file,   &g_mario_cap_model_file,          &g_luigi_cap_model_file,
+    &g_wario_cap_model_file,         &g_yoshi_egg_model_file,          &g_yoshi_cube_egg_model_file,
+    &g_power_star_model_file,        &g_transparent_star_model_file,   &g_number_model_file,
 };
 extern const char VS_STAR_SPAWN_ORDERS[6][12] = {
-    {0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0},
-    {0, 2, 1, 3, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 2, 3, 1, 4, 0, 0, 0, 0, 0, 0, 0},
-    {0, 3, 2, 1, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 3, 1, 2, 4, 0, 0, 0, 0, 0, 0, 0},
+    { 0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0 }, { 0, 1, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 2, 1, 3, 4, 0, 0, 0, 0, 0, 0, 0 }, { 0, 2, 3, 1, 4, 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 3, 2, 1, 4, 0, 0, 0, 0, 0, 0, 0 }, { 0, 3, 1, 2, 4, 0, 0, 0, 0, 0, 0, 0 },
 };
 extern const u8 s_stage_sound_groups[156] = {
     0x03, 0x20, 0xff, 0x03, 0x20, 0xff, 0x03, 0x20, 0x39, 0x03, 0x20, 0xff, 0x03, 0x20, 0x39, 0x03,
@@ -5122,28 +5878,27 @@ extern const u8 s_stage_sound_groups[156] = {
     0x2a, 0x37, 0x3c, 0x2a, 0x37, 0xff, 0x03, 0x20, 0x39, 0x03, 0x20, 0xff,
 };
 extern const OvTbl s_actor_bank_overlay_ids[7] = {
-    {{0, 62, 63, 64, 65, 66, 67}}, {{0, 69, 70, 71, 72, 73, 74}}, {{0, 77, 78, 79, 80, 81, 82}},
-    {{0, 84, 85, 86, 87, 0, 0}},   {{0, 89, 90, 91, 92, 0, 0}},   {{0, 94, 95, 96, 97, 0, 0}},
-    {{0, 100, 101, 0, 0, 0, 0}},
+    { { 0, 62, 63, 64, 65, 66, 67 } }, { { 0, 69, 70, 71, 72, 73, 74 } }, { { 0, 77, 78, 79, 80, 81, 82 } },
+    { { 0, 84, 85, 86, 87, 0, 0 } },   { { 0, 89, 90, 91, 92, 0, 0 } },   { { 0, 94, 95, 96, 97, 0, 0 } },
+    { { 0, 100, 101, 0, 0, 0, 0 } },
 };
 extern const int s_level_overlay_ids[52] = {
-    8,  9,  10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
-    26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43,
-    44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
+    8,  9,  10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+    34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
 };
 extern const unsigned char s_level_actor_banks[52][7] = {
-    {0, 0, 5, 1, 4, 0, 0}, {1, 1, 0, 2, 1, 1, 1}, {2, 0, 4, 2, 1, 1, 1}, {2, 0, 0, 2, 1, 0, 1},
-    {0, 0, 4, 2, 1, 0, 1}, {0, 0, 4, 2, 1, 0, 1}, {1, 1, 2, 1, 3, 2, 1}, {1, 0, 3, 1, 3, 1, 1},
-    {3, 0, 0, 1, 0, 1, 1}, {3, 0, 0, 0, 0, 0, 0}, {0, 4, 5, 1, 1, 1, 1}, {0, 0, 0, 0, 1, 0, 1},
-    {2, 3, 4, 1, 1, 2, 1}, {4, 3, 4, 1, 1, 2, 1}, {3, 3, 4, 1, 0, 2, 0}, {3, 0, 4, 0, 1, 2, 1},
-    {1, 2, 4, 1, 4, 3, 0}, {5, 2, 0, 1, 3, 0, 0}, {3, 2, 3, 1, 2, 1, 1}, {3, 2, 5, 1, 0, 1, 0},
-    {0, 0, 5, 1, 0, 0, 0}, {1, 2, 1, 1, 2, 0, 0}, {1, 2, 4, 1, 3, 1, 1}, {0, 0, 0, 0, 0, 0, 0},
-    {1, 2, 1, 1, 3, 1, 1}, {1, 2, 0, 1, 0, 1, 1}, {0, 2, 0, 1, 0, 0, 0}, {4, 2, 1, 1, 3, 0, 0},
-    {1, 2, 1, 1, 3, 2, 0}, {0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 1, 1}, {0, 0, 0, 1, 0, 0, 0},
-    {0, 2, 0, 1, 3, 2, 0}, {4, 0, 0, 1, 0, 0, 0}, {0, 0, 0, 1, 0, 0, 0}, {0, 2, 0, 1, 3, 2, 0},
-    {0, 0, 0, 0, 1, 0, 0}, {3, 2, 4, 1, 3, 2, 0}, {0, 0, 0, 0, 1, 0, 0}, {1, 2, 3, 1, 3, 2, 0},
-    {0, 0, 0, 0, 1, 0, 0}, {0, 0, 0, 0, 4, 0, 0}, {1, 0, 1, 1, 0, 0, 1}, {1, 0, 1, 1, 0, 0, 1},
-    {3, 0, 1, 1, 3, 0, 0}, {6, 6, 0, 1, 1, 0, 0}, {2, 3, 0, 1, 1, 0, 1}, {2, 0, 0, 2, 1, 0, 0},
-    {3, 0, 5, 1, 3, 0, 0}, {3, 5, 0, 0, 1, 0, 0}, {0, 0, 4, 2, 1, 0, 1}, {0, 0, 0, 2, 0, 0, 1},
+    { 0, 0, 5, 1, 4, 0, 0 }, { 1, 1, 0, 2, 1, 1, 1 }, { 2, 0, 4, 2, 1, 1, 1 }, { 2, 0, 0, 2, 1, 0, 1 },
+    { 0, 0, 4, 2, 1, 0, 1 }, { 0, 0, 4, 2, 1, 0, 1 }, { 1, 1, 2, 1, 3, 2, 1 }, { 1, 0, 3, 1, 3, 1, 1 },
+    { 3, 0, 0, 1, 0, 1, 1 }, { 3, 0, 0, 0, 0, 0, 0 }, { 0, 4, 5, 1, 1, 1, 1 }, { 0, 0, 0, 0, 1, 0, 1 },
+    { 2, 3, 4, 1, 1, 2, 1 }, { 4, 3, 4, 1, 1, 2, 1 }, { 3, 3, 4, 1, 0, 2, 0 }, { 3, 0, 4, 0, 1, 2, 1 },
+    { 1, 2, 4, 1, 4, 3, 0 }, { 5, 2, 0, 1, 3, 0, 0 }, { 3, 2, 3, 1, 2, 1, 1 }, { 3, 2, 5, 1, 0, 1, 0 },
+    { 0, 0, 5, 1, 0, 0, 0 }, { 1, 2, 1, 1, 2, 0, 0 }, { 1, 2, 4, 1, 3, 1, 1 }, { 0, 0, 0, 0, 0, 0, 0 },
+    { 1, 2, 1, 1, 3, 1, 1 }, { 1, 2, 0, 1, 0, 1, 1 }, { 0, 2, 0, 1, 0, 0, 0 }, { 4, 2, 1, 1, 3, 0, 0 },
+    { 1, 2, 1, 1, 3, 2, 0 }, { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 1, 1 }, { 0, 0, 0, 1, 0, 0, 0 },
+    { 0, 2, 0, 1, 3, 2, 0 }, { 4, 0, 0, 1, 0, 0, 0 }, { 0, 0, 0, 1, 0, 0, 0 }, { 0, 2, 0, 1, 3, 2, 0 },
+    { 0, 0, 0, 0, 1, 0, 0 }, { 3, 2, 4, 1, 3, 2, 0 }, { 0, 0, 0, 0, 1, 0, 0 }, { 1, 2, 3, 1, 3, 2, 0 },
+    { 0, 0, 0, 0, 1, 0, 0 }, { 0, 0, 0, 0, 4, 0, 0 }, { 1, 0, 1, 1, 0, 0, 1 }, { 1, 0, 1, 1, 0, 0, 1 },
+    { 3, 0, 1, 1, 3, 0, 0 }, { 6, 6, 0, 1, 1, 0, 0 }, { 2, 3, 0, 1, 1, 0, 1 }, { 2, 0, 0, 2, 1, 0, 0 },
+    { 3, 0, 5, 1, 3, 0, 0 }, { 3, 5, 0, 0, 1, 0, 0 }, { 0, 0, 4, 2, 1, 0, 1 }, { 0, 0, 0, 2, 0, 0, 1 },
 };
 }

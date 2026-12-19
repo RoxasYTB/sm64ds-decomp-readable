@@ -5,7 +5,8 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "engine/math/matrix_types.h"
 
-void camera_reset(Ov007Camera *cam) {
+void camera_reset(Ov007Camera* cam)
+{
     cam->eye.y = 0;
     cam->eye.x = cam->eye.y;
     cam->eye.z = FX32_ONE;

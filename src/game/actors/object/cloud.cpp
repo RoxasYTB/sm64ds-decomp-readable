@@ -1,4 +1,6 @@
-enum DAObjKumoAssetId { ASSET_OBJ_KUMO_BMD = 0x0475 };
+enum DAObjKumoAssetId {
+    ASSET_OBJ_KUMO_BMD = 0x0475
+};
 
 #include "game/actors/object/cloud.h"
 #include "engine/file/shared_file_ref.h"
@@ -15,23 +17,26 @@ enum DAObjKumoActorId {
 extern ModelFile g_ov039_obj_kumo_model_file;
 extern int s_kumo_load_count;
 
-daObjKumo_c *da_obj_kumo_c_class_init(void) {
+daObjKumo_c* da_obj_kumo_c_class_init(void)
+{
     return new daObjKumo_c();
 }
 
-int daObjKumo_c::init_resources() {
-    BMDFile *f = dExtSimpleModel_c::load_file(g_ov039_obj_kumo_model_file);
+int daObjKumo_c::init_resources()
+{
+    BMDFile* f = dExtSimpleModel_c::load_file(g_ov039_obj_kumo_model_file);
     m_model.set_file(f, 1, OBJ_KUMO_MODEL_ARG_B);
     update_model_matrix();
     s_kumo_load_count++;
     return 1;
 }
 
-int daObjKumo_c::Behavior() {
+int daObjKumo_c::Behavior()
+{
     int d = vec3_dist(&m_cam_space_pos, &m_pos);
     int rank = 1;
     int poly_id = OBJ_KUMO_POLY_ID_BASE;
-    dActor_c *actor = find_with_actor_id(ACTOR_OBJ_KUMO, 0);
+    dActor_c* actor = find_with_actor_id(ACTOR_OBJ_KUMO, 0);
     while (actor) {
         if (actor != this) {
             int d2 = vec3_dist(&m_cam_space_pos, &actor->m_pos);
@@ -45,17 +50,20 @@ int daObjKumo_c::Behavior() {
     return 1;
 }
 
-int daObjKumo_c::Render() {
+int daObjKumo_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjKumo_c::cleanup_resources() {
+int daObjKumo_c::cleanup_resources()
+{
     g_ov039_obj_kumo_model_file.Release();
     return 1;
 }
 
-void daObjKumo_c::update_model_matrix() {
+void daObjKumo_c::update_model_matrix()
+{
     matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;

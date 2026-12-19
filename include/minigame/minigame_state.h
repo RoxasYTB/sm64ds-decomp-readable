@@ -35,7 +35,7 @@ struct DMgStateC {
     s32 m_state;
     s32 m_timer;
     s32 m_unused_value;
-    s32 m_suspended; 
+    s32 m_suspended;
 
     DMgStateC();
     void Render();
@@ -87,7 +87,6 @@ struct DMgStateC {
     void round_clear_enter();
 };
 
-typedef char DMgStateCSizeMustBe0x28[
-    sizeof(DMgStateC) == 0x28 ? 1 : -1];
+typedef char DMgStateCSizeMustBe0x28[sizeof(DMgStateC) == 0x28 ? 1 : -1];
 
 #endif

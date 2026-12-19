@@ -25,23 +25,22 @@ struct Vector316;
 
 struct dBgCh_Actr : dBgCh {
     u32 m_flags;
-    dActor_c *m_actor;
+    dActor_c* m_actor;
     fx32 m_radius;
     fx32 m_height;
 
     dBgCh_SphCrr m_sphere_clsn;
-    Vector316 *m_ang_ptr;
+    Vector316* m_ang_ptr;
     dBgCh_Lin m_raycast_line;
-    Vector3 m_ground_normal;      
+    Vector3 m_ground_normal;
 
-    fx32 m_max_normal_y;           
+    fx32 m_max_normal_y;
 
     virtual ~dBgCh_Actr();
 
     dBgCh_Actr();
 
-    void Init(dActor_c *actor, fx32 radius, fx32 height, Vector316 *a,
-              Vector316 *b);
+    void Init(dActor_c* actor, fx32 radius, fx32 height, Vector316* a, Vector316* b);
     void clear_all_ground_flags();
     void clear_ground_flag();
     void clear_just_hit_ground_flag();
@@ -75,7 +74,7 @@ struct dBgCh_Actr : dBgCh {
     void set_left_ground_flag();
     int test_left_ground_flag();
     void set_just_hit_ground_flag();
-    dBgPi *get_sphere_result();
+    dBgPi* get_sphere_result();
     void set_radius(fx32);
     void set_height(fx32);
     void start_ignoring_vanish_surfaces();
@@ -91,23 +90,22 @@ struct dBgCh_Actr : dBgCh {
     s32 should_update_pos() const;
     s32 should_update_pos_y() const;
 
-    dBgPi *get_floor_result() const;
-    dBgPi *get_wall_result() const;
+    dBgPi* get_floor_result() const;
+    dBgPi* get_wall_result() const;
     s32 touches_water() const;
     void snap_to_ground_on_landing();
     void update_discrete_no_lava2_veneer();
 };
 
-typedef char DBgChActrSizeMustBe0x1bc[
-    sizeof(dBgCh_Actr) == 0x1bc ? 1 : -1];
+typedef char DBgChActrSizeMustBe0x1bc[sizeof(dBgCh_Actr) == 0x1bc ? 1 : -1];
 
 extern "C" {
-void d_bg_ch_actr_update_continuous_veneer(dBgCh_Actr *);
-void d_bg_ch_actr_update_continuous_no_lava_veneer(dBgCh_Actr *);
-void d_bg_ch_actr_update_extra_continous_veneer(dBgCh_Actr *);
-void d_bg_ch_actr_update_discrete_no_lava_veneer(dBgCh_Actr *);
+void d_bg_ch_actr_update_continuous_veneer(dBgCh_Actr*);
+void d_bg_ch_actr_update_continuous_no_lava_veneer(dBgCh_Actr*);
+void d_bg_ch_actr_update_extra_continous_veneer(dBgCh_Actr*);
+void d_bg_ch_actr_update_discrete_no_lava_veneer(dBgCh_Actr*);
 }
 
-void d_bg_ch_actr_latch_ground_normal(dBgCh_Actr *);
+void d_bg_ch_actr_latch_ground_normal(dBgCh_Actr*);
 
 #endif

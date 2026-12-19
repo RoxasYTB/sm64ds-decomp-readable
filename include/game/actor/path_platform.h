@@ -10,28 +10,29 @@
 #include "engine/model/model_simple.h"
 
 struct dPathLiftActor_c : dBgActor_c {
-    u8  pad_31e[0x2];
+    u8 pad_31e[0x2];
     dExtSimpleModel_c m_models[3];
     Vector3 m_initial_pos;
     Vector316 m_initial_angle;
     Vector316 m_prev_path_angle;
     u16 m_wait_timer;
-    u8  m_after_clsn_ran;
-    u8  m_trigger_delay;
+    u8 m_after_clsn_ran;
+    u8 m_trigger_delay;
 
     u8 m_respawn_after_fall;
-    u8  pad_42d[0x3];
+    u8 pad_42d[0x3];
     PathPtr m_path;
     s32 m_curr_path_node;
     s32 m_path_direction;
     s32 m_path_speed;
     s32 m_fall_start_y;
-    u8  m_fall_delay;
-    u8  m_fall_bounce_timer;
+    u8 m_fall_delay;
+    u8 m_fall_bounce_timer;
     u16 m_fall_angle;
     s32 m_state;
 
-    virtual ~dPathLiftActor_c() {}
+    virtual ~dPathLiftActor_c()
+    { }
 
     virtual void after_clsn(int clsn_result);
 
@@ -57,7 +58,6 @@ struct dPathLiftActor_c : dBgActor_c {
     void base_behavior();
 };
 
-typedef char DPathLiftActorCSizeMustBe0x450[
-    sizeof(dPathLiftActor_c) == 0x450 ? 1 : -1];
+typedef char DPathLiftActorCSizeMustBe0x450[sizeof(dPathLiftActor_c) == 0x450 ? 1 : -1];
 
 #endif

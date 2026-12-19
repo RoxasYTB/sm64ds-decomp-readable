@@ -3,7 +3,8 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void light_update_direction(Ov007Light *light) {
+void light_update_direction(Ov007Light* light)
+{
     VecFx32 v;
     VEC_Subtract(&light->target, &light->source, &v);
     VEC_Normalize(&v, &v);

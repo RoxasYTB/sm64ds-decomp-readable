@@ -20,17 +20,17 @@ struct daOwl_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_model;
     Matrix4x3 m_shadow_mat;
-    State *m_current_state;
-    struct daPly_c *m_rider;
-    struct daPly_c *m_talk_target;
-    u8  m_talk_state;
-    u8  pad_3d5[3];
+    State* m_current_state;
+    struct daPly_c* m_rider;
+    struct daPly_c* m_talk_target;
+    u8 m_talk_state;
+    u8 pad_3d5[3];
     Vector3 m_anchor;
-    u8  m_opacity;
-    u8  pad_3e5[3];
+    u8 m_opacity;
+    u8 pad_3e5[3];
     s32 m_owl_scratch;
     s16 m_wander_angle_y;
-    u8  pad_3ee[2];
+    u8 pad_3ee[2];
     fx32 m_anim_speed;
     u32 m_sound_handle;
 
@@ -53,7 +53,7 @@ struct daOwl_c : dEnemyBase_c {
     int enter_talk();
     int update_dormant();
     int enter_dormant();
-    int change_state(State *state);
+    int change_state(State* state);
     void update_model_transform();
     void follow_rider_matrix();
 };

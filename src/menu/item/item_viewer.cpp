@@ -66,18 +66,19 @@
 
 int g_choice_state;
 
-void Ov007ItemView::update_chosen() {
-    Ov007Item *item;
+void Ov007ItemView::update_chosen()
+{
+    Ov007Item* item;
     u16 id;
     int t;
     int scale;
     int pops;
     int thresh;
-    Ov007MenuState *pv;
-    Ov007BootArgs *boot_args;
+    Ov007MenuState* pv;
+    Ov007BootArgs* boot_args;
     int kind;
     int posX;
-    Ov007ItemLayout *layout;
+    Ov007ItemLayout* layout;
 
     item = this->item;
     id = item->id;
@@ -98,7 +99,8 @@ void Ov007ItemView::update_chosen() {
             item_view_request_item_state(this->item->id, BUTTON_VS, ITEM_FADE_OUT);
             item_view_request_item_state(this->item->id, BUTTON_MINIGAMES, ITEM_FADE_OUT);
             item_view_request_item_state(this->item->id, BUTTON_SETTINGS, ITEM_FADE_OUT);
-        } else if ((u32)(id - BUTTON_FILE_A) <= BUTTON_FILE_C - BUTTON_FILE_A && pv->current_state == FILE_ACTION_BUTTONS) {
+        } else if ((u32)(id - BUTTON_FILE_A) <= BUTTON_FILE_C - BUTTON_FILE_A
+                   && pv->current_state == FILE_ACTION_BUTTONS) {
             item_view_request_item_state(this->item->id, BUTTON_FILE_A, ITEM_SLIDE_OUT);
             item_view_request_item_state(this->item->id, BUTTON_FILE_B, ITEM_SLIDE_OUT);
             item_view_request_item_state(this->item->id, BUTTON_FILE_C, ITEM_SLIDE_OUT);
@@ -110,27 +112,27 @@ void Ov007ItemView::update_chosen() {
             flag = 1;
             item_view_play_choose_sound(id);
             switch (item->id) {
-            case BUTTON_SOUND_MODE:
-                break;
-            case BUTTON_SOUND_NEXT:
-                settings_step_sound_mode(1);
-                break;
-            case BUTTON_SOUND_PREVIOUS:
-                settings_step_sound_mode(-1);
-                break;
-            case BUTTON_BACKLIGHT_ON:
-                if (boot_args->backlight_on == 0) {
-                    g_menu_work->callback(MENU_CMD_BACKLIGHT_ON);
-                }
-                break;
-            case BUTTON_BACKLIGHT_OFF:
-                if (boot_args->backlight_on != 0) {
-                    g_menu_work->callback(MENU_CMD_BACKLIGHT_OFF);
-                }
-                break;
-            default:
-                flag = 0;
-                break;
+                case BUTTON_SOUND_MODE:
+                    break;
+                case BUTTON_SOUND_NEXT:
+                    settings_step_sound_mode(1);
+                    break;
+                case BUTTON_SOUND_PREVIOUS:
+                    settings_step_sound_mode(-1);
+                    break;
+                case BUTTON_BACKLIGHT_ON:
+                    if (boot_args->backlight_on == 0) {
+                        g_menu_work->callback(MENU_CMD_BACKLIGHT_ON);
+                    }
+                    break;
+                case BUTTON_BACKLIGHT_OFF:
+                    if (boot_args->backlight_on != 0) {
+                        g_menu_work->callback(MENU_CMD_BACKLIGHT_OFF);
+                    }
+                    break;
+                default:
+                    flag = 0;
+                    break;
             }
             if (flag != 0) {
                 g_menu_work->settings->boot_args->draw_sound_and_backlight_text();
@@ -197,7 +199,7 @@ void Ov007ItemView::update_chosen() {
             }
         }
     } else {
-        Ov007Sprite *p;
+        Ov007Sprite* p;
         int next;
         u16 s;
         p = sprite;
@@ -206,91 +208,91 @@ void Ov007ItemView::update_chosen() {
         p->scale_x = p->scale_y;
         s = item->id;
         switch (s) {
-        case BUTTON_FILE_SELECT:
-            menu_choose(MENU_CHOICE_FILE_SELECT);
-            break;
-        case BUTTON_VS:
-            menu_choose(MENU_CHOICE_VS);
-            break;
-        case BUTTON_MINIGAMES:
-            menu_choose(MENU_CHOICE_MINIGAMES);
-            break;
-        case BUTTON_SETTINGS:
-            pv->requested_state = TITLE_SETTINGS;
-            next = ITEM_FADE_OUT;
-            break;
-        case BUTTON_PICKER_SHOW:
-            next = ITEM_HIDDEN;
-            g_menu_work->states[STATES_SCREEN]->requested_state = SCREEN_PICKER_SHOW;
-            break;
-        case BUTTON_PICKER_DRAW:
-            next = ITEM_HIDDEN;
-            g_menu_work->states[STATES_SCREEN]->requested_state = SCREEN_PICKER_DRAW;
-            break;
-        case BUTTON_PICKER_EXIT:
-            g_menu_work->states[STATES_SCREEN]->requested_state = SCREEN_PICKER_EXIT;
-            break;
-        case BUTTON_SETTINGS_OK:
-            pv->requested_state = next;
-            break;
-        case BUTTON_FILE_A:
-        case BUTTON_FILE_B:
-        case BUTTON_FILE_C:
-            file_select_on_slot_tapped(s - BUTTON_FILE_A);
-            break;
-        case BUTTON_FILE_MENU:
-            pv->requested_state = FILE_SLOTS;
-            break;
-        case BUTTON_RECORDS:
-            pv->requested_state = FILE_RECORDS_PICK;
-            break;
-        case BUTTON_COPY:
-            pv->requested_state = FILE_COPY_PICK;
-            break;
-        case BUTTON_ERASE:
-            pv->requested_state = FILE_ERASE_PICK;
-            break;
-        case BUTTON_BACK:
-            switch (pv->current_state) {
-            case FILE_ACTION_BUTTONS:
-                pv->requested_state = FILE_LEAVE;
+            case BUTTON_FILE_SELECT:
+                menu_choose(MENU_CHOICE_FILE_SELECT);
                 break;
-            case FILE_SLOTS:
+            case BUTTON_VS:
+                menu_choose(MENU_CHOICE_VS);
+                break;
+            case BUTTON_MINIGAMES:
+                menu_choose(MENU_CHOICE_MINIGAMES);
+                break;
+            case BUTTON_SETTINGS:
+                pv->requested_state = TITLE_SETTINGS;
+                next = ITEM_FADE_OUT;
+                break;
+            case BUTTON_PICKER_SHOW:
+                next = ITEM_HIDDEN;
+                g_menu_work->states[STATES_SCREEN]->requested_state = SCREEN_PICKER_SHOW;
+                break;
+            case BUTTON_PICKER_DRAW:
+                next = ITEM_HIDDEN;
+                g_menu_work->states[STATES_SCREEN]->requested_state = SCREEN_PICKER_DRAW;
+                break;
+            case BUTTON_PICKER_EXIT:
+                g_menu_work->states[STATES_SCREEN]->requested_state = SCREEN_PICKER_EXIT;
+                break;
+            case BUTTON_SETTINGS_OK:
                 pv->requested_state = next;
                 break;
-            case FILE_RECORDS_WAIT:
-                pv->requested_state = FILE_RECORDS_HIDE;
+            case BUTTON_FILE_A:
+            case BUTTON_FILE_B:
+            case BUTTON_FILE_C:
+                file_select_on_slot_tapped(s - BUTTON_FILE_A);
                 break;
-            case FILE_RECORDS_PICK:
-            case FILE_ERASE_PICK:
+            case BUTTON_FILE_MENU:
                 pv->requested_state = FILE_SLOTS;
                 break;
-            case FILE_COPY_PICK: {
-                Ov007Work *d;
-                d = g_menu_work;
-                if (d->selected_slot != -1) {
-                    d->selected_slot = -1;
-                } else {
-                    pv->requested_state = FILE_SLOTS;
+            case BUTTON_RECORDS:
+                pv->requested_state = FILE_RECORDS_PICK;
+                break;
+            case BUTTON_COPY:
+                pv->requested_state = FILE_COPY_PICK;
+                break;
+            case BUTTON_ERASE:
+                pv->requested_state = FILE_ERASE_PICK;
+                break;
+            case BUTTON_BACK:
+                switch (pv->current_state) {
+                    case FILE_ACTION_BUTTONS:
+                        pv->requested_state = FILE_LEAVE;
+                        break;
+                    case FILE_SLOTS:
+                        pv->requested_state = next;
+                        break;
+                    case FILE_RECORDS_WAIT:
+                        pv->requested_state = FILE_RECORDS_HIDE;
+                        break;
+                    case FILE_RECORDS_PICK:
+                    case FILE_ERASE_PICK:
+                        pv->requested_state = FILE_SLOTS;
+                        break;
+                    case FILE_COPY_PICK: {
+                        Ov007Work* d;
+                        d = g_menu_work;
+                        if (d->selected_slot != -1) {
+                            d->selected_slot = -1;
+                        } else {
+                            pv->requested_state = FILE_SLOTS;
+                        }
+                        break;
+                    }
+                    case FILE_CHOICE_READY:
+                        break;
                 }
                 break;
-            }
-            case FILE_CHOICE_READY:
+            case BUTTON_YES:
+            case BUTTON_NO:
+                if (s == BUTTON_YES) {
+                    g_choice_state = CHOICE_YES;
+                    g_menu_work->item_views[BUTTON_NO]->item->state->requested_state = ITEM_SLIDE_OUT;
+                } else if (s == BUTTON_NO) {
+                    g_choice_state = CHOICE_NO;
+                    g_menu_work->item_views[BUTTON_YES]->item->state->requested_state = ITEM_SLIDE_OUT;
+                }
+                message_window_close();
+                next = ITEM_SLIDE_OUT;
                 break;
-            }
-            break;
-        case BUTTON_YES:
-        case BUTTON_NO:
-            if (s == BUTTON_YES) {
-                g_choice_state = CHOICE_YES;
-                g_menu_work->item_views[BUTTON_NO]->item->state->requested_state = ITEM_SLIDE_OUT;
-            } else if (s == BUTTON_NO) {
-                g_choice_state = CHOICE_NO;
-                g_menu_work->item_views[BUTTON_YES]->item->state->requested_state = ITEM_SLIDE_OUT;
-            }
-            message_window_close();
-            next = ITEM_SLIDE_OUT;
-            break;
         }
         item->state->requested_state = next;
     }
@@ -300,9 +302,10 @@ void Ov007ItemView::update_chosen() {
     this->item->posX = posX;
 }
 
-void Ov007ItemView::update_idle() {
+void Ov007ItemView::update_idle()
+{
     u16 id = item->id;
-    Ov007Pad *pad;
+    Ov007Pad* pad;
 
     if (id != BUTTON_SETTINGS_OK && id != BUTTON_BACK && id != BUTTON_NO)
         return;
@@ -317,16 +320,18 @@ void Ov007ItemView::update_idle() {
     try_choose();
 }
 
-Ov007ItemView *Ov007ItemView::create(int id) {
-    Ov007ItemView *view;
-    Ov007Sprite *sprite;
+Ov007ItemView* Ov007ItemView::create(int id)
+{
+    Ov007ItemView* view;
+    Ov007Sprite* sprite;
     s32 hit_box_index;
     u8 t;
 
-    view = (Ov007ItemView *)menu_mem_alloc(0, sizeof(Ov007ItemView));
+    view = (Ov007ItemView*)menu_mem_alloc(0, sizeof(Ov007ItemView));
     hit_box_index = g_item_rows[id].hit_box_index;
-    view->item = Ov007Item::create(id, (Ov007ItemLayout *)&g_item_layouts[id],
-                                   (Ov007HitBox *)&g_item_hit_boxes[hit_box_index]);
+    view->item = Ov007Item::create(
+            id, (Ov007ItemLayout*)&g_item_layouts[id], (Ov007HitBox*)&g_item_hit_boxes[hit_box_index]
+    );
     view->sprite = sprite_create(g_item_rows[view->item->id].sprite_mode);
     sprite = view->sprite;
     if (id == BUTTON_FILE_MENU) {
@@ -353,8 +358,8 @@ Ov007ItemView *Ov007ItemView::create(int id) {
         sprite->tex_s = g_item_tex_s_files[id];
         sprite->tex_t = g_item_tex_t_files[id];
         if (g_menu_work->settings->language == MENU_LANGUAGE_ITALIAN) {
-            view->item->hit_box = (Ov007HitBox *)&g_item_hit_boxes_es[hit_box_index - 1];
-            view->item->layout = (Ov007ItemLayout *)&g_item_layouts_es[id];
+            view->item->hit_box = (Ov007HitBox*)&g_item_hit_boxes_es[hit_box_index - 1];
+            view->item->layout = (Ov007ItemLayout*)&g_item_layouts_es[id];
             if (id != 0) {
                 sprite->width = ITEMVIEW_ALT_LANG_WIDTH;
             } else {
@@ -372,43 +377,43 @@ Ov007ItemView *Ov007ItemView::create(int id) {
             sprite->frames[0] = g_menu_work->textures[ITEM_TEXTURE_SETTINGS];
         }
         switch (id) {
-        case BUTTON_SETTINGS:
-            sprite->tex_s = 0x60;
-            break;
-        case BUTTON_SETTINGS_OK:
-            sprite->tex_s = 0xc0;
-            sprite->tex_t = 0x20;
-            t = g_menu_work->settings->language;
-            switch (t) {
-            case MENU_LANGUAGE_GERMAN:
-                sprite->frames[0] = g_menu_work->textures[ITEM_TEXTURE_OK_LOCALIZED];
-                sprite->tex_s = 0;
-                sprite->tex_t = 0;
-                sprite->width = 80;
-                view->item->hit_box = (Ov007HitBox *)&g_item8_hit_box_de;
+            case BUTTON_SETTINGS:
+                sprite->tex_s = 0x60;
                 break;
-            case MENU_LANGUAGE_SPANISH:
-                sprite->frames[0] = g_menu_work->textures[ITEM_TEXTURE_OK_LOCALIZED];
-                sprite->tex_s = 0x50;
-                sprite->tex_t = 0;
-                sprite->width = 96;
-                view->item->hit_box = (Ov007HitBox *)&g_item8_hit_box_it;
+            case BUTTON_SETTINGS_OK:
+                sprite->tex_s = 0xc0;
+                sprite->tex_t = 0x20;
+                t = g_menu_work->settings->language;
+                switch (t) {
+                    case MENU_LANGUAGE_GERMAN:
+                        sprite->frames[0] = g_menu_work->textures[ITEM_TEXTURE_OK_LOCALIZED];
+                        sprite->tex_s = 0;
+                        sprite->tex_t = 0;
+                        sprite->width = 80;
+                        view->item->hit_box = (Ov007HitBox*)&g_item8_hit_box_de;
+                        break;
+                    case MENU_LANGUAGE_SPANISH:
+                        sprite->frames[0] = g_menu_work->textures[ITEM_TEXTURE_OK_LOCALIZED];
+                        sprite->tex_s = 0x50;
+                        sprite->tex_t = 0;
+                        sprite->width = 96;
+                        view->item->hit_box = (Ov007HitBox*)&g_item8_hit_box_it;
+                        break;
+                }
                 break;
-            }
-            break;
-        case BUTTON_SOUND_MODE:
-            break;
-        case BUTTON_SOUND_PREVIOUS:
-            sprite->tex_s = 0x90;
-            sprite->tex_t = 0x20;
-            break;
-        case BUTTON_SOUND_NEXT:
-            sprite->tex_s = 0x90;
-            sprite->tex_t = 0x30;
-            break;
-        default:
-            sprite->tex_t = 0x20;
-            break;
+            case BUTTON_SOUND_MODE:
+                break;
+            case BUTTON_SOUND_PREVIOUS:
+                sprite->tex_s = 0x90;
+                sprite->tex_t = 0x20;
+                break;
+            case BUTTON_SOUND_NEXT:
+                sprite->tex_s = 0x90;
+                sprite->tex_t = 0x30;
+                break;
+            default:
+                sprite->tex_t = 0x20;
+                break;
         }
     } else if (id >= BUTTON_FILE_A && id <= BUTTON_FILE_MENU) {
         sprite->frames[0] = g_menu_work->textures[ITEM_TEXTURE_FILE_SELECT];
@@ -422,15 +427,17 @@ Ov007ItemView *Ov007ItemView::create(int id) {
     return view;
 }
 
-void Ov007ItemView::destroy() {
+void Ov007ItemView::destroy()
+{
     tween_free(slide_tween);
     item->destroy();
     sprite->destroy();
     menu_mem_free(this);
 }
 
-void Ov007ItemView::reset_sprite(Ov007Camera *camera) {
-    Ov007Sprite *o = sprite;
+void Ov007ItemView::reset_sprite(Ov007Camera* camera)
+{
+    Ov007Sprite* o = sprite;
     o->scale_y = FX32_CONST(1.0);
     o->scale_x = o->scale_y;
     o->size_for_camera(camera);
@@ -441,8 +448,9 @@ void Ov007ItemView::reset_sprite(Ov007Camera *camera) {
     o->place_in_world(camera);
 }
 
-static inline int elem_selectable(Ov007ItemView *elem) {
-    Ov007Item *obj = elem->item;
+static inline int elem_selectable(Ov007ItemView* elem)
+{
+    Ov007Item* obj = elem->item;
     int sel = 0;
     int gate2 = 0;
     int gate1 = 0;
@@ -476,7 +484,8 @@ static inline int elem_selectable(Ov007ItemView *elem) {
     return sel;
 }
 
-static inline int is_fresh_tap(Ov007Touch *tp) {
+static inline int is_fresh_tap(Ov007Touch* tp)
+{
     int armed = 0;
     int fresh = 0;
     if (tp->cur.touch != 0) {
@@ -490,10 +499,11 @@ static inline int is_fresh_tap(Ov007Touch *tp) {
     return armed;
 }
 
-void Ov007ItemView::item_view_handle_touch(void *touch) {
-    void *self = this;
-    Ov007ItemView *elem = (Ov007ItemView *)self;
-    Ov007Touch *tp = (Ov007Touch *)touch;
+void Ov007ItemView::item_view_handle_touch(void* touch)
+{
+    void* self = this;
+    Ov007ItemView* elem = (Ov007ItemView*)self;
+    Ov007Touch* tp = (Ov007Touch*)touch;
     int held = 0;
 
     if (elem_selectable(elem) && input_lock_is_set(0) == 0 && is_fresh_tap(tp)) {
@@ -504,19 +514,19 @@ void Ov007ItemView::item_view_handle_touch(void *touch) {
         int min_y = elem->item->hit_box->minY + pos_y;
         int max_x = elem->item->hit_box->maxX + pos_x;
         int min_x = elem->item->hit_box->minX + pos_x;
-        if (touching != 0 && tp->cur.x >= min_x && tp->cur.x <= max_x && tp->cur.y >= min_y &&
-            tp->cur.y <= max_y) {
-            ((Ov007ItemView *)self)->choose();
+        if (touching != 0 && tp->cur.x >= min_x && tp->cur.x <= max_x && tp->cur.y >= min_y
+            && tp->cur.y <= max_y) {
+            ((Ov007ItemView*)self)->choose();
         } else {
             u16 t = elem->item->id;
-            if ((t == BUTTON_BACKLIGHT_ON && g_menu_work->settings->boot_args->backlight_on == 0) ||
-                (t == BUTTON_BACKLIGHT_OFF && g_menu_work->settings->boot_args->backlight_on != 0)) {
+            if ((t == BUTTON_BACKLIGHT_ON && g_menu_work->settings->boot_args->backlight_on == 0)
+                || (t == BUTTON_BACKLIGHT_OFF && g_menu_work->settings->boot_args->backlight_on != 0)) {
                 if (touching != 0) {
                     s32 x = tp->cur.x;
                     if (x >= ITEMVIEW_BACKLIGHT_X_MIN && x <= ITEMVIEW_BACKLIGHT_X_MAX) {
                         s32 y = tp->cur.y;
                         if (y >= ITEMVIEW_BACKLIGHT_Y_MIN && y <= ITEMVIEW_BACKLIGHT_Y_MAX)
-                            ((Ov007ItemView *)self)->choose();
+                            ((Ov007ItemView*)self)->choose();
                     }
                 }
             } else if (t == BUTTON_SOUND_MODE) {
@@ -525,31 +535,31 @@ void Ov007ItemView::item_view_handle_touch(void *touch) {
                     if (x >= ITEMVIEW_SOUND_X_MIN && x <= ITEMVIEW_SOUND_X_MAX) {
                         s32 y = tp->cur.y;
                         if (y >= ITEMVIEW_SOUND_Y_MIN && y <= ITEMVIEW_SOUND_Y_MAX)
-                            ((Ov007ItemView *)self)->choose();
+                            ((Ov007ItemView*)self)->choose();
                     }
                 }
             }
         }
     } else if (g_menu_work->states[STATES_SCREEN]->current_state == SCREEN_PICKER_DRAW) {
-        u16 t0 = ((Ov007ItemView *)self)->item->id;
+        u16 t0 = ((Ov007ItemView*)self)->item->id;
         if (t0 == BUTTON_PICKER_SHOW || t0 == BUTTON_PICKER_EXIT) {
-            if (elem_selectable(elem) && input_lock_is_set(0) == 0 && tp->cur.touch != 0 &&
-                picker_scene_get_display_state()->current_state == ITEMVIEW_PICKER_DISPLAY_SHOW &&
-                picker_scene_is_awaiting_tap() == 0) {
+            if (elem_selectable(elem) && input_lock_is_set(0) == 0 && tp->cur.touch != 0
+                && picker_scene_get_display_state()->current_state == ITEMVIEW_PICKER_DISPLAY_SHOW
+                && picker_scene_is_awaiting_tap() == 0) {
                 int pos_y = elem->sprite->screen_y >> 12;
                 int pos_x = elem->sprite->screen_x >> 12;
                 int max_y = elem->item->hit_box->maxY + pos_y;
                 int min_y = elem->item->hit_box->minY + pos_y;
                 int max_x = elem->item->hit_box->maxX + pos_x;
                 int min_x = elem->item->hit_box->minX + pos_x;
-                if (tp->cur.touch != 0 && tp->cur.x >= min_x && tp->cur.x <= max_x &&
-                    tp->cur.y >= min_y && tp->cur.y <= max_y) {
-                    Ov007MenuState *state = elem->item->state;
+                if (tp->cur.touch != 0 && tp->cur.x >= min_x && tp->cur.x <= max_x && tp->cur.y >= min_y
+                    && tp->cur.y <= max_y) {
+                    Ov007MenuState* state = elem->item->state;
                     held = 1;
                     state->state_work += 1;
 
                     if (elem->item->state->state_work > ITEMVIEW_HOLD_CHOOSE_FRAMES)
-                        ((Ov007ItemView *)self)->choose();
+                        ((Ov007ItemView*)self)->choose();
                 }
             }
         }
@@ -558,7 +568,7 @@ void Ov007ItemView::item_view_handle_touch(void *touch) {
     if (held == 0)
         elem->item->state->state_work = 0;
     {
-        Ov007MenuState *st = elem->item->state;
+        Ov007MenuState* st = elem->item->state;
         if (st->current_state != ITEM_PRESSED)
             return;
         if (st->requested_state == -1)
@@ -567,8 +577,9 @@ void Ov007ItemView::item_view_handle_touch(void *touch) {
     input_lock_clear(0);
 }
 
-void Ov007ItemView::try_choose() {
-    Ov007Item *p = item;
+void Ov007ItemView::try_choose()
+{
+    Ov007Item* p = item;
     int call_it = 0;
     int t0 = 0;
     int b6 = 0;
@@ -604,12 +615,13 @@ void Ov007ItemView::try_choose() {
     choose();
 }
 
-void Ov007ItemView::Update() {
-    Ov007Item *o = item;
-    Ov007ItemLayout *p24 = o->layout;
+void Ov007ItemView::Update()
+{
+    Ov007Item* o = item;
+    Ov007ItemLayout* p24 = o->layout;
     if (p24->kind == ITEM_VIEW_KIND_NONE)
         return;
-    Ov007MenuState *menu = o->state;
+    Ov007MenuState* menu = o->state;
     if (menu->state_work == ITEMVIEW_STATE_WORK_LOCKED)
         return;
     short r = (short)pick_item_state();
@@ -618,26 +630,27 @@ void Ov007ItemView::Update() {
     o->update_state();
     menu = o->state;
     switch (menu->current_state) {
-    case ITEM_SHOWN:
-        update_idle();
-        break;
-    case ITEM_PRESSED:
-        update_chosen();
-        break;
-    case ITEM_HIDDEN:
-    case ITEM_SLIDE_IN:
-    case ITEM_SLIDE_OUT:
-    case ITEM_FADE_IN:
-    case ITEM_FADE_OUT:
-    case ITEM_SLIDE_OUT_AND_BACK:
-        break;
+        case ITEM_SHOWN:
+            update_idle();
+            break;
+        case ITEM_PRESSED:
+            update_chosen();
+            break;
+        case ITEM_HIDDEN:
+        case ITEM_SLIDE_IN:
+        case ITEM_SLIDE_OUT:
+        case ITEM_FADE_IN:
+        case ITEM_FADE_OUT:
+        case ITEM_SLIDE_OUT_AND_BACK:
+            break;
     }
     if (o->visible == 0)
         return;
     update_look();
 }
 
-void Ov007ItemView::Draw(Ov007Camera *camera) {
+void Ov007ItemView::Draw(Ov007Camera* camera)
+{
     int changed;
     if (item->visible == 0) {
         return;
@@ -654,22 +667,25 @@ void Ov007ItemView::Draw(Ov007Camera *camera) {
     sprite->Draw();
 }
 
-int choice_get_result(void) {
+int choice_get_result(void)
+{
     if (message_window_is_open())
         return 0;
     return g_choice_state;
 }
 
-void choice_open(int kind) {
+void choice_open(int kind)
+{
     g_choice_state = CHOICE_OPEN;
     g_menu_work->item_views[BUTTON_YES]->item->state->requested_state = ITEM_SLIDE_IN;
     g_menu_work->item_views[BUTTON_NO]->item->state->requested_state = ITEM_SLIDE_IN;
     message_window_open(kind);
 }
 
-Ov007Sprite *number_sprite_create(int index) {
-    Ov007Sprite *parent = g_menu_work->item_views[BUTTON_FILE_A]->sprite;
-    Ov007Sprite *obj;
+Ov007Sprite* number_sprite_create(int index)
+{
+    Ov007Sprite* parent = g_menu_work->item_views[BUTTON_FILE_A]->sprite;
+    Ov007Sprite* obj;
     g_menu_work->number_sprites[index] = sprite_create(1);
     obj = g_menu_work->number_sprites[index];
     obj->screen_x = g_number_sprite_positions[index][0] << 12;
@@ -687,9 +703,10 @@ Ov007Sprite *number_sprite_create(int index) {
     return obj;
 }
 
-void Ov007ItemView::draw_number(int number) {
-    Ov007Sprite *lead;
-    Ov007Sprite *digit;
+void Ov007ItemView::draw_number(int number)
+{
+    Ov007Sprite* lead;
+    Ov007Sprite* digit;
     s16 base_s;
     int width;
     int i;
@@ -699,10 +716,10 @@ void Ov007ItemView::draw_number(int number) {
     G3_PushMtx();
     sprite->load_transform();
     if (number >= 0) {
-        char *d;
+        char* d;
         int j;
         int lead_x;
-        unsigned char *widths;
+        unsigned char* widths;
         lead = g_menu_work->number_sprites[0];
         digit = g_menu_work->number_sprites[2];
         x = lead->screen_x;
@@ -714,7 +731,7 @@ void Ov007ItemView::draw_number(int number) {
                 width += g_digit_widths[digits[i]];
         }
 
-        widths = (unsigned char *)g_digit_widths;
+        widths = (unsigned char*)g_digit_widths;
         x = x + ((-width / 2) << 12);
         digit->screen_x = x + FX32_CONST(10);
         d = &digits[ITEMVIEW_NUM_DIGITS - 1];
@@ -795,8 +812,8 @@ extern const s32 g_item_depths[4] = {
     -0x21fe,
     -0x22fd,
 };
-extern const Ov007HitBox g_item8_hit_box_de = {{0, 0, 0, 0}, -0x28, -0x10, 0x28, 0x10};
-extern const Ov007HitBox g_item8_hit_box_it = {{0, 0, 0, 0}, -0x30, -0x10, 0x30, 0x10};
+extern const Ov007HitBox g_item8_hit_box_de = { { 0, 0, 0, 0 }, -0x28, -0x10, 0x28, 0x10 };
+extern const Ov007HitBox g_item8_hit_box_it = { { 0, 0, 0, 0 }, -0x30, -0x10, 0x30, 0x10 };
 extern const Ov007ItemLayout g_item_layouts_es[3] = {
     0x0, 0x80, 0xa8, 0x0, 0x30, 0x0, 0x26, 0xa8, -0x50, 0x0, 0x0, 0xdb, 0xa8, 0x50, 0x0,
 };
@@ -805,8 +822,8 @@ extern const u8 g_item_sprite_sizes[16][2] = {
     16, 16, 56,  32, 120, 32, 72, 48, 72, 40, 128, 40, 72, 40, 0,  0,
 };
 extern const Ov007HitBox g_item_hit_boxes_es[2] = {
-    {{0, 0, 0, 0}, -0x34, -0x14, 0x34, 0x14},
-    {{0, 0, 0, 0}, -0x24, -0x14, 0x24, 0x14},
+    { { 0, 0, 0, 0 }, -0x34, -0x14, 0x34, 0x14 },
+    { { 0, 0, 0, 0 }, -0x24, -0x14, 0x24, 0x14 },
 };
 extern const Ov007ItemLayout g_item_layouts[24] = {
     0x0, 0x80, 0xa8, 0x0, 0x30,   0x0, 0x22, 0xa8, -0x48, 0x0,    0x0, 0xde, 0xa8, 0x48, 0x0,
@@ -819,22 +836,22 @@ extern const Ov007ItemLayout g_item_layouts[24] = {
     0x3, 0x5c, 0x9e, 0x0, -0x12,  0x8, 0x5a, 0x80, 0x0,   0x20,   0x8, 0xa6, 0x80, 0x0,  0x20,
 };
 extern const Ov007ItemRow g_item_rows[24] = {
-    {0x1, 0x0, 0x1, 0x1, {0, 0}}, {0x2, 0x0, 0x1, 0x1, {0, 0}}, {0x2, 0x0, 0x1, 0x1, {0, 0}},
-    {0x3, 0x0, 0x1, 0x1, {0, 0}}, {0x3, 0x0, 0x1, 0x1, {0, 0}}, {0x4, 0x1, 0x1, 0x1, {0, 0}},
-    {0x3, 0x0, 0x1, 0x1, {0, 0}}, {0x6, 0x0, 0x1, 0x1, {0, 0}}, {0x7, 0x0, 0x1, 0x1, {0, 0}},
-    {0xa, 0x0, 0x1, 0x1, {0, 0}}, {0x8, 0x0, 0x1, 0x1, {0, 0}}, {0x8, 0x0, 0x1, 0x1, {0, 0}},
-    {0x9, 0x0, 0x1, 0x1, {0, 0}}, {0x9, 0x0, 0x1, 0x1, {0, 0}}, {0xb, 0x2, 0x1, 0x1, {0, 0}},
-    {0xb, 0x2, 0x1, 0x1, {0, 0}}, {0xb, 0x2, 0x1, 0x1, {0, 0}}, {0xc, 0x0, 0x1, 0x0, {0, 0}},
-    {0xc, 0x0, 0x1, 0x0, {0, 0}}, {0xc, 0x0, 0x1, 0x0, {0, 0}}, {0xc, 0x0, 0x1, 0x1, {0, 0}},
-    {0xd, 0x0, 0x1, 0x1, {0, 0}}, {0xe, 0x0, 0x1, 0x0, {0, 0}}, {0xe, 0x0, 0x1, 0x0, {0, 0}},
+    { 0x1, 0x0, 0x1, 0x1, { 0, 0 } }, { 0x2, 0x0, 0x1, 0x1, { 0, 0 } }, { 0x2, 0x0, 0x1, 0x1, { 0, 0 } },
+    { 0x3, 0x0, 0x1, 0x1, { 0, 0 } }, { 0x3, 0x0, 0x1, 0x1, { 0, 0 } }, { 0x4, 0x1, 0x1, 0x1, { 0, 0 } },
+    { 0x3, 0x0, 0x1, 0x1, { 0, 0 } }, { 0x6, 0x0, 0x1, 0x1, { 0, 0 } }, { 0x7, 0x0, 0x1, 0x1, { 0, 0 } },
+    { 0xa, 0x0, 0x1, 0x1, { 0, 0 } }, { 0x8, 0x0, 0x1, 0x1, { 0, 0 } }, { 0x8, 0x0, 0x1, 0x1, { 0, 0 } },
+    { 0x9, 0x0, 0x1, 0x1, { 0, 0 } }, { 0x9, 0x0, 0x1, 0x1, { 0, 0 } }, { 0xb, 0x2, 0x1, 0x1, { 0, 0 } },
+    { 0xb, 0x2, 0x1, 0x1, { 0, 0 } }, { 0xb, 0x2, 0x1, 0x1, { 0, 0 } }, { 0xc, 0x0, 0x1, 0x0, { 0, 0 } },
+    { 0xc, 0x0, 0x1, 0x0, { 0, 0 } }, { 0xc, 0x0, 0x1, 0x0, { 0, 0 } }, { 0xc, 0x0, 0x1, 0x1, { 0, 0 } },
+    { 0xd, 0x0, 0x1, 0x1, { 0, 0 } }, { 0xe, 0x0, 0x1, 0x0, { 0, 0 } }, { 0xe, 0x0, 0x1, 0x0, { 0, 0 } },
 };
 extern const Ov007HitBox g_item_hit_boxes[15] = {
-    {{0, 0, 0, 0}, 0x0, 0x0, 0x0, 0x0},       {{0, 0, 0, 0}, -0x38, -0x14, 0x38, 0x14},
-    {{0, 0, 0, 0}, -0x20, -0x14, 0x20, 0x14}, {{0, 0, 0, 0}, -0x14, -0x14, 0x14, 0x14},
-    {{0, 0, 0, 0}, -0x28, -0x8, 0x28, 0x8},   {{0, 0, 0, 0}, -0x14, -0x14, 0x14, 0x14},
-    {{0, 0, 0, 0}, -0x14, -0x14, 0x14, 0x14}, {{0, 0, 0, 0}, -0x20, -0x10, 0x20, 0x10},
-    {{0, 0, 0, 0}, -0x10, -0x10, 0x10, 0x10}, {{0, 0, 0, 0}, -0x1c, -0x10, 0x1c, 0x10},
-    {{0, 0, 0, 0}, -0x3c, -0x10, 0x3c, 0x10}, {{0, 0, 0, 0}, -0x24, -0x18, 0x24, 0x18},
-    {{0, 0, 0, 0}, -0x24, -0x12, 0x24, 0x12}, {{0, 0, 0, 0}, -0x40, -0x12, 0x40, 0x12},
-    {{0, 0, 0, 0}, -0x24, -0x14, 0x24, 0x14},
+    { { 0, 0, 0, 0 }, 0x0, 0x0, 0x0, 0x0 },       { { 0, 0, 0, 0 }, -0x38, -0x14, 0x38, 0x14 },
+    { { 0, 0, 0, 0 }, -0x20, -0x14, 0x20, 0x14 }, { { 0, 0, 0, 0 }, -0x14, -0x14, 0x14, 0x14 },
+    { { 0, 0, 0, 0 }, -0x28, -0x8, 0x28, 0x8 },   { { 0, 0, 0, 0 }, -0x14, -0x14, 0x14, 0x14 },
+    { { 0, 0, 0, 0 }, -0x14, -0x14, 0x14, 0x14 }, { { 0, 0, 0, 0 }, -0x20, -0x10, 0x20, 0x10 },
+    { { 0, 0, 0, 0 }, -0x10, -0x10, 0x10, 0x10 }, { { 0, 0, 0, 0 }, -0x1c, -0x10, 0x1c, 0x10 },
+    { { 0, 0, 0, 0 }, -0x3c, -0x10, 0x3c, 0x10 }, { { 0, 0, 0, 0 }, -0x24, -0x18, 0x24, 0x18 },
+    { { 0, 0, 0, 0 }, -0x24, -0x12, 0x24, 0x12 }, { { 0, 0, 0, 0 }, -0x40, -0x12, 0x40, 0x12 },
+    { { 0, 0, 0, 0 }, -0x24, -0x14, 0x24, 0x14 },
 };

@@ -16,7 +16,7 @@ enum DaOwlCAssetId {
 
 #define OWL_POS_SHIFT 3
 
-int s_owl_rider_offset[3] = {0, 0xfffe0000, 0};
+int s_owl_rider_offset[3] = { 0, 0xfffe0000, 0 };
 #include "game/actors/npc/hoot.h"
 #include "nitro/fx/fx_trigonometry.h"
 #include "engine/file/shared_file_ref.h"
@@ -43,7 +43,9 @@ struct OwlState {
     int (daOwl_c::*main)();
 
     OwlState(int (daOwl_c::*enter_fn)(), int (daOwl_c::*main_fn)())
-        : enter(enter_fn), main(main_fn) {}
+        : enter(enter_fn)
+        , main(main_fn)
+    { }
 };
 
 typedef char OwlStateSizeMustBe0x10[sizeof(OwlState) == 0x10 ? 1 : -1];
@@ -79,21 +81,22 @@ enum {
 
 extern signed char g_current_sublevel;
 extern unsigned char g_current_star_id;
-void play_bank3_sound_at_position(unsigned int a, const Vector3 *pos);
+void play_bank3_sound_at_position(unsigned int a, const Vector3* pos);
 int is_star_collected_in_cur_level(int);
 extern "C" {
-int get_owl_grip_state(void *c);
+int get_owl_grip_state(void* c);
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
 daOwl_c::~daOwl_c()
-{
-}
+{ }
 
-void daOwl_c::try_pick_up_rider() {
+void daOwl_c::try_pick_up_rider()
+{
     Vector3 st;
     Vector3 offset;
     offset.x = s_owl_rider_offset[0];
@@ -102,12 +105,12 @@ void daOwl_c::try_pick_up_rider() {
     md_cc_ac_pos_c.set_pos_relative_to_actor(offset);
     if (md_cc_ac_pos_c.other_owner == 0)
         return;
-    dActor_c *other = dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
+    dActor_c* other = dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
     if (other == 0)
         return;
     if (!is_player_actor(other))
         return;
-    m_rider = (daPly_c *)other;
+    m_rider = (daPly_c*)other;
     st.x = 0;
     st.y = 0;
     st.z = 0;
@@ -124,7 +127,8 @@ void daOwl_c::try_pick_up_rider() {
     change_state(OWL_STATE_CARRY);
 }
 
-int daOwl_c::update_return() {
+int daOwl_c::update_return()
+{
     if (m_owl_scratch == 0) {
         if (m_opacity != 0) {
             m_opacity--;
@@ -152,24 +156,28 @@ int daOwl_c::update_return() {
     return 1;
 }
 
-int daOwl_c::enter_return() {
+int daOwl_c::enter_return()
+{
     m_owl_scratch = 0;
     m_state_timer = 0;
     m_anim_speed = FX32_CONST(2);
-    m_anm_model.set_anim((BCAFile *)g_owl_fly1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_owl_fly1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daOwl_c::update_carrying() {
-    daPly_c *rider;
+int daOwl_c::update_carrying()
+{
+    daPly_c* rider;
 
     if (OWL_TIMER(this) == 1) {
-        m_anm_model.set_anim((BCAFile *)g_owl_fly2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_owl_fly2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
         m_anim_speed = FX32_ONE;
     }
 
     if (OWL_TIMER(this) == 0) {
-        m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_OWL_GLIDE_LV, m_cam_space_pos, 0);
+        m_sound_handle = Sound::play_long(
+                m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_OWL_GLIDE_LV, m_cam_space_pos, 0
+        );
     }
 
     if (OWL_TIMER(this) != 0) {
@@ -185,7 +193,7 @@ int daOwl_c::update_carrying() {
     rider = m_rider;
     if (rider != 0 && (rider)->get_owl_grip_state() == 1) {
         OWL_TIMER(this) = OWL_GRIP_FLAP_FRAMES;
-        m_anm_model.set_anim((BCAFile *)g_owl_fly1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_owl_fly1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     }
 
     approach_angle(&m_prev_angle.x, 0, OWL_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
@@ -212,18 +220,20 @@ int daOwl_c::update_carrying() {
     return 1;
 }
 
-int daOwl_c::enter_carrying() {
+int daOwl_c::enter_carrying()
+{
     m_state_timer = OWL_ENTER_CARRYING_STATE_TIMER_FRAMES;
     m_owl_scratch = 0;
-    m_anm_model.set_anim((BCAFile *)g_owl_fly1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_owl_fly1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anim_speed = FX32_CONST(2);
     return 1;
 }
 
-int daOwl_c::update_hover() {
+int daOwl_c::update_hover()
+{
     if (m_talk_state == TALK_IDLE) {
         if (closest_player() != 0) {
-            daPly_c *player = m_talk_target;
+            daPly_c* player = m_talk_target;
             if (player != 0) {
                 u16 busy = player->m_state_flags & PLAYER_SF_HELD_BY_MESSAGE;
                 if (busy == 0) {
@@ -245,7 +255,8 @@ int daOwl_c::update_hover() {
         m_wander_angle_y = vec3_horz_angle(&m_pos, &m_anchor);
     } else if (OWL_TIMER(this) == 0) {
         m_wander_angle_y = (((u32)random_int_internal(&g_actor_rng.value) >> 8) << 12);
-        m_state_timer = (((u32)random_int_internal(&g_actor_rng.value) >> 8) & OWL_WANDER_RANDOM_MASK) + OWL_UPDATE_HOVER_STATE_TIMER_FRAMES;
+        m_state_timer = (((u32)random_int_internal(&g_actor_rng.value) >> 8) & OWL_WANDER_RANDOM_MASK)
+                + OWL_UPDATE_HOVER_STATE_TIMER_FRAMES;
     }
 
     approach_angle(&m_prev_angle.y, m_wander_angle_y, OWL_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
@@ -255,28 +266,35 @@ int daOwl_c::update_hover() {
     Vector3 unused(0, 0, 0);
 
     m_owl_scratch += OWL_BOB_PHASE_STEP;
-    approach_linear(m_pos.y, m_anchor.y + FX_MUL(FX_SinIdx((u16)(s16)m_owl_scratch >> 4), OWL_BOB_AMPLITUDE), FX32_CONST(3));
+    approach_linear(
+            m_pos.y,
+            m_anchor.y + FX_MUL(FX_SinIdx((u16)(s16)m_owl_scratch >> 4), OWL_BOB_AMPLITUDE),
+            FX32_CONST(3)
+    );
 
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
     MTX_MultVec43(&step, &g_scratch_mtx, &m_speed);
     return 1;
 }
 
-int daOwl_c::enter_hover() {
-    m_anm_model.set_anim((BCAFile *)g_owl_fly_free_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daOwl_c::enter_hover()
+{
+    m_anm_model.set_anim((BCAFile*)g_owl_fly_free_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_wander_angle_y = (((u32)random_int_internal(&g_actor_rng.value) >> 8) << 0xc);
-    m_state_timer = (((u32)random_int_internal(&g_actor_rng.value) >> 8) & OWL_WANDER_RANDOM_MASK) + OWL_UPDATE_HOVER_STATE_TIMER_FRAMES;
+    m_state_timer = (((u32)random_int_internal(&g_actor_rng.value) >> 8) & OWL_WANDER_RANDOM_MASK)
+            + OWL_UPDATE_HOVER_STATE_TIMER_FRAMES;
     m_anim_speed = FX32_ONE;
     return 1;
 }
 
-int daOwl_c::update_talk() {
+int daOwl_c::update_talk()
+{
     if (m_talk_target == 0) {
         change_state(OWL_STATE_HOVER);
         return 1;
     }
 
-    VecFx32 v = *(VecFx32 *)&m_talk_target->m_pos;
+    VecFx32 v = *(VecFx32*)&m_talk_target->m_pos;
     Vector3 w;
     w.x = v.x;
     w.y = v.y;
@@ -295,18 +313,20 @@ int daOwl_c::update_talk() {
     return 1;
 }
 
-int daOwl_c::enter_talk() {
+int daOwl_c::enter_talk()
+{
     m_speed.x = 0;
     m_speed.y = 0;
     m_speed.z = 0;
-    m_anm_model.set_anim((BCAFile *)g_owl_fly_free_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_owl_fly_free_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daOwl_c::update_dormant() {
-    daPly_c *p = closest_player();
+int daOwl_c::update_dormant()
+{
+    daPly_c* p = closest_player();
     if (p != 0 && p->m_climb_clsn != 0) {
-        const Vector3 *player_pos = &p->m_pos;
+        const Vector3* player_pos = &p->m_pos;
         Vector3 pp;
         Vector3 d;
         pp.x = player_pos->x;
@@ -337,20 +357,23 @@ int daOwl_c::update_dormant() {
     return 1;
 }
 
-int daOwl_c::enter_dormant() {
-    m_anm_model.set_anim((BCAFile *)g_owl_fly_free_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daOwl_c::enter_dormant()
+{
+    m_anm_model.set_anim((BCAFile*)g_owl_fly_free_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daOwl_c::change_state(State *state) {
+int daOwl_c::change_state(State* state)
+{
     m_current_state = state;
-    State *s = m_current_state;
+    State* s = m_current_state;
     if (s->m_enter == 0)
         return 1;
     return (this->*(s->m_enter))();
 }
 
-void daOwl_c::update_model_transform() {
+void daOwl_c::update_model_transform()
+{
     Matrix4x3 out;
     Vector3 v;
     vec3_asr(&v, &m_pos, OWL_POS_SHIFT);
@@ -364,8 +387,9 @@ void daOwl_c::update_model_transform() {
     drop_shadow_rad_height(m_shadow_model, m_shadow_mat, FX32_CONST(100), FX32_CONST(800), OWL_SHADOW_ALPHA);
 }
 
-void daOwl_c::follow_rider_matrix() {
-    daPly_c *m;
+void daOwl_c::follow_rider_matrix()
+{
+    daPly_c* m;
     if (m_rider == 0)
         return;
     Vector3 v(0, 0, 0);
@@ -394,8 +418,7 @@ int daOwl_c::cleanup_resources()
 }
 
 void daOwl_c::on_pending_destroy()
-{
-}
+{ }
 
 int daOwl_c::Render()
 {
@@ -409,7 +432,7 @@ int daOwl_c::Behavior()
 {
     dec_if_above0_short(&OWL_TIMER(this));
     {
-        State *o = m_current_state;
+        State* o = m_current_state;
         if (o->m_main != 0) {
             (this->*(o->m_main))();
         }
@@ -419,10 +442,9 @@ int daOwl_c::Behavior()
     m_anm_model.speed = m_anim_speed;
     m_anm_model.Advance();
     {
-        State *m = m_current_state;
-        if ((m == OWL_STATE_TALK || m == OWL_STATE_HOVER ||
-             m == OWL_STATE_RETURN) &&
-            (unsigned short)(m_anm_model.curr_frame >> 0xc) == 0) {
+        State* m = m_current_state;
+        if ((m == OWL_STATE_TALK || m == OWL_STATE_HOVER || m == OWL_STATE_RETURN)
+            && (unsigned short)(m_anm_model.curr_frame >> 0xc) == 0) {
             play_bank3_sound_at_position(NCS_SE_SCT_OWL, &m_cam_space_pos);
         }
     }
@@ -463,10 +485,10 @@ int daOwl_c::Behavior()
 int daOwl_c::init_resources()
 {
     Vector3 v0;
-    void *f;
+    void* f;
 
     f = dExtSimpleModel_c::load_file(g_owl_model_file);
-    m_anm_model.set_file((BMDFile *)f, 1, -1);
+    m_anm_model.set_file((BMDFile*)f, 1, -1);
     m_shadow_model.init_cylinder();
     dExtFrameCtrl_c::load_file(g_owl_fly1_animation_file);
     dExtFrameCtrl_c::load_file(g_owl_fly2_animation_file);
@@ -474,14 +496,16 @@ int daOwl_c::init_resources()
     v0.x = s_owl_rider_offset[0];
     v0.y = s_owl_rider_offset[1];
     v0.z = s_owl_rider_offset[2];
-    md_cc_ac_pos_c.Init(this, v0, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    md_cc_ac_pos_c.Init(
+            this, v0, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0
+    );
 
     m_rider = 0;
     md_cc_ac_pos_c.flags |= DCC_CHAR_MOVEMENT;
     m_terminal_velocity = -FX32_CONST(30);
     m_anim_speed = FX32_ONE;
     m_opacity = OPACITY_MAX;
-    m_with_mesh_clsn.Init(this, FX32_CONST(80), FX32_CONST(100), (Vector316 *)0, 0);
+    m_with_mesh_clsn.Init(this, FX32_CONST(80), FX32_CONST(100), (Vector316*)0, 0);
     change_state(OWL_STATE_DORMANT);
 
     if (g_current_sublevel == SUBLEVEL_BATTAN_KING_MAP) {
@@ -493,7 +517,8 @@ int daOwl_c::init_resources()
     return 1;
 }
 
-daOwl_c *da_owl_c_class_init() {
+daOwl_c* da_owl_c_class_init()
+{
     return new daOwl_c();
 }
 

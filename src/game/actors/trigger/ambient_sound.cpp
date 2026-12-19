@@ -15,7 +15,7 @@ int s_set_se_sound_ids[] = {
 };
 extern int g_waterfall_sounds_disabled[];
 extern int g_current_music_id;
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 extern s8 g_current_sublevel;
 extern u8 g_current_star_id;
 extern u8 g_game_mode;
@@ -23,41 +23,38 @@ extern int g_running_kuppa_script;
 
 int is_star_collected_in_level(s8 level_id, int star_id);
 
-static inline int is_game_mode(int mode) {
+static inline int is_game_mode(int mode)
+{
     return g_game_mode == mode;
 }
 
-static inline int is_kuppa_script_running() {
+static inline int is_kuppa_script_running()
+{
     return g_running_kuppa_script != 0;
 }
 
-daSetSE_c *da_set_se_c_class_init() {
+daSetSE_c* da_set_se_c_class_init()
+{
     return new daSetSE_c();
 }
 
 extern "C" SpawnInfo<daSetSE_c> g_profile_set_se = {
-    da_set_se_c_class_init,
-    0x015e,
-    0x015e,
-    0x64800000,
-    0,
-    0x00001000,
-    0,
-    0,
+    da_set_se_c_class_init, 0x015e, 0x015e, 0x64800000, 0, 0x00001000, 0, 0,
 };
 
 int daSetSE_c::init_resources()
 {
     int disabled;
 
-    if (g_current_sublevel == SUBLEVEL_KAIZOKU_IRIE && (g_current_star_id == 1 || is_star_collected_in_level(COURSE_WATER_LAND, 1) == 0))
+    if (g_current_sublevel == SUBLEVEL_KAIZOKU_IRIE
+        && (g_current_star_id == 1 || is_star_collected_in_level(COURSE_WATER_LAND, 1) == 0))
         return 0;
 
     int soundID = param1 & SET_SE_SOUND_ID_PARAM_MASK;
     param1 = soundID;
 
-    if (is_game_mode(0) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 &&
-        !is_kuppa_script_running())
+    if (is_game_mode(0) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0
+        && !is_kuppa_script_running())
         disabled = 1;
     else
         disabled = 0;
@@ -70,7 +67,7 @@ int daSetSE_c::Behavior()
 {
     u32 effect;
     int music;
-    dCamera_c *cam;
+    dCamera_c* cam;
 
     if (g_waterfall_sounds_disabled[0] != 0)
         return 1;
@@ -79,12 +76,14 @@ int daSetSE_c::Behavior()
     if (effect >= SET_SE_FIRST_AMBIENT_EFFECT && effect <= SET_SE_LAST_AMBIENT_EFFECT) {
         cam = g_camera;
         music = g_current_music_id;
-        if (music == NCS_BGM_FIRE || music == NCS_BGM_MUTEKI || music == NCS_BGM_METAL ||
-            cam->is_underwater())
+        if (music == NCS_BGM_FIRE || music == NCS_BGM_MUTEKI || music == NCS_BGM_METAL
+            || cam->is_underwater())
             return 1;
     }
 
-    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, s_set_se_sound_ids[param1], m_cam_space_pos, 0);
+    m_sound_handle = Sound::play_long(
+            m_sound_handle, NCS_SEQARC_SCENE, s_set_se_sound_ids[param1], m_cam_space_pos, 0
+    );
     return 1;
 }
 
@@ -94,8 +93,7 @@ int daSetSE_c::Render()
 }
 
 void daSetSE_c::on_pending_destroy()
-{
-}
+{ }
 
 int daSetSE_c::cleanup_resources()
 {

@@ -10,7 +10,8 @@ struct daObjKi_Fune_c : dBgActor_c {
     s32 m_sound_handle;
     u16 m_unused_timer;
 
-    virtual ~daObjKi_Fune_c() {}
+    virtual ~daObjKi_Fune_c()
+    { }
     virtual int init_resources();
     virtual int cleanup_resources();
     virtual int Behavior();

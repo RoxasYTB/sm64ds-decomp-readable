@@ -67,11 +67,21 @@ typedef u32 PMLogic;
 #define PM_RESULT_BUSY    1
 #define PM_RESULT_ERROR   2
 
-typedef enum { PM_LCD_TOP = 0, PM_LCD_BOTTOM = 1, PM_LCD_ALL = 2 } PMLCDTarget;
+typedef enum {
+    PM_LCD_TOP = 0,
+    PM_LCD_BOTTOM = 1,
+    PM_LCD_ALL = 2
+} PMLCDTarget;
 
-typedef enum { PM_BACKLIGHT_OFF = 0, PM_BACKLIGHT_ON = 1 } PMBackLightSwitch;
+typedef enum {
+    PM_BACKLIGHT_OFF = 0,
+    PM_BACKLIGHT_ON = 1
+} PMBackLightSwitch;
 
-typedef enum { PM_LCD_POWER_OFF = 0, PM_LCD_POWER_ON = 1 } PMLCDPower;
+typedef enum {
+    PM_LCD_POWER_OFF = 0,
+    PM_LCD_POWER_ON = 1
+} PMLCDPower;
 
 typedef enum {
     PM_LED_NONE = 0,
@@ -99,39 +109,39 @@ typedef enum {
     PM_LED_PATTERN_WIRELESS = 15
 } PMLEDPattern;
 
-typedef void (*PMCallback)(u32 result, void *arg);
+typedef void (*PMCallback)(u32 result, void* arg);
 
 typedef struct {
     int lock;
     PMCallback callback;
-    void *callbackArg;
-    void *work;
+    void* callbackArg;
+    void* work;
 } PMiWork;
 extern PMiWork PMi_Work;
 
 typedef struct {
     u16 flag;
     u16 padding;
-    u16 *buffer;
+    u16* buffer;
 } PMData16;
 extern PMData16 PMi_RegisterBuffer[PMIC_REG_NUMS];
 
 void PM_Init(void);
-u32 PM_SendUtilityCommandAsync(u32, PMCallback, void *);
-u32 PMi_ReadRegisterAsync(u16, u16 *, PMCallback, void *);
-u32 PMi_ReadRegister(u16, u16 *);
-u32 PMi_SetLEDAsync(PMLEDStatus, PMCallback, void *);
+u32 PM_SendUtilityCommandAsync(u32, PMCallback, void*);
+u32 PMi_ReadRegisterAsync(u16, u16*, PMCallback, void*);
+u32 PMi_ReadRegister(u16, u16*);
+u32 PMi_SetLEDAsync(PMLEDStatus, PMCallback, void*);
 u32 PMi_SetLED(PMLEDStatus);
-u32 PM_SetBackLightAsync(PMLCDTarget, PMBackLightSwitch, PMCallback, void *);
+u32 PM_SetBackLightAsync(PMLCDTarget, PMBackLightSwitch, PMCallback, void*);
 u32 PM_SetBackLight(PMLCDTarget, PMBackLightSwitch);
-u32 PM_ForceToPowerOffAsync(PMCallback, void *);
+u32 PM_ForceToPowerOffAsync(PMCallback, void*);
 u32 PM_ForceToPowerOff(void);
-u32 PM_GetBackLight(PMBackLightSwitch *, PMBackLightSwitch *);
+u32 PM_GetBackLight(PMBackLightSwitch*, PMBackLightSwitch*);
 void PM_GoSleepMode(PMWakeUpTrigger, PMLogic, u16);
 int PMi_SetLCDPower(PMLCDPower, PMLEDStatus, int, int);
 int PM_SetLCDPower(PMLCDPower);
 PMLCDPower PM_GetLCDPower(void);
-u32 PMi_SendLEDPatternCommandAsync(PMLEDPattern, PMCallback, void *);
+u32 PMi_SendLEDPatternCommandAsync(PMLEDPattern, PMCallback, void*);
 u32 PMi_SendLEDPatternCommand(PMLEDPattern);
 
 #ifdef __cplusplus

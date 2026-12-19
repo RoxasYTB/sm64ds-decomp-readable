@@ -14,7 +14,8 @@ struct daObjCannonShutter_c : dBgActor_c {
     u8 m_open_phase;
     u8 m_cannon_open;
 
-    virtual ~daObjCannonShutter_c() {}
+    virtual ~daObjCannonShutter_c()
+    { }
 
     int Behavior();
     int cleanup_resources();
@@ -23,8 +24,7 @@ struct daObjCannonShutter_c : dBgActor_c {
     void start_opening();
 };
 
-typedef char
-    DaObjCannonShutterCSizeMustBe0x330[sizeof(daObjCannonShutter_c) == 0x330 ? 1 : -1];
+typedef char DaObjCannonShutterCSizeMustBe0x330[sizeof(daObjCannonShutter_c) == 0x330 ? 1 : -1];
 
 #endif
 

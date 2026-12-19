@@ -3,6 +3,7 @@
 
 #pragma long_calls on
 
-void tween_free(void *block) {
+void tween_free(void* block)
+{
     menu_mem_free(block);
 }

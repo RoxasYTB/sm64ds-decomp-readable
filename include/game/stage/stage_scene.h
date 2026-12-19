@@ -39,11 +39,11 @@ struct dExtAnmTexSRT_c;
 #include "engine/render/graphics_callback.h"
 
 struct StageArea {
-    struct dExtAnmTexSRT_c *m_transformer;
+    struct dExtAnmTexSRT_c* m_transformer;
 
     u8 m_showing;
     u8 pad_05[0x3];
-    void *m_block_list;
+    void* m_block_list;
 };
 
 typedef char StageAreaSizeMustBe0xc[sizeof(struct StageArea) == 0xc ? 1 : -1];
@@ -55,11 +55,11 @@ struct dScStage_c : dScene_c {
 
     dPa_c m_particle;
     dExtSimpleModel_c m_model;
-    StageArea m_areas[8];               
+    StageArea m_areas[8];
     dBgW_Kc m_mesh_collider;
 
     Fog m_fog[2];
-    dExtSimpleModel_c *m_skybox_model;
+    dExtSimpleModel_c* m_skybox_model;
 
     virtual ~dScStage_c();
 
@@ -82,7 +82,7 @@ struct dScStage_c : dScene_c {
 
     void check_input();
 
-    static void load_clsn_and_objects(LVLOverlay &ovl, u32 param, dBgW_Kc &mc);
+    static void load_clsn_and_objects(LVLOverlay& ovl, u32 param, dBgW_Kc& mc);
     static void render_vs_mode_new_star();
     static void render_vs_mode_countdown();
     static void render_bouncing_arrows();

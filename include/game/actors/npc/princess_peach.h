@@ -21,10 +21,10 @@ struct daPeach_c : dActor_c {
         StateFunc init;
         StateFunc behavior;
     };
-    StateEntry *m_state;
+    StateEntry* m_state;
     s32 m_state_value;
     u32 m_fire_variant;
-    daPly_c *m_talk_player;
+    daPly_c* m_talk_player;
     s16 m_look_vert_angle;
     s16 m_look_horz_angle;
     s16 m_target_look_vert_angle;
@@ -32,7 +32,8 @@ struct daPeach_c : dActor_c {
     u8 m_talk_state;
     u8 m_pad369[0x3];
 
-    virtual ~daPeach_c() {}
+    virtual ~daPeach_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();
@@ -52,7 +53,7 @@ struct daPeach_c : dActor_c {
     int State4();
 
     void update_look_at();
-    void update_ground_collision(dBgCh_Actr *collision);
+    void update_ground_collision(dBgCh_Actr* collision);
     int is_touching_player();
     void update_model();
     void call_state_behavior();
@@ -60,7 +61,6 @@ struct daPeach_c : dActor_c {
     void set_state(int state);
 };
 
-typedef char DaPeachCSizeMustBe0x36c[
-    sizeof(daPeach_c) == 0x36c ? 1 : -1];
+typedef char DaPeachCSizeMustBe0x36c[sizeof(daPeach_c) == 0x36c ? 1 : -1];
 
 #endif

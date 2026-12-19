@@ -1,4 +1,7 @@
-enum DAObjWcObj05AssetId { ASSET_WC_OBJ05_BMD = 0x06d3, ASSET_WC_OBJ05_KCL = 0x06d4 };
+enum DAObjWcObj05AssetId {
+    ASSET_WC_OBJ05_BMD = 0x06d3,
+    ASSET_WC_OBJ05_KCL = 0x06d4
+};
 
 #include "game/game_common.h"
 #include "game/actors/platform/wet_dry_cage_lift.h"
@@ -25,28 +28,32 @@ extern ModelFile g_wc_obj05_model_file;
 extern ClsnFile g_wc_obj05_collision_file;
 extern CLPSBlock s_obj_wc_obj05_clps;
 
-daObjWc_Obj05_c *da_obj_wc_obj05_c_class_init() {
+daObjWc_Obj05_c* da_obj_wc_obj05_c_class_init()
+{
     return new daObjWc_Obj05_c();
 }
 
 #pragma long_calls on
-void daObjWc_Obj05_c::StoodOnCallback(void *collider, daObjWc_Obj05_c *self, dActor_c *other) {
+void daObjWc_Obj05_c::StoodOnCallback(void* collider, daObjWc_Obj05_c* self, dActor_c* other)
+{
     self->on_stood_on(other);
 }
 #pragma long_calls off
 
-void daObjWc_Obj05_c::on_stood_on(dActor_c *other) {
+void daObjWc_Obj05_c::on_stood_on(dActor_c* other)
+{
     unsigned char ok = other->actorID == ACTOR_PLAYER;
     if (ok)
         m_player_on_top = 1;
 }
 
-s32 daObjWc_Obj05_c::init_resources() {
-    BMDFile *f = dExtSimpleModel_c::load_file(g_wc_obj05_model_file);
+s32 daObjWc_Obj05_c::init_resources()
+{
+    BMDFile* f = dExtSimpleModel_c::load_file(g_wc_obj05_model_file);
     m_model.set_file(f, 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
-    KCLFile *mc = dBgW_Kc::load_file(g_wc_obj05_collision_file);
+    KCLFile* mc = dBgW_Kc::load_file(g_wc_obj05_collision_file);
     m_mesh_collider.set_file(mc, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_wc_obj05_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
@@ -61,48 +68,53 @@ s32 daObjWc_Obj05_c::init_resources() {
     return 1;
 }
 
-s32 daObjWc_Obj05_c::Behavior() {
+s32 daObjWc_Obj05_c::Behavior()
+{
     m_mesh_collider.set_clip_radius(FX32_CONST(592));
 
     switch (m_state) {
-    case STATE_WAIT_PLAYER:
-        if (m_player_on_top != 0) {
-            if (m_prev_player_on_top == 0) {
-                m_state++;
+        case STATE_WAIT_PLAYER:
+            if (m_player_on_top != 0) {
+                if (m_prev_player_on_top == 0) {
+                    m_state++;
+                }
             }
-        }
-        m_prev_player_on_top = m_player_on_top;
-        break;
-    case STATE_DESCEND: {
-        m_pos.y -= FX32_CONST(20);
-        m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, m_cam_space_pos, 0);
-        {
-            int v = m_rest_pos_y - FX32_CONST(2600);
-            if (m_pos.y <= v) {
-                m_pos.y = v;
-                m_state++;
-                m_dwell_timer = 0;
+            m_prev_player_on_top = m_player_on_top;
+            break;
+        case STATE_DESCEND: {
+            m_pos.y -= FX32_CONST(20);
+            m_sound_handle = Sound::play_long(
+                    m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, m_cam_space_pos, 0
+            );
+            {
+                int v = m_rest_pos_y - FX32_CONST(2600);
+                if (m_pos.y <= v) {
+                    m_pos.y = v;
+                    m_state++;
+                    m_dwell_timer = 0;
+                }
             }
+            break;
         }
-        break;
-    }
-    case STATE_DWELL_THEN_RISE: {
-        if (m_dwell_timer >= CAGE_LIFT_DWELL_FRAMES) {
-            int snd = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, m_cam_space_pos, 0);
-            m_sound_handle = snd;
-            m_pos.y += FX32_CONST(10);
-            if (m_pos.y >= m_rest_pos_y) {
-                m_pos.y = m_rest_pos_y;
-                m_state = STATE_WAIT_PLAYER;
-                m_dwell_timer = 0;
+        case STATE_DWELL_THEN_RISE: {
+            if (m_dwell_timer >= CAGE_LIFT_DWELL_FRAMES) {
+                int snd = Sound::play_long(
+                        m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, m_cam_space_pos, 0
+                );
+                m_sound_handle = snd;
+                m_pos.y += FX32_CONST(10);
+                if (m_pos.y >= m_rest_pos_y) {
+                    m_pos.y = m_rest_pos_y;
+                    m_state = STATE_WAIT_PLAYER;
+                    m_dwell_timer = 0;
+                }
+            } else {
+                m_dwell_timer++;
             }
-        } else {
-            m_dwell_timer++;
+            break;
         }
-        break;
-    }
-    case STATE_PARKED:
-        break;
+        case STATE_PARKED:
+            break;
     }
 
     update_model_pos_and_rot_y();
@@ -114,12 +126,14 @@ s32 daObjWc_Obj05_c::Behavior() {
     return 1;
 }
 
-s32 daObjWc_Obj05_c::Render() {
+s32 daObjWc_Obj05_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjWc_Obj05_c::cleanup_resources() {
+s32 daObjWc_Obj05_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
@@ -132,4 +146,5 @@ ModelFile g_wc_obj05_model_file(ASSET_WC_OBJ05_BMD);
 ClsnFile g_wc_obj05_collision_file(ASSET_WC_OBJ05_KCL);
 
 extern "C" SpawnInfo<daObjWc_Obj05_c> g_profile_wc_obj05 = {
-    da_obj_wc_obj05_c_class_init, 99, 275, 0x00000002, 0x00000000, 0x00250000, 0x02000000, 0x02000000};
+    da_obj_wc_obj05_c_class_init, 99, 275, 0x00000002, 0x00000000, 0x00250000, 0x02000000, 0x02000000
+};

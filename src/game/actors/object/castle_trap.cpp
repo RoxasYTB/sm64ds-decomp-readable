@@ -1,4 +1,7 @@
-enum DAObjC1TrapAssetId { ASSET_C1_TRAP_BMD = 0x05af, ASSET_C1_TRAP_KCL = 0x05b0 };
+enum DAObjC1TrapAssetId {
+    ASSET_C1_TRAP_BMD = 0x05af,
+    ASSET_C1_TRAP_KCL = 0x05b0
+};
 
 #include "game/actors/object/castle_trap.h"
 #include "game/actor/spawn_params.h"
@@ -49,24 +52,27 @@ enum DaObjC1TrapCState {
     C1_TRAP_STATE_HELD_OPEN = 4,
 };
 
-daObjC1_Trap_c *da_obj_c1_trap_c_class_init() {
+daObjC1_Trap_c* da_obj_c1_trap_c_class_init()
+{
     return new daObjC1_Trap_c();
 }
 
-extern "C" SpawnInfo<daObjC1_Trap_c> g_profile_c1_trap = {
-    da_obj_c1_trap_c_class_init, 0x0024, 0x0143, 0, 0, 0x001f4000, 0, 0};
+extern "C" SpawnInfo<daObjC1_Trap_c> g_profile_c1_trap
+        = { da_obj_c1_trap_c_class_init, 0x0024, 0x0143, 0, 0, 0x001f4000, 0, 0 };
 
-void daObjC1_Trap_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
-    static_cast<daObjC1_Trap_c *>(owner)->on_collision(*other);
+void daObjC1_Trap_c::StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other)
+{
+    static_cast<daObjC1_Trap_c*>(owner)->on_collision(*other);
 }
 
-void daObjC1_Trap_c::on_collision(dActor_c &other) {
-    daObjC1_Trap_c *spawner;
+void daObjC1_Trap_c::on_collision(dActor_c& other)
+{
+    daObjC1_Trap_c* spawner;
     u32 spawner_id;
     Vector3 other_pos;
     Vector3 spawner_pos;
-    const Vector3 *other_position;
-    const Vector3 *spawner_position;
+    const Vector3* other_position;
+    const Vector3* spawner_position;
     s16 angle;
     s16 relative_angle;
     s32 distance;
@@ -81,7 +87,7 @@ void daObjC1_Trap_c::on_collision(dActor_c &other) {
     spawner_id = m_spawner_id;
     if (spawner_id == 0)
         return;
-    spawner = (daObjC1_Trap_c *)dActor_c::find_with_id(spawner_id);
+    spawner = (daObjC1_Trap_c*)dActor_c::find_with_id(spawner_id);
     if (!spawner)
         return;
     isPlayer = (other.actorID == ACTOR_PLAYER);
@@ -105,7 +111,8 @@ void daObjC1_Trap_c::on_collision(dActor_c &other) {
         spawner->m_trap_active = 1;
 }
 
-int daObjC1_Trap_c::init_resources() {
+int daObjC1_Trap_c::init_resources()
+{
     m_trap_active = 0;
     m_spawner_id = 0;
 
@@ -116,7 +123,7 @@ int daObjC1_Trap_c::init_resources() {
         int x;
         int y;
         int z;
-        daObjC1_Trap_c *spawned;
+        daObjC1_Trap_c* spawned;
 
         m_is_spawner = 1;
         m_player_dist = 0;
@@ -129,7 +136,7 @@ int daObjC1_Trap_c::init_resources() {
         position.x = x;
         position.y = y;
         position.z = z;
-        spawned = (daObjC1_Trap_c *)dActor_c::spawn(ACTOR_C1_TRAP, 0, position, &m_angle, m_area_id, -1);
+        spawned = (daObjC1_Trap_c*)dActor_c::spawn(ACTOR_C1_TRAP, 0, position, &m_angle, m_area_id, -1);
         spawned->m_spawner_id = unique_id;
 
         sinAngle = FX_SinIdx((u16)m_angle.y >> 4);
@@ -140,7 +147,7 @@ int daObjC1_Trap_c::init_resources() {
         position.x = x;
         position.y = y;
         position.z = z;
-        spawned = (daObjC1_Trap_c *)dActor_c::spawn(ACTOR_C1_TRAP, 1, position, &m_angle, m_area_id, -1);
+        spawned = (daObjC1_Trap_c*)dActor_c::spawn(ACTOR_C1_TRAP, 1, position, &m_angle, m_area_id, -1);
         spawned->m_spawner_id = unique_id;
         return 1;
     }
@@ -149,8 +156,13 @@ int daObjC1_Trap_c::init_resources() {
     m_door_model.set_file(dExtSimpleModel_c::load_file(g_c1_trap_model_file), 1, -1);
     update_model_transform();
     update_collision_transform();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(g_c1_trap_collision_file), m_door_mat, FX32_CONST(1.0), m_angle.y,
-                          s_obj_c1_trap_clps);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(g_c1_trap_collision_file),
+            m_door_mat,
+            FX32_CONST(1.0),
+            m_angle.y,
+            s_obj_c1_trap_clps
+    );
     m_mesh_collider.set_stood_on_callback(daObjC1_Trap_c::StoodOnCallback);
     m_mesh_collider.Enable(this);
     m_open_speed = 0;
@@ -162,26 +174,29 @@ int daObjC1_Trap_c::init_resources() {
     return 1;
 }
 
-int daObjC1_Trap_c::Behavior() {
+int daObjC1_Trap_c::Behavior()
+{
     if (m_is_spawner) {
         m_player_dist = dist_to_c_player();
         return 1;
     }
 
-    trap_state *states = &s_c1_trap_states.state0;
+    trap_state* states = &s_c1_trap_states.state0;
     (this->*states[m_state])();
     update_model_transform();
     update_collision_transform();
     return 1;
 }
 
-int daObjC1_Trap_c::Render() {
+int daObjC1_Trap_c::Render()
+{
     if (!m_is_spawner)
         m_door_model.Render(0);
     return 1;
 }
 
-int daObjC1_Trap_c::cleanup_resources() {
+int daObjC1_Trap_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     if ((param1 & C1_TRAP_KIND_PARAM_MASK) != C1_TRAP_KIND_SPAWNER) {
@@ -191,7 +206,8 @@ int daObjC1_Trap_c::cleanup_resources() {
     return 1;
 }
 
-void daObjC1_Trap_c::update_model_transform() {
+void daObjC1_Trap_c::update_model_transform()
+{
     int sinZ = FX_SinIdx((u16)m_angle.z >> 4);
     int cosY = FX_CosIdx((u16)m_angle.y >> 4);
     int sinY = FX_SinIdx((u16)m_angle.y >> 4);
@@ -208,7 +224,8 @@ void daObjC1_Trap_c::update_model_transform() {
     m_door_model.mat4x3 = g_scratch_mtx;
 }
 
-void daObjC1_Trap_c::update_collision_transform() {
+void daObjC1_Trap_c::update_collision_transform()
+{
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
     matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, m_angle.z);
@@ -216,20 +233,22 @@ void daObjC1_Trap_c::update_collision_transform() {
     m_mesh_collider.Transform(m_door_mat, m_angle.y);
 }
 
-daObjC1_Trap_c *daObjC1_Trap_c::get_spawner() {
+daObjC1_Trap_c* daObjC1_Trap_c::get_spawner()
+{
     if (m_spawner_id == 0) {
         mark_for_destruction();
         return 0;
     }
 
-    daObjC1_Trap_c *spawner = (daObjC1_Trap_c *)dActor_c::find_with_id(m_spawner_id);
+    daObjC1_Trap_c* spawner = (daObjC1_Trap_c*)dActor_c::find_with_id(m_spawner_id);
     if (!spawner)
         mark_for_destruction();
     return spawner;
 }
 
-void daObjC1_Trap_c::state_closed() {
-    daPly_c *player = closest_player();
+void daObjC1_Trap_c::state_closed()
+{
+    daPly_c* player = closest_player();
     if (!player)
         return;
     if (player->is_entering_level()) {
@@ -238,15 +257,16 @@ void daObjC1_Trap_c::state_closed() {
     }
 
     m_open_speed = C1_TRAP_OPEN_SPEED_START;
-    daObjC1_Trap_c *spawner = get_spawner();
+    daObjC1_Trap_c* spawner = get_spawner();
     if (!spawner || !spawner->m_trap_active)
         return;
     m_state = C1_TRAP_STATE_OPENING;
     Sound::play_bank3(NCS_SE_SCT_OTOSHIANA, m_cam_space_pos);
 }
 
-void daObjC1_Trap_c::state_opening() {
-    daObjC1_Trap_c *spawner = get_spawner();
+void daObjC1_Trap_c::state_opening()
+{
+    daObjC1_Trap_c* spawner = get_spawner();
     if (!spawner)
         return;
 
@@ -259,13 +279,15 @@ void daObjC1_Trap_c::state_opening() {
     }
 }
 
-void daObjC1_Trap_c::state_open() {
-    daObjC1_Trap_c *spawner = get_spawner();
+void daObjC1_Trap_c::state_open()
+{
+    daObjC1_Trap_c* spawner = get_spawner();
     if (spawner && !spawner->m_trap_active)
         m_state = C1_TRAP_STATE_CLOSING;
 }
 
-void daObjC1_Trap_c::state_closing() {
+void daObjC1_Trap_c::state_closing()
+{
     m_angle.z += DEG(5.625);
     if (m_angle.z > 0) {
         m_angle.z = 0;
@@ -273,13 +295,14 @@ void daObjC1_Trap_c::state_closing() {
     }
 }
 
-void daObjC1_Trap_c::state_held_open() {
+void daObjC1_Trap_c::state_held_open()
+{
     m_angle.z = -C1_TRAP_HELD_OPEN_ANGLE;
 }
 
 ModelFile g_c1_trap_model_file(ASSET_C1_TRAP_BMD);
 ClsnFile g_c1_trap_collision_file(ASSET_C1_TRAP_KCL);
 TrapStateRec s_c1_trap_states = {
-    &daObjC1_Trap_c::state_closed,  &daObjC1_Trap_c::state_opening,  &daObjC1_Trap_c::state_open,
+    &daObjC1_Trap_c::state_closed,  &daObjC1_Trap_c::state_opening,   &daObjC1_Trap_c::state_open,
     &daObjC1_Trap_c::state_closing, &daObjC1_Trap_c::state_held_open,
 };

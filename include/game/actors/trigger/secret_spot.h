@@ -8,20 +8,21 @@
 struct daSCoin_c : dActor_c {
     dCcAc_c md_cc_ac_c;
     s32 m_leader_unique_id;
-    u8  pad_10c[0x1];
-    u8  mStarID;
-    u8  m_group_id;
-    u8  m_group_role;
-    u8  m_collected_count;
-    u8  m_clsn_disabled;
-    u8  m_block_scan_done;
-    u8  m_death_timer;
+    u8 pad_10c[0x1];
+    u8 mStarID;
+    u8 m_group_id;
+    u8 m_group_role;
+    u8 m_collected_count;
+    u8 m_clsn_disabled;
+    u8 m_block_scan_done;
+    u8 m_death_timer;
 
-    virtual ~daSCoin_c() {}
+    virtual ~daSCoin_c()
+    { }
 
-    virtual s32  init_resources();
-    virtual s32  cleanup_resources();
-    virtual s32  Behavior();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
 
     void collect();
     void link_to_block();

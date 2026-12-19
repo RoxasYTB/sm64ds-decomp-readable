@@ -18,7 +18,8 @@ struct daObjAbuku_c : dActor_c {
     virtual s32 init_resources();
     virtual s32 Behavior();
 
-    virtual ~daObjAbuku_c() {}
+    virtual ~daObjAbuku_c()
+    { }
 };
 
 typedef char DaObjAbukuCSizeMustBe0x114[sizeof(daObjAbuku_c) == 0x114 ? 1 : -1];

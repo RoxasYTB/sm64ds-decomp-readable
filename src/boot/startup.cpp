@@ -7,7 +7,8 @@ extern "C" {
 extern void put_startup_newlines(void);
 extern void register_card_pulled_out_callback(void);
 
-void NitroStartUp(void) {
+void NitroStartUp(void)
+{
     OS_Init();
     put_startup_newlines();
     register_card_pulled_out_callback();

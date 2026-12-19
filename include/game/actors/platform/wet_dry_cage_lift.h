@@ -21,15 +21,16 @@ struct daObjWc_Obj05_c : dBgActor_c {
     u8 m_state;
     u8 pad_32d[0x3];
 
-    virtual ~daObjWc_Obj05_c() {}
+    virtual ~daObjWc_Obj05_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void on_stood_on(dActor_c *);
-    static void StoodOnCallback(void *, daObjWc_Obj05_c *, dActor_c *);
+    void on_stood_on(dActor_c*);
+    static void StoodOnCallback(void*, daObjWc_Obj05_c*, dActor_c*);
 };
 
 typedef char DaObjWcObj05CSizeMustBe0x330[sizeof(daObjWc_Obj05_c) == 0x330 ? 1 : -1];

@@ -40,11 +40,13 @@ extern const s32 s_flamethrower_segment_offsets_z[12] = {
     0x950b0, 0xa7378, 0xb9640, 0xcb908, 0xddbd0, 0xefe98,
 };
 
-daObjFlamethrower_c *da_obj_flamethrower_c_class_init() {
+daObjFlamethrower_c* da_obj_flamethrower_c_class_init()
+{
     return new daObjFlamethrower_c;
 }
 
-int daObjFlamethrower_c::init_resources() {
+int daObjFlamethrower_c::init_resources()
+{
     int count;
     int i;
     int im1;
@@ -76,14 +78,16 @@ int daObjFlamethrower_c::init_resources() {
         }
         {
             short segment_size = s_flamethrower_segment_scales[i];
-            m_colliders[i].Init(m_flame_positions[i], segment_size * RADIUS_MUL,
-                               segment_size * HEIGHT_MUL, CLSN_FLAGS, 0);
+            m_colliders[i].Init(
+                    m_flame_positions[i], segment_size * RADIUS_MUL, segment_size * HEIGHT_MUL, CLSN_FLAGS, 0
+            );
         }
     }
     return 1;
 }
 
-int daObjFlamethrower_c::Behavior() {
+int daObjFlamethrower_c::Behavior()
+{
     int count;
     int i;
     int im1;
@@ -95,10 +99,10 @@ int daObjFlamethrower_c::Behavior() {
     Vector3 next_pos;
     int hidden;
     u32 id;
-    dActor_c *other;
+    dActor_c* other;
     int isPlayer;
     s16 ang;
-    u8 *active;
+    u8* active;
 
     count = SEGMENTS;
     if (g_current_sublevel == BIG_BOOS_HAUNT)
@@ -109,26 +113,26 @@ int daObjFlamethrower_c::Behavior() {
         count = SEGMENTS;
 
     switch (m_state) {
-    case 0:
-        if (m_active_flames != 0) {
-            active = &m_active_flames;
-            *active = (*active - 1);
-        }
-        if (dec_if_above0_short(&m_timer) == 0) {
-            m_state = 1;
-            m_timer = PHASE_FRAMES;
-        }
-        break;
-    case 1:
-        if (m_active_flames < (count - 1)) {
-            active = &m_active_flames;
-            *active = (*active + 1);
-        }
-        if (dec_if_above0_short(&m_timer) == 0) {
-            m_state = 0;
-            m_timer = PHASE_FRAMES;
-        }
-        break;
+        case 0:
+            if (m_active_flames != 0) {
+                active = &m_active_flames;
+                *active = (*active - 1);
+            }
+            if (dec_if_above0_short(&m_timer) == 0) {
+                m_state = 1;
+                m_timer = PHASE_FRAMES;
+            }
+            break;
+        case 1:
+            if (m_active_flames < (count - 1)) {
+                active = &m_active_flames;
+                *active = (*active + 1);
+            }
+            if (dec_if_above0_short(&m_timer) == 0) {
+                m_state = 0;
+                m_timer = PHASE_FRAMES;
+            }
+            break;
     }
 
     if (m_active_flames != 0) {
@@ -181,7 +185,7 @@ int daObjFlamethrower_c::Behavior() {
                     else
                         isPlayer = 0;
                     if (isPlayer != 0)
-                        ((daPly_c *)other)->burn();
+                        ((daPly_c*)other)->burn();
                 }
             }
             part = m_flame_positions[i];
@@ -189,13 +193,15 @@ int daObjFlamethrower_c::Behavior() {
             if ((param1 & KIND_MASK) != ALT_PARAM) {
                 ang = s_flamethrower_segment_scales[i];
                 Particle::System::new_flamethrower_blue_a(part.x, part.y, part.z, ang, 0);
-                Particle::System::new_flamethrower_blue_b(part.x, part.y, part.z, ang,
-                                                       s_flamethrower_segment_scales_b[i]);
+                Particle::System::new_flamethrower_blue_b(
+                        part.x, part.y, part.z, ang, s_flamethrower_segment_scales_b[i]
+                );
             } else {
                 ang = s_flamethrower_segment_scales[i];
                 Particle::System::new_flamethrower_red_a(part.x, part.y, part.z, ang, 0);
-                Particle::System::new_flamethrower_red_b(part.x, part.y, part.z, ang,
-                                                      s_flamethrower_segment_scales_b[i]);
+                Particle::System::new_flamethrower_red_b(
+                        part.x, part.y, part.z, ang, s_flamethrower_segment_scales_b[i]
+                );
             }
         }
     }

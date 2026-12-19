@@ -52,7 +52,7 @@ struct UnknownVsPlayer {
     s32 m_speed;
     s32 m_max_speed;
     s32 m_vert_speed;
-    s32 m_material_color;               
+    s32 m_material_color;
     u32 m_particle_handle;
     s16 m_angle_y;
     u8 m_player_no;
@@ -86,7 +86,7 @@ struct UnknownVsPlayer {
     int is_idle();
     int start_idle();
 
-    int update_camera(Vector3 *at, Vector3 *pos);
+    int update_camera(Vector3* at, Vector3* pos);
     void start_run_off_stage();
     int is_at_exit();
     void restore_bone_translations();
@@ -99,7 +99,11 @@ struct UnknownVsPlayer {
 typedef char UnknownVsPlayerSizeMustBe0x158[sizeof(UnknownVsPlayer) == 0x158 ? 1 : -1];
 
 struct dEntObj_c : dBase_c {
-    enum SceneState { STATE_IDLE = 0, STATE_WAIT_FOR_EXIT, STATE_RUN_OFF_STAGE };
+    enum SceneState {
+        STATE_IDLE = 0,
+        STATE_WAIT_FOR_EXIT,
+        STATE_RUN_OFF_STAGE
+    };
 
     dPa_c m_particle;
     dExtSimpleModel_c m_model;

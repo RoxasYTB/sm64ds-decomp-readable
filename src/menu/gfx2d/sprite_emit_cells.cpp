@@ -4,8 +4,10 @@
 #include "nitro/gx/gx_3d_immediate_commands.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void sprite_emit_cells(int width, int height, fx32 tex_s, fx32 tex_t, int repeat_u, int repeat_v,
-                         u16 *tilemap, int tex_width) {
+void sprite_emit_cells(
+        int width, int height, fx32 tex_s, fx32 tex_t, int repeat_u, int repeat_v, u16* tilemap, int tex_width
+)
+{
     int cols = width >> 3;
     int rows = height >> 3;
     long cell_width = FX_DivS32(FX32_ONE, cols);

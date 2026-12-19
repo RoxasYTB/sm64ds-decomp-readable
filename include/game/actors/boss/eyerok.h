@@ -19,9 +19,9 @@ struct daIwante_c : dBgActor_c {
     dExtAnmTexPat_c m_texture_sequence;
     Matrix4x3 m_shadow_mtx;
 
-    EyerokState *m_state;
+    EyerokState* m_state;
 
-    daPly_c *m_talk_player;
+    daPly_c* m_talk_player;
 
     s32 m_state_work0;
     s32 m_state_work1;
@@ -34,18 +34,18 @@ struct daIwante_c : dBgActor_c {
     Vector3 m_target_pos;
 
     s32 m_horz_accel_step;
-    u8  pad_4cc[0x4];
+    u8 pad_4cc[0x4];
 
     u16 m_timer1;
     u16 m_timer2;
 
     u16 m_dust_counter;
-    u8  pad_4d6[0x2];
+    u8 pad_4d6[0x2];
 
-    s8  m_hit_points;
+    s8 m_hit_points;
 
-    u8  m_pick_count;
-    u8  pad_4da[0x2];
+    u8 m_pick_count;
+    u8 pad_4da[0x2];
 
     Vector3 m_dust_pos[0x14];
 
@@ -53,10 +53,10 @@ struct daIwante_c : dBgActor_c {
     u32 m_dust_particle2[0x14];
 
     u16 m_tex_timer;
-    u8  m_tex_phase;
-    u8  pad_66f[0x3];
-    u8  mStarId;
-    s8  m_star_tracked;
+    u8 m_tex_phase;
+    u8 pad_66f[0x3];
+    u8 mStarId;
+    s8 m_star_tracked;
     dBgW_KcMbg m_mesh_collider2;
 
     Matrix4x3 m_clsn_mat2;
@@ -123,12 +123,12 @@ struct daIwante_c : dBgActor_c {
     int body_talk_enter();
     int body_dormant_execute();
     int body_dormant_enter();
-    int set_state(void *pv);
+    int set_state(void* pv);
     void update_collision_matrix();
     void update_model_matrices();
 
-    void on_stood_on(dActor_c *other);
-    static void StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other);
+    void on_stood_on(dActor_c* other);
+    static void StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other);
 };
 
 typedef char EyerokSizeMustBe0x874[sizeof(daIwante_c) == 0x874 ? 1 : -1];

@@ -31,7 +31,7 @@ asm void OS_InitContext(register OSContext *context, register u32 newpc, registe
     bx lr
 }
 
-asm int OS_SaveContext(register OSContext *context)
+asm int OS_SaveContext(register OSContext* context)
 {
     stmdb sp!, {r0, lr}
     add r0, r0, #OS_CONTEXT_CP_CONTEXT
@@ -53,7 +53,7 @@ asm int OS_SaveContext(register OSContext *context)
     bx lr
 }
 
-asm void OS_LoadContext(register OSContext *context)
+asm void OS_LoadContext(register OSContext* context)
 {
     stmdb sp!, {r0, lr}
     add r0, r0, #OS_CONTEXT_CP_CONTEXT

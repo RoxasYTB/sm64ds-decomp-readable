@@ -35,9 +35,11 @@ s32 s_ttc_elevator_speeds[4] = {
 
 extern CLPSBlock s_obj_ct_mecha09_clps;
 
-daObjCtMecha09_c::~daObjCtMecha09_c() {}
+daObjCtMecha09_c::~daObjCtMecha09_c()
+{ }
 
-void daObjCtMecha09_c::update_shadow() {
+void daObjCtMecha09_c::update_shadow()
+{
     int d = m_pos.y - m_ground_y;
     if (d < 0)
         d = -d;
@@ -47,10 +49,18 @@ void daObjCtMecha09_c::update_shadow() {
     m_shadow_mat.t.x = m_pos.x >> 3;
     m_shadow_mat.t.y = (m_ground_y + OBJ_CT_MECHA09_SHADOW_Y) >> 3;
     m_shadow_mat.t.z = m_pos.z >> 3;
-    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(480), FX32_CONST(50), FX32_CONST(250), OBJ_CT_MECHA09_SHADOW_ALPHA);
+    drop_shadow_scale_xyz(
+            m_shadow_model,
+            m_shadow_mat,
+            FX32_CONST(480),
+            FX32_CONST(50),
+            FX32_CONST(250),
+            OBJ_CT_MECHA09_SHADOW_ALPHA
+    );
 }
 
-int daObjCtMecha09_c::cleanup_resources() {
+int daObjCtMecha09_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     g_ct_mecha_obj09_model_file.Release();
@@ -58,12 +68,14 @@ int daObjCtMecha09_c::cleanup_resources() {
     return 1;
 }
 
-int daObjCtMecha09_c::Render() {
+int daObjCtMecha09_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjCtMecha09_c::Behavior() {
+int daObjCtMecha09_c::Behavior()
+{
     u8 setting = g_level_entry_band;
     m_speed.y = m_direction * s_ttc_elevator_speeds[setting];
 
@@ -103,9 +115,10 @@ int daObjCtMecha09_c::Behavior() {
     return 1;
 }
 
-int daObjCtMecha09_c::init_resources() {
-    BMDFile *bmd;
-    KCLFile *kcl;
+int daObjCtMecha09_c::init_resources()
+{
+    BMDFile* bmd;
+    KCLFile* kcl;
     Vector3 pos;
 
     bmd = dExtSimpleModel_c::load_file(g_ct_mecha_obj09_model_file);
@@ -140,7 +153,8 @@ int daObjCtMecha09_c::init_resources() {
     return 1;
 }
 
-daObjCtMecha09_c *da_obj_ct_mecha09_c_class_init() {
+daObjCtMecha09_c* da_obj_ct_mecha09_c_class_init()
+{
     return new daObjCtMecha09_c();
 }
 

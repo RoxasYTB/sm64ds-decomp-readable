@@ -8,8 +8,9 @@
 
 #define FILE_LEAVE_FADE_DELAY_FRAMES 30
 
-void file_select_update_leave(void) {
-    Ov007Work *work = g_menu_work;
+void file_select_update_leave(void)
+{
+    Ov007Work* work = g_menu_work;
     if (work->states[STATES_STEP]->state_ticks == 0) {
         input_lock_set(0);
     }

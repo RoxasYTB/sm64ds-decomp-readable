@@ -19,7 +19,6 @@ typedef struct MBCommChildBlockHeader {
     } u;
 } MBCommChildBlockHeader;
 
-typedef char
-    MBCommChildBlockHeader_size_must_be_0x14[sizeof(MBCommChildBlockHeader) == 0x14 ? 1 : -1];
+typedef char MBCommChildBlockHeader_size_must_be_0x14[sizeof(MBCommChildBlockHeader) == 0x14 ? 1 : -1];
 
 #endif

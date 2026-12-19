@@ -23,7 +23,8 @@ struct daObjWc_Obj04_c : dBgActor_c {
     void update_clsn_matrix();
     void update_model_matrix();
 
-    virtual ~daObjWc_Obj04_c() {}
+    virtual ~daObjWc_Obj04_c()
+    { }
 };
 
 typedef char DaObjWcObj04CSizeMustBe0x3a8[sizeof(daObjWc_Obj04_c) == 0x3a8 ? 1 : -1];

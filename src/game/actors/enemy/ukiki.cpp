@@ -153,44 +153,51 @@ typedef char MkyOffSizeMustBe0xc[sizeof(MkyOff) == 0xc ? 1 : -1];
 
 extern MkyOff s_mky_carry_offsets[4];
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-static inline int is_ukiki_thief(dActor_c *actor) {
+static inline int is_ukiki_thief(dActor_c* actor)
+{
     return actor->actorID == ACTOR_MONKEY_THIEF;
 }
 
-static inline int is_ukiki_star(dActor_c *actor) {
+static inline int is_ukiki_star(dActor_c* actor)
+{
     return actor->actorID == ACTOR_MONKEY_STAR;
 }
 
-static inline int is_being_eaten(dActor_c *actor) {
+static inline int is_being_eaten(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-static inline int is_flag_set(dActor_c *actor, u32 flag) {
+static inline int is_flag_set(dActor_c* actor, u32 flag)
+{
     return (actor->m_flags & flag) != 0;
 }
 
-static inline int is_playing_anim(daMky_c *mky, SharedFilePtr &anim_file) {
+static inline int is_playing_anim(daMky_c* mky, SharedFilePtr& anim_file)
+{
     return mky->m_anm_model.file == anim_file.file_ptr;
 }
 
 daMky_c::~daMky_c()
-{
-}
+{ }
 
 s32 daMky_c::on_yoshi_try_eat()
 {
     return YOSHI_EAT_CARRY;
 }
 
-void daMky_c::return_to_perch() {
+void daMky_c::return_to_perch()
+{
     extern dClipper g_clipper;
     extern Matrix4x3 g_view_mtx;
     struct Vector3 a, b, out, asr;
@@ -222,14 +229,16 @@ void daMky_c::return_to_perch() {
         }
     }
 }
-void daMky_c::play_run_footstep_sound() {
+void daMky_c::play_run_footstep_sound()
+{
     if (!is_playing_anim(this, g_monkey_run_animation_file))
         return;
     int v = (short)((unsigned int)this->m_anm_model.curr_frame << 4 >> 16);
     if (v == MKY_RUN_STEP_FRAME_A || v == MKY_RUN_STEP_FRAME_B)
         play_bank3_sound_at(NCS_SE_SCT_UKY_RUNNING, &this->m_cam_space_pos);
 }
-void daMky_c::play_idle_sounds() {
+void daMky_c::play_idle_sounds()
+{
     int frame = (short)(((unsigned)(this->m_anm_model.curr_frame << 4)) >> 16);
 
     if (is_playing_anim(this, g_monkey_wait1_animation_file)) {
@@ -245,14 +254,18 @@ void daMky_c::play_idle_sounds() {
             play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE2, &this->m_cam_space_pos);
     }
 }
-int daMky_c::cycle_idle_animation() {
+int daMky_c::cycle_idle_animation()
+{
     extern void** s_monkey_idle_anim_files[];
     play_idle_sounds();
-    if (this->m_anm_model.will_hit_frame(0) != 0 || (!is_playing_anim(this, g_monkey_wait1_animation_file) &&
-                                                 !is_playing_anim(this, g_monkey_wait2_animation_file) &&
-                                                 !is_playing_anim(this, g_monkey_wait3_animation_file) &&
-                                                 !is_playing_anim(this, g_monkey_wait4_animation_file))) {
-        this->m_anm_model.set_anim((BCAFile *)(s_monkey_idle_anim_files[this->m_anim_idx][1]), ANIM_LOOP, FX32_ONE, 0);
+    if (this->m_anm_model.will_hit_frame(0) != 0
+        || (!is_playing_anim(this, g_monkey_wait1_animation_file)
+            && !is_playing_anim(this, g_monkey_wait2_animation_file)
+            && !is_playing_anim(this, g_monkey_wait3_animation_file)
+            && !is_playing_anim(this, g_monkey_wait4_animation_file))) {
+        this->m_anm_model.set_anim(
+                (BCAFile*)(s_monkey_idle_anim_files[this->m_anim_idx][1]), ANIM_LOOP, FX32_ONE, 0
+        );
         {
             this->m_anm_model.speed = FX32_ONE;
             this->m_anim_idx++;
@@ -263,31 +276,33 @@ int daMky_c::cycle_idle_animation() {
     }
     return 0;
 }
-int daMky_c::follow_path() {
+int daMky_c::follow_path()
+{
     typedef short s16;
 
-  struct Vector3 v;
-  int d;
-  s16 ang;
-  int *p;
-  int n;
-  m_path_ptr.get_node(v, m_path_node);
-  d = vec3_horz_dist(&this->m_pos, &v);
-  ang = vec3_horz_angle(&this->m_pos, &v);
-  update_angle(this->m_angle.y, ang, MKY_TURN_DIV, DEG(5.625));
-  this->m_prev_angle.y = this->m_angle.y;
-  if (d < this->m_horz_speed) {
-      n = m_path_ptr.NumNodes();
-      p = &m_path_node;
-      n = n - 1;
-      *p = *p + 1;
-      if (m_path_node >= n)
-          return 1;
-  }
-  return 0;
+    struct Vector3 v;
+    int d;
+    s16 ang;
+    int* p;
+    int n;
+    m_path_ptr.get_node(v, m_path_node);
+    d = vec3_horz_dist(&this->m_pos, &v);
+    ang = vec3_horz_angle(&this->m_pos, &v);
+    update_angle(this->m_angle.y, ang, MKY_TURN_DIV, DEG(5.625));
+    this->m_prev_angle.y = this->m_angle.y;
+    if (d < this->m_horz_speed) {
+        n = m_path_ptr.NumNodes();
+        p = &m_path_node;
+        n = n - 1;
+        *p = *p + 1;
+        if (m_path_node >= n)
+            return 1;
+    }
+    return 0;
 }
-int daMky_c::handle_contact() {
-    daPly_c *player;
+int daMky_c::handle_contact()
+{
+    daPly_c* player;
 
     if (is_being_eaten(this) && this->m_state != STATE_JUMP) {
         this->m_player = m_eating_player;
@@ -308,7 +323,7 @@ int daMky_c::handle_contact() {
         return 1;
     }
 
-    player = (daPly_c *)dActor_c::find_with_id(this->md_cc_ac_c.other_owner);
+    player = (daPly_c*)dActor_c::find_with_id(this->md_cc_ac_c.other_owner);
     if (player == 0 || !is_player_actor(player))
         return 0;
 
@@ -332,7 +347,8 @@ int daMky_c::handle_contact() {
     }
     return 1;
 }
-int daMky_c::update_safe_pos() {
+int daMky_c::update_safe_pos()
+{
     if (this->m_with_mesh_clsn.is_on_ground() != 0) {
         dBgCh_Gnd rg;
         Vector3 v;
@@ -353,7 +369,8 @@ int daMky_c::update_safe_pos() {
     }
     return 0;
 }
-int daMky_c::revert_off_ledge() {
+int daMky_c::revert_off_ledge()
+{
 #define ABS(x) ((x) < 0 ? -(x) : (x))
     if (this->m_with_mesh_clsn.is_on_ground() != 0) {
         dBgCh_Gnd rg;
@@ -378,7 +395,8 @@ int daMky_c::revert_off_ledge() {
     }
     return 0;
 }
-void daMky_c::update_floor_and_walls(dBgCh_Actr *w) {
+void daMky_c::update_floor_and_walls(dBgCh_Actr* w)
+{
     if (is_flag_set(this, ACTOR_FLAG_CARRIED))
         return;
     if (is_ukiki_thief(this) && this->m_state != STATE_WAIT)
@@ -398,9 +416,10 @@ void daMky_c::update_floor_and_walls(dBgCh_Actr *w) {
         w->get_wall_result()->surface.copy_normal_to(wn);
     }
 }
-void daMky_c::update_model_and_cap() {
+void daMky_c::update_model_and_cap()
+{
     int idx;
-    Matrix4x3 *res;
+    Matrix4x3* res;
     dActor_c* obj;
     unsigned int id;
     Vector3s rot;
@@ -424,7 +443,13 @@ void daMky_c::update_model_and_cap() {
     }
 
     if (!is_in_yoshi_mouth(this)) {
-        drop_shadow_rad_height(this->m_shadow_model, this->m_anm_model.mat4x3, FX32_CONST(90), FX32_CONST(400), MKY_SHADOW_ALPHA);
+        drop_shadow_rad_height(
+                this->m_shadow_model,
+                this->m_anm_model.mat4x3,
+                FX32_CONST(90),
+                FX32_CONST(400),
+                MKY_SHADOW_ALPHA
+        );
     }
 
     id = this->m_cap_unique_id;
@@ -450,7 +475,8 @@ void daMky_c::update_model_and_cap() {
     obj->m_pos.z = this->m_pos.z;
 }
 
-int daMky_c::st_flee_main() {
+int daMky_c::st_flee_main()
+{
     short ang = this->horz_angle_to_c_player() + DEG(180);
     approach_linear(this->m_angle.y, ang, MKY_TURN_STEP_FAST);
     this->m_prev_angle.y = this->m_angle.y;
@@ -473,8 +499,9 @@ int daMky_c::st_flee_main() {
     play_run_footstep_sound();
     return 1;
 }
-int daMky_c::enter_state10(){
-    m_anm_model.set_anim((BCAFile *)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daMky_c::enter_state10()
+{
+    m_anm_model.set_anim((BCAFile*)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     this->m_anm_model.speed = FX32_ONE;
     m_horz_speed = FX32_CONST(19);
     m_action_timer = MKY_ENTER_STATE10_ACTION_TIMER_FRAMES;
@@ -482,7 +509,8 @@ int daMky_c::enter_state10(){
     return 1;
 }
 
-int daMky_c::st_wait_main() {
+int daMky_c::st_wait_main()
+{
     cycle_idle_animation();
     this->m_anm_model.Advance();
     this->update_pos(&this->md_cc_ac_c);
@@ -514,109 +542,121 @@ int daMky_c::enter_state9()
     return 1;
 }
 
-int daMky_c::st_push_cage_main() {
-    dActor_c *cage = dActor_c::find_with_actor_id(ACTOR_HM_BASKET, 0);
-    daPly_c *player = this->closest_player();
+int daMky_c::st_push_cage_main()
+{
+    dActor_c* cage = dActor_c::find_with_actor_id(ACTOR_HM_BASKET, 0);
+    daPly_c* player = this->closest_player();
     Vector3 v;
     v.x = FX32_CONST(0.594);
     v.y = MKY_PUSH_VEC_Y;
     v.z = MKY_PUSH_VEC_Z;
 
     switch (this->m_sub_state) {
-    case PUSH_STEP_FOLLOW_PATH:
-        if (follow_path() != 0) {
-            this->m_anm_model.set_anim((BCAFile *)g_monkey_wait2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
-            this->m_anm_model.speed = FX32_ONE;
-            this->m_horz_speed = 0;
-            this->m_sub_state++;
+        case PUSH_STEP_FOLLOW_PATH:
+            if (follow_path() != 0) {
+                this->m_anm_model.set_anim(
+                        (BCAFile*)g_monkey_wait2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+                );
+                this->m_anm_model.speed = FX32_ONE;
+                this->m_horz_speed = 0;
+                this->m_sub_state++;
+            }
+            play_run_footstep_sound();
+            break;
+        case PUSH_STEP_TURN_TO_PLAYER:
+            approach_linear(this->m_angle.y, vec3_horz_angle(&this->m_pos, &player->m_pos), DEG(4.21875));
+            if (vec3_dist(&this->m_pos, &player->m_pos) < FX32_CONST(150)) {
+                if (player->start_talk(*this, 1) != 0) {
+                    {
+                        this->m_sub_state++;
+                    }
+                }
+            }
+            play_idle_sounds();
+            break;
+        case PUSH_STEP_TALK: {
+            Vector3 sp = this->m_pos;
+            sp.y += FX32_CONST(80);
+            if (player->show_message(*this, MKY_MSG_ST_PUSH_CAGE_MAIN, &sp, 1, 0) != 0) {
+                this->m_anm_model.set_anim(
+                        (BCAFile*)g_monkey_wait3_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+                );
+                this->m_anm_model.set_flags(ANIM_LOOP);
+                play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
+                this->m_sub_state++;
+            }
+            break;
         }
-        play_run_footstep_sound();
-        break;
-    case PUSH_STEP_TURN_TO_PLAYER:
-        approach_linear(this->m_angle.y, vec3_horz_angle(&this->m_pos, &player->m_pos), DEG(4.21875));
-        if (vec3_dist(&this->m_pos, &player->m_pos) < FX32_CONST(150)) {
-            if (player->start_talk(*this, 1) != 0) {
+        case PUSH_STEP_WAIT_TALK_END:
+            if (player->get_talk_state() == PLAYER_TALK_HELD) {
+                player->has_finished_talking();
+                this->m_anm_model.set_anim(
+                        (BCAFile*)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+                );
+                this->m_sub_state++;
+            }
+            break;
+        case PUSH_STEP_TURN_TO_CAGE:
+            if (approach_linear(this->m_angle.y, MKY_CAGE_FACING_YAW, DEG(5.625)) != 0) {
+                this->m_anm_model.set_anim(
+                        (BCAFile*)g_monkey_jump_st_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+                );
+                this->m_prev_angle.y = this->m_angle.y;
+                this->m_horz_speed = FX32_CONST(15);
+                this->m_speed.y = FX32_CONST(47);
+                play_bank3_sound_at(NCS_SE_SCT_KMO_JUMP, &this->m_cam_space_pos);
+                this->m_sub_state++;
+            }
+            break;
+        case PUSH_STEP_JUMP:
+            if (this->m_with_mesh_clsn.just_hit_ground() != 0) {
+                this->m_anm_model.set_anim(
+                        (BCAFile*)g_monkey_jump_ed_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+                );
+                this->m_horz_speed = 0;
+                this->m_sub_state++;
+            }
+            break;
+        case PUSH_STEP_LAND:
+            if (this->m_anm_model.Finished() != 0) {
+                this->m_anm_model.set_anim(
+                        (BCAFile*)g_monkey_wait2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+                );
+                this->m_anm_model.speed = FX32_ONE;
+                cage->m_horz_speed = FX32_CONST(0.25);
+                Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+                this->m_action_timer = MKY_ST_PUSH_CAGE_MAIN_ACTION_TIMER_FRAMES;
+                this->m_sub_state++;
+            }
+        case PUSH_STEP_PUSH: {
+            this->m_cage_push_progress += MKY_CAGE_PUSH_STEP;
+            if (this->m_cage_push_progress > MKY_CAGE_PUSH_END) {
                 {
                     this->m_sub_state++;
                 }
             }
         }
-        play_idle_sounds();
-        break;
-    case PUSH_STEP_TALK: {
-        Vector3 sp = this->m_pos;
-        sp.y += FX32_CONST(80);
-        if (player->show_message(*this, MKY_MSG_ST_PUSH_CAGE_MAIN, &sp, 1, 0) != 0) {
-            this->m_anm_model.set_anim((BCAFile *)g_monkey_wait3_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
-            this->m_anm_model.set_flags(ANIM_LOOP);
-            play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
-            this->m_sub_state++;
-        }
-        break;
-    }
-    case PUSH_STEP_WAIT_TALK_END:
-        if (player->get_talk_state() == PLAYER_TALK_HELD) {
-            player->has_finished_talking();
-            this->m_anm_model.set_anim((BCAFile *)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
-            this->m_sub_state++;
-        }
-        break;
-    case PUSH_STEP_TURN_TO_CAGE:
-        if (approach_linear(this->m_angle.y, MKY_CAGE_FACING_YAW, DEG(5.625)) != 0) {
-            this->m_anm_model.set_anim((BCAFile *)g_monkey_jump_st_animation_file.file_ptr, ANIM_PLAY_ONCE,
-                                    FX32_ONE, 0);
-            this->m_prev_angle.y = this->m_angle.y;
-            this->m_horz_speed = FX32_CONST(15);
-            this->m_speed.y = FX32_CONST(47);
-            play_bank3_sound_at(NCS_SE_SCT_KMO_JUMP, &this->m_cam_space_pos);
-            this->m_sub_state++;
-        }
-        break;
-    case PUSH_STEP_JUMP:
-        if (this->m_with_mesh_clsn.just_hit_ground() != 0) {
-            this->m_anm_model.set_anim((BCAFile *)g_monkey_jump_ed_animation_file.file_ptr, ANIM_PLAY_ONCE,
-                                    FX32_ONE, 0);
-            this->m_horz_speed = 0;
-            this->m_sub_state++;
-        }
-        break;
-    case PUSH_STEP_LAND:
-        if (this->m_anm_model.Finished() != 0) {
-            this->m_anm_model.set_anim((BCAFile *)g_monkey_wait2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
-            this->m_anm_model.speed = FX32_ONE;
-            cage->m_horz_speed = FX32_CONST(0.25);
-            Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
-            this->m_action_timer = MKY_ST_PUSH_CAGE_MAIN_ACTION_TIMER_FRAMES;
-            this->m_sub_state++;
-        }
-    case PUSH_STEP_PUSH: {
-        this->m_cage_push_progress += MKY_CAGE_PUSH_STEP;
-        if (this->m_cage_push_progress > MKY_CAGE_PUSH_END) {
-            {
+        case PUSH_STEP_WAIT_JINGLE:
+            if (dec_if_above0_byte(&this->m_action_timer) == 0) {
+                Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
                 this->m_sub_state++;
             }
-        }
-    }
-    case PUSH_STEP_WAIT_JINGLE:
-        if (dec_if_above0_byte(&this->m_action_timer) == 0) {
-            Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
+            break;
+        case PUSH_STEP_JUMP_OFF:
+            this->m_anm_model.set_anim(
+                    (BCAFile*)g_monkey_jump_st_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+            );
+            cage->m_vert_accel = -FX32_CONST(2);
+            cage->m_terminal_velocity = -FX32_CONST(60);
             this->m_sub_state++;
-        }
-        break;
-    case PUSH_STEP_JUMP_OFF:
-        this->m_anm_model.set_anim((BCAFile *)g_monkey_jump_st_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE,
-                                0);
-        cage->m_vert_accel = -FX32_CONST(2);
-        cage->m_terminal_velocity = -FX32_CONST(60);
-        this->m_sub_state++;
-        break;
-    case PUSH_STEP_WAIT_BASKET_GONE:
-        if (dActor_c::find_with_actor_id(ACTOR_HM_BASKET, 0) == 0) {
-            mark_for_destruction();
-        }
-        break;
-    default:
-        break;
+            break;
+        case PUSH_STEP_WAIT_BASKET_GONE:
+            if (dActor_c::find_with_actor_id(ACTOR_HM_BASKET, 0) == 0) {
+                mark_for_destruction();
+            }
+            break;
+        default:
+            break;
     }
 
     this->m_anm_model.Advance();
@@ -625,8 +665,9 @@ int daMky_c::st_push_cage_main() {
     this->md_cc_ac_c.clear();
     return 1;
 }
-int daMky_c::enter_state8() {
-    this->m_anm_model.set_anim((BCAFile *)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daMky_c::enter_state8()
+{
+    this->m_anm_model.set_anim((BCAFile*)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     this->m_anm_model.speed = FX32_ONE;
     this->m_path_ptr.from_id(this->param1 & MKY_PATH_ID_MASK);
     m_path_node = 1;
@@ -636,7 +677,8 @@ int daMky_c::enter_state8() {
     return 1;
 }
 
-int daMky_c::st_leave_mouth_main() {
+int daMky_c::st_leave_mouth_main()
+{
     d_bg_ch_actr_update_continuous_veneer(&this->m_with_mesh_clsn);
     if (this->m_with_mesh_clsn.just_hit_ground() || this->m_with_mesh_clsn.is_on_ground()) {
         this->m_speed.y = 0;
@@ -647,8 +689,8 @@ int daMky_c::st_leave_mouth_main() {
             else
                 change_state(this->m_prev_state);
         } else if (is_ukiki_star(this)) {
-            if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300) &&
-                this->m_pos.y > this->m_perch_pos.y - FX32_CONST(300)) {
+            if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300)
+                && this->m_pos.y > this->m_perch_pos.y - FX32_CONST(300)) {
                 change_state(this->m_prev_state);
             } else {
                 change_state(STATE_WAIT);
@@ -667,16 +709,18 @@ int daMky_c::enter_state7()
     typedef unsigned char u8;
     typedef unsigned short u16;
     typedef short s16;
-    int *pos;
-    int *py;
-    int *pz;
+    int* pos;
+    int* py;
+    int* pz;
     struct Vector3 v;
-    daPly_c *other;
+    daPly_c* other;
     u16 ang;
     s16 s;
     int mul = FX32_CONST(75);
     m_flags &= ~ACTOR_FLAG_SPAT_OUT;
-    this->m_anm_model.set_anim((BCAFile *)g_monkey_jump_st_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    this->m_anm_model.set_anim(
+            (BCAFile*)g_monkey_jump_st_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+    );
     this->m_horz_speed = FX32_CONST(10);
     this->m_speed.y = 0;
     other = this->m_player;
@@ -689,7 +733,7 @@ int daMky_c::enter_state7()
     this->m_prev_angle.y = s;
     other = this->m_player;
     {
-        int *op = &other->m_pos.x;
+        int* op = &other->m_pos.x;
         int t0 = op[0];
         m_pos.x = t0;
         int t1 = op[1];
@@ -713,14 +757,15 @@ int daMky_c::enter_state7()
         v.y = mul;
         v.z = oz;
     }
-    this->detect_raycast_clsn(v, *reinterpret_cast<Vector3 *>(pos), 1);
+    this->detect_raycast_clsn(v, *reinterpret_cast<Vector3*>(pos), 1);
     m_eating_player = 0;
     this->m_player = 0;
     this->m_state = STATE_LEAVE_MOUTH;
     return 1;
 }
 
-int daMky_c::st_star_eaten_main() {
+int daMky_c::st_star_eaten_main()
+{
     extern u8 g_msg_choice_result;
     if (is_in_yoshi_mouth(this))
         m_pos = m_player->m_pos;
@@ -732,51 +777,52 @@ int daMky_c::st_star_eaten_main() {
     }
 
     switch (this->m_sub_state) {
-    case STAR_EATEN_STEP_WAIT_IN_MOUTH: {
-        if (is_in_yoshi_mouth(this)) {
+        case STAR_EATEN_STEP_WAIT_IN_MOUTH: {
+            if (is_in_yoshi_mouth(this)) {
+                m_pos = m_player->m_pos;
+                m_sub_state++;
+            } else if (!is_being_eaten(this) && !is_in_yoshi_mouth(this)) {
+                m_eating_player = 0;
+                change_state(this->m_prev_state);
+            }
+            break;
+        }
+        case STAR_EATEN_STEP_ASK:
+            if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300)
+                && this->m_pos.y > this->m_perch_pos.y - FX32_CONST(300)) {
+                if (this->m_player->show_message(*this, MKY_MSG_ST_STAR_EATEN_MAIN, 0, 0, 0) != 0) {
+                    play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
+                    this->m_sub_state++;
+                }
+            }
             m_pos = m_player->m_pos;
-            m_sub_state++;
-        } else if (!is_being_eaten(this) && !is_in_yoshi_mouth(this)) {
-            m_eating_player = 0;
-            change_state(this->m_prev_state);
-        }
-        break;
-    }
-    case STAR_EATEN_STEP_ASK:
-        if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300) &&
-            this->m_pos.y > this->m_perch_pos.y - FX32_CONST(300)) {
-            if (this->m_player->show_message(*this, MKY_MSG_ST_STAR_EATEN_MAIN, 0, 0, 0) != 0) {
-                play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
-                this->m_sub_state++;
+            m_action_timer = MKY_ST_STAR_EATEN_MAIN_ACTION_TIMER_FRAMES;
+            break;
+        case STAR_EATEN_STEP_WAIT_ANSWER:
+            if (this->m_player->get_talk_state() == PLAYER_TALK_NONE) {
+                u8 g = g_msg_choice_result;
+                if (g == 1) {
+                    this->m_player->drop_actor();
+                    this->m_prev_state = STATE_PUSH_CAGE;
+                    change_state(STATE_LEAVE_MOUTH);
+                } else if (g == MKY_CHOICE_DECLINE) {
+                    this->m_sub_state++;
+                }
             }
-        }
-        m_pos = m_player->m_pos;
-        m_action_timer = MKY_ST_STAR_EATEN_MAIN_ACTION_TIMER_FRAMES;
-        break;
-    case STAR_EATEN_STEP_WAIT_ANSWER:
-        if (this->m_player->get_talk_state() == PLAYER_TALK_NONE) {
-            u8 g = g_msg_choice_result;
-            if (g == 1) {
-                this->m_player->drop_actor();
-                this->m_prev_state = STATE_PUSH_CAGE;
-                change_state(STATE_LEAVE_MOUTH);
-            } else if (g == MKY_CHOICE_DECLINE) {
-                this->m_sub_state++;
+            break;
+        case STAR_EATEN_STEP_WAIT_ASK_AGAIN:
+            if (dec_if_above0_byte(&this->m_action_timer) == 0) {
+                this->m_sub_state = STAR_EATEN_STEP_ASK;
             }
-        }
-        break;
-    case STAR_EATEN_STEP_WAIT_ASK_AGAIN:
-        if (dec_if_above0_byte(&this->m_action_timer) == 0) {
-            this->m_sub_state = STAR_EATEN_STEP_ASK;
-        }
-        break;
+            break;
     }
     return 1;
 }
 int daMky_c::enter_state6()
 {
     this->m_flags &= ~ACTOR_FLAG_SPAT_OUT;
-    if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300) && m_pos.y > m_perch_pos.y - FX32_CONST(300)) {
+    if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300)
+        && m_pos.y > m_perch_pos.y - FX32_CONST(300)) {
         m_sub_state = STAR_EATEN_STEP_WAIT_IN_MOUTH;
         this->spawn_sound_obj(1);
     } else {
@@ -790,64 +836,70 @@ int daMky_c::enter_state6()
     return 1;
 }
 
-int daMky_c::st_thief_eaten_main() {
+int daMky_c::st_thief_eaten_main()
+{
     if (is_in_yoshi_mouth(this)) {
-        int *p = &this->m_player->m_pos.x;
+        int* p = &this->m_player->m_pos.x;
         this->m_pos.x = p[0];
         this->m_pos.y = p[1];
         this->m_pos.z = p[2];
     }
 
     switch (this->m_sub_state) {
-    case THIEF_EATEN_STEP_WAIT_IN_MOUTH: {
-        if (is_in_yoshi_mouth(this)) {
-            if (this->m_has_spawned_cap != 0) {
-                ::dActor_c *a = ::dActor_c::find_with_id(this->m_cap_unique_id);
-                a->m_eating_player = m_player;
-                a->m_flags |= MFLAG_YOSHI_MOUTH_B;
+        case THIEF_EATEN_STEP_WAIT_IN_MOUTH: {
+            if (is_in_yoshi_mouth(this)) {
+                if (this->m_has_spawned_cap != 0) {
+                    ::dActor_c* a = ::dActor_c::find_with_id(this->m_cap_unique_id);
+                    a->m_eating_player = m_player;
+                    a->m_flags |= MFLAG_YOSHI_MOUTH_B;
+                }
+                this->m_sub_state++;
+            } else if (!is_being_eaten(this) && !is_in_yoshi_mouth(this)) {
+                m_eating_player = 0;
+                change_state(this->m_prev_state);
             }
-            this->m_sub_state++;
-        } else if (!is_being_eaten(this) && !is_in_yoshi_mouth(this)) {
-            m_eating_player = 0;
-            change_state(this->m_prev_state);
+            break;
         }
-        break;
-    }
-    case THIEF_EATEN_STEP_MESSAGE: {
-        s16 msg = (this->m_has_spawned_cap != 0) ? MKY_MSG_EATEN_CAP_SPAWNED : MKY_MSG_EATEN_NO_CAP;
-        if (this->m_player->show_message(*this, msg, 0, 0, 0) != 0) {
-            play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
-            this->m_sub_state++;
-        }
-        if (is_flag_set(this, ACTOR_FLAG_SPAT_OUT))
-            change_state(STATE_LEAVE_MOUTH);
-        break;
-    }
-    case THIEF_EATEN_STEP_WAIT_TALK_END:
-        if (this->m_player->get_talk_state() == PLAYER_TALK_NONE) {
-            this->m_player->drop_actor();
-            this->m_sub_state++;
-        }
-        break;
-    case THIEF_EATEN_STEP_WAIT_SPAT: {
-        if (is_flag_set(this, ACTOR_FLAG_SPAT_OUT)) {
-            if (this->m_has_spawned_cap != 0) {
-                spawn(ACTOR_OBJ_MARIO_CAP, (this->m_cap_player_no << 8) | MKY_CAP_TYPE_SLIDE_TIMED, this->m_player->m_pos, 0, this->m_area_id,
-                      -1);
-                ((fBase_c *)::dActor_c::find_with_id(this->m_cap_unique_id))->mark_for_destruction();
-                this->m_cap_unique_id = 0;
-                this->m_has_spawned_cap = 0;
-                this->m_prev_state = STATE_FLEE;
+        case THIEF_EATEN_STEP_MESSAGE: {
+            s16 msg = (this->m_has_spawned_cap != 0) ? MKY_MSG_EATEN_CAP_SPAWNED : MKY_MSG_EATEN_NO_CAP;
+            if (this->m_player->show_message(*this, msg, 0, 0, 0) != 0) {
+                play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
+                this->m_sub_state++;
             }
-            change_state(STATE_LEAVE_MOUTH);
+            if (is_flag_set(this, ACTOR_FLAG_SPAT_OUT))
+                change_state(STATE_LEAVE_MOUTH);
+            break;
         }
-        break;
-    }
+        case THIEF_EATEN_STEP_WAIT_TALK_END:
+            if (this->m_player->get_talk_state() == PLAYER_TALK_NONE) {
+                this->m_player->drop_actor();
+                this->m_sub_state++;
+            }
+            break;
+        case THIEF_EATEN_STEP_WAIT_SPAT: {
+            if (is_flag_set(this, ACTOR_FLAG_SPAT_OUT)) {
+                if (this->m_has_spawned_cap != 0) {
+                    spawn(ACTOR_OBJ_MARIO_CAP,
+                          (this->m_cap_player_no << 8) | MKY_CAP_TYPE_SLIDE_TIMED,
+                          this->m_player->m_pos,
+                          0,
+                          this->m_area_id,
+                          -1);
+                    ((fBase_c*)::dActor_c::find_with_id(this->m_cap_unique_id))->mark_for_destruction();
+                    this->m_cap_unique_id = 0;
+                    this->m_has_spawned_cap = 0;
+                    this->m_prev_state = STATE_FLEE;
+                }
+                change_state(STATE_LEAVE_MOUTH);
+            }
+            break;
+        }
     }
 
     return 1;
 }
-int daMky_c::enter_state5() {
+int daMky_c::enter_state5()
+{
     this->m_flags &= ~ACTOR_FLAG_SPAT_OUT;
     m_sub_state = THIEF_EATEN_STEP_WAIT_IN_MOUTH;
     this->m_horz_speed = 0;
@@ -858,15 +910,16 @@ int daMky_c::enter_state5() {
     return 1;
 }
 
-int daMky_c::st_star_grabbed_main() {
-    extern dCamera_c *g_camera;
+int daMky_c::st_star_grabbed_main()
+{
+    extern dCamera_c* g_camera;
     extern unsigned char g_msg_choice_result;
 
     this->m_angle.y = this->m_player->m_angle.y;
     this->m_prev_angle.y = this->m_angle.y;
 
     if (!is_flag_set(this, ACTOR_FLAG_HELD) || is_flag_set(this, ACTOR_FLAG_DROPPED)) {
-        daPly_c *other = this->m_player;
+        daPly_c* other = this->m_player;
         Vector3 v;
         int oy = other->m_pos.y;
         int oz = other->m_pos.z;
@@ -876,8 +929,8 @@ int daMky_c::st_star_grabbed_main() {
         v.z = oz;
         this->detect_raycast_clsn(v, this->m_pos, 1);
 
-        if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300) &&
-            this->m_pos.y > this->m_perch_pos.y - FX32_CONST(300)) {
+        if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300)
+            && this->m_pos.y > this->m_perch_pos.y - FX32_CONST(300)) {
             change_state(STATE_KEEP_AWAY);
         } else {
             change_state(STATE_WAIT);
@@ -887,65 +940,69 @@ int daMky_c::st_star_grabbed_main() {
     }
 
     switch (this->m_sub_state) {
-    case STAR_GRAB_STEP_ASK:
-        if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300) &&
-            this->m_pos.y > this->m_perch_pos.y - FX32_CONST(300)) {
-            if (this->m_player->start_talk(*this, 1) != 0) {
-                Vector3 camPos;
-                {
-                    Vector3 *src = &g_camera->pos;
-                    camPos.x = src->x;
-                    camPos.y = src->y;
-                    camPos.z = src->z;
-                }
-                short ang = vec3_horz_angle(&camPos, &this->m_player->m_pos);
-                {
-                    Vector3 *op = &this->m_player->m_pos;
-                    MtxStack::trans_s(op->x, op->y, op->z);
-                }
-                MtxStack::yrot_m(ang);
-                MtxStack::trans_m(0, 0, -FX32_CONST(100));
+        case STAR_GRAB_STEP_ASK:
+            if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300)
+                && this->m_pos.y > this->m_perch_pos.y - FX32_CONST(300)) {
+                if (this->m_player->start_talk(*this, 1) != 0) {
+                    Vector3 camPos;
+                    {
+                        Vector3* src = &g_camera->pos;
+                        camPos.x = src->x;
+                        camPos.y = src->y;
+                        camPos.z = src->z;
+                    }
+                    short ang = vec3_horz_angle(&camPos, &this->m_player->m_pos);
+                    {
+                        Vector3* op = &this->m_player->m_pos;
+                        MtxStack::trans_s(op->x, op->y, op->z);
+                    }
+                    MtxStack::yrot_m(ang);
+                    MtxStack::trans_m(0, 0, -FX32_CONST(100));
 
-                Vector3 msg_pos;
-                msg_pos.x = MtxStack::get().t.x;
-                msg_pos.y = MtxStack::get().t.y;
-                msg_pos.z = MtxStack::get().t.z;
-                msg_pos.y = this->m_pos.y + FX32_CONST(100);
+                    Vector3 msg_pos;
+                    msg_pos.x = MtxStack::get().t.x;
+                    msg_pos.y = MtxStack::get().t.y;
+                    msg_pos.z = MtxStack::get().t.z;
+                    msg_pos.y = this->m_pos.y + FX32_CONST(100);
 
-                if (this->m_player->show_message(*this, MKY_MSG_ST_STAR_GRABBED_MAIN, &msg_pos, 0, MKY_TALK_CAMERA_FLAG_3) != 0) {
-                    play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
+                    if (this->m_player->show_message(
+                                *this, MKY_MSG_ST_STAR_GRABBED_MAIN, &msg_pos, 0, MKY_TALK_CAMERA_FLAG_3
+                        )
+                        != 0) {
+                        play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
+                        this->m_sub_state++;
+                    }
+                }
+            }
+            this->m_action_timer = MKY_ST_STAR_GRABBED_MAIN_ACTION_TIMER_FRAMES;
+            break;
+        case STAR_GRAB_STEP_WAIT_ANSWER:
+            if (this->m_player->get_talk_state() == PLAYER_TALK_NONE) {
+                unsigned char g = g_msg_choice_result;
+                if (g == 1) {
+                    this->m_player->drop_actor();
+                    change_state(STATE_PUSH_CAGE);
+                } else if (g == MKY_CHOICE_DECLINE) {
                     this->m_sub_state++;
                 }
             }
-        }
-        this->m_action_timer = MKY_ST_STAR_GRABBED_MAIN_ACTION_TIMER_FRAMES;
-        break;
-    case STAR_GRAB_STEP_WAIT_ANSWER:
-        if (this->m_player->get_talk_state() == PLAYER_TALK_NONE) {
-            unsigned char g = g_msg_choice_result;
-            if (g == 1) {
-                this->m_player->drop_actor();
-                change_state(STATE_PUSH_CAGE);
-            } else if (g == MKY_CHOICE_DECLINE) {
-                this->m_sub_state++;
-            }
-        }
-        break;
-    case STAR_GRAB_STEP_WAIT_ASK_AGAIN:
-        if (dec_if_above0_byte(&this->m_action_timer) == 0)
-            this->m_sub_state = STAR_GRAB_STEP_ASK;
-        break;
+            break;
+        case STAR_GRAB_STEP_WAIT_ASK_AGAIN:
+            if (dec_if_above0_byte(&this->m_action_timer) == 0)
+                this->m_sub_state = STAR_GRAB_STEP_ASK;
+            break;
     }
 
     this->m_anm_model.Advance();
     this->md_cc_ac_c.clear();
     return 1;
 }
-int daMky_c::enter_state4(){
-    this->m_anm_model.set_anim((BCAFile *)g_monkey_hold_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daMky_c::enter_state4()
+{
+    this->m_anm_model.set_anim((BCAFile*)g_monkey_hold_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     this->m_anm_model.speed = FX32_ONE;
-    if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300) &&
-        this->m_pos.y > m_perch_pos.y - FX32_CONST(300)) {
+    if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300)
+        && this->m_pos.y > m_perch_pos.y - FX32_CONST(300)) {
         m_sub_state = STAR_GRAB_STEP_ASK;
         this->spawn_sound_obj(1);
     } else {
@@ -956,138 +1013,143 @@ int daMky_c::enter_state4(){
     return 1;
 }
 
-int daMky_c::st_thief_grabbed_main() {
+int daMky_c::st_thief_grabbed_main()
+{
     typedef short s16;
     typedef signed char s8;
     typedef unsigned char u8;
     typedef unsigned int u32;
     typedef int s32;
 
-    extern dCamera_c *g_camera;
+    extern dCamera_c* g_camera;
     int msg;
     s16 a = this->m_player->m_angle.y;
     this->m_angle.y = a;
     this->m_prev_angle.y = this->m_angle.y;
 
     switch (this->m_sub_state) {
-    case THIEF_GRAB_STEP_TAKE_CAP:
-        if (this->m_has_spawned_cap != 0) {
-            {
-                daPly_c *p = this->m_player;
-                int t = (p->m_character == p->param1);
-                t = (t != 0);
-                this->m_player_was_own_character = t;
-            }
-            if (this->m_player_was_own_character == 0) {
-                daPly_c *p = this->m_player;
-                p->m_has_no_cap = 1;
-            } else {
-                SaveData::player_lose_cap();
-            }
-            {
-                daPly_c *p = this->m_player;
-                void *spawned;
-                this->m_cap_player_no = p->param1;
-                msg = this->m_area_id;
-                spawned = spawn(ACTOR_OBJ_MARIO_CAP, (this->m_cap_player_no << 8) | MKY_CAP_TYPE_TOUCH_WAIT, this->m_pos, 0, msg, -1);
-                this->m_cap_unique_id = ((dActor_c *)spawned)->unique_id;
-            }
-        } else {
-            if (this->m_player_was_own_character != 0)
-                sound_play_bank2_2_d(NCS_SE_SYS_SMALL_HAPPY);
-        }
-        this->m_sub_state++;
-    case THIEF_GRAB_STEP_MESSAGE: {
-        s16 ang;
-        Vector3 camPos;
-        Vector3 msg_pos;
-        {
-            u8 fl = this->m_has_spawned_cap;
-            msg = fl ? MKY_MSG_GRAB_CAP_SPAWNED : MKY_MSG_GRAB_NO_CAP;
-            dCamera_c *cam_base = g_camera;
-            Vector3 *src = &cam_base->pos;
-            camPos.x = src->x;
-            camPos.y = src->y;
-            camPos.z = src->z;
-            ang = vec3_horz_angle(&camPos, &this->m_player->m_pos);
-        }
-        {
-            int *op = &this->m_player->m_pos.x;
-            MtxStack::trans_s(op[0], op[1], op[2]);
-        }
-        MtxStack::yrot_m(ang);
-        MtxStack::trans_m(0, 0, -FX32_CONST(100));
-        {
-            int msg_arg = (msg << 16) >> 16;
-            int my = MtxStack::get().t.y;
-            int mx = MtxStack::get().t.x;
-            int mz = MtxStack::get().t.z;
-            msg_pos.x = mx;
-            msg_pos.y = my;
-            msg_pos.z = mz;
-            msg_pos.y = this->m_pos.y + FX32_CONST(100);
-            if (this->m_player->show_message(*this, msg_arg, &msg_pos, 0, MKY_TALK_CAMERA_FLAG_3) != 0) {
-                play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
-                this->m_sub_state++;
-            }
-        }
-        break;
-    }
-    case THIEF_GRAB_STEP_WAIT_TALK_END:
-        if (this->m_player->get_talk_state() == PLAYER_TALK_NONE) {
+        case THIEF_GRAB_STEP_TAKE_CAP:
             if (this->m_has_spawned_cap != 0) {
-                this->m_flags &= ~ACTOR_FLAG_NOT_THROWABLE;
-                this->m_player->drop_actor();
-                this->m_flags |= ACTOR_FLAG_NOT_THROWABLE;
+                {
+                    daPly_c* p = this->m_player;
+                    int t = (p->m_character == p->param1);
+                    t = (t != 0);
+                    this->m_player_was_own_character = t;
+                }
+                if (this->m_player_was_own_character == 0) {
+                    daPly_c* p = this->m_player;
+                    p->m_has_no_cap = 1;
+                } else {
+                    SaveData::player_lose_cap();
+                }
+                {
+                    daPly_c* p = this->m_player;
+                    void* spawned;
+                    this->m_cap_player_no = p->param1;
+                    msg = this->m_area_id;
+                    spawned
+                            = spawn(ACTOR_OBJ_MARIO_CAP,
+                                    (this->m_cap_player_no << 8) | MKY_CAP_TYPE_TOUCH_WAIT,
+                                    this->m_pos,
+                                    0,
+                                    msg,
+                                    -1);
+                    this->m_cap_unique_id = ((dActor_c*)spawned)->unique_id;
+                }
             } else {
-                this->m_player->drop_actor();
+                if (this->m_player_was_own_character != 0)
+                    sound_play_bank2_2_d(NCS_SE_SYS_SMALL_HAPPY);
             }
             this->m_sub_state++;
-        }
-        break;
-    case THIEF_GRAB_STEP_RELEASED: {
-        if (!is_flag_set(this, ACTOR_FLAG_HELD)) {
-            if (this->m_has_spawned_cap != 0) {
-                if (this->m_player_was_own_character == 0) {
-                    daPly_c *p = this->m_player;
-                    p->set_new_hat_character(p->m_character, 0, 0);
-                }
-                this->m_prev_state = STATE_KEEP_AWAY;
-                change_state(STATE_JUMP);
-            } else {
-                dActor_c *act = dActor_c::find_with_id(this->m_cap_unique_id);
-                act->m_carry_matrix = 0;
-                {
-                    int *src = &this->m_player->m_pos.x;
-                    act->m_pos.x = src[0];
-                    act->m_pos.y = src[1];
-                    act->m_pos.z = src[2];
-                }
-                this->m_cap_unique_id = 0;
-                change_state(STATE_FLEE);
+        case THIEF_GRAB_STEP_MESSAGE: {
+            s16 ang;
+            Vector3 camPos;
+            Vector3 msg_pos;
+            {
+                u8 fl = this->m_has_spawned_cap;
+                msg = fl ? MKY_MSG_GRAB_CAP_SPAWNED : MKY_MSG_GRAB_NO_CAP;
+                dCamera_c* cam_base = g_camera;
+                Vector3* src = &cam_base->pos;
+                camPos.x = src->x;
+                camPos.y = src->y;
+                camPos.z = src->z;
+                ang = vec3_horz_angle(&camPos, &this->m_player->m_pos);
             }
-            this->m_player = 0;
-        }
-        break;
-    }
-    case THIEF_GRAB_STEP_TOGGLE_CAP: {
-        daPly_c *p = this->m_player;
-        if (p->m_is_metal == 0 &&
-            p->m_is_vanish == 0 &&
-            p->m_has_wings == 0) {
-            this->m_sub_state = THIEF_GRAB_STEP_TAKE_CAP;
-            this->m_has_spawned_cap ^= 1;
+            {
+                int* op = &this->m_player->m_pos.x;
+                MtxStack::trans_s(op[0], op[1], op[2]);
+            }
+            MtxStack::yrot_m(ang);
+            MtxStack::trans_m(0, 0, -FX32_CONST(100));
+            {
+                int msg_arg = (msg << 16) >> 16;
+                int my = MtxStack::get().t.y;
+                int mx = MtxStack::get().t.x;
+                int mz = MtxStack::get().t.z;
+                msg_pos.x = mx;
+                msg_pos.y = my;
+                msg_pos.z = mz;
+                msg_pos.y = this->m_pos.y + FX32_CONST(100);
+                if (this->m_player->show_message(*this, msg_arg, &msg_pos, 0, MKY_TALK_CAMERA_FLAG_3) != 0) {
+                    play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
+                    this->m_sub_state++;
+                }
+            }
             break;
         }
-    }
-    case THIEF_GRAB_STEP_WAIT_LET_GO:
-        if (!is_flag_set(this, ACTOR_FLAG_HELD) || is_flag_set(this, ACTOR_FLAG_DROPPED)) {
-            change_state(STATE_FLEE);
-            this->m_player = 0;
+        case THIEF_GRAB_STEP_WAIT_TALK_END:
+            if (this->m_player->get_talk_state() == PLAYER_TALK_NONE) {
+                if (this->m_has_spawned_cap != 0) {
+                    this->m_flags &= ~ACTOR_FLAG_NOT_THROWABLE;
+                    this->m_player->drop_actor();
+                    this->m_flags |= ACTOR_FLAG_NOT_THROWABLE;
+                } else {
+                    this->m_player->drop_actor();
+                }
+                this->m_sub_state++;
+            }
+            break;
+        case THIEF_GRAB_STEP_RELEASED: {
+            if (!is_flag_set(this, ACTOR_FLAG_HELD)) {
+                if (this->m_has_spawned_cap != 0) {
+                    if (this->m_player_was_own_character == 0) {
+                        daPly_c* p = this->m_player;
+                        p->set_new_hat_character(p->m_character, 0, 0);
+                    }
+                    this->m_prev_state = STATE_KEEP_AWAY;
+                    change_state(STATE_JUMP);
+                } else {
+                    dActor_c* act = dActor_c::find_with_id(this->m_cap_unique_id);
+                    act->m_carry_matrix = 0;
+                    {
+                        int* src = &this->m_player->m_pos.x;
+                        act->m_pos.x = src[0];
+                        act->m_pos.y = src[1];
+                        act->m_pos.z = src[2];
+                    }
+                    this->m_cap_unique_id = 0;
+                    change_state(STATE_FLEE);
+                }
+                this->m_player = 0;
+            }
+            break;
         }
-        break;
-    default:
-        break;
+        case THIEF_GRAB_STEP_TOGGLE_CAP: {
+            daPly_c* p = this->m_player;
+            if (p->m_is_metal == 0 && p->m_is_vanish == 0 && p->m_has_wings == 0) {
+                this->m_sub_state = THIEF_GRAB_STEP_TAKE_CAP;
+                this->m_has_spawned_cap ^= 1;
+                break;
+            }
+        }
+        case THIEF_GRAB_STEP_WAIT_LET_GO:
+            if (!is_flag_set(this, ACTOR_FLAG_HELD) || is_flag_set(this, ACTOR_FLAG_DROPPED)) {
+                change_state(STATE_FLEE);
+                this->m_player = 0;
+            }
+            break;
+        default:
+            break;
     }
 
     this->m_anm_model.Advance();
@@ -1096,15 +1158,13 @@ int daMky_c::st_thief_grabbed_main() {
 }
 int daMky_c::enter_state3()
 {
-    this->m_anm_model.set_anim((BCAFile *)g_monkey_hold_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    this->m_anm_model.set_anim((BCAFile*)g_monkey_hold_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     this->m_anm_model.speed = FX32_ONE;
     if (m_has_spawned_cap == 0 && SaveData::has_player_lost_cap()) {
         m_sub_state = THIEF_GRAB_STEP_WAIT_LET_GO;
     } else {
-        daPly_c *p = this->m_player;
-        if (p->m_is_metal != 0 ||
-            p->m_is_vanish != 0 ||
-            p->m_has_wings != 0) {
+        daPly_c* p = this->m_player;
+        if (p->m_is_metal != 0 || p->m_is_vanish != 0 || p->m_has_wings != 0) {
             m_sub_state = THIEF_GRAB_STEP_TOGGLE_CAP;
         } else {
             m_sub_state = THIEF_GRAB_STEP_TAKE_CAP;
@@ -1115,13 +1175,14 @@ int daMky_c::enter_state3()
     return 1;
 }
 
-int daMky_c::st_jump_main() {
+int daMky_c::st_jump_main()
+{
     this->m_anm_model.Advance();
     this->update_pos(&this->md_cc_ac_c);
     update_floor_and_walls(&this->m_with_mesh_clsn);
     if (this->m_with_mesh_clsn.just_hit_ground() != 0) {
         this->m_with_mesh_clsn.clear_lim_mov_flag();
-        this->m_anm_model.set_anim((BCAFile *)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        this->m_anm_model.set_anim((BCAFile*)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
         this->m_anm_model.speed = FX32_ONE;
         this->m_spawn_pos = this->m_pos;
         change_state(this->m_prev_state);
@@ -1130,10 +1191,11 @@ int daMky_c::st_jump_main() {
     handle_contact();
     return 1;
 }
-int daMky_c::enter_state2() {
+int daMky_c::enter_state2()
+{
     typedef short s16;
 
-    daPly_c *p;
+    daPly_c* p;
 
     p = this->m_player;
     if (p == 0)
@@ -1141,8 +1203,8 @@ int daMky_c::enter_state2() {
 
     if (is_ukiki_thief(this)) {
         this->m_angle.y = vec3_horz_angle(&this->m_pos, &this->m_perch_pos);
-    } else if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300) &&
-               this->m_pos.y > this->m_perch_pos.y - FX32_CONST(300)) {
+    } else if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300)
+               && this->m_pos.y > this->m_perch_pos.y - FX32_CONST(300)) {
         this->m_angle.y = vec3_horz_angle(&this->m_pos, &p->m_pos);
     } else {
         this->m_angle.y = vec3_horz_angle(&this->m_pos, &this->m_perch_pos);
@@ -1153,17 +1215,20 @@ int daMky_c::enter_state2() {
     this->m_speed.y = is_ukiki_thief(this) ? FX32_CONST(35) : FX32_CONST(30);
 
     this->m_with_mesh_clsn.set_lim_mov_flag();
-    this->m_anm_model.set_anim((BCAFile *)g_monkey_jump_st_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    this->m_anm_model.set_anim(
+            (BCAFile*)g_monkey_jump_st_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+    );
     play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
     play_bank3_sound_at(NCS_SE_SCT_KMO_JUMP, &this->m_cam_space_pos);
     this->m_state = STATE_JUMP;
     return 1;
 }
 
-int daMky_c::st_keep_away_main() {
+int daMky_c::st_keep_away_main()
+{
     typedef short s16;
 
-    daPly_c *p;
+    daPly_c* p;
     fx32 dist;
     s16 angle;
     int on_wall;
@@ -1174,40 +1239,40 @@ int daMky_c::st_keep_away_main() {
 
     dist = vec3_dist(&this->m_pos, &p->m_pos);
 
-    if ((is_ukiki_star(this) && vec3_dist(&this->m_perch_pos, &p->m_pos) > FX32_CONST(1300)) ||
-        p->m_pos.y < this->m_perch_pos.y - FX32_CONST(300)) {
+    if ((is_ukiki_star(this) && vec3_dist(&this->m_perch_pos, &p->m_pos) > FX32_CONST(1300))
+        || p->m_pos.y < this->m_perch_pos.y - FX32_CONST(300)) {
         this->m_sub_state = KEEP_STEP_STAND;
     }
 
     switch (this->m_sub_state) {
-    case KEEP_STEP_FLEE:
-        angle = vec3_horz_angle(&this->m_pos, &p->m_pos) + DEG(180);
-        this->m_horz_speed = FX32_CONST(19);
-        if (dist >= FX32_CONST(500))
-            this->m_sub_state = KEEP_STEP_STAND;
-        break;
-    case KEEP_STEP_APPROACH:
-        angle = vec3_horz_angle(&this->m_pos, &p->m_pos);
-        this->m_horz_speed = FX32_CONST(12);
-        if (dist < FX32_CONST(400))
-            this->m_sub_state = KEEP_STEP_FLEE;
-        else if (dist < FX32_CONST(500))
-            this->m_sub_state = KEEP_STEP_STAND;
-        break;
-    case KEEP_STEP_STAND:
-        angle = vec3_horz_angle(&this->m_pos, &p->m_pos);
-        this->m_horz_speed = 0;
-        if (dist < FX32_CONST(400))
-            this->m_sub_state = KEEP_STEP_FLEE;
-        else if (dist >= FX32_CONST(600))
-            this->m_sub_state = KEEP_STEP_APPROACH;
-        break;
+        case KEEP_STEP_FLEE:
+            angle = vec3_horz_angle(&this->m_pos, &p->m_pos) + DEG(180);
+            this->m_horz_speed = FX32_CONST(19);
+            if (dist >= FX32_CONST(500))
+                this->m_sub_state = KEEP_STEP_STAND;
+            break;
+        case KEEP_STEP_APPROACH:
+            angle = vec3_horz_angle(&this->m_pos, &p->m_pos);
+            this->m_horz_speed = FX32_CONST(12);
+            if (dist < FX32_CONST(400))
+                this->m_sub_state = KEEP_STEP_FLEE;
+            else if (dist < FX32_CONST(500))
+                this->m_sub_state = KEEP_STEP_STAND;
+            break;
+        case KEEP_STEP_STAND:
+            angle = vec3_horz_angle(&this->m_pos, &p->m_pos);
+            this->m_horz_speed = 0;
+            if (dist < FX32_CONST(400))
+                this->m_sub_state = KEEP_STEP_FLEE;
+            else if (dist >= FX32_CONST(600))
+                this->m_sub_state = KEEP_STEP_APPROACH;
+            break;
     }
 
     approach_linear(this->m_angle.y, angle, MKY_TURN_STEP_FAST);
     this->m_prev_angle.y = this->m_angle.y;
     if (this->m_horz_speed != 0)
-        this->m_anm_model.set_anim((BCAFile *)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        this->m_anm_model.set_anim((BCAFile*)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     else
         cycle_idle_animation();
 
@@ -1238,18 +1303,20 @@ int daMky_c::st_keep_away_main() {
     play_run_footstep_sound();
     return 1;
 }
-int daMky_c::enter_state1(){
+int daMky_c::enter_state1()
+{
     m_sub_state = KEEP_STEP_FLEE;
     m_state = STATE_KEEP_AWAY;
     return 1;
 }
 
-int daMky_c::st_follow_main() {
+int daMky_c::st_follow_main()
+{
     typedef short s16;
     int dist = this->dist_to_c_player();
     if (dist > FX32_CONST(350)) {
         this->m_horz_speed = FX32_CONST(12);
-        this->m_anm_model.set_anim((BCAFile *)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        this->m_anm_model.set_anim((BCAFile*)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     } else if (dist <= FX32_CONST(250)) {
         this->m_horz_speed = 0;
         cycle_idle_animation();
@@ -1280,13 +1347,16 @@ int daMky_c::enter_state0()
     return 1;
 }
 
-void daMky_c::call_state_update() {
+void daMky_c::call_state_update()
+{
     (this->*m_state_desc->update)();
 }
-void daMky_c::call_state_enter() {
+void daMky_c::call_state_enter()
+{
     (this->*m_state_desc->enter)();
 }
-void daMky_c::change_state(int idx) {
+void daMky_c::change_state(int idx)
+{
     extern StateFunctions s_mky_states[];
 
     this->m_state_desc = &s_mky_states[idx];
@@ -1298,7 +1368,7 @@ extern "C" {
 extern ModelFile g_mario_cap_model_file;
 extern ModelFile g_luigi_cap_model_file;
 extern ModelFile g_wario_cap_model_file;
-extern SharedFilePtr *s_monkey_anim_files[10];
+extern SharedFilePtr* s_monkey_anim_files[10];
 }
 
 s32 daMky_c::cleanup_resources()
@@ -1314,8 +1384,7 @@ s32 daMky_c::cleanup_resources()
 }
 
 void daMky_c::on_pending_destroy()
-{
-}
+{ }
 
 s32 daMky_c::Render()
 {
@@ -1329,12 +1398,18 @@ s32 daMky_c::Behavior()
 {
     if (is_too_far_away_from_player(FX32_CONST(1500)) != 0 && m_state != STATE_PUSH_CAGE) {
         if (is_ukiki_thief(this) && m_has_spawned_cap == 0 && SaveData::has_player_lost_cap() != 0) {
-            daPly_c *pl = closest_player();
+            daPly_c* pl = closest_player();
             unsigned cp = pl->param1;
             if (cp < MKY_NUM_PLAYABLE_CAP_OWNERS) {
-                dActor_c *spawned;
+                dActor_c* spawned;
                 m_cap_player_no = cp;
-                spawned = spawn(ACTOR_OBJ_MARIO_CAP, (m_cap_player_no << 8) | MKY_CAP_TYPE_TOUCH_WAIT, m_pos, 0, m_area_id, -1);
+                spawned
+                        = spawn(ACTOR_OBJ_MARIO_CAP,
+                                (m_cap_player_no << 8) | MKY_CAP_TYPE_TOUCH_WAIT,
+                                m_pos,
+                                0,
+                                m_area_id,
+                                -1);
                 m_cap_unique_id = spawned->unique_id;
                 m_has_spawned_cap = 1;
                 change_state(STATE_KEEP_AWAY);
@@ -1361,9 +1436,15 @@ s32 daMky_c::init_resources()
         dExtFrameCtrl_c::load_file(*s_monkey_anim_files[i]);
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    m_anm_model.set_anim((BCAFile *)g_monkey_wait1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_monkey_wait1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
-    md_cc_ac_c.Init(this, FX32_CONST(40), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, DCC_GRAB | DCC_YOSHI_TONGUE | DCC_FIRE);
+    md_cc_ac_c.Init(
+            this,
+            FX32_CONST(40),
+            FX32_CONST(100),
+            DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT,
+            DCC_GRAB | DCC_YOSHI_TONGUE | DCC_FIRE
+    );
     m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
@@ -1378,11 +1459,17 @@ s32 daMky_c::init_resources()
     m_reset_timer = MKY_INIT_RESOURCES_RESET_TIMER_FRAMES;
     if (is_ukiki_thief(this)) {
         if (SaveData::has_player_lost_cap() != 0) {
-            daPly_c *player = closest_player();
+            daPly_c* player = closest_player();
             if (player->param1 < PLAYER_CHAR_YOSHI) {
-                dActor_c *spawned;
+                dActor_c* spawned;
                 m_cap_player_no = player->param1;
-                spawned = spawn(ACTOR_OBJ_MARIO_CAP, (m_cap_player_no << 8) | MKY_CAP_TYPE_TOUCH_WAIT, m_pos, 0, m_area_id, -1);
+                spawned
+                        = spawn(ACTOR_OBJ_MARIO_CAP,
+                                (m_cap_player_no << 8) | MKY_CAP_TYPE_TOUCH_WAIT,
+                                m_pos,
+                                0,
+                                m_area_id,
+                                -1);
                 m_cap_unique_id = spawned->unique_id;
                 m_has_spawned_cap = 1;
                 change_state(STATE_KEEP_AWAY);
@@ -1399,15 +1486,18 @@ s32 daMky_c::init_resources()
     return 1;
 }
 
-void daMky_c::on_turn_into_egg(daPly_c &player) {
+void daMky_c::on_turn_into_egg(daPly_c& player)
+{
     mark_for_destruction();
 }
 
-daMky_c *da_mky_c_class_init_monkey_star() {
+daMky_c* da_mky_c_class_init_monkey_star()
+{
     return new daMky_c();
 }
 
-daMky_c *da_mky_c_class_init_monkey_thief() {
+daMky_c* da_mky_c_class_init_monkey_thief()
+{
     return new daMky_c();
 }
 
@@ -1438,26 +1528,28 @@ AnimFile g_monkey_wait3_animation_file(ASSET_MONKEY_WAIT3_BCA);
 AnimFile g_monkey_wait4_animation_file(ASSET_MONKEY_WAIT4_BCA);
 
 extern "C" daMky_c::StateFunctions s_mky_states[11] = {
-    {&daMky_c::enter_state0, &daMky_c::st_follow_main},
-    {&daMky_c::enter_state1, &daMky_c::st_keep_away_main},
-    {&daMky_c::enter_state2, &daMky_c::st_jump_main},
-    {&daMky_c::enter_state3, &daMky_c::st_thief_grabbed_main},
-    {&daMky_c::enter_state4, &daMky_c::st_star_grabbed_main},
-    {&daMky_c::enter_state5, &daMky_c::st_thief_eaten_main},
-    {&daMky_c::enter_state6, &daMky_c::st_star_eaten_main},
-    {&daMky_c::enter_state7, &daMky_c::st_leave_mouth_main},
-    {&daMky_c::enter_state8, &daMky_c::st_push_cage_main},
-    {&daMky_c::enter_state9, &daMky_c::st_wait_main},
-    {&daMky_c::enter_state10, &daMky_c::st_flee_main},
+    { &daMky_c::enter_state0, &daMky_c::st_follow_main },
+    { &daMky_c::enter_state1, &daMky_c::st_keep_away_main },
+    { &daMky_c::enter_state2, &daMky_c::st_jump_main },
+    { &daMky_c::enter_state3, &daMky_c::st_thief_grabbed_main },
+    { &daMky_c::enter_state4, &daMky_c::st_star_grabbed_main },
+    { &daMky_c::enter_state5, &daMky_c::st_thief_eaten_main },
+    { &daMky_c::enter_state6, &daMky_c::st_star_eaten_main },
+    { &daMky_c::enter_state7, &daMky_c::st_leave_mouth_main },
+    { &daMky_c::enter_state8, &daMky_c::st_push_cage_main },
+    { &daMky_c::enter_state9, &daMky_c::st_wait_main },
+    { &daMky_c::enter_state10, &daMky_c::st_flee_main },
 };
 
-inline MkyOff::MkyOff(int px, int py, int pz, int) {
+inline MkyOff::MkyOff(int px, int py, int pz, int)
+{
     offset.x = px;
     offset.y = py;
     offset.z = pz;
 }
-inline MkyOff::MkyOff(int px, int py, int pz) {
-    unsigned int *p = (unsigned int *)this;
+inline MkyOff::MkyOff(int px, int py, int pz)
+{
+    unsigned int* p = (unsigned int*)this;
     p[0] = px;
     p[1] = py;
     p[2] = pz;

@@ -21,7 +21,7 @@ typedef struct Ov007Tween {
     s32 mode;
     s32 step;
     s16 t;
-    s32 *out;
+    s32* out;
     s32 from;
     s32 to;
 } Ov007Tween;
@@ -33,7 +33,7 @@ typedef struct Ov007VecTween {
     s32 mode;
     s32 step;
     s16 t;
-    VecFx32 *out;
+    VecFx32* out;
     VecFx32 from;
     VecFx32 to;
 } Ov007VecTween;

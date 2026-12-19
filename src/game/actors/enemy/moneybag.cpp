@@ -77,15 +77,23 @@ enum {
 typedef void (daGmch_c::*state_fn)();
 
 typedef int (daGmch_c::*state_pmf)();
-struct StatePair { state_pmf enter, update; };
+struct StatePair {
+    state_pmf enter, update;
+};
 
-extern SharedFilePtr *const s_gamaguchi_animation_files[4];
+extern SharedFilePtr* const s_gamaguchi_animation_files[4];
 
-struct GmchDrawReg { GmchDrawReg(Vector3 &v) { v.x = 0; v.y = FX32_CONST(2); v.z = 0; } };
+struct GmchDrawReg {
+    GmchDrawReg(Vector3& v)
+    {
+        v.x = 0;
+        v.y = FX32_CONST(2);
+        v.z = 0;
+    }
+};
 
 daGmch_c::~daGmch_c()
-{
-}
+{ }
 
 int daGmch_c::on_yoshi_try_eat()
 {
@@ -114,7 +122,7 @@ void daGmch_c::choose_next_state()
     } else if (dist_c < FX32_CONST(500)) {
         m_next_state = GMCH_STATE_HOP;
     } else {
-        if ((unsigned int)random_int_internal(&g_actor_rng) % 10 < GMCH_HOP_CHANCE )
+        if ((unsigned int)random_int_internal(&g_actor_rng) % 10 < GMCH_HOP_CHANCE)
             m_next_state = GMCH_STATE_HOP;
         else
             m_next_state = GMCH_STATE_WALK;
@@ -150,7 +158,7 @@ void daGmch_c::spawn_coins_and_die()
 
 void daGmch_c::check_player_contact()
 {
-    daPly_c *player;
+    daPly_c* player;
     int cmp;
 
     if (find_egg(md_cc_ac_c) != 0) {
@@ -163,7 +171,7 @@ void daGmch_c::check_player_contact()
         unsigned int otherID = md_cc_ac_c.other_owner;
         if (otherID == 0)
             return;
-        player = (daPly_c *)dActor_c::find_with_id(otherID);
+        player = (daPly_c*)dActor_c::find_with_id(otherID);
     }
     if (player == 0)
         return;
@@ -178,8 +186,7 @@ void daGmch_c::check_player_contact()
         return;
     }
 
-    if ((md_cc_ac_c.hit_flags & GMCH_HURT_HIT_MASK)
-        || player->is_on_shell() != 0
+    if ((md_cc_ac_c.hit_flags & GMCH_HURT_HIT_MASK) || player->is_on_shell() != 0
         || player->m_is_metal != 0) {
         Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
         spawn_coins_and_die();
@@ -214,7 +221,8 @@ void daGmch_c::check_player_contact()
     }
 }
 
-void daGmch_c::apply_slope_to_vert_speed(dBgCh_Actr *clsn) {
+void daGmch_c::apply_slope_to_vert_speed(dBgCh_Actr* clsn)
+{
     Vector3 floorNormal;
     Vector3 wall_normal;
     clsn->update_discrete_no_lava2_veneer();
@@ -235,7 +243,8 @@ void daGmch_c::apply_slope_to_vert_speed(dBgCh_Actr *clsn) {
     }
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
@@ -264,8 +273,9 @@ void daGmch_c::update_draw_matrices()
         m_anm_model.mat4x3 = g_scratch_mtx;
     } else {
         g_scratch_mtx = m_anm_model.mat4x3;
-        matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, s_gmch_draw_pivot.x,
-                                            s_gmch_draw_pivot.y, s_gmch_draw_pivot.z);
+        matrix4_x3_apply_in_place_to_translation(
+                &g_scratch_mtx, s_gmch_draw_pivot.x, s_gmch_draw_pivot.y, s_gmch_draw_pivot.z
+        );
         matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_spin_angle_y);
         m_model.mat4x3 = g_scratch_mtx;
     }
@@ -301,7 +311,7 @@ int daGmch_c::enter_state8()
     m_horz_speed = FX32_CONST(10);
     m_speed.y = FX32_CONST(40);
     m_timer = GMCH_HOP_FRAMES;
-    m_anm_model.set_anim((BCAFile *)g_gamaguchi_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_gamaguchi_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_CONST(4);
     int y_offset1 = on_aimed_at_with_egg();
     Particle::System::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y + y_offset1, m_pos.z);
@@ -338,8 +348,8 @@ int daGmch_c::update_state7()
 int daGmch_c::enter_state7()
 {
     Vector3 ray_start;
-    dActor_c *holder;
-    s32 *holder_pos;
+    dActor_c* holder;
+    s32* holder_pos;
     int zero;
     s16 holder_angle;
     int angle_idx;
@@ -381,7 +391,7 @@ int daGmch_c::enter_state7()
     }
 
     detect_raycast_clsn(ray_start, m_pos, 1);
-    m_eating_player = (daPly_c *)zero;
+    m_eating_player = (daPly_c*)zero;
     m_with_mesh_clsn.set_lim_mov_flag();
     m_state_index = GMCH_STATE_SPAT_OUT;
     return 1;
@@ -392,7 +402,7 @@ int daGmch_c::update_state6()
     int flag_set;
     flag_set = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (flag_set) {
-        s32 *sv = &m_eating_player->m_pos.x;
+        s32* sv = &m_eating_player->m_pos.x;
         m_pos.x = sv[0];
         m_pos.y = sv[1];
         m_pos.z = sv[2];
@@ -448,7 +458,7 @@ int daGmch_c::enter_state5()
     extern AnimFile g_gamaguchi_walk_animation_file;
 
     m_horz_speed = FX32_CONST(10);
-    m_anm_model.set_anim((BCAFile *)g_gamaguchi_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_gamaguchi_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
     m_state_index = GMCH_STATE_RETURN_HOME;
     return 1;
@@ -471,7 +481,7 @@ int daGmch_c::enter_state4()
 {
     extern AnimFile g_gamaguchi_jump_end_animation_file;
 
-    m_anm_model.set_anim((BCAFile *)g_gamaguchi_jump_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_gamaguchi_jump_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
     m_horz_speed = 0;
     m_state_index = GMCH_STATE_HOP_END;
@@ -481,20 +491,20 @@ int daGmch_c::enter_state4()
 int daGmch_c::update_state3()
 {
     switch (m_phase) {
-    case 0:
-        if ((((unsigned int)m_anm_model.curr_frame) << 4) >> 16 == GMCH_WALK_STEP_FRAME) {
-            m_horz_speed = FX32_CONST(18);
-            m_speed.y = FX32_CONST(30);
-            play_bank3_sound_at(NCS_SE_SCT_FLOG_JUMP, &m_cam_space_pos);
-            m_phase++;
-        }
-        break;
-    case 1:
-        if (m_with_mesh_clsn.just_hit_ground()) {
-            play_bank3_sound_at(NCS_SE_SCT_FLOG_DOWN, &m_cam_space_pos);
-            choose_next_state();
-        }
-        break;
+        case 0:
+            if ((((unsigned int)m_anm_model.curr_frame) << 4) >> 16 == GMCH_WALK_STEP_FRAME) {
+                m_horz_speed = FX32_CONST(18);
+                m_speed.y = FX32_CONST(30);
+                play_bank3_sound_at(NCS_SE_SCT_FLOG_JUMP, &m_cam_space_pos);
+                m_phase++;
+            }
+            break;
+        case 1:
+            if (m_with_mesh_clsn.just_hit_ground()) {
+                play_bank3_sound_at(NCS_SE_SCT_FLOG_DOWN, &m_cam_space_pos);
+                choose_next_state();
+            }
+            break;
     }
     m_anm_model.Advance();
     update_pos(&md_cc_ac_c);
@@ -511,7 +521,7 @@ int daGmch_c::enter_state3()
     extern int g_actor_rng[];
 
     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
-    m_anm_model.set_anim((BCAFile *)g_gamaguchi_jump_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_gamaguchi_jump_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_anm_model.curr_frame = 0;
     m_angle.y = (short)random_int_internal(g_actor_rng);
     m_prev_angle.y = m_angle.y;
@@ -537,7 +547,7 @@ int daGmch_c::enter_state2()
 {
     extern AnimFile g_gamaguchi_walk_end_animation_file;
 
-    m_anm_model.set_anim((BCAFile *)g_gamaguchi_walk_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_gamaguchi_walk_end_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
     m_horz_speed = 0;
     m_state_index = GMCH_STATE_WALK_END;
@@ -565,7 +575,7 @@ void daGmch_c::enter_state1()
     extern AnimFile g_gamaguchi_walk_animation_file;
     extern int g_actor_rng[];
 
-    m_anm_model.set_anim((BCAFile *)g_gamaguchi_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_gamaguchi_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
     m_horz_speed = FX32_CONST(10);
     m_target_angle_y = (short)random_int_internal(g_actor_rng);
@@ -576,26 +586,26 @@ void daGmch_c::enter_state1()
 int daGmch_c::update_state0()
 {
     switch (m_phase) {
-    case GMCH_HIDDEN_PHASE_SINK:
-        if (approach_linear2(m_state, GMCH_SUNK_LEVEL, GMCH_FADE_STEP) != 0) {
-            md_cc_ac_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, 0);
-            m_flags &= ~GMCH_FLAGS_BASE;
-            m_phase++;
-        }
-        break;
-    case GMCH_HIDDEN_PHASE_WAIT_PLAYER:
-        if (dist_to_c_player() < FX32_CONST(500)) {
-            m_flags |= GMCH_FLAGS_BASE;
-            play_bank3_sound_at(NCS_SE_SCT_FLOG_APPEAR, &m_cam_space_pos);
-            m_phase++;
-        }
-        break;
-    case GMCH_HIDDEN_PHASE_RISE:
-        if (approach_linear2(m_state, GMCH_OPACITY_FULL, GMCH_FADE_STEP) != 0) {
-            md_cc_ac_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, GMCH_HIT_MASK);
-            set_state(GMCH_STATE_HOP);
-        }
-        break;
+        case GMCH_HIDDEN_PHASE_SINK:
+            if (approach_linear2(m_state, GMCH_SUNK_LEVEL, GMCH_FADE_STEP) != 0) {
+                md_cc_ac_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, 0);
+                m_flags &= ~GMCH_FLAGS_BASE;
+                m_phase++;
+            }
+            break;
+        case GMCH_HIDDEN_PHASE_WAIT_PLAYER:
+            if (dist_to_c_player() < FX32_CONST(500)) {
+                m_flags |= GMCH_FLAGS_BASE;
+                play_bank3_sound_at(NCS_SE_SCT_FLOG_APPEAR, &m_cam_space_pos);
+                m_phase++;
+            }
+            break;
+        case GMCH_HIDDEN_PHASE_RISE:
+            if (approach_linear2(m_state, GMCH_OPACITY_FULL, GMCH_FADE_STEP) != 0) {
+                md_cc_ac_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, GMCH_HIT_MASK);
+                set_state(GMCH_STATE_HOP);
+            }
+            break;
     }
 
     {
@@ -612,7 +622,7 @@ int daGmch_c::enter_state0()
 {
     extern AnimFile g_gamaguchi_jump_end_animation_file;
 
-    m_anm_model.set_anim((BCAFile *)g_gamaguchi_jump_end_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_gamaguchi_jump_end_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
     m_anm_model.curr_frame = FX32_CONST(6);
     m_phase = GMCH_HIDDEN_PHASE_SINK;
@@ -622,13 +632,13 @@ int daGmch_c::enter_state0()
 
 void daGmch_c::call_state_update()
 {
-    state_fn *p = ((state_fn *)m_state_pmf_pair) + 1;
+    state_fn* p = ((state_fn*)m_state_pmf_pair) + 1;
     (this->*(*p))();
 }
 
 void daGmch_c::call_state_enter()
 {
-    state_fn *p = (state_fn *)m_state_pmf_pair;
+    state_fn* p = (state_fn*)m_state_pmf_pair;
     (this->*(*p))();
 }
 
@@ -636,7 +646,7 @@ void daGmch_c::set_state(int n)
 {
     extern StatePair s_gmch_states[GMCH_STATE_KNOCKED_AWAY + 1];
 
-    m_state_pmf_pair = (void *)((int)&s_gmch_states + (n << 4));
+    m_state_pmf_pair = (void*)((int)&s_gmch_states + (n << 4));
     call_state_enter();
 }
 
@@ -652,8 +662,7 @@ int daGmch_c::cleanup_resources()
 }
 
 void daGmch_c::on_pending_destroy()
-{
-}
+{ }
 
 int daGmch_c::Render()
 {
@@ -688,9 +697,9 @@ int daGmch_c::init_resources()
     extern ModelFile g_coin_yellow_poly32_model_file;
 
     Vector3 pos;
-    BMDFile *model_file = dExtSimpleModel_c::load_file(g_gamaguchi_model_file);
+    BMDFile* model_file = dExtSimpleModel_c::load_file(g_gamaguchi_model_file);
     m_anm_model.set_file(model_file, 1, 1);
-    if (m_model.set_file((BMDFile *)g_coin_yellow_poly32_model_file.file_ptr, 1, 1) == 0)
+    if (m_model.set_file((BMDFile*)g_coin_yellow_poly32_model_file.file_ptr, 1, 1) == 0)
         return 0;
     for (int i = 0; i < GMCH_NUM_ANIMS; i++)
         dExtFrameCtrl_c::load_file(*s_gamaguchi_animation_files[i]);
@@ -728,7 +737,8 @@ int daGmch_c::init_resources()
     return 1;
 }
 
-void daGmch_c::on_turn_into_egg(daPly_c &player) {
+void daGmch_c::on_turn_into_egg(daPly_c& player)
+{
     if (player.is_collecting_cap())
         give_player_coins(player, GMCH_EGG_COINS, 0);
     else
@@ -736,7 +746,8 @@ void daGmch_c::on_turn_into_egg(daPly_c &player) {
     kill_and_track_in_death_table();
 }
 
-daGmch_c *da_gmch_c_class_init(void) {
+daGmch_c* da_gmch_c_class_init(void)
+{
     return new daGmch_c();
 }
 
@@ -746,7 +757,7 @@ AnimFile g_gamaguchi_walk_end_animation_file(ASSET_GAMAGUCHI_WALK_END_BCA);
 AnimFile g_gamaguchi_jump_animation_file(ASSET_GAMAGUCHI_JUMP_BCA);
 AnimFile g_gamaguchi_jump_end_animation_file(ASSET_GAMAGUCHI_JUMP_END_BCA);
 
-SharedFilePtr *const s_gamaguchi_animation_files[4] = {
+SharedFilePtr* const s_gamaguchi_animation_files[4] = {
     &g_gamaguchi_walk_animation_file,
     &g_gamaguchi_walk_end_animation_file,
     &g_gamaguchi_jump_animation_file,
@@ -769,5 +780,5 @@ extern Vector3 s_gmch_draw_pivot;
 GmchDrawReg gmch_draw_reg(s_gmch_draw_pivot);
 Vector3 s_gmch_draw_pivot;
 
-extern "C" SpawnInfo<daGmch_c> g_profile_gamaguchi = {
-    da_gmch_c_class_init, 0x105, 0x77, 0x10000007, 0x3f000, 0x50000, 0x1000000, 0xa28000};
+extern "C" SpawnInfo<daGmch_c> g_profile_gamaguchi
+        = { da_gmch_c_class_init, 0x105, 0x77, 0x10000007, 0x3f000, 0x50000, 0x1000000, 0xa28000 };

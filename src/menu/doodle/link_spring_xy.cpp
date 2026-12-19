@@ -2,7 +2,8 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void link_spring_xy(Ov007Link *link, int stiffness, int damping) {
+void link_spring_xy(Ov007Link* link, int stiffness, int damping)
+{
     int dx;
     int dy;
     int fx;

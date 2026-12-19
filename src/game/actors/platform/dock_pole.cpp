@@ -1,4 +1,6 @@
-enum DAObjWlPoleliftAssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
+enum DAObjWlPoleliftAssetId {
+    ASSET_WL_POLE_LIFT_BMD = 0x06db
+};
 
 #include "game/actor/spawn_params.h"
 #include "game/game_common.h"
@@ -23,13 +25,15 @@ extern "C" {
 extern ModelFile g_wl_pole_lift_model_file;
 }
 
-extern "C" int s_wl_polelift_collider_offset[3] = {0, 0x28000, 0};
+extern "C" int s_wl_polelift_collider_offset[3] = { 0, 0x28000, 0 };
 
-daObjWlPolelift_c *da_obj_wl_polelift_c_class_init() {
+daObjWlPolelift_c* da_obj_wl_polelift_c_class_init()
+{
     return new daObjWlPolelift_c();
 }
 
-s32 daObjWlPolelift_c::init_resources() {
+s32 daObjWlPolelift_c::init_resources()
+{
     model.set_file(dExtSimpleModel_c::load_file(g_wl_pole_lift_model_file), 1, -1);
     if ((g_save_block.file.flags1 & OBJ_WL_POLELIFT_SAVE_FLAGS) == 0)
         return 0;
@@ -43,12 +47,20 @@ s32 daObjWlPolelift_c::init_resources() {
     offset.x = s_wl_polelift_collider_offset[0];
     offset.y = s_wl_polelift_collider_offset[1];
     offset.z = s_wl_polelift_collider_offset[2];
-    clsn.Init(this, offset, FX32_CONST(80), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT, 0);
+    clsn.Init(
+            this,
+            offset,
+            FX32_CONST(80),
+            FX32_CONST(300),
+            DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT,
+            0
+    );
     update_model_transform();
     return 1;
 }
 
-s32 daObjWlPolelift_c::Behavior() {
+s32 daObjWlPolelift_c::Behavior()
+{
     Vector3 node;
     Vector3 prev_node;
     Vector3 delta;
@@ -136,36 +148,42 @@ s32 daObjWlPolelift_c::Behavior() {
     return 1;
 }
 
-s32 daObjWlPolelift_c::Render() {
+s32 daObjWlPolelift_c::Render()
+{
     model.Render(0);
     return 1;
 }
 
-s32 daObjWlPolelift_c::cleanup_resources() {
+s32 daObjWlPolelift_c::cleanup_resources()
+{
     g_wl_pole_lift_model_file.Release();
     return 1;
 }
 
-void daObjWlPolelift_c::update_model_transform() {
+void daObjWlPolelift_c::update_model_transform()
+{
     matrix4_x3_from_rotation_y(&model.mat4x3, m_angle.y);
     model.mat4x3.t.x = m_pos.x >> 3;
     model.mat4x3.t.y = m_pos.y >> 3;
     model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void daObjWlPolelift_c::update_shadow() {
+void daObjWlPolelift_c::update_shadow()
+{
     drop_shadow_mtx = model.mat4x3;
     drop_shadow_mtx.t.y = ground_y >> 3;
-    drop_shadow_scale_xyz(shadow, drop_shadow_mtx, FX32_CONST(100), FX32_CONST(200), FX32_CONST(100), OBJ_WL_POLELIFT_SHADOW_ALPHA);
+    drop_shadow_scale_xyz(
+            shadow,
+            drop_shadow_mtx,
+            FX32_CONST(100),
+            FX32_CONST(200),
+            FX32_CONST(100),
+            OBJ_WL_POLELIFT_SHADOW_ALPHA
+    );
 }
 
 ModelFile g_wl_pole_lift_model_file(ASSET_WL_POLE_LIFT_BMD);
 
-extern "C" SpawnInfo<daObjWlPolelift_c> g_profile_wl_polelift = {da_obj_wl_polelift_c_class_init,
-                                                                 89,
-                                                                 250,
-                                                                 0x00000000,
-                                                                 0x00000000,
-                                                                 0x00400000,
-                                                                 0x01000000,
-                                                                 0x01000000};
+extern "C" SpawnInfo<daObjWlPolelift_c> g_profile_wl_polelift = {
+    da_obj_wl_polelift_c_class_init, 89, 250, 0x00000000, 0x00000000, 0x00400000, 0x01000000, 0x01000000
+};

@@ -57,7 +57,7 @@ extern AnimFile g_pg_dfdr_penguin_wait1_animation_file;
 extern AnimFile g_penguin_walk2_animation_file;
 extern AnimFile g_penguin_back_animation_file;
 
-extern SharedFilePtr *const s_pg_dfdr_animation_files[3] = {
+extern SharedFilePtr* const s_pg_dfdr_animation_files[3] = {
     &g_pg_dfdr_penguin_wait1_animation_file,
     &g_penguin_walk2_animation_file,
     &g_penguin_back_animation_file,
@@ -71,27 +71,33 @@ struct PatrolStep {
 };
 extern PatrolStep s_pg_dfdr_patrol_steps[];
 
-daPgDfdr_c *da_pg_dfdr_c_class_init() {
+daPgDfdr_c* da_pg_dfdr_c_class_init()
+{
     return new daPgDfdr_c();
 }
 
-s32 daPgDfdr_c::init_resources() {
+s32 daPgDfdr_c::init_resources()
+{
     int i;
-    void *file;
+    void* file;
     Vector3 pos;
 
     file = dExtSimpleModel_c::load_file(g_penguin_model_file);
-    m_anm_model.set_file((BMDFile *)file, 1, -1);
+    m_anm_model.set_file((BMDFile*)file, 1, -1);
 
     for (i = 0; i < PG_DFDR_NUM_ANIMATION_FILES; i++) {
-        SharedFilePtr *anim = s_pg_dfdr_animation_files[i];
+        SharedFilePtr* anim = s_pg_dfdr_animation_files[i];
         dExtFrameCtrl_c::load_file(*anim);
     }
 
     dExtAnmTexPat_c::load_file(g_pg_dfdr_penguin_wait1_texture_sequence_file);
-    dExtAnmTexPat_c::prepare(*(BMDFile *)g_penguin_model_file.file_ptr,
-                             *(BTPFile *)g_pg_dfdr_penguin_wait1_texture_sequence_file.file_ptr);
-    m_texture_sequence.set_file(*(BTPFile *)g_pg_dfdr_penguin_wait1_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    dExtAnmTexPat_c::prepare(
+            *(BMDFile*)g_penguin_model_file.file_ptr,
+            *(BTPFile*)g_pg_dfdr_penguin_wait1_texture_sequence_file.file_ptr
+    );
+    m_texture_sequence.set_file(
+            *(BTPFile*)g_pg_dfdr_penguin_wait1_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+    );
 
     m_angle.y = PG_DFDR_START_ANGLE_Y;
     m_prev_angle.y = m_angle.y;
@@ -101,7 +107,7 @@ s32 daPgDfdr_c::init_resources() {
     update_model_matrix();
 
     file = dBgW_Kc::load_file(g_penguin_collision_file);
-    m_mesh_collider.set_file((KCLFile *)file, m_clsn_mat, PG_DFDR_CLSN_SCALE, m_angle.y, s_pg_dfdr_clps);
+    m_mesh_collider.set_file((KCLFile*)file, m_clsn_mat, PG_DFDR_CLSN_SCALE, m_angle.y, s_pg_dfdr_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
 
     m_vert_accel = 0;
@@ -125,7 +131,8 @@ s32 daPgDfdr_c::init_resources() {
     return 1;
 }
 
-s32 daPgDfdr_c::Behavior() {
+s32 daPgDfdr_c::Behavior()
+{
     is_clsn_in_range_on_screen(0, 0);
     call_state_behavior();
     if (closest_player()->is_inside_of_cannon()) {
@@ -141,15 +148,18 @@ s32 daPgDfdr_c::Behavior() {
     return 1;
 }
 
-s32 daPgDfdr_c::Render() {
+s32 daPgDfdr_c::Render()
+{
     m_texture_sequence.Update(m_anm_model.data);
     m_anm_model.Render(0);
     return 1;
 }
 
-void daPgDfdr_c::on_pending_destroy() {}
+void daPgDfdr_c::on_pending_destroy()
+{ }
 
-s32 daPgDfdr_c::cleanup_resources() {
+s32 daPgDfdr_c::cleanup_resources()
+{
     int i;
     g_penguin_model_file.Release();
     for (i = 0; i < PG_DFDR_NUM_ANIMATION_FILES; i++) {
@@ -163,30 +173,35 @@ s32 daPgDfdr_c::cleanup_resources() {
     return 1;
 }
 
-void daPgDfdr_c::set_state(int idx) {
+void daPgDfdr_c::set_state(int idx)
+{
     m_state_table = &s_pg_dfdr_states[idx];
     call_state_init();
 }
 
-void daPgDfdr_c::call_state_init() {
-    DfdrStateFunc *fn = &m_state_table->init;
+void daPgDfdr_c::call_state_init()
+{
+    DfdrStateFunc* fn = &m_state_table->init;
     (this->**fn)();
 }
 
-void daPgDfdr_c::call_state_behavior() {
-    DfdrStateFunc *fn = &m_state_table->behavior;
+void daPgDfdr_c::call_state_behavior()
+{
+    DfdrStateFunc* fn = &m_state_table->behavior;
     (this->**fn)();
 }
 
-int daPgDfdr_c::init_state_turn() {
-    m_anm_model.set_anim((BCAFile *)g_pg_dfdr_penguin_wait1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+int daPgDfdr_c::init_state_turn()
+{
+    m_anm_model.set_anim((BCAFile*)g_pg_dfdr_penguin_wait1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
     m_timer = PG_DFDR_INIT_STATE_TURN_TIMER_FRAMES;
     m_is_walking = 0;
     return 1;
 }
 
-int daPgDfdr_c::state_turn() {
+int daPgDfdr_c::state_turn()
+{
     if (dec_if_above0_byte(&m_timer) == 0) {
         unsigned char step = m_step_index;
         short end_heading = s_pg_dfdr_patrol_steps[step].end_heading;
@@ -197,22 +212,24 @@ int daPgDfdr_c::state_turn() {
     return 1;
 }
 
-void daPgDfdr_c::init_state_walk() {
+void daPgDfdr_c::init_state_walk()
+{
     m_distance_left = s_pg_dfdr_patrol_steps[m_step_index].distance;
     m_horz_speed = s_pg_dfdr_patrol_steps[m_step_index].speed;
     m_prev_angle.y = s_pg_dfdr_patrol_steps[m_step_index].start_heading;
-    if (s_pg_dfdr_patrol_steps[m_step_index].start_heading !=
-        s_pg_dfdr_patrol_steps[m_step_index].end_heading) {
-        m_anm_model.set_anim((BCAFile *)g_penguin_back_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    if (s_pg_dfdr_patrol_steps[m_step_index].start_heading
+        != s_pg_dfdr_patrol_steps[m_step_index].end_heading) {
+        m_anm_model.set_anim((BCAFile*)g_penguin_back_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
         m_anm_model.speed = FX32_ONE;
     } else {
-        m_anm_model.set_anim((BCAFile *)g_penguin_walk2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile*)g_penguin_walk2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
         m_anm_model.speed = FX_MUL(s_pg_dfdr_patrol_steps[m_step_index].speed, FX32_CONST(5));
     }
     m_is_walking = 1;
 }
 
-int daPgDfdr_c::state_walk() {
+int daPgDfdr_c::state_walk()
+{
     int dist_left = m_distance_left;
     if (dist_left == 0) {
         m_step_index++;
@@ -233,11 +250,11 @@ int daPgDfdr_c::state_walk() {
     update_pos(&md_cc_ac_c);
     {
         unsigned short frame = (unsigned short)(m_anm_model.curr_frame >> 12);
-        if (m_anm_model.file == (BCAFile *)g_penguin_walk2_animation_file.file_ptr) {
+        if (m_anm_model.file == (BCAFile*)g_penguin_walk2_animation_file.file_ptr) {
             if (frame == PG_DFDR_WALK2_STEP_FRAME_A || frame == PG_DFDR_WALK2_STEP_FRAME_B) {
                 play_bank3_sound_at(NCS_SE_SCT_SPN_WALK, &m_cam_space_pos);
             }
-        } else if (m_anm_model.file == (BCAFile *)g_penguin_back_animation_file.file_ptr) {
+        } else if (m_anm_model.file == (BCAFile*)g_penguin_back_animation_file.file_ptr) {
             if (frame == PG_DFDR_BACK_STEP_FRAME_A || frame == PG_DFDR_BACK_STEP_FRAME_B) {
                 play_bank3_sound_at(NCS_SE_SCT_SPN_WALK, &m_cam_space_pos);
             }
@@ -246,7 +263,8 @@ int daPgDfdr_c::state_walk() {
     return 1;
 }
 
-void daPgDfdr_c::update_model_matrix() {
+void daPgDfdr_c::update_model_matrix()
+{
     matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
     m_anm_model.mat4x3.t.x = m_pos.x >> 3;
     m_anm_model.mat4x3.t.y = m_pos.y >> 3;
@@ -264,6 +282,7 @@ AnimFile g_penguin_walk2_animation_file(ASSET_PENGUIN_WALK2_BCA);
 AnimFile g_penguin_back_animation_file(ASSET_PENGUIN_BACK_BCA);
 TexSeqFile g_pg_dfdr_penguin_wait1_texture_sequence_file(ASSET_PENGUIN_WAIT1_BTP);
 ClsnFile g_penguin_collision_file(ASSET_PENGUIN_KCL);
-DfdrStateTable s_pg_dfdr_states[2] = {
-    (DfdrStateFunc)&daPgDfdr_c::init_state_turn, (DfdrStateFunc)&daPgDfdr_c::state_turn,
-    (DfdrStateFunc)&daPgDfdr_c::init_state_walk, (DfdrStateFunc)&daPgDfdr_c::state_walk};
+DfdrStateTable s_pg_dfdr_states[2] = { (DfdrStateFunc)&daPgDfdr_c::init_state_turn,
+                                       (DfdrStateFunc)&daPgDfdr_c::state_turn,
+                                       (DfdrStateFunc)&daPgDfdr_c::init_state_walk,
+                                       (DfdrStateFunc)&daPgDfdr_c::state_walk };

@@ -24,8 +24,8 @@ struct daObjRc_Tikuwa_c : dBgActor_c {
     virtual s32 Render();
     virtual void on_pending_destroy();
 
-    void on_stood_on(dActor_c *);
-    static void StoodOnCallback(void *, daObjRc_Tikuwa_c *, dActor_c *);
+    void on_stood_on(dActor_c*);
+    static void StoodOnCallback(void*, daObjRc_Tikuwa_c*, dActor_c*);
 };
 
 typedef char DaObjRcTikuwaCSizeMustBe0x4ec[sizeof(daObjRc_Tikuwa_c) == 0x4ec ? 1 : -1];

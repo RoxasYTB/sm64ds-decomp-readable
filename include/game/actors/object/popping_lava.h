@@ -7,7 +7,8 @@
 struct daObjLava_c : dActor_c {
     u32 m_effect_handle;
 
-    virtual ~daObjLava_c() {}
+    virtual ~daObjLava_c()
+    { }
     virtual s32 init_resources();
     virtual s32 Behavior();
 };

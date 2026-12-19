@@ -1,4 +1,7 @@
-enum DaObjFlAmiliftCAssetId { ASSET_FL_AMILIFT_BMD = 0x05ef, ASSET_FL_AMILIFT_KCL = 0x05f0 };
+enum DaObjFlAmiliftCAssetId {
+    ASSET_FL_AMILIFT_BMD = 0x05ef,
+    ASSET_FL_AMILIFT_KCL = 0x05f0
+};
 
 #include "engine/collision/surface_params.h"
 #include "game/actors/platform/metal_net_lift.h"
@@ -33,11 +36,12 @@ CLPSBlock s_fl_amilift_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
-    {{CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(17, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      { CLPS_W0(17, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY },
 };
 
-extern "C" {
-}
+extern "C" { }
 
 extern LiftState s_fl_amilift_states[];
 extern ModelFile g_fl_amilift_model_file;
@@ -45,15 +49,18 @@ extern ClsnFile g_fl_amilift_collision_file;
 
 #pragma defer_codegen off
 
-daObjFl_Amilift_c::~daObjFl_Amilift_c() {}
+daObjFl_Amilift_c::~daObjFl_Amilift_c()
+{ }
 
-void daObjFl_Amilift_c::face_toward(Vector3 *a, Vector3 *b) {
+void daObjFl_Amilift_c::face_toward(Vector3* a, Vector3* b)
+{
     Vector3 v;
     vec3_sub(&v, a, b);
     m_prev_angle.y = cstd::atan2(v.x, v.z);
 }
 
-int daObjFl_Amilift_c::move_along_path() {
+int daObjFl_Amilift_c::move_along_path()
+{
     Vector3 a;
     Vector3 b;
     int r;
@@ -93,7 +100,8 @@ int daObjFl_Amilift_c::move_along_path() {
     return 0;
 }
 
-void daObjFl_Amilift_c::state_backward() {
+void daObjFl_Amilift_c::state_backward()
+{
     unsigned short v = m_state_frames;
     if (v < OBJ_FL_AMILIFT_START_DELAY_FRAMES)
         return;
@@ -108,7 +116,8 @@ void daObjFl_Amilift_c::state_backward() {
     }
 }
 
-int daObjFl_Amilift_c::state_forward() {
+int daObjFl_Amilift_c::state_forward()
+{
     unsigned char b = m_auto_run;
     if (b == 1) {
         unsigned short v = m_state_frames;
@@ -123,7 +132,8 @@ int daObjFl_Amilift_c::state_forward() {
     return r;
 }
 
-void daObjFl_Amilift_c::state_wait() {
+void daObjFl_Amilift_c::state_wait()
+{
     if (m_rider_on != 0) {
         if (m_auto_run != 1) {
             if (m_state_frames <= OBJ_FL_AMILIFT_START_DELAY_FRAMES)
@@ -143,19 +153,22 @@ void daObjFl_Amilift_c::state_wait() {
     m_state_frames = 0;
 }
 
-s32 daObjFl_Amilift_c::cleanup_resources() {
+s32 daObjFl_Amilift_c::cleanup_resources()
+{
     m_mesh_collider.disable();
     g_fl_amilift_model_file.Release();
     g_fl_amilift_collision_file.Release();
     return 1;
 }
 
-s32 daObjFl_Amilift_c::Render() {
+s32 daObjFl_Amilift_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjFl_Amilift_c::Behavior() {
+s32 daObjFl_Amilift_c::Behavior()
+{
     int idx = m_state;
     (this->*s_fl_amilift_states[idx].pmf)();
     m_state_frames++;
@@ -177,9 +190,10 @@ s32 daObjFl_Amilift_c::Behavior() {
     return 1;
 }
 
-s32 daObjFl_Amilift_c::init_resources() {
-    BMDFile *bmd;
-    KCLFile *kcl;
+s32 daObjFl_Amilift_c::init_resources()
+{
+    BMDFile* bmd;
+    KCLFile* kcl;
     Vector3 node_a;
     Vector3 node_b;
     unsigned char b;
@@ -234,12 +248,13 @@ ModelFile g_fl_amilift_model_file(ASSET_FL_AMILIFT_BMD);
 ClsnFile g_fl_amilift_collision_file(ASSET_FL_AMILIFT_KCL);
 
 LiftState s_fl_amilift_states[3] = {
-    {&daObjFl_Amilift_c::state_wait},
-    {(lift_state_fn)&daObjFl_Amilift_c::state_forward},
-    {&daObjFl_Amilift_c::state_backward},
+    { &daObjFl_Amilift_c::state_wait },
+    { (lift_state_fn)&daObjFl_Amilift_c::state_forward },
+    { &daObjFl_Amilift_c::state_backward },
 };
 
-void daObjFl_Amilift_c::on_stood_on(dActor_c *other) {
+void daObjFl_Amilift_c::on_stood_on(dActor_c* other)
+{
     u8 isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         m_rider_on = 1;
@@ -247,11 +262,13 @@ void daObjFl_Amilift_c::on_stood_on(dActor_c *other) {
 
 #pragma push
 #pragma long_calls on
-void daObjFl_Amilift_c::StoodOnCallback(dBgW *collider, daObjFl_Amilift_c *self, dActor_c *other) {
+void daObjFl_Amilift_c::StoodOnCallback(dBgW* collider, daObjFl_Amilift_c* self, dActor_c* other)
+{
     self->on_stood_on(other);
 }
 #pragma pop
 
-daObjFl_Amilift_c *da_obj_fl_amilift_c_class_init(void) {
+daObjFl_Amilift_c* da_obj_fl_amilift_c_class_init(void)
+{
     return new daObjFl_Amilift_c;
 }

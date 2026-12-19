@@ -19,16 +19,15 @@ typedef char DaKrpaStateSizeMustBe0x10[sizeof(DaKrpaState) == 0x10 ? 1 : -1];
 
 struct DaKrpaFrameController {
     u32 mode;
-    const u32 *frames;
+    const u32* frames;
     u32 count;
     u32 cursor;
 
-    void set_frames(const u32 *frames, u32 count, u32 mode);
+    void set_frames(const u32* frames, u32 count, u32 mode);
     u32 next_frame();
 };
 
-typedef char
-    DaKrpaFrameControllerSizeMustBe0x10[sizeof(DaKrpaFrameController) == 0x10 ? 1 : -1];
+typedef char DaKrpaFrameControllerSizeMustBe0x10[sizeof(DaKrpaFrameController) == 0x10 ? 1 : -1];
 
 struct daKrpa_c : dActor_c {
     dExtAnmModel_c m_anm_model;
@@ -37,15 +36,16 @@ struct daKrpa_c : dActor_c {
     dBgCh_Actr m_with_mesh_clsn;
     Matrix4x3 m_matrix;
     DaKrpaFrameController m_frame_controller;
-    DaKrpaState *m_state_methods;
+    DaKrpaState* m_state_methods;
     s32 m_state_index;
-    daPly_c *m_player;
+    daPly_c* m_player;
 
     fx32 m_ground_distance;
     u8 m_state_timer;
     u8 pad_3ad[0x3];
 
-    virtual ~daKrpa_c() {}
+    virtual ~daKrpa_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

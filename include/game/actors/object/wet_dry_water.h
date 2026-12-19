@@ -22,7 +22,8 @@ struct daObjWc_Mizu_c : dBgActor_c {
     s16 m_phase_angle;
     s32 m_water_height;
 
-    virtual ~daObjWc_Mizu_c() {}
+    virtual ~daObjWc_Mizu_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();

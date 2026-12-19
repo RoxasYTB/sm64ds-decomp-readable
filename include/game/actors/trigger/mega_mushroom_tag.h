@@ -12,7 +12,8 @@ struct daObjKinokoTag_c : dActor_c {
     u8 m_searched_for_pile;
     u8 m_linked_pile_gone;
 
-    virtual ~daObjKinokoTag_c() {}
+    virtual ~daObjKinokoTag_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

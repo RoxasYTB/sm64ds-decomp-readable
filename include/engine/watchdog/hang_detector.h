@@ -23,22 +23,22 @@ extern "C" {
 
 extern WatchdogAlarm g_watchdog;
 
-void watchdog_alarm_handler(void *);
-u8 watchdog_set_suspended(WatchdogAlarm *, int);
-u8 watchdog_suspend(WatchdogAlarm *);
-void watchdog_reset_base(WatchdogAlarm *);
+void watchdog_alarm_handler(void*);
+u8 watchdog_set_suspended(WatchdogAlarm*, int);
+u8 watchdog_suspend(WatchdogAlarm*);
+void watchdog_reset_base(WatchdogAlarm*);
 
-void set_alarm_if_available(OSAlarm *, long long, OSAlarmHandler, void *);
-void alarm_cancel(OSAlarm *);
-OSAlarm *alarm_destruct(OSAlarm *);
-void alarm_create(OSAlarm *);
-OSAlarm *alarm_construct(OSAlarm *);
+void set_alarm_if_available(OSAlarm*, long long, OSAlarmHandler, void*);
+void alarm_cancel(OSAlarm*);
+OSAlarm* alarm_destruct(OSAlarm*);
+void alarm_create(OSAlarm*);
+OSAlarm* alarm_construct(OSAlarm*);
 
 #ifdef __cplusplus
 }
 #endif
 
-WatchdogAlarm *watchdog_construct(WatchdogAlarm *);
-WatchdogAlarm *watchdog_destruct(WatchdogAlarm *);
+WatchdogAlarm* watchdog_construct(WatchdogAlarm*);
+WatchdogAlarm* watchdog_destruct(WatchdogAlarm*);
 
 #endif

@@ -17,16 +17,17 @@ struct MgBanner {
     int m_priority;
     int m_screen;
     int m_file_index;
-    int m_timer;       
+    int m_timer;
     int m_timer_end;
     s16 m_oam_count;
     s16 m_style;
     s16 m_gfx_slot;
-    u16 m_arrived;     
-    GXOamAttr m_oam[0x20]; 
+    u16 m_arrived;
+    GXOamAttr m_oam[0x20];
 
     MgBanner();
-    ~MgBanner() {}
+    ~MgBanner()
+    { }
 
     void draw_level_number();
     void setup_none();

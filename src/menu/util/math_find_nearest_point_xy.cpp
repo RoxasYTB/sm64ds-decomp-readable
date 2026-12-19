@@ -2,11 +2,13 @@
 #include "nitro/cp/cp_square_root.h"
 #include "menu/util/menu_math.h"
 
-inline s64 widen64(int value) {
+inline s64 widen64(int value)
+{
     return (s64)value;
 }
 
-int math_find_nearest_point_xy(int *xs, int *ys, int count, int x, int y, int max_distance, int *out_distance) {
+int math_find_nearest_point_xy(int* xs, int* ys, int count, int x, int y, int max_distance, int* out_distance)
+{
     int i;
     int nearest = -1;
     s64 nearest_squared = 0x7fffffffffffffffLL;

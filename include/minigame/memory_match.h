@@ -57,9 +57,19 @@ struct dScMgMemory_c : dScMgSingle3DBase_c {
     virtual int can_end_state(int mode);
     virtual void on_deal_done();
 
-    enum SceneState { STATE_SETUP = 0, STATE_PLAY, STATE_JUDGE_PAIRS, STATE_RESULT, STATE_EXIT };
+    enum SceneState {
+        STATE_SETUP = 0,
+        STATE_PLAY,
+        STATE_JUDGE_PAIRS,
+        STATE_RESULT,
+        STATE_EXIT
+    };
 
-    enum PlayerState { PLAYER_DROP = 0, PLAYER_MOVE, PLAYER_WAIT };
+    enum PlayerState {
+        PLAYER_DROP = 0,
+        PLAYER_MOVE,
+        PLAYER_WAIT
+    };
 
     enum RoundState {
         ROUND_START = 0,
@@ -70,7 +80,12 @@ struct dScMgMemory_c : dScMgSingle3DBase_c {
         ROUND_REVEAL
     };
 
-    enum ResultState { RESULT_WAIT = 0, RESULT_REWARD, RESULT_TURN_CARDS, RESULT_FINISH };
+    enum ResultState {
+        RESULT_WAIT = 0,
+        RESULT_REWARD,
+        RESULT_TURN_CARDS,
+        RESULT_FINISH
+    };
 
     void draw_message();
     void draw_cursor();

@@ -15,20 +15,23 @@ extern "C" void wireless_shutdown(void);
 extern "C" void wait_for_v_blank(void);
 extern unsigned char g_is_sleeping;
 
-void halt_forever(void) {
+void halt_forever(void)
+{
     for (;;) {
         OS_DisableInterrupts();
         OS_Halt();
     }
 }
 
-void signal_arm7_and_halt(void) {
+void signal_arm7_and_halt(void)
+{
     while (PXI_SendWordByFifo(PXI_FIFO_TAG_CTRDG, CARD_PXI_PULLED_OUT, FALSE) != PXI_FIFO_SUCCESS) {
     }
     halt_forever();
 }
 
-void card_pulled_out_thread(void *arg) {
+void card_pulled_out_thread(void* arg)
+{
     int r;
     if (g_is_sleeping != 0) {
         PM_ForceToPowerOff();
@@ -52,8 +55,9 @@ void card_pulled_out_thread(void *arg) {
     signal_arm7_and_halt();
 }
 
-extern "C" int on_card_pulled_out(void) {
-    OSThread *thread = (OSThread *)FX_AtanTable_ - 1;
+extern "C" int on_card_pulled_out(void)
+{
+    OSThread* thread = (OSThread*)FX_AtanTable_ - 1;
     OS_CreateThread(thread, card_pulled_out_thread, 0, thread, 0x3f6c, 0);
     OS_WakeupThreadDirect(thread);
     return 0;

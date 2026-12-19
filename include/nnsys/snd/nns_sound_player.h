@@ -10,9 +10,9 @@ extern "C" {
 #endif
 
 typedef struct NNSSndSeqPlayer {
-    struct NNSSndHandle *handle;
-    void *player;
-    void *heap;
+    struct NNSSndHandle* handle;
+    void* player;
+    void* heap;
     NNSFndLink playerLink;
     NNSFndLink prioLink;
     NNSSndFader fader;
@@ -36,20 +36,20 @@ typedef struct NNSSndSeqPlayer {
 typedef char NNSSndSeqPlayer_size_must_be_0x44[sizeof(NNSSndSeqPlayer) == 0x44 ? 1 : -1];
 
 typedef struct NNSSndHandle {
-    NNSSndSeqPlayer *player;
+    NNSSndSeqPlayer* player;
 } NNSSndHandle;
 
-void NNS_SndPlayerSetVolume(NNSSndHandle *handle, int volume);
-void NNS_SndPlayerSetInitialVolume(NNSSndHandle *handle, int volume);
-void NNS_SndPlayerMoveVolume(NNSSndHandle *handle, int targetVolume, int frames);
-void NNS_SndPlayerSetChannelPriority(NNSSndHandle *handle, int priority);
-void NNS_SndPlayerSetTrackMute(NNSSndHandle *handle, int trackBitMask, int flag);
-void NNS_SndPlayerSetTrackVolume(NNSSndHandle *handle, int trackBitMask, int volume);
-void NNS_SndPlayerSetTrackPitch(NNSSndHandle *handle, int trackBitMask, int pitch);
-void NNS_SndPlayerSetTrackPan(NNSSndHandle *handle, int trackBitMask, int pan);
-void NNS_SndPlayerSetTrackModDepth(NNSSndHandle *handle, int trackBitMask, int depth);
-void NNS_SndPlayerSetTrackModSpeed(NNSSndHandle *handle, int trackBitMask, int speed);
-void NNS_SndPlayerSetTempoRatio(NNSSndHandle *handle, int ratio);
+void NNS_SndPlayerSetVolume(NNSSndHandle* handle, int volume);
+void NNS_SndPlayerSetInitialVolume(NNSSndHandle* handle, int volume);
+void NNS_SndPlayerMoveVolume(NNSSndHandle* handle, int targetVolume, int frames);
+void NNS_SndPlayerSetChannelPriority(NNSSndHandle* handle, int priority);
+void NNS_SndPlayerSetTrackMute(NNSSndHandle* handle, int trackBitMask, int flag);
+void NNS_SndPlayerSetTrackVolume(NNSSndHandle* handle, int trackBitMask, int volume);
+void NNS_SndPlayerSetTrackPitch(NNSSndHandle* handle, int trackBitMask, int pitch);
+void NNS_SndPlayerSetTrackPan(NNSSndHandle* handle, int trackBitMask, int pan);
+void NNS_SndPlayerSetTrackModDepth(NNSSndHandle* handle, int trackBitMask, int depth);
+void NNS_SndPlayerSetTrackModSpeed(NNSSndHandle* handle, int trackBitMask, int speed);
+void NNS_SndPlayerSetTempoRatio(NNSSndHandle* handle, int ratio);
 
 #ifdef __cplusplus
 }
@@ -59,10 +59,10 @@ void NNS_SndPlayerSetTempoRatio(NNSSndHandle *handle, int ratio);
 extern "C" {
 #endif
 
-void NNS_SndHandleInit(NNSSndHandle *handle);
-void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
-void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int fade);
-int NNS_SndArcPlayerStartSeqArc(void *handle, u32 seqArcNo, int index);
+void NNS_SndHandleInit(NNSSndHandle* handle);
+void NNS_SndHandleReleaseSeq(NNSSndHandle* handle);
+void NNS_SndPlayerStopSeq(NNSSndHandle* handle, int fade);
+int NNS_SndArcPlayerStartSeqArc(void* handle, u32 seqArcNo, int index);
 
 #ifdef __cplusplus
 }

@@ -29,7 +29,7 @@ struct JugemVec3 {
     }
     JugemVec3(int a, int b, long c)
     {
-        volatile int *p = &x;
+        volatile int* p = &x;
         p[0] = a;
         p[1] = b;
         p[2] = c;
@@ -40,19 +40,19 @@ struct JugemVec3 {
 extern "C" {
 int AngleDiff(int a, int b);
 
-void player_wake_up_for_opening(daPly_c *player);
+void player_wake_up_for_opening(daPly_c* player);
 
-extern dCamera_c *g_camera;
-extern u8             g_msg_script_close_request;
-extern u8             g_msg_state;
+extern dCamera_c* g_camera;
+extern u8 g_msg_script_close_request;
+extern u8 g_msg_state;
 extern u8 g_show_touch_screen_arrows;
 extern s8 g_current_sublevel;
 
 extern ModelFile g_c_jugem_model_file;
 extern AnimFile g_c_jugem_wait_animation_file;
 extern TexSeqFile g_c_jugem_wait_c_texture_sequence_file;
-extern JugemVec3        s_jugem_home_pos;
-extern JugemVec3        s_jugem_approach_target;
+extern JugemVec3 s_jugem_home_pos;
+extern JugemVec3 s_jugem_approach_target;
 
 extern daC_Jugem_c::state_fn s_arrive_state[2];
 extern daC_Jugem_c::state_fn s_intro_state[2];
@@ -137,11 +137,11 @@ extern daC_Jugem_c::state_fn s_state_intro_main_pmf;
 #pragma defer_codegen off
 
 daC_Jugem_c::~daC_Jugem_c()
-{
-}
+{ }
 
-int daC_Jugem_c::state_intro_main() {
-    dCamera_c *cam = g_camera;
+int daC_Jugem_c::state_intro_main()
+{
+    dCamera_c* cam = g_camera;
     Vector3 look, pos;
     cam->set_flag_3();
     look.x = -FX32_CONST(1200);
@@ -165,7 +165,7 @@ int daC_Jugem_c::state_intro_main() {
             m_speed.y = 0;
             m_speed.z = 0;
             m_angle.x = 0;
-            daPly_c *player = closest_player();
+            daPly_c* player = closest_player();
             if (player != 0) {
                 (player)->start_walk();
                 g_save_block.file.flags2 |= FILE_FLAGS2_INTRO_DONE;
@@ -178,26 +178,31 @@ int daC_Jugem_c::state_intro_main() {
 
 int daC_Jugem_c::state_intro_init()
 {
-  m_hidden = 1;
-  m_timer = 0;
-  return 1;
+    m_hidden = 1;
+    m_timer = 0;
+    return 1;
 }
 
 int daC_Jugem_c::state_approach_main()
 {
     Vector3 v[3];
-    dCamera_c *cam;
+    dCamera_c* cam;
     int spd;
     int len;
 
     cam = g_camera;
     cam->set_flag_3();
     m_sfx_handle = Sound::play_long(m_sfx_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, m_cam_space_pos, 0);
-    approach_linear(m_angle.y, ::vec3_horz_angle(&m_pos, (const Vector3 *)&s_jugem_approach_target), DEG(2.812));
-    approach_linear(m_angle.x, vec3_vert_angle(&m_pos, (const Vector3 *)&s_jugem_approach_target), DEG(2.812));
+    approach_linear(
+            m_angle.y, ::vec3_horz_angle(&m_pos, (const Vector3*)&s_jugem_approach_target), DEG(2.812)
+    );
+    approach_linear(m_angle.x, vec3_vert_angle(&m_pos, (const Vector3*)&s_jugem_approach_target), DEG(2.812));
     approach_linear(m_horz_speed, FX32_CONST(40), FX32_CONST(2));
-    approach_linear(m_prev_angle.y, ::vec3_horz_angle(&m_pos, (const Vector3 *)&s_jugem_approach_target),
-                   (s16)m_aux_counter);
+    approach_linear(
+            m_prev_angle.y,
+            ::vec3_horz_angle(&m_pos, (const Vector3*)&s_jugem_approach_target),
+            (s16)m_aux_counter
+    );
     m_angle.y = m_prev_angle.y;
     m_aux_counter += JUGEM_AUX_STEP;
     if (m_aux_counter > JUGEM_AUX_MAX)
@@ -213,7 +218,7 @@ int daC_Jugem_c::state_approach_main()
     approach_linear(m_cam_pos, v[1], spd);
     cam->set_look_at(m_cam_look);
     cam->set_pos(m_cam_pos);
-    vec3_sub(&v[2], &m_pos, (const Vector3 *)&s_jugem_approach_target);
+    vec3_sub(&v[2], &m_pos, (const Vector3*)&s_jugem_approach_target);
     len = VEC_Mag(&v[2]);
     if (len == 0 || len < FX32_CONST(2000))
         set_state(s_intro_state);
@@ -223,7 +228,7 @@ int daC_Jugem_c::state_approach_main()
 int daC_Jugem_c::state_approach_init()
 {
     Vector3 look, pos;
-    dCamera_c *cam;
+    dCamera_c* cam;
     m_horz_speed = 0;
     m_timer = 0;
     m_aux_counter = 0;
@@ -247,14 +252,18 @@ int daC_Jugem_c::state_approach_init()
 
 int daC_Jugem_c::state_bob_main()
 {
-    daPly_c *pl = closest_player();
-    if (pl == 0) return 1;
+    daPly_c* pl = closest_player();
+    if (pl == 0)
+        return 1;
 
     m_timer += 1;
     m_aux_counter += JUGEM_BOB_PHASE_STEP;
 
-    approach_linear(m_pos.y, FX_MUL(FX_SinIdx((u16)(s16)m_aux_counter >> 4), FX32_CONST(26)) + m_target.y,
-                   JUGEM_NO_STEP_LIMIT);
+    approach_linear(
+            m_pos.y,
+            FX_MUL(FX_SinIdx((u16)(s16)m_aux_counter >> 4), FX32_CONST(26)) + m_target.y,
+            JUGEM_NO_STEP_LIMIT
+    );
 
     if (m_timer == JUGEM_BOB_WAKE_FRAME) {
         pl->start_opening_wait();
@@ -281,7 +290,7 @@ int daC_Jugem_c::state_bob_main()
 int daC_Jugem_c::state_bob_init()
 {
     Vector3 look, pos;
-    dCamera_c *cam;
+    dCamera_c* cam;
     m_timer = 0;
     m_aux_counter = 0;
     m_pos.x = -FX32_CONST(1440);
@@ -306,38 +315,38 @@ int daC_Jugem_c::state_bob_init()
 
 int daC_Jugem_c::state_guide_main()
 {
-    daPly_c *p = closest_player();
+    daPly_c* p = closest_player();
     if (p == 0)
         return 1;
     m_timer += 1;
     switch (m_timer) {
-    case JUGEM_GUIDE_OPEN_FIRST_MSG:
-        Message::open_message(JUGEM_MSG_WAKE_UP);
-        break;
-    case JUGEM_GUIDE_WAKE_PLAYER:
-        (p)->start_opening_wake_up();
-        break;
-    case JUGEM_GUIDE_CLOSE_FIRST_MSG:
-        g_msg_script_close_request = 1;
-        break;
-    case JUGEM_GUIDE_OPEN_SECOND_MSG:
-        Message::open_message(JUGEM_MSG_GREETING);
-        break;
-    case JUGEM_GUIDE_CLOSE_SECOND_MSG:
-        g_msg_script_close_request = 1;
-        break;
-    case JUGEM_GUIDE_END: {
-        s16 a = m_saved_angle_y;
-        s16 b;
-        p->m_angle.x = 0;
-        p->m_angle.y = a;
-        p->m_angle.z = 0;
-        b = m_saved_angle_y;
-        p->m_prev_angle.x = 0;
-        p->m_prev_angle.y = b;
-        p->m_prev_angle.z = 0;
-        set_state(s_bob_state);
-    } break;
+        case JUGEM_GUIDE_OPEN_FIRST_MSG:
+            Message::open_message(JUGEM_MSG_WAKE_UP);
+            break;
+        case JUGEM_GUIDE_WAKE_PLAYER:
+            (p)->start_opening_wake_up();
+            break;
+        case JUGEM_GUIDE_CLOSE_FIRST_MSG:
+            g_msg_script_close_request = 1;
+            break;
+        case JUGEM_GUIDE_OPEN_SECOND_MSG:
+            Message::open_message(JUGEM_MSG_GREETING);
+            break;
+        case JUGEM_GUIDE_CLOSE_SECOND_MSG:
+            g_msg_script_close_request = 1;
+            break;
+        case JUGEM_GUIDE_END: {
+            s16 a = m_saved_angle_y;
+            s16 b;
+            p->m_angle.x = 0;
+            p->m_angle.y = a;
+            p->m_angle.z = 0;
+            b = m_saved_angle_y;
+            p->m_prev_angle.x = 0;
+            p->m_prev_angle.y = b;
+            p->m_prev_angle.z = 0;
+            set_state(s_bob_state);
+        } break;
     }
     return 1;
 }
@@ -351,8 +360,9 @@ int daC_Jugem_c::state_guide_init()
 
 int daC_Jugem_c::state_turn_main()
 {
-    daPly_c *p = closest_player();
-    if (!p) return 1;
+    daPly_c* p = closest_player();
+    if (!p)
+        return 1;
     {
         short v = m_angle.y;
         short w = v + DEG(180);
@@ -378,7 +388,7 @@ int daC_Jugem_c::state_turn_main()
 int daC_Jugem_c::state_turn_init()
 {
     Vector3 look, pos;
-    dCamera_c *cam;
+    dCamera_c* cam;
     m_timer = 0;
     m_talk_player = 0;
     m_angle.z = 0;
@@ -397,7 +407,7 @@ int daC_Jugem_c::state_turn_init()
 
 int daC_Jugem_c::state_arrive_main()
 {
-    daPly_c *p = closest_player();
+    daPly_c* p = closest_player();
     if (p == 0)
         return 1;
     {
@@ -413,21 +423,21 @@ int daC_Jugem_c::state_arrive_main()
     m_timer += 1;
     Sound::play_sub(NCS_BGM_WAKEUP, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), false);
     switch (m_timer) {
-    case 1:
-        p->m_mute_sleep_voice = 1;
-        break;
-    case JUGEM_ARRIVE_OPEN_MSG:
-        Message::open_message(JUGEM_MSG_ARRIVE);
-        break;
-    case JUGEM_ARRIVE_UNMUTE:
-        p->m_mute_sleep_voice = 0;
-        break;
-    case JUGEM_ARRIVE_CLOSE_MSG:
-        g_msg_script_close_request = 1;
-        break;
-    case JUGEM_ARRIVE_END:
-        set_state(s_turn_state);
-        break;
+        case 1:
+            p->m_mute_sleep_voice = 1;
+            break;
+        case JUGEM_ARRIVE_OPEN_MSG:
+            Message::open_message(JUGEM_MSG_ARRIVE);
+            break;
+        case JUGEM_ARRIVE_UNMUTE:
+            p->m_mute_sleep_voice = 0;
+            break;
+        case JUGEM_ARRIVE_CLOSE_MSG:
+            g_msg_script_close_request = 1;
+            break;
+        case JUGEM_ARRIVE_END:
+            set_state(s_turn_state);
+            break;
     }
     return 1;
 }
@@ -435,8 +445,8 @@ int daC_Jugem_c::state_arrive_main()
 int daC_Jugem_c::state_arrive_init()
 {
     Vector3 look, pos;
-    dCamera_c *cam;
-    daPly_c *player;
+    dCamera_c* cam;
+    daPly_c* player;
     m_target.x = -FX32_CONST(1440);
     m_target.y = FX32_CONST(448);
     m_target.z = FX32_CONST(6758);
@@ -463,7 +473,8 @@ int daC_Jugem_c::state_arrive_init()
     return 1;
 }
 
-int daC_Jugem_c::state_leave_main() {
+int daC_Jugem_c::state_leave_main()
+{
     approach_linear(m_prev_angle.y, ::vec3_horz_angle(&m_pos, &m_target), DEG(11.25));
     approach_linear(m_angle.y, m_prev_angle.y, DEG(11.25));
     m_sfx_handle = Sound::play_long(m_sfx_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, m_cam_space_pos, 0);
@@ -494,36 +505,42 @@ int daC_Jugem_c::state_talk_main()
 {
     approach_linear(m_angle.y, horz_angle_to_c_player(), DEG(11.25));
     switch (m_talk_step) {
-    case 0:
-        m_talk_player->m_state_flags |= PLAYER_SF_RELEASE_NO_CONTROL;
-        if (m_talk_player->show_message(*this, JUGEM_MSG_TALK, &m_pos, 1, 0) == 1) {
-            m_talk_step += 1;
-        }
-        break;
-    case 1:
-        if (g_msg_state == MSG_STATE_WAIT_PAGE) { m_talk_step += 1; }
-        break;
-    case JUGEM_TALK_WAIT_PAGE:
-        if (g_msg_state == MSG_STATE_WAIT_PAGE)
+        case 0:
+            m_talk_player->m_state_flags |= PLAYER_SF_RELEASE_NO_CONTROL;
+            if (m_talk_player->show_message(*this, JUGEM_MSG_TALK, &m_pos, 1, 0) == 1) {
+                m_talk_step += 1;
+            }
             break;
-        sound_play_bank2_2_d(NCS_SE_SYS_WATCH_LOWER);
-        g_show_touch_screen_arrows = 1;
-        { m_talk_step += 1; }
-        break;
-    case JUGEM_TALK_WAIT_CLOSE:
-        if (g_msg_state == MSG_STATE_CLOSED) { m_talk_step += 1; }
-        break;
-    case JUGEM_TALK_WAIT_HELD:
-        if (m_talk_player->get_talk_state() == PLAYER_TALK_HELD)
-            set_state(s_leave_state);
-        break;
+        case 1:
+            if (g_msg_state == MSG_STATE_WAIT_PAGE) {
+                m_talk_step += 1;
+            }
+            break;
+        case JUGEM_TALK_WAIT_PAGE:
+            if (g_msg_state == MSG_STATE_WAIT_PAGE)
+                break;
+            sound_play_bank2_2_d(NCS_SE_SYS_WATCH_LOWER);
+            g_show_touch_screen_arrows = 1;
+            {
+                m_talk_step += 1;
+            }
+            break;
+        case JUGEM_TALK_WAIT_CLOSE:
+            if (g_msg_state == MSG_STATE_CLOSED) {
+                m_talk_step += 1;
+            }
+            break;
+        case JUGEM_TALK_WAIT_HELD:
+            if (m_talk_player->get_talk_state() == PLAYER_TALK_HELD)
+                set_state(s_leave_state);
+            break;
     }
     return 1;
 }
 
 int daC_Jugem_c::state_talk_init()
 {
-    SaveBlock *save = &g_save_block;
+    SaveBlock* save = &g_save_block;
     save->file.flags2 |= FILE_FLAGS2_LAKITU_TALK_DONE;
     m_talk_step = 0;
     return 1;
@@ -533,7 +550,7 @@ int daC_Jugem_c::state_fly_to_player_main()
 {
     Vector3 in;
     Vector3 out;
-    daPly_c *p;
+    daPly_c* p;
 
     p = closest_player();
     if (p == 0) {
@@ -583,13 +600,13 @@ int daC_Jugem_c::state_fly_to_player_init()
 
 int daC_Jugem_c::state_hidden_main()
 {
-    daPly_c *p = closest_player();
+    daPly_c* p = closest_player();
     if (p != 0) {
-        VecFx32 v = *(VecFx32 *)&p->m_pos;
-        if ((g_save_block.file.flags2 & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN) != 0 && v.z > -FX32_CONST(40) &&
-            p->set_no_control_state(PLAYER_NOCTRL_HEAD_TRACK_TARGET, -1, 0) != 0) {
+        VecFx32 v = *(VecFx32*)&p->m_pos;
+        if ((g_save_block.file.flags2 & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN) != 0 && v.z > -FX32_CONST(40)
+            && p->set_no_control_state(PLAYER_NOCTRL_HEAD_TRACK_TARGET, -1, 0) != 0) {
             p->m_state_target = m_pos;
-            *(VecFx32 *)&m_pos = v;
+            *(VecFx32*)&m_pos = v;
             m_pos.x -= FX32_CONST(1000);
             m_pos.y = p->m_ground_y + FX32_CONST(1000);
             m_target.x = m_pos.x;
@@ -604,19 +621,24 @@ int daC_Jugem_c::state_hidden_main()
 
 int daC_Jugem_c::state_hidden_init()
 {
-    m_hidden = 1; return 1;
+    m_hidden = 1;
+    return 1;
 }
 
 int daC_Jugem_c::state_hover_main()
 {
     Vector3 in, out, plpos;
-    dCamera_c *cam;
-    Vector3 *src;
-    daPly_c *p;
+    dCamera_c* cam;
+    Vector3* src;
+    daPly_c* p;
 
     cam = g_camera;
-    in.x = 0; in.y = 0; in.z = 0;
-    out.x = 0; out.y = 0; out.z = 0;
+    in.x = 0;
+    in.y = 0;
+    in.z = 0;
+    out.x = 0;
+    out.y = 0;
+    out.z = 0;
     src = &cam->pos;
     plpos.x = src->x;
     plpos.y = src->y;
@@ -655,11 +677,12 @@ int daC_Jugem_c::state_hover_init()
     return 1;
 }
 
-int daC_Jugem_c::set_state(state_fn *record)
+int daC_Jugem_c::set_state(state_fn* record)
 {
     m_state = record;
-    state_fn *q = m_state;
-    if (*q == 0) return 1;
+    state_fn* q = m_state;
+    if (*q == 0)
+        return 1;
     return (this->**q)();
 }
 
@@ -672,7 +695,9 @@ void daC_Jugem_c::update_shadow()
     m_anm_model1.mat4x3 = g_scratch_mtx;
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x >> 3, (m_pos.y - FX32_CONST(56)) >> 3, m_pos.z >> 3);
     m_shadow_mat1 = g_scratch_mtx;
-    drop_shadow_rad_height(m_shadow_model1, m_shadow_mat1, FX32_CONST(70), FX32_CONST(600), JUGEM_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model1, m_shadow_mat1, FX32_CONST(70), FX32_CONST(600), JUGEM_SHADOW_ALPHA
+    );
 }
 
 void daC_Jugem_c::update_shadow_player()
@@ -682,10 +707,10 @@ void daC_Jugem_c::update_shadow_player()
     Vector3 off;
     Vector3 pp;
     Vector3 t;
-    daPly_c *pl;
+    daPly_c* pl;
     int p1, p2;
     signed char lvl;
-    Vector3 *ps;
+    Vector3* ps;
 
     vec3_asr(&t, &m_pos, JUGEM_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, t.x, t.y, t.z);
@@ -695,10 +720,13 @@ void daC_Jugem_c::update_shadow_player()
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x >> 3, (m_pos.y - FX32_CONST(56)) >> 3, m_pos.z >> 3);
     m_shadow_mat1 = g_scratch_mtx;
 
-    drop_shadow_rad_height(m_shadow_model1, m_shadow_mat1, FX32_CONST(70), FX32_CONST(600), JUGEM_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model1, m_shadow_mat1, FX32_CONST(70), FX32_CONST(600), JUGEM_SHADOW_ALPHA
+    );
 
     pl = closest_player();
-    if (pl == 0) return;
+    if (pl == 0)
+        return;
 
     lvl = g_current_sublevel;
     p.x = 0;
@@ -749,8 +777,7 @@ int daC_Jugem_c::cleanup_resources()
 }
 
 void daC_Jugem_c::on_pending_destroy()
-{
-}
+{ }
 
 int daC_Jugem_c::Render()
 {
@@ -785,60 +812,66 @@ int daC_Jugem_c::Behavior()
 
 int daC_Jugem_c::init_resources()
 {
-    BMDFile *bmd = dExtSimpleModel_c::load_file(g_c_jugem_model_file);
+    BMDFile* bmd = dExtSimpleModel_c::load_file(g_c_jugem_model_file);
     m_anm_model1.set_file(bmd, 1, -1);
     dExtFrameCtrl_c::load_file(g_c_jugem_wait_animation_file);
     dExtAnmTexPat_c::load_file(g_c_jugem_wait_c_texture_sequence_file);
     m_shadow_model1.init_cylinder();
     m_shadow_model2.init_cylinder();
-    dExtAnmTexPat_c::prepare(*(BMDFile *)g_c_jugem_model_file.file_ptr,
-                             *(BTPFile *)g_c_jugem_wait_c_texture_sequence_file.file_ptr);
-    m_anm_model1.set_anim((BCAFile *)g_c_jugem_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
-    m_texture_sequence.set_file(*(BTPFile *)g_c_jugem_wait_c_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    dExtAnmTexPat_c::prepare(
+            *(BMDFile*)g_c_jugem_model_file.file_ptr,
+            *(BTPFile*)g_c_jugem_wait_c_texture_sequence_file.file_ptr
+    );
+    m_anm_model1.set_anim((BCAFile*)g_c_jugem_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_texture_sequence.set_file(
+            *(BTPFile*)g_c_jugem_wait_c_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+    );
     m_anm_model1.speed = FX32_ONE;
     m_variant = param1 & JUGEM_VARIANT_NONE;
     if (m_variant == JUGEM_VARIANT_NONE)
         m_variant = 0;
     switch (m_variant) {
-    case 0:
-        set_state(s_hover_state);
-        break;
-    case 1: {
-        int v = g_save_block.file.flags2;
-        if (v & FILE_FLAGS2_LAKITU_TALK_DONE)
-            return 0;
-        if (v & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN)
-            g_save_block.file.flags2 = v & ~FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN;
-        m_hidden = 1;
-        if (!(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE))
-            set_state(s_arrive_state);
-        else
-            set_state(s_hidden_state);
-    } break;
+        case 0:
+            set_state(s_hover_state);
+            break;
+        case 1: {
+            int v = g_save_block.file.flags2;
+            if (v & FILE_FLAGS2_LAKITU_TALK_DONE)
+                return 0;
+            if (v & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN)
+                g_save_block.file.flags2 = v & ~FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN;
+            m_hidden = 1;
+            if (!(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE))
+                set_state(s_arrive_state);
+            else
+                set_state(s_hidden_state);
+        } break;
     }
     return 1;
 }
 
-daC_Jugem_c *da_c_jugem_c_class_init(void) {
+daC_Jugem_c* da_c_jugem_c_class_init(void)
+{
     return new daC_Jugem_c();
 }
 
-extern "C" SpawnInfo<daC_Jugem_c> g_profile_c_jugem = {
-    da_c_jugem_c_class_init, 0x00eb, 0x005a, 0, 0x00064000, 0x0012c000, 0x01000000, 0x01000000};
+extern "C" SpawnInfo<daC_Jugem_c> g_profile_c_jugem
+        = { da_c_jugem_c_class_init, 0x00eb, 0x005a, 0, 0x00064000, 0x0012c000, 0x01000000, 0x01000000 };
 
 ModelFile g_c_jugem_model_file(ASSET_C_JUGEM_BMD);
 AnimFile g_c_jugem_wait_animation_file(ASSET_C_JUGEM_WAIT_BCA);
 TexSeqFile g_c_jugem_wait_c_texture_sequence_file(ASSET_C_JUGEM_WAIT_C_BTP);
-daC_Jugem_c::state_fn s_hover_state[2] = {s_state_hover_init_pmf, s_state_hover_main_pmf};
-daC_Jugem_c::state_fn s_hidden_state[2] = {s_state_hidden_init_pmf, s_state_hidden_main_pmf};
-daC_Jugem_c::state_fn s_fly_to_player_state[2] = {s_state_fly_to_player_init_pmf, s_state_fly_to_player_main_pmf};
-daC_Jugem_c::state_fn s_talk_state[2] = {s_state_talk_init_pmf, s_state_talk_main_pmf};
-daC_Jugem_c::state_fn s_leave_state[2] = {s_state_leave_init_pmf, s_state_leave_main_pmf};
-daC_Jugem_c::state_fn s_arrive_state[2] = {s_state_arrive_init_pmf, s_state_arrive_main_pmf};
-daC_Jugem_c::state_fn s_turn_state[2] = {s_state_turn_init_pmf, s_state_turn_main_pmf};
-daC_Jugem_c::state_fn s_guide_state[2] = {s_state_guide_init_pmf, s_state_guide_main_pmf};
-daC_Jugem_c::state_fn s_bob_state[2] = {s_state_bob_init_pmf, s_state_bob_main_pmf};
-daC_Jugem_c::state_fn s_approach_state[2] = {s_state_approach_init_pmf, s_state_approach_main_pmf};
-daC_Jugem_c::state_fn s_intro_state[2] = {s_state_intro_init_pmf, s_state_intro_main_pmf};
+daC_Jugem_c::state_fn s_hover_state[2] = { s_state_hover_init_pmf, s_state_hover_main_pmf };
+daC_Jugem_c::state_fn s_hidden_state[2] = { s_state_hidden_init_pmf, s_state_hidden_main_pmf };
+daC_Jugem_c::state_fn s_fly_to_player_state[2]
+        = { s_state_fly_to_player_init_pmf, s_state_fly_to_player_main_pmf };
+daC_Jugem_c::state_fn s_talk_state[2] = { s_state_talk_init_pmf, s_state_talk_main_pmf };
+daC_Jugem_c::state_fn s_leave_state[2] = { s_state_leave_init_pmf, s_state_leave_main_pmf };
+daC_Jugem_c::state_fn s_arrive_state[2] = { s_state_arrive_init_pmf, s_state_arrive_main_pmf };
+daC_Jugem_c::state_fn s_turn_state[2] = { s_state_turn_init_pmf, s_state_turn_main_pmf };
+daC_Jugem_c::state_fn s_guide_state[2] = { s_state_guide_init_pmf, s_state_guide_main_pmf };
+daC_Jugem_c::state_fn s_bob_state[2] = { s_state_bob_init_pmf, s_state_bob_main_pmf };
+daC_Jugem_c::state_fn s_approach_state[2] = { s_state_approach_init_pmf, s_state_approach_main_pmf };
+daC_Jugem_c::state_fn s_intro_state[2] = { s_state_intro_init_pmf, s_state_intro_main_pmf };
 JugemVec3 s_jugem_home_pos(-0x640000, 0x378000, 0x1670000);
 JugemVec3 s_jugem_approach_target(0, 0x4d8000, (long)-0x104000);

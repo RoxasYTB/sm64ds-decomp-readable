@@ -15,45 +15,43 @@ enum {
     CLSN_FLAGS_HURT = CLSN_FLAGS | CLSN_HURT_BIT
 };
 
-daBar_c *da_bar_c_class_init() {
+daBar_c* da_bar_c_class_init()
+{
     return new daBar_c();
 }
 
 extern "C" SpawnInfo<daBar_c> g_profile_bar = {
-    da_bar_c_class_init,
-    0x011f,
-    0x0099,
-    0x00000003,
-    0,
-    0,
-    0,
-    0,
+    da_bar_c_class_init, 0x011f, 0x0099, 0x00000003, 0, 0, 0, 0,
 };
 
-s32 daBar_c::init_resources() {
+s32 daBar_c::init_resources()
+{
     s32 height = (((param1 & BAR_PARAM_MASK) - HEIGHT_PARAM_BIAS) * HEIGHT_MUL) << 12;
     if (height <= 0)
         height = MIN_HEIGHT;
     s32 half_height = height >> 1;
 
     set_ranges(half_height, half_height, half_height + CLIP_PAD, 0);
-    m_clsn.Init(this, CYLINDER_RADIUS, height,
-               (param1 & PARAM_HURT_BIT) ? CLSN_FLAGS_HURT : CLSN_FLAGS, 0);
+    m_clsn.Init(this, CYLINDER_RADIUS, height, (param1 & PARAM_HURT_BIT) ? CLSN_FLAGS_HURT : CLSN_FLAGS, 0);
     return 1;
 }
 
-s32 daBar_c::Behavior() {
+s32 daBar_c::Behavior()
+{
     m_clsn.clear();
     m_clsn.Update();
     return 1;
 }
 
-s32 daBar_c::Render() {
+s32 daBar_c::Render()
+{
     return 1;
 }
 
-void daBar_c::on_pending_destroy() {}
+void daBar_c::on_pending_destroy()
+{ }
 
-s32 daBar_c::cleanup_resources() {
+s32 daBar_c::cleanup_resources()
+{
     return 1;
 }

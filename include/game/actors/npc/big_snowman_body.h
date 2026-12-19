@@ -29,8 +29,8 @@ struct daBgSnmBdy_c : dActor_c {
         StateFunc init;
         StateFunc behavior;
     };
-    StateEntry *m_state;
-    daPly_c *m_talk_player;
+    StateEntry* m_state;
+    daPly_c* m_talk_player;
     s32 m_state_value;
     s32 m_radius;
     u32 m_sound_id;
@@ -64,17 +64,17 @@ struct daBgSnmBdy_c : dActor_c {
     int advance_path();
     int hurt_player();
 
-    void update_ground_collision(dBgCh_Actr *collision);
+    void update_ground_collision(dBgCh_Actr* collision);
     void update_model();
     void call_state_behavior();
     void call_state_init();
 
     void set_state(int state);
 
-    virtual ~daBgSnmBdy_c() {}
+    virtual ~daBgSnmBdy_c()
+    { }
 };
 
-typedef char DaBgSnmBdyCSizeMustBe0x3a8[
-    sizeof(daBgSnmBdy_c) == 0x3a8 ? 1 : -1];
+typedef char DaBgSnmBdyCSizeMustBe0x3a8[sizeof(daBgSnmBdy_c) == 0x3a8 ? 1 : -1];
 
 #endif

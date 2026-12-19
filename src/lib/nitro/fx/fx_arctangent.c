@@ -2,7 +2,8 @@
 #include "nitro/fx/fx_coprocessor.h"
 #include "nitro/fx/fx_trigonometry.h"
 
-u16 FX_Atan2(fx32 x, fx32 y) {
+u16 FX_Atan2(fx32 x, fx32 y)
+{
     u32 positive, bias, denominator, numerator;
     if (x > 0) {
         if (y > 0) {

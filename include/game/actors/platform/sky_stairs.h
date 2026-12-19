@@ -5,7 +5,8 @@
 #include "game/actors/platform/step_staircase.h"
 
 struct daObjKm3_Dorifu_c : daObjDorifu_c {
-    virtual ~daObjKm3_Dorifu_c() {}
+    virtual ~daObjKm3_Dorifu_c()
+    { }
     int cleanup_resources();
     int init_resources();
 };

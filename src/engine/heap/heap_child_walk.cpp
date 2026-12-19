@@ -9,12 +9,13 @@ NNSFndList s_root_list;
 
 #define OBJ_TO_LINK(list, obj) ((NNSFndLink *)((char *)(obj) + (list)->offset))
 
-NNSiFndHeapHead *find_contain_heap(NNSFndList *list, const void *memBlock) {
-    NNSiFndHeapHead *heap = 0;
+NNSiFndHeapHead* find_contain_heap(NNSFndList* list, const void* memBlock)
+{
+    NNSiFndHeapHead* heap = 0;
 
-    while ((heap = (NNSiFndHeapHead *)NNS_FndGetNextListObject(list, heap)) != 0) {
+    while ((heap = (NNSiFndHeapHead*)NNS_FndGetNextListObject(list, heap)) != 0) {
         if (heap->heapStart <= memBlock && memBlock < heap->heapEnd) {
-            NNSiFndHeapHead *ret = find_contain_heap(&heap->childList, memBlock);
+            NNSiFndHeapHead* ret = find_contain_heap(&heap->childList, memBlock);
             if (ret == 0)
                 ret = heap;
             return ret;
@@ -23,16 +24,17 @@ NNSiFndHeapHead *find_contain_heap(NNSFndList *list, const void *memBlock) {
     return 0;
 }
 
-NNSFndList *find_list_contain_heap(const void *memBlock) {
-    NNSFndList *ret = &s_root_list;
-    NNSiFndHeapHead *heap = find_contain_heap(&s_root_list, memBlock);
+NNSFndList* find_list_contain_heap(const void* memBlock)
+{
+    NNSFndList* ret = &s_root_list;
+    NNSiFndHeapHead* heap = find_contain_heap(&s_root_list, memBlock);
     if (heap != 0)
         ret = &heap->childList;
     return ret;
 }
 
-void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd,
-                          u16 optFlag) {
+void NNSi_FndInitHeapHead(NNSiFndHeapHead* heap, u32 signature, void* heapStart, void* heapEnd, u16 optFlag)
+{
     heap->signature = signature;
     heap->heapStart = heapStart;
     heap->heapEnd = heapEnd;
@@ -47,19 +49,22 @@ void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart,
     NNS_FndAppendListObject(find_list_contain_heap(heap), heap);
 }
 
-void NNSi_FndFinalizeHeap(NNSiFndHeapHead *heap) {
+void NNSi_FndFinalizeHeap(NNSiFndHeapHead* heap)
+{
     NNS_FndRemoveListObject(find_list_contain_heap(heap), heap);
 }
 
-void NNS_FndInitList(NNSFndList *list, u16 offset) {
+void NNS_FndInitList(NNSFndList* list, u16 offset)
+{
     list->headObject = 0;
     list->tailObject = 0;
     list->numObjects = 0;
     list->offset = offset;
 }
 
-void set_first_object(NNSFndList *list, void *object) {
-    NNSFndLink *link = OBJ_TO_LINK(list, object);
+void set_first_object(NNSFndList* list, void* object)
+{
+    NNSFndLink* link = OBJ_TO_LINK(list, object);
     link->nextObject = 0;
     link->prevObject = 0;
     list->headObject = object;
@@ -67,11 +72,12 @@ void set_first_object(NNSFndList *list, void *object) {
     list->numObjects++;
 }
 
-void NNS_FndAppendListObject(NNSFndList *list, void *object) {
+void NNS_FndAppendListObject(NNSFndList* list, void* object)
+{
     if (list->headObject == 0) {
         set_first_object(list, object);
     } else {
-        NNSFndLink *link = OBJ_TO_LINK(list, object);
+        NNSFndLink* link = OBJ_TO_LINK(list, object);
         link->prevObject = list->tailObject;
         link->nextObject = 0;
         OBJ_TO_LINK(list, list->tailObject)->nextObject = object;
@@ -80,11 +86,12 @@ void NNS_FndAppendListObject(NNSFndList *list, void *object) {
     }
 }
 
-void NNS_FndPrependListObject(NNSFndList *list, void *object) {
+void NNS_FndPrependListObject(NNSFndList* list, void* object)
+{
     if (list->headObject == 0) {
         set_first_object(list, object);
     } else {
-        NNSFndLink *link = OBJ_TO_LINK(list, object);
+        NNSFndLink* link = OBJ_TO_LINK(list, object);
         link->prevObject = 0;
         link->nextObject = list->headObject;
         OBJ_TO_LINK(list, list->headObject)->prevObject = object;
@@ -93,15 +100,16 @@ void NNS_FndPrependListObject(NNSFndList *list, void *object) {
     }
 }
 
-void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object) {
+void NNS_FndInsertListObject(NNSFndList* list, void* target, void* object)
+{
     if (target == 0) {
         NNS_FndAppendListObject(list, object);
     } else if (target == list->headObject) {
         NNS_FndPrependListObject(list, object);
     } else {
-        NNSFndLink *link = OBJ_TO_LINK(list, object);
-        void *prevObject = OBJ_TO_LINK(list, target)->prevObject;
-        NNSFndLink *prev_link = OBJ_TO_LINK(list, prevObject);
+        NNSFndLink* link = OBJ_TO_LINK(list, object);
+        void* prevObject = OBJ_TO_LINK(list, target)->prevObject;
+        NNSFndLink* prev_link = OBJ_TO_LINK(list, prevObject);
         link->prevObject = prevObject;
         link->nextObject = target;
         prev_link->nextObject = object;
@@ -110,8 +118,9 @@ void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object) {
     }
 }
 
-void NNS_FndRemoveListObject(NNSFndList *list, void *object) {
-    NNSFndLink *link = OBJ_TO_LINK(list, object);
+void NNS_FndRemoveListObject(NNSFndList* list, void* object)
+{
+    NNSFndLink* link = OBJ_TO_LINK(list, object);
     if (link->prevObject == 0)
         list->headObject = link->nextObject;
     else
@@ -125,13 +134,15 @@ void NNS_FndRemoveListObject(NNSFndList *list, void *object) {
     list->numObjects--;
 }
 
-void *NNS_FndGetNextListObject(NNSFndList *list, void *object) {
+void* NNS_FndGetNextListObject(NNSFndList* list, void* object)
+{
     if (object == 0)
         return list->headObject;
     return OBJ_TO_LINK(list, object)->nextObject;
 }
 
-void *NNS_FndGetPrevListObject(NNSFndList *list, void *object) {
+void* NNS_FndGetPrevListObject(NNSFndList* list, void* object)
+{
     if (object == 0)
         return list->tailObject;
     return OBJ_TO_LINK(list, object)->prevObject;

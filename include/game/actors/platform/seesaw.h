@@ -18,13 +18,13 @@ struct daObjSeesaw_c : dBgActor_c {
     virtual int Behavior();
     virtual int Render();
     virtual ~daObjSeesaw_c();
-    virtual void on_ground_pounded(dActor_c &other);
+    virtual void on_ground_pounded(dActor_c& other);
 
-    int get_actor_weight(dActor_c *);
-    int spring_angle(short *, short *, int, short, short, short);
+    int get_actor_weight(dActor_c*);
+    int spring_angle(short*, short*, int, short, short, short);
     void update_model_matrix();
-    void on_stood_on(dActor_c *);
-    static void StoodOnCallback(void *, daObjSeesaw_c *, dActor_c *);
+    void on_stood_on(dActor_c*);
+    static void StoodOnCallback(void*, daObjSeesaw_c*, dActor_c*);
 };
 
 typedef char DaObjSeesawCSizeMustBe0x328[sizeof(daObjSeesaw_c) == 0x328 ? 1 : -1];

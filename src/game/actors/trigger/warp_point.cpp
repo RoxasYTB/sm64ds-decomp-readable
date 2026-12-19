@@ -7,15 +7,18 @@
 
 static const u16 kPlayerActorID = 0xbf;
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == kPlayerActorID;
 }
 
-daWarpkun_c *da_warpkun_c_class_init() {
+daWarpkun_c* da_warpkun_c_class_init()
+{
     return new daWarpkun_c();
 }
 
-s32 daWarpkun_c::init_resources() {
+s32 daWarpkun_c::init_resources()
+{
     u32 spawn_param = param1;
     fx32 radius = ((param1 & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
     set_ranges(0, radius, radius + FX32_CONST(2000), 0);
@@ -24,13 +27,14 @@ s32 daWarpkun_c::init_resources() {
     return 1;
 }
 
-s32 daWarpkun_c::Behavior() {
+s32 daWarpkun_c::Behavior()
+{
     u32 hit_id = md_cc_ac_c.other_owner;
     if (hit_id != 0) {
         if (m_angle.y == 0) {
-            dActor_c *hit = dActor_c::find_with_id(hit_id);
+            dActor_c* hit = dActor_c::find_with_id(hit_id);
             if (hit != 0 && is_player_actor(hit)) {
-                daPly_c *player = static_cast<daPly_c *>(hit);
+                daPly_c* player = static_cast<daPly_c*>(hit);
                 if (is_player_warping(player->m_player_no) != 0) {
                     m_angle.y = 1;
                 } else if (player->can_warp()) {
@@ -48,12 +52,15 @@ s32 daWarpkun_c::Behavior() {
     return 1;
 }
 
-s32 daWarpkun_c::Render() {
+s32 daWarpkun_c::Render()
+{
     return 1;
 }
 
-void daWarpkun_c::on_pending_destroy() {}
+void daWarpkun_c::on_pending_destroy()
+{ }
 
-s32 daWarpkun_c::cleanup_resources() {
+s32 daWarpkun_c::cleanup_resources()
+{
     return 1;
 }

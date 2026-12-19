@@ -24,9 +24,10 @@ struct daChair_c : dActor_c {
     u16 m_state_timer;
     u16 m_action_timer;
     s16 m_target_angle;
-    s16 *m_tracked_angle;
+    s16* m_tracked_angle;
 
-    virtual ~daChair_c() {}
+    virtual ~daChair_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
@@ -38,8 +39,9 @@ struct daChair_c : dActor_c {
     void State2();
     void State3();
 
-    int approach_state_value(s16 *value, s16 *velocity, s32 target, s16 threshold, s16 acceleration,
-                           s16 multiplier);
+    int approach_state_value(
+            s16* value, s16* velocity, s32 target, s16 threshold, s16 acceleration, s16 multiplier
+    );
     void Break();
     void update_model();
 };

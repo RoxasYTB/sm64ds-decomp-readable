@@ -21,7 +21,7 @@ struct daYurei_Mucho_c : dEnemyBase_c {
     dExtShadowModel_c m_shadow_model;
 
     Matrix4x3 m_shadow_mat;
-    State *m_current_state;
+    State* m_current_state;
 
     Vector3 m_shot_pos;
 
@@ -30,13 +30,14 @@ struct daYurei_Mucho_c : dEnemyBase_c {
     s32 m_bob_angle;
     s32 m_shot_count;
     s16 m_target_angle;
-    u8  pad_3e2[2];
+    u8 pad_3e2[2];
 
-    virtual ~daYurei_Mucho_c() {}
+    virtual ~daYurei_Mucho_c()
+    { }
 
-    virtual s32   on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
-    virtual s32   on_aimed_at_with_egg();
+    virtual s32 on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
+    virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
     int cleanup_resources();
@@ -45,7 +46,7 @@ struct daYurei_Mucho_c : dEnemyBase_c {
     int Render();
 
     void update_model_transform();
-    int change_state(State *s);
+    int change_state(State* s);
     int enter_idle();
     int update_idle();
     int enter_chase();

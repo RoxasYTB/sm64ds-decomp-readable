@@ -10,7 +10,8 @@
 
 extern u32 gSPLRandomState;
 
-void particle_track_default_projection(int *src, short *o1, short *o2, int *o3) {
+void particle_track_default_projection(int* src, short* o1, short* o2, int* o3)
+{
     *o1 = (short)(src[0] >> 12);
     *o2 = (short)((-src[1]) >> 12);
     *o3 = TRACK_FULL_WEIGHT;
@@ -22,11 +23,12 @@ typedef struct ParticleTrack {
     short fade;
     unsigned char flags;
     unsigned char pad_07;
-    void *particle;
+    void* particle;
 } ParticleTrack;
 
-void ParticleTrack_Clear(char *self) {
-    ParticleTrack *rec = (ParticleTrack *)self;
+void ParticleTrack_Clear(char* self)
+{
+    ParticleTrack* rec = (ParticleTrack*)self;
     rec->flags &= ~TRACK_MASK_BITS;
     rec->flags &= ~TRACK_FLAG_UPDATED;
     rec->fade = 0;
@@ -46,37 +48,38 @@ struct TrackingRecord {
 
     unsigned char flags;
     unsigned char pad_07;
-    ParticleElement *particle;
+    ParticleElement* particle;
 };
 
 typedef char ParticleElementSizeMustBe0x44[sizeof(ParticleElement) == 0x44 ? 1 : -1];
 typedef char TrackingRecordSizeMustBe0xc[sizeof(TrackingRecord) == 0xc ? 1 : -1];
 
-extern void particle_track_default_projection(int *src, short *o1, short *o2, int *o3);
+extern void particle_track_default_projection(int* src, short* o1, short* o2, int* o3);
 
-void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned int mask, void *cb) {
+void Particle_UpdateTracking(void* sys, TrackingRecord* buf, int count, unsigned int mask, void* cb)
+{
     int sp[4];
     int i;
     int j;
-    ParticleElement *walk;
-    TrackingRecord *slot;
-    TrackingRecord *p;
+    ParticleElement* walk;
+    TrackingRecord* slot;
+    TrackingRecord* p;
     int empty;
-    unsigned char *fp6;
-    void (*fn)(int *, short *, short *, int *);
+    unsigned char* fp6;
+    void (*fn)(int*, short*, short*, int*);
 
     if (cb == 0)
         fn = particle_track_default_projection;
     else
-        fn = (void (*)(int *, short *, short *, int *))cb;
+        fn = (void (*)(int*, short*, short*, int*))cb;
 
-    walk = ((ParticleSystem *)sys)->particles.head;
+    walk = ((ParticleSystem*)sys)->particles.head;
     while (walk != 0) {
         slot = 0;
         empty = -1;
 
         for (i = 0; i < count; i++) {
-            ParticleElement *n = buf[i].particle;
+            ParticleElement* n = buf[i].particle;
 
             if (n != 0) {
                 if (walk == n) {

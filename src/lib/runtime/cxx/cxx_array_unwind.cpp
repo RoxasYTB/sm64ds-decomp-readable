@@ -6,10 +6,11 @@ namespace std {
 void terminate();
 }
 
-extern "C" void DestroyPartialArray(void *base, void *current, unsigned int size, dtor_t dtor) {
-    char *p = (char *)current;
+extern "C" void DestroyPartialArray(void* base, void* current, unsigned int size, dtor_t dtor)
+{
+    char* p = (char*)current;
     try {
-        while (p > (char *)base) {
+        while (p > (char*)base) {
             p -= size;
             dtor(p);
         }

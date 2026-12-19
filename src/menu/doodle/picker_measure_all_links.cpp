@@ -1,6 +1,7 @@
 #include "menu/doodle/picker.h"
 
-void picker_measure_all_links(Ov007Picker *self, int b) {
+void picker_measure_all_links(Ov007Picker* self, int b)
+{
     int i = 0;
     if (self->group_count <= 0)
         return;

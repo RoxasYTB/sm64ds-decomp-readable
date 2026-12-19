@@ -1,4 +1,7 @@
-enum DaRFlagCAssetId { ASSET_OBJ_RACE_FLAG_BMD = 0x0488, ASSET_OBJ_RACE_FLAG_WAIT_BCA = 0x0489 };
+enum DaRFlagCAssetId {
+    ASSET_OBJ_RACE_FLAG_BMD = 0x0488,
+    ASSET_OBJ_RACE_FLAG_WAIT_BCA = 0x0489
+};
 
 #include "game/actors/npc/koopa_race_flag.h"
 #include "game/game_decls.h"
@@ -24,29 +27,34 @@ extern AnimFile g_obj_race_flag_wait_animation_file;
 
 #pragma defer_codegen off
 
-daRFlag_c::~daRFlag_c() {}
+daRFlag_c::~daRFlag_c()
+{ }
 
-void daRFlag_c::update_model_matrix() {
+void daRFlag_c::update_model_matrix()
+{
     matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
     m_anm_model.mat4x3.t.x = m_pos.x >> 3;
     m_anm_model.mat4x3.t.y = (m_pos.y + FX32_CONST(60)) >> 3;
     m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daRFlag_c::cleanup_resources() {
+int daRFlag_c::cleanup_resources()
+{
     g_obj_race_flag_model_file.Release();
     g_obj_race_flag_wait_animation_file.Release();
     return 1;
 }
 
-int daRFlag_c::Render() {
+int daRFlag_c::Render()
+{
     m_anm_model.Render(0);
     return 1;
 }
 
-int daRFlag_c::Behavior() {
+int daRFlag_c::Behavior()
+{
     unsigned int id;
-    dActor_c *a;
+    dActor_c* a;
     int b;
 
     if (m_has_touched_flag == 0) {
@@ -82,16 +90,26 @@ int daRFlag_c::Behavior() {
     return 1;
 }
 
-int daRFlag_c::init_resources() {
+int daRFlag_c::init_resources()
+{
     m_anm_model.set_file(dExtSimpleModel_c::load_file(g_obj_race_flag_model_file), 1, -1);
-    m_anm_model.set_anim(dExtFrameCtrl_c::load_file(g_obj_race_flag_wait_animation_file), ANIM_LOOP, FX32_ONE, 0);
-    md_cc_ac_c.Init(this, R_FLAG_CLSN_RADIUS, FX32_CONST(660), DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT | DCC_HANDSTAND, 0);
+    m_anm_model.set_anim(
+            dExtFrameCtrl_c::load_file(g_obj_race_flag_wait_animation_file), ANIM_LOOP, FX32_ONE, 0
+    );
+    md_cc_ac_c.Init(
+            this,
+            R_FLAG_CLSN_RADIUS,
+            FX32_CONST(660),
+            DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT | DCC_HANDSTAND,
+            0
+    );
     m_has_touched_flag = R_FLAG_TOUCH_CHECK_OFF;
     m_victory_timer = 0;
     return 1;
 }
 
-daRFlag_c *da_r_flag_c_class_init(void) {
+daRFlag_c* da_r_flag_c_class_init(void)
+{
     return new daRFlag_c();
 }
 

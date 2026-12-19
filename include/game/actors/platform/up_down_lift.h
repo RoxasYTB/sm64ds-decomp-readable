@@ -5,8 +5,8 @@
 
 struct daUdlift_c : dBgActor_c {
     u8 pad_31e[0x2];
-    daPly_c *m_rider;
-    daPly_c *m_closest_player;
+    daPly_c* m_rider;
+    daPly_c* m_closest_player;
     s32 m_variant;
     s32 m_state;
     s32 m_player_pos_y;
@@ -20,7 +20,8 @@ struct daUdlift_c : dBgActor_c {
     u8 m_is_ridden;
     u8 m_mode;
 
-    virtual ~daUdlift_c() {}
+    virtual ~daUdlift_c()
+    { }
     virtual int init_resources();
     virtual int cleanup_resources();
     virtual int Behavior();
@@ -32,8 +33,8 @@ struct daUdlift_c : dBgActor_c {
     void state_stop();
     void state_stop_at_bottom();
 
-    static void on_mesh_clsn_touch(void *, daUdlift_c *, daPly_c *);
-    void latch_rider(daPly_c *);
+    static void on_mesh_clsn_touch(void*, daUdlift_c*, daPly_c*);
+    void latch_rider(daPly_c*);
 };
 
 typedef char DaUdliftCSizeMustBe0x34c[sizeof(struct daUdlift_c) == 0x34c ? 1 : -1];

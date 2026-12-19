@@ -8,20 +8,21 @@
 
 #define RIBBON_MIN_POINTS 2
 
-void stroke_draw_ribbon(int count, VecFx32 *points, int half_width, int last_fraction) {
+void stroke_draw_ribbon(int count, VecFx32* points, int half_width, int last_fraction)
+{
     int width;
     int neg_width;
     u32 upper_xy;
     u32 lower_xy;
     int i;
     int heading;
-    VecFx32 *point;
+    VecFx32* point;
     int prev_heading;
-    VecFx32 *prev;
+    VecFx32* prev;
     int remaining_fraction;
     VecFx32 end_point;
     Matrix3x3 mtx;
-    VecFx32 *pos;
+    VecFx32* pos;
 
     width = (s16)half_width;
     neg_width = -width;
@@ -68,7 +69,7 @@ void stroke_draw_ribbon(int count, VecFx32 *points, int half_width, int last_fra
             } else if (last_fraction != FX32_ONE) {
                 int vx = point->x;
                 int before_index = i - 1;
-                VecFx32 *before = &points[before_index];
+                VecFx32* before = &points[before_index];
                 int px = before->x;
                 if (last_fraction < FX32_ONE) {
                     if (last_fraction <= 0) {
@@ -108,7 +109,7 @@ void stroke_draw_ribbon(int count, VecFx32 *points, int half_width, int last_fra
                 s16 half_turn = (s16)(heading - prev_heading) / 2;
                 int angle_index = (unsigned short)((s16)prev_heading + half_turn) >> 4;
                 MTX_RotZ33_(&mtx, FX_SinIdx(angle_index), FX_CosIdx(angle_index));
-                G3_MultTransMtx33(&mtx.m[0][0], (int *)pos);
+                G3_MultTransMtx33(&mtx.m[0][0], (int*)pos);
             }
             prev++;
             i++;

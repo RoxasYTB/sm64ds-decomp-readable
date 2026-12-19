@@ -24,13 +24,15 @@ extern ModelFile g_yurei_mucho_ball_model_file;
 
 extern daPropeller_Heyho_Fire_c::State s_propeller_heyho_fire_state;
 
-void play_bank3_sound_at_position(unsigned int a, const Vector3 *v);
+void play_bank3_sound_at_position(unsigned int a, const Vector3* v);
 
-daPropeller_Heyho_Fire_c::~daPropeller_Heyho_Fire_c() {}
+daPropeller_Heyho_Fire_c::~daPropeller_Heyho_Fire_c()
+{ }
 
-void daPropeller_Heyho_Fire_c::check_player_hit() {
-    dActor_c *other_actor;
-    daPly_c *player;
+void daPropeller_Heyho_Fire_c::check_player_hit()
+{
+    dActor_c* other_actor;
+    daPly_c* player;
     int isPlayer;
     int flags;
     Vector3 v;
@@ -46,7 +48,7 @@ void daPropeller_Heyho_Fire_c::check_player_hit() {
     if (isPlayer == 0) {
         return;
     }
-    player = static_cast<daPly_c *>(other_actor);
+    player = static_cast<daPly_c*>(other_actor);
     if (player->m_is_vanish != 0) {
         return;
     }
@@ -73,7 +75,8 @@ void daPropeller_Heyho_Fire_c::check_player_hit() {
     player->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
 }
 
-int daPropeller_Heyho_Fire_c::State0() {
+int daPropeller_Heyho_Fire_c::State0()
+{
     if (m_state_timer == 0 || m_with_mesh_clsn.is_on_ground() || m_with_mesh_clsn.is_on_wall()) {
         small_poof_dust();
         play_bank3_sound_at_position(NCS_SE_SCT_DISAPPEAR, &m_cam_space_pos);
@@ -85,20 +88,23 @@ int daPropeller_Heyho_Fire_c::State0() {
     return 1;
 }
 
-int daPropeller_Heyho_Fire_c::init_state0() {
+int daPropeller_Heyho_Fire_c::init_state0()
+{
     m_state_timer = PROPELLER_HEYHO_FIRE_INIT_STATE0_STATE_TIMER_FRAMES;
     return 1;
 }
 
-int daPropeller_Heyho_Fire_c::set_state(State *state) {
+int daPropeller_Heyho_Fire_c::set_state(State* state)
+{
     m_current_state = state;
-    State *s = m_current_state;
+    State* s = m_current_state;
     if (s->m_init == 0)
         return 1;
     return (this->*(s->m_init))();
 }
 
-void daPropeller_Heyho_Fire_c::update_model_matrix() {
+void daPropeller_Heyho_Fire_c::update_model_matrix()
+{
     Vector3 v;
     vec3_asr(&v, &m_pos, PROPELLER_HEYHO_FIRE_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
@@ -106,21 +112,25 @@ void daPropeller_Heyho_Fire_c::update_model_matrix() {
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-int daPropeller_Heyho_Fire_c::cleanup_resources() {
+int daPropeller_Heyho_Fire_c::cleanup_resources()
+{
     g_yurei_mucho_ball_model_file.Release();
     return 1;
 }
 
-void daPropeller_Heyho_Fire_c::on_pending_destroy() {}
+void daPropeller_Heyho_Fire_c::on_pending_destroy()
+{ }
 
-int daPropeller_Heyho_Fire_c::Render() {
+int daPropeller_Heyho_Fire_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daPropeller_Heyho_Fire_c::Behavior() {
+int daPropeller_Heyho_Fire_c::Behavior()
+{
     dec_if_above0_short(&m_state_timer);
-    State *h = m_current_state;
+    State* h = m_current_state;
     if (h->m_main != 0) {
         (this->*(h->m_main))();
     }
@@ -144,8 +154,9 @@ int daPropeller_Heyho_Fire_c::Behavior() {
     return 1;
 }
 
-int daPropeller_Heyho_Fire_c::init_resources() {
-    BMDFile *file = dExtSimpleModel_c::load_file(g_yurei_mucho_ball_model_file);
+int daPropeller_Heyho_Fire_c::init_resources()
+{
+    BMDFile* file = dExtSimpleModel_c::load_file(g_yurei_mucho_ball_model_file);
     if (m_model.set_file(file, 1, -1) == 0)
         return 0;
     m_fire_variant = param1 & PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK;
@@ -159,7 +170,8 @@ int daPropeller_Heyho_Fire_c::init_resources() {
     return 1;
 }
 
-daPropeller_Heyho_Fire_c *da_propeller_heyho_fire_c_class_init(void) {
+daPropeller_Heyho_Fire_c* da_propeller_heyho_fire_c_class_init(void)
+{
     return new daPropeller_Heyho_Fire_c;
 }
 

@@ -45,8 +45,7 @@ ModelFile g_sand_tornado_model_file(ASSET_SAND_TORNADO_BMD);
 AnimFile g_sand_tornado_animation_file(ASSET_SAND_TORNADO_BCA);
 
 daTor_c::~daTor_c()
-{
-}
+{ }
 
 void daTor_c::update_spin(s32 scale)
 {
@@ -88,9 +87,9 @@ void daTor_c::State2()
     md_cc_ac_c.flags |= DCC_DISABLED;
     m_caught_actor = 0;
 
-    daPly_c *player = closest_player();
+    daPly_c* player = closest_player();
     if (player) {
-        dActor_c *actor = (dActor_c *)player;
+        dActor_c* actor = (dActor_c*)player;
         if (vec3_horz_dist(&m_home_pos, &actor->m_pos) > FX32_CONST(2500))
             m_state = TOR_STATE_WAIT;
         if (m_state_timer > TOR_STATE2_STATE_TIMER_FRAMES_LIMIT)
@@ -109,24 +108,25 @@ void daTor_c::State1()
     angle = vec3_horz_angle(&m_pos, &m_home_pos);
     m_angle_to_home = angle;
 
-    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, m_cam_space_pos, 0);
+    m_sound_handle
+            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, m_cam_space_pos, 0);
     m_horz_speed = FX32_CONST(20);
 
-    daPly_c *player = closest_player();
+    daPly_c* player = closest_player();
     if (player != 0) {
         {
-            s32 *pos = &((dActor_c *)player)->m_pos.x;
+            s32* pos = &((dActor_c*)player)->m_pos.x;
             player_pos.x = pos[0];
             player_pos.y = pos[1];
             player_pos.z = pos[2];
         }
 
-        if (vec3_horz_dist(&m_home_pos, &player_pos) < m_chase_range && m_trigger_count == 0 &&
-            m_chase_timer < TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT) {
+        if (vec3_horz_dist(&m_home_pos, &player_pos) < m_chase_range && m_trigger_count == 0
+            && m_chase_timer < TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT) {
             angle = vec3_horz_angle(&m_pos, &player_pos);
             m_angle_to_player = angle;
             approach_linear(m_prev_angle.y, m_angle_to_player, DEG(2.8125));
-            if (m_caught_actor != 0 && ((daPly_c *)m_caught_actor)->is_tornado_spinning() != 0)
+            if (m_caught_actor != 0 && ((daPly_c*)m_caught_actor)->is_tornado_spinning() != 0)
                 ++m_trigger_count;
         } else {
             approach_linear(m_prev_angle.y, m_angle_to_home, DEG(2.8125));
@@ -138,24 +138,25 @@ void daTor_c::State1()
         return;
     }
 
-    if (vec3_dist(&m_pos, &player_pos) > FX32_CONST(3000) || m_chase_timer >= TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT)
+    if (vec3_dist(&m_pos, &player_pos) > FX32_CONST(3000)
+        || m_chase_timer >= TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT)
         m_state = TOR_STATE_VANISH;
 
     update_pos(0);
     d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
     if (m_with_mesh_clsn.is_on_wall() != 0) {
         Vector3 normal;
-        dBgPi *wall = m_with_mesh_clsn.get_wall_result();
+        dBgPi* wall = m_with_mesh_clsn.get_wall_result();
         wall->surface.copy_normal_to(normal);
         m_prev_angle.y = cstd::atan2(normal.x, normal.z);
     }
 
     update_spin(DEG(22.5));
 
-    m_particle_handle0 =
-        Particle::System::New(m_particle_handle0, PTCL_TORNADO_A, m_pos.x, m_pos.y, m_pos.z, 0, 0);
-    m_particle_handle1 =
-        Particle::System::New(m_particle_handle1, PTCL_TORNADO_B, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+    m_particle_handle0
+            = Particle::System::New(m_particle_handle0, PTCL_TORNADO_A, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+    m_particle_handle1
+            = Particle::System::New(m_particle_handle1, PTCL_TORNADO_B, m_pos.x, m_pos.y, m_pos.z, 0, 0);
 }
 
 void daTor_c::State0()
@@ -179,7 +180,9 @@ void daTor_c::State0()
         md_cc_ac_c.flags &= ~DCC_DISABLED;
         m_chase_timer = 0;
     } else {
-        m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, m_cam_space_pos, 0);
+        m_sound_handle = Sound::play_long(
+                m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, m_cam_space_pos, 0
+        );
         update_spin((m_state_timer << 12) / TOR_GROW_FRAMES);
         if (m_state_timer >= TOR_STATE0_STATE_TIMER_FRAMES_LIMIT)
             m_state = TOR_STATE_CHASE;
@@ -204,9 +207,15 @@ int daTor_c::Behavior()
 {
     int s = m_state;
     switch (s) {
-    case TOR_STATE_WAIT: State0(); break;
-    case TOR_STATE_CHASE: State1(); break;
-    case TOR_STATE_VANISH: State2(); break;
+        case TOR_STATE_WAIT:
+            State0();
+            break;
+        case TOR_STATE_CHASE:
+            State1();
+            break;
+        case TOR_STATE_VANISH:
+            State2();
+            break;
     }
     ++m_state_timer;
     if (s != m_state) {
@@ -215,11 +224,11 @@ int daTor_c::Behavior()
     }
     unsigned int id = md_cc_ac_c.other_owner;
     if (id != 0 && (md_cc_ac_c.hit_flags & DCC_PLAYER) != 0) {
-        dActor_c *o = dActor_c::find_with_id(id);
+        dActor_c* o = dActor_c::find_with_id(id);
         if (o != 0) {
-            dActor_c *closest = closest_with_actor_id(ACTOR_ONIMASU );
+            dActor_c* closest = closest_with_actor_id(ACTOR_ONIMASU);
             if (closest == 0 || vec3_dist(&o->m_pos, &closest->m_pos) > FX32_CONST(280)) {
-                if (((daPly_c *)o)->enter_tornado(this) != 0)
+                if (((daPly_c*)o)->enter_tornado(this) != 0)
                     m_caught_actor = o;
             }
         }
@@ -234,11 +243,13 @@ int daTor_c::Behavior()
 
 int daTor_c::init_resources()
 {
-    m_anm_model.set_file(dExtSimpleModel_c::load_file(g_sand_tornado_model_file), 1, TOR_SAND_TORNADO_POLYGON_ID);
+    m_anm_model.set_file(
+            dExtSimpleModel_c::load_file(g_sand_tornado_model_file), 1, TOR_SAND_TORNADO_POLYGON_ID
+    );
     dExtFrameCtrl_c::load_file(g_sand_tornado_animation_file);
     m_anm_model.set_material_polygon_id_at(TOR_MATERIAL_POLYGON_ID, 1);
-    m_anm_model.set_anim((BCAFile *)((void *)g_sand_tornado_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
-    dExtAnmTexSRT_c::prepare(*(BMDFile *)g_sand_tornado_model_file.file_ptr, s_tor_tex_anim);
+    m_anm_model.set_anim((BCAFile*)((void*)g_sand_tornado_animation_file.file_ptr), ANIM_LOOP, FX32_ONE, 0);
+    dExtAnmTexSRT_c::prepare(*(BMDFile*)g_sand_tornado_model_file.file_ptr, s_tor_tex_anim);
     m_texture_transformer.set_file(s_tor_tex_anim, ANIM_LOOP, FX32_ONE, 0);
     md_cc_ac_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     m_with_mesh_clsn.Init(this, FX32_CONST(80), FX32_CONST(80), 0, 0);
@@ -263,7 +274,8 @@ int daTor_c::init_resources()
     return 1;
 }
 
-daTor_c *da_tor_c_class_init() {
+daTor_c* da_tor_c_class_init()
+{
     return new daTor_c();
 }
 

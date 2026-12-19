@@ -13,49 +13,50 @@
 struct daPly_c;
 
 struct daRNk_c : dEnemyBase_c {
-    dCcAc_c         md_cc_ac_c;
-    dBgCh_Actr      m_with_mesh_clsn;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
-    dExtShadowModel_c     m_shadow_model;
-    s32             m_state;
+    dExtShadowModel_c m_shadow_model;
+    s32 m_state;
 
-    u8              m_step;
-    u8  pad_391[0x3];
+    u8 m_step;
+    u8 pad_391[0x3];
 
-    s32             m_flag_id;
-    daPly_c *m_player;
+    s32 m_flag_id;
+    daPly_c* m_player;
 
-    Vector3         m_spawn_pos;
+    Vector3 m_spawn_pos;
 
-    s16             m_target_angle_y;
-    s16             m_unused_angle;
+    s16 m_target_angle_y;
+    s16 m_unused_angle;
 
-    u8              m_has_player_used_cannon;
+    u8 m_has_player_used_cannon;
 
-    u8              m_path_pt_to_jump_at1;
-    u8              m_path_pt_to_jump_at2;
+    u8 m_path_pt_to_jump_at1;
+    u8 m_path_pt_to_jump_at2;
 
-    u8              m_player_won;
+    u8 m_player_won;
 
-    s8              m_tracked_star;
-    u8              mStarID;
+    s8 m_tracked_star;
+    u8 mStarID;
 
-    u8              m_footstep_done;
+    u8 m_footstep_done;
 
-    u8              m_restart_talk;
-    u8              m_has_finished;
-    u8              m_is_racing;
-    u8              m_is_talking_to_mario;
-    u8  pad_3b7[0x1];
-    s32             m_num_path_pts;
+    u8 m_restart_talk;
+    u8 m_has_finished;
+    u8 m_is_racing;
+    u8 m_is_talking_to_mario;
+    u8 pad_3b7[0x1];
+    s32 m_num_path_pts;
 
-    s32             m_cur_path_pt;
+    s32 m_cur_path_pt;
 
-    Vector3         m_prev_path_pt;
-    Vector3         m_path_target;
-    PathPtr         m_path_ptr;
+    Vector3 m_prev_path_pt;
+    Vector3 m_path_target;
+    PathPtr m_path_ptr;
 
-    virtual ~daRNk_c() {}
+    virtual ~daRNk_c()
+    { }
 
     int Behavior();
     int cleanup_resources();

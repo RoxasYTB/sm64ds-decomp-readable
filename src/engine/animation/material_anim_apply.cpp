@@ -24,11 +24,12 @@
 
 #define BMA_KEY(rec, comp) (file->key_values[(rec)->keys[comp].first_key + sel[(rec)->keys[comp].per_frame]])
 
-void bma_apply_frame(ModelComponents *model, BMAFile *file, unsigned short frame) {
+void bma_apply_frame(ModelComponents* model, BMAFile* file, unsigned short frame)
+{
     u16 sel[2];
     int i;
-    BMAMaterialRecord *e;
-    BMDMaterial *mat;
+    BMAMaterialRecord* e;
+    BMDMaterial* mat;
     u32 c;
     u32 cb;
 

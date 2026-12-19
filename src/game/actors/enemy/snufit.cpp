@@ -35,9 +35,11 @@
 #define ACTOR_PLAYER 191
 #define ACTOR_PROPELLER_HEYHO_FIRE 233
 
-struct V3A { int w[3]; };
+struct V3A {
+    int w[3];
+};
 
-extern void play_bank3_sound_at_position(unsigned int id, const Vector3 *v);
+extern void play_bank3_sound_at_position(unsigned int id, const Vector3* v);
 
 enum DaYureiMuchoCAssetId {
     ASSET_YUREI_MUCHO_BMD = 0x042d,
@@ -56,7 +58,8 @@ extern daYurei_Mucho_c::State s_yurei_mucho_chase_state;
 extern daYurei_Mucho_c::State s_shoot_state;
 extern daYurei_Mucho_c::State s_bumped_state;
 
-daYurei_Mucho_c *da_yurei_mucho_c_class_init(void) {
+daYurei_Mucho_c* da_yurei_mucho_c_class_init(void)
+{
     return new daYurei_Mucho_c();
 }
 
@@ -65,7 +68,8 @@ s32 daYurei_Mucho_c::on_yoshi_try_eat()
     return YOSHI_EAT_SWALLOW;
 }
 
-void daYurei_Mucho_c::on_turn_into_egg(daPly_c &player) {
+void daYurei_Mucho_c::on_turn_into_egg(daPly_c& player)
+{
     give_player_coins(player, (m_extra_coin_count + 1), 0);
     kill_and_track_in_death_table();
 }
@@ -123,7 +127,7 @@ int daYurei_Mucho_c::Behavior()
     }
     dec_if_above0_short(&m_state_timer);
     {
-        State *q = m_current_state;
+        State* q = m_current_state;
         if (q->m_main != 0) {
             (this->*(q->m_main))();
         }
@@ -160,7 +164,7 @@ int daYurei_Mucho_c::Behavior()
     }
     md_cc_ac_c.clear();
     {
-        daPly_c *p = closest_player();
+        daPly_c* p = closest_player();
         if (p != 0 && p->m_is_vanish == 0) {
             md_cc_ac_c.Update();
         }
@@ -169,7 +173,8 @@ int daYurei_Mucho_c::Behavior()
     return 1;
 }
 
-static inline int is_in_yoshi_mouth(dActor_c *actor) {
+static inline int is_in_yoshi_mouth(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
@@ -182,8 +187,7 @@ int daYurei_Mucho_c::Render()
 }
 
 void daYurei_Mucho_c::on_pending_destroy()
-{
-}
+{ }
 
 int daYurei_Mucho_c::cleanup_resources()
 {
@@ -194,7 +198,8 @@ int daYurei_Mucho_c::cleanup_resources()
     return 1;
 }
 
-void daYurei_Mucho_c::update_model_transform() {
+void daYurei_Mucho_c::update_model_transform()
+{
     Vector3 v;
 
     vec3_asr(&v, &m_pos, 3);
@@ -221,30 +226,37 @@ void daYurei_Mucho_c::update_model_transform() {
 
     m_shadow_mat = g_scratch_mtx;
 
-    drop_shadow_rad_height(m_shadow_model, m_shadow_mat, FX32_CONST(100), FX32_CONST(600), YUREI_MUCHO_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_shadow_mat, FX32_CONST(100), FX32_CONST(600), YUREI_MUCHO_SHADOW_ALPHA
+    );
 }
 
-int daYurei_Mucho_c::change_state(State *s) {
+int daYurei_Mucho_c::change_state(State* s)
+{
     m_current_state = s;
-    State *q = m_current_state;
+    State* q = m_current_state;
     if (q->m_enter == 0) {
         return 1;
     }
     return (this->*(q->m_enter))();
 }
 
-int daYurei_Mucho_c::enter_idle() {
+int daYurei_Mucho_c::enter_idle()
+{
     m_target_angle = (((u32)random_int_internal(&g_actor_rng.value) >> 8) << 0xc);
-    m_state_timer = ((((u32)random_int_internal(&g_actor_rng.value) >> 8) & YUREI_MUCHO_WANDER_RANDOM_MASK) + YUREI_MUCHO_IDLE_BASE_FRAMES);
-    m_anm_model.set_anim((BCAFile *)g_yurei_mucho_wait_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_state_timer
+            = ((((u32)random_int_internal(&g_actor_rng.value) >> 8) & YUREI_MUCHO_WANDER_RANDOM_MASK)
+               + YUREI_MUCHO_IDLE_BASE_FRAMES);
+    m_anm_model.set_anim((BCAFile*)g_yurei_mucho_wait_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daYurei_Mucho_c::update_idle() {
+int daYurei_Mucho_c::update_idle()
+{
     Vector3 in;
     Vector3 dp;
-    daPly_c *pl;
-    int *pos;
+    daPly_c* pl;
+    int* pos;
 
     in.x = 0;
     in.y = 0;
@@ -284,16 +296,18 @@ int daYurei_Mucho_c::update_idle() {
     return 1;
 }
 
-int daYurei_Mucho_c::enter_chase() {
+int daYurei_Mucho_c::enter_chase()
+{
     m_speed.x = 0;
     m_speed.y = 0;
     m_speed.z = 0;
     return 1;
 }
 
-int daYurei_Mucho_c::update_chase() {
+int daYurei_Mucho_c::update_chase()
+{
     short pitch = 0;
-    daPly_c *p = closest_non_vanish_player();
+    daPly_c* p = closest_non_vanish_player();
     if (p != 0) {
         VecFx32 player_pos = p->m_pos;
         Vector3 v;
@@ -329,26 +343,29 @@ int daYurei_Mucho_c::update_chase() {
     return 1;
 }
 
-short daYurei_Mucho_c::enter_shoot() {
+short daYurei_Mucho_c::enter_shoot()
+{
     m_shot_count = 0;
-    m_anm_model.set_anim((BCAFile *)g_yurei_mucho_attack_anim_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_yurei_mucho_attack_anim_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_state_timer = 0;
     return 1;
 }
 
-int daYurei_Mucho_c::update_shoot() {
+int daYurei_Mucho_c::update_shoot()
+{
     Vector3 player_pos, shot_speed, shot_vel, shot_pos, target;
-    daPly_c *pl = closest_non_vanish_player();
+    daPly_c* pl = closest_non_vanish_player();
     if (pl != 0) {
-        *(V3A *)(&player_pos) = *(V3A *)(&pl->m_pos.x);
+        *(V3A*)(&player_pos) = *(V3A*)(&pl->m_pos.x);
         target = player_pos;
         m_target_angle = vec3_horz_angle(&m_pos, &target);
         approach_angle(&m_prev_angle.y, m_target_angle, 1, DEG(7.03125), DEG(7.03125));
 
-        if ((((u32)m_anm_model.curr_frame << 4) >> 16) >= YUREI_MUCHO_SHOT_FRAME && m_state_timer == 0 && m_shot_count < YUREI_MUCHO_MAX_SHOTS) {
-            void *spawned = dActor_c::spawn(ACTOR_PROPELLER_HEYHO_FIRE, 1, m_shot_pos, 0, m_area_id, -1);
+        if ((((u32)m_anm_model.curr_frame << 4) >> 16) >= YUREI_MUCHO_SHOT_FRAME && m_state_timer == 0
+            && m_shot_count < YUREI_MUCHO_MAX_SHOTS) {
+            void* spawned = dActor_c::spawn(ACTOR_PROPELLER_HEYHO_FIRE, 1, m_shot_pos, 0, m_area_id, -1);
             if (spawned != 0) {
-                dActor_c *shot = (dActor_c *)spawned;
+                dActor_c* shot = (dActor_c*)spawned;
                 play_bank3_sound_at_position(NCS_SE_SCT_MCH_SHOT, &m_cam_space_pos);
                 shot_speed.x = 0;
                 shot_speed.y = 0;
@@ -370,7 +387,7 @@ int daYurei_Mucho_c::update_shoot() {
 
     if (m_anm_model.Finished() != 0) {
         if (pl != 0) {
-            Vector3 *dsrc = &pl->m_pos;
+            Vector3* dsrc = &pl->m_pos;
             shot_pos.x = dsrc->x;
             shot_pos.y = dsrc->y;
             shot_pos.z = dsrc->z;
@@ -379,7 +396,7 @@ int daYurei_Mucho_c::update_shoot() {
                 change_state(&s_yurei_mucho_idle_state);
             } else {
                 m_state_timer = YUREI_MUCHO_CHASE_FRAMES;
-                m_anm_model.set_anim((BCAFile *)g_yurei_mucho_wait_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+                m_anm_model.set_anim((BCAFile*)g_yurei_mucho_wait_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
                 change_state(&s_yurei_mucho_chase_state);
             }
         } else {
@@ -390,7 +407,8 @@ int daYurei_Mucho_c::update_shoot() {
     return 1;
 }
 
-int daYurei_Mucho_c::enter_bumped() {
+int daYurei_Mucho_c::enter_bumped()
+{
     m_speed.x = 0;
     m_speed.y = 0;
     m_speed.z = 0;
@@ -401,7 +419,8 @@ int daYurei_Mucho_c::enter_bumped() {
     return 1;
 }
 
-int daYurei_Mucho_c::update_bumped() {
+int daYurei_Mucho_c::update_bumped()
+{
     approach_angle(&m_angle.x, -DEG(90), YUREI_MUCHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
     approach_linear(m_angle.x, -DEG(90), DEG(2.8125));
     if (m_state_timer == 0)
@@ -409,21 +428,25 @@ int daYurei_Mucho_c::update_bumped() {
     return 1;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daYurei_Mucho_c::handle_collision() {
+void daYurei_Mucho_c::handle_collision()
+{
     Vector316 v;
     Vector3 hv;
-    daPly_c *p;
+    daPly_c* p;
     int flags;
     unsigned int id;
 
     id = md_cc_ac_c.other_owner;
-    if (id == 0) return;
-    p = (daPly_c *)dActor_c::find_with_id(id);
-    if (p == 0) return;
+    if (id == 0)
+        return;
+    p = (daPly_c*)dActor_c::find_with_id(id);
+    if (p == 0)
+        return;
     flags = md_cc_ac_c.hit_flags;
 
     if (flags & DCC_FIRE) {
@@ -490,7 +513,8 @@ void daYurei_Mucho_c::handle_collision() {
     p->Hurt(hv, YUREI_MUCHO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
-void daYurei_Mucho_c::kill_with_coins() {
+void daYurei_Mucho_c::kill_with_coins()
+{
     Vector3 v;
     small_poof_dust();
     v.x = m_pos.x;
@@ -503,22 +527,14 @@ void daYurei_Mucho_c::kill_with_coins() {
 
 typedef int (daYurei_Mucho_c::*yurei_mucho_state_fn)();
 
-daYurei_Mucho_c::State s_yurei_mucho_idle_state = {&daYurei_Mucho_c::enter_idle,
-                                              &daYurei_Mucho_c::update_idle};
-daYurei_Mucho_c::State s_yurei_mucho_chase_state = {&daYurei_Mucho_c::enter_chase,
-                                              &daYurei_Mucho_c::update_chase};
-daYurei_Mucho_c::State s_shoot_state = {(yurei_mucho_state_fn)&daYurei_Mucho_c::enter_shoot,
-                                              &daYurei_Mucho_c::update_shoot};
-daYurei_Mucho_c::State s_bumped_state = {&daYurei_Mucho_c::enter_bumped,
-                                              &daYurei_Mucho_c::update_bumped};
+daYurei_Mucho_c::State s_yurei_mucho_idle_state
+        = { &daYurei_Mucho_c::enter_idle, &daYurei_Mucho_c::update_idle };
+daYurei_Mucho_c::State s_yurei_mucho_chase_state
+        = { &daYurei_Mucho_c::enter_chase, &daYurei_Mucho_c::update_chase };
+daYurei_Mucho_c::State s_shoot_state
+        = { (yurei_mucho_state_fn)&daYurei_Mucho_c::enter_shoot, &daYurei_Mucho_c::update_shoot };
+daYurei_Mucho_c::State s_bumped_state = { &daYurei_Mucho_c::enter_bumped, &daYurei_Mucho_c::update_bumped };
 
 SpawnInfo<daYurei_Mucho_c> g_profile_yurei_mucho = {
-    da_yurei_mucho_c_class_init,
-    0x00ec,
-    0x005b,
-    0x10000003,
-    0x64000,
-    0xc8000,
-    0x01000000,
-    0x01000000
+    da_yurei_mucho_c_class_init, 0x00ec, 0x005b, 0x10000003, 0x64000, 0xc8000, 0x01000000, 0x01000000
 };

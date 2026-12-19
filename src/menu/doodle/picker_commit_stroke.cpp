@@ -2,9 +2,10 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-int picker_commit_stroke(Ov007Picker *self) {
+int picker_commit_stroke(Ov007Picker* self)
+{
     int status = 1;
-    Ov007StrokePath *strokePath = self->path;
+    Ov007StrokePath* strokePath = self->path;
     if (strokePath->point_count == 0 || self->group_count >= self->max_groups) {
         status = 0;
     } else {

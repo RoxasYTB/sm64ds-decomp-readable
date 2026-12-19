@@ -11,9 +11,10 @@ struct daObjKi_Hasira_c : dBgActor_c {
     u8 m_turn_timer;
     s16 m_fall_speed;
     s16 m_fall_accel;
-    daPly_c *m_target;
+    daPly_c* m_target;
 
-    virtual ~daObjKi_Hasira_c() {}
+    virtual ~daObjKi_Hasira_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

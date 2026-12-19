@@ -12,7 +12,9 @@ struct dFdColor_c : dFdBrightness_c {
     virtual void advance_fade();
 };
 
-inline dFdColor_c::dFdColor_c(fx32 initial) : dFdBrightness_c(initial) {
+inline dFdColor_c::dFdColor_c(fx32 initial)
+    : dFdBrightness_c(initial)
+{
     color = 0;
 }
 

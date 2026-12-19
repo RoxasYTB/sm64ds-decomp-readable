@@ -1,8 +1,17 @@
 #include "nitro/fx/fx_types.h"
 #include "menu/util/menu_math.h"
 
-void math_get_point_bounds(VecFx32 *points, int point_count, int *out_min_x, int *out_max_x, int *out_min_y,
-                         int *out_max_y, int *out_min_z, int *out_max_z) {
+void math_get_point_bounds(
+        VecFx32* points,
+        int point_count,
+        int* out_min_x,
+        int* out_max_x,
+        int* out_min_y,
+        int* out_max_y,
+        int* out_min_z,
+        int* out_max_z
+)
+{
     VecFx32 maximum = points[0];
     VecFx32 minimum = points[0];
     int i;

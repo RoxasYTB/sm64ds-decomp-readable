@@ -24,8 +24,8 @@ asm void sys_exit(void) {
     mov pc, lr
 }
 
-int __read_console(__file_handle handle, unsigned char *buffer, size_t *count,
-                   __idle_proc idle_proc) {
+int __read_console(__file_handle handle, unsigned char* buffer, size_t* count, __idle_proc idle_proc)
+{
     unsigned int i;
     unsigned int n = *count;
     i = 0;
@@ -42,8 +42,8 @@ int __read_console(__file_handle handle, unsigned char *buffer, size_t *count,
     return 0;
 }
 
-int __write_console(__file_handle handle, unsigned char *buffer, size_t *count,
-                    __idle_proc idle_proc) {
+int __write_console(__file_handle handle, unsigned char* buffer, size_t* count, __idle_proc idle_proc)
+{
     size_t i;
     size_t n = *count;
     for (i = 0; i < n; i++) {
@@ -52,6 +52,7 @@ int __write_console(__file_handle handle, unsigned char *buffer, size_t *count,
     return 0;
 }
 
-int __close_console(__file_handle handle) {
+int __close_console(__file_handle handle)
+{
     return 0;
 }

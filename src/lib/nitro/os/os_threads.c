@@ -28,7 +28,7 @@ extern void SDK_IRQ_STACKSIZE(void);
 
 OSSwitchThreadCallback OSi_SystemCallbackInSwitchThread;
 BOOL OSi_IsThreadInitialized;
-OSThread **OSi_CurrentThreadPtr;
+OSThread** OSi_CurrentThreadPtr;
 OSThreadInfo OSi_ThreadInfo;
 OSThread OSi_IdleThread;
 
@@ -39,9 +39,10 @@ OSThread OSi_IdleThread;
 extern u32 OSi_IdleThreadStack[OSi_IDLE_THREAD_STACK_SIZE / sizeof(u32)];
 
 OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback);
-void OSi_IdleThreadProc(void *unused);
+void OSi_IdleThreadProc(void* unused);
 
-s32 OSi_GetUnusedThreadId(void) {
+s32 OSi_GetUnusedThreadId(void)
+{
     int i;
     for (i = 0; i < OS_THREAD_MAX_NUM; i++) {
         if (OSi_ThreadInfo.entry[i] == 0) {
@@ -51,9 +52,10 @@ s32 OSi_GetUnusedThreadId(void) {
     return -1;
 }
 
-void OSi_InsertThreadToList(OSThread *thread) {
-    OSThread *t = OSi_ThreadInfo.list;
-    OSThread *pre = 0;
+void OSi_InsertThreadToList(OSThread* thread)
+{
+    OSThread* t = OSi_ThreadInfo.list;
+    OSThread* pre = 0;
 
     while (t != 0 && t->priority < thread->priority) {
         pre = t;
@@ -69,9 +71,10 @@ void OSi_InsertThreadToList(OSThread *thread) {
     }
 }
 
-void OSi_RemoveThreadFromList(OSThread *thread) {
-    OSThread *t = OSi_ThreadInfo.list;
-    OSThread *pre = 0;
+void OSi_RemoveThreadFromList(OSThread* thread)
+{
+    OSThread* t = OSi_ThreadInfo.list;
+    OSThread* pre = 0;
 
     while (t != 0 && t != thread) {
         pre = t;
@@ -85,7 +88,8 @@ void OSi_RemoveThreadFromList(OSThread *thread) {
     }
 }
 
-void OS_InitThread(void) {
+void OS_InitThread(void)
+{
     int i;
     u32 stackLo;
     u32 stackHi;
@@ -121,8 +125,8 @@ void OS_InitThread(void) {
     OSi_LauncherThread.stackBottom = stackHi;
     OSi_LauncherThread.stackTop = stackLo;
     OSi_LauncherThread.stackWarningOffset = 0;
-    *(u32 *)(stackHi - sizeof(u32)) = OSi_STACK_CHECKNUM_BOTTOM;
-    *(u32 *)OSi_LauncherThread.stackTop = OSi_STACK_CHECKNUM_TOP;
+    *(u32*)(stackHi - sizeof(u32)) = OSi_STACK_CHECKNUM_BOTTOM;
+    *(u32*)OSi_LauncherThread.stackTop = OSi_STACK_CHECKNUM_TOP;
     OSi_LauncherThread.joinQueue = 0;
 
     OSi_ThreadInfo.max_entry = OS_THREAD_MAX_NUM;
@@ -132,16 +136,21 @@ void OS_InitThread(void) {
 
     OS_SetSwitchThreadCallback(0);
 
-    OS_CreateThread(&OSi_IdleThread, OSi_IdleThreadProc, 0,
-                    OSi_IdleThreadStack + OSi_IDLE_THREAD_STACK_SIZE / sizeof(u32),
-                    OSi_IDLE_THREAD_STACK_SIZE, OS_THREAD_PRIORITY_MAX);
+    OS_CreateThread(
+            &OSi_IdleThread,
+            OSi_IdleThreadProc,
+            0,
+            OSi_IdleThreadStack + OSi_IDLE_THREAD_STACK_SIZE / sizeof(u32),
+            OSi_IDLE_THREAD_STACK_SIZE,
+            OS_THREAD_PRIORITY_MAX
+    );
 
     OSi_IdleThread.priority = OS_THREAD_PRIORITY_MAX + 1;
     OSi_IdleThread.state = OS_THREAD_STATE_READY;
 }
 
-void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize,
-                     u32 prio) {
+void OS_CreateThread(OSThread* thread, void (*func)(void*), void* arg, void* stack, u32 stackSize, u32 prio)
+{
     OSIntrMode enabled = OS_DisableInterrupts();
     s32 index = OSi_GetUnusedThreadId();
     if (index < 0) {
@@ -159,8 +168,8 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     thread->stackBottom = (u32)stack;
     thread->stackTop = (u32)stack - stackSize;
     thread->stackWarningOffset = 0;
-    *(u32 *)(thread->stackBottom - sizeof(u32)) = OSi_STACK_CHECKNUM_BOTTOM;
-    *(u32 *)thread->stackTop = OSi_STACK_CHECKNUM_TOP;
+    *(u32*)(thread->stackBottom - sizeof(u32)) = OSi_STACK_CHECKNUM_BOTTOM;
+    *(u32*)thread->stackTop = OSi_STACK_CHECKNUM_TOP;
     thread->joinQueue = 0;
 
     OS_InitContext(&thread->context, (u32)func, (u32)stack - sizeof(u32));
@@ -169,7 +178,11 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
 
     {
         volatile int fill = 0;
-        MI_CpuFill32((void *)((u32)stack - stackSize + sizeof(u32)), fill, stackSize - OS_STACK_CHECK_WORDS * sizeof(u32));
+        MI_CpuFill32(
+                (void*)((u32)stack - stackSize + sizeof(u32)),
+                fill,
+                stackSize - OS_STACK_CHECK_WORDS * sizeof(u32)
+        );
     }
 
     thread->mutex = 0;
@@ -178,8 +191,9 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     OS_RestoreInterrupts(enabled);
 }
 
-void OS_ExitThread(void) {
-    OSThread *currentThread;
+void OS_ExitThread(void)
+{
+    OSThread* currentThread;
 
     OS_DisableInterrupts();
     currentThread = *OSi_CurrentThreadPtr;
@@ -191,7 +205,8 @@ void OS_ExitThread(void) {
     OS_RescheduleThread();
 }
 
-void OS_JoinThread(OSThread *thread) {
+void OS_JoinThread(OSThread* thread)
+{
     OSIntrMode enabled = OS_DisableInterrupts();
     if (thread->state != OS_THREAD_STATE_TERMINATED) {
         OS_SleepThread(&thread->joinQueue);
@@ -199,13 +214,15 @@ void OS_JoinThread(OSThread *thread) {
     OS_RestoreInterrupts(enabled);
 }
 
-BOOL OS_IsThreadTerminated(const OSThread *thread) {
+BOOL OS_IsThreadTerminated(const OSThread* thread)
+{
     return thread->state == OS_THREAD_STATE_TERMINATED;
 }
 
-void OS_SleepThread(OSThreadQueue *queue) {
+void OS_SleepThread(OSThreadQueue* queue)
+{
     OSIntrMode enabled = OS_DisableInterrupts();
-    OSThread *currentThread = *OSi_CurrentThreadPtr;
+    OSThread* currentThread = *OSi_CurrentThreadPtr;
     if (queue != 0) {
         *queue = *queue | (u16)(1 << currentThread->id);
     }
@@ -214,11 +231,12 @@ void OS_SleepThread(OSThreadQueue *queue) {
     OS_RestoreInterrupts(enabled);
 }
 
-void OS_WakeupThread(OSThreadQueue *queue) {
+void OS_WakeupThread(OSThreadQueue* queue)
+{
     OSIntrMode enabled = OS_DisableInterrupts();
     u32 mask = *queue;
     if (mask != 0) {
-        OSThread *thread;
+        OSThread* thread;
         for (thread = OSi_ThreadInfo.list; thread != 0; thread = thread->next) {
             if (mask & (1 << thread->id)) {
                 thread->state = OS_THREAD_STATE_READY;
@@ -230,25 +248,28 @@ void OS_WakeupThread(OSThreadQueue *queue) {
     OS_RestoreInterrupts(enabled);
 }
 
-void OS_WakeupThreadDirect(OSThread *thread) {
+void OS_WakeupThreadDirect(OSThread* thread)
+{
     OSIntrMode enabled = OS_DisableInterrupts();
     thread->state = OS_THREAD_STATE_READY;
     OS_RescheduleThread();
     OS_RestoreInterrupts(enabled);
 }
 
-OSThread *OS_SelectThread(void) {
-    OSThread *thread = OSi_ThreadInfo.list;
+OSThread* OS_SelectThread(void)
+{
+    OSThread* thread = OSi_ThreadInfo.list;
     while (thread != 0 && thread->state != OS_THREAD_STATE_READY) {
         thread = thread->next;
     }
     return thread;
 }
 
-void OS_RescheduleThread(void) {
-    OSThread *currentThread;
-    OSThread *nextThread;
-    OSThreadInfo *info = &OSi_ThreadInfo;
+void OS_RescheduleThread(void)
+{
+    OSThread* currentThread;
+    OSThread* nextThread;
+    OSThreadInfo* info = &OSi_ThreadInfo;
 
     if (info->irqDepth != 0 || OS_GetProcMode() == OS_PROCMODE_IRQ) {
         info->isNeedRescheduling = TRUE;
@@ -273,14 +294,16 @@ void OS_RescheduleThread(void) {
     OS_LoadContext(&nextThread->context);
 }
 
-void OS_SetThreadStackWarningOffset(OSThread *thread, u32 offset) {
+void OS_SetThreadStackWarningOffset(OSThread* thread, u32 offset)
+{
     thread->stackWarningOffset = offset;
-    *(u32 *)(thread->stackTop + thread->stackWarningOffset) = OSi_STACK_CHECKNUM_WARN;
+    *(u32*)(thread->stackTop + thread->stackWarningOffset) = OSi_STACK_CHECKNUM_WARN;
 }
 
-BOOL OS_SetThreadPriority(OSThread *thread, u32 prio) {
-    OSThread *t = OSi_ThreadInfo.list;
-    OSThread *pre = 0;
+BOOL OS_SetThreadPriority(OSThread* thread, u32 prio)
+{
+    OSThread* t = OSi_ThreadInfo.list;
+    OSThread* pre = 0;
     OSIntrMode enabled = OS_DisableInterrupts();
 
     while (t != 0 && t != thread) {
@@ -308,11 +331,13 @@ BOOL OS_SetThreadPriority(OSThread *thread, u32 prio) {
     return TRUE;
 }
 
-u32 OS_GetThreadPriority(const OSThread *thread) {
+u32 OS_GetThreadPriority(const OSThread* thread)
+{
     return thread->priority;
 }
 
-OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback) {
+OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback)
+{
     OSIntrMode enabled = OS_DisableInterrupts();
     OSSwitchThreadCallback prev = OSi_ThreadInfo.switchCallback;
     OSi_ThreadInfo.switchCallback = callback;
@@ -320,7 +345,8 @@ OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callbac
     return prev;
 }
 
-void OSi_IdleThreadProc(void *unused) {
+void OSi_IdleThreadProc(void* unused)
+{
 #pragma unused(unused)
     OS_EnableInterrupts();
     for (;;) {

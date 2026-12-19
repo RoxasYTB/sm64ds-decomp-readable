@@ -6,13 +6,13 @@
 typedef struct BTPNameRecord {
     u16 resource_id;
     u16 pad_02;
-    char *name;
+    char* name;
 } BTPNameRecord;
 
 typedef struct BTPSeqRecord {
     u16 material_id;
     u16 pad_02;
-    char *name;
+    char* name;
     u16 num_keys;
     u16 first_key;
 } BTPSeqRecord;
@@ -20,16 +20,16 @@ typedef struct BTPSeqRecord {
 typedef struct BTPFile {
     u16 num_frames;
     u16 num_tex_records;
-    BTPNameRecord *tex_records;
+    BTPNameRecord* tex_records;
     u16 num_pal_records;
     u16 pad_0a;
-    BTPNameRecord *pal_records;
-    u16 *key_frames;
-    u16 *key_tex_indices;
-    u16 *key_pal_indices;
+    BTPNameRecord* pal_records;
+    u16* key_frames;
+    u16* key_tex_indices;
+    u16* key_pal_indices;
     u16 num_seq_records;
     u16 pad_1e;
-    BTPSeqRecord *seq_records;
+    BTPSeqRecord* seq_records;
 } BTPFile;
 
 typedef char BTPNameRecordSizeMustBe8[sizeof(BTPNameRecord) == 8 ? 1 : -1];
@@ -43,8 +43,8 @@ struct BMDFile;
 extern "C" {
 #endif
 
-void btp_apply_frame(struct ModelComponents *model, struct BTPFile *file, unsigned int frame);
-void btp_bind_to_model(struct BMDFile *model, BTPFile *file);
+void btp_apply_frame(struct ModelComponents* model, struct BTPFile* file, unsigned int frame);
+void btp_bind_to_model(struct BMDFile* model, BTPFile* file);
 
 #ifdef __cplusplus
 }

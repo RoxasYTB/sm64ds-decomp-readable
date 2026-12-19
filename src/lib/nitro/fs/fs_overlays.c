@@ -16,9 +16,9 @@ typedef int BOOL;
 #define NULL  ((void *)0)
 
 typedef struct MWiDestructorChain {
-    struct MWiDestructorChain *next;
-    void (*dtor)(void *);
-    void *obj;
+    struct MWiDestructorChain* next;
+    void (*dtor)(void*);
+    void* obj;
 } MWiDestructorChain;
 
 #define FS_OVERLAY_FLAG_COMP   0x0001
@@ -31,20 +31,21 @@ const u8 fsi_def_digest_key[0x40] = {
     0x8f, 0x6d, 0x63, 0x3c, 0xfe, 0x22, 0xca, 0x92, 0x20, 0x88, 0x97, 0x23, 0xd2, 0xcf, 0xae, 0xc2,
     0x32, 0x67, 0x8d, 0xfe, 0xca, 0x83, 0x64, 0x98, 0xac, 0xfd, 0x3e, 0x37, 0x87, 0x46, 0x58, 0x24,
 };
-const void *fsi_digest_key_ptr = fsi_def_digest_key;
+const void* fsi_digest_key_ptr = fsi_def_digest_key;
 int fsi_digest_key_len = 0x40;
 
 extern u8 SDK_OVERLAYTABLE_DIGEST[];
 extern u8 SDK_OVERLAY_DIGEST[];
 extern u8 SDK_OVERLAY_DIGEST_END[];
-extern MWiDestructorChain *__global_destructor_chain;
+extern MWiDestructorChain* __global_destructor_chain;
 
-void DGT_Hash2CalcHmac(u8 *out, u8 *msg, int msglen, u8 *key, int keylen);
-void MIi_UncompressBackward(void *bottom);
+void DGT_Hash2CalcHmac(u8* out, u8* msg, int msglen, u8* key, int keylen);
+void MIi_UncompressBackward(void* bottom);
 int DGT_SetOverlayTableMode(int flag);
 
-void FS_ClearOverlayImage(FSOverlayInfo *p_ovi) {
-    u8 *const addr = FS_GetOverlayAddress(p_ovi);
+void FS_ClearOverlayImage(FSOverlayInfo* p_ovi)
+{
+    u8* const addr = FS_GetOverlayAddress(p_ovi);
     const u32 image_size = FS_GetOverlayImageSize(p_ovi);
     const u32 total_size = FS_GetOverlayTotalSize(p_ovi);
     IC_InvalidateRange(addr, total_size);
@@ -52,16 +53,25 @@ void FS_ClearOverlayImage(FSOverlayInfo *p_ovi) {
     MI_CpuFill8(addr + image_size, 0, total_size - image_size);
 }
 
-FSFileID FS_GetOverlayFileID(const FSOverlayInfo *p_ovi) {
+FSFileID FS_GetOverlayFileID(const FSOverlayInfo* p_ovi)
+{
     FSFileID ret;
     ret.arc = &fsi_arc_rom;
     ret.file_id = p_ovi->header.file_id;
     return ret;
 }
 
-BOOL FSi_LoadOverlayInfoCore(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlayID id,
-                             FSArchive *p_arc, u32 offset_arm9, u32 len_arm9, u32 offset_arm7,
-                             u32 len_arm7) {
+BOOL FSi_LoadOverlayInfoCore(
+        FSOverlayInfo* p_ovi,
+        MIProcessor target,
+        FSOverlayID id,
+        FSArchive* p_arc,
+        u32 offset_arm9,
+        u32 len_arm9,
+        u32 offset_arm7,
+        u32 len_arm7
+)
+{
     CARDRomRegion pr[1];
     u32 pos;
 
@@ -89,8 +99,9 @@ BOOL FSi_LoadOverlayInfoCore(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlay
     return TRUE;
 }
 
-BOOL FS_LoadOverlayInfo(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlayID id) {
-    CARDRomRegion *const pr = (target == MI_PROCESSOR_ARM9) ? &fsi_ovt9 : &fsi_ovt7;
+BOOL FS_LoadOverlayInfo(FSOverlayInfo* p_ovi, MIProcessor target, FSOverlayID id)
+{
+    CARDRomRegion* const pr = (target == MI_PROCESSOR_ARM9) ? &fsi_ovt9 : &fsi_ovt7;
 
     if (pr->offset) {
         const u32 pos = (u32)id * sizeof(FSOverlayInfoHeader);
@@ -98,19 +109,28 @@ BOOL FS_LoadOverlayInfo(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlayID id
         if (pos >= pr->length) {
             return FALSE;
         } else {
-            MI_CpuCopy8((const void *)(pr->offset + pos), p_ovi, sizeof(FSOverlayInfoHeader));
+            MI_CpuCopy8((const void*)(pr->offset + pos), p_ovi, sizeof(FSOverlayInfoHeader));
             p_ovi->target = target;
             return TRUE;
         }
     } else {
-        const CARDRomRegion *const p_ovt9 = CARD_GetRomRegionOVT(MI_PROCESSOR_ARM9);
-        const CARDRomRegion *const p_ovt7 = CARD_GetRomRegionOVT(MI_PROCESSOR_ARM7);
-        return FSi_LoadOverlayInfoCore(p_ovi, target, id, &fsi_arc_rom, p_ovt9->offset,
-                                       p_ovt9->length, p_ovt7->offset, p_ovt7->length);
+        const CARDRomRegion* const p_ovt9 = CARD_GetRomRegionOVT(MI_PROCESSOR_ARM9);
+        const CARDRomRegion* const p_ovt7 = CARD_GetRomRegionOVT(MI_PROCESSOR_ARM7);
+        return FSi_LoadOverlayInfoCore(
+                p_ovi,
+                target,
+                id,
+                &fsi_arc_rom,
+                p_ovt9->offset,
+                p_ovt9->length,
+                p_ovt7->offset,
+                p_ovt7->length
+        );
     }
 }
 
-int FSi_CompareDigest(const u8 *spec_digest, void *src, int len) {
+int FSi_CompareDigest(const u8* spec_digest, void* src, int len)
+{
     int i;
     u8 digest[FS_OVERLAY_DIGEST_SIZE];
     u8 digest_key[FS_DIGEST_KEY_SIZE];
@@ -120,27 +140,25 @@ int FSi_CompareDigest(const u8 *spec_digest, void *src, int len) {
     DGT_Hash2CalcHmac(digest, src, len, digest_key, fsi_digest_key_len);
 
     for (i = 0; i < sizeof(digest); i += sizeof(u32)) {
-        if (*(const u32 *)(digest + i) != *(const u32 *)(spec_digest + i))
+        if (*(const u32*)(digest + i) != *(const u32*)(spec_digest + i))
             break;
     }
 
     return (i == sizeof(digest));
 }
 
-void FS_StartOverlay(FSOverlayInfo *p_ovi) {
+void FS_StartOverlay(FSOverlayInfo* p_ovi)
+{
     const u32 flag = p_ovi->header.flag;
-    u32 rare_size =
-        (flag & FS_OVERLAY_FLAG_COMP) ? p_ovi->header.compressed : p_ovi->header.ram_size;
+    u32 rare_size = (flag & FS_OVERLAY_FLAG_COMP) ? p_ovi->header.compressed : p_ovi->header.ram_size;
 
     if (MB_IsMultiBootChild()) {
         BOOL ret = FALSE;
 
         if ((flag & FS_OVERLAY_FLAG_AUTH) != 0) {
-            const u32 odt_max =
-                (u32)((SDK_OVERLAY_DIGEST_END - SDK_OVERLAY_DIGEST) / FS_OVERLAY_DIGEST_SIZE);
+            const u32 odt_max = (u32)((SDK_OVERLAY_DIGEST_END - SDK_OVERLAY_DIGEST) / FS_OVERLAY_DIGEST_SIZE);
             if (p_ovi->header.id < odt_max) {
-                const u8 *spec_digest =
-                    (SDK_OVERLAY_DIGEST + FS_OVERLAY_DIGEST_SIZE * p_ovi->header.id);
+                const u8* spec_digest = (SDK_OVERLAY_DIGEST + FS_OVERLAY_DIGEST_SIZE * p_ovi->header.id);
                 ret = FSi_CompareDigest(spec_digest, p_ovi->header.ram_address, (int)rare_size);
             }
         }
@@ -156,8 +174,8 @@ void FS_StartOverlay(FSOverlayInfo *p_ovi) {
     }
 
     {
-        FSOverlayInitFunc *p = p_ovi->header.sinit_init;
-        FSOverlayInitFunc *q = p_ovi->header.sinit_init_end;
+        FSOverlayInitFunc* p = p_ovi->header.sinit_init;
+        FSOverlayInitFunc* q = p_ovi->header.sinit_init_end;
 
         for (; p < q; ++p) {
             if (*p)
@@ -166,27 +184,28 @@ void FS_StartOverlay(FSOverlayInfo *p_ovi) {
     }
 }
 
-void FS_EndOverlay(FSOverlayInfo *p_ovi) {
+void FS_EndOverlay(FSOverlayInfo* p_ovi)
+{
     for (;;) {
         MWiDestructorChain *head = NULL, *tail = NULL;
         const u32 region_top = (u32)FS_GetOverlayAddress(p_ovi);
         const u32 image_bottom = region_top + FS_GetOverlayImageSize(p_ovi);
-        const u32 region_bottom =
-            image_bottom + (FS_GetOverlayTotalSize(p_ovi) - FS_GetOverlayImageSize(p_ovi));
+        const u32 region_bottom
+                = image_bottom + (FS_GetOverlayTotalSize(p_ovi) - FS_GetOverlayImageSize(p_ovi));
 
         {
             OSIntrMode bak_psr = OS_DisableInterrupts();
-            MWiDestructorChain *prev = NULL;
-            MWiDestructorChain *base = __global_destructor_chain;
-            MWiDestructorChain *p = base;
+            MWiDestructorChain* prev = NULL;
+            MWiDestructorChain* base = __global_destructor_chain;
+            MWiDestructorChain* p = base;
 
             while (p) {
-                MWiDestructorChain *next = p->next;
+                MWiDestructorChain* next = p->next;
                 const u32 dtor = (u32)p->dtor;
                 const u32 obj = (u32)p->obj;
 
-                if (((dtor >= region_top) && (dtor < image_bottom)) ||
-                    ((obj >= image_bottom) && (obj < region_bottom))) {
+                if (((dtor >= region_top) && (dtor < image_bottom))
+                    || ((obj >= image_bottom) && (obj < region_bottom))) {
                     if (!tail) {
                         head = p;
                     } else {
@@ -212,7 +231,7 @@ void FS_EndOverlay(FSOverlayInfo *p_ovi) {
         }
 
         do {
-            MWiDestructorChain *next = head->next;
+            MWiDestructorChain* next = head->next;
             if (head->dtor) {
                 (*head->dtor)(head->obj);
             }
@@ -220,17 +239,21 @@ void FS_EndOverlay(FSOverlayInfo *p_ovi) {
         } while (head);
     }
 
-    _ISDbgLib_UnregistOverlayInfo((p_ovi->target == MI_PROCESSOR_ARM9) ? OVERLAYPROC_ARM9
-                                                                       : OVERLAYPROC_ARM7,
-                                  (u32)FS_GetOverlayAddress(p_ovi), FS_GetOverlayImageSize(p_ovi));
+    _ISDbgLib_UnregistOverlayInfo(
+            (p_ovi->target == MI_PROCESSOR_ARM9) ? OVERLAYPROC_ARM9 : OVERLAYPROC_ARM7,
+            (u32)FS_GetOverlayAddress(p_ovi),
+            FS_GetOverlayImageSize(p_ovi)
+    );
 }
 
-BOOL FS_UnloadOverlayImage(FSOverlayInfo *p_ovi) {
+BOOL FS_UnloadOverlayImage(FSOverlayInfo* p_ovi)
+{
     FS_EndOverlay(p_ovi);
     return TRUE;
 }
 
-BOOL FS_UnloadOverlay(MIProcessor target, FSOverlayID id) {
+BOOL FS_UnloadOverlay(MIProcessor target, FSOverlayID id)
+{
     {
         FSOverlayInfo ovi;
         if (!FS_LoadOverlayInfo(&ovi, target, id) || !FS_UnloadOverlayImage(&ovi))
@@ -239,12 +262,13 @@ BOOL FS_UnloadOverlay(MIProcessor target, FSOverlayID id) {
     return TRUE;
 }
 
-void FS_AttachOverlayTable(MIProcessor target, const void *ptr, u32 len) {
-    CARDRomRegion *const pr = (target == MI_PROCESSOR_ARM9) ? &fsi_ovt9 : &fsi_ovt7;
+void FS_AttachOverlayTable(MIProcessor target, const void* ptr, u32 len)
+{
+    CARDRomRegion* const pr = (target == MI_PROCESSOR_ARM9) ? &fsi_ovt9 : &fsi_ovt7;
 
     if ((ptr != NULL) && (target == MI_PROCESSOR_ARM9)) {
         int bak_ovt_mode = DGT_SetOverlayTableMode(TRUE);
-        if (!FSi_CompareDigest((const u8 *)SDK_OVERLAYTABLE_DIGEST, (void *)ptr, (int)len)) {
+        if (!FSi_CompareDigest((const u8*)SDK_OVERLAYTABLE_DIGEST, (void*)ptr, (int)len)) {
             OS_Terminate();
         }
         DGT_SetOverlayTableMode(bak_ovt_mode);

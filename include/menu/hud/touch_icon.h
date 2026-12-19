@@ -24,8 +24,10 @@ struct dThIcon_c {
     s32 m_param_a;
     s32 m_param_b;
 
-    dThIcon_c() {}
-    ~dThIcon_c() {}
+    dThIcon_c()
+    { }
+    ~dThIcon_c()
+    { }
 
     void select();
 

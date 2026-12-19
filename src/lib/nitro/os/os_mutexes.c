@@ -1,19 +1,21 @@
 #include "nitro/os/os_cpu_mode.h"
 #include "nitro/os/os_mutexes.h"
 
-void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
-void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
-OSMutex *OSi_DequeueHead(OSThread *thread);
+void OSi_EnqueueTail(OSThread* thread, OSMutex* mutex);
+void OSi_DequeueItem(OSThread* thread, OSMutex* mutex);
+OSMutex* OSi_DequeueHead(OSThread* thread);
 
-void OS_InitMutex(OSMutex *mutex) {
+void OS_InitMutex(OSMutex* mutex)
+{
     mutex->queue = 0;
     mutex->thread = 0;
     mutex->count = 0;
 }
 
-void OS_LockMutex(OSMutex *mutex) {
+void OS_LockMutex(OSMutex* mutex)
+{
     OSIntrMode saved = OS_DisableInterrupts();
-    OSThread *current = OSi_ThreadInfo.current;
+    OSThread* current = OSi_ThreadInfo.current;
 
     for (;;) {
         if (mutex->thread == 0) {
@@ -34,9 +36,10 @@ void OS_LockMutex(OSMutex *mutex) {
     OS_RestoreInterrupts(saved);
 }
 
-void OS_UnlockMutex(OSMutex *mutex) {
+void OS_UnlockMutex(OSMutex* mutex)
+{
     OSIntrMode saved = OS_DisableInterrupts();
-    OSThread *current = OSi_ThreadInfo.current;
+    OSThread* current = OSi_ThreadInfo.current;
     if (mutex->thread == current) {
         if (--mutex->count == 0) {
             OSi_DequeueItem(current, mutex);
@@ -47,8 +50,9 @@ void OS_UnlockMutex(OSMutex *mutex) {
     OS_RestoreInterrupts(saved);
 }
 
-void OSi_UnlockAllMutex(OSThread *thread) {
-    OSMutex *mutex;
+void OSi_UnlockAllMutex(OSThread* thread)
+{
+    OSMutex* mutex;
     while (thread->mutexQueue.head != 0) {
         mutex = OSi_DequeueHead(thread);
         mutex->count = 0;
@@ -57,9 +61,10 @@ void OSi_UnlockAllMutex(OSThread *thread) {
     }
 }
 
-int OS_TryLockMutex(OSMutex *mutex) {
+int OS_TryLockMutex(OSMutex* mutex)
+{
     OSIntrMode saved = OS_DisableInterrupts();
-    OSThread *current = OSi_ThreadInfo.current;
+    OSThread* current = OSi_ThreadInfo.current;
     int locked;
     if (mutex->thread == 0) {
         mutex->thread = current;
@@ -75,8 +80,9 @@ int OS_TryLockMutex(OSMutex *mutex) {
     return locked;
 }
 
-void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex) {
-    OSMutex *prev = thread->mutexQueue.tail;
+void OSi_EnqueueTail(OSThread* thread, OSMutex* mutex)
+{
+    OSMutex* prev = thread->mutexQueue.tail;
     if (prev == 0)
         thread->mutexQueue.head = mutex;
     else
@@ -86,9 +92,10 @@ void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex) {
     thread->mutexQueue.tail = mutex;
 }
 
-void OSi_DequeueItem(OSThread *thread, OSMutex *mutex) {
-    OSMutex *next = mutex->link.next;
-    OSMutex *prev = mutex->link.prev;
+void OSi_DequeueItem(OSThread* thread, OSMutex* mutex)
+{
+    OSMutex* next = mutex->link.next;
+    OSMutex* prev = mutex->link.prev;
     if (next == 0)
         thread->mutexQueue.tail = prev;
     else
@@ -99,9 +106,10 @@ void OSi_DequeueItem(OSThread *thread, OSMutex *mutex) {
         prev->link.next = next;
 }
 
-OSMutex *OSi_DequeueHead(OSThread *thread) {
-    OSMutex *mutex = thread->mutexQueue.head;
-    OSMutex *next = mutex->link.next;
+OSMutex* OSi_DequeueHead(OSThread* thread)
+{
+    OSMutex* mutex = thread->mutexQueue.head;
+    OSMutex* next = mutex->link.next;
     if (next == 0)
         thread->mutexQueue.tail = 0;
     else

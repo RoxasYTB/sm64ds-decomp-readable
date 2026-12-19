@@ -8,10 +8,10 @@
 struct daObjWc_Obj03_c : dActor_c {
     dExtSimpleModel_c m_model;
     dCcAc_c m_cylinder;
-    u32     m_water_id;
-    u8      m_water_param;
-    u8      m_active;
-    u8      pad_15e[0x2];
+    u32 m_water_id;
+    u8 m_water_param;
+    u8 m_active;
+    u8 pad_15e[0x2];
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
@@ -22,10 +22,10 @@ struct daObjWc_Obj03_c : dActor_c {
     void set_water_id();
     void update_model_transform();
 
-    virtual ~daObjWc_Obj03_c() {}
+    virtual ~daObjWc_Obj03_c()
+    { }
 };
 
-typedef char DaObjWcObj03CSizeMustBe0x160[
-    sizeof(daObjWc_Obj03_c) == 0x160 ? 1 : -1];
+typedef char DaObjWcObj03CSizeMustBe0x160[sizeof(daObjWc_Obj03_c) == 0x160 ? 1 : -1];
 
 #endif

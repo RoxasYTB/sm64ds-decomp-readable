@@ -3,7 +3,8 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "engine/animation/texture_srt_anim_file.h"
 
-void model_bind_tex_srt_anims(Ov007Model *model, struct BTAFile **files, int n) {
+void model_bind_tex_srt_anims(Ov007Model* model, struct BTAFile** files, int n)
+{
     int i;
 
     model->num_tex_srt_anims = n;

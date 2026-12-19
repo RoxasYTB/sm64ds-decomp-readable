@@ -7,7 +7,7 @@
 struct daObjCloset_c : dActor_c {
     dCcAcPos_c m_colliders[5];
 
-    daPly_c *m_talking_player;
+    daPly_c* m_talking_player;
 
     u8 m_sound_started;
     u8 pad_219[0x1];

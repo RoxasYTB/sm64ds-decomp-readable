@@ -7,7 +7,8 @@
 #ifdef __cplusplus
 
 struct daObjFl_Fall_Block_c : daObjFallBlock_c {
-    virtual ~daObjFl_Fall_Block_c() {}
+    virtual ~daObjFl_Fall_Block_c()
+    { }
     int cleanup_resources();
     int init_resources();
 };

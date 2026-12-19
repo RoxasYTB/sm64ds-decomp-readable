@@ -28,7 +28,7 @@ struct daBrq_c : dActor_c {
     Matrix4x3 m_mat4_x3;
     Vector3 m_orbit_center;
     Vector3 m_cylinder_offset;
-    State *m_state_handlers;
+    State* m_state_handlers;
     s32 m_state;
     s32 m_turn_speed;
     u32 m_sound_handle;
@@ -37,7 +37,8 @@ struct daBrq_c : dActor_c {
     u8 m_state_timer;
     u8 pad_431[0x3];
 
-    virtual ~daBrq_c() {}
+    virtual ~daBrq_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

@@ -8,8 +8,9 @@
 #define DMA_CONTROL_DEST_FIXED (2u << 21)
 #define GXFIFO_DMA_CONTROL (DMA_CONTROL_ENABLE | DMA_CONTROL_32_BIT | DMA_CONTROL_DEST_FIXED)
 
-void MI_SendGXCommand(u32 dmaNo, const void *src, u32 commandLength) {
-    volatile u32 *dmaCtrl;
+void MI_SendGXCommand(u32 dmaNo, const void* src, u32 commandLength)
+{
+    volatile u32* dmaCtrl;
     u32 currentSrc;
     u32 chunk;
 
@@ -39,9 +40,10 @@ typedef struct DMAChannelRegs {
     vu32 ctrl;
 } DMAChannelRegs;
 
-void MIi_DmaSetParams(u32 channel, u32 src, u32 dest, u32 ctrl) {
+void MIi_DmaSetParams(u32 channel, u32 src, u32 dest, u32 ctrl)
+{
     OSIntrMode state = OS_DisableInterrupts();
-    DMAChannelRegs *reg = (DMAChannelRegs *)REG_DMA_BASE + channel;
+    DMAChannelRegs* reg = (DMAChannelRegs*)REG_DMA_BASE + channel;
 
     reg->src = src;
     reg->dest = dest;
@@ -56,13 +58,14 @@ typedef struct DMAChannelRegsWait {
     u32 cnt;
 } DMAChannelRegsWait;
 
-void MIi_DmaSetParams_wait(u32 channel, u32 src, u32 dst, u32 cnt) {
-    volatile DMAChannelRegsWait *reg;
+void MIi_DmaSetParams_wait(u32 channel, u32 src, u32 dst, u32 cnt)
+{
+    volatile DMAChannelRegsWait* reg;
     OSIntrMode savedState;
 
     savedState = OS_DisableInterrupts();
 
-    reg = (DMAChannelRegsWait *)REG_DMA_BASE + channel;
+    reg = (DMAChannelRegsWait*)REG_DMA_BASE + channel;
     reg->src = src;
     reg->dst = dst;
     reg->cnt = cnt;

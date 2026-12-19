@@ -8,25 +8,28 @@ void change_area(int);
 }
 
 extern u8 g_local_player_id;
-extern daPly_c *g_players[];
+extern daPly_c* g_players[];
 extern Vector3 g_zero_vector3;
 
-daChRoom_c *da_ch_room_c_class_init() {
+daChRoom_c* da_ch_room_c_class_init()
+{
     return new daChRoom_c();
 }
 
-extern "C" SpawnInfo<daChRoom_c> g_profile_ch_room = {
-    da_ch_room_c_class_init, 0x015c, 0x015c, 0, 0, 0, 0, 0};
+extern "C" SpawnInfo<daChRoom_c> g_profile_ch_room
+        = { da_ch_room_c_class_init, 0x015c, 0x015c, 0, 0, 0, 0, 0 };
 
-int daChRoom_c::init_resources() {
+int daChRoom_c::init_resources()
+{
     m_scale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1;
     m_scale.y = (((param1 >> 4 & 15) + 1) * FX32_CONST(100));
     m_angle.y = -m_angle.y;
     return 1;
 }
 
-int daChRoom_c::Behavior() {
-    dActor_c *player;
+int daChRoom_c::Behavior()
+{
+    dActor_c* player;
     Vector3 delta;
     Vector3 local;
     int dist_x;
@@ -54,12 +57,15 @@ int daChRoom_c::Behavior() {
     return 1;
 }
 
-int daChRoom_c::Render() {
+int daChRoom_c::Render()
+{
     return 1;
 }
 
-void daChRoom_c::on_pending_destroy() {}
+void daChRoom_c::on_pending_destroy()
+{ }
 
-int daChRoom_c::cleanup_resources() {
+int daChRoom_c::cleanup_resources()
+{
     return 1;
 }

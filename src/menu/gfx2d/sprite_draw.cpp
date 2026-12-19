@@ -2,7 +2,8 @@
 #include "game/game_common.h"
 #include "nitro/gx/gx_3d_immediate_commands.h"
 
-void Ov007Sprite::Draw() {
+void Ov007Sprite::Draw()
+{
     Vector316 v;
     int shadow_alpha;
     v.x = v.y = v.z = 0;

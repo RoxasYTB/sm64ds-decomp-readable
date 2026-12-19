@@ -23,33 +23,44 @@
 #define MODEL_MATERIAL_HIDDEN       0x80000000
 
 struct Sub {
-    unsigned char *bytes;
-    unsigned short *halfs;
-    unsigned short *ranges; 
-    Matrix4x3 *blk;
+    unsigned char* bytes;
+    unsigned short* halfs;
+    unsigned short* ranges;
+    Matrix4x3* blk;
 };
 
 struct Node {
-    s16 f0; s16 f2; s16 f4; s16 f6;
-    s16 f8; s16 fa; s16 fc; s16 fe;
+    s16 f0;
+    s16 f2;
+    s16 f4;
+    s16 f6;
+    s16 f8;
+    s16 fa;
+    s16 fc;
+    s16 fe;
     int f10, f14, f18;
-    u16 f1c, f1e, f20; s16 f22;
+    u16 f1c, f1e, f20;
+    s16 f22;
     int f24, f28, f2c;
     u8 pad_30[0x10];
 };
 
-struct Buf8 { s16 v[8]; };
+struct Buf8 {
+    s16 v[8];
+};
 struct MeshPart {
     int count;
-    unsigned char *ids;
+    unsigned char* ids;
     u32 dl_size;
-    const void *dl;
+    const void* dl;
 };
 struct MeshEntry {
     int count;
     struct MeshPart* part;
 };
-struct Matrix3X3Vecs { struct Vector3 v0, v1, v2; };
+struct Matrix3X3Vecs {
+    struct Vector3 v0, v1, v2;
+};
 
 struct MaterialState {
     u32 texture_id;
@@ -68,48 +79,50 @@ struct MaterialState {
 };
 
 extern "C" {
-void matrix4_x3_from_scale_rotation_translation(Matrix4x3 *out, int sa, int sb, int sc, u16 ax, u16 ay, u16 az, int tx, int ty,
-                   int tz);
-void matrix4_x3_add_scaled_product(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, fx32 t);
-void matrix4_x3_blend(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, int t);
+void matrix4_x3_from_scale_rotation_translation(
+        Matrix4x3* out, int sa, int sb, int sc, u16 ax, u16 ay, u16 az, int tx, int ty, int tz
+);
+void matrix4_x3_add_scaled_product(const Matrix4x3* m0, const Matrix4x3* m1, Matrix4x3* dst, fx32 t);
+void matrix4_x3_blend(const Matrix4x3* m0, const Matrix4x3* m1, Matrix4x3* dst, int t);
 }
 
 struct Ctx;
 struct Src;
 struct Dst;
-void bca_sample_bone(Ctx *a, Src *b, int c, Dst *elem);
+void bca_sample_bone(Ctx* a, Src* b, int c, Dst* elem);
 extern "C" {
-void matrix3_x3_normalize_rows(void *src, void *dst);
-void G3_MultMtx33(void *m);
+void matrix3_x3_normalize_rows(void* src, void* dst);
+void G3_MultMtx33(void* m);
 }
 
 #pragma cplusplus off
-VecFx32 s_unit_scale = {0x1000, 0x1000, 0x1000};
-struct Buf8 s_texture_half_sizes = {{4, 8, 16, 32, 64, 128, 256, 512}};
+VecFx32 s_unit_scale = { 0x1000, 0x1000, 0x1000 };
+struct Buf8 s_texture_half_sizes = { { 4, 8, 16, 32, 64, 128, 256, 512 } };
 #pragma cplusplus on
 extern int g_model_render_scale;
-extern const int s_identity_matrix4_x3[12] = {0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0};
-extern void *g_model_render_matrix;
+extern const int s_identity_matrix4_x3[12] = { 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0 };
+extern void* g_model_render_matrix;
 extern u8 g_tex_coord_gen_mode;
 extern s16 g_tex_gen_scale_s;
 extern s16 g_tex_gen_scale_t;
 extern "C" {
-void G3_LoadMtx43(void *m);
-void G3_MultMtx43(void *m);
-void MTX_Concat33(void *a, void *b, void *dst);
-void MTX_Copy33To44_(void *a, void *b);
+void G3_LoadMtx43(void* m);
+void G3_MultMtx43(void* m);
+void MTX_Concat33(void* a, void* b, void* dst);
+void MTX_Copy33To44_(void* a, void* b);
 }
 
-void ModelComponents::sample_bone_tree(BMDBone *file_bone, BCAFile *file, int frame) {
-    struct Node *node = (struct Node *)file_bone;
+void ModelComponents::sample_bone_tree(BMDBone* file_bone, BCAFile* file, int frame)
+{
+    struct Node* node = (struct Node*)file_bone;
     int idx = node->f0;
-    ModelBone *bone = &bones[idx];
-    BCAFile *anim = file;
+    ModelBone* bone = &bones[idx];
+    BCAFile* anim = file;
     if (bone->anim != 0) {
         anim = bone->anim;
         frame = bone->anim_frame;
     }
-    bca_sample_bone((Ctx *)anim, (Src *)&anim->bone_tracks[idx], frame, (Dst *)bone);
+    bca_sample_bone((Ctx*)anim, (Src*)&anim->bone_tracks[idx], frame, (Dst*)bone);
     bone->scaled |= bone[node->f8].scaled;
     if (node->fa != 0)
         sample_bone_tree(file_bone + node->fa, anim, frame);
@@ -117,15 +130,16 @@ void ModelComponents::sample_bone_tree(BMDBone *file_bone, BCAFile *file, int fr
         sample_bone_tree(file_bone + node->fc, anim, frame);
 }
 
-void ModelComponents::update_bones(BCAFile *file, int frame)
+void ModelComponents::update_bones(BCAFile* file, int frame)
 {
     sample_bone_tree(model_file->bones, file, frame);
 }
 
-void ModelComponents::blend_bones(int arg) {
+void ModelComponents::blend_bones(int arg)
+{
     unsigned int i;
-    Matrix4x3 *save = transforms;
-    Matrix4x3 *blend = blend_transforms;
+    Matrix4x3* save = transforms;
+    Matrix4x3* blend = blend_transforms;
 
     transforms = blend;
     update_verts_using_bones();
@@ -135,7 +149,8 @@ void ModelComponents::blend_bones(int arg) {
         matrix4_x3_blend(&transforms[i], &blend[i], &transforms[i], arg);
 }
 
-void matrix4_x3_from_rotation_translation(Matrix4x3 *out, int ax, int ay, int az, int tx, int ty, int tz) {
+void matrix4_x3_from_rotation_translation(Matrix4x3* out, int ax, int ay, int az, int tx, int ty, int tz)
+{
     int a0 = FX_SinIdx(ax >> 4);
     int a1 = FX_CosIdx(ax >> 4);
     int b0 = FX_SinIdx(ay >> 4);
@@ -161,23 +176,35 @@ void matrix4_x3_from_rotation_translation(Matrix4x3 *out, int ax, int ay, int az
     out->t.z = tz;
 }
 
-void ModelComponents::compose_bone_tree(BMDBone *file_bone) {
-    struct Node *n = (struct Node *)file_bone;
+void ModelComponents::compose_bone_tree(BMDBone* file_bone)
+{
+    struct Node* n = (struct Node*)file_bone;
     Matrix4x3 m;
     int a = n->f0;
-    ModelBone *bone = &bones[a];
+    ModelBone* bone = &bones[a];
     if (bone->scaled == 0) {
-        matrix4_x3_from_rotation_translation(&m, bone->rot_x, bone->rot_y, bone->rot_z, bone->trans_x, bone->trans_y,
-                      bone->trans_z);
+        matrix4_x3_from_rotation_translation(
+                &m, bone->rot_x, bone->rot_y, bone->rot_z, bone->trans_x, bone->trans_y, bone->trans_z
+        );
     } else {
-        matrix4_x3_from_scale_rotation_translation(&m, bone->scale_x, bone->scale_y, bone->scale_z, bone->rot_x, bone->rot_y,
-                      bone->rot_z, bone->trans_x, bone->trans_y, bone->trans_z);
+        matrix4_x3_from_scale_rotation_translation(
+                &m,
+                bone->scale_x,
+                bone->scale_y,
+                bone->scale_z,
+                bone->rot_x,
+                bone->rot_y,
+                bone->rot_z,
+                bone->trans_x,
+                bone->trans_y,
+                bone->trans_z
+        );
     }
     MTX_Concat43(&m, &transforms[a + n->f8], &transforms[a]);
     if (n->fa != 0)
-        compose_bone_tree((BMDBone *)(n + n->fa));
+        compose_bone_tree((BMDBone*)(n + n->fa));
     if (n->fc != 0)
-        compose_bone_tree((BMDBone *)(n + n->fc));
+        compose_bone_tree((BMDBone*)(n + n->fc));
 }
 
 void ModelComponents::update_verts_using_bones()
@@ -186,15 +213,24 @@ void ModelComponents::update_verts_using_bones()
     compose_bone_tree(model_file->bones);
 }
 
-void bmd_compose_bind_pose_tree(void *g, struct Node *n)
+void bmd_compose_bind_pose_tree(void* g, struct Node* n)
 {
     Matrix4x3 m;
     s16 a = n->f0;
-    matrix4_x3_from_scale_rotation_translation(&m, n->f10, n->f14, n->f18, (u16)((unsigned)n->f1c << 4),
-                  (u16)((unsigned)n->f1e << 4), (u16)((unsigned)n->f20 << 4), n->f24, n->f28,
-                  n->f2c);
+    matrix4_x3_from_scale_rotation_translation(
+            &m,
+            n->f10,
+            n->f14,
+            n->f18,
+            (u16)((unsigned)n->f1c << 4),
+            (u16)((unsigned)n->f1e << 4),
+            (u16)((unsigned)n->f20 << 4),
+            n->f24,
+            n->f28,
+            n->f2c
+    );
     {
-        Matrix4x3 *t = ((struct Sub *)((BMDFile *)g)->skin)->blk;
+        Matrix4x3* t = ((struct Sub*)((BMDFile*)g)->skin)->blk;
         MTX_Concat43(&m, &t[a + n->f8], &t[a]);
     }
     if (n->fa != 0)
@@ -203,22 +239,24 @@ void bmd_compose_bind_pose_tree(void *g, struct Node *n)
         bmd_compose_bind_pose_tree(g, n + n->fc);
 }
 
-void BMDFile::build_inverse_bind_matrices() {
+void BMDFile::build_inverse_bind_matrices()
+{
     if (!num_weighted_matrices)
         return;
-    Matrix4x3 *matrices = ((struct Sub *)skin)->blk;
+    Matrix4x3* matrices = ((struct Sub*)skin)->blk;
     MTX_Identity43_(matrices);
-    bmd_compose_bind_pose_tree(this, (struct Node *)bones);
+    bmd_compose_bind_pose_tree(this, (struct Node*)bones);
     for (u32 i = 0; i < num_bones; i++) {
-        Matrix4x3 *mat = &((struct Sub *)skin)->blk[i];
+        Matrix4x3* mat = &((struct Sub*)skin)->blk[i];
         MTX_Inverse43(mat, mat);
     }
     DC_StoreAll();
 }
 
-void model_components_blend_weighted_matrix(ModelComponents *self, int count, int base, Matrix4x3 *out) {
+void model_components_blend_weighted_matrix(ModelComponents* self, int count, int base, Matrix4x3* out)
+{
     int i;
-    BMDFile *in = self->model_file;
+    BMDFile* in = self->model_file;
     out->r.m[0][0] = 0;
     out->r.m[0][1] = 0;
     out->r.m[0][2] = 0;
@@ -232,7 +270,7 @@ void model_components_blend_weighted_matrix(ModelComponents *self, int count, in
     out->t.y = 0;
     out->t.z = 0;
     for (i = 0; i < count; i++) {
-        struct Sub *sub = (struct Sub *)in->skin;
+        struct Sub* sub = (struct Sub*)in->skin;
         int idx = base + i;
         unsigned short lh = sub->halfs[idx];
         unsigned char b = sub->bytes[idx];
@@ -240,21 +278,23 @@ void model_components_blend_weighted_matrix(ModelComponents *self, int count, in
     }
 }
 
-void model_components_update_weighted_matrices(ModelComponents *self) {
+void model_components_update_weighted_matrices(ModelComponents* self)
+{
     unsigned int i;
-    Matrix4x3 *dst;
-    BMDFile *tbl;
+    Matrix4x3* dst;
+    BMDFile* tbl;
     tbl = self->model_file;
     dst = &self->transforms[tbl->num_bones];
     for (i = 0; i < tbl->num_weighted_matrices; i++) {
-        unsigned short *arr = ((struct Sub *)tbl->skin)->ranges;
+        unsigned short* arr = ((struct Sub*)tbl->skin)->ranges;
         model_components_blend_weighted_matrix(self, arr[2 * i], arr[2 * i + 1], dst);
         dst++;
     }
 }
 
-void ModelComponents::bind_material(int idx) {
-    const MaterialState &mat = ((const MaterialState *)materials)[idx];
+void ModelComponents::bind_material(int idx)
+{
+    const MaterialState& mat = ((const MaterialState*)materials)[idx];
 
     REG_POLYGON_ATTR = mat.polygon_attr;
     REG_DIF_AMB = mat.dif_amb;
@@ -265,64 +305,65 @@ void ModelComponents::bind_material(int idx) {
 
     g_tex_coord_gen_mode = tex_image_param >> 30;
     switch (g_tex_coord_gen_mode) {
-    case GX_TEXGEN_TEXCOORD: {
-        G3_MtxMode(GX_MTXMODE_TEXTURE);
+        case GX_TEXGEN_TEXCOORD: {
+            G3_MtxMode(GX_MTXMODE_TEXTURE);
 
-        u32 texture_id = *(volatile const u32 *)&mat.texture_id;
-        const BMDTexture &tex = model_file->textures[texture_id];
-        s16 sin = FX_SinIdx((u16)(mat.tex_rotation << 4) >> 4);
-        s16 cos = FX_CosIdx((u16)(mat.tex_rotation << 4) >> 4);
-        int s_sin = (int)(((s64)mat.tex_scale_s * sin) >> 12);
-        int s_cos = (int)(((s64)mat.tex_scale_s * cos) >> 12);
-        int t_sin = (int)(((s64)mat.tex_scale_t * sin) >> 12);
-        int t_cos = (int)(((s64)mat.tex_scale_t * cos) >> 12);
-        int width = tex.width;
-        int height = tex.height;
+            u32 texture_id = *(volatile const u32*)&mat.texture_id;
+            const BMDTexture& tex = model_file->textures[texture_id];
+            s16 sin = FX_SinIdx((u16)(mat.tex_rotation << 4) >> 4);
+            s16 cos = FX_CosIdx((u16)(mat.tex_rotation << 4) >> 4);
+            int s_sin = (int)(((s64)mat.tex_scale_s * sin) >> 12);
+            int s_cos = (int)(((s64)mat.tex_scale_s * cos) >> 12);
+            int t_sin = (int)(((s64)mat.tex_scale_t * sin) >> 12);
+            int t_cos = (int)(((s64)mat.tex_scale_t * cos) >> 12);
+            int width = tex.width;
+            int height = tex.height;
 
-        Mtx43 mtx;
-        mtx.r[0].x = s_cos;
-        mtx.r[0].y = t_sin * -height / width;
-        mtx.r[0].z = 0;
-        mtx.r[1].x = s_sin * width / height;
-        mtx.r[1].y = t_cos;
-        mtx.r[1].z = 0;
-        mtx.r[2].x = 0;
-        mtx.r[2].y = 0;
-        mtx.r[2].z = 0;
-        mtx.r[3].x = width * (mat.tex_scale_s - (s_sin + s_cos)) * 8 -
-                     width * (int)(((s64)mat.tex_scale_s * mat.tex_trans_s) >> 8);
-        mtx.r[3].y = height * (t_sin - t_cos - mat.tex_scale_t + FX32_CONST(2)) * 8 +
-                     height * (int)(((s64)mat.tex_scale_t * mat.tex_trans_t) >> 8);
-        mtx.r[3].z = 0;
-        G3_LoadMtx43(&mtx);
-        break;
-    }
+            Mtx43 mtx;
+            mtx.r[0].x = s_cos;
+            mtx.r[0].y = t_sin * -height / width;
+            mtx.r[0].z = 0;
+            mtx.r[1].x = s_sin * width / height;
+            mtx.r[1].y = t_cos;
+            mtx.r[1].z = 0;
+            mtx.r[2].x = 0;
+            mtx.r[2].y = 0;
+            mtx.r[2].z = 0;
+            mtx.r[3].x = width * (mat.tex_scale_s - (s_sin + s_cos)) * 8
+                    - width * (int)(((s64)mat.tex_scale_s * mat.tex_trans_s) >> 8);
+            mtx.r[3].y = height * (t_sin - t_cos - mat.tex_scale_t + FX32_CONST(2)) * 8
+                    + height * (int)(((s64)mat.tex_scale_t * mat.tex_trans_t) >> 8);
+            mtx.r[3].z = 0;
+            G3_LoadMtx43(&mtx);
+            break;
+        }
 
-    case GX_TEXGEN_NORMAL: {
-        struct Buf8 half_sizes;
-        half_sizes = s_texture_half_sizes;
-        int sizeS = (tex_image_param >> MODEL_TEXIMAGE_SIZE_S_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
-        int sizeT = (tex_image_param >> MODEL_TEXIMAGE_SIZE_T_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
-        g_tex_gen_scale_s = half_sizes.v[sizeS];
-        g_tex_gen_scale_t = -half_sizes.v[sizeT];
-        G3_TexCoord(mat.tex_trans_s, mat.tex_trans_t);
-        break;
-    }
+        case GX_TEXGEN_NORMAL: {
+            struct Buf8 half_sizes;
+            half_sizes = s_texture_half_sizes;
+            int sizeS = (tex_image_param >> MODEL_TEXIMAGE_SIZE_S_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
+            int sizeT = (tex_image_param >> MODEL_TEXIMAGE_SIZE_T_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
+            g_tex_gen_scale_s = half_sizes.v[sizeS];
+            g_tex_gen_scale_t = -half_sizes.v[sizeT];
+            G3_TexCoord(mat.tex_trans_s, mat.tex_trans_t);
+            break;
+        }
     }
 }
 
 struct Part {
     int count;
-    unsigned char *cmd;
+    unsigned char* cmd;
     u32 dl_size;
-    const void *dl;
+    const void* dl;
 };
 struct Entry {
     int count;
     struct Part* parts;
 };
 
-void ModelComponents::draw_display_list(int index, const VecFx32 *scale) {
+void ModelComponents::draw_display_list(int index, const VecFx32* scale)
+{
     Matrix3x3 M;
     MtxFx44 N;
     int i;
@@ -334,7 +375,7 @@ void ModelComponents::draw_display_list(int index, const VecFx32 *scale) {
     void* part_mtx;
     void* last_mat;
 
-    e = &((struct Entry *)model_file->display_list_groups)[index];
+    e = &((struct Entry*)model_file->display_list_groups)[index];
     part = e->parts;
 
     for (i = 0; i < e->count; i++, part++) {
@@ -354,7 +395,7 @@ void ModelComponents::draw_display_list(int index, const VecFx32 *scale) {
 
             check = bones[fp_index].scaled;
             if (check) {
-                matrix3_x3_normalize_rows(part_mtx, (struct Matrix3X3Vecs *)&M);
+                matrix3_x3_normalize_rows(part_mtx, (struct Matrix3X3Vecs*)&M);
                 G3_MultMtx33(&M);
                 last_mat = &M;
             } else {
@@ -392,10 +433,11 @@ void ModelComponents::draw_display_list(int index, const VecFx32 *scale) {
     }
 }
 
-void ModelComponents::draw_billboard_display_list(int index, Matrix4x3 *mtx, const VecFx32 *scale) {
+void ModelComponents::draw_billboard_display_list(int index, Matrix4x3* mtx, const VecFx32* scale)
+{
     int i;
     struct MeshEntry* e;
-    const VecFx32 *dir;
+    const VecFx32* dir;
     struct MeshPart* part;
     int j;
     Mtx43* mp;
@@ -407,7 +449,7 @@ void ModelComponents::draw_billboard_display_list(int index, Matrix4x3 *mtx, con
     if (scale)
         dir = scale;
     i = 0;
-    base = (struct MeshEntry *)model_file->display_list_groups;
+    base = (struct MeshEntry*)model_file->display_list_groups;
     cnt = base[index].count;
     e = base + index;
     if (cnt <= 0)
@@ -425,11 +467,11 @@ void ModelComponents::draw_billboard_display_list(int index, Matrix4x3 *mtx, con
                 int ix;
                 ix = part->ids[j];
                 ix = model_file->transform_bone_map[ix];
-                mp = (Mtx43 *)&transforms[ix];
+                mp = (Mtx43*)&transforms[ix];
                 if (mtx) {
-                    MTX_Scale43_((Matrix4x3 *)&mw, dir->x, dir->y, dir->z);
-                    MTX_Concat43((const Matrix4x3 *)&mw, mtx, (Matrix4x3 *)&mw);
-                    MTX_Concat43((const Matrix4x3 *)mp, (const Matrix4x3 *)&mw, (Matrix4x3 *)&mw);
+                    MTX_Scale43_((Matrix4x3*)&mw, dir->x, dir->y, dir->z);
+                    MTX_Concat43((const Matrix4x3*)&mw, mtx, (Matrix4x3*)&mw);
+                    MTX_Concat43((const Matrix4x3*)mp, (const Matrix4x3*)&mw, (Matrix4x3*)&mw);
                     mp = &mw;
                 }
                 m.r[2].y = m.r[2].x = 0;
@@ -438,7 +480,7 @@ void ModelComponents::draw_billboard_display_list(int index, Matrix4x3 *mtx, con
                 m.r[3].y = mp->r[3].y;
                 m.r[3].z = mp->r[3].z;
                 if (mtx) {
-                    MTX_Concat43(&transforms[ix], mtx, (Matrix4x3 *)&mw);
+                    MTX_Concat43(&transforms[ix], mtx, (Matrix4x3*)&mw);
                     mp = &mw;
                 }
                 if (mp->r[1].x * mp->r[1].x + mp->r[1].y * mp->r[1].y > FX32_CONST(4)) {
@@ -490,16 +532,17 @@ void ModelComponents::draw_billboard_display_list(int index, Matrix4x3 *mtx, con
     } while (i < cnt);
 }
 
-void ModelComponents::Render(Matrix4x3 *mat, const VecFx32 *vec) {
+void ModelComponents::Render(Matrix4x3* mat, const VecFx32* vec)
+{
     g_model_render_scale = 1u << (model_file->scale_shift + MODEL_SCALE_SHIFT_BASE);
     if (!mat) {
-        g_model_render_matrix = (void *)s_identity_matrix4_x3;
+        g_model_render_matrix = (void*)s_identity_matrix4_x3;
     } else {
         g_model_render_matrix = mat;
     }
 
     u32 i = 0;
-    BMDBone *node = model_file->bones;
+    BMDBone* node = model_file->bones;
     if (i < model_file->num_bones) {
         do {
             if (node->flags & 1) {

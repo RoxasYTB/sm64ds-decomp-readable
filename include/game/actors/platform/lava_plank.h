@@ -13,7 +13,8 @@ struct daObjFl_UkiKi_c : dBgActor_c {
 
     s16 m_phase_angle;
 
-    virtual ~daObjFl_UkiKi_c() {}
+    virtual ~daObjFl_UkiKi_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

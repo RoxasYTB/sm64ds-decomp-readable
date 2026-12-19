@@ -23,7 +23,7 @@ struct daObjBk_Kabe_c : dBgActor_c {
     virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void on_hit_by_cannon_blasted_char(dActor_c &other);
+    virtual void on_hit_by_cannon_blasted_char(dActor_c& other);
 
     virtual void kill();
 };

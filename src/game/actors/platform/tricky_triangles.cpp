@@ -35,32 +35,28 @@ extern ClsnFile g_rc_dorifu3_collision_file;
 extern ModelFile g_rc_dorifu4_model_file;
 extern ClsnFile g_rc_dorifu4_collision_file;
 
-daObjRc_Dorifu_c *da_obj_rc_dorifu_c_class_init() {
+daObjRc_Dorifu_c* da_obj_rc_dorifu_c_class_init()
+{
     return new daObjRc_Dorifu_c();
 }
 
-extern "C" SpawnInfo<daObjRc_Dorifu_c> g_profile_rc_dorifu = {
-    da_obj_rc_dorifu_c_class_init,
-    0x007b,
-    0x00fd,
-    0,
-    0x00500000,
-    0x01000000,
-    0x02000000,
-    0};
+extern "C" SpawnInfo<daObjRc_Dorifu_c> g_profile_rc_dorifu
+        = { da_obj_rc_dorifu_c_class_init, 0x007b, 0x00fd, 0, 0x00500000, 0x01000000, 0x02000000, 0 };
 
-DaObjDorifuResources s_rc_dorifu_resources[5] = {
-    {&g_rc_dorifu0_model_file, &g_rc_dorifu0_collision_file, &s_obj_rc_dorifu_clps0},
-    {&g_rc_dorifu1_model_file, &g_rc_dorifu1_collision_file, &s_obj_rc_dorifu_clps1},
-    {&g_rc_dorifu2_model_file, &g_rc_dorifu2_collision_file, &s_obj_rc_dorifu_clps2},
-    {&g_rc_dorifu3_model_file, &g_rc_dorifu3_collision_file, &s_obj_rc_dorifu_clps3},
-    {&g_rc_dorifu4_model_file, &g_rc_dorifu4_collision_file, &s_obj_rc_dorifu_clps4}};
+DaObjDorifuResources s_rc_dorifu_resources[5]
+        = { { &g_rc_dorifu0_model_file, &g_rc_dorifu0_collision_file, &s_obj_rc_dorifu_clps0 },
+            { &g_rc_dorifu1_model_file, &g_rc_dorifu1_collision_file, &s_obj_rc_dorifu_clps1 },
+            { &g_rc_dorifu2_model_file, &g_rc_dorifu2_collision_file, &s_obj_rc_dorifu_clps2 },
+            { &g_rc_dorifu3_model_file, &g_rc_dorifu3_collision_file, &s_obj_rc_dorifu_clps3 },
+            { &g_rc_dorifu4_model_file, &g_rc_dorifu4_collision_file, &s_obj_rc_dorifu_clps4 } };
 
-s32 daObjRc_Dorifu_c::init_resources() {
+s32 daObjRc_Dorifu_c::init_resources()
+{
     return daObjDorifu_c::init_resources(s_rc_dorifu_resources);
 }
 
-s32 daObjRc_Dorifu_c::cleanup_resources() {
+s32 daObjRc_Dorifu_c::cleanup_resources()
+{
     return daObjDorifu_c::cleanup_resources(s_rc_dorifu_resources);
 }
 

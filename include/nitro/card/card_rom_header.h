@@ -15,7 +15,7 @@ typedef struct RomHeaderView {
     unsigned int sub_entry_address;
     RomStaticRegion sub;
     unsigned char pad_40[0x80 - 0x40];
-    unsigned int own_size; 
+    unsigned int own_size;
     unsigned char pad_84[0x160 - 0x84];
 } RomHeaderView;
 

@@ -21,22 +21,24 @@
 
 typedef struct printfStr {
     s32 spaceLeft;
-    char *stringEnd;
-    char *stringStart;
+    char* stringEnd;
+    char* stringStart;
 } printfStr;
 
-int OS_VSPrintf(char *buffer, const char *format, void *args);
-int OS_VSNPrintf(char *buffer, int bufsz, const char *format, int *args);
+int OS_VSPrintf(char* buffer, const char* format, void* args);
+int OS_VSNPrintf(char* buffer, int bufsz, const char* format, int* args);
 
-void string_put_char(printfStr *dest, int value);
-void string_fill_char(printfStr *dest, s8 value, int count);
-void string_put_string(printfStr *dest, const char *src, int count);
+void string_put_char(printfStr* dest, int value);
+void string_fill_char(printfStr* dest, s8 value, int count);
+void string_put_string(printfStr* dest, const char* src, int count);
 
-void OS_PutStringInit(const char *str) {
+void OS_PutStringInit(const char* str)
+{
     (void)str;
 }
 
-void string_put_char(printfStr *dest, int value) {
+void string_put_char(printfStr* dest, int value)
+{
     if (dest->spaceLeft != 0) {
         dest->stringEnd[0] = value;
         dest->spaceLeft--;
@@ -45,7 +47,8 @@ void string_put_char(printfStr *dest, int value) {
     dest->stringEnd++;
 }
 
-void string_fill_char(printfStr *dest, s8 value, int count) {
+void string_fill_char(printfStr* dest, s8 value, int count)
+{
     u32 written;
     u32 toWrite;
 
@@ -63,7 +66,8 @@ void string_fill_char(printfStr *dest, s8 value, int count) {
     dest->stringEnd += count;
 }
 
-void string_put_string(printfStr *dest, const char *src, int count) {
+void string_put_string(printfStr* dest, const char* src, int count)
+{
     u32 written;
     u32 toWrite;
 
@@ -81,18 +85,21 @@ void string_put_string(printfStr *dest, const char *src, int count) {
     dest->stringEnd += count;
 }
 
-int OS_SPrintf(char *buffer, const char *format, ...) {
-    void *args = ((u32 *)((u32)&format & ~3) + 1);
+int OS_SPrintf(char* buffer, const char* format, ...)
+{
+    void* args = ((u32*)((u32)&format & ~3) + 1);
     return OS_VSPrintf(buffer, format, args);
 }
 
-int OS_VSPrintf(char *buffer, const char *format, void *args) {
+int OS_VSPrintf(char* buffer, const char* format, void* args)
+{
     return OS_VSNPrintf(buffer, OSPF_UNBOUNDED, format, args);
 }
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
+int OS_VSNPrintf(char* buffer, int bufsz, const char* fmt, int* args)
+{
     int nsave;
     int pf[3];
     int zero;
@@ -118,7 +125,7 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
     int prec;
     int zeros;
     int lj;
-    const char *pct;
+    const char* pct;
 
     str.spaceLeft = bufsz;
     str.stringStart = buffer;
@@ -139,7 +146,7 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
         minus = '-';
         two = OSPF_LL_WORDS;
         do {
-            u8 c = *(u8 *)fmt;
+            u8 c = *(u8*)fmt;
             if ((u32)((c ^ 0x20) - 0xa1) < 0x3c) {
                 s8 c2;
                 string_put_char(&str, c);
@@ -161,20 +168,20 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
                 for (;;) {
                     s8 fc = *++fmt;
                     switch (fc) {
-                    case '+':
-                        if (fmt[-1] != ' ')
-                            break;
-                        flags |= OSPF_FLAG_PLUS;
-                        continue;
-                    case ' ':
-                        flags |= OSPF_FLAG_SPACE;
-                        continue;
-                    case '-':
-                        flags |= OSPF_FLAG_LEFT;
-                        continue;
-                    case '0':
-                        flags |= OSPF_FLAG_ZERO;
-                        continue;
+                        case '+':
+                            if (fmt[-1] != ' ')
+                                break;
+                            flags |= OSPF_FLAG_PLUS;
+                            continue;
+                        case ' ':
+                            flags |= OSPF_FLAG_SPACE;
+                            continue;
+                        case '-':
+                            flags |= OSPF_FLAG_LEFT;
+                            continue;
+                        case '0':
+                            flags |= OSPF_FLAG_ZERO;
+                            continue;
                     }
                     break;
                 }
@@ -211,234 +218,234 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
                 {
                     s8 mc = *fmt;
                     switch (mc) {
-                    case 'h':
-                        if (*++fmt != 'h') {
-                            flags |= OSPF_FLAG_SHORT;
-                        } else {
-                            fmt++;
-                            flags |= OSPF_FLAG_CHAR;
-                        }
-                        break;
-                    case 'l':
-                        if (*++fmt != 'l') {
-                            flags |= OSPF_FLAG_LONG;
-                        } else {
-                            fmt++;
-                            flags |= OSPF_FLAG_LONGLONG;
-                        }
-                        break;
+                        case 'h':
+                            if (*++fmt != 'h') {
+                                flags |= OSPF_FLAG_SHORT;
+                            } else {
+                                fmt++;
+                                flags |= OSPF_FLAG_CHAR;
+                            }
+                            break;
+                        case 'l':
+                            if (*++fmt != 'l') {
+                                flags |= OSPF_FLAG_LONG;
+                            } else {
+                                fmt++;
+                                flags |= OSPF_FLAG_LONGLONG;
+                            }
+                            break;
                     }
                 }
                 {
                     s8 cc = *fmt;
                     switch (cc) {
-                    case 'o':
-                        pf[1] = eight;
-                        flags |= OSPF_FLAG_UNSIGNED;
-                        goto num;
-                    case 'u':
-                        flags |= OSPF_FLAG_UNSIGNED;
-                        goto num;
-                    case 'X':
-                        pf[2] = uca;
-                        goto xhex;
-                    case 'p':
-                        flags |= OSPF_FLAG_ALT;
-                        prec = eight;
-                        goto xhex;
-                    case 'c': {
-                        int ch;
-                        if (prec >= 0)
-                            goto dflt;
-                        args++;
-                        ch = args[-1];
-                        if (flags & OSPF_FLAG_LEFT) {
-                            string_put_char(&str, (char)ch);
-                            string_fill_char(&str, spc, pf[0] - 1);
-                        } else {
-                            char padc = (flags & OSPF_FLAG_ZERO) ? zch : spc;
-                            string_fill_char(&str, padc, pf[0] - 1);
-                            string_put_char(&str, (char)ch);
-                        }
-                        fmt++;
-                        break;
-                    }
-                    case 's': {
-                        char *s;
-                        nprefix = zero;
-                        args++;
-                        s = (char *)args[-1];
-                        if (prec < 0) {
-                            while (s[nprefix] != 0)
-                                nprefix++;
-                        } else {
-                            while (nprefix < prec && s[nprefix] != 0)
-                                nprefix++;
-                        }
-                        pf[0] -= nprefix;
-                        if (flags & OSPF_FLAG_LEFT) {
-                            string_put_string(&str, s, nprefix);
-                            string_fill_char(&str, spc, pf[0]);
-                        } else {
-                            char padc = (flags & OSPF_FLAG_ZERO) ? zch : spc;
-                            string_fill_char(&str, padc, pf[0]);
-                            string_put_string(&str, s, nprefix);
-                        }
-                        fmt++;
-                        break;
-                    }
-                    case 'n': {
-                        int count = str.stringEnd - str.stringStart;
-                        if (!(flags & OSPF_FLAG_CHAR)) {
-                            if (flags & OSPF_FLAG_SHORT) {
-                                args++;
-                                *(short *)args[-1] = count;
-                            } else if (flags & OSPF_FLAG_LONGLONG) {
-                                args++;
-                                *(s64 *)args[-1] = count;
+                        case 'o':
+                            pf[1] = eight;
+                            flags |= OSPF_FLAG_UNSIGNED;
+                            goto num;
+                        case 'u':
+                            flags |= OSPF_FLAG_UNSIGNED;
+                            goto num;
+                        case 'X':
+                            pf[2] = uca;
+                            goto xhex;
+                        case 'p':
+                            flags |= OSPF_FLAG_ALT;
+                            prec = eight;
+                            goto xhex;
+                        case 'c': {
+                            int ch;
+                            if (prec >= 0)
+                                goto dflt;
+                            args++;
+                            ch = args[-1];
+                            if (flags & OSPF_FLAG_LEFT) {
+                                string_put_char(&str, (char)ch);
+                                string_fill_char(&str, spc, pf[0] - 1);
                             } else {
-                                args++;
-                                *(int *)args[-1] = count;
+                                char padc = (flags & OSPF_FLAG_ZERO) ? zch : spc;
+                                string_fill_char(&str, padc, pf[0] - 1);
+                                string_put_char(&str, (char)ch);
                             }
-                        }
-                        fmt++;
-                        break;
-                    }
-                    case '%':
-                        if (pct + 1 == fmt) {
                             fmt++;
-                            string_put_char(&str, cc);
                             break;
                         }
-                    default:
-                    dflt:
-                        string_put_string(&str, pct, fmt - pct);
-                        break;
-                    case 'x':
-                    xhex:
-                        pf[1] = sixteen;
-                        flags |= OSPF_FLAG_UNSIGNED;
-                    case 'd':
-                    case 'i':
-                    num:
-                        if (flags & OSPF_FLAG_LEFT)
-                            flags &= ~OSPF_FLAG_ZERO;
-                        nprefix = zero;
-                        if (prec >= 0)
-                            flags &= ~OSPF_FLAG_ZERO;
-                        else
-                            prec = one;
-                        if (flags & OSPF_FLAG_UNSIGNED) {
-                            if (flags & OSPF_FLAG_CHAR) {
-                                args++;
-
-                                v = *(u8 *)&args[-1];
-                            } else if (flags & OSPF_FLAG_SHORT) {
-                                args++;
-                                v = *(u16 *)&args[-1];
-                            } else if (flags & OSPF_FLAG_LONGLONG) {
-                                args += OSPF_LL_WORDS;
-                                v = *(s64 *)&args[-OSPF_LL_WORDS];
+                        case 's': {
+                            char* s;
+                            nprefix = zero;
+                            args++;
+                            s = (char*)args[-1];
+                            if (prec < 0) {
+                                while (s[nprefix] != 0)
+                                    nprefix++;
                             } else {
-                                args++;
-                                v = (u32)args[-1];
+                                while (nprefix < prec && s[nprefix] != 0)
+                                    nprefix++;
                             }
-                            flags &= ~(OSPF_FLAG_SPACE | OSPF_FLAG_PLUS);
-                            if (flags & OSPF_FLAG_ALT) {
-                                if (pf[1] == OSPF_RADIX_HEX) {
-                                    if (v != 0) {
-                                        prefixbuf[1] = zch;
-                                        nprefix = two;
-                                        prefixbuf[0] = pf[2] + ('x' - ('a' - 10));
+                            pf[0] -= nprefix;
+                            if (flags & OSPF_FLAG_LEFT) {
+                                string_put_string(&str, s, nprefix);
+                                string_fill_char(&str, spc, pf[0]);
+                            } else {
+                                char padc = (flags & OSPF_FLAG_ZERO) ? zch : spc;
+                                string_fill_char(&str, padc, pf[0]);
+                                string_put_string(&str, s, nprefix);
+                            }
+                            fmt++;
+                            break;
+                        }
+                        case 'n': {
+                            int count = str.stringEnd - str.stringStart;
+                            if (!(flags & OSPF_FLAG_CHAR)) {
+                                if (flags & OSPF_FLAG_SHORT) {
+                                    args++;
+                                    *(short*)args[-1] = count;
+                                } else if (flags & OSPF_FLAG_LONGLONG) {
+                                    args++;
+                                    *(s64*)args[-1] = count;
+                                } else {
+                                    args++;
+                                    *(int*)args[-1] = count;
+                                }
+                            }
+                            fmt++;
+                            break;
+                        }
+                        case '%':
+                            if (pct + 1 == fmt) {
+                                fmt++;
+                                string_put_char(&str, cc);
+                                break;
+                            }
+                        default:
+                        dflt:
+                            string_put_string(&str, pct, fmt - pct);
+                            break;
+                        case 'x':
+                        xhex:
+                            pf[1] = sixteen;
+                            flags |= OSPF_FLAG_UNSIGNED;
+                        case 'd':
+                        case 'i':
+                        num:
+                            if (flags & OSPF_FLAG_LEFT)
+                                flags &= ~OSPF_FLAG_ZERO;
+                            nprefix = zero;
+                            if (prec >= 0)
+                                flags &= ~OSPF_FLAG_ZERO;
+                            else
+                                prec = one;
+                            if (flags & OSPF_FLAG_UNSIGNED) {
+                                if (flags & OSPF_FLAG_CHAR) {
+                                    args++;
+
+                                    v = *(u8*)&args[-1];
+                                } else if (flags & OSPF_FLAG_SHORT) {
+                                    args++;
+                                    v = *(u16*)&args[-1];
+                                } else if (flags & OSPF_FLAG_LONGLONG) {
+                                    args += OSPF_LL_WORDS;
+                                    v = *(s64*)&args[-OSPF_LL_WORDS];
+                                } else {
+                                    args++;
+                                    v = (u32)args[-1];
+                                }
+                                flags &= ~(OSPF_FLAG_SPACE | OSPF_FLAG_PLUS);
+                                if (flags & OSPF_FLAG_ALT) {
+                                    if (pf[1] == OSPF_RADIX_HEX) {
+                                        if (v != 0) {
+                                            prefixbuf[1] = zch;
+                                            nprefix = two;
+                                            prefixbuf[0] = pf[2] + ('x' - ('a' - 10));
+                                        }
+                                    } else if (pf[1] == OSPF_RADIX_OCT) {
+                                        prefixbuf[0] = zch;
+                                        nprefix = one;
                                     }
-                                } else if (pf[1] == OSPF_RADIX_OCT) {
-                                    prefixbuf[0] = zch;
-                                    nprefix = one;
                                 }
-                            }
-                        } else {
-                            if (flags & OSPF_FLAG_CHAR) {
-                                args++;
-
-                                v = *(s8 *)&args[-1];
-                            } else if (flags & OSPF_FLAG_SHORT) {
-                                args++;
-                                v = *(short *)&args[-1];
-                            } else if (flags & OSPF_FLAG_LONGLONG) {
-                                args += OSPF_LL_WORDS;
-                                v = *(s64 *)&args[-OSPF_LL_WORDS];
                             } else {
-                                args++;
-                                v = args[-1];
-                            }
-                            if ((((s64)zero << 32 | (u32)(v >> 32)) & 0x80000000) != 0) {
-                                prefixbuf[0] = minus;
-                                v = ~v + 1;
-                                nprefix = one;
-                            } else if (v != 0 || prec != 0) {
-                                if (flags & OSPF_FLAG_PLUS) {
-                                    prefixbuf[0] = plus;
+                                if (flags & OSPF_FLAG_CHAR) {
+                                    args++;
+
+                                    v = *(s8*)&args[-1];
+                                } else if (flags & OSPF_FLAG_SHORT) {
+                                    args++;
+                                    v = *(short*)&args[-1];
+                                } else if (flags & OSPF_FLAG_LONGLONG) {
+                                    args += OSPF_LL_WORDS;
+                                    v = *(s64*)&args[-OSPF_LL_WORDS];
+                                } else {
+                                    args++;
+                                    v = args[-1];
+                                }
+                                if ((((s64)zero << 32 | (u32)(v >> 32)) & 0x80000000) != 0) {
+                                    prefixbuf[0] = minus;
+                                    v = ~v + 1;
                                     nprefix = one;
-                                } else if (flags & 1) {
-                                    prefixbuf[0] = spc;
-                                    nprefix = one;
+                                } else if (v != 0 || prec != 0) {
+                                    if (flags & OSPF_FLAG_PLUS) {
+                                        prefixbuf[0] = plus;
+                                        nprefix = one;
+                                    } else if (flags & 1) {
+                                        prefixbuf[0] = spc;
+                                        nprefix = one;
+                                    }
                                 }
                             }
-                        }
-                        cnt = zero;
-                        if (v != 0) {
-                            do {
-                                int digit = (v % (u64)pf[1]);
-                                int dch;
-                                v = v / (u64)pf[1];
-                                if (digit < OSPF_RADIX_DEC)
-                                    dch = digit + '0';
-                                else
-                                    dch = digit + pf[2];
-                                numbuf[cnt] = dch;
-                                cnt++;
-                            } while (v != 0);
-                        }
-                        if (nprefix > 0) {
-                            if (prefixbuf[0] == '0') {
-                                numbuf[cnt] = zch;
-                                nprefix = zero;
-                                cnt++;
+                            cnt = zero;
+                            if (v != 0) {
+                                do {
+                                    int digit = (v % (u64)pf[1]);
+                                    int dch;
+                                    v = v / (u64)pf[1];
+                                    if (digit < OSPF_RADIX_DEC)
+                                        dch = digit + '0';
+                                    else
+                                        dch = digit + pf[2];
+                                    numbuf[cnt] = dch;
+                                    cnt++;
+                                } while (v != 0);
                             }
-                        }
-                        zeros = prec - cnt;
-                        if (flags & OSPF_FLAG_ZERO) {
-                            int t = pf[0] - cnt - nprefix;
-                            if (zeros < t)
-                                zeros = t;
-                        }
-                        if (zeros > 0)
-                            pf[0] -= zeros;
-                        pf[0] -= nprefix + cnt;
-                        lj = flags & OSPF_FLAG_LEFT;
-                        if (!lj)
-                            string_fill_char(&str, spc, pf[0]);
-                        if (nprefix > 0) {
-                            char *p = prefixbuf + nprefix;
-                            do {
-                                s8 pch = *--p;
-                                nprefix--;
-                                string_put_char(&str, pch);
-                            } while (nprefix > 0);
-                        }
-                        string_fill_char(&str, zch, zeros);
-                        if (cnt > 0) {
-                            char *p2 = numbuf + cnt;
-                            do {
-                                s8 dch2 = *--p2;
-                                cnt--;
-                                string_put_char(&str, dch2);
-                            } while (cnt > 0);
-                        }
-                        if (lj)
-                            string_fill_char(&str, spc, pf[0]);
-                        fmt++;
-                        break;
+                            if (nprefix > 0) {
+                                if (prefixbuf[0] == '0') {
+                                    numbuf[cnt] = zch;
+                                    nprefix = zero;
+                                    cnt++;
+                                }
+                            }
+                            zeros = prec - cnt;
+                            if (flags & OSPF_FLAG_ZERO) {
+                                int t = pf[0] - cnt - nprefix;
+                                if (zeros < t)
+                                    zeros = t;
+                            }
+                            if (zeros > 0)
+                                pf[0] -= zeros;
+                            pf[0] -= nprefix + cnt;
+                            lj = flags & OSPF_FLAG_LEFT;
+                            if (!lj)
+                                string_fill_char(&str, spc, pf[0]);
+                            if (nprefix > 0) {
+                                char* p = prefixbuf + nprefix;
+                                do {
+                                    s8 pch = *--p;
+                                    nprefix--;
+                                    string_put_char(&str, pch);
+                                } while (nprefix > 0);
+                            }
+                            string_fill_char(&str, zch, zeros);
+                            if (cnt > 0) {
+                                char* p2 = numbuf + cnt;
+                                do {
+                                    s8 dch2 = *--p2;
+                                    cnt--;
+                                    string_put_char(&str, dch2);
+                                } while (cnt > 0);
+                            }
+                            if (lj)
+                                string_fill_char(&str, spc, pf[0]);
+                            fmt++;
+                            break;
                     }
                 }
             }

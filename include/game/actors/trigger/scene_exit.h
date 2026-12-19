@@ -10,7 +10,8 @@
 struct daChScene_c : dActor_c {
     Matrix4x3 m_inv_mat;
 
-    virtual ~daChScene_c() {}
+    virtual ~daChScene_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

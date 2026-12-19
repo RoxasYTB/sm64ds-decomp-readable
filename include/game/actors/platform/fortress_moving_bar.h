@@ -17,7 +17,7 @@ struct daObjBk_Dossunbar_c : dBgActor_c {
     virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void on_hit_by_mega_char(daPly_c &player);
+    virtual void on_hit_by_mega_char(daPly_c& player);
     virtual void kill();
 
     void change_state(int idx);
@@ -36,7 +36,8 @@ struct daObjBk_Dossunbar_c : dBgActor_c {
     void enter_travel_out();
     void execute_travel_out();
 
-    virtual ~daObjBk_Dossunbar_c() {}
+    virtual ~daObjBk_Dossunbar_c()
+    { }
 };
 
 typedef char DaObjBkDossunbarCSizeMustBe0x338[sizeof(daObjBk_Dossunbar_c) == 0x338 ? 1 : -1];

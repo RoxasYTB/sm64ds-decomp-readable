@@ -5,7 +5,7 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daSlide_Box_c : dBgActor_c {
-    dActor_c *m_ship;
+    dActor_c* m_ship;
     dBgCh_Actr m_with_mesh_clsn;
     Vector3 m_base_pos;
     fx32 m_horz_pos;
@@ -23,7 +23,6 @@ struct daSlide_Box_c : dBgActor_c {
     void update_model();
 };
 
-typedef char DaSlideBoxCSizeMustBe0x4f8[
-    sizeof(daSlide_Box_c) == 0x4f8 ? 1 : -1];
+typedef char DaSlideBoxCSizeMustBe0x4f8[sizeof(daSlide_Box_c) == 0x4f8 ? 1 : -1];
 
 #endif

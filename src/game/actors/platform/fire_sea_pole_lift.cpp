@@ -1,4 +1,7 @@
-enum DAObjKm2AmiBouAssetId { ASSET_KM2_AMI_BOU_BMD = 0x065d, ASSET_KM2_AMI_BOU_KCL = 0x065e };
+enum DAObjKm2AmiBouAssetId {
+    ASSET_KM2_AMI_BOU_BMD = 0x065d,
+    ASSET_KM2_AMI_BOU_KCL = 0x065e
+};
 
 #include "game/actors/platform/fire_sea_pole_lift.h"
 #include "game/actor/spawn_params.h"
@@ -23,34 +26,30 @@ extern ClsnFile g_km2_ami_bou_collision_file;
 extern ModelFile g_km2_ami_bou_model_file;
 extern CLPSBlock s_obj_km2_ami_bou_clps;
 
-daObjKm2_Ami_Bou_c *da_obj_km2_ami_bou_c_class_init() {
+daObjKm2_Ami_Bou_c* da_obj_km2_ami_bou_c_class_init()
+{
     return new daObjKm2_Ami_Bou_c();
 }
 
-extern "C" SpawnInfo<daObjKm2_Ami_Bou_c> g_profile_km2_ami_bou = {
-    da_obj_km2_ami_bou_c_class_init,
-    0x008e,
-    0x00d5,
-    2,
-    0x00100000,
-    0x00300000,
-    0x01000000,
-    0};
+extern "C" SpawnInfo<daObjKm2_Ami_Bou_c> g_profile_km2_ami_bou
+        = { da_obj_km2_ami_bou_c_class_init, 0x008e, 0x00d5, 2, 0x00100000, 0x00300000, 0x01000000, 0 };
 
-s32 daObjKm2_Ami_Bou_c::init_resources() {
+s32 daObjKm2_Ami_Bou_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(g_km2_ami_bou_model_file), 1, -1);
     if (param1 != UNSET_PARAM)
         m_pos.y -= LOWERED_Y;
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
-    KCLFile *kcl = dBgW_Kc::load_file(g_km2_ami_bou_collision_file);
+    KCLFile* kcl = dBgW_Kc::load_file(g_km2_ami_bou_collision_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat, MESH_SCALE, m_angle.y, s_obj_km2_ami_bou_clps);
     md_cc_ac_c.Init(this, CYLINDER_RADIUS, CYLINDER_HEIGHT, CLSN_FLAGS, 0);
     return 1;
 }
 
-s32 daObjKm2_Ami_Bou_c::Behavior() {
+s32 daObjKm2_Ami_Bou_c::Behavior()
+{
     md_cc_ac_c.clear();
     md_cc_ac_c.Update();
     if (param1 != UNSET_PARAM)
@@ -64,12 +63,14 @@ s32 daObjKm2_Ami_Bou_c::Behavior() {
     return 1;
 }
 
-s32 daObjKm2_Ami_Bou_c::Render() {
+s32 daObjKm2_Ami_Bou_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjKm2_Ami_Bou_c::cleanup_resources() {
+s32 daObjKm2_Ami_Bou_c::cleanup_resources()
+{
     m_mesh_collider.disable();
     g_km2_ami_bou_model_file.Release();
     g_km2_ami_bou_collision_file.Release();

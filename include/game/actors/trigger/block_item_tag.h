@@ -17,7 +17,7 @@ struct daObjBlockItemTag_c : dActor_c {
     virtual int cleanup_resources();
     virtual int Behavior();
 
-    static void get_spawn_pos(Vector3 &destination, daObjBlockItemTag_c &tag);
+    static void get_spawn_pos(Vector3& destination, daObjBlockItemTag_c& tag);
 
     void spawn_koopa_shell();
     void spawn_mega_mushroom();

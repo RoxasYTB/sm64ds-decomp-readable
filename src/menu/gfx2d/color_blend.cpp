@@ -16,7 +16,8 @@
     } \
   } while (0)
 
-unsigned short color_blend(int fraction, int from, int to) {
+unsigned short color_blend(int fraction, int from, int to)
+{
     int red, green, blue;
     BLEND(red, fraction, from, to, COLOR_RED_MASK, 0);
     BLEND(green, fraction, from, to, COLOR_GREEN_MASK, COLOR_GREEN_SHIFT);

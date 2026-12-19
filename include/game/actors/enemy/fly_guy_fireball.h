@@ -21,7 +21,7 @@ struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
     dExtSimpleModel_c m_model;
-    State *m_current_state;
+    State* m_current_state;
     s32 m_deflected;
     s32 m_fire_variant;
 
@@ -35,11 +35,10 @@ struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
     void check_player_hit();
     int State0();
     int init_state0();
-    int set_state(State *);
+    int set_state(State*);
     void update_model_matrix();
 };
 
-typedef char
-    DaPropellerHeyhoFireCSizeMustBe0x35c[sizeof(daPropeller_Heyho_Fire_c) == 0x35c ? 1 : -1];
+typedef char DaPropellerHeyhoFireCSizeMustBe0x35c[sizeof(daPropeller_Heyho_Fire_c) == 0x35c ? 1 : -1];
 
 #endif

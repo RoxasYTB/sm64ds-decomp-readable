@@ -1,4 +1,7 @@
-enum DAObjRcGuruguruAssetId { ASSET_RC_GURUGURU_BMD = 0x06a4, ASSET_RC_GURUGURU_KCL = 0x06a5 };
+enum DAObjRcGuruguruAssetId {
+    ASSET_RC_GURUGURU_BMD = 0x06a4,
+    ASSET_RC_GURUGURU_KCL = 0x06a5
+};
 
 #include "game/actor/spawn_params.h"
 #include "game/actors/platform/rainbow_armed_platform.h"
@@ -11,26 +14,29 @@ enum DAObjRcGuruguruAssetId { ASSET_RC_GURUGURU_BMD = 0x06a4, ASSET_RC_GURUGURU_
 #define OBJ_RC_GURUGURU_DEFAULT_SPIN -0x80
 
 struct RcGuruguruAssets {
-    SharedFilePtr *model_file;
-    SharedFilePtr *clsn_file;
-    CLPSBlock *clps;
+    SharedFilePtr* model_file;
+    SharedFilePtr* clsn_file;
+    CLPSBlock* clps;
 };
 extern RcGuruguruAssets s_rc_guruguru_assets;
 
-static inline int is_off_screen(dActor_c *actor) {
+static inline int is_off_screen(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-daObjRc_Guruguru_c *da_obj_rc_guruguru_c_class_init() {
+daObjRc_Guruguru_c* da_obj_rc_guruguru_c_class_init()
+{
     return new daObjRc_Guruguru_c();
 }
 
-s32 daObjRc_Guruguru_c::init_resources() {
+s32 daObjRc_Guruguru_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(*s_rc_guruguru_assets.model_file), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
-    KCLFile *kcl = dBgW_Kc::load_file(*s_rc_guruguru_assets.clsn_file);
+    KCLFile* kcl = dBgW_Kc::load_file(*s_rc_guruguru_assets.clsn_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *s_rc_guruguru_assets.clps);
 
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
@@ -41,7 +47,8 @@ s32 daObjRc_Guruguru_c::init_resources() {
     return 1;
 }
 
-s32 daObjRc_Guruguru_c::Behavior() {
+s32 daObjRc_Guruguru_c::Behavior()
+{
     m_angle.y += m_ang_vel_y;
 
     if (is_off_screen(this)) {
@@ -56,12 +63,14 @@ s32 daObjRc_Guruguru_c::Behavior() {
     return 1;
 }
 
-s32 daObjRc_Guruguru_c::Render() {
+s32 daObjRc_Guruguru_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjRc_Guruguru_c::cleanup_resources() {
+s32 daObjRc_Guruguru_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
@@ -81,11 +90,6 @@ RcGuruguruAssets s_rc_guruguru_assets = {
     &s_obj_rc_guruguru_clps,
 };
 
-extern "C" SpawnInfo<daObjRc_Guruguru_c> g_profile_rc_guruguru = {da_obj_rc_guruguru_c_class_init,
-                                                                  132,
-                                                                  262,
-                                                                  0x00000002,
-                                                                  0x00000000,
-                                                                  0x00800000,
-                                                                  0x02000000,
-                                                                  0x00000000};
+extern "C" SpawnInfo<daObjRc_Guruguru_c> g_profile_rc_guruguru = {
+    da_obj_rc_guruguru_c_class_init, 132, 262, 0x00000002, 0x00000000, 0x00800000, 0x02000000, 0x00000000
+};

@@ -116,24 +116,26 @@ enum Ov007MessageWindowState {
     OV007_WINDOW_CLOSED = 4
 };
 
-u32 *g_glyph_sheet;
-Ov007Sprite *g_message_window_frame;
+u32* g_glyph_sheet;
+Ov007Sprite* g_message_window_frame;
 s32 g_menu_text_column;
 s32 g_menu_text_line;
-Ov007Sprite *g_message_window_fill;
-struct Ov007Camera *g_message_window_camera;
+Ov007Sprite* g_message_window_fill;
+struct Ov007Camera* g_message_window_camera;
 s32 g_menu_text_language;
-u32 *g_menu_text_planes[3];
+u32* g_menu_text_planes[3];
 u16 g_message_window_frame_tiles[650];
 u16 g_menu_text_source_screen[768];
 u16 g_menu_text_sub_screen[768];
 u16 g_menu_text_main_screen[768];
 
-static inline int glyph_width(int glyph) {
+static inline int glyph_width(int glyph)
+{
     return glyph == MENU_GLYPH_SPACE ? MENU_SPACE_WIDTH : g_glyph_widths[glyph];
 }
 
-int menu_text_message_id_to_index(int id) {
+int menu_text_message_id_to_index(int id)
+{
     int i = 0;
     for (;;) {
         int first = s_object_message_ranges[i].first_id;
@@ -148,7 +150,8 @@ int menu_text_message_id_to_index(int id) {
     }
 }
 
-void menu_text_draw_glyph(int plane, int glyph) {
+void menu_text_draw_glyph(int plane, int glyph)
+{
     int w;
     u32 pal;
     int adj;
@@ -157,9 +160,9 @@ void menu_text_draw_glyph(int plane, int glyph) {
     u16 tile;
     u16 t;
     int i;
-    u32 *dst;
+    u32* dst;
     u32 palmask;
-    u32 *src;
+    u32* src;
     int q, rem;
     int shift;
 
@@ -201,7 +204,7 @@ void menu_text_draw_glyph(int plane, int glyph) {
         u32 s = *src++ & palmask;
         *dst = (*dst & g_glyph_keep_masks[rem]) | (s << shift);
         if (rem != 0) {
-            u32 *d2 = (dst + MENU_TILE_WORDS);
+            u32* d2 = (dst + MENU_TILE_WORDS);
             *d2 = (*d2 & ~g_glyph_keep_masks[rem]) | (s >> (32 - shift));
         }
         dst++;
@@ -214,7 +217,8 @@ void menu_text_draw_glyph(int plane, int glyph) {
     g_menu_text_column += w;
 }
 
-void menu_text_repeat_glyph(int plane, int glyph, int n) {
+void menu_text_repeat_glyph(int plane, int glyph, int n)
+{
     int i = 0;
     if (n <= 0)
         return;
@@ -224,7 +228,8 @@ void menu_text_repeat_glyph(int plane, int glyph, int n) {
     } while (i < n);
 }
 
-void menu_text_draw_string(int plane, u8 *s, int mode) {
+void menu_text_draw_string(int plane, u8* s, int mode)
+{
     u8 buf[MENU_STRING_MAX];
     int newline;
     int x0;
@@ -248,31 +253,31 @@ void menu_text_draw_string(int plane, u8 *s, int mode) {
             newline = 0;
         }
         switch (c) {
-        case MENU_STRING_BREAK:
-            newline = 1;
-            flush = 1;
-            break;
-        case MENU_STRING_END:
-            cont = 0;
-            flush = 1;
-            break;
-        default:
-            buf[n] = c;
-            n++;
-            width += glyph_width(c);
-            break;
+            case MENU_STRING_BREAK:
+                newline = 1;
+                flush = 1;
+                break;
+            case MENU_STRING_END:
+                cont = 0;
+                flush = 1;
+                break;
+            default:
+                buf[n] = c;
+                n++;
+                width += glyph_width(c);
+                break;
         }
         if (flush) {
             switch (mode) {
-            case MENU_STRING_LEFT:
-                g_menu_text_column = x0;
-                break;
-            case MENU_STRING_CENTER:
-                g_menu_text_column = x0 - width / 2;
-                break;
-            case MENU_STRING_RIGHT:
-                g_menu_text_column = x0 - width;
-                break;
+                case MENU_STRING_LEFT:
+                    g_menu_text_column = x0;
+                    break;
+                case MENU_STRING_CENTER:
+                    g_menu_text_column = x0 - width / 2;
+                    break;
+                case MENU_STRING_RIGHT:
+                    g_menu_text_column = x0 - width;
+                    break;
             }
             for (i = 0; i < n; i++)
                 menu_text_draw_glyph(plane, buf[i]);
@@ -286,12 +291,13 @@ void menu_text_draw_string(int plane, u8 *s, int mode) {
     } while (cont);
 }
 
-void menu_text_draw_number(int plane, int value) {
+void menu_text_draw_number(int plane, int value)
+{
     char buf[3];
     int i;
     int saved;
     int count;
-    char *p;
+    char* p;
     saved = g_menu_text_column;
     count = math_split_digits(value, MENU_NUMBER_DIGITS, buf, 10);
     p = buf + MENU_NUMBER_DIGITS - 1;
@@ -303,13 +309,14 @@ void menu_text_draw_number(int plane, int value) {
     g_menu_text_column = saved + count * MENU_NUMBER_DIGIT_PX;
 }
 
-void menu_text_draw_slot_heading(int plane, int slot) {
+void menu_text_draw_slot_heading(int plane, int slot)
+{
     int msg;
 
     if (slot >= 0) {
         msg = menu_text_message_id_to_index(MENU_SLOT_HEADING_MSG);
         msg = message_bank_get_text(0, msg);
-        menu_text_draw_string(plane, (u8 *)msg, 1);
+        menu_text_draw_string(plane, (u8*)msg, 1);
 
         g_menu_text_column = g_menu_text_column + MENU_SPACE_WIDTH;
         menu_text_draw_glyph(plane, g_slot_heading_glyphs[slot]);
@@ -318,7 +325,8 @@ void menu_text_draw_slot_heading(int plane, int slot) {
     }
 }
 
-void message_window_layout_frame(void) {
+void message_window_layout_frame(void)
+{
     volatile u16 v0;
     volatile u16 v1;
     volatile u16 v2;
@@ -329,7 +337,7 @@ void message_window_layout_frame(void) {
     int row;
 
     {
-        Ov007Sprite *frame = g_message_window_frame;
+        Ov007Sprite* frame = g_message_window_frame;
         w = frame->width >> 3;
         h = frame->height >> 3;
     }
@@ -369,7 +377,8 @@ void message_window_layout_frame(void) {
     g_message_window_frame->place_in_world(g_message_window_camera);
 }
 
-void message_window_start(int kind, int state) {
+void message_window_start(int kind, int state)
+{
     volatile int z = 0;
     g_message_window.state = state;
     g_message_window.kind = kind;
@@ -380,13 +389,15 @@ void message_window_start(int kind, int state) {
     input_lock_set(0);
 }
 
-void message_window_set_closed(void) {
+void message_window_set_closed(void)
+{
     g_message_window.kind = 0;
     g_message_window.state = OV007_WINDOW_CLOSED;
     input_lock_clear(0);
 }
 
-void message_window_create(int camera, int texture, int language) {
+void message_window_create(int camera, int texture, int language)
+{
     if (g_message_window_fill == 0 && g_message_window_frame == 0) {
         g_message_window_fill = sprite_create(1);
         g_message_window_fill->depth = FRAME_DEPTH;
@@ -400,9 +411,9 @@ void message_window_create(int camera, int texture, int language) {
         g_message_window_frame->tex_color0 = 1;
         g_message_window_frame->draw_flags |= SPRITE_DRAW_TILEMAP;
         g_message_window_frame->tilemap = g_message_window_frame_tiles;
-        *g_message_window_frame->frames = (void *)texture;
+        *g_message_window_frame->frames = (void*)texture;
     }
-    g_message_window_camera = (struct Ov007Camera *)camera;
+    g_message_window_camera = (struct Ov007Camera*)camera;
     g_message_window.kind = 0;
     g_message_window.state = OV007_WINDOW_CLOSED;
     g_message_window.timer = 0;
@@ -411,9 +422,10 @@ void message_window_create(int camera, int texture, int language) {
     g_menu_text_language = language;
 }
 
-void message_window_destroy(void) {
-    u32 **sheet = &g_glyph_sheet;
-    u16 *base_tile = &g_glyph_sheet_first_tile;
+void message_window_destroy(void)
+{
+    u32** sheet = &g_glyph_sheet;
+    u16* base_tile = &g_glyph_sheet_first_tile;
     if (sheet != 0 && base_tile != 0) {
         *sheet = 0;
         *base_tile = 0;
@@ -429,20 +441,22 @@ void message_window_destroy(void) {
     }
 }
 
-void menu_text_init(void *unused, void *sheet, int base_tile, void *plane0, void *plane1, int plane2,
-                   void *bank) {
-    message_bank_bind(0, (struct MessageBank *)bank, g_message_bank_name);
+void menu_text_init(
+        void* unused, void* sheet, int base_tile, void* plane0, void* plane1, int plane2, void* bank
+)
+{
+    message_bank_bind(0, (struct MessageBank*)bank, g_message_bank_name);
 
     g_glyph_sheet_first_tile = base_tile;
-    g_glyph_sheet = (u32 *)sheet;
+    g_glyph_sheet = (u32*)sheet;
     g_menu_text_column = 0;
     g_menu_text_line = 0;
 
     g_menu_text_color = MENU_TEXT_COLOR_DEFAULT;
 
-    g_menu_text_planes[0] = (u32 *)plane0;
-    g_menu_text_planes[1] = (u32 *)plane1;
-    g_menu_text_planes[2] = (u32 *)plane2;
+    g_menu_text_planes[0] = (u32*)plane0;
+    g_menu_text_planes[1] = (u32*)plane1;
+    g_menu_text_planes[2] = (u32*)plane2;
 
     {
         volatile int v1 = 0;
@@ -466,24 +480,29 @@ void menu_text_init(void *unused, void *sheet, int base_tile, void *plane0, void
     menu_text_clear_main_plane();
 }
 
-void menu_text_load_font_palette(void) {
+void menu_text_load_font_palette(void)
+{
     GX_LoadBGPltt(g_menu_font_palette, MENU_FONT_PLTT_OFFSET, MENU_FONT_PLTT_SIZE);
     GXS_LoadBGPltt(g_menu_font_palette, MENU_FONT_PLTT_OFFSET, MENU_FONT_PLTT_SIZE);
 }
 
-void *menu_text_get_main_screen(void) {
+void* menu_text_get_main_screen(void)
+{
     return g_menu_text_main_screen;
 }
 
-void *menu_text_get_sub_screen(void) {
+void* menu_text_get_sub_screen(void)
+{
     return g_menu_text_sub_screen;
 }
 
-void *menu_text_get_source_screen(void) {
+void* menu_text_get_source_screen(void)
+{
     return g_menu_text_source_screen;
 }
 
-void menu_text_draw_record_board(int slot, Ov007Settings *settings, int alt) {
+void menu_text_draw_record_board(int slot, Ov007Settings* settings, int alt)
+{
     volatile int zero;
     int board_line;
     int b8, bc, b10;
@@ -500,67 +519,84 @@ void menu_text_draw_record_board(int slot, Ov007Settings *settings, int alt) {
     for (; board_line < BOARD_LINES; board_line++) {
         g_menu_text_line = cursor_line;
         switch (board_line) {
-        case BOARD_LINE_HEADING:
-            g_menu_text_column = BOARD_COL_HEADING;
-            menu_text_draw_slot_heading(MENU_PLANE_BOARD, slot);
-            menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_SPACE);
-            menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_SPACE);
-            menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
-            menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
-            menu_text_draw_number(MENU_PLANE_BOARD, settings->star_counts[slot]);
-            break;
-        case BOARD_LINE_SUBHEADS:
-            g_menu_text_column = BOARD_COL_SUBHEAD_LEFT;
-            menu_text_draw_string(MENU_PLANE_BOARD, (u8 *)message_bank_get_text(0, menu_text_message_id_to_index(BOARD_MSG_SUBHEAD_LEFT)),
-                                1);
-            if (alt != 0) {
-                g_menu_text_column = BOARD_COL_RIGHT;
-                menu_text_draw_string(
-                    MENU_PLANE_BOARD, (u8 *)message_bank_get_text(0, menu_text_message_id_to_index(BOARD_MSG_SUBHEAD_RIGHT_ALT)), MENU_STRING_LEFT);
-            } else {
-                g_menu_text_column = BOARD_COL_RIGHT;
-                menu_text_draw_string(
-                    MENU_PLANE_BOARD, (u8 *)message_bank_get_text(0, menu_text_message_id_to_index(BOARD_MSG_SUBHEAD_RIGHT)), 1);
-            }
-            break;
-        case BOARD_LINE_LEVEL_1D:
-            g_menu_text_column = BOARD_COL_LEVEL_1D;
-            menu_text_draw_string(MENU_PLANE_BOARD, (u8 *)message_bank_get_text(0, menu_text_message_id_to_index(BOARD_MSG_LEVEL_1D)),
-                                1);
-            g_menu_text_column = BOARD_COL_STARS;
-            menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
-            menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
-            menu_text_draw_number(MENU_PLANE_BOARD, settings->boot_args->level1_d_stars[slot]);
-            break;
-        default: {
-            int row = menu_text_message_id_to_index(BOARD_MSG_FIRST_COURSE);
-            row += board_line - BOARD_FIRST_COURSE_LINE;
-            u8 *m = (u8 *)(base15 + (int)settings->boot_args);
-            m += board_line - BOARD_FIRST_COURSE_LINE;
-            b8 = m[BOARD_OFFSET_STARS];
-            bc = m[BOARD_OFFSET_COINS];
-            b10 = m[BOARD_OFFSET_FIRST_STAR];
-            g_menu_text_column = BOARD_COL_COURSE;
-            menu_text_draw_string(MENU_PLANE_BOARD, (u8 *)message_bank_get_text(0, row), 1);
-            g_menu_text_column = BOARD_COL_STARS;
-            menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
-            menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
-            b8 = (b8 >= BOARD_MAX_STARS_SHOWN + 1) ? BOARD_MAX_STARS_SHOWN : b8;
-            menu_text_draw_number(MENU_PLANE_BOARD, b8);
-            g_menu_text_column = BOARD_COL_RIGHT;
-            menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_COIN);
-            menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
-            menu_text_draw_number(MENU_PLANE_BOARD, bc);
-            if (b10 != 0)
+            case BOARD_LINE_HEADING:
+                g_menu_text_column = BOARD_COL_HEADING;
+                menu_text_draw_slot_heading(MENU_PLANE_BOARD, slot);
+                menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_SPACE);
+                menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_SPACE);
                 menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
-            break;
-        }
+                menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
+                menu_text_draw_number(MENU_PLANE_BOARD, settings->star_counts[slot]);
+                break;
+            case BOARD_LINE_SUBHEADS:
+                g_menu_text_column = BOARD_COL_SUBHEAD_LEFT;
+                menu_text_draw_string(
+                        MENU_PLANE_BOARD,
+                        (u8*)message_bank_get_text(0, menu_text_message_id_to_index(BOARD_MSG_SUBHEAD_LEFT)),
+                        1
+                );
+                if (alt != 0) {
+                    g_menu_text_column = BOARD_COL_RIGHT;
+                    menu_text_draw_string(
+                            MENU_PLANE_BOARD,
+                            (u8*)message_bank_get_text(
+                                    0, menu_text_message_id_to_index(BOARD_MSG_SUBHEAD_RIGHT_ALT)
+                            ),
+                            MENU_STRING_LEFT
+                    );
+                } else {
+                    g_menu_text_column = BOARD_COL_RIGHT;
+                    menu_text_draw_string(
+                            MENU_PLANE_BOARD,
+                            (u8*)message_bank_get_text(
+                                    0, menu_text_message_id_to_index(BOARD_MSG_SUBHEAD_RIGHT)
+                            ),
+                            1
+                    );
+                }
+                break;
+            case BOARD_LINE_LEVEL_1D:
+                g_menu_text_column = BOARD_COL_LEVEL_1D;
+                menu_text_draw_string(
+                        MENU_PLANE_BOARD,
+                        (u8*)message_bank_get_text(0, menu_text_message_id_to_index(BOARD_MSG_LEVEL_1D)),
+                        1
+                );
+                g_menu_text_column = BOARD_COL_STARS;
+                menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
+                menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
+                menu_text_draw_number(MENU_PLANE_BOARD, settings->boot_args->level1_d_stars[slot]);
+                break;
+            default: {
+                int row = menu_text_message_id_to_index(BOARD_MSG_FIRST_COURSE);
+                row += board_line - BOARD_FIRST_COURSE_LINE;
+                u8* m = (u8*)(base15 + (int)settings->boot_args);
+                m += board_line - BOARD_FIRST_COURSE_LINE;
+                b8 = m[BOARD_OFFSET_STARS];
+                bc = m[BOARD_OFFSET_COINS];
+                b10 = m[BOARD_OFFSET_FIRST_STAR];
+                g_menu_text_column = BOARD_COL_COURSE;
+                menu_text_draw_string(MENU_PLANE_BOARD, (u8*)message_bank_get_text(0, row), 1);
+                g_menu_text_column = BOARD_COL_STARS;
+                menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
+                menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
+                b8 = (b8 >= BOARD_MAX_STARS_SHOWN + 1) ? BOARD_MAX_STARS_SHOWN : b8;
+                menu_text_draw_number(MENU_PLANE_BOARD, b8);
+                g_menu_text_column = BOARD_COL_RIGHT;
+                menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_COIN);
+                menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_TIMES);
+                menu_text_draw_number(MENU_PLANE_BOARD, bc);
+                if (b10 != 0)
+                    menu_text_draw_glyph(MENU_PLANE_BOARD, MENU_GLYPH_STAR);
+                break;
+            }
         }
         cursor_line += 2;
     }
 }
 
-void menu_text_scroll_record_board(int n) {
+void menu_text_scroll_record_board(int n)
+{
     volatile int z1, z2, z3, z4;
     if (n < MENU_PLANE_ROWS) {
         int b, a;
@@ -568,25 +604,40 @@ void menu_text_scroll_record_board(int n) {
         b = MENU_BOARD_ROWS - a;
         if (b >= MENU_PLANE_ROWS)
             b = MENU_PLANE_ROWS - 1;
-        MI_CpuCopyFast(g_menu_text_planes[2], g_menu_text_planes[1] + n * MENU_PLANE_ROW_WORDS, a * MENU_PLANE_ROW_BYTES);
+        MI_CpuCopyFast(
+                g_menu_text_planes[2],
+                g_menu_text_planes[1] + n * MENU_PLANE_ROW_WORDS,
+                a * MENU_PLANE_ROW_BYTES
+        );
         z1 = 0;
         MI_CpuFillFast(g_menu_text_planes[1], z1, n * MENU_PLANE_ROW_BYTES);
-        MI_CpuCopyFast(g_menu_text_planes[2] + a * MENU_PLANE_ROW_WORDS, g_menu_text_planes[0] + MENU_PLANE_ROW_WORDS,
-                       b * MENU_PLANE_ROW_BYTES);
+        MI_CpuCopyFast(
+                g_menu_text_planes[2] + a * MENU_PLANE_ROW_WORDS,
+                g_menu_text_planes[0] + MENU_PLANE_ROW_WORDS,
+                b * MENU_PLANE_ROW_BYTES
+        );
         z2 = 0;
-        MI_CpuFillFast(g_menu_text_planes[0] + (b + 1) * MENU_PLANE_ROW_WORDS, z2, (MENU_PLANE_ROWS - b) * MENU_PLANE_ROW_BYTES);
+        MI_CpuFillFast(
+                g_menu_text_planes[0] + (b + 1) * MENU_PLANE_ROW_WORDS,
+                z2,
+                (MENU_PLANE_ROWS - b) * MENU_PLANE_ROW_BYTES
+        );
     } else {
         int a = n - (MENU_PLANE_ROWS - 1);
         z4 = 0;
         MI_CpuFillFast(g_menu_text_planes[1], z4, g_menu_text_plane_sizes[1]);
         z3 = 0;
         MI_CpuFillFast(g_menu_text_planes[0], z3, a * MENU_PLANE_ROW_BYTES);
-        MI_CpuCopyFast(g_menu_text_planes[2], g_menu_text_planes[0] + a * MENU_PLANE_ROW_WORDS,
-                       (MENU_PLANE_ROWS - a) * MENU_PLANE_ROW_BYTES);
+        MI_CpuCopyFast(
+                g_menu_text_planes[2],
+                g_menu_text_planes[0] + a * MENU_PLANE_ROW_WORDS,
+                (MENU_PLANE_ROWS - a) * MENU_PLANE_ROW_BYTES
+        );
     }
 }
 
-void Ov007BootArgs::draw_sound_and_backlight_text() {
+void Ov007BootArgs::draw_sound_and_backlight_text()
+{
     int r;
     bg_screen_fill_tile_sequence(g_menu_text_source_screen, MENU_TEXT_SCREEN_ROWS, MENU_TEXT_PALETTE);
     bg_screen_fill_tile_sequence(g_menu_text_main_screen, MENU_TEXT_SCREEN_ROWS, MENU_TEXT_PALETTE);
@@ -599,7 +650,7 @@ void Ov007BootArgs::draw_sound_and_backlight_text() {
     g_menu_text_line = HEADER_SOUND_LINE;
     r = menu_text_message_id_to_index(g_sound_mode_message_ids[this->sound_mode_item]);
     r = message_bank_get_text(0, r);
-    menu_text_draw_string(0, (u8 *)r, 0);
+    menu_text_draw_string(0, (u8*)r, 0);
     g_menu_text_column = HEADER_BACKLIGHT_ON_COL;
     g_menu_text_line = HEADER_BACKLIGHT_LINE;
     if (this->backlight_on != 0) {
@@ -609,7 +660,7 @@ void Ov007BootArgs::draw_sound_and_backlight_text() {
     }
     r = menu_text_message_id_to_index(MENU_MSG_BACKLIGHT_ON);
     r = message_bank_get_text(0, r);
-    menu_text_draw_string(0, (u8 *)r, 0);
+    menu_text_draw_string(0, (u8*)r, 0);
     g_menu_text_column = HEADER_BACKLIGHT_OFF_COL;
     g_menu_text_line = HEADER_BACKLIGHT_LINE;
     r = g_menu_text_color;
@@ -620,133 +671,142 @@ void Ov007BootArgs::draw_sound_and_backlight_text() {
     }
     r = menu_text_message_id_to_index(MENU_MSG_BACKLIGHT_OFF);
     r = message_bank_get_text(0, r);
-    menu_text_draw_string(0, (u8 *)r, 0);
+    menu_text_draw_string(0, (u8*)r, 0);
 }
 
-void message_window_open(int kind) {
+void message_window_open(int kind)
+{
     switch (kind) {
-    case MSGWIN_NONE:
-        return;
-    case MSGWIN_FILES_FAILED:
-    case MSGWIN_MINIGAMES_FAILED:
-    case MSGWIN_COPY_FAILED_FILE_A:
-    case MSGWIN_COPY_FAILED_FILE_B:
-    case MSGWIN_COPY_FAILED_FILE_C:
-        g_message_window_frame->screen_x = FX32_CONST(128);
-        g_message_window_frame->screen_y = FX32_CONST(98);
-        g_message_window_frame->width = MSGWIN_NOTICE_WIDTH;
-        g_message_window_frame->height = MSGWIN_NOTICE_HEIGHT;
-        break;
-    case MSGWIN_EMPTY_FILE:
-    case MSGWIN_COPYING:
-    case MSGWIN_COPY_DONE:
-    case MSGWIN_ERASING:
-    case MSGWIN_ERASE_DONE:
-        g_message_window_frame->screen_x = FX32_CONST(128);
-        g_message_window_frame->screen_y = FX32_CONST(90);
-        g_message_window_frame->width = MSGWIN_NOTICE_WIDTH;
-        g_message_window_frame->height = MSGWIN_PROGRESS_HEIGHT;
-        g_message_window.text_line = HEADER_BACKLIGHT_LINE;
-        break;
-    case MSGWIN_COPY_CONFIRM:
-    case MSGWIN_ERASE_CONFIRM:
-        g_message_window_frame->screen_x = FX32_CONST(128);
-        g_message_window_frame->screen_y = FX32_CONST(110);
-        g_message_window_frame->width = MSGWIN_CHOICE_WIDTH;
-        g_message_window_frame->height = MSGWIN_CHOICE_HEIGHT;
-        g_message_window.text_line = HEADER_BACKLIGHT_LINE;
-        break;
+        case MSGWIN_NONE:
+            return;
+        case MSGWIN_FILES_FAILED:
+        case MSGWIN_MINIGAMES_FAILED:
+        case MSGWIN_COPY_FAILED_FILE_A:
+        case MSGWIN_COPY_FAILED_FILE_B:
+        case MSGWIN_COPY_FAILED_FILE_C:
+            g_message_window_frame->screen_x = FX32_CONST(128);
+            g_message_window_frame->screen_y = FX32_CONST(98);
+            g_message_window_frame->width = MSGWIN_NOTICE_WIDTH;
+            g_message_window_frame->height = MSGWIN_NOTICE_HEIGHT;
+            break;
+        case MSGWIN_EMPTY_FILE:
+        case MSGWIN_COPYING:
+        case MSGWIN_COPY_DONE:
+        case MSGWIN_ERASING:
+        case MSGWIN_ERASE_DONE:
+            g_message_window_frame->screen_x = FX32_CONST(128);
+            g_message_window_frame->screen_y = FX32_CONST(90);
+            g_message_window_frame->width = MSGWIN_NOTICE_WIDTH;
+            g_message_window_frame->height = MSGWIN_PROGRESS_HEIGHT;
+            g_message_window.text_line = HEADER_BACKLIGHT_LINE;
+            break;
+        case MSGWIN_COPY_CONFIRM:
+        case MSGWIN_ERASE_CONFIRM:
+            g_message_window_frame->screen_x = FX32_CONST(128);
+            g_message_window_frame->screen_y = FX32_CONST(110);
+            g_message_window_frame->width = MSGWIN_CHOICE_WIDTH;
+            g_message_window_frame->height = MSGWIN_CHOICE_HEIGHT;
+            g_message_window.text_line = HEADER_BACKLIGHT_LINE;
+            break;
     }
     g_message_window.text_line = ((const u8(*)[6])g_message_window_first_lines)[kind][g_menu_text_language];
     message_window_start(kind, OV007_WINDOW_OPENING);
     message_window_layout_frame();
 }
 
-static inline int mul_fx(int a, int b) {
+static inline int mul_fx(int a, int b)
+{
     return (((s64)a * b) >> 12);
 }
 
-void message_window_update(void) {
+void message_window_update(void)
+{
     switch (g_message_window.state) {
-    case OV007_WINDOW_OPENING:
-        if (g_message_window.text_drawn == 0) {
-            if (g_message_window.scale == 0) {
-                volatile int zero;
-                zero = 0;
-                MI_CpuFillFast(g_menu_text_planes[0], zero, g_menu_text_plane_sizes[0]);
-            } else if (g_message_window.scale >= MSGWIN_TEXT_SCALE) {
-                g_menu_text_color = MENU_TEXT_COLOR_WINDOW;
-                g_menu_text_column = MENU_PLANE_WIDTH / 2;
-                g_menu_text_line = g_message_window.text_line;
-                menu_text_draw_string(0,
-                                    (u8 *)message_bank_get_text(
-                                        0, menu_text_message_id_to_index(
-                                               g_message_window_message_ids[g_message_window.kind])),
-                                    0);
-                g_message_window.text_drawn = 1;
-                if (g_message_window.kind == MSGWIN_COPY_DONE) {
-                    menu_sound_play(MENU_SOUND_COPY_COMP);
-                } else if (g_message_window.kind == MSGWIN_ERASE_DONE) {
-                    menu_sound_play(MENU_SOUND_DEL_COMP);
+        case OV007_WINDOW_OPENING:
+            if (g_message_window.text_drawn == 0) {
+                if (g_message_window.scale == 0) {
+                    volatile int zero;
+                    zero = 0;
+                    MI_CpuFillFast(g_menu_text_planes[0], zero, g_menu_text_plane_sizes[0]);
+                } else if (g_message_window.scale >= MSGWIN_TEXT_SCALE) {
+                    g_menu_text_color = MENU_TEXT_COLOR_WINDOW;
+                    g_menu_text_column = MENU_PLANE_WIDTH / 2;
+                    g_menu_text_line = g_message_window.text_line;
+                    menu_text_draw_string(
+                            0,
+                            (u8*)message_bank_get_text(
+                                    0,
+                                    menu_text_message_id_to_index(
+                                            g_message_window_message_ids[g_message_window.kind]
+                                    )
+                            ),
+                            0
+                    );
+                    g_message_window.text_drawn = 1;
+                    if (g_message_window.kind == MSGWIN_COPY_DONE) {
+                        menu_sound_play(MENU_SOUND_COPY_COMP);
+                    } else if (g_message_window.kind == MSGWIN_ERASE_DONE) {
+                        menu_sound_play(MENU_SOUND_DEL_COMP);
+                    }
                 }
             }
-        }
-        g_message_window.scale += FX32_CONST(0.0625);
-        if (g_message_window.scale > FX32_CONST(1.0)) {
-            g_message_window.scale = FX32_CONST(1.0);
-            if (g_message_window.kind == MSGWIN_FILES_FAILED ||
-                g_message_window.kind == MSGWIN_MINIGAMES_FAILED ||
-                g_message_window.kind == MSGWIN_COPY_FAILED_FILE_A ||
-                g_message_window.kind == MSGWIN_COPY_FAILED_FILE_B ||
-                g_message_window.kind == MSGWIN_COPY_FAILED_FILE_C) {
-                g_message_window.state = OV007_WINDOW_HOLDING;
-            } else {
+            g_message_window.scale += FX32_CONST(0.0625);
+            if (g_message_window.scale > FX32_CONST(1.0)) {
+                g_message_window.scale = FX32_CONST(1.0);
+                if (g_message_window.kind == MSGWIN_FILES_FAILED
+                    || g_message_window.kind == MSGWIN_MINIGAMES_FAILED
+                    || g_message_window.kind == MSGWIN_COPY_FAILED_FILE_A
+                    || g_message_window.kind == MSGWIN_COPY_FAILED_FILE_B
+                    || g_message_window.kind == MSGWIN_COPY_FAILED_FILE_C) {
+                    g_message_window.state = OV007_WINDOW_HOLDING;
+                } else {
+                    g_message_window.state = OV007_WINDOW_SHOWN;
+                }
+            }
+            break;
+        case OV007_WINDOW_HOLDING:
+            g_message_window.timer += 1;
+            if (g_message_window.timer >= MSGWIN_HOLD_FRAMES) {
+                g_message_window.timer = 0;
                 g_message_window.state = OV007_WINDOW_SHOWN;
             }
-        }
-        break;
-    case OV007_WINDOW_HOLDING:
-        g_message_window.timer += 1;
-        if (g_message_window.timer >= MSGWIN_HOLD_FRAMES) {
-            g_message_window.timer = 0;
-            g_message_window.state = OV007_WINDOW_SHOWN;
-        }
-        break;
-    case OV007_WINDOW_SHOWN:
-        if (g_message_window.timer == 0 &&
-            (g_message_window.kind == MSGWIN_COPY_CONFIRM ||
-             g_message_window.kind == MSGWIN_ERASE_CONFIRM)) {
-            input_lock_clear(0);
-        }
-        {
-            short shown_frames = g_message_window_show_frames[g_message_window.kind];
-            if (shown_frames > 0) {
-                g_message_window.timer += 1;
-                if (g_message_window.timer >= shown_frames) {
-                    message_window_close();
+            break;
+        case OV007_WINDOW_SHOWN:
+            if (g_message_window.timer == 0
+                && (g_message_window.kind == MSGWIN_COPY_CONFIRM
+                    || g_message_window.kind == MSGWIN_ERASE_CONFIRM)) {
+                input_lock_clear(0);
+            }
+            {
+                short shown_frames = g_message_window_show_frames[g_message_window.kind];
+                if (shown_frames > 0) {
+                    g_message_window.timer += 1;
+                    if (g_message_window.timer >= shown_frames) {
+                        message_window_close();
+                    }
                 }
             }
-        }
-        break;
-    case OV007_WINDOW_CLOSING:
-        if (g_message_window.kind == MSGWIN_COPY_CONFIRM || g_message_window.kind == MSGWIN_ERASE_CONFIRM) {
-            input_lock_set(0);
-        }
-        if (g_message_window.text_drawn != 0 && g_message_window.scale <= MSGWIN_TEXT_SCALE) {
-            volatile int zero;
-            zero = 0;
-            g_message_window.text_drawn = 0;
-            MI_CpuFillFast(g_menu_text_planes[0], zero, g_menu_text_plane_sizes[0]);
-        }
-        g_message_window.scale -= FX32_CONST(0.0625);
-        if (g_message_window.scale < 0) {
-            g_message_window.scale = 0;
-            message_window_set_closed();
-        }
-        break;
-    case OV007_WINDOW_CLOSED:
-    default:
-        break;
+            break;
+        case OV007_WINDOW_CLOSING:
+            if (g_message_window.kind == MSGWIN_COPY_CONFIRM
+                || g_message_window.kind == MSGWIN_ERASE_CONFIRM) {
+                input_lock_set(0);
+            }
+            if (g_message_window.text_drawn != 0 && g_message_window.scale <= MSGWIN_TEXT_SCALE) {
+                volatile int zero;
+                zero = 0;
+                g_message_window.text_drawn = 0;
+                MI_CpuFillFast(g_menu_text_planes[0], zero, g_menu_text_plane_sizes[0]);
+            }
+            g_message_window.scale -= FX32_CONST(0.0625);
+            if (g_message_window.scale < 0) {
+                g_message_window.scale = 0;
+                message_window_set_closed();
+            }
+            break;
+        case OV007_WINDOW_CLOSED:
+        default:
+            break;
     }
 
     if (g_message_window.scale > 0) {
@@ -760,31 +820,37 @@ void message_window_update(void) {
     }
 }
 
-void message_window_close(void) {
+void message_window_close(void)
+{
     int kind = g_message_window.kind;
     g_message_window.state = OV007_WINDOW_CLOSING;
     g_message_window.timer = g_message_window_show_frames[kind];
     g_message_window.scale = FX32_CONST(1.0);
 }
 
-int message_window_get_kind(void) {
+int message_window_get_kind(void)
+{
     return g_message_window.kind;
 }
 
-void message_window_draw(void) {
+void message_window_draw(void)
+{
     g_message_window_fill->Draw();
     g_message_window_frame->Draw();
 }
 
-int message_window_is_open(void) {
+int message_window_is_open(void)
+{
     return g_message_window.state != OV007_WINDOW_CLOSED;
 }
 
-int message_window_is_shown(void) {
+int message_window_is_shown(void)
+{
     return g_message_window.state == OV007_WINDOW_SHOWN;
 }
 
-void menu_text_clear_main_plane(void) {
+void menu_text_clear_main_plane(void)
+{
     volatile int x = 0;
     MI_CpuFillFast(g_menu_text_planes[0], x, g_menu_text_plane_sizes[0]);
     g_message_window.pad_14 = 0;
@@ -832,7 +898,7 @@ extern const u8 g_message_window_first_lines[80] = {
     10, 10, 10, 10, 10, 9,  10, 10, 10, 10, 10, 10, 10, 10, 10, 9,  10, 10, 0,  0,
 };
 s32 g_menu_text_color = 14;
-Ov007MessageWindow g_message_window = {0x0, 0x4, 0x0, 0x0, 0x0, 0xffffffff, 0x0};
+Ov007MessageWindow g_message_window = { 0x0, 0x4, 0x0, 0x0, 0x0, 0xffffffff, 0x0 };
 u8 g_glyph_widths[256] = {
     7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6, 6, 6, 4, 6, 6, 5, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6,
     6, 6, 6, 6, 5, 5, 7, 4, 8, 3, 6, 6, 3, 5, 5, 5, 5, 5, 6, 6, 5, 2, 5, 5, 4, 6, 5, 5, 5, 5, 5, 5,

@@ -89,38 +89,38 @@ struct dScMgPanel_c : dScMgBase_c {
     u16 m_flip_frame[0x24];
     u16 m_anim_timer[0x24];
     u16 m_flip_delay[0x24];
-    u16 m_result_timer;     
+    u16 m_result_timer;
 
     s16 m_unused_delay;
     u16 m_delay;
-    u16 m_scroll_frames;     
+    u16 m_scroll_frames;
 
-    u8 m_past_flips[5][0xa]; 
+    u8 m_past_flips[5][0xa];
 
     u8 m_kind[0x24];
     u8 m_face[0x24];
-    u8 m_goal[0x24];    
-    u8 m_visible[0x24]; 
-    u8 m_fast_flip[0x24]; 
+    u8 m_goal[0x24];
+    u8 m_visible[0x24];
+    u8 m_fast_flip[0x24];
 
-    u8 m_flip_at[0x20];   
-    u8 m_touch_log[0x10]; 
+    u8 m_flip_at[0x20];
+    u8 m_touch_log[0x10];
 
     u8 m_flip_count;
     u8 m_clear;
     u8 m_input_state;
     u8 m_moves_used;
     u8 m_credits;
-    u8 m_credits_on;    
+    u8 m_credits_on;
     u8 m_touch_count;
     u8 m_replay_step;
-    u8 m_solved;       
+    u8 m_solved;
 
     u8 m_goal_timer;
-    u8 m_goal_frame;    
+    u8 m_goal_frame;
     u8 m_busy;
     u8 m_unused_flag;
-    u8 m_check_delay;   
+    u8 m_check_delay;
 
     void particle_draw_all();
     void particle_update_all();

@@ -37,56 +37,57 @@ extern CLPSBlock g_bc_switch_clps;
 
 extern u8 is_area_showing(s32 idx);
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-daObjBC_Switch_c *da_obj_bc_switch_c_class_init(void) {
+daObjBC_Switch_c* da_obj_bc_switch_c_class_init(void)
+{
     return new daObjBC_Switch_c();
 }
 
 extern "C" SpawnInfo<daObjBC_Switch_c> g_profile_bc_switch = {
-    da_obj_bc_switch_c_class_init,
-    0x000a,
-    0x014b,
-    0x00000002,
-    0x000c8000,
-    0x000c8000,
-    0x01000000,
-    0x01000000,
+    da_obj_bc_switch_c_class_init, 0x000a, 0x014b, 0x00000002, 0x000c8000, 0x000c8000, 0x01000000, 0x01000000,
 };
 
-void daObjBC_Switch_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *other) {
-    ((daObjBC_Switch_c *)self)->on_stood_on(other);
+void daObjBC_Switch_c::StoodOnCallback(dBgW* collider, dActor_c* self, dActor_c* other)
+{
+    ((daObjBC_Switch_c*)self)->on_stood_on(other);
 }
 
-void daObjBC_Switch_c::on_stood_on(dActor_c *other) {
+void daObjBC_Switch_c::on_stood_on(dActor_c* other)
+{
     if (!is_player_actor(other))
         return;
-    if (((daPly_c *)other)->is_ground_pounding() != 0)
+    if (((daPly_c*)other)->is_ground_pounding() != 0)
         m_pressed = 1;
 }
 
-int daObjBC_Switch_c::init_resources() {
-    void *bmd;
-    void *kcl;
+int daObjBC_Switch_c::init_resources()
+{
+    void* bmd;
+    void* kcl;
 
     bmd = dExtSimpleModel_c::load_file(da_obj_bc_switch_c_model_file);
-    m_model.set_file((BMDFile *)bmd, 1, -1);
+    m_model.set_file((BMDFile*)bmd, 1, -1);
 
     m_event_bit = param1 & OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK;
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
     kcl = dBgW_Kc::load_file(da_obj_bc_switch_c_clsn_file);
-    m_mesh_collider.set_file((KCLFile *)kcl, m_clsn_mat, OBJ_BC_SWITCH_CLSN_SCALE, m_angle.y, g_bc_switch_clps);
+    m_mesh_collider.set_file(
+            (KCLFile*)kcl, m_clsn_mat, OBJ_BC_SWITCH_CLSN_SCALE, m_angle.y, g_bc_switch_clps
+    );
 
     m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
 
     m_pressed = 0;
 
     m_stop_pos_y = m_pos.y - FX32_CONST(100);
-    m_coin_timer_seed = (param1 >> OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT) & OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK;
+    m_coin_timer_seed = (param1 >> OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT)
+            & OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK;
     m_home_area_id = m_area_id;
 
     if (m_coin_timer_seed == OBJ_BC_SWITCH_SEED_UNSET || m_coin_timer_seed == 0) {
@@ -97,7 +98,8 @@ int daObjBC_Switch_c::init_resources() {
     return 1;
 }
 
-s32 daObjBC_Switch_c::Behavior() {
+s32 daObjBC_Switch_c::Behavior()
+{
     u16 t;
 
     if (m_pressed == 1) {
@@ -141,13 +143,15 @@ s32 daObjBC_Switch_c::Behavior() {
     return 1;
 }
 
-int daObjBC_Switch_c::Render() {
+int daObjBC_Switch_c::Render()
+{
     if (m_pos.y > m_stop_pos_y)
         m_model.Render(0);
     return 1;
 }
 
-int daObjBC_Switch_c::cleanup_resources() {
+int daObjBC_Switch_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     da_obj_bc_switch_c_model_file.Release();

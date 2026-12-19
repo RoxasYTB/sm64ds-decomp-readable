@@ -44,7 +44,7 @@ extern u8 g_vs_exit_screen_active;
 extern u8 g_local_player_id;
 extern u8 g_level_clear_step;
 extern u8 g_game_mode;
-extern daPly_c *g_players[];
+extern daPly_c* g_players[];
 extern s8 g_current_minimap_id;
 extern u8 g_star_marker_types[];
 extern int g_frame_step;
@@ -55,8 +55,8 @@ extern u8 g_map_cap_icon_shown[];
 extern u8 g_map_cap_icon_characters[];
 extern u8 g_msg_box_open;
 extern s32 g_global_timer;
-extern dFdBrightness_c *g_scene_fader;
-extern dCamera_c *g_camera;
+extern dFdBrightness_c* g_scene_fader;
+extern dCamera_c* g_camera;
 extern u32 g_next_actor_update_mask;
 extern u8 g_camera_press_state[];
 extern s8 g_next_sublevel;
@@ -66,22 +66,23 @@ extern ControllerInput g_controller_inputs[];
 extern u8 g_sub_screen_layers;
 extern u8 g_map_intro_rotating;
 extern u8 g_map_intro_zooming;
-extern dActor_c *STAR_MARKERS[12];
+extern dActor_c* STAR_MARKERS[12];
 extern int g_map_cap_icon_owners[];
-extern dActor_c *g_spike_bombs[];
-extern dActor_c *g_castle_key_rabbit;
+extern dActor_c* g_spike_bombs[];
+extern dActor_c* g_castle_key_rabbit;
 extern void set_sub_bg2_offset(s32 a, s32 b);
 }
 
-static inline int is_game_mode(int mode) {
+static inline int is_game_mode(int mode)
+{
     return g_game_mode == mode;
 }
 
-extern s32 get_minimap_id(dActor_c *actor, s32 arg);
+extern s32 get_minimap_id(dActor_c* actor, s32 arg);
 extern s32 get_minimap_scale(s32 idx);
 struct MinimapDesc;
-extern void update_minimap(MinimapDesc *a, u32 b, u32 c, u32 d, u32 e);
-Vector3 *vec3_div_scalar_in_place(Vector3 *v, int s);
+extern void update_minimap(MinimapDesc* a, u32 b, u32 c, u32 d, u32 e);
+Vector3* vec3_div_scalar_in_place(Vector3* v, int s);
 
 static Vector3 s_map_screen_center(0x80000, 0, 0x60000);
 
@@ -171,10 +172,12 @@ static Vector3 s_map_screen_center(0x80000, 0, 0x60000);
 #define DMAP_BG3_PRIORITY        2
 #define DMAP_CIRCLE_BLEND_EV2    0xd
 
-dMap_c::~dMap_c() {}
+dMap_c::~dMap_c()
+{ }
 
-void dMap_c::fix_thi_painting_room_pos(Vector3 &v_) {
-    struct Vector3 *v = &v_;
+void dMap_c::fix_thi_painting_room_pos(Vector3& v_)
+{
+    struct Vector3* v = &v_;
     struct Vector3 p0, p1, out, out2;
 
     p0.x = DMAP_THI_FAR_ANCHOR_X;
@@ -225,140 +228,145 @@ void dMap_c::fix_thi_painting_room_pos(Vector3 &v_) {
 #define DMAP_ROW_17(p, tile) DMAP_ROW_16(p, tile) DMAP_TILE_STORE(p, tile, 16)
 #define DMAP_ROW_18(p, tile) DMAP_ROW_17(p, tile) DMAP_TILE_STORE(p, tile, 17)
 
-void dMap_c::update_level_specific() {
+void dMap_c::update_level_specific()
+{
     int sublevel = g_current_sublevel;
     switch (sublevel) {
-    case SUBLEVEL_BATTAN_KING_MAP: {
-        u16 *p;
-        u16 tile;
-        int i;
-        if (!is_star_collected(sublevel_to_level(sublevel), 1))
-            return;
-        if (g_current_star_id < DMAP_MIN_STAR_ID)
-            return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_BATTAN_KING_BACK);
-        tile = DMAP_BATTAN_KING_TILE;
-        for (i = 0; i < DMAP_BATTAN_KING_ROWS; i++) {
-            DMAP_ROW_4(p, tile);
-            p += DMAP_PATCH_ROW_ENTRIES;
-            tile += DMAP_TILE_SHEET_ROW;
+        case SUBLEVEL_BATTAN_KING_MAP: {
+            u16* p;
+            u16 tile;
+            int i;
+            if (!is_star_collected(sublevel_to_level(sublevel), 1))
+                return;
+            if (g_current_star_id < DMAP_MIN_STAR_ID)
+                return;
+            p = (u16*)((char*)G2S_GetBG3CharPtr() - DMAP_BATTAN_KING_BACK);
+            tile = DMAP_BATTAN_KING_TILE;
+            for (i = 0; i < DMAP_BATTAN_KING_ROWS; i++) {
+                DMAP_ROW_4(p, tile);
+                p += DMAP_PATCH_ROW_ENTRIES;
+                tile += DMAP_TILE_SHEET_ROW;
+            }
+            break;
         }
-        break;
-    }
-    case SUBLEVEL_KAIZOKU_IRIE: {
-        u16 tile;
-        int i;
-        u16 *p;
-        if (!is_star_collected(sublevel_to_level(sublevel), 1))
-            return;
-        if (g_current_star_id < DMAP_MIN_STAR_ID)
-            return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_KAIZOKU_IRIE_BACK);
-        tile = DMAP_KAIZOKU_IRIE_TILE;
-        for (i = 0; i < DMAP_KAIZOKU_IRIE_ROWS; i++) {
-            DMAP_ROW_4(p, tile);
-            p += DMAP_PATCH_ROW_ENTRIES;
-            tile += DMAP_TILE_SHEET_ROW;
+        case SUBLEVEL_KAIZOKU_IRIE: {
+            u16 tile;
+            int i;
+            u16* p;
+            if (!is_star_collected(sublevel_to_level(sublevel), 1))
+                return;
+            if (g_current_star_id < DMAP_MIN_STAR_ID)
+                return;
+            p = (u16*)((char*)G2S_GetBG3CharPtr() - DMAP_KAIZOKU_IRIE_BACK);
+            tile = DMAP_KAIZOKU_IRIE_TILE;
+            for (i = 0; i < DMAP_KAIZOKU_IRIE_ROWS; i++) {
+                DMAP_ROW_4(p, tile);
+                p += DMAP_PATCH_ROW_ENTRIES;
+                tile += DMAP_TILE_SHEET_ROW;
+            }
+            break;
         }
-        break;
-    }
-    case SUBLEVEL_WATER_LAND: {
-        u16 tile;
-        int i;
-        u16 *p;
-        if (!(g_save_block.file.flags1 & 0x204))
-            return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_WATER_LAND_BACK);
-        tile = DMAP_WATER_LAND_TILE;
-        for (i = 0; i < DMAP_WATER_LAND_ROWS; i++) {
-            DMAP_ROW_3(p, tile);
-            p += DMAP_PATCH_ROW_ENTRIES;
-            tile += DMAP_TILE_SHEET_ROW;
+        case SUBLEVEL_WATER_LAND: {
+            u16 tile;
+            int i;
+            u16* p;
+            if (!(g_save_block.file.flags1 & 0x204))
+                return;
+            p = (u16*)((char*)G2S_GetBG3CharPtr() - DMAP_WATER_LAND_BACK);
+            tile = DMAP_WATER_LAND_TILE;
+            for (i = 0; i < DMAP_WATER_LAND_ROWS; i++) {
+                DMAP_ROW_3(p, tile);
+                p += DMAP_PATCH_ROW_ENTRIES;
+                tile += DMAP_TILE_SHEET_ROW;
+            }
+            break;
         }
-        break;
-    }
-    case SUBLEVEL_MAIN_CASTLE: {
-        u16 tile;
-        int i;
-        u16 *p;
-        if (!(g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
-            return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_MAIN_CASTLE_BACK);
-        tile = DMAP_MAIN_CASTLE_TILE;
-        for (i = 0; i < DMAP_MAIN_CASTLE_ROWS; i++) {
-            DMAP_ROW_10(p, tile);
-            p += DMAP_PATCH_ROW_ENTRIES;
-            tile += DMAP_TILE_SHEET_ROW;
+        case SUBLEVEL_MAIN_CASTLE: {
+            u16 tile;
+            int i;
+            u16* p;
+            if (!(g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
+                return;
+            p = (u16*)((char*)G2S_GetBG3CharPtr() - DMAP_MAIN_CASTLE_BACK);
+            tile = DMAP_MAIN_CASTLE_TILE;
+            for (i = 0; i < DMAP_MAIN_CASTLE_ROWS; i++) {
+                DMAP_ROW_10(p, tile);
+                p += DMAP_PATCH_ROW_ENTRIES;
+                tile += DMAP_TILE_SHEET_ROW;
+            }
+            break;
         }
-        break;
-    }
-    case SUBLEVEL_CASTLE_B1: {
-        u16 tile;
-        int i;
-        u16 *p;
-        if (!(g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
-            return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_CASTLE_B1_BACK);
-        tile = DMAP_CASTLE_B1_TILE;
-        for (i = 0; i < DMAP_CASTLE_B1_ROWS; i++) {
-            DMAP_ROW_18(p, tile);
-            p += DMAP_B1_PATCH_ROW_ENTRIES;
-            tile += DMAP_TILE_SHEET_ROW;
+        case SUBLEVEL_CASTLE_B1: {
+            u16 tile;
+            int i;
+            u16* p;
+            if (!(g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
+                return;
+            p = (u16*)((char*)G2S_GetBG3CharPtr() - DMAP_CASTLE_B1_BACK);
+            tile = DMAP_CASTLE_B1_TILE;
+            for (i = 0; i < DMAP_CASTLE_B1_ROWS; i++) {
+                DMAP_ROW_18(p, tile);
+                p += DMAP_B1_PATCH_ROW_ENTRIES;
+                tile += DMAP_TILE_SHEET_ROW;
+            }
+            break;
         }
-        break;
-    }
-    case SUBLEVEL_DESERT_LAND: {
-        u16 tile;
-        int i;
-        u16 *p;
-        if (!Event::get_bit(DMAP_EVENT_WATER_GONE))
-            return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_DESERT_LAND_BACK);
-        tile = DMAP_DESERT_LAND_TILE;
-        for (i = 0; i < DMAP_DESERT_LAND_ROWS; i++) {
-            DMAP_ROW_2(p, tile);
-            p += DMAP_PATCH_ROW_ENTRIES;
-            tile += DMAP_TILE_SHEET_ROW;
+        case SUBLEVEL_DESERT_LAND: {
+            u16 tile;
+            int i;
+            u16* p;
+            if (!Event::get_bit(DMAP_EVENT_WATER_GONE))
+                return;
+            p = (u16*)((char*)G2S_GetBG3CharPtr() - DMAP_DESERT_LAND_BACK);
+            tile = DMAP_DESERT_LAND_TILE;
+            for (i = 0; i < DMAP_DESERT_LAND_ROWS; i++) {
+                DMAP_ROW_2(p, tile);
+                p += DMAP_PATCH_ROW_ENTRIES;
+                tile += DMAP_TILE_SHEET_ROW;
+            }
+            break;
         }
-        break;
-    }
-    case SUBLEVEL_TIBI_DEKA_D: {
-        u16 tile;
-        int i;
-        u16 *p;
-        if (!Event::get_bit(DMAP_EVENT_WATER_GONE))
-            return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_TIBI_DEKA_D_BACK);
-        tile = DMAP_TIBI_DEKA_D_TILE;
-        for (i = 0; i < DMAP_TIBI_DEKA_D_ROWS; i++) {
-            DMAP_ROW_2(p, tile);
-            p += DMAP_PATCH_ROW_ENTRIES;
-            tile += DMAP_TILE_SHEET_ROW;
+        case SUBLEVEL_TIBI_DEKA_D: {
+            u16 tile;
+            int i;
+            u16* p;
+            if (!Event::get_bit(DMAP_EVENT_WATER_GONE))
+                return;
+            p = (u16*)((char*)G2S_GetBG3CharPtr() - DMAP_TIBI_DEKA_D_BACK);
+            tile = DMAP_TIBI_DEKA_D_TILE;
+            for (i = 0; i < DMAP_TIBI_DEKA_D_ROWS; i++) {
+                DMAP_ROW_2(p, tile);
+                p += DMAP_PATCH_ROW_ENTRIES;
+                tile += DMAP_TILE_SHEET_ROW;
+            }
+            break;
         }
-        break;
-    }
-    case SUBLEVEL_TIBI_DEKA_T: {
-        u16 *p;
-        if (!Event::get_bit(DMAP_EVENT_WATER_GONE))
-            return;
-        p = (u16 *)((int)G2S_GetBG3CharPtr() - DMAP_TIBI_DEKA_T_BACK);
-        DMAP_ROW_2(p, DMAP_TIBI_DEKA_T_TILE);
-        break;
-    }
+        case SUBLEVEL_TIBI_DEKA_T: {
+            u16* p;
+            if (!Event::get_bit(DMAP_EVENT_WATER_GONE))
+                return;
+            p = (u16*)((int)G2S_GetBG3CharPtr() - DMAP_TIBI_DEKA_T_BACK);
+            DMAP_ROW_2(p, DMAP_TIBI_DEKA_T_TILE);
+            break;
+        }
     }
 }
 
-s32 dMap_c::cleanup_resources() {
+s32 dMap_c::cleanup_resources()
+{
     return 1;
 }
 
-void dMap_c::on_pending_destroy() {}
+void dMap_c::on_pending_destroy()
+{ }
 
-static inline int IsVsMode(void) {
+static inline int IsVsMode(void)
+{
     return g_game_mode == 1;
 }
 
-int dMap_c::Render() {
+int dMap_c::Render()
+{
     u8 flag20c = g_level_clear_screen_active;
     u8 flag2c4 = g_game_paused;
     u8 flag294 = g_vs_exit_screen_active;
@@ -366,13 +374,17 @@ int dMap_c::Render() {
     int j;
     u8 idx = g_local_player_id;
 
-    if ((u8)(flag294 | (flag2c4 | flag20c)) == 0 ||
-        !(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
-        (flag20c != 0 && g_level_clear_step < DMAP_LEVEL_CLEAR_STEP_MENU)) {
-        daPly_c *player = g_players[idx];
+    if ((u8)(flag294 | (flag2c4 | flag20c)) == 0 || !(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)
+        || (flag20c != 0 && g_level_clear_step < DMAP_LEVEL_CLEAR_STEP_MENU)) {
+        daPly_c* player = g_players[idx];
         if (IsVsMode()) {
-            OAM::render_sub(OAM::MM_VS_PLAYER_ICONS[player->param1 + idx * 4],
-                           this->m_player_icon_x[idx], this->m_player_icon_y[idx], -1, DMAP_ICON_PRIORITY);
+            OAM::render_sub(
+                    OAM::MM_VS_PLAYER_ICONS[player->param1 + idx * 4],
+                    this->m_player_icon_x[idx],
+                    this->m_player_icon_y[idx],
+                    -1,
+                    DMAP_ICON_PRIORITY
+            );
             {
                 u16 ang = this->m_angle + (DMAP_ARROW_ANGLE(player->m_angle.y));
                 s16 cs = FX_CosIdx((u16)(s16)ang >> 4);
@@ -381,8 +393,16 @@ int dMap_c::Render() {
                 this->m_arrow_matrix_b = (s16)FX_MUL(sn, this->m_arrow_scale);
                 this->m_arrow_matrix_c = -this->m_arrow_matrix_b;
                 this->m_arrow_matrix_d = this->m_arrow_matrix_a;
-                OAM::Render(1, &OAM::MM_ARROW, this->m_player_icon_x[idx], this->m_player_icon_y[idx], -1,
-                            DMAP_ICON_PRIORITY, this->m_arrow_scale, ang);
+                OAM::Render(
+                        1,
+                        &OAM::MM_ARROW,
+                        this->m_player_icon_x[idx],
+                        this->m_player_icon_y[idx],
+                        -1,
+                        DMAP_ICON_PRIORITY,
+                        this->m_arrow_scale,
+                        ang
+                );
             }
             {
                 for (i = 0, j = 0; i < DMAP_PLAYERS; i++, j += DMAP_PLAYERS) {
@@ -393,8 +413,12 @@ int dMap_c::Render() {
                             if (ICON_X_VISIBLE(x)) {
                                 if (g_current_minimap_id == this->m_player_map_i_ds[i]) {
                                     OAM::render_sub(
-                                        OAM::MM_VS_PLAYER_ICONS_S[j + g_players[i]->param1], x, y,
-                                        -1, DMAP_ICON_PRIORITY);
+                                            OAM::MM_VS_PLAYER_ICONS_S[j + g_players[i]->param1],
+                                            x,
+                                            y,
+                                            -1,
+                                            DMAP_ICON_PRIORITY
+                                    );
                                 }
                             }
                         }
@@ -411,8 +435,13 @@ int dMap_c::Render() {
                         icon = player->m_character * DMAP_ICONS_PER_CHARACTER + DMAP_ICON_NO_CAP;
                     else
                         icon = player->param1 + player->m_character * DMAP_ICONS_PER_CHARACTER;
-                    OAM::render_sub(OAM::MM_PLAYER_ICONS[icon], this->m_player_icon_x[idx],
-                                   this->m_player_icon_y[idx], -1, DMAP_ICON_PRIORITY);
+                    OAM::render_sub(
+                            OAM::MM_PLAYER_ICONS[icon],
+                            this->m_player_icon_x[idx],
+                            this->m_player_icon_y[idx],
+                            -1,
+                            DMAP_ICON_PRIORITY
+                    );
                 }
                 if (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) {
                     u8 s = this->m_arrow_type;
@@ -429,8 +458,16 @@ int dMap_c::Render() {
                             this->m_arrow_matrix_b = (s16)FX_MUL(sn, this->m_arrow_scale);
                             this->m_arrow_matrix_c = -this->m_arrow_matrix_b;
                             this->m_arrow_matrix_d = this->m_arrow_matrix_a;
-                            OAM::Render(1, &OAM::MM_ARROW, this->m_player_icon_x[idx],
-                                        this->m_player_icon_y[idx], -1, DMAP_ICON_PRIORITY, this->m_arrow_scale, ang);
+                            OAM::Render(
+                                    1,
+                                    &OAM::MM_ARROW,
+                                    this->m_player_icon_x[idx],
+                                    this->m_player_icon_y[idx],
+                                    -1,
+                                    DMAP_ICON_PRIORITY,
+                                    this->m_arrow_scale,
+                                    ang
+                            );
                         }
                     }
                 }
@@ -438,7 +475,7 @@ int dMap_c::Render() {
         }
 
         {
-            u8 *p = g_star_marker_types;
+            u8* p = g_star_marker_types;
             for (i = 0; i < DMAP_STARS_SHOWN; p++, i++) {
                 s8 lvl = this->m_star_map_i_ds[i];
                 if (lvl >= 0) {
@@ -460,7 +497,9 @@ int dMap_c::Render() {
                                     if (ICON_Y_VISIBLE(y)) {
                                         int x = this->m_star_icon_x[i];
                                         if (ICON_X_VISIBLE(x)) {
-                                            OAM::render_sub(OAM::MM_STAR_MARKERS[icon], x, y, -1, DMAP_ICON_PRIORITY);
+                                            OAM::render_sub(
+                                                    OAM::MM_STAR_MARKERS[icon], x, y, -1, DMAP_ICON_PRIORITY
+                                            );
                                         }
                                     }
                                 }
@@ -470,8 +509,15 @@ int dMap_c::Render() {
                         }
                     } else {
                         if (g_show_red_coin_markers != 0) {
-                            OAM::Render(true, &OAM::MM_RED_COIN, this->m_star_icon_x[i],
-                                        this->m_star_icon_y[i], -1, DMAP_ICON_PRIORITY, 0);
+                            OAM::Render(
+                                    true,
+                                    &OAM::MM_RED_COIN,
+                                    this->m_star_icon_x[i],
+                                    this->m_star_icon_y[i],
+                                    -1,
+                                    DMAP_ICON_PRIORITY,
+                                    0
+                            );
                         }
                     }
                 } else {
@@ -481,9 +527,9 @@ int dMap_c::Render() {
         }
 
         {
-            u8 *p1 = g_map_cap_icon_shown;
-            u8 *p2 = g_map_cap_icon_characters;
-            OamAttr **tbl = IsVsMode() ? OAM::MM_VS_CAP_ICONS : OAM::MM_CAP_ICONS;
+            u8* p1 = g_map_cap_icon_shown;
+            u8* p2 = g_map_cap_icon_characters;
+            OamAttr** tbl = IsVsMode() ? OAM::MM_VS_CAP_ICONS : OAM::MM_CAP_ICONS;
             for (i = 0; i < DMAP_CAP_ICONS; i++, p1++, p2++) {
                 if (*p1 != 0) {
                     if (g_current_minimap_id == this->m_cap_map_i_ds[i]) {
@@ -499,15 +545,23 @@ int dMap_c::Render() {
             }
         }
 
-        if (!(g_save_block.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN) && (g_save_block.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)) {
+        if (!(g_save_block.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN)
+            && (g_save_block.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)) {
             this->m_star_key_blink_timer += 1;
             if (this->m_star_key_blink_timer >= DMAP_STAR_KEY_BLINK_FRAMES)
                 this->m_star_key_blink_timer = 0;
             if (this->m_star_key_map_id >= 0) {
                 if (g_msg_box_open == 0 || !(g_global_timer & DMAP_MSGBOX_BLINK_BIT)) {
                     int sel = this->m_star_key_blink_timer < DMAP_STAR_KEY_LIT_FRAMES;
-                    OAM::Render(true, OAM::MM_STAR_KEYS[sel], this->m_star_key_icon_x,
-                                this->m_star_key_icon_y, -1, DMAP_ICON_PRIORITY, 0);
+                    OAM::Render(
+                            true,
+                            OAM::MM_STAR_KEYS[sel],
+                            this->m_star_key_icon_x,
+                            this->m_star_key_icon_y,
+                            -1,
+                            DMAP_ICON_PRIORITY,
+                            0
+                    );
                 }
             }
         }
@@ -528,12 +582,13 @@ int dMap_c::Render() {
     return 1;
 }
 
-s32 dMap_c::Behavior() {
-    dActor_c *focus;
+s32 dMap_c::Behavior()
+{
+    dActor_c* focus;
     Vector3 mini_pos, focus_pos, clamped_world, player_pos, scroll_delta;
-    Vector3 *focus_pos_src;
-    daPly_c *player;
-    dCamera_c *cam;
+    Vector3* focus_pos_src;
+    daPly_c* player;
+    dCamera_c* cam;
     u32 flags_or;
     s32 i;
 
@@ -541,9 +596,9 @@ s32 dMap_c::Behavior() {
     player = g_players[g_local_player_id];
     focus = 0;
 
-    if (g_scene_fader->is_at_start() != 0 && !(g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAGE_ENDING) &&
-        g_transition_fader == 0 && g_camera_press_state[g_local_player_id] == 0 &&
-        player->get_camera_zoom_state() != 1) {
+    if (g_scene_fader->is_at_start() != 0 && !(g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAGE_ENDING)
+        && g_transition_fader == 0 && g_camera_press_state[g_local_player_id] == 0
+        && player->get_camera_zoom_state() != 1) {
         u8 touching;
 
         if (this->m_touch_circle_timer != 0) {
@@ -551,23 +606,38 @@ s32 dMap_c::Behavior() {
         }
 
         flags_or = g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active;
-        if (!(u8)flags_or && g_next_sublevel < 0 && g_game_over_screen_active == 0 && g_vs_exiting_course == 0 &&
-            g_msg_box_open == 0 &&
-            ((touching = g_controller_inputs[g_active_player_slot].touching) != 0 ||
-             this->m_touch_circle_timer != 0)) {
+        if (!(u8)flags_or && g_next_sublevel < 0 && g_game_over_screen_active == 0 && g_vs_exiting_course == 0
+            && g_msg_box_open == 0
+            && ((touching = g_controller_inputs[g_active_player_slot].touching) != 0
+                || this->m_touch_circle_timer != 0)) {
             g_sub_screen_layers |= DISPLAY_LAYER_BG2;
             if (touching != 0) {
                 this->m_touch_circle_timer = DMAP_TOUCH_CIRCLE_FRAMES;
-                set_sub_bg2_offset(DMAP_CIRCLE_CENTER_X - g_controller_inputs[g_active_player_slot].tx,
-                                DMAP_CIRCLE_CENTER_Y - g_controller_inputs[g_active_player_slot].ty);
+                set_sub_bg2_offset(
+                        DMAP_CIRCLE_CENTER_X - g_controller_inputs[g_active_player_slot].tx,
+                        DMAP_CIRCLE_CENTER_Y - g_controller_inputs[g_active_player_slot].ty
+                );
             }
-            G2S_SetBlendAlpha(GX_PLANEMASK_BG2, GX_PLANEMASK_BG3 | DMAP_PLANEMASK_BACKDROP, DMAP_CIRCLE_BLEND_EV1, DMAP_CIRCLE_BLEND_EV2);
+            G2S_SetBlendAlpha(
+                    GX_PLANEMASK_BG2,
+                    GX_PLANEMASK_BG3 | DMAP_PLANEMASK_BACKDROP,
+                    DMAP_CIRCLE_BLEND_EV1,
+                    DMAP_CIRCLE_BLEND_EV2
+            );
             if (g_controller_inputs[g_active_player_slot].mode != CONTROLLER_MODE_DUAL_HAND)
-                G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16,
-                                      GX_BG_SCRBASE_0x9800, GX_BG_CHARBASE_0x00000);
+                G2S_SetBG2ControlText(
+                        GX_BG_SCRSIZE_TEXT_512x256,
+                        GX_BG_COLORMODE_16,
+                        GX_BG_SCRBASE_0x9800,
+                        GX_BG_CHARBASE_0x00000
+                );
             else
-                G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16,
-                                      GX_BG_SCRBASE_0xa800, GX_BG_CHARBASE_0x00000);
+                G2S_SetBG2ControlText(
+                        GX_BG_SCRSIZE_TEXT_512x256,
+                        GX_BG_COLORMODE_16,
+                        GX_BG_SCRBASE_0xa800,
+                        GX_BG_CHARBASE_0x00000
+                );
         } else {
             if (IsVsMode() || (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
                 g_sub_screen_layers &= ~DISPLAY_LAYER_BG2;
@@ -584,12 +654,14 @@ s32 dMap_c::Behavior() {
     }
 
     if (cam != 0) {
-        if ((sublevel_to_level(g_current_sublevel) == COURSE_CASTLE && g_current_sublevel != SUBLEVEL_MAIN_CASTLE &&
-             g_current_sublevel != SUBLEVEL_VS_MAIN && g_current_sublevel != SUBLEVEL_MAIN_GARDEN) ||
-            sublevel_to_level(g_current_sublevel) == COURSE_TERESA_HOUSE ||
-            (sublevel_to_level(g_current_sublevel) == COURSE_EX_LUIGI && g_current_sublevel == SUBLEVEL_EX_L_MAP) ||
-            (is_game_mode(0) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 &&
-             this->m_in_intro_cutscene == 0)) {
+        if ((sublevel_to_level(g_current_sublevel) == COURSE_CASTLE
+             && g_current_sublevel != SUBLEVEL_MAIN_CASTLE && g_current_sublevel != SUBLEVEL_VS_MAIN
+             && g_current_sublevel != SUBLEVEL_MAIN_GARDEN)
+            || sublevel_to_level(g_current_sublevel) == COURSE_TERESA_HOUSE
+            || (sublevel_to_level(g_current_sublevel) == COURSE_EX_LUIGI
+                && g_current_sublevel == SUBLEVEL_EX_L_MAP)
+            || (is_game_mode(0) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0
+                && this->m_in_intro_cutscene == 0)) {
             this->m_angle = 0;
         } else if (this->m_in_intro_cutscene != 0) {
             if (g_map_intro_rotating != 0) {
@@ -597,7 +669,9 @@ s32 dMap_c::Behavior() {
                 if ((u16)this->m_angle >= DEG(180))
                     g_map_intro_rotating = 0;
             }
-        } else if (g_msg_box_open == 0 && !(cam->m_flags & (CAMERA_FLAG_TALK_RESTORE | CAMERA_FLAG_TALK_SAVED)) && !(cam->m_flags & CAMERA_FLAG_SCRIPT_HOLD)) {
+        } else if (g_msg_box_open == 0
+                   && !(cam->m_flags & (CAMERA_FLAG_TALK_RESTORE | CAMERA_FLAG_TALK_SAVED))
+                   && !(cam->m_flags & CAMERA_FLAG_SCRIPT_HOLD)) {
             this->m_angle = (cam->m_angle_y & 0xffe0);
         }
         focus = cam->m_target_player;
@@ -638,24 +712,28 @@ s32 dMap_c::Behavior() {
         this->m_bg_matrix_c = -this->m_bg_matrix_b;
         this->m_bg_matrix_d = this->m_bg_matrix_a;
         this->m_map_center_world = this->m_map_origin;
-        this->m_map_center_x = this->m_map_center_offset +
-                            ((FX_MUL(this->m_map_center_world.x, this->m_scale) + FX32_CONST(0.5)) >> 12);
-        this->m_map_center_y = this->m_map_center_offset +
-                            ((FX_MUL(this->m_map_center_world.z, this->m_scale) + FX32_CONST(0.5)) >> 12);
+        this->m_map_center_x = this->m_map_center_offset
+                + ((FX_MUL(this->m_map_center_world.x, this->m_scale) + FX32_CONST(0.5)) >> 12);
+        this->m_map_center_y = this->m_map_center_offset
+                + ((FX_MUL(this->m_map_center_world.z, this->m_scale) + FX32_CONST(0.5)) >> 12);
 
         focus_pos_src = &focus->m_pos;
         focus_pos = *focus_pos_src;
         fix_thi_painting_room_pos(focus_pos);
-        get_pos_on_minimap(&focus_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle,
-                        &mini_pos);
+        get_pos_on_minimap(
+                &focus_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle, &mini_pos
+        );
         {
             s32 p = g_local_player_id;
             this->m_player_icon_x[p] = (mini_pos.x + FX32_CONST(0.5)) >> 12;
             this->m_player_icon_y[p] = (mini_pos.z + FX32_CONST(0.5)) >> 12;
 
-            if ((sublevel_to_level(g_current_sublevel) == COURSE_CASTLE &&
-                 (g_current_sublevel != SUBLEVEL_MAIN_CASTLE || (g_current_sublevel != SUBLEVEL_VS_MAIN && g_current_sublevel != SUBLEVEL_MAIN_GARDEN))) ||
-                (sublevel_to_level(g_current_sublevel) == COURSE_EX_LUIGI && g_current_sublevel == SUBLEVEL_EX_L_MAP)) {
+            if ((sublevel_to_level(g_current_sublevel) == COURSE_CASTLE
+                 && (g_current_sublevel != SUBLEVEL_MAIN_CASTLE
+                     || (g_current_sublevel != SUBLEVEL_VS_MAIN && g_current_sublevel != SUBLEVEL_MAIN_GARDEN)
+                 ))
+                || (sublevel_to_level(g_current_sublevel) == COURSE_EX_LUIGI
+                    && g_current_sublevel == SUBLEVEL_EX_L_MAP)) {
                 if (this->m_player_icon_x[p] < DMAP_SMALL_BOX_LEFT) {
                     mini_pos.x = FX32_CONST(DMAP_SMALL_BOX_LEFT);
                 } else if (this->m_player_icon_x[p] > DMAP_SMALL_BOX_RIGHT) {
@@ -680,22 +758,28 @@ s32 dMap_c::Behavior() {
             }
         }
 
-        get_pos_from_minimap_pos(mini_pos, this->m_map_center_world, this->m_current_scale, this->m_angle,
-                             clamped_world);
+        get_pos_from_minimap_pos(
+                mini_pos, this->m_map_center_world, this->m_current_scale, this->m_angle, clamped_world
+        );
         vec3_sub(&scroll_delta, &focus_pos, &clamped_world);
         VEC_Add(&this->m_map_center_world, &scroll_delta, &this->m_map_center_world);
-        this->m_map_center_x = this->m_map_center_offset +
-                            ((FX_MUL(this->m_map_center_world.x, this->m_scale) + FX32_CONST(0.5)) >> 12);
-        this->m_map_center_y = this->m_map_center_offset +
-                            ((FX_MUL(this->m_map_center_world.z, this->m_scale) + FX32_CONST(0.5)) >> 12);
+        this->m_map_center_x = this->m_map_center_offset
+                + ((FX_MUL(this->m_map_center_world.x, this->m_scale) + FX32_CONST(0.5)) >> 12);
+        this->m_map_center_y = this->m_map_center_offset
+                + ((FX_MUL(this->m_map_center_world.z, this->m_scale) + FX32_CONST(0.5)) >> 12);
 
         for (i = 0; i < DMAP_PLAYERS; i++) {
-            daPly_c *o = g_players[i];
+            daPly_c* o = g_players[i];
             if (o != 0) {
-                player_pos = *(Vector3 *)((int)&o->m_pos);
+                player_pos = *(Vector3*)((int)&o->m_pos);
                 fix_thi_painting_room_pos(player_pos);
-                get_pos_on_minimap(&player_pos, &this->m_map_center_world, this->m_current_scale,
-                                this->m_angle, &mini_pos);
+                get_pos_on_minimap(
+                        &player_pos,
+                        &this->m_map_center_world,
+                        this->m_current_scale,
+                        this->m_angle,
+                        &mini_pos
+                );
                 this->m_player_icon_x[i] = (mini_pos.x + FX32_CONST(0.5)) >> 12;
                 this->m_player_icon_y[i] = (mini_pos.z + FX32_CONST(0.5)) >> 12;
                 if (i != g_local_player_id)
@@ -708,10 +792,11 @@ s32 dMap_c::Behavior() {
         }
 
         for (i = 0; i < DMAP_STARS_SHOWN; i++) {
-            dActor_c *o = STAR_MARKERS[i];
+            dActor_c* o = STAR_MARKERS[i];
             if (o != 0) {
-                get_pos_on_minimap(&o->m_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle,
-                                &mini_pos);
+                get_pos_on_minimap(
+                        &o->m_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle, &mini_pos
+                );
                 this->m_star_icon_x[i] = (mini_pos.x + FX32_CONST(0.5)) >> 12;
                 this->m_star_icon_y[i] = (mini_pos.z + FX32_CONST(0.5)) >> 12;
                 if (g_star_marker_types[i] != DMAP_STAR_MARKER_RED_COIN)
@@ -724,10 +809,11 @@ s32 dMap_c::Behavior() {
         }
 
         for (i = 0; i < DMAP_CAP_ICONS; i++) {
-            dActor_c *o = (dActor_c *)g_map_cap_icon_owners[i];
+            dActor_c* o = (dActor_c*)g_map_cap_icon_owners[i];
             if (o != 0) {
-                get_pos_on_minimap(&o->m_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle,
-                                &mini_pos);
+                get_pos_on_minimap(
+                        &o->m_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle, &mini_pos
+                );
                 this->m_cap_icon_x[i] = (mini_pos.x + FX32_CONST(0.5)) >> 12;
                 this->m_cap_icon_y[i] = (mini_pos.z + FX32_CONST(0.5)) >> 12;
                 this->m_cap_map_i_ds[i] = get_minimap_id(o, -1);
@@ -736,13 +822,15 @@ s32 dMap_c::Behavior() {
             }
         }
 
-        if (!(g_save_block.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN) && (g_save_block.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)) {
-            dActor_c *o = g_castle_key_rabbit;
+        if (!(g_save_block.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN)
+            && (g_save_block.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)) {
+            dActor_c* o = g_castle_key_rabbit;
             if (o == 0) {
                 this->m_star_key_map_id = -1;
             } else {
-                get_pos_on_minimap(&o->m_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle,
-                                &mini_pos);
+                get_pos_on_minimap(
+                        &o->m_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle, &mini_pos
+                );
                 this->m_star_key_icon_x = (mini_pos.x + FX32_CONST(0.5)) >> 12;
                 this->m_star_key_icon_y = (mini_pos.z + FX32_CONST(0.5)) >> 12;
                 this->m_star_key_map_id = 1;
@@ -750,10 +838,11 @@ s32 dMap_c::Behavior() {
         }
 
         for (i = 0; i < DMAP_SPIKE_BOMBS; i++) {
-            dActor_c *o = g_spike_bombs[i];
+            dActor_c* o = g_spike_bombs[i];
             if (o != 0) {
-                get_pos_on_minimap(&o->m_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle,
-                                &mini_pos);
+                get_pos_on_minimap(
+                        &o->m_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle, &mini_pos
+                );
                 this->m_spike_bomb_icon_x[i] = (mini_pos.x + FX32_CONST(0.5)) >> 12;
                 this->m_spike_bomb_icon_y[i] = (mini_pos.z + FX32_CONST(0.5)) >> 12;
                 this->m_spike_bomb_map_i_ds[i] = o->m_area_id;
@@ -765,16 +854,21 @@ s32 dMap_c::Behavior() {
 
     {
         s32 id = get_minimap_id(focus, g_current_minimap_id);
-        if (id != g_current_minimap_id && id < 0x10)  {
+        if (id != g_current_minimap_id && id < 0x10) {
             if (id >= 0) {
-                if ((sublevel_to_level(g_current_sublevel) == COURSE_CASTLE && g_current_sublevel != SUBLEVEL_MAIN_CASTLE &&
-                     g_current_sublevel != SUBLEVEL_VS_MAIN && g_current_sublevel != SUBLEVEL_MAIN_GARDEN) ||
-                    sublevel_to_level(g_current_sublevel) == COURSE_TERESA_HOUSE ||
-                    (sublevel_to_level(g_current_sublevel) == COURSE_EX_LUIGI && g_current_sublevel == SUBLEVEL_EX_L_MAP) ||
-                    sublevel_to_level(g_current_sublevel) == -1)
-                    REG_DB_BG3CNT = ((DMAP_MAP_SCREEN_BASE_BLOCKS - id) << 8) | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | (DMAP_BG3CNT_EXT_PLTT | DMAP_BG3CNT_CHAR_BASE));
+                if ((sublevel_to_level(g_current_sublevel) == COURSE_CASTLE
+                     && g_current_sublevel != SUBLEVEL_MAIN_CASTLE && g_current_sublevel != SUBLEVEL_VS_MAIN
+                     && g_current_sublevel != SUBLEVEL_MAIN_GARDEN)
+                    || sublevel_to_level(g_current_sublevel) == COURSE_TERESA_HOUSE
+                    || (sublevel_to_level(g_current_sublevel) == COURSE_EX_LUIGI
+                        && g_current_sublevel == SUBLEVEL_EX_L_MAP)
+                    || sublevel_to_level(g_current_sublevel) == -1)
+                    REG_DB_BG3CNT = ((DMAP_MAP_SCREEN_BASE_BLOCKS - id) << 8)
+                            | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP)
+                               | (DMAP_BG3CNT_EXT_PLTT | DMAP_BG3CNT_CHAR_BASE));
                 else
-                    REG_DB_BG3CNT = ((DMAP_MAP_SCREEN_BASE_BLOCKS - id) << 8) | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | DMAP_BG3CNT_CHAR_BASE);
+                    REG_DB_BG3CNT = ((DMAP_MAP_SCREEN_BASE_BLOCKS - id) << 8)
+                            | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | DMAP_BG3CNT_CHAR_BASE);
                 g_sub_screen_layers |= DISPLAY_LAYER_BG3;
             } else {
                 g_sub_screen_layers &= ~DISPLAY_LAYER_BG3;
@@ -785,44 +879,52 @@ s32 dMap_c::Behavior() {
         }
     }
 
-    update_minimap((MinimapDesc *)&this->m_bg_matrix_a, this->m_map_center_x, this->m_map_center_y,
-                  this->m_map_center_x - 0x80, this->m_map_center_y - 0x60);
+    update_minimap(
+            (MinimapDesc*)&this->m_bg_matrix_a,
+            this->m_map_center_x,
+            this->m_map_center_y,
+            this->m_map_center_x - 0x80,
+            this->m_map_center_y - 0x60
+    );
     return 1;
 }
 
 int get_minimap_tiles_file(void);
 extern "C" {
-void *load_file(int handle);
-void decompress_lz16(void *src, void *dst);
+void* load_file(int handle);
+void decompress_lz16(void* src, void* dst);
 }
 
-extern "C" void deallocate(void *ptr);
+extern "C" void deallocate(void* ptr);
 int get_minimap_palette_file(void);
 
 int get_level_minimap_scale(void);
 extern "C" {
 extern u8 g_num_minimap_tile_objs;
-extern u16 *g_minimap_tile_objs;
+extern u16* g_minimap_tile_objs;
 extern s32 g_running_kuppa_script;
 }
 
-static inline int is_kuppa_script_running() {
+static inline int is_kuppa_script_running()
+{
     return g_running_kuppa_script != 0;
 }
 
-int dMap_c::init_resources() {
-    u16 *p;
+int dMap_c::init_resources()
+{
+    u16* p;
     s32 i;
 
     G2S_SetBG3Priority(DMAP_BG3_PRIORITY);
-    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
-                          GX_BG_CHARBASE_0x10000);
+    G2S_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800, GX_BG_CHARBASE_0x10000
+    );
     G2S_BG3Mosaic(0);
 
     {
         int id1 = get_minimap_tiles_file();
         if (id1 != 0) {
-            void *f1 = load_file(id1);
+            void* f1 = load_file(id1);
             decompress_lz16(f1, G2S_GetBG3CharPtr());
             deallocate(f1);
         }
@@ -831,7 +933,7 @@ int dMap_c::init_resources() {
     {
         int id2 = get_minimap_palette_file();
         if (id2 != 0) {
-            void *f2 = load_file(id2);
+            void* f2 = load_file(id2);
             GXS_BeginLoadBGExtPltt();
             GXS_LoadBGExtPltt(f2, DMAP_BG_EXT_PLTT_SLOT3, DMAP_BG_PLTT_BYTES);
             GXS_EndLoadBGExtPltt();
@@ -843,9 +945,13 @@ int dMap_c::init_resources() {
     p = g_minimap_tile_objs;
     for (i = 0; i < g_num_minimap_tile_objs; i++) {
         if (*p != 0) {
-            void *f3 = load_file(*p);
+            void* f3 = load_file(*p);
 
-            decompress_lz16(f3, (char *)G2S_GetBG3ScrPtr() - i * sizeof(u16[DMAP_SCREEN_BLOCK_SIDE][DMAP_SCREEN_BLOCK_SIDE]));
+            decompress_lz16(
+                    f3,
+                    (char*)G2S_GetBG3ScrPtr()
+                            - i * sizeof(u16[DMAP_SCREEN_BLOCK_SIDE][DMAP_SCREEN_BLOCK_SIDE])
+            );
             deallocate(f3);
         }
         p++;
@@ -860,12 +966,17 @@ int dMap_c::init_resources() {
     g_current_minimap_id = get_minimap_id(g_players[g_local_player_id], -1);
 
     if (g_current_minimap_id >= 0) {
-        if ((sublevel_to_level(g_current_sublevel) == COURSE_CASTLE && g_current_sublevel != SUBLEVEL_MAIN_CASTLE &&
-             g_current_sublevel != SUBLEVEL_VS_MAIN && g_current_sublevel != SUBLEVEL_MAIN_GARDEN) ||
-            sublevel_to_level(g_current_sublevel) == COURSE_TERESA_HOUSE ||
-            (sublevel_to_level(g_current_sublevel) == COURSE_EX_LUIGI && g_current_sublevel == SUBLEVEL_EX_L_MAP) ||
-            sublevel_to_level(g_current_sublevel) == -1) {
-            REG_DB_BG3CNT = (((DMAP_MAP_SCREEN_BASE_BLOCKS - g_current_minimap_id) << 8) | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | (DMAP_BG3CNT_EXT_PLTT | DMAP_BG3CNT_CHAR_BASE)));
+        if ((sublevel_to_level(g_current_sublevel) == COURSE_CASTLE
+             && g_current_sublevel != SUBLEVEL_MAIN_CASTLE && g_current_sublevel != SUBLEVEL_VS_MAIN
+             && g_current_sublevel != SUBLEVEL_MAIN_GARDEN)
+            || sublevel_to_level(g_current_sublevel) == COURSE_TERESA_HOUSE
+            || (sublevel_to_level(g_current_sublevel) == COURSE_EX_LUIGI
+                && g_current_sublevel == SUBLEVEL_EX_L_MAP)
+            || sublevel_to_level(g_current_sublevel) == -1) {
+            REG_DB_BG3CNT
+                    = (((DMAP_MAP_SCREEN_BASE_BLOCKS - g_current_minimap_id) << 8)
+                       | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | (DMAP_BG3CNT_EXT_PLTT | DMAP_BG3CNT_CHAR_BASE))
+                    );
             m_map_width = DMAP_BIG_MAP_WIDTH;
             m_map_center_offset = DMAP_BIG_MAP_WIDTH / 2;
 
@@ -873,8 +984,9 @@ int dMap_c::init_resources() {
                 m_map_origin.x = FX32_CONST(600);
                 m_map_origin.y = 0;
                 m_map_origin.z = FX32_CONST(100);
-            } else if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE && g_current_sublevel != SUBLEVEL_MAIN_CASTLE &&
-                       g_current_sublevel != SUBLEVEL_VS_MAIN && g_current_sublevel != SUBLEVEL_MAIN_GARDEN) {
+            } else if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE
+                       && g_current_sublevel != SUBLEVEL_MAIN_CASTLE && g_current_sublevel != SUBLEVEL_VS_MAIN
+                       && g_current_sublevel != SUBLEVEL_MAIN_GARDEN) {
                 m_map_origin.x = -FX32_CONST(700);
                 m_map_origin.y = 0;
                 m_map_origin.z = -FX32_CONST(700);
@@ -886,7 +998,9 @@ int dMap_c::init_resources() {
             }
             m_arrow_type = DMAP_ARROW_FIXED_MAP;
         } else {
-            REG_DB_BG3CNT = (((DMAP_MAP_SCREEN_BASE_BLOCKS - g_current_minimap_id) << 8) | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | DMAP_BG3CNT_CHAR_BASE));
+            REG_DB_BG3CNT
+                    = (((DMAP_MAP_SCREEN_BASE_BLOCKS - g_current_minimap_id) << 8)
+                       | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | DMAP_BG3CNT_CHAR_BASE));
             m_map_width = DMAP_SMALL_MAP_WIDTH;
             m_map_center_offset = DMAP_SMALL_MAP_WIDTH / 2;
             m_map_origin.x = 0;
@@ -901,8 +1015,8 @@ int dMap_c::init_resources() {
 
     m_target_inv_scale = get_minimap_scale(g_current_minimap_id);
 
-    if (is_game_mode(0) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 &&
-        !is_kuppa_script_running()) {
+    if (is_game_mode(0) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0
+        && !is_kuppa_script_running()) {
         m_inv_scale = m_target_inv_scale << 1;
         m_angle = 0;
         m_in_intro_cutscene = 1;
@@ -933,35 +1047,39 @@ int dMap_c::init_resources() {
     return 1;
 }
 
-void dMap_c::get_pos_from_minimap_pos(Vector3 &minimap_pos, Vector3 &center, fx32 scale, short angle,
-                                  Vector3 &out) {
+void dMap_c::get_pos_from_minimap_pos(
+        Vector3& minimap_pos, Vector3& center, fx32 scale, short angle, Vector3& out
+)
+{
     Vector3 offset;
     vec3_sub(&offset, &minimap_pos, &s_map_screen_center);
     vec3_div_scalar_in_place(&offset, scale);
     vec3_rotate_y_and_translate(&out, &center, angle, &offset);
 }
 
-void dMap_c::get_pos_on_minimap(Vector3 *pos, Vector3 *center, fx32 scale, short angle, Vector3 *out) {
+void dMap_c::get_pos_on_minimap(Vector3* pos, Vector3* center, fx32 scale, short angle, Vector3* out)
+{
     Vector3 offset;
     vec3_sub(&offset, pos, center);
     vec3_mul_scalar_in_place(&offset, scale);
     vec3_rotate_y_and_translate(out, &s_map_screen_center, -angle, &offset);
 }
 
-dMap_c *d_map_c_class_init() {
+dMap_c* d_map_c_class_init()
+{
     return new dMap_c();
 }
 
 extern "C" BaseSpawnInfo<dMap_c> g_profile_map = {
-    d_map_c_class_init, 0x014f,
+    d_map_c_class_init,
+    0x014f,
     0x014f,
 };
 
-OamAttr *OAM::MM_PLAYER_ICONS[17] = {
-    &OAM::MM_MARIO_ICON,       OAM::MM_MARIO_L_CAP_ICON,  OAM::MM_MARIO_W_CAP_ICON,
-    OAM::MM_MARIO_NO_CAP_ICON, OAM::MM_LUIGI_M_CAP_ICON,  &OAM::MM_LUIGI_ICON,
-    OAM::MM_LUIGI_W_CAP_ICON,  OAM::MM_LUIGI_NO_CAP_ICON, OAM::MM_WARIO_M_CAP_ICON,
-    OAM::MM_WARIO_L_CAP_ICON,  &OAM::MM_WARIO_ICON,       OAM::MM_WARIO_NO_CAP_ICON,
-    OAM::MM_YOSHI_M_CAP_ICON,  OAM::MM_YOSHI_L_CAP_ICON,  OAM::MM_YOSHI_W_CAP_ICON,
-    &OAM::MM_YOSHI_ICON,       &OAM::MM_LUIGI_ICON,
+OamAttr* OAM::MM_PLAYER_ICONS[17] = {
+    &OAM::MM_MARIO_ICON,      OAM::MM_MARIO_L_CAP_ICON, OAM::MM_MARIO_W_CAP_ICON, OAM::MM_MARIO_NO_CAP_ICON,
+    OAM::MM_LUIGI_M_CAP_ICON, &OAM::MM_LUIGI_ICON,      OAM::MM_LUIGI_W_CAP_ICON, OAM::MM_LUIGI_NO_CAP_ICON,
+    OAM::MM_WARIO_M_CAP_ICON, OAM::MM_WARIO_L_CAP_ICON, &OAM::MM_WARIO_ICON,      OAM::MM_WARIO_NO_CAP_ICON,
+    OAM::MM_YOSHI_M_CAP_ICON, OAM::MM_YOSHI_L_CAP_ICON, OAM::MM_YOSHI_W_CAP_ICON, &OAM::MM_YOSHI_ICON,
+    &OAM::MM_LUIGI_ICON,
 };

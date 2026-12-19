@@ -1,4 +1,4 @@
-extern unsigned int *__rt_fp_status_addr(void);
+extern unsigned int* __rt_fp_status_addr(void);
 
 asm float _ffltu(unsigned int value)
 {

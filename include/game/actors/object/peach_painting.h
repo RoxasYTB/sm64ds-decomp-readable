@@ -9,7 +9,8 @@ struct daObjC1Peach_c : dActor_c {
     u8 m_opacity;
     u8 pad_125[3];
 
-    virtual ~daObjC1Peach_c() {}
+    virtual ~daObjC1Peach_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();
@@ -19,7 +20,6 @@ struct daObjC1Peach_c : dActor_c {
     void update_model_transform();
 };
 
-typedef char DaObjC1PeachCSizeMustBe0x128[
-    sizeof(daObjC1Peach_c) == 0x128 ? 1 : -1];
+typedef char DaObjC1PeachCSizeMustBe0x128[sizeof(daObjC1Peach_c) == 0x128 ? 1 : -1];
 
 #endif

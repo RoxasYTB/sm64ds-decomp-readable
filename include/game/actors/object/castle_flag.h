@@ -7,7 +7,8 @@
 struct daMcFlag_c : dActor_c {
     dExtAnmModel_c m_anm_model;
 
-    virtual ~daMcFlag_c() {}
+    virtual ~daMcFlag_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

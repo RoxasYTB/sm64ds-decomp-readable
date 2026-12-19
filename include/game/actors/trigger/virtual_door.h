@@ -4,7 +4,8 @@
 #include "game/actor/game_actor.h"
 
 struct daChRoom_c : dActor_c {
-    virtual ~daChRoom_c() {}
+    virtual ~daChRoom_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

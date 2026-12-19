@@ -25,8 +25,10 @@ struct SlotLamp {
 
 struct dScMgSlot1_c : dScMgBase_c {
     struct betIcon_c : dThIcon_c {
-        betIcon_c() {}
-        ~betIcon_c() {}
+        betIcon_c()
+        { }
+        ~betIcon_c()
+        { }
         virtual void Behavior();
         virtual void Render();
         void arm_payout(int);
@@ -60,7 +62,7 @@ struct dScMgSlot1_c : dScMgBase_c {
     u8 m_symbol_index[3];
     u8 m_reel_spinning[3];
     u8 m_stopped_reel_count;
-    s8 m_prev_matched_symbol; 
+    s8 m_prev_matched_symbol;
     u8 m_unused_flag;
     u8 m_speed_table_offset;
     u8 m_matched_symbol;

@@ -162,13 +162,15 @@ enum DScMgLuigiCAssetId {
 typedef void (dScMgLuigi_c::*luigi_slot_handler)(int);
 typedef void (dScMgLuigi_c::*luigi_state_handler)();
 
-static inline int OS_DisableIrq(void) {
+static inline int OS_DisableIrq(void)
+{
     u16 prep = REG_IME;
     REG_IME = 0;
     return prep;
 }
 
-static inline int OS_EnableIrq(void) {
+static inline int OS_EnableIrq(void)
+{
     u16 prep = REG_IME;
     REG_IME = 1;
     return prep;
@@ -184,13 +186,13 @@ struct IrisScanline {
 
 extern "C" {
 extern s32 get_game_language(void);
-extern void mg_render_sub_sprite_mtx(OamAttr *a, int b, int c, Matrix2x2 *matrix);
-extern int mg_render_main_sprite_scaled(OamAttr *attr, int a1, int a2, int a3, int a4, int a5,
-                                     unsigned short a6);
+extern void mg_render_sub_sprite_mtx(OamAttr* a, int b, int c, Matrix2x2* matrix);
+extern int
+mg_render_main_sprite_scaled(OamAttr* attr, int a1, int a2, int a3, int a4, int a5, unsigned short a6);
 struct Matrix2x2;
-extern void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
+extern void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
 extern void mg_draw_number_rotated(int a, int b, int c, int d, int e, int f, u16 g);
-extern void hud_render_sprite(OamAttr *sprite, int b, int c, int d, int e);
+extern void hud_render_sprite(OamAttr* sprite, int b, int c, int d, int e);
 extern void free_gfx_slots_by_id(int arg);
 extern void mg_set_shared_state(int c);
 }
@@ -198,7 +200,7 @@ extern void play_sound_with_track_pan(int a0, int a1, int a2, int a3);
 extern int sound_play_if_not_active(int a, int b, int c, short d);
 extern void luigi_prepare_scanlines(void);
 extern void luigi_push_scanline_record(void);
-extern dScMgLuigi_c *d_sc_mg_luigi_c_class_init(void);
+extern dScMgLuigi_c* d_sc_mg_luigi_c_class_init(void);
 #include "nitro/os/os_cache_ops.h"
 #include "nitro/mi/mi_memory_ops.h"
 #include "engine/math/calc.h"
@@ -208,9 +210,11 @@ namespace cstd {
 int sqrt(unsigned long long x);
 }
 
-dScMgLuigi_c::~dScMgLuigi_c() {}
+dScMgLuigi_c::~dScMgLuigi_c()
+{ }
 
-void dScMgLuigi_c::after_cleanup_resources(u32 vf_success) {
+void dScMgLuigi_c::after_cleanup_resources(u32 vf_success)
+{
     if (vf_success == LUIGI_VF_SUCCESS && OS_GetIrqFunction(OS_IE_H_BLANK) == luigi_prepare_scanlines) {
         while (OS_DisableIrq() != 0) {
         }
@@ -222,7 +226,8 @@ void dScMgLuigi_c::after_cleanup_resources(u32 vf_success) {
     dScMgBase_c::after_cleanup_resources(vf_success);
 }
 
-void luigi_prepare_scanlines(void) {
+void luigi_prepare_scanlines(void)
+{
     extern int g_wipe_irq_table_index;
     extern int g_wipe_scanline_tables[][LUIGI_SCREEN_H];
     int next_line;
@@ -232,21 +237,29 @@ void luigi_prepare_scanlines(void) {
         luigi_push_scanline_record();
     } else if (next_line <= LUIGI_SCREEN_H) {
         if (REG_DISPSTAT & DISPSTAT_HBLANK) {
-            MI_CpuCopy32(&g_wipe_scanline_tables[g_wipe_irq_table_index][next_line], (int *)REG_WIN0H_ADDR, LUIGI_WIN_RECORD_BYTES);
+            MI_CpuCopy32(
+                    &g_wipe_scanline_tables[g_wipe_irq_table_index][next_line],
+                    (int*)REG_WIN0H_ADDR,
+                    LUIGI_WIN_RECORD_BYTES
+            );
         }
     }
 }
 
-void luigi_push_scanline_record(void) {
+void luigi_push_scanline_record(void)
+{
     extern u32 g_wipe_fill_table_index;
 
     extern volatile u32 g_wipe_irq_table_index;
     extern struct IrisScanlineTable g_wipe_scanline_tables[];
     g_wipe_irq_table_index = g_wipe_fill_table_index;
-    MI_CpuCopy32(&g_wipe_scanline_tables[g_wipe_irq_table_index], (int *)REG_WIN0H_ADDR, LUIGI_WIN_RECORD_BYTES);
+    MI_CpuCopy32(
+            &g_wipe_scanline_tables[g_wipe_irq_table_index], (int*)REG_WIN0H_ADDR, LUIGI_WIN_RECORD_BYTES
+    );
 }
 
-void dScMgLuigi_c::build_iris_table(int iris_index) {
+void dScMgLuigi_c::build_iris_table(int iris_index)
+{
     extern int g_wipe_irq_table_index;
     extern struct IrisScanline g_wipe_scanline_tables[][LUIGI_SCREEN_H];
     extern int g_wipe_fill_table_index;
@@ -278,11 +291,12 @@ void dScMgLuigi_c::build_iris_table(int iris_index) {
             g_wipe_scanline_tables[write_buffer][scanline].left = 0;
         }
     }
-    for (source_line = LUIGI_IRIS_HALF_H - 1, mirror_line = 0; mirror_line < LUIGI_IRIS_HALF_H; mirror_line++, source_line--) {
+    for (source_line = LUIGI_IRIS_HALF_H - 1, mirror_line = 0; mirror_line < LUIGI_IRIS_HALF_H;
+         mirror_line++, source_line--) {
         mirrored_left = g_wipe_scanline_tables[write_buffer][source_line].left;
         g_wipe_scanline_tables[write_buffer][mirror_line + LUIGI_IRIS_HALF_H].left = mirrored_left;
-        g_wipe_scanline_tables[write_buffer][mirror_line + LUIGI_IRIS_HALF_H].right =
-            g_wipe_scanline_tables[write_buffer][source_line].right;
+        g_wipe_scanline_tables[write_buffer][mirror_line + LUIGI_IRIS_HALF_H].right
+                = g_wipe_scanline_tables[write_buffer][source_line].right;
     }
     DC_FlushRange(g_wipe_scanline_tables, LUIGI_SCANLINE_TABLES_BYTES);
     g_wipe_fill_table_index = write_buffer;
@@ -291,7 +305,8 @@ void dScMgLuigi_c::build_iris_table(int iris_index) {
 extern "C" {
 extern unsigned char g_sub_screen_layers;
 }
-void dScMgLuigi_c::iris_stop(int idx) {
+void dScMgLuigi_c::iris_stop(int idx)
+{
     int enabled;
     m_iris[idx].active = 0;
     enabled = OS_DisableIrq();
@@ -309,7 +324,8 @@ extern "C" {
 extern unsigned char g_main_screen_layers;
 }
 
-void dScMgLuigi_c::iris_grow(int idx) {
+void dScMgLuigi_c::iris_grow(int idx)
+{
     m_iris[idx].radius += FX32_CONST(2);
     build_iris_table(idx);
     if ((m_iris[idx].radius >> 12) < LUIGI_IRIS_FULL_RADIUS)
@@ -318,11 +334,13 @@ void dScMgLuigi_c::iris_grow(int idx) {
     g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
 }
 
-void dScMgLuigi_c::iris_hold(int idx) {
+void dScMgLuigi_c::iris_hold(int idx)
+{
     m_iris[idx].scale = FX32_CONST(1.0);
 }
 
-void dScMgLuigi_c::update_iris() {
+void dScMgLuigi_c::update_iris()
+{
     extern luigi_slot_handler s_luigi_iris_table[];
     if (m_iris[0].active == 0)
         return;
@@ -330,7 +348,8 @@ void dScMgLuigi_c::update_iris() {
     (this->*s_luigi_iris_table[iris_state])(0);
 }
 
-void dScMgLuigi_c::start_iris() {
+void dScMgLuigi_c::start_iris()
+{
     extern unsigned int g_wipe_irq_table_index;
     extern unsigned char g_main_screen_windows;
     int enabled;
@@ -361,19 +380,20 @@ void dScMgLuigi_c::start_iris() {
         OS_EnableIrq();
 }
 
-extern OamAttr *s_mg_text_sprites_english[];
-extern OamAttr *s_mg_text_sprites_spanish[];
-extern OamAttr *s_mg_text_sprites_french[];
-extern OamAttr *s_mg_text_sprites_german[];
-extern OamAttr *s_mg_text_sprites_italian[];
-extern OamAttr **s_luigi_text_sprites_by_language[];
+extern OamAttr* s_mg_text_sprites_english[];
+extern OamAttr* s_mg_text_sprites_spanish[];
+extern OamAttr* s_mg_text_sprites_french[];
+extern OamAttr* s_mg_text_sprites_german[];
+extern OamAttr* s_mg_text_sprites_italian[];
+extern OamAttr** s_luigi_text_sprites_by_language[];
 extern u8 s_luigi_board_flags[20];
 extern u8 s_luigi_board_modes[20];
 extern u8 s_luigi_board_movers[20];
 extern u8 s_luigi_wanted_picks[32];
 
-void dScMgLuigi_c::draw_reward() {
-    extern OamAttr *s_mg_digit_sprites[];
+void dScMgLuigi_c::draw_reward()
+{
+    extern OamAttr* s_mg_digit_sprites[];
     if (m_reward.shown == 0)
         return;
     int x = m_reward.x >> 0xc;
@@ -387,7 +407,9 @@ void dScMgLuigi_c::draw_reward() {
     if (y >= LUIGI_ICON_MAX_Y)
         y = LUIGI_ICON_MAX_Y;
     s32 language = get_game_language();
-    mg_render_sub_sprite_mtx(s_luigi_text_sprites_by_language[language][LUIGI_TEXT_PLUS], x - LUIGI_TIME_BONUS_DX, y, 0);
+    mg_render_sub_sprite_mtx(
+            s_luigi_text_sprites_by_language[language][LUIGI_TEXT_PLUS], x - LUIGI_TIME_BONUS_DX, y, 0
+    );
     mg_render_sub_sprite_mtx(s_mg_digit_sprites[LUIGI_DIGIT_BONUS_SECONDS], x + LUIGI_TIME_BONUS_DX, y, 0);
 }
 
@@ -395,7 +417,8 @@ extern "C" {
 extern void mg_submit_score(int self);
 }
 
-void dScMgLuigi_c::update_reward() {
+void dScMgLuigi_c::update_reward()
+{
     if (m_reward.active == 0)
         return;
 
@@ -423,7 +446,7 @@ void dScMgLuigi_c::update_reward() {
         m_reward.shown = 0;
         m_reward.phase += 1;
         {
-            dScMgBase_c *scene = g_mg_scene;
+            dScMgBase_c* scene = g_mg_scene;
             if (scene != 0) {
                 if (scene->m_hud_score < MG_COUNTER_MAX)
                     scene->m_hud_score += 1;
@@ -453,7 +476,8 @@ void dScMgLuigi_c::update_reward() {
     m_reward.active = 0;
 }
 
-void dScMgLuigi_c::start_reward(int picture_index) {
+void dScMgLuigi_c::start_reward(int picture_index)
+{
     m_reward.active = 1;
     m_reward.x = m_pos_x[picture_index];
     m_reward.y = m_pos_y[picture_index];
@@ -465,53 +489,56 @@ void dScMgLuigi_c::start_reward(int picture_index) {
 }
 
 OamAttr s_luigi_curtain_oam[4] = {
-    {0x00c0, 0xc1c0, 0x0018, 0x0000},
-    {0x00c0, 0xd000, 0x0018, 0x0000},
-    {0x0000, 0xe1c0, 0x0018, 0x0000},
-    {0x0000, 0xf000, 0x0018, 0xffff},
+    { 0x00c0, 0xc1c0, 0x0018, 0x0000 },
+    { 0x00c0, 0xd000, 0x0018, 0x0000 },
+    { 0x0000, 0xe1c0, 0x0018, 0x0000 },
+    { 0x0000, 0xf000, 0x0018, 0xffff },
 };
-OamAttr *s_luigi_curtain_sprite = s_luigi_curtain_oam;
+OamAttr* s_luigi_curtain_sprite = s_luigi_curtain_oam;
 
-extern const int s_luigi_curtain_x[2] = {0xffffffc0, 0x140};
-extern const int s_luigi_bounce_speeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
-extern const int s_luigi_sway_speed[4] = {0x1000, 0xc00, 0x800, 0xe00};
-extern const int s_luigi_sway_start_vy[4] = {0xfffff200, 0xa00, 0x800, 0xc00};
-extern const int s_luigi_sway_accel[4] = {0xc0, 0x80, 0x40, 0xa0};
-extern const int s_luigi_drift_random_speed[4] = {0xe00, 0xa00, 0x600, 0xc00};
-extern const int s_luigi_drift_by_row_speed[4] = {0xe00, 0xe00, 0xe00, 0xe00};
-extern const int s_luigi_drift_by_column_speed[4] = {0xe00, 0xe00, 0xe00, 0xe00};
-extern const int s_luigi_drift_by_level_speed[4] = {0xe00, 0xa00, 0x600, 0xc00};
-extern const int s_luigi_drift_fixed_speed[4] = {0xe00, 0xa00, 0x600, 0xc00};
-extern const unsigned short s_luigi_touch_sfx[4] = {188, 189, 190, 0};
+extern const int s_luigi_curtain_x[2] = { 0xffffffc0, 0x140 };
+extern const int s_luigi_bounce_speeds[4] = { 0xe00, 0xa00, 0x600, 0xc00 };
+extern const int s_luigi_sway_speed[4] = { 0x1000, 0xc00, 0x800, 0xe00 };
+extern const int s_luigi_sway_start_vy[4] = { 0xfffff200, 0xa00, 0x800, 0xc00 };
+extern const int s_luigi_sway_accel[4] = { 0xc0, 0x80, 0x40, 0xa0 };
+extern const int s_luigi_drift_random_speed[4] = { 0xe00, 0xa00, 0x600, 0xc00 };
+extern const int s_luigi_drift_by_row_speed[4] = { 0xe00, 0xe00, 0xe00, 0xe00 };
+extern const int s_luigi_drift_by_column_speed[4] = { 0xe00, 0xe00, 0xe00, 0xe00 };
+extern const int s_luigi_drift_by_level_speed[4] = { 0xe00, 0xa00, 0x600, 0xc00 };
+extern const int s_luigi_drift_fixed_speed[4] = { 0xe00, 0xa00, 0x600, 0xc00 };
+extern const unsigned short s_luigi_touch_sfx[4] = { 188, 189, 190, 0 };
 
-extern OamAttr *s_mg_text_sprites_english[];
-extern OamAttr *s_mg_text_sprites_spanish[];
-extern OamAttr *s_mg_text_sprites_french[];
-extern OamAttr *s_mg_text_sprites_german[];
-extern OamAttr *s_mg_text_sprites_italian[];
-OamAttr **s_luigi_text_sprites_by_language[] = {s_mg_text_sprites_english, s_mg_text_sprites_spanish,
-                                           s_mg_text_sprites_french, s_mg_text_sprites_german,
-                                           s_mg_text_sprites_italian};
-u8 s_luigi_board_flags[20] = {0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-u8 s_luigi_board_modes[20] = {1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-u8 s_luigi_board_movers[20] = {0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 0, 7, 0, 2, 0, 0, 6, 0};
-u8 s_luigi_wanted_picks[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
-                            1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
+extern OamAttr* s_mg_text_sprites_english[];
+extern OamAttr* s_mg_text_sprites_spanish[];
+extern OamAttr* s_mg_text_sprites_french[];
+extern OamAttr* s_mg_text_sprites_german[];
+extern OamAttr* s_mg_text_sprites_italian[];
+OamAttr** s_luigi_text_sprites_by_language[] = { s_mg_text_sprites_english,
+                                                 s_mg_text_sprites_spanish,
+                                                 s_mg_text_sprites_french,
+                                                 s_mg_text_sprites_german,
+                                                 s_mg_text_sprites_italian };
+u8 s_luigi_board_flags[20] = { 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+u8 s_luigi_board_modes[20] = { 1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+u8 s_luigi_board_movers[20] = { 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 0, 7, 0, 2, 0, 0, 6, 0 };
+u8 s_luigi_wanted_picks[32]
+        = { 0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0, 1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0 };
 
 u16 s_luigi_place_limits[20] = {
     4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110,
 };
 
-void dScMgLuigi_c::draw_curtains() {
+void dScMgLuigi_c::draw_curtains()
+{
     int curtain_index;
     for (curtain_index = 0; curtain_index < LUIGI_NUM_CURTAINS; curtain_index++) {
         if (m_curtain[curtain_index].shown != 0) {
             int x = m_curtain[curtain_index].x >> 0xc;
             int y = m_curtain[curtain_index].y >> 0xc;
-            OamAttr *entry = s_luigi_curtain_sprite;
+            OamAttr* entry = s_luigi_curtain_sprite;
             for (;;) {
-                GXOamAttr *oam =
-                    (GXOamAttr *)mg_render_main_sprite_scaled(entry, x, y, -1, 1, FX32_CONST(1.0), 0);
+                GXOamAttr* oam
+                        = (GXOamAttr*)mg_render_main_sprite_scaled(entry, x, y, -1, 1, FX32_CONST(1.0), 0);
                 if (oam != 0) {
                     G2_SetOBJMode(oam, GX_OAM_MODE_OBJWND, oam->cParam);
                 }
@@ -523,7 +550,8 @@ void dScMgLuigi_c::draw_curtains() {
     }
 }
 
-void dScMgLuigi_c::curtain_state_slow(int curtain_index) {
+void dScMgLuigi_c::curtain_state_slow(int curtain_index)
+{
     int screen_x;
     m_curtain[curtain_index].count = m_curtain[curtain_index].count + 1;
     if (m_curtain[curtain_index].count == LUIGI_CURTAIN_STAGE_1_FRAMES)
@@ -552,7 +580,8 @@ void dScMgLuigi_c::curtain_state_slow(int curtain_index) {
     }
 }
 
-void dScMgLuigi_c::curtain_state_fast(int curtain_index) {
+void dScMgLuigi_c::curtain_state_fast(int curtain_index)
+{
     int screen_x;
 
     m_curtain[curtain_index].x += m_curtain[curtain_index].vel_x;
@@ -570,8 +599,9 @@ void dScMgLuigi_c::curtain_state_fast(int curtain_index) {
         }
         if (curtain_index != 0)
             return;
-        m_curtain[curtain_index].sound =
-            sound_play_if_not_active(m_curtain[curtain_index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0);
+        m_curtain[curtain_index].sound = sound_play_if_not_active(
+                m_curtain[curtain_index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0
+        );
     } else {
         m_curtain[curtain_index].vel_x -= FX32_CONST(0.078125);
         if (screen_x <= LUIGI_CENTER_X && m_curtain[curtain_index].vel_x < 0) {
@@ -585,20 +615,23 @@ void dScMgLuigi_c::curtain_state_fast(int curtain_index) {
         }
         if (curtain_index != 0)
             return;
-        m_curtain[curtain_index].sound =
-            sound_play_if_not_active(m_curtain[curtain_index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0);
+        m_curtain[curtain_index].sound = sound_play_if_not_active(
+                m_curtain[curtain_index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0
+        );
     }
 }
 
-void dScMgLuigi_c::curtain_state_hold(int curtain_index) {
+void dScMgLuigi_c::curtain_state_hold(int curtain_index)
+{
     int screen_x;
     m_curtain[curtain_index].count = m_curtain[curtain_index].count + 1;
     if (m_curtain[curtain_index].count == LUIGI_CURTAIN_STAGE_2_FRAMES)
         Sound::play_bank2_2_d(NCS_SE_MGS_SNR1);
     if (curtain_index == 0) {
         if (m_curtain[curtain_index].count <= LUIGI_CURTAIN_STAGE_2_FRAMES) {
-            m_curtain[curtain_index].sound =
-                sound_play_if_not_active(m_curtain[curtain_index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0);
+            m_curtain[curtain_index].sound = sound_play_if_not_active(
+                    m_curtain[curtain_index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0
+            );
         }
     }
     if (m_curtain[curtain_index].delay != 0) {
@@ -638,7 +671,8 @@ void dScMgLuigi_c::curtain_state_hold(int curtain_index) {
     }
 }
 
-void dScMgLuigi_c::curtain_state_bounce(int curtain_index) {
+void dScMgLuigi_c::curtain_state_bounce(int curtain_index)
+{
     int screen_x;
     m_curtain[curtain_index].x += m_curtain[curtain_index].vel_x;
     screen_x = m_curtain[curtain_index].x >> 12;
@@ -660,17 +694,20 @@ void dScMgLuigi_c::curtain_state_bounce(int curtain_index) {
         }
     }
     if (curtain_index == 0) {
-        m_curtain[curtain_index].sound =
-            sound_play_if_not_active(m_curtain[curtain_index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0);
+        m_curtain[curtain_index].sound = sound_play_if_not_active(
+                m_curtain[curtain_index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0
+        );
     }
 }
 
-void dScMgLuigi_c::curtain_update(int i) {
+void dScMgLuigi_c::curtain_update(int i)
+{
     extern luigi_slot_handler s_luigi_curtain_state_table[];
     (this->*(s_luigi_curtain_state_table[m_curtain[i].phase]))(i);
 }
 
-void dScMgLuigi_c::curtain_start(int curtain_index) {
+void dScMgLuigi_c::curtain_start(int curtain_index)
+{
     extern unsigned char g_main_screen_windows;
     int round_in_set;
 
@@ -708,7 +745,8 @@ void dScMgLuigi_c::curtain_start(int curtain_index) {
     m_curtain[curtain_index].sound = 0;
 }
 
-int dScMgLuigi_c::curtains_done() {
+int dScMgLuigi_c::curtains_done()
+{
     extern luigi_slot_handler s_luigi_curtain_table[];
     int active_curtains = 0;
     int curtain_index = 0;
@@ -722,7 +760,8 @@ int dScMgLuigi_c::curtains_done() {
     return active_curtains == 0;
 }
 
-void dScMgLuigi_c::reset_curtains() {
+void dScMgLuigi_c::reset_curtains()
+{
     int i;
     for (i = 0; i < LUIGI_NUM_CURTAINS; i++) {
         m_curtain[i].active = 1;
@@ -734,7 +773,8 @@ void dScMgLuigi_c::reset_curtains() {
     }
 }
 
-void dScMgLuigi_c::draw_timer() {
+void dScMgLuigi_c::draw_timer()
+{
     int language;
     if (m_state < STATE_PLAY)
         return;
@@ -743,7 +783,8 @@ void dScMgLuigi_c::draw_timer() {
     mg_draw_number_rotated(LUIGI_TIMER_X, LUIGI_TIMER_Y, m_time, 1, -1, FX32_CONST(0.5), 0);
 }
 
-void dScMgLuigi_c::tick_timer() {
+void dScMgLuigi_c::tick_timer()
+{
     if (m_time != 0) {
         m_time_tick++;
         if (m_time_tick < LUIGI_FRAMES_PER_SECOND)
@@ -764,27 +805,31 @@ void dScMgLuigi_c::tick_timer() {
     begin_catch(0);
 }
 
-OamAttr s_luigi_picture_sprite0[1] = {{0x00f0, 0x81f0, 0x4084, 0xffff}};
-OamAttr s_luigi_picture_sprite1[1] = {{0x00f0, 0x81f0, 0x5088, 0xffff}};
-OamAttr s_luigi_picture_sprite2[1] = {{0x00f0, 0x81f0, 0x608c, 0xffff}};
-OamAttr s_luigi_picture_sprite3[1] = {{0x00f0, 0x81f0, 0x7080, 0xffff}};
-OamAttr *s_luigi_picture_sprites[] = {s_luigi_picture_sprite0, s_luigi_picture_sprite1, s_luigi_picture_sprite2,
-                                   s_luigi_picture_sprite3};
+OamAttr s_luigi_picture_sprite0[1] = { { 0x00f0, 0x81f0, 0x4084, 0xffff } };
+OamAttr s_luigi_picture_sprite1[1] = { { 0x00f0, 0x81f0, 0x5088, 0xffff } };
+OamAttr s_luigi_picture_sprite2[1] = { { 0x00f0, 0x81f0, 0x608c, 0xffff } };
+OamAttr s_luigi_picture_sprite3[1] = { { 0x00f0, 0x81f0, 0x7080, 0xffff } };
+OamAttr* s_luigi_picture_sprites[] = {
+    s_luigi_picture_sprite0, s_luigi_picture_sprite1, s_luigi_picture_sprite2, s_luigi_picture_sprite3
+};
 
-void dScMgLuigi_c::draw_pictures() {
+void dScMgLuigi_c::draw_pictures()
+{
     int i;
     if (m_state == STATE_SETUP)
         return;
     for (i = 0; i < PICTURE_NUM; i++) {
         if (m_shown[i] == 1) {
-            hud_render_sprite(s_luigi_picture_sprites[m_character[i]], m_pos_x[i] >> 12, m_pos_y[i] >> 12,
-                             -1, 0);
+            hud_render_sprite(
+                    s_luigi_picture_sprites[m_character[i]], m_pos_x[i] >> 12, m_pos_y[i] >> 12, -1, 0
+            );
         }
     }
 }
 
-void dScMgLuigi_c::draw_penalties() {
-    extern OamAttr *s_mg_digit_sprites[];
+void dScMgLuigi_c::draw_penalties()
+{
+    extern OamAttr* s_mg_digit_sprites[];
     int penalty_index;
     for (penalty_index = 0; penalty_index < PENALTY_NUM; penalty_index++) {
         if (m_penalty[penalty_index].shown != 0) {
@@ -800,14 +845,22 @@ void dScMgLuigi_c::draw_penalties() {
             if (y >= LUIGI_ICON_MAX_Y)
                 y = LUIGI_ICON_MAX_Y;
             language = get_game_language();
-            mg_render_sub_sprite_mtx(s_luigi_text_sprites_by_language[language][LUIGI_TEXT_MINUS], x - LUIGI_TIME_PENALTY_DX, y, 0);
+            mg_render_sub_sprite_mtx(
+                    s_luigi_text_sprites_by_language[language][LUIGI_TEXT_MINUS],
+                    x - LUIGI_TIME_PENALTY_DX,
+                    y,
+                    0
+            );
             mg_render_sub_sprite_mtx(s_mg_digit_sprites[LUIGI_DIGIT_PENALTY_TENS], x, y, 0);
-            mg_render_sub_sprite_mtx(s_mg_digit_sprites[LUIGI_DIGIT_PENALTY_ONES], x + LUIGI_TIME_PENALTY_DX, y, 0);
+            mg_render_sub_sprite_mtx(
+                    s_mg_digit_sprites[LUIGI_DIGIT_PENALTY_ONES], x + LUIGI_TIME_PENALTY_DX, y, 0
+            );
         }
     }
 }
 
-void dScMgLuigi_c::update_penalties() {
+void dScMgLuigi_c::update_penalties()
+{
     for (int i = 0; i < PENALTY_NUM; i++) {
         if (m_penalty[i].active != 0) {
             if (m_penalty[i].phase == 0) {
@@ -836,7 +889,8 @@ void dScMgLuigi_c::update_penalties() {
     }
 }
 
-void dScMgLuigi_c::add_penalty(int picture_index) {
+void dScMgLuigi_c::add_penalty(int picture_index)
+{
     int penalty_index;
     for (penalty_index = 0; penalty_index < PENALTY_NUM; penalty_index++) {
         if (m_penalty[penalty_index].active != 0)
@@ -855,13 +909,15 @@ void dScMgLuigi_c::add_penalty(int picture_index) {
     }
 }
 
-void dScMgLuigi_c::draw_wanted_icon() {
+void dScMgLuigi_c::draw_wanted_icon()
+{
     if (m_icon_on == 0)
         return;
     mg_render_sub_sprite_mtx(s_luigi_picture_sprites[m_wanted], m_icon_x, m_icon_y, 0);
 }
 
-void dScMgLuigi_c::tick_picture_flash(int picture_index) {
+void dScMgLuigi_c::tick_picture_flash(int picture_index)
+{
     m_blink[picture_index]--;
     if ((s16)m_blink[picture_index] < 0)
         m_blink[picture_index] = 0;
@@ -877,7 +933,8 @@ void dScMgLuigi_c::tick_picture_flash(int picture_index) {
     m_shown[picture_index] = 1;
 }
 
-void dScMgLuigi_c::move_picture_bounce(int picture_index) {
+void dScMgLuigi_c::move_picture_bounce(int picture_index)
+{
     if (m_started[picture_index] == 0) {
         m_move_phase[picture_index] = LUIGI_RAND(LUIGI_PHASE_STEPS) << 12;
         m_started[picture_index]++;
@@ -913,7 +970,8 @@ void dScMgLuigi_c::move_picture_bounce(int picture_index) {
     }
 }
 
-void dScMgLuigi_c::move_picture_sway(int idx) {
+void dScMgLuigi_c::move_picture_sway(int idx)
+{
     if (m_started[idx] == 0) {
         m_move_phase[idx] = 0;
         m_started[idx]++;
@@ -955,7 +1013,8 @@ void dScMgLuigi_c::move_picture_sway(int idx) {
     wrap_picture(idx);
 }
 
-void dScMgLuigi_c::move_picture_drift_random(int picture_index) {
+void dScMgLuigi_c::move_picture_drift_random(int picture_index)
+{
     if (m_started[picture_index] == 0) {
         m_move_phase[picture_index] = LUIGI_RAND(LUIGI_PHASE_STEPS) << 12;
         m_started[picture_index]++;
@@ -972,7 +1031,8 @@ void dScMgLuigi_c::move_picture_drift_random(int picture_index) {
     wrap_picture(picture_index);
 }
 
-void dScMgLuigi_c::move_picture_drift_by_row(int picture_index) {
+void dScMgLuigi_c::move_picture_drift_by_row(int picture_index)
+{
     int row_index;
     int column_index;
     if (m_started[picture_index] == 0) {
@@ -1003,7 +1063,8 @@ void dScMgLuigi_c::move_picture_drift_by_row(int picture_index) {
     wrap_picture(picture_index);
 }
 
-void dScMgLuigi_c::move_picture_drift_by_column(int picture_index) {
+void dScMgLuigi_c::move_picture_drift_by_column(int picture_index)
+{
     if (m_started[picture_index] == 0) {
         m_started[picture_index]++;
         if (m_col_dir[picture_index & (LUIGI_GRID_COLS - 1)] != 0) {
@@ -1024,7 +1085,8 @@ void dScMgLuigi_c::move_picture_drift_by_column(int picture_index) {
     wrap_picture(picture_index);
 }
 
-void dScMgLuigi_c::move_picture_drift_by_level(int picture_index) {
+void dScMgLuigi_c::move_picture_drift_by_level(int picture_index)
+{
     if (m_started[picture_index] == 0) {
         u8 character = m_character[picture_index];
         m_move_phase[picture_index] = m_level_phase[character];
@@ -1042,7 +1104,8 @@ void dScMgLuigi_c::move_picture_drift_by_level(int picture_index) {
     }
 }
 
-void dScMgLuigi_c::move_picture_drift_fixed(int picture_index) {
+void dScMgLuigi_c::move_picture_drift_fixed(int picture_index)
+{
     if (m_started[picture_index] == 0) {
         m_move_phase[picture_index] = DEG(135);
         m_started[picture_index]++;
@@ -1059,7 +1122,8 @@ void dScMgLuigi_c::move_picture_drift_fixed(int picture_index) {
     wrap_picture(picture_index);
 }
 
-void dScMgLuigi_c::wrap_picture(int i) {
+void dScMgLuigi_c::wrap_picture(int i)
+{
     int x = m_pos_x[i] >> 12;
     int y = m_pos_y[i] >> 12;
     if (x > LUIGI_OFFSCREEN_RIGHT_X)
@@ -1072,19 +1136,22 @@ void dScMgLuigi_c::wrap_picture(int i) {
         m_pos_y[i] = FX32_CONST(208);
 }
 
-void dScMgLuigi_c::stop_picture(int idx) {
+void dScMgLuigi_c::stop_picture(int idx)
+{
     m_vel_x[idx] = 0;
     m_vel_y[idx] = 0;
 }
 
-void dScMgLuigi_c::restart_picture(int idx) {
+void dScMgLuigi_c::restart_picture(int idx)
+{
     unsigned short board = m_board;
     m_shown[idx] = 1;
     m_started[idx] = 0;
     m_kind[idx] = s_luigi_board_movers[board] + 1;
 }
 
-void dScMgLuigi_c::update_pictures() {
+void dScMgLuigi_c::update_pictures()
+{
     extern luigi_slot_handler s_luigi_slot_handlers[];
     int picture_index;
     for (picture_index = 0; picture_index < PICTURE_NUM; picture_index++) {
@@ -1095,7 +1162,8 @@ void dScMgLuigi_c::update_pictures() {
     }
 }
 
-void dScMgLuigi_c::begin_catch(int found) {
+void dScMgLuigi_c::begin_catch(int found)
+{
     int round_in_set;
     m_icon_x = m_pos_x[m_target - 1] >> 0xc;
     m_icon_y = m_pos_y[m_target - 1] >> 0xc;
@@ -1114,7 +1182,8 @@ void dScMgLuigi_c::begin_catch(int found) {
     m_iris[0].state = IRIS_GROW;
 }
 
-void dScMgLuigi_c::check_touch() {
+void dScMgLuigi_c::check_touch()
+{
     int player_slot = g_active_player_slot;
     int touch_pressed = 0;
     int target;
@@ -1131,7 +1200,8 @@ void dScMgLuigi_c::check_touch() {
     {
         int dx = g_touch_info[player_slot].x - (m_pos_x[target - 1] >> 12);
         int dy = g_touch_info[player_slot].y - (m_pos_y[target - 1] >> 12);
-        if (dx <= LUIGI_HIT_RADIUS && dx >= -LUIGI_HIT_RADIUS && dy <= LUIGI_HIT_RADIUS && dy >= -LUIGI_HIT_RADIUS) {
+        if (dx <= LUIGI_HIT_RADIUS && dx >= -LUIGI_HIT_RADIUS && dy <= LUIGI_HIT_RADIUS
+            && dy >= -LUIGI_HIT_RADIUS) {
             int level, sound_tier;
 
             begin_catch(1);
@@ -1159,7 +1229,8 @@ void dScMgLuigi_c::check_touch() {
             if (m_kind[picture_index] != PICTURE_FLASH) {
                 int dx2 = g_touch_info[player_slot].x - (m_pos_x[picture_index] >> 12);
                 int dy2 = g_touch_info[player_slot].y - (m_pos_y[picture_index] >> 12);
-                if (dx2 <= LUIGI_HIT_RADIUS && dx2 >= -LUIGI_HIT_RADIUS && dy2 <= LUIGI_HIT_RADIUS && dy2 >= -LUIGI_HIT_RADIUS) {
+                if (dx2 <= LUIGI_HIT_RADIUS && dx2 >= -LUIGI_HIT_RADIUS && dy2 <= LUIGI_HIT_RADIUS
+                    && dy2 >= -LUIGI_HIT_RADIUS) {
                     add_penalty(picture_index);
                     m_found = 0;
                     m_kind[picture_index] = PICTURE_FLASH;
@@ -1172,7 +1243,9 @@ void dScMgLuigi_c::check_touch() {
                             pan = LUIGI_PAN_RANGE;
                         if (pan <= -LUIGI_PAN_RANGE)
                             pan = -LUIGI_PAN_RANGE;
-                        play_sound_with_track_pan(NCS_SEQARC_SYSTEM, (m_wanted << 3) + LUIGI_SFX_PAN_BASE, 0xffff , pan);
+                        play_sound_with_track_pan(
+                                NCS_SEQARC_SYSTEM, (m_wanted << 3) + LUIGI_SFX_PAN_BASE, 0xffff, pan
+                        );
                         sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
                     }
                     return;
@@ -1182,7 +1255,8 @@ void dScMgLuigi_c::check_touch() {
     }
 }
 
-void dScMgLuigi_c::place_board_layout() {
+void dScMgLuigi_c::place_board_layout()
+{
     int layout;
     u32 randomValue;
     int i;
@@ -1225,10 +1299,12 @@ void dScMgLuigi_c::place_board_layout() {
                 m_active[picture_index] = 1;
                 m_kind[picture_index] = PICTURE_RESTART;
                 randomValue = random_int_internal(&g_minigame_rng.value);
-                m_character[picture_index] = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
+                m_character[picture_index]
+                        = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
                 if (m_wanted == m_character[picture_index]) {
                     randomValue = random_int_internal(&g_minigame_rng.value);
-                    character_offset = ((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_NUM_CHARACTERS - 1) >> 15;
+                    character_offset
+                            = ((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_NUM_CHARACTERS - 1) >> 15;
                     m_character[picture_index] += character_offset + 1;
                     m_character[picture_index] &= LUIGI_CHARACTER_MASK;
                 }
@@ -1252,10 +1328,12 @@ void dScMgLuigi_c::place_board_layout() {
                 m_active[picture_index] = 1;
                 m_kind[picture_index] = PICTURE_RESTART;
                 randomValue = random_int_internal(&g_minigame_rng.value);
-                m_character[picture_index] = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
+                m_character[picture_index]
+                        = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
                 if (m_wanted == m_character[picture_index]) {
                     randomValue = random_int_internal(&g_minigame_rng.value);
-                    character_offset = ((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_NUM_CHARACTERS - 1) >> 15;
+                    character_offset
+                            = ((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_NUM_CHARACTERS - 1) >> 15;
                     m_character[picture_index] += character_offset + 1;
                     m_character[picture_index] &= LUIGI_CHARACTER_MASK;
                 }
@@ -1277,7 +1355,8 @@ void dScMgLuigi_c::place_board_layout() {
             m_active[picture_index] = 1;
             m_kind[picture_index] = PICTURE_RESTART;
             randomValue = random_int_internal(&g_minigame_rng.value);
-            m_character[picture_index] = ((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_NUM_CHARACTERS - 1) >> 15;
+            m_character[picture_index]
+                    = ((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_NUM_CHARACTERS - 1) >> 15;
             if (m_wanted == m_character[picture_index]) {
                 randomValue = random_int_internal(&g_minigame_rng.value);
                 character_offset = (((randomValue >> 16) & LUIGI_RAND_MASK) * 2 >> 15) + 1;
@@ -1298,7 +1377,8 @@ void dScMgLuigi_c::place_board_layout() {
     m_filled++;
 }
 
-void dScMgLuigi_c::place_next_picture() {
+void dScMgLuigi_c::place_next_picture()
+{
     int board_index;
     int picture_index;
     int capacity;
@@ -1322,7 +1402,7 @@ void dScMgLuigi_c::place_next_picture() {
     randomValue = random_int_internal(&g_minigame_rng.value);
     m_character[picture_index] = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
     {
-        u8 *character = &m_character[picture_index];
+        u8* character = &m_character[picture_index];
         if (m_wanted == m_character[picture_index]) {
             *character += LUIGI_RAND(LUIGI_NUM_CHARACTERS - 1) + 1;
             *character &= LUIGI_CHARACTER_MASK;
@@ -1335,7 +1415,8 @@ void dScMgLuigi_c::place_next_picture() {
         do {
             col = LUIGI_RAND(LUIGI_FIELD_COLS);
             row = LUIGI_RAND(LUIGI_FIELD_ROWS);
-        } while (col >= LUIGI_HOLE_COL_MIN && col <= LUIGI_HOLE_COL_MAX && row >= LUIGI_HOLE_ROW_MIN && row <= LUIGI_HOLE_ROW_MAX);
+        } while (col >= LUIGI_HOLE_COL_MIN && col <= LUIGI_HOLE_COL_MAX && row >= LUIGI_HOLE_ROW_MIN
+                 && row <= LUIGI_HOLE_ROW_MAX);
 
         jitter_y = -LUIGI_JITTER_LOW;
         jitter_x = jitter_y;
@@ -1395,7 +1476,7 @@ void dScMgLuigi_c::place_next_picture() {
     m_kind[picture_index] = PICTURE_RESTART;
     m_target++;
 
-    const u8 *target_first = &s_luigi_board_flags[board_index];
+    const u8* target_first = &s_luigi_board_flags[board_index];
     if (m_target >= (s_luigi_board_flags[board_index] != 0 ? capacity : capacity - 1)) {
         if (LUIGI_IS_STACKED_BOARD(board_index)) {
             m_pos_x[picture_index] = m_pos_x[capacity - 1];
@@ -1417,11 +1498,12 @@ void dScMgLuigi_c::place_next_picture() {
     m_level_phase[3] = LUIGI_RAND(LUIGI_PHASE_STEPS) << 12;
 }
 
-void dScMgLuigi_c::choose_target() {
+void dScMgLuigi_c::choose_target()
+{
     extern u16 s_luigi_wanted_poster_tiles[];
     s32 tile_row;
     s32 choice_offset;
-    u16 *dst;
+    u16* dst;
     u16 source_tile;
     u16 t;
     s32 tile_column;
@@ -1448,10 +1530,10 @@ void dScMgLuigi_c::choose_target() {
     }
 
     for (tile_row = 0; tile_row < LUIGI_PANEL_TILES; tile_row++) {
-        dst = (u16 *)((char *)G2_GetBG3ScrPtr() + LUIGI_WANTED_PANEL_OFFSET) + tile_row * 0x20;
+        dst = (u16*)((char*)G2_GetBG3ScrPtr() + LUIGI_WANTED_PANEL_OFFSET) + tile_row * 0x20;
         source_tile = s_luigi_wanted_poster_tiles[m_wanted] + tile_row * 0x20;
         for (tile_column = 0; tile_column < LUIGI_PANEL_TILES; tile_column++) {
-            tile = ((u16 *)G2_GetBG3ScrPtr())[source_tile];
+            tile = ((u16*)G2_GetBG3ScrPtr())[source_tile];
             MI_CpuFill16(dst, tile, sizeof(u16));
             source_tile++;
             dst++;
@@ -1459,7 +1541,8 @@ void dScMgLuigi_c::choose_target() {
     }
 }
 
-void dScMgLuigi_c::choose_board() {
+void dScMgLuigi_c::choose_board()
+{
     int board_index;
     m_prev_board = m_board;
     board_index = m_level;
@@ -1476,7 +1559,8 @@ void dScMgLuigi_c::choose_board() {
     m_board = board_index;
 }
 
-void dScMgLuigi_c::reset_board() {
+void dScMgLuigi_c::reset_board()
+{
     s32 picture_index;
     s32 penalty_index;
     s32 curtain_index;
@@ -1534,7 +1618,8 @@ void dScMgLuigi_c::reset_board() {
     m_filled = 0;
 }
 
-void dScMgLuigi_c::state_catch() {
+void dScMgLuigi_c::state_catch()
+{
     extern luigi_slot_handler s_luigi_slot_handlers[];
     int flashing_count;
     int picture_index;
@@ -1584,7 +1669,8 @@ void dScMgLuigi_c::state_catch() {
     m_prompt_enabled = 0;
 }
 
-void dScMgLuigi_c::StatePlay() {
+void dScMgLuigi_c::StatePlay()
+{
     tick_timer();
     if (m_state == STATE_CATCH)
         return;
@@ -1593,7 +1679,8 @@ void dScMgLuigi_c::StatePlay() {
     update_penalties();
 }
 
-void dScMgLuigi_c::state_place() {
+void dScMgLuigi_c::state_place()
+{
     int i;
     for (i = 0; i < LUIGI_GRID_COLS; i++)
         place_next_picture();
@@ -1607,7 +1694,8 @@ void dScMgLuigi_c::state_place() {
     m_unused_count = 0;
 }
 
-void dScMgLuigi_c::state_setup() {
+void dScMgLuigi_c::state_setup()
+{
     m_icon_on = 0;
     reset_curtains();
     m_state = STATE_PLACE;
@@ -1622,18 +1710,19 @@ extern unsigned char g_main_screen_layers;
 extern unsigned char g_sub_screen_layers;
 extern luigi_state_handler s_luigi_state_table[];
 extern const char s_luigi_bg1_ncg_path[];
-extern void *ov004_load_file_by_path(const char *path);
-extern void decompress_lz16(void *src, void *dst);
-extern void *load_file(int handle);
-extern void ov004_deallocate(void *ptr);
-extern void GX_LoadBG3Scr(void *, u32, u32);
-extern void deallocate(void *);
+extern void* ov004_load_file_by_path(const char* path);
+extern void decompress_lz16(void* src, void* dst);
+extern void* load_file(int handle);
+extern void ov004_deallocate(void* ptr);
+extern void GX_LoadBG3Scr(void*, u32, u32);
+extern void deallocate(void*);
 extern void mg_set_top_screen_y_offset(int);
 extern int s_mg_results_banner_x;
 extern int s_mg_results_banner_y;
 }
 
-void dScMgLuigi_c::start_round(int mode) {
+void dScMgLuigi_c::start_round(int mode)
+{
     if (m_found != 0) {
         m_clears += 1;
         m_level += 1;
@@ -1664,7 +1753,8 @@ void dScMgLuigi_c::start_round(int mode) {
     mg_show_banner(MG_BANNER_LEVEL, LUIGI_BANNER_X, LUIGI_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
-s32 dScMgLuigi_c::Render() {
+s32 dScMgLuigi_c::Render()
+{
     draw_score_tally(LUIGI_TALLY_X, LUIGI_TALLY_Y, 1);
     draw_curtains();
     draw_reward();
@@ -1675,19 +1765,21 @@ s32 dScMgLuigi_c::Render() {
     return 1;
 }
 
-s32 dScMgLuigi_c::Behavior() {
+s32 dScMgLuigi_c::Behavior()
+{
     int state = m_state;
     (this->*s_luigi_state_table[state])();
     return 1;
 }
 
-s32 dScMgLuigi_c::init_resources() {
-    char *screen_map;
+s32 dScMgLuigi_c::init_resources()
+{
+    char* screen_map;
     volatile u16 fill_main;
     volatile u16 fill_sub;
-    void *arc;
-    void *file_data;
-    void *object_tiles;
+    void* arc;
+    void* file_data;
+    void* object_tiles;
 
     arc = ov004_load_file_by_path(s_luigi_bg1_ncg_path);
     if (arc == 0)
@@ -1695,10 +1787,11 @@ s32 dScMgLuigi_c::init_resources() {
 
     g_main_screen_layers |= DISPLAY_LAYER_BG3;
     G2_SetBG3Priority(LUIGI_BG3_PRIORITY);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                         GX_BG_CHARBASE_0x18000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x18000
+    );
 
-    decompress_lz16(arc, (void *)G2_GetBG3CharPtr());
+    decompress_lz16(arc, (void*)G2_GetBG3CharPtr());
 
     file_data = load_file(ASSET_D_2D_MG_BG_LUIGI1_NCL_BIN);
     GX_LoadBGPltt(file_data, LUIGI_BG_PLTT_OFFSET, LUIGI_BG_PLTT_BYTES);
@@ -1712,18 +1805,19 @@ s32 dScMgLuigi_c::init_resources() {
     G2_SetBG2Priority(0);
     REG_BG2CNT &= ~BG_CONTROL_MOSAIC;
     G2_SetBG2Offset(0, 0);
-    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
-                         GX_BG_CHARBASE_0x10000);
+    G2_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000, GX_BG_CHARBASE_0x10000
+    );
 
     file_data = load_file(ASSET_D_2D_MG_BG_LUIGI2_NCG_BIN);
-    decompress_lz16(file_data, ((char *)G2_GetBG2CharPtr() + LUIGI_BG2_CHAR_OFFSET));
+    decompress_lz16(file_data, ((char*)G2_GetBG2CharPtr() + LUIGI_BG2_CHAR_OFFSET));
     deallocate(file_data);
 
     file_data = load_file(ASSET_D_2D_MG_BG_LUIGI2_NCL_BIN);
     GX_LoadBGPltt(file_data, LUIGI_TEXT_PLTT_OFFSET, LUIGI_TEXT_PLTT_BYTES);
     deallocate(file_data);
 
-    screen_map = (char *)G2_GetBG2ScrPtr();
+    screen_map = (char*)G2_GetBG2ScrPtr();
     fill_main = LUIGI_MAIN_FILL;
     MI_CpuFill16(screen_map, fill_main, LUIGI_SCREEN_BYTES);
 
@@ -1735,13 +1829,14 @@ s32 dScMgLuigi_c::init_resources() {
     G2S_SetBG2Priority(0);
     REG_DB_BG2CNT &= ~BG_CONTROL_MOSAIC;
     G2S_SetBG2Offset(0, 0);
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
-                          GX_BG_CHARBASE_0x10000);
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x10000
+    );
 
     {
-        void *sub_file_data;
+        void* sub_file_data;
         sub_file_data = load_file(ASSET_D_2D_MG_BG_LUIGI2_NCG_BIN);
-        decompress_lz16(sub_file_data, (void *)((u32)G2S_GetBG2CharPtr() + LUIGI_BG2_CHAR_OFFSET));
+        decompress_lz16(sub_file_data, (void*)((u32)G2S_GetBG2CharPtr() + LUIGI_BG2_CHAR_OFFSET));
         deallocate(sub_file_data);
 
         sub_file_data = load_file(ASSET_D_2D_MG_BG_LUIGI2_NCL_BIN);
@@ -1754,11 +1849,12 @@ s32 dScMgLuigi_c::init_resources() {
 
         g_sub_screen_layers |= DISPLAY_LAYER_BG3;
         G2S_SetBG3Priority(0);
-        G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
-                              GX_BG_CHARBASE_0x10000);
+        G2S_SetBG3ControlText(
+                GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000, GX_BG_CHARBASE_0x10000
+        );
 
         sub_file_data = load_file(ASSET_D_2D_MG_BG_LUIGI2_BLACK_NSC_BIN);
-        screen_map = (char *)G2S_GetBG3ScrPtr();
+        screen_map = (char*)G2S_GetBG3ScrPtr();
         fill_sub = LUIGI_SUB_FILL;
         MI_CpuFill16(screen_map, fill_sub, LUIGI_SCREEN_BYTES);
         deallocate(sub_file_data);
@@ -1785,7 +1881,8 @@ s32 dScMgLuigi_c::init_resources() {
     return 1;
 }
 
-dScMgLuigi_c *d_sc_mg_luigi_c_class_init(void) {
+dScMgLuigi_c* d_sc_mg_luigi_c_class_init(void)
+{
     return new dScMgLuigi_c;
 }
 
@@ -1796,11 +1893,16 @@ luigi_state_handler s_luigi_state_table[4] = {
     &dScMgLuigi_c::state_catch,
 };
 luigi_slot_handler s_luigi_slot_handlers[10] = {
-    &dScMgLuigi_c::restart_picture,           &dScMgLuigi_c::stop_picture,
-    &dScMgLuigi_c::move_picture_drift_fixed,    &dScMgLuigi_c::move_picture_drift_by_level,
-    &dScMgLuigi_c::move_picture_drift_by_column, &dScMgLuigi_c::move_picture_drift_by_row,
-    &dScMgLuigi_c::move_picture_drift_random,   &dScMgLuigi_c::move_picture_sway,
-    &dScMgLuigi_c::move_picture_bounce,        &dScMgLuigi_c::tick_picture_flash,
+    &dScMgLuigi_c::restart_picture,
+    &dScMgLuigi_c::stop_picture,
+    &dScMgLuigi_c::move_picture_drift_fixed,
+    &dScMgLuigi_c::move_picture_drift_by_level,
+    &dScMgLuigi_c::move_picture_drift_by_column,
+    &dScMgLuigi_c::move_picture_drift_by_row,
+    &dScMgLuigi_c::move_picture_drift_random,
+    &dScMgLuigi_c::move_picture_sway,
+    &dScMgLuigi_c::move_picture_bounce,
+    &dScMgLuigi_c::tick_picture_flash,
 };
 luigi_slot_handler s_luigi_curtain_table[3] = {
     &dScMgLuigi_c::curtain_start,
@@ -1824,4 +1926,4 @@ BaseSpawnInfo<dScMgLuigi_c> g_profile_mg_luigi = {
     0x16e,
 };
 
-u16 s_luigi_wanted_poster_tiles[4] = {0x0308, 0x0300, 0x0318, 0x0310};
+u16 s_luigi_wanted_poster_tiles[4] = { 0x0308, 0x0300, 0x0318, 0x0310 };

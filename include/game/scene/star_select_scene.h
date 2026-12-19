@@ -11,7 +11,7 @@ struct dScStarSel_c : dScene_c {
     s32 m_icon_scale_x;
     s32 m_icon_scale_y;
     s32 m_idle_icon_scale;
-    dExtSimpleModel_c models[2]; 
+    dExtSimpleModel_c models[2];
 
     u16 m_plate_repeat_timer;
     u16 m_char_repeat_timer;
@@ -61,10 +61,10 @@ struct dScStarSel_c : dScene_c {
 
     virtual ~dScStarSel_c();
 
-    virtual s32  init_resources();
-    virtual s32  cleanup_resources();
-    virtual s32  Behavior();
-    virtual s32  Render();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
     virtual void on_pending_destroy();
 
     s32 get_character_slot(u32 chr);

@@ -22,20 +22,22 @@ CARDiCommandArg cardi_arg;
 CARDiCommon cardi_common;
 u32 cardi_thread_stack[0x100];
 struct CardBackupSpec;
-extern struct CardBackupSpec *gCurrentBackupSpec;
+extern struct CardBackupSpec* gCurrentBackupSpec;
 
 typedef int BOOL;
 
-void CARDi_OnFifoRecv(PXIFifoTag tag, u32 data, BOOL err) {
+void CARDi_OnFifoRecv(PXIFifoTag tag, u32 data, BOOL err)
+{
     if ((tag == PXI_FIFO_TAG_FS) && err) {
-        CARDiCommon *const p = &cardi_common;
+        CARDiCommon* const p = &cardi_common;
         p->flag &= ~CARD_STAT_REQ;
         OS_WakeupThreadDirect(p->cur_th);
     }
 }
 
-void CARDi_TaskThread(void *arg) {
-    CARDiCommon *const p = &cardi_common;
+void CARDi_TaskThread(void* arg)
+{
+    CARDiCommon* const p = &cardi_common;
     for (;;) {
         OSIntrMode bak_psr = OS_DisableInterrupts();
         for (;;) {
@@ -49,20 +51,21 @@ void CARDi_TaskThread(void *arg) {
     }
 }
 
-void CARDi_SetTask(void (*task)(CARDiCommon *)) {
-    CARDiCommon *const p = &cardi_common;
+void CARDi_SetTask(void (*task)(CARDiCommon*))
+{
+    CARDiCommon* const p = &cardi_common;
     u32 priority = p->priority;
     switch (priority) {
-    case CARD_THREAD_PRIORITY_HIGHER:
-        priority = OS_GetThreadPriority(OSi_ThreadInfo.current);
-        if (priority != 0)
-            priority -= 1;
-        break;
-    case CARD_THREAD_PRIORITY_LOWER:
-        priority = OS_GetThreadPriority(OSi_ThreadInfo.current);
-        if (priority < CARD_THREAD_PRIORITY_LOWEST)
-            priority += 1;
-        break;
+        case CARD_THREAD_PRIORITY_HIGHER:
+            priority = OS_GetThreadPriority(OSi_ThreadInfo.current);
+            if (priority != 0)
+                priority -= 1;
+            break;
+        case CARD_THREAD_PRIORITY_LOWER:
+            priority = OS_GetThreadPriority(OSi_ThreadInfo.current);
+            if (priority < CARD_THREAD_PRIORITY_LOWEST)
+                priority += 1;
+            break;
     }
     OS_SetThreadPriority(&p->thread, priority);
     p->cur_th = &p->thread;
@@ -71,8 +74,9 @@ void CARDi_SetTask(void (*task)(CARDiCommon *)) {
     OS_WakeupThreadDirect(&p->thread);
 }
 
-void CARDi_LockResource(int owner, int target) {
-    CARDiCommon *const p = &cardi_common;
+void CARDi_LockResource(int owner, int target)
+{
+    CARDiCommon* const p = &cardi_common;
     OSIntrMode saved = OS_DisableInterrupts();
     if (p->lock_owner == owner) {
         if (p->lock_target != target)
@@ -88,8 +92,9 @@ void CARDi_LockResource(int owner, int target) {
     OS_RestoreInterrupts(saved);
 }
 
-void CARDi_UnlockResource(int owner, int target) {
-    CARDiCommon *p = &cardi_common;
+void CARDi_UnlockResource(int owner, int target)
+{
+    CARDiCommon* p = &cardi_common;
     OSIntrMode saved = OS_DisableInterrupts();
     if (p->lock_owner != owner || !p->lock_ref) {
         OS_Terminate();
@@ -106,8 +111,9 @@ void CARDi_UnlockResource(int owner, int target) {
     OS_RestoreInterrupts(saved);
 }
 
-void CARDi_InitCommon(void) {
-    CARDiCommon *p = &cardi_common;
+void CARDi_InitCommon(void)
+{
+    CARDiCommon* p = &cardi_common;
     p->lock_owner = OS_LOCK_ID_ERROR;
     p->lock_ref = 0;
     p->lock_target = CARD_TARGET_NONE;
@@ -125,8 +131,9 @@ void CARDi_InitCommon(void) {
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_FS, CARDi_OnFifoRecv);
 }
 
-int CARDi_WaitAsync(void) {
-    CARDiCommon *const p = &cardi_common;
+int CARDi_WaitAsync(void)
+{
+    CARDiCommon* const p = &cardi_common;
     OSIntrMode saved = OS_DisableInterrupts();
     while (p->flag & CARD_STAT_BUSY)
         OS_SleepThread(&p->busy_q);
@@ -134,20 +141,24 @@ int CARDi_WaitAsync(void) {
     return p->cmd->result == CARD_RESULT_SUCCESS;
 }
 
-void CARD_LockRom(u16 lockID) {
+void CARD_LockRom(u16 lockID)
+{
     CARDi_LockResource(lockID, CARD_TARGET_ROM);
     OS_TryLockCard(lockID);
 }
 
-void CARD_UnlockRom(u16 lockID) {
+void CARD_UnlockRom(u16 lockID)
+{
     OS_UnlockCard(lockID);
     CARDi_UnlockResource(lockID, CARD_TARGET_ROM);
 }
 
-void CARD_LockBackup(u16 lockID) {
+void CARD_LockBackup(u16 lockID)
+{
     CARDi_LockResource(lockID, CARD_TARGET_BACKUP);
 }
 
-void CARD_UnlockBackup(u16 lockID) {
+void CARD_UnlockBackup(u16 lockID)
+{
     CARDi_UnlockResource(lockID, CARD_TARGET_BACKUP);
 }

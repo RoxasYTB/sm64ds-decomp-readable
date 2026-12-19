@@ -5,20 +5,29 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/util/menu_math.h"
 
-static inline s16 fx12_round(int x) {
+static inline s16 fx12_round(int x)
+{
     return (s16)((x + FX_ROUND_HALF) >> 12);
 }
 
-static inline int z_diff(int a, int b) {
+static inline int z_diff(int a, int b)
+{
     return a - b;
 }
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 
-void mesh_compute_face_normals(Vector316 *out, int cell_columns, int cell_rows, const VecFx32 *points, s16 cell_width,
-                         s16 cell_height) {
-    Vector316 *normal;
+void mesh_compute_face_normals(
+        Vector316* out,
+        int cell_columns,
+        int cell_rows,
+        const VecFx32* points,
+        s16 cell_width,
+        s16 cell_height
+)
+{
+    Vector316* normal;
     int column;
     int row;
     int orientation;
@@ -30,10 +39,10 @@ void mesh_compute_face_normals(Vector316 *out, int cell_columns, int cell_rows, 
     int width;
     int height;
     int width_height;
-    const VecFx32 *cur_row;
-    const VecFx32 *next_row;
-    const VecFx32 *curr_right;
-    const VecFx32 *next_right;
+    const VecFx32* cur_row;
+    const VecFx32* next_row;
+    const VecFx32* curr_right;
+    const VecFx32* next_right;
 
     point_stride = cell_columns + 1;
     orientation = 1;

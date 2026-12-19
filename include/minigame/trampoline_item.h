@@ -52,22 +52,22 @@ struct TrmpItem {
     void state_appear();
     void start_appear();
 
-    void reflect_off_line(TrampolineObjectCallbacks *jumper);
-    int hit_test2_d(TrampolineObjectCallbacks *jumper, int arg);
-    void project_on_line(TrampolineObjectCallbacks *jumper, Vector2 *current, Vector2 *previous);
+    void reflect_off_line(TrampolineObjectCallbacks* jumper);
+    int hit_test2_d(TrampolineObjectCallbacks* jumper, int arg);
+    void project_on_line(TrampolineObjectCallbacks* jumper, Vector2* current, Vector2* previous);
     void update_matrix();
     void Update();
-    void Init(const VecFx32 *pos, const Vector3 *normal, int item_type, short motion);
+    void Init(const VecFx32* pos, const Vector3* normal, int item_type, short motion);
     void hide();
     void Load();
 
-    static void update_with_jumper(TrampolineObjectCallbacks *jumper, int arg);
+    static void update_with_jumper(TrampolineObjectCallbacks* jumper, int arg);
     static void update_matrices_all();
     static void update_all();
     static void hide_all(u32);
     static void release_files();
-    static void load_all(char *items, int count);
-    static TrmpItem *spawn(const VecFx32 *pos, const Vector3 *normal, int item_type, short motion);
+    static void load_all(char* items, int count);
+    static TrmpItem* spawn(const VecFx32* pos, const Vector3* normal, int item_type, short motion);
 
     void (TrmpItem::*m_state)();
     Vector3 m_pos;
@@ -94,7 +94,7 @@ struct TrmpItem {
     dExtSimpleModel_c m_ring_a;
     dExtSimpleModel_c m_ring_b;
     dExtSimpleModel_c m_ring_c;
-    dExtSimpleModel_c *m_model;
+    dExtSimpleModel_c* m_model;
     dExtAnmTexSRT_c m_tex_anim;
 
     Vector2 m_unused_vec[5];

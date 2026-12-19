@@ -9,14 +9,14 @@ struct CLPSBlock;
 typedef struct ObjTable {
     u16 count;
     u8 pad[2];
-    void *entries;
+    void* entries;
 } ObjTable;
 
 typedef struct ObjSubTable {
     u8 category_and_star;
     u8 count;
     u8 pad[2];
-    void *entries;
+    void* entries;
 } ObjSubTable;
 
 enum LevelObjCategory {
@@ -115,20 +115,20 @@ typedef struct ViewEntry {
 } ViewEntry;
 
 typedef struct Area {
-    struct ObjTable *obj_table;
-    void *bta;
+    struct ObjTable* obj_table;
+    void* bta;
     s8 minimap_id;
     u8 pad[3];
 } Area;
 
 typedef struct LevelRec {
-    struct CLPSBlock *clps;
-    struct ObjTable *obj_table;
+    struct CLPSBlock* clps;
+    struct ObjTable* obj_table;
     u16 model_file_id;
     u16 kcl_file_id;
     u16 minimap_tiles_file;
     u16 minimap_palette_file;
-    struct Area *areas;
+    struct Area* areas;
     u8 area_count;
     u8 camera_flags;
     s16 minimap_scale;

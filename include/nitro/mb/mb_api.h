@@ -33,15 +33,18 @@ typedef struct {
 
 #define MB_BSSDESC_SIZE (sizeof(MBParentBssDesc))
 
-static inline const MBParam *MB_GetMultiBootParam(void) {
-    return (const MBParam *)HW_WM_BOOT_BUF;
+static inline const MBParam* MB_GetMultiBootParam(void)
+{
+    return (const MBParam*)HW_WM_BOOT_BUF;
 }
 
-static inline int MB_IsMultiBootChild(void) {
+static inline int MB_IsMultiBootChild(void)
+{
     return MB_GetMultiBootParam()->boot_type == MB_TYPE_MULTIBOOT;
 }
 
-static inline const MBParentBssDesc *MB_GetMultiBootParentBssDesc(void) {
+static inline const MBParentBssDesc* MB_GetMultiBootParentBssDesc(void)
+{
     return MB_IsMultiBootChild() ? &MB_GetMultiBootParam()->parent_bss_desc : 0;
 }
 
@@ -87,7 +90,7 @@ typedef struct MBErrorStatus {
     u16 errcode;
 } MBErrorStatus;
 
-typedef void (*MBCommPStateCallback)(u16, u32, void *);
+typedef void (*MBCommPStateCallback)(u16, u32, void*);
 
 #ifdef __cplusplus
 extern "C" {
@@ -96,11 +99,11 @@ extern "C" {
 struct WMBssDesc;
 struct MBUserInfo;
 
-void MB_ReadMultiBootParentBssDesc(struct WMBssDesc *, u16, u16, int, int);
+void MB_ReadMultiBootParentBssDesc(struct WMBssDesc*, u16, u16, int, int);
 
 void MB_CommSetParentStateCallback(MBCommPStateCallback);
 int MB_CommGetParentState(u16);
-const struct MBUserInfo *MB_CommGetChildUser(u16);
+const struct MBUserInfo* MB_CommGetChildUser(u16);
 u8 MB_CommGetChildrenNumber(void);
 int MB_CommIsBootable(u16);
 int MB_CommResponseRequest(u16, MBCommResponseRequestType);

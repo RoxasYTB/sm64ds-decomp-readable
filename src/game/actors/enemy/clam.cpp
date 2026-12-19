@@ -22,74 +22,87 @@ enum DaObjShellCAssetId {
 #define OBJ_SHELL_OPEN_FRAME_CLSN_OFF 0xf
 #define OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT 150
 
-enum { ACTOR_PLAYER = 191 };
+enum {
+    ACTOR_PLAYER = 191
+};
 
-enum { STATE_SHUT = 0, STATE_LUNGE = 1 };
+enum {
+    STATE_SHUT = 0,
+    STATE_LUNGE = 1
+};
 
 extern AnimFile g_obj_shell_close_animation_file;
 extern ModelFile g_obj_shell_model_file;
 extern AnimFile g_obj_shell_open_animation_file;
 
-daObjShell_c *da_obj_shell_c_class_init() {
+daObjShell_c* da_obj_shell_c_class_init()
+{
     return new daObjShell_c();
 }
 
-int daObjShell_c::init_resources() {
+int daObjShell_c::init_resources()
+{
     dExtFrameCtrl_c::load_file(g_obj_shell_open_animation_file);
     dExtFrameCtrl_c::load_file(g_obj_shell_close_animation_file);
-    BMDFile *model_file = dExtSimpleModel_c::load_file(g_obj_shell_model_file);
+    BMDFile* model_file = dExtSimpleModel_c::load_file(g_obj_shell_model_file);
     m_anm_model.set_file(model_file, 1, -1);
-    m_anm_model.set_anim((BCAFile *)g_obj_shell_close_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_obj_shell_close_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     update_model_transform();
     m_state = STATE_SHUT;
     return 1;
 }
 
-int daObjShell_c::Behavior() {
+int daObjShell_c::Behavior()
+{
     switch (m_state) {
-    case STATE_SHUT:
-        if (m_anm_model.will_hit_frame(OBJ_SHELL_CLOSE_SNAP_FRAME)) {
-            play_bank3_sound_at(NCS_SE_SCT_SHELL_CLOSE, &m_cam_space_pos);
-            Vector3 shut_puff = m_pos;
-            shut_puff.y += FX32_CONST(50);
-            Particle::System::new_simple(PTCL_CLAM_SHUT, shut_puff.x, shut_puff.y, shut_puff.z);
-            m_shut_timer = OBJ_SHELL_BEHAVIOR_SHUT_TIMER_FRAMES;
-            m_state_timer = 0;
-            md_cc_ac_c.flags &= ~DCC_DISABLED;
-        } else {
-            if (m_state_timer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT && dist_to_c_player() < FX32_CONST(500)) {
-                play_bank3_sound_at(NCS_SE_SCT_SHELL_OPEN, &m_cam_space_pos);
-                Vector3 lunge_puff = m_pos;
-                lunge_puff.y += FX32_CONST(50);
-                Particle::System::new_simple(PTCL_CLAM_LUNGE, lunge_puff.x, lunge_puff.y, lunge_puff.z);
+        case STATE_SHUT:
+            if (m_anm_model.will_hit_frame(OBJ_SHELL_CLOSE_SNAP_FRAME)) {
+                play_bank3_sound_at(NCS_SE_SCT_SHELL_CLOSE, &m_cam_space_pos);
+                Vector3 shut_puff = m_pos;
+                shut_puff.y += FX32_CONST(50);
+                Particle::System::new_simple(PTCL_CLAM_SHUT, shut_puff.x, shut_puff.y, shut_puff.z);
+                m_shut_timer = OBJ_SHELL_BEHAVIOR_SHUT_TIMER_FRAMES;
                 m_state_timer = 0;
-                m_state = STATE_LUNGE;
-                m_anm_model.set_anim((BCAFile *)g_obj_shell_open_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                md_cc_ac_c.flags &= ~DCC_DISABLED;
             } else {
-                if (m_shut_timer != 0)
-                    m_shut_timer--;
+                if (m_state_timer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT
+                    && dist_to_c_player() < FX32_CONST(500)) {
+                    play_bank3_sound_at(NCS_SE_SCT_SHELL_OPEN, &m_cam_space_pos);
+                    Vector3 lunge_puff = m_pos;
+                    lunge_puff.y += FX32_CONST(50);
+                    Particle::System::new_simple(PTCL_CLAM_LUNGE, lunge_puff.x, lunge_puff.y, lunge_puff.z);
+                    m_state_timer = 0;
+                    m_state = STATE_LUNGE;
+                    m_anm_model.set_anim(
+                            (BCAFile*)g_obj_shell_open_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+                    );
+                } else {
+                    if (m_shut_timer != 0)
+                        m_shut_timer--;
+                }
             }
-        }
-        break;
-    case STATE_LUNGE:
-        if (m_state_timer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
-            m_state = STATE_SHUT;
-            m_anm_model.set_anim((BCAFile *)g_obj_shell_close_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-            m_state_timer = 0;
-        } else {
-            if (!m_anm_model.will_hit_frame(OBJ_SHELL_OPEN_FRAME_SKIP)) {
-                if (m_anm_model.will_hit_frame(OBJ_SHELL_OPEN_FRAME_CLSN_OFF))
-                    md_cc_ac_c.flags |= DCC_DISABLED;
+            break;
+        case STATE_LUNGE:
+            if (m_state_timer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
+                m_state = STATE_SHUT;
+                m_anm_model.set_anim(
+                        (BCAFile*)g_obj_shell_close_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+                );
+                m_state_timer = 0;
+            } else {
+                if (!m_anm_model.will_hit_frame(OBJ_SHELL_OPEN_FRAME_SKIP)) {
+                    if (m_anm_model.will_hit_frame(OBJ_SHELL_OPEN_FRAME_CLSN_OFF))
+                        md_cc_ac_c.flags |= DCC_DISABLED;
+                }
             }
-        }
-        break;
+            break;
     }
 
     m_state_timer++;
 
     if (md_cc_ac_c.other_owner != 0) {
-        daPly_c *touched = static_cast<daPly_c *>(dActor_c::find_with_id(md_cc_ac_c.other_owner));
+        daPly_c* touched = static_cast<daPly_c*>(dActor_c::find_with_id(md_cc_ac_c.other_owner));
         if (touched != 0) {
             int isPlayer = touched->actorID == ACTOR_PLAYER;
             if (isPlayer != 0) {
@@ -105,19 +118,22 @@ int daObjShell_c::Behavior() {
     return 1;
 }
 
-int daObjShell_c::Render() {
+int daObjShell_c::Render()
+{
     m_anm_model.Render(0);
     return 1;
 }
 
-int daObjShell_c::cleanup_resources() {
+int daObjShell_c::cleanup_resources()
+{
     g_obj_shell_model_file.Release();
     g_obj_shell_open_animation_file.Release();
     g_obj_shell_close_animation_file.Release();
     return 1;
 }
 
-void daObjShell_c::update_model_transform() {
+void daObjShell_c::update_model_transform()
+{
     matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
     m_anm_model.mat4x3.t.x = m_pos.x >> 3;
     m_anm_model.mat4x3.t.y = m_pos.y >> 3;

@@ -49,9 +49,9 @@ enum DaObjSimpleLiftCActorId {
 };
 
 struct SimpleLiftAssets {
-    SharedFilePtr *model_file;
-    SharedFilePtr *clsn_file;
-    CLPSBlock *clps;
+    SharedFilePtr* model_file;
+    SharedFilePtr* clsn_file;
+    CLPSBlock* clps;
 };
 
 extern SimpleLiftAssets s_simple_lift_assets[7];
@@ -80,20 +80,22 @@ extern CLPSBlock s_km2_rift02_clps_block;
 extern CLPSBlock s_bk_transbar_clps_block;
 
 SimpleLiftAssets s_simple_lift_assets[7] = {
-    {&g_km1_deru_model_file, &g_km1_deru_collision_file, &s_km1_deru_clps_block},
-    {&g_km3_deru01_model_file, &g_km3_deru01_collision_file, &s_km3_deru01_clps_block},
-    {&g_km3_deru02_model_file, &g_km3_deru02_collision_file, &s_km3_deru02_clps_block},
-    {&g_rc_rift01_model_file, &g_rc_rift01_collision_file, &s_rc_rift01_clps_block},
-    {&g_km2_rift01_model_file, &g_km2_rift01_collision_file, &s_km2_rift01_clps_block},
-    {&g_km2_rift02_model_file, &g_km2_rift02_collision_file, &s_km2_rift02_clps_block},
-    {&g_bk_transbar_model_file, &g_bk_transbar_collision_file, &s_bk_transbar_clps_block},
+    { &g_km1_deru_model_file, &g_km1_deru_collision_file, &s_km1_deru_clps_block },
+    { &g_km3_deru01_model_file, &g_km3_deru01_collision_file, &s_km3_deru01_clps_block },
+    { &g_km3_deru02_model_file, &g_km3_deru02_collision_file, &s_km3_deru02_clps_block },
+    { &g_rc_rift01_model_file, &g_rc_rift01_collision_file, &s_rc_rift01_clps_block },
+    { &g_km2_rift01_model_file, &g_km2_rift01_collision_file, &s_km2_rift01_clps_block },
+    { &g_km2_rift02_model_file, &g_km2_rift02_collision_file, &s_km2_rift02_clps_block },
+    { &g_bk_transbar_model_file, &g_bk_transbar_collision_file, &s_bk_transbar_clps_block },
 };
 
 #pragma defer_codegen off
 
-daObjSimpleLift_c::~daObjSimpleLift_c() {}
+daObjSimpleLift_c::~daObjSimpleLift_c()
+{ }
 
-int daObjSimpleLift_c::cleanup_resources() {
+int daObjSimpleLift_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     s_simple_lift_assets[m_variant].model_file->Release();
@@ -101,12 +103,14 @@ int daObjSimpleLift_c::cleanup_resources() {
     return 1;
 }
 
-int daObjSimpleLift_c::Render() {
+int daObjSimpleLift_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjSimpleLift_c::Behavior() {
+int daObjSimpleLift_c::Behavior()
+{
     if (dec_if_above0_byte(&m_pause_timer) == 0) {
         if (dec_if_above0_short(&m_move_timer) == 0) {
             m_move_timer = s_simple_lift_move_timers[m_variant];
@@ -122,33 +126,34 @@ int daObjSimpleLift_c::Behavior() {
     return 1;
 }
 
-int daObjSimpleLift_c::init_resources() {
+int daObjSimpleLift_c::init_resources()
+{
     switch (actorID) {
-    case ACTOR_BK_TRANSBAR:
-        m_variant = OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR;
-        break;
-    case ACTOR_RC_RIFT01:
-        m_variant = OBJ_SIMPLE_LIFT_VARIANT_RC_RIFT01;
-        break;
-    case ACTOR_KM2_RIFUT01:
-        m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT01;
-        break;
-    case ACTOR_KM3_DERU02:
-        m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU02;
-        break;
-    case ACTOR_KM1_DERU:
-        m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM1_DERU;
-        break;
-    case ACTOR_KM3_DERU01:
-        m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU01;
-        break;
-    case ACTOR_KM2_RIFUT02:
-        m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT02;
-        break;
+        case ACTOR_BK_TRANSBAR:
+            m_variant = OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR;
+            break;
+        case ACTOR_RC_RIFT01:
+            m_variant = OBJ_SIMPLE_LIFT_VARIANT_RC_RIFT01;
+            break;
+        case ACTOR_KM2_RIFUT01:
+            m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT01;
+            break;
+        case ACTOR_KM3_DERU02:
+            m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU02;
+            break;
+        case ACTOR_KM1_DERU:
+            m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM1_DERU;
+            break;
+        case ACTOR_KM3_DERU01:
+            m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU01;
+            break;
+        case ACTOR_KM2_RIFUT02:
+            m_variant = OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT02;
+            break;
     }
 
-    void *bmd = dExtSimpleModel_c::load_file(*s_simple_lift_assets[m_variant].model_file);
-    m_model.set_file((BMDFile *)bmd, 1, -1);
+    void* bmd = dExtSimpleModel_c::load_file(*s_simple_lift_assets[m_variant].model_file);
+    m_model.set_file((BMDFile*)bmd, 1, -1);
 
     m_prev_angle.y = m_angle.y + s_simple_lift_angle_offsets[m_variant];
     if (m_angle.x != 0)
@@ -164,41 +169,50 @@ int daObjSimpleLift_c::init_resources() {
 
     int v = m_variant;
     if (v == OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR) {
-        KCLFile *kcl = dBgW_Kc::load_file(*s_simple_lift_assets[v].clsn_file);
+        KCLFile* kcl = dBgW_Kc::load_file(*s_simple_lift_assets[v].clsn_file);
         m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *s_simple_lift_assets[v].clps);
     } else {
-        KCLFile *kcl = dBgW_Kc::load_file(*s_simple_lift_assets[v].clsn_file);
-        m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_SIMPLE_LIFT_CLSN_SCALE, m_angle.y, *s_simple_lift_assets[v].clps);
+        KCLFile* kcl = dBgW_Kc::load_file(*s_simple_lift_assets[v].clsn_file);
+        m_mesh_collider.set_file(
+                kcl, m_clsn_mat, OBJ_SIMPLE_LIFT_CLSN_SCALE, m_angle.y, *s_simple_lift_assets[v].clps
+        );
     }
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     return 1;
 }
 
-daObjSimpleLift_c *da_obj_simple_lift_c_class_init_bk_transbar() {
+daObjSimpleLift_c* da_obj_simple_lift_c_class_init_bk_transbar()
+{
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *da_obj_simple_lift_c_class_init_km2_rifut02() {
+daObjSimpleLift_c* da_obj_simple_lift_c_class_init_km2_rifut02()
+{
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *da_obj_simple_lift_c_class_init_km2_rifut01() {
+daObjSimpleLift_c* da_obj_simple_lift_c_class_init_km2_rifut01()
+{
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *da_obj_simple_lift_c_class_init_rc_rift01() {
+daObjSimpleLift_c* da_obj_simple_lift_c_class_init_rc_rift01()
+{
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *da_obj_simple_lift_c_class_init_km3_deru02() {
+daObjSimpleLift_c* da_obj_simple_lift_c_class_init_km3_deru02()
+{
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *da_obj_simple_lift_c_class_init_km3_deru01() {
+daObjSimpleLift_c* da_obj_simple_lift_c_class_init_km3_deru01()
+{
     return new daObjSimpleLift_c();
 }
 
-daObjSimpleLift_c *da_obj_simple_lift_c_class_init_km1_deru() {
+daObjSimpleLift_c* da_obj_simple_lift_c_class_init_km1_deru()
+{
     return new daObjSimpleLift_c();
 }
 

@@ -6,7 +6,8 @@
 #include "menu/file_select/file_select.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void file_select_reset_slot_choice(void) {
+void file_select_reset_slot_choice(void)
+{
     g_menu_work->item_views[BUTTON_FILE_A]->item->state->requested_state = ITEM_FADE_IN;
     g_menu_work->item_views[BUTTON_FILE_B]->item->state->requested_state = ITEM_FADE_IN;
     g_menu_work->item_views[BUTTON_FILE_C]->item->state->requested_state = ITEM_FADE_IN;

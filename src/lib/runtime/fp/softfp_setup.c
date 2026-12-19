@@ -1,5 +1,5 @@
-extern unsigned int *__rt_fp_status_addr(void);
-extern void *SoftFp_GetHandlerTable(void);
+extern unsigned int* __rt_fp_status_addr(void);
+extern void* SoftFp_GetHandlerTable(void);
 
 asm void _fp_init(void)
 {

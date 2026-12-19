@@ -26,7 +26,8 @@ struct daObjCtMecha03_c : dBgActor_c {
     void update_shadow();
     int update_model_matrix();
 
-    virtual ~daObjCtMecha03_c() {}
+    virtual ~daObjCtMecha03_c()
+    { }
 };
 
 typedef char DaObjCtMecha03CSizeMustBe0x388[sizeof(daObjCtMecha03_c) == 0x388 ? 1 : -1];

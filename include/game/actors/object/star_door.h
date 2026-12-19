@@ -15,18 +15,19 @@ struct DaStarGateInfo {
 
 struct daStarGate_c : dActor_c {
     struct State {
-        typedef bool (daStarGate_c::*StateFunc)(daPly_c *player);
+        typedef bool (daStarGate_c::*StateFunc)(daPly_c* player);
 
         StateFunc init;
         StateFunc main;
     };
 
     dExtCommonModel_c m_model;
-    State      *m_state;
-    u8          m_close_door_timer;
-    u8          pad_115[0x3];
+    State* m_state;
+    u8 m_close_door_timer;
+    u8 pad_115[0x3];
 
-    virtual ~daStarGate_c() {}
+    virtual ~daStarGate_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
@@ -36,19 +37,19 @@ struct daStarGate_c : dActor_c {
 
     u32 get_param1() const;
 
-    bool change_state(State *next_state, daPly_c *player);
-    daPly_c *calculate_relative_player_pos();
-    bool is_in_front_of_player(daPly_c *player);
-    void try_open_door(daPly_c *player);
+    bool change_state(State* next_state, daPly_c* player);
+    daPly_c* calculate_relative_player_pos();
+    bool is_in_front_of_player(daPly_c* player);
+    void try_open_door(daPly_c* player);
 
-    bool st_open_close_init(daPly_c *player);
-    bool st_open_close_main(daPly_c *player);
-    bool st_stay_closed_main(daPly_c *player);
-    bool st_wait_main(daPly_c *player);
-    bool st_talking_to_player_init(daPly_c *player);
-    bool st_talking_to_player_main(daPly_c *player);
-    bool st_unlocking_init(daPly_c *player);
-    bool st_unlocking_main(daPly_c *player);
+    bool st_open_close_init(daPly_c* player);
+    bool st_open_close_main(daPly_c* player);
+    bool st_stay_closed_main(daPly_c* player);
+    bool st_wait_main(daPly_c* player);
+    bool st_talking_to_player_init(daPly_c* player);
+    bool st_talking_to_player_main(daPly_c* player);
+    bool st_unlocking_init(daPly_c* player);
+    bool st_unlocking_main(daPly_c* player);
 
     static State ST_OPEN_CLOSE;
     static State ST_STAY_CLOSED;
@@ -57,11 +58,8 @@ struct daStarGate_c : dActor_c {
     static State ST_UNLOCKING;
 };
 
-typedef char DaStarGateCStateSizeMustBe0x10[
-    sizeof(daStarGate_c::State) == 0x10 ? 1 : -1];
-typedef char DaStarGateCSizeMustBe0x118[
-    sizeof(daStarGate_c) == 0x118 ? 1 : -1];
-typedef char DaStarGateInfoSizeMustBe0x6[
-    sizeof(DaStarGateInfo) == 0x6 ? 1 : -1];
+typedef char DaStarGateCStateSizeMustBe0x10[sizeof(daStarGate_c::State) == 0x10 ? 1 : -1];
+typedef char DaStarGateCSizeMustBe0x118[sizeof(daStarGate_c) == 0x118 ? 1 : -1];
+typedef char DaStarGateInfoSizeMustBe0x6[sizeof(DaStarGateInfo) == 0x6 ? 1 : -1];
 
 #endif

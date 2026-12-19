@@ -113,9 +113,8 @@
 #define CARD_SETTLE   9
 #define CARD_FLY_OFF  0xa
 
-typedef struct 
-{
-  s32 v[5];
+typedef struct {
+    s32 v[5];
 } Five;
 
 typedef struct OamAttrTmpl {
@@ -125,34 +124,35 @@ typedef struct OamAttrTmpl {
 } OamAttrTmpl;
 
 extern "C" {
-extern OamAttr *s_card_obj_sprites[];
-extern OamAttr *s_mg_card_sprites[];
-extern void hud_render_sprite(OamAttr *sprite, int x, int y, int a3, int a4);
-extern "C" void *s_card_payout_highlight_row0_sprites[];
-extern "C" void *s_card_payout_highlight_row1_sprites[];
-extern "C" void *s_card_payout_highlight_row2_sprites[];
-extern "C" void *s_card_payout_highlight_row3_sprites[];
-extern "C" void *s_card_payout_highlight_row4_sprites[];
-extern "C" void *s_card_payout_highlight_row5_sprites[];
-int s_card_face_weights[6] = {5, 5, 5, 5, 5, 5};
-OamAttr **s_card_payout_highlight_sprites[] = {
-    (OamAttr **)s_card_payout_highlight_row0_sprites, (OamAttr **)s_card_payout_highlight_row1_sprites,
-    (OamAttr **)s_card_payout_highlight_row2_sprites, (OamAttr **)s_card_payout_highlight_row3_sprites,
-    (OamAttr **)s_card_payout_highlight_row4_sprites, (OamAttr **)s_card_payout_highlight_row5_sprites};
-int s_card_hand_payouts[7] = {0, 2, 3, 4, 6, 8, 16};
-unsigned short s_card_face_sprites[36] = {0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2,
-                                       8, 7, 0, 1, 2, 10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0};
+extern OamAttr* s_card_obj_sprites[];
+extern OamAttr* s_mg_card_sprites[];
+extern void hud_render_sprite(OamAttr* sprite, int x, int y, int a3, int a4);
+extern "C" void* s_card_payout_highlight_row0_sprites[];
+extern "C" void* s_card_payout_highlight_row1_sprites[];
+extern "C" void* s_card_payout_highlight_row2_sprites[];
+extern "C" void* s_card_payout_highlight_row3_sprites[];
+extern "C" void* s_card_payout_highlight_row4_sprites[];
+extern "C" void* s_card_payout_highlight_row5_sprites[];
+int s_card_face_weights[6] = { 5, 5, 5, 5, 5, 5 };
+OamAttr** s_card_payout_highlight_sprites[] = {
+    (OamAttr**)s_card_payout_highlight_row0_sprites, (OamAttr**)s_card_payout_highlight_row1_sprites,
+    (OamAttr**)s_card_payout_highlight_row2_sprites, (OamAttr**)s_card_payout_highlight_row3_sprites,
+    (OamAttr**)s_card_payout_highlight_row4_sprites, (OamAttr**)s_card_payout_highlight_row5_sprites
+};
+int s_card_hand_payouts[7] = { 0, 2, 3, 4, 6, 8, 16 };
+unsigned short s_card_face_sprites[36] = { 0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2,
+                                           8, 7, 0, 1, 2, 10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0 };
 extern "C" OamAttr s_card_hud_sprite0[];
 extern "C" OamAttr s_card_hud_sprite1[];
-OamAttr *s_card_hud_sprites[] = {s_card_hud_sprite0, s_card_hud_sprite1};
+OamAttr* s_card_hud_sprites[] = { s_card_hud_sprite0, s_card_hud_sprite1 };
 extern int s_card_select_locked[];
 extern int s_card_swap_requested;
 extern int s_card_unused_flag;
 extern const Five s_card_hand_order;
-extern void render_oam_main_screen(OamAttr *a0, int a1, int a2, int a3, int a4);
-extern void mg_draw_score_tally(void *a0, int a1, int a2, int a3);
+extern void render_oam_main_screen(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern void mg_draw_score_tally(void* a0, int a1, int a2, int a3);
 extern "C" OamAttr s_card_payout_overlay_oam[];
-OamAttr *s_card_payout_overlay_sprite = s_card_payout_overlay_oam;
+OamAttr* s_card_payout_overlay_sprite = s_card_payout_overlay_oam;
 extern void mg_save_record_pair(int a0, int a1);
 extern void mg_show_banner(int a0, int a1, int a2, int a3, int a4, s16 a5);
 extern void mg_submit_score(int v);
@@ -164,16 +164,17 @@ extern void free_gfx_slots_by_id(int arg);
 extern s16 g_mg_coins_status;
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
-extern void *load_file(int);
+extern void* load_file(int);
 extern int get_game_language(void);
-extern void decompress_lz16(void *, void *);
+extern void decompress_lz16(void*, void*);
 }
 void mg_coins_update(void);
 extern void mg_coins_start_payout(int a);
 extern void mg_coins_reset(void);
-extern void load_card2_sub_bg3(void *);
+extern void load_card2_sub_bg3(void*);
 
-void *d_sc_mg_card_c_class_init() {
+void* d_sc_mg_card_c_class_init()
+{
     return new dScMgCard_c;
 }
 
@@ -202,7 +203,7 @@ s32 dScMgCard_c::init_resources()
     G2S_BlendNone();
 
     {
-        OamAttrTmpl *entry = (OamAttrTmpl *)s_card_payout_overlay_sprite;
+        OamAttrTmpl* entry = (OamAttrTmpl*)s_card_payout_overlay_sprite;
         u16 last;
         do {
             entry->attr0 = (entry->attr0 & ~CARD_OAM_MODE_MASK) | CARD_OAM_MODE_XLU;
@@ -257,7 +258,7 @@ void dScMgCard_c::start_round(int mode)
     m_player_hand_face2 = CARD_NO_FACE;
     m_dealer_hand_face = CARD_NO_FACE;
     m_dealer_hand_face2 = CARD_NO_FACE;
-    m_dealer.start_shuffle(4 , CARD_HAND_SIZE, &m_deal_count);
+    m_dealer.start_shuffle(4, CARD_HAND_SIZE, &m_deal_count);
 
     m_dealer.m_reserved = 1;
     m_dealer.m_hand = 2;
@@ -282,69 +283,70 @@ void dScMgCard_c::start_round(int mode)
 int dScMgCard_c::can_end_state(int mode)
 {
     switch (m_state) {
-    case CARD_END_SHOW_RESULT: {
-        int r = dScMgCard_c::compare_hands(m_array1, m_array2);
-        if (r == -1)
-            free_gfx_slots_by_id(MG_BANNER_TOO_BAD);
-        else if (r == 1)
-            free_gfx_slots_by_id(MG_BANNER_YOU_WIN);
-        m_state_timer = 0;
-        m_state += 1;
-        break;
-    }
-    case CARD_END_PAYOUT:
-        if (m_dealer.is_idle() != 0) {
+        case CARD_END_SHOW_RESULT: {
             int r = dScMgCard_c::compare_hands(m_array1, m_array2);
-            if (r == -1) {
-                mg_coins_start_lose();
-                m_state_timer = 0;
-            } else if (r == 1) {
-                int v = s_card_hand_payouts[dScMgCard_c::evaluate_hand(m_array1, 0)];
-                mg_coins_start_payout(v * g_mg_coins_in_play);
-                m_state_timer = 0;
-            } else {
-                mg_coins_start_refund();
-                m_state_timer = CARD_HALF_SECOND;
-            }
+            if (r == -1)
+                free_gfx_slots_by_id(MG_BANNER_TOO_BAD);
+            else if (r == 1)
+                free_gfx_slots_by_id(MG_BANNER_YOU_WIN);
+            m_state_timer = 0;
             m_state += 1;
+            break;
         }
-        break;
-    case CARD_END_WAIT_COINS:
-        if (g_mg_coins_status == 1) {
-            int r = dScMgCard_c::compare_hands(m_array1, m_array2);
-            dScMgCard_c::evaluate_hand(m_array1, 0);
-            if (r == -1) {
+        case CARD_END_PAYOUT:
+            if (m_dealer.is_idle() != 0) {
+                int r = dScMgCard_c::compare_hands(m_array1, m_array2);
+                if (r == -1) {
+                    mg_coins_start_lose();
+                    m_state_timer = 0;
+                } else if (r == 1) {
+                    int v = s_card_hand_payouts[dScMgCard_c::evaluate_hand(m_array1, 0)];
+                    mg_coins_start_payout(v * g_mg_coins_in_play);
+                    m_state_timer = 0;
+                } else {
+                    mg_coins_start_refund();
+                    m_state_timer = CARD_HALF_SECOND;
+                }
                 m_state += 1;
-            } else {
-                return 1;
             }
-        } else {
+            break;
+        case CARD_END_WAIT_COINS:
+            if (g_mg_coins_status == 1) {
+                int r = dScMgCard_c::compare_hands(m_array1, m_array2);
+                dScMgCard_c::evaluate_hand(m_array1, 0);
+                if (r == -1) {
+                    m_state += 1;
+                } else {
+                    return 1;
+                }
+            } else {
+                if (approach_linear2(m_state_timer, 0, 1) != 0)
+                    free_gfx_slots_by_id(MG_BANNER_NONE);
+            }
+            break;
+        case CARD_END_CHECK_CREDITS: {
+            int i;
+            dScMgBase_c* g = g_mg_scene;
+            if ((g != 0 ? g->m_credits : 0) != 0)
+                return 1;
+            for (i = 0; i < CARD_HAND_SIZE; i++) {
+                m_array1[i].fly_off();
+                m_array2[i].fly_off();
+            }
+            m_state_timer = CARD_ONE_SECOND;
+            m_state += 1;
+            break;
+        }
+        case CARD_END_WAIT_FLY_OFF:
             if (approach_linear2(m_state_timer, 0, 1) != 0)
-                free_gfx_slots_by_id(MG_BANNER_NONE);
-        }
-        break;
-    case CARD_END_CHECK_CREDITS: {
-        int i;
-        dScMgBase_c *g = g_mg_scene;
-        if ((g != 0 ? g->m_credits : 0) != 0)
-            return 1;
-        for (i = 0; i < CARD_HAND_SIZE; i++) {
-            m_array1[i].fly_off();
-            m_array2[i].fly_off();
-        }
-        m_state_timer = CARD_ONE_SECOND;
-        m_state += 1;
-        break;
-    }
-    case CARD_END_WAIT_FLY_OFF:
-        if (approach_linear2(m_state_timer, 0, 1) != 0)
-            return 1;
-        break;
+                return 1;
+            break;
     }
     return 0;
 }
 
-void dScMgCard_c::on_deal_done() {
+void dScMgCard_c::on_deal_done()
+{
     int x = m_hud_score;
     int v;
     if (x < 5) {
@@ -375,273 +377,288 @@ void dScMgCard_c::update_state()
     int b;
     int t4;
     int t5;
-    dScMgBase_c *g;
+    dScMgBase_c* g;
     int a0;
     int a1;
     s16 cnt;
 
     switch (m_state) {
-    case CARD_ROUND_START:
-        if (m_prompt_blink_count == 0) {
-            m_prompt_enabled = 1;
-            m_prompt_blink_count = 1;
-            m_prompt_blink_timer = 0;
-        }
-        if (m_dealer.is_busy() != 0)
-            m_state++;
-        break;
-    case CARD_ROUND_DEAL_IN:
-        if (m_dealer.is_idle() != 0) {
-            m_state_timer = CARD_DEAL_PAUSE_FRAMES;
-            m_state++;
-        } else {
-            cnt = m_deal_count;
-            if (cnt > 0) {
-                idx = cnt - 1;
-                if (cnt != 0) {
-                    if (m_array1[idx].m_state == CARD_IDLE) {
-                        m_array1[idx].m_state = CARD_FLY_IN;
-                        m_array2[idx].m_state = CARD_FLY_IN;
-                    }
-                }
+        case CARD_ROUND_START:
+            if (m_prompt_blink_count == 0) {
+                m_prompt_enabled = 1;
+                m_prompt_blink_count = 1;
+                m_prompt_blink_timer = 0;
             }
-        }
-        break;
-    case CARD_ROUND_PAUSE:
-        m_state_timer--;
-        if (m_state_timer == 0)
-            m_state++;
-        break;
-    case CARD_ROUND_PICK:
-        ok = 0;
-        if (g_touch_info[g_active_player_slot].held != 0 && g_touch_info[g_active_player_slot].edge != 0)
-            ok = 1;
-        if (ok != 0 && dScMgCard_c::all_lifted(m_array1) != 0 && s_card_select_locked[0] == 0) {
-            v5 = g_touch_info[g_active_player_slot].x;
-            v4 = g_touch_info[g_active_player_slot].y;
-            if (dScMgCard_c::all_in_state(m_array1, CARD_IN_HAND) != 0) {
-                r = v5 - CARD_HUD_X;
-                if (r < 0)
-                    r = -r;
-                if (r < CARD_BUTTON_HALF_W) {
-                    r = v4 - CARD_HUD_Y;
-                    if (r < 0)
-                        r = -r;
-                    if (r < CARD_BUTTON_HALF_H) {
-                        s_card_swap_requested = 1;
-                        s_card_select_locked[0] = 1;
-                        m_state++;
-                        s_mg_coins_bet_placed = 1;
-                        Sound::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
-                        g = g_mg_scene;
-                        a0 = g ? g->m_credits : 0;
-                        a1 = g ? g->m_hud_score : 0;
-                        mg_save_record_pair(a0, a1);
-                    }
-                }
-            } else {
-                r = v5 - CARD_HUD_X;
-                if (r < 0)
-                    r = -r;
-                if (r < CARD_BUTTON_HALF_W) {
-                    r = v4 - CARD_HUD_Y;
-                    if (r < 0)
-                        r = -r;
-                    if (r < CARD_BUTTON_HALF_H) {
-                        s_card_swap_requested = 1;
-                        s_card_select_locked[0] = 1;
-                        m_state++;
-                        s_mg_coins_bet_placed = 1;
-                        Sound::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
-                        g = g_mg_scene;
-                        a0 = g ? g->m_credits : 0;
-                        a1 = g ? g->m_hud_score : 0;
-                        mg_save_record_pair(a0, a1);
-                        cnt3 = 0;
-                        i = cnt3;
-                        do {
-                            r = m_array1[i].m_state;
-                            i++;
-                            if (r == CARD_SELECTED)
-                                cnt3++;
-                        } while (i < CARD_HAND_SIZE);
-                        if (cnt3 < CARD_MULTI_SWAP_MIN)
-                            Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_ONLY);
-                        else
-                            Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL1);
-                    }
-                }
-            }
-        }
-        break;
-    case CARD_ROUND_PLAYER_DRAW:
-        if (s_card_select_locked[0] != 0 && dScMgCard_c::all_in_state(m_array1, CARD_IN_HAND) != 0 &&
-            m_dealer.is_idle() != 0) {
-            m_state++;
-        } else if (m_dealer.is_idle() != 0) {
-            r = dScMgCard_c::count_in_state(m_array1, CARD_AT_DECK);
-            if (r != 0) {
-                m_deal_count = 0;
-                m_dealer.m_reserved = 0;
-                m_dealer.start_deal((s16)r, &m_deal_count);
-            }
-        } else {
-            r = dScMgCard_c::find_in_state(m_array1, CARD_AT_DECK);
-            if (r > -1 && m_deal_count != 0) {
-                m_array1[r].m_state = CARD_DEAL;
-                m_deal_count--;
-            }
-        }
-        break;
-    case CARD_ROUND_MARK_DEALER:
-        dScMgCard_c::mark_singles(m_array2);
-        m_state++;
-        break;
-    case CARD_ROUND_DEALER_DRAW:
-        if (dScMgCard_c::all_in_state(m_array2, CARD_FLY_IN) != 0 && m_dealer.is_idle() != 0) {
-            s_card_draws_left--;
-            if (s_card_draws_left == 0) {
+            if (m_dealer.is_busy() != 0)
+                m_state++;
+            break;
+        case CARD_ROUND_DEAL_IN:
+            if (m_dealer.is_idle() != 0) {
+                m_state_timer = CARD_DEAL_PAUSE_FRAMES;
                 m_state++;
             } else {
-                m_state = CARD_ROUND_PICK;
-                s_card_swap_requested = 0;
-                s_card_select_locked[0] = 0;
-                s_card_unused_flag = 0;
+                cnt = m_deal_count;
+                if (cnt > 0) {
+                    idx = cnt - 1;
+                    if (cnt != 0) {
+                        if (m_array1[idx].m_state == CARD_IDLE) {
+                            m_array1[idx].m_state = CARD_FLY_IN;
+                            m_array2[idx].m_state = CARD_FLY_IN;
+                        }
+                    }
+                }
             }
-        } else if (m_dealer.is_idle() != 0) {
-            r = dScMgCard_c::count_in_state(m_array2, CARD_AT_DECK);
-            if (r != 0) {
-                m_deal_count = 0;
-                m_dealer.m_reserved = 0;
-                m_dealer.start_deal((s16)r, &m_deal_count);
+            break;
+        case CARD_ROUND_PAUSE:
+            m_state_timer--;
+            if (m_state_timer == 0)
+                m_state++;
+            break;
+        case CARD_ROUND_PICK:
+            ok = 0;
+            if (g_touch_info[g_active_player_slot].held != 0 && g_touch_info[g_active_player_slot].edge != 0)
+                ok = 1;
+            if (ok != 0 && dScMgCard_c::all_lifted(m_array1) != 0 && s_card_select_locked[0] == 0) {
+                v5 = g_touch_info[g_active_player_slot].x;
+                v4 = g_touch_info[g_active_player_slot].y;
+                if (dScMgCard_c::all_in_state(m_array1, CARD_IN_HAND) != 0) {
+                    r = v5 - CARD_HUD_X;
+                    if (r < 0)
+                        r = -r;
+                    if (r < CARD_BUTTON_HALF_W) {
+                        r = v4 - CARD_HUD_Y;
+                        if (r < 0)
+                            r = -r;
+                        if (r < CARD_BUTTON_HALF_H) {
+                            s_card_swap_requested = 1;
+                            s_card_select_locked[0] = 1;
+                            m_state++;
+                            s_mg_coins_bet_placed = 1;
+                            Sound::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
+                            g = g_mg_scene;
+                            a0 = g ? g->m_credits : 0;
+                            a1 = g ? g->m_hud_score : 0;
+                            mg_save_record_pair(a0, a1);
+                        }
+                    }
+                } else {
+                    r = v5 - CARD_HUD_X;
+                    if (r < 0)
+                        r = -r;
+                    if (r < CARD_BUTTON_HALF_W) {
+                        r = v4 - CARD_HUD_Y;
+                        if (r < 0)
+                            r = -r;
+                        if (r < CARD_BUTTON_HALF_H) {
+                            s_card_swap_requested = 1;
+                            s_card_select_locked[0] = 1;
+                            m_state++;
+                            s_mg_coins_bet_placed = 1;
+                            Sound::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
+                            g = g_mg_scene;
+                            a0 = g ? g->m_credits : 0;
+                            a1 = g ? g->m_hud_score : 0;
+                            mg_save_record_pair(a0, a1);
+                            cnt3 = 0;
+                            i = cnt3;
+                            do {
+                                r = m_array1[i].m_state;
+                                i++;
+                                if (r == CARD_SELECTED)
+                                    cnt3++;
+                            } while (i < CARD_HAND_SIZE);
+                            if (cnt3 < CARD_MULTI_SWAP_MIN)
+                                Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_ONLY);
+                            else
+                                Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL1);
+                        }
+                    }
+                }
             }
-        } else {
-            r = dScMgCard_c::find_in_state(m_array2, CARD_AT_DECK);
-            if (r > -1 && m_deal_count != 0) {
-                m_array2[r].m_state = CARD_DEAL;
-                m_deal_count--;
+            break;
+        case CARD_ROUND_PLAYER_DRAW:
+            if (s_card_select_locked[0] != 0 && dScMgCard_c::all_in_state(m_array1, CARD_IN_HAND) != 0
+                && m_dealer.is_idle() != 0) {
+                m_state++;
+            } else if (m_dealer.is_idle() != 0) {
+                r = dScMgCard_c::count_in_state(m_array1, CARD_AT_DECK);
+                if (r != 0) {
+                    m_deal_count = 0;
+                    m_dealer.m_reserved = 0;
+                    m_dealer.start_deal((s16)r, &m_deal_count);
+                }
+            } else {
+                r = dScMgCard_c::find_in_state(m_array1, CARD_AT_DECK);
+                if (r > -1 && m_deal_count != 0) {
+                    m_array1[r].m_state = CARD_DEAL;
+                    m_deal_count--;
+                }
             }
-        }
-        break;
-    case CARD_ROUND_REVEAL:
-        j = 0;
-        m_prompt_enabled = j;
-        do {
-            m_array2[j].m_state = CARD_IN_HAND;
-            j++;
-        } while (j < CARD_HAND_SIZE);
-        m_state++;
-        break;
-    case CARD_ROUND_ARRANGE:
-        a = dScMgCard_c::arrange_hand(m_array1);
-        b = dScMgCard_c::arrange_hand(m_array2);
-        if (a != 0 || b != 0)
-            Sound::play_bank2_2_d(NCS_SE_MGM_C_SORT);
-        m_state++;
-        break;
-    case CARD_ROUND_WAIT_HOME:
-        if (dScMgCard_c::all_in_state(m_array1, CARD_HOME) != 0 && dScMgCard_c::all_in_state(m_array2, CARD_HOME) != 0) {
-            m_state_timer = CARD_LIFT_DELAY_FRAMES;
+            break;
+        case CARD_ROUND_MARK_DEALER:
+            dScMgCard_c::mark_singles(m_array2);
             m_state++;
-        }
-        break;
-    case CARD_ROUND_LIFT:
-        m_state_timer--;
-        if (m_state_timer == 0) {
-            k = 0;
+            break;
+        case CARD_ROUND_DEALER_DRAW:
+            if (dScMgCard_c::all_in_state(m_array2, CARD_FLY_IN) != 0 && m_dealer.is_idle() != 0) {
+                s_card_draws_left--;
+                if (s_card_draws_left == 0) {
+                    m_state++;
+                } else {
+                    m_state = CARD_ROUND_PICK;
+                    s_card_swap_requested = 0;
+                    s_card_select_locked[0] = 0;
+                    s_card_unused_flag = 0;
+                }
+            } else if (m_dealer.is_idle() != 0) {
+                r = dScMgCard_c::count_in_state(m_array2, CARD_AT_DECK);
+                if (r != 0) {
+                    m_deal_count = 0;
+                    m_dealer.m_reserved = 0;
+                    m_dealer.start_deal((s16)r, &m_deal_count);
+                }
+            } else {
+                r = dScMgCard_c::find_in_state(m_array2, CARD_AT_DECK);
+                if (r > -1 && m_deal_count != 0) {
+                    m_array2[r].m_state = CARD_DEAL;
+                    m_deal_count--;
+                }
+            }
+            break;
+        case CARD_ROUND_REVEAL:
+            j = 0;
+            m_prompt_enabled = j;
             do {
-                m_array1[k].m_lift_flag = 1;
-                m_array2[k].m_lift_flag = 1;
-                k++;
-            } while (k < CARD_HAND_SIZE);
-            dScMgCard_c::settle_hand(m_array1);
-            dScMgCard_c::settle_hand(m_array2);
-            Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_POKER);
-            m_state_timer = CARD_ONE_SECOND;
+                m_array2[j].m_state = CARD_IN_HAND;
+                j++;
+            } while (j < CARD_HAND_SIZE);
             m_state++;
-        }
-        break;
-    case CARD_ROUND_SHOW_RANKS:
-        m_state_timer--;
-        if (m_state_timer == 0) {
-            t4 = dScMgCard_c::evaluate_hand(m_array2, &m_dealer_hand_face);
-            t5 = dScMgCard_c::evaluate_hand(m_array1, &m_player_hand_face);
-            if (s_card_select_locked[0] != 0 && s_card_select_locked[0] != 0) {
-                mg_show_banner(t4 + MG_BANNER_NO_PAIR, CARD_BANNER_X, CARD_DEALER_BANNER_Y, 0, -1, MG_BANNER_STYLE_SLIDE_TOP);
-                mg_show_banner(t5 + MG_BANNER_NO_PAIR, CARD_BANNER_X, CARD_PLAYER_BANNER_Y, 0, -1, MG_BANNER_STYLE_SLIDE_BOTTOM);
-                if (t4 != t5) {
-                    m_dealer_hand_face = CARD_NO_FACE;
-                    m_dealer_hand_face2 = CARD_NO_FACE;
-                    m_player_hand_face = CARD_NO_FACE;
-                    m_player_hand_face2 = CARD_NO_FACE;
-                } else if (m_dealer_hand_face != m_player_hand_face) {
-                    m_dealer_hand_face2 = CARD_NO_FACE;
-                    m_player_hand_face2 = CARD_NO_FACE;
-                }
+            break;
+        case CARD_ROUND_ARRANGE:
+            a = dScMgCard_c::arrange_hand(m_array1);
+            b = dScMgCard_c::arrange_hand(m_array2);
+            if (a != 0 || b != 0)
+                Sound::play_bank2_2_d(NCS_SE_MGM_C_SORT);
+            m_state++;
+            break;
+        case CARD_ROUND_WAIT_HOME:
+            if (dScMgCard_c::all_in_state(m_array1, CARD_HOME) != 0
+                && dScMgCard_c::all_in_state(m_array2, CARD_HOME) != 0) {
+                m_state_timer = CARD_LIFT_DELAY_FRAMES;
+                m_state++;
             }
-            r = dScMgCard_c::compare_hands(m_array1, m_array2);
-            if (r == -1) {
-                g = g_mg_scene;
-                a0 = g ? g->m_credits : 0;
-                a1 = g ? g->m_hud_score : 0;
-                mg_save_record_pair(a0, a1 - 1);
-                m_state_timer = CARD_RESULT_DELAY;
-            } else if (r == 1) {
-                g = g_mg_scene;
-                {
-                    int *tbl = s_card_hand_payouts;
-                    int scale;
-                    int prod;
+            break;
+        case CARD_ROUND_LIFT:
+            m_state_timer--;
+            if (m_state_timer == 0) {
+                k = 0;
+                do {
+                    m_array1[k].m_lift_flag = 1;
+                    m_array2[k].m_lift_flag = 1;
+                    k++;
+                } while (k < CARD_HAND_SIZE);
+                dScMgCard_c::settle_hand(m_array1);
+                dScMgCard_c::settle_hand(m_array2);
+                Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_POKER);
+                m_state_timer = CARD_ONE_SECOND;
+                m_state++;
+            }
+            break;
+        case CARD_ROUND_SHOW_RANKS:
+            m_state_timer--;
+            if (m_state_timer == 0) {
+                t4 = dScMgCard_c::evaluate_hand(m_array2, &m_dealer_hand_face);
+                t5 = dScMgCard_c::evaluate_hand(m_array1, &m_player_hand_face);
+                if (s_card_select_locked[0] != 0 && s_card_select_locked[0] != 0) {
+                    mg_show_banner(
+                            t4 + MG_BANNER_NO_PAIR,
+                            CARD_BANNER_X,
+                            CARD_DEALER_BANNER_Y,
+                            0,
+                            -1,
+                            MG_BANNER_STYLE_SLIDE_TOP
+                    );
+                    mg_show_banner(
+                            t5 + MG_BANNER_NO_PAIR,
+                            CARD_BANNER_X,
+                            CARD_PLAYER_BANNER_Y,
+                            0,
+                            -1,
+                            MG_BANNER_STYLE_SLIDE_BOTTOM
+                    );
+                    if (t4 != t5) {
+                        m_dealer_hand_face = CARD_NO_FACE;
+                        m_dealer_hand_face2 = CARD_NO_FACE;
+                        m_player_hand_face = CARD_NO_FACE;
+                        m_player_hand_face2 = CARD_NO_FACE;
+                    } else if (m_dealer_hand_face != m_player_hand_face) {
+                        m_dealer_hand_face2 = CARD_NO_FACE;
+                        m_player_hand_face2 = CARD_NO_FACE;
+                    }
+                }
+                r = dScMgCard_c::compare_hands(m_array1, m_array2);
+                if (r == -1) {
+                    g = g_mg_scene;
                     a0 = g ? g->m_credits : 0;
-                    r = tbl[t5];
-                    scale = g_mg_coins_in_play;
-                    prod = r * scale + a0;
-                    r = g ? g->m_hud_score : 0;
-                    mg_save_record_pair(prod, r + 1);
-                }
-                m_state_timer = CARD_HALF_SECOND;
-            } else {
-                m_state_timer = CARD_RESULT_DELAY;
-            }
-            m_state++;
-        }
-        break;
-    case CARD_ROUND_RESOLVE:
-        m_state_timer--;
-        if (m_state_timer == 0) {
-            r = dScMgCard_c::compare_hands(m_array1, m_array2);
-            if (r == -1) {
-                m_dealer.play_lose();
-                g = g_mg_scene;
-                if (g != 0) {
-                    if (g->m_hud_score > 0) {
-                        g->m_hud_score = g->m_hud_score - 1;
+                    a1 = g ? g->m_hud_score : 0;
+                    mg_save_record_pair(a0, a1 - 1);
+                    m_state_timer = CARD_RESULT_DELAY;
+                } else if (r == 1) {
+                    g = g_mg_scene;
+                    {
+                        int* tbl = s_card_hand_payouts;
+                        int scale;
+                        int prod;
+                        a0 = g ? g->m_credits : 0;
+                        r = tbl[t5];
+                        scale = g_mg_coins_in_play;
+                        prod = r * scale + a0;
+                        r = g ? g->m_hud_score : 0;
+                        mg_save_record_pair(prod, r + 1);
                     }
+                    m_state_timer = CARD_HALF_SECOND;
+                } else {
+                    m_state_timer = CARD_RESULT_DELAY;
                 }
-                mg_set_shared_state(MG_STATE_LOSE);
-            } else if (r == 1) {
-                m_dealer.play_win();
-                g = g_mg_scene;
-                if (g != 0) {
-                    if (g->m_hud_score < MG_COUNTER_MAX) {
-                        g->m_hud_score++;
-                    }
-                    a1 = g->m_hud_score;
-                    if (a1 > g->m_best_hud_score)
-                        g->m_best_hud_score = a1;
-                }
-                mg_submit_score(m_hud_score);
-                mg_set_shared_state(MG_STATE_WIN);
-            } else {
-                mg_set_shared_state(MG_STATE_DRAW);
-                Sound::play_bank2_2_d(NCS_SE_MGM_L_DRAW);
-                Sound::play_bank2_2_d(NCS_SE_MGM_CASINO_DRAW);
+                m_state++;
             }
-            m_prompt_enabled = 0;
-            m_state_timer = 0;
-            m_state++;
-        }
-        break;
+            break;
+        case CARD_ROUND_RESOLVE:
+            m_state_timer--;
+            if (m_state_timer == 0) {
+                r = dScMgCard_c::compare_hands(m_array1, m_array2);
+                if (r == -1) {
+                    m_dealer.play_lose();
+                    g = g_mg_scene;
+                    if (g != 0) {
+                        if (g->m_hud_score > 0) {
+                            g->m_hud_score = g->m_hud_score - 1;
+                        }
+                    }
+                    mg_set_shared_state(MG_STATE_LOSE);
+                } else if (r == 1) {
+                    m_dealer.play_win();
+                    g = g_mg_scene;
+                    if (g != 0) {
+                        if (g->m_hud_score < MG_COUNTER_MAX) {
+                            g->m_hud_score++;
+                        }
+                        a1 = g->m_hud_score;
+                        if (a1 > g->m_best_hud_score)
+                            g->m_best_hud_score = a1;
+                    }
+                    mg_submit_score(m_hud_score);
+                    mg_set_shared_state(MG_STATE_WIN);
+                } else {
+                    mg_set_shared_state(MG_STATE_DRAW);
+                    Sound::play_bank2_2_d(NCS_SE_MGM_L_DRAW);
+                    Sound::play_bank2_2_d(NCS_SE_MGM_CASINO_DRAW);
+                }
+                m_prompt_enabled = 0;
+                m_state_timer = 0;
+                m_state++;
+            }
+            break;
     }
 
     for (n = 0; n < CARD_HAND_SIZE; n++) {
@@ -688,7 +705,9 @@ s32 dScMgCard_c::Render()
             y += CARD_PAYOUT_ROW_STEP;
         }
 
-        render_oam_main_screen(s_card_payout_overlay_sprite, CARD_PAYOUT_SPRITE_X, CARD_PAYOUT_OVERLAY_Y, -1, -1);
+        render_oam_main_screen(
+                s_card_payout_overlay_sprite, CARD_PAYOUT_SPRITE_X, CARD_PAYOUT_OVERLAY_Y, -1, -1
+        );
     }
 
     draw_credits(CARD_CREDITS_X, CARD_CREDITS_Y, 0);
@@ -706,8 +725,8 @@ s32 dScMgCard_c::Render()
         int k;
         for (k = CARD_HAND_SIZE - 1; k >= 0; k--) {
             unsigned char face = m_array1[k].m_value;
-            if ((this->m_player_hand_face != face && this->m_player_hand_face2 != face) ||
-                (this->m_frame_counter & CARD_BLINK_BIT))
+            if ((this->m_player_hand_face != face && this->m_player_hand_face2 != face)
+                || (this->m_frame_counter & CARD_BLINK_BIT))
                 m_array1[k].Render();
         }
     }
@@ -716,8 +735,8 @@ s32 dScMgCard_c::Render()
         int k;
         for (k = CARD_HAND_SIZE - 1; k >= 0; k--) {
             unsigned char face = m_array2[k].m_value;
-            if ((this->m_dealer_hand_face != face && this->m_dealer_hand_face2 != face) ||
-                (this->m_frame_counter & CARD_BLINK_BIT))
+            if ((this->m_dealer_hand_face != face && this->m_dealer_hand_face2 != face)
+                || (this->m_frame_counter & CARD_BLINK_BIT))
                 m_array2[k].Render();
         }
     }
@@ -734,7 +753,8 @@ s32 dScMgCard_c::cleanup_resources()
     return 1;
 }
 
-void dScMgCard_c::fill_weights(int v) {
+void dScMgCard_c::fill_weights(int v)
+{
     int i;
     for (i = 0; i < CARD_NUM_FACES; i++) {
         s_card_face_weights[i] = v;
@@ -743,29 +763,27 @@ void dScMgCard_c::fill_weights(int v) {
 
 int dScMgCard_c::draw_card_value(void)
 {
-  int value = 0;
-  int sum = 0;
-  int i;
-  for (i = 0; i < CARD_NUM_FACES; i++)
-  {
-      sum += s_card_face_weights[i];
-  }
+    int value = 0;
+    int sum = 0;
+    int i;
+    for (i = 0; i < CARD_NUM_FACES; i++) {
+        sum += s_card_face_weights[i];
+    }
 
-  sum = RAND_FX_SCALE(sum);
-  for (i = 0; i < CARD_NUM_FACES; i++)
-  {
-      sum -= s_card_face_weights[i];
-      if (sum < 0) {
-          value = i & 0xff;
-          s_card_face_weights[i] -= 1;
-          break;
-      }
-  }
+    sum = RAND_FX_SCALE(sum);
+    for (i = 0; i < CARD_NUM_FACES; i++) {
+        sum -= s_card_face_weights[i];
+        if (sum < 0) {
+            value = i & 0xff;
+            s_card_face_weights[i] -= 1;
+            break;
+        }
+    }
 
-  return value;
+    return value;
 }
 
-int dScMgCard_c::find_in_state(const dMgCardObj_c *hand, int state)
+int dScMgCard_c::find_in_state(const dMgCardObj_c* hand, int state)
 {
     int i;
     for (i = 0; i < CARD_HAND_SIZE; i++) {
@@ -776,7 +794,7 @@ int dScMgCard_c::find_in_state(const dMgCardObj_c *hand, int state)
     return -1;
 }
 
-int dScMgCard_c::count_in_state(const dMgCardObj_c *hand, int state)
+int dScMgCard_c::count_in_state(const dMgCardObj_c* hand, int state)
 {
     int count = 0;
     int i;
@@ -788,7 +806,7 @@ int dScMgCard_c::count_in_state(const dMgCardObj_c *hand, int state)
     return count;
 }
 
-int dScMgCard_c::all_in_state(const dMgCardObj_c *hand, int state)
+int dScMgCard_c::all_in_state(const dMgCardObj_c* hand, int state)
 {
     int i;
     for (i = 0; i < CARD_HAND_SIZE; i++) {
@@ -799,7 +817,7 @@ int dScMgCard_c::all_in_state(const dMgCardObj_c *hand, int state)
     return 1;
 }
 
-int dScMgCard_c::all_lifted(const dMgCardObj_c *hand)
+int dScMgCard_c::all_lifted(const dMgCardObj_c* hand)
 {
     int i;
     for (i = 0; i < CARD_HAND_SIZE; i++) {
@@ -810,12 +828,12 @@ int dScMgCard_c::all_lifted(const dMgCardObj_c *hand)
     return 1;
 }
 
-int dScMgCard_c::compare_hands(const dMgCardObj_c *hand_a, const dMgCardObj_c *hand_b)
+int dScMgCard_c::compare_hands(const dMgCardObj_c* hand_a, const dMgCardObj_c* hand_b)
 {
     short counts_a[CARD_NUM_FACES];
     short counts_b[CARD_NUM_FACES];
-    short *count_a = (short *)(int)counts_a;
-    short *count_b = (short *)(int)counts_b;
+    short* count_a = (short*)(int)counts_a;
+    short* count_b = (short*)(int)counts_b;
     int best_count_a, next_count_a;
     short best_face_a, next_face_a;
     int best_count_b, next_count_b;
@@ -884,22 +902,32 @@ int dScMgCard_c::compare_hands(const dMgCardObj_c *hand_a, const dMgCardObj_c *h
         next_face_b = face_temp;
     }
 
-    if (best_count_a > best_count_b) return 1;
-    if (best_count_a < best_count_b) return -1;
-    if (next_count_a > next_count_b) return 1;
-    if (next_count_a < next_count_b) return -1;
-    if (best_count_a == 1 && best_count_b == 1) return 0;
-    if (best_face_a > best_face_b) return 1;
-    if (best_face_a < best_face_b) return -1;
-    if (next_count_a == 1 && next_count_b == 1) return 0;
-    if (next_face_a > next_face_b) return 1;
-    if (next_face_a < next_face_b) return -1;
+    if (best_count_a > best_count_b)
+        return 1;
+    if (best_count_a < best_count_b)
+        return -1;
+    if (next_count_a > next_count_b)
+        return 1;
+    if (next_count_a < next_count_b)
+        return -1;
+    if (best_count_a == 1 && best_count_b == 1)
+        return 0;
+    if (best_face_a > best_face_b)
+        return 1;
+    if (best_face_a < best_face_b)
+        return -1;
+    if (next_count_a == 1 && next_count_b == 1)
+        return 0;
+    if (next_face_a > next_face_b)
+        return 1;
+    if (next_face_a < next_face_b)
+        return -1;
     return 0;
 }
 
-int dScMgCard_c::evaluate_hand(const dMgCardObj_c *hand, s16 *out)
+int dScMgCard_c::evaluate_hand(const dMgCardObj_c* hand, s16* out)
 {
-    s16 counts[CARD_NUM_FACES] = {0};
+    s16 counts[CARD_NUM_FACES] = { 0 };
     int i;
     int j;
     int result = 0;
@@ -933,20 +961,20 @@ int dScMgCard_c::evaluate_hand(const dMgCardObj_c *hand, s16 *out)
     }
 
     switch (best_count) {
-    case 2:
-        result = (next_count == CARD_PAIR_SIZE) ? CARD_RANK_TWO_PAIR : CARD_RANK_PAIR;
-        break;
-    case 3:
-        result = (next_count == CARD_PAIR_SIZE) ? CARD_RANK_FULL_HOUSE : CARD_RANK_THREE_OF_KIND;
-        break;
-    case 4:
-        result = CARD_RANK_FOUR_OF_KIND;
-        break;
-    case 5:
-        result = CARD_RANK_FIVE_OF_KIND;
-        break;
-    default:
-        break;
+        case 2:
+            result = (next_count == CARD_PAIR_SIZE) ? CARD_RANK_TWO_PAIR : CARD_RANK_PAIR;
+            break;
+        case 3:
+            result = (next_count == CARD_PAIR_SIZE) ? CARD_RANK_FULL_HOUSE : CARD_RANK_THREE_OF_KIND;
+            break;
+        case 4:
+            result = CARD_RANK_FOUR_OF_KIND;
+            break;
+        case 5:
+            result = CARD_RANK_FIVE_OF_KIND;
+            break;
+        default:
+            break;
     }
 
     if (out != 0) {
@@ -958,11 +986,12 @@ int dScMgCard_c::evaluate_hand(const dMgCardObj_c *hand, s16 *out)
     return result;
 }
 
-void dScMgCard_c::mark_singles(dMgCardObj_c *hand){
+void dScMgCard_c::mark_singles(dMgCardObj_c* hand)
+{
     int i;
-    dMgCardObj_c *card;
+    dMgCardObj_c* card;
     short counts[CARD_NUM_FACES];
-    short *count = (short *)(int)counts;
+    short* count = (short*)(int)counts;
     count[0] = 0;
     count[1] = 0;
     count[2] = 0;
@@ -981,21 +1010,22 @@ void dScMgCard_c::mark_singles(dMgCardObj_c *hand){
     }
 }
 
-int dScMgCard_c::arrange_hand(dMgCardObj_c *hand) {
+int dScMgCard_c::arrange_hand(dMgCardObj_c* hand)
+{
     s16 counts[CARD_NUM_FACES];
     Five order;
     s16 i;
     s32 j;
     s32 t;
     s32 n;
-    dMgCardObj_c *p;
-    s16 *count;
+    dMgCardObj_c* p;
+    s16* count;
     s32 best_count;
     s32 next_count;
     s32 best_face;
     s32 next_face;
     best_count = 0;
-    count = (s16 *)(u32)counts;
+    count = (s16*)(u32)counts;
     count[0] = best_count;
     count[1] = best_count;
     count[2] = best_count;
@@ -1053,11 +1083,11 @@ int dScMgCard_c::arrange_hand(dMgCardObj_c *hand) {
             s32 k = 0;
             while (k < n) {
                 s32 v1 = order.v[k];
-                dMgCardObj_c *ptr1 = &hand[v1];
+                dMgCardObj_c* ptr1 = &hand[v1];
                 s32 u1 = ptr1->m_value;
                 s32 next = k + 1;
                 s32 v2;
-                dMgCardObj_c *ptr2 = &hand[order.v[next]];
+                dMgCardObj_c* ptr2 = &hand[order.v[next]];
                 s32 u2 = ptr2->m_value;
                 if (u1 == best_face && best_count > 1)
                     u1 = CARD_SORT_KEY_BEST;
@@ -1084,7 +1114,7 @@ int dScMgCard_c::arrange_hand(dMgCardObj_c *hand) {
     }
 
     {
-        dMgCardObj_c *q = hand;
+        dMgCardObj_c* q = hand;
         for (j = 0; j < CARD_HAND_SIZE; j++) {
             s32 c = q->m_value;
             if ((best_face == c && best_count > 1) || (next_face == c && next_count > 1))
@@ -1096,7 +1126,7 @@ int dScMgCard_c::arrange_hand(dMgCardObj_c *hand) {
     }
     for (j = 0; j < CARD_HAND_SIZE; j++) {
         s32 v = order.v[j];
-        dMgCardObj_c *ptr = &hand[v];
+        dMgCardObj_c* ptr = &hand[v];
         ptr->set_home(j);
     }
 
@@ -1109,7 +1139,8 @@ int dScMgCard_c::arrange_hand(dMgCardObj_c *hand) {
     return 0;
 }
 
-void dScMgCard_c::settle_hand(dMgCardObj_c *hand) {
+void dScMgCard_c::settle_hand(dMgCardObj_c* hand)
+{
     int i;
     for (i = 0; i < CARD_HAND_SIZE; i++) {
         hand->m_state = CARD_SETTLE;
@@ -1117,14 +1148,14 @@ void dScMgCard_c::settle_hand(dMgCardObj_c *hand) {
     }
 }
 
-void dMgCardObj_c::deal_in(const s32 *src)
+void dMgCardObj_c::deal_in(const s32* src)
 {
     Vector2 delta;
     Vector2 step;
     m_pos.x = src[0];
     m_pos.y = src[1];
     {
-        Vector2 *b = &m_pos;
+        Vector2* b = &m_pos;
         m_target = *b;
     }
     m_pos.y = get_offscreen_y();
@@ -1267,10 +1298,17 @@ void dMgCardObj_c::Render()
 {
     int idx;
     unsigned short e;
-    if (m_state == CARD_IDLE) return;
+    if (m_state == CARD_IDLE)
+        return;
     idx = (m_value + 1) * CARD_FACE_FRAMES + (m_lift >> 12);
     e = s_card_face_sprites[idx];
-    hud_render_sprite(s_card_obj_sprites[e], (m_pos.x >> 12) + CARD_SPRITE_CENTER, (m_pos.y >> 12) + CARD_SPRITE_CENTER, -1, -1);
+    hud_render_sprite(
+            s_card_obj_sprites[e],
+            (m_pos.x >> 12) + CARD_SPRITE_CENTER,
+            (m_pos.y >> 12) + CARD_SPRITE_CENTER,
+            -1,
+            -1
+    );
 }
 
 s32 dMgCardObj_c::get_offscreen_y()
@@ -1286,13 +1324,18 @@ void dScMgCard_c::render_hud()
         int i;
         for (i = 0; i < CARD_NUM_FACES; i++) {
             int highlight = 0;
-            if ((i == m_dealer_hand_face && i == m_player_hand_face) ||
-                (i == m_dealer_hand_face2 && i == m_player_hand_face2)) {
-                if (m_frame_counter & CARD_HUD_BLINK_BIT) highlight = CARD_HIGHLIGHT_PLAYER; else highlight = CARD_HIGHLIGHT_DEALER;
+            if ((i == m_dealer_hand_face && i == m_player_hand_face)
+                || (i == m_dealer_hand_face2 && i == m_player_hand_face2)) {
+                if (m_frame_counter & CARD_HUD_BLINK_BIT)
+                    highlight = CARD_HIGHLIGHT_PLAYER;
+                else
+                    highlight = CARD_HIGHLIGHT_DEALER;
             } else if (i == m_dealer_hand_face || i == m_dealer_hand_face2) {
-                if (m_frame_counter & CARD_HUD_BLINK_BIT) highlight = CARD_HIGHLIGHT_DEALER;
+                if (m_frame_counter & CARD_HUD_BLINK_BIT)
+                    highlight = CARD_HIGHLIGHT_DEALER;
             } else if (i == m_player_hand_face || i == m_player_hand_face2) {
-                if (m_frame_counter & CARD_HUD_BLINK_BIT) highlight = CARD_HIGHLIGHT_PLAYER;
+                if (m_frame_counter & CARD_HUD_BLINK_BIT)
+                    highlight = CARD_HIGHLIGHT_PLAYER;
             }
             hud_render_sprite(s_card_payout_highlight_sprites[i][highlight], CARD_PAYOUT_X, y, -1, -1);
             y -= CARD_PAYOUT_ROW_STEP;
@@ -1308,13 +1351,15 @@ void dScMgCard_c::render_hud()
         hud_render_sprite(s_card_hud_sprites[1], CARD_HUD_X, CARD_HUD_Y, -1, -1);
 }
 
-void dMgCardObj_c::set_home(s32 n) {
+void dMgCardObj_c::set_home(s32 n)
+{
     m_home.x = (n * CARD_ROW_STEP + CARD_ROW_FIRST_X) << 12;
     m_home.y = FX32_CONST(128);
     m_state = CARD_FLY_HOME;
 }
 
-void dMgCardObj_c::fly_off() {
+void dMgCardObj_c::fly_off()
+{
     m_home.x = -FX32_CONST(40);
     m_home.y = m_pos.y;
     int t = m_pos.x;
@@ -1396,66 +1441,75 @@ void dMgDilarCardObj_c::Update()
 
 void dMgDilarCardObj_c::Render()
 {
-  int k;
-  if(m_state==CARD_IDLE) return;
-  k = s_card_face_sprites[(m_value + 1) * CARD_FACE_FRAMES + (m_lift >> 12)];
-  hud_render_sprite(s_card_obj_sprites[k], (m_pos.x >> 12) + CARD_SPRITE_CENTER, (m_pos.y >> 12) + CARD_SPRITE_CENTER, -1, -1);
+    int k;
+    if (m_state == CARD_IDLE)
+        return;
+    k = s_card_face_sprites[(m_value + 1) * CARD_FACE_FRAMES + (m_lift >> 12)];
+    hud_render_sprite(
+            s_card_obj_sprites[k],
+            (m_pos.x >> 12) + CARD_SPRITE_CENTER,
+            (m_pos.y >> 12) + CARD_SPRITE_CENTER,
+            -1,
+            -1
+    );
 }
 
-dMgDilarCardObj_c::~dMgDilarCardObj_c() {}
+dMgDilarCardObj_c::~dMgDilarCardObj_c()
+{ }
 
 #pragma push
 
 #pragma auto_inline on
-dMgCardObj_c::~dMgCardObj_c() {}
+dMgCardObj_c::~dMgCardObj_c()
+{ }
 #pragma pop
 
-OamAttr *s_card_obj_sprites[15] = {s_mg_card_sprites[0],   s_mg_card_sprites[1],   s_mg_card_sprites[2],
-                                s_mg_card_sprites[5],   s_mg_card_sprites[6],   s_mg_card_sprites[0xd],
-                                s_mg_card_sprites[0xe], s_mg_card_sprites[0xb], s_mg_card_sprites[0xc],
-                                s_mg_card_sprites[7],   s_mg_card_sprites[8],   s_mg_card_sprites[9],
-                                s_mg_card_sprites[0xa], s_mg_card_sprites[3],   s_mg_card_sprites[4]};
+OamAttr* s_card_obj_sprites[15]
+        = { s_mg_card_sprites[0],   s_mg_card_sprites[1],   s_mg_card_sprites[2],   s_mg_card_sprites[5],
+            s_mg_card_sprites[6],   s_mg_card_sprites[0xd], s_mg_card_sprites[0xe], s_mg_card_sprites[0xb],
+            s_mg_card_sprites[0xc], s_mg_card_sprites[7],   s_mg_card_sprites[8],   s_mg_card_sprites[9],
+            s_mg_card_sprites[0xa], s_mg_card_sprites[3],   s_mg_card_sprites[4] };
 
 OamAttr s_card_payout_overlay_oam[8] = {
-    {0x00cc, 0xc1dc, 0x0008, 0x0000}, {0x80cc, 0x401c, 0x0010, 0x0000},
-    {0x80ec, 0x401c, 0x0090, 0x0000}, {0x400c, 0xc1dc, 0x0108, 0x0000},
-    {0x800c, 0x401c, 0x0110, 0x0000}, {0x402c, 0x41dc, 0x0188, 0x0000},
-    {0x402c, 0x41fc, 0x018c, 0x0000}, {0x002c, 0x001c, 0x0190, 0xffff},
+    { 0x00cc, 0xc1dc, 0x0008, 0x0000 }, { 0x80cc, 0x401c, 0x0010, 0x0000 },
+    { 0x80ec, 0x401c, 0x0090, 0x0000 }, { 0x400c, 0xc1dc, 0x0108, 0x0000 },
+    { 0x800c, 0x401c, 0x0110, 0x0000 }, { 0x402c, 0x41dc, 0x0188, 0x0000 },
+    { 0x402c, 0x41fc, 0x018c, 0x0000 }, { 0x002c, 0x001c, 0x0190, 0xffff },
 };
 
 OamAttr s_card_hud_sprite0[22] = {
-    {0x40f8, 0x81c0, 0x01c0, 0x0000}, {0x40f8, 0x81e0, 0x01c4, 0x0000},
-    {0x40f8, 0x8000, 0x01c8, 0x0000}, {0x40f8, 0x8020, 0x01cc, 0x0000},
-    {0x80f0, 0x41b8, 0x0106, 0x0000}, {0x80f0, 0x4040, 0x0108, 0x0000},
-    {0x80f0, 0x41d8, 0x0107, 0x0000}, {0x80f0, 0x41e0, 0x0107, 0x0000},
-    {0x80f0, 0x41e8, 0x0107, 0x0000}, {0x80f0, 0x41f0, 0x0107, 0x0000},
-    {0x80f0, 0x41f8, 0x0107, 0x0000}, {0x80f0, 0x4000, 0x0107, 0x0000},
-    {0x80f0, 0x4008, 0x0107, 0x0000}, {0x80f0, 0x4010, 0x0107, 0x0000},
-    {0x80f0, 0x4018, 0x0107, 0x0000}, {0x80f0, 0x4020, 0x0107, 0x0000},
-    {0x80f0, 0x4028, 0x0107, 0x0000}, {0x80f0, 0x41d0, 0x0107, 0x0000},
-    {0x80f0, 0x4030, 0x0107, 0x0000}, {0x80f0, 0x41c8, 0x0107, 0x0000},
-    {0x80f0, 0x4038, 0x0107, 0x0000}, {0x80f0, 0x41c0, 0x0107, 0xffff},
+    { 0x40f8, 0x81c0, 0x01c0, 0x0000 }, { 0x40f8, 0x81e0, 0x01c4, 0x0000 },
+    { 0x40f8, 0x8000, 0x01c8, 0x0000 }, { 0x40f8, 0x8020, 0x01cc, 0x0000 },
+    { 0x80f0, 0x41b8, 0x0106, 0x0000 }, { 0x80f0, 0x4040, 0x0108, 0x0000 },
+    { 0x80f0, 0x41d8, 0x0107, 0x0000 }, { 0x80f0, 0x41e0, 0x0107, 0x0000 },
+    { 0x80f0, 0x41e8, 0x0107, 0x0000 }, { 0x80f0, 0x41f0, 0x0107, 0x0000 },
+    { 0x80f0, 0x41f8, 0x0107, 0x0000 }, { 0x80f0, 0x4000, 0x0107, 0x0000 },
+    { 0x80f0, 0x4008, 0x0107, 0x0000 }, { 0x80f0, 0x4010, 0x0107, 0x0000 },
+    { 0x80f0, 0x4018, 0x0107, 0x0000 }, { 0x80f0, 0x4020, 0x0107, 0x0000 },
+    { 0x80f0, 0x4028, 0x0107, 0x0000 }, { 0x80f0, 0x41d0, 0x0107, 0x0000 },
+    { 0x80f0, 0x4030, 0x0107, 0x0000 }, { 0x80f0, 0x41c8, 0x0107, 0x0000 },
+    { 0x80f0, 0x4038, 0x0107, 0x0000 }, { 0x80f0, 0x41c0, 0x0107, 0xffff },
 };
 OamAttr s_card_hud_sprite1[22] = {
-    {0x40f8, 0x81c0, 0x0180, 0x0000}, {0x40f8, 0x81e0, 0x0184, 0x0000},
-    {0x40f8, 0x8000, 0x0188, 0x0000}, {0x40f8, 0x8020, 0x018c, 0x0000},
-    {0x80f0, 0x41b8, 0x0106, 0x0000}, {0x80f0, 0x4040, 0x0108, 0x0000},
-    {0x80f0, 0x41d8, 0x0107, 0x0000}, {0x80f0, 0x41e0, 0x0107, 0x0000},
-    {0x80f0, 0x41e8, 0x0107, 0x0000}, {0x80f0, 0x41f0, 0x0107, 0x0000},
-    {0x80f0, 0x41f8, 0x0107, 0x0000}, {0x80f0, 0x4000, 0x0107, 0x0000},
-    {0x80f0, 0x4008, 0x0107, 0x0000}, {0x80f0, 0x4010, 0x0107, 0x0000},
-    {0x80f0, 0x4018, 0x0107, 0x0000}, {0x80f0, 0x4020, 0x0107, 0x0000},
-    {0x80f0, 0x4028, 0x0107, 0x0000}, {0x80f0, 0x41d0, 0x0107, 0x0000},
-    {0x80f0, 0x4030, 0x0107, 0x0000}, {0x80f0, 0x41c8, 0x0107, 0x0000},
-    {0x80f0, 0x4038, 0x0107, 0x0000}, {0x80f0, 0x41c0, 0x0107, 0xffff},
+    { 0x40f8, 0x81c0, 0x0180, 0x0000 }, { 0x40f8, 0x81e0, 0x0184, 0x0000 },
+    { 0x40f8, 0x8000, 0x0188, 0x0000 }, { 0x40f8, 0x8020, 0x018c, 0x0000 },
+    { 0x80f0, 0x41b8, 0x0106, 0x0000 }, { 0x80f0, 0x4040, 0x0108, 0x0000 },
+    { 0x80f0, 0x41d8, 0x0107, 0x0000 }, { 0x80f0, 0x41e0, 0x0107, 0x0000 },
+    { 0x80f0, 0x41e8, 0x0107, 0x0000 }, { 0x80f0, 0x41f0, 0x0107, 0x0000 },
+    { 0x80f0, 0x41f8, 0x0107, 0x0000 }, { 0x80f0, 0x4000, 0x0107, 0x0000 },
+    { 0x80f0, 0x4008, 0x0107, 0x0000 }, { 0x80f0, 0x4010, 0x0107, 0x0000 },
+    { 0x80f0, 0x4018, 0x0107, 0x0000 }, { 0x80f0, 0x4020, 0x0107, 0x0000 },
+    { 0x80f0, 0x4028, 0x0107, 0x0000 }, { 0x80f0, 0x41d0, 0x0107, 0x0000 },
+    { 0x80f0, 0x4030, 0x0107, 0x0000 }, { 0x80f0, 0x41c8, 0x0107, 0x0000 },
+    { 0x80f0, 0x4038, 0x0107, 0x0000 }, { 0x80f0, 0x41c0, 0x0107, 0xffff },
 };
 
 OamAttr s_coin_blocks_sprite2[1] = {
-    {0x80f0, 0x41fc, 0x000f, 0xffff},
+    { 0x80f0, 0x41fc, 0x000f, 0xffff },
 };
 OamAttr s_coin_blocks_sprite1[1] = {
-    {0x80f0, 0x41fc, 0x000e, 0xffff},
+    { 0x80f0, 0x41fc, 0x000e, 0xffff },
 };
 OamAttr s_coin_blocks_sprite0[1] = {
-    {0x80f0, 0x81f8, 0x0008, 0xffff},
+    { 0x80f0, 0x81f8, 0x0008, 0xffff },
 };

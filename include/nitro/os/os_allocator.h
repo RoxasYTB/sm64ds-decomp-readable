@@ -9,8 +9,8 @@ extern "C" {
 
 typedef int OSHeapHandle;
 
-void *OS_AllocFromHeap(int, OSHeapHandle, u32);
-void OS_FreeToHeap(int, OSHeapHandle, void *);
+void* OS_AllocFromHeap(int, OSHeapHandle, u32);
+void OS_FreeToHeap(int, OSHeapHandle, void*);
 
 #ifdef __cplusplus
 }

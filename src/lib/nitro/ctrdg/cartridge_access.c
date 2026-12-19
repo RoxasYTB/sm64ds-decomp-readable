@@ -20,13 +20,15 @@
 #define CTRDG_PXI_CMD_PULLED_OUT  0x11
 #define CTRDG_PXI_CMD_TERMINATE   2
 
-static inline int OS_EnableIrq(void) {
+static inline int OS_EnableIrq(void)
+{
     u16 prep = REG_IME;
     REG_IME = 1;
     return prep;
 }
 
-static inline int OS_RestoreIrq(int enable) {
+static inline int OS_RestoreIrq(int enable)
+{
     u16 prep = REG_IME;
     REG_IME = (u16)enable;
     return prep;
@@ -50,7 +52,8 @@ void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err);
 void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err);
 void CTRDG_TerminateForPulledOut(void);
 
-void CTRDG_Init(void) {
+void CTRDG_Init(void)
+{
     if (sCtrdgInitialized)
         return;
     sCtrdgInitialized = 1;
@@ -65,7 +68,8 @@ void CTRDG_Init(void) {
     CTRDG_UserCallback = 0;
 }
 
-void CTRDGi_InitModuleInfo(void) {
+void CTRDGi_InitModuleInfo(void)
+{
     int sp[4];
     OSIrqMask lastIrq;
     int flag;
@@ -84,20 +88,25 @@ void CTRDGi_InitModuleInfo(void) {
     flag = ((int)REG_EXMEMCNT & CTRDG_EXMEMCNT_BIT15) >> 15;
     CTRDGi_ChangeLatestAccessCycle(sp + 2);
     REG_EXMEMCNT &= ~CTRDG_EXMEMCNT_BIT15;
-    MI_DmaCopy16(0, (void *)(HW_CTRDG_ROM + CTRDG_HEADER_TAIL_OFFSET), (void *)((char *)&sCtrdgHeader + CTRDG_HEADER_TAIL_OFFSET), CTRDG_HEADER_TAIL_SIZE);
+    MI_DmaCopy16(
+            0,
+            (void*)(HW_CTRDG_ROM + CTRDG_HEADER_TAIL_OFFSET),
+            (void*)((char*)&sCtrdgHeader + CTRDG_HEADER_TAIL_OFFSET),
+            CTRDG_HEADER_TAIL_SIZE
+    );
     REG_EXMEMCNT = (REG_EXMEMCNT & ~CTRDG_EXMEMCNT_BIT15) | (flag << 15);
     CTRDGi_RestoreAccessCycle(sp + 2);
     CTRDGi_UnlockByProcessor(CTRDGi_Work.lockID, sp);
     {
-        CTRDGModuleInfo *cip = CTRDGi_GetModuleInfoAddr();
-        CTRDGHeader *chd = &sCtrdgHeader;
+        CTRDGModuleInfo* cip = CTRDGi_GetModuleInfoAddr();
+        CTRDGHeader* chd = &sCtrdgHeader;
         cip->moduleID = chd->moduleID;
         for (i = 0; i < CTRDG_NUM_EX_LSI_ID; i++)
             cip->exLsiID[i] = chd->exLsiID[i];
         cip->makerCode = chd->makerCode;
         cip->gameCode = chd->gameCode;
     }
-    MI_CpuCopy32((int *)CTRDG_BIOS_LOGO_ADDR, sCtrdgHeader.nintendoLogo, CTRDG_LOGO_SIZE);
+    MI_CpuCopy32((int*)CTRDG_BIOS_LOGO_ADDR, sCtrdgHeader.nintendoLogo, CTRDG_LOGO_SIZE);
     DC_FlushAll();
     data = (((unsigned int)&sCtrdgHeader + 0xfe000000) >> 5) << 6 | 1;
     CTRDGi_SendtoPxi(data);
@@ -110,7 +119,8 @@ void CTRDGi_InitModuleInfo(void) {
     (void)OS_SetIrqMask(lastIrq);
 }
 
-void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err) {
+void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err)
+{
     if ((data & CTRDG_PXI_COMMAND_MASK) == 1) {
         CTRDGi_Work.subpState = 1;
         return;
@@ -118,7 +128,8 @@ void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err) {
     OS_Terminate();
 }
 
-void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err) {
+void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err)
+{
     if ((data & CTRDG_PXI_COMMAND_MASK) == CTRDG_PXI_CMD_PULLED_OUT) {
         int r = 0;
         if (CTRDG_UserCallback)
@@ -131,7 +142,8 @@ void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err) {
     }
 }
 
-void CTRDG_TerminateForPulledOut(void) {
+void CTRDG_TerminateForPulledOut(void)
+{
     while (PXI_SendWordByFifo(PXI_FIFO_TAG_CTRDG, CTRDG_PXI_CMD_TERMINATE, FALSE) != PXI_FIFO_SUCCESS)
         ;
     OS_Terminate();

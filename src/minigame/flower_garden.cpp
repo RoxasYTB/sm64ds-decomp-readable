@@ -51,7 +51,7 @@
 struct SpriteAttr {
     int a, b;
 };
-extern SpriteAttr *s_flower_petal_sprite;
+extern SpriteAttr* s_flower_petal_sprite;
 
 extern "C" {
 char s_flower_bg_up_ncg_path[36] = "/MG/d_2d_mg_bg_flower_up_ncg.bin";
@@ -63,22 +63,25 @@ char s_flower_bg_down_ncl_path[36] = "/MG/d_2d_mg_bg_flower_down_ncl.bin";
 char s_flower_ncg_path[28] = "/MG/d_2d_mg_flower_ncg.bin";
 char s_flower_ncl_path[28] = "/MG/d_2d_mg_flower_ncl.bin";
 extern void mg_set_top_screen_y_offset(int n);
-void mg_render_sprite_both(OamAttr *a0, int a1, int a2, int a3, int a4);
-int mg_render_sub_sprite_scaled(void *a0, int a1, int a2, int a3, int a4, int a5, u16 a6);
+void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4);
+int mg_render_sub_sprite_scaled(void* a0, int a1, int a2, int a3, int a4, int a5, u16 a6);
 void free_gfx_slots_by_id(int a);
-void *ov004_load_file_by_path(void *arg);
-void decompress_lz16(void *src, void *dst);
-void ov004_deallocate(void *ptr);
+void* ov004_load_file_by_path(void* arg);
+void decompress_lz16(void* src, void* dst);
+void ov004_deallocate(void* ptr);
 extern int g_frame_step;
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
 }
 
-dScMgFlower_c::~dScMgFlower_c() {}
+dScMgFlower_c::~dScMgFlower_c()
+{ }
 
-dScMgFlower_c::Petal::~Petal() {}
+dScMgFlower_c::Petal::~Petal()
+{ }
 
-void dScMgFlower_c::update_petals() {
+void dScMgFlower_c::update_petals()
+{
     int i;
 
     m_petals_settled = 1;
@@ -107,7 +110,8 @@ void dScMgFlower_c::update_petals() {
     }
 }
 
-void dScMgFlower_c::deal_petals() {
+void dScMgFlower_c::deal_petals()
+{
     int shuffle_index;
     int petal_index;
     int clear_index;
@@ -137,7 +141,7 @@ void dScMgFlower_c::deal_petals() {
     } else {
         m_petals_left = MG_RAND(8) + 8;
     }
-    base_angle = MG_RAND(DEG(360)) ;
+    base_angle = MG_RAND(DEG(360));
     for (petal_index = 0; petal_index < m_petals_left; petal_index++) {
         m_petals[petal_index].angle = base_angle + petal_index * 0x10000 / m_petals_left;
         m_petals[petal_index].pos.x = 0;
@@ -177,7 +181,8 @@ void dScMgFlower_c::deal_petals() {
     G2S_SetBlendAlpha(FLOWER_BLEND_PLANE1, FLOWER_BLEND_PLANE2, FLOWER_BLEND_EV1, FLOWER_BLEND_EV2);
 }
 
-void dScMgFlower_c::start_round(int ) {
+void dScMgFlower_c::start_round(int)
+{
     if (m_hold_timer <= FLOWER_LAST_HOLD) {
         m_hold_timer++;
     } else {
@@ -187,7 +192,8 @@ void dScMgFlower_c::start_round(int ) {
     deal_petals();
 }
 
-s32 dScMgFlower_c::Render() {
+s32 dScMgFlower_c::Render()
+{
     int i;
 
     m_bg_scroll_phase += DEG(1.0546875);
@@ -203,14 +209,21 @@ s32 dScMgFlower_c::Render() {
 
     for (i = 0; i < PETAL_NUM; i++) {
         if (m_petals[i].active != 0) {
-            SpriteAttr *sprite_template = s_flower_petal_sprite;
+            SpriteAttr* sprite_template = s_flower_petal_sprite;
             struct SpriteAttr attr = *sprite_template;
             int palette = 1;
             attr.a = (attr.a & FLOWER_ATTR_KEEP_MASK) | FLOWER_ATTR_ROTSCALE;
             if (m_held_petal == i)
                 palette = 0;
-            mg_render_sub_sprite_scaled(&attr, m_petals[i].pos.x >> 12, m_petals[i].pos.y >> 12, -1,
-                                     palette, FX32_CONST(1.0), (s16)(m_petals[i].angle + DEG(180)));
+            mg_render_sub_sprite_scaled(
+                    &attr,
+                    m_petals[i].pos.x >> 12,
+                    m_petals[i].pos.y >> 12,
+                    -1,
+                    palette,
+                    FX32_CONST(1.0),
+                    (s16)(m_petals[i].angle + DEG(180))
+            );
         }
     }
 
@@ -219,7 +232,8 @@ s32 dScMgFlower_c::Render() {
     return 1;
 }
 
-s32 dScMgFlower_c::Behavior() {
+s32 dScMgFlower_c::Behavior()
+{
     int release_index;
     int player_slot;
     int newly_counted;
@@ -244,210 +258,256 @@ s32 dScMgFlower_c::Behavior() {
         }
     }
     switch (m_state) {
-    case 0:
-        m_prev_cursor.x = m_cursor.x;
-        m_prev_cursor.y = m_cursor.y;
-        player_slot = g_active_player_slot;
-        if (g_touch_info[player_slot].held != 0) {
-            int touch_y = g_touch_info[player_slot].y;
-            int touch_x = g_touch_info[player_slot].x;
-            m_cursor.x = touch_x << 12;
-            m_cursor.y = touch_y << 12;
-        }
-        if (m_hold_timer > FLOWER_LAST_HOLD) {
-            if (m_petals_left > 0) {
-                for (release_index = 0; release_index < m_petals_left; release_index++) {
-                    m_petals[release_index].released = 1;
-                    m_petals[release_index].counted = 1;
-                }
-                m_petals_left = 0;
-                Sound::play_bank2_2_d(NCS_SE_MGH_CHIGIRU_ALL);
-                free_gfx_slots_by_id(MG_BANNER_NONE);
+        case 0:
+            m_prev_cursor.x = m_cursor.x;
+            m_prev_cursor.y = m_cursor.y;
+            player_slot = g_active_player_slot;
+            if (g_touch_info[player_slot].held != 0) {
+                int touch_y = g_touch_info[player_slot].y;
+                int touch_x = g_touch_info[player_slot].x;
+                m_cursor.x = touch_x << 12;
+                m_cursor.y = touch_y << 12;
             }
-        } else if (m_held_petal < 0) {
-            int touch_pressed;
-            if (g_touch_info[player_slot].held != 0 && g_touch_info[player_slot].edge != 0)
-                touch_pressed = 1;
-            else
-                touch_pressed = 0;
-            if (touch_pressed != 0) {
-                int attached_index;
-                for (attached_index = 0; attached_index < PETAL_NUM; attached_index++) {
-                    if (m_petals[attached_index].active != 0 && m_petals[attached_index].held != 1 &&
-                        m_petals[attached_index].released != 1) {
-                        int within_grab_radius;
-                        to_cursor.set_diff(&m_petals[attached_index].pos, &m_cursor);
-                        within_grab_radius = to_cursor.Len() < FX32_CONST(24);
-                        if (within_grab_radius != 0) {
-                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_CHIGIRU);
-                            m_petals[attached_index].held = 1;
-                            m_petals[attached_index].drift_x = 0;
-                            m_petals[attached_index].fall_speed = 0;
-                            m_held_petal = attached_index;
-                            m_petals[attached_index].touch_start_x = m_cursor.x;
-                            m_petals[attached_index].touch_start_y = m_cursor.y;
-                            free_gfx_slots_by_id(MG_BANNER_NONE);
-                            m_face_sprite = FLOWER_FACE_IDLE;
-                            break;
-                        }
+            if (m_hold_timer > FLOWER_LAST_HOLD) {
+                if (m_petals_left > 0) {
+                    for (release_index = 0; release_index < m_petals_left; release_index++) {
+                        m_petals[release_index].released = 1;
+                        m_petals[release_index].counted = 1;
                     }
+                    m_petals_left = 0;
+                    Sound::play_bank2_2_d(NCS_SE_MGH_CHIGIRU_ALL);
+                    free_gfx_slots_by_id(MG_BANNER_NONE);
                 }
-                if (m_held_petal < 0) {
-                    int freeIndex;
-                    for (freeIndex = 0; freeIndex < PETAL_NUM; freeIndex++) {
-                        if (m_petals[freeIndex].active != 0 && m_petals[freeIndex].held != 1) {
-                            int within_grab_radius2;
-                            to_cursor2.set_diff(&m_petals[freeIndex].pos, &m_cursor);
-                            within_grab_radius2 = to_cursor2.Len() < FX32_CONST(24);
-                            if (within_grab_radius2 != 0) {
-                                m_petals[freeIndex].held = 1;
-                                m_petals[freeIndex].drift_x = 0;
-                                m_petals[freeIndex].fall_speed = 0;
-                                m_held_petal = freeIndex;
-                                m_petals[freeIndex].touch_start_x = m_cursor.x;
-                                m_petals[freeIndex].touch_start_y = m_cursor.y;
+            } else if (m_held_petal < 0) {
+                int touch_pressed;
+                if (g_touch_info[player_slot].held != 0 && g_touch_info[player_slot].edge != 0)
+                    touch_pressed = 1;
+                else
+                    touch_pressed = 0;
+                if (touch_pressed != 0) {
+                    int attached_index;
+                    for (attached_index = 0; attached_index < PETAL_NUM; attached_index++) {
+                        if (m_petals[attached_index].active != 0 && m_petals[attached_index].held != 1
+                            && m_petals[attached_index].released != 1) {
+                            int within_grab_radius;
+                            to_cursor.set_diff(&m_petals[attached_index].pos, &m_cursor);
+                            within_grab_radius = to_cursor.Len() < FX32_CONST(24);
+                            if (within_grab_radius != 0) {
+                                Sound::play_bank2_2_d(NCS_SE_MGH_HANA_CHIGIRU);
+                                m_petals[attached_index].held = 1;
+                                m_petals[attached_index].drift_x = 0;
+                                m_petals[attached_index].fall_speed = 0;
+                                m_held_petal = attached_index;
+                                m_petals[attached_index].touch_start_x = m_cursor.x;
+                                m_petals[attached_index].touch_start_y = m_cursor.y;
+                                free_gfx_slots_by_id(MG_BANNER_NONE);
+                                m_face_sprite = FLOWER_FACE_IDLE;
                                 break;
                             }
                         }
                     }
-                }
-            }
-        } else {
-            newly_counted = 0;
-            if (g_touch_info[player_slot].held != 0) {
-                drag.set_diff(&m_cursor, &m_prev_cursor);
-                Vector2 *pos = &m_petals[m_held_petal].pos;
-                pos->x += drag.x;
-                pos->y += drag.y;
-            } else {
-                if (m_petals[m_held_petal].released == 0) {
-                    m_petals[m_held_petal].released = 1;
-                    if (m_petals[m_held_petal].counted == 0) {
-                        newly_counted = 1;
-                        m_petals[m_held_petal].counted = 1;
-                        m_face.play_petal_pulled();
+                    if (m_held_petal < 0) {
+                        int freeIndex;
+                        for (freeIndex = 0; freeIndex < PETAL_NUM; freeIndex++) {
+                            if (m_petals[freeIndex].active != 0 && m_petals[freeIndex].held != 1) {
+                                int within_grab_radius2;
+                                to_cursor2.set_diff(&m_petals[freeIndex].pos, &m_cursor);
+                                within_grab_radius2 = to_cursor2.Len() < FX32_CONST(24);
+                                if (within_grab_radius2 != 0) {
+                                    m_petals[freeIndex].held = 1;
+                                    m_petals[freeIndex].drift_x = 0;
+                                    m_petals[freeIndex].fall_speed = 0;
+                                    m_held_petal = freeIndex;
+                                    m_petals[freeIndex].touch_start_x = m_cursor.x;
+                                    m_petals[freeIndex].touch_start_y = m_cursor.y;
+                                    break;
+                                }
+                            }
+                        }
                     }
-                }
-                m_petals[m_held_petal].held = 0;
-                m_held_petal = -1;
-            }
-            if (newly_counted != 0) {
-                m_petals_left -= 1;
-                if (m_petal_toggle == 1) {
-                    m_petal_toggle = 0;
-                    if (m_petals_left >= 1) {
-                        free_gfx_slots_by_id(MG_BANNER_NONE);
-                        mg_show_banner(MG_BANNER_DISLIKE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
-                        m_face_sprite = FLOWER_FACE_DISLIKE;
-                        Sound::play_bank2_2_d(NCS_SE_MGH_HANA_REL_KIRAI);
-                    }
-                } else {
-                    m_petal_toggle = 1;
-                    if (m_petals_left >= 1) {
-                        free_gfx_slots_by_id(MG_BANNER_NONE);
-                        mg_show_banner(MG_BANNER_LIKE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
-                        m_face_sprite = FLOWER_FACE_LIKE;
-                        Sound::play_bank2_2_d(NCS_SE_MGH_HANA_REL_SUKI);
-                    }
-                }
-                m_hint_timer = FLOWER_HINT_FRAMES;
-            }
-        }
-        if (m_petals_left <= 0 && m_petals_settled == 1) {
-            if (m_result_timer > 0) {
-                m_result_timer -= 1;
-                if (m_result_timer <= 0) {
-                    m_state = 1;
-                    mg_set_shared_state(MG_STATE_RETRY_PROMPT_WIDE);
-                }
-                if (m_face.is_idle() != 0) {
-                    if (m_petal_toggle == 1)
-                        m_face.play_like();
-                    else
-                        m_face.play_hate();
                 }
             } else {
-                free_gfx_slots_by_id(MG_BANNER_NONE);
-                if (m_hold_timer > FLOWER_LAST_HOLD) {
-                    if (m_petals_settled == 1) {
-                        Sound::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI2);
-                        m_face_sprite = FLOWER_FACE_SAD;
-                        m_result_timer = FLOWER_RESULT_FRAMES;
-                    }
+                newly_counted = 0;
+                if (g_touch_info[player_slot].held != 0) {
+                    drag.set_diff(&m_cursor, &m_prev_cursor);
+                    Vector2* pos = &m_petals[m_held_petal].pos;
+                    pos->x += drag.x;
+                    pos->y += drag.y;
                 } else {
+                    if (m_petals[m_held_petal].released == 0) {
+                        m_petals[m_held_petal].released = 1;
+                        if (m_petals[m_held_petal].counted == 0) {
+                            newly_counted = 1;
+                            m_petals[m_held_petal].counted = 1;
+                            m_face.play_petal_pulled();
+                        }
+                    }
+                    m_petals[m_held_petal].held = 0;
+                    m_held_petal = -1;
+                }
+                if (newly_counted != 0) {
+                    m_petals_left -= 1;
                     if (m_petal_toggle == 1) {
-                        m_face_sprite = FLOWER_FACE_HAPPY;
-                        m_win_streak += 1;
-                        m_lose_streak = 0;
-                        if (m_win_streak >= FLOWER_STREAK_BONUS) {
-                            mg_show_banner(MG_BANNER_LOVE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
-                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_SUKI);
-                            m_score += FLOWER_STREAK_SCORE;
-                            if (m_score > MG_COUNTER_MAX)
-                                m_score = MG_COUNTER_MAX;
-                        } else {
-                            mg_show_banner(MG_BANNER_LIKE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
-                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_SUKI2);
-                            m_score += 1;
-                            if (m_score > MG_COUNTER_MAX)
-                                m_score = MG_COUNTER_MAX;
+                        m_petal_toggle = 0;
+                        if (m_petals_left >= 1) {
+                            free_gfx_slots_by_id(MG_BANNER_NONE);
+                            mg_show_banner(
+                                    MG_BANNER_DISLIKE,
+                                    FLOWER_BANNER_X,
+                                    FLOWER_BANNER_Y,
+                                    0,
+                                    -1,
+                                    MG_BANNER_STYLE_AUTO
+                            );
+                            m_face_sprite = FLOWER_FACE_DISLIKE;
+                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_REL_KIRAI);
                         }
                     } else {
-                        m_face_sprite = FLOWER_FACE_SAD;
-                        m_lose_streak += 1;
-                        m_win_streak = 0;
-                        if (m_lose_streak >= FLOWER_STREAK_BONUS) {
-                            mg_show_banner(MG_BANNER_HATE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
-                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI);
-                        } else {
-                            mg_show_banner(MG_BANNER_DISLIKE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
-                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI2);
+                        m_petal_toggle = 1;
+                        if (m_petals_left >= 1) {
+                            free_gfx_slots_by_id(MG_BANNER_NONE);
+                            mg_show_banner(
+                                    MG_BANNER_LIKE,
+                                    FLOWER_BANNER_X,
+                                    FLOWER_BANNER_Y,
+                                    0,
+                                    -1,
+                                    MG_BANNER_STYLE_AUTO
+                            );
+                            m_face_sprite = FLOWER_FACE_LIKE;
+                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_REL_SUKI);
                         }
                     }
-                    m_result_timer = FLOWER_RESULT_FRAMES;
+                    m_hint_timer = FLOWER_HINT_FRAMES;
                 }
             }
-        }
-        update_petals();
-        break;
-    case 1:
-        if (m_face.is_idle() != 0) {
-            if (m_petal_toggle == 1)
-                m_face.play_like();
-            else
-                m_face.play_hate();
-        }
-        m_prompt_enabled = 0;
-        update_petals();
-        break;
-    default:
-        break;
+            if (m_petals_left <= 0 && m_petals_settled == 1) {
+                if (m_result_timer > 0) {
+                    m_result_timer -= 1;
+                    if (m_result_timer <= 0) {
+                        m_state = 1;
+                        mg_set_shared_state(MG_STATE_RETRY_PROMPT_WIDE);
+                    }
+                    if (m_face.is_idle() != 0) {
+                        if (m_petal_toggle == 1)
+                            m_face.play_like();
+                        else
+                            m_face.play_hate();
+                    }
+                } else {
+                    free_gfx_slots_by_id(MG_BANNER_NONE);
+                    if (m_hold_timer > FLOWER_LAST_HOLD) {
+                        if (m_petals_settled == 1) {
+                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI2);
+                            m_face_sprite = FLOWER_FACE_SAD;
+                            m_result_timer = FLOWER_RESULT_FRAMES;
+                        }
+                    } else {
+                        if (m_petal_toggle == 1) {
+                            m_face_sprite = FLOWER_FACE_HAPPY;
+                            m_win_streak += 1;
+                            m_lose_streak = 0;
+                            if (m_win_streak >= FLOWER_STREAK_BONUS) {
+                                mg_show_banner(
+                                        MG_BANNER_LOVE,
+                                        FLOWER_BANNER_X,
+                                        FLOWER_BANNER_Y,
+                                        0,
+                                        -1,
+                                        MG_BANNER_STYLE_AUTO
+                                );
+                                Sound::play_bank2_2_d(NCS_SE_MGH_HANA_SUKI);
+                                m_score += FLOWER_STREAK_SCORE;
+                                if (m_score > MG_COUNTER_MAX)
+                                    m_score = MG_COUNTER_MAX;
+                            } else {
+                                mg_show_banner(
+                                        MG_BANNER_LIKE,
+                                        FLOWER_BANNER_X,
+                                        FLOWER_BANNER_Y,
+                                        0,
+                                        -1,
+                                        MG_BANNER_STYLE_AUTO
+                                );
+                                Sound::play_bank2_2_d(NCS_SE_MGH_HANA_SUKI2);
+                                m_score += 1;
+                                if (m_score > MG_COUNTER_MAX)
+                                    m_score = MG_COUNTER_MAX;
+                            }
+                        } else {
+                            m_face_sprite = FLOWER_FACE_SAD;
+                            m_lose_streak += 1;
+                            m_win_streak = 0;
+                            if (m_lose_streak >= FLOWER_STREAK_BONUS) {
+                                mg_show_banner(
+                                        MG_BANNER_HATE,
+                                        FLOWER_BANNER_X,
+                                        FLOWER_BANNER_Y,
+                                        0,
+                                        -1,
+                                        MG_BANNER_STYLE_AUTO
+                                );
+                                Sound::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI);
+                            } else {
+                                mg_show_banner(
+                                        MG_BANNER_DISLIKE,
+                                        FLOWER_BANNER_X,
+                                        FLOWER_BANNER_Y,
+                                        0,
+                                        -1,
+                                        MG_BANNER_STYLE_AUTO
+                                );
+                                Sound::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI2);
+                            }
+                        }
+                        m_result_timer = FLOWER_RESULT_FRAMES;
+                    }
+                }
+            }
+            update_petals();
+            break;
+        case 1:
+            if (m_face.is_idle() != 0) {
+                if (m_petal_toggle == 1)
+                    m_face.play_like();
+                else
+                    m_face.play_hate();
+            }
+            m_prompt_enabled = 0;
+            update_petals();
+            break;
+        default:
+            break;
     }
     m_face.Update();
     return 1;
 }
 
-s32 dScMgFlower_c::init_resources() {
-    void *file_data;
+s32 dScMgFlower_c::init_resources()
+{
+    void* file_data;
 
     m_score = mg_get_saved_record0();
 
     g_frame_step = 1;
 
-    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
-                         GX_BG_CHARBASE_0x14000);
+    G2_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000, GX_BG_CHARBASE_0x14000
+    );
     G2_BG2Mosaic(0);
     G2_SetBG2Offset(0, 0);
     G2_SetBG2Priority(FLOWER_BG_PRIORITY);
 
-    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
-                          GX_BG_CHARBASE_0x14000);
+    G2S_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000, GX_BG_CHARBASE_0x14000
+    );
     G2S_BG2Mosaic(0);
     G2S_SetBG2Offset(0, 0);
     G2S_SetBG2Priority(FLOWER_BG_PRIORITY);
 
-    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
-                          GX_BG_CHARBASE_0x14000);
+    G2S_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000, GX_BG_CHARBASE_0x14000
+    );
     G2S_BG3Mosaic(0);
     G2S_SetBG3Offset(0, 0);
     G2S_SetBG3Priority(FLOWER_BG_PRIORITY);
@@ -514,10 +574,13 @@ s32 dScMgFlower_c::init_resources() {
     return 1;
 }
 
-inline dScMgFlower_c::dScMgFlower_c() {}
+inline dScMgFlower_c::dScMgFlower_c()
+{ }
 
-void *d_sc_mg_flower_c_class_init() {
+void* d_sc_mg_flower_c_class_init()
+{
     return new dScMgFlower_c;
 }
 
-dScMgFlower_c::Petal::Petal() {}
+dScMgFlower_c::Petal::Petal()
+{ }

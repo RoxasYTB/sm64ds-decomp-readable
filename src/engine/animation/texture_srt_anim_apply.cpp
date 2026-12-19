@@ -16,14 +16,15 @@ struct MaterialState {
     char pad_1c[0x30 - 0x1c];
 };
 
-void bta_apply_frame(struct ModelComponents *model, BTAFile *file, int frame) {
+void bta_apply_frame(struct ModelComponents* model, BTAFile* file, int frame)
+{
     int i;
     for (i = 0; i < file->num_material_records; i++) {
-        BTAMaterialRecord *rec = &file->material_records[i];
-        struct MaterialState *mat;
+        BTAMaterialRecord* rec = &file->material_records[i];
+        struct MaterialState* mat;
         if (rec->material_id == BTA_NO_MATERIAL)
             OS_Terminate();
-        mat = &((struct MaterialState *)model->materials)[rec->material_id];
+        mat = &((struct MaterialState*)model->materials)[rec->material_id];
         model->set_material_tex_coord_gen(1, rec->material_id);
         if (rec->scale_s.num_keys == 1)
             mat->tex_scale_s = file->key_scales[rec->scale_s.first_key];

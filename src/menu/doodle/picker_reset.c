@@ -1,10 +1,10 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-void picker_reset(Ov007Picker *picker)
+void picker_reset(Ov007Picker* picker)
 {
     VecFx32 zero;
-    VecFx32 *tp;
+    VecFx32* tp;
     picker->mode = 1;
     picker->word00 = 0;
     picker->pos.z = 0;
@@ -15,7 +15,7 @@ void picker_reset(Ov007Picker *picker)
     picker->pos_offset.x = picker->pos_offset.y;
     picker->rest_pos = picker->pos;
     picker->anchor_pos = picker->pos;
-    tp = (VecFx32 *)(&zero);
+    tp = (VecFx32*)(&zero);
     tp->x = 0;
     tp->y = 0;
     tp->z = 0;

@@ -14,20 +14,20 @@
 #define DBGCH_ACTR_FLAG_400       0x400
 #define DBGCH_ACTR_FLAG_800       0x800
 
-extern "C" {
-}
+extern "C" { }
 int surface_info_get_normal(int p);
-void d_bg_s_ride_call_back(dBgPi *hit, dActor_c *rider);
-void d_bg_s_move_bg_crr_pos(dBgPi *hit, Vector3 *pos, Vector316 *motion_ang, Vector316 *ang);
-int  surface_info_test_flag0_x20(int *p);
+void d_bg_s_ride_call_back(dBgPi* hit, dActor_c* rider);
+void d_bg_s_move_bg_crr_pos(dBgPi* hit, Vector3* pos, Vector316* motion_ang, Vector316* ang);
+int surface_info_test_flag0_x20(int* p);
 
-dBgCh_Actr::dBgCh_Actr() {}
+dBgCh_Actr::dBgCh_Actr()
+{ }
 
 dBgCh_Actr::~dBgCh_Actr()
-{
-}
+{ }
 
-void dBgCh_Actr::Init(dActor_c *actor, fx32 radius, fx32 height, Vector316 *a, Vector316 *b) {
+void dBgCh_Actr::Init(dActor_c* actor, fx32 radius, fx32 height, Vector316* a, Vector316* b)
+{
     m_actor = actor;
     m_radius = radius;
     m_height = height;
@@ -37,13 +37,14 @@ void dBgCh_Actr::Init(dActor_c *actor, fx32 radius, fx32 height, Vector316 *a, V
     m_max_normal_y = FX32_ONE;
 }
 
-void d_bg_ch_actr_latch_ground_normal(dBgCh_Actr *clsn) {
-    const int *src;
+void d_bg_ch_actr_latch_ground_normal(dBgCh_Actr* clsn)
+{
+    const int* src;
 
     clsn->m_flags &= ~BGCH_ACTR_GROUND_NORMAL;
     if (clsn->is_on_ground() == 0)
         return;
-    if (((daPly_c *)clsn->m_actor)->is_in_air())
+    if (((daPly_c*)clsn->m_actor)->is_in_air())
         return;
     clsn->m_flags |= BGCH_ACTR_GROUND_NORMAL;
     src = &clsn->m_sphere_clsn.m_floor_normal.x;
@@ -52,7 +53,8 @@ void d_bg_ch_actr_latch_ground_normal(dBgCh_Actr *clsn) {
     clsn->m_ground_normal.z = src[2];
 }
 
-void dBgCh_Actr::snap_to_ground_on_landing() {
+void dBgCh_Actr::snap_to_ground_on_landing()
+{
     if ((m_sphere_clsn.flags & SPHCRR_HIT) == 0)
         return;
     if ((m_sphere_clsn.flags & SPHCRR_WALL) == 0)
@@ -61,11 +63,11 @@ void dBgCh_Actr::snap_to_ground_on_landing() {
         return;
     if (m_ground_normal.y >= DBGCH_FLOOR_FLAT_NORMAL_Y)
         return;
-    if (((daPly_c *)m_actor)->is_in_air())
+    if (((daPly_c*)m_actor)->is_in_air())
         return;
     {
         Vector3 probe;
-        Vector3 *actorPos = &m_actor->m_pos;
+        Vector3* actorPos = &m_actor->m_pos;
         dBgCh_Gnd ground;
         probe.x = actorPos->x;
         probe.y = actorPos->y + m_radius;
@@ -84,7 +86,8 @@ void dBgCh_Actr::snap_to_ground_on_landing() {
     }
 }
 
-void dBgCh_Actr::commit_floor_hit(s32 was_on_ground) {
+void dBgCh_Actr::commit_floor_hit(s32 was_on_ground)
+{
     if (was_on_ground == 0)
         set_just_hit_ground_flag();
     d_bg_s_ride_call_back(get_floor_result(), m_actor);
@@ -98,12 +101,14 @@ void dBgCh_Actr::update_discrete_no_lava()
     int onGround;
     int y;
     struct Vector3 sphere;
-    struct Vector3 *disp;
-    struct Vector3 *pos = &m_actor->m_pos;
-    struct Vector3 *prev = &m_actor->m_prev_pos;
+    struct Vector3* disp;
+    struct Vector3* pos = &m_actor->m_pos;
+    struct Vector3* prev = &m_actor->m_prev_pos;
 
     if (is_on_ground() && is_flag800_clear() && should_update_pos()) {
-        d_bg_s_move_bg_crr_pos(m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr);
+        d_bg_s_move_bg_crr_pos(
+                m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr
+        );
     }
     onGround = is_on_ground();
     clear_all_ground_flags();
@@ -142,9 +147,9 @@ void dBgCh_Actr::update_discrete_no_lava_2()
     int onGround;
     int y;
     struct Vector3 sphere;
-    struct Vector3 *disp;
-    struct Vector3 *pos = &m_actor->m_pos;
-    dActor_c *actor = m_actor;
+    struct Vector3* disp;
+    struct Vector3* pos = &m_actor->m_pos;
+    dActor_c* actor = m_actor;
 
     onGround = is_on_ground();
     clear_all_ground_flags();
@@ -178,22 +183,25 @@ void dBgCh_Actr::update_discrete_no_lava_2()
     set_left_ground_flag();
 }
 
-void dBgCh_Actr::update_continuous_except_slot0() {
+void dBgCh_Actr::update_continuous_except_slot0()
+{
     bool hit_floor;
     bool hit_wall;
     int height;
     int onGround;
-    Vector3 *pos;
-    Vector3 *prev;
+    Vector3* pos;
+    Vector3* prev;
     bool floorCommitted;
-    dActor_c *a;
+    dActor_c* a;
 
     a = m_actor;
     pos = &a->m_pos;
     prev = &a->m_prev_pos;
 
     if (is_on_ground() && is_flag800_clear() && should_update_pos())
-        d_bg_s_move_bg_crr_pos(m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr);
+        d_bg_s_move_bg_crr_pos(
+                m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr
+        );
 
     hit_floor = false;
     dBgPi floorHit;
@@ -277,7 +285,7 @@ void dBgCh_Actr::update_continuous_except_slot0() {
         m_sphere_clsn.flags |= SPHCRR_FLOOR;
         m_sphere_clsn.set_floor_result(floorHit);
         m_sphere_clsn.flags |= SPHCRR_HIT;
-        (dBgPi &)m_sphere_clsn = floorHit;
+        (dBgPi&)m_sphere_clsn = floorHit;
         commit_floor_hit(onGround);
         floorCommitted = true;
     }
@@ -285,10 +293,10 @@ void dBgCh_Actr::update_continuous_except_slot0() {
         m_sphere_clsn.flags |= SPHCRR_WALL;
         m_sphere_clsn.set_wall_result(wall_hit);
         m_sphere_clsn.flags |= SPHCRR_HIT;
-        (dBgPi &)m_sphere_clsn = wall_hit;
+        (dBgPi&)m_sphere_clsn = wall_hit;
     }
     if (m_sphere_clsn.detect_clsn_except_slot0()) {
-        Vector3 *disp = &m_sphere_clsn.disp;
+        Vector3* disp = &m_sphere_clsn.disp;
         if ((m_sphere_clsn.flags & SPHCRR_FLOOR) && !floorCommitted)
             commit_floor_hit(onGround);
         if (should_update_pos()) {
@@ -308,17 +316,19 @@ void dBgCh_Actr::update_continuous()
     bool hit_wall;
     int height;
     int onGround;
-    Vector3 *pos;
-    Vector3 *prev;
+    Vector3* pos;
+    Vector3* prev;
     bool floorCommitted;
-    dActor_c *a;
+    dActor_c* a;
 
     a = m_actor;
     pos = &a->m_pos;
     prev = &a->m_prev_pos;
 
     if (is_on_ground() && is_flag800_clear() && should_update_pos())
-        d_bg_s_move_bg_crr_pos(m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr);
+        d_bg_s_move_bg_crr_pos(
+                m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr
+        );
 
     hit_floor = false;
     dBgPi floorHit;
@@ -402,7 +412,7 @@ void dBgCh_Actr::update_continuous()
         m_sphere_clsn.flags |= SPHCRR_FLOOR;
         m_sphere_clsn.set_floor_result(floorHit);
         m_sphere_clsn.flags |= SPHCRR_HIT;
-        (dBgPi &)m_sphere_clsn = floorHit;
+        (dBgPi&)m_sphere_clsn = floorHit;
         commit_floor_hit(onGround);
         floorCommitted = true;
     }
@@ -410,10 +420,10 @@ void dBgCh_Actr::update_continuous()
         m_sphere_clsn.flags |= SPHCRR_WALL;
         m_sphere_clsn.set_wall_result(wall_hit);
         m_sphere_clsn.flags |= SPHCRR_HIT;
-        (dBgPi &)m_sphere_clsn = wall_hit;
+        (dBgPi&)m_sphere_clsn = wall_hit;
     }
     if (m_sphere_clsn.detect_clsn()) {
-        Vector3 *disp = &m_sphere_clsn.disp;
+        Vector3* disp = &m_sphere_clsn.disp;
         if ((m_sphere_clsn.flags & SPHCRR_FLOOR) && !floorCommitted)
             commit_floor_hit(onGround);
         if (should_update_pos()) {
@@ -433,12 +443,12 @@ void dBgCh_Actr::update_continuous_no_lava()
     bool hit_wall;
     int height;
     int onGround;
-    Vector3 *pos;
-    Vector3 *prev;
+    Vector3* pos;
+    Vector3* prev;
     bool floorCommitted;
 
     {
-        dActor_c *a = m_actor;
+        dActor_c* a = m_actor;
         pos = &a->m_pos;
         prev = &a->m_prev_pos;
     }
@@ -520,7 +530,7 @@ void dBgCh_Actr::update_continuous_no_lava()
         m_sphere_clsn.flags |= SPHCRR_FLOOR;
         m_sphere_clsn.set_floor_result(floorHit);
         m_sphere_clsn.flags |= SPHCRR_HIT;
-        (dBgPi &)m_sphere_clsn = floorHit;
+        (dBgPi&)m_sphere_clsn = floorHit;
         commit_floor_hit(onGround);
         floorCommitted = true;
     }
@@ -528,10 +538,10 @@ void dBgCh_Actr::update_continuous_no_lava()
         m_sphere_clsn.flags |= SPHCRR_WALL;
         m_sphere_clsn.set_wall_result(wall_hit);
         m_sphere_clsn.flags |= SPHCRR_HIT;
-        (dBgPi &)m_sphere_clsn = wall_hit;
+        (dBgPi&)m_sphere_clsn = wall_hit;
     }
     if (m_sphere_clsn.detect_clsn_slot0()) {
-        Vector3 *disp = &m_sphere_clsn.disp;
+        Vector3* disp = &m_sphere_clsn.disp;
         if ((m_sphere_clsn.flags & SPHCRR_FLOOR) && !floorCommitted)
             commit_floor_hit(onGround);
         if (should_update_pos()) {
@@ -554,14 +564,16 @@ void dBgCh_Actr::update_extra_continous()
     s32 height, was_on_ground;
     bool floorCommitted;
     Vector3 *pos, *prev;
-    dActor_c *actor;
+    dActor_c* actor;
 
     actor = m_actor;
     pos = &actor->m_pos;
     prev = &actor->m_prev_pos;
 
     if (is_on_ground() && is_flag800_clear())
-        d_bg_s_move_bg_crr_pos(m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr);
+        d_bg_s_move_bg_crr_pos(
+                m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr
+        );
 
     {
         hit_floor = false;
@@ -657,9 +669,9 @@ void dBgCh_Actr::update_extra_continous()
             V3D(new_centre, pos, height)
             m_raycast_line.set_obj_and_line(prev_centre, new_centre, m_actor);
 
-            if (m_raycast_line.detect_clsn() &&
-                ((Vector3 *)surface_info_get_normal((int)&m_raycast_line.surface))->y >= 0) {
-                Vector3 *hit = &m_raycast_line.line_end;
+            if (m_raycast_line.detect_clsn()
+                && ((Vector3*)surface_info_get_normal((int)&m_raycast_line.surface))->y >= 0) {
+                Vector3* hit = &m_raycast_line.line_end;
                 pos->x = hit->x;
                 pos->y = hit->y;
                 pos->z = hit->z;
@@ -687,7 +699,7 @@ void dBgCh_Actr::update_extra_continous()
             m_sphere_clsn.flags |= SPHCRR_FLOOR;
             m_sphere_clsn.set_floor_result(floorHit);
             m_sphere_clsn.flags |= SPHCRR_HIT;
-            (dBgPi &)m_sphere_clsn = floorHit;
+            (dBgPi&)m_sphere_clsn = floorHit;
             commit_floor_hit(was_on_ground);
             floorCommitted = true;
         }
@@ -695,17 +707,17 @@ void dBgCh_Actr::update_extra_continous()
             m_sphere_clsn.flags |= SPHCRR_WALL;
             m_sphere_clsn.set_wall_result(wall_hit);
             m_sphere_clsn.flags |= SPHCRR_HIT;
-            (dBgPi &)m_sphere_clsn = wall_hit;
+            (dBgPi&)m_sphere_clsn = wall_hit;
         }
         if (hit_underside) {
             m_sphere_clsn.flags |= SPHCRR_UNDERSIDE;
             m_sphere_clsn.set_under_result(underside_hit);
             m_sphere_clsn.flags |= SPHCRR_HIT;
-            (dBgPi &)m_sphere_clsn = underside_hit;
+            (dBgPi&)m_sphere_clsn = underside_hit;
         }
 
         if (m_sphere_clsn.detect_clsn()) {
-            Vector3 *disp = &m_sphere_clsn.disp;
+            Vector3* disp = &m_sphere_clsn.disp;
             if ((m_sphere_clsn.flags & SPHCRR_FLOOR) && !floorCommitted) {
                 commit_floor_hit(was_on_ground);
                 floorCommitted = true;
@@ -722,8 +734,8 @@ void dBgCh_Actr::update_extra_continous()
                 V3C(foot, pos)
                 m_raycast_line.set_obj_and_line(top, foot, m_actor);
                 if (m_raycast_line.detect_clsn()) {
-                    Vector3 *hit = &m_raycast_line.line_end;
-                    Vector3 *normal = (Vector3 *)surface_info_get_normal((int)&m_raycast_line.surface);
+                    Vector3* hit = &m_raycast_line.line_end;
+                    Vector3* normal = (Vector3*)surface_info_get_normal((int)&m_raycast_line.surface);
                     pos->x = hit->x + (normal->x >> 2);
                     pos->y = hit->y + (normal->y >> 2);
                     pos->z = hit->z + (normal->z >> 2);
@@ -734,39 +746,40 @@ void dBgCh_Actr::update_extra_continous()
             if (!(flags & SPHCRR_FLOOR) && (flags & SPHCRR_WALL)) {
                 dBgPi wall_result(*m_sphere_clsn.get_wall_result());
 
-                if (((Vector3 *)surface_info_get_normal((int)&wall_result.surface))->y >= 0) {
+                if (((Vector3*)surface_info_get_normal((int)&wall_result.surface))->y >= 0) {
                     Vector3 top;
                     V3D(top, pos, (height << 1))
                     Vector3 foot;
                     V3C(foot, pos)
                     m_raycast_line.set_obj_and_line(top, foot, m_actor);
                     if (m_raycast_line.detect_clsn()) {
-                        Vector3 *hit = &m_raycast_line.line_end;
-                        Vector3 *normal = (Vector3 *)surface_info_get_normal((int)&m_raycast_line.surface);
+                        Vector3* hit = &m_raycast_line.line_end;
+                        Vector3* normal = (Vector3*)surface_info_get_normal((int)&m_raycast_line.surface);
                         pos->x = hit->x + (normal->x >> 2);
                         pos->y = hit->y + (normal->y >> 2);
                         pos->z = hit->z + (normal->z >> 2);
                         s32 band = dBgW_Kc::classify_normal_y(normal->y);
                         if (band == 1 && !(m_sphere_clsn.flags & SPHCRR_WALL)) {
-                            const dBgPi &line_hit = m_raycast_line;
+                            const dBgPi& line_hit = m_raycast_line;
                             m_sphere_clsn.flags |= SPHCRR_WALL;
                             m_sphere_clsn.set_wall_result(line_hit);
                             m_sphere_clsn.flags |= SPHCRR_HIT;
-                            (dBgPi &)m_sphere_clsn = line_hit;
+                            (dBgPi&)m_sphere_clsn = line_hit;
                         } else if (band == 0 && !(m_sphere_clsn.flags & SPHCRR_FLOOR)) {
-                            const dBgPi &line_hit = m_raycast_line;
+                            const dBgPi& line_hit = m_raycast_line;
                             m_sphere_clsn.flags |= SPHCRR_FLOOR;
                             m_sphere_clsn.set_floor_result(line_hit);
                             m_sphere_clsn.flags |= SPHCRR_HIT;
-                            (dBgPi &)m_sphere_clsn = line_hit;
+                            (dBgPi&)m_sphere_clsn = line_hit;
                             if (!floorCommitted)
                                 commit_floor_hit(was_on_ground);
-                        } else if (band == DBGCH_NORMAL_UNDERSIDE && !(m_sphere_clsn.flags & SPHCRR_UNDERSIDE)) {
-                            const dBgPi &line_hit = m_raycast_line;
+                        } else if (band == DBGCH_NORMAL_UNDERSIDE
+                                   && !(m_sphere_clsn.flags & SPHCRR_UNDERSIDE)) {
+                            const dBgPi& line_hit = m_raycast_line;
                             m_sphere_clsn.flags |= SPHCRR_UNDERSIDE;
                             m_sphere_clsn.set_under_result(line_hit);
                             m_sphere_clsn.flags |= SPHCRR_HIT;
-                            (dBgPi &)m_sphere_clsn = line_hit;
+                            (dBgPi&)m_sphere_clsn = line_hit;
                         }
                     }
                 } else {
@@ -777,8 +790,8 @@ void dBgCh_Actr::update_extra_continous()
                     V3D(top, pos, (height << 1))
                     m_raycast_line.set_obj_and_line(foot, top, m_actor);
                     if (m_raycast_line.detect_clsn()) {
-                        Vector3 *hit = &m_raycast_line.line_end;
-                        Vector3 *normal = (Vector3 *)surface_info_get_normal((int)&m_raycast_line.surface);
+                        Vector3* hit = &m_raycast_line.line_end;
+                        Vector3* normal = (Vector3*)surface_info_get_normal((int)&m_raycast_line.surface);
                         pos->x = hit->x + (normal->x >> 2);
                         pos->y = hit->y + (normal->y >> 2) - twice_height;
                         pos->z = hit->z + (normal->z >> 2);
@@ -791,8 +804,8 @@ void dBgCh_Actr::update_extra_continous()
                 V3D(new_centre, pos, height)
                 m_raycast_line.set_obj_and_line(prev_centre, new_centre, m_actor);
                 if (m_raycast_line.detect_clsn_slot0()) {
-                    Vector3 *hit = &m_raycast_line.line_end;
-                    Vector3 *normal = (Vector3 *)surface_info_get_normal((int)&m_raycast_line.surface);
+                    Vector3* hit = &m_raycast_line.line_end;
+                    Vector3* normal = (Vector3*)surface_info_get_normal((int)&m_raycast_line.surface);
                     pos->x = hit->x + (normal->x >> 2);
                     pos->y = hit->y + (normal->y >> 2);
                     pos->z = hit->z + (normal->z >> 2);
@@ -810,13 +823,14 @@ void dBgCh_Actr::reset_sphere_query()
     m_sphere_clsn.reset_query();
 }
 
-void d_bg_ch_actr_set_actor_pos(dBgCh_Actr *self, const Vector3 *src) {
-    dActor_c *base = self->m_actor;
-    struct Vector3 *d1 = &base->m_pos;
+void d_bg_ch_actr_set_actor_pos(dBgCh_Actr* self, const Vector3* src)
+{
+    dActor_c* base = self->m_actor;
+    struct Vector3* d1 = &base->m_pos;
     d1->x = src->x;
     d1->y = src->y;
     d1->z = src->z;
-    struct Vector3 *d2 = &base->m_prev_pos;
+    struct Vector3* d2 = &base->m_prev_pos;
     d2->x = src->x;
     d2->y = src->y;
     d2->z = src->z;
@@ -834,39 +848,47 @@ void dBgCh_Actr::stop_detecting_water()
     m_sphere_clsn.stop_detecting_water();
 }
 
-void dBgCh_Actr::start_ignoring_vanish_surfaces() {
+void dBgCh_Actr::start_ignoring_vanish_surfaces()
+{
     m_raycast_line.start_ignoring_vanish_surfaces();
     m_sphere_clsn.start_ignoring_vanish_surfaces();
 }
 
-void dBgCh_Actr::stop_ignoring_vanish_surfaces() {
+void dBgCh_Actr::stop_ignoring_vanish_surfaces()
+{
     m_raycast_line.stop_ignoring_vanish_surfaces();
     m_sphere_clsn.stop_ignoring_vanish_surfaces();
 }
 
-void dBgCh_Actr::start_ignoring_type14_walls() {
+void dBgCh_Actr::start_ignoring_type14_walls()
+{
     m_raycast_line.start_ignoring_type14_walls();
     m_sphere_clsn.start_ignoring_type14_walls();
 }
 
-void dBgCh_Actr::stop_ignoring_type14_walls() {
+void dBgCh_Actr::stop_ignoring_type14_walls()
+{
     m_raycast_line.stop_ignoring_type14_walls();
     m_sphere_clsn.stop_ignoring_type14_walls();
 }
 
-void d_bg_ch_actr_set_max_normal_y(dBgCh_Actr *self, fx32 max_normal_y) {
+void d_bg_ch_actr_set_max_normal_y(dBgCh_Actr* self, fx32 max_normal_y)
+{
     self->m_max_normal_y = max_normal_y;
 }
 
-void dBgCh_Actr::set_flag200() {
+void dBgCh_Actr::set_flag200()
+{
     m_flags |= DBGCH_ACTR_FLAG_200;
 }
 
-void dBgCh_Actr::clear_flag200() {
+void dBgCh_Actr::clear_flag200()
+{
     m_flags &= ~DBGCH_ACTR_FLAG_200;
 }
 
-int dBgCh_Actr::test_flag200() {
+int dBgCh_Actr::test_flag200()
+{
     return m_flags & DBGCH_ACTR_FLAG_200;
 }
 
@@ -875,7 +897,8 @@ void dBgCh_Actr::clear_all_ground_flags()
     m_flags &= ~BGCH_ACTR_GROUND_FLAGS;
 }
 
-void dBgCh_Actr::set_just_hit_ground_flag() {
+void dBgCh_Actr::set_just_hit_ground_flag()
+{
     m_flags |= BGCH_ACTR_JUST_HIT_GROUND;
 }
 
@@ -904,11 +927,13 @@ s32 dBgCh_Actr::is_on_ground() const
     return m_flags & BGCH_ACTR_ON_GROUND;
 }
 
-void dBgCh_Actr::set_left_ground_flag() {
+void dBgCh_Actr::set_left_ground_flag()
+{
     m_flags |= BGCH_ACTR_LEFT_GROUND;
 }
 
-int dBgCh_Actr::test_left_ground_flag() {
+int dBgCh_Actr::test_left_ground_flag()
+{
     return m_flags & BGCH_ACTR_LEFT_GROUND;
 }
 
@@ -927,35 +952,43 @@ s32 dBgCh_Actr::get_lim_mov_flag() const
     return m_flags & BGCH_ACTR_LIMITED_MOVEMENT;
 }
 
-void dBgCh_Actr::set_radius(fx32 radius) {
+void dBgCh_Actr::set_radius(fx32 radius)
+{
     m_radius = radius;
 }
 
-void dBgCh_Actr::set_height(fx32 height) {
+void dBgCh_Actr::set_height(fx32 height)
+{
     m_height = height;
 }
 
-dBgPi *dBgCh_Actr::get_sphere_result() {
+dBgPi* dBgCh_Actr::get_sphere_result()
+{
     return &m_sphere_clsn;
 }
 
-dBgPi *dBgCh_Actr::get_floor_result() const {
-    return const_cast<dBgCh_SphCrr &>(m_sphere_clsn).get_floor_result();
+dBgPi* dBgCh_Actr::get_floor_result() const
+{
+    return const_cast<dBgCh_SphCrr&>(m_sphere_clsn).get_floor_result();
 }
 
-dBgPi *dBgCh_Actr::get_wall_result() const {
-    return const_cast<dBgCh_SphCrr &>(m_sphere_clsn).get_wall_result();
+dBgPi* dBgCh_Actr::get_wall_result() const
+{
+    return const_cast<dBgCh_SphCrr&>(m_sphere_clsn).get_wall_result();
 }
 
-extern "C" void *d_bg_ch_actr_get_under_result(void *p) {
-    return ((dBgCh_Actr *)p)->m_sphere_clsn.get_under_result();
+extern "C" void* d_bg_ch_actr_get_under_result(void* p)
+{
+    return ((dBgCh_Actr*)p)->m_sphere_clsn.get_under_result();
 }
 
-void d_bg_ch_actr_set_wall_rejection_half_extent(int *p, int v) {
+void d_bg_ch_actr_set_wall_rejection_half_extent(int* p, int v)
+{
     p[67] = v;
 }
 
-extern "C" int d_bg_ch_actr_is_on_ceiling(dBgCh_Actr *clsn) {
+extern "C" int d_bg_ch_actr_is_on_ceiling(dBgCh_Actr* clsn)
+{
     return clsn->m_sphere_clsn.flags & SPHCRR_UNDERSIDE;
 }
 
@@ -971,34 +1004,41 @@ s32 dBgCh_Actr::get_result_flag1() const
 
 s32 dBgCh_Actr::touches_water() const
 {
-    return surface_info_test_flag0_x20((int *)&m_sphere_clsn.surface);
+    return surface_info_test_flag0_x20((int*)&m_sphere_clsn.surface);
 }
 
-void dBgCh_Actr::set_flag400() {
+void dBgCh_Actr::set_flag400()
+{
     m_flags |= DBGCH_ACTR_FLAG_400;
 }
 
-void dBgCh_Actr::clear_flag400() {
+void dBgCh_Actr::clear_flag400()
+{
     m_flags &= ~DBGCH_ACTR_FLAG_400;
 }
 
-int dBgCh_Actr::test_flag400() {
+int dBgCh_Actr::test_flag400()
+{
     return m_flags & DBGCH_ACTR_FLAG_400;
 }
 
-void dBgCh_Actr::clear_flag800() {
+void dBgCh_Actr::clear_flag800()
+{
     m_flags &= ~DBGCH_ACTR_FLAG_800;
 }
 
-void dBgCh_Actr::set_flag800() {
+void dBgCh_Actr::set_flag800()
+{
     m_flags |= DBGCH_ACTR_FLAG_800;
 }
 
-int dBgCh_Actr::is_flag800_clear() {
+int dBgCh_Actr::is_flag800_clear()
+{
     return (m_flags & DBGCH_ACTR_FLAG_800) == 0;
 }
 
-void dBgCh_Actr::set_no_update_pos_y_flag() {
+void dBgCh_Actr::set_no_update_pos_y_flag()
+{
     m_flags |= BGCH_ACTR_NO_UPDATE_POS_Y;
 }
 
@@ -1012,10 +1052,12 @@ s32 dBgCh_Actr::should_update_pos() const
     return (m_flags & BGCH_ACTR_NO_UPDATE_POS) == 0;
 }
 
-void dBgCh_Actr::set_water_track_flag() {
+void dBgCh_Actr::set_water_track_flag()
+{
     m_flags |= BGCH_ACTR_WATER_TRACK;
 }
 
-int dBgCh_Actr::is_water_track_flag_clear() {
+int dBgCh_Actr::is_water_track_flag_clear()
+{
     return (m_flags & BGCH_ACTR_WATER_TRACK) == 0;
 }

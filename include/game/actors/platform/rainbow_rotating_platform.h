@@ -5,7 +5,8 @@
 #include "game/actors/platform/turntable.h"
 
 struct daObjRc_Kaitendai_c : daObjKaitendai_c {
-    virtual ~daObjRc_Kaitendai_c() {}
+    virtual ~daObjRc_Kaitendai_c()
+    { }
     virtual s32 cleanup_resources();
     virtual s32 init_resources();
 };

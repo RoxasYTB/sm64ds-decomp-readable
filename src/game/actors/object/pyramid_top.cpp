@@ -1,4 +1,7 @@
-enum DaObjDlPyramidCAssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_KCL = 0x05de };
+enum DaObjDlPyramidCAssetId {
+    ASSET_DL_PYRAMID_BMD = 0x05dd,
+    ASSET_DL_PYRAMID_KCL = 0x05de
+};
 
 #include "engine/collision/surface_params.h"
 #include "game/actors/object/pyramid_top.h"
@@ -44,11 +47,14 @@ extern ClsnFile g_dl_pyramid_collision_file;
 
 #pragma defer_codegen off
 
-daObjDlPyramid_c::~daObjDlPyramid_c() {}
+daObjDlPyramid_c::~daObjDlPyramid_c()
+{ }
 
-daObjDlPyramidDummy_c::~daObjDlPyramidDummy_c() {}
+daObjDlPyramidDummy_c::~daObjDlPyramidDummy_c()
+{ }
 
-void daObjDlPyramid_c::finish_descent() {
+void daObjDlPyramid_c::finish_descent()
+{
     Vector3 v;
     v.x = m_pos.x;
     v.y = m_pos.y;
@@ -63,7 +69,8 @@ void daObjDlPyramid_c::finish_descent() {
     dMap_c::update_level_specific();
 }
 
-void daObjDlPyramid_c::descend() {
+void daObjDlPyramid_c::descend()
+{
     m_pos.x = FX_SinIdx((u16)(s16)(m_state_timer << 14) >> 4) * OBJ_DL_PYRAMID_SWAY_AMP + m_home_pos.x;
     if (m_state_timer < OBJ_DL_PYRAMID_DESCEND_STATE_TIMER_FRAMES_LIMIT) {
         int bob = FX_SinIdx((u16)(s16)(m_state_timer << 13) >> 4) * OBJ_DL_PYRAMID_BOB_AMP;
@@ -79,13 +86,15 @@ void daObjDlPyramid_c::descend() {
         m_angle.y += m_ang_vel_y;
         m_pos.y += m_speed.y;
     }
-    m_spin_particle_id = Particle::System::New(m_spin_particle_id, PTCL_PYRAMID_TOP_SINKING, m_pos.x, m_pos.y,
-                                            m_pos.z, 0, 0);
+    m_spin_particle_id = Particle::System::New(
+            m_spin_particle_id, PTCL_PYRAMID_TOP_SINKING, m_pos.x, m_pos.y, m_pos.z, 0, 0
+    );
     if (m_state_timer == PYRAMID_DESCEND_FRAMES)
         m_state = STATE_SETTLE;
 }
 
-void daObjDlPyramid_c::update_clsn_matrix() {
+void daObjDlPyramid_c::update_clsn_matrix()
+{
     matrix4_x3_from_rotation_y(&m_clsn_mat2, m_angle.y);
     m_clsn_mat2.t.x = m_pos.x;
     m_clsn_mat2.t.y = m_pos.y;
@@ -93,46 +102,50 @@ void daObjDlPyramid_c::update_clsn_matrix() {
     m_mesh_collider.Transform(m_clsn_mat2, m_angle.y);
 }
 
-void daObjDlPyramid_c::update_model_matrix() {
+void daObjDlPyramid_c::update_model_matrix()
+{
     matrix4_x3_from_rotation_y(&m_top_model.mat4x3, m_angle.y);
     m_top_model.mat4x3.t.x = m_pos.x >> 3;
     m_top_model.mat4x3.t.y = m_pos.y >> 3;
     m_top_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daObjDlPyramid_c::cleanup_resources() {
+int daObjDlPyramid_c::cleanup_resources()
+{
     m_mesh_collider.disable();
     g_dl_pyramid_model_file.Release();
     g_dl_pyramid_collision_file.Release();
     return 1;
 }
 
-int daObjDlPyramid_c::Render() {
+int daObjDlPyramid_c::Render()
+{
     m_top_model.Render(0);
     return 1;
 }
 
-int daObjDlPyramid_c::Behavior() {
+int daObjDlPyramid_c::Behavior()
+{
     u8 state = m_state;
     switch (state) {
-    case STATE_WAIT_TAGS:
-        if (m_num_tags_triggered == PYRAMID_TAG_COUNT)
-            m_state++;
-        break;
-    case STATE_DESCEND:
-        Sound::play_secret_sound(this, &m_sound_timer);
-        if (m_state_timer == 0)
-            Sound::play_bank3(NCS_SE_SCT_PYRAMID_SHAKE, m_cam_space_pos);
-        descend();
-        break;
-    case STATE_SETTLE:
-        if (Sound::play_secret_sound(this, &m_sound_timer)) {
-            Sound::play_bank3(NCS_SE_SCT_PYRAMID_EXPLODE, m_cam_space_pos);
-            finish_descent();
-        } else {
+        case STATE_WAIT_TAGS:
+            if (m_num_tags_triggered == PYRAMID_TAG_COUNT)
+                m_state++;
+            break;
+        case STATE_DESCEND:
+            Sound::play_secret_sound(this, &m_sound_timer);
+            if (m_state_timer == 0)
+                Sound::play_bank3(NCS_SE_SCT_PYRAMID_SHAKE, m_cam_space_pos);
             descend();
-        }
-        break;
+            break;
+        case STATE_SETTLE:
+            if (Sound::play_secret_sound(this, &m_sound_timer)) {
+                Sound::play_bank3(NCS_SE_SCT_PYRAMID_EXPLODE, m_cam_space_pos);
+                finish_descent();
+            } else {
+                descend();
+            }
+            break;
     }
     m_state_timer++;
     if (state != m_state)
@@ -142,14 +155,15 @@ int daObjDlPyramid_c::Behavior() {
     return 1;
 }
 
-s32 daObjDlPyramidDummy_c::Behavior() {
+s32 daObjDlPyramidDummy_c::Behavior()
+{
     if (m_cylinder.other_owner != 0) {
         if (m_pyramid_top_id == 0) {
             mark_for_destruction();
             return 1;
         }
 
-        daObjDlPyramid_c *top = (daObjDlPyramid_c *)dActor_c::find_with_id(m_pyramid_top_id);
+        daObjDlPyramid_c* top = (daObjDlPyramid_c*)dActor_c::find_with_id(m_pyramid_top_id);
         if (top != 0)
             ++top->m_num_tags_triggered;
 
@@ -162,12 +176,13 @@ s32 daObjDlPyramidDummy_c::Behavior() {
     return 1;
 }
 
-int daObjDlPyramid_c::init_resources() {
-    BMDFile *bmd = dExtSimpleModel_c::load_file(g_dl_pyramid_model_file);
+int daObjDlPyramid_c::init_resources()
+{
+    BMDFile* bmd = dExtSimpleModel_c::load_file(g_dl_pyramid_model_file);
     m_top_model.set_file(bmd, 1, -1);
     update_model_matrix();
     update_clsn_matrix();
-    KCLFile *kcl = dBgW_Kc::load_file(g_dl_pyramid_collision_file);
+    KCLFile* kcl = dBgW_Kc::load_file(g_dl_pyramid_collision_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat2, OBJ_DL_PYRAMID_CLSN_SCALE, m_angle.y, s_obj_dl_pyramid_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
     m_mesh_collider.Enable(this);
@@ -183,8 +198,9 @@ int daObjDlPyramid_c::init_resources() {
     return 1;
 }
 
-s32 daObjDlPyramidDummy_c::init_resources() {
-    dActor_c *top = dActor_c::find_with_actor_id(ACTOR_DL_PYRAMID, 0);
+s32 daObjDlPyramidDummy_c::init_resources()
+{
+    dActor_c* top = dActor_c::find_with_actor_id(ACTOR_DL_PYRAMID, 0);
     if (top == 0) {
         mark_for_destruction();
         return 1;
@@ -195,11 +211,13 @@ s32 daObjDlPyramidDummy_c::init_resources() {
     return 1;
 }
 
-daObjDlPyramidDummy_c *da_obj_dl_pyramid_dummy_c_class_init() {
+daObjDlPyramidDummy_c* da_obj_dl_pyramid_dummy_c_class_init()
+{
     return new daObjDlPyramidDummy_c;
 }
 
-daObjDlPyramid_c *da_obj_dl_pyramid_c_class_init() {
+daObjDlPyramid_c* da_obj_dl_pyramid_c_class_init()
+{
     return new daObjDlPyramid_c;
 }
 

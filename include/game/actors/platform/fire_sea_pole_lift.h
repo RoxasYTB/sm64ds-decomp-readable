@@ -10,7 +10,8 @@ struct daObjKm2_Ami_Bou_c : dBgActor_c {
     dCcAc_c md_cc_ac_c;
     s16 m_height_ang;
 
-    virtual ~daObjKm2_Ami_Bou_c() {}
+    virtual ~daObjKm2_Ami_Bou_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

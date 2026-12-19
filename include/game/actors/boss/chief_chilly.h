@@ -22,14 +22,14 @@ struct daKing_Donketu_c : dEnemyBase_c {
         int (daKing_Donketu_c::*update)();
     };
 
-    void *m_state;
+    void* m_state;
     dExtShadowModel_c m_shadow_model;
 
     Matrix4x3 m_shadow_mtx;
 
     Vector3 m_spawn_pos;
 
-    daPly_c *m_talk_player;
+    daPly_c* m_talk_player;
 
     Vector3 m_waypoints_a[8];
     Vector3 m_waypoints_b[8];
@@ -44,22 +44,22 @@ struct daKing_Donketu_c : dEnemyBase_c {
 
     s32 m_coins_spawned;
 
-    u8  m_waypoint_cursor;
+    u8 m_waypoint_cursor;
 
     u8 m_landed_waypoint;
 
     s16 m_target_angle;
 
-    u8  m_phase;
+    u8 m_phase;
 
-    u8  m_no_ground_ahead;
+    u8 m_no_ground_ahead;
 
     u8 m_edge_recovered;
 
-    u8  m_hits_remaining;
+    u8 m_hits_remaining;
 
     u16 m_hit_cooldown;
-    u8  pad_4ce[0x2];
+    u8 pad_4ce[0x2];
 
     s32 m_state_param;
 
@@ -74,7 +74,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
 
     virtual ~daKing_Donketu_c();
 
-    virtual s32   on_aimed_at_with_egg();
+    virtual s32 on_aimed_at_with_egg();
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
@@ -85,7 +85,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
     void renew_looped_particles();
     int enter_first_waypoint_hop();
     void spawn_landing_effects(int strength);
-    void spawn_hit_particles(dActor_c *b);
+    void spawn_hit_particles(dActor_c* b);
     s32 handle_hit();
     int update_defeat();
     int enter_defeat();
@@ -121,8 +121,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
     void update_model_and_shadow();
 };
 
-typedef char DaKingDonketuCSizeMustBe0x504[
-    sizeof(daKing_Donketu_c) == 0x504 ? 1 : -1];
+typedef char DaKingDonketuCSizeMustBe0x504[sizeof(daKing_Donketu_c) == 0x504 ? 1 : -1];
 
 #endif
 

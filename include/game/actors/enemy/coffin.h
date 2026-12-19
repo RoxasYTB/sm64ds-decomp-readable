@@ -10,7 +10,8 @@ struct daObjCasket_c : dBgActor_c {
     s16 m_angle_step;
     u16 m_behavior_timer;
 
-    virtual ~daObjCasket_c() {}
+    virtual ~daObjCasket_c()
+    { }
 
     int init_resources();
     int cleanup_resources();

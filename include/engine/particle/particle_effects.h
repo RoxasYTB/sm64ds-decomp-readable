@@ -68,7 +68,9 @@ struct dPa_c {
         public:
             s32 water_offset;
 
-            fitWaterCallback_c() : water_offset(0x3000) {}
+            fitWaterCallback_c()
+                : water_offset(0x3000)
+            { }
 
             virtual int on_update(Particle::System& system, bool active);
         };
@@ -92,7 +94,9 @@ struct dPa_c {
         public:
             u8 enabled;
 
-            clipCallback_c() : enabled(1) {}
+            clipCallback_c()
+                : enabled(1)
+            { }
 
             virtual int on_update(Particle::System& system, bool active);
         };
@@ -113,34 +117,33 @@ struct dPa_c {
             u16 m_saved_callback_value;
             u8 m_status;
             u8 pad_00b;
-            Particle::System *m_emitter;
-            callback_c *m_callback;
-            emitter_c *m_pre;
-            emitter_c *m_next;
+            Particle::System* m_emitter;
+            callback_c* m_callback;
+            emitter_c* m_pre;
+            emitter_c* m_next;
 
             void cleanup();
-            bool entry(u32 id, u32 name_id, Vector3 &position, const Vector316f *direction,
-                       callback_c *callback);
+            bool
+            entry(u32 id, u32 name_id, Vector3& position, const Vector316f* direction, callback_c* callback);
         };
 
         u32 m_last_id;
         u8 m_free_no;
         u8 pad_005[0x3];
         emitter_c m_emitter[0x40];
-        emitter_c *m_table[16];
+        emitter_c* m_table[16];
 
         level_c();
-        emitter_c *get(u32 id);
-        void cut_table(emitter_c *emitter);
-        void add_table(emitter_c *emitter);
-        u32 entry(u32 name_id, Vector3 &position, const Vector316f *direction,
-                  callback_c *callback);
+        emitter_c* get(u32 id);
+        void cut_table(emitter_c* emitter);
+        void add_table(emitter_c* emitter);
+        u32 entry(u32 name_id, Vector3& position, const Vector316f* direction, callback_c* callback);
         void cleanup();
         void execute();
     };
 
-    void *m_resource_file;
-    Particle::Manager *m_manager;
+    void* m_resource_file;
+    Particle::Manager* m_manager;
     level_c m_level;
 
     s32 m_running_sliding_dust_system_id;
@@ -181,35 +184,27 @@ struct dPa_c {
     void Update();
 };
 
-typedef char DPaCallbackCSizeMustBe0x4[
-    sizeof(dPa_c::level_c::callback_c) == 0x4 ? 1 : -1];
-typedef char DPaSimpleCallbackCSizeMustBe0x8[
-    sizeof(dPa_c::level_c::simpleCallback_c) == 0x8 ? 1 : -1];
-typedef char DPaScaleCallbackCSizeMustBe0xc[
-    sizeof(dPa_c::level_c::scaleCallback_c) == 0xc ? 1 : -1];
-typedef char DPaEdStarKiraCallbackCSizeMustBe0x310[
-    sizeof(dPa_c::level_c::edStarKiraCallback_c) == 0x310 ? 1 : -1];
-typedef char DPaCheckYoganCallbackCSizeMustBe0x8[
-    sizeof(dPa_c::level_c::checkYoganCallback_c) == 0x8 ? 1 : -1];
-typedef char DPaFitWaterSimpleCallbackCSizeMustBe0x8[
-    sizeof(dPa_c::level_c::fitWaterSimpleCallback_c) == 0x8 ? 1 : -1];
-typedef char DPaFitWaterCallbackCSizeMustBe0x8[
-    sizeof(dPa_c::level_c::fitWaterCallback_c) == 0x8 ? 1 : -1];
-typedef char DPaCheckWaterCallbackCSizeMustBe0x4[
-    sizeof(dPa_c::level_c::checkWaterCallback_c) == 0x4 ? 1 : -1];
-typedef char DPaBubbleCallbackCSizeMustBe0x8[
-    sizeof(dPa_c::level_c::bubbleCallback_c) == 0x8 ? 1 : -1];
-typedef char DPaSplashCallbackCSizeMustBe0x8[
-    sizeof(dPa_c::level_c::splashCallback_c) == 0x8 ? 1 : -1];
-typedef char DPaClipCallbackCSizeMustBe0x8[
-    sizeof(dPa_c::level_c::clipCallback_c) == 0x8 ? 1 : -1];
-typedef char DPaLevelCSizeMustBe0x748[sizeof(dPa_c::level_c) == 0x748 ? 1 : -1];
+typedef char DPaCallbackCSizeMustBe0x4[sizeof(dPa_c::level_c::callback_c) == 0x4 ? 1 : -1];
+typedef char DPaSimpleCallbackCSizeMustBe0x8[sizeof(dPa_c::level_c::simpleCallback_c) == 0x8 ? 1 : -1];
+typedef char DPaScaleCallbackCSizeMustBe0xc[sizeof(dPa_c::level_c::scaleCallback_c) == 0xc ? 1 : -1];
 typedef char
-    DPaLevelCEmitterCSizeMustBe0x1c[sizeof(dPa_c::level_c::emitter_c) == 0x1c ? 1 : -1];
-typedef char DPaCleanParticleCallbackCSizeMustBe0x4[
-    sizeof(dPa_c::level_c::cleanParticleCallback_c) == 0x4 ? 1 : -1];
-typedef char DPaCheckWaterRippleCallbackCSizeMustBe0x4[
-    sizeof(dPa_c::level_c::checkWaterRippleCallback_c) == 0x4 ? 1 : -1];
+        DPaEdStarKiraCallbackCSizeMustBe0x310[sizeof(dPa_c::level_c::edStarKiraCallback_c) == 0x310 ? 1 : -1];
+typedef char
+        DPaCheckYoganCallbackCSizeMustBe0x8[sizeof(dPa_c::level_c::checkYoganCallback_c) == 0x8 ? 1 : -1];
+typedef char DPaFitWaterSimpleCallbackCSizeMustBe0x8
+        [sizeof(dPa_c::level_c::fitWaterSimpleCallback_c) == 0x8 ? 1 : -1];
+typedef char DPaFitWaterCallbackCSizeMustBe0x8[sizeof(dPa_c::level_c::fitWaterCallback_c) == 0x8 ? 1 : -1];
+typedef char
+        DPaCheckWaterCallbackCSizeMustBe0x4[sizeof(dPa_c::level_c::checkWaterCallback_c) == 0x4 ? 1 : -1];
+typedef char DPaBubbleCallbackCSizeMustBe0x8[sizeof(dPa_c::level_c::bubbleCallback_c) == 0x8 ? 1 : -1];
+typedef char DPaSplashCallbackCSizeMustBe0x8[sizeof(dPa_c::level_c::splashCallback_c) == 0x8 ? 1 : -1];
+typedef char DPaClipCallbackCSizeMustBe0x8[sizeof(dPa_c::level_c::clipCallback_c) == 0x8 ? 1 : -1];
+typedef char DPaLevelCSizeMustBe0x748[sizeof(dPa_c::level_c) == 0x748 ? 1 : -1];
+typedef char DPaLevelCEmitterCSizeMustBe0x1c[sizeof(dPa_c::level_c::emitter_c) == 0x1c ? 1 : -1];
+typedef char DPaCleanParticleCallbackCSizeMustBe0x4
+        [sizeof(dPa_c::level_c::cleanParticleCallback_c) == 0x4 ? 1 : -1];
+typedef char DPaCheckWaterRippleCallbackCSizeMustBe0x4
+        [sizeof(dPa_c::level_c::checkWaterRippleCallback_c) == 0x4 ? 1 : -1];
 typedef char DPaCSizeMustBe0x81c[sizeof(dPa_c) == 0x81c ? 1 : -1];
 
 #endif

@@ -17,7 +17,7 @@ struct daObjCtMecha04_c : dBgActor_c {
     s32 m_ground_y;
     s32 m_sound_handle;
     u16 m_direction_timer;
-    u8  m_variant;
+    u8 m_variant;
 
     int Behavior();
     int cleanup_resources();
@@ -26,16 +26,15 @@ struct daObjCtMecha04_c : dBgActor_c {
 
     void update_shadow();
 
-    void move_actor_on_belt(dActor_c &actor);
+    void move_actor_on_belt(dActor_c& actor);
 
-    static void after_clsn_callback(dBgW *collider, dActor_c *owner,
-                                  dActor_c *other);
+    static void after_clsn_callback(dBgW* collider, dActor_c* owner, dActor_c* other);
 
-    virtual ~daObjCtMecha04_c() {}
+    virtual ~daObjCtMecha04_c()
+    { }
 };
 
-typedef char DaObjCtMecha04CSizeMustBe0x3a0[
-    sizeof(daObjCtMecha04_c) == 0x3a0 ? 1 : -1];
+typedef char DaObjCtMecha04CSizeMustBe0x3a0[sizeof(daObjCtMecha04_c) == 0x3a0 ? 1 : -1];
 
 #endif
 

@@ -47,10 +47,10 @@ typedef struct CTRDGWork {
 
 void CTRDGi_InitCommon(void);
 int CTRDG_IsExisting(void);
-void CTRDGi_ChangeLatestAccessCycle(int *);
-void CTRDGi_RestoreAccessCycle(int *);
-void CTRDGi_LockByProcessor(u16, int *);
-void CTRDGi_UnlockByProcessor(u16, int *);
+void CTRDGi_ChangeLatestAccessCycle(int*);
+void CTRDGi_RestoreAccessCycle(int*);
+void CTRDGi_LockByProcessor(u16, int*);
+void CTRDGi_UnlockByProcessor(u16, int*);
 void CTRDGi_SendtoPxi(u32);
 
 #ifdef __cplusplus

@@ -25,10 +25,10 @@ struct daDemo_c : dActor_c {
             s8 next;
         };
 
-        SharedFilePtr *m_model_file;
-        SharedFilePtr **m_anim_files;
-        SharedFilePtr **m_tex_seq_files;
-        dExtAnmTexPat_c *m_tex_seq;
+        SharedFilePtr* m_model_file;
+        SharedFilePtr** m_anim_files;
+        SharedFilePtr** m_tex_seq_files;
+        dExtAnmTexPat_c* m_tex_seq;
         u8 m_num_anim_files;
         u8 m_num_tex_seq_files;
 
@@ -36,19 +36,26 @@ struct daDemo_c : dActor_c {
 
         u8 m_snap_to_floor;
 
-        void update_anim(const AnimEntry *table);
-        void set_anim_entry(const AnimEntry *table, unsigned char entry);
+        void update_anim(const AnimEntry* table);
+        void set_anim_entry(const AnimEntry* table, unsigned char entry);
         void update_tex_seq();
         void advance_tex_seq();
-        int load_files(SharedFilePtr *mdl, int n_anims, SharedFilePtr **anims, int snapToFloor,
-                      unsigned char tex_byte, SharedFilePtr **texs, int ts_data);
+        int load_files(
+                SharedFilePtr* mdl,
+                int n_anims,
+                SharedFilePtr** anims,
+                int snapToFloor,
+                unsigned char tex_byte,
+                SharedFilePtr** texs,
+                int ts_data
+        );
         virtual ~anmModel_c();
     };
 
     struct simpleModel_c : param_c, dExtSimpleModel_c {
-        SharedFilePtr *m_file;
+        SharedFilePtr* m_file;
 
-        int load_model(SharedFilePtr *fp, int n);
+        int load_model(SharedFilePtr* fp, int n);
         virtual ~simpleModel_c();
     };
 
@@ -167,7 +174,7 @@ struct daDemo_c : dActor_c {
         s32 kira_star;
         u32 kira_particle;
         dPa_c::level_c::edStarKiraCallback_c kira;
-        u8 *star_chars;
+        u8* star_chars;
 
         u8 hold_orbit;
         u8 pad_515[3];
@@ -264,10 +271,10 @@ struct daDemo_c : dActor_c {
         void start_credit(int);
     };
 
-    ScrollState *m_scroll;
-    StaffRoll *m_staff_roll;
-    dExtSimpleModel_c *m_model;
-    dExtAnmModel_c *m_anm_model;
+    ScrollState* m_scroll;
+    StaffRoll* m_staff_roll;
+    dExtSimpleModel_c* m_model;
+    dExtAnmModel_c* m_anm_model;
     u32 m_sound_handle;
     u32 mParticleID[3];
 
@@ -291,7 +298,7 @@ struct daDemo_c : dActor_c {
     virtual int Render();
     virtual void on_pending_destroy();
 
-    void run_command(unsigned char *command, int first, int last);
+    void run_command(unsigned char* command, int first, int last);
     void step_fade();
     void step_sprites();
     void respawn_sprites();
@@ -300,53 +307,45 @@ struct daDemo_c : dActor_c {
     int free_scroll();
     int update_scroll();
     int create_scroll();
-    int set_cue(unsigned char *src);
+    int set_cue(unsigned char* src);
     int start_scroll();
     int free_staff_roll();
     int update_staff_roll();
-    int set_staff_roll_cue(unsigned char *src);
+    int set_staff_roll_cue(unsigned char* src);
     int apply_staff_roll_cue();
-    int create_staff_roll(unsigned char *src);
+    int create_staff_roll(unsigned char* src);
     int despawn();
-    int play_bank1_sound(unsigned char *p);
-    int play_long_sound(unsigned char *p);
-    int play_bank3_sound(unsigned char *p);
-    int face_target_and_move(unsigned char *p);
-    s32 set_pose_from_record(unsigned char *data);
-    int set_opacity(unsigned char *src);
-    int play_animation_entry(unsigned char *src);
-    int fly_from_camera(void *src, int first, int last);
-    int place_from_record(unsigned char *p);
-    void steer_toward_point(Vector3 *v, int amt);
+    int play_bank1_sound(unsigned char* p);
+    int play_long_sound(unsigned char* p);
+    int play_bank3_sound(unsigned char* p);
+    int face_target_and_move(unsigned char* p);
+    s32 set_pose_from_record(unsigned char* data);
+    int set_opacity(unsigned char* src);
+    int play_animation_entry(unsigned char* src);
+    int fly_from_camera(void* src, int first, int last);
+    int place_from_record(unsigned char* p);
+    void steer_toward_point(Vector3* v, int amt);
     int disable_render_clip();
     int update_descent(int a, int arg);
     int update_fade_in(int a, int arg);
     int update_spin();
-    int update_rise_or_sink(unsigned char *flag, int val);
-    int update_view_space_message(unsigned char *in, int sel);
-    int update_view_space_slide(unsigned char *src, int first);
-    int fly_out_behind_player(void *unused, int mode);
-    int update_orbit(void *unused, int mode);
-    int move_along_splines(unsigned char *p, u16 id);
+    int update_rise_or_sink(unsigned char* flag, int val);
+    int update_view_space_message(unsigned char* in, int sel);
+    int update_view_space_slide(unsigned char* src, int first);
+    int fly_out_behind_player(void* unused, int mode);
+    int update_orbit(void* unused, int mode);
+    int move_along_splines(unsigned char* p, u16 id);
 };
 
-typedef char DaDemoCSizeMustBe0x104[
-    sizeof(daDemo_c) == 0x104 ? 1 : -1];
+typedef char DaDemoCSizeMustBe0x104[sizeof(daDemo_c) == 0x104 ? 1 : -1];
 typedef char DaDemoCAnmModelCSizeMustBe0x84[sizeof(daDemo_c::anmModel_c) == 0x84 ? 1 : -1];
-typedef char DaDemoCAnmModelCAnimEntrySizeMustBe0x4
-    [sizeof(daDemo_c::anmModel_c::AnimEntry) == 0x4 ? 1 : -1];
-typedef char
-    DaDemoCSimpleModelCSizeMustBe0x60[sizeof(daDemo_c::simpleModel_c) == 0x60 ? 1 : -1];
-typedef char DaDemoCScrollStateSizeMustBe0x36[
-    sizeof(daDemo_c::ScrollState) == 0x36 ? 1 : -1];
+typedef char DaDemoCAnmModelCAnimEntrySizeMustBe0x4[sizeof(daDemo_c::anmModel_c::AnimEntry) == 0x4 ? 1 : -1];
+typedef char DaDemoCSimpleModelCSizeMustBe0x60[sizeof(daDemo_c::simpleModel_c) == 0x60 ? 1 : -1];
+typedef char DaDemoCScrollStateSizeMustBe0x36[sizeof(daDemo_c::ScrollState) == 0x36 ? 1 : -1];
 typedef char DaDemoCStaffRollSizeMustBe0x518[sizeof(daDemo_c::StaffRoll) == 0x518 ? 1 : -1];
-typedef char
-    DaDemoCStaffRollStarSizeMustBe0x4c[sizeof(daDemo_c::StaffRoll::Star) == 0x4c ? 1 : -1];
-typedef char DaDemoCStaffRollWindowSizeMustBe0x30[sizeof(daDemo_c::StaffRoll::Window) == 0x30
-                                                             ? 1
-                                                             : -1];
-typedef char
-    DaDemoCStaffRollDollSizeMustBe0x14[sizeof(daDemo_c::StaffRoll::Doll) == 0x14 ? 1 : -1];
+typedef char DaDemoCStaffRollStarSizeMustBe0x4c[sizeof(daDemo_c::StaffRoll::Star) == 0x4c ? 1 : -1];
+typedef char DaDemoCStaffRollWindowSizeMustBe0x30[sizeof(daDemo_c::StaffRoll::Window) == 0x30 ? 1 : -1];
+typedef char DaDemoCStaffRollDollSizeMustBe0x14[sizeof(daDemo_c::StaffRoll::Doll) == 0x14 ? 1 : -1];
 
 #endif
 

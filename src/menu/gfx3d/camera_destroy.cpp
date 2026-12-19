@@ -3,7 +3,8 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/util/menu_math.h"
 
-void camera_destroy(Ov007Camera *cam) {
+void camera_destroy(Ov007Camera* cam)
+{
     vec_tween_free(cam->eye_tween);
     vec_tween_free(cam->target_tween);
     tween_free(cam->distance_tween);

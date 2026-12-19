@@ -12,10 +12,12 @@
 #define SNOWBALL_NUM_SPRAYS     0x20
 
 struct SnowSpray {
-    SnowSpray() {}
-    ~SnowSpray() {}
+    SnowSpray()
+    { }
+    ~SnowSpray()
+    { }
 
-    Vector3 pos; 
+    Vector3 pos;
 
     Vector3 vel;
     s32 life;
@@ -28,20 +30,20 @@ typedef char SnowSpraySizeMustBe0x24[sizeof(SnowSpray) == 0x24 ? 1 : -1];
 
 struct DScMgSnowballBit {
     s32 x;
-    s32 y;          
-    s32 vx;         
-    s32 vy;         
+    s32 y;
+    s32 vx;
+    s32 vy;
     s32 fall_speed;
-    u16 hold_timer;  
-    u16 drift_timer; 
-    u16 fall_timer;  
-    u8 active;      
+    u16 hold_timer;
+    u16 drift_timer;
+    u16 fall_timer;
+    u8 active;
     u8 kind;
-    u8 drift_state;  
-    u8 fall_state;   
+    u8 drift_state;
+    u8 fall_state;
     u8 visible;
     u8 sprite_a;
-    u8 sprite_b;     
+    u8 sprite_b;
     u8 pad21[3];
 };
 
@@ -56,16 +58,16 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     virtual s32 Behavior();
     virtual s32 Render();
     virtual void start_round(int arg);
-    virtual int  on_graph_callback0();
-    virtual int  on_graph_callback2();
-    virtual int  on_graph_callback3();
+    virtual int on_graph_callback0();
+    virtual int on_graph_callback2();
+    virtual int on_graph_callback3();
 
     void snow_spray_draw_all();
     void snow_spray_update_all();
     void snow_spray_clear_all();
-    int  is_in_water(int *point);
-    int  hits_breakable(int *point);
-    int  hits_wall(int *point);
+    int is_in_water(int* point);
+    int hits_breakable(int* point);
+    int hits_wall(int* point);
     void update_snowball();
     void update_camera();
     void redraw_course();
@@ -95,57 +97,57 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     Vector2 m_pos;
     Vector2 m_prev_pos;
     Vector2 m_draw_pos;
-    Vector2 m_sound_pos;         
-    s32 m_uphill_debt;        
+    Vector2 m_sound_pos;
+    s32 m_uphill_debt;
 
-    s32 m_goal_center_x;       
+    s32 m_goal_center_x;
 
     Vector2 m_vel;
-    Vector2 m_scroll;        
+    Vector2 m_scroll;
 
     Vector2 m_touch;
     s16 m_roll_angle;
-    s16 m_angle_y;            
+    s16 m_angle_y;
 
     s16 m_heading_angle;
     s16 m_prev_roll_angle;
     s16 m_prev_angle_y;
     s16 m_prev_heading_angle;
     Vector3 m_spin_axis;
-    s32   m_spin_quat[4];
-    s32 m_ball_size;          
+    s32 m_spin_quat[4];
+    s32 m_ball_size;
 
     dExtSimpleModel_c m_model;
-    BMDFile *m_ball_bmd;     
-    u8    m_probe_hit[SNOWBALL_NUM_PROBES];
-    u8    m_probe_push[SNOWBALL_NUM_PROBES];
-    u8    m_probe_water[SNOWBALL_NUM_PROBES];
-    u8    m_array1_active[SNOWBALL_NUM_BREAKABLES];
+    BMDFile* m_ball_bmd;
+    u8 m_probe_hit[SNOWBALL_NUM_PROBES];
+    u8 m_probe_push[SNOWBALL_NUM_PROBES];
+    u8 m_probe_water[SNOWBALL_NUM_PROBES];
+    u8 m_array1_active[SNOWBALL_NUM_BREAKABLES];
     Vector2 m_array1[SNOWBALL_NUM_BREAKABLES];
-    s32   m_array1_kind[SNOWBALL_NUM_BREAKABLES]; 
-    u8    m_array1_hit[SNOWBALL_NUM_BREAKABLES]; 
-    u8    m_array2_active[SNOWBALL_NUM_PROPS];
-    s32   m_array2_kind[SNOWBALL_NUM_PROPS]; 
+    s32 m_array1_kind[SNOWBALL_NUM_BREAKABLES];
+    u8 m_array1_hit[SNOWBALL_NUM_BREAKABLES];
+    u8 m_array2_active[SNOWBALL_NUM_PROPS];
+    s32 m_array2_kind[SNOWBALL_NUM_PROPS];
     Vector2 m_array2[SNOWBALL_NUM_PROPS];
-    s32   m_anim_counter;     
-    s32   m_time_left;        
-    s32   m_score;           
-    u8    m_hit_breakable;
-    u8    m_all_water;
-    u8    m_sound_pending;
-    u8    pad_b9e7[0x1];
-    Vector2 m_hit_sound;      
-    s32 m_melt_started;       
+    s32 m_anim_counter;
+    s32 m_time_left;
+    s32 m_score;
+    u8 m_hit_breakable;
+    u8 m_all_water;
+    u8 m_sound_pending;
+    u8 pad_b9e7[0x1];
+    Vector2 m_hit_sound;
+    s32 m_melt_started;
 
-    s32   m_state;           
-    u8 m_screens_swapped;     
-    u8    pad_b9f9[0x3];
-    s32   m_countdown_timer;  
+    s32 m_state;
+    u8 m_screens_swapped;
+    u8 pad_b9f9[0x3];
+    s32 m_countdown_timer;
     s32 m_start_y;
-    s32   m_goal_y;           
+    s32 m_goal_y;
     s32 m_scroll_limit;
-    s32   m_crash_timer;
-    s32   m_end_delay_timer;
+    s32 m_crash_timer;
+    s32 m_end_delay_timer;
     SnowSpray m_sprays[SNOWBALL_NUM_SPRAYS];
     static const int BIT_NUM = 50;
     DScMgSnowballBit m_bits[BIT_NUM];

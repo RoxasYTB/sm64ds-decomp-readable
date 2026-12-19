@@ -1,4 +1,7 @@
-enum DAObjBkRotebarAssetId { ASSET_BK_ROTEBAR_BMD = 0x059b, ASSET_BK_ROTEBAR_KCL = 0x059c };
+enum DAObjBkRotebarAssetId {
+    ASSET_BK_ROTEBAR_BMD = 0x059b,
+    ASSET_BK_ROTEBAR_KCL = 0x059c
+};
 
 #include "game/actors/platform/fortress_rotating_bridge.h"
 #include "engine/file/shared_file_ref.h"
@@ -20,16 +23,18 @@ extern ClsnFile g_bk_rotebar_collision_file;
 extern ModelFile g_bk_rotebar_model_file;
 extern struct CLPSBlock s_obj_bk_rotebar_clps;
 
-daObjBk_Rotebar_c *da_obj_bk_rotebar_c_class_init() {
+daObjBk_Rotebar_c* da_obj_bk_rotebar_c_class_init()
+{
     return new daObjBk_Rotebar_c();
 }
 
-s32 daObjBk_Rotebar_c::init_resources() {
+s32 daObjBk_Rotebar_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(g_bk_rotebar_model_file), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
-    KCLFile *kcl = dBgW_Kc::load_file(g_bk_rotebar_collision_file);
+    KCLFile* kcl = dBgW_Kc::load_file(g_bk_rotebar_collision_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_BK_ROTEBAR_CLSN_SCALE, m_angle.y, s_obj_bk_rotebar_clps);
 
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
@@ -38,11 +43,13 @@ s32 daObjBk_Rotebar_c::init_resources() {
     return 1;
 }
 
-s32 daObjBk_Rotebar_c::Behavior() {
+s32 daObjBk_Rotebar_c::Behavior()
+{
     if (dec_if_above0_byte(&m_pause_timer) == 0) {
         m_prev_angle.y += DEG(1.40625);
         m_angle.y = m_prev_angle.y;
-        m_turn_sound = Sound::play_long(m_turn_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, m_cam_space_pos, 0);
+        m_turn_sound
+                = Sound::play_long(m_turn_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, m_cam_space_pos, 0);
         if ((m_prev_angle.y & OBJ_BK_ROTEBAR_HALF_TURN_MASK) == 0)
             m_pause_timer = OBJ_BK_ROTEBAR_BEHAVIOR_PAUSE_TIMER_FRAMES;
     }
@@ -55,12 +62,14 @@ s32 daObjBk_Rotebar_c::Behavior() {
     return 1;
 }
 
-s32 daObjBk_Rotebar_c::Render() {
+s32 daObjBk_Rotebar_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjBk_Rotebar_c::cleanup_resources() {
+s32 daObjBk_Rotebar_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 

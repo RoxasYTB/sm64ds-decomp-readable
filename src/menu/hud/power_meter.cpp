@@ -139,9 +139,9 @@ extern unsigned char g_local_player_id;
 extern unsigned char g_meter_counter_slide_state;
 extern signed char g_num_lives;
 struct OamAttr;
-extern daPly_c *g_players[];
+extern daPly_c* g_players[];
 extern u8 g_zoom_button_active_timer;
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 extern ControllerInput g_controller_inputs[];
 extern int g_frame_step;
 extern u32 g_next_actor_update_mask;
@@ -166,18 +166,20 @@ extern unsigned short g_vs_timer_tick_timer;
 extern unsigned char g_sub_screen_layers;
 extern unsigned char g_meter_shown_health;
 extern unsigned char g_show_touch_screen_arrows;
-extern dFdBrightness_c *g_scene_fader;
-void *load_file(int handle);
-void decompress_lz16(void *src, void *dst);
-void deallocate(void *handle);
+extern dFdBrightness_c* g_scene_fader;
+void* load_file(int handle);
+void decompress_lz16(void* src, void* dst);
+void deallocate(void* handle);
 }
 extern unsigned char NumStars(void);
 
-static inline int IsVsMode(void) {
+static inline int IsVsMode(void)
+{
     return g_game_mode == 1;
 }
 
-static inline int star_count_visible(void) {
+static inline int star_count_visible(void)
+{
     if (g_new_star_collected != 0) {
         if (g_level_clear_step == METER_LEVEL_CLEAR_STEP_MENU && (g_global_timer & 0x18) == 0)
             return 0;
@@ -186,18 +188,20 @@ static inline int star_count_visible(void) {
     return 1;
 }
 
-dMeter_c *d_meter_c_class_init() {
+dMeter_c* d_meter_c_class_init()
+{
     return new dMeter_c();
 }
 
 extern "C" BaseSpawnInfo<dMeter_c> g_profile_meter = {
-    d_meter_c_class_init, 0x014e,
+    d_meter_c_class_init,
+    0x014e,
     0x014e,
 };
 
-extern "C" volatile unsigned short g_meter_decimal_divisors[4] = {100, 10, 1, 0};
+extern "C" volatile unsigned short g_meter_decimal_divisors[4] = { 100, 10, 1, 0 };
 
-OamAttr *OAM::HEALTH_METERS[9] = {
+OamAttr* OAM::HEALTH_METERS[9] = {
     &OAM::HEALTH_METER_0, &OAM::HEALTH_METER_1, &OAM::HEALTH_METER_2,
     &OAM::HEALTH_METER_3, &OAM::HEALTH_METER_4, &OAM::HEALTH_METER_5,
     &OAM::HEALTH_METER_6, &OAM::HEALTH_METER_7, &OAM::HEALTH_METER_8,
@@ -224,13 +228,12 @@ extern OamAttr g_health_meter_fr_it7;
 extern OamAttr g_health_meter_fr_it8;
 }
 
-OamAttr *OAM::HEALTH_METERS_ES[9] = {
-    &g_health_meter_es0, &g_health_meter_es1, &g_health_meter_es2,
-    &g_health_meter_es3, &g_health_meter_es4, &g_health_meter_es5,
-    &g_health_meter_es6, &g_health_meter_es7, &g_health_meter_es8,
+OamAttr* OAM::HEALTH_METERS_ES[9] = {
+    &g_health_meter_es0, &g_health_meter_es1, &g_health_meter_es2, &g_health_meter_es3, &g_health_meter_es4,
+    &g_health_meter_es5, &g_health_meter_es6, &g_health_meter_es7, &g_health_meter_es8,
 };
 
-OamAttr *OAM::HEALTH_METERS_FR_IT[9] = {
+OamAttr* OAM::HEALTH_METERS_FR_IT[9] = {
     &g_health_meter_fr_it0, &g_health_meter_fr_it1, &g_health_meter_fr_it2,
     &g_health_meter_fr_it3, &g_health_meter_fr_it4, &g_health_meter_fr_it5,
     &g_health_meter_fr_it6, &g_health_meter_fr_it7, &g_health_meter_fr_it8,
@@ -241,24 +244,24 @@ extern "C" int g_health_meter_palette_offsets[9] = {
 };
 
 extern "C" short g_health_meter_palettes[64] = {
-    0x2ebf, 0x29f1, 0x2884, 0x3cc3, 0x60c1, 0x6ce1, 0x5942, 0x7d01, 0x6d61, 0x7d61, 0x79a1,
-    0x7e01, 0x7e61, 0x7ec1, 0x7fe5, 0x7fec, 0x2ebf, 0x29aa, 0x04e1, 0x0501, 0x0541, 0x09a2,
-    0x0e23, 0x0681, 0x0aa4, 0x06e1, 0x0b22, 0x0761, 0x07a1, 0x07c1, 0x07e1, 0x1b87, 0x2ebf,
-    0x1d6d, 0x0464, 0x0485, 0x04a6, 0x04c7, 0x04e9, 0x052a, 0x096d, 0x0dd1, 0x0eb6, 0x0b39,
-    0x0b9c, 0x07bd, 0x07de, 0x07ff, 0x2ebf, 0x256c, 0x0423, 0x0425, 0x0426, 0x0826, 0x0428,
-    0x082a, 0x042d, 0x084d, 0x0432, 0x1095, 0x043b, 0x149b, 0x14bf, 0x18df,
+    0x2ebf, 0x29f1, 0x2884, 0x3cc3, 0x60c1, 0x6ce1, 0x5942, 0x7d01, 0x6d61, 0x7d61, 0x79a1, 0x7e01, 0x7e61,
+    0x7ec1, 0x7fe5, 0x7fec, 0x2ebf, 0x29aa, 0x04e1, 0x0501, 0x0541, 0x09a2, 0x0e23, 0x0681, 0x0aa4, 0x06e1,
+    0x0b22, 0x0761, 0x07a1, 0x07c1, 0x07e1, 0x1b87, 0x2ebf, 0x1d6d, 0x0464, 0x0485, 0x04a6, 0x04c7, 0x04e9,
+    0x052a, 0x096d, 0x0dd1, 0x0eb6, 0x0b39, 0x0b9c, 0x07bd, 0x07de, 0x07ff, 0x2ebf, 0x256c, 0x0423, 0x0425,
+    0x0426, 0x0826, 0x0428, 0x082a, 0x042d, 0x084d, 0x0432, 0x1095, 0x043b, 0x149b, 0x14bf, 0x18df,
 };
 
-int dMeter_c::init_resources() {
+int dMeter_c::init_resources()
+{
     if (IsVsMode()) {
-        void *h;
+        void* h;
         if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
             h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_S_NCG_BIN);
             decompress_lz16(h, G2_GetOBJCharPtr());
             decompress_lz16(h, G2S_GetOBJCharPtr());
             deallocate(h);
             h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_S_NCG_BIN);
-            decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+            decompress_lz16(h, (u8*)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
             deallocate(h);
         } else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN) {
             h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_I_NCG_BIN);
@@ -266,7 +269,7 @@ int dMeter_c::init_resources() {
             decompress_lz16(h, G2S_GetOBJCharPtr());
             deallocate(h);
             h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_I_NCG_BIN);
-            decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+            decompress_lz16(h, (u8*)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
             deallocate(h);
         } else if (get_owner_language() == OWNER_LANGUAGE_GERMAN) {
             h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_G_NCG_BIN);
@@ -274,7 +277,7 @@ int dMeter_c::init_resources() {
             decompress_lz16(h, G2S_GetOBJCharPtr());
             deallocate(h);
             h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_G_NCG_BIN);
-            decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+            decompress_lz16(h, (u8*)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
             deallocate(h);
         } else if (get_owner_language() == OWNER_LANGUAGE_FRENCH) {
             h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_F_NCG_BIN);
@@ -282,7 +285,7 @@ int dMeter_c::init_resources() {
             decompress_lz16(h, G2S_GetOBJCharPtr());
             deallocate(h);
             h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_F_NCG_BIN);
-            decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+            decompress_lz16(h, (u8*)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
             deallocate(h);
         } else {
             h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_E_NCG_BIN);
@@ -290,11 +293,11 @@ int dMeter_c::init_resources() {
             decompress_lz16(h, G2S_GetOBJCharPtr());
             deallocate(h);
             h = load_file(ASSET_D_2D_BATTLE_UPR_ICON_E_NCG_BIN);
-            decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+            decompress_lz16(h, (u8*)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
             deallocate(h);
         }
         h = load_file(ASSET_D_2D_BATTLE_BTM_ICON_NCG_BIN);
-        decompress_lz16(h, (u8 *)G2S_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+        decompress_lz16(h, (u8*)G2S_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
         deallocate(h);
         h = load_file(ASSET_D_2D_BATTLE_CMN_ICON_NCL_BIN);
         GX_LoadOBJPltt(h, 0, METER_CMN_PLTT_SIZE);
@@ -307,7 +310,7 @@ int dMeter_c::init_resources() {
         GXS_LoadOBJPltt(h, METER_CMN_PLTT_SIZE, METER_SCREEN_PLTT_SIZE);
         deallocate(h);
     } else {
-        void *h;
+        void* h;
         if (get_owner_language() == OWNER_LANGUAGE_SPANISH)
             h = load_file(ASSET_D_2D_CMN_ICON_S_NCG_BIN);
         else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN)
@@ -331,10 +334,10 @@ int dMeter_c::init_resources() {
             h = load_file(ASSET_D_2D_UPR_ICON_F_NCG_BIN);
         else
             h = load_file(ASSET_D_2D_UPR_ICON_E_NCG_BIN);
-        decompress_lz16(h, (u8 *)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+        decompress_lz16(h, (u8*)G2_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
         deallocate(h);
         h = load_file(ASSET_D_2D_BTM_ICON_NCG_BIN);
-        decompress_lz16(h, (u8 *)G2S_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
+        decompress_lz16(h, (u8*)G2S_GetOBJCharPtr() + METER_ICON_BANK_OFFSET);
         deallocate(h);
         if (get_owner_language() == OWNER_LANGUAGE_SPANISH)
             h = load_file(ASSET_D_2D_CMN_ICON_S_NCL_BIN);
@@ -365,7 +368,7 @@ int dMeter_c::init_resources() {
             m_vs_timer = METER_VS_TIMER_START;
         else if (g_current_sublevel == SUBLEVEL_VS_ISLAND)
 
-            *(u16 *)&m_vs_timer = METER_VS_TIMER_START;
+            *(u16*)&m_vs_timer = METER_VS_TIMER_START;
         else
             m_vs_timer = METER_VS_TIMER_START;
     } else {
@@ -426,11 +429,12 @@ int dMeter_c::init_resources() {
     return 1;
 }
 
-int dMeter_c::Behavior() {
+int dMeter_c::Behavior()
+{
     int vs;
 
-    if (g_scene_fader->is_at_start() == 0 ||
-        ((vs = IsVsMode()) == 0 && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0))
+    if (g_scene_fader->is_at_start() == 0
+        || ((vs = IsVsMode()) == 0 && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0))
         return 1;
     if (vs != 0) {
         update_vs_timer();
@@ -449,77 +453,78 @@ int dMeter_c::Behavior() {
             n = METER_DIGIT_WIDTH;
 
         switch (g_meter_counter_slide_state) {
-        case COUNTER_SLIDE_START_IN:
-            g_meter_counter_slide_state = COUNTER_SLIDE_IN;
-            break;
-        case COUNTER_SLIDE_IN:
-            if (m_life_count_x >= METER_LIFE_X) {
-                m_life_count_x = METER_LIFE_X;
-                flags = METER_COUNTER_FLAG_LIFE;
-            } else {
-                m_life_count_x += METER_SLIDE_STEP;
-            }
-            if (g_prev_return_state == LEVEL_RETURN_EXIT) {
-                if (m_star_count_x <= METER_STAR_X) {
-                    m_star_count_x = METER_STAR_X;
-                    flags |= METER_COUNTER_FLAG_STAR;
-                } else {
-                    m_star_count_x -= METER_SLIDE_STEP;
-                }
-            } else {
-                flags |= METER_COUNTER_FLAG_STAR;
-            }
-            if (flags == (METER_COUNTER_FLAG_LIFE | METER_COUNTER_FLAG_STAR))
-                g_meter_counter_slide_state = COUNTER_SLIDE_SHOWN;
-            break;
-        case COUNTER_SLIDE_OUT:
-            if (m_health_meter_hold_timer == 0) {
-                if (m_life_count_x < METER_LIFE_OUT_X) {
+            case COUNTER_SLIDE_START_IN:
+                g_meter_counter_slide_state = COUNTER_SLIDE_IN;
+                break;
+            case COUNTER_SLIDE_IN:
+                if (m_life_count_x >= METER_LIFE_X) {
+                    m_life_count_x = METER_LIFE_X;
                     flags = METER_COUNTER_FLAG_LIFE;
                 } else {
-                    m_life_count_x -= METER_SLIDE_STEP;
+                    m_life_count_x += METER_SLIDE_STEP;
                 }
                 if (g_prev_return_state == LEVEL_RETURN_EXIT) {
-                    if (m_star_count_x <= n + METER_STAR_OFFSCREEN_X) {
-                        m_star_count_x += METER_SLIDE_STEP;
-                    } else {
+                    if (m_star_count_x <= METER_STAR_X) {
+                        m_star_count_x = METER_STAR_X;
                         flags |= METER_COUNTER_FLAG_STAR;
+                    } else {
+                        m_star_count_x -= METER_SLIDE_STEP;
                     }
                 } else {
                     flags |= METER_COUNTER_FLAG_STAR;
                 }
                 if (flags == (METER_COUNTER_FLAG_LIFE | METER_COUNTER_FLAG_STAR))
-                    g_meter_counter_slide_state = COUNTER_SLIDE_RETURN;
-            }
-            break;
-        case COUNTER_SLIDE_RETURN:
-            if (m_life_count_x >= METER_LIFE_X) {
-                m_life_count_x = METER_LIFE_X;
-                flags = METER_COUNTER_FLAG_LIFE;
-            } else {
-                m_life_count_x += METER_SLIDE_STEP;
-            }
-            if (g_prev_return_state == LEVEL_RETURN_EXIT || m_star_count_slide_in != 0) {
-                if (m_star_count_x <= METER_STAR_X) {
-                    m_star_count_x = METER_STAR_X;
-                    flags |= METER_COUNTER_FLAG_STAR;
-                } else {
-                    m_star_count_x -= METER_SLIDE_STEP;
+                    g_meter_counter_slide_state = COUNTER_SLIDE_SHOWN;
+                break;
+            case COUNTER_SLIDE_OUT:
+                if (m_health_meter_hold_timer == 0) {
+                    if (m_life_count_x < METER_LIFE_OUT_X) {
+                        flags = METER_COUNTER_FLAG_LIFE;
+                    } else {
+                        m_life_count_x -= METER_SLIDE_STEP;
+                    }
+                    if (g_prev_return_state == LEVEL_RETURN_EXIT) {
+                        if (m_star_count_x <= n + METER_STAR_OFFSCREEN_X) {
+                            m_star_count_x += METER_SLIDE_STEP;
+                        } else {
+                            flags |= METER_COUNTER_FLAG_STAR;
+                        }
+                    } else {
+                        flags |= METER_COUNTER_FLAG_STAR;
+                    }
+                    if (flags == (METER_COUNTER_FLAG_LIFE | METER_COUNTER_FLAG_STAR))
+                        g_meter_counter_slide_state = COUNTER_SLIDE_RETURN;
                 }
-            } else {
-                flags |= METER_COUNTER_FLAG_STAR;
-            }
-            if (flags == (METER_COUNTER_FLAG_LIFE | METER_COUNTER_FLAG_STAR)) {
-                g_meter_counter_slide_state = COUNTER_SLIDE_IDLE;
-                m_star_count_slide_in = 0;
-            }
-            break;
+                break;
+            case COUNTER_SLIDE_RETURN:
+                if (m_life_count_x >= METER_LIFE_X) {
+                    m_life_count_x = METER_LIFE_X;
+                    flags = METER_COUNTER_FLAG_LIFE;
+                } else {
+                    m_life_count_x += METER_SLIDE_STEP;
+                }
+                if (g_prev_return_state == LEVEL_RETURN_EXIT || m_star_count_slide_in != 0) {
+                    if (m_star_count_x <= METER_STAR_X) {
+                        m_star_count_x = METER_STAR_X;
+                        flags |= METER_COUNTER_FLAG_STAR;
+                    } else {
+                        m_star_count_x -= METER_SLIDE_STEP;
+                    }
+                } else {
+                    flags |= METER_COUNTER_FLAG_STAR;
+                }
+                if (flags == (METER_COUNTER_FLAG_LIFE | METER_COUNTER_FLAG_STAR)) {
+                    g_meter_counter_slide_state = COUNTER_SLIDE_IDLE;
+                    m_star_count_slide_in = 0;
+                }
+                break;
         }
     }
     return 1;
 }
 
-int dMeter_c::Render() {
+int dMeter_c::Render()
+{
     if (IsVsMode()) {
         if (g_vs_msg_box_open == 0) {
             if ((unsigned char)(g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) == 0) {
@@ -553,8 +558,8 @@ int dMeter_c::Render() {
             }
         }
         unsigned char v2 = g_level_clear_screen_active;
-        if ((unsigned char)(g_game_paused | v2 | g_vs_exit_screen_active) == 0 ||
-            (v2 != 0 && g_level_clear_step < METER_LEVEL_CLEAR_STEP_MENU)) {
+        if ((unsigned char)(g_game_paused | v2 | g_vs_exit_screen_active) == 0
+            || (v2 != 0 && g_level_clear_step < METER_LEVEL_CLEAR_STEP_MENU)) {
             render_star_count();
             render_camera_buttons();
             render_life_count();
@@ -563,15 +568,18 @@ int dMeter_c::Render() {
     return 1;
 }
 
-void dMeter_c::on_pending_destroy() {}
+void dMeter_c::on_pending_destroy()
+{ }
 
-s32 dMeter_c::cleanup_resources() {
+s32 dMeter_c::cleanup_resources()
+{
     return 1;
 }
 
-void dMeter_c::update_health_meter() {
+void dMeter_c::update_health_meter()
+{
     int chr = g_local_player_id;
-    daPly_c *player = g_players[chr];
+    daPly_c* player = g_players[chr];
     unsigned int health = (u8)(g_player_health[chr] >> 8);
     if ((unsigned char)(g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) != 0)
         return;
@@ -587,44 +595,64 @@ void dMeter_c::update_health_meter() {
         }
     }
     switch (m_health_meter_state) {
-    case HEALTH_METER_IDLE:
-        if (player->m_is_underwater != 0) {
+        case HEALTH_METER_IDLE:
+            if (player->m_is_underwater != 0) {
+                m_health_meter_y = METER_HEALTH_Y_HIT;
+                m_health_meter_state = HEALTH_METER_SHOW;
+                return;
+            }
+            if (g_meter_shown_health <= health)
+                return;
             m_health_meter_y = METER_HEALTH_Y_HIT;
+            g_meter_shown_health--;
+            m_health_tick_timer = METER_HEALTH_TICK_FRAMES;
+            m_health_meter_hold_timer = METER_HEALTH_HIT_HOLD_FRAMES;
             m_health_meter_state = HEALTH_METER_SHOW;
             return;
-        }
-        if (g_meter_shown_health <= health)
-            return;
-        m_health_meter_y = METER_HEALTH_Y_HIT;
-        g_meter_shown_health--;
-        m_health_tick_timer = METER_HEALTH_TICK_FRAMES;
-        m_health_meter_hold_timer = METER_HEALTH_HIT_HOLD_FRAMES;
-        m_health_meter_state = HEALTH_METER_SHOW;
-        return;
-    case HEALTH_METER_SHOW:
-        if (m_health_meter_hold_timer == 0) {
-            if (m_health_meter_y != METER_HEALTH_Y_RESTING) {
-                m_health_meter_y -= METER_SLIDE_STEP;
-                if (m_health_meter_y <= METER_HEALTH_Y_RESTING)
-                    m_health_meter_y = METER_HEALTH_Y_RESTING;
+        case HEALTH_METER_SHOW:
+            if (m_health_meter_hold_timer == 0) {
+                if (m_health_meter_y != METER_HEALTH_Y_RESTING) {
+                    m_health_meter_y -= METER_SLIDE_STEP;
+                    if (m_health_meter_y <= METER_HEALTH_Y_RESTING)
+                        m_health_meter_y = METER_HEALTH_Y_RESTING;
+                }
             }
-        }
-        if (m_health_tick_timer != 0)
-            return;
-        {
-            unsigned char cur = g_meter_shown_health;
-            if (cur < health) {
-                if ((int)(health - cur) > 1) {
-                    g_meter_shown_health = cur + 1;
+            if (m_health_tick_timer != 0)
+                return;
+            {
+                unsigned char cur = g_meter_shown_health;
+                if (cur < health) {
+                    if ((int)(health - cur) > 1) {
+                        g_meter_shown_health = cur + 1;
+                        sound_play_bank2_2_d(NCS_SE_SYS_RECOVER);
+                        m_health_tick_timer = METER_HEALTH_RECOVER_TICK_FRAMES;
+                        return;
+                    }
+                    g_meter_shown_health = health;
                     sound_play_bank2_2_d(NCS_SE_SYS_RECOVER);
-                    m_health_tick_timer = METER_HEALTH_RECOVER_TICK_FRAMES;
+                    if (player->m_is_underwater != 0)
+                        return;
+                    if (health != METER_FULL_HEALTH)
+                        return;
+                    if (g_meter_counter_slide_state == COUNTER_SLIDE_HIDDEN) {
+                        g_meter_counter_slide_state = COUNTER_SLIDE_IN;
+                        m_health_meter_state = HEALTH_METER_WAIT_COUNTERS;
+                    } else {
+                        m_health_meter_hold_timer = METER_HEALTH_HOLD_FRAMES;
+                        m_health_meter_state = HEALTH_METER_HIDE;
+                    }
                     return;
                 }
-                g_meter_shown_health = health;
-                sound_play_bank2_2_d(NCS_SE_SYS_RECOVER);
+                if (cur > health) {
+                    g_meter_shown_health = cur - 1;
+                    m_health_tick_timer = METER_HEALTH_TICK_FRAMES;
+                    return;
+                }
+                if (cur != METER_FULL_HEALTH)
+                    return;
                 if (player->m_is_underwater != 0)
                     return;
-                if (health != METER_FULL_HEALTH)
+                if (player->is_in_air())
                     return;
                 if (g_meter_counter_slide_state == COUNTER_SLIDE_HIDDEN) {
                     g_meter_counter_slide_state = COUNTER_SLIDE_IN;
@@ -633,86 +661,124 @@ void dMeter_c::update_health_meter() {
                     m_health_meter_hold_timer = METER_HEALTH_HOLD_FRAMES;
                     m_health_meter_state = HEALTH_METER_HIDE;
                 }
-                return;
             }
-            if (cur > health) {
-                g_meter_shown_health = cur - 1;
-                m_health_tick_timer = METER_HEALTH_TICK_FRAMES;
-                return;
-            }
-            if (cur != METER_FULL_HEALTH)
-                return;
-            if (player->m_is_underwater != 0)
-                return;
-            if (player->is_in_air())
-                return;
-            if (g_meter_counter_slide_state == COUNTER_SLIDE_HIDDEN) {
-                g_meter_counter_slide_state = COUNTER_SLIDE_IN;
-                m_health_meter_state = HEALTH_METER_WAIT_COUNTERS;
-            } else {
+            return;
+        case HEALTH_METER_WAIT_COUNTERS:
+            if (g_meter_counter_slide_state == COUNTER_SLIDE_SHOWN) {
                 m_health_meter_hold_timer = METER_HEALTH_HOLD_FRAMES;
-                m_health_meter_state = HEALTH_METER_HIDE;
+                m_health_meter_state = HEALTH_METER_SPEND_LIFE;
             }
-        }
-        return;
-    case HEALTH_METER_WAIT_COUNTERS:
-        if (g_meter_counter_slide_state == COUNTER_SLIDE_SHOWN) {
+            return;
+        case HEALTH_METER_SPEND_LIFE:
+            if (m_health_meter_hold_timer != 0)
+                return;
+            give_lives(-1);
+            sound_play_bank2_2_d(NCS_SE_SYS_REST_DECLIMENT);
+            g_meter_counter_slide_state = COUNTER_SLIDE_OUT;
             m_health_meter_hold_timer = METER_HEALTH_HOLD_FRAMES;
-            m_health_meter_state = HEALTH_METER_SPEND_LIFE;
-        }
-        return;
-    case HEALTH_METER_SPEND_LIFE:
-        if (m_health_meter_hold_timer != 0)
+            m_health_meter_state = HEALTH_METER_HIDE;
             return;
-        give_lives(-1);
-        sound_play_bank2_2_d(NCS_SE_SYS_REST_DECLIMENT);
-        g_meter_counter_slide_state = COUNTER_SLIDE_OUT;
-        m_health_meter_hold_timer = METER_HEALTH_HOLD_FRAMES;
-        m_health_meter_state = HEALTH_METER_HIDE;
-        return;
-    case HEALTH_METER_HIDE:
-    case HEALTH_METER_HIDE_FOR_STAR:
-        if (m_health_meter_hold_timer != 0)
+        case HEALTH_METER_HIDE:
+        case HEALTH_METER_HIDE_FOR_STAR:
+            if (m_health_meter_hold_timer != 0)
+                return;
+            m_health_meter_y -= METER_SLIDE_STEP;
+            if (m_health_meter_y >= METER_HEALTH_Y_HIDDEN)
+                return;
+            m_health_meter_y = METER_HEALTH_Y_HIDDEN;
+            if (m_health_meter_state == HEALTH_METER_HIDE)
+                m_health_meter_state = HEALTH_METER_IDLE;
+            else
+                m_health_meter_state = HEALTH_METER_STAR_HIDDEN;
             return;
-        m_health_meter_y -= METER_SLIDE_STEP;
-        if (m_health_meter_y >= METER_HEALTH_Y_HIDDEN)
+        case HEALTH_METER_STAR_HIDDEN:
+            if (Event::get_bit(EVENT_COLLECTING_STAR) == 0)
+                m_health_meter_state = HEALTH_METER_SHOW;
             return;
-        m_health_meter_y = METER_HEALTH_Y_HIDDEN;
-        if (m_health_meter_state == HEALTH_METER_HIDE)
-            m_health_meter_state = HEALTH_METER_IDLE;
-        else
-            m_health_meter_state = HEALTH_METER_STAR_HIDDEN;
-        return;
-    case HEALTH_METER_STAR_HIDDEN:
-        if (Event::get_bit(EVENT_COLLECTING_STAR) == 0)
-            m_health_meter_state = HEALTH_METER_SHOW;
-        return;
     }
 }
 
-void dMeter_c::render_health_meter() {
+void dMeter_c::render_health_meter()
+{
     if (g_players[g_local_player_id]->is_inside_of_cannon())
         return;
 
     if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
-        OAM::Render(0, OAM::HEALTH_METERS_ES[g_meter_shown_health], METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE,
-                    FX32_ONE, 0, -1);
-        OAM::Render(0, &OAM::HEALTH_METER_BG_ES, METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
-    } else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
-        OAM::Render(0, OAM::HEALTH_METERS_FR_IT[g_meter_shown_health], METER_HEALTH_X, m_health_meter_y, -1, 1,
-                    FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, &OAM::HEALTH_METER_BG_FR_IT, METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE, FX32_ONE, 0,
-                    -1);
+        OAM::Render(
+                0,
+                OAM::HEALTH_METERS_ES[g_meter_shown_health],
+                METER_HEALTH_X,
+                m_health_meter_y,
+                -1,
+                1,
+                FX32_ONE,
+                FX32_ONE,
+                0,
+                -1
+        );
+        OAM::Render(
+                0,
+                &OAM::HEALTH_METER_BG_ES,
+                METER_HEALTH_X,
+                m_health_meter_y,
+                -1,
+                1,
+                FX32_ONE,
+                FX32_ONE,
+                0,
+                -1
+        );
+    } else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN
+               || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
+        OAM::Render(
+                0,
+                OAM::HEALTH_METERS_FR_IT[g_meter_shown_health],
+                METER_HEALTH_X,
+                m_health_meter_y,
+                -1,
+                1,
+                FX32_ONE,
+                FX32_ONE,
+                0,
+                -1
+        );
+        OAM::Render(
+                0,
+                &OAM::HEALTH_METER_BG_FR_IT,
+                METER_HEALTH_X,
+                m_health_meter_y,
+                -1,
+                1,
+                FX32_ONE,
+                FX32_ONE,
+                0,
+                -1
+        );
     } else {
-        OAM::Render(0, OAM::HEALTH_METERS[g_meter_shown_health], METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE,
-                    FX32_ONE, 0, -1);
-        OAM::Render(0, &OAM::HEALTH_METER_BG, METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(
+                0,
+                OAM::HEALTH_METERS[g_meter_shown_health],
+                METER_HEALTH_X,
+                m_health_meter_y,
+                -1,
+                1,
+                FX32_ONE,
+                FX32_ONE,
+                0,
+                -1
+        );
+        OAM::Render(
+                0, &OAM::HEALTH_METER_BG, METER_HEALTH_X, m_health_meter_y, -1, 1, FX32_ONE, FX32_ONE, 0, -1
+        );
     }
 
-    GX_LoadOBJPltt(&g_health_meter_palettes[g_health_meter_palette_offsets[g_meter_shown_health]], 0x60, 0x20);
+    GX_LoadOBJPltt(
+            &g_health_meter_palettes[g_health_meter_palette_offsets[g_meter_shown_health]], 0x60, 0x20
+    );
 }
 
-void dMeter_c::update_vs_timer() {
+void dMeter_c::update_vs_timer()
+{
     unsigned int v;
 
     if (g_vs_countdown_number != 0)
@@ -749,20 +815,76 @@ void dMeter_c::update_vs_timer() {
     }
 }
 
-void dMeter_c::render_vs_timer() {
+void dMeter_c::render_vs_timer()
+{
     int t = m_vs_timer;
 
     if ((unsigned char)(g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) == 0) {
         if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
-            OAM::Render(0, &OAM::VS_TIME_ES, METER_VS_CAPTION_X, METER_VS_CAPTION_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_TIME_ES,
+                    METER_VS_CAPTION_X,
+                    METER_VS_CAPTION_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         } else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN) {
-            OAM::Render(0, &OAM::VS_TIME_IT, METER_VS_CAPTION_X, METER_VS_CAPTION_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_TIME_IT,
+                    METER_VS_CAPTION_X,
+                    METER_VS_CAPTION_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         } else if (get_owner_language() == OWNER_LANGUAGE_GERMAN) {
-            OAM::Render(0, &OAM::VS_TIME_DE, METER_VS_CAPTION_X, METER_VS_CAPTION_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_TIME_DE,
+                    METER_VS_CAPTION_X,
+                    METER_VS_CAPTION_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         } else if (get_owner_language() == OWNER_LANGUAGE_FRENCH) {
-            OAM::Render(0, &OAM::VS_TIME_FR, METER_VS_CAPTION_X, METER_VS_CAPTION_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_TIME_FR,
+                    METER_VS_CAPTION_X,
+                    METER_VS_CAPTION_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         } else {
-            OAM::Render(0, &OAM::VS_TIME, METER_VS_CAPTION_X, METER_VS_CAPTION_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_TIME,
+                    METER_VS_CAPTION_X,
+                    METER_VS_CAPTION_Y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         }
     }
 
@@ -775,27 +897,91 @@ void dMeter_c::render_vs_timer() {
         } else {
             int ones = t % 10;
             if (ones > METER_VS_LAST_UNITS) {
-                OAM::Render(0, OAM::VS_YELLOW_NUMBERS[ones], METER_VS_SINGLE_DIGIT_X, m_vs_timer_y, -1, -1, FX32_ONE, 0);
+                OAM::Render(
+                        0,
+                        OAM::VS_YELLOW_NUMBERS[ones],
+                        METER_VS_SINGLE_DIGIT_X,
+                        m_vs_timer_y,
+                        -1,
+                        -1,
+                        FX32_ONE,
+                        0
+                );
             } else {
-                OAM::Render(false, OAM::VS_RED_NUMBERS[METER_VS_LAST_UNITS - ones], METER_VS_ONES_X, m_vs_timer_y, -1, -1, 0);
+                OAM::Render(
+                        false,
+                        OAM::VS_RED_NUMBERS[METER_VS_LAST_UNITS - ones],
+                        METER_VS_ONES_X,
+                        m_vs_timer_y,
+                        -1,
+                        -1,
+                        0
+                );
             }
         }
     } else {
         if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
-            OAM::Render(0, &OAM::VS_TIME_UP_ES, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_TIME_UP_ES,
+                    METER_VS_TIME_UP_X,
+                    m_vs_timer_y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         } else if (get_owner_language() == OWNER_LANGUAGE_ITALIAN) {
-            OAM::Render(0, &OAM::VS_TIME_UP_IT, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_TIME_UP_IT,
+                    METER_VS_TIME_UP_X,
+                    m_vs_timer_y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         } else if (get_owner_language() == OWNER_LANGUAGE_GERMAN) {
-            OAM::Render(0, &OAM::VS_TIME_UP_DE, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_TIME_UP_DE,
+                    METER_VS_TIME_UP_X,
+                    m_vs_timer_y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         } else if (get_owner_language() == OWNER_LANGUAGE_FRENCH) {
-            OAM::Render(0, &OAM::VS_TIME_UP_FR, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0,
+                    &OAM::VS_TIME_UP_FR,
+                    METER_VS_TIME_UP_X,
+                    m_vs_timer_y,
+                    -1,
+                    -1,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
         } else {
-            OAM::Render(0, &OAM::VS_TIME_UP, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(
+                    0, &OAM::VS_TIME_UP, METER_VS_TIME_UP_X, m_vs_timer_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+            );
         }
     }
 }
 
-void dMeter_c::render_coin_count() {
+void dMeter_c::render_coin_count()
+{
     if (IsVsMode()) {
         int sb = METER_STAR_X;
         calculate_digits(g_num_coins[g_local_player_id]);
@@ -826,7 +1012,8 @@ void dMeter_c::render_coin_count() {
     }
 }
 
-void dMeter_c::render_red_coins() {
+void dMeter_c::render_red_coins()
+{
     int idx = g_local_player_id;
     int flag = g_num_stage_stars[idx];
     int count = (unsigned char)g_num_red_coins[idx];
@@ -836,7 +1023,8 @@ void dMeter_c::render_red_coins() {
     }
 }
 
-void dMeter_c::render_star_count() {
+void dMeter_c::render_star_count()
+{
     int x = m_star_count_x;
     int i;
 
@@ -857,9 +1045,9 @@ void dMeter_c::render_star_count() {
 
     {
         unsigned char mode = g_prev_return_state;
-        if ((mode != LEVEL_RETURN_DEATH && g_meter_counter_slide_state == COUNTER_SLIDE_SHOWN) ||
-            (mode == LEVEL_RETURN_EXIT && g_meter_counter_slide_state >= COUNTER_SLIDE_IN &&
-             g_meter_counter_slide_state < COUNTER_SLIDE_RETURN)) {
+        if ((mode != LEVEL_RETURN_DEATH && g_meter_counter_slide_state == COUNTER_SLIDE_SHOWN)
+            || (mode == LEVEL_RETURN_EXIT && g_meter_counter_slide_state >= COUNTER_SLIDE_IN
+                && g_meter_counter_slide_state < COUNTER_SLIDE_RETURN)) {
             if (!star_count_visible()) {
                 return;
             }
@@ -885,7 +1073,8 @@ void dMeter_c::render_star_count() {
     OAM::Render(true, &OAM::POWER_STAR, x - METER_ICON_WIDTH, METER_ICON_Y, -1, 1, 0);
 }
 
-void dMeter_c::render_silver_stars() {
+void dMeter_c::render_silver_stars()
+{
     int sl = 0;
     unsigned short n = (short)g_num_stage_stars[g_local_player_id];
     int sb;
@@ -899,10 +1088,11 @@ void dMeter_c::render_silver_stars() {
     }
 }
 
-void dMeter_c::render_camera_buttons() {
+void dMeter_c::render_camera_buttons()
+{
     int idx = g_active_player_slot;
     u8 mode = g_controller_inputs[idx].mode;
-    dCamera_c *cam = g_camera;
+    dCamera_c* cam = g_camera;
     u8 t = g_zoom_button_active_timer;
 
     if (t != 0)
@@ -962,14 +1152,25 @@ void dMeter_c::render_camera_buttons() {
     OAM::render_sub(&OAM::S_CAM_ZOOM_BUTTON, METER_CAM_R_RIGHT_X, y, -1, 1);
 }
 
-void dMeter_c::render_life_count() {
+void dMeter_c::render_life_count()
+{
     unsigned char idx = g_local_player_id;
-    daPly_c *player = g_players[idx];
+    daPly_c* player = g_players[idx];
     unsigned char state = g_meter_counter_slide_state;
 
     if (state >= COUNTER_SLIDE_IN && state < COUNTER_SLIDE_RETURN) {
-        OAM::Render(0, OAM::LIFE_ICONS[player->m_character], m_life_count_x, METER_ICON_Y, -1, 1, FX32_ONE, FX32_ONE,
-                    0, -1);
+        OAM::Render(
+                0,
+                OAM::LIFE_ICONS[player->m_character],
+                m_life_count_x,
+                METER_ICON_Y,
+                -1,
+                1,
+                FX32_ONE,
+                FX32_ONE,
+                0,
+                -1
+        );
         OAM::Render(false, &OAM::TIMES, m_life_count_x + METER_ICON_WIDTH, METER_ICON_Y, -1, 1, 0);
         calculate_digits(g_num_lives);
         int x = m_life_count_x + METER_LIFE_DIGITS_X;
@@ -996,7 +1197,8 @@ void dMeter_c::render_life_count() {
     }
 }
 
-void dMeter_c::calculate_digits(unsigned short value) {
+void dMeter_c::calculate_digits(unsigned short value)
+{
     int flag = 0;
     int i;
     for (i = 0; i < METER_NUM_DIGITS; i++) {
@@ -1011,7 +1213,8 @@ void dMeter_c::calculate_digits(unsigned short value) {
     }
 }
 
-void dMeter_c::render_time_timer() {
+void dMeter_c::render_time_timer()
+{
     unsigned long long t;
     unsigned long long min;
     unsigned long long sec;
@@ -1033,14 +1236,16 @@ void dMeter_c::render_time_timer() {
     }
 
     if (min / 10 != 0) {
-        if (get_owner_language() == OWNER_LANGUAGE_SPANISH || get_owner_language() == OWNER_LANGUAGE_ITALIAN || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
+        if (get_owner_language() == OWNER_LANGUAGE_SPANISH || get_owner_language() == OWNER_LANGUAGE_ITALIAN
+            || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
             OAM::Render(0, &OAM::TIME_FR_IT_ES, 0xa4, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
             OAM::Render(0, &OAM::TIME, 0xa4, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         }
         OAM::Render(false, OAM::NUMBERS[min / 10], 0xb8, 0x16, -1, 1, 0);
     } else {
-        if (get_owner_language() == OWNER_LANGUAGE_SPANISH || get_owner_language() == OWNER_LANGUAGE_ITALIAN || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
+        if (get_owner_language() == OWNER_LANGUAGE_SPANISH || get_owner_language() == OWNER_LANGUAGE_ITALIAN
+            || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
             OAM::Render(0, &OAM::TIME_FR_IT_ES, 0xac, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
             OAM::Render(0, &OAM::TIME, 0xac, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);

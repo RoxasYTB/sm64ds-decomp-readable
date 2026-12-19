@@ -38,9 +38,9 @@ struct EntryMesh {
     Matrix4x3 m_inv_mtx;
 
     VecFx32 m_ripple_center;
-    EntryMeshVertex *m_vertices;
+    EntryMeshVertex* m_vertices;
 
-    entry_mesh_handler *m_state;
+    entry_mesh_handler* m_state;
     EntryMeshMaterial m_material;
     u8 pad_9c[4];
 
@@ -53,8 +53,8 @@ struct EntryMesh {
 
     void send_material();
     void calc_matrix();
-    int load_texture(BMDFile *);
-    void touch_at(Vector3 *);
+    int load_texture(BMDFile*);
+    void touch_at(Vector3*);
     void calc_normals();
     void pin_border();
     int ripple_height(int);
@@ -68,16 +68,14 @@ struct EntryMesh {
     int destroy();
     int Render();
     int Behavior();
-    int Init(const Vector3 *, int);
+    int Init(const Vector3*, int);
 };
 
 typedef char EntryMeshVertexSizeMustBe0x18[sizeof(EntryMeshVertex) == 0x18 ? 1 : -1];
 typedef char EntryMeshMaterialSizeMustBe0x14[sizeof(EntryMeshMaterial) == 0x14 ? 1 : -1];
 typedef char EntryMeshSizeMustBe0xa8[sizeof(EntryMesh) == 0xa8 ? 1 : -1];
-typedef char EntryMeshMMtxMustBeAt0x14[(int)&((EntryMesh *)0)->m_mtx == 0x14 ? 1 : -1];
-typedef char
-    EntryMeshMVerticesMustBeAt0x80[(int)&((EntryMesh *)0)->m_vertices == 0x80 ? 1 : -1];
-typedef char
-    EntryMeshMRippleTimerMustBeAt0xa2[(int)&((EntryMesh *)0)->m_ripple_timer == 0xa2 ? 1 : -1];
+typedef char EntryMeshMMtxMustBeAt0x14[(int)&((EntryMesh*)0)->m_mtx == 0x14 ? 1 : -1];
+typedef char EntryMeshMVerticesMustBeAt0x80[(int)&((EntryMesh*)0)->m_vertices == 0x80 ? 1 : -1];
+typedef char EntryMeshMRippleTimerMustBeAt0xa2[(int)&((EntryMesh*)0)->m_ripple_timer == 0xa2 ? 1 : -1];
 
 #endif

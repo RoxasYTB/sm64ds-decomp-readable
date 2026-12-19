@@ -7,7 +7,7 @@ struct DScMgBomroomBomb {
     s32 y;
     s32 grab_x;
     s32 grab_y;
-    s32 speed;      
+    s32 speed;
 
     s32 unused_x;
     s32 unused_y;
@@ -37,10 +37,10 @@ struct DScMgBomroomSlot {
     s32 x;
     s32 y;
     u16 timer;
-    u8  pad_0a[0x2];
-    u8  state;
-    u8  gate;
-    u8  idx;
+    u8 pad_0a[0x2];
+    u8 state;
+    u8 gate;
+    u8 idx;
     u8 level;
 };
 typedef char DScMgBomroomBombSizeMustBe0x40[sizeof(struct DScMgBomroomBomb) == 0x40 ? 1 : -1];
@@ -155,7 +155,7 @@ struct dScMgBomroom_c : dScMgBase_c {
     u8 m_show_tally;
     u8 m_round_over;
     u8 m_fuses_frozen;
-    u8 m_spawn_hatch_flip; 
+    u8 m_spawn_hatch_flip;
 
     u8 pad_62fd[0x3];
 };

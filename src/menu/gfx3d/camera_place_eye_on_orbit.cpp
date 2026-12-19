@@ -3,9 +3,10 @@
 #include "nitro/fx/fx_trigonometry.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void camera_place_eye_on_orbit(Ov007Camera *cam) {
-    s32 *out = &cam->eye.x;
-    s32 *base = &cam->target.x;
+void camera_place_eye_on_orbit(Ov007Camera* cam)
+{
+    s32* out = &cam->eye.x;
+    s32* base = &cam->target.x;
     s32 angle_a = cam->elevation;
     s32 angle_b = cam->azimuth;
     s32 index_a;

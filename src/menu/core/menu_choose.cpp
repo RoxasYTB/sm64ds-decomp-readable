@@ -6,8 +6,9 @@
 
 #define MENU_MUSIC_STOP_FADE_FRAMES 80
 
-void menu_choose(int choice) {
-    Ov007Settings *settings = g_menu_work->settings;
+void menu_choose(int choice)
+{
+    Ov007Settings* settings = g_menu_work->settings;
     int files_failed = (settings->files_failed == 1);
     int minigames_failed = (settings->minigames_failed == 1);
     g_menu_work->pending_choice = choice;

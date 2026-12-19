@@ -5,10 +5,11 @@
 #define JITTER_CHANCE_RANGE 1000
 #define JITTER_CHANCE_PER_PERCENT 10
 
-void picker_jitter_links(Ov007Picker *self, int mode, int percent, int range_x, int range_y, int scale) {
+void picker_jitter_links(Ov007Picker* self, int mode, int percent, int range_x, int range_y, int scale)
+{
     int i, j;
     int threshold, minX, span_x, minY, span_y;
-    VecFx32 *dir;
+    VecFx32* dir;
     int dx;
     int offset;
 
@@ -35,22 +36,22 @@ void picker_jitter_links(Ov007Picker *self, int mode, int percent, int range_x, 
                     dy = scale * (minY + math_random(span_y));
 
                     switch (mode) {
-                    case PICKER_JITTER_SET:
-                        dir->x = dx;
-                        dir->y = dy;
-                        break;
-                    case PICKER_JITTER_ADD:
-                        dir->x += dx;
-                        dir->y += dy;
-                        break;
-                    case PICKER_JITTER_FROM_REST:
-                        dir->x =
-                            dx + (self->rest_pos.x -
-                                  ((VecFx32 *)((char *)self->group_point_copies[i] + offset))->x);
-                        dir->y =
-                            dy + (self->rest_pos.y -
-                                  ((VecFx32 *)((char *)self->group_point_copies[i] + offset))->y);
-                        break;
+                        case PICKER_JITTER_SET:
+                            dir->x = dx;
+                            dir->y = dy;
+                            break;
+                        case PICKER_JITTER_ADD:
+                            dir->x += dx;
+                            dir->y += dy;
+                            break;
+                        case PICKER_JITTER_FROM_REST:
+                            dir->x = dx
+                                    + (self->rest_pos.x
+                                       - ((VecFx32*)((char*)self->group_point_copies[i] + offset))->x);
+                            dir->y = dy
+                                    + (self->rest_pos.y
+                                       - ((VecFx32*)((char*)self->group_point_copies[i] + offset))->y);
+                            break;
                     }
                 }
 

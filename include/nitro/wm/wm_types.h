@@ -146,7 +146,7 @@ typedef enum WMPriority {
     WM_PRIORITY_LOW
 } WMPriority;
 
-typedef void (*WMCallbackFunc)(void *);
+typedef void (*WMCallbackFunc)(void*);
 
 typedef struct WMCallback {
     unsigned short apiid;
@@ -177,7 +177,7 @@ typedef struct WMBssDesc {
 typedef char WMBssDesc_size_must_be_0xc0[sizeof(WMBssDesc) == 0xc0 ? 1 : -1];
 
 typedef struct WMParentParam {
-    unsigned short *userGameInfo;
+    unsigned short* userGameInfo;
     unsigned short userGameInfoLength;
     unsigned short ggid[2];
     unsigned short tgid;
@@ -197,7 +197,7 @@ typedef struct WMParentParam {
 typedef char WMParentParam_size_must_be_0x40[sizeof(WMParentParam) == 0x40 ? 1 : -1];
 
 typedef struct WMScanParam {
-    WMBssDesc *scanBuf;
+    WMBssDesc* scanBuf;
     unsigned short channel;
     unsigned short maxChannelTime;
     unsigned short bssid[3];
@@ -252,7 +252,7 @@ typedef struct WMStartMPCallback {
     unsigned short errcode;
     unsigned short state;
     unsigned char reserved[2];
-    WMMpRecvBuf *recvBuf;
+    WMMpRecvBuf* recvBuf;
     unsigned short timeStamp;
     unsigned short rate_rssi;
     unsigned char destAdrs[6];

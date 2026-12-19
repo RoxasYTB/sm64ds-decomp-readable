@@ -7,13 +7,13 @@ extern "C" {
 struct SNDWaveArc;
 
 struct SNDWaveArcLink {
-    SNDWaveArc *waveArc;
-    SNDWaveArcLink *next;
+    SNDWaveArc* waveArc;
+    SNDWaveArcLink* next;
 };
 
 struct SNDWaveArc {
     char header[0x18];
-    SNDWaveArcLink *topLink;
+    SNDWaveArcLink* topLink;
     char reserved[0x1c];
     u32 waveCount;
 };
@@ -27,8 +27,9 @@ struct SNDBankData {
 typedef char SNDWaveArc_size_must_be_0x3c[sizeof(SNDWaveArc) == 0x3c ? 1 : -1];
 typedef char SNDBankData_size_must_be_0x3c[sizeof(SNDBankData) == 0x3c ? 1 : -1];
 
-void SND_AssignWaveArc(SNDBankData *bank, int index, SNDWaveArc *waveArc) {
-    SNDWaveArc *prev = bank->waveArcLink[index].waveArc;
+void SND_AssignWaveArc(SNDBankData* bank, int index, SNDWaveArc* waveArc)
+{
+    SNDWaveArc* prev = bank->waveArcLink[index].waveArc;
     if (prev != 0) {
         if (waveArc == prev)
             return;
@@ -36,7 +37,7 @@ void SND_AssignWaveArc(SNDBankData *bank, int index, SNDWaveArc *waveArc) {
             prev->topLink = bank->waveArcLink[index].next;
             DC_StoreRange(bank->waveArcLink[index].waveArc, sizeof(SNDWaveArc));
         } else {
-            SNDWaveArcLink *link;
+            SNDWaveArcLink* link;
             for (link = prev->topLink; link != 0; link = link->next) {
                 if (&bank->waveArcLink[index] == link->next)
                     break;
@@ -46,7 +47,7 @@ void SND_AssignWaveArc(SNDBankData *bank, int index, SNDWaveArc *waveArc) {
         }
     }
     {
-        SNDWaveArcLink *oldTop = waveArc->topLink;
+        SNDWaveArcLink* oldTop = waveArc->topLink;
         waveArc->topLink = &bank->waveArcLink[index];
         bank->waveArcLink[index].next = oldTop;
         bank->waveArcLink[index].waveArc = waveArc;
@@ -55,17 +56,18 @@ void SND_AssignWaveArc(SNDBankData *bank, int index, SNDWaveArc *waveArc) {
     }
 }
 
-void SND_DestroyBank(SNDBankData *bank) {
+void SND_DestroyBank(SNDBankData* bank)
+{
     int i;
     for (i = 0; i < SND_BANK_WAVE_ARC_LINKS; i++) {
-        SNDWaveArc *waveArc = bank->waveArcLink[i].waveArc;
+        SNDWaveArc* waveArc = bank->waveArcLink[i].waveArc;
         if (waveArc == 0)
             continue;
         if (&bank->waveArcLink[i] == waveArc->topLink) {
             waveArc->topLink = bank->waveArcLink[i].next;
             DC_StoreRange(waveArc, sizeof(SNDWaveArc));
         } else {
-            SNDWaveArcLink *link;
+            SNDWaveArcLink* link;
             for (link = waveArc->topLink; link != 0; link = link->next) {
                 if (&bank->waveArcLink[i] == link->next)
                     break;
@@ -76,10 +78,11 @@ void SND_DestroyBank(SNDBankData *bank) {
     }
 }
 
-void SND_DestroyWaveArc(SNDWaveArc *waveArc) {
-    SNDWaveArcLink *link = waveArc->topLink;
+void SND_DestroyWaveArc(SNDWaveArc* waveArc)
+{
+    SNDWaveArcLink* link = waveArc->topLink;
     while (link != 0) {
-        SNDWaveArcLink *next = link->next;
+        SNDWaveArcLink* next = link->next;
         link->waveArc = 0;
         link->next = 0;
         DC_StoreRange(link, sizeof(SNDWaveArcLink));

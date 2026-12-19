@@ -27,27 +27,30 @@ extern CLPSBlock g_cannon_shutter_clps;
 extern ModelFile g_cannon_shutter_model_file;
 extern ClsnFile g_cannon_shutter_collision_file;
 
-daObjCannonShutter_c *da_obj_cannon_shutter_c_class_init() {
+daObjCannonShutter_c* da_obj_cannon_shutter_c_class_init()
+{
     return new daObjCannonShutter_c();
 }
 
-extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_cannon_shutter = {
-    da_obj_cannon_shutter_c_class_init,
-    0x000e,
-    0x009e,
-    0x00800002,
-    0x00000000,
-    0x00100000,
-    0x01000000,
-    0x00000000};
+extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_cannon_shutter = { da_obj_cannon_shutter_c_class_init,
+                                                                        0x000e,
+                                                                        0x009e,
+                                                                        0x00800002,
+                                                                        0x00000000,
+                                                                        0x00100000,
+                                                                        0x01000000,
+                                                                        0x00000000 };
 
-int daObjCannonShutter_c::init_resources() {
+int daObjCannonShutter_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(g_cannon_shutter_model_file), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
     {
-        KCLFile *kcl = dBgW_Kc::load_file(g_cannon_shutter_collision_file);
-        m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_CANNON_SHUTTER_CLSN_SCALE, m_angle.y, g_cannon_shutter_clps);
+        KCLFile* kcl = dBgW_Kc::load_file(g_cannon_shutter_collision_file);
+        m_mesh_collider.set_file(
+                kcl, m_clsn_mat, OBJ_CANNON_SHUTTER_CLSN_SCALE, m_angle.y, g_cannon_shutter_clps
+        );
     }
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
@@ -58,7 +61,8 @@ int daObjCannonShutter_c::init_resources() {
     return 1;
 }
 
-int daObjCannonShutter_c::Behavior() {
+int daObjCannonShutter_c::Behavior()
+{
     if (m_cannon_open != 0) {
         if (closest_player()->m_is_mega != 0) {
             m_pos.x = m_home_pos.x;
@@ -97,10 +101,11 @@ int daObjCannonShutter_c::Behavior() {
             m_open_phase = 1;
         }
         if (vec3_horz_dist(&m_home_pos, &m_pos) > FX32_CONST(200)) {
-            daObjCannonShutter_c *other = (daObjCannonShutter_c *)dActor_c::find_with_actor_id(ACTOR_CANNON_SHUTTER, 0);
+            daObjCannonShutter_c* other
+                    = (daObjCannonShutter_c*)dActor_c::find_with_actor_id(ACTOR_CANNON_SHUTTER, 0);
             while (other != 0) {
                 other->m_cannon_open = 1;
-                other = (daObjCannonShutter_c *)dActor_c::find_with_actor_id(ACTOR_CANNON_SHUTTER, other);
+                other = (daObjCannonShutter_c*)dActor_c::find_with_actor_id(ACTOR_CANNON_SHUTTER, other);
             }
         }
         update_model_pos_and_rot_y();
@@ -111,7 +116,8 @@ int daObjCannonShutter_c::Behavior() {
     return 1;
 }
 
-int daObjCannonShutter_c::Render() {
+int daObjCannonShutter_c::Render()
+{
     if (g_current_sublevel == SUBLEVEL_BOMBHEI_MAP && g_current_star_id == 1 && (param1 & 0xff) == 1)
         return 1;
     if (m_cannon_open != 0)
@@ -120,7 +126,8 @@ int daObjCannonShutter_c::Render() {
     return 1;
 }
 
-int daObjCannonShutter_c::cleanup_resources() {
+int daObjCannonShutter_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
@@ -129,7 +136,8 @@ int daObjCannonShutter_c::cleanup_resources() {
     return 1;
 }
 
-void daObjCannonShutter_c::start_opening() {
+void daObjCannonShutter_c::start_opening()
+{
     sound_play_bank3_2_d(NCS_SE_SCT_TAIHOUCAP_OPEN);
     m_opening = 1;
 }

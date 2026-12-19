@@ -9,7 +9,7 @@ typedef struct MessageBank {
 } MessageBank;
 
 int message_bank_get_text(int unused, unsigned int message_index);
-void message_bank_bind(int unused, MessageBank *bank, const char *name);
+void message_bank_bind(int unused, MessageBank* bank, const char* name);
 void message_bank_unbind(void);
 
 #endif

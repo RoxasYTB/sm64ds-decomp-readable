@@ -8,12 +8,13 @@
 
 struct daObjKuruma_c : dBgActor_c {
     struct Resources {
-        SharedFilePtr *model;
-        SharedFilePtr *collision;
-        CLPSBlock *clps;
+        SharedFilePtr* model;
+        SharedFilePtr* collision;
+        CLPSBlock* clps;
     };
 
-    virtual ~daObjKuruma_c() {}
+    virtual ~daObjKuruma_c()
+    { }
 
     s32 Render();
     s32 Behavior();
@@ -21,8 +22,8 @@ struct daObjKuruma_c : dBgActor_c {
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;
 
-    int cleanup_resources_from(Resources *);
-    int init_resources_from(Resources *);
+    int cleanup_resources_from(Resources*);
+    int init_resources_from(Resources*);
 };
 
 typedef char DaObjKurumaCSizeMustBe0x320[sizeof(daObjKuruma_c) == 0x320 ? 1 : -1];

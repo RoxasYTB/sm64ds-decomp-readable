@@ -4,9 +4,10 @@
 #include "engine/animation/texture_srt_anim_file.h"
 #include "engine/animation/texture_pattern_anim_file.h"
 
-void model_step_anims(Ov007Model *self) {
-    ModelComponents *model = self->model;
-    Ov007AnimPlayer *anim_player;
+void model_step_anims(Ov007Model* self)
+{
+    ModelComponents* model = self->model;
+    Ov007AnimPlayer* anim_player;
     short anim;
     anim_player = self->bone_anim;
     if (anim_player) {

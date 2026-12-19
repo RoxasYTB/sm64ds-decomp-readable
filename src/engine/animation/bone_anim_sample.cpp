@@ -55,15 +55,16 @@ typedef struct {
     u8 pad0, pad1;
     u16 h2;
     u32 pad4;
-    int *p8;
-    short *pC;
-    int *p10;
+    int* p8;
+    short* pC;
+    int* p10;
 } Ctx;
 
 extern B3 s_bca_track_key_stride;
 extern const struct B3C s_bca_angle_key_stride;
 
-int bca_interpolate_track(int v, int idx, int shift, int flag, int *tbl) {
+int bca_interpolate_track(int v, int idx, int shift, int flag, int* tbl)
+{
     B3 buf;
     int rem;
     int hi;
@@ -99,21 +100,22 @@ int bca_interpolate_track(int v, int idx, int shift, int flag, int *tbl) {
     return lo;
 }
 
-unsigned short bca_interpolate_angle(int a0, int a1, int shift, int a3, short *tbl) {
+unsigned short bca_interpolate_angle(int a0, int a1, int shift, int a3, short* tbl)
+{
     int i, frac;
     short lo, hi, srange, sfrac;
     struct B3C buf;
 
     if (a3 == 0)
-        return ((unsigned short *)tbl)[0];
+        return ((unsigned short*)tbl)[0];
     if (shift == 0)
-        return ((unsigned short *)tbl)[a1];
+        return ((unsigned short*)tbl)[a1];
 
     i = a1 >> shift;
     {
         int rounded = ((a0 - 1) >> shift) << shift;
         if (a1 >= rounded)
-            return ((unsigned short *)tbl)[i + (a1 - rounded)];
+            return ((unsigned short*)tbl)[i + (a1 - rounded)];
     }
 
     frac = a1 - (i << shift);
@@ -138,7 +140,8 @@ unsigned short bca_interpolate_angle(int a0, int a1, int shift, int a3, short *t
     return (unsigned short)((lo * srange + hi * sfrac) >> shift);
 }
 
-void bca_sample_bone(Ctx *ctx, Src *s, int a2, Dst *d) {
+void bca_sample_bone(Ctx* ctx, Src* s, int a2, Dst* d)
+{
     u16 v = ctx->h2;
 
     d->f18 = 0;

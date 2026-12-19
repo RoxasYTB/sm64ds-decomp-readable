@@ -18,20 +18,25 @@
 extern daBbl_c::State s_fountain_state;
 extern daBbl_c::State s_jump_state;
 
-daBbl_c *da_bbl_c_class_init() {
+daBbl_c* da_bbl_c_class_init()
+{
     return new daBbl_c();
 }
 
-s32 daBbl_c::on_yoshi_try_eat() {
+s32 daBbl_c::on_yoshi_try_eat()
+{
     return YOSHI_EAT_FIRE;
 }
 
-int daBbl_c::init_resources() {
+int daBbl_c::init_resources()
+{
     m_jumps = (param1 & 1) ^ 1;
     if (m_jumps == 0) {
         md_cc_ac_c.Init(this, 0, 0, DCC_DISABLED, 0);
     } else {
-        md_cc_ac_c.Init(this, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+        md_cc_ac_c.Init(
+                this, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE
+        );
     }
     m_spawn_pos.x = m_pos.x;
     m_spawn_pos.y = m_pos.y;
@@ -53,11 +58,13 @@ int daBbl_c::init_resources() {
     return 1;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-int daBbl_c::Behavior() {
+int daBbl_c::Behavior()
+{
     int flags = m_flags;
     int held = (flags & MFLAG_YOSHI_MOUTH_A) != 0;
 
@@ -85,7 +92,7 @@ int daBbl_c::Behavior() {
         u32 otherID = md_cc_ac_c.other_owner;
         if (otherID != 0) {
             if ((md_cc_ac_c.hit_flags & DCC_YOSHI_TONGUE) == 0) {
-                daPly_c *other = static_cast<daPly_c *>(dActor_c::find_with_id(otherID));
+                daPly_c* other = static_cast<daPly_c*>(dActor_c::find_with_id(otherID));
                 if (other != 0) {
                     if (is_player_actor(other))
                         other->burn();
@@ -109,32 +116,38 @@ int daBbl_c::Behavior() {
     return 1;
 }
 
-int daBbl_c::Render() {
+int daBbl_c::Render()
+{
     return 1;
 }
 
-void daBbl_c::on_pending_destroy() {}
+void daBbl_c::on_pending_destroy()
+{ }
 
-int daBbl_c::cleanup_resources() {
+int daBbl_c::cleanup_resources()
+{
     return 1;
 }
 
-int daBbl_c::set_state(State *state) {
+int daBbl_c::set_state(State* state)
+{
     m_state = state;
 
-    State *entered = m_state;
+    State* entered = m_state;
     if (entered->m_enter == 0)
         return 1;
     return (this->*(entered->m_enter))();
 }
 
-int daBbl_c::enter_fountain() {
+int daBbl_c::enter_fountain()
+{
     m_horz_speed = 0;
     m_state_timer = BBL_FOUNTAIN_WAIT;
     return 1;
 }
 
-int daBbl_c::execute_fountain() {
+int daBbl_c::execute_fountain()
+{
     if (m_state_timer == 0) {
         m_state_timer = BBL_FOUNTAIN_WAIT;
         Vector3 spawn_pos(m_pos.x, m_pos.y + FX32_CONST(120), m_pos.z);
@@ -143,27 +156,31 @@ int daBbl_c::execute_fountain() {
     return 1;
 }
 
-int daBbl_c::enter_jump() {
+int daBbl_c::enter_jump()
+{
     m_horz_speed = 0;
     m_speed.y = FX32_CONST(20);
     m_state_timer = BBL_JUMP_TIME;
     return 1;
 }
 
-int daBbl_c::execute_jump() {
+int daBbl_c::execute_jump()
+{
     if (m_with_mesh_clsn.is_on_ground() != 0) {
         if (m_horz_speed == 0) {
             m_horz_speed = FX32_CONST(22);
             m_speed.y = FX32_CONST(50);
         } else {
             approach_linear(m_horz_speed, FX32_CONST(8), FX32_CONST(3));
-            m_speed.y = m_speed.y * -7 / 10 ;
+            m_speed.y = m_speed.y * -7 / 10;
         }
     }
-    m_fire_particle = Particle::System::New(m_fire_particle, PTCL_LAVA_BUBBLE_FLAME, m_pos.x,
-                                          m_pos.y + FX32_CONST(55), m_pos.z, 0, 0);
-    m_smoke_particle = Particle::System::New(m_smoke_particle, PTCL_LAVA_BUBBLE_SMOKE, m_pos.x,
-                                           m_pos.y + FX32_CONST(55), m_pos.z, 0, 0);
+    m_fire_particle = Particle::System::New(
+            m_fire_particle, PTCL_LAVA_BUBBLE_FLAME, m_pos.x, m_pos.y + FX32_CONST(55), m_pos.z, 0, 0
+    );
+    m_smoke_particle = Particle::System::New(
+            m_smoke_particle, PTCL_LAVA_BUBBLE_SMOKE, m_pos.x, m_pos.y + FX32_CONST(55), m_pos.z, 0, 0
+    );
     if (m_state_timer == 0)
         mark_for_destruction();
     return 1;

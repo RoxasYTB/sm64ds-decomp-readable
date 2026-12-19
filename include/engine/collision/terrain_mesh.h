@@ -30,11 +30,11 @@ struct KCLTri {
 struct KCLFile {
     s32 (*positions)[3];
     s16 (*normals)[3];
-    KCLTri *tris;
-    char *octree;
+    KCLTri* tris;
+    char* octree;
 
     s32 prism_thickness;
-    Vector3 origin;     
+    Vector3 origin;
 
     u32 x_mask;
     u32 y_mask;
@@ -46,7 +46,7 @@ struct KCLFile {
 };
 
 struct dBgW_Kc : dBgW {
-    KCLFile *kcl_file;
+    KCLFile* kcl_file;
     CLPSBlockRef clps;
 
     Vector3 up_axis;
@@ -65,31 +65,31 @@ struct dBgW_Kc : dBgW {
 
     virtual ~dBgW_Kc();
     virtual void virtual08();
-    virtual void get_surface_info(s16 tri_id, SurfaceInfo &res);
-    virtual void get_normal(s16 tri_id, Vector3 &res);
-    virtual void get_triangle_origin(s16 tri_id, Vector3 &res);
-    virtual int detect_clsn(dBgCh_Gnd &ray);
-    virtual int detect_clsn(dBgCh_Lin &ray);
-    virtual int detect_clsn(dBgCh_SphCrr &sphere);
+    virtual void get_surface_info(s16 tri_id, SurfaceInfo& res);
+    virtual void get_normal(s16 tri_id, Vector3& res);
+    virtual void get_triangle_origin(s16 tri_id, Vector3& res);
+    virtual int detect_clsn(dBgCh_Gnd& ray);
+    virtual int detect_clsn(dBgCh_Lin& ray);
+    virtual int detect_clsn(dBgCh_SphCrr& sphere);
 
     dBgW_Kc();
     void set_edge_tolerance_shift(int);
     void set_depth_dir_min_dot(fx32);
 
-    void set_file(KCLFile *file, CLPSBlock &clps);
+    void set_file(KCLFile* file, CLPSBlock& clps);
 
     fx32 get_octree_origin_y() const;
     fx32 get_unk_octree_y() const;
 
-    KCLFile *get_file() const;
+    KCLFile* get_file() const;
     void set_shallow_only();
     void clear_shallow_only();
     void set_depth_by_dir();
     void clear_depth_by_dir();
-    void set_depth_dir(const Vector3 *);
+    void set_depth_dir(const Vector3*);
 
-    static KCLFile *load_file(SharedFilePtr &ptr);
-    static void update_file_offsets(KCLFile &file);
+    static KCLFile* load_file(SharedFilePtr& ptr);
+    static void update_file_offsets(KCLFile& file);
     static bool is_near_zero_divisor(int);
     static bool is_wall_normal(fx32);
 

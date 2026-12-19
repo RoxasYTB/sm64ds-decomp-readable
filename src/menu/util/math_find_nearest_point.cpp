@@ -3,8 +3,8 @@
 #include "engine/math/calc.h"
 #include "menu/util/menu_math.h"
 
-int math_find_nearest_point(VecFx32 *points, int count, VecFx32 *target, int max_distance,
-                                   int *out_distance) {
+int math_find_nearest_point(VecFx32* points, int count, VecFx32* target, int max_distance, int* out_distance)
+{
     VecFx32 diff;
     long long distance_squared;
     int i;
@@ -12,7 +12,8 @@ int math_find_nearest_point(VecFx32 *points, int count, VecFx32 *target, int max
     long long nearest_squared = 0x7fffffffffffffffLL;
     for (i = 0; i < count; i++) {
         VEC_Subtract(points, target, &diff);
-        distance_squared = (long long)diff.x * diff.x + (long long)diff.y * diff.y + (long long)diff.z * diff.z;
+        distance_squared
+                = (long long)diff.x * diff.x + (long long)diff.y * diff.y + (long long)diff.z * diff.z;
         points++;
         if (distance_squared < nearest_squared) {
             nearest = i;

@@ -1,4 +1,6 @@
-enum DaGrockCAssetId { ASSET_CV_GORO_ROCK_BMD = 0x05d4 };
+enum DaGrockCAssetId {
+    ASSET_CV_GORO_ROCK_BMD = 0x05d4
+};
 
 #pragma defer_codegen off
 
@@ -48,17 +50,20 @@ enum {
     GROCK_STILL = 4
 };
 
-extern void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
+extern void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
 
 extern ModelFile g_cv_goro_rock_model_file;
 
-daGrock_c::~daGrock_c() {}
+daGrock_c::~daGrock_c()
+{ }
 
-s32 daGrock_c::on_aimed_at_with_egg() {
+s32 daGrock_c::on_aimed_at_with_egg()
+{
     return 0;
 }
 
-void daGrock_c::spawn_star() {
+void daGrock_c::spawn_star()
+{
     if (mStarID == STAR_ID_NONE)
         return;
     if (m_type == GROCK_STILL) {
@@ -68,7 +73,8 @@ void daGrock_c::spawn_star() {
     }
 }
 
-void daGrock_c::update_model_transform() {
+void daGrock_c::update_model_transform()
+{
     Vector3 shifted;
 
     vec3_asr(&shifted, &m_pos, GROCK_POS_SHIFT);
@@ -76,11 +82,14 @@ void daGrock_c::update_model_transform() {
     m_shadow_mtx = g_scratch_mtx;
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
     m_model.mat4x3 = g_scratch_mtx;
-    drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, FX32_CONST(500), FX32_CONST(500), GROCK_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_shadow_mtx, FX32_CONST(500), FX32_CONST(500), GROCK_SHADOW_ALPHA
+    );
 }
 
-void daGrock_c::handle_cylinder_hit() {
-    dActor_c *other;
+void daGrock_c::handle_cylinder_hit()
+{
+    dActor_c* other;
     u32 hit;
     int isPlayer;
 
@@ -93,7 +102,7 @@ void daGrock_c::handle_cylinder_hit() {
     hit = md_cc_ac_pos_c.hit_flags;
     if ((hit & DCC_MEGA_CHARACTER) != 0) {
         play_bank3_sound_at_position(NCS_SE_SCT_ROCK_BURST, &m_cam_space_pos);
-        ((daPly_c *)other)->inc_mega_kill_count();
+        ((daPly_c*)other)->inc_mega_kill_count();
         triple_poof_dust();
         Particle::System::new_simple(PTCL_BIG_STEELIE_BREAK, m_pos.x, m_pos.y, m_pos.z);
         spawn_star();
@@ -104,7 +113,7 @@ void daGrock_c::handle_cylinder_hit() {
     isPlayer = (other->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
-    if (((daPly_c *)other)->m_is_vanish != 0)
+    if (((daPly_c*)other)->m_is_vanish != 0)
         return;
 
     if ((hit & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) != 0) {
@@ -127,15 +136,16 @@ void daGrock_c::handle_cylinder_hit() {
         pos.x = m_pos.x;
         pos.y = m_pos.y;
         pos.z = m_pos.z;
-        ((daPly_c *)other)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
+        ((daPly_c*)other)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
     }
 }
 
-void daGrock_c::handle_mesh_collision() {
+void daGrock_c::handle_mesh_collision()
+{
     Vector3 normal;
     Vector3 pos;
     Vector3 wall_normal;
-    dBgPi *hit;
+    dBgPi* hit;
 
     d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
     if (m_with_mesh_clsn.is_on_ground() != 0) {
@@ -149,14 +159,17 @@ void daGrock_c::handle_mesh_collision() {
 
         if (m_with_mesh_clsn.just_hit_ground() != 0) {
             if (m_speed.y < (m_vert_accel << 1) && normal.y >= FX32_CONST(0.75))
-                m_speed.y = -m_speed.y * 6 / 10 ;
+                m_speed.y = -m_speed.y * 6 / 10;
             pos.y += FX32_CONST(60);
             Particle::System::new_simple(PTCL_BIG_STEELIE_BOUNCE, pos.x, pos.y, pos.z);
             play_bank3_sound_at(NCS_SE_SCT_ROCKBOUND, &m_cam_space_pos);
         } else {
-            m_dust_particle_id = Particle::System::New(m_dust_particle_id, PTCL_BIG_STEELIE_ROLL_DUST, pos.x,
-                                                    pos.y, pos.z, 0, 0);
-            m_roll_sound_id = Sound::play_long(m_roll_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, m_cam_space_pos, 0);
+            m_dust_particle_id = Particle::System::New(
+                    m_dust_particle_id, PTCL_BIG_STEELIE_ROLL_DUST, pos.x, pos.y, pos.z, 0, 0
+            );
+            m_roll_sound_id = Sound::play_long(
+                    m_roll_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, m_cam_space_pos, 0
+            );
         }
         m_speed.x += normal.x * GROCK_SLOPE_PUSH;
         m_speed.z += normal.z * GROCK_SLOPE_PUSH;
@@ -183,7 +196,8 @@ void daGrock_c::handle_mesh_collision() {
     }
 }
 
-void daGrock_c::apply_gravity_and_move() {
+void daGrock_c::apply_gravity_and_move()
+{
     int sum = m_speed.y + m_vert_accel;
     int clamped = m_terminal_velocity;
 
@@ -193,18 +207,21 @@ void daGrock_c::apply_gravity_and_move() {
     VEC_Add(&m_pos, &m_speed, &m_pos);
 }
 
-int daGrock_c::cleanup_resources() {
+int daGrock_c::cleanup_resources()
+{
     g_cv_goro_rock_model_file.Release();
     return 1;
 }
 
-int daGrock_c::Render() {
+int daGrock_c::Render()
+{
     if (m_type >= GROCK_ROLLING)
         m_model.Render(0);
     return 1;
 }
 
-int daGrock_c::Behavior() {
+int daGrock_c::Behavior()
+{
     if (m_type >= GROCK_ROLLING) {
         make_vanish_luigi_work_by_ptr(&md_cc_ac_pos_c);
         handle_cylinder_hit();
@@ -212,7 +229,7 @@ int daGrock_c::Behavior() {
             return 1;
 
         if (m_type != GROCK_STILL) {
-            s16 *roll;
+            s16* roll;
 
             apply_gravity_and_move();
             roll = &m_angle.x;
@@ -240,11 +257,11 @@ int daGrock_c::Behavior() {
 
         if (m_type != GROCK_STILL) {
             if (m_pos.y < -FX32_CONST(1000)) {
-                daGrock_c *spawner;
+                daGrock_c* spawner;
 
                 mark_for_destruction();
                 if (m_spawner_id != 0) {
-                    spawner = (daGrock_c *)dActor_c::find_with_id(m_spawner_id);
+                    spawner = (daGrock_c*)dActor_c::find_with_id(m_spawner_id);
                     if (spawner)
                         spawner->m_star_rock_out = 0;
                 }
@@ -266,12 +283,14 @@ int daGrock_c::Behavior() {
                 Vector316 rot = m_prev_angle;
                 rnd = random_int_internal(&g_actor_rng.value);
                 rot.y = rot.y + (rnd >> 16) % GROCK_SPAWN_YAW_JITTER;
-                if (m_type == GROCK_STAR_SPAWNER && m_spawn_count >= GROCK_STAR_SPAWN_COUNT && m_star_rock_out == 0) {
-                    daGrock_c *child;
+                if (m_type == GROCK_STAR_SPAWNER && m_spawn_count >= GROCK_STAR_SPAWN_COUNT
+                    && m_star_rock_out == 0) {
+                    daGrock_c* child;
 
                     m_star_rock_out = 1;
-                    child = (daGrock_c *)dActor_c::spawn(ACTOR_GORO_ROCK, (mStarID << 8) | GROCK_STAR, m_pos,
-                                                         &rot, m_area_id, -1);
+                    child = (daGrock_c*)dActor_c::spawn(
+                            ACTOR_GORO_ROCK, (mStarID << 8) | GROCK_STAR, m_pos, &rot, m_area_id, -1
+                    );
                     m_spawn_count = 0;
                     if (child)
                         child->m_spawner_id = unique_id;
@@ -285,7 +304,8 @@ int daGrock_c::Behavior() {
     return 1;
 }
 
-int daGrock_c::init_resources() {
+int daGrock_c::init_resources()
+{
     m_type = (u8)(param1 & GROCK_PARAM_MASK);
     mStarID = STAR_ID_NONE;
     m_track_star_id = -1;
@@ -294,7 +314,7 @@ int daGrock_c::init_resources() {
     dExtSimpleModel_c::load_file(g_cv_goro_rock_model_file);
 
     if (m_type >= GROCK_ROLLING) {
-        if (m_model.set_file((BMDFile *)g_cv_goro_rock_model_file.file_ptr, 1, 1) == 0)
+        if (m_model.set_file((BMDFile*)g_cv_goro_rock_model_file.file_ptr, 1, 1) == 0)
             return 0;
         if (m_shadow_model.init_cylinder() == 0)
             return 0;
@@ -309,13 +329,27 @@ int daGrock_c::init_resources() {
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            md_cc_ac_pos_c.Init(this, offset, FX32_CONST(270), FX32_CONST(550), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
+            md_cc_ac_pos_c.Init(
+                    this,
+                    offset,
+                    FX32_CONST(270),
+                    FX32_CONST(550),
+                    DCC_CHAR_PROJECTILE | DCC_ENEMY,
+                    DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK
+            );
         } else {
             Vector3 offset;
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            md_cc_ac_pos_c.Init(this, offset, FX32_CONST(243), FX32_CONST(550), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
+            md_cc_ac_pos_c.Init(
+                    this,
+                    offset,
+                    FX32_CONST(243),
+                    FX32_CONST(550),
+                    DCC_CHAR_PROJECTILE | DCC_ENEMY,
+                    DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK
+            );
 
             if (m_type == GROCK_STAR)
                 mStarID = (u8)((param1 >> 8) & GROCK_PARAM_MASK);
@@ -338,11 +372,12 @@ int daGrock_c::init_resources() {
     return 1;
 }
 
-daGrock_c *da_grock_c_class_init() {
+daGrock_c* da_grock_c_class_init()
+{
     return new daGrock_c();
 }
 
 ModelFile g_cv_goro_rock_model_file(ASSET_CV_GORO_ROCK_BMD);
 
-extern "C" SpawnInfo<daGrock_c> g_profile_goro_rock = {
-    da_grock_c_class_init, 221, 70, 0x00000002, 0x00000000, 0x0012c000, 0x017d0000, 0x017d0000};
+extern "C" SpawnInfo<daGrock_c> g_profile_goro_rock
+        = { da_grock_c_class_init, 221, 70, 0x00000002, 0x00000000, 0x0012c000, 0x017d0000, 0x017d0000 };

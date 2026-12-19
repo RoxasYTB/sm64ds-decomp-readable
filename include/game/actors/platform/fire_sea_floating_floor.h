@@ -5,7 +5,8 @@
 #include "game/actors/platform/floating_floor.h"
 
 struct daObjKm2_Ukishima_c : daObjUkiyuka_c {
-    virtual ~daObjKm2_Ukishima_c() {}
+    virtual ~daObjKm2_Ukishima_c()
+    { }
     virtual s32 cleanup_resources();
     virtual s32 init_resources();
 };

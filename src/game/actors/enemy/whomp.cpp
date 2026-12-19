@@ -135,19 +135,19 @@ void stop_loaded_music_layer3(void);
 struct CLPSBlock;
 
 extern "C" {
-void btn_get_body_center(Vector3 *out, daBtn_c *self);
+void btn_get_body_center(Vector3* out, daBtn_c* self);
 }
 
 int is_star_collected_in_cur_level(int a);
 extern "C" void sound_set_range0(void);
 void sound_set_range3(void);
-void play_bank3_sound_at_position(unsigned int a, const Vector3 *p);
+void play_bank3_sound_at_position(unsigned int a, const Vector3* p);
 extern "C" {
 int AngleDiff(int, int);
 }
 
 extern "C" {
-extern void hold_d_a_btn(void *mc, void *kcl, void *mtx, int fix, s16 s, void *clps);
+extern void hold_d_a_btn(void* mc, void* kcl, void* mtx, int fix, s16 s, void* clps);
 }
 
 extern unsigned int g_next_actor_update_mask;
@@ -155,13 +155,13 @@ extern u8 g_msg_box_open;
 extern u8 g_num_players;
 extern u8 g_current_star_id;
 extern signed char g_current_sublevel;
-extern dCamera_c *g_camera;
-extern daPly_c *g_players[];
+extern dCamera_c* g_camera;
+extern daPly_c* g_players[];
 
 extern CLPSBlock s_btn_clps;
 
-extern const int s_walk_speed_by_kind[2] = {0x00003000, 0x00002000};
-extern const int s_fall_speed_by_kind[2] = {0x00028000, 0x00046000};
+extern const int s_walk_speed_by_kind[2] = { 0x00003000, 0x00002000 };
+extern const int s_fall_speed_by_kind[2] = { 0x00028000, 0x00046000 };
 
 ModelFile g_battan_model_file(ASSET_BATTAN_BMD);
 ModelFile g_battan_king_model_file(ASSET_BATTAN_KING_BMD);
@@ -180,11 +180,11 @@ AnimFile g_battan_king_damage_animation_file(ASSET_BATTAN_KING_DAMAGE_BCA);
 ClsnFile g_battan_collision_file(ASSET_BATTAN_KCL);
 ClsnFile g_battan_king_collision_file(ASSET_BATTAN_KING_KCL);
 
-extern AnimFile *const s_battan_animation_files[5] = {
+extern AnimFile* const s_battan_animation_files[5] = {
     &g_battan_attack01_animation_file, &g_battan_attack02_animation_file,  &g_battan_recover_animation_file,
     &g_battan_walk_animation_file,     &g_battan_walkstart_animation_file,
 };
-extern AnimFile *const s_battan_king_animation_files[6] = {
+extern AnimFile* const s_battan_king_animation_files[6] = {
     &g_battan_king_attack01_animation_file,  &g_battan_king_attack02_animation_file,
     &g_battan_king_recover_animation_file,   &g_battan_king_walk_animation_file,
     &g_battan_king_walkstart_animation_file, &g_battan_king_damage_animation_file,
@@ -194,9 +194,11 @@ CLPSBlock s_battan_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
-    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
+    { { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
+      CLPS_UNUSED_ENTRY,
+      CLPS_UNUSED_ENTRY },
 };
-ClsnFile *s_btn_collision_files[2] = {
+ClsnFile* s_btn_collision_files[2] = {
     &g_battan_collision_file,
     &g_battan_king_collision_file,
 };
@@ -217,39 +219,43 @@ int s_tip_lift_curve[96] = {
 };
 
 daBtn_c::StateFunc s_btn_states[12] = {
-    &daBtn_c::update_waiting,    &daBtn_c::update_walking,       &daBtn_c::update_king_walking,
+    &daBtn_c::update_waiting,     &daBtn_c::update_walking,         &daBtn_c::update_king_walking,
     &daBtn_c::update_leaning_in,  &daBtn_c::update_falling_on_face, &daBtn_c::update_slamming_down,
-    &daBtn_c::update_getting_up,  &daBtn_c::update_turning_back,   &daBtn_c::update_defeated,
-    &daBtn_c::update_king_beaten, &daBtn_c::update_wobbling,      &daBtn_c::update_knocked_over,
+    &daBtn_c::update_getting_up,  &daBtn_c::update_turning_back,    &daBtn_c::update_defeated,
+    &daBtn_c::update_king_beaten, &daBtn_c::update_wobbling,        &daBtn_c::update_knocked_over,
 };
 
 namespace vecret {
-extern "C" Vector3 btn_get_body_center(void *thiz);
+extern "C" Vector3 btn_get_body_center(void* thiz);
 }
 
-daBtn_c *da_btn_c_class_init_batan() {
+daBtn_c* da_btn_c_class_init_batan()
+{
     return new daBtn_c();
 }
 
-daBtn_c *da_btn_c_class_init_batanking() {
+daBtn_c* da_btn_c_class_init_batanking()
+{
     return new daBtn_c();
 }
 
-static inline int is_actor_id(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c* actor, int id)
+{
     return actor->actorID == id;
 }
 
-int daBtn_c::init_resources() {
+int daBtn_c::init_resources()
+{
     int anim_idx;
     u8 idx;
-    void *bmd;
-    void *anim;
+    void* bmd;
+    void* anim;
     int i;
 
     if (is_actor_id(this, ACTOR_BATANKING)) {
         m_is_king = 1;
         bmd = dExtSimpleModel_c::load_file(g_battan_king_model_file);
-        m_anm_model.set_file((BMDFile *)bmd, 1, -1);
+        m_anm_model.set_file((BMDFile*)bmd, 1, -1);
         anim_idx = 0;
         do {
             dExtFrameCtrl_c::load_file(*s_battan_king_animation_files[anim_idx]);
@@ -259,7 +265,7 @@ int daBtn_c::init_resources() {
     } else {
         m_is_king = 0;
         bmd = dExtSimpleModel_c::load_file(g_battan_model_file);
-        m_anm_model.set_file((BMDFile *)bmd, 1, -1);
+        m_anm_model.set_file((BMDFile*)bmd, 1, -1);
         anim_idx = 0;
         do {
             dExtFrameCtrl_c::load_file(*s_battan_animation_files[anim_idx]);
@@ -276,9 +282,13 @@ int daBtn_c::init_resources() {
 
     if (m_is_king != 0) {
         m_hit_points = BATTAN_KING_HIT_POINTS;
-        dExtAnmTexPat_c::prepare(*(BMDFile *)g_battan_king_model_file.file_ptr,
-                                 *(BTPFile *)g_battan_king_texture_sequence_file.file_ptr);
-        m_texture_sequence.set_file(*(BTPFile *)g_battan_king_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        dExtAnmTexPat_c::prepare(
+                *(BMDFile*)g_battan_king_model_file.file_ptr,
+                *(BTPFile*)g_battan_king_texture_sequence_file.file_ptr
+        );
+        m_texture_sequence.set_file(
+                *(BTPFile*)g_battan_king_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
+        );
         m_texture_sequence.set_flags(ANIM_PLAY_ONCE);
         m_texture_sequence.speed = FX32_ONE;
         m_texture_sequence.curr_frame = 0;
@@ -293,11 +303,21 @@ int daBtn_c::init_resources() {
 
     idx = m_is_king;
     if (idx == 0) {
-        m_moving_mesh_collider.dBgW_KcMbg::set_file((KCLFile *)s_btn_collision_files[idx]->file_ptr,
-                                                m_mesh_matrix, FX32_CONST(0.0999), m_angle.y, s_battan_clps_block);
+        m_moving_mesh_collider.dBgW_KcMbg::set_file(
+                (KCLFile*)s_btn_collision_files[idx]->file_ptr,
+                m_mesh_matrix,
+                FX32_CONST(0.0999),
+                m_angle.y,
+                s_battan_clps_block
+        );
     } else {
-        m_moving_mesh_collider.dBgW_KcMbg::set_file((KCLFile *)s_btn_collision_files[idx]->file_ptr,
-                                                m_mesh_matrix, FX32_CONST(1.0), m_angle.y, s_btn_clps);
+        m_moving_mesh_collider.dBgW_KcMbg::set_file(
+                (KCLFile*)s_btn_collision_files[idx]->file_ptr,
+                m_mesh_matrix,
+                FX32_CONST(1.0),
+                m_angle.y,
+                s_btn_clps
+        );
     }
 
     m_moving_mesh_collider.set_shallow_only();
@@ -322,7 +342,7 @@ int daBtn_c::init_resources() {
 
     idx = m_is_king;
     anim = s_battan_animation_files[idx * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr;
-    m_anm_model.set_anim((BCAFile *)anim, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)anim, ANIM_LOOP, FX32_ONE, 0);
 
     m_spawn_pos.x = m_pos.x;
     m_spawn_pos.y = m_pos.y;
@@ -364,15 +384,15 @@ int daBtn_c::init_resources() {
         if (cnt > 0) {
             i = 0;
             do {
-                daPly_c *v = g_players[i];
+                daPly_c* v = g_players[i];
                 m_players[i] = v;
                 i += 1;
             } while (i < cnt);
         }
     }
 
-    if (m_is_king != 0 && g_current_sublevel == SUBLEVEL_BATTAN_KING_MAP && g_current_star_id != 1 &&
-        is_star_collected_in_cur_level(1) != 0) {
+    if (m_is_king != 0 && g_current_sublevel == SUBLEVEL_BATTAN_KING_MAP && g_current_star_id != 1
+        && is_star_collected_in_cur_level(1) != 0) {
         mark_for_destruction();
         return 0;
     }
@@ -380,7 +400,8 @@ int daBtn_c::init_resources() {
     return 1;
 }
 
-int daBtn_c::Behavior() {
+int daBtn_c::Behavior()
+{
     if (m_is_king != 0 && m_state != STATE_KING_BEATEN) {
         if (dist_to_c_player() < FX32_CONST(6000)) {
             g_camera->m_framed_actor = this;
@@ -410,7 +431,7 @@ int daBtn_c::Behavior() {
 
     {
         int idx = m_state;
-        StateFunc *step = &s_btn_states[idx];
+        StateFunc* step = &s_btn_states[idx];
         (this->**step)();
 
         {
@@ -432,7 +453,8 @@ int daBtn_c::Behavior() {
     return 1;
 }
 
-int daBtn_c::Render() {
+int daBtn_c::Render()
+{
     if (m_should_render == 0)
         return 1;
     if (m_is_king != 0)
@@ -441,7 +463,8 @@ int daBtn_c::Render() {
     return 1;
 }
 
-int daBtn_c::cleanup_resources() {
+int daBtn_c::cleanup_resources()
+{
     int i;
     if (m_moving_mesh_collider.is_enabled())
         m_moving_mesh_collider.disable();
@@ -459,11 +482,17 @@ int daBtn_c::cleanup_resources() {
     return 1;
 }
 
-void daBtn_c::update_waiting() {
+void daBtn_c::update_waiting()
+{
     Vector3 pos;
 
     if (m_anm_model.Finished() != 0) {
-        m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_anim(
+                (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr,
+                ANIM_LOOP,
+                FX32_ONE,
+                0
+        );
     }
 
     if (m_is_king != 0) {
@@ -471,90 +500,101 @@ void daBtn_c::update_waiting() {
         m_anm_model.speed = FX32_ONE;
 
         switch (m_sub_state) {
-        case INTRO_STEP_WAIT_PLAYER:
-            if (m_nearest_dist < FX32_CONST(400)) {
-                daPly_c *p = m_players[m_nearest_player];
-                if (p->m_pos.y >= m_pos.y - FX32_CONST(10)) {
-                    if (p->start_talk(*this, true) != 0) {
-                        m_sub_state++;
+            case INTRO_STEP_WAIT_PLAYER:
+                if (m_nearest_dist < FX32_CONST(400)) {
+                    daPly_c* p = m_players[m_nearest_player];
+                    if (p->m_pos.y >= m_pos.y - FX32_CONST(10)) {
+                        if (p->start_talk(*this, true) != 0) {
+                            m_sub_state++;
+                        }
+                        break;
                     }
-                    break;
                 }
-            }
-            m_hit_points = BATTAN_KING_HIT_POINTS;
-            break;
-        case INTRO_STEP_TURN_TO_PLAYER:
-            if (approach_linear(m_prev_angle.y, m_target_angle, DEG(11.25)) != 0) {
-                m_sub_state++;
-            }
-            m_angle.y = m_prev_angle.y;
-            break;
-        case INTRO_STEP_TALK:
-            if (m_players[m_nearest_player]->get_talk_state() == PLAYER_TALK_STARTING) {
-                u16 ang;
-                int y;
-                {
-                    daPly_c *p = m_players[m_nearest_player];
-                    int *src = &p->m_pos.x;
-                    pos.x = src[0];
-                    pos.y = src[1];
-                    pos.z = src[2];
-                }
-                ang = ::vec3_horz_angle(&pos, &m_pos);
-                y = pos.y + FX32_CONST(150);
-                pos.x = FX_SinIdx(ang >> 4) * BTN_INTRO_TALK_DIST + pos.x;
-                pos.z = FX_CosIdx(ang >> 4) * BTN_INTRO_TALK_DIST + pos.z;
-                pos.y = y;
-                if (m_players[m_nearest_player]->show_message(*this, BTN_MSG_INTRO, &pos, 0, 0) != 0) {
+                m_hit_points = BATTAN_KING_HIT_POINTS;
+                break;
+            case INTRO_STEP_TURN_TO_PLAYER:
+                if (approach_linear(m_prev_angle.y, m_target_angle, DEG(11.25)) != 0) {
                     m_sub_state++;
-                    Message::prepare_talk();
-                    play_bank3_sound_at(NCS_SE_SCT_BTK_VOICE, &m_cam_space_pos);
                 }
-            }
-            break;
-        case INTRO_STEP_WAIT_MSG_OPEN:
-            if (g_msg_box_open != 0) {
-                m_sub_state++;
-            }
-            break;
-        case INTRO_STEP_WAIT_MSG_CLOSE:
-            if (g_msg_box_open == 0) {
-                Sound::load_and_set_music_layer3(NCS_BGM_BOSS);
-                sound_set_range3();
-                Message::end_talk();
-                m_sub_state++;
-            }
-            break;
-        case INTRO_STEP_WAIT_TALK_END:
-            if (m_players[m_nearest_player]->get_talk_state() == PLAYER_TALK_NONE) {
-                m_sub_state++;
-            }
-            break;
-        case INTRO_STEP_START_WALKING:
-            m_state = STATE_KING_WALKING;
-            m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr, ANIM_LOOP, FX32_ONE,
-                              0);
-            break;
+                m_angle.y = m_prev_angle.y;
+                break;
+            case INTRO_STEP_TALK:
+                if (m_players[m_nearest_player]->get_talk_state() == PLAYER_TALK_STARTING) {
+                    u16 ang;
+                    int y;
+                    {
+                        daPly_c* p = m_players[m_nearest_player];
+                        int* src = &p->m_pos.x;
+                        pos.x = src[0];
+                        pos.y = src[1];
+                        pos.z = src[2];
+                    }
+                    ang = ::vec3_horz_angle(&pos, &m_pos);
+                    y = pos.y + FX32_CONST(150);
+                    pos.x = FX_SinIdx(ang >> 4) * BTN_INTRO_TALK_DIST + pos.x;
+                    pos.z = FX_CosIdx(ang >> 4) * BTN_INTRO_TALK_DIST + pos.z;
+                    pos.y = y;
+                    if (m_players[m_nearest_player]->show_message(*this, BTN_MSG_INTRO, &pos, 0, 0) != 0) {
+                        m_sub_state++;
+                        Message::prepare_talk();
+                        play_bank3_sound_at(NCS_SE_SCT_BTK_VOICE, &m_cam_space_pos);
+                    }
+                }
+                break;
+            case INTRO_STEP_WAIT_MSG_OPEN:
+                if (g_msg_box_open != 0) {
+                    m_sub_state++;
+                }
+                break;
+            case INTRO_STEP_WAIT_MSG_CLOSE:
+                if (g_msg_box_open == 0) {
+                    Sound::load_and_set_music_layer3(NCS_BGM_BOSS);
+                    sound_set_range3();
+                    Message::end_talk();
+                    m_sub_state++;
+                }
+                break;
+            case INTRO_STEP_WAIT_TALK_END:
+                if (m_players[m_nearest_player]->get_talk_state() == PLAYER_TALK_NONE) {
+                    m_sub_state++;
+                }
+                break;
+            case INTRO_STEP_START_WALKING:
+                m_state = STATE_KING_WALKING;
+                m_anm_model.set_anim(
+                        (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]
+                                ->file_ptr,
+                        ANIM_LOOP,
+                        FX32_ONE,
+                        0
+                );
+                break;
         }
         play_sfx_from_pound_animation();
     } else {
         if (m_nearest_dist < FX32_CONST(1000)) {
             m_state = STATE_WALKING;
-            m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr, ANIM_LOOP, FX32_ONE,
-                              0);
+            m_anm_model.set_anim(
+                    (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]
+                            ->file_ptr,
+                    ANIM_LOOP,
+                    FX32_ONE,
+                    0
+            );
         }
         m_anm_model.Advance();
     }
 }
 
-void daBtn_c::update_walking() {
+void daBtn_c::update_walking()
+{
     unsigned int frame;
     int king;
     u8 idx;
     unsigned int q;
-    AnimFile *walk;
-    BCAFile *cur;
-    void *want;
+    AnimFile* walk;
+    BCAFile* cur;
+    void* want;
     int lim;
 
     idx = m_is_king;
@@ -572,8 +612,13 @@ void daBtn_c::update_walking() {
             m_horz_speed = s_walk_speed_by_kind[king];
         }
         if (m_anm_model.Finished() != 0) {
-            m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr, ANIM_LOOP, FX32_ONE,
-                              0);
+            m_anm_model.set_anim(
+                    (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]
+                            ->file_ptr,
+                    ANIM_LOOP,
+                    FX32_ONE,
+                    0
+            );
         }
     } else {
         king = idx;
@@ -587,24 +632,36 @@ void daBtn_c::update_walking() {
     m_anm_model.speed = FX32_ONE;
     if (::vec3_horz_dist(&m_pos, &m_spawn_pos) > lim) {
         m_state = STATE_TURNING_BACK;
-        m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_anim(
+                (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr,
+                ANIM_LOOP,
+                FX32_ONE,
+                0
+        );
         m_flags &= ~BTN_ACTOR_FLAG_TOPPLING;
     } else {
         if (m_front_dist < FX32_CONST(1500)) {
             m_horz_speed = FX32_CONST(9);
             m_anm_model.speed = s_walk_speed_by_kind[m_is_king];
         }
-        if (m_anm_model.file == s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr) {
+        if (m_anm_model.file
+            == s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr) {
             if (m_front_dist < FX32_CONST(200)) {
                 m_state = STATE_LEANING_IN;
-                m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS]->file_ptr, ANIM_PLAY_ONCE,
-                                  FX32_ONE, 0);
+                m_anm_model.set_anim(
+                        (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS]->file_ptr,
+                        ANIM_PLAY_ONCE,
+                        FX32_ONE,
+                        0
+                );
             }
         }
     }
 
-    if (m_anm_model.file == s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr) {
-        if (frame <= BTN_WALK_HALT_FIRST_END || (frame >= BTN_WALK_HALT_SECOND_START && frame <= BTN_WALK_HALT_SECOND_END)) {
+    if (m_anm_model.file
+        == s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr) {
+        if (frame <= BTN_WALK_HALT_FIRST_END
+            || (frame >= BTN_WALK_HALT_SECOND_START && frame <= BTN_WALK_HALT_SECOND_END)) {
             m_horz_speed = 0;
             if (m_step_played == 0) {
                 m_step_played = 1;
@@ -618,13 +675,20 @@ void daBtn_c::update_walking() {
     m_anm_model.Advance();
 }
 
-void daBtn_c::update_king_walking() {
-    daPly_c *r;
+void daBtn_c::update_king_walking()
+{
+    daPly_c* r;
 
-    if (m_anm_model.file != s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr) {
+    if (m_anm_model.file
+        != s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr) {
         if (m_anm_model.Finished() != 0) {
-            m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr, ANIM_LOOP, FX32_ONE,
-                              0);
+            m_anm_model.set_anim(
+                    (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]
+                            ->file_ptr,
+                    ANIM_LOOP,
+                    FX32_ONE,
+                    0
+            );
         }
     }
 
@@ -643,8 +707,12 @@ void daBtn_c::update_king_walking() {
         r = m_players[m_front_player];
         if (r->m_is_mega == 0) {
             if (m_front_dist < FX32_CONST(400)) {
-                m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS]->file_ptr, ANIM_PLAY_ONCE,
-                                  FX32_ONE, 0);
+                m_anm_model.set_anim(
+                        (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS]->file_ptr,
+                        ANIM_PLAY_ONCE,
+                        FX32_ONE,
+                        0
+                );
                 m_state = STATE_LEANING_IN;
             }
         }
@@ -661,10 +729,10 @@ void daBtn_c::update_king_walking() {
 
     {
         s16 t;
-        void *anim;
+        void* anim;
         int five;
-        AnimFile *const *tab;
-        dExtAnmModel_c *ma;
+        AnimFile* const* tab;
+        dExtAnmModel_c* ma;
 
         Sound::stop_loaded_music_layer3();
         sound_set_range0();
@@ -690,11 +758,12 @@ void daBtn_c::update_king_walking() {
         m_texture_sequence.curr_frame = 0;
         m_horz_speed = 0;
         anim = tab[m_is_king * five + BATTAN_ANIM_WALK]->file_ptr;
-        (ma)->set_anim((BCAFile *)anim, ANIM_LOOP, FX32_ONE, 0);
+        (ma)->set_anim((BCAFile*)anim, ANIM_LOOP, FX32_ONE, 0);
     }
 }
 
-void daBtn_c::play_sfx_from_pound_animation() {
+void daBtn_c::play_sfx_from_pound_animation()
+{
     unsigned int frame;
     Vector3 v[2];
     s16 t;
@@ -703,9 +772,9 @@ void daBtn_c::play_sfx_from_pound_animation() {
     {
         unsigned int q;
         u8 i;
-        AnimFile *e;
-        BCAFile *cur;
-        void *want;
+        AnimFile* e;
+        BCAFile* cur;
+        void* want;
         i = m_is_king;
         q = m_anm_model.curr_frame;
         e = s_battan_animation_files[i * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK];
@@ -716,7 +785,8 @@ void daBtn_c::play_sfx_from_pound_animation() {
             return;
     }
 
-    if (frame <= BTN_WALK_HALT_FIRST_END || (frame >= BTN_WALK_HALT_SECOND_START && frame <= BTN_WALK_HALT_SECOND_END)) {
+    if (frame <= BTN_WALK_HALT_FIRST_END
+        || (frame >= BTN_WALK_HALT_SECOND_START && frame <= BTN_WALK_HALT_SECOND_END)) {
         m_horz_speed = 0;
         if (m_step_played != 0)
             return;
@@ -761,7 +831,8 @@ void daBtn_c::play_sfx_from_pound_animation() {
     }
 }
 
-void daBtn_c::update_leaning_in() {
+void daBtn_c::update_leaning_in()
+{
     m_horz_speed = 0;
     m_anm_model.Advance();
     if (!m_anm_model.will_hit_frame(BTN_LEAN_TIP_FRAME))
@@ -770,7 +841,8 @@ void daBtn_c::update_leaning_in() {
     m_flags |= BTN_ACTOR_FLAG_TOPPLING;
 }
 
-void daBtn_c::update_falling_on_face() {
+void daBtn_c::update_falling_on_face()
+{
     m_moving_mesh_collider.clear_shallow_only();
     m_moving_mesh_collider.set_depth_by_dir();
     m_anm_model.Advance();
@@ -801,7 +873,8 @@ void daBtn_c::update_falling_on_face() {
     }
 }
 
-void daBtn_c::update_slamming_down() {
+void daBtn_c::update_slamming_down()
+{
     Vector3 v;
     Vector3 a;
     Vector3 b;
@@ -813,8 +886,12 @@ void daBtn_c::update_slamming_down() {
     m_moving_mesh_collider.clear_depth_by_dir();
     m_moving_mesh_collider.set_shallow_only();
     m_sub_state++;
-    m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_LIE]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE,
-                      0);
+    m_anm_model.set_anim(
+            (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_LIE]->file_ptr,
+            ANIM_PLAY_ONCE,
+            FX32_ONE,
+            0
+    );
     v.x = m_pos.x;
     v.y = m_pos.y;
     v.z = m_pos.z;
@@ -831,28 +908,31 @@ void daBtn_c::update_slamming_down() {
 }
 
 #pragma long_calls on
-void daBtn_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
-    static_cast<daBtn_c *>(owner)->on_stood_on(other);
+void daBtn_c::StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other)
+{
+    static_cast<daBtn_c*>(owner)->on_stood_on(other);
 }
 #pragma long_calls off
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daBtn_c::on_stood_on(dActor_c *other) {
+void daBtn_c::on_stood_on(dActor_c* other)
+{
     Vector3 v1, v2;
     Vector3 w1, w2;
     if (!is_player_actor(other))
         return;
     m_touched = 1;
-    if (((daPly_c *)other)->is_ground_pounding() != 0) {
+    if (((daPly_c*)other)->is_ground_pounding() != 0) {
         if (m_resume_pending != 0 && m_is_king != 0) {
             if (m_resume_state == STATE_WAITING)
                 return;
         }
         m_pounded = 1;
-        m_pounder = (daPly_c *)other;
+        m_pounder = (daPly_c*)other;
         return;
     }
     if (m_coin_given != 0)
@@ -860,7 +940,7 @@ void daBtn_c::on_stood_on(dActor_c *other) {
     if (m_is_king == 0) {
         if (dec_if_above0_byte(&m_coins_left) == 0)
             return;
-        const Vector3 &p = other->m_pos;
+        const Vector3& p = other->m_pos;
         v1 = p;
         w1 = v1;
         spawn_coins(w1, 1, FX32_CONST(8), 0);
@@ -871,7 +951,7 @@ void daBtn_c::on_stood_on(dActor_c *other) {
         u32 t = m_state;
         if (t - 1 > 1)
             return;
-        const Vector3 &p = other->m_pos;
+        const Vector3& p = other->m_pos;
         v2 = p;
         if (v2.y - m_pos.y < FX32_CONST(700))
             return;
@@ -884,7 +964,8 @@ void daBtn_c::on_stood_on(dActor_c *other) {
     }
 }
 
-void daBtn_c::king_on_ground() {
+void daBtn_c::king_on_ground()
+{
     m_anm_model.Advance();
     m_coin_given = 0;
     if (m_sub_state == LIE_STEP_IDLE) {
@@ -893,14 +974,18 @@ void daBtn_c::king_on_ground() {
             m_hit_points--;
             play_bank3_sound_at_position(NCS_SE_SCT_BTK_DOWN, &m_cam_space_pos);
             {
-                s32 *p = &m_pounder->m_pos.x;
+                s32* p = &m_pounder->m_pos.x;
                 Particle::System::new_simple(PTCL_WHOMP_POUNDED, p[0], p[1], p[2]);
             }
             if (m_hit_points == 0) {
-                m_anm_model.set_anim((BCAFile *)g_battan_king_damage_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                m_anm_model.set_anim(
+                        (BCAFile*)g_battan_king_damage_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+                );
                 m_state = STATE_DEFEATED;
             } else {
-                m_anm_model.set_anim((BCAFile *)g_battan_king_damage_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                m_anm_model.set_anim(
+                        (BCAFile*)g_battan_king_damage_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
+                );
                 m_pounder = 0;
                 m_texture_sequence.Advance();
                 m_sub_state++;
@@ -925,7 +1010,8 @@ void daBtn_c::king_on_ground() {
     }
 }
 
-void daBtn_c::OnGround() {
+void daBtn_c::OnGround()
+{
     Vector3 v1;
     Vector3 w1;
     m_anm_model.Advance();
@@ -959,7 +1045,8 @@ void daBtn_c::OnGround() {
     }
 }
 
-void daBtn_c::update_getting_up() {
+void daBtn_c::update_getting_up()
+{
     u8 st = m_sub_state;
 
     if (st < LIE_STEP_HURT_DONE) {
@@ -983,8 +1070,13 @@ void daBtn_c::update_getting_up() {
             }
             m_player_squashed = 0;
             m_sub_state = LIE_STEP_GET_UP;
-            m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_GET_UP]->file_ptr, ANIM_PLAY_ONCE,
-                              FX32_ONE, 0);
+            m_anm_model.set_anim(
+                    (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_GET_UP]
+                            ->file_ptr,
+                    ANIM_PLAY_ONCE,
+                    FX32_ONE,
+                    0
+            );
             m_sub_timer = 0;
             return;
         }
@@ -997,8 +1089,13 @@ void daBtn_c::update_getting_up() {
             return;
         m_player_squashed = 0;
         m_sub_state++;
-        m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_GET_UP]->file_ptr, ANIM_PLAY_ONCE,
-                          FX32_ONE, 0);
+        m_anm_model.set_anim(
+                (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_GET_UP]
+                        ->file_ptr,
+                ANIM_PLAY_ONCE,
+                FX32_ONE,
+                0
+        );
         m_sub_timer = 0;
         return;
     }
@@ -1013,8 +1110,13 @@ void daBtn_c::update_getting_up() {
         m_pitch_speed = 0;
         m_angle.x = 0;
         if (m_anm_model.Finished() != 0) {
-            m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_RECOVER]->file_ptr, ANIM_PLAY_ONCE,
-                              FX32_ONE, 0);
+            m_anm_model.set_anim(
+                    (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_RECOVER]
+                            ->file_ptr,
+                    ANIM_PLAY_ONCE,
+                    FX32_ONE,
+                    0
+            );
 
             if (m_is_king == 0) {
                 m_moving_mesh_collider.set_stood_on_callback(0);
@@ -1048,7 +1150,8 @@ void daBtn_c::update_getting_up() {
     }
 }
 
-void daBtn_c::update_turning_back() {
+void daBtn_c::update_turning_back()
+{
     if ((unsigned int)(m_resume_state - STATE_WOBBLING) <= 1) {
         m_sub_state = m_saved_sub_state;
         m_state_timer = m_saved_state_timer + 1;
@@ -1067,14 +1170,20 @@ void daBtn_c::update_turning_back() {
         m_horz_speed = s_walk_speed_by_kind[m_is_king];
         if (m_state_timer > BTN_TURN_WALK_FRAMES) {
             m_state = STATE_WALKING;
-            m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]->file_ptr, ANIM_LOOP, FX32_ONE,
-                              0);
+            m_anm_model.set_anim(
+                    (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS + BATTAN_ANIM_WALK]
+                            ->file_ptr,
+                    ANIM_LOOP,
+                    FX32_ONE,
+                    0
+            );
         }
     }
     m_anm_model.Advance();
 }
 
-void daBtn_c::update_defeated() {
+void daBtn_c::update_defeated()
+{
     Vector3 pos;
     Vector3 star_pos;
     Vector3 v;
@@ -1084,49 +1193,49 @@ void daBtn_c::update_defeated() {
 
     if (m_is_king != 0) {
         switch (m_sub_state) {
-        case DEFEAT_STEP_START_TALK:
-            if (m_pounder->start_talk(*this, true) == 0)
-                return;
-            m_sub_state++;
-            return;
-        case DEFEAT_STEP_MESSAGE:
-            if (m_pounder->get_talk_state() != PLAYER_TALK_STARTING)
-                return;
-            {
-                pos = m_players[m_nearest_player]->m_pos;
-                unsigned short ang = ::vec3_horz_angle(&pos, &m_pos);
-                pos.y += FX32_CONST(50);
-                pos.x = FX_SinIdx(ang >> 4) * BTN_DEFEAT_TALK_DIST + pos.x;
-                pos.z = FX_CosIdx(ang >> 4) * BTN_DEFEAT_TALK_DIST + pos.z;
-                if (m_pounder->show_message(*this, BTN_MSG_DEFEAT, &pos, 0, 0) == 0)
+            case DEFEAT_STEP_START_TALK:
+                if (m_pounder->start_talk(*this, true) == 0)
                     return;
                 m_sub_state++;
-                play_bank3_sound_at(NCS_SE_SCT_BTK_VOICE, &m_cam_space_pos);
-            }
-            return;
-        case DEFEAT_STEP_WAIT_TALK_END:
-            if (m_pounder->get_talk_state() != PLAYER_TALK_NONE)
                 return;
-            m_sub_state++;
-            return;
-        case DEFEAT_STEP_SPAWN_STAR:
-            m_state = STATE_KING_BEATEN;
-            star_pos = m_pos;
-            star_pos.y += FX32_CONST(100);
-            play_bank3_sound_at(NCS_SE_SCT_BTN_PRESS, &m_cam_space_pos);
-            Sound::stop_loaded_music_layer3();
-            sound_set_range0();
-            btn_get_body_center(&v, this);
-            v.y += FX32_CONST(80);
-            dp = v;
-            triple_poof_dust_at(dp);
-            Particle::System::new_simple(PTCL_WHOMP_KING_DEFEAT, v.x, v.y, v.z);
-            m_should_render = 0;
-            untrack_and_spawn_star(m_track_star_id, mStarID, star_pos, BTN_STAR_SPAWN_HOW);
-            if (m_moving_mesh_collider.is_enabled() != 0)
-                m_moving_mesh_collider.disable();
-            mark_for_destruction();
-            return;
+            case DEFEAT_STEP_MESSAGE:
+                if (m_pounder->get_talk_state() != PLAYER_TALK_STARTING)
+                    return;
+                {
+                    pos = m_players[m_nearest_player]->m_pos;
+                    unsigned short ang = ::vec3_horz_angle(&pos, &m_pos);
+                    pos.y += FX32_CONST(50);
+                    pos.x = FX_SinIdx(ang >> 4) * BTN_DEFEAT_TALK_DIST + pos.x;
+                    pos.z = FX_CosIdx(ang >> 4) * BTN_DEFEAT_TALK_DIST + pos.z;
+                    if (m_pounder->show_message(*this, BTN_MSG_DEFEAT, &pos, 0, 0) == 0)
+                        return;
+                    m_sub_state++;
+                    play_bank3_sound_at(NCS_SE_SCT_BTK_VOICE, &m_cam_space_pos);
+                }
+                return;
+            case DEFEAT_STEP_WAIT_TALK_END:
+                if (m_pounder->get_talk_state() != PLAYER_TALK_NONE)
+                    return;
+                m_sub_state++;
+                return;
+            case DEFEAT_STEP_SPAWN_STAR:
+                m_state = STATE_KING_BEATEN;
+                star_pos = m_pos;
+                star_pos.y += FX32_CONST(100);
+                play_bank3_sound_at(NCS_SE_SCT_BTN_PRESS, &m_cam_space_pos);
+                Sound::stop_loaded_music_layer3();
+                sound_set_range0();
+                btn_get_body_center(&v, this);
+                v.y += FX32_CONST(80);
+                dp = v;
+                triple_poof_dust_at(dp);
+                Particle::System::new_simple(PTCL_WHOMP_KING_DEFEAT, v.x, v.y, v.z);
+                m_should_render = 0;
+                untrack_and_spawn_star(m_track_star_id, mStarID, star_pos, BTN_STAR_SPAWN_HOW);
+                if (m_moving_mesh_collider.is_enabled() != 0)
+                    m_moving_mesh_collider.disable();
+                mark_for_destruction();
+                return;
         }
     } else {
         play_bank3_sound_at(NCS_SE_SCT_BTN_PRESS, &m_cam_space_pos);
@@ -1139,9 +1248,11 @@ void daBtn_c::update_defeated() {
     }
 }
 
-void daBtn_c::update_king_beaten() {}
+void daBtn_c::update_king_beaten()
+{ }
 
-void daBtn_c::update_wobbling() {
+void daBtn_c::update_wobbling()
+{
     if (m_wobble_timer-- != 0) {
         u32 t = m_wobble_timer;
         if (t <= BTN_WOBBLE_STILL_FRAMES) {
@@ -1161,7 +1272,8 @@ void daBtn_c::update_wobbling() {
     m_resume_pending = 0;
 }
 
-void daBtn_c::update_knocked_over() {
+void daBtn_c::update_knocked_over()
+{
     m_anm_model.Advance();
     if (m_anm_model.Finished()) {
         if (m_is_king)
@@ -1189,9 +1301,10 @@ void daBtn_c::update_knocked_over() {
     m_pos.y += (m_is_king + 1) << 15;
 }
 
-int daBtn_c::is_clsn_out_of_range(int range) {
+int daBtn_c::is_clsn_out_of_range(int range)
+{
     Vector3 v;
-    daPly_c *player;
+    daPly_c* player;
     int dist;
     int y;
 
@@ -1230,13 +1343,14 @@ int daBtn_c::is_clsn_out_of_range(int range) {
     return 0;
 }
 
-void daBtn_c::update_model_and_shadow() {
+void daBtn_c::update_model_and_shadow()
+{
     Vector3 pos;
     Vector3 asr;
     int shadow_rad;
     int tilt_sin;
     int lean;
-    ModelBone *bone;
+    ModelBone* bone;
 
     matrix4_x3_from_rotation_xyz_ext(&m_anm_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
 
@@ -1276,14 +1390,29 @@ void daBtn_c::update_model_and_shadow() {
         return;
 
     if (m_is_king != 0) {
-        drop_shadow_scale_xyz(m_shadow_model, m_shadow_matrix, FX32_CONST(460), FX32_CONST(400), shadow_rad, BTN_SHADOW_ALPHA);
+        drop_shadow_scale_xyz(
+                m_shadow_model,
+                m_shadow_matrix,
+                FX32_CONST(460),
+                FX32_CONST(400),
+                shadow_rad,
+                BTN_SHADOW_ALPHA
+        );
     } else {
-        drop_shadow_scale_xyz(m_shadow_model, m_shadow_matrix, FX32_CONST(240), FX32_CONST(400), shadow_rad, BTN_SHADOW_ALPHA);
+        drop_shadow_scale_xyz(
+                m_shadow_model,
+                m_shadow_matrix,
+                FX32_CONST(240),
+                FX32_CONST(400),
+                shadow_rad,
+                BTN_SHADOW_ALPHA
+        );
     }
     return;
 }
 
-void daBtn_c::update_clsn_matrix() {
+void daBtn_c::update_clsn_matrix()
+{
     s16 a = (m_angle.x + m_body_pitch);
     int s;
     u8 n = m_is_king;
@@ -1320,7 +1449,8 @@ void daBtn_c::update_clsn_matrix() {
     m_moving_mesh_collider.Transform(m_mesh_matrix, m_body_yaw);
 }
 
-void daBtn_c::track_nearest_players() {
+void daBtn_c::track_nearest_players()
+{
     s16 min_angle;
     int min_dist, min_dist2;
     int dist;
@@ -1333,8 +1463,8 @@ void daBtn_c::track_nearest_players() {
     min_dist2 = BTN_DIST_NONE;
     min_dist = BTN_DIST_NONE;
     for (i = 0; i < BTN_NUM_PLAYERS; i++) {
-        daPly_c *player = m_players[i];
-        const Vector3 *p;
+        daPly_c* player = m_players[i];
+        const Vector3* p;
         if (player == 0)
             continue;
         p = &player->m_pos;
@@ -1360,7 +1490,8 @@ void daBtn_c::track_nearest_players() {
     m_target_angle = min_angle;
 }
 
-void daBtn_c::on_hit_by_mega_char(daPly_c &player) {
+void daBtn_c::on_hit_by_mega_char(daPly_c& player)
+{
     if (m_is_king != 0)
         return;
     if (m_death_state == ENEMY_DEATH_INVINCIBLE_CHAR)
@@ -1381,7 +1512,8 @@ void daBtn_c::on_hit_by_mega_char(daPly_c &player) {
         m_moving_mesh_collider.disable();
 }
 
-extern "C" void btn_get_body_center(Vector3 *out, daBtn_c *self) {
+extern "C" void btn_get_body_center(Vector3* out, daBtn_c* self)
+{
     out->x = self->m_pos.x;
     out->y = self->m_pos.y;
     out->z = self->m_pos.z;
@@ -1402,11 +1534,12 @@ extern "C" void btn_get_body_center(Vector3 *out, daBtn_c *self) {
     }
 }
 
-int daBtn_c::push_nearest_player() {
+int daBtn_c::push_nearest_player()
+{
     int v[6];
     int dist, rangle, idx, hc, hs, idx2, nx, nz;
-    daPly_c *player;
-    s32 *p;
+    daPly_c* player;
+    s32* p;
     s16 cosv, sinv, sin2, cos2;
     int a0, a1, a2, raw, ang;
     player = m_players[m_nearest_player];
@@ -1416,7 +1549,7 @@ int daBtn_c::push_nearest_player() {
     v[2] = p[2];
     if (v[1] > m_pos.y)
         return 0;
-    dist = ::vec3_horz_dist((const ::Vector3 *)v, &m_pos);
+    dist = ::vec3_horz_dist((const ::Vector3*)v, &m_pos);
     a0 = m_angle.y;
     a1 = m_body_yaw;
     a2 = m_target_angle;
@@ -1453,7 +1586,8 @@ int daBtn_c::push_nearest_player() {
     return 0;
 }
 
-s32 daBtn_c::on_aimed_at_with_egg() {
+s32 daBtn_c::on_aimed_at_with_egg()
+{
     int idx;
     if (m_is_king != 0) {
         idx = ((unsigned short)m_angle.x >> 4);
@@ -1463,17 +1597,19 @@ s32 daBtn_c::on_aimed_at_with_egg() {
     return FX_CosIdx(idx) * BTN_SMALL_BODY_TILT + FX32_CONST(36);
 }
 
-Vector3 daBtn_c::on_aimed_at_with_egg_return_vec() {
+Vector3 daBtn_c::on_aimed_at_with_egg_return_vec()
+{
     return vecret::btn_get_body_center(this);
 }
 
-int daBtn_c::enable_clsn_near_egg() {
+int daBtn_c::enable_clsn_near_egg()
+{
     Vector3 v;
 
     if (m_should_render == 0)
         return 0;
 
-    dActor_c *closest = closest_with_actor_id(ACTOR_YOSHI_EGG);
+    dActor_c* closest = closest_with_actor_id(ACTOR_YOSHI_EGG);
     if (closest) {
         v.x = m_pos.x;
         v.y = m_pos.y;
@@ -1489,17 +1625,19 @@ int daBtn_c::enable_clsn_near_egg() {
     return 0;
 }
 
-inline s32 daBtn_c::get_state() const {
+inline s32 daBtn_c::get_state() const
+{
     return m_state;
 }
 
-void daBtn_c::on_hit_by_egg(dActor_c *other) {
+void daBtn_c::on_hit_by_egg(dActor_c* other)
+{
     Vector3 v;
     s16 sinv, cosv;
     int ang;
 
     {
-        int *q = &other->m_prev_pos.x;
+        int* q = &other->m_prev_pos.x;
         v.x = q[0];
         v.y = q[1];
         v.z = q[2];
@@ -1514,7 +1652,8 @@ void daBtn_c::on_hit_by_egg(dActor_c *other) {
 
     if (AngleDiff(ang, (s16)(m_angle.y + m_body_yaw)) < DEG(84.375)) {
         int r1 = m_state;
-        if (!(r1 == STATE_WALKING || r1 == STATE_KING_WALKING || r1 == STATE_TURNING_BACK || r1 == STATE_WOBBLING)) {
+        if (!(r1 == STATE_WALKING || r1 == STATE_KING_WALKING || r1 == STATE_TURNING_BACK
+              || r1 == STATE_WOBBLING)) {
             if (r1 != STATE_WAITING)
                 return;
             if (m_is_king != 0) {
@@ -1539,7 +1678,8 @@ void daBtn_c::on_hit_by_egg(dActor_c *other) {
 
     {
         int r1 = m_state;
-        if (!(r1 == STATE_WALKING || r1 == STATE_KING_WALKING || r1 == STATE_TURNING_BACK || r1 == STATE_WOBBLING)) {
+        if (!(r1 == STATE_WALKING || r1 == STATE_KING_WALKING || r1 == STATE_TURNING_BACK
+              || r1 == STATE_WOBBLING)) {
             if (r1 != STATE_WAITING)
                 return;
             if (m_is_king != 0) {
@@ -1554,15 +1694,19 @@ void daBtn_c::on_hit_by_egg(dActor_c *other) {
         }
         {
             Vector3 pos;
-            int *q = &other->m_pos.x;
+            int* q = &other->m_pos.x;
             pos.x = q[0];
             pos.y = q[1];
             pos.z = q[2];
             spawn_coins(pos, 1, 0, 0);
         }
         m_horz_speed = 0;
-        m_anm_model.set_anim((BCAFile *)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS]->file_ptr, ANIM_PLAY_ONCE, FX32_ONE,
-                          0);
+        m_anm_model.set_anim(
+                (BCAFile*)s_battan_animation_files[m_is_king * BATTAN_NUM_ANIMS]->file_ptr,
+                ANIM_PLAY_ONCE,
+                FX32_ONE,
+                0
+        );
         m_anm_model.speed = FX32_CONST(4);
         m_state = STATE_KNOCKED_OVER;
         m_resume_pending = 1;

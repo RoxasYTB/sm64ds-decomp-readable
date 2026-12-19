@@ -48,13 +48,15 @@ extern "C" {
 extern void kill_player(void);
 }
 
-daWater_Tatumaki_c::~daWater_Tatumaki_c() {}
+daWater_Tatumaki_c::~daWater_Tatumaki_c()
+{ }
 
-int daWater_Tatumaki_c::state_drag() {
+int daWater_Tatumaki_c::state_drag()
+{
     Vector3 target;
     Vector3 offset;
     Vector3 player_pos;
-    daPly_c *player;
+    daPly_c* player;
 
     target.x = 0;
     target.y = 0;
@@ -88,7 +90,7 @@ int daWater_Tatumaki_c::state_drag() {
             player->m_angle.z = 0;
         }
         {
-            const Vector3 &p = player->m_pos;
+            const Vector3& p = player->m_pos;
             player_pos = p;
             if (this->m_center.y > player_pos.y) {
                 if (this->m_player_killed == 0) {
@@ -101,10 +103,11 @@ int daWater_Tatumaki_c::state_drag() {
     return 1;
 }
 
-int daWater_Tatumaki_c::init_state_drag() {
-    daPly_c *player = this->closest_player();
+int daWater_Tatumaki_c::init_state_drag()
+{
+    daPly_c* player = this->closest_player();
     if (player) {
-        const Vector3 *player_pos = &player->m_pos;
+        const Vector3* player_pos = &player->m_pos;
         Vector3 pos;
         pos.x = player_pos->x;
         pos.y = player_pos->y;
@@ -122,12 +125,13 @@ int daWater_Tatumaki_c::init_state_drag() {
     return 1;
 }
 
-int daWater_Tatumaki_c::state_spin() {
-    daPly_c *player = this->closest_player();
+int daWater_Tatumaki_c::state_spin()
+{
+    daPly_c* player = this->closest_player();
     if (player != 0) {
         Vector3 pos;
         {
-            const Vector3 *player_pos = &player->m_pos;
+            const Vector3* player_pos = &player->m_pos;
             pos = *player_pos;
         }
 
@@ -158,13 +162,14 @@ int daWater_Tatumaki_c::state_spin() {
                 out.y = 0;
                 out.z = 0;
 
-                matrix4_x3_from_rotation_y(&g_scratch_mtx,
-                                        (short)(this->horz_angle_to_c_player() + HALF_TURN));
+                matrix4_x3_from_rotation_y(
+                        &g_scratch_mtx, (short)(this->horz_angle_to_c_player() + HALF_TURN)
+                );
                 matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, PULL_TILT);
                 MTX_MultVec43(&pull, &g_scratch_mtx, &out);
 
                 {
-                    const Vector3 *player_pos = &player->m_pos;
+                    const Vector3* player_pos = &player->m_pos;
                     pull = *player_pos;
                 }
                 pull.x += out.x;
@@ -179,19 +184,22 @@ int daWater_Tatumaki_c::state_spin() {
     return 1;
 }
 
-int daWater_Tatumaki_c::init_state_spin() {
+int daWater_Tatumaki_c::init_state_spin()
+{
     return 1;
 }
 
-int daWater_Tatumaki_c::set_state(const State *state) {
+int daWater_Tatumaki_c::set_state(const State* state)
+{
     m_state = state;
-    const State *s = m_state;
+    const State* s = m_state;
     if (s->enter == 0)
         return 1;
     return (this->*s->enter)();
 }
 
-void daWater_Tatumaki_c::update_model_matrix() {
+void daWater_Tatumaki_c::update_model_matrix()
+{
     Vector3 pos;
     vec3_asr(&pos, &m_pos, WATER_TATUMAKI_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, pos.x, pos.y, pos.z);
@@ -199,21 +207,25 @@ void daWater_Tatumaki_c::update_model_matrix() {
     m_anm_model.mat4x3 = g_scratch_mtx;
 }
 
-int daWater_Tatumaki_c::cleanup_resources() {
+int daWater_Tatumaki_c::cleanup_resources()
+{
     g_water_tatumaki_model_file.Release();
     g_water_tatumaki_animation_file.Release();
     return 1;
 }
 
-void daWater_Tatumaki_c::on_pending_destroy() {}
+void daWater_Tatumaki_c::on_pending_destroy()
+{ }
 
-int daWater_Tatumaki_c::Render() {
+int daWater_Tatumaki_c::Render()
+{
     m_texture_transformer.Update(m_anm_model.data);
     m_anm_model.Render(0);
     return 1;
 }
 
-int daWater_Tatumaki_c::Behavior() {
+int daWater_Tatumaki_c::Behavior()
+{
     dec_if_above0_short(&m_state_timer);
     if (m_state->execute != 0) {
         (this->*m_state->execute)();
@@ -234,13 +246,14 @@ int daWater_Tatumaki_c::Behavior() {
     return 1;
 }
 
-int daWater_Tatumaki_c::init_resources() {
-    BMDFile *model = dExtSimpleModel_c::load_file(g_water_tatumaki_model_file);
+int daWater_Tatumaki_c::init_resources()
+{
+    BMDFile* model = dExtSimpleModel_c::load_file(g_water_tatumaki_model_file);
     m_anm_model.set_file(model, 1, -1);
 
     dExtFrameCtrl_c::load_file(g_water_tatumaki_animation_file);
 
-    BMDFile *loaded_model = (BMDFile *)g_water_tatumaki_model_file.file_ptr;
+    BMDFile* loaded_model = (BMDFile*)g_water_tatumaki_model_file.file_ptr;
     dExtAnmTexSRT_c::prepare(*loaded_model, s_whirlpool_bta);
     m_texture_transformer.set_file(s_whirlpool_bta, ANIM_LOOP, kAnimSpeed, 0);
 
@@ -252,13 +265,14 @@ int daWater_Tatumaki_c::init_resources() {
     m_center.z = m_pos.z;
     m_center.y -= FUNNEL_DEPTH;
 
-    m_anm_model.set_anim((BCAFile *)g_water_tatumaki_animation_file.file_ptr, ANIM_LOOP, kAnimSpeed, 0);
+    m_anm_model.set_anim((BCAFile*)g_water_tatumaki_animation_file.file_ptr, ANIM_LOOP, kAnimSpeed, 0);
 
     set_state(&s_spin_state);
     return 1;
 }
 
-daWater_Tatumaki_c *da_water_tatumaki_c_class_init() {
+daWater_Tatumaki_c* da_water_tatumaki_c_class_init()
+{
     return new daWater_Tatumaki_c();
 }
 
@@ -274,11 +288,6 @@ daWater_Tatumaki_c::State s_drag_state = {
     &daWater_Tatumaki_c::state_drag,
 };
 
-extern "C" SpawnInfo<daWater_Tatumaki_c> g_profile_water_tatumaki = {da_water_tatumaki_c_class_init,
-                                                                     246,
-                                                                     104,
-                                                                     0x00000002,
-                                                                     0x01000000,
-                                                                     0x01000000,
-                                                                     0x01000000,
-                                                                     0x01000000};
+extern "C" SpawnInfo<daWater_Tatumaki_c> g_profile_water_tatumaki = {
+    da_water_tatumaki_c_class_init, 246, 104, 0x00000002, 0x01000000, 0x01000000, 0x01000000, 0x01000000
+};

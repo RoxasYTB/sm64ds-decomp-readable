@@ -8,7 +8,8 @@
 struct daObjKumo_c : dActor_c {
     dExtSimpleModel_c m_model;
 
-    virtual ~daObjKumo_c() {}
+    virtual ~daObjKumo_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();

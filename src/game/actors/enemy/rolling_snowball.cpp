@@ -16,27 +16,41 @@
 extern ModelFile g_snow_ball_model_file;
 extern DaSnowballStateRec s_snowball_state;
 
-void play_bank3_sound_at_position(unsigned int a0, const Vector3 *a1);
+void play_bank3_sound_at_position(unsigned int a0, const Vector3* a1);
 
-daSnowball_c::~daSnowball_c() {}
+daSnowball_c::~daSnowball_c()
+{ }
 
-enum SnowballBool { SNOWBALL_FALSE, SNOWBALL_TRUE };
+enum SnowballBool {
+    SNOWBALL_FALSE,
+    SNOWBALL_TRUE
+};
 
-enum { ACTOR_ID_PLAYER = 191 };
+enum {
+    ACTOR_ID_PLAYER = 191
+};
 
-enum { PTCL_SNOWBALL_BURST = 0x11c };
+enum {
+    PTCL_SNOWBALL_BURST = 0x11c
+};
 
-enum { SND3_SNOWBALL_BURST = 0x3c };
+enum {
+    SND3_SNOWBALL_BURST = 0x3c
+};
 
 enum {
     SNOWBALL_CC_FLAGS = 0x200004,
     SNOWBALL_CC_VULN = 0x40010
 };
 
-enum { snowball_hit_bit_0x_10 = 0x10, snowball_hit_bit_0x_40000 = 0x40000 };
+enum {
+    snowball_hit_bit_0x_10 = 0x10,
+    snowball_hit_bit_0x_40000 = 0x40000
+};
 
-void daSnowball_c::handle_contact() {
-    dActor_c *other;
+void daSnowball_c::handle_contact()
+{
+    dActor_c* other;
     int flags;
     unsigned int id = md_cc_ac_c.other_owner;
     if (id == 0)
@@ -53,7 +67,7 @@ void daSnowball_c::handle_contact() {
     {
         SnowballBool eq = (SnowballBool)(other->actorID == ACTOR_ID_PLAYER);
         if (eq != SNOWBALL_FALSE) {
-            daPly_c *player = static_cast<daPly_c *>(other);
+            daPly_c* player = static_cast<daPly_c*>(other);
             if (player->m_is_vanish != 0)
                 return;
             if (player->m_is_metal == 1) {
@@ -76,7 +90,8 @@ void daSnowball_c::handle_contact() {
     }
 }
 
-int daSnowball_c::State0() {
+int daSnowball_c::State0()
+{
     if (this->m_reached_spawn_y == 0 && this->m_terminal_velocity == -FX32_CONST(60)) {
         if (this->m_spawn_pos.y > this->m_pos.y) {
             this->m_speed.y = 0;
@@ -95,21 +110,24 @@ int daSnowball_c::State0() {
     return 1;
 }
 
-int daSnowball_c::init_state0() {
+int daSnowball_c::init_state0()
+{
     this->m_reached_spawn_y = 0;
     this->m_state_timer = SNOWBALL_INIT_STATE0_STATE_TIMER_FRAMES;
     return 1;
 }
 
-int daSnowball_c::set_state(DaSnowballStateRec *p) {
+int daSnowball_c::set_state(DaSnowballStateRec* p)
+{
     m_state_rec = p;
-    DaSnowballStateRec *q = m_state_rec;
+    DaSnowballStateRec* q = m_state_rec;
     if (q->enter == 0)
         return 1;
     return (this->*(q->enter))();
 }
 
-void daSnowball_c::update_model_matrix() {
+void daSnowball_c::update_model_matrix()
+{
     Vector3 v;
     vec3_asr(&v, &m_pos, SNOWBALL_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
@@ -117,21 +135,25 @@ void daSnowball_c::update_model_matrix() {
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-int daSnowball_c::cleanup_resources() {
+int daSnowball_c::cleanup_resources()
+{
     g_snow_ball_model_file.Release();
     return 1;
 }
 
-void daSnowball_c::on_pending_destroy() {}
+void daSnowball_c::on_pending_destroy()
+{ }
 
-int daSnowball_c::Render() {
+int daSnowball_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daSnowball_c::Behavior() {
+int daSnowball_c::Behavior()
+{
     dec_if_above0_short(&m_state_timer);
-    DaSnowballStateRec *rec = m_state_rec;
+    DaSnowballStateRec* rec = m_state_rec;
     if (rec->update != 0)
         (this->*(rec->update))();
     int v = m_speed.y + m_vert_accel;
@@ -146,14 +168,15 @@ int daSnowball_c::Behavior() {
     m_angle.y = m_prev_angle.y;
     update_model_matrix();
     md_cc_ac_c.clear();
-    daPly_c *player = closest_player();
+    daPly_c* player = closest_player();
     if (player != 0 && player->m_is_vanish == 0)
         md_cc_ac_c.Update();
     return 1;
 }
 
-int daSnowball_c::init_resources() {
-    BMDFile *file = dExtSimpleModel_c::load_file(g_snow_ball_model_file);
+int daSnowball_c::init_resources()
+{
+    BMDFile* file = dExtSimpleModel_c::load_file(g_snow_ball_model_file);
     if (m_model.set_file(file, 1, -1) == 0)
         return 0;
 
@@ -174,7 +197,8 @@ int daSnowball_c::init_resources() {
     return 1;
 }
 
-daSnowball_c *da_snowball_c_class_init() {
+daSnowball_c* da_snowball_c_class_init()
+{
     return new daSnowball_c();
 }
 

@@ -7,13 +7,14 @@
 extern "C" {
 #endif
 
-void GX_SendFifo48B(const void *, void *);
+void GX_SendFifo48B(const void*, void*);
 
 #ifdef __cplusplus
 }
 #endif
 
-static inline void GX_SendFifo36B(const void *pSrc, void *pDest) {
+static inline void GX_SendFifo36B(const void* pSrc, void* pDest)
+{
     MI_Copy36B(pSrc, pDest);
 }
 

@@ -5,7 +5,7 @@
 
 struct daBookGen_c : dActor_c {
     u16 m_spawn_timer;
-    u8  pad_0d6[0x2];
+    u8 pad_0d6[0x2];
 
     virtual ~daBookGen_c();
 
@@ -14,7 +14,6 @@ struct daBookGen_c : dActor_c {
     virtual int Behavior();
 };
 
-typedef char DaBookGenCSizeMustBe0xd8[
-    sizeof(daBookGen_c) == 0xd8 ? 1 : -1];
+typedef char DaBookGenCSizeMustBe0xd8[sizeof(daBookGen_c) == 0xd8 ? 1 : -1];
 
 #endif

@@ -12,7 +12,7 @@ struct daObjPile_c : dBgActor_c {
     s16 m_prev_angle;
     u8 pad_32a[2];
 
-    dActor_c *m_linked_tag;
+    dActor_c* m_linked_tag;
 
     virtual ~daObjPile_c();
 
@@ -21,8 +21,8 @@ struct daObjPile_c : dBgActor_c {
     virtual s32 init_resources();
     virtual s32 Behavior();
 
-    void on_ground_pounded(dActor_c &other);
-    void on_hit_by_mega_char(daPly_c &player);
+    void on_ground_pounded(dActor_c& other);
+    void on_hit_by_mega_char(daPly_c& player);
 
     void notify_tag_pile_gone();
     void sink(int flag);

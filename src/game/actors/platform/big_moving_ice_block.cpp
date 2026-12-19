@@ -14,21 +14,24 @@ enum DaObjEwmIceBlockCAssetId {
 #define OBJ_EWM_ICE_BLOCK_CLSN_SCALE 0x199
 
 struct EwmIceFileTable {
-    SharedFilePtr *model;
-    SharedFilePtr *collision;
-    CLPSBlock *clps;
+    SharedFilePtr* model;
+    SharedFilePtr* collision;
+    CLPSBlock* clps;
 };
 extern EwmIceFileTable s_ewm_ice_block_files;
 extern "C" {
-extern void hold_d_a_obj_ewm_ice_block(dBgW_KcMbg *self, void *kcl, const Matrix4x3 *mtx, int scale,
-                                       short angle, void *clps);
+extern void hold_d_a_obj_ewm_ice_block(
+        dBgW_KcMbg* self, void* kcl, const Matrix4x3* mtx, int scale, short angle, void* clps
+);
 }
 
 #pragma defer_codegen off
 
-daObjEwmIceBlock_c::~daObjEwmIceBlock_c() {}
+daObjEwmIceBlock_c::~daObjEwmIceBlock_c()
+{ }
 
-int daObjEwmIceBlock_c::cleanup_resources() {
+int daObjEwmIceBlock_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     s_ewm_ice_block_files.model->Release();
@@ -36,12 +39,14 @@ int daObjEwmIceBlock_c::cleanup_resources() {
     return 1;
 }
 
-int daObjEwmIceBlock_c::Render() {
-    m_model.Render((const Vector3 *)0);
+int daObjEwmIceBlock_c::Render()
+{
+    m_model.Render((const Vector3*)0);
     return 1;
 }
 
-int daObjEwmIceBlock_c::Behavior() {
+int daObjEwmIceBlock_c::Behavior()
+{
     Vector3 prev;
     Vector3 node;
     Vector3 diff;
@@ -114,12 +119,18 @@ int daObjEwmIceBlock_c::Behavior() {
     return 1;
 }
 
-int daObjEwmIceBlock_c::init_resources() {
+int daObjEwmIceBlock_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(*s_ewm_ice_block_files.model), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*s_ewm_ice_block_files.collision), m_clsn_mat, OBJ_EWM_ICE_BLOCK_CLSN_SCALE,
-                          m_angle.y, *s_ewm_ice_block_files.clps);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*s_ewm_ice_block_files.collision),
+            m_clsn_mat,
+            OBJ_EWM_ICE_BLOCK_CLSN_SCALE,
+            m_angle.y,
+            *s_ewm_ice_block_files.clps
+    );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_path.from_id(param1 & OBJ_EWM_ICE_BLOCK_PARAM_PATH_ID_MASK);
     m_path_dir = 1;
@@ -127,7 +138,8 @@ int daObjEwmIceBlock_c::init_resources() {
     return 1;
 }
 
-daObjEwmIceBlock_c *da_obj_ewm_ice_block_c_class_init() {
+daObjEwmIceBlock_c* da_obj_ewm_ice_block_c_class_init()
+{
     return new daObjEwmIceBlock_c();
 }
 

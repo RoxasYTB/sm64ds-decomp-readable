@@ -26,25 +26,25 @@ struct dBgW_KcMbg : dBgW_Kc {
     virtual ~dBgW_KcMbg();
     virtual void virtual08();
 
-    virtual void get_normal(s16 tri_id, Vector3 &res);
-    virtual void get_triangle_origin(s16 tri_id, Vector3 &res);
-    virtual int detect_clsn(dBgCh_Gnd &ray);
-    virtual int detect_clsn(dBgCh_Lin &ray);
-    virtual int detect_clsn(dBgCh_SphCrr &sphere);
-    virtual int transform_pos(const Vector3 &pos, Vector3 &res);
+    virtual void get_normal(s16 tri_id, Vector3& res);
+    virtual void get_triangle_origin(s16 tri_id, Vector3& res);
+    virtual int detect_clsn(dBgCh_Gnd& ray);
+    virtual int detect_clsn(dBgCh_Lin& ray);
+    virtual int detect_clsn(dBgCh_SphCrr& sphere);
+    virtual int transform_pos(const Vector3& pos, Vector3& res);
     virtual s16 get_angular_vel_y();
-    virtual void get_velocity(Vector3 &res);
+    virtual void get_velocity(Vector3& res);
 
     dBgW_KcMbg();
 
-    void set_file(KCLFile *file, const Matrix4x3 &mat, fx32 scale, s16 ang_y, CLPSBlock &clps);
-    void Transform(const Matrix4x3 &mat, s16 ang_y);
+    void set_file(KCLFile* file, const Matrix4x3& mat, fx32 scale, s16 ang_y, CLPSBlock& clps);
+    void Transform(const Matrix4x3& mat, s16 ang_y);
 
-    void world_to_local_position(const Vector3 &, Vector3 &);
-    void local_to_world_position(const Vector3 &, Vector3 &);
-    void world_to_local_direction(const VecFx32 &, Vector3 &);
+    void world_to_local_position(const Vector3&, Vector3&);
+    void local_to_world_position(const Vector3&, Vector3&);
+    void world_to_local_direction(const VecFx32&, Vector3&);
 
-    void local_to_world_direction(const Vector3 &, Vector3 &);
+    void local_to_world_direction(const Vector3&, Vector3&);
 
     void set_filter_by_move_dir();
 };

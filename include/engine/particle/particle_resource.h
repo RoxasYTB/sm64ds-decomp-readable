@@ -13,7 +13,6 @@ typedef struct ParticleResourceHeader {
     u8 pad_1c[4];
 } ParticleResourceHeader;
 
-typedef char
-    ParticleResourceHeaderSizeMustBe0x20[sizeof(ParticleResourceHeader) == 0x20 ? 1 : -1];
+typedef char ParticleResourceHeaderSizeMustBe0x20[sizeof(ParticleResourceHeader) == 0x20 ? 1 : -1];
 
 #endif

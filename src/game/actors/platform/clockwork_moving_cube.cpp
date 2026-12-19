@@ -33,35 +33,45 @@ struct LiftMotion {
     u16 move_timer;
 };
 extern const LiftMotion s_ct_mecha08_lift_motions[4][2] = {
-    {{0xb000, 0x14}, {-0x9000, 0x1e}},
-    {{0x12000, 0xf}, {-0xb000, 0xf}},
-    {{0xb000, 0x14}, {-0x9000, 0x0}},
-    {{0x0, 0x0}, {0x0, 0x0}},
+    { { 0xb000, 0x14 }, { -0x9000, 0x1e } },
+    { { 0x12000, 0xf }, { -0xb000, 0xf } },
+    { { 0xb000, 0x14 }, { -0x9000, 0x0 } },
+    { { 0x0, 0x0 }, { 0x0, 0x0 } },
 };
 extern u8 g_level_entry_band;
 
-static inline int is_in_range(s32 v, s32 lo, s32 hi) {
+static inline int is_in_range(s32 v, s32 lo, s32 hi)
+{
     return v >= lo && v <= hi;
 }
 
-static inline s32 Clamp(s32 v, s32 lo, s32 hi) {
+static inline s32 Clamp(s32 v, s32 lo, s32 hi)
+{
     return v < lo ? lo : (v > hi ? hi : v);
 }
 
-daObjCtMecha08_c *da_obj_ct_mecha08_c_class_init_ct_mecha08_a() {
+daObjCtMecha08_c* da_obj_ct_mecha08_c_class_init_ct_mecha08_a()
+{
     return new daObjCtMecha08_c();
 }
 
-daObjCtMecha08_c *da_obj_ct_mecha08_c_class_init_ct_mecha08_b() {
+daObjCtMecha08_c* da_obj_ct_mecha08_c_class_init_ct_mecha08_b()
+{
     return new daObjCtMecha08_c();
 }
 
-int daObjCtMecha08_c::init_resources() {
+int daObjCtMecha08_c::init_resources()
+{
     m_model.set_file(dExtSimpleModel_c::load_file(g_ct_mecha_obj08_a_model_file), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(g_ct_mecha_obj08_a_collision_file), m_clsn_mat, OBJ_CT_MECHA08_CLSN_SCALE, m_angle.y,
-                          s_obj_ct_mecha08_clps);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(g_ct_mecha_obj08_a_collision_file),
+            m_clsn_mat,
+            OBJ_CT_MECHA08_CLSN_SCALE,
+            m_angle.y,
+            s_obj_ct_mecha08_clps
+    );
 
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
@@ -75,7 +85,8 @@ int daObjCtMecha08_c::init_resources() {
     return 1;
 }
 
-int daObjCtMecha08_c::Behavior() {
+int daObjCtMecha08_c::Behavior()
+{
     if (g_level_entry_band == CLOCK_SETTING_STOPPED) {
         m_pos.y = m_home_pos.y + LIFT_TRAVEL;
         update_model_pos_and_rot_y();
@@ -100,7 +111,8 @@ int daObjCtMecha08_c::Behavior() {
                 m_speed.y = s_ct_mecha08_lift_motions[setting][d].vert_speed;
                 if (g_level_entry_band == CLOCK_SETTING_RANDOM) {
                     u32 rnd = random_int_internal(&g_actor_rng.value);
-                    m_move_timer = (u16)((rnd % OBJ_CT_MECHA08_TIMER_STEPS) * OBJ_CT_MECHA08_TIMER_STEP_FRAMES + OBJ_CT_MECHA08_TIMER_MIN_FRAMES);
+                    m_move_timer = (u16)((rnd % OBJ_CT_MECHA08_TIMER_STEPS) * OBJ_CT_MECHA08_TIMER_STEP_FRAMES
+                                         + OBJ_CT_MECHA08_TIMER_MIN_FRAMES);
                 }
             }
         }
@@ -112,12 +124,14 @@ int daObjCtMecha08_c::Behavior() {
     return 1;
 }
 
-int daObjCtMecha08_c::Render() {
+int daObjCtMecha08_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjCtMecha08_c::cleanup_resources() {
+int daObjCtMecha08_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     g_ct_mecha_obj08_a_model_file.Release();

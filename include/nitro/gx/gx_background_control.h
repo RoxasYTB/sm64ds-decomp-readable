@@ -158,33 +158,35 @@
 extern "C" {
 #endif
 
-void *G2_GetBG0ScrPtr(void);
-void *G2S_GetBG0ScrPtr(void);
-void *G2_GetBG1ScrPtr(void);
-void *G2S_GetBG1ScrPtr(void);
-void *G2_GetBG2ScrPtr(void);
-void *G2S_GetBG2ScrPtr(void);
-void *G2_GetBG3ScrPtr(void);
-void *G2S_GetBG3ScrPtr(void);
-void *G2_GetBG0CharPtr(void);
-void *G2S_GetBG0CharPtr(void);
-void *G2_GetBG1CharPtr(void);
-void *G2S_GetBG1CharPtr(void);
-void *G2_GetBG2CharPtr(void);
-void *G2S_GetBG2CharPtr(void);
-void *G2_GetBG3CharPtr(void);
-void *G2S_GetBG3CharPtr(void);
+void* G2_GetBG0ScrPtr(void);
+void* G2S_GetBG0ScrPtr(void);
+void* G2_GetBG1ScrPtr(void);
+void* G2S_GetBG1ScrPtr(void);
+void* G2_GetBG2ScrPtr(void);
+void* G2S_GetBG2ScrPtr(void);
+void* G2_GetBG3ScrPtr(void);
+void* G2S_GetBG3ScrPtr(void);
+void* G2_GetBG0CharPtr(void);
+void* G2S_GetBG0CharPtr(void);
+void* G2_GetBG1CharPtr(void);
+void* G2S_GetBG1CharPtr(void);
+void* G2_GetBG2CharPtr(void);
+void* G2S_GetBG2CharPtr(void);
+void* G2_GetBG3CharPtr(void);
+void* G2S_GetBG3CharPtr(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-static inline void *G2_GetOBJCharPtr(void) {
-    return (void *)HW_OBJ_VRAM;
+static inline void* G2_GetOBJCharPtr(void)
+{
+    return (void*)HW_OBJ_VRAM;
 }
 
-static inline void *G2S_GetOBJCharPtr(void) {
-    return (void *)HW_DB_OBJ_VRAM;
+static inline void* G2S_GetOBJCharPtr(void)
+{
+    return (void*)HW_DB_OBJ_VRAM;
 }
 
 #endif

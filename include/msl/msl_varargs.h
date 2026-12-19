@@ -1,7 +1,7 @@
 #ifndef MSL_STDARG_H
 #define MSL_STDARG_H
 
-typedef char *va_list;
+typedef char* va_list;
 
 #define __fourbytealign(n) ((((unsigned long)(n)) + 3U) & ~3U)
 #define __va_start(parm) ((va_list)((char *)((unsigned long)(&parm) & ~3U) + __fourbytealign(sizeof(parm))))

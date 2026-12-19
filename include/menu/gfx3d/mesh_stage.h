@@ -26,7 +26,7 @@ void mesh_scene_update(void);
 }
 #endif
 
-void mesh_scene_bind_swing(Ov007Camera *camera, int idx);
+void mesh_scene_bind_swing(Ov007Camera* camera, int idx);
 void mesh_scene_draw(void);
 void mesh_scene_poke(int x, int y, int strength);
 

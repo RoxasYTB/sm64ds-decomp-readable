@@ -15,7 +15,8 @@ extern "C" {
 extern int DisableIrqGetPrevious(void);
 extern int DisableFiqGetPrevious(void);
 
-int Isd_TryLockCartridge(int *out) {
+int Isd_TryLockCartridge(int* out)
+{
     int irq = DisableIrqGetPrevious();
     int fiq = DisableFiqGetPrevious();
     int locked = 0;

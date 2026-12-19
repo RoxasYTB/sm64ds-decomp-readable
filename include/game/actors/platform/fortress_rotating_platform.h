@@ -5,7 +5,8 @@
 #include "game/actors/platform/turntable.h"
 
 struct daObjBk_Ukisima_c : daObjKaitendai_c {
-    virtual ~daObjBk_Ukisima_c() {}
+    virtual ~daObjBk_Ukisima_c()
+    { }
     virtual s32 cleanup_resources();
     virtual s32 init_resources();
 };

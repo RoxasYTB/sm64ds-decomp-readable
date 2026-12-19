@@ -28,16 +28,16 @@ struct daObjPowerUpItem_c : dActor_c {
 
     u16 m_wobble_angle;
 
-    u8  m_life_timer;
-    u8  m_wobble_timer;
+    u8 m_life_timer;
+    u8 m_wobble_timer;
 
     virtual ~daObjPowerUpItem_c();
 
-    virtual s32  init_resources();
-    virtual s32  cleanup_resources();
-    virtual s32  Behavior();
-    virtual s32  Render();
-    virtual s32  on_yoshi_try_eat();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
+    virtual s32 Behavior();
+    virtual s32 Render();
+    virtual s32 on_yoshi_try_eat();
 
     void begin_launched();
     void state_launched();

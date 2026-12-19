@@ -7,20 +7,21 @@
 
 #define CARD_PROGRAM_RETRIES 10
 
-struct CardBackupSpec *gCurrentBackupSpec;
+struct CardBackupSpec* gCurrentBackupSpec;
 unsigned int sCurrentBackupAddrWidth;
 unsigned int sCardBackupUnused[6];
 
-void CARDi_WriteAndVerifyBackupCore(CARDiCommon *p);
-void CARDi_ReadBackupCore(CARDiCommon *p);
-void CARDi_IdentifyBackupCore(CARDiCommon *p);
-struct CardBackupSpec *CARDi_FindBackupSpec(int arg);
+void CARDi_WriteAndVerifyBackupCore(CARDiCommon* p);
+void CARDi_ReadBackupCore(CARDiCommon* p);
+void CARDi_IdentifyBackupCore(CARDiCommon* p);
+struct CardBackupSpec* CARDi_FindBackupSpec(int arg);
 void CARDi_SelectBackupSpec(int arg);
 extern const struct CardBackupSpec sBackupSpecTable[];
 
-void CARDi_EndTask(CARDiCommon *p) {
+void CARDi_EndTask(CARDiCommon* p)
+{
     MIDmaCallback callback = p->callback;
-    void *arg = p->callback_arg;
+    void* arg = p->callback_arg;
     OSIntrMode mask = OS_DisableInterrupts();
     p->flag &= ~(CARD_STAT_BUSY | CARD_STAT_TASK);
     OS_WakeupThread(&p->busy_q);
@@ -33,13 +34,15 @@ void CARDi_EndTask(CARDiCommon *p) {
     }
 }
 
-void CARDi_IdentifyBackupCore(CARDiCommon *p) {
+void CARDi_IdentifyBackupCore(CARDiCommon* p)
+{
     p->cmd->type = CARD_GetCurrentBackupType();
     CARDi_Request(p, CARD_REQ_IDENTIFY, 1);
     CARDi_EndTask(p);
 }
 
-void CARDi_ReadBackupCore(CARDiCommon *p) {
+void CARDi_ReadBackupCore(CARDiCommon* p)
+{
     u32 len;
 
     do {
@@ -52,7 +55,7 @@ void CARDi_ReadBackupCore(CARDiCommon *p) {
         p->cmd->len = len;
         if (!CARDi_Request(p, CARD_REQ_READ_BACKUP, 1))
             break;
-        MI_CpuCopy8(p->backup_cache_page_buf, (void *)p->dst, len);
+        MI_CpuCopy8(p->backup_cache_page_buf, (void*)p->dst, len);
         p->src += len;
         p->dst += len;
         p->len -= len;
@@ -61,12 +64,13 @@ void CARDi_ReadBackupCore(CARDiCommon *p) {
     CARDi_EndTask(p);
 }
 
-void CARDi_WriteAndVerifyBackupCore(CARDiCommon *p) {
+void CARDi_WriteAndVerifyBackupCore(CARDiCommon* p)
+{
     do {
         u32 len = p->len;
         if (len > sizeof(p->backup_cache_page_buf))
             len = sizeof(p->backup_cache_page_buf);
-        MI_CpuCopy8((const void *)p->src, p->backup_cache_page_buf, len);
+        MI_CpuCopy8((const void*)p->src, p->backup_cache_page_buf, len);
         DC_FlushRange(p->backup_cache_page_buf, len);
         DC_WaitWriteBufferEmpty();
         p->cmd->src = (u32)p->backup_cache_page_buf;
@@ -83,8 +87,9 @@ void CARDi_WriteAndVerifyBackupCore(CARDiCommon *p) {
     CARDi_EndTask(p);
 }
 
-int CARDi_ReadBackup(u32 src, void *dst, u32 len, MIDmaCallback callback, void *arg, int is_async) {
-    CARDiCommon *const p = &cardi_common;
+int CARDi_ReadBackup(u32 src, void* dst, u32 len, MIDmaCallback callback, void* arg, int is_async)
+{
+    CARDiCommon* const p = &cardi_common;
 
     {
         OSIntrMode mask = OS_DisableInterrupts();
@@ -108,9 +113,11 @@ int CARDi_ReadBackup(u32 src, void *dst, u32 len, MIDmaCallback callback, void *
     return p->cmd->result == CARD_RESULT_SUCCESS;
 }
 
-int CARDi_WriteAndVerifyBackup(u32 dst, const void *src, u32 len, MIDmaCallback callback, void *arg,
-                  int is_async) {
-    CARDiCommon *const p = &cardi_common;
+int CARDi_WriteAndVerifyBackup(
+        u32 dst, const void* src, u32 len, MIDmaCallback callback, void* arg, int is_async
+)
+{
+    CARDiCommon* const p = &cardi_common;
 
     {
         OSIntrMode mask = OS_DisableInterrupts();
@@ -134,16 +141,19 @@ int CARDi_WriteAndVerifyBackup(u32 dst, const void *src, u32 len, MIDmaCallback 
     return p->cmd->result == CARD_RESULT_SUCCESS;
 }
 
-int CARD_GetCurrentBackupType(void) {
+int CARD_GetCurrentBackupType(void)
+{
     return gCurrentBackupSpec->type;
 }
 
-u32 CARD_GetBackupTotalSize(void) {
+u32 CARD_GetBackupTotalSize(void)
+{
     return gCurrentBackupSpec->totalSize;
 }
 
-void CARD_IdentifyBackup(int type) {
-    CARDiCommon *const p = &cardi_common;
+void CARD_IdentifyBackup(int type)
+{
+    CARDiCommon* const p = &cardi_common;
 
     {
         OSIntrMode mask = OS_DisableInterrupts();
@@ -160,11 +170,12 @@ void CARD_IdentifyBackup(int type) {
     CARDi_IdentifyBackupCore(p);
 }
 
-struct CardBackupSpec *CARDi_FindBackupSpec(int arg) {
-    const struct CardBackupSpec *p = sBackupSpecTable;
+struct CardBackupSpec* CARDi_FindBackupSpec(int arg)
+{
+    const struct CardBackupSpec* p = sBackupSpecTable;
     for (;;) {
         if (p->type == arg) {
-            return (struct CardBackupSpec *)p;
+            return (struct CardBackupSpec*)p;
         }
         if (p->type == 0) {
             return 0;
@@ -173,20 +184,20 @@ struct CardBackupSpec *CARDi_FindBackupSpec(int arg) {
     }
 }
 
-void CARDi_SelectBackupSpec(int arg) {
-    struct CardBackupSpec *p = CARDi_FindBackupSpec(arg);
+void CARDi_SelectBackupSpec(int arg)
+{
+    struct CardBackupSpec* p = CARDi_FindBackupSpec(arg);
     gCurrentBackupSpec = p;
     sCurrentBackupAddrWidth = p->addrWidth;
 }
 
 const struct CardBackupSpec sBackupSpecTable[] = {
-    {0x00000901, 0x00000200, {0x00, 0x02, 0x00, 0x00, 0x10, 0x00}, 0x0001, {0x4f}},
-    {0x00000d01, 0x00002000, {0x00, 0x20, 0x00, 0x00, 0x20, 0x00}, 0x0002, {0x4f}},
-    {0x00001202,
-     0x00040000,
-     {0x00, 0x00, 0x01, 0x00, 0x00, 0x01},
-     0x0003,
-     {0x4f, 0,    0,    0,    0x8a, 0x01, 0,    0,    0x70, 0x12, 0,
-      0,    0x98, 0x34, 0x01, 0,    0x98, 0x34, 0x01, 0,    0x70, 0x12}},
-    {0},
+    { 0x00000901, 0x00000200, { 0x00, 0x02, 0x00, 0x00, 0x10, 0x00 }, 0x0001, { 0x4f } },
+    { 0x00000d01, 0x00002000, { 0x00, 0x20, 0x00, 0x00, 0x20, 0x00 }, 0x0002, { 0x4f } },
+    { 0x00001202, 0x00040000, { 0x00, 0x00, 0x01, 0x00, 0x00, 0x01 }, 0x0003, { 0x4f, 0,    0,    0,    0x8a,
+                                                                                0x01, 0,    0,    0x70, 0x12,
+                                                                                0,    0,    0x98, 0x34, 0x01,
+                                                                                0,    0x98, 0x34, 0x01, 0,
+                                                                                0x70, 0x12 } },
+    { 0 },
 };

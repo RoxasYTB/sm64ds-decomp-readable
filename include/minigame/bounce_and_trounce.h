@@ -7,7 +7,8 @@
 #include "minigame/bounce_score_popup.h"
 
 struct dScMgJump2_c : dScMgD3DBase_c {
-    virtual ~dScMgJump2_c() {}
+    virtual ~dScMgJump2_c()
+    { }
     virtual void start_round(int arg);
     virtual int can_end_state(int mode);
 

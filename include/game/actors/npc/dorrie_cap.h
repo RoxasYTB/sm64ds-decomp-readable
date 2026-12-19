@@ -9,14 +9,15 @@
 struct daDossy_c;
 
 struct daDossyCap_c : dActor_c {
-    dCapIcon_c         m_cap_icon;
+    dCapIcon_c m_cap_icon;
     dExtSimpleModel_c m_model;
     dCcAc_c md_cc_ac_c;
 
-    daDossy_c *m_carrier;
-    u8                 pad_178[0xc];
+    daDossy_c* m_carrier;
+    u8 pad_178[0xc];
 
-    virtual ~daDossyCap_c() {}
+    virtual ~daDossyCap_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 Behavior();
@@ -29,7 +30,6 @@ struct daDossyCap_c : dActor_c {
     int is_real_cap();
 };
 
-typedef char DaDossyCapCSizeMustBe0x184[
-    sizeof(daDossyCap_c) == 0x184 ? 1 : -1];
+typedef char DaDossyCapCSizeMustBe0x184[sizeof(daDossyCap_c) == 0x184 ? 1 : -1];
 
 #endif

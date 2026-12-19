@@ -1,6 +1,6 @@
 #include "runtime/softfp_traps.h"
 
-extern unsigned int *__rt_fp_status_addr(void);
+extern unsigned int* __rt_fp_status_addr(void);
 extern double SoftFp_TrapDoubleUnary(double a, int op);
 
 asm long long _ll_ufrom_d(double x)

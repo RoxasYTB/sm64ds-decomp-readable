@@ -12,7 +12,8 @@ struct daESwitch_c : dActor_c {
     u8 m_is_reusable;
     u8 mEventID;
 
-    virtual ~daESwitch_c() {}
+    virtual ~daESwitch_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

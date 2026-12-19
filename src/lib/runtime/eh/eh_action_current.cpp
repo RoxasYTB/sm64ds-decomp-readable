@@ -1,7 +1,8 @@
 #include "game/player/player_walk_action.h"
 
-unsigned char ActionWalk::CurrentAction() {
-    unsigned char *p = iterator.mAction;
+unsigned char ActionWalk::CurrentAction()
+{
+    unsigned char* p = iterator.mAction;
     int r;
     if (p)
         r = p[0] & EH_ACTION_OP_MASK;

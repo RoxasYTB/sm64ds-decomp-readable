@@ -14,7 +14,8 @@ struct daObjRcCarpet_c : dPathLiftActor_c {
 
     s32 m_ride_dip_y;
 
-    virtual ~daObjRcCarpet_c() {}
+    virtual ~daObjRcCarpet_c()
+    { }
 
     int init_resources();
     int cleanup_resources();

@@ -30,17 +30,20 @@ enum DaDonketuCAssetId {
 
 extern BullyResourceConfig s_donketu_file_table;
 
-daDonketu_c *da_donketu_c_class_init() {
+daDonketu_c* da_donketu_c_class_init()
+{
     return new daDonketu_c();
 }
 
-int daDonketu_c::init_resources() {
+int daDonketu_c::init_resources()
+{
     m_big_bully_id = 0;
     m_file_table = &s_donketu_file_table;
     return init_resources_common();
 }
 
-int daDonketu_c::Behavior() {
+int daDonketu_c::Behavior()
+{
     int outcome = update_kill_by_invincible_char(m_with_mesh_clsn, m_anm_model, DONKETU_KILL_MODE);
     if (outcome != 0) {
         if (outcome == DONKETU_KILL_WITH_COINS) {
@@ -52,14 +55,14 @@ int daDonketu_c::Behavior() {
             rot.z = 0;
             rot.y = yrot;
 
-            dActor_c *coin = dActor_c::spawn(ACTOR_COIN, DONKETU_COIN_SPAWN_PARAM, pos, &rot, m_area_id, -1);
+            dActor_c* coin = dActor_c::spawn(ACTOR_COIN, DONKETU_COIN_SPAWN_PARAM, pos, &rot, m_area_id, -1);
             if (coin) {
                 coin->m_horz_speed = FX32_CONST(10);
                 coin->m_speed.x = 0;
                 coin->m_speed.y = FX32_CONST(80);
                 coin->m_speed.z = 0;
             }
-            daBDonketu_c *big_bully = (daBDonketu_c *)dActor_c::find_with_id(m_big_bully_id);
+            daBDonketu_c* big_bully = (daBDonketu_c*)dActor_c::find_with_id(m_big_bully_id);
             if (big_bully)
                 big_bully->m_num_bullies_killed++;
         }
@@ -68,7 +71,8 @@ int daDonketu_c::Behavior() {
     return behavior_common();
 }
 
-void daDonketu_c::update_death_state() {
+void daDonketu_c::update_death_state()
+{
     if (update_death_sink() == 0)
         return;
     int pz = m_pos.z;
@@ -84,21 +88,22 @@ void daDonketu_c::update_death_state() {
     rot.x = 0;
     rot.z = 0;
     rot.y = ang;
-    dActor_c *coin = dActor_c::spawn(ACTOR_COIN, DONKETU_COIN_SPAWN_PARAM, pos, &rot, m_area_id, -1);
+    dActor_c* coin = dActor_c::spawn(ACTOR_COIN, DONKETU_COIN_SPAWN_PARAM, pos, &rot, m_area_id, -1);
     if (coin) {
         coin->m_horz_speed = FX32_CONST(10);
         coin->m_speed.x = 0;
         coin->m_speed.y = FX32_CONST(80);
         coin->m_speed.z = 0;
     }
-    dActor_c *spawner = dActor_c::find_with_id(m_big_bully_id);
+    dActor_c* spawner = dActor_c::find_with_id(m_big_bully_id);
     if (spawner) {
-        daBDonketu_c *big_bully = (daBDonketu_c *)spawner;
+        daBDonketu_c* big_bully = (daBDonketu_c*)spawner;
         big_bully->m_num_bullies_killed++;
     }
 }
 
-void daDonketu_c::update_run_state() {
+void daDonketu_c::update_run_state()
+{
     if (m_state_timer < DONKETU_TURN_FRAMES) {
         m_horz_speed = 0;
         if (turn_toward_player(DONKETU_TURN_STEP))
@@ -112,7 +117,8 @@ void daDonketu_c::update_run_state() {
     }
 }
 
-void daDonketu_c::play_step_sound() {
+void daDonketu_c::play_step_sound()
+{
     if (m_anm_model.will_hit_frame(DONKETU_STEP_FRAME_1) == 0) {
         if (m_anm_model.will_hit_frame(DONKETU_STEP_FRAME_2) == 0)
             return;
@@ -120,15 +126,18 @@ void daDonketu_c::play_step_sound() {
     play_bank3_sound_at(NCS_SE_SCT_DON_WALK, &m_cam_space_pos);
 }
 
-void daDonketu_c::play_hit_sound() {
+void daDonketu_c::play_hit_sound()
+{
     play_bank3_sound_at(NCS_SE_SCT_DON_HIT, &m_cam_space_pos);
 }
 
-void daDonketu_c::play_shell_hit_sound() {
+void daDonketu_c::play_shell_hit_sound()
+{
     play_bank3_sound_at(NCS_SE_SCT_DON_ATTACK, &m_cam_space_pos);
 }
 
-void daDonketu_c::play_death_sound() {
+void daDonketu_c::play_death_sound()
+{
     play_bank3_sound_at(NCS_SE_SCT_DON_FALL, &m_cam_space_pos);
 }
 

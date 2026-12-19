@@ -7,15 +7,16 @@ struct cMgSmartball_ana_c : cMgSmartball_object_c {
     virtual void save_snapshot();
     virtual void Update();
     virtual void restore_initial();
-    cMgSmartball_ana_c(dScMgSmartball_c *manager, int index, Vector2 pos);
-    ~cMgSmartball_ana_c() {}
+    cMgSmartball_ana_c(dScMgSmartball_c* manager, int index, Vector2 pos);
+    ~cMgSmartball_ana_c()
+    { }
 
-    int  has_ball();
+    int has_ball();
     void swallow();
 
     u8 m_has_ball;
-    u8 m_served;        
-    s32 m_respawn_timer; 
+    u8 m_served;
+    s32 m_respawn_timer;
 };
 
 typedef char CMgSmartballAnaCSizeMustBe0x38[sizeof(cMgSmartball_ana_c) == 0x38 ? 1 : -1];

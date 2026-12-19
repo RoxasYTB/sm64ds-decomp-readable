@@ -12,9 +12,9 @@
 
 void menu_update_screens(void)
 {
-    Ov007Work *work = g_menu_work;
-    Ov007MenuState *screen = work->states[STATES_SCREEN];
-    Ov007MenuState *step = work->states[STATES_STEP];
+    Ov007Work* work = g_menu_work;
+    Ov007MenuState* screen = work->states[STATES_SCREEN];
+    Ov007MenuState* step = work->states[STATES_STEP];
     int i;
 
     for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
@@ -27,12 +27,24 @@ void menu_update_screens(void)
     if (screen->state_ticks == 0) {
         step->Init(0);
         switch (screen->current_state) {
-        case SCREEN_TITLE: title_enter(); break;
-        case SCREEN_PICKER_SHOW: picker_show_enter(); break;
-        case SCREEN_PICKER_DRAW: picker_draw_enter(); break;
-        case SCREEN_PICKER_EXIT: picker_exit_enter(); break;
-        case SCREEN_FILE_SELECT: file_select_enter(); break;
-        case SCREEN_TITLE_RESTART: title_restart_enter(); break;
+            case SCREEN_TITLE:
+                title_enter();
+                break;
+            case SCREEN_PICKER_SHOW:
+                picker_show_enter();
+                break;
+            case SCREEN_PICKER_DRAW:
+                picker_draw_enter();
+                break;
+            case SCREEN_PICKER_EXIT:
+                picker_exit_enter();
+                break;
+            case SCREEN_FILE_SELECT:
+                file_select_enter();
+                break;
+            case SCREEN_TITLE_RESTART:
+                title_restart_enter();
+                break;
         }
     }
 
@@ -43,13 +55,27 @@ void menu_update_screens(void)
     }
 
     switch (screen->current_state) {
-    case SCREEN_TITLE: title_update(); break;
-    case SCREEN_PICKER_ENTRY: picker_entry_update(); break;
-    case SCREEN_PICKER_SHOW: picker_show_update(); break;
-    case SCREEN_PICKER_DRAW: picker_draw_update(); break;
-    case SCREEN_PICKER_EXIT: picker_exit_update(); break;
-    case SCREEN_FILE_SELECT: file_select_update(); break;
-    case SCREEN_TITLE_RESTART: title_restart_update(); break;
+        case SCREEN_TITLE:
+            title_update();
+            break;
+        case SCREEN_PICKER_ENTRY:
+            picker_entry_update();
+            break;
+        case SCREEN_PICKER_SHOW:
+            picker_show_update();
+            break;
+        case SCREEN_PICKER_DRAW:
+            picker_draw_update();
+            break;
+        case SCREEN_PICKER_EXIT:
+            picker_exit_update();
+            break;
+        case SCREEN_FILE_SELECT:
+            file_select_update();
+            break;
+        case SCREEN_TITLE_RESTART:
+            title_restart_update();
+            break;
     }
 
     menu_state_update(g_menu_work->states[STATES_BUTTONS]);

@@ -5,8 +5,9 @@
 #include "menu/item/menu_item.h"
 #include "menu/core/menu.h"
 
-void work_create_display(void) {
-    Ov007Display *display;
+void work_create_display(void)
+{
+    Ov007Display* display;
     int i;
 
     g_menu_work->display = Ov007Display::create(BG_LIST_MASK_ALL, BG_LIST_MASK_ALL);
@@ -37,8 +38,9 @@ void work_create_display(void) {
     display->alloc_bg_layers(MENU_LAYER_SLOT_COUNT);
 
     for (i = 0; i < MENU_LAYER_SLOT_COUNT; i++) {
-        display->bg_layers[i] = bg_layer_create_from_file(g_menu_screen_files[i], g_menu_bg_layer_placement[i][0],
-                                             g_menu_bg_layer_placement[i][1]);
+        display->bg_layers[i] = bg_layer_create_from_file(
+                g_menu_screen_files[i], g_menu_bg_layer_placement[i][0], g_menu_bg_layer_placement[i][1]
+        );
         g_menu_work->layer_slots[i] = Ov007LayerSlot::create(i, display->bg_layers[i]);
     }
 }

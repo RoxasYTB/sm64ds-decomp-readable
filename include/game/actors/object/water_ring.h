@@ -19,7 +19,7 @@ struct daWater_Ring_c : dEnemyBase_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtSimpleModel_c m_model;
     dExtAnmTexSRT_c m_texture_transformer;
-    const State *m_state;
+    const State* m_state;
 
     s32 m_wobble_phase;
     s32 m_spin_phase;
@@ -31,7 +31,7 @@ struct daWater_Ring_c : dEnemyBase_c {
     s16 m_prev_player_angle;
     u8 pad_38a[0x2];
 
-    dActor_c *m_spawner;
+    dActor_c* m_spawner;
 
     virtual ~daWater_Ring_c();
 
@@ -46,7 +46,7 @@ struct daWater_Ring_c : dEnemyBase_c {
     int init_state_passed();
     int state_active();
     s32 init_state_active();
-    int set_state(const State *state);
+    int set_state(const State* state);
     void update_model();
 };
 

@@ -10,12 +10,11 @@ struct daTrsIcon_c : dActor_c {
 
     virtual ~daTrsIcon_c();
     virtual int init_resources();
-    void spawn_tracked_star(const Vector3 &pos);
+    void spawn_tracked_star(const Vector3& pos);
 };
 
-typedef char DaTrsIconCSizeMustBe0xd8[
-    sizeof(struct daTrsIcon_c) == 0xd8 ? 1 : -1];
+typedef char DaTrsIconCSizeMustBe0xd8[sizeof(struct daTrsIcon_c) == 0xd8 ? 1 : -1];
 
-daTrsIcon_c *da_trs_icon_c_class_init();
+daTrsIcon_c* da_trs_icon_c_class_init();
 
 #endif

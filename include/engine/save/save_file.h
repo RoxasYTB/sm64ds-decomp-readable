@@ -5,8 +5,8 @@
 
 #ifdef __cplusplus
 struct SaveData {
-    static void set_default_values(FileSaveData * fsd_);
-    static void set_default_values_mg(MinigameSaveData * mg_);
+    static void set_default_values(FileSaveData* fsd_);
+    static void set_default_values_mg(MinigameSaveData* mg_);
 
     static int can_player_have_cap();
     static void player_lose_cap();

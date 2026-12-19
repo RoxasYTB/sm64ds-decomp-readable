@@ -21,29 +21,24 @@ int is_star_collected_in_level(signed char level_id, int star_id);
 
 extern u8 g_level_entry_band;
 extern unsigned char g_local_player_id;
-extern daPly_c *g_players[];
+extern daPly_c* g_players[];
 extern signed char g_next_sublevel;
 extern signed char g_current_sublevel;
 extern unsigned char g_current_star_id;
-extern dCamera_c *g_camera;
+extern dCamera_c* g_camera;
 extern dFdColor_c g_scene_color_fader;
 
-daChScene_c *da_ch_scene_c_class_init() {
+daChScene_c* da_ch_scene_c_class_init()
+{
     return new daChScene_c();
 }
 
 extern "C" SpawnInfo<daChScene_c> g_profile_ch_scene = {
-    da_ch_scene_c_class_init,
-    0x015d,
-    0x015d,
-    0,
-    0,
-    0,
-    0,
-    0,
+    da_ch_scene_c_class_init, 0x015d, 0x015d, 0, 0, 0, 0, 0,
 };
 
-s32 daChScene_c::init_resources() {
+s32 daChScene_c::init_resources()
+{
     if (g_current_sublevel == SUBLEVEL_KAIZOKU_IRIE && g_current_star_id != 1) {
         if (is_star_collected_in_level(SUBLEVEL_KAIZOKU_IRIE, 1) != 0)
             return 0;
@@ -81,10 +76,11 @@ s32 daChScene_c::init_resources() {
     return 1;
 }
 
-s32 daChScene_c::Behavior() {
+s32 daChScene_c::Behavior()
+{
     Vector3 out1;
     Vector3 out2;
-    daPly_c *player = g_players[g_local_player_id];
+    daPly_c* player = g_players[g_local_player_id];
     if (m_horz_speed != 0) {
         MTX_MultVec43(&player->m_pos, &m_inv_mat, &out1);
         if (out1.z > m_horz_speed || out1.z < -FX32_CONST(768)) {
@@ -113,7 +109,7 @@ s32 daChScene_c::Behavior() {
                     if (a <= m_scale.x) {
                         if (out2.y >= 0 && out2.y <= m_scale.y) {
                             if ((out2.z ^ m_scale.z) < 0) {
-                                dCamera_c *cam;
+                                dCamera_c* cam;
                                 m_angle.z = 0;
                                 if (out2.y > FX32_CONST(256)) {
                                     m_angle.z = 2;
@@ -128,7 +124,7 @@ s32 daChScene_c::Behavior() {
                                 } else {
                                     player->set_no_control_state(PLAYER_NOCTRL_WARP, -1, 0);
                                     if (m_angle.x != 0) {
-                                        dActor_c *o;
+                                        dActor_c* o;
                                         load_destination_level();
                                         start_exit_fader_wipe(5);
                                         cam->set_flag_3();
@@ -168,23 +164,27 @@ s32 daChScene_c::Behavior() {
     return 1;
 }
 
-s32 daChScene_c::Render() {
+s32 daChScene_c::Render()
+{
     return 1;
 }
 
-void daChScene_c::on_pending_destroy() {}
+void daChScene_c::on_pending_destroy()
+{ }
 
-s32 daChScene_c::cleanup_resources() {
+s32 daChScene_c::cleanup_resources()
+{
     return 1;
 }
 
-void daChScene_c::load_destination_level() {
+void daChScene_c::load_destination_level()
+{
     g_level_entry_band = (u8)m_angle.z;
     {
         u32 v = param1;
         u32 hi = v >> 24;
         u32 mid = (v >> 8) & 0xff;
-        if (mid == 0xff )
+        if (mid == 0xff)
             mid = -1;
         load_level((s8)hi, (u8)(v >> 16), -1, 0, (s8)mid);
     }

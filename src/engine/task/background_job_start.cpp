@@ -7,12 +7,12 @@
 
 extern "C" {
 extern unsigned char g_async_job_running;
-extern void *g_async_job_stack;
+extern void* g_async_job_stack;
 extern OSThread g_async_job_thread;
 
-int async_job_start(AsyncJobCallback callback, int argument, int priority, void *stack_base,
-                  int stackSize) {
-    void *stack;
+int async_job_start(AsyncJobCallback callback, int argument, int priority, void* stack_base, int stackSize)
+{
+    void* stack;
     u32 size;
     if (g_async_job_running != 0) {
         callback(argument);
@@ -25,8 +25,9 @@ int async_job_start(AsyncJobCallback callback, int argument, int priority, void 
         stack = Memory::allocate(size, -4);
         g_async_job_stack = stack;
     }
-    OS_CreateThread(&g_async_job_thread, (void (*)(void *))callback, (void *)argument,
-                    (u8 *)stack + size, size, priority);
+    OS_CreateThread(
+            &g_async_job_thread, (void (*)(void*))callback, (void*)argument, (u8*)stack + size, size, priority
+    );
     OS_SetThreadStackWarningOffset(&g_async_job_thread, ASYNC_JOB_STACK_WARN_OFFSET);
     OS_WakeupThreadDirect(&g_async_job_thread);
     return 0;

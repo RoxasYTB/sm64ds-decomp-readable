@@ -13,19 +13,19 @@ extern WbtBssBlob sWbtBssTail;
 extern u8 sCommandCounter;
 extern s16 sPeerPacketSize;
 extern s16 sOwnPacketSize;
-extern WBTBlockInfoList *sBlockInfoList;
+extern WBTBlockInfoList* sBlockInfoList;
 extern WBTWork sWbtWork;
 extern WBTCommand sQueuedCommand;
 
-void WBTi_ParsePacket(WBTWork *work, int a, int b, int c);
-int WBTi_WriteReqWaitPacket(void *dst, unsigned short b, char c);
+void WBTi_ParsePacket(WBTWork* work, int a, int b, int c);
+int WBTi_WriteReqWaitPacket(void* dst, unsigned short b, char c);
 
-WBTBlockInfoList *WBTi_FindBlockInfo(int key);
-void WBTi_SetBlockInfoListHead(WBTBlockInfoList *list);
-WBTBlockInfoList *WBTi_GetBlockInfoListHead(void);
-int WBTi_QueueCommand(WBTCommand *thiz);
-WBTCommand *WBTi_GetQueuedCommand(void);
-WBTWork *WBTi_GetWork(void);
+WBTBlockInfoList* WBTi_FindBlockInfo(int key);
+void WBTi_SetBlockInfoListHead(WBTBlockInfoList* list);
+WBTBlockInfoList* WBTi_GetBlockInfoListHead(void);
+int WBTi_QueueCommand(WBTCommand* thiz);
+WBTCommand* WBTi_GetQueuedCommand(void);
+WBTWork* WBTi_GetWork(void);
 void WBTi_SetOwnPacketSize(int v);
 void WBTi_SetPeerPacketSize(int v);
 int WBTi_GetOwnPacketSize(void);
@@ -34,48 +34,58 @@ void WBTi_ResetCommandCounter(void);
 void WBTi_NextCommandCounter(void);
 int WBTi_GetCommandCounter(void);
 
-int WBTi_GetCommandCounter(void) {
+int WBTi_GetCommandCounter(void)
+{
     return sCommandCounter;
 }
 
-void WBTi_NextCommandCounter(void) {
+void WBTi_NextCommandCounter(void)
+{
     sCommandCounter++;
     if (sCommandCounter == 0) {
         sCommandCounter++;
     }
 }
 
-void WBTi_ResetCommandCounter(void) {
+void WBTi_ResetCommandCounter(void)
+{
     sCommandCounter = 0;
 }
 
-int WBTi_GetPeerPacketSize(void) {
+int WBTi_GetPeerPacketSize(void)
+{
     return sPeerPacketSize;
 }
 
-int WBTi_GetOwnPacketSize(void) {
+int WBTi_GetOwnPacketSize(void)
+{
     return sOwnPacketSize;
 }
 
-void WBTi_SetPeerPacketSize(int v) {
+void WBTi_SetPeerPacketSize(int v)
+{
     sPeerPacketSize = v;
 }
 
-void WBTi_SetOwnPacketSize(int v) {
+void WBTi_SetOwnPacketSize(int v)
+{
     sOwnPacketSize = v;
 }
 
-WBTWork *WBTi_GetWork(void) {
+WBTWork* WBTi_GetWork(void)
+{
     return &sWbtWork;
 }
 
-WBTCommand *WBTi_GetQueuedCommand(void) {
+WBTCommand* WBTi_GetQueuedCommand(void)
+{
     return &sQueuedCommand;
 }
 
-int WBTi_QueueCommand(WBTCommand *thiz) {
+int WBTi_QueueCommand(WBTCommand* thiz)
+{
     OSIntrMode saved = OS_DisableInterrupts();
-    WBTCommand *r;
+    WBTCommand* r;
     if (sWbtBssTail.initialized != 1) {
         OS_RestoreInterrupts(saved);
         return 0;
@@ -90,16 +100,19 @@ int WBTi_QueueCommand(WBTCommand *thiz) {
     return 1;
 }
 
-WBTBlockInfoList *WBTi_GetBlockInfoListHead(void) {
+WBTBlockInfoList* WBTi_GetBlockInfoListHead(void)
+{
     return sBlockInfoList;
 }
 
-void WBTi_SetBlockInfoListHead(WBTBlockInfoList *list) {
+void WBTi_SetBlockInfoListHead(WBTBlockInfoList* list)
+{
     sBlockInfoList = list;
 }
 
-WBTBlockInfoList *WBTi_FindBlockInfo(int key) {
-    WBTBlockInfoList *p = WBTi_GetBlockInfoListHead();
+WBTBlockInfoList* WBTi_FindBlockInfo(int key)
+{
+    WBTBlockInfoList* p = WBTi_GetBlockInfoListHead();
     while (p != 0) {
         if (p->data_info.id == key)
             return p;
@@ -110,15 +123,18 @@ WBTBlockInfoList *WBTi_FindBlockInfo(int key) {
 
 int sOwnAid = -1;
 
-void WBT_SetOwnAid(int aid) {
+void WBT_SetOwnAid(int aid)
+{
     sOwnAid = aid;
 }
 
-int WBT_GetOwnAid(void) {
+int WBT_GetOwnAid(void)
+{
     return sOwnAid;
 }
 
-int WBT_AidbitmapToAid(u16 aid_bmp) {
+int WBT_AidbitmapToAid(u16 aid_bmp)
+{
     int i;
     for (i = 0; i < WBT_MAX_PEERS; i++)
         if ((aid_bmp >> i) & 1)
@@ -126,14 +142,16 @@ int WBT_AidbitmapToAid(u16 aid_bmp) {
     return -1;
 }
 
-int WBT_CalcPacketbitmapSize(int a) {
+int WBT_CalcPacketbitmapSize(int a)
+{
     int d = WBTi_GetPeerPacketSize();
     int n = (a % d != 0 ? 1 : 0) + a / d;
     int r = (n & WBT_BITMAP_BIT_MASK ? 1 : 0) + (n >> 5);
     return r << 2;
 }
 
-int WBT_SetPacketSize(int a, int b) {
+int WBT_SetPacketSize(int a, int b)
+{
     int x = WBTi_GetWork()->cmd.command;
     if (x == WBT_CMD_REQ_GET_BLOCK || x == WBT_CMD_REQ_GET_BLOCKINFO)
         return 0;
@@ -142,9 +160,10 @@ int WBT_SetPacketSize(int a, int b) {
     return 1;
 }
 
-int WBT_NumOfRegisteredBlock(void) {
+int WBT_NumOfRegisteredBlock(void)
+{
     int n = 0;
-    WBTBlockInfoList *p = WBTi_GetBlockInfoListHead();
+    WBTBlockInfoList* p = WBTi_GetBlockInfoListHead();
     if (p != 0) {
         do {
             p = p->next;
@@ -154,14 +173,21 @@ int WBT_NumOfRegisteredBlock(void) {
     return n;
 }
 
-int WBT_RegisterBlock(WBTBlockInfoList *block_info_list, u32 block_id, const void *user_id,
-                      const void *data_ptr, int data_size, u16 permission_bmp) {
+int WBT_RegisterBlock(
+        WBTBlockInfoList* block_info_list,
+        u32 block_id,
+        const void* user_id,
+        const void* data_ptr,
+        int data_size,
+        u16 permission_bmp
+)
+{
     OSIntrMode irq = OS_DisableInterrupts();
     if (WBTi_GetBlockInfoListHead() == 0) {
         WBTi_SetBlockInfoListHead(block_info_list);
     } else {
-        WBTBlockInfoList *p = WBTi_GetBlockInfoListHead();
-        WBTBlockInfoList *nx = p->next;
+        WBTBlockInfoList* p = WBTi_GetBlockInfoListHead();
+        WBTBlockInfoList* nx = p->next;
         if (nx != 0) {
             do {
                 p = nx;
@@ -173,7 +199,7 @@ int WBT_RegisterBlock(WBTBlockInfoList *block_info_list, u32 block_id, const voi
     if (data_ptr == 0) {
         block_info_list->block_type = WBT_BLOCK_LIST_TYPE_USER;
     } else {
-        block_info_list->data_ptr = (void *)data_ptr;
+        block_info_list->data_ptr = (void*)data_ptr;
         block_info_list->block_type = WBT_BLOCK_LIST_TYPE_COMMON;
     }
     block_info_list->next = 0;
@@ -185,11 +211,12 @@ int WBT_RegisterBlock(WBTBlockInfoList *block_info_list, u32 block_id, const voi
     return 1;
 }
 
-WBTBlockInfoList *WBT_UnregisterBlock(u32 block_id) {
+WBTBlockInfoList* WBT_UnregisterBlock(u32 block_id)
+{
     OSIntrMode saved = (0, OS_DisableInterrupts());
-    WBTBlockInfoList *head = WBTi_GetBlockInfoListHead();
-    WBTBlockInfoList *cur;
-    WBTBlockInfoList *prev;
+    WBTBlockInfoList* head = WBTi_GetBlockInfoListHead();
+    WBTBlockInfoList* cur;
+    WBTBlockInfoList* prev;
     if (head == 0) {
         OS_RestoreInterrupts(saved);
         return 0;
@@ -215,7 +242,8 @@ WBTBlockInfoList *WBT_UnregisterBlock(u32 block_id) {
     return 0;
 }
 
-void WBT_RequestSync(u16 target_bmp, WBTCallback callback) {
+void WBT_RequestSync(u16 target_bmp, WBTCallback callback)
+{
     WBTCommand cmd;
     cmd.command = WBT_CMD_REQ_SYNC;
     cmd.target_bmp = target_bmp;
@@ -223,7 +251,8 @@ void WBT_RequestSync(u16 target_bmp, WBTCallback callback) {
     WBTi_QueueCommand(&cmd);
 }
 
-void WBT_GetBlockInfo(u16 target_bmp, int index, const void *recv_buf_table, WBTCallback callback) {
+void WBT_GetBlockInfo(u16 target_bmp, int index, const void* recv_buf_table, WBTCallback callback)
+{
     WBTCommand cmd;
     cmd.command = WBT_CMD_REQ_GET_BLOCKINFO;
     cmd.target_bmp = target_bmp;
@@ -234,8 +263,15 @@ void WBT_GetBlockInfo(u16 target_bmp, int index, const void *recv_buf_table, WBT
     WBTi_QueueCommand(&cmd);
 }
 
-void WBT_GetBlock(u16 target_bmp, u32 block_id, const void *recv_buf_table, u32 recv_size,
-                  const void *pkt_bmp_table, WBTCallback callback) {
+void WBT_GetBlock(
+        u16 target_bmp,
+        u32 block_id,
+        const void* recv_buf_table,
+        u32 recv_size,
+        const void* pkt_bmp_table,
+        WBTCallback callback
+)
+{
     WBTCommand cmd;
     cmd.command = WBT_CMD_REQ_GET_BLOCK;
     cmd.target_bmp = target_bmp;
@@ -247,7 +283,8 @@ void WBT_GetBlock(u16 target_bmp, u32 block_id, const void *recv_buf_table, u32 
     WBTi_QueueCommand(&cmd);
 }
 
-int WBT_PutUserData(u16 target_bmp, const void *data, s32 size, WBTCallback callback) {
+int WBT_PutUserData(u16 target_bmp, const void* data, s32 size, WBTCallback callback)
+{
     WBTCommand cmd;
     if (size < 0 || size > WBT_SIZE_USER_DATA)
         return 0;
@@ -261,10 +298,11 @@ int WBT_PutUserData(u16 target_bmp, const void *data, s32 size, WBTCallback call
 
 int sLastServedAid = 1;
 
-int WBTi_MakeParentSendPacket(void *buf, int size) {
+int WBTi_MakeParentSendPacket(void* buf, int size)
+{
     int r;
     int i;
-    WBTWork *work = WBTi_GetWork();
+    WBTWork* work = WBTi_GetWork();
 
     for (i = 1; i < WBT_MAX_PEERS; i++) {
         r = WBTi_TryResUserData(work, i, buf, size);
@@ -314,19 +352,22 @@ int WBTi_MakeParentSendPacket(void *buf, int size) {
     return WBTi_WriteReqWaitPacket(buf, WBT_TARGET_BMP_PEERS, 0);
 }
 
-void WBTi_ParentRecvPacket(int a, int b, int c) {
+void WBTi_ParentRecvPacket(int a, int b, int c)
+{
     if (c <= 0)
         return;
     WBTi_ParsePacket(WBTi_GetWork(), a, b, c);
 }
 
-void WBTi_ChildRecvPacket(int a, int b) {
+void WBTi_ChildRecvPacket(int a, int b)
+{
     WBTi_ParsePacket(WBTi_GetWork(), 0, a, b);
 }
 
-int WBTi_MakeChildSendPacket(void *buf, int size) {
+int WBTi_MakeChildSendPacket(void* buf, int size)
+{
     int r;
-    WBTWork *work = WBTi_GetWork();
+    WBTWork* work = WBTi_GetWork();
     r = WBTi_TryResUserData(work, 0, buf, size);
     if (r)
         return r;
@@ -351,10 +392,11 @@ int WBTi_MakeChildSendPacket(void *buf, int size) {
     return WBTi_WriteReqWaitPacket(buf, WBT_TARGET_BMP_ALL, 0);
 }
 
-void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback callback) {
+void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback callback)
+{
     OSIntrMode saved = OS_DisableInterrupts();
     int i;
-    WBTWork *work;
+    WBTWork* work;
     WBTCommand cmd;
 
     if (sWbtBssTail.initialized == 1) {
@@ -386,10 +428,11 @@ void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback call
     OS_RestoreInterrupts(saved);
 }
 
-void WBT_InitChild(WBTCallback callback) {
+void WBT_InitChild(WBTCallback callback)
+{
     OSIntrMode saved = OS_DisableInterrupts();
     int i;
-    WBTWork *work;
+    WBTWork* work;
     WBTCommand cmd;
 
     if (sWbtBssTail.initialized == 1) {
@@ -419,9 +462,10 @@ void WBT_InitChild(WBTCallback callback) {
     OS_RestoreInterrupts(saved);
 }
 
-void WBT_End(void) {
+void WBT_End(void)
+{
     OSIntrMode saved = OS_DisableInterrupts();
-    WBTWork *work;
+    WBTWork* work;
     int i;
     WBTCommand cmd;
     if (sWbtBssTail.initialized == 0) {
@@ -453,7 +497,8 @@ void WBT_End(void) {
 
 WbtBssBlob sWbtBssTail;
 
-int WBT_MpParentSendHook(void *sendbuf, int send_size) {
+int WBT_MpParentSendHook(void* sendbuf, int send_size)
+{
     unsigned short r = 0;
     if (send_size > 0 && sendbuf != 0) {
         r = WBTi_MakeParentSendPacket(sendbuf, send_size);
@@ -461,7 +506,8 @@ int WBT_MpParentSendHook(void *sendbuf, int send_size) {
     return r;
 }
 
-void WBT_MpParentRecvHook(int a, int b, int c) {
+void WBT_MpParentRecvHook(int a, int b, int c)
+{
     if (a == 0)
         return;
     if (b == 0)
@@ -471,12 +517,14 @@ void WBT_MpParentRecvHook(int a, int b, int c) {
     WBTi_ParentRecvPacket(c, a, b);
 }
 
-int WBT_MpChildSendHook(void *sendbuf, int send_size) {
+int WBT_MpChildSendHook(void* sendbuf, int send_size)
+{
     if (send_size > 0 && sendbuf != 0)
         return WBTi_MakeChildSendPacket(sendbuf, send_size);
 }
 
-void WBT_MpChildRecvHook(int a, int b) {
+void WBT_MpChildRecvHook(int a, int b)
+{
     if (a == 0)
         return;
     if (b == 0)

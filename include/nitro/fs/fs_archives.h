@@ -64,19 +64,18 @@ typedef enum FSCommandType {
      FS_ARCHIVE_PROC_GETPATH | FS_ARCHIVE_PROC_OPENFILEFAST | FS_ARCHIVE_PROC_OPENFILEDIRECT |   \
      FS_ARCHIVE_PROC_CLOSEFILE)
 
-FSArchive *FS_FindArchive(const char *, int);
-void FS_NotifyArchiveAsyncEnd(FSArchive *, int);
-void FS_InitArchive(FSArchive *);
-int FS_RegisterArchiveName(FSArchive *, const char *, int);
-void FS_ReleaseArchiveName(FSArchive *);
-int FS_LoadArchive(FSArchive *, u32, u32, u32, u32, u32, FS_ARCHIVE_READ_FUNC,
-                   FS_ARCHIVE_WRITE_FUNC);
-int FS_UnloadArchive(FSArchive *);
-u32 FS_LoadArchiveTables(FSArchive *, void *, u32);
-void *FS_UnloadArchiveTables(FSArchive *);
-int FS_SuspendArchive(FSArchive *);
-int FS_ResumeArchive(FSArchive *);
-void FS_SetArchiveProc(FSArchive *, FS_ARCHIVE_PROC_FUNC, u32);
+FSArchive* FS_FindArchive(const char*, int);
+void FS_NotifyArchiveAsyncEnd(FSArchive*, int);
+void FS_InitArchive(FSArchive*);
+int FS_RegisterArchiveName(FSArchive*, const char*, int);
+void FS_ReleaseArchiveName(FSArchive*);
+int FS_LoadArchive(FSArchive*, u32, u32, u32, u32, u32, FS_ARCHIVE_READ_FUNC, FS_ARCHIVE_WRITE_FUNC);
+int FS_UnloadArchive(FSArchive*);
+u32 FS_LoadArchiveTables(FSArchive*, void*, u32);
+void* FS_UnloadArchiveTables(FSArchive*);
+int FS_SuspendArchive(FSArchive*);
+int FS_ResumeArchive(FSArchive*);
+void FS_SetArchiveProc(FSArchive*, FS_ARCHIVE_PROC_FUNC, u32);
 
 #ifdef __cplusplus
 }

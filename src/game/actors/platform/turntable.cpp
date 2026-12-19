@@ -8,15 +8,18 @@
 
 #define OBJ_KAITENDAI_CLSN_SCALE 0x199
 
-void da_obj_kaitendai_c_emit_deleting_destructor(daObjKaitendai_c *p) {
+void da_obj_kaitendai_c_emit_deleting_destructor(daObjKaitendai_c* p)
+{
     delete p;
 }
 
-void da_obj_kaitendai_c_emit_destructor(daObjKaitendai_c *p) {
+void da_obj_kaitendai_c_emit_destructor(daObjKaitendai_c* p)
+{
     p->~daObjKaitendai_c();
 }
 
-int daObjKaitendai_c::cleanup_resources_from(ResourceDescriptor *descriptor) {
+int daObjKaitendai_c::cleanup_resources_from(ResourceDescriptor* descriptor)
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     descriptor->model->Release();
@@ -24,12 +27,14 @@ int daObjKaitendai_c::cleanup_resources_from(ResourceDescriptor *descriptor) {
     return 1;
 }
 
-s32 daObjKaitendai_c::Render() {
+s32 daObjKaitendai_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-s32 daObjKaitendai_c::Behavior() {
+s32 daObjKaitendai_c::Behavior()
+{
     m_prev_angle.y += m_prev_angle.z;
     m_angle.y = m_prev_angle.y;
     update_model_pos_and_rot_y();
@@ -38,14 +43,20 @@ s32 daObjKaitendai_c::Behavior() {
     return 1;
 }
 
-int daObjKaitendai_c::init_resources_from(ResourceDescriptor *descriptor, s16 angle) {
+int daObjKaitendai_c::init_resources_from(ResourceDescriptor* descriptor, s16 angle)
+{
     s16 y;
 
     m_model.set_file(dExtSimpleModel_c::load_file(*descriptor->model), 1, -1);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
-    m_mesh_collider.set_file(dBgW_Kc::load_file(*descriptor->collision), m_clsn_mat, OBJ_KAITENDAI_CLSN_SCALE, m_angle.y,
-                          *descriptor->clps);
+    m_mesh_collider.set_file(
+            dBgW_Kc::load_file(*descriptor->collision),
+            m_clsn_mat,
+            OBJ_KAITENDAI_CLSN_SCALE,
+            m_angle.y,
+            *descriptor->clps
+    );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
     m_prev_angle.z = angle;
     y = m_angle.z;

@@ -11,7 +11,7 @@ struct daPly_c;
 struct daCnn_c : dActor_c {
     dExtSimpleModel_c m_model;
     dCcAc_c md_cc_ac_c;
-    daPly_c *m_player;
+    daPly_c* m_player;
     Vector3 m_spawn_pos;
     Vector3 m_muzzle_pos;
     s32 m_timer;
@@ -28,7 +28,8 @@ struct daCnn_c : dActor_c {
     u8 pad_190[0x4];
     s32 m_barrel_rest_y;
 
-    virtual ~daCnn_c() {}
+    virtual ~daCnn_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();

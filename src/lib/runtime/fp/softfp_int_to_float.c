@@ -1,4 +1,4 @@
-extern unsigned int *__rt_fp_status_addr(void);
+extern unsigned int* __rt_fp_status_addr(void);
 extern float SoftFp_TrapFloatUnary(float a, int op);
 
 asm float _fflt(int value)

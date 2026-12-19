@@ -20,7 +20,8 @@ struct daLinelift2_c : dBgActor_c {
     u8 m_is_pressed;
     u8 pad_357;
 
-    virtual ~daLinelift2_c() {}
+    virtual ~daLinelift2_c()
+    { }
 
     virtual int init_resources();
     virtual int cleanup_resources();
@@ -32,10 +33,10 @@ struct daLinelift2_c : dBgActor_c {
     void state_return();
 
     int step_along_path();
-    void set_velocity_toward(const Vector3 *to, const Vector3 *from);
+    void set_velocity_toward(const Vector3* to, const Vector3* from);
 
-    static void StoodOnCallback(dBgW *collider, dActor_c *lift, dActor_c *rider);
-    void on_stood_on(dActor_c *rider);
+    static void StoodOnCallback(dBgW* collider, dActor_c* lift, dActor_c* rider);
+    void on_stood_on(dActor_c* rider);
 };
 
 typedef char DaLinelift2CSizeMustBe0x358[sizeof(daLinelift2_c) == 0x358 ? 1 : -1];

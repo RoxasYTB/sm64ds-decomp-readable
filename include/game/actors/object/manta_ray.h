@@ -14,7 +14,7 @@ struct daManta_c : dEnemyBase_c {
     dCcAcPos_c md_cc_ac_pos_c;
     dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
-    MantaState *m_state;
+    MantaState* m_state;
     u8 pad_374[4];
     s32 m_ring_count;
     s32 mPathID;
@@ -24,7 +24,7 @@ struct daManta_c : dEnemyBase_c {
     s32 m_star_delay;
     u8 pad_390[0xc];
     Vector3 m_ring_pos;
-    dActor_c *m_hit_ring;
+    dActor_c* m_hit_ring;
     s32 m_ring_i_ds[0x14];
     s32 m_ring_write;
     s32 m_ring_read;
@@ -40,7 +40,7 @@ struct daManta_c : dEnemyBase_c {
     void hurt_touching_player();
     int execute_swim();
     int enter_swim();
-    int change_state(MantaState *state);
+    int change_state(MantaState* state);
     void update_model_and_ring_pos();
 };
 

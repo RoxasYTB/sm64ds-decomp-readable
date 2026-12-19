@@ -4,8 +4,9 @@
 #include "menu/gfx3d/menu_camera.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void camera_frame_item_views(void) {
-    Ov007Camera *cam = g_menu_work->cameras[1];
+void camera_frame_item_views(void)
+{
+    Ov007Camera* cam = g_menu_work->cameras[1];
     camera_reset(cam);
     cam->distance = FX32_CONST(8);
     cam->fovy = 0x4da;

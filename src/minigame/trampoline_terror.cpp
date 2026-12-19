@@ -122,29 +122,29 @@ typedef unsigned short u16;
 
 struct Trampoline2WaveDef {
     int count;
-    const VecFx32 *positions;
-    const short *angles;
-    const short *item_types;
-    const short *motion_types;
+    const VecFx32* positions;
+    const short* angles;
+    const short* item_types;
+    const short* motion_types;
 };
 
-void trmp2_spinner_update(char *obj);
-void trmp2_spinner_init(void *obj, int hit_count);
-void trmp2_spinner_set_model(void *self);
+void trmp2_spinner_update(char* obj);
+void trmp2_spinner_init(void* obj, int hit_count);
+void trmp2_spinner_set_model(void* self);
 int trmp2_column_for_kind(int kind);
 unsigned short trmp2_occupancy_bits(int column, int side);
 int trmp2_pick_face_a(int kind);
 int trmp2_pick_face_b(int kind);
-dScMgTrampoline2_c *d_sc_mg_trampoline2_c_class_init(void);
+dScMgTrampoline2_c* d_sc_mg_trampoline2_c_class_init(void);
 
 extern "C" {
-extern void trmp2_spinner_update_matrix(char *c);
+extern void trmp2_spinner_update_matrix(char* c);
 extern ModelFileA s_trmp2_star_model_file;
 extern int s_trmp2_spinner_count;
-extern char *s_trmp2_spinners;
+extern char* s_trmp2_spinners;
 extern int s_trmp2_brush_word[];
 extern const u16 s_trmp2_brush_pltt[];
-extern dFdBrightness_c *g_scene_fader;
+extern dFdBrightness_c* g_scene_fader;
 extern int s_trmp2_touch_blocked;
 void jump2_popup_update_all(void);
 extern const VecFx32 s_trmp2_random_spawn_positions[];
@@ -162,20 +162,20 @@ extern short s_trmp_start_touch_x;
 
 extern Vec2S g_short2_zero;
 extern u8 g_main_screen_layers;
-extern void *load_file(int handle);
-extern void decompress_lz16(void *src, void *dst);
-extern void deallocate(void *ptr);
+extern void* load_file(int handle);
+extern void decompress_lz16(void* src, void* dst);
+extern void deallocate(void* ptr);
 extern int s_trmp2_ncg_by_language[];
-extern OamAttr *s_trmp_puff_english[];
-extern OamAttr *s_trmp_puff_spanish[];
-extern OamAttr *s_trmp_puff_french[];
-extern OamAttr *s_trmp_puff_german[];
-extern OamAttr *s_trmp_puff_italian[];
-extern OamAttr *s_mg_text_sprites_english[];
-extern OamAttr *s_mg_text_sprites_spanish[];
-extern OamAttr *s_mg_text_sprites_french[];
-extern OamAttr *s_mg_text_sprites_german[];
-extern OamAttr *s_mg_text_sprites_italian[];
+extern OamAttr* s_trmp_puff_english[];
+extern OamAttr* s_trmp_puff_spanish[];
+extern OamAttr* s_trmp_puff_french[];
+extern OamAttr* s_trmp_puff_german[];
+extern OamAttr* s_trmp_puff_italian[];
+extern OamAttr* s_mg_text_sprites_english[];
+extern OamAttr* s_mg_text_sprites_spanish[];
+extern OamAttr* s_mg_text_sprites_french[];
+extern OamAttr* s_mg_text_sprites_german[];
+extern OamAttr* s_mg_text_sprites_italian[];
 
 int s_trmp2_touch_blocked = 1;
 BaseSpawnInfo<dScMgTrampoline2_c> g_profile_mg_trampoline2 = {
@@ -183,31 +183,37 @@ BaseSpawnInfo<dScMgTrampoline2_c> g_profile_mg_trampoline2 = {
     0x181,
     0x181,
 };
-Tbl s_trmp2_spinner_speeds = {0x600, 0xc00, 0xe00};
+Tbl s_trmp2_spinner_speeds = { 0x600, 0xc00, 0xe00 };
 
-int s_trmp2_score_gates[] = {1000, 5000, 10000, 20000};
-OamAttr **s_trmp2_puff_x_by_language[] = {s_trmp_puff_english, s_trmp_puff_spanish, s_trmp_puff_french,
-                                     s_trmp_puff_german, s_trmp_puff_italian};
-int s_trmp2_ncg_by_language[] = {0x107, 0x109, 0x104, 0x105, 0x106};
-OamAttr **s_trmp2_text_sprites_by_language[] = {s_mg_text_sprites_english, s_mg_text_sprites_spanish,
-                                           s_mg_text_sprites_french, s_mg_text_sprites_german,
-                                           s_mg_text_sprites_italian};
+int s_trmp2_score_gates[] = { 1000, 5000, 10000, 20000 };
+OamAttr** s_trmp2_puff_x_by_language[] = {
+    s_trmp_puff_english, s_trmp_puff_spanish, s_trmp_puff_french, s_trmp_puff_german, s_trmp_puff_italian
+};
+int s_trmp2_ncg_by_language[] = { 0x107, 0x109, 0x104, 0x105, 0x106 };
+OamAttr** s_trmp2_text_sprites_by_language[] = { s_mg_text_sprites_english,
+                                                 s_mg_text_sprites_spanish,
+                                                 s_mg_text_sprites_french,
+                                                 s_mg_text_sprites_german,
+                                                 s_mg_text_sprites_italian };
 }
 
 extern "C" void mg_commit_records(void);
 extern "C" int get_game_language(void);
-extern "C" void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
-extern "C" void render_oam_main_screen(OamAttr *a0, int a1, int a2, int a3, int a4);
+extern "C" void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
+extern "C" void render_oam_main_screen(OamAttr* a0, int a1, int a2, int a3, int a4);
 int screen_x_to_pan(int a);
 int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
 
-TrmpItem::TrmpItem() {}
+TrmpItem::TrmpItem()
+{ }
 
-dScMgTrampoline2_c *d_sc_mg_trampoline2_c_class_init(void) {
+dScMgTrampoline2_c* d_sc_mg_trampoline2_c_class_init(void)
+{
     return new dScMgTrampoline2_c;
 }
 
-void dScMgTrampoline2_c::init_display() {
+void dScMgTrampoline2_c::init_display()
+{
     void *obj_char, *obj_pltt, *bg_char, *bg_scr, *bg_pltt;
     volatile u16 fill;
 
@@ -218,22 +224,24 @@ void dScMgTrampoline2_c::init_display() {
     bg_pltt = load_file(ASSET_D_2D_MG_BG_TRAMPOLINE_HARD_NCL_BIN);
 
     G2_SetBG2Priority(TRMP2_BG2_PRIORITY);
-    G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x512, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
-                         GX_BG_CHARBASE_0x10000);
+    G2_SetBG2ControlText(
+            GX_BG_SCRSIZE_TEXT_256x512, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800, GX_BG_CHARBASE_0x10000
+    );
     G2_BG2Mosaic(0);
 
     {
-        char *dst = (char *)G2_GetBG2CharPtr();
+        char* dst = (char*)G2_GetBG2CharPtr();
         fill = 0;
         MI_CpuFill16(dst, fill, TRMP2_BG2_CHAR_OFFSET);
     }
-    decompress_lz16(bg_char, ((char *)G2_GetBG2CharPtr() + TRMP2_BG2_CHAR_OFFSET));
+    decompress_lz16(bg_char, ((char*)G2_GetBG2CharPtr() + TRMP2_BG2_CHAR_OFFSET));
     decompress_lz16(bg_scr, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(bg_pltt, TRMP2_BG_PLTT_OFFSET, TRMP2_BG_PLTT_BYTES);
 
     G2_SetBG3Priority(1);
-    G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
-                         GX_BG_CHARBASE_0x18000);
+    G2_SetBG3ControlText(
+            GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800, GX_BG_CHARBASE_0x18000
+    );
     G2_BG3Mosaic(0);
 
     decompress_lz16(obj_char, G2_GetOBJCharPtr());
@@ -248,12 +256,12 @@ void dScMgTrampoline2_c::init_display() {
     init_brush(TRMP2_BRUSH_LAYER);
 }
 
-s32 dScMgTrampoline2_c::init_resources() {
+s32 dScMgTrampoline2_c::init_resources()
+{
     s32 fov;
 
     init_display();
-    g_main_screen_layers =
-        DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
+    g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     G3X_SetFog(false, 0, TRMP2_FOG_SHIFT, TRMP2_FOG_OFFSET);
     G3X_AlphaBlend(true);
     initialise_vram_globals();
@@ -279,7 +287,7 @@ s32 dScMgTrampoline2_c::init_resources() {
         return 0;
     m_score_popups->trmp_fx_init_pool(TRMP2_POOL_MARIOS);
     TrmpLine::load_textures();
-    TrmpItem::load_all((char *)m_items, TRMP2_POOL_ITEMS);
+    TrmpItem::load_all((char*)m_items, TRMP2_POOL_ITEMS);
     jump2_popup_init_pool((int)m_popups, TRMP2_POOL_POPUPS);
     s_jump2_popup_digit_base = 0;
     trmp2_spinner_load_all((int)m_spinners, TRMP2_POOL_SPINNERS);
@@ -288,7 +296,8 @@ s32 dScMgTrampoline2_c::init_resources() {
     return 1;
 }
 
-void dScMgTrampoline2_c::start_round(int ) {
+void dScMgTrampoline2_c::start_round(int)
+{
     G2_SetBlendAlpha(1, TRMP2_BLEND_EVA, TRMP2_BLEND_EV1, TRMP2_BLEND_EV2);
 
     m_touch_start = g_short2_zero;
@@ -317,7 +326,7 @@ void dScMgTrampoline2_c::start_round(int ) {
 
     {
         volatile u16 z;
-        char *dst = (char *)G2_GetBG3CharPtr();
+        char* dst = (char*)G2_GetBG3CharPtr();
         z = 0;
         MI_CpuFill16(dst, z, TRMP2_BG2_BYTES);
     }
@@ -325,12 +334,14 @@ void dScMgTrampoline2_c::start_round(int ) {
     begin_intro();
 }
 
-int dScMgTrampoline2_c::can_end_state(int ) {
+int dScMgTrampoline2_c::can_end_state(int)
+{
     puff_clear_all(0, s_trmp2_puff_x_by_language[get_game_language()]);
     return 1;
 }
 
-void dScMgTrampoline2_c::begin_intro() {
+void dScMgTrampoline2_c::begin_intro()
+{
     short a, b;
     m_timer = TRMP2_INTRO_FRAMES;
     a = s_trmp_start_touch_x;
@@ -344,7 +355,8 @@ void dScMgTrampoline2_c::begin_intro() {
     m_state = &dScMgTrampoline2_c::StateIntro;
 }
 
-void dScMgTrampoline2_c::StateIntro() {
+void dScMgTrampoline2_c::StateIntro()
+{
     int counter;
 
     TrmpLine::update_all();
@@ -361,7 +373,7 @@ void dScMgTrampoline2_c::StateIntro() {
         {
             int dst = (int)G2_GetBG3CharPtr();
             volatile u16 fill = 0;
-            MI_CpuFill16((void *)dst, fill, TRMP2_BG2_BYTES);
+            MI_CpuFill16((void*)dst, fill, TRMP2_BG2_BYTES);
         }
 
         TrmpLine::create_start_line_t2();
@@ -383,19 +395,29 @@ void dScMgTrampoline2_c::StateIntro() {
 
         mg_draw_line(old9c, old9e, m_touch.x, m_touch.y, TRMP2_LINE_WIDTH, TRMP2_LINE_COLOUR_INTRO);
 
-        m_drag_sound_handle =
-            sound_keep_looping_with_track_params(m_drag_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, TRMP2_DRAG_SOUND_TRACKS, 0, screen_x_to_pan(mix_raw), 0, 0);
+        m_drag_sound_handle = sound_keep_looping_with_track_params(
+                m_drag_sound_handle,
+                NCS_SEQARC_SYSTEM,
+                NCS_SE_MGS_MAKETRP,
+                TRMP2_DRAG_SOUND_TRACKS,
+                0,
+                screen_x_to_pan(mix_raw),
+                0,
+                0
+        );
     }
 }
 
-void dScMgTrampoline2_c::begin_play() {
+void dScMgTrampoline2_c::begin_play()
+{
     m_timer = TRMP2_EXIT_FRAMES;
     m_input_enabled = 1;
     trmp2_mario_place_at_start();
     m_state = &dScMgTrampoline2_c::StatePlay;
 }
 
-void dScMgTrampoline2_c::StatePlay() {
+void dScMgTrampoline2_c::StatePlay()
+{
     int old;
 
     old = s_trmp_items_hit;
@@ -434,7 +456,7 @@ void dScMgTrampoline2_c::StatePlay() {
     if (approach_linear(m_timer, 0, 1) == 0)
         return;
     if (m_script_done == 0) {
-        const Trampoline2WaveDef *d = &s_trmp2_spawn_defs[m_pattern];
+        const Trampoline2WaveDef* d = &s_trmp2_spawn_defs[m_pattern];
         int i;
         Vector3 vecA;
         for (i = 0; i < d->count; i++) {
@@ -451,7 +473,7 @@ void dScMgTrampoline2_c::StatePlay() {
     } else {
         if (approach_linear(m_wave_step, TRMP2_RANDOM_WAVE_STEPS, 1)) {
             unsigned int rnd = random_int_internal(&g_actor_rng.value) & TRMP2_RAND_MASK;
-            const Trampoline2WaveDef *d = &s_trmp2_spawn_defs[(int)((rnd >> 19) * TRMP2_NUM_PATTERNS) >> 12];
+            const Trampoline2WaveDef* d = &s_trmp2_spawn_defs[(int)((rnd >> 19) * TRMP2_NUM_PATTERNS) >> 12];
             int i;
             Vector3 vecB;
             for (i = 0; i < d->count; i++) {
@@ -469,13 +491,15 @@ void dScMgTrampoline2_c::StatePlay() {
     m_timer = TRMP2_WAVE_DELAY;
 }
 
-void dScMgTrampoline2_c::begin_results() {
+void dScMgTrampoline2_c::begin_results()
+{
     trmp2_mario_enter_all();
     m_timer = TRMP2_RESULTS_FRAMES;
     m_state = &dScMgTrampoline2_c::state_results;
 }
 
-void dScMgTrampoline2_c::state_results() {
+void dScMgTrampoline2_c::state_results()
+{
     TrmpItem::update_all();
     trmp2_mario_update_all();
     if (approach_linear(m_timer, 0, 1) == 0)
@@ -488,7 +512,8 @@ void dScMgTrampoline2_c::state_results() {
     m_state = &dScMgTrampoline2_c::state_wait_exit;
 }
 
-void dScMgTrampoline2_c::state_wait_exit() {
+void dScMgTrampoline2_c::state_wait_exit()
+{
     int idx, b;
     m_timer -= 1;
     if (m_timer != 0) {
@@ -504,15 +529,17 @@ void dScMgTrampoline2_c::state_wait_exit() {
         volatile unsigned short h;
         r = (int)G2_GetBG3CharPtr();
         h = 0;
-        MI_CpuFill16((void *)r, h, TRMP2_BG2_BYTES);
+        MI_CpuFill16((void*)r, h, TRMP2_BG2_BYTES);
     }
     m_round_over = 1;
     m_state = &dScMgTrampoline2_c::state_done;
 }
 
-void dScMgTrampoline2_c::state_done() {}
+void dScMgTrampoline2_c::state_done()
+{ }
 
-void dScMgTrampoline2_c::update_touch_input() {
+void dScMgTrampoline2_c::update_touch_input()
+{
     int i;
     int b;
 
@@ -537,12 +564,27 @@ void dScMgTrampoline2_c::update_touch_input() {
 
     i = ACTIVE_SLOT;
     if (g_touch_info[i].held != 0) {
-        mg_draw_line(m_touch.x, m_touch.y, g_touch_info[i].x, g_touch_info[i].y, TRMP2_LINE_WIDTH, TRMP2_LINE_COLOUR);
+        mg_draw_line(
+                m_touch.x,
+                m_touch.y,
+                g_touch_info[i].x,
+                g_touch_info[i].y,
+                TRMP2_LINE_WIDTH,
+                TRMP2_LINE_COLOUR
+        );
         i = ACTIVE_SLOT;
         m_touch.x = g_touch_info[i].x;
         m_touch.y = g_touch_info[i].y;
-        m_drag_sound_handle =
-            sound_keep_looping_with_track_params(m_drag_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, TRMP2_DRAG_SOUND_TRACKS, 0, screen_x_to_pan(m_touch.x << 12), 0, 0);
+        m_drag_sound_handle = sound_keep_looping_with_track_params(
+                m_drag_sound_handle,
+                NCS_SEQARC_SYSTEM,
+                NCS_SE_MGS_MAKETRP,
+                TRMP2_DRAG_SOUND_TRACKS,
+                0,
+                screen_x_to_pan(m_touch.x << 12),
+                0,
+                0
+        );
     } else {
         b = (g_touch_info[i].held == 0 && g_touch_info[i].edge != 0);
         if (b != 0) {
@@ -551,60 +593,63 @@ void dScMgTrampoline2_c::update_touch_input() {
     }
 }
 
-int trmp2_column_for_kind(int x) {
+int trmp2_column_for_kind(int x)
+{
     switch (x) {
-    case 0:
-    case 1:
-    case 2:
-        return 0;
-    case 5:
-    case 8:
-        return 1;
-    case 3:
-    case 4:
-        return 2;
-    case 6:
-    case 9:
-        return 3;
-    case 7:
-    case 10:
-        return 4;
+        case 0:
+        case 1:
+        case 2:
+            return 0;
+        case 5:
+        case 8:
+            return 1;
+        case 3:
+        case 4:
+            return 2;
+        case 6:
+        case 9:
+            return 3;
+        case 7:
+        case 10:
+            return 4;
     }
     return 0;
 }
 
-unsigned short trmp2_occupancy_bits(int sel, int b) {
+unsigned short trmp2_occupancy_bits(int sel, int b)
+{
     unsigned short r = 0;
     switch (sel) {
-    case 0:
-        if (b == 0)
-            r |= 4;
-        break;
-    case 1:
-        if (b == 0)
-            r |= 0x60;
-        else
-            r |= 2;
-        break;
-    case 2:
-        if (b == 0)
-            r |= 0x48;
-        break;
-    case 3:
-        if (b == 0)
-            r |= 0x100;
-        else
-            r |= 0x28;
-        break;
-    case 4:
-        if (b == 1)
-            r |= 0x80;
-        break;
+        case 0:
+            if (b == 0)
+                r |= 4;
+            break;
+        case 1:
+            if (b == 0)
+                r |= 0x60;
+            else
+                r |= 2;
+            break;
+        case 2:
+            if (b == 0)
+                r |= 0x48;
+            break;
+        case 3:
+            if (b == 0)
+                r |= 0x100;
+            else
+                r |= 0x28;
+            break;
+        case 4:
+            if (b == 1)
+                r |= 0x80;
+            break;
     }
     return r;
 }
 
-int trmp2_pick_face_a(int x) {
+int trmp2_pick_face_a(int x)
+{
     fx32 r;
     if (x < 5) {
         r = RAND_FX();
@@ -614,7 +659,8 @@ int trmp2_pick_face_a(int x) {
     return r < FX32_CONST(0.75) ? TRMP_MOTION_HOVER : TRMP_MOTION_SPIN_HOVER;
 }
 
-int trmp2_pick_face_b(int a) {
+int trmp2_pick_face_b(int a)
+{
     fx32 r;
     if (a < TRMP2_FIRST_SIDE_KIND) {
         r = RAND_FX();
@@ -632,7 +678,8 @@ int trmp2_pick_face_b(int a) {
     return TRMP_MOTION_SPIN_HOVER;
 }
 
-void dScMgTrampoline2_c::spawn_wave() {
+void dScMgTrampoline2_c::spawn_wave()
+{
     u32 occupancy;
     int column;
     int kind;
@@ -647,8 +694,8 @@ void dScMgTrampoline2_c::spawn_wave() {
     for (i = 0; i < TRMP2_POOL_MARIOS; i++) {
         do {
             kind = RAND_FX_SCALE(TRMP2_NUM_KINDS);
-        } while ((kind == TRMP2_RARE_KIND_A || kind == TRMP2_RARE_KIND_B) &&
-                 (int)RAND_FX() > FX32_CONST(0.25));
+        } while ((kind == TRMP2_RARE_KIND_A || kind == TRMP2_RARE_KIND_B) && (int)RAND_FX() > FX32_CONST(0.25)
+        );
 
         for (;;) {
             for (j = 0; j < i; j++) {
@@ -669,8 +716,8 @@ void dScMgTrampoline2_c::spawn_wave() {
                     do {
                         if (approach_linear(kind, TRMP2_NUM_KINDS, 1) != 0)
                             kind = 0;
-                    } while ((kind == TRMP2_RARE_KIND_A || kind == TRMP2_RARE_KIND_B) &&
-                             (int)RAND_FX() > FX32_CONST(0.5));
+                    } while ((kind == TRMP2_RARE_KIND_A || kind == TRMP2_RARE_KIND_B)
+                             && (int)RAND_FX() > FX32_CONST(0.5));
                     continue;
                 }
 
@@ -686,15 +733,15 @@ void dScMgTrampoline2_c::spawn_wave() {
                     kinds[i] = kind;
                     faces[i] = trmp2_pick_face_b(kind);
                     switch (faces[i]) {
-                    case TRMP_MOTION_SWAY:
-                    case TRMP_MOTION_SPIN_SWAY:
-                    case TRMP_MOTION_HOVER:
-                    case TRMP_MOTION_SPIN_HOVER:
-                        occupancy |= trmp2_occupancy_bits(column, 0);
-                        break;
-                    default:
-                        occupancy |= trmp2_occupancy_bits(column, 1);
-                        break;
+                        case TRMP_MOTION_SWAY:
+                        case TRMP_MOTION_SPIN_SWAY:
+                        case TRMP_MOTION_HOVER:
+                        case TRMP_MOTION_SPIN_HOVER:
+                            occupancy |= trmp2_occupancy_bits(column, 0);
+                            break;
+                        default:
+                            occupancy |= trmp2_occupancy_bits(column, 1);
+                            break;
                     }
                 }
             }
@@ -704,7 +751,9 @@ void dScMgTrampoline2_c::spawn_wave() {
         up.x = 0;
         up.y = FX32_ONE;
         up.z = 0;
-        if (kind >= TRMP2_FIRST_SIDE_KIND || ((kind & 1) != 0 && (faces[i] == TRMP_MOTION_SPIN_DRIFT || faces[i] == TRMP_MOTION_SPIN_SWAY))) {
+        if (kind >= TRMP2_FIRST_SIDE_KIND
+            || ((kind & 1) != 0 && (faces[i] == TRMP_MOTION_SPIN_DRIFT || faces[i] == TRMP_MOTION_SPIN_SWAY)
+            )) {
             vec3_rotate_z(&up, DEG(90));
         }
 
@@ -715,15 +764,17 @@ void dScMgTrampoline2_c::spawn_wave() {
     }
 }
 
-s32 dScMgTrampoline2_c::Behavior() {
+s32 dScMgTrampoline2_c::Behavior()
+{
     int saved = s_trmp2_score;
 
     trmp_fx_update_all();
     jump2_popup_update_all();
     trmp2_spinner_update_all();
-    mParticleID =
-        Particle::System::new_clean_particle(mParticleID, TRMP2_EMIT_PARTICLE_LIFE, FX32_CONST(640), FX32_CONST(1792), -FX32_CONST(1408), 0);
-    Particle::System *trail = Particle::System::from_unique_id(mParticleID);
+    mParticleID = Particle::System::new_clean_particle(
+            mParticleID, TRMP2_EMIT_PARTICLE_LIFE, FX32_CONST(640), FX32_CONST(1792), -FX32_CONST(1408), 0
+    );
+    Particle::System* trail = Particle::System::from_unique_id(mParticleID);
     if (trail != 0) {
         trail->emitInterval = m_ramp >> 12;
         approach_linear(m_ramp, FX32_CONST(20), FX32_CONST(0.125));
@@ -736,7 +787,8 @@ s32 dScMgTrampoline2_c::Behavior() {
     return 1;
 }
 
-s32 dScMgTrampoline2_c::Render() {
+s32 dScMgTrampoline2_c::Render()
+{
     Vector3 m;
     int count;
     int a1v;
@@ -781,13 +833,15 @@ s32 dScMgTrampoline2_c::Render() {
     return 1;
 }
 
-s32 dScMgTrampoline2_c::cleanup_resources() {
+s32 dScMgTrampoline2_c::cleanup_resources()
+{
     TrmpItem::release_files();
     mg_commit_records();
     return 1;
 }
 
-int dScMgTrampoline2_c::on_graph_callback2() {
+int dScMgTrampoline2_c::on_graph_callback2()
+{
     if (!dScMgD3DBase_c::on_graph_callback2())
         return 0;
     if (m_menu_open == 0) {
@@ -804,15 +858,18 @@ int dScMgTrampoline2_c::on_graph_callback2() {
     return 1;
 }
 
-int dScMgTrampoline2_c::on_graph_callback3() {
+int dScMgTrampoline2_c::on_graph_callback3()
+{
     return dScMgD3DBase_c::on_graph_callback3() != 0;
 }
 
-static inline s16 point_x(const Vec2S *point) {
+static inline s16 point_x(const Vec2S* point)
+{
     return point->x;
 }
 
-int dScMgTrampoline2_c::on_graph_callback0() {
+int dScMgTrampoline2_c::on_graph_callback0()
+{
     s16 buf[5];
 
     if (!dScMgBase_c::on_graph_callback0())
@@ -832,7 +889,8 @@ int dScMgTrampoline2_c::on_graph_callback0() {
 
     if (m_touch_released != 0) {
         s16 a = point_x(&m_touch_start);
-        if ((a < TRMP2_EDGE_MARGIN && m_touch.x < TRMP2_EDGE_MARGIN) || (a > TRMP2_SCREEN_W - TRMP2_EDGE_MARGIN && m_touch.x > TRMP2_SCREEN_W - TRMP2_EDGE_MARGIN)) {
+        if ((a < TRMP2_EDGE_MARGIN && m_touch.x < TRMP2_EDGE_MARGIN)
+            || (a > TRMP2_SCREEN_W - TRMP2_EDGE_MARGIN && m_touch.x > TRMP2_SCREEN_W - TRMP2_EDGE_MARGIN)) {
             sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
         } else {
             buf[1] = m_touch_start.x;
@@ -846,7 +904,7 @@ int dScMgTrampoline2_c::on_graph_callback0() {
             }
         }
         {
-            char *dst = (char *)G2_GetBG3CharPtr();
+            char* dst = (char*)G2_GetBG3CharPtr();
             buf[0] = 0;
             MI_CpuFill16(dst, buf[0], TRMP2_BG2_BYTES);
         }
@@ -856,36 +914,37 @@ int dScMgTrampoline2_c::on_graph_callback0() {
     return 1;
 }
 
-void dScMgTrampoline2_c::init_brush(int layer) {
+void dScMgTrampoline2_c::init_brush(int layer)
+{
     volatile unsigned short t0;
     volatile unsigned short t1;
     int v = TRMP2_BRUSH_FIRST_TILE;
-    char *scr_ptr;
-    char *char_ptr;
+    char* scr_ptr;
+    char* char_ptr;
     int i;
 
     m_brush_on_main = 1;
     m_brush_layer = layer;
 
     switch (m_brush_layer) {
-    case 0:
-        scr_ptr = (char *)G2_GetBG0ScrPtr();
-        char_ptr = (char *)G2_GetBG0CharPtr();
-        break;
-    case 1:
-        scr_ptr = (char *)G2_GetBG1ScrPtr();
-        char_ptr = (char *)G2_GetBG1CharPtr();
-        break;
-    case 2:
-        scr_ptr = (char *)G2_GetBG2ScrPtr();
-        char_ptr = (char *)G2_GetBG2CharPtr();
-        break;
-    case 3:
-        scr_ptr = (char *)G2_GetBG3ScrPtr();
-        char_ptr = (char *)G2_GetBG3CharPtr();
-        break;
-    default:
-        return;
+        case 0:
+            scr_ptr = (char*)G2_GetBG0ScrPtr();
+            char_ptr = (char*)G2_GetBG0CharPtr();
+            break;
+        case 1:
+            scr_ptr = (char*)G2_GetBG1ScrPtr();
+            char_ptr = (char*)G2_GetBG1CharPtr();
+            break;
+        case 2:
+            scr_ptr = (char*)G2_GetBG2ScrPtr();
+            char_ptr = (char*)G2_GetBG2CharPtr();
+            break;
+        case 3:
+            scr_ptr = (char*)G2_GetBG3ScrPtr();
+            char_ptr = (char*)G2_GetBG3CharPtr();
+            break;
+        default:
+            return;
     }
 
     for (i = 0; i < TRMP2_SCREEN_TILES; i++) {
@@ -900,12 +959,13 @@ void dScMgTrampoline2_c::init_brush(int layer) {
     GX_LoadBGPltt(s_trmp2_brush_pltt, TRMP2_BRUSH_PLTT_OFFSET, TRMP2_BRUSH_PLTT_BYTES);
 }
 
-void dScMgTrampoline2_c::paint_square(int x_base, int y, int val, int n) {
+void dScMgTrampoline2_c::paint_square(int x_base, int y, int val, int n)
+{
     int half;
     int x0;
     int j;
     int x;
-    int *addr;
+    int* addr;
     int i;
     int yy;
 
@@ -919,29 +979,33 @@ void dScMgTrampoline2_c::paint_square(int x_base, int y, int val, int n) {
                 x = i + x0;
                 if (x >= 0 && x < TRMP2_SCREEN_W) {
                     if (yy >= 0 && yy < TRMP2_SCREEN_H) {
-                        void *ret;
+                        void* ret;
                         switch (m_brush_layer) {
-                        case 0:
-                            ret = G2_GetBG0CharPtr();
-                            break;
-                        case 1:
-                            ret = G2_GetBG1CharPtr();
-                            break;
-                        case 2:
-                            ret = (char *)G2_GetBG2CharPtr();
-                            break;
-                        case 3:
-                            ret = G2_GetBG3CharPtr();
-                            break;
-                        default:
-                            return;
+                            case 0:
+                                ret = G2_GetBG0CharPtr();
+                                break;
+                            case 1:
+                                ret = G2_GetBG1CharPtr();
+                                break;
+                            case 2:
+                                ret = (char*)G2_GetBG2CharPtr();
+                                break;
+                            case 3:
+                                ret = G2_GetBG3CharPtr();
+                                break;
+                            default:
+                                return;
                         }
 
-                        addr = (int *)((char *)ret + ((x / 8) + (yy / 8) * TRMP2_TILES_PER_ROW) * TRMP2_TILE_BYTES + (yy & TRMP2_TILE_COORD_MASK) * TRMP2_TILE_ROW_BYTES);
+                        addr = (int*)((char*)ret
+                                      + ((x / 8) + (yy / 8) * TRMP2_TILES_PER_ROW) * TRMP2_TILE_BYTES
+                                      + (yy & TRMP2_TILE_COORD_MASK) * TRMP2_TILE_ROW_BYTES);
 
                         MI_CpuCopy32(addr, s_trmp2_brush_word, TRMP2_BRUSH_ROW_BYTES);
-                        s_trmp2_brush_word[0] = (s_trmp2_brush_word[0] & (-1 ^ (TRMP2_PIXEL_MASK << ((x & TRMP2_TILE_COORD_MASK) * 4)))) |
-                                             (val << ((x & TRMP2_TILE_COORD_MASK) * 4));
+                        s_trmp2_brush_word[0]
+                                = (s_trmp2_brush_word[0]
+                                   & (-1 ^ (TRMP2_PIXEL_MASK << ((x & TRMP2_TILE_COORD_MASK) * 4))))
+                                | (val << ((x & TRMP2_TILE_COORD_MASK) * 4));
                         MI_CpuCopy32(s_trmp2_brush_word, addr, TRMP2_BRUSH_ROW_BYTES);
                     }
                 }
@@ -954,18 +1018,21 @@ void dScMgTrampoline2_c::paint_square(int x_base, int y, int val, int n) {
 
 #define SPINNER(p) ((Trmp2Spinner *)(p))
 
-Trmp2Spinner::Trmp2Spinner() {
+Trmp2Spinner::Trmp2Spinner()
+{
     m_life_timer = 0;
 }
 
-Trmp2Spinner::~Trmp2Spinner() {
+Trmp2Spinner::~Trmp2Spinner()
+{
     s_trmp2_star_model_file.Release();
 }
 
 extern "C" {
-void trmp2_spinner_load_all(int x, int count) {
+void trmp2_spinner_load_all(int x, int count)
+{
     int i;
-    s_trmp2_spinners = (char *)x;
+    s_trmp2_spinners = (char*)x;
     s_trmp2_spinner_count = count;
     for (i = 0; i < s_trmp2_spinner_count; i++) {
         trmp2_spinner_set_model((s_trmp2_spinners + i * TRMP2_SPINNER_SIZE));
@@ -974,18 +1041,19 @@ void trmp2_spinner_load_all(int x, int count) {
 }
 
 extern "C" {
-void trmp2_spinner_init_all(int hit_count) {
+void trmp2_spinner_init_all(int hit_count)
+{
     int i = 0;
     int n = s_trmp2_spinner_count;
-    char *base;
-    char *p;
+    char* base;
+    char* p;
     if (n <= 0) {
         return;
     }
     base = s_trmp2_spinners;
     p = base;
     do {
-        if (((Trmp2Spinner *)p)->m_life_timer == 0) {
+        if (((Trmp2Spinner*)p)->m_life_timer == 0) {
             trmp2_spinner_init(base + (i * TRMP2_SPINNER_SIZE), hit_count);
             return;
         }
@@ -996,12 +1064,13 @@ void trmp2_spinner_init_all(int hit_count) {
 }
 
 extern "C" {
-void trmp2_spinner_hide_all(void) {
+void trmp2_spinner_hide_all(void)
+{
     int i = 0;
     if (s_trmp2_spinner_count > 0) {
         int off = 0;
         do {
-            ((Trmp2Spinner *)(s_trmp2_spinners + off))->m_life_timer = 0;
+            ((Trmp2Spinner*)(s_trmp2_spinners + off))->m_life_timer = 0;
             i++;
             off += TRMP2_SPINNER_SIZE;
         } while (i < s_trmp2_spinner_count);
@@ -1010,11 +1079,12 @@ void trmp2_spinner_hide_all(void) {
 }
 
 extern "C" {
-void trmp2_spinner_update_all(void) {
+void trmp2_spinner_update_all(void)
+{
     int i;
     for (i = 0; i < s_trmp2_spinner_count; i++) {
-        char *obj = s_trmp2_spinners + i * TRMP2_SPINNER_SIZE;
-        if (((Trmp2Spinner *)obj)->m_life_timer != 0) {
+        char* obj = s_trmp2_spinners + i * TRMP2_SPINNER_SIZE;
+        if (((Trmp2Spinner*)obj)->m_life_timer != 0) {
             trmp2_spinner_update(obj);
         }
     }
@@ -1022,20 +1092,22 @@ void trmp2_spinner_update_all(void) {
 }
 
 extern "C" {
-void trmp2_spinner_update_matrices_all(void) {
+void trmp2_spinner_update_matrices_all(void)
+{
     int i;
     for (i = 0; i < s_trmp2_spinner_count; i++) {
-        char *obj = s_trmp2_spinners + i * TRMP2_SPINNER_SIZE;
-        if (((Trmp2Spinner *)obj)->m_life_timer != 0) {
+        char* obj = s_trmp2_spinners + i * TRMP2_SPINNER_SIZE;
+        if (((Trmp2Spinner*)obj)->m_life_timer != 0) {
             trmp2_spinner_update_matrix(obj);
         }
     }
 }
 }
 
-void trmp2_spinner_set_model(void *raw) {
-    BMDFile *file = dExtSimpleModel_c::load_file(s_trmp2_star_model_file);
-    ((dExtModel_c *)raw)->set_file(file, 1, -1);
+void trmp2_spinner_set_model(void* raw)
+{
+    BMDFile* file = dExtSimpleModel_c::load_file(s_trmp2_star_model_file);
+    ((dExtModel_c*)raw)->set_file(file, 1, -1);
 }
 
 extern "C" {
@@ -1043,8 +1115,9 @@ extern struct Tbl s_trmp2_spinner_speeds;
 extern const u16 s_trmp2_spinner_colors[];
 }
 
-void trmp2_spinner_init(void *r0, int value) {
-    Trmp2Spinner *spinner = (Trmp2Spinner *)r0;
+void trmp2_spinner_init(void* r0, int value)
+{
+    Trmp2Spinner* spinner = (Trmp2Spinner*)r0;
     struct Tbl t = s_trmp2_spinner_speeds;
     fx32 rnd = RAND_FX();
     int idx;
@@ -1080,74 +1153,98 @@ void trmp2_spinner_init(void *r0, int value) {
     spinner->m_model.set_ambient_color(0);
 }
 
-void trmp2_spinner_update(char *raw) {
+void trmp2_spinner_update(char* raw)
+{
     approach_linear2(SPINNER(raw)->m_life_timer, 0, 1);
     SPINNER(raw)->m_angle_z += DEG(5.625);
     VEC_Add(&SPINNER(raw)->m_pos, &SPINNER(raw)->m_vel, &SPINNER(raw)->m_pos);
 }
 
-extern "C" void trmp2_spinner_update_matrix(char *raw) {
-    matrix4_x3_from_translation(&g_scratch_mtx, SPINNER(raw)->m_pos.x, SPINNER(raw)->m_pos.y,
-                              SPINNER(raw)->m_pos.z);
+extern "C" void trmp2_spinner_update_matrix(char* raw)
+{
+    matrix4_x3_from_translation(
+            &g_scratch_mtx, SPINNER(raw)->m_pos.x, SPINNER(raw)->m_pos.y, SPINNER(raw)->m_pos.z
+    );
     matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, SPINNER(raw)->m_angle_z);
     SPINNER(raw)->m_model.mat4x3 = g_scratch_mtx;
     SPINNER(raw)->m_model.Render(&SPINNER(raw)->m_scale);
 }
 
-TrmpItem::~TrmpItem() {}
+TrmpItem::~TrmpItem()
+{ }
 
 ModelFileA s_trmp2_star_model_file(ASSET_MINI_STAR_BMD);
 
-extern const short s_trmp2_wave3_motion_types[2] = {2, 2};
-extern const short s_trmp2_wave3_angles[2] = {0x4000, 0x4000};
-extern const short s_trmp2_wave3_item_types[2] = {2, 2};
-extern const short s_trmp2_wave4_angles[3] = {0, 0, 0};
-extern const short s_trmp2_wave4_motion_types[3] = {3, 3, 3};
-extern const short s_trmp2_wave0_angles[3] = {0x4000, 0x4000, 0x4000};
-extern const short s_trmp2_wave0_item_types[3] = {2, 1, 2};
-extern const short s_trmp2_wave1_item_types[3] = {2, 1, 2};
-extern const short s_trmp2_wave4_item_types[3] = {1, 1, 1};
-extern const short s_trmp2_wave0_motion_types[3] = {0, 0, 0};
-extern const short s_trmp2_wave1_motion_types[3] = {0, 0, 0};
-extern const short s_trmp2_wave1_angles[3] = {0x4000, 0x4000, 0x4000};
-extern const u16 s_trmp2_spinner_colors[4] = {0x7fff, 0x03ff, 0x001f, 0x7c00};
-extern const short s_trmp2_wave2_angles[5] = {0, 0, 0, 0, 0};
-extern const short s_trmp2_wave5_angles[5] = {-0x2000, -0x2000, -0x2000, -0x2000, -0x2000};
-extern const short s_trmp2_wave2_item_types[5] = {2, 1, 2, 1, 0};
-extern const short s_trmp2_wave5_item_types[5] = {2, 2, 2, 2, 2};
-extern const short s_trmp2_wave2_motion_types[5] = {1, 1, 1, 1, 1};
-extern const short s_trmp2_wave5_motion_types[5] = {0, 0, 0, 0, 0};
-extern const VecFx32 s_trmp2_wave3_positions[2] = {{0x54000, 0x70000, 0x0}, {-0x54000, 0x70000, 0x0}};
-extern const u16 s_trmp2_brush_pltt[16] = {0x0000, 0x0000, 0x7fff, 0x0000, 0x0000, 0x0000,
-                                        0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-                                        0x0000, 0x0000, 0x0000, 0x0000};
-extern const VecFx32 s_trmp2_wave0_positions[3] = {
-    {0x40000, 0x48000, 0x0}, {0x40000, 0xb0000, 0x0}, {0x40000, -0x30000, 0x0}};
-extern const VecFx32 s_trmp2_wave1_positions[3] = {
-    {-0x40000, 0x48000, 0x0}, {-0x40000, 0xb0000, 0x0}, {-0x40000, -0x30000, 0x0}};
-extern const VecFx32 s_trmp2_wave4_positions[3] = {
-    {-0x40000, 0x50000, 0x0}, {0x0, 0x88000, 0x0}, {0x40000, 0x50000, 0x0}};
-extern const VecFx32 s_trmp2_wave2_positions[5] = {{-0x38000, 0x30000, 0x0},
-                                                {0x40000, 0x48000, 0x0},
-                                                {-0x38000, 0x60000, 0x0},
-                                                {0x40000, 0x78000, 0x0},
-                                                {-0x48000, 0x90000, 0x0}};
-extern const VecFx32 s_trmp2_wave5_positions[5] = {{-0x3c000, 0x38000, 0x0},
-                                                {-0x1e000, 0x56000, 0x0},
-                                                {0x0, 0x74000, 0x0},
-                                                {0x1e000, 0x92000, 0x0},
-                                                {0x3c000, 0xb0000, 0x0}};
-extern const VecFx32 s_trmp2_random_spawn_positions[11] = {
-    {0x0, 0xc0000, 0x0},      {0x0, 0x9a000, 0x0},       {0x0, 0x74000, 0x0},
-    {0x0, 0x4e000, 0x0},      {0x0, 0x28000, 0x0},       {-0x50000, 0x98000, 0x0},
-    {-0x50000, 0x3c000, 0x0}, {-0x50000, -0x20000, 0x0}, {0x50000, 0x98000, 0x0},
-    {0x50000, 0x3c000, 0x0},  {0x50000, -0x20000, 0x0}};
+extern const short s_trmp2_wave3_motion_types[2] = { 2, 2 };
+extern const short s_trmp2_wave3_angles[2] = { 0x4000, 0x4000 };
+extern const short s_trmp2_wave3_item_types[2] = { 2, 2 };
+extern const short s_trmp2_wave4_angles[3] = { 0, 0, 0 };
+extern const short s_trmp2_wave4_motion_types[3] = { 3, 3, 3 };
+extern const short s_trmp2_wave0_angles[3] = { 0x4000, 0x4000, 0x4000 };
+extern const short s_trmp2_wave0_item_types[3] = { 2, 1, 2 };
+extern const short s_trmp2_wave1_item_types[3] = { 2, 1, 2 };
+extern const short s_trmp2_wave4_item_types[3] = { 1, 1, 1 };
+extern const short s_trmp2_wave0_motion_types[3] = { 0, 0, 0 };
+extern const short s_trmp2_wave1_motion_types[3] = { 0, 0, 0 };
+extern const short s_trmp2_wave1_angles[3] = { 0x4000, 0x4000, 0x4000 };
+extern const u16 s_trmp2_spinner_colors[4] = { 0x7fff, 0x03ff, 0x001f, 0x7c00 };
+extern const short s_trmp2_wave2_angles[5] = { 0, 0, 0, 0, 0 };
+extern const short s_trmp2_wave5_angles[5] = { -0x2000, -0x2000, -0x2000, -0x2000, -0x2000 };
+extern const short s_trmp2_wave2_item_types[5] = { 2, 1, 2, 1, 0 };
+extern const short s_trmp2_wave5_item_types[5] = { 2, 2, 2, 2, 2 };
+extern const short s_trmp2_wave2_motion_types[5] = { 1, 1, 1, 1, 1 };
+extern const short s_trmp2_wave5_motion_types[5] = { 0, 0, 0, 0, 0 };
+extern const VecFx32 s_trmp2_wave3_positions[2] = { { 0x54000, 0x70000, 0x0 }, { -0x54000, 0x70000, 0x0 } };
+extern const u16 s_trmp2_brush_pltt[16] = { 0x0000, 0x0000, 0x7fff, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+                                            0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000 };
+extern const VecFx32 s_trmp2_wave0_positions[3]
+        = { { 0x40000, 0x48000, 0x0 }, { 0x40000, 0xb0000, 0x0 }, { 0x40000, -0x30000, 0x0 } };
+extern const VecFx32 s_trmp2_wave1_positions[3]
+        = { { -0x40000, 0x48000, 0x0 }, { -0x40000, 0xb0000, 0x0 }, { -0x40000, -0x30000, 0x0 } };
+extern const VecFx32 s_trmp2_wave4_positions[3]
+        = { { -0x40000, 0x50000, 0x0 }, { 0x0, 0x88000, 0x0 }, { 0x40000, 0x50000, 0x0 } };
+extern const VecFx32 s_trmp2_wave2_positions[5] = { { -0x38000, 0x30000, 0x0 },
+                                                    { 0x40000, 0x48000, 0x0 },
+                                                    { -0x38000, 0x60000, 0x0 },
+                                                    { 0x40000, 0x78000, 0x0 },
+                                                    { -0x48000, 0x90000, 0x0 } };
+extern const VecFx32 s_trmp2_wave5_positions[5] = { { -0x3c000, 0x38000, 0x0 },
+                                                    { -0x1e000, 0x56000, 0x0 },
+                                                    { 0x0, 0x74000, 0x0 },
+                                                    { 0x1e000, 0x92000, 0x0 },
+                                                    { 0x3c000, 0xb0000, 0x0 } };
+extern const VecFx32 s_trmp2_random_spawn_positions[11]
+        = { { 0x0, 0xc0000, 0x0 },      { 0x0, 0x9a000, 0x0 },       { 0x0, 0x74000, 0x0 },
+            { 0x0, 0x4e000, 0x0 },      { 0x0, 0x28000, 0x0 },       { -0x50000, 0x98000, 0x0 },
+            { -0x50000, 0x3c000, 0x0 }, { -0x50000, -0x20000, 0x0 }, { 0x50000, 0x98000, 0x0 },
+            { 0x50000, 0x3c000, 0x0 },  { 0x50000, -0x20000, 0x0 } };
 extern const Trampoline2WaveDef s_trmp2_spawn_defs[6] = {
-    {3, s_trmp2_wave0_positions, s_trmp2_wave0_angles, s_trmp2_wave0_item_types, s_trmp2_wave0_motion_types},
-    {3, s_trmp2_wave1_positions, s_trmp2_wave1_angles, s_trmp2_wave1_item_types, s_trmp2_wave1_motion_types},
-    {5, s_trmp2_wave2_positions, s_trmp2_wave2_angles, s_trmp2_wave2_item_types, s_trmp2_wave2_motion_types},
-    {2, s_trmp2_wave3_positions, s_trmp2_wave3_angles, s_trmp2_wave3_item_types, s_trmp2_wave3_motion_types},
-    {3, s_trmp2_wave4_positions, s_trmp2_wave4_angles, s_trmp2_wave4_item_types, s_trmp2_wave4_motion_types},
-    {5, s_trmp2_wave5_positions, s_trmp2_wave5_angles, s_trmp2_wave5_item_types, s_trmp2_wave5_motion_types}};
+    { 3,
+      s_trmp2_wave0_positions,
+      s_trmp2_wave0_angles,
+      s_trmp2_wave0_item_types,
+      s_trmp2_wave0_motion_types },
+    { 3,
+      s_trmp2_wave1_positions,
+      s_trmp2_wave1_angles,
+      s_trmp2_wave1_item_types,
+      s_trmp2_wave1_motion_types },
+    { 5,
+      s_trmp2_wave2_positions,
+      s_trmp2_wave2_angles,
+      s_trmp2_wave2_item_types,
+      s_trmp2_wave2_motion_types },
+    { 2,
+      s_trmp2_wave3_positions,
+      s_trmp2_wave3_angles,
+      s_trmp2_wave3_item_types,
+      s_trmp2_wave3_motion_types },
+    { 3,
+      s_trmp2_wave4_positions,
+      s_trmp2_wave4_angles,
+      s_trmp2_wave4_item_types,
+      s_trmp2_wave4_motion_types },
+    { 5, s_trmp2_wave5_positions, s_trmp2_wave5_angles, s_trmp2_wave5_item_types, s_trmp2_wave5_motion_types }
+};
 
 int s_trmp_any_on_ledge[8];

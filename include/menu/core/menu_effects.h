@@ -17,14 +17,14 @@ void menu_effect_upload_vram(void);
 }
 #endif
 
-char *menu_effect_alloc(int x);
+char* menu_effect_alloc(int x);
 u32 menu_effect_alloc_palette_vram(u32 size, u32 from_low_address);
 u32 menu_effect_alloc_texture_vram(u32 size, u32 is_texel4_x4);
-void *menu_effect_get_system(int i);
+void* menu_effect_get_system(int i);
 void menu_effect_create(void);
 void menu_effect_destroy(void);
 void menu_effect_remove(int c);
-void menu_effect_spawn(int idx, void *pos);
-void menu_effect_update_and_draw(Matrix4x3 *view_matrix, int update);
+void menu_effect_spawn(int idx, void* pos);
+void menu_effect_update_and_draw(Matrix4x3* view_matrix, int update);
 
 #endif

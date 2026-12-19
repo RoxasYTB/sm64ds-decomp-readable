@@ -2,7 +2,8 @@
 #include "menu/doodle/picker.h"
 #include "nitro/fx/fx_coprocessor.h"
 
-static inline int get_progress_threshold(const Ov007StrokePath *path, int k) {
+static inline int get_progress_threshold(const Ov007StrokePath* path, int k)
+{
     return path->progress_thresholds[k];
 }
 
@@ -10,11 +11,12 @@ static inline int get_progress_threshold(const Ov007StrokePath *path, int k) {
 #define DRAW_LIMIT_NEXT_GROUP 1
 #define DRAW_LIMIT_REACHED_END 2
 
-int Ov007Picker::advance_draw_limit(int x) {
-    Ov007StrokePath *strokePath;
+int Ov007Picker::advance_draw_limit(int x)
+{
+    Ov007StrokePath* strokePath;
     int i;
     int j;
-    int *arr;
+    int* arr;
     int d, den;
     limit_fraction = FX32_CONST(1.0);
     i = limit_group;

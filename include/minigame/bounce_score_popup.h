@@ -4,7 +4,7 @@
 #include "engine/math/vector_2d.h"
 
 struct Jump2PopupLink {
-    Jump2PopupLink *next;
+    Jump2PopupLink* next;
 
     void Link();
     void unlink();

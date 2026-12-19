@@ -54,36 +54,38 @@ extern ModelFile g_ov006_jump_back01_model_file;
 extern ModelFile s_jump2_back02_model_file;
 
 extern "C" {
-extern struct Jump2PopupLink *s_jump2_popup_list;
+extern struct Jump2PopupLink* s_jump2_popup_list;
 extern int s_jump2_popup_count;
-extern struct Jump2Popup *s_jump2_popups;
-extern SharedFilePtr *s_jump2_back_file;
+extern struct Jump2Popup* s_jump2_popups;
+extern SharedFilePtr* s_jump2_back_file;
 void mg_commit_records(void);
 int get_game_language(void);
 struct OamAttr;
 struct Matrix2x2;
-void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
-void render_oam_main_screen(OamAttr *a0, int a1, int a2, int a3, int a4);
+void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
+void render_oam_main_screen(OamAttr* a0, int a1, int a2, int a3, int a4);
 extern void mg_submit_score(int);
 extern void mg_set_shared_state(int);
 extern int s_jump_combo_count;
 extern int s_heyho_unsettled_count;
 extern int s_heyho_count;
 extern int s_jump3_d_marios_left;
-extern void *load_file(int handle);
-extern void decompress_lz16(void *src, void *dst);
+extern void* load_file(int handle);
+extern void decompress_lz16(void* src, void* dst);
 
-int s_jump2_ncg_by_language[5] = {208, 210, 205, 206, 207};
-extern OamAttr *s_mg_text_sprites_english[];
-extern OamAttr *s_mg_text_sprites_spanish[];
-extern OamAttr *s_mg_text_sprites_french[];
-extern OamAttr *s_mg_text_sprites_german[];
-extern OamAttr *s_mg_text_sprites_italian[];
-OamAttr **s_jump2_text_sprites_by_language[] = {s_mg_text_sprites_english, s_mg_text_sprites_spanish,
-                                           s_mg_text_sprites_french, s_mg_text_sprites_german,
-                                           s_mg_text_sprites_italian};
+int s_jump2_ncg_by_language[5] = { 208, 210, 205, 206, 207 };
+extern OamAttr* s_mg_text_sprites_english[];
+extern OamAttr* s_mg_text_sprites_spanish[];
+extern OamAttr* s_mg_text_sprites_french[];
+extern OamAttr* s_mg_text_sprites_german[];
+extern OamAttr* s_mg_text_sprites_italian[];
+OamAttr** s_jump2_text_sprites_by_language[] = { s_mg_text_sprites_english,
+                                                 s_mg_text_sprites_spanish,
+                                                 s_mg_text_sprites_french,
+                                                 s_mg_text_sprites_german,
+                                                 s_mg_text_sprites_italian };
 extern int mg_get_top_screen_y_offset(void);
-extern int jump3_d_init_pool(void *base, int count);
+extern int jump3_d_init_pool(void* base, int count);
 extern u8 g_main_screen_layers;
 }
 void jump2_popup_update_all(void);
@@ -96,11 +98,13 @@ extern void jump3_d_set_tuning(int a);
 extern void jump3_d_start_round_layout(void);
 extern void jump3_d_set_low_gravity(void);
 extern void heyho_react_all(void);
-extern int heyho_init_pool(Heyho *ptr, int n);
+extern int heyho_init_pool(Heyho* ptr, int n);
 
-Jump2Popup::Jump2Popup() {}
+Jump2Popup::Jump2Popup()
+{ }
 
-dScMgJump2_c *d_sc_mg_jump2_c_class_init() {
+dScMgJump2_c* d_sc_mg_jump2_c_class_init()
+{
     return new dScMgJump2_c;
 }
 
@@ -110,7 +114,8 @@ BaseSpawnInfo<dScMgJump2_c> g_profile_mg_jump2 = {
     0x175,
 };
 
-void dScMgJump2_c::start_round(int ) {
+void dScMgJump2_c::start_round(int)
+{
     jump3_d_disable_input();
     jump3_d_arrange(0, 0);
     s_heyho_count = JUMP2_START_HEYHOS;
@@ -119,15 +124,17 @@ void dScMgJump2_c::start_round(int ) {
     begin_intro();
 }
 
-int dScMgJump2_c::can_end_state(int ) {
+int dScMgJump2_c::can_end_state(int)
+{
     puff_clear_all(0, 0);
     return 1;
 }
 
-s32 dScMgJump2_c::init_resources() {
+s32 dScMgJump2_c::init_resources()
+{
     void *tiles, *palette;
     s32 fov;
-    void *bmd_file;
+    void* bmd_file;
 
     tiles = load_file(s_jump2_ncg_by_language[get_game_language()]);
     palette = load_file(ASSET_D_2D_MG_JUMP_NCL_BIN);
@@ -172,7 +179,7 @@ s32 dScMgJump2_c::init_resources() {
     s_jump2_back_file = &s_jump2_back02_model_file;
     bmd_file = dExtSimpleModel_c::load_file(s_jump2_back02_model_file);
 
-    if (m_model.set_file((BMDFile *)bmd_file, 1, -1) == 0) {
+    if (m_model.set_file((BMDFile*)bmd_file, 1, -1) == 0) {
         matrix4_x3_from_translation(&g_scratch_mtx, 0, 0, 0);
         m_model.mat4x3 = g_scratch_mtx;
         return 0;
@@ -183,14 +190,16 @@ s32 dScMgJump2_c::init_resources() {
     return 1;
 }
 
-void dScMgJump2_c::begin_intro() {
+void dScMgJump2_c::begin_intro()
+{
     m_state_timer = JUMP2_INTRO_FRAMES;
     m_texture_offset_t = 0;
     m_texture_scroll_rate = DEG(90);
     m_state = &dScMgJump2_c::State_Intro;
 }
 
-void dScMgJump2_c::State_Intro() {
+void dScMgJump2_c::State_Intro()
+{
     m_state_timer--;
     if (m_state_timer == 0) {
         if (m_prompt_blink_count == 0) {
@@ -204,12 +213,14 @@ void dScMgJump2_c::State_Intro() {
     heyho_separate_all();
 }
 
-void dScMgJump2_c::begin_play() {
+void dScMgJump2_c::begin_play()
+{
     m_state_timer = JUMP2_SETTLE_FRAMES;
     m_state = &dScMgJump2_c::State_Play;
 }
 
-void dScMgJump2_c::State_Play() {
+void dScMgJump2_c::State_Play()
+{
     s16 done;
     int prev_score = s_jump_combo_count;
     int mode;
@@ -221,17 +232,17 @@ void dScMgJump2_c::State_Play() {
     done = 0;
     mode = s_heyho_unsettled_count;
     switch (mode) {
-    case 0:
-        done = 1;
-        break;
-    case 1:
-        if (approach_linear2(m_state_timer, 0, 2))
+        case 0:
             done = 1;
-        break;
-    default:
-        if (approach_linear2(m_state_timer, 0, 1))
-            done = 1;
-        break;
+            break;
+        case 1:
+            if (approach_linear2(m_state_timer, 0, 2))
+                done = 1;
+            break;
+        default:
+            if (approach_linear2(m_state_timer, 0, 1))
+                done = 1;
+            break;
     }
 
     if (done != 0 && s_heyho_unsettled_count < s_heyho_count) {
@@ -254,16 +265,16 @@ void dScMgJump2_c::State_Play() {
 
     if (prev_score != s_jump_combo_count) {
         switch (s_jump_combo_count) {
-        case JUMP2_COMBO_FOURTH:
-            s_heyho_count = 4;
-            m_prompt_enabled = 0;
-            break;
-        case JUMP2_COMBO_FIFTH:
-            s_heyho_count = 5;
-            break;
-        case JUMP2_COMBO_SIXTH:
-            s_heyho_count = JUMP2_MAX_HEYHOS;
-            break;
+            case JUMP2_COMBO_FOURTH:
+                s_heyho_count = 4;
+                m_prompt_enabled = 0;
+                break;
+            case JUMP2_COMBO_FIFTH:
+                s_heyho_count = 5;
+                break;
+            case JUMP2_COMBO_SIXTH:
+                s_heyho_count = JUMP2_MAX_HEYHOS;
+                break;
         }
         mg_submit_score(s_jump_combo_count);
     }
@@ -273,12 +284,14 @@ void dScMgJump2_c::State_Play() {
     begin_end();
 }
 
-void dScMgJump2_c::begin_end() {
+void dScMgJump2_c::begin_end()
+{
     m_state_timer = JUMP2_END_FRAMES;
     m_state = &dScMgJump2_c::state_end;
 }
 
-void dScMgJump2_c::state_end() {
+void dScMgJump2_c::state_end()
+{
     m_texture_offset_t += m_texture_scroll_rate >> 12;
     if (m_texture_offset_t > FX32_CONST(1.0))
         m_texture_offset_t -= FX32_CONST(1.0);
@@ -292,7 +305,8 @@ void dScMgJump2_c::state_end() {
     m_state = &dScMgJump2_c::State_Result;
 }
 
-void dScMgJump2_c::State_Result() {
+void dScMgJump2_c::State_Result()
+{
     if (jump3_d_all_idle()) {
         if (heyho_all_idle()) {
             mg_submit_score(s_jump_combo_count);
@@ -305,12 +319,15 @@ void dScMgJump2_c::State_Result() {
     jump3_d_update_all();
 }
 
-void dScMgJump2_c::State_Idle() {}
+void dScMgJump2_c::State_Idle()
+{ }
 
-s32 dScMgJump2_c::Behavior() {
-    mParticleID =
-        Particle::System::new_clean_particle(mParticleID, JUMP2_PARTICLE_LIFE_FRAMES, FX32_CONST(1024), FX32_CONST(2048), -FX32_CONST(1152), 0);
-    Particle::System *system = Particle::System::from_unique_id(mParticleID);
+s32 dScMgJump2_c::Behavior()
+{
+    mParticleID = Particle::System::new_clean_particle(
+            mParticleID, JUMP2_PARTICLE_LIFE_FRAMES, FX32_CONST(1024), FX32_CONST(2048), -FX32_CONST(1152), 0
+    );
+    Particle::System* system = Particle::System::from_unique_id(mParticleID);
     if (system != 0) {
         system->callbackScale = FX32_CONST(4.0);
         system->emitInterval = JUMP2_PARTICLE_INTERVAL;
@@ -320,7 +337,8 @@ s32 dScMgJump2_c::Behavior() {
     return 1;
 }
 
-void jump2_set_lights(void) {
+void jump2_set_lights(void)
+{
     Vector3 light0;
     Vector3 light1;
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
@@ -346,13 +364,14 @@ struct MaterialScrollView {
     s32 texture_offset_t;
 };
 
-s32 dScMgJump2_c::Render() {
-    MaterialScrollView *material;
+s32 dScMgJump2_c::Render()
+{
+    MaterialScrollView* material;
     int count;
     int x;
     int i;
 
-    mg_draw_top_right_counter(s_jump_combo_count, 4 );
+    mg_draw_top_right_counter(s_jump_combo_count, 4);
     jump2_popup_draw_all();
     jump2_set_lights();
     matrix4_x3_from_translation(&g_scratch_mtx, 0, -FX32_CONST(339), -FX32_CONST(160));
@@ -361,8 +380,8 @@ s32 dScMgJump2_c::Render() {
     VecFx32 scale = s_jump2_render_scale;
 
     {
-        ModelComponents *components = &m_model.data;
-        material = (MaterialScrollView *)components->materials;
+        ModelComponents* components = &m_model.data;
+        material = (MaterialScrollView*)components->materials;
         components->set_material_tex_coord_gen(1, 0);
     }
     material->texture_offset_t = m_texture_offset_t;
@@ -388,20 +407,23 @@ s32 dScMgJump2_c::Render() {
     return 1;
 }
 
-s32 dScMgJump2_c::cleanup_resources() {
+s32 dScMgJump2_c::cleanup_resources()
+{
     s_jump2_back_file->Release();
     s_jump2_back_file = 0;
     mg_commit_records();
     return 1;
 }
 
-void jump2_popup_init_pool(int table, int count) {
-    s_jump2_popups = (struct Jump2Popup *)table;
+void jump2_popup_init_pool(int table, int count)
+{
+    s_jump2_popups = (struct Jump2Popup*)table;
     s_jump2_popup_count = count;
     s_jump2_popup_digit_base = 0;
 }
 
-void jump2_popup_spawn(int x, int y, int number) {
+void jump2_popup_spawn(int x, int y, int number)
+{
     int i;
     for (i = s_jump2_popup_count - 1; i >= 0; i--) {
         if (s_jump2_popups[i].active == 0) {
@@ -411,7 +433,8 @@ void jump2_popup_spawn(int x, int y, int number) {
     }
 }
 
-void jump2_popup_clear_all(void) {
+void jump2_popup_clear_all(void)
+{
     int i;
     for (i = 0; i < s_jump2_popup_count; i++) {
         s_jump2_popups[i].active = 0;
@@ -419,31 +442,35 @@ void jump2_popup_clear_all(void) {
     s_jump2_popup_list = 0;
 }
 
-void jump2_popup_update_all(void) {
+void jump2_popup_update_all(void)
+{
     int i;
     for (i = 0; i < s_jump2_popup_count; i++) {
         s_jump2_popups[i].Tick();
     }
 }
 
-void jump2_popup_draw_all(void) {
-    Jump2PopupLink *node;
+void jump2_popup_draw_all(void)
+{
+    Jump2PopupLink* node;
     for (node = s_jump2_popup_list; node != 0; node = node->next)
-        ((Jump2Popup *)node)->draw_number();
+        ((Jump2Popup*)node)->draw_number();
 }
 
-void Jump2PopupLink::Link() {
+void Jump2PopupLink::Link()
+{
     next = s_jump2_popup_list;
     s_jump2_popup_list = this;
 }
 
-void Jump2PopupLink::unlink() {
-    struct Jump2PopupLink *prev = s_jump2_popup_list;
+void Jump2PopupLink::unlink()
+{
+    struct Jump2PopupLink* prev = s_jump2_popup_list;
     if (prev == this) {
         s_jump2_popup_list = this->next;
         return;
     }
-    struct Jump2PopupLink *cur = prev->next;
+    struct Jump2PopupLink* cur = prev->next;
     while (cur) {
         if (cur == this) {
             prev->next = this->next;
@@ -454,7 +481,8 @@ void Jump2PopupLink::unlink() {
     }
 }
 
-void Jump2Popup ::spawn(int start_x, int start_y, int value) {
+void Jump2Popup ::spawn(int start_x, int start_y, int value)
+{
     x = start_x;
     y = start_y;
     speed.x = 0;
@@ -471,7 +499,8 @@ void Jump2Popup ::spawn(int start_x, int start_y, int value) {
     Link();
 }
 
-void Jump2Popup::Tick() {
+void Jump2Popup::Tick()
+{
     if (active == 0)
         return;
     if (approach_linear2(life, 0, 1) != 0) {
@@ -483,13 +512,15 @@ void Jump2Popup::Tick() {
     speed.Scale(FX32_CONST(0.9375));
 }
 
-void Jump2Popup::draw_number() {
+void Jump2Popup::draw_number()
+{
     if (active == 0)
         return;
     mg_draw_big_number(x >> 12, y >> 12, number, -1, -1, 0, s_jump2_popup_digit_base);
 }
 
-Jump2Popup::~Jump2Popup() {}
+Jump2Popup::~Jump2Popup()
+{ }
 
 ModelFile g_ov006_jump_back01_model_file(ASSET_JUMP_BACK01_BMD);
 ModelFile s_jump2_back02_model_file(ASSET_JUMP_BACK02_BMD);

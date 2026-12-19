@@ -20,8 +20,8 @@ struct daDpLift_c : dBgActor_c {
     virtual s32 Behavior();
     virtual s32 Render();
 
-    static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
-    void on_stood_on(dActor_c *);
+    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    void on_stood_on(dActor_c*);
 };
 
 typedef char DaDpLiftCSizeMustBe0x3fc[sizeof(daDpLift_c) == 0x3fc ? 1 : -1];

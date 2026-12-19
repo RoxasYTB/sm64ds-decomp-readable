@@ -9,14 +9,15 @@
 #define EH_FP_REG_R7           7
 #define EH_FP_REG_R11          11
 
-u8 *ReadUnsignedVarInt(u8 *src, int *dst);
+u8* ReadUnsignedVarInt(u8* src, int* dst);
 
-void ThrowContext::ReadFrameHeader(ActionIterator *it) {
-    u8 *data = it->mActionTable;
+void ThrowContext::ReadFrameHeader(ActionIterator* it)
+{
+    u8* data = it->mActionTable;
     unsigned int flags = data[0];
     int f40 = flags & EH_FRAME_HAS_FP;
     int f80;
-    u8 *p;
+    u8* p;
     mFrame.mHasFP = (f40 != 0);
     mFrame.mArgsPushed = ((flags & EH_FRAME_ARGS_PUSHED) != 0);
     f80 = flags & EH_FRAME_FP_IS_R7;
@@ -30,9 +31,9 @@ void ThrowContext::ReadFrameHeader(ActionIterator *it) {
     }
     if (f40) {
         if (f80) {
-            mFP = (char *)mFrame.mGPR[EH_FP_REG_R7];
+            mFP = (char*)mFrame.mGPR[EH_FP_REG_R7];
         } else {
-            mFP = (char *)mFrame.mGPR[EH_FP_REG_R11];
+            mFP = (char*)mFrame.mGPR[EH_FP_REG_R11];
         }
         return;
     }

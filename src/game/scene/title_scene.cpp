@@ -44,7 +44,7 @@ struct OamTmp {
 
 extern "C" {
 extern u32 g_title_cursor;
-extern dFdBrightness_c *g_scene_fader;
+extern dFdBrightness_c* g_scene_fader;
 extern PadData g_pad_data[];
 extern u8 g_game_mode;
 
@@ -55,7 +55,7 @@ extern int g_frame_step;
 extern void enable3_d_engines(void);
 
 struct TitleLevelEntry {
-    const char *name;
+    const char* name;
     s8 level_id;
     u8 entrance_id;
 };
@@ -74,64 +74,65 @@ typedef char TitleLevelEntrySizeMustBe0x08[sizeof(TitleLevelEntry) == 0x08 ? 1 :
 #define TITLE_CURSOR_ROWS_TO_END 11
 
 extern const TitleLevelEntry s_title_level_entries[] = {
-    {"Test Map", SUBLEVEL_TEST_MAP, 0},
-    {"Main Castle Map", SUBLEVEL_MAIN_CASTLE, 0},
-    {"Castle 1F", SUBLEVEL_CASTLE_1F, 0},
-    {"Main Garden Map", SUBLEVEL_MAIN_GARDEN, 0},
-    {"Castle B1", SUBLEVEL_CASTLE_B1, 0},
-    {"Castle 2F", SUBLEVEL_CASTLE_2F, 0},
-    {"BombHei Map", SUBLEVEL_BOMBHEI_MAP, 0},
-    {"Battan King Map", SUBLEVEL_BATTAN_KING_MAP, 0},
-    {"Kaizoku Irie", SUBLEVEL_KAIZOKU_IRIE, 0},
-    {"Kaizoku Ship", SUBLEVEL_KAIZOKU_SHIP, 0},
-    {"Snow Mt", SUBLEVEL_SNOW_MT, 0},
-    {"Snow Slider", SUBLEVEL_SNOW_SLIDER, 0},
-    {"Teresa House", SUBLEVEL_TERESA_HOUSE, 0},
-    {"Cave", SUBLEVEL_CAVE, 0},
-    {"Fire Land", SUBLEVEL_FIRE_LAND, 0},
-    {"Fire Mt", SUBLEVEL_FIRE_MT, 0},
-    {"Desert Land", SUBLEVEL_DESERT_LAND, 0},
-    {"Desert Py", SUBLEVEL_DESERT_PY, 0},
-    {"Water Land", SUBLEVEL_WATER_LAND, 0},
-    {"Snow Land", SUBLEVEL_SNOW_LAND, 0},
-    {"Snow Kama", SUBLEVEL_SNOW_KAMA, 0},
-    {"Water City", SUBLEVEL_WATER_CITY, 0},
-    {"Hight Mt", SUBLEVEL_HIGH_MT, 0},
-    {"High Slider", SUBLEVEL_HIGH_SLIDER, 0},
-    {"Tibi Deka D", SUBLEVEL_TIBI_DEKA_D, 0},
-    {"Tibi Deka T", SUBLEVEL_TIBI_DEKA_T, 0},
-    {"Tibi Deka In", SUBLEVEL_TIBI_DEKA_IN, 0},
-    {"Clock Tower", SUBLEVEL_CLOCK_TOWER, 0},
-    {"Rainbow Cruise", SUBLEVEL_RAINBOW_CRUISE, 0},
-    {"Peach Slider Map", SUBLEVEL_PEACH_SLIDER, 0},
-    {"Suisou", SUBLEVEL_SUISOU, 0},
-    {"Habatake", SUBLEVEL_HABATAKE, 0},
-    {"Horisoko", SUBLEVEL_HORISOKO, 0},
-    {"Metal Switch", SUBLEVEL_METAL_SWITCH, 0},
-    {"Rainbow Mario", SUBLEVEL_RAINBOW_MARIO, 0},
-    {"Koopa1 Map", SUBLEVEL_KOOPA1_MAP, 0},
-    {"Koopa1 Boss", SUBLEVEL_KOOPA1_BOSS, 0},
-    {"Koopa2 Map", SUBLEVEL_KOOPA2_MAP, 0},
-    {"Koopa2 Boss", SUBLEVEL_KOOPA2_BOSS, 0},
-    {"Koopa3 Map", SUBLEVEL_KOOPA3_MAP, 0},
-    {"Koopa3 Boss", SUBLEVEL_KOOPA3_BOSS, 0},
-    {"Onimasu Test Map", SUBLEVEL_TEST_MAP_B, 0},
-    {"Vs Cross", SUBLEVEL_VS_CROSS, 0},
-    {"Vs Island", SUBLEVEL_VS_ISLAND, 0},
-    {"Ex Mario Map", SUBLEVEL_EX_M_MAP, 0},
-    {"Ex Mario Boss", SUBLEVEL_EX_MARIO, 0},
-    {"Ex Luigi Map", SUBLEVEL_EX_L_MAP, 0},
-    {"Ex Luigi Boss", SUBLEVEL_EX_LUIGI, 0},
-    {"Ex Wario Map", SUBLEVEL_EX_W_MAP, 0},
-    {"Ex Wario Boss", SUBLEVEL_EX_WARIO, 0},
-    {"Play Room", SUBLEVEL_PLAYROOM, 0},
-    {"Vs Main", SUBLEVEL_VS_MAIN, 0},
-    {"VS Entry", TITLE_ENTRY_VS, 0},
-    {"Mini Game", TITLE_ENTRY_MINIGAME, 0},
+    { "Test Map", SUBLEVEL_TEST_MAP, 0 },
+    { "Main Castle Map", SUBLEVEL_MAIN_CASTLE, 0 },
+    { "Castle 1F", SUBLEVEL_CASTLE_1F, 0 },
+    { "Main Garden Map", SUBLEVEL_MAIN_GARDEN, 0 },
+    { "Castle B1", SUBLEVEL_CASTLE_B1, 0 },
+    { "Castle 2F", SUBLEVEL_CASTLE_2F, 0 },
+    { "BombHei Map", SUBLEVEL_BOMBHEI_MAP, 0 },
+    { "Battan King Map", SUBLEVEL_BATTAN_KING_MAP, 0 },
+    { "Kaizoku Irie", SUBLEVEL_KAIZOKU_IRIE, 0 },
+    { "Kaizoku Ship", SUBLEVEL_KAIZOKU_SHIP, 0 },
+    { "Snow Mt", SUBLEVEL_SNOW_MT, 0 },
+    { "Snow Slider", SUBLEVEL_SNOW_SLIDER, 0 },
+    { "Teresa House", SUBLEVEL_TERESA_HOUSE, 0 },
+    { "Cave", SUBLEVEL_CAVE, 0 },
+    { "Fire Land", SUBLEVEL_FIRE_LAND, 0 },
+    { "Fire Mt", SUBLEVEL_FIRE_MT, 0 },
+    { "Desert Land", SUBLEVEL_DESERT_LAND, 0 },
+    { "Desert Py", SUBLEVEL_DESERT_PY, 0 },
+    { "Water Land", SUBLEVEL_WATER_LAND, 0 },
+    { "Snow Land", SUBLEVEL_SNOW_LAND, 0 },
+    { "Snow Kama", SUBLEVEL_SNOW_KAMA, 0 },
+    { "Water City", SUBLEVEL_WATER_CITY, 0 },
+    { "Hight Mt", SUBLEVEL_HIGH_MT, 0 },
+    { "High Slider", SUBLEVEL_HIGH_SLIDER, 0 },
+    { "Tibi Deka D", SUBLEVEL_TIBI_DEKA_D, 0 },
+    { "Tibi Deka T", SUBLEVEL_TIBI_DEKA_T, 0 },
+    { "Tibi Deka In", SUBLEVEL_TIBI_DEKA_IN, 0 },
+    { "Clock Tower", SUBLEVEL_CLOCK_TOWER, 0 },
+    { "Rainbow Cruise", SUBLEVEL_RAINBOW_CRUISE, 0 },
+    { "Peach Slider Map", SUBLEVEL_PEACH_SLIDER, 0 },
+    { "Suisou", SUBLEVEL_SUISOU, 0 },
+    { "Habatake", SUBLEVEL_HABATAKE, 0 },
+    { "Horisoko", SUBLEVEL_HORISOKO, 0 },
+    { "Metal Switch", SUBLEVEL_METAL_SWITCH, 0 },
+    { "Rainbow Mario", SUBLEVEL_RAINBOW_MARIO, 0 },
+    { "Koopa1 Map", SUBLEVEL_KOOPA1_MAP, 0 },
+    { "Koopa1 Boss", SUBLEVEL_KOOPA1_BOSS, 0 },
+    { "Koopa2 Map", SUBLEVEL_KOOPA2_MAP, 0 },
+    { "Koopa2 Boss", SUBLEVEL_KOOPA2_BOSS, 0 },
+    { "Koopa3 Map", SUBLEVEL_KOOPA3_MAP, 0 },
+    { "Koopa3 Boss", SUBLEVEL_KOOPA3_BOSS, 0 },
+    { "Onimasu Test Map", SUBLEVEL_TEST_MAP_B, 0 },
+    { "Vs Cross", SUBLEVEL_VS_CROSS, 0 },
+    { "Vs Island", SUBLEVEL_VS_ISLAND, 0 },
+    { "Ex Mario Map", SUBLEVEL_EX_M_MAP, 0 },
+    { "Ex Mario Boss", SUBLEVEL_EX_MARIO, 0 },
+    { "Ex Luigi Map", SUBLEVEL_EX_L_MAP, 0 },
+    { "Ex Luigi Boss", SUBLEVEL_EX_LUIGI, 0 },
+    { "Ex Wario Map", SUBLEVEL_EX_W_MAP, 0 },
+    { "Ex Wario Boss", SUBLEVEL_EX_WARIO, 0 },
+    { "Play Room", SUBLEVEL_PLAYROOM, 0 },
+    { "Vs Main", SUBLEVEL_VS_MAIN, 0 },
+    { "VS Entry", TITLE_ENTRY_VS, 0 },
+    { "Mini Game", TITLE_ENTRY_MINIGAME, 0 },
 };
 }
 
-static inline int is_touch_started() {
+static inline int is_touch_started()
+{
     int started = 0;
     u8 slot = g_active_player_slot;
     if (g_touch_info[slot].held != 0)
@@ -139,22 +140,23 @@ static inline int is_touch_started() {
     return started;
 }
 
-void title_print_level_row(int level, int row, int col) {
+void title_print_level_row(int level, int row, int col)
+{
     volatile u16 t0, t1, t2, t3, t4;
     int tens = level / TITLE_DECIMAL_BASE;
     int ones = level % TITLE_DECIMAL_BASE;
-    short *scr = (short *)G2_GetBG0ScrPtr();
-    short *d = scr + (col + (row << 5));
+    short* scr = (short*)G2_GetBG0ScrPtr();
+    short* d = scr + (col + (row << 5));
     t0 = tens == 0 ? TITLE_BLANK_TILE : tens + TITLE_DIGIT_TILE_0;
     MI_CpuFill16(d, t0, sizeof(u16));
     t1 = ones + TITLE_DIGIT_TILE_0;
     MI_CpuFill16(d + 1, t1, sizeof(u16));
     t2 = TITLE_BLANK_TILE;
-    short *d2 = d + 2;
+    short* d2 = d + 2;
     d += TITLE_NUMBER_COLUMNS;
     MI_CpuFill16(d2, t2, sizeof(u16));
     int cnt = TITLE_ROW_END_COL - col;
-    const signed char *s = reinterpret_cast<const signed char *>(s_title_level_entries[level].name);
+    const signed char* s = reinterpret_cast<const signed char*>(s_title_level_entries[level].name);
     while (*s != 0) {
         t3 = *s++;
         MI_CpuFill16(d, t3, sizeof(u16));
@@ -168,8 +170,9 @@ void title_print_level_row(int level, int row, int col) {
     }
 }
 
-void title_print_string(signed char *s, int row, int col) {
-    short *p = (short *)G2_GetBG0ScrPtr() + (col + (row << 5));
+void title_print_string(signed char* s, int row, int col)
+{
+    short* p = (short*)G2_GetBG0ScrPtr() + (col + (row << 5));
     if (*s == 0)
         return;
     do {
@@ -177,11 +180,13 @@ void title_print_string(signed char *s, int row, int col) {
     } while (*s != 0);
 }
 
-dScTitle_c *d_sc_title_c_class_init(void) {
+dScTitle_c* d_sc_title_c_class_init(void)
+{
     return new dScTitle_c();
 }
 
-s32 dScTitle_c::init_resources() {
+s32 dScTitle_c::init_resources()
+{
     unload_archives();
     enable3_d_engines();
     GX::disable_all_banks();
@@ -192,13 +197,18 @@ s32 dScTitle_c::init_resources() {
     GXS_DispOn();
     clear_debug_font_loaded();
     G2_SetBG0Priority(0);
-    G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
-                     GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
+    G2_SetBG0Control(
+            GX_BG_SCRSIZE_TEXT_256x256,
+            GX_BG_COLORMODE_16,
+            GX_BG_SCRBASE_0xf800,
+            GX_BG_CHARBASE_0x00000,
+            GX_BG_EXTPLTT_01
+    );
     G2_BG0Mosaic(0);
     GX_LoadBG0Char(g_debug_font_chars, 0, TITLE_FONT_CHAR_BYTES);
     GX_LoadBGPltt(g_font2_d_ncl, 0, TITLE_FONT_PLTT_BYTES);
     {
-        u16 *scr = (u16 *)G2_GetBG0ScrPtr();
+        u16* scr = (u16*)G2_GetBG0ScrPtr();
         int i = 0;
         do {
             *scr++ = TITLE_BLANK_TILE;
@@ -219,13 +229,16 @@ s32 dScTitle_c::init_resources() {
     return 1;
 }
 
-s32 dScTitle_c::cleanup_resources() {
+s32 dScTitle_c::cleanup_resources()
+{
     Sound::unset_player_voice_group();
     return 1;
 }
 
-s32 dScTitle_c::Behavior() {
-    if (g_scene_fader->is_at_start() && ((g_pad_data[0].pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) | is_touch_started()) != 0) {
+s32 dScTitle_c::Behavior()
+{
+    if (g_scene_fader->is_at_start()
+        && ((g_pad_data[0].pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) | is_touch_started()) != 0) {
         u32 i;
         s8 t;
         sound_play_bank2_2_d(NCS_SE_SYS_ENTER);
@@ -270,22 +283,25 @@ s32 dScTitle_c::Behavior() {
     return 1;
 }
 
-s32 dScTitle_c::Render() {
+s32 dScTitle_c::Render()
+{
     OamTmp tmp;
     OAM::enable_sub_oam(&tmp);
     {
         int idx = OAM::obj_count_main;
         unsigned int v = ((g_title_cursor - g_title_list_top + TITLE_CURSOR_FIRST_ROW) << 3) & 0xff;
-        GXOamAttr *p = &OAM::buffer_main[idx];
+        GXOamAttr* p = &OAM::buffer_main[idx];
         p->attr01 = v | (TITLE_CURSOR_X << 16);
         p->attr2 = 0;
     }
     return 1;
 }
 
-void dScTitle_c::on_pending_destroy() {}
+void dScTitle_c::on_pending_destroy()
+{ }
 
-void dScTitle_c::title_scroll_level_list() {
+void dScTitle_c::title_scroll_level_list()
+{
     int v = g_title_cursor;
     int nv = v - TITLE_CURSOR_ROWS_ABOVE;
     g_title_list_top = nv;
@@ -306,7 +322,7 @@ void dScTitle_c::title_scroll_level_list() {
         title_print_level_row(j, i, TITLE_LIST_COL);
         j++;
     }
-    title_print_string((signed char *)g_build_time_string, 0, 0);
+    title_print_string((signed char*)g_build_time_string, 0, 0);
 }
 
-extern "C" BaseSpawnInfo<dScTitle_c> g_profile_title = {d_sc_title_c_class_init, 2, 4};
+extern "C" BaseSpawnInfo<dScTitle_c> g_profile_title = { d_sc_title_c_class_init, 2, 4 };

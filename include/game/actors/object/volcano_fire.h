@@ -14,10 +14,10 @@ struct daObj_volcanoCannon_c : dActor_c {
     };
 
     dCcAc_c m_cylinder_clsn;
-    State *m_state;
-    dActor_c *m_spawner;
+    State* m_state;
+    dActor_c* m_spawner;
     u16 m_kill_timer;
-    u8  pad_112[0x2];
+    u8 pad_112[0x2];
     u32 mParticleID;
     s32 m_kill_pos_y;
 
@@ -30,10 +30,9 @@ struct daObj_volcanoCannon_c : dActor_c {
     void check_player_hit();
     int execute_fly();
     int enter_fly();
-    int change_state(State *state);
+    int change_state(State* state);
 };
 
-typedef char DaObjVolcanoCannonCSizeMustBe0x11c[
-    sizeof(daObj_volcanoCannon_c) == 0x11c ? 1 : -1];
+typedef char DaObjVolcanoCannonCSizeMustBe0x11c[sizeof(daObj_volcanoCannon_c) == 0x11c ? 1 : -1];
 
 #endif

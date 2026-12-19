@@ -11,7 +11,8 @@
 #define OAM_ATTR1_FLIP_H     0x10000000
 #define OAM_ATTR1_FLIP_V     0x20000000
 
-void oam_animation_draw(OamAnimation *anim, int x, int y) {
+void oam_animation_draw(OamAnimation* anim, int x, int y)
+{
     if (anim->affine == 0)
         return;
     if (anim->tile == 0)
@@ -21,17 +22,26 @@ void oam_animation_draw(OamAnimation *anim, int x, int y) {
     if (scale_x == FX32_CONST(1.0) && anim->scale_y == FX32_CONST(1.0) && (u16)anim->rotation == 0) {
         int mode = anim->screen;
         if (mode == OAMANIM_SCREEN_BOTH) {
-            OAM::Render(0, (OamAttr *)anim->tile, x, y + OAMANIM_SUB_ROW_OFFSET, anim->palette, anim->priority, FX32_ONE,
-                        FX32_ONE, 0, -1);
-            OAM::render_sub((OamAttr *)anim->tile, x, y, anim->palette, anim->priority);
+            OAM::Render(
+                    0,
+                    (OamAttr*)anim->tile,
+                    x,
+                    y + OAMANIM_SUB_ROW_OFFSET,
+                    anim->palette,
+                    anim->priority,
+                    FX32_ONE,
+                    FX32_ONE,
+                    0,
+                    -1
+            );
+            OAM::render_sub((OamAttr*)anim->tile, x, y, anim->palette, anim->priority);
             return;
         }
         if (mode == OAMANIM_SCREEN_SUB) {
-            OAM::render_sub((OamAttr *)anim->tile, x, y, anim->palette, anim->priority);
+            OAM::render_sub((OamAttr*)anim->tile, x, y, anim->palette, anim->priority);
             return;
         }
-        OAM::Render(0, (OamAttr *)anim->tile, x, y, anim->palette, anim->priority, FX32_ONE, FX32_ONE,
-                    0, -1);
+        OAM::Render(0, (OamAttr*)anim->tile, x, y, anim->palette, anim->priority, FX32_ONE, FX32_ONE, 0, -1);
         return;
     }
 
@@ -46,24 +56,26 @@ void oam_animation_draw(OamAnimation *anim, int x, int y) {
     m.m10 = -((sinVal * scale_y + OAMANIM_ROUND) >> 12);
     m.m11 = (cosVal * scale_y + OAMANIM_ROUND) >> 12;
 
-    if (((GXOamAttr *)anim->tile)->attr01 & OAM_ATTR1_FLIP_H) {
+    if (((GXOamAttr*)anim->tile)->attr01 & OAM_ATTR1_FLIP_H) {
         m.m00 = -m.m00;
         m.m01 = -m.m01;
     }
-    if (((GXOamAttr *)anim->tile)->attr01 & OAM_ATTR1_FLIP_V) {
+    if (((GXOamAttr*)anim->tile)->attr01 & OAM_ATTR1_FLIP_V) {
         m.m10 = -m.m10;
         m.m11 = -m.m11;
     }
 
     int mode = anim->screen;
     if (mode == OAMANIM_SCREEN_BOTH) {
-        OAM::Render(false, (OamAttr *)anim->tile, x, y + OAMANIM_SUB_ROW_OFFSET, anim->palette, anim->priority, &m);
-        OAM::Render(true, (OamAttr *)anim->tile, x, y, anim->palette, anim->priority, &m);
+        OAM::Render(
+                false, (OamAttr*)anim->tile, x, y + OAMANIM_SUB_ROW_OFFSET, anim->palette, anim->priority, &m
+        );
+        OAM::Render(true, (OamAttr*)anim->tile, x, y, anim->palette, anim->priority, &m);
         return;
     }
     if (mode == OAMANIM_SCREEN_SUB) {
-        OAM::Render(true, (OamAttr *)anim->tile, x, y, anim->palette, anim->priority, &m);
+        OAM::Render(true, (OamAttr*)anim->tile, x, y, anim->palette, anim->priority, &m);
         return;
     }
-    OAM::Render(false, (OamAttr *)anim->tile, x, y, anim->palette, anim->priority, &m);
+    OAM::Render(false, (OamAttr*)anim->tile, x, y, anim->palette, anim->priority, &m);
 }

@@ -4,10 +4,11 @@
 #include "nitro/cp/cp_square_root.h"
 #include "menu/util/menu_math.h"
 
-void math_normalize_vectors16(Vector316 *v, int count, int clamp) {
+void math_normalize_vectors16(Vector316* v, int count, int clamp)
+{
     int i;
     s64 len2;
-    Vector316 *next;
+    Vector316* next;
     s64 next_len2;
     int root;
     s64 recip;

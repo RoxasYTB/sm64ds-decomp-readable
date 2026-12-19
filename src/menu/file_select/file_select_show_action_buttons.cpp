@@ -2,7 +2,8 @@
 #include "menu/core/menu_work.h"
 #include "menu/file_select/file_select.h"
 
-void file_select_show_action_buttons(void) {
+void file_select_show_action_buttons(void)
+{
     if (g_menu_work->states[STATES_STEP]->state_ticks != 0)
         return;
     file_select_reset_slot_choice();

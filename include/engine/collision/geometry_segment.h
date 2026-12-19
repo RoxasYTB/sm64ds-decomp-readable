@@ -10,7 +10,7 @@ struct dM3dGLin {
     ~dM3dGLin();
     Vector3 get_start() const;
     Vector3 get_end() const;
-    void Set(const Vector3 &start, const Vector3 &end);
+    void Set(const Vector3& start, const Vector3& end);
 #endif
 };
 

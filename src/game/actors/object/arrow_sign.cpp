@@ -21,27 +21,30 @@ enum DaObjYajirusiCActorId {
 };
 
 struct ArrowSignAssets {
-    SharedFilePtr *model_file;
-    SharedFilePtr *clsn_file;
-    CLPSBlock *clps;
+    SharedFilePtr* model_file;
+    SharedFilePtr* clsn_file;
+    CLPSBlock* clps;
 };
 
-extern "C" void matrix4_x3_from_rotation_y(void *mtx, int angle);
-void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
+extern "C" void matrix4_x3_from_rotation_y(void* mtx, int angle);
+void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
 
 extern "C" ArrowSignAssets s_yajirusi_assets[];
 extern CLPSBlock g_yajirusi_l_clps;
 extern CLPSBlock g_yajirusi_r_clps;
 
-int *da_obj_yajirusi_c_class_init_yajirusi_l(void) {
-    return (int *)new daObjYajirusi_c;
+int* da_obj_yajirusi_c_class_init_yajirusi_l(void)
+{
+    return (int*)new daObjYajirusi_c;
 }
 
-int *da_obj_yajirusi_c_class_init_yajirusi_r(void) {
-    return (int *)new daObjYajirusi_c;
+int* da_obj_yajirusi_c_class_init_yajirusi_r(void)
+{
+    return (int*)new daObjYajirusi_c;
 }
 
-int daObjYajirusi_c::init_resources() {
+int daObjYajirusi_c::init_resources()
+{
     u16 id = actorID;
     if (id != ACTOR_YAJIRUSI_L) {
         if (id == ACTOR_YAJIRUSI_R)
@@ -51,7 +54,7 @@ int daObjYajirusi_c::init_resources() {
     }
 
     u32 model_index = m_variant;
-    BMDFile *model = dExtSimpleModel_c::load_file(*s_yajirusi_assets[model_index].model_file);
+    BMDFile* model = dExtSimpleModel_c::load_file(*s_yajirusi_assets[model_index].model_file);
     m_model.dExtModel_c::set_file(model, 1, -1);
     m_shadow_model.init_cuboid();
     update_model_pos_and_rot_y();
@@ -59,28 +62,39 @@ int daObjYajirusi_c::init_resources() {
     update_shadow_matrix();
 
     u32 collision_index = m_variant;
-    KCLFile *kcl = dBgW_Kc::load_file(*s_yajirusi_assets[collision_index].clsn_file);
-    m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_YAJIRUSI_CLSN_SCALE, m_angle.y,
-                          *s_yajirusi_assets[collision_index].clps);
+    KCLFile* kcl = dBgW_Kc::load_file(*s_yajirusi_assets[collision_index].clsn_file);
+    m_mesh_collider.set_file(
+            kcl, m_clsn_mat, OBJ_YAJIRUSI_CLSN_SCALE, m_angle.y, *s_yajirusi_assets[collision_index].clps
+    );
     return 1;
 }
 
-int daObjYajirusi_c::Behavior() {
+int daObjYajirusi_c::Behavior()
+{
     if (update_kill_by_mega_char(-DEG(45), 0, 0, FX32_CONST(150)))
         return 1;
     m_mesh_collider.set_clip_offset_y(FX32_CONST(192));
     m_mesh_collider.set_clip_radius(FX32_CONST(224));
-    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(270), FX32_CONST(100), FX32_CONST(70), OBJ_YAJIRUSI_SHADOW_ALPHA);
+    drop_shadow_scale_xyz(
+            m_shadow_model,
+            m_shadow_mat,
+            FX32_CONST(270),
+            FX32_CONST(100),
+            FX32_CONST(70),
+            OBJ_YAJIRUSI_SHADOW_ALPHA
+    );
     is_clsn_in_range_on_screen(FX32_CONST(1536), 0);
     return 1;
 }
 
-int daObjYajirusi_c::Render() {
+int daObjYajirusi_c::Render()
+{
     m_model.Render(0);
     return 1;
 }
 
-int daObjYajirusi_c::cleanup_resources() {
+int daObjYajirusi_c::cleanup_resources()
+{
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     s_yajirusi_assets[m_variant].model_file->Release();
@@ -88,20 +102,23 @@ int daObjYajirusi_c::cleanup_resources() {
     return 1;
 }
 
-void daObjYajirusi_c::on_hit_by_mega_char(daPly_c &player) {
+void daObjYajirusi_c::on_hit_by_mega_char(daPly_c& player)
+{
     player.inc_mega_kill_count();
     play_bank3_sound_at_position(NCS_SE_SCT_HIT_LARGE, &m_cam_space_pos);
     kill_by_mega_char(player);
 }
 
-void daObjYajirusi_c::on_attacked1(dActor_c &other) {
+void daObjYajirusi_c::on_attacked1(dActor_c& other)
+{
     unsigned r = (other.actorID == ACTOR_BOMBHEI) ? 1u : 0u;
     if (r == 0)
         return;
     kill();
 }
 
-void daObjYajirusi_c::kill() {
+void daObjYajirusi_c::kill()
+{
     Vector3 pos;
     Vector3 dust_pos;
     fx32 x = m_pos.x;
@@ -119,7 +136,8 @@ void daObjYajirusi_c::kill() {
     mark_for_destruction();
 }
 
-void daObjYajirusi_c::update_shadow_matrix() {
+void daObjYajirusi_c::update_shadow_matrix()
+{
     matrix4_x3_from_rotation_y(&m_shadow_mat, m_angle.y);
     m_shadow_mat.t.x = m_pos.x >> 3;
     m_shadow_mat.t.y = m_pos.y >> 3;
@@ -138,6 +156,6 @@ ModelFile g_yajirusi_r_model_file(ASSET_YAJIRUSI_R_BMD);
 ClsnFile g_yajirusi_l_collision_file(ASSET_YAJIRUSI_L_KCL);
 ClsnFile g_yajirusi_r_collision_file(ASSET_YAJIRUSI_R_KCL);
 ArrowSignAssets s_yajirusi_assets[2] = {
-    {&g_yajirusi_l_model_file, &g_yajirusi_l_collision_file, &g_yajirusi_l_clps},
-    {&g_yajirusi_r_model_file, &g_yajirusi_r_collision_file, &g_yajirusi_r_clps},
+    { &g_yajirusi_l_model_file, &g_yajirusi_l_collision_file, &g_yajirusi_l_clps },
+    { &g_yajirusi_r_model_file, &g_yajirusi_r_collision_file, &g_yajirusi_r_clps },
 };

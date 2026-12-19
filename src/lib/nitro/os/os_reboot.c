@@ -12,7 +12,7 @@
 #define OSi_HW_DTCM SDK_AUTOLOAD_DTCM_START
 #define REG_IPCSYNC_ADDR (HW_REG_BASE + 0x180)
 
-extern void ClearMemory32ByteBlocks(void *p, unsigned int n);
+extern void ClearMemory32ByteBlocks(void* p, unsigned int n);
 
 asm void OSi_DoBoot(void)
 {
@@ -58,12 +58,13 @@ _wait_release:
     bx ip
 }
 
-void OSReadROMArea(u32 src, void *dst, int len) {
-    vu8 *const reg_CARD_MASTERCNT = (vu8 *)(HW_REG_BASE + BOOT_CARD_MASTERCNT_OFS);
-    vu8 *const reg_CARD_CMD = (vu8 *)(HW_REG_BASE + BOOT_CARD_CMD_OFS);
-    vu32 *const reg_CARD_CNT = (vu32 *)(HW_REG_BASE + BOOT_CARD_CNT_OFS);
-    vu32 *const reg_CARD_DATA = (vu32 *)(HW_REG_BASE + BOOT_CARD_DATA_OFS);
-    vu32 *const hdr_GAME_BUF = (vu32 *)(HW_ROM_HEADER_BUF + BOOT_HDR_GAME_CTRL_OFS);
+void OSReadROMArea(u32 src, void* dst, int len)
+{
+    vu8* const reg_CARD_MASTERCNT = (vu8*)(HW_REG_BASE + BOOT_CARD_MASTERCNT_OFS);
+    vu8* const reg_CARD_CMD = (vu8*)(HW_REG_BASE + BOOT_CARD_CMD_OFS);
+    vu32* const reg_CARD_CNT = (vu32*)(HW_REG_BASE + BOOT_CARD_CNT_OFS);
+    vu32* const reg_CARD_DATA = (vu32*)(HW_REG_BASE + BOOT_CARD_DATA_OFS);
+    vu32* const hdr_GAME_BUF = (vu32*)(HW_ROM_HEADER_BUF + BOOT_HDR_GAME_CTRL_OFS);
 
     enum {
         CARD_MASTER_SELECT_ROM = 0x00,
@@ -78,9 +79,9 @@ void OSReadROMArea(u32 src, void *dst, int len) {
         CARD_ENUM_END
     };
 
-    const u32 ctrl_start =
-        (u32)((*hdr_GAME_BUF & ~CARD_CTRL_CMD_MASK) |
-              (CARD_CTRL_CMD_PAGE | CARD_CTRL_READ | CARD_CTRL_START | CARD_CTRL_RESET_HI));
+    const u32 ctrl_start
+            = (u32)((*hdr_GAME_BUF & ~CARD_CTRL_CMD_MASK)
+                    | (CARD_CTRL_CMD_PAGE | CARD_CTRL_READ | CARD_CTRL_START | CARD_CTRL_RESET_HI));
 
     int pos = -(int)(src & (BOOT_CARD_PAGE_SIZE - 1));
 
@@ -106,7 +107,7 @@ void OSReadROMArea(u32 src, void *dst, int len) {
                 const u32 data = *reg_CARD_DATA;
 
                 if ((pos >= 0) && (pos < len)) {
-                    *(u32 *)((u32)dst + pos) = data;
+                    *(u32*)((u32)dst + pos) = data;
                 }
 
                 pos += sizeof(u32);

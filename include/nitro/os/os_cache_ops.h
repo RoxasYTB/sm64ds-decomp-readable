@@ -9,11 +9,11 @@ extern "C" {
 
 void DC_StoreAll(void);
 void DC_FlushAll(void);
-void DC_InvalidateRange(void *, u32);
-void DC_StoreRange(void *, u32);
-void DC_FlushRange(const void *, u32);
+void DC_InvalidateRange(void*, u32);
+void DC_StoreRange(void*, u32);
+void DC_FlushRange(const void*, u32);
 void DC_WaitWriteBufferEmpty(void);
-void IC_InvalidateRange(void *, u32);
+void IC_InvalidateRange(void*, u32);
 
 #ifdef __cplusplus
 }

@@ -25,7 +25,7 @@ struct daObjBlockS_c : dBgActor_c {
     s16 m_home_angle_x;
     s16 m_home_angle_y;
     s16 m_home_angle_z;
-    u8  pad_506[0x2];
+    u8 pad_506[0x2];
     dExtShadowModel_c m_shadow_model;
 
     Matrix4x3 m_shadow_mtx;
@@ -33,9 +33,9 @@ struct daObjBlockS_c : dBgActor_c {
     dCcAcPos_c md_cc_ac_pos_c1;
     dCcAcPos_c md_cc_ac_pos_c2;
 
-    daPly_c *m_holding_player;
+    daPly_c* m_holding_player;
 
-    dActor_c *m_prev_holder;
+    dActor_c* m_prev_holder;
 
     s32 m_ground_y;
 
@@ -45,11 +45,11 @@ struct daObjBlockS_c : dBgActor_c {
     u32 m_slide_sound_handle;
     u32 m_particle_handle1;
     u32 m_particle_handle2;
-    u8  m_bounce_count;
+    u8 m_bounce_count;
 
     u8 m_wall_cooldown;
-    u8  m_break_timer;
-    u8  m_coins_paid;
+    u8 m_break_timer;
+    u8 m_coins_paid;
 
     virtual ~daObjBlockS_c();
 
@@ -58,9 +58,9 @@ struct daObjBlockS_c : dBgActor_c {
     int init_resources();
     int Render();
 
-    virtual int  on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
-    virtual void on_ground_pounded(dActor_c &other);
+    virtual int on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
+    virtual void on_ground_pounded(dActor_c& other);
     virtual void kill();
 
     void update_broken();
@@ -96,8 +96,7 @@ struct daObjBlockS_c : dBgActor_c {
         STATE_THROWN = 2,
         STATE_SPIT_OUT = 3,
         STATE_BOUNCING = 4,
-        STATE_IN_MOUTH =
-            5,
+        STATE_IN_MOUTH = 5,
         STATE_BROKEN = 6
     };
 };

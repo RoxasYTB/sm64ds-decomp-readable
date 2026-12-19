@@ -10,24 +10,28 @@ enum DAObjBSwdoorAssetId {
 
 extern ResourceDescriptor s_switch_door_resources;
 
-daObjBSwdoor_c *da_obj_b_swdoor_c_class_init() {
+daObjBSwdoor_c* da_obj_b_swdoor_c_class_init()
+{
     return new daObjBSwdoor_c();
 }
 
-s32 daObjBSwdoor_c::init_resources() {
+s32 daObjBSwdoor_c::init_resources()
+{
     s32 r = init_resources_from(&s_switch_door_resources);
     m_mesh_collider.Enable(this);
     return r;
 }
 
-s32 daObjBSwdoor_c::Behavior() {
+s32 daObjBSwdoor_c::Behavior()
+{
     s32 r = update_shutter();
     update_clsn_pos_and_rot();
     return r;
 }
 
 #pragma long_calls on
-s32 daObjBSwdoor_c::cleanup_resources() {
+s32 daObjBSwdoor_c::cleanup_resources()
+{
     return cleanup_resources_from(&s_switch_door_resources);
 }
 #pragma long_calls off

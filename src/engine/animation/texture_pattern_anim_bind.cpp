@@ -2,9 +2,10 @@
 #include "engine/model/model_file.h"
 #include "engine/animation/texture_pattern_anim_file.h"
 
-void btp_bind_to_model(struct BMDFile *model, BTPFile *file) {
+void btp_bind_to_model(struct BMDFile* model, BTPFile* file)
+{
     int i;
-    BTPNameRecord *rec;
+    BTPNameRecord* rec;
 
     rec = file->tex_records;
     for (i = 0; i < file->num_tex_records; i++, rec++) {

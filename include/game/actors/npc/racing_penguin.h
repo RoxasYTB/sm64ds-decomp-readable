@@ -20,8 +20,7 @@ struct DaPgRcerState {
     da_pg_rcer_state_method behavior;
 };
 
-typedef char DaPgRcerStateSizeMustBe0x10[
-    sizeof(DaPgRcerState) == 0x10 ? 1 : -1];
+typedef char DaPgRcerStateSizeMustBe0x10[sizeof(DaPgRcerState) == 0x10 ? 1 : -1];
 
 struct daPgRcer_c : dActor_c {
     dExtAnmModel_c m_anm_model;
@@ -31,9 +30,9 @@ struct daPgRcer_c : dActor_c {
     dBgCh_Actr m_with_mesh_clsn;
     PathPtr m_path;
     s32 m_path_node_index;
-    DaPgRcerState *m_state_desc;
+    DaPgRcerState* m_state_desc;
     s32 mAction;
-    daPly_c *m_talk_player;
+    daPly_c* m_talk_player;
     s32 m_fall_accum;
     s32 m_path_dist;
     u32 m_slide_sound;
@@ -50,7 +49,8 @@ struct daPgRcer_c : dActor_c {
     s8 m_star_slot;
     u8 pad_397;
 
-    virtual ~daPgRcer_c() {}
+    virtual ~daPgRcer_c()
+    { }
     virtual int init_resources();
     virtual int cleanup_resources();
     virtual int Behavior();
@@ -58,11 +58,11 @@ struct daPgRcer_c : dActor_c {
     virtual void on_pending_destroy();
 
     int get_target_speed(int player_lead);
-    int is_near_path_node(Vector3 *pos, unsigned int node_index);
+    int is_near_path_node(Vector3* pos, unsigned int node_index);
     void check_fall_cheat();
     int follow_path();
     void advance_path_node();
-    void update_floor_and_walls(dBgCh_Actr *clsn);
+    void update_floor_and_walls(dBgCh_Actr* clsn);
     void update_model_matrix();
 
     int state_show_final_text();
@@ -82,7 +82,6 @@ struct daPgRcer_c : dActor_c {
     void set_state(int state);
 };
 
-typedef char DaPgRcerCSizeMustBe0x398[
-    sizeof(daPgRcer_c) == 0x398 ? 1 : -1];
+typedef char DaPgRcerCSizeMustBe0x398[sizeof(daPgRcer_c) == 0x398 ? 1 : -1];
 
 #endif

@@ -62,34 +62,36 @@ typedef char CARDRomHeader_size_must_be_0x160[sizeof(CARDRomHeader) == 0x160 ? 1
 
 #define CARD_ROM_HEADER_OFFSET(field) ((u32)&((CARDRomHeader *)0)->field)
 
-static inline const CARDRomRegion *CARD_GetRomRegionFNT(void) {
-    return (const CARDRomRegion *)((const u8 *)HW_ROM_HEADER_BUF + CARD_ROM_HEADER_OFFSET(fnt));
+static inline const CARDRomRegion* CARD_GetRomRegionFNT(void)
+{
+    return (const CARDRomRegion*)((const u8*)HW_ROM_HEADER_BUF + CARD_ROM_HEADER_OFFSET(fnt));
 }
 
-static inline const CARDRomRegion *CARD_GetRomRegionFAT(void) {
-    return (const CARDRomRegion *)((const u8 *)HW_ROM_HEADER_BUF + CARD_ROM_HEADER_OFFSET(fat));
+static inline const CARDRomRegion* CARD_GetRomRegionFAT(void)
+{
+    return (const CARDRomRegion*)((const u8*)HW_ROM_HEADER_BUF + CARD_ROM_HEADER_OFFSET(fat));
 }
 
-static inline const CARDRomRegion *CARD_GetRomRegionOVT(MIProcessor target) {
-    return (target == MI_PROCESSOR_ARM9) ? (const CARDRomRegion *)((const u8 *)HW_ROM_HEADER_BUF +
-                                                                   CARD_ROM_HEADER_OFFSET(main_ovt))
-                                         : (const CARDRomRegion *)((const u8 *)HW_ROM_HEADER_BUF +
-                                                                   CARD_ROM_HEADER_OFFSET(sub_ovt));
+static inline const CARDRomRegion* CARD_GetRomRegionOVT(MIProcessor target)
+{
+    return (target == MI_PROCESSOR_ARM9)
+            ? (const CARDRomRegion*)((const u8*)HW_ROM_HEADER_BUF + CARD_ROM_HEADER_OFFSET(main_ovt))
+            : (const CARDRomRegion*)((const u8*)HW_ROM_HEADER_BUF + CARD_ROM_HEADER_OFFSET(sub_ovt));
 }
 
 typedef struct CARDRomStat {
-    void (*read_func)(struct CARDRomStat *);
+    void (*read_func)(struct CARDRomStat*);
     u32 ctrl;
-    u8 *cache_page;
+    u8* cache_page;
     u32 dummy[5];
     u8 cache_buf[CARD_ROM_PAGE_SIZE];
 } CARDRomStat;
 
 extern CARDRomStat rom_stat;
 
-int CARDi_TryReadCardDma(CARDRomStat *);
-void CARDi_ReadCard(CARDRomStat *);
-void CARDi_ReadRom(u32, const void *, void *, u32, MIDmaCallback, void *, int);
+int CARDi_TryReadCardDma(CARDRomStat*);
+void CARDi_ReadCard(CARDRomStat*);
+void CARDi_ReadRom(u32, const void*, void*, u32, MIDmaCallback, void*, int);
 void CARD_WaitRomAsync(void);
 
 #ifdef __cplusplus

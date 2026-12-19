@@ -11,7 +11,8 @@ extern unsigned short gArctanTable[];
 }
 
 namespace cstd {
-s16 atan2(s32 y, s32 x) {
+s16 atan2(s32 y, s32 x)
+{
     s32 r;
     if (y == 0) {
         if (x >= 0)

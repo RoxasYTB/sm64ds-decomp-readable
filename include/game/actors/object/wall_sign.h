@@ -8,7 +8,7 @@
 #include "engine/collision/hitbox_actor_position.h"
 
 struct daObjKanban_c : dBgActor_c {
-    u8  pad_31e[0x2];
+    u8 pad_31e[0x2];
     dCcAcPos_c md_cc_ac_pos_c;
 
     virtual ~daObjKanban_c();
@@ -18,7 +18,7 @@ struct daObjKanban_c : dBgActor_c {
     int Behavior();
     int Render();
 
-    daPly_c *m_talking_player;
+    daPly_c* m_talking_player;
     u8 m_state;
     u8 pad_365;
     s16 mMessageID;

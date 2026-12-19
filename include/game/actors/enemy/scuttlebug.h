@@ -14,7 +14,7 @@ struct daSpd_c : dActor_c {
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
     Matrix4x3 m_shadow_mtx;
-    void *m_state_row;
+    void* m_state_row;
     Vector3 m_home;
     Vector3 m_anchor;
     s32 m_state;
@@ -22,14 +22,15 @@ struct daSpd_c : dActor_c {
     s16 m_leap_angle;
     s16 m_home_angle_y;
     u16 m_timer;
-    u8  m_coin_count;
-    u8  pad_3ab[0x1];
+    u8 m_coin_count;
+    u8 pad_3ab[0x1];
 
-    virtual ~daSpd_c() {}
+    virtual ~daSpd_c()
+    { }
 
-    virtual int   on_yoshi_try_eat();
-    virtual void on_turn_into_egg(daPly_c &player);
-    virtual int   on_aimed_at_with_egg();
+    virtual int on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c& player);
+    virtual int on_aimed_at_with_egg();
 
     int Behavior();
     int cleanup_resources();
@@ -61,7 +62,7 @@ struct daSpd_c : dActor_c {
     void update_model_and_shadow();
     void kill_with_coins();
     void check_interactions();
-    void update_clsn_stop_at_ledge(dBgCh_Actr *w);
+    void update_clsn_stop_at_ledge(dBgCh_Actr* w);
     void try_leap_at_player();
 };
 

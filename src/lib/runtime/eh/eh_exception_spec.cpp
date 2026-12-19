@@ -1,10 +1,11 @@
 #include "runtime/eh_throw_context.h"
 
-extern "C" int __throw_catch_compare(const unsigned char *throwtype, const unsigned char *catchtype,
-                                     int *offset_result);
+extern "C" int
+__throw_catch_compare(const unsigned char* throwtype, const unsigned char* catchtype, int* offset_result);
 
-int EH_IsTypeInSpecification(void *a, ExSpecification *spec) {
-    unsigned char *p;
+int EH_IsTypeInSpecification(void* a, ExSpecification* spec)
+{
+    unsigned char* p;
     unsigned int i;
     int buf[2];
 
@@ -12,7 +13,7 @@ int EH_IsTypeInSpecification(void *a, ExSpecification *spec) {
     for (i = 0; i < spec->mSpecCount; i++) {
         unsigned int val = p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
         buf[0] = val;
-        if (__throw_catch_compare((unsigned char *)a, (unsigned char *)val, &buf[1]))
+        if (__throw_catch_compare((unsigned char*)a, (unsigned char*)val, &buf[1]))
             return 1;
         p += sizeof(unsigned int);
     }

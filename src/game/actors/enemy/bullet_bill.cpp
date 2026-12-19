@@ -28,7 +28,7 @@ struct BMDFile;
 extern ModelFile g_killer_body_model_file;
 extern ModelFile g_killer_face_model_file;
 
-void play_bank3_sound_at_position(u32 id, const Vector3 *pos);
+void play_bank3_sound_at_position(u32 id, const Vector3* pos);
 
 typedef void (daKlr_c::*klr_state_func)();
 extern klr_state_func s_klr_states[2];
@@ -39,16 +39,18 @@ enum {
     SMOKE_PARTICLE = 0x90,
 };
 
-daKlr_c *da_klr_c_class_init() {
+daKlr_c* da_klr_c_class_init()
+{
     return new daKlr_c();
 }
 
-s32 daKlr_c::init_resources() {
+s32 daKlr_c::init_resources()
+{
     dExtSimpleModel_c::load_file(g_killer_body_model_file);
     dExtSimpleModel_c::load_file(g_killer_face_model_file);
-    if (m_model.set_file((BMDFile *)g_killer_body_model_file.file_ptr, 1, -1) == 0)
+    if (m_model.set_file((BMDFile*)g_killer_body_model_file.file_ptr, 1, -1) == 0)
         return 0;
-    if (m_model2.set_file((BMDFile *)g_killer_face_model_file.file_ptr, 1, -1) == 0)
+    if (m_model2.set_file((BMDFile*)g_killer_face_model_file.file_ptr, 1, -1) == 0)
         return 0;
     if (m_shadow.init_cylinder() == 0)
         return 0;
@@ -57,7 +59,14 @@ s32 daKlr_c::init_resources() {
         offset.x = 0;
         offset.y = -FX32_CONST(80);
         offset.z = 0;
-        m_cyl_clsn.Init(this, offset, FX32_CONST(120), FX32_CONST(160), DCC_DISABLED | DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
+        m_cyl_clsn.Init(
+                this,
+                offset,
+                FX32_CONST(120),
+                FX32_CONST(160),
+                DCC_DISABLED | DCC_CHAR_PROJECTILE | DCC_ENEMY,
+                DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK
+        );
     }
     m_state = STATE_FLY;
     m_state_timer = 0;
@@ -66,7 +75,8 @@ s32 daKlr_c::init_resources() {
     return 1;
 }
 
-s32 daKlr_c::Behavior() {
+s32 daKlr_c::Behavior()
+{
     int flags;
     u32 which;
     u32 id;
@@ -81,7 +91,7 @@ s32 daKlr_c::Behavior() {
     if (id != 0) {
         flags = m_cyl_clsn.hit_flags;
         if (flags & DCC_MEGA_CHARACTER) {
-            ((daPly_c *)find_with_id(id))->inc_mega_kill_count();
+            ((daPly_c*)find_with_id(id))->inc_mega_kill_count();
             Particle::System::new_simple(BURST_PARTICLE, m_pos.x, m_pos.y, m_pos.z);
             mark_for_destruction();
             play_bank3_sound_at_position(NCS_SE_KILLER_BOMB, &m_cam_space_pos);
@@ -89,16 +99,16 @@ s32 daKlr_c::Behavior() {
             m_state = STATE_SHOT_DOWN;
             Sound::play_bank0(NCS_SE_PT_ENEMY_HIT, m_cam_space_pos);
         } else {
-            dActor_c *o = find_with_id(id);
+            dActor_c* o = find_with_id(id);
             if (o != 0) {
                 int isPlayer = o->actorID == kPlayerActorID;
                 if (isPlayer) {
-                    if (!((daPly_c *)o)->m_is_vanish) {
+                    if (!((daPly_c*)o)->m_is_vanish) {
                         Vector3 pos;
                         pos.x = m_pos.x;
                         pos.y = m_pos.y;
                         pos.z = m_pos.z;
-                        ((daPly_c *)o)->Hurt(pos, KLR_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                        ((daPly_c*)o)->Hurt(pos, KLR_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                         m_state = STATE_SHOT_DOWN;
                         Sound::play_bank0(NCS_SE_PT_ENEMY_HIT, m_cam_space_pos);
                     }
@@ -129,19 +139,22 @@ s32 daKlr_c::Behavior() {
     return 1;
 }
 
-s32 daKlr_c::Render() {
+s32 daKlr_c::Render()
+{
     m_model.Render(0);
     m_model2.Render(0);
     return 1;
 }
 
-s32 daKlr_c::cleanup_resources() {
+s32 daKlr_c::cleanup_resources()
+{
     g_killer_body_model_file.Release();
     g_killer_face_model_file.Release();
     return 1;
 }
 
-void daKlr_c::state_fly() {
+void daKlr_c::state_fly()
+{
     Vector3 nose;
     u16 timer = this->m_state_timer;
     if (timer < KLR_SHIVER_FRAMES) {
@@ -159,8 +172,8 @@ void daKlr_c::state_fly() {
     this->m_horz_speed = -FX32_CONST(30);
     this->update_pos_with_horz_speed_and_ang();
     vec3_add(&nose, &this->m_pos, &this->m_speed);
-    this->m_smoke_trail_id =
-        Particle::System::New(this->m_smoke_trail_id, SMOKE_PARTICLE, nose.x, nose.y, nose.z, 0, 0);
+    this->m_smoke_trail_id
+            = Particle::System::New(this->m_smoke_trail_id, SMOKE_PARTICLE, nose.x, nose.y, nose.z, 0, 0);
     this->m_horz_speed = FX32_CONST(30);
     if (this->dist_to_c_player() > FX32_CONST(300))
         approach_linear(this->m_prev_angle.y, this->horz_angle_to_c_player(), DEG(2.8125));
@@ -174,7 +187,7 @@ void daKlr_c::state_fly() {
         if (this->m_state_timer > KLR_LIFETIME_FRAMES)
             hit = 1;
         if (this->m_wall_clsn.is_on_wall() != 0) {
-            dBgPi *wall = this->m_wall_clsn.get_wall_result();
+            dBgPi* wall = this->m_wall_clsn.get_wall_result();
             if (wall->get_clsn_id() != (u32)-1) {
                 if (dActor_c::find_with_id(wall->get_clsn_id()) != this->m_launcher)
                     hit = 1;
@@ -195,7 +208,8 @@ void daKlr_c::state_fly() {
     this->mark_for_destruction();
 }
 
-void daKlr_c::state_shot_down() {
+void daKlr_c::state_shot_down()
+{
     if (this->m_state_timer == 0) {
         this->m_horz_speed = -FX32_CONST(30);
         this->m_cyl_clsn.flags |= DCC_DISABLED;
@@ -209,7 +223,8 @@ void daKlr_c::state_shot_down() {
     this->mark_for_destruction();
 }
 
-void daKlr_c::update_model_and_shadow() {
+void daKlr_c::update_model_and_shadow()
+{
     matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = m_pos.y >> 3;
@@ -219,7 +234,8 @@ void daKlr_c::update_model_and_shadow() {
     drop_shadow_rad_height(m_shadow, m_model.mat4x3, FX32_CONST(80), FX32_CONST(80), KLR_SHADOW_ALPHA);
 }
 
-int daKlr_c::on_aimed_at_with_egg() {
+int daKlr_c::on_aimed_at_with_egg()
+{
     return 0;
 }
 

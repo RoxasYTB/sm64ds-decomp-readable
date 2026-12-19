@@ -9,10 +9,11 @@
 
 #define THEME_PALETTE_ROW_BYTES 0x20
 
-void layer_slot_load_theme_palette(void) {
-    Ov007Work *work = g_menu_work;
+void layer_slot_load_theme_palette(void)
+{
+    Ov007Work* work = g_menu_work;
     short st = work->palette_state->current_state;
-    Ov007Display *display = work->display;
+    Ov007Display* display = work->display;
     int n = THEME_A_OBJ_ROW;
     switch (st) {
         case TOON_PALETTE_THEME_A:
@@ -31,7 +32,7 @@ void layer_slot_load_theme_palette(void) {
             n = THEME_D_OBJ_ROW;
             break;
     }
-    const u16 *dst = display->palettes[1]->colors + n * 16;
+    const u16* dst = display->palettes[1]->colors + n * 16;
     DC_FlushRange(dst, THEME_PALETTE_ROW_BYTES);
     GXS_LoadOBJPltt(dst, THEME_A_OBJ_ROW * THEME_PALETTE_ROW_BYTES, THEME_PALETTE_ROW_BYTES);
     request_screen_fade(SCREEN_FADE_CROSSFADE, SCREEN_FADE_FORWARD, layer_slot_uncover_sub_screen);

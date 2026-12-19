@@ -1,4 +1,6 @@
-enum DAKrpaAssetId { ASSET_KERONPA_BMD = 0x0351 };
+enum DAKrpaAssetId {
+    ASSET_KERONPA_BMD = 0x0351
+};
 
 #include "game/actors/enemy/flame_chomp.h"
 #include "game/actor/spawn_params.h"
@@ -40,37 +42,42 @@ enum DAKrpaAssetId { ASSET_KERONPA_BMD = 0x0351 };
 
 extern int g_water_height;
 
-daKrpa_c *da_krpa_c_class_init() {
+daKrpa_c* da_krpa_c_class_init()
+{
     return new daKrpa_c();
 }
 
 extern "C" SpawnInfo<daKrpa_c> g_profile_keronpa = {
-    da_krpa_c_class_init, 0x010e, 0x0081, 0x00000003, 0x00000000, 0x0002d000, 0x01000000, 0x00ed8000};
-void DaKrpaFrameController::set_frames(const u32 *frames, u32 count, u32 mode) {
+    da_krpa_c_class_init, 0x010e, 0x0081, 0x00000003, 0x00000000, 0x0002d000, 0x01000000, 0x00ed8000
+};
+void DaKrpaFrameController::set_frames(const u32* frames, u32 count, u32 mode)
+{
     this->frames = frames;
     this->count = count;
     this->mode = mode;
     this->cursor = 0;
 }
-u32 DaKrpaFrameController::next_frame() {
+u32 DaKrpaFrameController::next_frame()
+{
     switch (this->mode) {
-    case 0:
-        if (this->cursor < this->count)
+        case 0:
+            if (this->cursor < this->count)
+                ++this->cursor;
+            break;
+        case 1:
             ++this->cursor;
-        break;
-    case 1:
-        ++this->cursor;
-        this->cursor %= this->count;
-        break;
+            this->cursor %= this->count;
+            break;
     }
     return this->frames[this->cursor];
 }
 
 extern ModelFile g_keronpa_model_file;
 
-int daKrpa_c::init_resources() {
+int daKrpa_c::init_resources()
+{
     Vector3 offset;
-    BMDFile *bmd = dExtSimpleModel_c::load_file(g_keronpa_model_file);
+    BMDFile* bmd = dExtSimpleModel_c::load_file(g_keronpa_model_file);
     int ground_distance;
     m_anm_model.set_file(bmd, 1, 1);
     if (!m_shadow_model.init_cylinder())
@@ -79,7 +86,9 @@ int daKrpa_c::init_resources() {
     offset.x = 0;
     offset.y = -FX32_CONST(50);
     offset.z = 0;
-    md_cc_ac_pos_c.Init(this, offset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    md_cc_ac_pos_c.Init(
+            this, offset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE
+    );
     m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
     m_vert_accel = 0;
@@ -101,34 +110,41 @@ int daKrpa_c::init_resources() {
     return 1;
 }
 
-int daKrpa_c::Behavior() {
+int daKrpa_c::Behavior()
+{
     execute_state();
     update_model_and_shadow();
     return 1;
 }
 
-int daKrpa_c::Render() {
+int daKrpa_c::Render()
+{
     m_anm_model.Render(&m_scale);
     return 1;
 }
 
-void daKrpa_c::on_pending_destroy() {}
+void daKrpa_c::on_pending_destroy()
+{ }
 
-int daKrpa_c::cleanup_resources() {
+int daKrpa_c::cleanup_resources()
+{
     g_keronpa_model_file.Release();
     return 1;
 }
 extern DaKrpaState s_krpa_states[];
-void daKrpa_c::change_state(int state) {
+void daKrpa_c::change_state(int state)
+{
     this->m_state_methods = &s_krpa_states[state];
     this->enter_state();
 }
-void daKrpa_c::enter_state() {
-    da_krpa_state_method *method = &this->m_state_methods->init;
+void daKrpa_c::enter_state()
+{
+    da_krpa_state_method* method = &this->m_state_methods->init;
     (this->**method)();
 }
-void daKrpa_c::execute_state() {
-    da_krpa_state_method *method = &this->m_state_methods->behavior;
+void daKrpa_c::execute_state()
+{
+    da_krpa_state_method* method = &this->m_state_methods->behavior;
     (this->**method)();
 }
 extern const s16 s_krpa_idle_rotation_keys[2] = {
@@ -141,78 +157,73 @@ extern const s32 s_krpa_spit_translation_keys[1] = {
 };
 
 extern const BCABoneTrack s_krpa_idle_bone_tracks[2] = {
-    {{{0, 1, 0}, {0, 1, 0}, {0, 1, 0}},
-     {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}},
-     {{0, 0, 0}, {0, 1, 1}, {0, 0, 0}}},
-    {{{0, 0, 99}, {0, 0, 99}, {0, 0, 99}},
-     {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}},
-     {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
+    { { { 0, 1, 0 }, { 0, 1, 0 }, { 0, 1, 0 } },
+      { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } },
+      { { 0, 0, 0 }, { 0, 1, 1 }, { 0, 0, 0 } } },
+    { { { 0, 0, 99 }, { 0, 0, 99 }, { 0, 0, 99 } },
+      { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } },
+      { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } },
 };
 
 extern const BCABoneTrack s_krpa_spit_bone_tracks[2] = {
-    {{{0, 1, 0}, {0, 1, 0}, {0, 1, 0}},
-     {{0, 1, 0}, {0, 0, 70}, {0, 0, 70}},
-     {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
-    {{{0, 0, 70}, {0, 0, 70}, {0, 0, 70}},
-     {{0, 0, 70}, {0, 0, 70}, {0, 0, 70}},
-     {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
+    { { { 0, 1, 0 }, { 0, 1, 0 }, { 0, 1, 0 } },
+      { { 0, 1, 0 }, { 0, 0, 70 }, { 0, 0, 70 } },
+      { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } },
+    { { { 0, 0, 70 }, { 0, 0, 70 }, { 0, 0, 70 } },
+      { { 0, 0, 70 }, { 0, 0, 70 }, { 0, 0, 70 } },
+      { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } },
 };
 
 extern const s16 s_krpa_spit_rotation_keys[72] = {
-    2,    6,    12,  20,  28,   35,   42,   47,   49,   48,   43,   32,   18,   0,    -19,
-    -39,  -59,  -78, -96, -112, -126, -138, -148, -156, -162, -164, -163, -159, -151, -139,
-    -123, -103, -78, 147, 226,  260,  245,  231,  217,  204,  191,  178,  166,  154,  143,
-    132,  122,  112, 102, 93,   85,   76,   68,   61,   54,   47,   41,   36,   30,   26,
-    21,   17,   13,  10,  8,    5,    3,    2,    1,    0,    0,    0,
+    2,   6,    12,   20,   28,   35,   42,   47,   49,   48,   43,   32,   18,   0,    -19, -39, -59, -78,
+    -96, -112, -126, -138, -148, -156, -162, -164, -163, -159, -151, -139, -123, -103, -78, 147, 226, 260,
+    245, 231,  217,  204,  191,  178,  166,  154,  143,  132,  122,  112,  102,  93,   85,  76,  68,  61,
+    54,  47,   41,   36,   30,   26,   21,   17,   13,   10,   8,    5,    3,    2,    1,   0,   0,   0,
 };
 
 extern const s32 s_krpa_scale_translation_keys[272] = {
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    0x0000, 0x07a7, 0x06b5, 0x05ce, 0x04f5, 0x0429, 0x036c, 0x02bf, 0x0222, 0x0197, 0x011f,
-    0x00ba, 0x006a, 0x0030, 0x000c, 0x0000, 0x000c, 0x0030, 0x006a, 0x00ba, 0x011f, 0x0197,
-    0x0222, 0x02bf, 0x036c, 0x0429, 0x04f5, 0x05ce, 0x06b5, 0x07a7, 0x08a4, 0x09ab, 0x0aba,
-    0x0bd2, 0x0cf0, 0x0e14, 0x0f3e, 0x106b, 0x119b, 0x12cd, 0x1400, 0x1533, 0x1665, 0x1795,
-    0x18c2, 0x19ec, 0x1b10, 0x1c2e, 0x1d46, 0x1e55, 0x1f5c, 0x2059, 0x214b, 0x2232, 0x230b,
-    0x23d7, 0x2494, 0x2541, 0x25de, 0x2669, 0x26e1, 0x2746, 0x2796, 0x27d0, 0x27f4,
-    0x2800, 0x27f4, 0x27d0, 0x2796, 0x2746, 0x26e1, 0x2669, 0x25de, 0x2541, 0x2494, 0x23d7, 0x230b,
-    0x2232, 0x214b, 0x2059, 0x1f5c, 0x1e55, 0x1d46, 0x1c2e, 0x1b10, 0x19ec, 0x18c2, 0x1795, 0x1665,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+    0x1000, 0x1000, 0x0000, 0x07a7, 0x06b5, 0x05ce, 0x04f5, 0x0429, 0x036c, 0x02bf, 0x0222, 0x0197, 0x011f,
+    0x00ba, 0x006a, 0x0030, 0x000c, 0x0000, 0x000c, 0x0030, 0x006a, 0x00ba, 0x011f, 0x0197, 0x0222, 0x02bf,
+    0x036c, 0x0429, 0x04f5, 0x05ce, 0x06b5, 0x07a7, 0x08a4, 0x09ab, 0x0aba, 0x0bd2, 0x0cf0, 0x0e14, 0x0f3e,
+    0x106b, 0x119b, 0x12cd, 0x1400, 0x1533, 0x1665, 0x1795, 0x18c2, 0x19ec, 0x1b10, 0x1c2e, 0x1d46, 0x1e55,
+    0x1f5c, 0x2059, 0x214b, 0x2232, 0x230b, 0x23d7, 0x2494, 0x2541, 0x25de, 0x2669, 0x26e1, 0x2746, 0x2796,
+    0x27d0, 0x27f4, 0x2800, 0x27f4, 0x27d0, 0x2796, 0x2746, 0x26e1, 0x2669, 0x25de, 0x2541, 0x2494, 0x23d7,
+    0x230b, 0x2232, 0x214b, 0x2059, 0x1f5c, 0x1e55, 0x1d46, 0x1c2e, 0x1b10, 0x19ec, 0x18c2, 0x1795, 0x1665,
     0x1533, 0x1400, 0x12cd, 0x119b, 0x106b, 0x0f3e, 0x0e14, 0x0cf0, 0x0bd2, 0x0aba, 0x09ab, 0x08a4,
 };
 
 BCAFile s_krpa_idle_animation = {
-    {2, 0},
+    { 2, 0 },
     100,
     0,
-    {0, 0, 0},
-    (s32 *)(s_krpa_scale_translation_keys + 71),
-    (s16 *)s_krpa_idle_rotation_keys,
-    (s32 *)(s_krpa_scale_translation_keys + 171),
-    (BCABoneTrack *)s_krpa_idle_bone_tracks,
+    { 0, 0, 0 },
+    (s32*)(s_krpa_scale_translation_keys + 71),
+    (s16*)s_krpa_idle_rotation_keys,
+    (s32*)(s_krpa_scale_translation_keys + 171),
+    (BCABoneTrack*)s_krpa_idle_bone_tracks,
 };
 BCAFile s_krpa_spit_animation = {
-    {2, 0},
+    { 2, 0 },
     70,
     0,
-    {0, 0, 0},
-    (s32 *)s_krpa_scale_translation_keys,
-    (s16 *)s_krpa_spit_rotation_keys,
-    (s32 *)s_krpa_spit_translation_keys,
-    (BCABoneTrack *)s_krpa_spit_bone_tracks,
+    { 0, 0, 0 },
+    (s32*)s_krpa_scale_translation_keys,
+    (s16*)s_krpa_spit_rotation_keys,
+    (s32*)s_krpa_spit_translation_keys,
+    (BCABoneTrack*)s_krpa_spit_bone_tracks,
 };
 extern const u32 s_krpa_spit_scale_curve[] = {
     0x1007, 0x100b, 0x1012, 0x101e, 0x1036, 0x105d, 0x1098, 0x10eb, 0x115c, 0x11ee, 0x1379, 0x1638,
@@ -223,25 +234,26 @@ extern const u32 s_krpa_spit_scale_curve[] = {
     0xe4a,  0xe8e,  0xece,  0xf09,  0xf3f,  0xf70,  0xf9a,  0xfbf,  0xfdc,  0xff2,  0x1000,
 };
 extern const u32 s_krpa_idle_scale_curve[] = {
-    0x1001, 0x1003, 0x1006, 0x100b, 0x1011, 0x1018, 0x1021, 0x102a, 0x1035, 0x1040, 0x104c, 0x1059,
-    0x1067, 0x1076, 0x1085, 0x1094, 0x10a5, 0x10b6, 0x10c7, 0x10d8, 0x10ea, 0x10fc, 0x110e, 0x1121,
-    0x1133, 0x1146, 0x1158, 0x116a, 0x117c, 0x118e, 0x11a0, 0x11b1, 0x11c2, 0x11d2, 0x11e2, 0x11f1,
-    0x11ff, 0x120d, 0x121a, 0x1227, 0x1232, 0x123c, 0x1246, 0x124e, 0x1255, 0x125b, 0x1260, 0x1264,
-    0x1266, 0x1266, 0x1266, 0x1264, 0x1260, 0x125b, 0x1255, 0x124e, 0x1246, 0x123c, 0x1232, 0x1227,
-    0x121a, 0x120d, 0x11ff, 0x11f1, 0x11e2, 0x11d2, 0x11c2, 0x11b1, 0x11a0, 0x118e, 0x117c, 0x116a,
-    0x1158, 0x1146, 0x1133, 0x1121, 0x110e, 0x10fc, 0x10ea, 0x10d8, 0x10c7, 0x10b6, 0x10a5, 0x1094,
-    0x1085, 0x1076, 0x1067, 0x1059, 0x104c, 0x1040, 0x1035, 0x102a, 0x1021, 0x1018, 0x1011, 0x100b,
-    0x1006, 0x1003, 0x1001, 0x1000,
+    0x1001, 0x1003, 0x1006, 0x100b, 0x1011, 0x1018, 0x1021, 0x102a, 0x1035, 0x1040, 0x104c, 0x1059, 0x1067,
+    0x1076, 0x1085, 0x1094, 0x10a5, 0x10b6, 0x10c7, 0x10d8, 0x10ea, 0x10fc, 0x110e, 0x1121, 0x1133, 0x1146,
+    0x1158, 0x116a, 0x117c, 0x118e, 0x11a0, 0x11b1, 0x11c2, 0x11d2, 0x11e2, 0x11f1, 0x11ff, 0x120d, 0x121a,
+    0x1227, 0x1232, 0x123c, 0x1246, 0x124e, 0x1255, 0x125b, 0x1260, 0x1264, 0x1266, 0x1266, 0x1266, 0x1264,
+    0x1260, 0x125b, 0x1255, 0x124e, 0x1246, 0x123c, 0x1232, 0x1227, 0x121a, 0x120d, 0x11ff, 0x11f1, 0x11e2,
+    0x11d2, 0x11c2, 0x11b1, 0x11a0, 0x118e, 0x117c, 0x116a, 0x1158, 0x1146, 0x1133, 0x1121, 0x110e, 0x10fc,
+    0x10ea, 0x10d8, 0x10c7, 0x10b6, 0x10a5, 0x1094, 0x1085, 0x1076, 0x1067, 0x1059, 0x104c, 0x1040, 0x1035,
+    0x102a, 0x1021, 0x1018, 0x1011, 0x100b, 0x1006, 0x1003, 0x1001, 0x1000,
 };
 
-int daKrpa_c::enter_idle() {
+int daKrpa_c::enter_idle()
+{
     this->m_anm_model.set_anim(&s_krpa_idle_animation, ANIM_LOOP, FX32_ONE, 0);
     this->m_frame_controller.set_frames(s_krpa_idle_scale_curve, KRPA_IDLE_CURVE_FRAMES, 1);
     this->m_state_timer = KRPA_ENTER_IDLE_STATE_TIMER_FRAMES;
     this->m_state_index = STATE_IDLE;
     return 1;
 }
-int daKrpa_c::execute_idle() {
+int daKrpa_c::execute_idle()
+{
     if (this->m_player) {
         if (this->m_pos.y > g_water_height) {
             if (dec_if_above0_byte(&this->m_state_timer) == 0)
@@ -261,13 +273,15 @@ int daKrpa_c::execute_idle() {
     this->md_cc_ac_pos_c.Update();
     return 1;
 }
-int daKrpa_c::enter_spit() {
+int daKrpa_c::enter_spit()
+{
     this->m_anm_model.set_anim(&s_krpa_spit_animation, ANIM_PLAY_ONCE, FX32_ONE, 0);
     this->m_frame_controller.set_frames(s_krpa_spit_scale_curve, KRPA_SPIT_CURVE_FRAMES, 0);
     this->m_state_index = STATE_SPIT;
     return 1;
 }
-int daKrpa_c::execute_spit() {
+int daKrpa_c::execute_spit()
+{
     if (this->m_frame_controller.cursor == KRPA_SPIT_FIRE_FRAME) {
         Vector3 fire_pos;
         int cosv = FX_CosIdx((u16)this->m_angle.y >> 4);
@@ -296,12 +310,14 @@ int daKrpa_c::execute_spit() {
     this->md_cc_ac_pos_c.Update();
     return 1;
 }
-int daKrpa_c::enter_eaten() {
+int daKrpa_c::enter_eaten()
+{
     this->md_cc_ac_pos_c.clear();
     this->m_state_index = STATE_EATEN;
     return 1;
 }
-int daKrpa_c::execute_eaten() {
+int daKrpa_c::execute_eaten()
+{
     int flags = this->m_flags;
     int blocked = (flags & MFLAG_YOSHI_MOUTH_A) != 0;
     if (!blocked) {
@@ -313,7 +329,8 @@ int daKrpa_c::execute_eaten() {
     }
     return 1;
 }
-int daKrpa_c::enter_knocked_away() {
+int daKrpa_c::enter_knocked_away()
+{
     Sound::play_bank0(NCS_SE_PT_HIT_S, this->m_cam_space_pos);
     this->m_flags &= ~MFLAG_CLIP_BEHAVIOR;
     this->m_vert_accel = -FX32_CONST(2);
@@ -331,7 +348,8 @@ int daKrpa_c::enter_knocked_away() {
     return 1;
 }
 
-int daKrpa_c::execute_knocked_away() {
+int daKrpa_c::execute_knocked_away()
+{
     this->m_angle.x = this->m_angle.x - DEG(22.5);
     this->m_anm_model.Advance();
     this->update_pos(&this->md_cc_ac_pos_c);
@@ -342,10 +360,12 @@ int daKrpa_c::execute_knocked_away() {
     }
     return 1;
 }
-void daKrpa_c::update_model_and_shadow() {
+void daKrpa_c::update_model_and_shadow()
+{
     if (this->m_state_index == STATE_KNOCKED_AWAY) {
-        matrix4_x3_from_rotation_xyz_ext(&this->m_anm_model.mat4x3, this->m_angle.x, this->m_angle.y,
-                                     this->m_angle.z);
+        matrix4_x3_from_rotation_xyz_ext(
+                &this->m_anm_model.mat4x3, this->m_angle.x, this->m_angle.y, this->m_angle.z
+        );
     } else {
         matrix4_x3_from_rotation_y(&this->m_anm_model.mat4x3, this->m_angle.y);
     }
@@ -355,12 +375,18 @@ void daKrpa_c::update_model_and_shadow() {
     this->m_matrix.t.x = this->m_pos.x >> 3;
     this->m_matrix.t.y = this->m_pos.y >> 3;
     this->m_matrix.t.z = this->m_pos.z >> 3;
-    drop_shadow_rad_height(this->m_shadow_model, this->m_matrix, this->m_scale.x * KRPA_SHADOW_RADIUS,
-                        this->m_ground_distance, KRPA_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            this->m_shadow_model,
+            this->m_matrix,
+            this->m_scale.x * KRPA_SHADOW_RADIUS,
+            this->m_ground_distance,
+            KRPA_SHADOW_ALPHA
+    );
 }
 
-void daKrpa_c::track_closest_player() {
-    daPly_c *player = this->closest_non_vanish_player();
+void daKrpa_c::track_closest_player()
+{
+    daPly_c* player = this->closest_non_vanish_player();
     if (!player) {
         this->m_player = 0;
         return;
@@ -372,24 +398,27 @@ void daKrpa_c::track_closest_player() {
     this->m_player = player;
     approach_linear(this->m_angle.y, vec3_horz_angle(&this->m_pos, &player->m_pos), DEG(11.25));
 }
-static inline int is_being_eaten(dActor_c *actor) {
+static inline int is_being_eaten(dActor_c* actor)
+{
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-static inline int is_player_actor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c* actor)
+{
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daKrpa_c::handle_player_hit() {
+void daKrpa_c::handle_player_hit()
+{
     u32 id = this->md_cc_ac_pos_c.other_owner;
     if (id == 0)
         return;
-    dActor_c *found = dActor_c::find_with_id(id);
+    dActor_c* found = dActor_c::find_with_id(id);
     if (found == 0)
         return;
     if (!is_player_actor(found))
         return;
-    daPly_c *player = (daPly_c *)found;
+    daPly_c* player = (daPly_c*)found;
     if (is_being_eaten(this)) {
         this->change_state(STATE_EATEN);
         return;
@@ -402,15 +431,16 @@ void daKrpa_c::handle_player_hit() {
     this->change_state(STATE_KNOCKED_AWAY);
 }
 
-int daKrpa_c::on_yoshi_try_eat() {
+int daKrpa_c::on_yoshi_try_eat()
+{
     return YOSHI_EAT_FIRE;
 }
 
 ModelFile g_keronpa_model_file(ASSET_KERONPA_BMD);
 DaKrpaState s_krpa_states[4] = {
-    {(da_krpa_state_method)&daKrpa_c::enter_idle, (da_krpa_state_method)&daKrpa_c::execute_idle},
-    {(da_krpa_state_method)&daKrpa_c::enter_spit, (da_krpa_state_method)&daKrpa_c::execute_spit},
-    {(da_krpa_state_method)&daKrpa_c::enter_eaten, (da_krpa_state_method)&daKrpa_c::execute_eaten},
-    {(da_krpa_state_method)&daKrpa_c::enter_knocked_away,
-     (da_krpa_state_method)&daKrpa_c::execute_knocked_away},
+    { (da_krpa_state_method)&daKrpa_c::enter_idle, (da_krpa_state_method)&daKrpa_c::execute_idle },
+    { (da_krpa_state_method)&daKrpa_c::enter_spit, (da_krpa_state_method)&daKrpa_c::execute_spit },
+    { (da_krpa_state_method)&daKrpa_c::enter_eaten, (da_krpa_state_method)&daKrpa_c::execute_eaten },
+    { (da_krpa_state_method)&daKrpa_c::enter_knocked_away,
+      (da_krpa_state_method)&daKrpa_c::execute_knocked_away },
 };

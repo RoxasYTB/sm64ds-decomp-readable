@@ -44,7 +44,7 @@ enum DaBasabasaCAssetId {
 #define BASA_FLAP_FRAME_3 0x1b
 #define BASA_HIT_FLAGS 0x7eff0
 
-void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
+void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
 
 extern AnimFile g_basabasa_fly_animation_file;
 extern ModelFile g_basabasa_model_file;
@@ -56,22 +56,24 @@ extern daBasabasa_c::State s_basabasa_return_state;
 extern daBasabasa_c::State s_perch_state;
 extern daBasabasa_c::State s_drop_state;
 
-daBasabasa_c::~daBasabasa_c() {}
+daBasabasa_c::~daBasabasa_c()
+{ }
 
-void daBasabasa_c::check_touch() {
-    daPly_c *p;
+void daBasabasa_c::check_touch()
+{
+    daPly_c* p;
     int flags;
     int isPlayer;
 
     if (md_cc_ac_c.other_owner == 0)
         return;
-    p = (daPly_c *)dActor_c::find_with_id(md_cc_ac_c.other_owner);
+    p = (daPly_c*)dActor_c::find_with_id(md_cc_ac_c.other_owner);
     if (p == 0)
         return;
     flags = md_cc_ac_c.hit_flags;
     if (flags & (DCC_DIVE | DCC_EGG)) {
         m_is_flying = 1;
-        m_anm_model1.set_anim((BCAFile *)g_basabasa_fly_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model1.set_anim((BCAFile*)g_basabasa_fly_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
         m_death_state = ENEMY_DEATH_PUNCH;
         kill_by_attack(p, 0);
         play_bank3_sound_at_position(NCS_SE_SCT_BAT_DOWN, &m_cam_space_pos);
@@ -89,14 +91,14 @@ void daBasabasa_c::check_touch() {
     if (flags & DCC_FIRE) {
         m_death_state = ENEMY_DEATH_FIRE;
         m_is_flying = 1;
-        m_anm_model1.set_anim((BCAFile *)g_basabasa_fly_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model1.set_anim((BCAFile*)g_basabasa_fly_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
         kill_by_attack(p, 0);
         play_bank3_sound_at_position(NCS_SE_SCT_BAT_DOWN, &m_cam_space_pos);
         return;
     }
     if (flags & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EXPLOSION)) {
         m_is_flying = 1;
-        m_anm_model1.set_anim((BCAFile *)g_basabasa_fly_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model1.set_anim((BCAFile*)g_basabasa_fly_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
         m_death_state = ENEMY_DEATH_KICK;
         kill_by_attack(p, 0);
         play_bank3_sound_at_position(NCS_SE_SCT_BAT_DOWN, &m_cam_space_pos);
@@ -104,7 +106,7 @@ void daBasabasa_c::check_touch() {
     }
     if (flags & DCC_PUNCH) {
         m_is_flying = 1;
-        m_anm_model1.set_anim((BCAFile *)g_basabasa_fly_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model1.set_anim((BCAFile*)g_basabasa_fly_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
         m_death_state = ENEMY_DEATH_PUNCH;
         kill_by_attack(p, 0);
         play_bank3_sound_at_position(NCS_SE_SCT_BAT_DOWN, &m_cam_space_pos);
@@ -151,7 +153,8 @@ void daBasabasa_c::check_touch() {
     set_state(&s_basabasa_return_state);
 }
 
-int daBasabasa_c::execute_return() {
+int daBasabasa_c::execute_return()
+{
     Vector3 v;
     v.x = 0;
     v.y = 0;
@@ -191,7 +194,8 @@ int daBasabasa_c::execute_return() {
     return 1;
 }
 
-int daBasabasa_c::enter_return() {
+int daBasabasa_c::enter_return()
+{
     unsigned int r;
     r = random_int_internal(&g_actor_rng.value);
     m_target_angle_y = ((r >> 8) & 0xf) << BASA_ANG_STEP_SHIFT;
@@ -203,7 +207,8 @@ int daBasabasa_c::enter_return() {
     return 1;
 }
 
-int daBasabasa_c::execute_chase() {
+int daBasabasa_c::execute_chase()
+{
     Vector3 v;
     v.x = 0;
     v.y = 0;
@@ -222,20 +227,22 @@ int daBasabasa_c::execute_chase() {
     return 1;
 }
 
-int daBasabasa_c::enter_chase() {
+int daBasabasa_c::enter_chase()
+{
     m_vert_accel = 0;
     m_is_flying = 1;
     m_flags = BASA_FLAGS_BASE | MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
     m_state_timer = BASA_DROP_WAIT;
     m_anm_model1.speed = FX32_CONST(2);
-    m_anm_model1.set_anim((BCAFile *)g_basabasa_fly_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model1.set_anim((BCAFile*)g_basabasa_fly_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_target_angle_y = (((u32)random_int_internal(&g_actor_rng.value) >> 8) & 0xf) << BASA_ANG_STEP_SHIFT;
     return 1;
 }
 
-int daBasabasa_c::execute_drop() {
+int daBasabasa_c::execute_drop()
+{
     int floorY, posY;
-    daPly_c *p;
+    daPly_c* p;
     m_prev_angle.y += DEG(22.5);
     p = closest_player();
     posY = m_pos.y;
@@ -249,12 +256,13 @@ int daBasabasa_c::execute_drop() {
     return 1;
 }
 
-int daBasabasa_c::enter_drop() {
+int daBasabasa_c::enter_drop()
+{
     m_vert_accel = -FX32_CONST(1.0);
     m_terminal_velocity = -FX32_CONST(10);
     m_is_flying = 0;
     m_anm_model2.speed = 0;
-    m_anm_model2.set_anim((BCAFile *)g_basabasa_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model2.set_anim((BCAFile*)g_basabasa_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     Vector3 vec(m_pos.x, m_pos.y + FX32_CONST(100), m_pos.z);
     m_state_timer = BASA_DROP_TIME;
     if (m_pos.y == FX32_CONST(2200))
@@ -263,11 +271,12 @@ int daBasabasa_c::enter_drop() {
     return 1;
 }
 
-int daBasabasa_c::execute_perch() {
-    daPly_c *p = closest_non_vanish_player();
+int daBasabasa_c::execute_perch()
+{
+    daPly_c* p = closest_non_vanish_player();
     if (p) {
         Vector3 v;
-        int *q = &p->m_pos.x;
+        int* q = &p->m_pos.x;
         v.x = q[0];
         v.y = q[1];
         v.z = q[2];
@@ -279,22 +288,25 @@ int daBasabasa_c::execute_perch() {
     return 1;
 }
 
-int daBasabasa_c::enter_perch() {
+int daBasabasa_c::enter_perch()
+{
     m_flags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
     m_is_flying = 0;
     m_anm_model2.speed = FX32_ONE;
-    m_anm_model2.set_anim((BCAFile *)g_basabasa_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model2.set_anim((BCAFile*)g_basabasa_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daBasabasa_c::set_state(State *state) {
+int daBasabasa_c::set_state(State* state)
+{
     m_current_state = state;
     if (m_current_state->enter == 0)
         return 1;
     return (this->*m_current_state->enter)();
 }
 
-void daBasabasa_c::update_model_transform() {
+void daBasabasa_c::update_model_transform()
+{
     Vector3 v;
     vec3_asr(&v, &m_pos, BASA_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
@@ -306,10 +318,13 @@ void daBasabasa_c::update_model_transform() {
     }
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x >> 3, (m_pos.y - FX32_CONST(24)) >> 3, m_pos.z >> 3);
     m_shadow_matrix = g_scratch_mtx;
-    drop_shadow_rad_height(m_shadow_model, m_shadow_matrix, FX32_CONST(50), FX32_CONST(600), BASA_SHADOW_ALPHA);
+    drop_shadow_rad_height(
+            m_shadow_model, m_shadow_matrix, FX32_CONST(50), FX32_CONST(600), BASA_SHADOW_ALPHA
+    );
 }
 
-int daBasabasa_c::cleanup_resources() {
+int daBasabasa_c::cleanup_resources()
+{
     g_basabasa_model_file.Release();
     g_basabasa_wait_model_file.Release();
     g_basabasa_fly_animation_file.Release();
@@ -317,9 +332,11 @@ int daBasabasa_c::cleanup_resources() {
     return 1;
 }
 
-void daBasabasa_c::on_pending_destroy() {}
+void daBasabasa_c::on_pending_destroy()
+{ }
 
-int daBasabasa_c::Render() {
+int daBasabasa_c::Render()
+{
     int flag = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (flag != 0)
         return 1;
@@ -331,7 +348,8 @@ int daBasabasa_c::Render() {
     return 1;
 }
 
-int daBasabasa_c::Behavior() {
+int daBasabasa_c::Behavior()
+{
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         md_cc_ac_c.clear();
         if (m_eaten_by_yoshi != 0) {
@@ -354,8 +372,9 @@ int daBasabasa_c::Behavior() {
     if (m_current_state->execute != 0)
         (this->*m_current_state->execute)();
     if (m_current_state == &s_basabasa_chase_state || m_current_state == &s_basabasa_return_state) {
-        if (m_anm_model1.will_hit_frame(BASA_FLAP_FRAME_1) != 0 || m_anm_model1.will_hit_frame(BASA_FLAP_FRAME_2) != 0 ||
-            m_anm_model1.will_hit_frame(BASA_FLAP_FRAME_3) != 0) {
+        if (m_anm_model1.will_hit_frame(BASA_FLAP_FRAME_1) != 0
+            || m_anm_model1.will_hit_frame(BASA_FLAP_FRAME_2) != 0
+            || m_anm_model1.will_hit_frame(BASA_FLAP_FRAME_3) != 0) {
             play_bank3_sound_at_position(NCS_SE_SCT_BAT_FLAP, &m_cam_space_pos);
         }
     }
@@ -379,7 +398,7 @@ int daBasabasa_c::Behavior() {
     }
     md_cc_ac_c.clear();
     {
-        daPly_c *p = closest_player();
+        daPly_c* p = closest_player();
         if (p != 0 && p->m_is_vanish == 0) {
             md_cc_ac_c.Update();
         }
@@ -392,7 +411,8 @@ int daBasabasa_c::Behavior() {
     return 1;
 }
 
-int daBasabasa_c::init_resources() {
+int daBasabasa_c::init_resources()
+{
     m_anm_model1.set_file(dExtSimpleModel_c::load_file(g_basabasa_model_file), 1, -1);
     m_anm_model2.set_file(dExtSimpleModel_c::load_file(g_basabasa_wait_model_file), 1, -1);
     m_shadow_model.init_cylinder();
@@ -415,20 +435,24 @@ int daBasabasa_c::init_resources() {
     return 1;
 }
 
-s32 daBasabasa_c::on_aimed_at_with_egg() {
+s32 daBasabasa_c::on_aimed_at_with_egg()
+{
     return 0;
 }
 
-void daBasabasa_c::on_turn_into_egg(daPly_c &player) {
+void daBasabasa_c::on_turn_into_egg(daPly_c& player)
+{
     give_player_coins(player, (unsigned char)(m_extra_coin_count + 1), 0);
     kill_and_track_in_death_table();
 }
 
-s32 daBasabasa_c::on_yoshi_try_eat() {
+s32 daBasabasa_c::on_yoshi_try_eat()
+{
     return YOSHI_EAT_SWALLOW;
 }
 
-daBasabasa_c *da_basabasa_c_class_init() {
+daBasabasa_c* da_basabasa_c_class_init()
+{
     return new daBasabasa_c();
 }
 
@@ -436,8 +460,7 @@ ModelFile g_basabasa_model_file(ASSET_BASABASA_BMD);
 ModelFile g_basabasa_wait_model_file(ASSET_BASABASA_WAIT_BMD);
 AnimFile g_basabasa_fly_animation_file(ASSET_BASABASA_FLY_BCA);
 AnimFile g_basabasa_wait_animation_file(ASSET_BASABASA_WAIT_BCA);
-daBasabasa_c::State s_perch_state = {&daBasabasa_c::enter_perch, &daBasabasa_c::execute_perch};
-daBasabasa_c::State s_drop_state = {&daBasabasa_c::enter_drop, &daBasabasa_c::execute_drop};
-daBasabasa_c::State s_basabasa_chase_state = {&daBasabasa_c::enter_chase, &daBasabasa_c::execute_chase};
-daBasabasa_c::State s_basabasa_return_state = {&daBasabasa_c::enter_return,
-                                           &daBasabasa_c::execute_return};
+daBasabasa_c::State s_perch_state = { &daBasabasa_c::enter_perch, &daBasabasa_c::execute_perch };
+daBasabasa_c::State s_drop_state = { &daBasabasa_c::enter_drop, &daBasabasa_c::execute_drop };
+daBasabasa_c::State s_basabasa_chase_state = { &daBasabasa_c::enter_chase, &daBasabasa_c::execute_chase };
+daBasabasa_c::State s_basabasa_return_state = { &daBasabasa_c::enter_return, &daBasabasa_c::execute_return };

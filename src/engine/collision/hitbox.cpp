@@ -7,23 +7,27 @@
 
 #define DCC_BIT_28 0x10000000
 
-dCc_c::dCc_c() {
+dCc_c::dCc_c()
+{
     prev = 0;
     next = 0;
 }
 
-dCc_c::~dCc_c() {
+dCc_c::~dCc_c()
+{
     unlink();
 }
 
-void dCc_c::Init(fx32 radius_, fx32 height_, u32 flags_, u32 vuln_flags_) {
+void dCc_c::Init(fx32 radius_, fx32 height_, u32 flags_, u32 vuln_flags_)
+{
     radius = radius_;
     height = height_;
     flags = flags_;
     vuln_flags = vuln_flags_;
 }
 
-void dCc_c::clear() {
+void dCc_c::clear()
+{
     pushback.x = 0;
     pushback.y = 0;
     pushback.z = 0;
@@ -31,7 +35,8 @@ void dCc_c::clear() {
     hit_flags = 0;
 }
 
-void dCc_c::Update() {
+void dCc_c::Update()
+{
     if (flags & 1)
         return;
     next = listHead;
@@ -40,7 +45,8 @@ void dCc_c::Update() {
     listHead = this;
 }
 
-void dCc_c::unlink() {
+void dCc_c::unlink()
+{
     if (prev)
         prev->next = next;
     else if (listHead == this)
@@ -54,25 +60,29 @@ void dCc_c::unlink() {
 }
 
 #define PLAYER_ACTOR_ID 0xbf
-static inline int IsPlayer(dActor_c *actor) {
+static inline int IsPlayer(dActor_c* actor)
+{
     return actor->actorID == PLAYER_ACTOR_ID;
 }
 
-void dCc_c::start_player_climb(u32 id) {
-    dActor_c *actor = dActor_c::find_with_id(id);
+void dCc_c::start_player_climb(u32 id)
+{
+    dActor_c* actor = dActor_c::find_with_id(id);
     if (actor && IsPlayer(actor))
-        static_cast<daPly_c *>(actor)->start_climb(this);
+        static_cast<daPly_c*>(actor)->start_climb(this);
 }
 
-void d_cc_c_start_player_climb(u32 id, dCc_c *self) {
+void d_cc_c_start_player_climb(u32 id, dCc_c* self)
+{
     self->start_player_climb(id);
 }
 
-void dCc_c::process() {
+void dCc_c::process()
+{
     u32 ownerID;
     fx32 vertical_overlap;
-    Vector3 *position;
-    dCc_c *other;
+    Vector3* position;
+    dCc_c* other;
     fx32 horizontal_distance;
     fx32 overlap;
     u32 shared_flags;
@@ -86,8 +96,7 @@ void dCc_c::process() {
         ownerID = listHead->get_owner_id();
 
         for (other = listHead->next; other != 0; other = other->next) {
-            shared_flags =
-                (listHead->flags & other->vuln_flags) | (listHead->vuln_flags & other->flags);
+            shared_flags = (listHead->flags & other->vuln_flags) | (listHead->vuln_flags & other->flags);
             if (shared_flags == 0)
                 continue;
 #ifdef SM64DS_MOD_OPT
@@ -99,7 +108,7 @@ void dCc_c::process() {
                 continue;
 #endif
 
-            Vector3 &other_position = other->get_pos();
+            Vector3& other_position = other->get_pos();
             separation.y = other_position.y - position->y;
             if (separation.y < 0)
                 vertical_overlap = other->height + separation.y;
@@ -112,8 +121,8 @@ void dCc_c::process() {
             separation.z = other_position.z - position->z;
 #ifdef SM64DS_MOD_OPT
             fx32 sum_r = listHead->radius + other->radius;
-            if (separation.x >= sum_r || separation.x <= -sum_r ||
-                separation.z >= sum_r || separation.z <= -sum_r)
+            if (separation.x >= sum_r || separation.x <= -sum_r || separation.z >= sum_r
+                || separation.z <= -sum_r)
                 continue;
 #endif
             horizontal_distance = vec3_horz_len(&separation);
@@ -172,8 +181,7 @@ void dCc_c::process() {
                             other->pushback.y = vertical_overlap;
                         if (listHead->flags & DCC_CHAR_BODY) {
                             fx32 radius = listHead->radius;
-                            fx32 adjusted_overlap =
-                                overlap - (radius - (((radius << 1) + radius) >> 3));
+                            fx32 adjusted_overlap = overlap - (radius - (((radius << 1) + radius) >> 3));
                             if (adjusted_overlap < 0)
                                 overlap = 0;
                             else
@@ -225,7 +233,7 @@ void dCc_c::process() {
         }
 
         {
-            dCc_c *next_collider = listHead->next;
+            dCc_c* next_collider = listHead->next;
             listHead->prev = 0;
             listHead->next = 0;
             listHead = next_collider;

@@ -14,7 +14,7 @@ typedef struct Ov007CornerPair {
 extern "C" {
 #endif
 
-extern const BTAFile *g_face_demo_bta_sets[3][3];
+extern const BTAFile* g_face_demo_bta_sets[3][3];
 extern const BTAFile g_face_demo_blend_mario_bta;
 extern const BTAFile g_face_demo_blend_mario_f_bta;
 extern const BTAFile g_face_demo_blend_yoshi_bta;
@@ -45,6 +45,6 @@ void figure_scene_set_screen_blend(int t);
 }
 #endif
 
-Ov007Model *figure_scene_load_model(int figure_index, int stage);
+Ov007Model* figure_scene_load_model(int figure_index, int stage);
 
 #endif

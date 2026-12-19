@@ -10,20 +10,20 @@ typedef struct CatchInfo {
     int mDtor;
     int mSublocation;
     int mPointerCopy;
-    void *mStackTop;
+    void* mStackTop;
 } CatchInfo;
 
 typedef struct ExSpecification {
     int mSpecCount;
     int mPCOffset;
     int mCatchInfoRef;
-    unsigned char *mSpecs;
+    unsigned char* mSpecs;
 } ExSpecification;
 
 typedef struct ThrowFrame {
     int mGPR[16];
 
-    char *mCallerSP;
+    char* mCallerSP;
 
     int mFrameSize;
 
@@ -43,26 +43,26 @@ typedef struct ThrowContext {
     int mLocation;
     int mDtor;
 
-    struct CatchInfo *mCatchInfo;
+    struct CatchInfo* mCatchInfo;
 
     int mReturnAddr;
-    char *mSP;
+    char* mSP;
 
-    char *mFP;
+    char* mFP;
     ThrowFrame mFrame;
 #ifdef __cplusplus
-    u8 *FindHandler(struct ActionCursor *, int *);
-    void UnwindToAction(ActionIterator *, char *);
-    void ReadFrameHeader(ActionIterator *);
-    void *UnwindFrame(void *);
+    u8* FindHandler(struct ActionCursor*, int*);
+    void UnwindToAction(ActionIterator*, char*);
+    void ReadFrameHeader(ActionIterator*);
+    void* UnwindFrame(void*);
     void SetupCatchInfo(int, int);
-    void HandleUnexpected(ActionIterator *, ExSpecification *, unsigned char *);
-    void JumpToLandingPad(ActionIterator *, int);
+    void HandleUnexpected(ActionIterator*, ExSpecification*, unsigned char*);
+    void JumpToLandingPad(ActionIterator*, int);
 #endif
 } ThrowContext;
 
 typedef char ThrowContext_args_pushed_must_be_at_0x6a
-    [(int)&((ThrowContext *)0)->mFrame.mArgsPushed == 0x6a ? 1 : -1];
+        [(int)&((ThrowContext*)0)->mFrame.mArgsPushed == 0x6a ? 1 : -1];
 typedef char ThrowContext_must_be_0x70_bytes[sizeof(ThrowContext) == 0x70 ? 1 : -1];
 
 #endif

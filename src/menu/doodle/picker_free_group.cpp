@@ -2,7 +2,8 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-void picker_free_group(Ov007Picker *self, int group_index) {
+void picker_free_group(Ov007Picker* self, int group_index)
+{
     if (self->groups[group_index] == 0)
         return;
     point_list_destroy(self->point_lists[group_index]);

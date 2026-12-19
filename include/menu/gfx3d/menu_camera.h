@@ -25,9 +25,9 @@ typedef struct Ov007Camera {
     unsigned short azimuth;
     unsigned short half34;
     char pad_36[2];
-    Ov007VecTween *eye_tween;
-    Ov007VecTween *target_tween;
-    Ov007Tween *distance_tween;
+    Ov007VecTween* eye_tween;
+    Ov007VecTween* target_tween;
+    Ov007Tween* distance_tween;
     Matrix4x3 view_matrix;
     int proj_matrix[16];
     int scaleW;
@@ -47,8 +47,8 @@ typedef struct Ov007Camera {
 #endif
 } Ov007Camera;
 
-typedef char Ov007CameraAspectMustBeAt0xbc[(int)&((Ov007Camera *)0)->aspect == 0xbc ? 1 : -1];
-typedef char Ov007CameraFovyMustBeAt0xd4[(int)&((Ov007Camera *)0)->fovy == 0xd4 ? 1 : -1];
+typedef char Ov007CameraAspectMustBeAt0xbc[(int)&((Ov007Camera*)0)->aspect == 0xbc ? 1 : -1];
+typedef char Ov007CameraFovyMustBeAt0xd4[(int)&((Ov007Camera*)0)->fovy == 0xd4 ? 1 : -1];
 typedef char Ov007CameraSizeMustBe0xd8[sizeof(Ov007Camera) == 0xd8 ? 1 : -1];
 
 #endif

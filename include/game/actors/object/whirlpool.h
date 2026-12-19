@@ -18,7 +18,7 @@ struct daWater_Tatumaki_c : dEnemyBase_c {
         int (daWater_Tatumaki_c::*execute)();
     };
 
-    const State *m_state;
+    const State* m_state;
     dExtAnmModel_c m_anm_model;
     dExtAnmTexSRT_c m_texture_transformer;
 
@@ -39,7 +39,7 @@ struct daWater_Tatumaki_c : dEnemyBase_c {
     int init_state_drag();
     int state_spin();
     int init_state_spin();
-    int set_state(const State *);
+    int set_state(const State*);
     void update_model_matrix();
 
     int Behavior();

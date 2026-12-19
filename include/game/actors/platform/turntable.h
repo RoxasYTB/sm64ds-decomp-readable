@@ -9,13 +9,14 @@ struct ResourceDescriptor;
 #ifdef __cplusplus
 
 struct daObjKaitendai_c : dBgActor_c {
-    virtual ~daObjKaitendai_c() {}
+    virtual ~daObjKaitendai_c()
+    { }
 
     s32 Behavior();
     s32 Render();
 
-    int init_resources_from(ResourceDescriptor *, s16);
-    int cleanup_resources_from(ResourceDescriptor *);
+    int init_resources_from(ResourceDescriptor*, s16);
+    int cleanup_resources_from(ResourceDescriptor*);
 
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;

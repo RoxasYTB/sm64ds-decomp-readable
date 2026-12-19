@@ -25,7 +25,8 @@ struct daFeather_c : dActor_c {
 
     u8 m_life_timer;
 
-    virtual ~daFeather_c() {}
+    virtual ~daFeather_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

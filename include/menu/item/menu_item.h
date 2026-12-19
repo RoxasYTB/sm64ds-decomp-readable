@@ -19,5 +19,4 @@ void item_view_request_item_state(int id, int index, short state);
 }
 #endif
 
-
 #endif

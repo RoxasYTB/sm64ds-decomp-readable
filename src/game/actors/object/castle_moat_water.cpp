@@ -23,7 +23,10 @@ extern int g_water_height;
 extern BTAFile s_obj_mc_water_tex_anim;
 extern CLPSBlock s_obj_mc_water_clps;
 
-enum DaObjMcWaterCAssetId { ASSET_MC_WATER_BMD = 0x0693, ASSET_MC_WATER_KCL = 0x0694 };
+enum DaObjMcWaterCAssetId {
+    ASSET_MC_WATER_BMD = 0x0693,
+    ASSET_MC_WATER_KCL = 0x0694
+};
 
 ModelFile g_mc_water_model_file(ASSET_MC_WATER_BMD);
 ClsnFile g_mc_water_collision_file(ASSET_MC_WATER_KCL);
@@ -49,30 +52,33 @@ Vector3 s_mc_water_vs_waterfall_positions[7] = {
     Vector3(-0x128e000, -0x42e000, -0xf32000),
 };
 
-daObjMcWater_c *da_obj_mc_water_c_class_init() {
+daObjMcWater_c* da_obj_mc_water_c_class_init()
+{
     return new daObjMcWater_c();
 }
 
-static inline int IsVsMode(void) {
+static inline int IsVsMode(void)
+{
     return g_game_mode == GAME_MODE_VS;
 }
 
-int daObjMcWater_c::init_resources() {
+int daObjMcWater_c::init_resources()
+{
     if (!IsVsMode()) {
         if (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
             m_pos.y = -FX32_CONST(700);
         }
     }
     {
-        BMDFile *bmd = dExtSimpleModel_c::load_file(g_mc_water_model_file);
+        BMDFile* bmd = dExtSimpleModel_c::load_file(g_mc_water_model_file);
         m_model.set_file(bmd, 1, OBJ_MC_WATER_MODEL_ARG_B);
     }
-    dExtAnmTexSRT_c::prepare(*(BMDFile *)g_mc_water_model_file.file_ptr, s_obj_mc_water_tex_anim);
+    dExtAnmTexSRT_c::prepare(*(BMDFile*)g_mc_water_model_file.file_ptr, s_obj_mc_water_tex_anim);
     m_tex_transformer.set_file(s_obj_mc_water_tex_anim, ANIM_LOOP, FX32_ONE, 0);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
     {
-        KCLFile *kcl = dBgW_Kc::load_file(g_mc_water_collision_file);
+        KCLFile* kcl = dBgW_Kc::load_file(g_mc_water_collision_file);
         m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_mc_water_clps);
     }
     m_mesh_collider.Enable(this);
@@ -85,19 +91,22 @@ int daObjMcWater_c::init_resources() {
     return 1;
 }
 
-int daObjMcWater_c::Behavior() {
+int daObjMcWater_c::Behavior()
+{
     m_tex_transformer.speed = FX32_ONE;
     m_tex_transformer.Advance();
     return 1;
 }
 
-int daObjMcWater_c::Render() {
+int daObjMcWater_c::Render()
+{
     m_tex_transformer.Update(m_model.data);
     m_model.Render(0);
     return 1;
 }
 
-int daObjMcWater_c::cleanup_resources() {
+int daObjMcWater_c::cleanup_resources()
+{
     g_mc_water_model_file.Release();
     g_mc_water_collision_file.Release();
     if (m_mesh_collider.is_enabled())
@@ -105,15 +114,18 @@ int daObjMcWater_c::cleanup_resources() {
     return 1;
 }
 
-void daObjMcWater_c::spawn_waterfalls() {
-    Vector3 *vec;
+void daObjMcWater_c::spawn_waterfalls()
+{
+    Vector3* vec;
     int i;
     if (IsVsMode()) {
         if (m_pos.x > 0)
             return;
         vec = s_mc_water_vs_waterfall_positions;
     } else {
-        vec = (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) ? s_mc_water_lowered_waterfall_positions : s_mc_water_waterfall_positions;
+        vec = (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED)
+                ? s_mc_water_lowered_waterfall_positions
+                : s_mc_water_waterfall_positions;
     }
     for (i = 0; i < OBJ_MC_WATER_NUM_WATERFALLS; i++) {
         dActor_c::spawn(ACTOR_WATERFALL, 0, vec[i], 0, m_area_id, -1);
@@ -121,4 +133,5 @@ void daObjMcWater_c::spawn_waterfalls() {
 }
 
 extern "C" SpawnInfo<daObjMcWater_c> g_profile_mc_water = {
-    da_obj_mc_water_c_class_init, 338, 338, 0x00000000, 0x00000000, 0x00320000, 0x01f40000, 0x00050000};
+    da_obj_mc_water_c_class_init, 338, 338, 0x00000000, 0x00000000, 0x00320000, 0x01f40000, 0x00050000
+};

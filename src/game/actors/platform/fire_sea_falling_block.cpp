@@ -18,15 +18,18 @@ ResourceDescriptor s_km2_fall_block_resources = {
     &s_obj_km2_fall_block_clps,
 };
 
-daObjKm2_Fall_Block_c *da_obj_km2_fall_block_c_class_init() {
+daObjKm2_Fall_Block_c* da_obj_km2_fall_block_c_class_init()
+{
     return new daObjKm2_Fall_Block_c();
 }
 
-s32 daObjKm2_Fall_Block_c::init_resources() {
+s32 daObjKm2_Fall_Block_c::init_resources()
+{
     return init_resources_from(&s_km2_fall_block_resources);
 }
 
-s32 daObjKm2_Fall_Block_c::cleanup_resources() {
+s32 daObjKm2_Fall_Block_c::cleanup_resources()
+{
     return cleanup_resources_from(&s_km2_fall_block_resources);
 }
 

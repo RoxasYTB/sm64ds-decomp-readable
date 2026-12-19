@@ -4,7 +4,8 @@
 #include "game/actor/game_actor.h"
 
 struct daCamTag_c : dActor_c {
-    virtual ~daCamTag_c() {}
+    virtual ~daCamTag_c()
+    { }
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();

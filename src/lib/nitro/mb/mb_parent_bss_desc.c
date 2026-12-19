@@ -6,9 +6,11 @@
 
 #define MB_GAME_INFO_LEN_NO_USER 0x10
 
-void MB_ReadMultiBootParentBssDesc(WMBssDesc *p_desc, u16 parent_max_size, u16 child_max_size,
-                                   int ks_flag, int cs_flag) {
-    const MBParentBssDesc *parentInfo = MB_GetMultiBootParentBssDesc();
+void MB_ReadMultiBootParentBssDesc(
+        WMBssDesc* p_desc, u16 parent_max_size, u16 child_max_size, int ks_flag, int cs_flag
+)
+{
+    const MBParentBssDesc* parentInfo = MB_GetMultiBootParentBssDesc();
     int flags;
     MI_CpuCopy8(parentInfo, p_desc, sizeof(MBParentBssDesc));
     p_desc->gameInfoLength = MB_GAME_INFO_LEN_NO_USER;
