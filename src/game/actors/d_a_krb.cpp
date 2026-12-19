@@ -83,6 +83,26 @@ enum daKrb_c_AssetId {
 
 #define KRB_NO_CAP 6 /* mCapId values from here up mean no cap */
 #define KRB_CAP_ID_MASK 0xf /* mCapId is the low nibble of the stored value */
+#define KRB_STAR_PARAM_MARKER 0x50 /* spawnParam of the star marker the silver star reward is linked to */
+#define KRB_SILVER_STAR_PARAM 0x10 /* spawnParam of the silver star he drops */
+#define KRB_STAR_PARAM_VS 0x30 /* or-ed into the star id for the marker and silver star of REWARD_SILVER_STAR_IF_CURRENT */
+#define KRB_SAND_SOUND_TYPE 8 /* CLPS sound-table offset that, on a quicksand surface type, kills him */
+#define KRB_SPIT_TURN_FRAME 5 /* mSpitOutTimer value on which a spat-out Goomba turns around and rolls */
+#define KRB_EAT_STATE_SWALLOWING 3 /* UpdateYoshiEat result from which the horizontal speed is halved on the ground */
+#define KRB_DIVE_SPEED_BOOST 0x20 /* mHorzSpeed added when a dive hits him */
+#define KRB_BOUNCE_STEP 0x500 /* tumble: bounce countdown times this is the largest vertical speed that is replaced by a fixed one */
+#define KRB_BOUNCE_REBOUND_PERCENT 80 /* share of the vertical speed a tumble bounce keeps */
+#define KRB_PERCENT 100
+#define KRB_LATER_BOUNCES 2 /* bounce counts up to this play the second bounce sound */
+#define KRB_WANDER_RAND_MASK 3 /* random 0..3: a new wander heading is picked unless it is 0 */
+#define KRB_MINION_TURN_DIV 4 /* ApproachAngle divisor of a king minion's turn */
+#define KRB_MINION_SPEED_DIV 4 /* last argument of the minion's ApproachAsymptoticMinStep speed change */
+#define KRB_KING_STATE_PLAYER_BEHIND 4 /* daKuriKing_c STATE_PLAYER_BEHIND: the minions run free */
+#define KRB_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
+#define KRB_KILL_RELEASES_CAP 2 /* its result that removes him and lets his cap go */
+#define KRB_CLIFF_ANGLE_LIMIT 0x1f49 /* IsGoingOffCliff angle limit, about 44 degrees */
+#define KRB_WMCLSN_NORMAL 2 /* UpdateWMClsn's second argument for a Goomba other than the small one */
+#define KRB_WMCLSN_FAST 3 /* the same, while he walks at his normal speed in the Bomb-omb Battlefield map or the clock tower */
 
 #define KRB_NO_FLOOR_Y 0x80000000 /* clsnY of a floor probe that found no floor */
 #define KRB_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
@@ -463,7 +483,7 @@ void daKrb_c::CheckGroundSurface() {
 
     dBgPi floor(*mWithMeshClsn.GetFloorResult());
     int surfaceType = floor.surface.clps.GetSurfaceType();
-    if ((floor.surface.clps.GetSoundType() == 8 &&
+    if ((floor.surface.clps.GetSoundType() == KRB_SAND_SOUND_TYPE &&
          (surfaceType == SURFACE_TYPE_QUICKSAND_SHALLOW || surfaceType == SURFACE_TYPE_QUICKSAND_MEDIUM || surfaceType == SURFACE_TYPE_QUICKSAND_DEEP || surfaceType == SURFACE_TYPE_QUICKSAND_SINK)) ||
         surfaceType == SURFACE_TYPE_WIND || surfaceType == SURFACE_TYPE_LAVA || surfaceType == SURFACE_TYPE_DEATH_PIT || surfaceType == SURFACE_TYPE_SAFE_PIT) {
         SpawnCoin();
@@ -511,8 +531,8 @@ void daKrb_c::PayOutReward() {
         char *starMarker;
         char *silverStar;
         UntrackStar(mStarTracked);
-        starMarker = (char *)dActor_c::Spawn(ACTOR_STARBASE, 0x50, mHomePos, 0, mAreaId, -1);
-        silverStar = (char *)dActor_c::Spawn(ACTOR_SILVER_STAR, 0x10, mPos, 0, mAreaId, -1);
+        starMarker = (char *)dActor_c::Spawn(ACTOR_STARBASE, KRB_STAR_PARAM_MARKER, mHomePos, 0, mAreaId, -1);
+        silverStar = (char *)dActor_c::Spawn(ACTOR_SILVER_STAR, KRB_SILVER_STAR_PARAM, mPos, 0, mAreaId, -1);
         if (starMarker != 0 && silverStar != 0) {
             ((daStar_c *)silverStar)->mMarkerID = ((dActor_c *)starMarker)->uniqueID;
             ((daStarBase_c *)starMarker)->LinkSilverStarAndStarMarker((daStar_c *)silverStar);
@@ -526,8 +546,8 @@ void daKrb_c::PayOutReward() {
     if (mStarID != gVsStarSpawnOrder[gNumVsStarsCollected])
         return;
     UntrackStar(mStarTracked);
-    dActor_c::Spawn(ACTOR_STARBASE, mStarID | 0x30, mPos, 0, mAreaId, -1);
-    dActor_c::Spawn(ACTOR_SILVER_STAR, mStarID | 0x30, mPos, 0, mAreaId, -1);
+    dActor_c::Spawn(ACTOR_STARBASE, mStarID | KRB_STAR_PARAM_VS, mPos, 0, mAreaId, -1);
+    dActor_c::Spawn(ACTOR_SILVER_STAR, mStarID | KRB_STAR_PARAM_VS, mPos, 0, mAreaId, -1);
     mRewardType = daKrb_c::REWARD_SPENT;
     param1 = GetParam1() & KRB_PARAM1_PARAM_MASK;
     SpawnSoundObj(1);
@@ -563,7 +583,7 @@ void daKrb_c::TrackSilverStar() {
  * respawn; one with a cap is also dropped from the death table. */
 int daKrb_c::UpdateDeathState() {
     int deathState = UpdateDeath(mWithMeshClsn);
-    if ((unsigned int)(mDeathState - 2) <= 4) {
+    if ((unsigned int)(mDeathState - DEATH_PUNCHED) <= DEATH_EXPLOSION - DEATH_PUNCHED) {
         mAnmModel.speed = FX32_ONE;
         (&mAnmModel)->Advance();
         if (mGoombaType == daKrb_c::GOOMBA_KING_MINION) {
@@ -579,7 +599,7 @@ int daKrb_c::UpdateDeathState() {
                     }
                 }
             }
-            mdCcAc_c.flags |= 0x20000;
+            mdCcAc_c.flags |= HIT_UNLISTED_20000;
             mdCcAc_c.Clear();
             mdCcAc_c.Update();
         }
@@ -663,7 +683,7 @@ int daKrb_c::UpdateYoshiEatAndHit() {
                 u16 s = mSpitOutTimer;
                 if (s == 0) {
                     (&mdCcAc_c)->Update();
-                } else if (s == 5) {
+                } else if (s == KRB_SPIT_TURN_FRAME) {
                     mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                                       0);
                     mPrevAngle.y += 0x8000; /* half a turn */
@@ -679,7 +699,7 @@ int daKrb_c::UpdateYoshiEatAndHit() {
                 EnterTumble(0);
         }
 
-        if (mGoombaType == daKrb_c::GOOMBA_KING_MINION && eatState >= 3 &&
+        if (mGoombaType == daKrb_c::GOOMBA_KING_MINION && eatState >= KRB_EAT_STATE_SWALLOWING &&
             mPos.y < mHomePos.y - FX32_CONST(1000)) { /* 1000.0 below home */
             MarkForDestruction();
             return 1;
@@ -992,7 +1012,7 @@ void daKrb_c::ReactToCollision() {
         mHorzSpeed += (other)->mHorzSpeed;
     }
     if (mLastHitFlags & HIT_DIVE) {
-        mHorzSpeed += 0x20;
+        mHorzSpeed += KRB_DIVE_SPEED_BOOST;
     }
 }
 
@@ -1078,7 +1098,7 @@ void daKrb_c::ActTumble() {
         mWithMeshClsn.ClearLimMovFlag();
         {
             mPrevAngle.y = mAngle.y;
-            mdCcAc_c.flags &= ~0x20000;
+            mdCcAc_c.flags &= ~HIT_UNLISTED_20000;
         }
         dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr), sKuriboTumbleMaterialAnimation);
         mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -1110,10 +1130,10 @@ void daKrb_c::ActTumble() {
         cnt = mBounceCountdown;
         {
             int aa = a8 < 0 ? -a8 : a8;
-            if (aa <= cnt * 0x500) {
+            if (aa <= cnt * KRB_BOUNCE_STEP) {
                 mSpeed.y = (cnt << 0xa) - mVertAccel;
             } else {
-                mSpeed.y = FX_Div((a8 * -0x50) / 100, mFloorNormal.y);
+                mSpeed.y = FX_Div((a8 * -KRB_BOUNCE_REBOUND_PERCENT) / KRB_PERCENT, mFloorNormal.y);
             }
         }
         {
@@ -1132,7 +1152,7 @@ void daKrb_c::ActTumble() {
 
         if (mBounceCount == 0) {
             PlayBank3SoundAtPosition(SND_TUMBLE_BOUNCE_FIRST, &mCamSpacePos);
-        } else if (mBounceCount <= 2) {
+        } else if (mBounceCount <= KRB_LATER_BOUNCES) {
             PlayBank3SoundAtPosition(SND_TUMBLE_BOUNCE_LATER, &mCamSpacePos);
         }
         mBounceCount += 1;
@@ -1290,7 +1310,7 @@ void daKrb_c::UpdateWalk() {
 
             if (mHeadingHoldTimer != 0) {
                 mHeadingHoldTimer--;
-            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 3) {
+            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & KRB_WANDER_RAND_MASK) {
                 mTargetAngleY =
                     mPrevAngle.y + (s16)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
                 mHeadingHoldTimer = KRB_WANDER_HOLD_FRAMES;
@@ -1359,12 +1379,12 @@ void daKrb_c::UpdateMinionWalk() {
 
     Vector3 targetPos = king->GoombaSpawnPos(mMinionIndex);
 
-    if (ApproachAngle(&mPrevAngle.y, mInitAngleY, 4, DEG(22.5), DEG(5.625)) == 0 &&
+    if (ApproachAngle(&mPrevAngle.y, mInitAngleY, KRB_MINION_TURN_DIV, DEG(22.5), DEG(5.625)) == 0 &&
         mWithMeshClsn.IsOnGround() != 0) {
         Vec3_HorzDist(&mPos, &mHomePos);
         dist = Vec3_HorzDist(&mPos, &targetPos);
 
-        if ((king->mState == 4 && king->mWalkSpeed == 0) ||
+        if ((king->mState == KRB_KING_STATE_PLAYER_BEHIND && king->mWalkSpeed == 0) ||
             DecIfAbove0_Byte(&mFreeRoamTimer) != 0 || dist > FX32_CONST(1000)) {
             ang = HorzAngleToCPlayer();
             flag = 1;
@@ -1410,7 +1430,7 @@ void daKrb_c::UpdateMinionWalk() {
                 s32 v = sRunSpeedByType[idx];
                 mTargetHorzSpeed = v + king->mGoombaTargetSpeed;
             }
-            ApproachAsymptoticMinStep(&mHorzSpeed, mTargetHorzSpeed, FX32_CONST(0.5), FX32_CONST(16), 4);
+            ApproachAsymptoticMinStep(&mHorzSpeed, mTargetHorzSpeed, FX32_CONST(0.5), FX32_CONST(16), KRB_MINION_SPEED_DIV);
         }
     }
 
@@ -1418,7 +1438,7 @@ void daKrb_c::UpdateMinionWalk() {
         MarkForDestruction();
     }
 
-    if (king->mState != 4)
+    if (king->mState != KRB_KING_STATE_PLAYER_BEHIND)
         return;
     if (king->mWalkSpeed == 0)
         mFreeRoamTimer = KRB_UPDATE_MINION_WALK_FREE_ROAM_TIMER_FRAMES;
@@ -1480,7 +1500,7 @@ void daKrb_c::OnTurnIntoEgg(daPly_c &playerRef) {
             if (mRewardType == REWARD_SILVER_STAR) {
                 UntrackStar(mStarTracked);
                 b4 = 1;
-                dActor_c::Spawn(ACTOR_STARBASE, 0x50, mHomePos, 0, mAreaId, -1);
+                dActor_c::Spawn(ACTOR_STARBASE, KRB_STAR_PARAM_MARKER, mHomePos, 0, mAreaId, -1);
                 param1 = GetParam1() & KRB_PARAM1_PARAM_MASK;
             } else if (mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
                 if (mStarID == gVsStarSpawnOrder[gNumVsStarsCollected]) {
@@ -1509,7 +1529,7 @@ int daKrb_c::CleanupResources() {
     gKuriboModelModelFile.Release();
     for (i = 0; i < KRB_NUM_KURIBO_ANIMATION_FILES; ++i)
         sKuriboAnimationFiles[i]->Release();
-    if ((unsigned char)(mRewardType + 0xff) <= 1)
+    if ((unsigned char)(mRewardType + 0xff) <= 1) /* 0xff: u8 wrap, so the reward type is 1 or 2 */
         UnloadSilverStarAndNumber();
     UnloadCapModel();
     if (mGoombaType == GOOMBA_KING_MINION) {
@@ -1600,9 +1620,9 @@ int daKrb_c::Behavior() {
     }
 
     if (mDeathState != DEATH_NONE) {
-        r = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3);
+        r = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, KRB_KILL_MODE);
         if (r != 0) {
-            if (r == 2) {
+            if (r == KRB_KILL_RELEASES_CAP) {
                 RemoveSelf();
                 v1.x = 0;
                 v1.y = FX32_CONST(108); /* 108.0 */
@@ -1663,7 +1683,7 @@ int daKrb_c::Behavior() {
 
     if (mDeathState == DEATH_NONE && mState != STATE_JUMP && mState != STATE_TUMBLE) {
         /* Args: 50.0 reach, angle limit 0x1f49 (about 44 degrees), 0, 1, 50.0. */
-        if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(50), 0x1f49, 0, 1, FX32_CONST(50)) != 0) {
+        if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(50), KRB_CLIFF_ANGLE_LIMIT, 0, 1, FX32_CONST(50)) != 0) {
             mPos.x = mSafePos.x;
             mPos.y = mSafePos.y;
             mPos.z = mSafePos.z;
@@ -1680,11 +1700,11 @@ int daKrb_c::Behavior() {
             UpdateWMClsn(mWithMeshClsn, 0);
         } else if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP || gCurrentSublevel == SUBLEVEL_CLOCK_TOWER) {
             if (mTargetHorzSpeed == sWalkSpeedByType[lvl] && mDeathState != DEATH_HIT_20000)
-                UpdateWMClsn(mWithMeshClsn, 3);
+                UpdateWMClsn(mWithMeshClsn, KRB_WMCLSN_FAST);
             else
-                UpdateWMClsn(mWithMeshClsn, 2);
+                UpdateWMClsn(mWithMeshClsn, KRB_WMCLSN_NORMAL);
         } else {
-            UpdateWMClsn(mWithMeshClsn, 2);
+            UpdateWMClsn(mWithMeshClsn, KRB_WMCLSN_NORMAL);
         }
     }
 
@@ -1758,7 +1778,7 @@ int daKrb_c::InitResources() {
     for (i = 0; i < KRB_NUM_KURIBO_ANIMATION_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sKuriboAnimationFiles[i]);
 
-    AddCap((unsigned char)(param1 & 0xf));
+    AddCap((unsigned char)(param1 & KRB_CAP_ID_MASK));
 
     if ((mCapId & KRB_CAP_ID_MASK) < KRB_NO_CAP)
         param1 = GetParam1() & KRB_PARAM1_2_PARAM_MASK;
