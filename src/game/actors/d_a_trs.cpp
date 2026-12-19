@@ -70,7 +70,7 @@ enum daTrs_c_AssetId {
 #define TRS_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
 
 /* The last argument of each model's SetFile. */
-#define TRS_TERESA_SETFILE_ARG 0x16
+#define TRS_TERESA_POLYGON_ID 0x16 /* SetFile: the model's polygon ID */
 
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define TRS_NUM_COURTYARD_BOO_TRIPLET_POSITIONS 3
@@ -3105,7 +3105,7 @@ int daTrs_c::InitResources()
     } else {
         mVariant = param1 & TRS_VARIANT_PARAM_MASK;
         dExtFrameCtrl_c::LoadFile(gTeresaWaitAnimationFile);
-        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTeresaModelFile), 1, TRS_TERESA_SETFILE_ARG);
+        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTeresaModelFile), 1, TRS_TERESA_POLYGON_ID);
         mAnmModel.SetAnim((BCA_File *)gTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mHitPoints = 1;
         if (mVariant == TRS_VARIANT_CAGE) {

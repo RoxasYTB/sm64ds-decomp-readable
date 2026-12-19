@@ -133,7 +133,7 @@ enum daObjHatenaBlock_c_AssetId {
 #define OBJ_HATENA_BLOCK_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
 
 /* The last argument of each model's SetFile. */
-#define OBJ_HATENA_BLOCK_HATENA_KARABOX_SETFILE_ARG 0x19
+#define OBJ_HATENA_BLOCK_HATENA_KARABOX_POLYGON_ID 0x19 /* SetFile: the model's polygon ID */
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_HATENA_BLOCK_ENTER_BOUNCING_BOUNCE_TIMER_FRAMES 7
@@ -340,7 +340,7 @@ int daObjHatenaBlock_c::InitResources()
     switch (actorID - ACTOR_HATENA_BLOCK) {
     case BLOCK_KIND_HATENA:   /* HATENA_BLOCK */
         modelFile = dExtSimpleModel_c::LoadFile(gHatenaBoxModelFile);
-        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHatenaKaraboxModelFile), 1, OBJ_HATENA_BLOCK_HATENA_KARABOX_SETFILE_ARG);
+        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHatenaKaraboxModelFile), 1, OBJ_HATENA_BLOCK_HATENA_KARABOX_POLYGON_ID);
         mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gHatenaKaraboxAnimationFile), ANIM_LOOP, FX32_ONE, 0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;

@@ -43,7 +43,7 @@ enum d_a_obj_ice_block_AssetId { ASSET_ICE_BLOCK_LL_BMD = 0x045a, ASSET_ICE_BLOC
 #include "sound_data.h"
 
 /* The last argument of each model's SetFile. */
-#define OBJ_ICE_BLOCK_ICE_BLOCK_LL_SETFILE_ARG 0x17
+#define OBJ_ICE_BLOCK_ICE_BLOCK_LL_POLYGON_ID 0x17 /* SetFile: the model's polygon ID */
 
 struct KCL_File;
 struct CLPS_Block;
@@ -70,7 +70,7 @@ daObjIceBlock_c *daObjIceBlock_c_classInit() {
 }
 
 s32 daObjIceBlock_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gIceBlockLlModelFile), 1, OBJ_ICE_BLOCK_ICE_BLOCK_LL_SETFILE_ARG);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gIceBlockLlModelFile), 1, OBJ_ICE_BLOCK_ICE_BLOCK_LL_POLYGON_ID);
     mCollider.Init(this, FX32_CONST(200), FX32_CONST(300), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_EXPLOSION | DCC_FIRE);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();

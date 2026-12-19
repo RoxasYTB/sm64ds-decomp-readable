@@ -21,7 +21,7 @@ enum daFRing_c_AssetId {
 
 #define FRING_REACH_PER_FRAME 0x22
 #define FRING_LAST_FRAME 70 /* the shockwave stops hurting from this frame */
-#define FRING_SETFILE_ARG 0x13 /* SetFile's last argument */
+#define FRING_POLYGON_ID 0x13 /* SetFile: the model's polygon ID */
 #define FRING_MATERIAL_FLAGS 0x4000
 
 #include "decl_common.h"
@@ -95,8 +95,8 @@ s32 daFRing_c::Behavior() {
 }
 
 s32 daFRing_c::InitResources() {
-    mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gKpaShwaveModelFile), 1, FRING_SETFILE_ARG);
-    mAnmModel2.SetFile((BMD_File *)gKpaShwaveModelFile.filePtr, 1, FRING_SETFILE_ARG);
+    mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gKpaShwaveModelFile), 1, FRING_POLYGON_ID);
+    mAnmModel2.SetFile((BMD_File *)gKpaShwaveModelFile.filePtr, 1, FRING_POLYGON_ID);
 
     dExtFrameCtrl_c::LoadFile(gKpaShwaveAnimationFile);
     dExtAnmTexPat_c::LoadFile(gKpaShwaveTextureSequenceFile);

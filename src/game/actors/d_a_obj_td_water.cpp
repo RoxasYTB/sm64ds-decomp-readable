@@ -41,7 +41,7 @@ enum d_a_obj_td_water_AssetId { ASSET_TD_OBJ_WATER_BMD = 0x06b7, ASSET_TD_OBJ_WA
 #include "SpawnInfo.h"
 
 /* The last argument of each model's SetFile. */
-#define OBJ_TD_WATER_TD_OBJ_WATER_SETFILE_ARG 0x14
+#define OBJ_TD_WATER_TD_OBJ_WATER_POLYGON_ID 0x14 /* SetFile: the model's polygon ID */
 
 struct KCL_File;
 
@@ -66,7 +66,7 @@ daObjTdWater_c *daObjTdWater_c_classInit(void) {
 }
 
 s32 daObjTdWater_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gTdObjWaterModelFile), 1, OBJ_TD_WATER_TD_OBJ_WATER_SETFILE_ARG);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gTdObjWaterModelFile), 1, OBJ_TD_WATER_TD_OBJ_WATER_POLYGON_ID);
 
     /* The BMD the SharedFilePtr is holding: the ROM re-reads it out of the
        descriptor rather than reusing LoadFile's return value. */
