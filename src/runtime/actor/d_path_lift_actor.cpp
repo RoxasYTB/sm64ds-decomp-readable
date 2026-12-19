@@ -41,6 +41,10 @@
 #include "SharedFilePtr.h"
 #include "sound_data.h"
 
+#define PATHLIFT_MODE_MASK 3 /* the two-bit mode fields of param1, at bits 8, 10 and 12 */
+#define PATHLIFT_MODE_1    1
+#define PATHLIFT_MODE_2    2
+
 /* sPathLiftStates */
 #define PATH_LIFT_STATE_WAIT  0
 #define PATH_LIFT_STATE_PATH  1
@@ -429,23 +433,23 @@ int dPathLiftActor_c::HasNonzeroAngleZ() const {
 }
 
 int dPathLiftActor_c::Param10ModeIs1() const {
-    return (unsigned char)((param1 >> 0xa) & 3) == 1;
+    return (unsigned char)((param1 >> 0xa) & PATHLIFT_MODE_MASK) == 1;
 }
 
 int dPathLiftActor_c::Param12ModeIs1() const {
-    return (unsigned char)((param1 >> 0xc) & 3) == 1;
+    return (unsigned char)((param1 >> 0xc) & PATHLIFT_MODE_MASK) == 1;
 }
 
 int dPathLiftActor_c::Param08ModeIs2() const {
-    return (unsigned char)((param1 >> 8) & 3) == 2;
+    return (unsigned char)((param1 >> 8) & PATHLIFT_MODE_MASK) == PATHLIFT_MODE_2;
 }
 
 int dPathLiftActor_c::Param08ModeIs1Or2() const
 {
-    unsigned char v = (param1 >> 8) & 3;
+    unsigned char v = (param1 >> 8) & PATHLIFT_MODE_MASK;
     int r = 1;
     if (v == 1) return r;
-    if (v != 2) r = 0;
+    if (v != PATHLIFT_MODE_2) r = 0;
     return r;
 }
 
