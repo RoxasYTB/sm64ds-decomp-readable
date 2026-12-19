@@ -36,6 +36,7 @@
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_GURAGURA_POS_SHIFT 3
+#define OBJ_GURAGURA_TILT_SLERP 0x199 /* Quaternion_SLerp factor of the tilt toward its target (fx32, about 0.1) */
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
@@ -112,7 +113,7 @@ s32 daObjGuragura_c::Behavior() {
         mTiltTarget[2] = gIdentityQuaternion.z;
         mTiltTarget[3] = gIdentityQuaternion.w;
     }
-    Quaternion_SLerp(mTilt, mTiltTarget, 0x199, mTilt);
+    Quaternion_SLerp(mTilt, mTiltTarget, OBJ_GURAGURA_TILT_SLERP, mTilt);
     UpdateModelMatrix();
     if (IsClsnInRange(0, 0)) {
         UpdateClsnPosAndRot();

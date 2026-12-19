@@ -76,6 +76,9 @@ enum daObjFl_Coin_c_AssetId {
 
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_FL_COIN_TYPE_PARAM_MASK 0xf
+#define OBJ_FL_COIN_SHAKE_FRAMES 20 /* mStepTimer frames the piece shakes before it slides (the sound plays on the last) */
+#define OBJ_FL_COIN_SLIDE_TICKS 4 /* ticks of a one-square slide */
+#define OBJ_FL_COIN_PIECE_COIN_PARAM 2 /* spawnParam of the coin a piece drops */
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_Coin_c_ActorId {
@@ -290,7 +293,7 @@ void daObjFl_Puzzle_c::AdvanceStepScript() {
 void daObjFl_Puzzle_c::ShakeThenSlide(int dx, int dz, int slideTicks) {
     unsigned int st = mStepTimer;
 
-    if (st < 20) {
+    if (st < OBJ_FL_COIN_SHAKE_FRAMES) {
         if (st & 1) {
             mShakeOffsetY = -FX32_CONST(6);
         } else {
@@ -299,12 +302,12 @@ void daObjFl_Puzzle_c::ShakeThenSlide(int dx, int dz, int slideTicks) {
         return;
     }
 
-    if (st == 20) {
+    if (st == OBJ_FL_COIN_SHAKE_FRAMES) {
         mShakeOffsetY = 0;
         Sound::PlayBank3(NCS_SE_SCT_PUZZLE, mCamSpacePos);
     }
 
-    if (mStepTimer >= slideTicks + 20) {
+    if (mStepTimer >= slideTicks + OBJ_FL_COIN_SHAKE_FRAMES) {
         mState = PIECE_STATE_WAIT;
         mStepActive = 0;
         return;
@@ -350,22 +353,22 @@ void daObjFl_Puzzle_c::StateWait() {
 
 /* PIECE_STATE_MOVE_NEG_X: 120 units (0x78000) per tick toward -X, 4 ticks. */
 void daObjFl_Puzzle_c::StateMoveNegX() {
-    ShakeThenSlide(-FX32_CONST(120), 0, 4);
+    ShakeThenSlide(-FX32_CONST(120), 0, OBJ_FL_COIN_SLIDE_TICKS);
 }
 
 /* PIECE_STATE_MOVE_POS_X: 120 units per tick toward +X, 4 ticks. */
 void daObjFl_Puzzle_c::StateMovePosX() {
-    ShakeThenSlide(FX32_CONST(120), 0, 4);
+    ShakeThenSlide(FX32_CONST(120), 0, OBJ_FL_COIN_SLIDE_TICKS);
 }
 
 /* PIECE_STATE_MOVE_NEG_Z: 120 units per tick toward -Z, 4 ticks. */
 void daObjFl_Puzzle_c::StateMoveNegZ() {
-    ShakeThenSlide(0, -FX32_CONST(120), 4);
+    ShakeThenSlide(0, -FX32_CONST(120), OBJ_FL_COIN_SLIDE_TICKS);
 }
 
 /* PIECE_STATE_MOVE_POS_Z: 120 units per tick toward +Z, 4 ticks. */
 void daObjFl_Puzzle_c::StateMovePosZ() {
-    ShakeThenSlide(0, FX32_CONST(120), 4);
+    ShakeThenSlide(0, FX32_CONST(120), OBJ_FL_COIN_SLIDE_TICKS);
 }
 
 /* Spawns a COIN (0x120, spawn param 2) at this piece's position with the
@@ -373,7 +376,7 @@ void daObjFl_Puzzle_c::StateMovePosZ() {
  * has a manager ID, finds the manager, stores its unique ID in the coin's
  * mPuzzleManagerID and bumps the manager's live-coin count. */
 void daObjFl_Puzzle_c::SpawnCoin() {
-    dActor_c *spawned = dActor_c::Spawn(ACTOR_ID_COIN, 2, mPos, 0, mAreaId, -1);
+    dActor_c *spawned = dActor_c::Spawn(ACTOR_ID_COIN, OBJ_FL_COIN_PIECE_COIN_PARAM, mPos, 0, mAreaId, -1);
     daObjFl_Coin_c *found;
     if (spawned == 0)
         return;
