@@ -60,13 +60,13 @@ int approach_linear2(unsigned char& value, int target, int step)
     return 0;
 }
 
-int approach_linear2(short& x, short target, short step)
+int approach_linear2(short& x, short target, short step_by)
 {
-    if (step != 0) {
+    if (step_by != 0) {
         if (x > target)
-            step = -step;
-        x += step;
-        if (step * (x - target) >= 0) {
+            step_by = -step_by;
+        x += step_by;
+        if (step_by * (x - target) >= 0) {
             x = target;
             return 1;
         }

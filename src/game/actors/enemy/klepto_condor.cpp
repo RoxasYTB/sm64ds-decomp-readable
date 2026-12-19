@@ -973,26 +973,26 @@ int daJango_c::change_target()
 
 void daJango_c::update_circle_velocity()
 {
-    FxVec3 v[2];
-    v[0].z = 0;
-    v[0].x = 0;
-    v[0].y = 0;
-    v[0].z = 0;
-    v[1].x = 0;
-    v[1].y = 0;
-    v[1].z = 0;
-    v[0].x = 0;
-    v[0].y = 0;
-    v[0].z = FX32_CONST(20);
+    FxVec3 axes[2];
+    axes[0].z = 0;
+    axes[0].x = 0;
+    axes[0].y = 0;
+    axes[0].z = 0;
+    axes[1].x = 0;
+    axes[1].y = 0;
+    axes[1].z = 0;
+    axes[0].x = 0;
+    axes[0].y = 0;
+    axes[0].z = FX32_CONST(20);
     if (m_carried_item == CARRIES_NO_STAR && m_held_actor_id == 0) {
         if (m_timer == 0) {
             m_prev_angle.y -= DEG(1.40625);
         }
-        v[0].z = FX32_CONST(40);
+        axes[0].z = FX32_CONST(40);
     }
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle.x);
-    MTX_MultVec43(&v[0], &g_scratch_mtx, &m_speed);
+    MTX_MultVec43(&axes[0], &g_scratch_mtx, &m_speed);
 }
 
 ModelFileRef g_jango_model_file(ASSET_JANGO_BMD);

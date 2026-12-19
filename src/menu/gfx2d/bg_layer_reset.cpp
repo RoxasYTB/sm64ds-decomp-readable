@@ -4,14 +4,14 @@
 
 MenuBgLayer* bg_layer_create(void* screen, int bg, int priority, u16 width, u16 height)
 {
-    MenuBgLayer* layer = (MenuBgLayer*)menu_mem_alloc(0, sizeof(MenuBgLayer));
-    layer->reset();
-    layer->screen = screen;
-    layer->width = width;
-    layer->height = height;
-    layer->bg = bg;
-    layer->priority = priority;
-    return layer;
+    MenuBgLayer* target_layer = (MenuBgLayer*)menu_mem_alloc(0, sizeof(MenuBgLayer));
+    target_layer->reset();
+    target_layer->screen = screen;
+    target_layer->width = width;
+    target_layer->height = height;
+    target_layer->bg = bg;
+    target_layer->priority = priority;
+    return target_layer;
 }
 
 #pragma long_calls on

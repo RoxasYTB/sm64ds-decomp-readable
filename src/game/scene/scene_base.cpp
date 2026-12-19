@@ -13,7 +13,7 @@
 
 #include "engine/math/matrix_2d.h"
 
-namespace GX {
+namespace Gfx {
 void disable_all_banks();
 }
 
@@ -63,7 +63,7 @@ void dScene_c::reset_hardware_registers()
     GX_SetPower(GX_POWER_ALL);
     REG_POWCNT1 |= 1;
 
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_HBlankIntr(0);
     GX_VBlankIntr(1);
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
@@ -183,7 +183,7 @@ void dScene_c::reset_hardware_registers()
     GXS_SetMasterBrightness(0);
 }
 
-namespace GX {
+namespace Gfx {
 void disable_all_banks()
 {
     GX_DisableBankForLCDC();
@@ -204,7 +204,7 @@ void disable_all_banks()
 
 void dScStage_c::set_vram_banks()
 {
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_01234_EF);
     GX_SetBankForBG(GX_VRAM_BG_128_D);

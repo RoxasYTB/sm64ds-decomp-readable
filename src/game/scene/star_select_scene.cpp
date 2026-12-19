@@ -1060,7 +1060,7 @@ s32 dScStarSel_c::init_resources()
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     ::initialise3_d_graphics(0);
     G3X_SetClearColor(GX_RGB(31, 31, 31), 0x1F, GX_RGB(31, 31, 31), GX_RGB(31, 1, 0), false);
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_01234_EF);
     GX_SetBankForBG(GX_VRAM_BG_128_C);

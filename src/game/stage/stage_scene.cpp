@@ -5363,7 +5363,7 @@ int dScStage_c::init_resources()
         }
 
         ::initialise3_d_graphics(GX_ALL_DISPLAY_LAYERS);
-        GX::disable_all_banks();
+        Gfx::disable_all_banks();
         dScStage_c::set_vram_banks();
 
         GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);

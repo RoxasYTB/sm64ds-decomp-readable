@@ -85,7 +85,7 @@ void set_num_players(int n)
 
 void multiplayer_screens_set_up_display(void)
 {
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_0123_E);
     GX_SetBankForBG(GX_VRAM_BG_128_C);

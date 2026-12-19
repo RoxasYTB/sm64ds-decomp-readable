@@ -27,8 +27,8 @@ void oam_write_cell_entry(
     unsigned short attr0;
     unsigned short attr1;
     unsigned short attr2;
-    unsigned short ty;
-    unsigned short tx;
+    unsigned short tile_y_bits;
+    unsigned short tile_x_bits;
     int x;
     int y;
     int size;
@@ -38,10 +38,10 @@ void oam_write_cell_entry(
 
     attr0 = src->attr0;
     attr1 = src->attr1;
-    tx = attr1 << 7;
-    ty = attr0 << 8;
-    x = tx >> 7;
-    y = ty >> 8;
+    tile_x_bits = attr1 << 7;
+    tile_y_bits = attr0 << 8;
+    x = tile_x_bits >> 7;
+    y = tile_y_bits >> 8;
     size = attr1 >> 14;
     shape = attr0 >> 14;
     attr2 = src->attr2;

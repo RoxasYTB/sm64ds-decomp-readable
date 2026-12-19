@@ -189,7 +189,7 @@ s32 dScTitle_c::init_resources()
 {
     unload_archives();
     enable3_d_engines();
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForBG(GX_VRAM_BG_128_D);
     GX_SetBankForOBJ(GX_VRAM_OBJ_128_A);
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);

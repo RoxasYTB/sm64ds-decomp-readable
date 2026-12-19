@@ -447,30 +447,30 @@ void hana_popup_update_all(void)
 {
     int ix;
     for (ix = 0; ix < HANA_NUM_POPUPS; ix++) {
-        HanaPopup* e = &s_hana_popups[ix];
-        if (e->active) {
-            if (e->y > FX32_CONST(184))
-                e->y = FX32_CONST(184);
-            if (e->phase == 0) {
-                if (e->timer != 0) {
-                    ((HanaPopup*)(int)e)->timer -= 1;
-                    if ((s16)e->timer < 0)
-                        e->timer = 0;
-                    ((HanaPopup*)(int)e)->y += e->vel_y;
-                    ((HanaPopup*)(int)e)->vel_y += FX32_CONST(0.0625);
+        HanaPopup* slot = &s_hana_popups[ix];
+        if (slot->active) {
+            if (slot->y > FX32_CONST(184))
+                slot->y = FX32_CONST(184);
+            if (slot->phase == 0) {
+                if (slot->timer != 0) {
+                    ((HanaPopup*)(int)slot)->timer -= 1;
+                    if ((s16)slot->timer < 0)
+                        slot->timer = 0;
+                    ((HanaPopup*)(int)slot)->y += slot->vel_y;
+                    ((HanaPopup*)(int)slot)->vel_y += FX32_CONST(0.0625);
                 } else {
-                    e->timer = HANA_POPUP_HOLD_FRAMES;
-                    ((HanaPopup*)(int)e)->phase += 1;
+                    slot->timer = HANA_POPUP_HOLD_FRAMES;
+                    ((HanaPopup*)(int)slot)->phase += 1;
                 }
             } else {
-                if (e->timer != 0) {
-                    ((HanaPopup*)(int)e)->timer -= 1;
-                    if ((s16)e->timer < 0)
-                        e->timer = 0;
+                if (slot->timer != 0) {
+                    ((HanaPopup*)(int)slot)->timer -= 1;
+                    if ((s16)slot->timer < 0)
+                        slot->timer = 0;
                 } else {
-                    e->timer = 0;
-                    e->active = 0;
-                    e->visible = 0;
+                    slot->timer = 0;
+                    slot->active = 0;
+                    slot->visible = 0;
                 }
             }
         }

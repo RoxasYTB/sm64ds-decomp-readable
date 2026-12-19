@@ -381,7 +381,7 @@ void daWanwan_c::cap_chain_to_pivot()
 {
     FxVec3 dir;
     FxVec3 head;
-    FxVec3 rotated;
+    FxVec3 turned_vec;
     FxVec3 sum;
     FxVec3 prevpos;
     FxVec3 diff;
@@ -400,9 +400,9 @@ void daWanwan_c::cap_chain_to_pivot()
     head.x = 0;
     head.y = 0;
     head.z = z;
-    rotated.x = 0;
-    rotated.y = 0;
-    rotated.z = 0;
+    turned_vec.x = 0;
+    turned_vec.y = 0;
+    turned_vec.z = 0;
 
     prevpos.x = m_spawn_pos.x;
     {
@@ -416,9 +416,9 @@ void daWanwan_c::cap_chain_to_pivot()
     head.x = 0;
     head.y = 0;
     head.z = z;
-    rotated.x = 0;
-    rotated.y = 0;
-    rotated.z = 0;
+    turned_vec.x = 0;
+    turned_vec.y = 0;
+    turned_vec.z = 0;
 
     cursor = (u32)&m_link_pos[WANWAN_NUM_LINKS - 1];
     index = WANWAN_NUM_LINKS - 1;
@@ -433,11 +433,11 @@ void daWanwan_c::cap_chain_to_pivot()
         ang_x = (short)(-CoreLib::atan2(dir.y, vec3_horz_len(&dir)));
         matrix4_x3_from_rotation_y(&g_scratch_mtx, ang_y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, ang_x);
-        MTX_MultVec43(&head, &g_scratch_mtx, &rotated);
+        MTX_MultVec43(&head, &g_scratch_mtx, &turned_vec);
         sum.x = cur->x;
         sum.y = cur->y;
         sum.z = cur->z;
-        vec3_add(&delta, target, &rotated);
+        vec3_add(&delta, target, &turned_vec);
         cur->x = delta.x;
         cur->y = delta.y;
         cur->z = delta.z;

@@ -31,76 +31,76 @@ void touch_destroy(void* p)
     menu_mem_free(p);
 }
 
-void touch_update(MenuTouch* a, TPData* touch_sample)
+void touch_update(MenuTouch* touch_ctx, TPData* touch_sample)
 {
-    a->prev = a->cur;
-    a->cur = a->raw;
+    touch_ctx->prev = touch_ctx->cur;
+    touch_ctx->cur = touch_ctx->raw;
     if (touch_sample == 0) {
         TPData tp;
 
         TP_RequestCalibratedSampling(&tp);
-        a->raw.x = tp.x;
-        a->raw.y = tp.y;
-        a->raw.touch = tp.touch;
-        a->raw.validity = tp.validity;
+        touch_ctx->raw.x = tp.x;
+        touch_ctx->raw.y = tp.y;
+        touch_ctx->raw.touch = tp.touch;
+        touch_ctx->raw.validity = tp.validity;
     } else {
-        a->raw = *touch_sample;
+        touch_ctx->raw = *touch_sample;
     }
-    a->cur = a->raw;
+    touch_ctx->cur = touch_ctx->raw;
 
-    if (a->flags & 1) {
-        if (a->cur.touch == 0)
-            a->flags = ((const MenuTouch*)a)->flags & ~1;
+    if (touch_ctx->flags & 1) {
+        if (touch_ctx->cur.touch == 0)
+            touch_ctx->flags = ((const MenuTouch*)touch_ctx)->flags & ~1;
         else
-            a->cur.touch = 0;
+            touch_ctx->cur.touch = 0;
     }
 
-    if (a->cur.touch != 0) {
-        if (a->cur.validity & 1) {
-            if (a->prev.touch != 0)
-                a->cur.x = a->prev.x;
+    if (touch_ctx->cur.touch != 0) {
+        if (touch_ctx->cur.validity & 1) {
+            if (touch_ctx->prev.touch != 0)
+                touch_ctx->cur.x = touch_ctx->prev.x;
             else
-                a->cur.touch = 0;
+                touch_ctx->cur.touch = 0;
         }
-        if (a->cur.validity & 2) {
-            if (a->prev.touch != 0)
-                a->cur.y = a->prev.y;
+        if (touch_ctx->cur.validity & 2) {
+            if (touch_ctx->prev.touch != 0)
+                touch_ctx->cur.y = touch_ctx->prev.y;
             else
-                a->cur.touch = 0;
+                touch_ctx->cur.touch = 0;
         }
     }
 
-    if (a->cur.touch != 0) {
-        a->last_down = a->cur;
-        if (a->prev.touch == 0) {
-            a->press_x = a->cur.x;
-            a->press_y = a->cur.y;
-            a->held_frames = 0;
-            a->drag_y = 0;
-            a->drag_x = a->drag_y;
-            a->pad_40 = -1;
-            a->delta_y = 0;
-            a->delta_x = a->delta_y;
+    if (touch_ctx->cur.touch != 0) {
+        touch_ctx->last_down = touch_ctx->cur;
+        if (touch_ctx->prev.touch == 0) {
+            touch_ctx->press_x = touch_ctx->cur.x;
+            touch_ctx->press_y = touch_ctx->cur.y;
+            touch_ctx->held_frames = 0;
+            touch_ctx->drag_y = 0;
+            touch_ctx->drag_x = touch_ctx->drag_y;
+            touch_ctx->pad_40 = -1;
+            touch_ctx->delta_y = 0;
+            touch_ctx->delta_x = touch_ctx->delta_y;
         } else {
-            a->held_frames += 1;
-            a->drag_x = a->cur.x - a->press_x;
-            a->drag_y = a->cur.y - a->press_y;
-            a->delta_x = a->cur.x - a->prev.x;
-            a->delta_y = a->cur.y - a->prev.y;
+            touch_ctx->held_frames += 1;
+            touch_ctx->drag_x = touch_ctx->cur.x - touch_ctx->press_x;
+            touch_ctx->drag_y = touch_ctx->cur.y - touch_ctx->press_y;
+            touch_ctx->delta_x = touch_ctx->cur.x - touch_ctx->prev.x;
+            touch_ctx->delta_y = touch_ctx->cur.y - touch_ctx->prev.y;
         }
     } else {
-        if (a->prev.touch == 0) {
-            a->released_frames += 1;
+        if (touch_ctx->prev.touch == 0) {
+            touch_ctx->released_frames += 1;
         } else {
-            a->released_frames = 0;
-            a->release_x = a->cur.x;
-            a->release_y = a->cur.y;
+            touch_ctx->released_frames = 0;
+            touch_ctx->release_x = touch_ctx->cur.x;
+            touch_ctx->release_y = touch_ctx->cur.y;
         }
     }
 
-    a->countdown -= 1;
-    if (a->countdown < 0)
-        a->countdown = 0;
+    touch_ctx->countdown -= 1;
+    if (touch_ctx->countdown < 0)
+        touch_ctx->countdown = 0;
 }
 
 char g_touch_heap_name[] = "touch_panel";

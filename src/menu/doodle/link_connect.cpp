@@ -2,14 +2,14 @@
 #include "engine/math/calc.h"
 #include "menu/doodle/doodle.h"
 
-void link_connect(MenuLink* link, MenuFollower* from, MenuFollower* to)
+void link_connect(MenuLink* spring_link, MenuFollower* src, MenuFollower* dst)
 {
-    link->from = from;
-    link->to = to;
-    if (from->target == 0)
+    spring_link->from = src;
+    spring_link->to = dst;
+    if (src->target == 0)
         return;
-    if (to->target == 0)
+    if (dst->target == 0)
         return;
-    VEC_Subtract(link->from->target, link->to->target, &link->dir);
-    link->length = VEC_Mag(&link->dir);
+    VEC_Subtract(spring_link->from->target, spring_link->to->target, &spring_link->dir);
+    spring_link->length = VEC_Mag(&spring_link->dir);
 }

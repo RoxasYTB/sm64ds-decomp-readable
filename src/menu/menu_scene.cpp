@@ -229,7 +229,7 @@ s32 dScDSMT_c::init_resources()
     g_graph_callback = &m_graph_callback;
     dScene_c::set_faders(&fader);
     g_frame_step = 1;
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     s_pending_music_id = -1;
     s_dsmt_menu_hooks.start_menu(&g_dsmt_boot_args);
     menu_update(0, 0, 0, 0, 0);

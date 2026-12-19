@@ -789,3 +789,4 @@ token	ref	ref_value
 token	rom_src	rom_source
 token	sig	significand
 token	text	digits_text
+token	GX	Gfx

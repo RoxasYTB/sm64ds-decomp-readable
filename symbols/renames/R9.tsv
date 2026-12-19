@@ -1557,3 +1557,4 @@ symbol	sScanParam	s_scan_param
 symbol	sWmWork	s_wm_work
 symbol	signal_funcs	s_signal_handlers
 symbol	PARTICLE_RNG_STATE	g_particle_rng_state
+symbol	_ZN2GX17disable_all_banksEv	_ZN3Gfx17disable_all_banksEv

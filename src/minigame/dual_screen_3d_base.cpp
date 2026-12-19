@@ -218,7 +218,7 @@ void dScMgD3DBase_c::init_engines()
     mg_reset_bg_offsets();
     mg_disable_all_banks();
     g_oam_main_screen_only = 1;
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForTex(GX_VRAM_TEX_0_A);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_0_G);
     REG_DISPCNT &= ~0x7000000u;

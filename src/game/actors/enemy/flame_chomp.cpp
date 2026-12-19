@@ -50,26 +50,26 @@ daKrpa_c* da_krpa_c_class_init()
 extern "C" SpawnInfo<daKrpa_c> g_profile_keronpa = {
     da_krpa_c_class_init, 0x010e, 0x0081, 0x00000003, 0x00000000, 0x0002d000, 0x01000000, 0x00ed8000
 };
-void DaKrpaFrameController::set_frames(const u32* frames, u32 count, u32 mode)
+void DaKrpaFrameController::set_frames(const u32* frame_table, u32 frame_count, u32 loop_mode)
 {
-    this->frames = frames;
-    this->count = count;
-    this->mode = mode;
-    this->cursor = 0;
+    this->frame_table = frame_table;
+    this->frame_count = frame_count;
+    this->loop_mode = loop_mode;
+    this->frame_index = 0;
 }
 u32 DaKrpaFrameController::next_frame()
 {
-    switch (this->mode) {
+    switch (this->loop_mode) {
         case 0:
-            if (this->cursor < this->count)
-                ++this->cursor;
+            if (this->frame_index < this->frame_count)
+                ++this->frame_index;
             break;
         case 1:
-            ++this->cursor;
-            this->cursor %= this->count;
+            ++this->frame_index;
+            this->frame_index %= this->frame_count;
             break;
     }
-    return this->frames[this->cursor];
+    return this->frame_table[this->frame_index];
 }
 
 extern ModelFileRef g_keronpa_model_file;
@@ -282,7 +282,7 @@ int daKrpa_c::enter_spit()
 }
 int daKrpa_c::execute_spit()
 {
-    if (this->m_frame_controller.cursor == KRPA_SPIT_FIRE_FRAME) {
+    if (this->m_frame_controller.frame_index == KRPA_SPIT_FIRE_FRAME) {
         FxVec3 fire_pos;
         int cosv = FX_CosIdx((u16)this->m_angle.y >> 4);
         int sinv = FX_SinIdx((u16)this->m_angle.y >> 4);
@@ -297,7 +297,7 @@ int daKrpa_c::execute_spit()
         dActor_c::spawn(ACTOR_KERONPA_FIRE, 0, fire_pos, &this->m_angle, this->m_area_id, -1);
         play_bank3_sound_at(NCS_SE_SCT_SPK_FIRE, &this->m_cam_space_pos);
     }
-    if (this->m_frame_controller.cursor == this->m_frame_controller.count)
+    if (this->m_frame_controller.frame_index == this->m_frame_controller.frame_count)
         this->change_state(STATE_IDLE);
     this->m_anm_model.advance();
     u32 frame = this->m_frame_controller.next_frame();

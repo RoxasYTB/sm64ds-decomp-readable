@@ -123,7 +123,7 @@ s32 dScGameOver_c::init_resources()
     int i;
 
     disable3_d_engines();
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForBG(GX_VRAM_BG_128_A);
     GX_SetBankForOBJ(GX_VRAM_OBJ_16_G);
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);

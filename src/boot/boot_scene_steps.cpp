@@ -84,7 +84,7 @@ enum BootMenuStep {
 
 s32 dScBoot_c::init_resources()
 {
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForBG(GX_VRAM_BG_128_A);
     GX_SetBankForOBJ(GX_VRAM_OBJ_128_B);
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);

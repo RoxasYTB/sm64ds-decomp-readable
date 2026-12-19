@@ -18,12 +18,12 @@ struct DaKrpaState {
 typedef char DaKrpaStateSizeMustBe0x10[sizeof(DaKrpaState) == 0x10 ? 1 : -1];
 
 struct DaKrpaFrameController {
-    u32 mode;
-    const u32* frames;
-    u32 count;
-    u32 cursor;
+    u32 loop_mode;
+    const u32* frame_table;
+    u32 frame_count;
+    u32 frame_index;
 
-    void set_frames(const u32* frames, u32 count, u32 mode);
+    void set_frames(const u32* frame_table, u32 frame_count, u32 loop_mode);
     u32 next_frame();
 };
 

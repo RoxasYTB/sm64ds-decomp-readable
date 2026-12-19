@@ -7,7 +7,7 @@ enum DaKrbCAssetId {
     ASSET_KURIBO_UNBALANCE_BCA = 0x038b,
     ASSET_KURIBO_WAIT_BCA = 0x038c,
     ASSET_KURIBO_WALK_BCA = 0x038d,
-    ASSET_KURIBO_LOW_MODEL_BMD = 0x038e
+    ASSET_KURIBO__LOW_MODEL_BMD = 0x038e
 };
 
 #pragma defer_codegen off
@@ -1590,7 +1590,7 @@ SpawnInfo<daKrb_c> g_profile_kuribo_l = {
 };
 
 ModelFileRef g_kuribo_model_model_file(ASSET_KURIBO_MODEL_BMD);
-ModelFileRef g_kuribo_low_model_model_file(ASSET_KURIBO_LOW_MODEL_BMD);
+ModelFileRef g_kuribo_low_model_model_file(ASSET_KURIBO__LOW_MODEL_BMD);
 AnimationFileRef g_kuribo_walk_animation_file(ASSET_KURIBO_WALK_BCA);
 AnimationFileRef g_kuribo_rolling_animation_file(ASSET_KURIBO_ROLLING_BCA);
 AnimationFileRef g_kuribo_stretch_animation_file(ASSET_KURIBO_STRETCH_BCA);

@@ -3790,7 +3790,7 @@ namespace MgDisableAllBanksExterns {
 extern "C" {
 void mg_disable_all_banks(void)
 {
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
 }
 }
 }

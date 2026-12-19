@@ -334,23 +334,23 @@ void g_oam::render(
 #pragma cplusplus on
 #pragma opt_propagation on
 
-OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio, int scale0, int rot0)
+OamEntry* g_oam::render(bool draw, OamEntry* obj_, int pos_x, int pos_y, int pal, int prio, int scale0, int rot0)
 {
     GXOamAttr* obj = (GXOamAttr*)obj_;
     int* counter;
     int* affctr;
     int cnt;
-    int h;
+    int span_h;
     int idx;
     int scale;
-    int rot;
-    int w;
+    int rot_angle;
+    int span_w;
     GXOamAttr* res;
     int x;
     int y;
     Mat2x2 matrix;
     scale = scale0;
-    rot = rot0;
+    rot_angle = rot0;
     if ((!draw) || (g_oam_main_screen_only[0] == 1)) {
         counter = &obj_count_main;
         cnt = *counter;
@@ -373,45 +373,45 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int 
         x -= OAM_X_RANGE;
     }
     y = (s8)obj->y;
-    w = g_oam::get_obj_width(obj->shape, obj->size);
-    h = g_oam::get_obj_height(obj->shape, obj->size);
-    if (rot != 0) {
+    span_w = g_oam::get_obj_width(obj->shape, obj->size);
+    span_h = g_oam::get_obj_height(obj->shape, obj->size);
+    if (rot_angle != 0) {
         int centre_y;
         int centre_x;
         int cos_v;
         int sin_v;
-        sin_v = FX_SinIdx((u16)(s16)rot >> 4);
-        cos_v = FX_CosIdx((u16)(s16)rot >> 4);
-        centre_y = y + (h >> 1);
-        centre_x = x + (w >> 1);
-        x = (((centre_x * cos_v) - (centre_y * sin_v)) >> 12) - (w >> 1);
-        y = (((centre_y * cos_v) + (centre_x * sin_v)) >> 12) - (h >> 1);
+        sin_v = FX_SinIdx((u16)(s16)rot_angle >> 4);
+        cos_v = FX_CosIdx((u16)(s16)rot_angle >> 4);
+        centre_y = y + (span_h >> 1);
+        centre_x = x + (span_w >> 1);
+        x = (((centre_x * cos_v) - (centre_y * sin_v)) >> 12) - (span_w >> 1);
+        y = (((centre_y * cos_v) + (centre_x * sin_v)) >> 12) - (span_h >> 1);
     }
-    if ((scale != FX32_CONST(1.0)) || (rot != 0)) {
+    if ((scale != FX32_CONST(1.0)) || (rot_angle != 0)) {
         if (obj->rsMode != 1) {
-            x -= w >> 1;
-            y -= h >> 1;
-            w <<= 1;
-            h <<= 1;
+            x -= span_w >> 1;
+            y -= span_h >> 1;
+            span_w <<= 1;
+            span_h <<= 1;
         }
     }
-    x += px;
-    y += py;
-    if (rot != 0) {
-        if (w < h) {
-            w = h;
+    x += pos_x;
+    y += pos_y;
+    if (rot_angle != 0) {
+        if (span_w < span_h) {
+            span_w = span_h;
         }
-        if (((x + w) < 0) || (x > OAM_SCREEN_WIDTH)) {
+        if (((x + span_w) < 0) || (x > OAM_SCREEN_WIDTH)) {
             return 0;
         }
-        if (((y + w) < 0) || (y > OAM_SCREEN_HEIGHT)) {
+        if (((y + span_w) < 0) || (y > OAM_SCREEN_HEIGHT)) {
             return 0;
         }
     } else {
-        if (((x + w) < 0) || (x > OAM_SCREEN_WIDTH)) {
+        if (((x + span_w) < 0) || (x > OAM_SCREEN_WIDTH)) {
             return 0;
         }
-        if (((y + h) < 0) || (y > OAM_SCREEN_HEIGHT)) {
+        if (((y + span_h) < 0) || (y > OAM_SCREEN_HEIGHT)) {
             return 0;
         }
     }
@@ -423,9 +423,9 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int 
     }
     {
         u32 flags;
-        if ((scale != FX32_CONST(1.0)) || (rot != 0)) {
-            int sin_v = FX_SinIdx(rot >> 4);
-            int cos_v = FX_CosIdx(rot >> 4);
+        if ((scale != FX32_CONST(1.0)) || (rot_angle != 0)) {
+            int sin_v = FX_SinIdx(rot_angle >> 4);
+            int cos_v = FX_CosIdx(rot_angle >> 4);
             int cs = ((cos_v * scale) + FX32_CONST(0.5)) >> 12;
             int ss = ((sin_v * scale) + FX32_CONST(0.5)) >> 12;
             matrix.m00 = cs;
@@ -495,16 +495,16 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int 
     return (OamEntry*)res;
 }
 
-void g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio, Mat2x2* matrix)
+void g_oam::render(bool draw, OamEntry* obj_, int pos_x, int pos_y, int pal, int prio, Mat2x2* matrix)
 {
     GXOamAttr* obj = (GXOamAttr*)obj_;
     GXOamAttr* res;
     int* counter;
     int* affctr;
     int cnt;
-    int h;
+    int span_h;
     int idx;
-    int w;
+    int span_w;
     int x;
     int y;
 
@@ -528,25 +528,25 @@ void g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio,
     if (x >= OAM_X_NEGATIVE)
         x -= OAM_X_RANGE;
     y = (s8)obj->y;
-    x += px;
-    y += py;
-    w = get_obj_width(obj->shape, obj->size);
-    h = get_obj_height(obj->shape, obj->size);
+    x += pos_x;
+    y += pos_y;
+    span_w = get_obj_width(obj->shape, obj->size);
+    span_h = get_obj_height(obj->shape, obj->size);
 
     if (matrix != 0) {
         if (obj->rsMode != 1) {
-            x -= w >> 1;
-            y -= h >> 1;
-            w <<= 1;
-            h <<= 1;
+            x -= span_w >> 1;
+            y -= span_h >> 1;
+            span_w <<= 1;
+            span_h <<= 1;
         }
     }
 
-    if (x + w < 0)
+    if (x + span_w < 0)
         return;
     if (x > OAM_SCREEN_WIDTH)
         return;
-    if (y + h < 0)
+    if (y + span_h < 0)
         return;
     if (y > OAM_SCREEN_HEIGHT)
         return;

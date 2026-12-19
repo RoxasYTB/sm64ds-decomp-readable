@@ -381,7 +381,7 @@ s32 dScMiniGm_c::init_resources()
     }
     m_gfx_slot = 0;
 
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     GX_SetBankForTex(GX_VRAM_TEX_0_A);
     GX_SetBankForBG(GX_VRAM_BG_128_B);
