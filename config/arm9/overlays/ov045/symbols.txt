@@ -43,18 +43,6 @@ sKoopa2MapArea0TexAnimRotations kind:data(any) addr:0x02111e60
 sKoopa2MapArea0TexAnimScales kind:data(any) addr:0x02111e64
 sKoopa2MapArea0TexAnimMaterials kind:data(any) addr:0x02111e68
 sKoopa2MapArea0TexAnimTranslations kind:data(any) addr:0x02111e84
-data_ov045_02111fc0 kind:data(any) addr:0x02111fc0 ambiguous
-data_ov045_0211208c kind:data(any) addr:0x0211208c ambiguous
-data_ov045_021120a4 kind:data(any) addr:0x021120a4 ambiguous
-data_ov045_021120bc kind:data(any) addr:0x021120bc ambiguous
-data_ov045_021120d8 kind:data(any) addr:0x021120d8 ambiguous
-data_ov045_021120f8 kind:data(any) addr:0x021120f8 ambiguous
-data_ov045_02112104 kind:data(any) addr:0x02112104 ambiguous
-data_ov045_02112118 kind:data(any) addr:0x02112118 ambiguous
-data_ov045_02112138 kind:data(any) addr:0x02112138 ambiguous
-data_ov045_02112158 kind:data(any) addr:0x02112158 ambiguous
-data_ov045_02112178 kind:data(any) addr:0x02112178 ambiguous
-data_ov045_02112198 kind:data(any) addr:0x02112198 ambiguous
 __sinit_d_a_obj_km2_agaru.cpp kind:function(arm,size=0x6c) addr:0x021121a8
 __sinit_d_a_obj_km2_ami_bou.cpp kind:function(arm,size=0x6c) addr:0x02112214
 __sinit_d_a_obj_km2_nobiru.cpp kind:function(arm,size=0x6c) addr:0x02112280
@@ -68,30 +56,23 @@ __sinit_d_a_obj_km2_fall_block.cpp kind:function(arm,size=0x6c) addr:0x021123c0
 .p__sinit_d_a_obj_km2_gura.cpp kind:data(word) addr:0x0211243c
 .p__sinit_d_a_obj_km2_fall_block.cpp kind:data(word) addr:0x02112440
 sKoopa2MapPaths kind:data(any) addr:0x02112460
-data_ov045_02112464 kind:data(any) addr:0x02112464 ambiguous
 sKoopa2MapMinimapScales kind:data(any) addr:0x02112468
 sKoopa2MapArea0ObjTable kind:data(any) addr:0x02112470
 sKoopa2MapMinimapTiles kind:data(any) addr:0x02112478
 sKoopa2MapObjTable kind:data(any) addr:0x02112480
 sKoopa2MapArea0TexAnimMaterialName kind:data(any) addr:0x02112488
 sKoopa2MapAreas kind:data(any) addr:0x02112490
-data_ov045_02112494 kind:data(any) addr:0x02112494 ambiguous
 sKoopa2MapExits kind:data(any) addr:0x0211249c
 sKoopa2MapArea0ObjSubTables kind:data(any) addr:0x021124ac
 sKoopa2MapArea0TexAnim kind:data(any) addr:0x021124bc
-data_ov045_021124c4 kind:data(any) addr:0x021124c4 ambiguous
 sKoopa2MapLevelInfo kind:data(any) addr:0x021124d4 ambiguous
-data_ov045_021124ec kind:data(any) addr:0x021124ec ambiguous
 sObjKm2GuraClps kind:data(any) addr:0x021124f0
-data_ov045_021124f8 kind:data(any) addr:0x021124f8 ambiguous
-data_ov045_021124fc kind:data(any) addr:0x021124fc ambiguous
 sObjKm2AmiBouClps kind:data(any) addr:0x02112510
 sKm2Rift01ClpsBlock kind:data(any) addr:0x02112530 ambiguous
 sObjKm2UkishimaClps kind:data(any) addr:0x02112550
 sKm2YokoshisoClpsBlock kind:data(any) addr:0x02112570 ambiguous
 sKm2Rift02ClpsBlock kind:data(any) addr:0x02112590 ambiguous
 sObjKm2NobiruClps kind:data(any) addr:0x021125b0
-data_ov045_021125cc kind:data(any) addr:0x021125cc ambiguous
 sObjKm2AgaruClps kind:data(any) addr:0x021125d0
 sObjKm2FallBlockClps kind:data(any) addr:0x021125f0
 sKm2SusumuClpsBlock kind:data(any) addr:0x02112610 ambiguous
@@ -102,26 +83,6 @@ sKoopa2MapEntrances kind:data(any) addr:0x021126d0
 sKoopa2MapClps kind:data(any) addr:0x02112720
 sKoopa2MapArea0SimpleObjects kind:data(any) addr:0x02112780
 sKoopa2MapArea0Objects kind:data(any) addr:0x02112940
-data_ov045_02112968 kind:data(any) addr:0x02112968 ambiguous
-data_ov045_021129b4 kind:data(any) addr:0x021129b4 ambiguous
-data_ov045_02112a6c kind:data(any) addr:0x02112a6c ambiguous
-data_ov045_02112aa4 kind:data(any) addr:0x02112aa4 ambiguous
-data_ov045_02112aa8 kind:data(any) addr:0x02112aa8 ambiguous
-data_ov045_02112ac0 kind:data(any) addr:0x02112ac0 ambiguous
-data_ov045_02112adc kind:data(any) addr:0x02112adc ambiguous
-data_ov045_02112b08 kind:data(any) addr:0x02112b08 ambiguous
-data_ov045_02112b84 kind:data(any) addr:0x02112b84 ambiguous
-data_ov045_02112ba8 kind:data(any) addr:0x02112ba8 ambiguous
-data_ov045_02112bdc kind:data(any) addr:0x02112bdc ambiguous
-data_ov045_02112bec kind:data(any) addr:0x02112bec ambiguous
-data_ov045_02112c08 kind:data(any) addr:0x02112c08 ambiguous
-data_ov045_02112c18 kind:data(any) addr:0x02112c18 ambiguous
-data_ov045_02112c44 kind:data(any) addr:0x02112c44 ambiguous
-data_ov045_02112c4c kind:data(any) addr:0x02112c4c ambiguous
-data_ov045_02112c58 kind:data(any) addr:0x02112c58 ambiguous
-data_ov045_02112c68 kind:data(any) addr:0x02112c68 ambiguous
-data_ov045_02112c88 kind:data(any) addr:0x02112c88 ambiguous
-data_ov045_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous
 _ZTI16daObjKm2_Agaru_c kind:data(any) addr:0x02112cb0
 _ZTS16daObjKm2_Agaru_c kind:data(any) addr:0x02112cbc
 data_ov045_02112cc8 kind:data(any) addr:0x02112cc8 ambiguous

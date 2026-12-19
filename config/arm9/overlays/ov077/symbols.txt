@@ -159,8 +159,6 @@ sJgmStates kind:bss addr:0x02127bc4
 gTgzWalkAnimFile kind:bss addr:0x02127c14
 sTgzWalkAnimFileDtorNode kind:bss addr:0x02127c1c
 gTgzStates kind:bss addr:0x02127c28
-data_ov077_02127c40 kind:bss addr:0x02127c40 ambiguous
-data_ov077_02127c5c kind:bss addr:0x02127c5c ambiguous
 gPopoiModelFile kind:bss addr:0x02127c88
 gPopoiMove1AnimationFile kind:bss addr:0x02127c90
 gPopoiMove2AnimationFile kind:bss addr:0x02127c98

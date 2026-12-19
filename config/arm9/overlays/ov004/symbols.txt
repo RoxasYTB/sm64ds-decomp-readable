@@ -501,16 +501,13 @@ sMgMsgGoalFrenchSprite0 kind:data(any) addr:0x020baad4
 sMgMsgPerfectFrenchSprite0 kind:data(any) addr:0x020bab0c
 sMgMsgLikeEnglishSprite0 kind:data(any) addr:0x020bab44
 sMgMsgQuitFrenchSprite0 kind:data(any) addr:0x020bab7c
-data_ov004_020baba8 kind:data(any) addr:0x020baba8 ambiguous
 sMgMsgTooBadItalianSprite0 kind:data(any) addr:0x020babb4
 sMgMsgPerfectEnglishSprite0 kind:data(any) addr:0x020babec
-data_ov004_020babf0 kind:data(any) addr:0x020babf0 ambiguous
 sMgMsgQuitGermanSprite0 kind:data(any) addr:0x020bac24
 sMgMsgLevelItalianSprite0 kind:data(any) addr:0x020bac5c
 sMgMsgLevelClearFrenchSprite0 kind:data(any) addr:0x020bac94
 sMgMsgTwoPairFrenchSprite0 kind:data(any) addr:0x020baccc
 sMgMsgRetryFrenchSprite0 kind:data(any) addr:0x020bad04
-data_ov004_020bad10 kind:data(any) addr:0x020bad10 ambiguous
 sMgMsgThreeCardItalianSprite0 kind:data(any) addr:0x020bad3c
 sMgMsgRetryGermanSprite0 kind:data(any) addr:0x020bad74
 sMgMsgFourCardItalianSprite0 kind:data(any) addr:0x020badac
@@ -786,7 +783,6 @@ _ZTSN10dMgPsOpt_c11TouchIcon_cE kind:data(any) addr:0x020bca84
 sMgMenuScreenEnglish kind:data(any) addr:0x020bcaa0
 sMgMenuScreenFrench kind:data(any) addr:0x020bd074
 sMgMenuScreenItalian kind:data(any) addr:0x020bd698
-data_ov004_020bd828 kind:data(any) addr:0x020bd828 ambiguous
 sMgMenuScreenSpanish kind:data(any) addr:0x020bdccc
 sMgMenuScreenGerman kind:data(any) addr:0x020be34c
 sMgSparkleSourceSprite4 kind:data(any) addr:0x020be9ec

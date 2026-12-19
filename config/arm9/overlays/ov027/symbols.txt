@@ -51,19 +51,7 @@ sSnowLandArea0TexAnimRotations kind:data(any) addr:0x02112b14
 sSnowLandArea0TexAnimScales kind:data(any) addr:0x02112b18
 sSnowLandArea0TexAnimMaterials kind:data(any) addr:0x02112b1c
 sSnowLandArea0TexAnimTranslations kind:data(any) addr:0x02112b38
-data_ov027_02112b84 kind:data(any) addr:0x02112b84 ambiguous
-data_ov027_02112ba8 kind:data(any) addr:0x02112ba8 ambiguous
-data_ov027_02112bdc kind:data(any) addr:0x02112bdc ambiguous
-data_ov027_02112bec kind:data(any) addr:0x02112bec ambiguous
-data_ov027_02112c08 kind:data(any) addr:0x02112c08 ambiguous
-data_ov027_02112c18 kind:data(any) addr:0x02112c18 ambiguous
-data_ov027_02112c44 kind:data(any) addr:0x02112c44 ambiguous
-data_ov027_02112c4c kind:data(any) addr:0x02112c4c ambiguous
-data_ov027_02112c58 kind:data(any) addr:0x02112c58 ambiguous
-data_ov027_02112c68 kind:data(any) addr:0x02112c68 ambiguous
-data_ov027_02112c88 kind:data(any) addr:0x02112c88 ambiguous
 sPgDfdrAnimationFiles kind:data(any) addr:0x02112ca4
-data_ov027_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous
 __sinit_d_a_obj_sl_ice_block.cpp kind:function(arm,size=0x6c) addr:0x02112cb0
 __sinit_d_a_i_donketu.cpp kind:function(arm,size=0xdc) addr:0x02112d1c
 __sinit_d_a_pg_dfdr.cpp kind:function(arm,size=0x178) addr:0x02112df8
@@ -77,7 +65,6 @@ sSnowLandStarCamera kind:data(any) addr:0x02112fe4
 sSnowLandPaths kind:data(any) addr:0x02112fe8
 sSnowLandArea0ObjTable kind:data(any) addr:0x02112ff0
 sSnowLandObjTable kind:data(any) addr:0x02112ff8
-data_ov027_02112ffc kind:data(any) addr:0x02112ffc ambiguous
 sSnowLandArea0TexAnimMaterialName kind:data(any) addr:0x02113000
 sSnowLandPathNodes kind:data(any) addr:0x0211300c
 sSnowLandAreas kind:data(any) addr:0x02113018
@@ -92,7 +79,6 @@ sSnowLandArea0Star7Objects kind:data(any) addr:0x02113094
 sSnowLandTeleportDests kind:data(any) addr:0x021130a4
 sSnowLandArea0TexAnim kind:data(any) addr:0x021130b4
 sSnowLandLevelInfo kind:data(any) addr:0x021130cc ambiguous
-data_ov027_021130d0 kind:data(any) addr:0x021130d0 ambiguous
 sPgDfdrClps kind:data(any) addr:0x021130e8
 sObjSlIceBlockClps kind:data(any) addr:0x02113108
 sSnowLandViews kind:data(any) addr:0x02113128
@@ -100,20 +86,9 @@ sSnowLandArea0Star5SimpleObjects kind:data(any) addr:0x02113154
 sSnowLandObjSubTables kind:data(any) addr:0x02113184
 sSnowLandArea0ObjSubTables kind:data(any) addr:0x021131cc
 sSnowLandEntrances kind:data(any) addr:0x02113214
-data_ov027_02113228 kind:data(any) addr:0x02113228 ambiguous
 sSnowLandClps kind:data(any) addr:0x02113264
-data_ov027_021132ec kind:data(any) addr:0x021132ec ambiguous
 sSnowLandArea0SimpleObjects kind:data(any) addr:0x02113344
-data_ov027_021133a8 kind:data(any) addr:0x021133a8 ambiguous
 sSnowLandArea0Objects kind:data(any) addr:0x02113434
-data_ov027_02113518 kind:data(any) addr:0x02113518 ambiguous
-data_ov027_02113534 kind:data(any) addr:0x02113534 ambiguous
-data_ov027_02113554 kind:data(any) addr:0x02113554 ambiguous
-data_ov027_021135d4 kind:data(any) addr:0x021135d4 ambiguous
-data_ov027_021135f4 kind:data(any) addr:0x021135f4 ambiguous
-data_ov027_021136d4 kind:data(any) addr:0x021136d4 ambiguous
-data_ov027_021136f4 kind:data(any) addr:0x021136f4 ambiguous
-data_ov027_0211373c kind:data(any) addr:0x0211373c ambiguous
 _ZTI17daObjSlIceBlock_c kind:data(any) addr:0x021137c4
 _ZTS17daObjSlIceBlock_c kind:data(any) addr:0x021137d0
 g_profile_SL_ICEBLOCK kind:data(any) addr:0x021137e4 ambiguous
@@ -132,7 +107,6 @@ _ZTS12daIDonketu_c kind:data(any) addr:0x021138c8
 g_profile_ICE_DONKETU kind:data(any) addr:0x021138d8 ambiguous
 data_ov027_021138f0 kind:data(any) addr:0x021138f0 ambiguous
 sIDonketuFileTable kind:data(any) addr:0x021138f4
-data_ov027_021138fc kind:data(any) addr:0x021138fc ambiguous
 data_ov027_02113928 kind:data(any) addr:0x02113928 ambiguous
 _ZTV12daIDonketu_c kind:data(any) addr:0x02113930
 data_ov027_02113934 kind:data(any) addr:0x02113934 ambiguous

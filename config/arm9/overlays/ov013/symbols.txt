@@ -45,50 +45,20 @@ sCastle2fLevelInfo kind:data(any) addr:0x02111844 ambiguous
 sCastle2fPaths kind:data(any) addr:0x02111860
 sCastle2fArea2Objects kind:data(any) addr:0x02111890
 sCastle2fObjSubTables kind:data(any) addr:0x021118d0
-data_ov013_0211190c kind:data(any) addr:0x0211190c ambiguous
 sCastle2fAreas kind:data(any) addr:0x02111918
-data_ov013_02111928 kind:data(any) addr:0x02111928 ambiguous
-data_ov013_0211192c kind:data(any) addr:0x0211192c ambiguous
-data_ov013_02111944 kind:data(any) addr:0x02111944 ambiguous
-data_ov013_02111960 kind:data(any) addr:0x02111960 ambiguous
 sCastle2fDoors kind:data(any) addr:0x0211196c
-data_ov013_02111994 kind:data(any) addr:0x02111994 ambiguous
 sCastle2fArea4Objects kind:data(any) addr:0x021119cc
 sCastle2fExits kind:data(any) addr:0x02111a3c
-data_ov013_02111a4c kind:data(any) addr:0x02111a4c ambiguous
-data_ov013_02111a58 kind:data(any) addr:0x02111a58 ambiguous
-data_ov013_02111a78 kind:data(any) addr:0x02111a78 ambiguous
-data_ov013_02111abc kind:data(any) addr:0x02111abc ambiguous
-data_ov013_02111ad4 kind:data(any) addr:0x02111ad4 ambiguous
 sCastle2fArea1Objects kind:data(any) addr:0x02111ae4
-data_ov013_02111af4 kind:data(any) addr:0x02111af4 ambiguous
-data_ov013_02111b14 kind:data(any) addr:0x02111b14 ambiguous
-data_ov013_02111b34 kind:data(any) addr:0x02111b34 ambiguous
-data_ov013_02111b44 kind:data(any) addr:0x02111b44 ambiguous
-data_ov013_02111b64 kind:data(any) addr:0x02111b64 ambiguous
-data_ov013_02111b68 kind:data(any) addr:0x02111b68 ambiguous
-data_ov013_02111b6c kind:data(any) addr:0x02111b6c ambiguous
-data_ov013_02111b74 kind:data(any) addr:0x02111b74 ambiguous
-data_ov013_02111b88 kind:data(any) addr:0x02111b88 ambiguous
 sCastle2fClps kind:data(any) addr:0x02111b94
-data_ov013_02111bd4 kind:data(any) addr:0x02111bd4 ambiguous
-data_ov013_02111be0 kind:data(any) addr:0x02111be0 ambiguous
-data_ov013_02111c20 kind:data(any) addr:0x02111c20 ambiguous
 sCastle2fViews kind:data(any) addr:0x02111c54
-data_ov013_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
 sCastle2fEntrances kind:data(any) addr:0x02111d28
 sCastle2fArea3Objects kind:data(any) addr:0x02111e18
 sCastle2fPathNodes kind:data(any) addr:0x02111f18
-data_ov013_02111fc0 kind:data(any) addr:0x02111fc0 ambiguous
-data_ov013_0211208c kind:data(any) addr:0x0211208c ambiguous
-data_ov013_021120a4 kind:data(any) addr:0x021120a4 ambiguous
-data_ov013_021120bc kind:data(any) addr:0x021120bc ambiguous
-data_ov013_021120d8 kind:data(any) addr:0x021120d8 ambiguous
 _ZTI18daObjClockHuriko_c kind:data(any) addr:0x021120e0
 _ZTS18daObjClockHuriko_c kind:data(any) addr:0x021120ec
 data_ov013_021120f8 kind:data(any) addr:0x021120f8 ambiguous
 g_profile_CLOCK_HURIKO kind:data(any) addr:0x02112104 ambiguous
-data_ov013_02112118 kind:data(any) addr:0x02112118 ambiguous
 _ZTV18daObjClockHuriko_c kind:data(any) addr:0x02112128
 data_ov013_02112138 kind:data(any) addr:0x02112138 ambiguous
 data_ov013_02112158 kind:data(any) addr:0x02112158 ambiguous

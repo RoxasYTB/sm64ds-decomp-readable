@@ -276,7 +276,6 @@ data_ov075_0211cb04 kind:data(any) addr:0x0211cb04
 data_ov075_0211cb24 kind:data(any) addr:0x0211cb24
 _ZTSN10dScEntry_c15graphCallback_cE kind:data(any) addr:0x0211cb44
 sChoiceIconSprites kind:data(any) addr:0x0211cb64
-data_ov075_0211cb80 kind:data(any) addr:0x0211cb80 ambiguous
 sResultsTitleSprite kind:data(any) addr:0x0211cb84
 sCourseSelectTitleSprite kind:data(any) addr:0x0211cba4
 data_ov075_0211cbc4 kind:data(any) addr:0x0211cbc4
@@ -321,8 +320,6 @@ data_ov075_0211d0c8 kind:data(any) addr:0x0211d0c8 ambiguous
 sLoseTextSpritesDe kind:data(any) addr:0x0211d104
 sChoiceIconAltSprites kind:data(any) addr:0x0211d144
 data_ov075_0211d18c kind:data(any) addr:0x0211d18c
-data_ov075_0211d1ac kind:data(any) addr:0x0211d1ac ambiguous
-data_ov075_0211d1c8 kind:data(any) addr:0x0211d1c8 ambiguous
 data_ov075_0211d1d4 kind:data(any) addr:0x0211d1d4
 data_ov075_0211d21c kind:data(any) addr:0x0211d21c
 sLoseTextSpritesEs kind:data(any) addr:0x0211d264
@@ -390,7 +387,6 @@ data_ov075_0211d5e4 kind:bss addr:0x0211d5e4
 data_ov075_0211d5f0 kind:bss addr:0x0211d5f0
 data_ov075_0211d5fc kind:bss addr:0x0211d5fc
 data_ov075_0211d608 kind:bss addr:0x0211d608
-data_ov075_0211d610 kind:bss(size=0x0) addr:0x0211d610 ambiguous
 data_ov075_0211d614 kind:bss addr:0x0211d614
 data_ov075_0211d620 kind:bss addr:0x0211d620
 data_ov075_0211d62c kind:bss addr:0x0211d62c
@@ -472,4 +468,3 @@ EntryMeshTextureFile kind:bss addr:0x0211d980
 @962 kind:bss addr:0x0211d988
 EntryMeshHandlers kind:bss addr:0x0211d994
 sEntryEntryBssTail kind:bss addr:0x0211d9ac
-data_ov075_0211d9bc kind:bss addr:0x0211d9bc ambiguous

@@ -5,22 +5,11 @@ sSuisouArea0ObjTable kind:data(any) addr:0x021111cc
 sSuisouObjTable kind:data(any) addr:0x021111d4
 sSuisouAreas kind:data(any) addr:0x021111dc
 sSuisouViews kind:data(any) addr:0x021111e8
-data_ov038_021111ec kind:data(any) addr:0x021111ec ambiguous
 sSuisouFog kind:data(any) addr:0x021111f8
-data_ov038_021111fc kind:data(any) addr:0x021111fc ambiguous
-data_ov038_02111204 kind:data(any) addr:0x02111204 ambiguous
 sSuisouArea0ObjSubTables kind:data(any) addr:0x02111208
-data_ov038_02111210 kind:data(any) addr:0x02111210 ambiguous
 sSuisouLevelInfo kind:data(any) addr:0x02111218 ambiguous
-data_ov038_02111228 kind:data(any) addr:0x02111228 ambiguous
 sSuisouArea0Objects kind:data(any) addr:0x02111234
-data_ov038_02111244 kind:data(any) addr:0x02111244 ambiguous
 sSuisouClps kind:data(any) addr:0x02111254
 sSuisouObjSubTables kind:data(any) addr:0x02111274
 sSuisouEntrances kind:data(any) addr:0x021112a4
-data_ov038_021112b0 kind:data(any) addr:0x021112b0 ambiguous
 sSuisouArea0SimpleObjects kind:data(any) addr:0x021112e4
-data_ov038_021113ac kind:data(any) addr:0x021113ac ambiguous
-data_ov038_021113b0 kind:data(any) addr:0x021113b0 ambiguous
-data_ov038_021113d0 kind:data(any) addr:0x021113d0 ambiguous
-data_ov038_02111438 kind:data(any) addr:0x02111438 ambiguous

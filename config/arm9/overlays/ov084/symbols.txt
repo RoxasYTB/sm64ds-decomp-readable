@@ -104,7 +104,6 @@ _Z17daPkn_c_classInitv kind:function(arm,size=0x64) addr:0x02130110
 sKuriboTumbleMaterialKeys kind:data(any) addr:0x02130174
 sKuriboEatenMaterialKeys kind:data(any) addr:0x02130178
 sKuriboEatenMaterialRecord kind:data(any) addr:0x0213018c
-data_ov084_021301b4 kind:data(any) addr:0x021301b4 ambiguous
 sKuriboTumbleMaterialRecord kind:data(any) addr:0x021301c8
 sHurtDamageByType kind:data(any) addr:0x02130204
 sHitHeightByType kind:data(any) addr:0x02130208

@@ -2,42 +2,18 @@ sKoopa2BossArea0TexAnimRotations kind:data(any) addr:0x021111a0
 sKoopa2BossArea0TexAnimScales kind:data(any) addr:0x021111a4
 sKoopa2BossArea0TexAnimMaterials kind:data(any) addr:0x021111a8
 sKoopa2BossArea0TexAnimTranslations kind:data(any) addr:0x021111c4
-data_ov046_021111ec kind:data(any) addr:0x021111ec ambiguous
-data_ov046_021111fc kind:data(any) addr:0x021111fc ambiguous
-data_ov046_02111204 kind:data(any) addr:0x02111204 ambiguous
-data_ov046_02111210 kind:data(any) addr:0x02111210 ambiguous
-data_ov046_02111218 kind:data(any) addr:0x02111218 ambiguous
-data_ov046_02111228 kind:data(any) addr:0x02111228 ambiguous
-data_ov046_02111244 kind:data(any) addr:0x02111244 ambiguous
-data_ov046_021112b0 kind:data(any) addr:0x021112b0 ambiguous
-data_ov046_021113ac kind:data(any) addr:0x021113ac ambiguous
-data_ov046_021113b0 kind:data(any) addr:0x021113b0 ambiguous
-data_ov046_021113d0 kind:data(any) addr:0x021113d0 ambiguous
-data_ov046_02111438 kind:data(any) addr:0x02111438 ambiguous
 sKoopa2BossMinimapTiles kind:data(any) addr:0x02111500
 sKoopa2BossArea0TexAnimMaterialName kind:data(any) addr:0x02111504
 sKoopa2BossFog kind:data(any) addr:0x0211150c
 sKoopa2BossObjTable kind:data(any) addr:0x02111514
 sKoopa2BossArea0ObjTable kind:data(any) addr:0x0211151c
-data_ov046_02111520 kind:data(any) addr:0x02111520 ambiguous
 sKoopa2BossArea0ObjSubTables kind:data(any) addr:0x02111524
 sKoopa2BossAreas kind:data(any) addr:0x0211152c
 sKoopa2BossViews kind:data(any) addr:0x02111538
-data_ov046_0211153c kind:data(any) addr:0x0211153c ambiguous
 sKoopa2BossArea0TexAnim kind:data(any) addr:0x02111548
-data_ov046_0211155c kind:data(any) addr:0x0211155c ambiguous
 sKoopa2BossLevelInfo kind:data(any) addr:0x02111560 ambiguous
 sKoopa2BossClps kind:data(any) addr:0x0211157c
 sKoopa2BossObjSubTables kind:data(any) addr:0x0211159c
 sKpa2BgClps kind:data(any) addr:0x021115bc ambiguous
 sKoopa2BossEntrances kind:data(any) addr:0x021115dc
-data_ov046_021115e0 kind:data(any) addr:0x021115e0 ambiguous
-data_ov046_021115e4 kind:data(any) addr:0x021115e4 ambiguous
-data_ov046_021115f4 kind:data(any) addr:0x021115f4 ambiguous
 sKoopa2BossArea0Objects kind:data(any) addr:0x0211161c
-data_ov046_02111624 kind:data(any) addr:0x02111624 ambiguous
-data_ov046_02111640 kind:data(any) addr:0x02111640 ambiguous
-data_ov046_02111660 kind:data(any) addr:0x02111660 ambiguous
-data_ov046_02111680 kind:data(any) addr:0x02111680 ambiguous
-data_ov046_021116a0 kind:data(any) addr:0x021116a0 ambiguous
-data_ov046_021116c0 kind:data(any) addr:0x021116c0 ambiguous

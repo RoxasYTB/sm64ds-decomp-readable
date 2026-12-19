@@ -45,7 +45,6 @@ sCastle1fArea4ObjTable kind:data(any) addr:0x021121dc
 sCastle1fArea5ObjSubTables kind:data(any) addr:0x021121e4
 sCastle1fObjTable kind:data(any) addr:0x021121ec
 sCastle1fArea2ObjSubTables kind:data(any) addr:0x021121f4
-data_ov010_021121f8 kind:data(any) addr:0x021121f8 ambiguous
 sCastle1fArea3ObjTable kind:data(any) addr:0x021121fc
 sCastle1fArea5ObjTable kind:data(any) addr:0x02112204
 sCastle1fArea7ObjTable kind:data(any) addr:0x0211220c
@@ -59,54 +58,26 @@ sCastle1fMinimapScales kind:data(any) addr:0x02112248
 sCastle1fArea6Objects kind:data(any) addr:0x02112258
 sCastle1fArea0ObjSubTables kind:data(any) addr:0x02112268
 sCastle1fArea7ObjSubTables kind:data(any) addr:0x02112278
-data_ov010_0211227c kind:data(any) addr:0x0211227c ambiguous
 sCastle1fPaths kind:data(any) addr:0x02112288
-data_ov010_02112294 kind:data(any) addr:0x02112294 ambiguous
 sCastle1fLevelInfo kind:data(any) addr:0x0211229c ambiguous
 sCastle1fArea4Objects kind:data(any) addr:0x021122b8
 sCastle1fArea0Objects kind:data(any) addr:0x021122d8
 sObjC1TrapClps kind:data(any) addr:0x021122f8
 sCastle1fArea0SimpleObjects kind:data(any) addr:0x02112318
-data_ov010_02112320 kind:data(any) addr:0x02112320 ambiguous
 sCastle1fArea2Objects kind:data(any) addr:0x02112338
 sCastle1fArea3Objects kind:data(any) addr:0x02112358
-data_ov010_02112368 kind:data(any) addr:0x02112368 ambiguous
 sCastle1fArea5Objects kind:data(any) addr:0x02112398
 sCastle1fObjSubTables kind:data(any) addr:0x021123d8
-data_ov010_021123e4 kind:data(any) addr:0x021123e4 ambiguous
-data_ov010_021123f4 kind:data(any) addr:0x021123f4 ambiguous
-data_ov010_02112404 kind:data(any) addr:0x02112404 ambiguous
-data_ov010_0211241c kind:data(any) addr:0x0211241c ambiguous
 sCastle1fArea1Objects kind:data(any) addr:0x02112420
-data_ov010_02112428 kind:data(any) addr:0x02112428 ambiguous
-data_ov010_02112434 kind:data(any) addr:0x02112434 ambiguous
-data_ov010_02112438 kind:data(any) addr:0x02112438 ambiguous
-data_ov010_0211244c kind:data(any) addr:0x0211244c ambiguous
-data_ov010_02112464 kind:data(any) addr:0x02112464 ambiguous
 sCastle1fArea7SimpleObjects kind:data(any) addr:0x02112470
-data_ov010_02112494 kind:data(any) addr:0x02112494 ambiguous
-data_ov010_021124ac kind:data(any) addr:0x021124ac ambiguous
 sCastle1fAreas kind:data(any) addr:0x021124c0
-data_ov010_021124c4 kind:data(any) addr:0x021124c4 ambiguous
-data_ov010_021124d4 kind:data(any) addr:0x021124d4 ambiguous
-data_ov010_021124ec kind:data(any) addr:0x021124ec ambiguous
-data_ov010_021124f8 kind:data(any) addr:0x021124f8 ambiguous
-data_ov010_021124fc kind:data(any) addr:0x021124fc ambiguous
 sCastle1fArea7Objects kind:data(any) addr:0x02112520
-data_ov010_02112530 kind:data(any) addr:0x02112530 ambiguous
-data_ov010_02112570 kind:data(any) addr:0x02112570 ambiguous
 sCastle1fViews kind:data(any) addr:0x02112580
-data_ov010_02112590 kind:data(any) addr:0x02112590 ambiguous
-data_ov010_021125cc kind:data(any) addr:0x021125cc ambiguous
-data_ov010_02112610 kind:data(any) addr:0x02112610 ambiguous
 sCastle1fDoors kind:data(any) addr:0x0211261c
 sCastle1fClps kind:data(any) addr:0x021126d0
 sCastle1fExits kind:data(any) addr:0x02112790
 sCastle1fPathNodes kind:data(any) addr:0x02112864
 sCastle1fEntrances kind:data(any) addr:0x02112948
-data_ov010_02112968 kind:data(any) addr:0x02112968 ambiguous
-data_ov010_021129b4 kind:data(any) addr:0x021129b4 ambiguous
-data_ov010_02112a6c kind:data(any) addr:0x02112a6c ambiguous
 @996 kind:data(any) addr:0x02112a78
 @995 kind:data(any) addr:0x02112a80
 @994 kind:data(any) addr:0x02112a88
@@ -130,8 +101,6 @@ data_ov010_02112c18 kind:data(any) addr:0x02112c18 ambiguous
 _ZTI14daObjC1Peach_c kind:data(any) addr:0x02112c24
 _ZTS14daObjC1Peach_c kind:data(any) addr:0x02112c30
 g_profile_C1_PEACH kind:data(any) addr:0x02112c44 ambiguous
-data_ov010_02112c4c kind:data(any) addr:0x02112c4c ambiguous
-data_ov010_02112c58 kind:data(any) addr:0x02112c58 ambiguous
 _ZTV14daObjC1Peach_c kind:data(any) addr:0x02112c68
 data_ov010_02112c88 kind:data(any) addr:0x02112c88 ambiguous
 data_ov010_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous

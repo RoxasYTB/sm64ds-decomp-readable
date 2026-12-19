@@ -39,7 +39,6 @@ sDesertPyArea0TexAnimRotations kind:data(any) addr:0x02112654
 sDesertPyArea0TexAnimScales kind:data(any) addr:0x02112658
 sDesertPyArea0TexAnimMaterials kind:data(any) addr:0x0211265c
 sDesertPyArea0TexAnimTranslations kind:data(any) addr:0x02112694
-data_ov025_02112968 kind:data(any) addr:0x02112968 ambiguous
 __sinit_d_a_dgr.cpp kind:function(arm,size=0x6c) addr:0x02112970
 __sinit_d_a_dkk.cpp kind:function(arm,size=0x68) addr:0x021129dc
 __sinit_d_a_obj_dp_brock.cpp kind:function(arm,size=0x68) addr:0x02112a44
@@ -57,27 +56,19 @@ sDesertPyMinimapScales kind:data(any) addr:0x02112b64
 sDesertPyMinimapTiles kind:data(any) addr:0x02112b6c
 sDesertPyArea0TexAnimMaterialName1 kind:data(any) addr:0x02112b74
 sDesertPyDoors kind:data(any) addr:0x02112b80
-data_ov025_02112b84 kind:data(any) addr:0x02112b84 ambiguous
 sDesertPyArea0TexAnimMaterialName0 kind:data(any) addr:0x02112b8c
 sDesertPyArea0Star3SimpleObjects kind:data(any) addr:0x02112b9c
-data_ov025_02112ba8 kind:data(any) addr:0x02112ba8 ambiguous
 sDesertPyArea1ObjSubTables kind:data(any) addr:0x02112bac
 sDesertPyAreas kind:data(any) addr:0x02112bbc
 sDesertPyArea0TexAnim kind:data(any) addr:0x02112bd4
-data_ov025_02112bdc kind:data(any) addr:0x02112bdc ambiguous
 sDesertPyLevelInfo kind:data(any) addr:0x02112bec ambiguous
 sIwanteClps2 kind:data(any) addr:0x02112c08 ambiguous
-data_ov025_02112c18 kind:data(any) addr:0x02112c18 ambiguous
 sDgrClps kind:data(any) addr:0x02112c28
-data_ov025_02112c44 kind:data(any) addr:0x02112c44 ambiguous
 sDesertPyArea0ObjSubTables kind:data(any) addr:0x02112c48
-data_ov025_02112c4c kind:data(any) addr:0x02112c4c ambiguous
-data_ov025_02112c58 kind:data(any) addr:0x02112c58 ambiguous
 sDesertPyArea1Objects kind:data(any) addr:0x02112c68
 sIwanteClps1 kind:data(any) addr:0x02112c88 ambiguous
 sIwanteClps4 kind:data(any) addr:0x02112ca8 ambiguous
 sIwanteClps0 kind:data(any) addr:0x02112cc8 ambiguous
-data_ov025_02112cd0 kind:data(any) addr:0x02112cd0 ambiguous
 sObjDpBrockClps kind:data(any) addr:0x02112ce8
 sDpLiftClps kind:data(any) addr:0x02112d08
 sDkkClps kind:data(any) addr:0x02112d28
@@ -86,31 +77,11 @@ sDesertPyArea0Star6SimpleObjects kind:data(any) addr:0x02112d68
 sDesertPyObjSubTables kind:data(any) addr:0x02112d98
 sDesertPyViews kind:data(any) addr:0x02112dd8
 sDesertPyEntrances kind:data(any) addr:0x02112e20
-data_ov025_02112e5c kind:data(any) addr:0x02112e5c ambiguous
 sDesertPyPaths kind:data(any) addr:0x02112e70
 sDesertPyPathNodes kind:data(any) addr:0x02112ef0
-data_ov025_02112f2c kind:data(any) addr:0x02112f2c ambiguous
-data_ov025_02112f58 kind:data(any) addr:0x02112f58 ambiguous
-data_ov025_02112f7c kind:data(any) addr:0x02112f7c ambiguous
-data_ov025_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
 sDesertPyArea0SimpleObjects kind:data(any) addr:0x02112fec
-data_ov025_02112ffc kind:data(any) addr:0x02112ffc ambiguous
-data_ov025_021130cc kind:data(any) addr:0x021130cc ambiguous
-data_ov025_021130d0 kind:data(any) addr:0x021130d0 ambiguous
 sDesertPyArea0Objects kind:data(any) addr:0x02113154
-data_ov025_02113228 kind:data(any) addr:0x02113228 ambiguous
-data_ov025_021132ec kind:data(any) addr:0x021132ec ambiguous
-data_ov025_02113344 kind:data(any) addr:0x02113344 ambiguous
-data_ov025_021133a8 kind:data(any) addr:0x021133a8 ambiguous
 sDesertPyClps kind:data(any) addr:0x02113404
-data_ov025_02113434 kind:data(any) addr:0x02113434 ambiguous
-data_ov025_02113518 kind:data(any) addr:0x02113518 ambiguous
-data_ov025_02113534 kind:data(any) addr:0x02113534 ambiguous
-data_ov025_02113554 kind:data(any) addr:0x02113554 ambiguous
-data_ov025_021135d4 kind:data(any) addr:0x021135d4 ambiguous
-data_ov025_021135f4 kind:data(any) addr:0x021135f4 ambiguous
-data_ov025_021136d4 kind:data(any) addr:0x021136d4 ambiguous
-data_ov025_021136f4 kind:data(any) addr:0x021136f4 ambiguous
 _ZTS7daDgr_c kind:data(any) addr:0x02113724
 _ZTI7daDgr_c kind:data(any) addr:0x02113730
 g_profile_DONGURU kind:data(any) addr:0x0211373c ambiguous
@@ -122,7 +93,6 @@ _ZTI11daDsnBase_c kind:data(any) addr:0x021137f8
 data_ov025_02113800 kind:data(any) addr:0x02113800 ambiguous
 _ZTS11daDsnBase_c kind:data(any) addr:0x02113804
 sDonkakuFileTable kind:data(any) addr:0x02113814
-data_ov025_02113820 kind:data(any) addr:0x02113820 ambiguous
 g_profile_DONKAKU kind:data(any) addr:0x0211382c ambiguous
 _ZTV7daDkk_c kind:data(any) addr:0x02113850
 data_ov025_021138a8 kind:data(any) addr:0x021138a8 ambiguous
@@ -132,7 +102,6 @@ _ZTI14daObjDpBrock_c kind:data(any) addr:0x021138d0
 data_ov025_021138d8 kind:data(any) addr:0x021138d8 ambiguous
 _ZTS14daObjDpBrock_c kind:data(any) addr:0x021138dc
 g_profile_DP_BROCK kind:data(any) addr:0x021138f0 ambiguous
-data_ov025_021138fc kind:data(any) addr:0x021138fc ambiguous
 _ZTV14daObjDpBrock_c kind:data(any) addr:0x02113914
 data_ov025_02113934 kind:data(any) addr:0x02113934 ambiguous
 data_ov025_02113980 kind:data(any) addr:0x02113980 ambiguous

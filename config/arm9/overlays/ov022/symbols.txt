@@ -74,26 +74,7 @@ _Z31daObj_volcanoCannon_c_classInitv kind:function(arm,size=0x38) addr:0x0211291
 sFireLandArea0TexAnimRotations kind:data(any) addr:0x02112950
 sFireLandArea0TexAnimScales kind:data(any) addr:0x02112954
 sFireLandArea0TexAnimMaterials kind:data(any) addr:0x02112958
-data_ov022_02112968 kind:data(any) addr:0x02112968 ambiguous
 sFireLandArea0TexAnimTranslations kind:data(any) addr:0x02112974
-data_ov022_021129b4 kind:data(any) addr:0x021129b4 ambiguous
-data_ov022_02112a6c kind:data(any) addr:0x02112a6c ambiguous
-data_ov022_02112aa4 kind:data(any) addr:0x02112aa4 ambiguous
-data_ov022_02112aa8 kind:data(any) addr:0x02112aa8 ambiguous
-data_ov022_02112ac0 kind:data(any) addr:0x02112ac0 ambiguous
-data_ov022_02112adc kind:data(any) addr:0x02112adc ambiguous
-data_ov022_02112b08 kind:data(any) addr:0x02112b08 ambiguous
-data_ov022_02112b84 kind:data(any) addr:0x02112b84 ambiguous
-data_ov022_02112ba8 kind:data(any) addr:0x02112ba8 ambiguous
-data_ov022_02112bdc kind:data(any) addr:0x02112bdc ambiguous
-data_ov022_02112bec kind:data(any) addr:0x02112bec ambiguous
-data_ov022_02112c08 kind:data(any) addr:0x02112c08 ambiguous
-data_ov022_02112c18 kind:data(any) addr:0x02112c18 ambiguous
-data_ov022_02112c44 kind:data(any) addr:0x02112c44 ambiguous
-data_ov022_02112c4c kind:data(any) addr:0x02112c4c ambiguous
-data_ov022_02112c58 kind:data(any) addr:0x02112c58 ambiguous
-data_ov022_02112c68 kind:data(any) addr:0x02112c68 ambiguous
-data_ov022_02112c88 kind:data(any) addr:0x02112c88 ambiguous
 sFlMarutaMaxRollDistance kind:data(any) addr:0x02112c98
 sFlMarutaResources kind:data(any) addr:0x02112c9c
 __sinit_d_a_obj_fl_ring.cpp kind:function(arm,size=0x6c) addr:0x02112ca8
@@ -139,56 +120,11 @@ sFireLandViews kind:data(any) addr:0x02113244
 sFireLandArea0Star7SimpleObjects kind:data(any) addr:0x02113260
 sFireLandClps kind:data(any) addr:0x02113298
 sFireLandEntrances kind:data(any) addr:0x021132d8
-data_ov022_021132ec kind:data(any) addr:0x021132ec ambiguous
 sFireLandArea0ObjSubTables kind:data(any) addr:0x02113318
-data_ov022_02113344 kind:data(any) addr:0x02113344 ambiguous
 sFireLandObjSubTables kind:data(any) addr:0x02113360
 sFireLandArea0SimpleObjects kind:data(any) addr:0x021133a8
-data_ov022_02113434 kind:data(any) addr:0x02113434 ambiguous
-data_ov022_02113518 kind:data(any) addr:0x02113518 ambiguous
-data_ov022_02113534 kind:data(any) addr:0x02113534 ambiguous
-data_ov022_02113554 kind:data(any) addr:0x02113554 ambiguous
-data_ov022_021135d4 kind:data(any) addr:0x021135d4 ambiguous
-data_ov022_021135f4 kind:data(any) addr:0x021135f4 ambiguous
-data_ov022_021136d4 kind:data(any) addr:0x021136d4 ambiguous
-data_ov022_021136f4 kind:data(any) addr:0x021136f4 ambiguous
 sFireLandArea0Objects kind:data(any) addr:0x021136f8
-data_ov022_0211373c kind:data(any) addr:0x0211373c ambiguous
-data_ov022_021137e4 kind:data(any) addr:0x021137e4 ambiguous
-data_ov022_021137f8 kind:data(any) addr:0x021137f8 ambiguous
-data_ov022_02113800 kind:data(any) addr:0x02113800 ambiguous
-data_ov022_02113804 kind:data(any) addr:0x02113804 ambiguous
-data_ov022_02113820 kind:data(any) addr:0x02113820 ambiguous
-data_ov022_0211382c kind:data(any) addr:0x0211382c ambiguous
-data_ov022_021138a8 kind:data(any) addr:0x021138a8 ambiguous
-data_ov022_021138bc kind:data(any) addr:0x021138bc ambiguous
-data_ov022_021138c4 kind:data(any) addr:0x021138c4 ambiguous
-data_ov022_021138d8 kind:data(any) addr:0x021138d8 ambiguous
-data_ov022_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov022_021138fc kind:data(any) addr:0x021138fc ambiguous
-data_ov022_02113934 kind:data(any) addr:0x02113934 ambiguous
-data_ov022_02113980 kind:data(any) addr:0x02113980 ambiguous
-data_ov022_02113998 kind:data(any) addr:0x02113998 ambiguous
-data_ov022_021139b0 kind:data(any) addr:0x021139b0 ambiguous
-data_ov022_021139f4 kind:data(any) addr:0x021139f4 ambiguous
-data_ov022_02113a00 kind:data(any) addr:0x02113a00 ambiguous
-data_ov022_02113a50 kind:data(any) addr:0x02113a50 ambiguous
-data_ov022_02113a74 kind:data(any) addr:0x02113a74 ambiguous
-data_ov022_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
-data_ov022_02113abc kind:data(any) addr:0x02113abc ambiguous
-data_ov022_02113b10 kind:data(any) addr:0x02113b10 ambiguous
-data_ov022_02113b2c kind:data(any) addr:0x02113b2c ambiguous
-data_ov022_02113b50 kind:data(any) addr:0x02113b50 ambiguous
-data_ov022_02113b7c kind:data(any) addr:0x02113b7c ambiguous
-data_ov022_02113b80 kind:data(any) addr:0x02113b80 ambiguous
-data_ov022_02113b90 kind:data(any) addr:0x02113b90 ambiguous
-data_ov022_02113c08 kind:data(any) addr:0x02113c08 ambiguous
-data_ov022_02113c14 kind:data(any) addr:0x02113c14 ambiguous
-data_ov022_02113c20 kind:data(any) addr:0x02113c20 ambiguous
-data_ov022_02113c28 kind:data(any) addr:0x02113c28 ambiguous
-data_ov022_02113c48 kind:data(any) addr:0x02113c48 ambiguous
 sFlRingFiles kind:data(any) addr:0x02113cc8
-data_ov022_02113ccc kind:data(any) addr:0x02113ccc ambiguous
 _ZTI14daObjFl_Ring_c kind:data(any) addr:0x02113cd4
 _ZTS14daObjFl_Ring_c kind:data(any) addr:0x02113ce0
 data_ov022_02113cec kind:data(any) addr:0x02113cec ambiguous
@@ -198,7 +134,6 @@ data_ov022_02113d30 kind:data(any) addr:0x02113d30 ambiguous
 data_ov022_02113d90 kind:data(any) addr:0x02113d90 ambiguous
 _ZTI16daObjFl_Koma_D_c kind:data(any) addr:0x02113d98
 sFlKomaDResources kind:data(any) addr:0x02113da4
-data_ov022_02113da8 kind:data(any) addr:0x02113da8 ambiguous
 _ZTS16daObjFl_Koma_D_c kind:data(any) addr:0x02113db0
 g_profile_FL_KOMA_D kind:data(any) addr:0x02113dc4 ambiguous
 _ZTV16daObjFl_Koma_D_c kind:data(any) addr:0x02113de8
@@ -224,7 +159,6 @@ data_ov022_021140b8 kind:data(any) addr:0x021140b8 ambiguous
 _ZTS17daObjFl_Ukiyuka_c kind:data(any) addr:0x021140c0
 sFlUkiyukaResources kind:data(any) addr:0x021140d4
 g_profile_FL_UKIYUKA kind:data(any) addr:0x021140ec ambiguous
-data_ov022_021140f8 kind:data(any) addr:0x021140f8 ambiguous
 g_profile_FL_UKIYUKA_L kind:data(any) addr:0x02114108 ambiguous
 _ZTV17daObjFl_Ukiyuka_c kind:data(any) addr:0x0211412c
 data_ov022_0211417c kind:data(any) addr:0x0211417c ambiguous
@@ -284,7 +218,6 @@ gFlUkiYukaModelFile kind:bss addr:0x021145e0
 FloatingFloorLllBig_ClsnFile kind:bss addr:0x02114618
 FloatingFloorLllBig_ModelFile kind:bss addr:0x02114620
 data_ov022_02114628 kind:bss addr:0x02114628
-data_ov022_0211462c kind:bss addr:0x0211462c ambiguous
 data_ov022_02114634 kind:bss addr:0x02114634
 gFlKuzureCollisionFile kind:bss addr:0x02114640
 gFlKuzureModelFile kind:bss addr:0x02114648

@@ -54,28 +54,11 @@ sWaterLandArea1TexAnimScales kind:data(any) addr:0x0211249c
 sWaterLandArea1TexAnimRotations kind:data(any) addr:0x021124a0
 sWhirlpoolBtaKeyScales kind:data(any) addr:0x021124a4
 sWaterLandArea0TexAnimMaterials kind:data(any) addr:0x021124ac
-data_ov026_021124c4 kind:data(any) addr:0x021124c4 ambiguous
-data_ov026_021124d4 kind:data(any) addr:0x021124d4 ambiguous
 sWhirlpoolBtaMaterials kind:data(any) addr:0x021124e4
-data_ov026_021124ec kind:data(any) addr:0x021124ec ambiguous
-data_ov026_021124f8 kind:data(any) addr:0x021124f8 ambiguous
-data_ov026_021124fc kind:data(any) addr:0x021124fc ambiguous
 sWaterLandArea1TexAnimMaterials kind:data(any) addr:0x0211251c
-data_ov026_02112530 kind:data(any) addr:0x02112530 ambiguous
 sWhirlpoolBtaKeyTranslations kind:data(any) addr:0x02112554
-data_ov026_02112570 kind:data(any) addr:0x02112570 ambiguous
-data_ov026_02112590 kind:data(any) addr:0x02112590 ambiguous
 sWaterLandArea0TexAnimTranslations kind:data(any) addr:0x021125cc
-data_ov026_02112610 kind:data(any) addr:0x02112610 ambiguous
 sWaterLandArea1TexAnimTranslations kind:data(any) addr:0x02112738
-data_ov026_02112968 kind:data(any) addr:0x02112968 ambiguous
-data_ov026_021129b4 kind:data(any) addr:0x021129b4 ambiguous
-data_ov026_02112a6c kind:data(any) addr:0x02112a6c ambiguous
-data_ov026_02112aa4 kind:data(any) addr:0x02112aa4 ambiguous
-data_ov026_02112aa8 kind:data(any) addr:0x02112aa8 ambiguous
-data_ov026_02112ac0 kind:data(any) addr:0x02112ac0 ambiguous
-data_ov026_02112adc kind:data(any) addr:0x02112adc ambiguous
-data_ov026_02112b08 kind:data(any) addr:0x02112b08 ambiguous
 __sinit_d_a_obj_wl_polelift.cpp kind:function(arm,size=0x40) addr:0x02112b7c
 __sinit_d_a_obj_wl_koopa_shutter.cpp kind:function(arm,size=0x6c) addr:0x02112bbc
 __sinit_d_a_obj_wl_submarine.cpp kind:function(arm,size=0x6c) addr:0x02112c28
@@ -100,7 +83,6 @@ sWaterLandArea0TexAnimMaterialName1 kind:data(any) addr:0x02112e20
 sWaterLandArea1TexAnimMaterialName1 kind:data(any) addr:0x02112e30
 sWaterLandArea0TexAnimMaterialName0 kind:data(any) addr:0x02112e40
 sWaterLandArea1TexAnimMaterialName0 kind:data(any) addr:0x02112e50
-data_ov026_02112e5c kind:data(any) addr:0x02112e5c ambiguous
 sWaterLandArea0Star6Objects kind:data(any) addr:0x02112e60
 sWaterLandArea0Star7Objects kind:data(any) addr:0x02112e70
 sWaterLandArea1Star3Objects kind:data(any) addr:0x02112e80
@@ -113,62 +95,22 @@ sWaterLandArea1ObjSubTables kind:data(any) addr:0x02112ee0
 sWaterLandArea0TexAnim kind:data(any) addr:0x02112ef8
 sWaterLandAreas kind:data(any) addr:0x02112f10
 sWaterLandArea1TexAnim kind:data(any) addr:0x02112f28
-data_ov026_02112f2c kind:data(any) addr:0x02112f2c ambiguous
 sWhirlpoolBta kind:data(any) addr:0x02112f40
 sWaterLandLevelInfo kind:data(any) addr:0x02112f58 ambiguous
 sObjWlKoopaShutterClps kind:data(any) addr:0x02112f74
-data_ov026_02112f7c kind:data(any) addr:0x02112f7c ambiguous
 sWaterLandArea0ObjSubTables kind:data(any) addr:0x02112f94
-data_ov026_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
 sObjWlSubmarineClps kind:data(any) addr:0x02112fd4
-data_ov026_02112ffc kind:data(any) addr:0x02112ffc ambiguous
 sWaterLandObjSubTables kind:data(any) addr:0x02113014
 sWaterLandEntrances kind:data(any) addr:0x0211305c
 sWaterLandPaths kind:data(any) addr:0x021130ac
-data_ov026_021130cc kind:data(any) addr:0x021130cc ambiguous
-data_ov026_021130d0 kind:data(any) addr:0x021130d0 ambiguous
 sWaterLandClps kind:data(any) addr:0x02113100
 sWaterLandPathNodes kind:data(any) addr:0x021131a0
-data_ov026_02113228 kind:data(any) addr:0x02113228 ambiguous
 sWaterLandArea0Objects kind:data(any) addr:0x021132b0
-data_ov026_021132ec kind:data(any) addr:0x021132ec ambiguous
-data_ov026_02113344 kind:data(any) addr:0x02113344 ambiguous
-data_ov026_021133a8 kind:data(any) addr:0x021133a8 ambiguous
-data_ov026_02113434 kind:data(any) addr:0x02113434 ambiguous
 sWaterLandArea1SimpleObjects kind:data(any) addr:0x02113450
-data_ov026_02113518 kind:data(any) addr:0x02113518 ambiguous
-data_ov026_02113534 kind:data(any) addr:0x02113534 ambiguous
-data_ov026_02113554 kind:data(any) addr:0x02113554 ambiguous
-data_ov026_021135d4 kind:data(any) addr:0x021135d4 ambiguous
-data_ov026_021135f4 kind:data(any) addr:0x021135f4 ambiguous
 sWaterLandArea0SimpleObjects kind:data(any) addr:0x02113600
-data_ov026_021136d4 kind:data(any) addr:0x021136d4 ambiguous
-data_ov026_021136f4 kind:data(any) addr:0x021136f4 ambiguous
-data_ov026_0211373c kind:data(any) addr:0x0211373c ambiguous
 sWaterLandArea1Objects kind:data(any) addr:0x021137c0
-data_ov026_021137e4 kind:data(any) addr:0x021137e4 ambiguous
-data_ov026_021137f8 kind:data(any) addr:0x021137f8 ambiguous
-data_ov026_02113800 kind:data(any) addr:0x02113800 ambiguous
-data_ov026_02113804 kind:data(any) addr:0x02113804 ambiguous
-data_ov026_02113820 kind:data(any) addr:0x02113820 ambiguous
-data_ov026_0211382c kind:data(any) addr:0x0211382c ambiguous
-data_ov026_021138a8 kind:data(any) addr:0x021138a8 ambiguous
-data_ov026_021138bc kind:data(any) addr:0x021138bc ambiguous
-data_ov026_021138c4 kind:data(any) addr:0x021138c4 ambiguous
-data_ov026_021138d8 kind:data(any) addr:0x021138d8 ambiguous
-data_ov026_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov026_021138fc kind:data(any) addr:0x021138fc ambiguous
-data_ov026_02113934 kind:data(any) addr:0x02113934 ambiguous
-data_ov026_02113980 kind:data(any) addr:0x02113980 ambiguous
-data_ov026_02113998 kind:data(any) addr:0x02113998 ambiguous
-data_ov026_021139b0 kind:data(any) addr:0x021139b0 ambiguous
-data_ov026_021139f4 kind:data(any) addr:0x021139f4 ambiguous
-data_ov026_02113a00 kind:data(any) addr:0x02113a00 ambiguous
-data_ov026_02113a50 kind:data(any) addr:0x02113a50 ambiguous
-data_ov026_02113a74 kind:data(any) addr:0x02113a74 ambiguous
 _ZTI17daObjWlPolelift_c kind:data(any) addr:0x02113a90
 sWlPoleliftColliderOffset kind:data(any) addr:0x02113a9c
-data_ov026_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
 _ZTS17daObjWlPolelift_c kind:data(any) addr:0x02113aa8
 g_profile_WL_POLELIFT kind:data(any) addr:0x02113abc ambiguous
 _ZTV17daObjWlPolelift_c kind:data(any) addr:0x02113ae0
@@ -179,7 +121,6 @@ _ZTI21daObjWlKoopaShutter_c kind:data(any) addr:0x02113b5c
 _ZTS21daObjWlKoopaShutter_c kind:data(any) addr:0x02113b68
 data_ov026_02113b7c kind:data(any) addr:0x02113b7c ambiguous
 g_profile_WL_KOOPA_SHUTTER kind:data(any) addr:0x02113b80 ambiguous
-data_ov026_02113b90 kind:data(any) addr:0x02113b90 ambiguous
 _ZTV21daObjWlKoopaShutter_c kind:data(any) addr:0x02113ba4
 data_ov026_02113c08 kind:data(any) addr:0x02113c08 ambiguous
 data_ov026_02113c14 kind:data(any) addr:0x02113c14 ambiguous

@@ -3166,8 +3166,6 @@ data_02082314 kind:data(any) addr:0x02082314
 data_02082414 kind:data(any) addr:0x02082414
 data_02082614 kind:data(any) addr:0x02082614
 data_02082714 kind:data(any) addr:0x02082714
-data_02082a34 kind:data(any) addr:0x02082a34
-data_02083620 kind:data(any) addr:0x02083620
 FX_AtanTable_ kind:data(any) addr:0x02086214
 sTexPlttStartAddrTable kind:data(any) addr:0x02086314
 sTexStartAddrTable kind:data(any) addr:0x02086324

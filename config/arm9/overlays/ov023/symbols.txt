@@ -11,46 +11,24 @@ sFireMtArea0TexAnimRotations kind:data(any) addr:0x02111760
 sFireMtArea0TexAnimScales kind:data(any) addr:0x02111764
 sFireMtArea0TexAnimMaterials kind:data(any) addr:0x02111768
 sFireMtArea0TexAnimTranslations kind:data(any) addr:0x02111784
-data_ov023_02111834 kind:data(any) addr:0x02111834 ambiguous
-data_ov023_02111844 kind:data(any) addr:0x02111844 ambiguous
-data_ov023_0211190c kind:data(any) addr:0x0211190c ambiguous
-data_ov023_02111928 kind:data(any) addr:0x02111928 ambiguous
-data_ov023_0211192c kind:data(any) addr:0x0211192c ambiguous
-data_ov023_02111944 kind:data(any) addr:0x02111944 ambiguous
-data_ov023_02111960 kind:data(any) addr:0x02111960 ambiguous
-data_ov023_02111994 kind:data(any) addr:0x02111994 ambiguous
-data_ov023_02111a4c kind:data(any) addr:0x02111a4c ambiguous
-data_ov023_02111a58 kind:data(any) addr:0x02111a58 ambiguous
-data_ov023_02111a78 kind:data(any) addr:0x02111a78 ambiguous
 __sinit_d_a_obj_fm_battan.cpp kind:function(arm,size=0x6c) addr:0x02111aa8
 .p__sinit_d_a_obj_fm_battan.cpp kind:data(word) addr:0x02111b14
 sFireMtMinimapTiles kind:data(any) addr:0x02111b20
 sFireMtStarCamera kind:data(any) addr:0x02111b24
 sFireMtArea0ObjTable kind:data(any) addr:0x02111b28
 sFireMtArea0TexAnimMaterialName kind:data(any) addr:0x02111b30
-data_ov023_02111b34 kind:data(any) addr:0x02111b34 ambiguous
 sFireMtObjTable kind:data(any) addr:0x02111b38
 sFireMtFog kind:data(any) addr:0x02111b40
-data_ov023_02111b44 kind:data(any) addr:0x02111b44 ambiguous
 sFireMtAreas kind:data(any) addr:0x02111b48
 sFireMtPaths kind:data(any) addr:0x02111b54
 sFireMtArea0ObjSubTables kind:data(any) addr:0x02111b60
-data_ov023_02111b64 kind:data(any) addr:0x02111b64 ambiguous
-data_ov023_02111b68 kind:data(any) addr:0x02111b68 ambiguous
-data_ov023_02111b6c kind:data(any) addr:0x02111b6c ambiguous
 sFireMtArea0TexAnim kind:data(any) addr:0x02111b70
-data_ov023_02111b74 kind:data(any) addr:0x02111b74 ambiguous
 sFireMtLevelInfo kind:data(any) addr:0x02111b88 ambiguous
 sFireMtViews kind:data(any) addr:0x02111ba4
 sFireMtObjSubTables kind:data(any) addr:0x02111bc0
-data_ov023_02111bd4 kind:data(any) addr:0x02111bd4 ambiguous
-data_ov023_02111be0 kind:data(any) addr:0x02111be0 ambiguous
 sFireMtEntrances kind:data(any) addr:0x02111bf8
-data_ov023_02111c20 kind:data(any) addr:0x02111c20 ambiguous
 sFireMtClps kind:data(any) addr:0x02111c38
-data_ov023_02111c54 kind:data(any) addr:0x02111c54 ambiguous
 sFireMtPathNodes kind:data(any) addr:0x02111c98
-data_ov023_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
 sFireMtArea0SimpleObjects kind:data(any) addr:0x02111d30
 sFireMtArea0Objects kind:data(any) addr:0x02111e10
 _ZTI16daObjFm_Battan_c kind:data(any) addr:0x02111fa0

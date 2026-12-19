@@ -60,14 +60,7 @@ _Z25daObjWc_Obj04_c_classInitv kind:function(arm,size=0x38) addr:0x02112964
 sObjWcMizuTexAnimRotations kind:data(any) addr:0x0211299c
 sObjWcMizuTexAnimScales kind:data(any) addr:0x021129a0
 sObjWcMizuTexAnimMaterials kind:data(any) addr:0x021129a4
-data_ov029_021129b4 kind:data(any) addr:0x021129b4 ambiguous
 sObjWcMizuTexAnimTranslations kind:data(any) addr:0x021129c0
-data_ov029_02112a6c kind:data(any) addr:0x02112a6c ambiguous
-data_ov029_02112aa4 kind:data(any) addr:0x02112aa4 ambiguous
-data_ov029_02112aa8 kind:data(any) addr:0x02112aa8 ambiguous
-data_ov029_02112ac0 kind:data(any) addr:0x02112ac0 ambiguous
-data_ov029_02112adc kind:data(any) addr:0x02112adc ambiguous
-data_ov029_02112b08 kind:data(any) addr:0x02112b08 ambiguous
 sWcMizuWaterLevels kind:data(any) addr:0x02112b2c
 __sinit_d_a_obj_wc_obj01.cpp kind:function(arm,size=0x6c) addr:0x02112b38
 __sinit_d_a_obj_wc_obj02.cpp kind:function(arm,size=0x6c) addr:0x02112ba4
@@ -98,19 +91,16 @@ sWaterCityTeleportSources kind:data(any) addr:0x02112ef8
 sWaterCityArea0Star1Objects kind:data(any) addr:0x02112f08
 sWaterCityArea0Star6Objects kind:data(any) addr:0x02112f18
 sWaterCityArea0Star4Objects kind:data(any) addr:0x02112f28
-data_ov029_02112f2c kind:data(any) addr:0x02112f2c ambiguous
 sWaterCityArea0Star3Objects kind:data(any) addr:0x02112f38
 sWaterCityArea0Star5Objects kind:data(any) addr:0x02112f48
 sWaterCityArea0Star7Objects kind:data(any) addr:0x02112f58
 sWaterCityArea0Star2Objects kind:data(any) addr:0x02112f68
 sWaterCityTeleportDests kind:data(any) addr:0x02112f78
-data_ov029_02112f7c kind:data(any) addr:0x02112f7c ambiguous
 sWaterCityArea1ObjSubTables kind:data(any) addr:0x02112f88
 sWaterCityAreas kind:data(any) addr:0x02112fa0
 sObjWcMizuTexAnim kind:data(any) addr:0x02112fb8
 sWaterCityLevelInfo kind:data(any) addr:0x02112fd0 ambiguous
 sObjWcMizuClps kind:data(any) addr:0x02112fec
-data_ov029_02112ffc kind:data(any) addr:0x02112ffc ambiguous
 sObjWcObj01Clps kind:data(any) addr:0x0211300c
 sObjWcObj02Clps kind:data(any) addr:0x0211302c
 sObjWcObj04Clps kind:data(any) addr:0x0211304c
@@ -118,76 +108,30 @@ sObjWcObj05Clps kind:data(any) addr:0x0211306c
 sObjWcObj06Clps kind:data(any) addr:0x0211308c
 sObjWcObj07Clps kind:data(any) addr:0x021130ac
 sWaterCityArea0Star7SimpleObjects kind:data(any) addr:0x021130cc
-data_ov029_021130d0 kind:data(any) addr:0x021130d0 ambiguous
 sWaterCityViews kind:data(any) addr:0x021130fc
 sWaterCityEntrances kind:data(any) addr:0x02113134
 sWaterCityObjSubTables kind:data(any) addr:0x02113174
 sWaterCityArea0ObjSubTables kind:data(any) addr:0x021131b4
 sWaterCityClps kind:data(any) addr:0x02113204
-data_ov029_02113228 kind:data(any) addr:0x02113228 ambiguous
 sWaterCityArea0SimpleObjects kind:data(any) addr:0x021132c4
-data_ov029_021132ec kind:data(any) addr:0x021132ec ambiguous
-data_ov029_02113344 kind:data(any) addr:0x02113344 ambiguous
-data_ov029_021133a8 kind:data(any) addr:0x021133a8 ambiguous
 sWaterCityArea1SimpleObjects kind:data(any) addr:0x021133d4
-data_ov029_02113434 kind:data(any) addr:0x02113434 ambiguous
 sWaterCityArea1Objects kind:data(any) addr:0x021134ec
-data_ov029_02113518 kind:data(any) addr:0x02113518 ambiguous
-data_ov029_02113534 kind:data(any) addr:0x02113534 ambiguous
-data_ov029_02113554 kind:data(any) addr:0x02113554 ambiguous
-data_ov029_021135d4 kind:data(any) addr:0x021135d4 ambiguous
-data_ov029_021135f4 kind:data(any) addr:0x021135f4 ambiguous
 sWaterCityArea0Objects kind:data(any) addr:0x021136cc
-data_ov029_021136d4 kind:data(any) addr:0x021136d4 ambiguous
-data_ov029_021136f4 kind:data(any) addr:0x021136f4 ambiguous
-data_ov029_0211373c kind:data(any) addr:0x0211373c ambiguous
-data_ov029_021137e4 kind:data(any) addr:0x021137e4 ambiguous
-data_ov029_021137f8 kind:data(any) addr:0x021137f8 ambiguous
-data_ov029_02113800 kind:data(any) addr:0x02113800 ambiguous
-data_ov029_02113804 kind:data(any) addr:0x02113804 ambiguous
-data_ov029_02113820 kind:data(any) addr:0x02113820 ambiguous
-data_ov029_0211382c kind:data(any) addr:0x0211382c ambiguous
-data_ov029_021138a8 kind:data(any) addr:0x021138a8 ambiguous
-data_ov029_021138bc kind:data(any) addr:0x021138bc ambiguous
-data_ov029_021138c4 kind:data(any) addr:0x021138c4 ambiguous
-data_ov029_021138d8 kind:data(any) addr:0x021138d8 ambiguous
-data_ov029_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov029_021138fc kind:data(any) addr:0x021138fc ambiguous
-data_ov029_02113934 kind:data(any) addr:0x02113934 ambiguous
-data_ov029_02113980 kind:data(any) addr:0x02113980 ambiguous
-data_ov029_02113998 kind:data(any) addr:0x02113998 ambiguous
-data_ov029_021139b0 kind:data(any) addr:0x021139b0 ambiguous
-data_ov029_021139f4 kind:data(any) addr:0x021139f4 ambiguous
-data_ov029_02113a00 kind:data(any) addr:0x02113a00 ambiguous
-data_ov029_02113a50 kind:data(any) addr:0x02113a50 ambiguous
-data_ov029_02113a74 kind:data(any) addr:0x02113a74 ambiguous
-data_ov029_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
-data_ov029_02113abc kind:data(any) addr:0x02113abc ambiguous
-data_ov029_02113b10 kind:data(any) addr:0x02113b10 ambiguous
-data_ov029_02113b2c kind:data(any) addr:0x02113b2c ambiguous
-data_ov029_02113b50 kind:data(any) addr:0x02113b50 ambiguous
-data_ov029_02113b7c kind:data(any) addr:0x02113b7c ambiguous
-data_ov029_02113b80 kind:data(any) addr:0x02113b80 ambiguous
-data_ov029_02113b90 kind:data(any) addr:0x02113b90 ambiguous
 _ZTI14daObjWcObj01_c kind:data(any) addr:0x02113bdc
 sWcObj01Resources kind:data(any) addr:0x02113be8
 _ZTS14daObjWcObj01_c kind:data(any) addr:0x02113bf4
 g_profile_WC_OBJ01 kind:data(any) addr:0x02113c08 ambiguous
-data_ov029_02113c14 kind:data(any) addr:0x02113c14 ambiguous
-data_ov029_02113c20 kind:data(any) addr:0x02113c20 ambiguous
 _ZTV14daObjWcObj01_c kind:data(any) addr:0x02113c2c
 data_ov029_02113c48 kind:data(any) addr:0x02113c48 ambiguous
 _ZTI15daObjWc_Obj02_c kind:data(any) addr:0x02113cac
 _ZTS15daObjWc_Obj02_c kind:data(any) addr:0x02113cb8
 g_profile_WC_OBJ02 kind:data(any) addr:0x02113ccc ambiguous
-data_ov029_02113cd4 kind:data(any) addr:0x02113cd4 ambiguous
 _ZTV15daObjWc_Obj02_c kind:data(any) addr:0x02113cf0
 data_ov029_02113cf4 kind:data(any) addr:0x02113cf4 ambiguous
 data_ov029_02113d30 kind:data(any) addr:0x02113d30 ambiguous
 _ZTI15daObjWc_Obj03_c kind:data(any) addr:0x02113d70
 _ZTS15daObjWc_Obj03_c kind:data(any) addr:0x02113d7c
 g_profile_WC_OBJ03 kind:data(any) addr:0x02113d90 ambiguous
-data_ov029_02113da8 kind:data(any) addr:0x02113da8 ambiguous
 _ZTV15daObjWc_Obj03_c kind:data(any) addr:0x02113db4
 data_ov029_02113dc4 kind:data(any) addr:0x02113dc4 ambiguous
 data_ov029_02113e00 kind:data(any) addr:0x02113e00 ambiguous
@@ -253,4 +197,3 @@ gWcObj04ModelFile kind:bss addr:0x0211432c
 @403 kind:bss addr:0x02114334
 @402 kind:bss addr:0x02114340
 sWcObj04BssTail kind:bss addr:0x0211434c ambiguous
-data_ov029_02114350 kind:bss addr:0x02114350 ambiguous

@@ -76,10 +76,6 @@ sBattanKingMapArea0TexAnimRotations kind:data(any) addr:0x02112e0c
 sBattanKingMapArea0TexAnimScales kind:data(any) addr:0x02112e10
 sBattanKingMapArea0TexAnimMaterials kind:data(any) addr:0x02112e14
 sBattanKingMapArea0TexAnimTranslations kind:data(any) addr:0x02112e30
-data_ov015_02112e5c kind:data(any) addr:0x02112e5c ambiguous
-data_ov015_02112f2c kind:data(any) addr:0x02112f2c ambiguous
-data_ov015_02112f58 kind:data(any) addr:0x02112f58 ambiguous
-data_ov015_02112f7c kind:data(any) addr:0x02112f7c ambiguous
 __sinit_d_a_obj_bk_billboard.cpp kind:function(arm,size=0x40) addr:0x02112f9c
 __sinit_d_a_obj_bk_botaosi.cpp kind:function(arm,size=0x6c) addr:0x02112fdc
 __sinit_d_a_obj_bk_dossunbar.cpp kind:function(arm,size=0x21c) addr:0x02113048
@@ -127,74 +123,17 @@ sObjBkFallBlockClps kind:data(any) addr:0x021136b4
 sBkKabe00ClpsBlock kind:data(any) addr:0x021136d4 ambiguous
 sBkTowerClpsBlock kind:data(any) addr:0x021136f4 ambiguous
 sBattanKingMapArea0Star5Objects kind:data(any) addr:0x02113714
-data_ov015_0211373c kind:data(any) addr:0x0211373c ambiguous
 sBattanKingMapArea0Star6Objects kind:data(any) addr:0x02113744
 sBattanKingMapArea0Star7Objects kind:data(any) addr:0x02113774
 sBattanKingMapArea0Star3Objects kind:data(any) addr:0x021137a4
 sBattanKingMapObjSubTables kind:data(any) addr:0x021137d4
-data_ov015_021137e4 kind:data(any) addr:0x021137e4 ambiguous
-data_ov015_021137f8 kind:data(any) addr:0x021137f8 ambiguous
-data_ov015_02113800 kind:data(any) addr:0x02113800 ambiguous
 sBattanKingMapEntrances kind:data(any) addr:0x02113804
-data_ov015_02113820 kind:data(any) addr:0x02113820 ambiguous
-data_ov015_0211382c kind:data(any) addr:0x0211382c ambiguous
 sBattanKingMapArea0Star4Objects kind:data(any) addr:0x02113844
 sBattanKingMapViews kind:data(any) addr:0x02113884
-data_ov015_021138a8 kind:data(any) addr:0x021138a8 ambiguous
-data_ov015_021138bc kind:data(any) addr:0x021138bc ambiguous
-data_ov015_021138c4 kind:data(any) addr:0x021138c4 ambiguous
-data_ov015_021138d8 kind:data(any) addr:0x021138d8 ambiguous
 sBattanKingMapArea0ObjSubTables kind:data(any) addr:0x021138e8
-data_ov015_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov015_021138fc kind:data(any) addr:0x021138fc ambiguous
-data_ov015_02113934 kind:data(any) addr:0x02113934 ambiguous
 sBattanKingMapClps kind:data(any) addr:0x02113968
-data_ov015_02113980 kind:data(any) addr:0x02113980 ambiguous
-data_ov015_02113998 kind:data(any) addr:0x02113998 ambiguous
-data_ov015_021139b0 kind:data(any) addr:0x021139b0 ambiguous
-data_ov015_021139f4 kind:data(any) addr:0x021139f4 ambiguous
-data_ov015_02113a00 kind:data(any) addr:0x02113a00 ambiguous
-data_ov015_02113a50 kind:data(any) addr:0x02113a50 ambiguous
-data_ov015_02113a74 kind:data(any) addr:0x02113a74 ambiguous
-data_ov015_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
 sBattanKingMapArea0SimpleObjects kind:data(any) addr:0x02113aa8
-data_ov015_02113abc kind:data(any) addr:0x02113abc ambiguous
-data_ov015_02113b10 kind:data(any) addr:0x02113b10 ambiguous
-data_ov015_02113b2c kind:data(any) addr:0x02113b2c ambiguous
-data_ov015_02113b50 kind:data(any) addr:0x02113b50 ambiguous
-data_ov015_02113b7c kind:data(any) addr:0x02113b7c ambiguous
-data_ov015_02113b80 kind:data(any) addr:0x02113b80 ambiguous
-data_ov015_02113b90 kind:data(any) addr:0x02113b90 ambiguous
-data_ov015_02113c08 kind:data(any) addr:0x02113c08 ambiguous
-data_ov015_02113c14 kind:data(any) addr:0x02113c14 ambiguous
-data_ov015_02113c20 kind:data(any) addr:0x02113c20 ambiguous
-data_ov015_02113c28 kind:data(any) addr:0x02113c28 ambiguous
-data_ov015_02113c48 kind:data(any) addr:0x02113c48 ambiguous
-data_ov015_02113ccc kind:data(any) addr:0x02113ccc ambiguous
-data_ov015_02113cd4 kind:data(any) addr:0x02113cd4 ambiguous
-data_ov015_02113cec kind:data(any) addr:0x02113cec ambiguous
-data_ov015_02113cf4 kind:data(any) addr:0x02113cf4 ambiguous
-data_ov015_02113d30 kind:data(any) addr:0x02113d30 ambiguous
 sBattanKingMapArea0Objects kind:data(any) addr:0x02113d58
-data_ov015_02113d90 kind:data(any) addr:0x02113d90 ambiguous
-data_ov015_02113da8 kind:data(any) addr:0x02113da8 ambiguous
-data_ov015_02113dc4 kind:data(any) addr:0x02113dc4 ambiguous
-data_ov015_02113e00 kind:data(any) addr:0x02113e00 ambiguous
-data_ov015_02113e50 kind:data(any) addr:0x02113e50 ambiguous
-data_ov015_02113e6c kind:data(any) addr:0x02113e6c ambiguous
-data_ov015_02113e88 kind:data(any) addr:0x02113e88 ambiguous
-data_ov015_02113f20 kind:data(any) addr:0x02113f20 ambiguous
-data_ov015_02113f4c kind:data(any) addr:0x02113f4c ambiguous
-data_ov015_02113f78 kind:data(any) addr:0x02113f78 ambiguous
-data_ov015_02113ff4 kind:data(any) addr:0x02113ff4 ambiguous
-data_ov015_02114010 kind:data(any) addr:0x02114010 ambiguous
-data_ov015_021140b8 kind:data(any) addr:0x021140b8 ambiguous
-data_ov015_021140ec kind:data(any) addr:0x021140ec ambiguous
-data_ov015_021140f8 kind:data(any) addr:0x021140f8 ambiguous
-data_ov015_02114108 kind:data(any) addr:0x02114108 ambiguous
-data_ov015_0211417c kind:data(any) addr:0x0211417c ambiguous
-data_ov015_021141cc kind:data(any) addr:0x021141cc ambiguous
-data_ov015_021142a0 kind:data(any) addr:0x021142a0 ambiguous
 _ZTI18daObjBkBillboard_c kind:data(any) addr:0x02114318
 _ZTS18daObjBkBillboard_c kind:data(any) addr:0x02114324
 g_profile_BK_BILLBOARD kind:data(any) addr:0x0211433c ambiguous
@@ -276,9 +215,6 @@ gBkDossunbarLModelFile kind:bss addr:0x021149b4
 @940 kind:bss addr:0x021149d4
 @943 kind:bss addr:0x021149e0
 sBkDossunbarExecuteStates kind:bss addr:0x021149ec
-data_ov015_021149f0 kind:bss addr:0x021149f0 ambiguous
-data_ov015_021149fc kind:bss addr:0x021149fc ambiguous
-data_ov015_02114a18 kind:bss addr:0x02114a18 ambiguous
 sBkDossunbarEnterStates kind:bss addr:0x02114a24
 gBkLift01CollisionFile kind:bss addr:0x02114a5c
 gBkLift01ModelFile kind:bss addr:0x02114a64

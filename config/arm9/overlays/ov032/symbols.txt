@@ -43,19 +43,7 @@ sObjTdWaterTexAnimScales kind:data(any) addr:0x021128fc
 sTibiDekaDArea0TexAnimMaterials kind:data(any) addr:0x02112900
 sObjTdWaterTexAnimMaterials kind:data(any) addr:0x0211291c
 sTibiDekaDArea0TexAnimTranslations kind:data(any) addr:0x02112938
-data_ov032_02112968 kind:data(any) addr:0x02112968 ambiguous
-data_ov032_021129b4 kind:data(any) addr:0x021129b4 ambiguous
-data_ov032_02112a6c kind:data(any) addr:0x02112a6c ambiguous
 sObjTdWaterTexAnimTranslations kind:data(any) addr:0x02112aa4
-data_ov032_02112aa8 kind:data(any) addr:0x02112aa8 ambiguous
-data_ov032_02112ac0 kind:data(any) addr:0x02112ac0 ambiguous
-data_ov032_02112adc kind:data(any) addr:0x02112adc ambiguous
-data_ov032_02112b08 kind:data(any) addr:0x02112b08 ambiguous
-data_ov032_02112b84 kind:data(any) addr:0x02112b84 ambiguous
-data_ov032_02112ba8 kind:data(any) addr:0x02112ba8 ambiguous
-data_ov032_02112bdc kind:data(any) addr:0x02112bdc ambiguous
-data_ov032_02112bec kind:data(any) addr:0x02112bec ambiguous
-data_ov032_02112c08 kind:data(any) addr:0x02112c08 ambiguous
 __sinit_d_a_bakubaku.cpp kind:function(arm,size=0x1ac) addr:0x02112c10
 __sinit_d_a_obj_td_futa.cpp kind:function(arm,size=0x6c) addr:0x02112dbc
 __sinit_d_a_obj_td_water.cpp kind:function(arm,size=0x6c) addr:0x02112e28
@@ -73,41 +61,22 @@ sTibiDekaDArea0Star4Objects kind:data(any) addr:0x02112ef4
 sTibiDekaDArea0Star5Objects kind:data(any) addr:0x02112f04
 sTibiDekaDArea0Star6Objects kind:data(any) addr:0x02112f14
 sTibiDekaDArea0Star7Objects kind:data(any) addr:0x02112f24
-data_ov032_02112f2c kind:data(any) addr:0x02112f2c ambiguous
 sTibiDekaDArea0TexAnim kind:data(any) addr:0x02112f34
 sTibiDekaDPaths kind:data(any) addr:0x02112f4c
-data_ov032_02112f58 kind:data(any) addr:0x02112f58 ambiguous
 sObjTdWaterTexAnim kind:data(any) addr:0x02112f64
 sTibiDekaDLevelInfo kind:data(any) addr:0x02112f7c ambiguous
 sObjTdFutaClps kind:data(any) addr:0x02112f98
 sObjTdWaterClps kind:data(any) addr:0x02112fb8
-data_ov032_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
 sTibiDekaDArea0Star3Objects kind:data(any) addr:0x02112fd8
-data_ov032_02112ffc kind:data(any) addr:0x02112ffc ambiguous
 sTibiDekaDArea0ObjSubTables kind:data(any) addr:0x02113008
 sTibiDekaDObjSubTables kind:data(any) addr:0x02113040
 sTibiDekaDExits kind:data(any) addr:0x02113080
 sTibiDekaDViews kind:data(any) addr:0x021130c8
-data_ov032_021130cc kind:data(any) addr:0x021130cc ambiguous
-data_ov032_021130d0 kind:data(any) addr:0x021130d0 ambiguous
 sTibiDekaDEntrances kind:data(any) addr:0x02113148
 sTibiDekaDPathNodes kind:data(any) addr:0x021131c8
-data_ov032_02113228 kind:data(any) addr:0x02113228 ambiguous
 sTibiDekaDClps kind:data(any) addr:0x0211326c
-data_ov032_021132ec kind:data(any) addr:0x021132ec ambiguous
-data_ov032_02113344 kind:data(any) addr:0x02113344 ambiguous
 sTibiDekaDArea0SimpleObjects kind:data(any) addr:0x0211336c
-data_ov032_021133a8 kind:data(any) addr:0x021133a8 ambiguous
-data_ov032_02113434 kind:data(any) addr:0x02113434 ambiguous
 sTibiDekaDArea0Objects kind:data(any) addr:0x0211346c
-data_ov032_02113518 kind:data(any) addr:0x02113518 ambiguous
-data_ov032_02113534 kind:data(any) addr:0x02113534 ambiguous
-data_ov032_02113554 kind:data(any) addr:0x02113554 ambiguous
-data_ov032_021135d4 kind:data(any) addr:0x021135d4 ambiguous
-data_ov032_021135f4 kind:data(any) addr:0x021135f4 ambiguous
-data_ov032_021136d4 kind:data(any) addr:0x021136d4 ambiguous
-data_ov032_021136f4 kind:data(any) addr:0x021136f4 ambiguous
-data_ov032_0211373c kind:data(any) addr:0x0211373c ambiguous
 @840 kind:data(any) addr:0x0211377c
 @34 kind:data(any) addr:0x02113784
 @35 kind:data(any) addr:0x0211378c
@@ -128,13 +97,11 @@ _ZTI13daObjTdFuta_c kind:data(any) addr:0x021138a0
 data_ov032_021138a8 kind:data(any) addr:0x021138a8 ambiguous
 _ZTS13daObjTdFuta_c kind:data(any) addr:0x021138ac
 g_profile_TD_FUTA kind:data(any) addr:0x021138bc ambiguous
-data_ov032_021138c4 kind:data(any) addr:0x021138c4 ambiguous
 data_ov032_021138d8 kind:data(any) addr:0x021138d8 ambiguous
 _ZTV13daObjTdFuta_c kind:data(any) addr:0x021138e0
 _ZTI14daObjTdWater_c kind:data(any) addr:0x02113960
 _ZTS14daObjTdWater_c kind:data(any) addr:0x0211396c
 g_profile_TD_WATER kind:data(any) addr:0x02113980 ambiguous
-data_ov032_02113998 kind:data(any) addr:0x02113998 ambiguous
 _ZTV14daObjTdWater_c kind:data(any) addr:0x021139a4
 data_ov032_021139b0 kind:data(any) addr:0x021139b0 ambiguous
 data_ov032_021139f4 kind:data(any) addr:0x021139f4 ambiguous

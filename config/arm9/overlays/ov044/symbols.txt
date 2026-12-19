@@ -14,20 +14,10 @@ sKoopa1BossObjTable kind:data(any) addr:0x02111374
 sKoopa1BossAreas kind:data(any) addr:0x0211137c
 sKoopa1BossViews kind:data(any) addr:0x02111388
 sKoopa1BossObjSubTables kind:data(any) addr:0x02111398
-data_ov044_021113ac kind:data(any) addr:0x021113ac ambiguous
 sKoopa1BossLevelInfo kind:data(any) addr:0x021113b0 ambiguous
 sKoopa1BossClps kind:data(any) addr:0x021113cc
-data_ov044_021113d0 kind:data(any) addr:0x021113d0 ambiguous
 sKoopa1BossEntrances kind:data(any) addr:0x021113ec
 sKoopa1BossArea0Objects kind:data(any) addr:0x0211142c
-data_ov044_02111438 kind:data(any) addr:0x02111438 ambiguous
-data_ov044_0211150c kind:data(any) addr:0x0211150c ambiguous
-data_ov044_02111520 kind:data(any) addr:0x02111520 ambiguous
-data_ov044_0211153c kind:data(any) addr:0x0211153c ambiguous
-data_ov044_02111548 kind:data(any) addr:0x02111548 ambiguous
-data_ov044_0211155c kind:data(any) addr:0x0211155c ambiguous
-data_ov044_02111560 kind:data(any) addr:0x02111560 ambiguous
-data_ov044_0211159c kind:data(any) addr:0x0211159c ambiguous
 _ZTI19daObjKb1Billboard_c kind:data(any) addr:0x021115bc
 _ZTS19daObjKb1Billboard_c kind:data(any) addr:0x021115c8
 g_profile_KB1_BILLBOARD kind:data(any) addr:0x021115e0 ambiguous
