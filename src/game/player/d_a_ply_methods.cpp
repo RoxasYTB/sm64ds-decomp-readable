@@ -1045,6 +1045,15 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 
 #define PLY_NO_FLOOR_Y 0x80000000 /* floor/water/toxic height probe sentinel: the probe hit nothing */
 
+#define ENDLESS_STAIRS_STAR_COUNT              80 /* stars from which the endless stairs stop looping */
+#define GROUND_SOUND_SUBMUSIC_A                0xa /* mGroundSoundType whose sub music UpdateGroundSubSound mixes in */
+#define GROUND_SOUND_SUBMUSIC_B                0xb /* mGroundSoundType whose sub music UpdateGroundSubSound mixes in */
+
+
+#define DASH_CHARGE_FRAMES                     30 /* frames of dash held before the full-speed run anim */
+#define DASH_ANIM_SPEED_STEP                   0x111 /* run anim speed gained per charge frame (about 2.0 / DASH_CHARGE_FRAMES) */
+
+
 #define CLIMB_WALK_TIMER_FRAMES                3 /* mWalkTimer set when a climb starts */
 #define CROUCH_TIMER_FRAMES                    10 /* mCrouchTimer */
 #define HOLD_HEAVY_TIMER_FRAMES                10 /* mHoldHeavyTimer */
@@ -3000,7 +3009,7 @@ int daPly_c::LoopEndlessStairs() {
     extern dCamera_c *gCamera;
     Vector3 pos;
     Vector3 off;
-    if (NumStars() < 0x50 || param1 != PLAYER_CHAR_MARIO) {
+    if (NumStars() < ENDLESS_STAIRS_STAR_COUNT || param1 != PLAYER_CHAR_MARIO) {
         VEC_Add(&mPos, &sEndlessStairsOffset, &mPos);
         off.x = sEndlessStairsOffset.x;
         off.y = sEndlessStairsOffset.y;
@@ -3042,10 +3051,10 @@ int daPly_c::GetSlopeDecel(int decelCoef) {
     switch (GetFloorClass()) {
     case FLOOR_CLASS_VERY_SLIPPERY_A:
     case FLOOR_CLASS_VERY_SLIPPERY_B:
-        factor = 0x199;
+        factor = 0x199; // slope decel factor, very slippery floors
         break;
     case FLOOR_CLASS_SLIPPERY:
-        factor = 0x599;
+        factor = 0x599; // slope decel factor, slippery floors
         break;
     default:
     case FLOOR_CLASS_NORMAL:
@@ -3834,21 +3843,21 @@ void daPly_c::UpdateGroundSubSound() {
     if (gCurrentSublevel != SUBLEVEL_TERESA_HOUSE && gCurrentSublevel != SUBLEVEL_EX_L_MAP)
         return;
     switch (mGroundSoundType) {
-    case 0xa:
+    case GROUND_SOUND_SUBMUSIC_A:
         a1 = 0x2d;
         a2 = 0x28;
         fx = (gSubVolume >> 12 > 0x28) ? 0x8b33 : 0xd1e;
         mGroundSubSoundActive = 1;
         break;
-    case 0xb:
+    case GROUND_SOUND_SUBMUSIC_B:
         mGroundSubSoundActive = 1;
         a1 = 0;
-        a2 = 0x7f;
+        a2 = SOUND_VOLUME_MAX;
         fx = 0x8b33;
         break;
     default:
         fx = 0x1451;
-        a1 = 0x7f;
+        a1 = SOUND_VOLUME_MAX;
         a2 = 0;
         break;
     }
@@ -3856,8 +3865,8 @@ void daPly_c::UpdateGroundSubSound() {
         return;
     if (Sound::PlaySub(NCS_BGM_MERRY, a1, a2, fx, 0) == 0)
         return;
-    if (mGroundSoundType == 0xa) return;
-    if (mGroundSoundType != 0xb)
+    if (mGroundSoundType == GROUND_SOUND_SUBMUSIC_A) return;
+    if (mGroundSoundType != GROUND_SOUND_SUBMUSIC_B)
         mGroundSubSoundActive = 0;
 }
 
@@ -5361,7 +5370,7 @@ int daPly_c::St_Talk_Main() {
     extern int gNextActorUpdateMask;
     extern dCamera_c *gCamera;
     if (mRestoreMusicVolume != 0) {
-        if (Sound::ChangeMusicVolume(0x7f, 0x7222) != 0)
+        if (Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x7222) != 0)
             mRestoreMusicVolume = 0;
     }
 
@@ -7367,7 +7376,7 @@ int daPly_c::UpdateFirstChange() {
  */
 int daPly_c::UpdateDoorReward() {
     if (mStateArg == 0) {
-        Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
+        Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
         if (mStateTimer == 0) {
             this->mHorzSpeed = FX_MUL(this->mHorzSpeed, 0xf60);
             if (mIsAirborne == 0) {
@@ -7480,7 +7489,7 @@ int daPly_c::UpdateWaitBeforeWalk() {
  * player. */
 int daPly_c::UpdateUnlockStarDoor() {
     Vector3 v;
-    Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
+    Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
     {
         int id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, false);
         dExtAnmModel_c *model = mModels.mBodyModels[id];
@@ -12220,12 +12229,12 @@ int daPly_c::UpdateWaitAnim() {
     }
 
     if (gControllerInputsHeld[gActivePlayerSlot].flags & PLAYER_INPUT_DASH) {
-        if (mStateWork < 30) {
+        if (mStateWork < DASH_CHARGE_FRAMES) {
             mStateWork += 1;
-            r5 = mStateWork * 0x111 + 0x1000;
+            r5 = mStateWork * DASH_ANIM_SPEED_STEP + FX32_CONST(1); // anim speed ramps up to FX32_CONST(3)
         } else {
             mDashBoostTimer = DASH_BOOST_TIMER_FRAMES;
-            r5 = 0x3000;
+            r5 = FX32_CONST(3);
             if (mIsInShallowWater == 0) {
                 Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
             }
