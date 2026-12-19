@@ -36,6 +36,7 @@ enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x
 #include "Sound.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSm_Lift_c_ActorId {
@@ -123,7 +124,7 @@ int daObjSm_Lift_c::Behavior() {
         int idx2;
         int reached;
 
-        mSoundID = Sound::PlayLong(mSoundID, 3, 0x8c, mCamSpacePos, 0);
+        mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_LIFTROLLER, mCamSpacePos, 0);
 
         PathPtr path;
         path.FromID(mPathId);

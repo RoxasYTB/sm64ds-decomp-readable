@@ -39,6 +39,7 @@
 
 struct BMD_File;
 #include "private/BTA_File.h"
+#include "sound_data.h"
 
 struct KCL_File;
 
@@ -95,7 +96,7 @@ int daObjC0Water_c::Behavior() {
     if (mPos.y <= mLoweredY) {
         mPos.y = mLoweredY;
     } else if (gSaveBlock.file.flags2 & 0x80000) {
-        mSoundID = Sound::PlayLong(mSoundID, 3, 0x96, mCamSpacePos, 0);
+        mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
         mPos.y -= 0x5000;
         mWasJustDrained = 1;
         if (mPos.y <= mLoweredY) {

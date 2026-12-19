@@ -389,7 +389,7 @@ int daHolhei_c::St_Walk_Main() {
     mHorzSpeed = 0xa000;
     pl = ClosestPlayer();
 
-    mMoveSound = Sound::PlayLong(mMoveSound, 3, 0x18a, mCamSpacePos, 0);
+    mMoveSound = Sound::PlayLong(mMoveSound, NCS_SEQARC_SCENE, NCS_SE_SCL_HRU_MOVE, mCamSpacePos, 0);
 
     if (pl != 0 && mChaseCooldown == 0) {
         Vector3 *pos = &pl->mPos;
@@ -511,7 +511,7 @@ int daHolhei_c::St_Charge_Main() {
         }
     }
 
-    mMoveSound = Sound::PlayLong(mMoveSound, 3, 0x18a, mCamSpacePos, 0);
+    mMoveSound = Sound::PlayLong(mMoveSound, NCS_SEQARC_SCENE, NCS_SE_SCL_HRU_MOVE, mCamSpacePos, 0);
 
     {
         int s = mChargeStep;

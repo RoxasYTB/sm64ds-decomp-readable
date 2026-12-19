@@ -306,7 +306,7 @@ void daPkn_c::StateSleep()
         Particle::System::NewSimple(kPtclPiranhaWakeB, mBubblePos.x, mBubblePos.y, mBubblePos.z);
         return;
     }
-    mLoopSoundHandle = Sound::PlayLong(mLoopSoundHandle, 3, 0x174, mCamSpacePos, 0);
+    mLoopSoundHandle = Sound::PlayLong(mLoopSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_PKF_SLEEP_LV, mCamSpacePos, 0);
     if (mPlayerDist < 0x352000) {
         Sound::PlaySub(0x36, 0, 0x7f, 0x1451, 0);
         mSubSoundFadedOut = 0;

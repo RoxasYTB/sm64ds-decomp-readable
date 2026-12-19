@@ -92,7 +92,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
            zeroing them stops the horizontal motion; the vertical speed
            becomes 0x1e000 up with -0x4000 acceleration. */
         mDeflected = 1;
-        Sound::Play(NCS_SEQARC_PLAYER, 0xa5, mCamSpacePos);
+        Sound::Play(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_REBOUND, mCamSpacePos);
         mPrevAngle.y -= 0x8000;
         mSpeed.x = 0;
         mSpeed.y = 0x1e000;

@@ -21,7 +21,7 @@
  *   `(((unsigned)frame - 1) << 16) >> 4`.
  * - OnHitByMegaChar: `Vector3 poofPosCopy = poofPos` is ldm/stm and shrinks
  *   the function 0x9c to 0x94. The three field stores are the ROM copies.
- * - OnHitByMegaChar: Sound::Play(NCS_SEQARC_SCENE, 0x1e, &mCamSpacePos) grows it 0x9c to
+ * - OnHitByMegaChar: Sound::Play(NCS_SEQARC_SCENE, NCS_SE_SCT_HIT_LARGE, &mCamSpacePos) grows it 0x9c to
  *   0xa0 and the reloc is _ZN5Sound4PlayEjjRK7Vector3, not PlayBank3SoundAtPosition.
  *   PlayBank3SoundAtPosition is the bank-3 veneer the ROM calls.
  * - The seven cycle helpers (StateRise .. StateRecover, UpdateDropShadow,

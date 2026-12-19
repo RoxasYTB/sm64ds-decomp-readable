@@ -260,7 +260,7 @@ void daUdlift_c::StateWait()
 void daUdlift_c::StateMoveUp()
 {
     Vector3 &camPos = mCamSpacePos;
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x82, camPos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, camPos, 0);
     ApproachLinear(mSpeed.y, (10 << 12), (2 << 12));
     mPos.y += mSpeed.y;
     if (mPos.y < mTopY)
@@ -283,7 +283,7 @@ void daUdlift_c::StateMoveUp()
  * mBottomY. */
 void daUdlift_c::StateMoveDown()
 {
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x82, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
     /* UDLIFT plays a one-shot (bank 3, id 0x40) on the first frame. One
        Vector3& shared with PlayLong grows this function, so this call names
        mCamSpacePos again. */

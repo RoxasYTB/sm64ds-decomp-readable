@@ -27,6 +27,7 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "Sound.h"
+#include "sound_data.h"
 
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
@@ -301,7 +302,7 @@ int daSnmBth_c::Behavior()
                     *idx = *idx % 50;
                 } while (b == 0);
             }
-            mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x184, mCamSpacePos, 0);
+            mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_HYK_BREATH, mCamSpacePos, 0);
         }
     }
 

@@ -27,6 +27,7 @@ enum d_a_obj_bk_rotebar_AssetId { ASSET_BK_ROTEBAR_BMD = 0x059b, ASSET_BK_ROTEBA
 #include "dBgW.h"
 #include "Sound.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 struct KCL_File;
 struct CLPS_Block;
@@ -57,7 +58,7 @@ s32 daObjBk_Rotebar_c::Behavior() {
     if (DecIfAbove0_Byte(&mPauseTimer) == 0) {
         mPrevAngle.y += 0x100;
         mAngle.y = mPrevAngle.y;
-        mTurnSound = Sound::PlayLong(mTurnSound, 3, 0x88, mCamSpacePos, 0);
+        mTurnSound = Sound::PlayLong(mTurnSound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
         if ((mPrevAngle.y & 0x7fff) == 0)
             mPauseTimer = 60;
     }

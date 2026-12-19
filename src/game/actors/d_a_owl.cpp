@@ -216,7 +216,7 @@ int daOwl_c::UpdateCarrying() {
     }
 
     if (OWL_TIMER(this) == 0) {
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x18c, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_OWL_GLIDE_LV, mCamSpacePos, 0);
     }
 
     if (OWL_TIMER(this) != 0) {

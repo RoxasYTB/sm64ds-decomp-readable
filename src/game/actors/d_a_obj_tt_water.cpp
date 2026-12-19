@@ -21,6 +21,7 @@ enum daObjTtWater_c_AssetId { ASSET_TT_OBJ_WATER_BMD = 0x06c7, ASSET_TT_OBJ_WATE
 #include "dMap_c.h"
 #include "Sound.h"
 #include "Event.h"
+#include "sound_data.h"
 
 /* BSS file homes; Init loads them, Cleanup releases them. Defined at the
    end of this file so the constructors do not enter .text. */
@@ -61,7 +62,7 @@ int daObjTtWater_c::Behavior() {
                 MarkForDestruction();
         } else {
             mPos.y -= 0x1000;
-            mSoundID = Sound::PlayLong(mSoundID, 3, 0x96, mCamSpacePos, 0);
+            mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
             if (mPos.y <= mMinPosY) {
                 mPos.y = mMinPosY;
                 dMap_c::UpdateLevelSpecific();

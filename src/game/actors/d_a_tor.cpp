@@ -39,6 +39,7 @@ enum daTor_c_AssetId {
 #include "Particle__System.h"
 #include "ParticleIds.h"
 #include "cstd.h"
+#include "sound_data.h"
 
 /* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
 enum {
@@ -129,7 +130,7 @@ void daTor_c::State1()
     angle = Vec3_HorzAngle(&mPos, &mHomePos);
     mAngleToHome = angle;
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x85, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, mCamSpacePos, 0);
     mHorzSpeed = 0x14000;
 
     daPly_c *player = ClosestPlayer();
@@ -201,7 +202,7 @@ void daTor_c::State0()
         mdCcAc_c.flags &= ~CC_DISABLED;
         mChaseTimer = 0;
     } else {
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x85, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, mCamSpacePos, 0);
         UpdateSpin((mStateTimer << 12) / 60);
         if (mStateTimer >= 60)
             mState = 1;

@@ -630,7 +630,7 @@ int daKing_Donketu_c::EnterDefeat() {
    effects going until mTalkPlayer's talk state reads -1, then goes to ..3370. */
 int daKing_Donketu_c::UpdateDefeatCutscene3() {
     daPly_c *pl = mTalkPlayer;
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x170, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
     gCamera->SetFlag_3();
     RenewLoopedParticles();
     if (pl->GetTalkState() == -1) {
@@ -657,7 +657,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene2() {
     dCamera_c* cam;
 
     player = ClosestPlayer();
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x170, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
     if (player == 0) return 1;
 
     RenewLoopedParticles();
@@ -731,7 +731,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene1() {
     daPly_c *player;
     dCamera_c* cam;
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x170, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
 
     player = ClosestPlayer();
     if (player != 0 && player->mIsAirborne == 0) {
@@ -1066,7 +1066,7 @@ int daKing_Donketu_c::EnterFirstWaypointHop() {
    mHorzSpeed and goes to ..33b0. */
 int daKing_Donketu_c::UpdateDefeatFall() {
     ApproachLinear(mAngle.x, -0x4000, 0x400);
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x170, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
     if (mSpawnPos.y > mPos.y && mWithMeshClsn.IsOnGround()) {
         SpawnLandingEffects(0x7d0000);
         PlayBank3SoundAtPosition(SND_BIG_LANDING, &mCamSpacePos);
@@ -1114,7 +1114,7 @@ int daKing_Donketu_c::UpdateEdgeWobble() {
         return 1;
     }
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x16e, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_HOLDOUT_LV, mCamSpacePos, 0);
 
     in.z = 0;
     in.z = 0x78000;

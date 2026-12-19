@@ -184,7 +184,7 @@ void daTrsTrap_c::UpdateMerryGoRound() {
     t = &mAngle.y;
     *t = (*t + mAngVelY);
     UpdateOccupiedFlag();
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x8f, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_TURNTABLE, mCamSpacePos, 0);
 }
 
 /* Merry-go-round occupancy. The first call only latches mInitLatch; after
@@ -260,7 +260,7 @@ void daTrsTrap_c::UpdateBookshelf() {
         return;
     case 2:
         mPos.x += 0x5000;
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x8d, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         Sound::PlaySecretSound(this, &mSoundTimer);
         if (mStateTimer > 101)
             mState = 3;
@@ -344,7 +344,7 @@ void daTrsTrap_c::UpdateStaircase() {
     case 1:
         mPos.y += 0x8000;
         mRiseProgress += 8;
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x82, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
         if (mRiseProgress <= limit)
             return;
         mRiseProgress = limit;

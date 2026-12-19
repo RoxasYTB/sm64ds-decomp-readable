@@ -16,7 +16,7 @@
  *   a time beside the pos walker; see the note there.
  * - ModelComponents::UpdateBones grows Render. Render keeps
  *   UpdateBonesOnly, which is that wrapper.
- * - Sound::Play(NCS_SEQARC_SCENE, 0xfa, pos) grows daMoray_c::StateLungeInit. PlayBank3SoundAtPosition is Play
+ * - Sound::Play(NCS_SEQARC_SCENE, NCS_SE_SCT_UTU_VOICE, pos) grows daMoray_c::StateLungeInit. PlayBank3SoundAtPosition is Play
  *   with bank 3.
  * - Deleting the dead mVariant == 0xff and mPathID < 0 tests, or the
  *   unused second PathPtr::FromID, shrinks InitResources. mwcc still

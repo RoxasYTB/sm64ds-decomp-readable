@@ -40,6 +40,7 @@ enum daObjCtMecha04_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 #include "Sound.h"
+#include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
@@ -210,7 +211,7 @@ int daObjCtMecha04_c::Behavior() {
             mTextureTransformer.speed = mBeltSpeed;
             mTextureTransformer.Advance();
             if (mBeltSpeed != 0) {
-                mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x88, mCamSpacePos, 0);
+                mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
             }
         }
 

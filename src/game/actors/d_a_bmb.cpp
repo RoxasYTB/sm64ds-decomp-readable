@@ -882,7 +882,7 @@ void daBmb_c::LightFuse(unsigned int count) {
 
 int daBmb_c::UpdateFuse() {
     if (DecIfAbove0_Short(&mFuse)) {
-        mFuseSound = Sound::PlayLong(mFuseSound, 3, 0x188, mCamSpacePos, 0);
+        mFuseSound = Sound::PlayLong(mFuseSound, NCS_SEQARC_SCENE, NCS_SE_SCL_BMH_STEAM, mCamSpacePos, 0);
     }
 
     {

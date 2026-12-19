@@ -354,7 +354,7 @@ int daBgSnmBdy_c::State2()
             SetState(4);
     }
     Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-    mSoundID = Sound::PlayLong(mSoundID, 3, 0x8a, mCamSpacePos, 0);
+    mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
     UpdateRollAngle();
     UpdatePos(&mCylinder);
     UpdateGroundCollision(&mWithMeshClsn);
@@ -380,7 +380,7 @@ int daBgSnmBdy_c::State3() {
         UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &gBgSnmBdyLandingPoint), 2, 0x600);
         mPrevAngle.y = mAngle.y;
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-        mSoundID = Sound::PlayLong(mSoundID, 3, 0x8a, mCamSpacePos, 0);
+        mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
         if (distToLanding < 0x17c000) {
             daBgSnmHed_c *head =
                 (daBgSnmHed_c *)dActor_c::FindWithActorID(ACTOR_BIG_SNOWMAN_HEAD, 0); /* BIG_SNOWMAN_HEAD */
@@ -430,7 +430,7 @@ int daBgSnmBdy_c::State4()
 {
     ApproachLinear(mHorzSpeed, 0x28000, 0x400);
     Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
-    mSoundID = Sound::PlayLong(mSoundID, 3, 0x8a, mCamSpacePos, 0);
+    mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
     UpdateRollAngle();
     UpdatePos(&mCylinder);
     UpdateGroundCollision(&mWithMeshClsn);

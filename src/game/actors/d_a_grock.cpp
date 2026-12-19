@@ -195,7 +195,7 @@ void daGrock_c::HandleMeshCollision() {
         } else {
             mDustParticleID = Particle::System::New(mDustParticleID, kPtclBigSteelieRollDust, pos.x,
                                                     pos.y, pos.z, 0, 0);
-            mRollSoundID = Sound::PlayLong(mRollSoundID, 3, 0x8a, mCamSpacePos, 0);
+            mRollSoundID = Sound::PlayLong(mRollSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
         }
         mSpeed.x += normal.x * 5;
         mSpeed.z += normal.z * 5;

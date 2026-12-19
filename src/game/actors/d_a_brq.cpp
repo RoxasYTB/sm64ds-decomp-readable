@@ -294,7 +294,7 @@ s32 daBrq_c::UpdateActiveState() {
     mTextureSequence.Advance();
     mTextureTransformer.Advance();
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x183, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BRI_SPARK, mCamSpacePos, 0);
 
     if (DecIfAbove0_Byte(&mStateTimer) == 0) {
         HandlePlayerCollision();

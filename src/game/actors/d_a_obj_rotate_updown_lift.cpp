@@ -382,7 +382,7 @@ int daObjRotateUpdownLift_c::Behavior()
             }
         }
         if (keepSound != 0) {
-            mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x8d, mCamSpacePos, 0);
+            mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         }
         return 1;
     }

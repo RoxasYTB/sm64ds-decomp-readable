@@ -47,6 +47,7 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_mtx43.h"
+#include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 enum {
@@ -405,7 +406,7 @@ void daYegg_c::SeekStraight() {
                 rot.z = FX_CosIdx((u16)mAngle.y >> 4);
                 mParticleHandle = Particle::System::New(mParticleHandle, kPtclYoshiEggTrail, pos.x,
                                                         pos.y, pos.z, &rot, 0);
-                mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x93, mCamSpacePos, 0);
+                mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);
                 flag = 1;
                 UpdateTilt();
                 if (HandleCylinderHit() != 0)
