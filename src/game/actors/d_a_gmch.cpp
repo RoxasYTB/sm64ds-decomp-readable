@@ -8,7 +8,7 @@
  *   UpdateState6.
  * - UpdateState0 keeps mPhase++. mPhase = (u8)(mPhase + 1) is 0x144
  *   against 0x158, and mSpinAngleY += 0xc00 is four words off.
- * - State numbers, mFlags bit 0x80000 and hit mask 0x66fe0 stay numeric.
+ * - The hit mask 0x66fe0 stays numeric.
  * - The loaded BCA is gGamaguchiWalkAnimationFile.filePtr. GmchDrawReg is the
  *   one-slot init sentinel the folded sinit needs.
  */
@@ -21,6 +21,22 @@ enum daGmch_c_AssetId {
     ASSET_GAMAGUCHI_WALK_BCA = 0x0300,
     ASSET_GAMAGUCHI_WALK_END_BCA = 0x0301
 };
+
+/* daGmch_c::mStateIndex, the index into sGmchStates. */
+#define GMCH_STATE_HIDDEN 0
+#define GMCH_STATE_WALK 1
+#define GMCH_STATE_WALK_END 2
+#define GMCH_STATE_HOP 3
+#define GMCH_STATE_HOP_END 4
+#define GMCH_STATE_RETURN_HOME 5
+#define GMCH_STATE_EATEN 6
+#define GMCH_STATE_SPAT_OUT 7
+#define GMCH_STATE_KNOCKED_AWAY 8
+
+/* mPhase in GMCH_STATE_HIDDEN: sink into the ground, wait for the player, rise. */
+#define GMCH_HIDDEN_PHASE_SINK 0
+#define GMCH_HIDDEN_PHASE_WAIT_PLAYER 1
+#define GMCH_HIDDEN_PHASE_RISE 2
 
 #pragma defer_codegen off
 
@@ -163,30 +179,30 @@ void daGmch_c::ChooseNextState()
     distC = DistToCPlayer();
     dist = Vec3_Dist(&mPos, &mSpawnPos);
     if (dist > FX32_CONST(1500)) {
-        mNextState = 5;
+        mNextState = GMCH_STATE_RETURN_HOME;
     } else if (distC > FX32_CONST(1000)) {
-        mNextState = 0;
+        mNextState = GMCH_STATE_HIDDEN;
     } else if (distC < FX32_CONST(500)) {
-        mNextState = 3;
+        mNextState = GMCH_STATE_HOP;
     } else {
         if ((unsigned int)RandomIntInternal(&gActorRng) % 10 < 7)
-            mNextState = 3;
+            mNextState = GMCH_STATE_HOP;
         else
-            mNextState = 1;
+            mNextState = GMCH_STATE_WALK;
 
-        if (mStateIndex == 1 && mNextState == 1) {
+        if (mStateIndex == GMCH_STATE_WALK && mNextState == GMCH_STATE_WALK) {
             ChooseNextState();
             return;
         }
     }
 
     curState = mStateIndex;
-    if (curState == 1 && mNextState != 1) {
-        SetState(2);
+    if (curState == GMCH_STATE_WALK && mNextState != GMCH_STATE_WALK) {
+        SetState(GMCH_STATE_WALK_END);
         return;
     }
-    if (curState == 3 && mNextState != 3) {
-        SetState(4);
+    if (curState == GMCH_STATE_HOP && mNextState != GMCH_STATE_HOP) {
+        SetState(GMCH_STATE_HOP_END);
         return;
     }
     SetState(mNextState);
@@ -232,7 +248,7 @@ void daGmch_c::CheckPlayerContact()
 
     cmp = ((mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (cmp != 0) {
-        SetState(6);
+        SetState(GMCH_STATE_EATEN);
         return;
     }
 
@@ -248,19 +264,19 @@ void daGmch_c::CheckPlayerContact()
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
         mAngle.y = (mPrevAngle.y + 0x8000);
         player->IncMegaKillCount();
-        SetState(8);
+        SetState(GMCH_STATE_KNOCKED_AWAY);
         return;
     }
 
     if (JumpedOnByPlayer(mdCcAc_c, *player) != 0) {
-        if (mStateIndex == 0)
+        if (mStateIndex == GMCH_STATE_HIDDEN)
             return;
         player->Bounce(FX32_CONST(40));
         SpawnCoinsAndDie();
         return;
     }
 
-    if (mStateIndex == 7)
+    if (mStateIndex == GMCH_STATE_SPAT_OUT)
         return;
 
     {
@@ -340,7 +356,7 @@ void daGmch_c::UpdateDrawMatrices()
     mMatrix.t.y = mPos.y >> 3;
     mMatrix.t.z = mPos.z >> 3;
 
-    int dh = (mStateIndex == 8) ? 0x258000 : 0x12c000;
+    int dh = (mStateIndex == GMCH_STATE_KNOCKED_AWAY) ? 0x258000 : 0x12c000;
     DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(120), dh, 0xf);
 }
 
@@ -371,7 +387,7 @@ int daGmch_c::EnterState8()
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + yOffset1, mPos.z);
     int yOffset2 = OnAimedAtWithEgg();
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + yOffset2, mPos.z);
-    mStateIndex = 8;
+    mStateIndex = GMCH_STATE_KNOCKED_AWAY;
     return 1;
 }
 
@@ -453,7 +469,7 @@ int daGmch_c::EnterState7()
     DetectRaycastClsn(rayStart, mPos, 1);
     mEatingPlayer = (daPly_c *)zero;
     mWithMeshClsn.SetLimMovFlag();
-    mStateIndex = 7;
+    mStateIndex = GMCH_STATE_SPAT_OUT;
     return 1;
 }
 
@@ -470,7 +486,7 @@ int daGmch_c::UpdateState6()
     }
     flagSet = (mFlags & ACTOR_FLAG_SPAT_OUT) != 0;
     if (flagSet) {
-        SetState(7);
+        SetState(GMCH_STATE_SPAT_OUT);
     } else {
         flagSet = (mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
         if (!flagSet) {
@@ -487,7 +503,7 @@ int daGmch_c::EnterState6()
 {
     mHorzSpeed = 0;
     mdCcAc_c.Clear();
-    mStateIndex = 6;
+    mStateIndex = GMCH_STATE_EATEN;
     return 1;
 }
 
@@ -521,7 +537,7 @@ int daGmch_c::EnterState5()
     mHorzSpeed = FX32_CONST(10);
     mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
-    mStateIndex = 5;
+    mStateIndex = GMCH_STATE_RETURN_HOME;
     return 1;
 }
 
@@ -545,7 +561,7 @@ int daGmch_c::EnterState4()
     mAnmModel.SetAnim((BCA_File *)gGamaguchiJumpEndAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
     mHorzSpeed = 0;
-    mStateIndex = 4;
+    mStateIndex = GMCH_STATE_HOP_END;
     return 1;
 }
 
@@ -588,7 +604,7 @@ int daGmch_c::EnterState3()
     mPrevAngle.y = mAngle.y;
     mHorzSpeed = 0;
     mPhase = 0;
-    mStateIndex = 3;
+    mStateIndex = GMCH_STATE_HOP;
     return 1;
 }
 
@@ -611,7 +627,7 @@ int daGmch_c::EnterState2()
     mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkEndAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
     mHorzSpeed = 0;
-    mStateIndex = 2;
+    mStateIndex = GMCH_STATE_WALK_END;
     return 1;
 }
 
@@ -641,30 +657,30 @@ void daGmch_c::EnterState1()
     mHorzSpeed = FX32_CONST(10);
     mTargetAngleY = (short)RandomIntInternal(gActorRng);
     mTimer = (unsigned char)((unsigned int)RandomIntInternal(gActorRng) % 120);
-    mStateIndex = 1;
+    mStateIndex = GMCH_STATE_WALK;
 }
 
 int daGmch_c::UpdateState0()
 {
     switch (mPhase) {
-    case 0:
+    case GMCH_HIDDEN_PHASE_SINK:
         if (ApproachLinear2(mState, 1, 2) != 0) {
             mdCcAc_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, 0);
             mFlags &= ~0x10000000;
             mPhase++;
         }
         break;
-    case 1:
+    case GMCH_HIDDEN_PHASE_WAIT_PLAYER:
         if (DistToCPlayer() < FX32_CONST(500)) {
             mFlags |= 0x10000000;
             PlayBank3SoundAt(NCS_SE_SCT_FLOG_APPEAR, &mCamSpacePos);
             mPhase++;
         }
         break;
-    case 2:
+    case GMCH_HIDDEN_PHASE_RISE:
         if (ApproachLinear2(mState, 0x1f, 2) != 0) {
             mdCcAc_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, 0x6eff0);
-            SetState(3);
+            SetState(GMCH_STATE_HOP);
         }
         break;
     }
@@ -688,8 +704,8 @@ int daGmch_c::EnterState0()
     mAnmModel.SetAnim((BCA_File *)gGamaguchiJumpEndAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
     mAnmModel.currFrame = FX32_CONST(6);
-    mPhase = 0;
-    mStateIndex = 0;
+    mPhase = GMCH_HIDDEN_PHASE_SINK;
+    mStateIndex = GMCH_STATE_HIDDEN;
     return 1;
 }
 
@@ -786,7 +802,7 @@ int daGmch_c::InitResources()
     mdCcAc_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, 0x6eff0);
     mWithMeshClsn.Init(this, FX32_CONST(75), FX32_CONST(75), 0, 0);
     mWithMeshClsn.StartDetectingWater();
-    SetState(0);
+    SetState(GMCH_STATE_HIDDEN);
     mVertAccel = -FX32_CONST(2);
     mTerminalVelocity = -FX32_CONST(60);
     {
