@@ -21,6 +21,17 @@
  * src/minigames/d_mg_hosts.cpp.
  */
 
+#define FLOWER_FACE_HAPPY       0 /* indexes sFlowerFaceSprites */
+#define FLOWER_FACE_LIKE        1
+#define FLOWER_FACE_IDLE        2
+#define FLOWER_FACE_DISLIKE     3
+#define FLOWER_FACE_SAD         4
+#define FLOWER_BANNER_X         0x80
+#define FLOWER_BANNER_Y         0x18
+#define FLOWER_STREAK_BONUS     3 /* this many right (or wrong) petals in a row earn the big banner */
+#define FLOWER_STREAK_SCORE     3 /* points for a petal on such a streak, 1 otherwise */
+#define FLOWER_RESULT_FRAMES    60
+
 #include "dScMgFlower_c.h"
 #include "nitro/hw/registers.h"
 #include "types.h"
@@ -186,7 +197,7 @@ void dScMgFlower_c::DealPetals() {
     mState = 0;
     mHintTimer = 0;
     mResultTimer = 0;
-    mFaceSprite = 2;
+    mFaceSprite = FLOWER_FACE_IDLE;
     mPetalsSettled = 0;
     mBgScrollPhase = 0;
     G2_BlendNone();
@@ -261,7 +272,7 @@ s32 dScMgFlower_c::Behavior() {
             mHintTimer -= 1;
             if (mHintTimer <= 0) {
                 if (mPetalsLeft >= 1)
-                    mFaceSprite = 2;
+                    mFaceSprite = FLOWER_FACE_IDLE;
             }
         } else {
             mHintTimer = 60;
@@ -312,7 +323,7 @@ s32 dScMgFlower_c::Behavior() {
                             mPetals[attachedIndex].touchStartX = mCursor.x;
                             mPetals[attachedIndex].touchStartY = mCursor.y;
                             FreeGfxSlotsById(MG_BANNER_NONE);
-                            mFaceSprite = 2;
+                            mFaceSprite = FLOWER_FACE_IDLE;
                             break;
                         }
                     }
@@ -362,16 +373,16 @@ s32 dScMgFlower_c::Behavior() {
                     mPetalToggle = 0;
                     if (mPetalsLeft >= 1) {
                         FreeGfxSlotsById(MG_BANNER_NONE);
-                        Mg_ShowBanner(MG_BANNER_DISLIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
-                        mFaceSprite = 3;
+                        Mg_ShowBanner(MG_BANNER_DISLIKE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
+                        mFaceSprite = FLOWER_FACE_DISLIKE;
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_KIRAI);
                     }
                 } else {
                     mPetalToggle = 1;
                     if (mPetalsLeft >= 1) {
                         FreeGfxSlotsById(MG_BANNER_NONE);
-                        Mg_ShowBanner(MG_BANNER_LIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
-                        mFaceSprite = 1;
+                        Mg_ShowBanner(MG_BANNER_LIKE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
+                        mFaceSprite = FLOWER_FACE_LIKE;
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_SUKI);
                     }
                 }
@@ -396,40 +407,40 @@ s32 dScMgFlower_c::Behavior() {
                 if (mHoldTimer > 20) {
                     if (mPetalsSettled == 1) {
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI2);
-                        mFaceSprite = 4;
-                        mResultTimer = 60;
+                        mFaceSprite = FLOWER_FACE_SAD;
+                        mResultTimer = FLOWER_RESULT_FRAMES;
                     }
                 } else {
                     if (mPetalToggle == 1) {
-                        mFaceSprite = 0;
+                        mFaceSprite = FLOWER_FACE_HAPPY;
                         mWinStreak += 1;
                         mLoseStreak = 0;
-                        if (mWinStreak >= 3) {
-                            Mg_ShowBanner(MG_BANNER_LOVE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
+                        if (mWinStreak >= FLOWER_STREAK_BONUS) {
+                            Mg_ShowBanner(MG_BANNER_LOVE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_SUKI);
-                            mScore += 3;
+                            mScore += FLOWER_STREAK_SCORE;
                             if (mScore > MG_COUNTER_MAX)
                                 mScore = MG_COUNTER_MAX;
                         } else {
-                            Mg_ShowBanner(MG_BANNER_LIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
+                            Mg_ShowBanner(MG_BANNER_LIKE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_SUKI2);
                             mScore += 1;
                             if (mScore > MG_COUNTER_MAX)
                                 mScore = MG_COUNTER_MAX;
                         }
                     } else {
-                        mFaceSprite = 4;
+                        mFaceSprite = FLOWER_FACE_SAD;
                         mLoseStreak += 1;
                         mWinStreak = 0;
-                        if (mLoseStreak >= 3) {
-                            Mg_ShowBanner(MG_BANNER_HATE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
+                        if (mLoseStreak >= FLOWER_STREAK_BONUS) {
+                            Mg_ShowBanner(MG_BANNER_HATE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI);
                         } else {
-                            Mg_ShowBanner(MG_BANNER_DISLIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
+                            Mg_ShowBanner(MG_BANNER_DISLIKE, FLOWER_BANNER_X, FLOWER_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI2);
                         }
                     }
-                    mResultTimer = 60;
+                    mResultTimer = FLOWER_RESULT_FRAMES;
                 }
             }
         }
