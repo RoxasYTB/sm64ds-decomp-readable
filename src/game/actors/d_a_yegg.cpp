@@ -50,6 +50,18 @@
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define YEGG_NUM_TARGETS 5               /* mTargetedIds / mPayoutDone entries; the egg bursts once this many are hit */
+#define YEGG_COIN_COUNT_SHIFT 2          /* mParamHigh bits 2-5: blue coins to pay out */
+#define YEGG_COIN_COUNT_MASK 0xf
+#define YEGG_VARIANT_MASK 3              /* mParamHigh / param1 bits 0-1 */
+#define YEGG_TARGET_FLAG 0x10000000      /* mFlags bit (profile-authored) of the actors the egg homes in on */
+#define YEGG_SHADOW_ALPHA 15
+#define YEGG_ALPHA_FULL 0x1f             /* ApplyOpacity: 5-bit alpha, opaque */
+#define YEGG_FAINT_PLAYER_OPACITY 0xa    /* below this mPlayer->mOpacity the egg leaves the seek state */
+#define YEGG_STALL_FRAMES 15             /* mStallTimer after a stall or at spawn */
+#define YEGG_ROLL_PER_SPEED 0xe39        /* angle per unit of speed/32 the egg tilts by */
+#define YEGG_MAX_ROLL_SPEED FX32_CONST(32) /* mSpeed.x / .z clamp */
+#define YEGG_LARGE_VARIANT 2             /* param1 & 3: the double-size egg */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
@@ -136,7 +148,7 @@ int daYegg_c::HasBlueCoinPayout() {
 /* Reads mParamHigh bits 2-5 (param1 bits 6-9): the number of coins to pay out,
  * 0 to 15. */
 unsigned char daYegg_c::GetCoinPayoutCount() {
-    return (mParamHigh >> 2) & 0xf;
+    return (mParamHigh >> YEGG_COIN_COUNT_SHIFT) & YEGG_COIN_COUNT_MASK;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -148,7 +160,7 @@ unsigned char daYegg_c::GetCoinPayoutCount() {
  * range and ground-collision setup (the cylinder it builds is the same for
  * both). What the two variants are in the game is not recovered. */
 int daYegg_c::IsEvenParamVariant() {
-    return (((mParamHigh & 3) - 1) & 1) != 0;
+    return (((mParamHigh & YEGG_VARIANT_MASK) - 1) & 1) != 0;
 }
 
 static inline int IsActorID(dActor_c *actor, int id) {
@@ -197,7 +209,7 @@ void daYegg_c::PayOut() {
     unsigned int idx = mPayoutIdx;
     unsigned int n;
     struct Vector3 vec;
-    if (idx >= 5) return;
+    if (idx >= YEGG_NUM_TARGETS) return;
     if (mPayoutDone[idx] != 0) return;
     n = GetCoinPayoutCount();
     {
@@ -246,8 +258,8 @@ void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading
     int i;
     prev = 0xff;
     if (count > 1) {
-        if (sl < 0x4000)
-            sl = 0x4000;
+        if (sl < FX32_CONST(4.0))
+            sl = FX32_CONST(4.0);
     }
     i = 0;
     if (count <= 0)
@@ -309,8 +321,8 @@ void daYegg_c::EnterDrop() {
  * collision. */
 void daYegg_c::ExecuteWobble() {
     if (mWobbling != 0) {
-        ApproachLinear2(mAngle.x, 0, 0x400);
-        ApproachLinear2(mAngle.z, 0, 0x400);
+        ApproachLinear2(mAngle.x, 0, DEG(5.625));
+        ApproachLinear2(mAngle.z, 0, DEG(5.625));
         if (mAngle.x == 0) {
             if (mAngle.y == 0)
                 mWobbling = 0;
@@ -373,7 +385,7 @@ void daYegg_c::SeekStraight() {
     if (id != 0)
         o = dActor_c::FindWithID(id);
     if (o != 0) {
-        b = ((o->mFlags & 0x10000000) != 0);
+        b = ((o->mFlags & YEGG_TARGET_FLAG) != 0);
         if (b == 0) {
             PayOut();
             this->ChangeYeggState(daYegg_STATE_SEEK);
@@ -446,7 +458,7 @@ void daYegg_c::SeekHoming() {
     if (mTargetId != 0)
         o = dActor_c::FindWithID(mTargetId);
     if (o != 0) {
-        b = ((o->mFlags & 0x10000000) != 0);
+        b = ((o->mFlags & YEGG_TARGET_FLAG) != 0);
         if (b == 0) {
             this->ChangeYeggState(daYegg_STATE_SEEK);
             return;
@@ -541,11 +553,11 @@ void daYegg_c::EnterSeek() {
     mHorzSpeed = FX32_CONST(100);
     if (!IsEvenParamVariant()) {
         mVertAccel = 0;
-        r5 = (dActor_c *)FindTarget(0, 0x7d0000);
+        r5 = (dActor_c *)FindTarget(0, FX32_CONST(500));
         mWithMeshClsn.SetRadius(FX32_CONST(42));
     } else {
         mVertAccel = -FX32_CONST(10);
-        r5 = (dActor_c *)FindTarget(0, 0xfa0000);
+        r5 = (dActor_c *)FindTarget(0, FX32_CONST(1000));
     }
     if (r5) {
         mAngle.y = Vec3_HorzAngle(&mPos, &r5->mPos);
@@ -698,24 +710,24 @@ void daYegg_c::ExecuteFollowPlayer() {
         if (ac < 0) ac = -ac;
         mSpeed.z = ac;
         a4 = mSpeed.x;
-        if (a4 > 0x20000) {
-            a4 = 0x20000;
+        if (a4 > YEGG_MAX_ROLL_SPEED) {
+            a4 = YEGG_MAX_ROLL_SPEED;
             mSpeed.x = a4;
         }
         a4 = mSpeed.x;
         {
             int fd1 = FX_Div(a4, FX32_CONST(32));
-            int r1 = FX_MUL(fd1, 0xe39);
+            int r1 = FX_MUL(fd1, YEGG_ROLL_PER_SPEED);
             short a4ang = (-r1);
             ac = mSpeed.z;
-            if (ac > 0x20000) {
-                ac = 0x20000;
+            if (ac > YEGG_MAX_ROLL_SPEED) {
+                ac = YEGG_MAX_ROLL_SPEED;
                 mSpeed.z = ac;
             }
             ac = mSpeed.z;
             {
                 int fd2 = FX_Div(ac, FX32_CONST(32));
-                int r2 = FX_MUL(fd2, 0xe39);
+                int r2 = FX_MUL(fd2, YEGG_ROLL_PER_SPEED);
                 mAngle.x = a4ang;
                 mAngle.z = r2;
             }
@@ -802,7 +814,7 @@ int daYegg_c::IsStalled() {
         if (DecIfAbove0_Byte(&mStallTimer) == 0)
             return 1;
     } else {
-        mStallTimer = 15;
+        mStallTimer = YEGG_STALL_FRAMES;
     }
     return 0;
 }
@@ -824,7 +836,7 @@ void daYegg_c::UpdateTilt() {
         dBgPi *fr = mWithMeshClsn.GetFloorResult();
         fr->surface.CopyNormalTo(n);
         e4 = GetPitchAlongHeading(&n, mAngle.y);
-        e6 = GetPitchAlongHeading(&n, (mAngle.y - 0x4000));
+        e6 = GetPitchAlongHeading(&n, (mAngle.y - DEG(90)));
     } else {
         if (mState == 0) {
             daPly_c *p = mPlayer;
@@ -869,9 +881,9 @@ void daYegg_c::UpdateShadow() {
     if (rg.DetectClsn())
         r4 = rg.clsnY;
     r5 = mPos.y - r4;
-    if (r5 <= 0x1000) r5 = 0x1000;
-    r4 = FX32_CONST(80) - FX_MUL(r5, 0x180);
-    if (r4 < 0xa000) r4 = 0xa000;
+    if (r5 <= FX32_CONST(1)) r5 = FX32_CONST(1);
+    r4 = FX32_CONST(80) - FX_MUL(r5, FX32_CONST(0.09375));
+    if (r4 < FX32_CONST(10)) r4 = FX32_CONST(10);
     Matrix4x3_FromRotationY(&mShadowMtx, mAngle.y);
     mShadowMtx.t.x = mPos.x >> 3;
     mShadowMtx.t.y = mPos.y >> 3;
@@ -879,9 +891,9 @@ void daYegg_c::UpdateShadow() {
     if (!IsInYoshiMouth(this) && mPlayer->mClimbClsn == 0 && !(mPlayer)->IsHangingFromCeiling() &&
         !mPlayer->IsHangingFromLedge()) {
         if (IsEvenParamVariant() == 0) {
-            DropShadowRadHeight(mShadowModel, mShadowMtx, r4, r5 + 0x28000, 0xf);
+            DropShadowRadHeight(mShadowModel, mShadowMtx, r4, r5 + FX32_CONST(40), YEGG_SHADOW_ALPHA);
         } else {
-            DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + 0x28000, r4, 0xf);
+            DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + FX32_CONST(40), r4, YEGG_SHADOW_ALPHA);
         }
     }
 }
@@ -914,7 +926,7 @@ void daYegg_c::UpdateModelMatrix() {
         return;
     }
     Matrix4x3_FromTranslation(&gScratchMtx, ((((long long)mPos.x << 9) + 0x800) >> 12),
-                              FX_MUL(mPos.y + 0x14000, 0x200),
+                              FX_MUL(mPos.y + FX32_CONST(20), 0x200),
                               ((((long long)mPos.z << 9) + 0x800) >> 12));
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
@@ -947,7 +959,7 @@ int daYegg_c::FindTarget(int a1, int best) {
     volatile struct P _p;
     struct P *_q = const_cast<struct P *>(&_p);
 
-    if (mTargetedCount >= 5) {
+    if (mTargetedCount >= YEGG_NUM_TARGETS) {
         if (IsEvenParamVariant() == 0) {
             this->BurstAndPayOut();
         }
@@ -960,12 +972,12 @@ int daYegg_c::FindTarget(int a1, int best) {
             continue;
         if (actor == (dActor_c *)mPlayer)
             continue;
-        if (!IsFlagSet(actor, 0x10000000))
+        if (!IsFlagSet(actor, YEGG_TARGET_FLAG))
             continue;
         if (IsOffScreen(actor))
             continue;
         matched = 0;
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < YEGG_NUM_TARGETS; i++) {
             int bv = mTargetedIds[i];
             if (bv == actor->uniqueID)
                 matched = 1;
@@ -1017,7 +1029,7 @@ void daYegg_c::BurstAndPayOut() {
 
     yv = mPos.y;
     zv = mPos.z;
-    sy = yv + 0x28000;
+    sy = yv + FX32_CONST(40);
     xv = mPos.x;
     pos.x = xv;
     pos.y = sy;
@@ -1165,7 +1177,7 @@ int daYegg_c::Behavior()
     RunState();
     mAnmModel.Advance();
     if (mState != daYegg_STATE_SEEK) {
-        if (mPlayer->mOpacity < 0xa) {
+        if (mPlayer->mOpacity < YEGG_FAINT_PLAYER_OPACITY) {
             /* BOTH oddities below are load-bearing, measured one at a time.
 
                `ang` must stay a pointer: reading the three angles as
@@ -1192,13 +1204,13 @@ int daYegg_c::Behavior()
         }
         mAnmModel.ApplyOpacity(mPlayer->mOpacity, 0);
     } else {
-        mAnmModel.ApplyOpacity(0x1f, 0);
+        mAnmModel.ApplyOpacity(YEGG_ALPHA_FULL, 0);
     }
     UpdateModelMatrix();
     UpdateShadow();
     if (mPayoutDone[mPayoutIdx] != 0)
         mPayoutIdx++;
-    if (mPayoutIdx >= 5) {
+    if (mPayoutIdx >= YEGG_NUM_TARGETS) {
         this->BurstAndPayOut();
     }
     return 1;
@@ -1257,7 +1269,7 @@ int daYegg_c::InitResources()
     mSpawnPos.z = mPos.z;
     mVertAccel = -FX32_CONST(2);
     mTerminalVelocity = -FX32_CONST(60);
-    mState = param1 & 3;
+    mState = param1 & YEGG_VARIANT_MASK;
 
     switch (mState) {
     case 0:
@@ -1268,7 +1280,7 @@ int daYegg_c::InitResources()
         mdCcAc_c.Init(this, FX32_CONST(70), FX32_CONST(140), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
         mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
         break;
-    case 2:
+    case YEGG_LARGE_VARIANT:
         mScale.x = FX32_CONST(2);
         mScale.y = FX32_CONST(2);
         mScale.z = FX32_CONST(2);
@@ -1279,7 +1291,7 @@ int daYegg_c::InitResources()
         break;
     }
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < YEGG_NUM_TARGETS; i++)
         mTargetedIds[i] = 0;
 
     mEasedAngleX = mAngle.x;
@@ -1288,7 +1300,7 @@ int daYegg_c::InitResources()
     mGoalAngleX = mAngle.x;
     mGoalAngleY = mAngle.y;
     mGoalAngleZ = mAngle.z;
-    mStallTimer = 15;
+    mStallTimer = YEGG_STALL_FRAMES;
 
     if (HasBlueCoinPayout() != 0)
         LoadBlueCoinModel();
