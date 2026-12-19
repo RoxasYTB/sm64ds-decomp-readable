@@ -9,7 +9,11 @@ in the source, and no comment: the names say it. The linker places everything.
 It still builds the European ROM byte for byte. It also builds a second,
 relocatable ROM for mods, where code can grow without breaking the game.
 
-Built on the original decomp (MIT). See [CREDITS.md](CREDITS.md).
+It started from a community matching decompilation and has been rewritten
+since: the file tree, the file names, every name that was a free choice, the
+source format, the tools and the build are this repository's own. What it still
+shares with that tree is what the ROM and the compiler fix, measured in
+[notes/rewrite-audit.md](notes/rewrite-audit.md). See [CREDITS.md](CREDITS.md).
 No ROM and no Nintendo assets are in this repository.
 
 - [Why a readable decomp](#why-a-readable-decomp)
@@ -34,7 +38,7 @@ same game, written the way its authors would have written it.
 
 - **Explicit code, the way Nintendo wrote it.** Classes, states and fields
   carry the names the game's own tables, debug strings and assets give them
-  (`daPly_c::St_WallSlide`, `dBgW_Kc::DetectClsn`). A state is a named enum
+  (`daPly_c::st_wall_slide`, `dBgW_Kc::detect_clsn`). A state is a named enum
   value, a speed is `FX32_CONST(2.5)`, an angle is `DEG(90)`. There are no
   comments left in `src/` and `include/`: when a line needed one, the line was
   wrong.
@@ -90,14 +94,14 @@ has no symbols, so the bytes decide the language of every translation unit:
   C++ here went back to C, with the same bytes.
 - **C, where the game code proves it.** 22 game files copy a struct as one block
   (`ldm`/`stm`), which mwcc only does in C: 21 in the overlay 7 menu library and
-  `ReadTouchPanel`. They stay C.
+  `read_touch_panel`. They stay C.
 - **C++, the runtime.** MSL's exception handling (`NMWException`, `__cxa_vec_*`,
   `typeinfo`) was C++ and stays C++.
 
 Free functions of the game keep C linkage. Their names are ours, the ROM has
 none, and each one is declared once in the header of its module. Class members
 carry the name the compiler mangles for them: 111 overlay 7 functions that took
-their struct as a first argument are methods now (`Ov007BgLayer::Scroll`,
+their struct as a first argument are methods now (`Ov007BgLayer::scroll`,
 `Ov007Sprite::Draw`).
 
 | | before (`c1164ab`) | after |
@@ -136,21 +140,36 @@ You need, none of it in git:
 
 - your own EU dump at the repo root, `Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds`
   (SHA-1 `1367529f2cb23e76ef295cb1727333ae8f0a6cd7`);
-- the toolchain in `tools/mwccarm/` and `tools/bin/` (dsd 0.11.0), see [notes/setup-mwccarm.md](notes/setup-mwccarm.md);
+- the toolchain in `tools/mwccarm/` and `tools/bin/` (dsd 0.11.0), see [docs/setup.md](docs/setup.md);
 - Wine (the compiler must run under Wine: wibo changes some `switch` codegen);
 - your own ARM7 BIOS dump, for the cartridge's secure-area CRC.
 
 ```sh
-python tools/unpack.py "Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds"
 tools/bin/dsd.exe rom extract -r "Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds" -o extracted/dsd
 cp local.env.example local.env      # Wine, Python, ARM7 BIOS paths (git-ignored)
-./build.sh matching                 # full gate, ~20 min cold
+./build.sh matching                 # full gate, ~4 min cold, ~20 s after a change
 # ... SHA-1 1367529f2cb23e76ef295cb1727333ae8f0a6cd7 PASS (retail EU)
-./build.sh check                    # incremental, for renames and moves
 ./build.sh mod                      # build/sm64ds-mod.nds, the relocatable ROM
 ./build.sh mod --opt                # the same, optimised (after a plain `mod`, which it reuses)
 ./build.sh shift                    # build/sm64ds-shift.nds, and the list of what still assumes an address
 ```
+
+`./build.sh matching` runs [tools/build/make.py](tools/build/make.py) in four steps:
+
+1. **compile** ([cc.py](tools/build/cc.py)): every source the module map names,
+   with mwccarm under Wine. An object is cached by the bytes of its source, of
+   every header the compiler read and of the flags, so a change recompiles what
+   it touches and nothing else.
+2. **fit** ([trim.py](tools/build/trim.py)): each object is cut to its unit's
+   address ranges in `config/arm9/delinks.txt`. Functions and data are found by
+   name, the rest by the relocations that point at it, and every byte is checked
+   against the ROM with the relocated words masked. A unit the sources do not
+   fill completely fails the build, and so does a reference to a name no ROM
+   symbol has.
+3. **link** ([link.py](tools/build/link.py)): dsd writes the linker script from
+   `config/arm9`, mwldarm links the fitted objects with the ROM's own bytes for
+   the gaps.
+4. **package**: dsd builds the cartridge, and the SHA-1 has to be the retail one.
 
 ## The numbers
 
@@ -181,9 +200,9 @@ and never by a comment, so both trees are counted alike:
 
 - in a local table (`T t[] = { ... }`): a row of data;
 - as the whole value given to a named variable or member
-  (`mClsnRadius = 0x4a;`): the name on the left is the name of the number;
+  (`m_clsn_radius = 0x4a;`): the name on the left is the name of the number;
 - as a whole argument of a call to a named function or macro
-  (`IsWallAhead(0x3c, 0x78)`): the parameter names it.
+  (`is_wall_ahead(0x3c, 0x78)`): the parameter names it.
 
 A placeholder name names nothing: upstream's `unk_10 = 5;` and
 `func_02012345(5)` are still magic numbers. These data numbers are not hidden
@@ -265,18 +284,18 @@ The largest groups of written code (destructors and static initialisers left out
 
 | kind | copies | bytes each | functions |
 |---|---:|---:|---|
-| identical | 81 | 40 | `daObjFloatBoard_c::Render`, `daObjGuragura_c::Render`, `daObjUkiyuka_c::Render` and 78 more |
-| other addresses | 41 | 68 | `daObjPushblock_c::CleanupResources`, `daObjTatefuda_c::CleanupResources`, `daObjCannonShutter_c::CleanupResources` and 38 more |
+| identical | 81 | 40 | `daObjFloatBoard_c::render`, `daObjGuragura_c::render`, `daObjUkiyuka_c::render` and 78 more |
+| other addresses | 41 | 68 | `daObjPushblock_c::cleanup_resources`, `daObjTatefuda_c::cleanup_resources`, `daObjCannonShutter_c::cleanup_resources` and 38 more |
 | other addresses | 16 | 96 | `GXS_LoadBG3Char`, `GX_LoadBG3Char`, `GXS_LoadBG2Char` and 13 more |
-| near-identical | 18 | 80 | `daPropeller_Heyho_Fire_c::SetState`, `daMoray_c::SetState`, `daObj_volcanoCannon_c::ChangeState` and 15 more |
-| other addresses | 17 | 72 | `daObjFloatBoard_c::UpdateModelMatrix`, `daObjClockHuriko_c::UpdateModelTransform`, `daObjClock_c::UpdateModelTransform` and 14 more |
-| other addresses | 2 | 1048 | `dBgCh_Actr::UpdateContinuous`, `dBgCh_Actr::UpdateContinuousExceptSlot0` |
-| other addresses | 2 | 1020 | `Message::LayoutLine`, `Message::LayoutLineVS` |
-| other addresses | 21 | 48 | `daObjBlockL_c_classInit_BK_FUTA`, `daObjBlockL_c_classInit_BLOCK_LL`, `daObjBlockL_c_classInit_SW_BLOCK_L` and 18 more |
-| other addresses | 13 | 80 | `dScMgSound_c::Pop12_Update`, `dScMgSound_c::Pop11_Update`, `dScMgSound_c::Pop10_Update` and 10 more |
+| near-identical | 18 | 80 | `daPropeller_Heyho_Fire_c::set_state`, `daMoray_c::set_state`, `daObj_volcanoCannon_c::change_state` and 15 more |
+| other addresses | 17 | 72 | `daObjFloatBoard_c::update_model_matrix`, `daObjClockHuriko_c::update_model_transform`, `daObjClock_c::update_model_transform` and 14 more |
+| other addresses | 2 | 1048 | `dBgCh_Actr::update_continuous`, `dBgCh_Actr::update_continuous_except_slot0` |
+| other addresses | 2 | 1020 | `Message::layout_line`, `Message::layout_line_vs` |
+| other addresses | 21 | 48 | `da_obj_block_l_c_class_init_bk_futa`, `da_obj_block_l_c_class_init_block_ll`, `da_obj_block_l_c_class_init_sw_block_l` and 18 more |
+| other addresses | 13 | 80 | `dScMgSound_c::pop12_update`, `dScMgSound_c::pop11_update`, `dScMgSound_c::pop10_update` and 10 more |
 | near-identical | 2 | 956 | `SPLDraw_Child_DirectionalBillboard`, `SPLDraw_DirectionalBillboard` |
-| other addresses | 27 | 36 | `daFeather_c::CleanupResources`, `daObjKinokoTag_c::CleanupResources`, `daSCoin_c::CleanupResources` and 24 more |
-| other addresses | 46 | 20 | `daPly_c::StartEndingFly`, `daPly_c::StartWalk`, `daPly_c::StartOpeningWakeUp` and 43 more |
+| other addresses | 27 | 36 | `daFeather_c::cleanup_resources`, `daObjKinokoTag_c::cleanup_resources`, `daSCoin_c::cleanup_resources` and 24 more |
+| other addresses | 46 | 20 | `daPly_c::start_ending_fly`, `daPly_c::start_walk`, `daPly_c::start_opening_wake_up` and 43 more |
 
 <!-- stats.py:end -->
 
@@ -304,32 +323,32 @@ had to say what each number meant:
 /* Slot `arg` was tapped: in main state 0 it hands arg + 3 to
  * func_ov007_020aec94; in 3 it becomes the selected slot, in 2 the target; ... */
 void func_ov007_020b6134(int arg){
-    Ov007Work *w = gMenuWork;
-    switch (w->states[1]->currentState) {
+    Ov007Work *w = g_menu_work;
+    switch (w->states[1]->current_state) {
     case 0:
         func_ov007_020aec94(arg + 3);
         break;
     case 3:
-        w->selectedSlot = arg;
+        w->selected_slot = arg;
         break;
     case 7: {
-        int v = w->selectedSlot;
+        int v = w->selected_slot;
 ```
 
-Now (`src/game/dsmt/file_select/FileSelect_OnSlotTapped.cpp`):
+Now (`src/game/dsmt/file_select/file_select_on_slot_tapped.cpp`):
 
 ```cpp
-void FileSelect_OnSlotTapped(int slot){
-    Ov007Work *work = gMenuWork;
-    switch (work->states[STATES_STEP]->currentState) {
+void file_select_on_slot_tapped(int slot){
+    Ov007Work *work = g_menu_work;
+    switch (work->states[STATES_STEP]->current_state) {
     case FILE_ACTION_BUTTONS:
-        Menu_Choose(slot + MENU_CHOICE_FILE_A);
+        menu_choose(slot + MENU_CHOICE_FILE_A);
         break;
     case FILE_RECORDS_PICK:
-        work->selectedSlot = slot;
+        work->selected_slot = slot;
         break;
     case FILE_COPY_PICK: {
-        int source = work->selectedSlot;
+        int source = work->selected_slot;
 ```
 
 Why it is better: `case 7` only means something if you know the table of
@@ -344,31 +363,31 @@ Upstream, a state change passed a data symbol named after its address:
 
 ```cpp
     if (param1 == 0) {
-        if (this->IsWallAhead(0x3c, 0x78))
-            this->ChangeState(data_ov002_021103ac);
+        if (this->is_wall_ahead(0x3c, 0x78))
+            this->change_state(data_ov002_021103ac);
     } else {
-        if (this->IsWallAhead(0x64, 0x96)) {
-            this->mHorzSpeed = -0x12000;
-            this->ChangeState(data_ov002_021101b4);
+        if (this->is_wall_ahead(0x64, 0x96)) {
+            this->m_horz_speed = -0x12000;
+            this->change_state(data_ov002_021101b4);
 ```
 
-Now (`src/game/player/d_a_ply_methods.cpp`, `daPly_c::TryEnterWallSlide`):
+Now (`src/game/player/d_a_ply_methods.cpp`, `daPly_c::try_enter_wall_slide`):
 
 ```cpp
     if (param1 == PLAYER_CHAR_MARIO) {
-        if (this->IsWallAhead(0x3c, 0x78))
-            this->ChangeState(St_WallSlide);
+        if (this->is_wall_ahead(0x3c, 0x78))
+            this->change_state(st_wall_slide);
     } else {
-        if (this->IsWallAhead(0x64, 0x96)) {
-            this->mHorzSpeed = -0x12000;
-            this->ChangeState(St_Fall);
+        if (this->is_wall_ahead(0x64, 0x96)) {
+            this->m_horz_speed = -0x12000;
+            this->change_state(st_fall);
 ```
 
 Why it is better: you can see that only Mario can wall slide, and that the
 others bounce back and fall. Each state is a record of three member functions
-(`St_WallSlide = {&daPly_c::St_WallSlide_Init, &daPly_c::St_WallSlide_Main, 0}`),
+(`st_wall_slide = {&daPly_c::st_wall_slide_init, &daPly_c::st_wall_slide_main, 0}`),
 so from a state's name you find its code. Animations got the same treatment:
-`SetAnim(0x43, 0x40000000, ...)` is now `SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, ...)`.
+`set_anim(0x43, 0x40000000, ...)` is now `set_anim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, ...)`.
 
 ### Actors: files named after the asset they load
 
@@ -378,18 +397,18 @@ Upstream:
 extern AnimFile data_ov032_02113a50;            /* swim anim 0x297 */
 extern AnimFile data_ov032_02113a48;            /* bite anim 0x296 */
 ...
-    mAnmModel.SetAnim((BCA_File *)data_ov032_02113a50.filePtr, 0, 0x1000, 0);
+    m_anm_model.set_anim((BCA_File *)data_ov032_02113a50.file_ptr, 0, 0x1000, 0);
 ```
 
 Now:
 
 ```cpp
-extern AnimFile gBakubakuSwimAnimationFile;
-extern AnimFile gBakubakuAttackAnimationFile;
+extern AnimFile g_bakubaku_swim_animation_file;
+extern AnimFile g_bakubaku_attack_animation_file;
 ...
-    mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCA_File *)g_bakubaku_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 ...
-AnimFile gBakubakuSwimAnimationFile(ASSET_BAKUBAKU_SWIM_BCA);
+AnimFile g_bakubaku_swim_animation_file(ASSET_BAKUBAKU_SWIM_BCA);
 ```
 
 Why it is better: the name comes from the game's own file table (file 0x297
@@ -404,9 +423,9 @@ against the first function of one overlay:
 ```c
 /* Only its address is used: 0x020aa420, where the overlay region starts
  * (ov000 loads there too). */
-extern void CapIconMgr_DispatchVs(void);
+extern void cap_icon_mgr_dispatch_vs(void);
 ...
-    if (!(ram >= (unsigned int)CapIconMgr_DispatchVs &&
+    if (!(ram >= (unsigned int)cap_icon_mgr_dispatch_vs &&
           (sum = ram + info.header.ram_size, sum + info.header.bss_size <= 0x214eaa0u)))
         OS_Terminate();
 ```
@@ -479,10 +498,10 @@ code sits under a pinned address stays.
   own functions or reads its own data. One function with a parameter would do.
 - "Near-identical": the same length and at least 90% of the words equal.
 
-Most of the copies are small actor methods (`Render`, `CleanupResources`,
-`UpdateModelMatrix`) that each overlay carries for its own class. A few are
-large: `dBgCh_Actr::UpdateContinuous` and `UpdateContinuousExceptSlot0` (1,048
-bytes each), `Message::LayoutLine` and `LayoutLineVS` (1,020 bytes each). The
+Most of the copies are small actor methods (`render`, `cleanup_resources`,
+`update_model_matrix`) that each overlay carries for its own class. A few are
+large: `dBgCh_Actr::update_continuous` and `update_continuous_except_slot0` (1,048
+bytes each), `Message::layout_line` and `layout_line_vs` (1,020 bytes each). The
 full list, biggest first, is in `stats.json` (`duplicates.top_written_groups`).
 
 ## For video makers
@@ -491,10 +510,10 @@ Where to look:
 
 | What | Where |
 |---|---|
-| Mario, Luigi, Wario and Yoshi: every state (`St_Walk`, `St_Jump`, `St_WallSlide`...) and their code | [src/game/player/d_a_ply_methods.cpp](src/game/player/d_a_ply_methods.cpp), the class in [include/daPly_c.h](include/daPly_c.h) |
-| Which overlay each level loads, and its actor banks | `sLevelOverlayIds`, `sLevelActorBanks` in [src/game/stages/d_s_stage_methods.cpp](src/game/stages/d_s_stage_methods.cpp) |
-| Entrances, exits, doors and paths in a level (the warps) | `LoadEntranceObjects`, `LoadExitObjects`, `LoadDoorObjects` in [src/game/stages/LevelObjects.cpp](src/game/stages/LevelObjects.cpp), the format in [include/LVL_Overlay.h](include/LVL_Overlay.h) |
-| Changing area inside a level | `ChangeArea` in [src/game/stages/d_s_stage_methods.cpp](src/game/stages/d_s_stage_methods.cpp) |
+| Mario, Luigi, Wario and Yoshi: every state (`st_walk`, `st_jump`, `st_wall_slide`...) and their code | [src/game/player/d_a_ply_methods.cpp](src/game/player/d_a_ply_methods.cpp), the class in [include/daPly_c.h](include/daPly_c.h) |
+| Which overlay each level loads, and its actor banks | `s_level_overlay_ids`, `s_level_actor_banks` in [src/game/stages/d_s_stage_methods.cpp](src/game/stages/d_s_stage_methods.cpp) |
+| Entrances, exits, doors and paths in a level (the warps) | `load_entrance_objects`, `load_exit_objects`, `load_door_objects` in [src/game/stages/LevelObjects.cpp](src/game/stages/LevelObjects.cpp), the format in [include/LVL_Overlay.h](include/LVL_Overlay.h) |
+| Changing area inside a level | `change_area` in [src/game/stages/d_s_stage_methods.cpp](src/game/stages/d_s_stage_methods.cpp) |
 | The title screen, file select and menus | [src/game/dsmt/](src/game/dsmt/) (`menu/`, `title/`, `file_select/`) |
 | Enemies and objects, one file per actor | [src/game/actors/](src/game/actors/) (`d_a_obj_*` are objects) |
 | Minigames | [src/minigames/](src/minigames/) |
@@ -503,9 +522,9 @@ How to read a function:
 
 - A class's methods are `Class::Method`. Actor classes end in `_c` (`daPly_c`
   is the player, `daObjFloatBoard_c` a floating board).
-- A state is a record `{Init, Main, Cleanup}`. `ChangeState(St_X)` runs the
-  current state's `Cleanup` (it can refuse the change), then `St_X_Init`.
-  `daPly_c::Behavior` runs the current state's `Main` every frame.
+- A state is a record `{init, Main, cleanup}`. `change_state(St_X)` runs the
+  current state's `cleanup` (it can refuse the change), then `St_X_Init`.
+  `daPly_c::behavior` runs the current state's `Main` every frame.
 - Speeds and positions are fixed point: `0x1000` is 1.0, so `0x3000` is 3.0.
   Angles are 16-bit: `0x4000` is 90 degrees.
 - Every function and every data symbol has a name. None is named after its
@@ -532,6 +551,15 @@ AI: a change that breaks the matching SHA-1 or the shift test does not get in.
 spelled (symbols, config, sources, C++ mangling), moves files, and keeps a ledger of
 every rename with its evidence. `tools/readable/owners.py` splits the tree between the
 naming briefs in [docs/briefs/](docs/briefs/). The plan is in [PLAN.md](PLAN.md).
+
+The naming convention is applied by `tools/readable/convention.py`: snake_case
+functions, methods, locals and parameters, `g_`/`s_`/`m_` for globals, file
+statics and members, PascalCase types, capitals for macros and enumerators.
+It renames tokens, never touches a name the ROM, the SDK or the compiler fixes,
+and never maps two names onto one. `tools/readable/symsync.py` carries the new
+linkage names into `config/arm9` by pairing the objects compiled before and
+after, symbol by symbol. `tools/readable/format.py` applies `.clang-format`
+outside asm bodies.
 
 ## Credits
 

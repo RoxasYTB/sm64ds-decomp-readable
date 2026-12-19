@@ -1,5 +1,10 @@
 # PLAN: a readable, moddable Super Mario 64 DS decompilation
 
+> This is the plan as it was followed. The build its first steps describe
+> (`rombuild.py`, the TU manifests and the other inherited tools) has since been
+> replaced by `tools/build`, which [README.md](README.md#build) describes, and the
+> names it quotes predate the naming convention (`symbols/renames/R*-tokens.tsv`).
+
 ## How this project is made
 
 This project is **AI-assisted, not vibe-coded**. The maintainer designs the
