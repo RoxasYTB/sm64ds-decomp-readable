@@ -79,6 +79,9 @@ enum daObjTatefuda_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Values this file writes to the same member from several places, named after the member. */
+#define OBJ_TATEFUDA_POUNDS_LEFT 2
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_TATEFUDA_CHECK_GRAB_OR_BREAK_BREAK_TIMER_FRAMES 60
 #define OBJ_TATEFUDA_ON_GROUND_POUNDED_RESPAWN_DELAY_FRAMES 30
@@ -198,7 +201,7 @@ int daObjTatefuda_c::InitResources()
 
     mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, DCC_GRAB | DCC_FIRE);
 
-    mPoundsLeft = 2;
+    mPoundsLeft = OBJ_TATEFUDA_POUNDS_LEFT;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
@@ -290,7 +293,7 @@ int daObjTatefuda_c::Behavior()
     if (mPoundsLeft == 0) {
         enum Bool b = (enum Bool)((mFlags & MFLAG_OFF_SCREEN) != 0);
         if (b != FALSE && DecIfAbove0_Byte(&mRespawnDelay) == 0 && DistToCPlayer() > FX32_CONST(2000)) {
-            mPoundsLeft = 2;
+            mPoundsLeft = OBJ_TATEFUDA_POUNDS_LEFT;
             mPos.y = mHomePos.y;
             UpdateModelPosAndRotY();
             UpdateClsnPosAndRot();
@@ -1033,7 +1036,7 @@ void daObjTatefuda_c::Reset()
   mAngle.x = mHomeAngleX;
   mAngle.y = mHomeAngleY;
   mAngle.z = mHomeAngleZ;
-  mPoundsLeft = 2;
+  mPoundsLeft = OBJ_TATEFUDA_POUNDS_LEFT;
   UpdateModelPosAndRotY();
   UpdateClsnPosAndRot();
   UpdateShadowMatrix();

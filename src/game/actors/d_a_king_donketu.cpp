@@ -132,6 +132,9 @@ enum daKing_Donketu_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Values this file writes to the same member from several places, named after the member. */
+#define KING_DONKETU_LANDED_WAYPOINT 0xff
+
 /* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
 #define KING_DONKETU_MSG_UPDATE_DEFEAT_CUTSCENE2_BASE 0xe7
 #define KING_DONKETU_MSG_UPDATE_INTRO_TALK_BASE 0xe3
@@ -813,7 +816,7 @@ short daKing_Donketu_c::EnterDefeatCutscene1() {
    chase (..3360). */
 int daKing_Donketu_c::UpdateJumpEnd() {
     if (mBlendAnmModel.Finished()) {
-        mLandedWaypoint = 0xff;
+        mLandedWaypoint = KING_DONKETU_LANDED_WAYPOINT;
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
     }
     return 1;
@@ -850,7 +853,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
                                    ANIM_PLAY_ONCE, FX32_ONE, 0);
             mBlendAnmModel.speed = FX32_ONE;
             mSpeed.y = FX32_CONST(70);
-            mLandedWaypoint = 0xff;
+            mLandedWaypoint = KING_DONKETU_LANDED_WAYPOINT;
             mVertAccel = -FX32_CONST(3);
             if (mEdgeRecovered != 0) {
                 PlayBank3SoundAtPosition(SND_HOP_LAUNCH, &mCamSpacePos);
@@ -1080,7 +1083,7 @@ int daKing_Donketu_c::EnterFirstWaypointHop() {
     mStateTimer = KING_DONKETU_ENTER_FIRST_WAYPOINT_HOP_STATE_TIMER_FRAMES;
     mStateScratch = 0;
     mJumpCount = 0;
-    mLandedWaypoint = 0xff;
+    mLandedWaypoint = KING_DONKETU_LANDED_WAYPOINT;
     return 1;
 }
 
@@ -1880,7 +1883,7 @@ int daKing_Donketu_c::InitResources()
         mWaypointsB[i].y = mPos.y;
         mWaypointsB[i].z = mPos.z;
     }
-    mLandedWaypoint = 0xff;
+    mLandedWaypoint = KING_DONKETU_LANDED_WAYPOINT;
     mPrevAngle.y = HorzAngleToCPlayer();
     mAngle.y = mPrevAngle.y;
     mTargetAngle = mAngle.y;

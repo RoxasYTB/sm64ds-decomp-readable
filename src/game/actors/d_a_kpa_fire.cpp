@@ -52,6 +52,9 @@
 #include "math/CalcLib.h"
 #include "Sound.h"
 
+/* Values this file writes to the same member from several places, named after the member. */
+#define KPA_FIRE_SHADOW_RADIUS_MUL 0x10
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define KPA_FIRE_VARIANT_PARAM_MASK 7
 #define KPA_FIRE_SUB_VARIANT_PARAM_SHIFT 4
@@ -419,7 +422,7 @@ void daKpaFire_c::InitFall() {
     this->mVertAccel = -FX32_CONST(1.0);
     this->mFireScale =
         (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0xfff) + 0x1000;
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Variant 7 init: random heading, vertical speed 10.0 units (0xa000), no
@@ -431,7 +434,7 @@ void daKpaFire_c::InitTossUp() {
     this->mSpeed.y = FX32_CONST(10);
     this->mHorzSpeed = 0;
     this->mFireScale = FX32_CONST(6.0);
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Sideways wobble, called by the variant 2 handler and the variant 6/7
@@ -506,7 +509,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
 void daKpaFire_c::InitSpray() {
     this->mHorzSpeed = 30;
     this->mFireScale = FX32_CONST(2.0);
-    this->mShadowRadiusMul = 16;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Variant 5 Behavior: a spray flame that is thrown along a pitch and heading
@@ -576,7 +579,7 @@ void daKpaFire_c::InitFlight() {
     this->mPhaseOffset = (short)(((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10);
     this->mTerminalVelocity = sTerminalVelocityBySubVariant[this->mSubVariant];
     this->mFireScale = FX32_CONST(2.0);
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Variant 2 Behavior: a flame in flight. Shows the particle id that
@@ -614,7 +617,7 @@ void daKpaFire_c::InitGrow() {
     this->mFireScale = FX32_CONST(2.0);
     this->mVertAccel = FX32_CONST(1.0);
     this->mPhaseOffset = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Variant 1 Behavior: grows, then splits and vanishes. mFireScale grows by
@@ -660,7 +663,7 @@ void daKpaFire_c::InitBounce() {
     this->mHorzSpeed = FX32_CONST(15);
     this->mPhaseOffset = (unsigned int)RandomIntInternal(&gActorRng.value) >> 16;
     this->mWithMeshClsn.SetLimMovFlag();
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Variant 4 Behavior: a bouncing flame that is called off near Bowser.
@@ -736,7 +739,7 @@ void daKpaFire_c::UpdateScatter() {
 void daKpaFire_c::InitNoCylinder() {
     this->mdCcAc_c.flags |= DCC_DISABLED;
     this->mFireScale = FX32_CONST(2.0);
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
