@@ -451,9 +451,9 @@ int daSpd_c::St_Spit_Init() {
     mAngle.y = mEatingPlayer->mAngle.y;
     mPrevAngle.y = mAngle.y;
     mPos = mEatingPlayer->mPos;
-    mPos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), 0x5a000);
+    mPos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), FX32_CONST(90));
     mPos.y += FX32_CONST(80);
-    mPos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), 0x5a000);
+    mPos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), FX32_CONST(90));
     Vector3 v(mEatingPlayer->mPos.x, mEatingPlayer->mPos.y + FX32_CONST(80), mEatingPlayer->mPos.z);
     DetectRaycastClsn(v, mPos, 1);
     mEatingPlayer = 0;
@@ -539,7 +539,7 @@ void daSpd_c::UpdateModelAndShadow() {
     mShadowMtx.t.y = mPos.y >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
 
-    int dh = (mState == STATE_KNOCKED_AWAY) ? 0x190000 : 0xc8000;
+    int dh = (mState == STATE_KNOCKED_AWAY) ? FX32_CONST(400) : FX32_CONST(200);
     DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(160), dh, SPD_SHADOW_ALPHA);
 }
 

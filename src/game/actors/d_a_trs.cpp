@@ -273,6 +273,31 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 /* mCapId when the Boo carries no cap. */
 #define TRS_NO_CAP 6
 
+#define TRS_SPAWN_HIGH_BITS 0xfff0 /* spawn param1 bits above the variant nibble, all set */
+#define TRS_PATH_TURN_RATE 0x5a8   /* angle units per frame a path Boo turns toward its next point */
+#define TRS_KEY_BOO_FULL_HP 3      /* mHitPoints before the first hit */
+#define TRS_KEY_BOO_HALF_HP 2
+#define TRS_RELOCATE_RANGE_FRAMES 150 /* range of the random part of mNextRelocateTimer */
+#define TRS_RELOCATE_MIN_FRAMES 300   /* minimum mNextRelocateTimer */
+#define TRS_ATTACK_JITTER_MASK 0x3f   /* random part of mAttackTimer */
+#define TRS_FIRST_ATTACK_FRAMES 60    /* mAttackTimer base when the Boo first starts chasing */
+#define TRS_ATTACK_FRAMES 180         /* mAttackTimer base after the Boo's first fire breath */
+#define TRS_RELOCATE_WARP_IN_FRAMES 28 /* mRelocateTimer once the Boo is fully visible again */
+#define TRS_FIRE_BREATH_FRAME 6        /* frame of the fire animation that launches the fireball */
+#define TRS_FIREBALL_MOUTH_OFFSET 0x78 /* sin/cos scale: how far in front of the Boo the fireball spawns */
+#define TRS_FIREBALL_TARGET_SPEED 0x6999 /* SpawnFireball's targetSpeed */
+#define TRS_FIREBALL_PARAM1 4            /* SpawnFireball's param1 */
+#define TRS_SPEED_JITTER_MASK 0xfff
+#define TRS_SPEED_JITTER_STEP 5
+#define TRS_TURN_RATE_BASE 0x180 /* ChaseMario turn rate before the random jitter is added */
+#define TRS_HIT_SPIN_FRAMES 0x20 /* frames the hit reaction spins for before shaking */
+#define TRS_HIT_SHAKE_END_FRAME 0x30
+#define TRS_HIT_ROTATION_SCALE 5000 /* sBooHitRotations is in 1/5000ths of the move speed */
+#define TRS_VARIANT_PLAIN_BOO 9
+#define TRS_BIG_BOO_MUSIC_FRAMES 0x4b /* frames the Merry-Go-Round Big Boo keeps its jingle playing */
+#define TRS_NUM_KEY_MODELS 3 /* LoadKeyModels / UnloadKeyModels count */
+#define FILE_FLAGS1_KEY_BOO_ALT_INTRO 0x10 /* daTrs_c: the key Boo's intro uses the alternate messages and skips the mirror fade */
+
 /* UpdateChildSpawner's mState. */
 #define SPAWNER_STATE_SPAWN 0
 #define SPAWNER_STATE_COOLDOWN 1
@@ -373,7 +398,7 @@ void daTrs_c::UpdateClsnOffset() {
     this->mClsnOff.z = gScratchMtx.t.z;
     VEC_Subtract(&this->mClsnOff, &this->mPos, &this->mClsnOff);
     VEC_Subtract(&this->mClsnOff, &this->mClsnBase, &this->mClsnOff);
-    Vec3_MulScalarInPlace(&this->mClsnOff, 0x6800);
+    Vec3_MulScalarInPlace(&this->mClsnOff, FX32_CONST(6.5));
     p = &this->mClsnOff.z;
     *p += this->mClsnZBias;
 }
@@ -623,7 +648,7 @@ void daTrs_c::UpdateStarGatedPathBoo() {
     } else {
         int t;
         ApproachLinear(this->mHorzSpeed, FX32_CONST(48), FX32_CONST(1.5));
-        t = 0x3e8000;
+        t = FX32_CONST(1000);
         v.x = -t;
         v.z = -FX32_CONST(9000);
         if (this->mPos.z < -FX32_CONST(5000)) {
@@ -638,7 +663,7 @@ void daTrs_c::UpdateStarGatedPathBoo() {
     }
 
     this->mSpeed.y = 0;
-    ApproachLinear(this->mPrevAngle.y, Vec3_HorzAngle(&this->mPos, &v), 0x5a8);
+    ApproachLinear(this->mPrevAngle.y, Vec3_HorzAngle(&this->mPos, &v), TRS_PATH_TURN_RATE);
     Oscillate(1);
 }
 
@@ -666,7 +691,7 @@ void daTrs_c::UpdateChildSpawner() {
         if (this->mChildDeaths < TRS_NUM_CHILD_BOOS) {
             unsigned char cb = this->mSpawnCount;
             if (cb != 5 && cb - this->mChildDeaths < 2) {
-                daTrs_c *p = (daTrs_c *)dActor_c::Spawn(TRS_ID_TERESA, 0xfff1, this->mPos,
+                daTrs_c *p = (daTrs_c *)dActor_c::Spawn(TRS_ID_TERESA, TRS_SPAWN_HIGH_BITS | 1, this->mPos,
                                                         &this->mPrevAngle, this->mAreaIdx, -1);
                 if (p != 0) {
                     p->mSpawnerID = this->uniqueID;
@@ -809,7 +834,7 @@ void daTrs_c::UpdateScriptedPathBoo() {
         break;
     case PATH_BOO_STATE_FLY_OUT:
         ApproachLinear(this->mHorzSpeed, FX32_CONST(58), FX32_CONST(1.5));
-        target = Vector3(-FX32_CONST(1000), 0, 0xfea84000);
+        target = Vector3(-FX32_CONST(1000), 0, -FX32_CONST(5500));
         if (this->mPos.z < -FX32_CONST(4600)) {
             this->mState++;
         }
@@ -838,7 +863,7 @@ void daTrs_c::UpdateScriptedPathBoo() {
         break;
     case PATH_BOO_STATE_FLY_AWAY:
         ApproachLinear(this->mHorzSpeed, FX32_CONST(58), FX32_CONST(1.5));
-        target = Vector3(-FX32_CONST(1000), 0, 0xfea84000);
+        target = Vector3(-FX32_CONST(1000), 0, -FX32_CONST(5500));
         r4 = FX32_CONST(1);
         if (this->mPos.z < -FX32_CONST(5000)) {
             this->mState++;
@@ -892,8 +917,8 @@ void daTrs_c::UpdateKeyBigBoo() {
     }
     {
         int state = this->mState;
-        if (state == 7) return;
-        if (state == 6) {
+        if (state == KEY_BOO_STATE_INTRO) return;
+        if (state == KEY_BOO_STATE_RELOCATE) {
             if (this->mRelocateTimer > TRS_UPDATE_KEY_BIG_BOO_RELOCATE_TIMER_FRAMES_LIMIT)
                 return;
         }
@@ -919,7 +944,7 @@ void daTrs_c::UpdateKeyBooRelocate() {
             this->mTargetOpacity = TRS_OPACITY_FULL;
             this->mParticle1 = 0;
             this->mParticle0 = this->mParticle1;
-            this->mRelocateTimer = 120;
+            this->mRelocateTimer = TRS_UPDATE_KEY_BOO_HIT_RELOCATE_TIMER_FRAMES;
             PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_WARP_OUT, &this->mCamSpacePos);
             return;
         }
@@ -941,13 +966,13 @@ void daTrs_c::UpdateKeyBooRelocate() {
     if (this->mOpacity != TRS_OPACITY_FULL)
         return;
     if (this->mRelocateTimer > TRS_UPDATE_KEY_BOO_RELOCATE_RELOCATE_TIMER_FRAMES_LIMIT)
-        this->mRelocateTimer = 28;
+        this->mRelocateTimer = TRS_RELOCATE_WARP_IN_FRAMES;
     if (this->mRelocateTimer != 0)
         return;
     this->mState = KEY_BOO_STATE_CHASE;
     this->mdCcAcPos_c.flags &= ~DCC_DISABLED;
-    this->mAttackTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16 & 0x3f) + 60;
-    this->mNextRelocateTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 150 + 300;
+    this->mAttackTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16 & TRS_ATTACK_JITTER_MASK) + TRS_FIRST_ATTACK_FRAMES;
+    this->mNextRelocateTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % TRS_RELOCATE_RANGE_FRAMES + TRS_RELOCATE_MIN_FRAMES;
     this->mParticle1 = 0;
     this->mParticle0 = this->mParticle1;
 }
@@ -1231,13 +1256,13 @@ void daTrs_c::UpdateKeyBooIntro() {
         return;
     case INTRO_STEP_WAIT_MIRROR_FADE: {
         int v0;
-        if (gMirrorLuigiFade == 0x1f000 || (gSaveBlock.file.flags1 & 0x10)) {
+        if (gMirrorLuigiFade == 0x1f000 || (gSaveBlock.file.flags1 & FILE_FLAGS1_KEY_BOO_ALT_INTRO)) {
             v0 = 1;
         } else {
             v0 = 0;
         }
         if (v0 == 0) {
-            if ((gSaveBlock.file.flags1 & 0x10) == 0) {
+            if ((gSaveBlock.file.flags1 & FILE_FLAGS1_KEY_BOO_ALT_INTRO) == 0) {
                 return;
             }
         }
@@ -1304,7 +1329,7 @@ void daTrs_c::UpdateKeyBooIntro() {
             int x = 0 - this->mPos.x;
             int z = this->mPos.z;
             int y = this->mPos.y + FX32_CONST(200);
-            int fl = gSaveBlock.file.flags1 & 0x10;
+            int fl = gSaveBlock.file.flags1 & FILE_FLAGS1_KEY_BOO_ALT_INTRO;
             w.x = x;
             w.y = y;
             w.z = z;
@@ -1328,10 +1353,10 @@ void daTrs_c::UpdateKeyBooIntro() {
         }
         this->mState = KEY_BOO_STATE_CHASE;
         this->mdCcAcPos_c.flags &= ~DCC_DISABLED;
-        this->mAttackTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) & 0x3f) + 180;
+        this->mAttackTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) & TRS_ATTACK_JITTER_MASK) + TRS_ATTACK_FRAMES;
         cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         rr = RandomIntInternal(&gActorRng.value);
-        this->mNextRelocateTimer = ((rr >> 0x10) % 150) + 300;
+        this->mNextRelocateTimer = ((rr >> 0x10) % TRS_RELOCATE_RANGE_FRAMES) + TRS_RELOCATE_MIN_FRAMES;
         Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
         Sound_SetRange6();
         return;
@@ -1360,28 +1385,28 @@ void daTrs_c::UpdateKeyBooAttack() {
                 int rnd;
                 this->mState = KEY_BOO_STATE_CHASE;
                 this->mdCcAcPos_c.flags &= ~DCC_DISABLED;
-                rnd = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x3f;
-                this->mAttackTimer = rnd + 180;
+                rnd = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & TRS_ATTACK_JITTER_MASK;
+                this->mAttackTimer = rnd + TRS_ATTACK_FRAMES;
                 this->mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             }
         } else {
             int rnd;
             this->mState = KEY_BOO_STATE_CHASE;
             this->mdCcAcPos_c.flags &= ~DCC_DISABLED;
-            rnd = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x3f;
-            this->mAttackTimer = rnd + 180;
+            rnd = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & TRS_ATTACK_JITTER_MASK;
+            this->mAttackTimer = rnd + TRS_ATTACK_FRAMES;
             this->mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         }
     } else {
         if (this->mAnmModel.file == (BCA_File *)gBossTeresaFireAnimationFile.filePtr &&
-            this->mAnmModel.WillHitFrame(6)) {
+            this->mAnmModel.WillHitFrame(TRS_FIRE_BREATH_FRAME)) {
             Vector3 v = this->mPos;
-            v.x += FX_SinIdx((u16)this->mAngle.y >> 4) * 0x78;
-            v.z += FX_CosIdx((u16)this->mAngle.y >> 4) * 0x78;
+            v.x += FX_SinIdx((u16)this->mAngle.y >> 4) * TRS_FIREBALL_MOUTH_OFFSET;
+            v.z += FX_CosIdx((u16)this->mAngle.y >> 4) * TRS_FIREBALL_MOUTH_OFFSET;
             dActor_c *fb;
             this->mAngle.x = DEG(22.5);
             PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_FIRE, &this->mCamSpacePos);
-            fb = SpawnFireball(v, &this->mAngle, FX32_CONST(20.0), 0x6999, 4);
+            fb = SpawnFireball(v, &this->mAngle, FX32_CONST(20.0), TRS_FIREBALL_TARGET_SPEED, TRS_FIREBALL_PARAM1);
             this->mAngle.x = 0;
             if (this->mBooFlags.mirrored)
                 ((daFPknBall_c *)fb)->mMirrored = 1;
@@ -1408,15 +1433,15 @@ void daTrs_c::UpdateKeyBooChase() {
     int b;
     int r;
     u8 st = this->mHitPoints;
-    if (st == 3) {
+    if (st == TRS_KEY_BOO_FULL_HP) {
         a = 0x180;
         b = 0x999;
-    } else if (st == 2) {
+    } else if (st == TRS_KEY_BOO_HALF_HP) {
         a = 0x240;
-        b = 0x1000;
+        b = FX32_CONST(1.0);
     } else {
         a = 0x380;
-        b = 0x1800;
+        b = FX32_CONST(1.5);
     }
     if (this->mChaseDelay != 0) {
         a = 0;
@@ -1455,7 +1480,7 @@ void daTrs_c::UpdateKeyBooChase() {
     this->mAnmModel.SetAnim((BCA_File *)gBossTeresaFireStAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     {
         unsigned int rnd = RandomIntInternal(&gActorRng.value);
-        this->mAttackRepeats = (u8)((rnd >> 0x10) % 3);
+        this->mAttackRepeats = (u8)((rnd >> 0x10) % 3); /* fire breaths in a row: 0 to 2 extra */
     }
     this->mHorzSpeed = 0;
 }
@@ -1492,7 +1517,7 @@ void daTrs_c::UpdateBigBoo() {
 
     if (this->mSoundCount != 0) {
         if (this->mVariant == TRS_VARIANT_BIG_MERRY_GO_ROUND) {
-            if (this->mSoundCount < 0x4b) {
+            if (this->mSoundCount < TRS_BIG_BOO_MUSIC_FRAMES) {
                 Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 1);
                 this->mSoundCount += 1;
             } else {
@@ -1690,15 +1715,15 @@ void daTrs_c::UpdateBigBooChase() {
 
     this->mBooFlags.hitByParam3Player = 0;
     mode = this->mHitPoints;
-    if (mode == 3) {
+    if (mode == TRS_KEY_BOO_FULL_HP) {
         a2 = 0x180;
         a3 = 0x999;
-    } else if (mode == 2) {
+    } else if (mode == TRS_KEY_BOO_HALF_HP) {
         a2 = 0x240;
-        a3 = 0x1000;
+        a3 = FX32_CONST(1.0);
     } else {
         a2 = 0x380;
-        a3 = 0x1800;
+        a3 = FX32_CONST(1.5);
     }
     if (this->mChaseDelay != 0) {
         a2 = 0;
@@ -2032,7 +2057,7 @@ void daTrs_c::UpdateLeashedChase() {
     this->mBooFlags.hitByParam3Player = 0;
     if (this->mStateTimer == 0) {
         unsigned r0 = RandomIntInternal(&gActorRng.value);
-        this->mSpeedJitter = ((r0 >> 16) & 0xfff) * 5;
+        this->mSpeedJitter = ((r0 >> 16) & TRS_SPEED_JITTER_MASK) * TRS_SPEED_JITTER_STEP;
         r0 = RandomIntInternal(&gActorRng.value);
         {
             int x = (r0 >> 16) & 0xfff;
@@ -2040,7 +2065,7 @@ void daTrs_c::UpdateLeashedChase() {
         }
     }
     if (this->mChaseDelay == 0) {
-        ChaseMarioOnLeash(-100, (short)(this->mTurnJitter + 0x180), 0xc00);
+        ChaseMarioOnLeash(-100, (short)(this->mTurnJitter + TRS_TURN_RATE_BASE), 0xc00);
     }
     HandleAttackStatus();
 }
@@ -2051,13 +2076,13 @@ void daTrs_c::UpdateChase() {
     this->mTrsFlags &= ~TRS_FLAG_HIT_BY_PARAM3_PLAYER;
     if (this->mStateTimer == 0) {
         u32 r0 = RandomIntInternal(&gActorRng.value);
-        this->mSpeedJitter = ((r0 >> 16) & 0xfff) * 5;
+        this->mSpeedJitter = ((r0 >> 16) & TRS_SPEED_JITTER_MASK) * TRS_SPEED_JITTER_STEP;
         u32 ri = RandomIntInternal(&gActorRng.value);
         int x = 0xfff & (ri >> 16);
         this->mTurnJitter = (int)((((long long)x << 7) + 0x800) >> 12);
     }
     if (this->mChaseDelay == 0) {
-        ChaseMario(-100, (short)(this->mTurnJitter + 0x180), 0xfe0);
+        ChaseMario(-100, (short)(this->mTurnJitter + TRS_TURN_RATE_BASE), 0xfe0);
     }
     HandleAttackStatus();
 }
@@ -2077,7 +2102,7 @@ void daTrs_c::UpdateEmerge() {
         this->mState = BOO_STATE_CHASE;
     } else {
         this->mSpeed.y = 0;
-        this->mHorzSpeed = 0x7ccc;
+        this->mHorzSpeed = 0x7ccc; /* forward speed of an emerging Boo, about 7.8 */
         Oscillate(0);
     }
     HandleAttackStatus();
@@ -2218,8 +2243,8 @@ void daTrs_c::ChaseMario(int a1, short a2, int a3) {
 
         {
             unsigned char st = this->mVariant;
-            if (st == TRS_VARIANT_BIG_KEY || st == 9)
-                thresh = 0x7fffffff;
+            if (st == TRS_VARIANT_BIG_KEY || st == TRS_VARIANT_PLAIN_BOO)
+                thresh = 0x7fffffff; /* never gives up the chase */
             else
                 thresh = FX32_CONST(1500);
         }
@@ -2243,7 +2268,7 @@ void daTrs_c::ChaseMario(int a1, short a2, int a3) {
                 int myY = this->mPos.y;
                 int otherY = p->mPos.y;
                 int dy = myY - otherY;
-                if ((a1 << 0xc) < dy && dy < FX32_CONST(500) && (this->mHomePos.y - myY) < 0xfa000) {
+                if ((a1 << 0xc) < dy && dy < FX32_CONST(500) && (this->mHomePos.y - myY) < FX32_CONST(250)) {
                     this->mSpeed.y = this->DeadbandStep(myY, otherY, FX32_CONST(10), FX32_CONST(2));
                 }
             }
@@ -2441,9 +2466,9 @@ int daTrs_c::UpdateDuringNonlethalHit(int speed) {
     if (mStateTimer == 0)
         SetMoveYawForDuringHit(1);
     t = mStateTimer;
-    if (t < 0x20) {
-        MoveDuringHit(1, ((speed * sBooHitRotations.angles[t]) << 12) / 5000);
-    } else if (t < 0x30) {
+    if (t < TRS_HIT_SPIN_FRAMES) {
+        MoveDuringHit(1, ((speed * sBooHitRotations.angles[t]) << 12) / TRS_HIT_ROTATION_SCALE);
+    } else if (t < TRS_HIT_SHAKE_END_FRAME) {
         ShakeAfterHit();
     } else {
         mdCcAcPos_c.flags &= ~DCC_DISABLED;
@@ -2461,8 +2486,8 @@ int daTrs_c::UpdateAfterBouncedOn(int arg) {
     if (mStateTimer == 0)
         SetMoveYawForDuringHit(0);
     t = mStateTimer;
-    if (t < 0x20) {
-        MoveDuringHit(0, ((arg * sBooHitRotations.angles[t]) << 12) / 5000);
+    if (t < TRS_HIT_SPIN_FRAMES) {
+        MoveDuringHit(0, ((arg * sBooHitRotations.angles[t]) << 12) / TRS_HIT_ROTATION_SCALE);
     } else {
         mdCcAcPos_c.flags &= ~DCC_DISABLED;
         ResetAfterHit();
@@ -2612,7 +2637,7 @@ void daTrs_c::SpawnCourtyardBooTriplet() {
         rot.y = this->mPrevAngle.y;
         rot.z = this->mPrevAngle.z;
         rot.y = (u32)RandomIntInternal(&gActorRng.value) >> 16;
-        dActor_c::Spawn(TRS_ID_TERESA, 0xfff6, pos, &rot, this->mAreaIdx, -1);
+        dActor_c::Spawn(TRS_ID_TERESA, TRS_SPAWN_HIGH_BITS | TRS_VARIANT_COIN, pos, &rot, this->mAreaIdx, -1);
     }
     this->MarkForDestruction();
 }
@@ -2629,7 +2654,7 @@ int daTrs_c::ShouldBeActive() {
         r4 = FX32_CONST(742);
     } else {
         v = this->mVariant;
-        if (v == 9) r4 = 0x7fffffff;
+        if (v == TRS_VARIANT_PLAIN_BOO) r4 = 0x7fffffff;
         else r4 = FX32_CONST(1500);
     }
     v = this->mVariant;
@@ -2699,7 +2724,7 @@ int daTrs_c::CleanupResources()
         gBossTeresaModelFile.Release();
         gBossTeresaWaitAnimationFile.Release();
         if (mVariant == TRS_VARIANT_BIG_KEY) {
-            UnloadKeyModels(3);
+            UnloadKeyModels(TRS_NUM_KEY_MODELS);
             gBossTeresaFireAnimationFile.Release();
             gBossTeresaFireStAnimationFile.Release();
         }
@@ -2813,7 +2838,7 @@ int daTrs_c::Behavior()
                     }
                 }
             } else {
-                mState = 5;
+                mState = BOO_STATE_DEFEATED;
                 mSubState = 0;
                 this->mdCcAcPos_c.flags = this->mdCcAcPos_c.flags | DCC_DISABLED;
                 this->mTrsFlags &= ~TRS_FLAG_VISIBLE;
@@ -2941,7 +2966,7 @@ int daTrs_c::Behavior()
     case TRS_VARIANT_LEASHED:
         UpdateLeashedBoo();
         break;
-    case 9:
+    case TRS_VARIANT_PLAIN_BOO:
         UpdateBoo();
         break;
     case TRS_VARIANT_SCRIPTED_PATH:
@@ -3075,7 +3100,7 @@ int daTrs_c::InitResources()
     if (cond) {
         mVariant = (param1 & 0xf) + TRS_VARIANT_BIG_GHOST_HUNT;
         if (mVariant == TRS_VARIANT_BIG_KEY) {
-            LoadKeyModels(3);
+            LoadKeyModels(TRS_NUM_KEY_MODELS);
             dExtFrameCtrl_c::LoadFile(gBossTeresaFireAnimationFile);
             dExtFrameCtrl_c::LoadFile(gBossTeresaFireStAnimationFile);
         } else if (mVariant == TRS_VARIANT_BIG_GHOST_HUNT) {

@@ -328,22 +328,22 @@ void daOnms_c::StateLand()
 
 void daOnms_c::StateRollPosX()
 {
-    Roll(0, 0x3e800, 0, -DEG(11.25));
+    Roll(0, FX32_CONST(62.5), 0, -DEG(11.25));
 }
 
 void daOnms_c::StateRollNegX()
 {
-    Roll(0, -0x3e800, 0, DEG(11.25));
+    Roll(0, -FX32_CONST(62.5), 0, DEG(11.25));
 }
 
 void daOnms_c::StateRollNegZ()
 {
-    Roll(-0x3e800, 0, -DEG(11.25), 0);
+    Roll(-FX32_CONST(62.5), 0, -DEG(11.25), 0);
 }
 
 void daOnms_c::StateRollPosZ()
 {
-    Roll(0x3e800, 0, DEG(11.25), 0);
+    Roll(FX32_CONST(62.5), 0, DEG(11.25), 0);
 }
 
 /* One frame of an eight-frame roll: hop along the sine table, step, and

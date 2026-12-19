@@ -219,7 +219,7 @@ void daMky_c::ReturnToPerch() {
     if (this->mPerchPos.y - this->mPos.y > FX32_CONST(150) || rc.DetectClsn()) {
         Vec3_Asr(&asr, &this->mPerchPos, MKY_POS_SHIFT);
 
-        if (gClipper.TransformAndClip(gViewMtx, asr, FX32_CONST(31.25), out) > 0xc350000) {
+        if (gClipper.TransformAndClip(gViewMtx, asr, FX32_CONST(31.25), out) > FX32_CONST(50000)) {
             this->mPos = this->mPerchPos;
             this->mSpawnPos = this->mPerchPos;
             this->mPrevPos = this->mPerchPos;
@@ -697,7 +697,7 @@ int daMky_c::EnterState7()
     daPly_c *other;
     u16 ang;
     s16 s;
-    int mul = 0x4b000;
+    int mul = FX32_CONST(75);
     mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     this->mHorzSpeed = FX32_CONST(10);

@@ -821,7 +821,7 @@ void daObjHatenaBlock_c::UpdatePopped() {
     if (r != 0)
         return;
     r = DistToCPlayer();
-    if (r <= 0x64000)
+    if (r <= FX32_CONST(100))
         return;
     ChangeState(STATE_IDLE);
 }

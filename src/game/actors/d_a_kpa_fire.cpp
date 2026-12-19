@@ -62,6 +62,9 @@
 
 /* Opacity (0..31) of the drop shadow. */
 #define KPA_FIRE_SHADOW_ALPHA 15
+#define KPA_FIRE_WOBBLE_PERIOD_MASK 0x3f /* mTickCount + mPhaseOffset wraps every 64 frames */
+#define KPA_FIRE_PARTICLE_SCALE 0xc      /* particle scale per unit of mFireScale */
+#define KPA_FIRE_CALLBACK_SCALE 0x7fff   /* ParticleSystem callbackScale: full */
 
 /* The variant tables. Behavior calls sUpdateByVariant[mVariant].pmf and
  * InitResources calls sInitByVariant[mVariant]. Both hold
@@ -421,7 +424,7 @@ void daKpaFire_c::InitFall() {
     this->mHorzSpeed = FX32_CONST(5);
     this->mVertAccel = -FX32_CONST(1.0);
     this->mFireScale =
-        (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0xfff) + 0x1000;
+        (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0xfff) + FX32_CONST(1);
     this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
@@ -438,12 +441,12 @@ void daKpaFire_c::InitTossUp() {
 }
 
 /* Sideways wobble, called by the variant 2 handler and the variant 6/7
- * handler. Forms a phase angle ((mTickCount + mPhaseOffset) & 0x3f) << 10 --
+ * handler. Forms a phase angle ((mTickCount + mPhaseOffset) & KPA_FIRE_WOBBLE_PERIOD_MASK) << 10 --
  * 64 steps of a full turn (0x10000) -- and nudges x by sin(heading) *
  * sin(phase) and z by cos(heading) * cos(phase), each `<< 2` then `/ 0x1000`
  * (the heading is mPrevAngle.y). */
 void daKpaFire_c::ApplySideWobble() {
-    s16 phase = ((mTickCount + mPhaseOffset) & 0x3f) << 10;
+    s16 phase = ((mTickCount + mPhaseOffset) & KPA_FIRE_WOBBLE_PERIOD_MASK) << 10;
     mPos.x += ((FX_SinIdx((u16)mPrevAngle.y >> 4) * FX_SinIdx((u16)phase >> 4)) << 2) / 0x1000;
     mPos.z += ((FX_CosIdx((u16)mPrevAngle.y >> 4) * FX_CosIdx((u16)phase >> 4)) << 2) / 0x1000;
 }
@@ -482,7 +485,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
                 this->mFireScale = FX32_CONST(6.0);
             } else {
                 this->mFireScale =
-                    ((u32)RandomIntInternal(&gActorRng.value) >> 16 & 0xfff) * 2 + 0x6000;
+                    ((u32)RandomIntInternal(&gActorRng.value) >> 16 & 0xfff) * 2 + FX32_CONST(6);
             }
             this->mHorzSpeed = 0;
             this->mSpeed.y = 0;
@@ -491,10 +494,10 @@ void daKpaFire_c::UpdateFallAndBurn() {
             this->mParticleHandle = this->mParticleHandle2;
         }
     } else {
-        KeepParticlePair(kPtclFlame, 1, this->mFireScale * 0xc);
+        KeepParticlePair(kPtclFlame, 1, this->mFireScale * KPA_FIRE_PARTICLE_SCALE);
         this->mdCcAc_c.flags &= ~DCC_DISABLED;
         if (this->mFrameCount > this->mFireScale * 0xa / FX32_CONST(1) + 5) {
-            this->mFireScale -= 0x266;
+            this->mFireScale -= FX32_CONST(0.15);
             if (this->mFireScale <= 0)
                 EndBurnOut();
         }
@@ -542,7 +545,7 @@ void daKpaFire_c::UpdateSpray() {
     mPos.y += mSpeed.y;
     mPos.z += mSpeed.z;
 
-    KeepParticlePair(PARTICLE_SCALED_9A, 1, mFireScale * 0xc);
+    KeepParticlePair(PARTICLE_SCALED_9A, 1, mFireScale * KPA_FIRE_PARTICLE_SCALE);
     if (mWithMeshClsn.IsOnGround() != 0) {
         u32 rnd = RandomIntInternal(&gActorRng.value);
         unsigned int roll = rnd >> 16;
@@ -569,7 +572,7 @@ void daKpaFire_c::InitFlight() {
         this->mHorzSpeed = (int)((r % 10) << 0xc) >> 1;
     } else {
         r = ((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10;
-        this->mHorzSpeed = (int)((r % 10) * 0x7000) >> 1;
+        this->mHorzSpeed = (int)((r % 10) * FX32_CONST(7)) >> 1;
     }
 
     r = ((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10;
@@ -792,14 +795,14 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
     if (this->mParticleHandle != 0 && resize != 0) {
         sys = Particle::System::FromUniqueID(this->mParticleHandle);
         if (this->mFireScale >= FX32_CONST(8.0)) {
-            sys->callbackScale = 0x7fff;
+            sys->callbackScale = KPA_FIRE_CALLBACK_SCALE;
         } else {
             sys->callbackScale = (short)this->mFireScale;
         }
 
         if (kind == PARTICLE_SCALED_9A) {
             sys->emitRadius = FX_MUL((this->mFireScale), FX32_CONST(2.5));
-            sys->callbackVelocity = (short)FX_MUL((this->mFireScale), 0xa66);
+            sys->callbackVelocity = (short)FX_MUL((this->mFireScale), FX32_CONST(0.65));
         }
     }
 
@@ -812,7 +815,7 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
 
     sys = Particle::System::FromUniqueID(this->mParticleHandle2);
     if (this->mFireScale >= FX32_CONST(8.0)) {
-        sys->callbackScale = 0x7fff;
+        sys->callbackScale = KPA_FIRE_CALLBACK_SCALE;
     } else {
         sys->callbackScale = (short)this->mFireScale;
     }
@@ -821,7 +824,7 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
         return;
 
     sys->emitRadius = FX_MUL((this->mFireScale), FX32_CONST(2.5));
-    sys->callbackVelocity = (short)FX_MUL((this->mFireScale), 0xa66);
+    sys->callbackVelocity = (short)FX_MUL((this->mFireScale), FX32_CONST(0.65));
 }
 
 extern PMF sInitBouncePmf; /* InitBounce (variant 4 init) */

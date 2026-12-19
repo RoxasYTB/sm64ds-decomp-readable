@@ -121,6 +121,31 @@ enum daKpa_c_AssetId {
 /* mOpacity of a fully opaque actor. */
 #define KPA_OPACITY_FULL 0xff
 
+/* Talk steps (mTalkStep) of the intro and defeat conversations. */
+#define BOWSER_TALK_STEP_START    0
+#define BOWSER_TALK_STEP_MESSAGE  1
+#define BOWSER_TALK_STEP_WAIT_END 2
+
+/* ActHeld's mHoldStep. */
+#define HOLD_STEP_GRAB  0
+#define HOLD_STEP_ANIM  1
+#define HOLD_STEP_SWING 2
+
+#define KPA_POLYGON_ID 0x16            /* SetFile: the model's polygon ID */
+#define KPA_TAIL_SPAWN_OFFSET 0x8c     /* sin/cos scale: how far behind its actor Bowser is placed */
+#define KPA_SKY_FIRE_MOUTH_OFFSET 0xc8 /* sin/cos scale: distance in front of Bowser where the sky flames spawn */
+#define KPA_FLOOR_FIRE_MOUTH_OFFSET 0xe8 /* sin/cos scale: distance in front of Bowser where the floor flames spawn */
+#define KPA_INTRO_CAM_LOOK_OFFSET 0xc0 /* sin/cos scale: how far in front of Bowser the intro camera looks */
+#define KPA_HELD_OFFSET 0xa0           /* sin/cos scale: distance between the grabbing player and the swung Bowser */
+#define KPA_ARENA_RADIUS 3800          /* units: Bowser is pushed back to this circle around the origin */
+#define KPA_FAINT_OPACITY 8            /* below this mOpacity Bowser counts as not visible */
+#define KPA_TOTAL_STARS 150            /* NumStars() once every star is collected */
+#define KPA_MSG_DEFEATED_DARK_WORLD 0xcd
+#define KPA_MSG_DEFEATED_OTHER 0xcf
+#define KPA_MSG_LAST_STAR 0xd1
+#define KPA_MSG_LAST_STAR_ALL_STARS 0xd2
+#define KPA_MAX_BOUNCE_EFFECTS 4       /* BounceEffects stops after this many landings */
+
 /* Opacity (0..31) of the drop shadow. */
 #define KPA_SHADOW_ALPHA 15
 
@@ -159,6 +184,7 @@ enum daKpa_c_AssetId {
 #define BOWSER_FIGHT_DARK_WORLD 0
 #define BOWSER_FIGHT_FIRE_SEA 1
 #define BOWSER_FIGHT_SKY 2
+#define BOWSER_FIGHT_VARIANT_UNUSED 3 /* param value past the three fights: falls back to the first one */
 
 /* mCutsceneStep: the steps of UpdateIntroCamera. */
 #define INTRO_CAM_STEP_START 0
@@ -478,7 +504,7 @@ int daKpa_c::InitResources()
     daKpaFire_c *fire;
     daKpaTail_c *tail;
 
-    this->mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(sKoopaModelFile), 1, 0x16);
+    this->mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(sKoopaModelFile), 1, KPA_POLYGON_ID);
 
     for (i = 0; i < KPA_NUM_ANIMATION_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sKoopaAnimationFiles[i]);
@@ -567,9 +593,9 @@ int daKpaTail_c::Behavior()
     Vector3 pos;
     const Vector3 &p = a->mPos;
     pos = p;
-    mPos.x = pos.x + FX_SinIdx((u16)ang >> 4) * 0x8c;
+    mPos.x = pos.x + FX_SinIdx((u16)ang >> 4) * KPA_TAIL_SPAWN_OFFSET;
     mPos.y = pos.y;
-    mPos.z = pos.z + FX_CosIdx((u16)ang >> 4) * 0x8c;
+    mPos.z = pos.z + FX_CosIdx((u16)ang >> 4) * KPA_TAIL_SPAWN_OFFSET;
 
     TailLoop();
     return 1;
@@ -631,7 +657,7 @@ Draw Bowser. Skipped while mOpacity < 8, where the opacity handed to the model
 pattern, apply it to the model and render the model with the actor's scale. */
 int daKpa_c::Render()
 {
-    if (mOpacity < 8) return 1;
+    if (mOpacity < KPA_FAINT_OPACITY) return 1;
     mTextureSequence.Advance();
     mTextureSequence.Update(mAnmModel.data);
     /* dExtAnmModel_c's slot-5 Render(const VecFx32 *) takes the scale vector;
@@ -847,7 +873,7 @@ void daKpa_c::BounceEffects(u16 *counter) {
     if (this->mWithMeshClsn.JustHitGround() == 0)
         return;
     *counter = *counter + 1;
-    if (*counter >= 4)
+    if (*counter >= KPA_MAX_BOUNCE_EFFECTS)
         return;
     struct Vector3 v;
     v.x = this->mPos.x;
@@ -988,7 +1014,7 @@ void daKpa_c::RunIntroTalk() {
     }
     switch (this->mTalkStep)
     {
-        case 0:
+        case BOWSER_TALK_STEP_START:
             if (player->StartTalk(*this, 1) == 0) {
                 return;
             }
@@ -996,7 +1022,7 @@ void daKpa_c::RunIntroTalk() {
             this->mTalkStep++;
             return;
 
-        case 1:
+        case BOWSER_TALK_STEP_MESSAGE:
             if (player->GetTalkState() != PLAYER_TALK_STARTING) {
                 return;
             }
@@ -1041,7 +1067,7 @@ void daKpa_c::RunIntroTalk() {
             PlayBank3SoundAtPosition(BOWSER_SND_TALK_START, &mCamSpacePos);
             return;
 
-        case 2:
+        case BOWSER_TALK_STEP_WAIT_END:
             if (player->GetTalkState() != (-1)) {
                 return;
             }
@@ -1306,7 +1332,7 @@ is entered) start animation 8; the three are started with 0x40000000 (play once)
 void daKpa_c::ActBreathFire() {
     this->mHorzSpeed = 0;
     if ((int)this->mAnmModel.file == (int)gKoopaFireStAnimationFile.filePtr) {
-        if (this->mAnmModel.WillHitFrame(8)) {
+        if (this->mAnmModel.WillHitFrame(8 /* frame the fireball leaves the mouth */)) {
             PlayBank3SoundAtPosition(BOWSER_SND_B5, &mCamSpacePos);
         }
     }
@@ -1345,15 +1371,15 @@ void daKpa_c::ActWalkToMario() {
     angleDiff = this->GetSubtraction(this->mAngle.y, this->mAngleToTarget);
 
     if (this->mVariantID == BOWSER_FIGHT_FIRE_SEA) {
-        step = 0x400;
+        step = DEG(5.625);
     } else {
         int t = this->mHealth;
         if (t > 2) {
-            step = 0x400;
+            step = DEG(5.625);
         } else if (t == 2) {
-            step = 0x300;
+            step = DEG(4.21875);
         } else {
-            step = 0x200;
+            step = DEG(2.8125);
         }
     }
     ApproachLinear(this->mAngle.y, this->mAngleToTarget, step);
@@ -1428,7 +1454,7 @@ void daKpa_c::ActTeleport() {
                     endDash = 1;
                 }
                 sub = this->GetSubtraction(this->mAngle.y, this->mAngleToTarget);
-                if (sub > 0x4000)
+                if (sub > DEG(90))
                 {
                     if ((this->mDistToTarget) > FX32_CONST(500))
                     {
@@ -1453,7 +1479,7 @@ void daKpa_c::ActTeleport() {
         case TELEPORT_STEP_FADE_IN:
             this->mHorzSpeed = 0;
             this->mTargetOpacity = KPA_OPACITY_FULL;
-            if ((this->mOpacity) == 0xff)
+            if ((this->mOpacity) == KPA_OPACITY_FULL)
             {
                 this->mState = BOWSER_STATE_IDLE;
                 this->mdCcAcPos_c.flags &= ~BOWSER_CC_DISABLED;
@@ -1479,17 +1505,17 @@ mStep: 0 starts animation 0x16 (once) with sound 0xb5, 1 starts 0x15 (looping),
 void daKpa_c::ActSpitFireIntoSky() {
     if (mAnmModel.file == gKoopaFire3AnimationFile.filePtr ||
         (mAnmModel.file == gKoopaFire3StAnimationFile.filePtr &&
-         (u16)((u32)mAnmModel.currFrame >> 12) > 0x2a)) {
+         (u16)((u32)mAnmModel.currFrame >> 12) > 0x2a /* frame the flames begin */)) {
         int frame = (u16)((u32)mAnmModel.currFrame >> 12);
-        if (mSoundID != 0x180)
+        if (mSoundID != BOWSER_SND_FIRE_LOOP)
             mSoundHandle = 0;
         mSoundID = BOWSER_SND_FIRE_LOOP;
         mSoundHandle = Sound::PlayLong(mSoundHandle, 3, mSoundID, mCamSpacePos, 0);
         if (mFireTimer % 5 == 0) {
             Vector3 pos = mPos;
-            pos.x += FX_SinIdx((u16)mPrevAngle.y >> 4) * 0xc8;
+            pos.x += FX_SinIdx((u16)mPrevAngle.y >> 4) * KPA_SKY_FIRE_MOUTH_OFFSET;
             pos.y += FX32_CONST(180);
-            pos.z += FX_CosIdx((u16)mPrevAngle.y >> 4) * 0xc8;
+            pos.z += FX_CosIdx((u16)mPrevAngle.y >> 4) * KPA_SKY_FIRE_MOUTH_OFFSET;
             if (frame >= 0xf && frame < 0x14) {
                 dActor_c::Spawn(BOWSER_ACTOR_KOOPAFIRE,
                                 ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 10 << 10 |
@@ -1773,9 +1799,9 @@ void daKpa_c::ActSpitFireOntoFloor() {
         if (this->mAnmModel.WillHitFrame(5)) {
             Vector3 pos = mPos;
             Vector3_16 dir = mAngle;
-            pos.x += FX_SinIdx((u16)dir.y >> 4) * 0xe8;
+            pos.x += FX_SinIdx((u16)dir.y >> 4) * KPA_FLOOR_FIRE_MOUTH_OFFSET;
             pos.y += FX32_CONST(88);
-            pos.z += FX_CosIdx((u16)dir.y >> 4) * 0xe8;
+            pos.z += FX_CosIdx((u16)dir.y >> 4) * KPA_FLOOR_FIRE_MOUTH_OFFSET;
             dir.x = FX32_CONST(1);
             SpawnFireball(pos, &dir, FX32_CONST(30), FX32_CONST(10), 0);
             PlayBank3SoundAtPosition(BOWSER_SND_FIREBALL, &mCamSpacePos);
@@ -2023,8 +2049,8 @@ void daKpa_c::SetGoalInvisible() {
         zero.y = 0;
         zero.z = 0;
         a = (unsigned short)Vec3_HorzAngle(&zero, &mPos) >> 4;
-        this->mPos.x = FX_SinIdx(a) * 0xed8;
-        this->mPos.z = FX_CosIdx(a) * 0xed8;
+        this->mPos.x = FX_SinIdx(a) * KPA_ARENA_RADIUS;
+        this->mPos.z = FX_CosIdx(a) * KPA_ARENA_RADIUS;
     }
 }
 
@@ -2179,7 +2205,7 @@ void daKpa_c::SpawnCollectable() {
     if (mVariantID == BOWSER_FIGHT_SKY) {
         Vector3 pos = mPos;
         pos.y += FX32_CONST(160);
-        dActor_c::Spawn(BOWSER_ACTOR_LAST_STAR, 7, pos, 0, mAreaId, -1);
+        dActor_c::Spawn(BOWSER_ACTOR_LAST_STAR, 7 /* param1: the star's variant */, pos, 0, mAreaId, -1);
     } else {
         Particle::System::NewSimple(kPtclBowserDefeatA, base.x, base.y, base.z);
         Particle::System::NewSimple(kPtclBowserDefeatB, base.x, base.y, base.z);
@@ -2355,28 +2381,28 @@ int daKpa_c::DeadDefaultStageEnding() {
 
         inner = this->mTalkStep;
         switch (inner) {
-        case 0:
+        case BOWSER_TALK_STEP_START:
             if (this->mTargetPlayer->StartTalk(*this, 1)) {
                 Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
                 this->mTalkStep++;
             }
             break;
 
-        case 1:
+        case BOWSER_TALK_STEP_MESSAGE:
             if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_STARTING) {
-                int msg = (this->mVariantID == BOWSER_FIGHT_DARK_WORLD) ? 0xcd : 0xcf;
+                int msg = (this->mVariantID == BOWSER_FIGHT_DARK_WORLD) ? KPA_MSG_DEFEATED_DARK_WORLD : KPA_MSG_DEFEATED_OTHER;
                 if (this->mTargetPlayer->ShowMessage(*this, msg, &mPos, 0, 2))
                     this->mTalkStep++;
             }
             break;
 
-        case 2:
+        case BOWSER_TALK_STEP_WAIT_END:
             if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_NONE) {
                 this->mStepCounter++;
                 this->mTalkStep++;
                 InitAnimation(ANIM_DEAD_ED, ANIM_PLAY_ONCE);
-                Sound::StopLoadedMusic_Layer1(0x3c);
-                Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x7222);
+                Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
+                Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(7.1333));
             }
             break;
         }
@@ -2412,14 +2438,14 @@ int daKpa_c::DeadFinalStageEnding() {
         }
 
         switch (this->mTalkStep) {
-        case 0:
+        case BOWSER_TALK_STEP_START:
             if (this->mTargetPlayer->StartTalk(*this, 1))
                 this->mTalkStep++;
             break;
 
-        case 1:
+        case BOWSER_TALK_STEP_MESSAGE:
             if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_STARTING) {
-                unsigned m = (NumStars() != 0x96) ? 0xd1 : 0xd2;
+                unsigned m = (NumStars() != KPA_TOTAL_STARS) ? KPA_MSG_LAST_STAR : KPA_MSG_LAST_STAR_ALL_STARS;
                 if (this->mTargetPlayer->ShowMessage(*this, m, &mPos, 0, 2)) {
                     this->mTalkStep++;
                     Message::PrepareTalk();
@@ -2427,9 +2453,9 @@ int daKpa_c::DeadFinalStageEnding() {
             }
             break;
 
-        case 2:
+        case BOWSER_TALK_STEP_WAIT_END:
             if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_NONE) {
-                Sound::StopLoadedMusic_Layer1(0x3c);
+                Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
                 SpawnCollectable();
                 this->mStepCounter++;
                 this->mTalkStep++;
@@ -2677,7 +2703,7 @@ void daKpa_c::HeldUpdate() {
     this->mCondFlags &= ~BOWSER_COND_BREATHING;
 
     switch (this->mHoldStep) {
-    case 0:
+    case HOLD_STEP_GRAB:
         this->mdCcAcPos_c.flags |= BOWSER_CC_DISABLED;
         PlayBank3SoundAtPosition(BOWSER_SND_GRABBED, &mCamSpacePos);
         this->mState = BOWSER_STATE_THROWN;
@@ -2685,13 +2711,13 @@ void daKpa_c::HeldUpdate() {
         this->mAnimSpeed = FX32_CONST(1.0);
         (this->mHoldStep)++;
         break;
-    case 1:
+    case HOLD_STEP_ANIM:
         if (Bowser_IsAnimAtLastFrame()) {
             InitAnimation(ANIM_HOLD, 0);
             (this->mHoldStep)++;
         }
         break;
-    case 2:
+    case HOLD_STEP_SWING:
         break;
     }
 
@@ -2705,9 +2731,9 @@ void daKpa_c::HeldUpdate() {
     this->mAngle.y = a;
 
     mPos = mGrabbedPlayer->mPos;
-    mPos.x += FX_SinIdx((u16)a >> 4) * 0xa0;
-    mPos.y += 0x18000 - FX_SinIdx((u16)mAngle.x >> 4) * 0xa0;
-    mPos.z += FX_CosIdx((u16)a >> 4) * 0xa0;
+    mPos.x += FX_SinIdx((u16)a >> 4) * KPA_HELD_OFFSET;
+    mPos.y += FX32_CONST(24) - FX_SinIdx((u16)mAngle.x >> 4) * KPA_HELD_OFFSET;
+    mPos.z += FX_CosIdx((u16)a >> 4) * KPA_HELD_OFFSET;
 }
 
 /*
@@ -2818,7 +2844,7 @@ void daKpa_c::InitFightState() {
     this->mPickToggle = 1;
     this->mOpacity = KPA_OPACITY_FULL;
     this->mTargetOpacity = KPA_OPACITY_FULL;
-    if (this->mVariantID == 3) this->mVariantID = 0;
+    if (this->mVariantID == BOWSER_FIGHT_VARIANT_UNUSED) this->mVariantID = BOWSER_FIGHT_DARK_WORLD;
     this->mHealth = sHealthByVariant[this->mVariantID];
     this->mState = BOWSER_STATE_INTRO_WAIT;
     this->mHoldState = BOWSER_HOLD_NONE;
@@ -2931,9 +2957,9 @@ int daKpa_c::UpdateIntroCamera() {
         break;
     case INTRO_CAM_STEP_LOOK_AT_BOWSER: {
         int ty, tz, tx;
-        tz = FX_CosIdx((u16)this->mAngle.y >> 4) * 0xc0 + this->mPos.z;
+        tz = FX_CosIdx((u16)this->mAngle.y >> 4) * KPA_INTRO_CAM_LOOK_OFFSET + this->mPos.z;
         ty = this->mPos.y + FX32_CONST(250);
-        tx = FX_SinIdx((u16)this->mAngle.y >> 4) * 0xc0 + this->mPos.x;
+        tx = FX_SinIdx((u16)this->mAngle.y >> 4) * KPA_INTRO_CAM_LOOK_OFFSET + this->mPos.x;
         sp.x = tx;
         sp.y = ty;
         sp.z = tz;

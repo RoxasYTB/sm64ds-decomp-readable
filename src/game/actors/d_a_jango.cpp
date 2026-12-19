@@ -489,7 +489,7 @@ void daJango_c::UpdateModelAndShadow() {
             else
             {
                 /* Offset (-7.0, 1.5, 0.0), rotation X/Y/Z = -67.5, -180, -90 degrees. */
-                Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(7), 0x1800, 0);
+                Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(7), FX32_CONST(1.5), 0);
                 Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -DEG(67.5), -DEG(180), -FX32_CONST(4));
             }
             MTX_Concat43(&gScratchMtx, &mHeldMat, &mHeldMat);
@@ -606,7 +606,7 @@ int daJango_c::UpdateFlyPathState() {
         zero[2] = 0;
         zero[0] = 0;
         zero[1] = 0;
-        zero[2] = 0x14000;
+        zero[2] = FX32_CONST(20);
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
         MTX_MultVec43((Vector3 *)zero, &gScratchMtx, &mSpeed);
         ChangeState(sCircleState);
@@ -696,8 +696,8 @@ int daJango_c::UpdateCircleState() {
             mTargetAngleY = Vec3_HorzAngle(&mPos, &mSpawnPos);
         }
         ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(22.5));
-        ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &mSpawnPos), 0x500);
-        ApproachLinear(mPrevAngle.z, 0, 0x500);
+        ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &mSpawnPos), DEG(7.03125));
+        ApproachLinear(mPrevAngle.z, 0, DEG(7.03125));
         if (Vec3_Dist(&mPos, &mSpawnPos) < FX32_CONST(500)) {
             mTimer = 0;
         } else {
@@ -875,8 +875,8 @@ int daJango_c::UpdateSwoopState() {
         ApproachLinear(mPrevAngle.y, mTargetAngleY, (s16)mStateParam);
         ApproachLinear(mPrevAngle.x, pitch, (s16)mStateParam);
     } else {
-        ApproachLinear(mPrevAngle.y, mTargetAngleY, (s16)(mStateParam + 0x500));
-        ApproachLinear(mPrevAngle.x, pitch, (s16)(mStateParam + 0x500));
+        ApproachLinear(mPrevAngle.y, mTargetAngleY, (s16)(mStateParam + DEG(7.03125)));
+        ApproachLinear(mPrevAngle.x, pitch, (s16)(mStateParam + DEG(7.03125)));
     }
     v.z = FX32_CONST(30);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);

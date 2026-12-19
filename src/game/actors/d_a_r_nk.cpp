@@ -718,7 +718,7 @@ void daRNk_c::StateAfterRace() {
             this->mStep++;
         return;
     case AFTER_RACE_STEP_WAIT_RESULT_END:
-        if (this->mPlayer->GetTalkState() != 0xFFFFFFFF)
+        if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
         this->mStep++;
         SET_ANIM(this, ANIM_IDLE, kAnimLoop);
@@ -779,7 +779,7 @@ void daRNk_c::StateAfterRace() {
             this->mStep++;
         return;
     case AFTER_RACE_STEP_WAIT_CHAT_END:
-        if (this->mPlayer->GetTalkState() != 0xFFFFFFFF)
+        if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
         this->mStep = AFTER_RACE_STEP_IDLE;
         SET_ANIM(this, ANIM_IDLE, kAnimLoop);
