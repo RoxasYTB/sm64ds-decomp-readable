@@ -5,6 +5,8 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
 
+#define LOOKTARGET_VERT_LIMIT 0x2800 /* the vertical angle limit, 56.25 degrees */
+
 extern "C" {
 
 }
@@ -61,13 +63,13 @@ int dCamera_c::LookTargetState_Main() {
             aim.y = newAim.y;
             aim.z = newAim.z;
         }
-        fall = 0x2000;
+        fall = DEG(45);
         {
             Vector3 *playerPos = &this->mTargetPlayer->mPos;
             s32 fallDist = Vec3_Dist(this->mLookTarget, playerPos);
             s32 t = fallDist - FX32_CONST(512);
             if (t > 0) {
-                s16 scaled = (((((s64)t) << 2) + 0x800) >> 12);
+                s16 scaled = (((((s64)t) << 2) + FX32_CONST(0.5)) >> FX32_SHIFT);
                 if (scaled > fall) {
                     scaled = fall;
                 }
@@ -83,10 +85,10 @@ int dCamera_c::LookTargetState_Main() {
     }
     {
         s32 vert = Vec3_VertAngle(&aim, &eye);
-        if (vert < (-0x2800)) {
-            vert = -0x2800;
-        } else if (vert > 0x2800) {
-            vert = 0x2800;
+        if (vert < (-LOOKTARGET_VERT_LIMIT)) {
+            vert = -LOOKTARGET_VERT_LIMIT;
+        } else if (vert > LOOKTARGET_VERT_LIMIT) {
+            vert = LOOKTARGET_VERT_LIMIT;
         }
         this->ApproachLookAtAndAngles(&aim, horzAngle, vert);
     }

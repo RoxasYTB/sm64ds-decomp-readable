@@ -13,6 +13,10 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
+#define WM_DS_AID_BITS 16 /* bits of the aid bitmap */
+#define WM_DS_CHILD_SEND_INDEX 3 /* a child's initial sendIndex: the last of the WM_DS_DATASET_NUM sets */
+#define WM_DS_CHILD_DATA_HALFWORDS 14 /* data[] offset of the child's own data inside its sending set */
+
 
 #define WM_DS_SEQ_NONE        0xffff /* a data-sharing sequence number nothing has been received with yet */
 
@@ -55,7 +59,7 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
     volatile unsigned zero;
 
     sys = WM_GetSystemWork();
-    r = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
+    r = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD); // two states follow
     if (r != WM_ERRCODE_SUCCESS)
         return r;
 
@@ -94,7 +98,7 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
     dsInfo->aidBitmap = bits;
 
     cnt = 0;
-    for (j = 0; j < 16; j++) {
+    for (j = 0; j < WM_DS_AID_BITS; j++) {
         if (bits & mbit)
             cnt++;
         mbit = (u16)(mbit << 1);
@@ -121,7 +125,7 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
         WM_SetPortCallback(port, WmDataSharingReceiveCallback_Parent, dsInfo);
 
         cur = dsInfo->ds;
-        for (n = 0; n < ((dsInfo->doubleMode == 1) ? 2 : 1); n++) {
+        for (n = 0; n < ((dsInfo->doubleMode == 1) ? 2 : 1); n++) { // two data sets in double mode, otherwise one
             WMErrCode cr;
 
             dsInfo->writeIndex = (dsInfo->writeIndex + 1) % WM_DS_DATASET_NUM;
@@ -140,7 +144,7 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
             cur++;
         }
     } else {
-        dsInfo->sendIndex = 3;
+        dsInfo->sendIndex = WM_DS_CHILD_SEND_INDEX;
         WM_SetPortCallback(port, WmDataSharingReceiveCallback_Child, dsInfo);
     }
 
@@ -164,7 +168,7 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo *dsInfo, const void *sendData,
     int state;
     WMArm9Buf *p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
+    result = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD); // two states follow
     if (result != WM_ERRCODE_SUCCESS)
         return result;
 
@@ -259,7 +263,7 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo *dsInfo, const void *sendData,
 
         if (changed != 0) {
             /* the child stages its own data 0x20 bytes into the set it sends */
-            u16 *addr = &dsInfo->ds[dsInfo->sendIndex].data[14];
+            u16 *addr = &dsInfo->ds[dsInfo->sendIndex].data[WM_DS_CHILD_DATA_HALFWORDS];
             WMErrCode cr;
             MI_CpuCopy16(sendData, addr, dsInfo->dataLength);
             cr = WM_SetMPDataToPort(WmDataSharingSetDataCallback, addr, dsInfo->dataLength,
