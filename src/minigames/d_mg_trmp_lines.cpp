@@ -70,6 +70,8 @@
 #define ASSET_RINGB_BMD 0x021b
 #define ASSET_RINGC_BMD 0x021c
 
+#define TRMP_LINE_NUM_SLOTS  4 /* sTrmpLines entries; slot TRMP_LINE_START_SLOT is the start line; the player's lines use the first 3 */
+#define TRMP_LINE_NUM_PLAYER_SLOTS 3
 #define TRMP_LINE_GRID       4 /* a line is a 4 x 4 grid of vertices */
 #define TRMP_LINE_MAX_ALPHA  0x1f
 #define TRMP_LINE_SCREEN_H   0xc0
@@ -120,7 +122,7 @@ extern ModelFile sTrmpItemRingBModelFile;
 extern ModelFile sTrmpItemRingCModelFile;
 
 /* The four line slots, defined beside TrmpLine's constructor below. */
-extern TrmpLine sTrmpLines[4];
+extern TrmpLine sTrmpLines[TRMP_LINE_NUM_SLOTS];
 
 /* This unit's own globals (its .bss claim). sTrmp2MarioPtrs is read only by
    d_mg_trmpln2_mario. */
@@ -1007,7 +1009,7 @@ void TrmpLine::Draw() {
     REG_SPE_EMI = 0x8000; /* bit 15: use the shininess table */
 
     /* back face: row i then row i+1, normals negated */
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < TRMP_LINE_LAST; i++) { /* the 3 quad rows between the 4 vertex rows */
         VecFx32 *v0 = &mVerts[i * 4];
         VecFx32 *v1 = &mVerts[(i + 1) * 4];
         int *n0 = &mPackedNormals[i * 4];
@@ -1030,7 +1032,7 @@ void TrmpLine::Draw() {
     }
 
     /* front face: row i+1 then row i */
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < TRMP_LINE_LAST; i++) { /* the 3 quad rows between the 4 vertex rows */
         VecFx32 *v0 = &mVerts[i * 4];
         VecFx32 *v1 = &mVerts[(i + 1) * 4];
         int *n0 = &mPackedNormals[i * 4];
@@ -1113,7 +1115,7 @@ void TrmpLine::StateSettle() {
             position[0] = position[0] + FX_MUL(*amplitude, deflectionX);
             position[1] = position[1] + FX_MUL(*amplitude, deflectionY);
             ApproachLinear(*amplitude, targetAmplitude, decayStep);
-            restPosition += 3;
+            restPosition += 3; /* xyz */
             position += 3;
             amplitude += 1;
         }
@@ -1180,7 +1182,7 @@ void TrmpLine::StateFlex() {
 
     ComputeNormals();
 
-    if (mSlotIndex == 3)
+    if (mSlotIndex == TRMP_LINE_START_SLOT) /* the start line never expires */
         return;
 
     if (ApproachLinear2(mLifeTimer, 0, 1) == 0)
@@ -1320,14 +1322,14 @@ int TrmpLine::PushJumper() {
                 D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                      (sTrmpLinePushWeakPitchEnd * edgeRatio +
                                       sTrmpLinePushWeakPitchMid * (FX32_CONST(1) - edgeRatio)) >>
-                                         12);
+                                         FX32_SHIFT);
             } else {
                 ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState =
                     TRMP_CONTACT_HIT;
                 D3D_PlaySePannedLoop(NCS_SE_MGS_TRPOL1, mCenter.x,
                                      (sTrmpLinePushStrongPitchEnd * edgeRatio +
                                       sTrmpLinePushStrongPitchMid * (FX32_CONST(1) - edgeRatio)) >>
-                                         12);
+                                         FX32_SHIFT);
             }
 
             {
@@ -1638,13 +1640,13 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
             D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                  (sTrmpLineWeakPitchEnd * edgeRatio +
                                   sTrmpLineWeakPitchMid * (FX32_CONST(1) - edgeRatio)) >>
-                                     12);
+                                     FX32_SHIFT);
         } else {
             ((TrampolineContactView *)bestObj)->contactState = TRMP_CONTACT_HIT;
             D3D_PlaySePannedLoop(NCS_SE_MGS_TRPOL1, mCenter.x,
                                  (sTrmpLineStrongPitchEnd * edgeRatio +
                                   sTrmpLineStrongPitchMid * (FX32_CONST(1) - edgeRatio)) >>
-                                     12);
+                                     FX32_SHIFT);
         }
         ((TrampolineContactView *)bestObj)->lineNormal.x = mNormal.x;
         ((TrampolineContactView *)bestObj)->lineNormal.y = mNormal.y;
@@ -1673,7 +1675,7 @@ void TrmpLine::DrawAll() {
     G3_LightVector(GX_LIGHTID_1, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < TRMP_LINE_NUM_SLOTS; i++) {
         if (sTrmpLines[i].mStatus != 0) {
             sTrmpLines[i].Draw();
         }
@@ -1682,7 +1684,7 @@ void TrmpLine::DrawAll() {
 
 void TrmpLine::UpdateAll() {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < TRMP_LINE_NUM_SLOTS; i++) {
         if (sTrmpLines[i].mStatus != 0)
             sTrmpLines[i].Update();
     }
@@ -1690,7 +1692,7 @@ void TrmpLine::UpdateAll() {
 
 void TrmpLine::ClearAll(u32) {
     int i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < TRMP_LINE_NUM_PLAYER_SLOTS; i++) {
         sTrmpLines[i].mStatus = 0;
     }
 }
@@ -1890,7 +1892,7 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
                 }
                 otherSlotIndex++;
                 p++;
-            } while (otherSlotIndex < 4);
+            } while (otherSlotIndex < TRMP_LINE_NUM_SLOTS);
 
             startCopy[0] = startPoint[0];
             startCopy[1] = startPoint[1];
@@ -1906,14 +1908,14 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
         }
         slotIndex++;
         candidateSlot++;
-    } while (slotIndex < 3);
+    } while (slotIndex < TRMP_LINE_NUM_PLAYER_SLOTS);
 
     return 0;
 }
 
 /* The four line slots. mwcc builds them in this file's static initializer
    with __cxa_vec_ctor and registers their cleanup thunk, __arraydtor. */
-TrmpLine sTrmpLines[4];
+TrmpLine sTrmpLines[TRMP_LINE_NUM_SLOTS];
 
 /* The constructor and destructor are inline: mwcc emits a used inline body
    at the end of the file, after the static initializer and __arraydtor, which

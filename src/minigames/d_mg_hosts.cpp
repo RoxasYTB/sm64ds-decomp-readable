@@ -24,6 +24,10 @@
 #define HOST_NUM_LAMPS           3
 #define HOST_THROW_SOUND_FRAME   0x14
 #define HOST_WIN_CLAPS           5
+#define HOST_HEAD_BONE           6
+#define HOST_TURN_DIVISOR        8 /* UpdateAngle closes 1/8 of the remaining angle per frame... */
+#define HOST_TURN_MAX_STEP       DEG(2.8125) /* ...at most this much */
+#define HOST_TURN_MAX_STEP_SLOW  DEG(1.40625)
 #define HOST_PATH_LAST           3
 
 #include "types.h"
@@ -643,7 +647,7 @@ void Presenter::Draw() {
     materials = (int *)components->materials;
     mTexSeq.Update(*components);
     mTexAnim.Update(*components);
-    materials[0x41] -= mSway[2];
+    materials[0x41] -= mSway[2]; /* material 0x41, 0x42, 0x4d and 0x4e: texture offsets of the sway */
     materials[0x42] += mSway[3];
     materials[0x4d] += mSway[0];
     materials[0x4e] += mSway[1];
@@ -700,7 +704,7 @@ void Presenter::StateIdle() {
 
 void Presenter::PlayMatch() {
     if (mQuiet == 0) {
-        PlayCharVoice2D(0, 0x1c);
+        PlayCharVoice2D(0, 0x1c); /* voice 0x1c of character slot 0 */
     }
     mFace.SetAnim(*(BCA_File *)mWinAnim.filePtr, HOST_BLEND_FRAMES_QUICK, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexSeq.SetFile(*(BTP_File *)mWinTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
@@ -856,14 +860,14 @@ void Mascot::Draw() {
             vertAngle = -DEG(22.5);
         else if (vertAngle > DEG(22.5))
             vertAngle = DEG(22.5);
-        UpdateAngle(mHeadYaw, deltaYaw, 8, DEG(2.8125));
-        UpdateAngle(mHeadPitch, vertAngle, 8, DEG(2.8125));
+        UpdateAngle(mHeadYaw, deltaYaw, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        UpdateAngle(mHeadPitch, vertAngle, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
         deltaYaw = (horzAngle - deltaYaw);
-        UpdateAngle(mRot[1], deltaYaw, 8, DEG(2.8125));
+        UpdateAngle(mRot[1], deltaYaw, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
     } else {
-        UpdateAngle(mHeadPitch, 0, 8, DEG(2.8125));
-        UpdateAngle(mHeadYaw, DEG(11.25), 8, DEG(2.8125));
-        UpdateAngle(mRot[1], -DEG(28.125), 8, DEG(2.8125));
+        UpdateAngle(mHeadPitch, 0, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        UpdateAngle(mHeadYaw, DEG(11.25), HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
+        UpdateAngle(mRot[1], -DEG(28.125), HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
     }
     UpdateMatrix();
     mModel.dExtSimpleModel_c::Render(0);
@@ -875,10 +879,10 @@ void Mascot::UpdateMatrix() {
     mModel.mat4x3 = gScratchMtx;
     mModel.UpdateVerts();
     /* bone 6, the head */
-    gScratchMtx = mModel.data.transforms[6];
+    gScratchMtx = mModel.data.transforms[HOST_HEAD_BONE];
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mHeadYaw);
     Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mHeadPitch);
-    mModel.data.transforms[6] = gScratchMtx;
+    mModel.data.transforms[HOST_HEAD_BONE] = gScratchMtx;
 }
 
 void Mascot::LookAt(int *src) {
@@ -1415,14 +1419,14 @@ void MascotWalker::Update() {
             turn = -DEG(67.5);
         else if (turn > DEG(67.5))
             turn = DEG(67.5);
-        UpdateAngle(mHeadAngle, turn, 8, DEG(2.8125));
+        UpdateAngle(mHeadAngle, turn, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
 
         if (mState == &MascotWalker::StateWalk)
             return;
         turn = (angle - turn);
-        UpdateAngle(mAngleY, turn, 8, DEG(2.8125));
+        UpdateAngle(mAngleY, turn, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
     } else {
-        UpdateAngle(mHeadAngle, 0, 8, DEG(2.8125));
+        UpdateAngle(mHeadAngle, 0, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
     }
 }
 
@@ -1436,9 +1440,9 @@ void MascotWalker::Draw() {
 void MascotWalker::UpdateMatrix() {
     mModel.UpdateVerts();
     /* Bone 6 takes the head angle. */
-    gScratchMtx = mModel.data.transforms[6];
+    gScratchMtx = mModel.data.transforms[HOST_HEAD_BONE];
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mHeadAngle);
-    mModel.data.transforms[6] = gScratchMtx;
+    mModel.data.transforms[HOST_HEAD_BONE] = gScratchMtx;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngleY);
     mModel.mat4x3 = gScratchMtx;
@@ -1486,7 +1490,7 @@ void MascotWalker::StateWalk() {
     int stepX, stepZ;
     int doneX, doneZ;
 
-    UpdateAngle(mAngleY, mTargetAngle, 8, DEG(1.40625));
+    UpdateAngle(mAngleY, mTargetAngle, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP_SLOW);
 
     dx = mDir.x;
     if (dx < 0)
