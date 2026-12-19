@@ -121,12 +121,12 @@ void daBttBk_c::UpdateModelTransform() {
     Vector3 t;
     Vector3 pos;
     int flags = mFlags;
-    int inYoshiMouthB = (flags & 0x40000) != 0;
+    int inYoshiMouthB = (flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (inYoshiMouthB != false)
         return;
     dActor_c *carrier = mCarrier;
     if (carrier != 0) {
-        int hasBit14 = (flags & 0x4000) != 0;
+        int hasBit14 = (flags & ACTOR_FLAG_CARRIED) != 0;
         if (hasBit14 != false) {
             if (carrier->mCarryMatrix != 0) {
 
