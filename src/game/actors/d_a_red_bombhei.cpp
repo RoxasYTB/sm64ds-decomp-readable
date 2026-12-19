@@ -36,6 +36,14 @@
 /* sRedBombheiStates indices: the state ChangeState installs. */
 #define STATE_IDLE 0
 
+/* mCutsceneStep of the cannon-opening talk: the message, then the camera pans
+ * to the shutter, waits for it to open and pans back before the talk ends. */
+#define CANNON_STEP_SHOW_MESSAGE 0
+#define CANNON_STEP_OPEN_SHUTTER 1
+#define CANNON_STEP_WAIT_SHUTTER 2
+#define CANNON_STEP_PAN_BACK 3
+#define CANNON_STEP_FINISH 4
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
@@ -552,7 +560,7 @@ void daRedBombhei_c::EnterCannonOpening() {
         }
         actor = dActor_c::FindWithActorID(kCannonShutterActorID, actor);
     }
-    this->mCutsceneStep = 0;
+    this->mCutsceneStep = CANNON_STEP_SHOW_MESSAGE;
 }
 
 /* State 2 update: the cannon-opening cutscene, one step at a time. */
@@ -569,7 +577,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
     angle = Vec3_HorzAngle(&this->mPos, &playerPos);
 
     switch (this->mCutsceneStep) {
-    case 0:
+    case CANNON_STEP_SHOW_MESSAGE:
         /* Show the cannon message; on talk state 2 save the camera and take it. */
         switch (player->GetTalkState()) {
         case PLAYER_TALK_STARTING: {
@@ -604,7 +612,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
             return;
         }
         return;
-    case 1: {
+    case CANNON_STEP_OPEN_SHUTTER: {
         /* dCamera_c over to the shutter, then open it. */
         dActor_c *shutter;
         if (this->mShutterID == 0)
@@ -618,7 +626,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
         this->mCutsceneStep += 1;
         return;
     }
-    case 2: {
+    case CANNON_STEP_WAIT_SHUTTER: {
         /* Wait for the shutter to finish opening. */
         unsigned int id = this->mShutterID;
         if (id == 0)
@@ -627,17 +635,17 @@ void daRedBombhei_c::UpdateCannonOpening() {
             this->mCutsceneStep += 1;
         return;
     }
-    case 3:
+    case CANNON_STEP_PAN_BACK:
         /* dCamera_c back. */
         if (PanCameraBack() != 0)
             this->mCutsceneStep += 1;
         return;
-    case 4: {
+    case CANNON_STEP_FINISH: {
         /* Finish the talk and hand the camera back. */
         int talkState = player->GetTalkState();
-        if (talkState == 1)
+        if (talkState == PLAYER_TALK_ACTIVE)
             return;
-        if (talkState == 2) {
+        if (talkState == PLAYER_TALK_HELD) {
             int msg = gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP ? 0x90 : 0x14b;
             ShowTalkMessage(msg, 0);
             return;
