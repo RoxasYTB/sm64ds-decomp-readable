@@ -37,6 +37,9 @@
 #include "Sound.h"
 #include "SaveBlock.h"
 
+/* The last argument of each model's SetFile. */
+#define OBJ_C0_WATER_C0_WATER_SETFILE_ARG 0x14
+
 struct BMD_File;
 #include "private/BTA_File.h"
 #include "sound_data.h"
@@ -75,7 +78,7 @@ daObjC0Water_c *daObjC0Water_c_classInit() {
 int daObjC0Water_c::InitResources() {
     dExtSimpleModel_c::LoadFile(gC0WaterModelFile);
     dBgW_Kc::LoadFile(gC0WaterCollisionFile);
-    mModel.SetFile((BMD_File *)gC0WaterModelFile.filePtr, 1, 0x14);
+    mModel.SetFile((BMD_File *)gC0WaterModelFile.filePtr, 1, OBJ_C0_WATER_C0_WATER_SETFILE_ARG);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gC0WaterModelFile.filePtr, sObjC0WaterTexAnim);
     mTextureTransformer.SetFile(sObjC0WaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelPosAndRotY();

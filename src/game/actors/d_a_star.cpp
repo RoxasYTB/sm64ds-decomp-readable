@@ -35,6 +35,11 @@
 #include "GameMode.h"
 #include "ParticleIds.h"
 
+/* The last argument of each model's SetFile. */
+#define STAR_TRANSPARENT_STAR_SETFILE_ARG 0x18
+#define STAR_BASE_SETFILE_ARG 0x18
+#define STAR_BOX_SETFILE_ARG 0x19
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define STAR_INIT_RESOURCES_STATE_TIMER_FRAMES 15
 #define STAR_INIT_RESOURCES_SPARKLE_TIMER_FRAMES 50
@@ -378,7 +383,7 @@ s32 daStar_c::InitResources()
     b = (actorID == ACTOR_STAR);
     if (b != 0) {
         if (mAnmModel1.SetFile((BMD_File *)gPowerStarModelFile.filePtr, 1, 1) == 0 ||
-            mAnmModel2.SetFile((BMD_File *)gTransparentStarModelFile.filePtr, 1, 0x18) == 0)
+            mAnmModel2.SetFile((BMD_File *)gTransparentStarModelFile.filePtr, 1, STAR_TRANSPARENT_STAR_SETFILE_ARG) == 0)
             ret = 0;
     } else {
         LoadSilverStarAndNumber();
@@ -587,7 +592,7 @@ int daStarBase_c::InitResources()
         if (sp != 0) {
             ((daStar_c *)sp)->mBits.switchStar = 1;
         }
-        mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18);
+        mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, STAR_BASE_SETFILE_ARG);
         return 0;
     }
 
@@ -617,11 +622,11 @@ int daStarBase_c::InitResources()
 
     if (mState != 0) {
         dExtSimpleModel_c::LoadFile(gNumberModelFile);
-        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBoxModelFile), 1, 0x19) == 0) {
+        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBoxModelFile), 1, STAR_BOX_SETFILE_ARG) == 0) {
             return 0;
         }
     } else {
-        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18) == 0) {
+        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, STAR_BASE_SETFILE_ARG) == 0) {
             return 0;
         }
     }

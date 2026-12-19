@@ -41,6 +41,9 @@ enum daTor_c_AssetId {
 #include "cstd.h"
 #include "sound_data.h"
 
+/* The last argument of each model's SetFile. */
+#define TOR_SAND_TORNADO_SETFILE_ARG 0x15
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define TOR_STATE2_STATE_TIMER_FRAMES_LIMIT 360
 #define TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT 900
@@ -261,7 +264,7 @@ int daTor_c::Behavior()
 
 int daTor_c::InitResources()
 {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gSandTornadoModelFile), 1, 0x15);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gSandTornadoModelFile), 1, TOR_SAND_TORNADO_SETFILE_ARG);
     dExtFrameCtrl_c::LoadFile(gSandTornadoAnimationFile);
     mAnmModel.SetMaterialPolygonIdAt(0x16, 1);
     mAnmModel.SetAnim((BCA_File *)((void *)gSandTornadoAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);

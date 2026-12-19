@@ -44,6 +44,9 @@ enum d_a_obj_c1_hikari_AssetId { ASSET_C1_HIKARI_BMD = 0x05ad };
 #include "SaveBlock.h"
 #include "player_talk_ids.h"
 
+/* The last argument of each model's SetFile. */
+#define OBJ_C1_HIKARI_C1_HIKARI_SETFILE_ARG 0x13
+
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define OBJ_C1_HIKARI_MSG_BEHAVIOR 0x192
 
@@ -84,7 +87,7 @@ int daObjC1Hikari_c::InitResources() {
         return 0;
     if (gSaveBlock.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED)
         return 0;
-    mModel.SetFile((BMD_File *)gC1HikariModelFile.filePtr, 1, 0x13);
+    mModel.SetFile((BMD_File *)gC1HikariModelFile.filePtr, 1, OBJ_C1_HIKARI_C1_HIKARI_SETFILE_ARG);
     mCylinder.Init(this, mPos, FX32_CONST(240), FX32_CONST(140), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, 0);
     UpdateModelTransform();
     return 1;

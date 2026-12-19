@@ -128,6 +128,9 @@ enum daObjHatenaBlock_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* The last argument of each model's SetFile. */
+#define OBJ_HATENA_BLOCK_HATENA_KARABOX_SETFILE_ARG 0x19
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_HATENA_BLOCK_ENTER_BOUNCING_BOUNCE_TIMER_FRAMES 7
 #define OBJ_HATENA_BLOCK_ENTER_POPPED_BOUNCE_TIMER_FRAMES 300
@@ -333,7 +336,7 @@ int daObjHatenaBlock_c::InitResources()
     switch (actorID - ACTOR_HATENA_BLOCK) {
     case BLOCK_KIND_HATENA:   /* HATENA_BLOCK */
         modelFile = dExtSimpleModel_c::LoadFile(gHatenaBoxModelFile);
-        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHatenaKaraboxModelFile), 1, 0x19);
+        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHatenaKaraboxModelFile), 1, OBJ_HATENA_BLOCK_HATENA_KARABOX_SETFILE_ARG);
         mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gHatenaKaraboxAnimationFile), ANIM_LOOP, FX32_ONE, 0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;

@@ -39,6 +39,9 @@
 #include "Sublevel.h"
 #include "sound_data.h"
 
+/* The last argument of each model's SetFile. */
+#define KINOPIO_SETFILE_ARG 0x16
+
 /* mOpacity of a fully opaque actor. */
 #define KINOPIO_OPACITY_FULL 0xff
 
@@ -477,7 +480,7 @@ int daKinopio_c::InitResources()
     Vector3 objPos;
     dExtFrameCtrl_c::LoadFile(gKinopioIdleAnimFile);
     dExtFrameCtrl_c::LoadFile(gKinopioTalkAnimFile);
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gKinopioModelFile), 1, 0x16);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gKinopioModelFile), 1, KINOPIO_SETFILE_ARG);
     mShadowModel.InitCylinder();
     mCollider.Init(this, FX32_CONST(120), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
     mOpacity = KINOPIO_OPACITY_FULL;
