@@ -18,6 +18,13 @@
 #include "fManager_c.h"
 #include "sound_data.h"
 
+#define LINK_ERROR_LOOP_DELAY   0xb4 /* frame-step units counted down before the lid state is run */
+#define BLEND_ALL_PLANES (GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD)
+#define BRIGHTNESS_FULL_WHITE 0x1f /* positive: fade to white; the hardware clamps values above 16 to 16 */
+#define HELD_KEYS_HISTORY_COUNT 0x20 /* entries in gHeldKeysHistory */
+#define DEBUG_SETTINGS_FLAGS_OFFSET 0x108 /* offset in gDebugSettings of a flag word */
+#define DEBUG_KEEP_VBLANK_COUNT 0x10 /* when set, gVBlanksThisFrame is not cleared after the link step */
+
 /* gLidState: closing the lid mutes, dims, plays the sleep sound, then sleeps;
    opening wakes, plays the wake sound and unmutes after a settle time. */
 #define LID_OPEN          0
@@ -272,7 +279,7 @@ void TurnScreensBackOn(void) {
 }
 
 void RunLinkErrorLoop(void) {
-    int sl = 0xb4;
+    int sl = LINK_ERROR_LOOP_DELAY;
     if (gLidState == LID_SCREENS_FORCED_ON)
         gLidState = LID_OPEN;
     Watchdog_Suspend(&gWatchdog);
@@ -300,8 +307,8 @@ void RunLinkErrorLoop(void) {
 /* The main loop (main.cpp), never returning. gMainLoopStep records the
    step it is in. */
 void RunMainLoop(void) {
-    G2_SetBlendBrightness(0x3f, 0x1f);
-    G2S_SetBlendBrightness(0x3f, 0x1f);
+    G2_SetBlendBrightness(BLEND_ALL_PLANES, BRIGHTNESS_FULL_WHITE);
+    G2S_SetBlendBrightness(BLEND_ALL_PLANES, BRIGHTNESS_FULL_WHITE);
     do {
         unsigned short v;
         gMainLoopStep = MAIN_LOOP_STEP_LID;
@@ -315,7 +322,7 @@ void RunMainLoop(void) {
         v = gPadData[gActivePlayerSlot].held;
         gHeldKeysHistory[gHeldKeysHistoryIndex] = v;
         gLastHeldKeys = v;
-        gHeldKeysHistoryIndex = (gHeldKeysHistoryIndex + 1) & 0x1f;
+        gHeldKeysHistoryIndex = (gHeldKeysHistoryIndex + 1) & (HELD_KEYS_HISTORY_COUNT - 1);
         UpdateSoftReset();
         gMainLoopStep = MAIN_LOOP_STEP_SPAWN_SCENE;
         dScene_c::SpawnIfNecessary();
@@ -334,7 +341,7 @@ void RunMainLoop(void) {
         gWaitingForFrame = 0;
         gMainLoopStep = MAIN_LOOP_STEP_LINK;
         Link_RunFrame();
-        if ((*(int *)(gDebugSettings + 0x108) & 0x10) == 0)
+        if ((*(int *)(gDebugSettings + DEBUG_SETTINGS_FLAGS_OFFSET) & DEBUG_KEEP_VBLANK_COUNT) == 0)
             gVBlanksThisFrame = 0;
         gMainLoopStep = MAIN_LOOP_STEP_SOUND;
         if (gSoundInitialized != 0)
