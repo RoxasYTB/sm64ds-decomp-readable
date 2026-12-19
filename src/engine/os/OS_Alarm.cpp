@@ -24,6 +24,9 @@
 #include "nitro/os/tick.h"
 #include "nitro/hw/registers.h"
 
+#define OS_ALARM_TIMER_OVERDUE 0xfffe /* timerCount for an alarm already past: fires on the next tick */
+#define OS_ALARM_TIMER_RANGE   0x10000 /* a delta below this fits the 16-bit timer */
+
 #define OSi_TICK_TIMERCONTROL 0xc1 /* enable, IRQ, prescaler /64 */
 
 extern "C" {
@@ -51,8 +54,8 @@ void OSi_SetTimer(OSAlarm *alarm) {
     delta = alarm->fire - tick;
     OSi_EnterTimerCallback(1, OSi_AlarmHandler, 0);
     if (delta < 0)
-        timerCount = 0xfffe;
-    else if (delta < 0x10000)
+        timerCount = OS_ALARM_TIMER_OVERDUE;
+    else if (delta < OS_ALARM_TIMER_RANGE)
         timerCount = (u16)~(u32)delta;
     else
         timerCount = 0;

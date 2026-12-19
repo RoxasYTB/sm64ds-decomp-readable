@@ -23,6 +23,8 @@
 #include "nitro/gx/gx.h"
 #include "nitro/gx/gx_bgcnt.h"
 
+#define GX_BG_SCREEN_BLOCK_SIZE 0x10000 /* bytes per BGSCREENOFFSET step */
+
 /* The BG control words' base fields, under the SDK's names. */
 #define REG_G2_BG0CNT_SCREENBASE_SHIFT     8
 #define REG_G2_BG0CNT_SCREENBASE_MASK      0x1f00
@@ -96,7 +98,7 @@ void *G2S_GetBG1ScrPtr(void) {
 void *G2_GetBG2ScrPtr(void) {
     u32 bgMode = (REG_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT;
     u32 bg = REG_BG2CNT;
-    u32 blockOffset = 0x10000 * ((REG_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >>
+    u32 blockOffset = GX_BG_SCREEN_BLOCK_SIZE * ((REG_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >>
                                  REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT);
     u32 offset = (bg & REG_G2_BG2CNT_SCREENBASE_MASK) >> REG_G2_BG2CNT_SCREENBASE_SHIFT;
 
@@ -144,7 +146,7 @@ void *G2S_GetBG2ScrPtr(void) {
 void *G2_GetBG3ScrPtr(void) {
     u32 bgMode = (REG_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT;
     u32 bg = REG_BG3CNT;
-    u32 blockOffset = 0x10000 * ((REG_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >>
+    u32 blockOffset = GX_BG_SCREEN_BLOCK_SIZE * ((REG_DISPCNT & REG_GX_DISPCNT_BGSCREENOFFSET_MASK) >>
                                  REG_GX_DISPCNT_BGSCREENOFFSET_SHIFT);
     u32 offset = (bg & REG_G2_BG3CNT_SCREENBASE_MASK) >> REG_G2_BG3CNT_SCREENBASE_SHIFT;
 

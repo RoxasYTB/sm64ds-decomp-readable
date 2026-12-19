@@ -15,6 +15,9 @@
 #include "nitro/os/interrupt.h"
 #include "nitro/hw/registers.h"
 
+#define OS_TICK_COUNTER_MASK 0xffffffffffffULL /* OSi_TickCounter keeps 48 bits */
+#define OS_TM0CNT_L_TOP_BIT 0x8000
+
 #define OSi_TICK_TIMERCONTROL 0xc1 /* enable, IRQ, prescaler /64 */
 
 extern "C" {
@@ -57,8 +60,8 @@ void OSi_CountUpTick(void) {
 long long OS_GetTick(void) {
     OSIntrMode saved = OS_DisableInterrupts();
     volatile u16 countL = REG_TM0CNT_L;
-    volatile u64 countH = OSi_TickCounter & 0xffffffffffffULL;
-    if ((REG_IF & OS_IE_TIMER0) && !(countL & 0x8000))
+    volatile u64 countH = OSi_TickCounter & OS_TICK_COUNTER_MASK;
+    if ((REG_IF & OS_IE_TIMER0) && !(countL & OS_TM0CNT_L_TOP_BIT))
         countH = countH + 1;
     OS_RestoreInterrupts(saved);
     return (countH << 16) | countL;

@@ -29,6 +29,9 @@
 #include "msl/stdlib.h"
 #include "nitro/mi/memory.h"
 
+#define HEAP_OPT_SHIFT 0 /* attribute bits 0-7: the option flags */
+#define HEAP_OPT_BITS  8
+
 #define MIN_ALIGNMENT 4
 
 #define NNSi_FndRoundUp(value, alignment) (((value) + (alignment - 1)) & ~(alignment - 1))
@@ -59,7 +62,7 @@ static inline int ComparePtr(const void *a, const void *b) {
 }
 
 static inline u16 GetOptForHeap(const NNSiFndHeapHead *pHeapHd) {
-    return (u16)NNSi_FndGetBitValue(pHeapHd->attribute, 0, 8);
+    return (u16)NNSi_FndGetBitValue(pHeapHd->attribute, HEAP_OPT_SHIFT, HEAP_OPT_BITS);
 }
 
 static inline void FillAllocMemory(NNSiFndHeapHead *pHeapHd, void *address, u32 size) {

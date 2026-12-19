@@ -21,6 +21,9 @@
 #include "nitro/os/exception.h"
 #include "nitro/os/emulator.h"
 
+#define OS_DEBUGGER_HANDLER_MIN 0x2600000 /* a debugger handler address must lie in 0x2600000..0x2800000 */
+#define OS_DEBUGGER_HANDLER_MAX 0x2800000
+
 /* OSi_SetExContext's image. The first 0x64 bytes are the faulted
  * OSContext (cpsr, r0-r12, sp, lr, pc, sp_svc, then the 0x1c-byte CP
  * image). cp15, ex_info, saved_ip, mode_cpsr and spsr are the words that
@@ -81,7 +84,7 @@ void OSi_DisplayExContext(void);
 
 void OS_InitException(void) {
     u32 debugger = *(u32 *)HW_EXCP_VECTOR_BUF_FOR_DEBUGGER;
-    if (debugger >= 0x2600000 && debugger < 0x2800000)
+    if (debugger >= OS_DEBUGGER_HANDLER_MIN && debugger < OS_DEBUGGER_HANDLER_MAX)
         OSi_DebuggerHandler = debugger;
     else
         OSi_DebuggerHandler = 0;

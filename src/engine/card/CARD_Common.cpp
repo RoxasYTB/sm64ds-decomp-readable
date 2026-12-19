@@ -25,6 +25,10 @@
 #include "nitro/mi/memory.h"
 #include "nitro/pxi/fifo.h"
 
+#define CARD_TASK_STACK_SIZE 0x400 /* bytes of the card task thread stack */
+
+#define CARD_THREAD_PRIORITY_LOWEST 31 /* the lowest OS thread priority value */
+
 extern "C" {
 
 /* local extern: no header declares this yet. */
@@ -89,7 +93,7 @@ void CARDi_SetTask(void (*task)(CARDiCommon *)) {
         break;
     case CARD_THREAD_PRIORITY_LOWER:
         priority = OS_GetThreadPriority(OSi_ThreadInfo.current);
-        if (priority < 31)
+        if (priority < CARD_THREAD_PRIORITY_LOWEST)
             priority += 1;
         break;
     }
@@ -150,7 +154,7 @@ void CARDi_InitCommon(void) {
     p->lock_queue = 0;
     p->busy_q = 0;
     p->priority = CARD_THREAD_PRIORITY_DEFAULT;
-    OS_CreateThread(&p->thread, CARDi_TaskThread, 0, &gCurrentBackupSpec, 0x400, p->priority);
+    OS_CreateThread(&p->thread, CARDi_TaskThread, 0, &gCurrentBackupSpec, CARD_TASK_STACK_SIZE, p->priority);
     OS_WakeupThreadDirect(&p->thread);
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_FS, CARDi_OnFifoRecv);
 }
