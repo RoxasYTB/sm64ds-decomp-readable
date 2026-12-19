@@ -73,6 +73,18 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #define SMARTBALL_CELL_CENTER 4
 #define SMARTBALL_CELL_PITCH 24 /* px between two cells' centres */
 #define SMARTBALL_NUM_LINES 8
+/* Slot-machine results, by what they pay (SMARTBALL_SCORE_SLOT_*): three of a kind on the
+ * symbol at offset 0, 1 or 2 symbols. */
+enum { SMARTBALL_AWARD_LOW, SMARTBALL_AWARD_MID, SMARTBALL_AWARD_HIGH };
+#define SMARTBALL_SLOT_SYMBOLS 3 /* symbols on a reel's strip */
+#define SMARTBALL_REEL_BRAKE_SYMBOLS 2 /* in its last two symbols a reel brakes at a steady rate */
+#define SMARTBALL_POPUP_MIN_MULTIPLIER 2 /* popups with a multiplier of at least this show "score x multiplier" */
+#define SMARTBALL_DUST_FRAMES_PER_SPRITE 5
+#define SMARTBALL_LAMP_LEFT_X 24 /* the two gate lamps' x, px, and their shared y */
+#define SMARTBALL_LAMP_RIGHT_X 232
+#define SMARTBALL_LAMP_Y -144
+#define SMARTBALL_PALETTE_BYTES 0x20 /* one 16-colour palette */
+#define SMARTBALL_COLOR_BYTES 2
 #define SMARTBALL_SCREEN_W 256
 #define SMARTBALL_SCORE_OUT 2000 /* per ball counted by CountOut, in the drain and on the result screen */
 #define SMARTBALL_SCORE_DIGITS 6 /* digits of the score counter */
@@ -428,7 +440,7 @@ static inline void **SlotAddress(dScMgSmartball_c *object, size_t offset, int in
 
 /* One entry of a pointer table: mpBalls and its siblings. */
 static inline void *TableEntry(dScMgSmartball_c *object, size_t offset, int index) {
-    return *SlotAddress(object, offset, index, 4);
+    return *SlotAddress(object, offset, index, sizeof(void *));
 }
 
 /* Fixed-point multiplies, signed/unsigned pair. Leftover: FIX_MUL_SU's inner
@@ -1154,13 +1166,13 @@ void cMgSmartball_board_c::SaveSnapshot() {
             case 1:
                 Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO1);
                 break;
-            case 2:
+            case 2: // two lines
                 Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO2);
                 break;
-            case 3:
+            case 3: // three lines
                 Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO3);
                 break;
-            case 4:
+            case 4: // four lines or more
             default:
                 Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO4);
                 break;
@@ -1309,7 +1321,7 @@ void cMgSmartball_slot_c::UpdateSpin() {
             for (ib = 0; ib < SMARTBALL_NUM_REELS; ib++) {
                 int v = mReelStopCount[ib];
                 if (v > 0) {
-                    if (v <= 2) {
+                    if (v <= SMARTBALL_REEL_BRAKE_SYMBOLS) {
                         mReelVel[ib].y -= 0x10; // last two symbols: steady slowdown
                         if (mReelVel[ib].y < FX32_CONST(0.125))
                             mReelVel[ib].y = FX32_CONST(0.125);
@@ -1378,7 +1390,7 @@ void cMgSmartball_slot_c::UpdateSpin() {
 
                 break;
             }
-            case SMARTBALL_SLOT_SYMBOL_HEIGHT: {
+            case SMARTBALL_AWARD_MID * SMARTBALL_SLOT_SYMBOL_HEIGHT: {
                 Vector2 b;
                 b.x = mCurrent.x;
                 b.y = mCurrent.y;
@@ -1388,13 +1400,13 @@ void cMgSmartball_slot_c::UpdateSpin() {
 
                 break;
             }
-            case 2 * SMARTBALL_SLOT_SYMBOL_HEIGHT: {
+            case SMARTBALL_AWARD_HIGH * SMARTBALL_SLOT_SYMBOL_HEIGHT: {
                 Vector2 d;
                 d.x = mCurrent.x;
                 d.y = mCurrent.y;
                 mpManager->EmitScore(&d, SMARTBALL_SCORE_SLOT_2, 0, 1);
 
-                mpManager->CountAward(2);
+                mpManager->CountAward(SMARTBALL_AWARD_HIGH);
 
                 break;
             }
@@ -1426,7 +1438,7 @@ void cMgSmartball_slot_c::Update() {
     i = 0;
     x = 0;
     do {
-        xo = (x - SMARTBALL_SLOT_REEL_PITCH) & 0xFFFFFFFFFFFFFFFF;
+        xo = (x - SMARTBALL_SLOT_REEL_PITCH) & 0xFFFFFFFFFFFFFFFF; // the all-ones mask is required for a match
         Mg_RenderSpriteBoth(sSmartballSlotReelEndSprite,
                             inline_fn(inline_fn(mCurrent.x >> 12, mReelOffset[i].x >> 12), xo),
                             inline_fn(mCurrent.y >> 12, mReelOffset[i].y >> 12), -1, SMARTBALL_LAYER_BACK);
@@ -1435,10 +1447,10 @@ void cMgSmartball_slot_c::Update() {
                             inline_fn(mCurrent.y >> 12, mReelOffset[i].y >> 12) - SMARTBALL_SLOT_SYMBOL_PX, -1, SMARTBALL_LAYER_BACK);
         Mg_RenderSpriteBoth(sSmartballSlotReelUpperSprite,
                             inline_fn(inline_fn(mCurrent.x >> 12, mReelOffset[i].x >> 12), xo),
-                            inline_fn(mCurrent.y >> 12, mReelOffset[i].y >> 12) - 2 * SMARTBALL_SLOT_SYMBOL_PX, -1, SMARTBALL_LAYER_BACK);
+                            inline_fn(mCurrent.y >> 12, mReelOffset[i].y >> 12) - (SMARTBALL_SLOT_SYMBOLS - 1) * SMARTBALL_SLOT_SYMBOL_PX, -1, SMARTBALL_LAYER_BACK);
         Mg_RenderSpriteBoth(sSmartballSlotReelEndSprite,
                             inline_fn(inline_fn(mCurrent.x >> 12, mReelOffset[i].x >> 12), xo),
-                            inline_fn(mCurrent.y >> 12, mReelOffset[i].y >> 12) - 3 * SMARTBALL_SLOT_SYMBOL_PX, -1, SMARTBALL_LAYER_BACK);
+                            inline_fn(mCurrent.y >> 12, mReelOffset[i].y >> 12) - SMARTBALL_SLOT_SYMBOLS * SMARTBALL_SLOT_SYMBOL_PX, -1, SMARTBALL_LAYER_BACK);
         x += SMARTBALL_SLOT_REEL_PITCH;
         i++;
     } while (i < SMARTBALL_NUM_REELS);
@@ -2165,7 +2177,7 @@ void cMgSmartball_kinoko_c::RestoreInitial() {
 cMgSmartball_kinoko_c::cMgSmartball_kinoko_c(dScMgSmartball_c *manager, int index, Vector2 pos)
     : cMgSmartball_object_c(manager, index, pos) {
     mRadius = FX32_CONST(7);
-    mVariant = 2;
+    mVariant = 2; // neither 0 (mushroom) nor 1 (shell): SpawnObjects sets the real one
 }
 
 void cMgSmartball_ball_c::PlayHitSound(int a1, Vector2 *vel) {
@@ -4537,14 +4549,14 @@ void dScMgSmartball_c::SpawnObjects() {
     mDrainTimer = 0;
     mDraining = 0;
     mRoundEnded = 0;
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < SMARTBALL_NUM_LINE_KINDS; i++)
         mLineTally[i] = 0;
     mCellTally = 0;
     mBingoTally = 0;
     mKinokoTally = 0;
     mAnaTally = 0;
     mDokanTally = 0;
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < SMARTBALL_NUM_AWARDS; i++)
         mAwardTally[i] = 0;
     mOutTally = 0;
     mResultTimer = 0;
@@ -4615,7 +4627,7 @@ s32 dScMgSmartball_c::Render() {
 
         /* Line rows. */
         limit = col * SMARTBALL_TALLY_REVEAL_FRAMES;
-        for (row = 0; row < 4; row++) {
+        for (row = 0; row < SMARTBALL_NUM_LINE_KINDS; row++) {
             if (mResultTimer >= limit && mLineTally[row] > 0) {
                 Mg_RenderSpriteBoth(sSmartballTallySprites[row + 1], SMARTBALL_TALLY_ICON_X, xpos, -1, -1);
                 val = sSmartballCellScores[row];
@@ -4670,7 +4682,7 @@ s32 dScMgSmartball_c::Render() {
 
         /* Award rows. */
         limG = col * SMARTBALL_TALLY_REVEAL_FRAMES;
-        for (j = 0; j < 3; j++) {
+        for (j = 0; j < SMARTBALL_NUM_AWARDS; j++) {
             /* Leftover: stepped base, element 0. */
             slot[1] = ((dScMgSmartball_c *)(g + j * 4))->mAwardTally;
             if (*slot[1] > 0 && mResultTimer >= limG) {
@@ -4688,7 +4700,7 @@ s32 dScMgSmartball_c::Render() {
                     Mg_RenderSpriteBoth(sSmartballMarkerSprites[0], SMARTBALL_TALLY_ICON_X + SMARTBALL_TALLY_ICON_STEP, xpos, -1, -1);
                     mult = SMARTBALL_SCORE_SLOT_1;
                     break;
-                case 2: // the third award
+                case SMARTBALL_AWARD_HIGH:
                     Mg_RenderSpriteBoth(sSmartballMarkerSprites[2], SMARTBALL_TALLY_ICON_X - SMARTBALL_TALLY_ICON_STEP, xpos, -1, -1);
                     Mg_RenderSpriteBoth(sSmartballMarkerSprites[2], SMARTBALL_TALLY_ICON_X, xpos, -1, -1);
                     Mg_RenderSpriteBoth(sSmartballMarkerSprites[2], SMARTBALL_TALLY_ICON_X + SMARTBALL_TALLY_ICON_STEP, xpos, -1, -1);
@@ -4708,7 +4720,7 @@ s32 dScMgSmartball_c::Render() {
 
         /* Bingos. */
         if (mBingoTally > 0 && mResultTimer >= col * SMARTBALL_TALLY_REVEAL_FRAMES) {
-            Mg_RenderSpriteBoth(sSmartballTallySprites[5], SMARTBALL_TALLY_ICON_X, xpos, -1, -1);
+            Mg_RenderSpriteBoth(sSmartballTallySprites[SMARTBALL_NUM_LINE_KINDS + 1], SMARTBALL_TALLY_ICON_X, xpos, -1, -1);
             Mg_DrawNumber(SMARTBALL_TALLY_VALUE_X, xpos, SMARTBALL_SCORE_BINGO, 0, 0, 1, 0);
             i = GetGameLanguage();
             Mg_RenderSpriteBoth(sSmartballTextSpritesByLanguage[i][SMARTBALL_TEXT_TIMES], SMARTBALL_TALLY_TIMES_X, xpos, -1, -1);
@@ -4744,9 +4756,9 @@ s32 dScMgSmartball_c::Render() {
 
         /* Continue prompt. */
         if (mPhase == SMARTBALL_RESULT && mResultTimer >= SMARTBALL_RESULT_PROMPT_FRAMES) {
-            if (col >= 7)
+            if (col >= 7) // seven or more rows: the prompt sits at the bottom centre
                 DrawBlinkSprite(0x80, 0xa8); // prompt position, px: centre, low
-            else if (col == 6)
+            else if (col == 6) // six rows
                 DrawBlinkSprite(0xe0, 0xa8); // right, low
             else
                 DrawBlinkSprite(0xe0, 0xa0); // right, higher
@@ -4770,7 +4782,7 @@ s32 dScMgSmartball_c::Render() {
             if (cnt > 0) {
                 slot[0] = LP(((dScMgSmartball_c *)(g + sb * 4))->mPopupMultiplier);
                 int mode = *slot[0];
-                if (mode >= 2) {
+                if (mode >= SMARTBALL_POPUP_MIN_MULTIPLIER) {
                     unsigned int u;
                     int nd;
                     int *py = &((dScMgSmartball_c *)(g + sb * 8))->mPopupPos[0].y;
@@ -4780,7 +4792,7 @@ s32 dScMgSmartball_c::Render() {
                     u = mPopupScore[sb];
                     if (u != 0) {
                         do {
-                            u /= 10;
+                            u /= 10; // next decimal digit
                             nd++;
                         } while (u != 0);
                     }
@@ -4791,7 +4803,7 @@ s32 dScMgSmartball_c::Render() {
                     u = *pcnt;
                     if (u != 0) {
                         do {
-                            u /= 10;
+                            u /= 10; // next decimal digit
                             nd++;
                         } while (u != 0);
                     }
@@ -4810,7 +4822,7 @@ s32 dScMgSmartball_c::Render() {
         int slot;
         for (slot = 0; slot < SMARTBALL_NUM_DUST; slot++) {
             if (mDustActive[slot] == 1) {
-                int idx = mDustAge[slot] / 5;
+                int idx = mDustAge[slot] / SMARTBALL_DUST_FRAMES_PER_SPRITE;
                 if (idx > 3)
                     idx = 2;
                 Mg_RenderSpriteBoth(sSmartballDustSprites[idx], mDustPos[slot].x >> 12,
@@ -4824,16 +4836,16 @@ s32 dScMgSmartball_c::Render() {
         int v = mDrainTimer;
         int flag = 0;
         if (v > 0) {
-            if (v % SMARTBALL_LAMP_PERIOD > 0xf)
+            if (v % SMARTBALL_LAMP_PERIOD > SMARTBALL_LAMP_PERIOD / 2)
                 flag = 1;
         } else {
             if (mGateLampTimer[0] > 0)
                 flag = 1;
         }
         if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
-            Mg_RenderSpriteBoth(sSmartballSideSprites[flag], 24, -144, -1, 0);
+            Mg_RenderSpriteBoth(sSmartballSideSprites[flag], SMARTBALL_LAMP_LEFT_X, SMARTBALL_LAMP_Y, -1, 0);
         else
-            Mg_RenderSpriteBoth(sSmartballSideSpritesAlt[flag], 24, -144, -1, 0);
+            Mg_RenderSpriteBoth(sSmartballSideSpritesAlt[flag], SMARTBALL_LAMP_LEFT_X, SMARTBALL_LAMP_Y, -1, 0);
     }
 
     /* Gate lamp, right. */
@@ -4841,16 +4853,16 @@ s32 dScMgSmartball_c::Render() {
         int v = mDrainTimer;
         int flag = 0;
         if (v > 0) {
-            if (v % SMARTBALL_LAMP_PERIOD > 0xf)
+            if (v % SMARTBALL_LAMP_PERIOD > SMARTBALL_LAMP_PERIOD / 2)
                 flag = 1;
         } else {
             if (mGateLampTimer[1] > 0)
                 flag = 1;
         }
         if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
-            Mg_RenderSpriteBoth(sSmartballSideSprites[flag], 232, -144, -1, -1);
+            Mg_RenderSpriteBoth(sSmartballSideSprites[flag], SMARTBALL_LAMP_RIGHT_X, SMARTBALL_LAMP_Y, -1, -1);
         else
-            Mg_RenderSpriteBoth(sSmartballSideSpritesAlt[flag], 232, -144, -1, -1);
+            Mg_RenderSpriteBoth(sSmartballSideSpritesAlt[flag], SMARTBALL_LAMP_RIGHT_X, SMARTBALL_LAMP_Y, -1, -1);
     }
 
     /* Draw every board object. */
@@ -5134,7 +5146,7 @@ s32 dScMgSmartball_c::InitResources() {
     void *f;
     s32 i;
     if (param1 & SMARTBALL_VARIANT_MASK) {
-        mLevel = (u8)(param1 & 0xFF);
+        mLevel = (u8)(param1 & SMARTBALL_VARIANT_MASK);
         if ((mLevel) > SMARTBALL_LEVEL_MAX) {
             mLevel = SMARTBALL_LEVEL_MAX;
         }
@@ -5159,8 +5171,8 @@ s32 dScMgSmartball_c::InitResources() {
     DecompressLZ16(f, G2S_GetBG0ScrPtr());
     Ov004_Deallocate(f);
     f = Ov004_LoadFileByPath(&sSmartballResultNclPath);
-    DC_FlushRange(f, 0x20);
-    GXS_LoadBGPltt(((char *)f) + 2, 2, 0x1e);
+    DC_FlushRange(f, SMARTBALL_PALETTE_BYTES);
+    GXS_LoadBGPltt(((char *)f) + SMARTBALL_COLOR_BYTES, SMARTBALL_COLOR_BYTES, SMARTBALL_PALETTE_BYTES - SMARTBALL_COLOR_BYTES);
     Ov004_Deallocate(f);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
                          GX_BG_CHARBASE_0x10000);
@@ -5310,7 +5322,7 @@ s32 dScMgSmartball_c::InitResources() {
 
 /* Slot 5: frees every board object, then chains to the base. */
 void dScMgSmartball_c::AfterCleanupResources(u32 vfSuccess) {
-    if (vfSuccess != 2)
+    if (vfSuccess != FBASE_PROCESS_SUCCESS)
         return;
 
     for (int i = 0; i < SMARTBALL_NUM_BALLS; i++) {

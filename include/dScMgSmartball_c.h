@@ -44,6 +44,8 @@ void SmartballObj_ElemDtor(void);
 #define SMARTBALL_NUM_POPUPS 5
 #define SMARTBALL_NUM_DUST 16
 #define SMARTBALL_NUM_SPARKS 64
+#define SMARTBALL_NUM_LINE_KINDS 4 /* result rows for 1 to 4 lines */
+#define SMARTBALL_NUM_AWARDS 3     /* slot-machine results */
 
 struct cMgSmartball_spring_c;
 struct cMgSmartball_ball_c;
@@ -206,12 +208,12 @@ struct dScMgSmartball_c : dScMgBase_c {
     /* The result screen's tallies, one Count* helper each; Render draws them
        with their per-item point values. */
     s32 mCellTally;     /* 0x5964 -- CountCell, x 0x64 */
-    s32 mLineTally[4];  /* 0x5968 -- CountLine(i) bumps [i - 1] */
+    s32 mLineTally[SMARTBALL_NUM_LINE_KINDS];  /* 0x5968 -- CountLine(i) bumps [i - 1] */
     s32 mBingoTally;    /* 0x5978 -- CountBingo, x 0x2710 */
     s32 mKinokoTally;   /* 0x597c -- CountKinoko, x 0x12c */
     s32 mAnaTally;      /* 0x5980 -- CountAna, x 0x7d0 */
     s32 mDokanTally;    /* 0x5984 -- CountDokan, x 0xbb8 */
-    s32 mAwardTally[3]; /* 0x5988 -- CountAward(i) */
+    s32 mAwardTally[SMARTBALL_NUM_AWARDS]; /* 0x5988 -- CountAward(i) */
     s32 mOutTally;      /* 0x5994 -- CountOut, x 0x7d0 */
     /* Sub BG0 x offset: InitResources sets 0x100, mPhase 1 slides it to 0 by 4. */
     s32 mResultSlideX;            /* 0x5998 */
