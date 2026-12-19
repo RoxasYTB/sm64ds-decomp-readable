@@ -5330,7 +5330,7 @@ int daPly_c::TurnTowardStateTarget() {
     vec.y = y + FX32_CONST(100);
     mHeadRot[0] = 0;
     mHeadRot[1] = 0;
-    r = ApproachLinear2(mAngleYSpeed, (short)(-Vec3_VertAngle(&mStateTarget, &vec)), 0x200);
+    r = ApproachLinear2(mAngleYSpeed, (short)(-Vec3_VertAngle(&mStateTarget, &vec)), DEG(2.8125));
     mHeadRot[0] = mAngleYSpeed;
     a = ApproachAngle(&this->mAngle.y, (short)(Vec3_HorzAngle(&mStateTarget, &vec) + DEG(180)), 4,
                       DEG(22.5), DEG(2.8125));
@@ -5405,7 +5405,7 @@ int daPly_c::St_Talk_Main() {
         break;
     case PLAYER_TALK_STEP_END:
     case PLAYER_TALK_STEP_END_DELAYED:
-        if (ApproachLinear2(mHeadRot[0], 0, 0x200) != 0) {
+        if (ApproachLinear2(mHeadRot[0], 0, DEG(2.8125)) != 0) {
             if (mStateStep != PLAYER_TALK_STEP_END_DELAYED)
                 mStateStep = PLAYER_TALK_STEP_RELEASE;
             else
@@ -6147,9 +6147,9 @@ int daPly_c::TryEnterSquishState() {
             int d;
             int yv, zv, xv;
             zv = this->mPos.z;
-            d = 0xc8000;
+            d = FX32_CONST(200);
             if (mIsBalloon != 0)
-                d = 0x96000;
+                d = FX32_CONST(150);
             yv = this->mPos.y + d;
             xv = this->mPos.x;
             v.x = xv;
@@ -6181,13 +6181,13 @@ int daPly_c::TryEnterSquishState() {
         return 0;
     if (saved == mLineClsnActor)
         return 0;
-    if (outA + 0x20000 < outB)
+    if (outA + FX32_CONST(32) < outB)
         return 0;
     {
         int t = outA - outB;
         if (t < 0)
             t = -t;
-        if (t >= 0xa0000)
+        if (t >= FX32_CONST(160))
             return 0;
     }
     if ((a | b) == 0)
@@ -6265,7 +6265,7 @@ int daPly_c::TrySnapToGround() {
 int daPly_c::St_Squish_Cleanup() {
     int val = FX32_CONST(1);
     if (mIsMega != 0)
-        val = 0x3000;
+        val = FX32_CONST(3);
 
     mScale.x = val;
     mScale.y = val;
@@ -7153,7 +7153,7 @@ void daPly_c::StartNoControlCamera() {
 int daPly_c::St_NoControl_Cleanup() {
     int v = FX32_CONST(1);
     if (mIsMega)
-        v = 0x3000;
+        v = FX32_CONST(3);
     mScale.x = v;
     mScale.y = v;
     mScale.z = v;
@@ -7284,7 +7284,7 @@ unsigned char daPly_c::UpdateHeadTrackTarget() {
     v.z = this->mPos.z;
     v.y += FX32_CONST(100);
     ang = Vec3_VertAngle(&mStateTarget, &v);
-    ApproachLinear2(this->mAngleYSpeed, -ang, 0x400);
+    ApproachLinear2(this->mAngleYSpeed, -ang, DEG(5.625));
     mHeadRot[0] = 0;
     mHeadRot[1] = 0;
     mHeadRot[0] = this->mAngleYSpeed;
@@ -7517,7 +7517,7 @@ int daPly_c::UpdateMegaGrow() {
     int id;
 
     val = this->mScale.y + 0xf0;
-    if (val >= 0x3000) val = 0x3000;
+    if (val >= FX32_CONST(3)) val = FX32_CONST(3);
     this->mScale.x = val;
     this->mScale.y = val;
     this->mScale.z = val;
@@ -7635,9 +7635,9 @@ int daPly_c::UpdateBooCageRise() {
 int daPly_c::UpdateNoControlHeadTurn() {
 
     if (mStateStep == PLAYER_NOCTRL_STEP_HEAD_TURN) {
-        ApproachLinear2(mAngleYSpeed, DEG(22.5), 0x400);
+        ApproachLinear2(mAngleYSpeed, DEG(22.5), DEG(5.625));
     } else {
-        if (ApproachLinear2(mAngleYSpeed, DEG(90), 0x100)) {
+        if (ApproachLinear2(mAngleYSpeed, DEG(90), DEG(1.40625))) {
             this->ChangeState(St_Walk);
             return 1;
         }
@@ -9619,13 +9619,13 @@ void daPly_c::UpdateSwimTilt() {
                 if (mPrevAngle.x > 0) {
                     short *q = &mPrevAngle.x;
                     *q += DEG(2.8125);
-                    if (mPrevAngle.x > 0x3f00)
-                        mPrevAngle.x = 0x3f00;
+                    if (mPrevAngle.x > 0x3f00) // pitch limit, just under 90 degrees
+                        mPrevAngle.x = 0x3f00; // pitch limit, just under 90 degrees
                 } else {
                     short *q = &mPrevAngle.x;
                     *q -= DEG(2.8125);
-                    if (mPrevAngle.x < -0x3f00)
-                        mPrevAngle.x = -0x3f00;
+                    if (mPrevAngle.x < -0x3f00) // pitch limit, just under 90 degrees
+                        mPrevAngle.x = -0x3f00; // pitch limit, just under 90 degrees
                 }
             }
         }
@@ -9641,7 +9641,7 @@ void daPly_c::UpdateSwimPitch() {
     short lim, v, w, a;
     int step, idx;
 
-    lim = (short)FX_MUL(gControllerInputsNy[gActivePlayerSlot].f0, -0x3f00);
+    lim = (short)FX_MUL(gControllerInputsNy[gActivePlayerSlot].f0, -0x3f00); // pitch limit, just under 90 degrees
     lim &= 0xfff0;
 
     step = mPrevAngle.x > 0 ? DEG(1.40625) : DEG(2.8125);
@@ -11779,11 +11779,11 @@ void daPly_c::UpdateCarryWalkAnim(u32 param) {
 int daPly_c::St_WaitQuicksand_Main() {
 
     int v = mSinkDepth;
-    if (v < 0x1e000) {
+    if (v < FX32_CONST(30)) {
         this->ChangeState(ST_WAIT);
         return 1;
     }
-    if (v >= 0x46000) {
+    if (v >= FX32_CONST(70)) {
         this->SetAnim(PLAYER_ANIM_FALL_SAND, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
     if (mSinkDepth >= FX32_CONST(180)) {
@@ -12538,7 +12538,7 @@ int daPly_c::UpdateWalkingSpeed() {
                 u8 *p = &mDashBoostTimer;
                 *p = (u8)((*p) - 1);
                 targetSpeed = FX_MUL(targetSpeed, 0x1333);
-                acc = 0x1e000;
+                acc = FX32_CONST(30);
                 SpawnGroundDust();
             } else {
                 mDashBoostTimer = 0;
@@ -13653,8 +13653,8 @@ void daPly_c::SpawnEgg() {
     Vector3 pos;
 
     pos = mPos;
-    pos.x -= FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), 0x14000);
-    pos.y -= FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), 0x14000);
+    pos.x -= FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), FX32_CONST(20));
+    pos.y -= FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), FX32_CONST(20));
 
     short rotY = mAngle.y;
     rot.x = 0;
@@ -14192,8 +14192,8 @@ int daPly_c::St_YoshiPower_Main() {
     }
 
     case PLAYER_YOSHI_STEP_TONGUE_BACK: {
-        ApproachLinear2(mHeadRot[1], 0, 0x200);
-        ApproachLinear2(mHeadRot[2], 0, 0x200);
+        ApproachLinear2(mHeadRot[1], 0, DEG(2.8125));
+        ApproachLinear2(mHeadRot[2], 0, DEG(2.8125));
         int flag = HEAD_ROT_ADD;
         mHeadRotMode = flag;
         if (mObjInMouth != 0) {
@@ -14279,8 +14279,8 @@ int daPly_c::St_YoshiPower_Main() {
     }
 
     case PLAYER_YOSHI_STEP_TONGUE_REWIND: {
-        ApproachLinear2(mHeadRot[1], 0, 0x200);
-        ApproachLinear2(mHeadRot[2], 0, 0x200);
+        ApproachLinear2(mHeadRot[1], 0, DEG(2.8125));
+        ApproachLinear2(mHeadRot[2], 0, DEG(2.8125));
         mHeadRotMode = HEAD_ROT_ADD;
         if (mStateTimer != 0) {
             return 1;
@@ -21076,9 +21076,9 @@ void daPly_c::UpdateBoneRotations() {
             md[PLY_BONE_SPINE].rotX = mSpineRot[1];
             md[PLY_BONE_SPINE].rotY = mSpineRot[2];
         } else if (b == HEAD_ROT_EASE_BACK) {
-            ApproachLinear2(mHeadRot[0], (s16)(md[PLY_BONE_HEAD].rotZ - DEG(90)), 0x400);
-            ApproachLinear2(mHeadRot[1], md[PLY_BONE_HEAD].rotY, 0x400);
-            ApproachLinear2(mHeadRot[2], md[PLY_BONE_HEAD].rotX, 0x400);
+            ApproachLinear2(mHeadRot[0], (s16)(md[PLY_BONE_HEAD].rotZ - DEG(90)), DEG(5.625));
+            ApproachLinear2(mHeadRot[1], md[PLY_BONE_HEAD].rotY, DEG(5.625));
+            ApproachLinear2(mHeadRot[2], md[PLY_BONE_HEAD].rotX, DEG(5.625));
             md[PLY_BONE_HEAD].rotZ = (s16)(*mHeadRot + DEG(90));
             md[PLY_BONE_HEAD].rotY = mHeadRot[1];
             md[PLY_BONE_HEAD].rotX = mHeadRot[2];
