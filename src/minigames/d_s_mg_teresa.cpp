@@ -2353,9 +2353,9 @@ void dScMgTeresa_c::PaintSquare(int cx, int cy, int val, int n)
                         if (y >= -TERESA_SCREEN_H - sMgTopScreenYOffset && y >= 0 && y < TERESA_SCREEN_H) {
                             addr = (int *)((char *)G2S_GetBG0CharPtr() +
                                            ((x / 8) + (y / 8) * 32) * 32 + (y & TERESA_TILE_MASK) * 4);
-                            MI_CpuCopy32(addr, &buf, 4);
+                            MI_CpuCopy32(addr, &buf, TERESA_BRUSH_WORD_BYTES);
                             buf = (buf & (-1 ^ (TERESA_NIBBLE_MASK << ((x & TERESA_TILE_MASK) * 4)))) | (val << ((x & TERESA_TILE_MASK) * 4));
-                            MI_CpuCopy32(&buf, addr, 4);
+                            MI_CpuCopy32(&buf, addr, TERESA_BRUSH_WORD_BYTES);
                         }
                     }
                 }
