@@ -41,6 +41,8 @@
 #define TRMP2_TILE_ROW_BYTES    4  /* one pixel row of an 8x8 4-bit tile */
 #define TRMP2_TILE_BYTES        32
 #define TRMP2_TILES_PER_ROW     32
+#define TRMP2_TILE_COORD_MASK   7   /* pixel coordinate within an 8x8 tile */
+#define TRMP2_FIRST_SIDE_KIND   5   /* kinds 0-4 sit on the centre line, 5-10 on the left and right edges */
 #define TRMP2_PIXEL_MASK        0xf
 
 #include "dFdBrightness_c.h"
@@ -611,24 +613,25 @@ void dScMgTrampoline2_c::UpdateTouchInput() {
     }
 }
 
+/* The band (0-4, roughly top to bottom) of a random-wave spawn point; each band has a left and a right slot in SpawnWave's occupancy mask. */
 int Trmp2_ColumnForKind(int x) {
     switch (x) {
     case 0:
     case 1:
-    case 2:
+    case 2: /* kinds 0-2: the three upper points of the centre line */
         return 0; /* the kinds sharing column 0 */
-    case 5:
-    case 8:
+    case 5: /* kind 5: left edge, upper */
+    case 8: /* kind 8: right edge, upper (same height as 5) */
         return 1;
-    case 3:
-    case 4:
-        return 2;
-    case 6:
-    case 9:
-        return 3;
-    case 7:
-    case 10:
-        return 4;
+    case 3: /* kind 3: centre line, fourth point */
+    case 4: /* kind 4: centre line, lowest point */
+        return 2; /* band 2 */
+    case 6: /* kind 6: left edge, middle */
+    case 9: /* kind 9: right edge, middle */
+        return 3; /* band 3 */
+    case 7: /* kind 7: left edge, below the floor line */
+    case 10: /* kind 10: right edge, below the floor line */
+        return 4; /* band 4 */
     }
     return 0;
 }
@@ -646,17 +649,17 @@ unsigned short Trmp2_OccupancyBits(int sel, int b) {
         else
             r |= 2; /* bit 1 */
         break;
-    case 2:
+    case 2: /* band 2 */
         if (b == 0)
             r |= 0x48; /* bits 3 and 6 */
         break;
-    case 3:
+    case 3: /* band 3 */
         if (b == 0)
             r |= 0x100; /* bit 8 */
         else
             r |= 0x28; /* bits 3 and 5 */
         break;
-    case 4:
+    case 4: /* band 4: only the right slot blocks anything */
         if (b == 1)
             r |= 0x80; /* bit 7 */
         break;
@@ -668,28 +671,28 @@ int Trmp2_PickFaceA(int x) {
     fx32 r;
     if (x < 5) { /* kinds 0-4 take faces 4 or 5, the others 6 or 7: 3 in 4 get the first */
         r = RAND_FX();
-        return r < FX32_CONST(0.75) ? 4 : 5;
+        return r < FX32_CONST(0.75) ? TRMP_MOTION_SWAY : TRMP_MOTION_SPIN_SWAY;
     }
     r = RAND_FX();
-    return r < FX32_CONST(0.75) ? 6 : 7;
+    return r < FX32_CONST(0.75) ? TRMP_MOTION_HOVER : TRMP_MOTION_SPIN_HOVER;
 }
 
 int Trmp2_PickFaceB(int a) {
     fx32 r;
-    if (a < 5) {
+    if (a < TRMP2_FIRST_SIDE_KIND) {
         r = RAND_FX();
         if (r < FX32_CONST(0.75))
-            return 4;
+            return TRMP_MOTION_SWAY;
         if (r < FX32_CONST(0.875))
-            return 5;
-        return 8;
+            return TRMP_MOTION_SPIN_SWAY;
+        return TRMP_MOTION_SPIN_DRIFT;
     }
     r = RAND_FX();
     if (r < FX32_CONST(0.75))
-        return 6;
+        return TRMP_MOTION_HOVER;
     if (r < FX32_CONST(0.875))
-        return 8;
-    return 7;
+        return TRMP_MOTION_SPIN_DRIFT;
+    return TRMP_MOTION_SPIN_HOVER;
 }
 
 void dScMgTrampoline2_c::SpawnWave() {
@@ -736,7 +739,7 @@ void dScMgTrampoline2_c::SpawnWave() {
 
                 if ((savedOccupancy = occupancy, (savedOccupancy & rightBit) != 0)) {
                     kinds[i] = kind;
-                    faces[i] = 8;
+                    faces[i] = TRMP_MOTION_SPIN_DRIFT;
                     occupancy |= Trmp2_OccupancyBits(column, 1);
                 } else if ((savedOccupancy & leftBit) != 0) {
                     kinds[i] = kind;
@@ -746,10 +749,10 @@ void dScMgTrampoline2_c::SpawnWave() {
                     kinds[i] = kind;
                     faces[i] = Trmp2_PickFaceB(kind);
                     switch (faces[i]) {
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
+                    case TRMP_MOTION_SWAY:
+                    case TRMP_MOTION_SPIN_SWAY:
+                    case TRMP_MOTION_HOVER:
+                    case TRMP_MOTION_SPIN_HOVER:
                         occupancy |= Trmp2_OccupancyBits(column, 0);
                         break;
                     default:
@@ -764,13 +767,13 @@ void dScMgTrampoline2_c::SpawnWave() {
         up.x = 0;
         up.y = FX32_ONE;
         up.z = 0;
-        if (kind >= 5 || ((kind & 1) != 0 && (faces[i] == 8 || faces[i] == 5))) {
+        if (kind >= TRMP2_FIRST_SIDE_KIND || ((kind & 1) != 0 && (faces[i] == TRMP_MOTION_SPIN_DRIFT || faces[i] == TRMP_MOTION_SPIN_SWAY))) {
             Vec3_RotateZ(&up, DEG(90));
         }
 
-        variant = 1;
-        if (faces[i] == 6)
-            variant = 2;
+        variant = TRMP_ITEM_RING_B;
+        if (faces[i] == TRMP_MOTION_HOVER)
+            variant = TRMP_ITEM_RING_C;
         TrmpItem::Spawn(&sTrmp2RandomSpawnPositions[kinds[i]], &up, variant, faces[i]);
     }
 }
@@ -885,7 +888,7 @@ static inline s16 PointX(const Vec2s *point) {
 /* OnGraphCallback0: the vtable slot is this class's own; the name is inferred. */
 int dScMgTrampoline2_c::OnGraphCallback0() {
 
-    s16 buf[5];
+    s16 buf[5]; /* buf[0] is the fill value that clears the layer; buf[1..4] hold the line as x0, y0, x1, y1 */
 
     if (!dScMgBase_c::OnGraphCallback0())
         return 0;
@@ -910,7 +913,7 @@ int dScMgTrampoline2_c::OnGraphCallback0() {
             buf[1] = mTouchStart.x;
             buf[2] = mTouchStart.y;
             buf[3] = mTouch.x;
-            buf[4] = mTouch.y;
+            buf[4] = mTouch.y; /* end y of the line (buf[1..4] = x0, y0, x1, y1) */
             if (TrmpLine::Create(&buf[1], &buf[3])) {
                 PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, (mTouchStart.x + mTouch.x) << 11);
             } else {
@@ -948,11 +951,11 @@ void dScMgTrampoline2_c::InitBrush(int layer) {
         scrPtr = (char *)G2_GetBG1ScrPtr();
         charPtr = (char *)G2_GetBG1CharPtr();
         break;
-    case 2:
+    case 2: /* BG2 */
         scrPtr = (char *)G2_GetBG2ScrPtr();
         charPtr = (char *)G2_GetBG2CharPtr();
         break;
-    case 3:
+    case 3: /* BG3 */
         scrPtr = (char *)G2_GetBG3ScrPtr();
         charPtr = (char *)G2_GetBG3CharPtr();
         break;
@@ -1002,21 +1005,21 @@ void dScMgTrampoline2_c::PaintSquare(int x_base, int y, int val, int n) {
                         case 1:
                             ret = G2_GetBG1CharPtr();
                             break;
-                        case 2:
+                        case 2: /* BG2 */
                             ret = (char *)G2_GetBG2CharPtr();
                             break;
-                        case 3:
+                        case 3: /* BG3 */
                             ret = G2_GetBG3CharPtr();
                             break;
                         default:
                             return;
                         }
 
-                        addr = (int *)((char *)ret + ((x / 8) + (yy / 8) * 32) * 32 + (yy & 7) * 4);
+                        addr = (int *)((char *)ret + ((x / 8) + (yy / 8) * TRMP2_TILES_PER_ROW) * TRMP2_TILE_BYTES + (yy & TRMP2_TILE_COORD_MASK) * TRMP2_TILE_ROW_BYTES);
 
                         MI_CpuCopy32(addr, sTrmp2BrushWord, TRMP2_BRUSH_ROW_BYTES);
-                        sTrmp2BrushWord[0] = (sTrmp2BrushWord[0] & (-1 ^ (TRMP2_PIXEL_MASK << ((x & 7) * 4)))) |
-                                             (val << ((x & 7) * 4));
+                        sTrmp2BrushWord[0] = (sTrmp2BrushWord[0] & (-1 ^ (TRMP2_PIXEL_MASK << ((x & TRMP2_TILE_COORD_MASK) * 4)))) |
+                                             (val << ((x & TRMP2_TILE_COORD_MASK) * 4));
                         MI_CpuCopy32(sTrmp2BrushWord, addr, TRMP2_BRUSH_ROW_BYTES);
                     }
                 }
@@ -1129,9 +1132,9 @@ void Trmp2Spinner_Init(void *r0, int value) {
     } else if (rnd < t.b) {
         idx = 1;
     } else if (rnd < t.c) {
-        idx = 2;
+        idx = 2; /* colour 2 of sTrmp2SpinnerColors: random roll between thresholds b and c */
     } else {
-        idx = 3;
+        idx = 3; /* colour 3 of sTrmp2SpinnerColors: random roll at or above threshold c */
     }
     spinner->mModel.SetEmissionColor(sTrmp2SpinnerColors[idx]);
     int scale = value * TRMP2_ARROW_SCALE;
