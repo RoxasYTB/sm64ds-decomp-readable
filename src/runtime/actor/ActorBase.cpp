@@ -785,31 +785,39 @@ void fBase_c::setTmpCtData(int actorID, void *parentNode, u32 param1, int groupT
    fBase_make has the same core (setTmpCtData, classInit, runCreate on a
    built process); the scene hook and the gBaseCreationState progress steps are
    this game's own. */
+/* gBaseCreationState: how far fBase_make got (the crash screen prints it). */
+#define BASE_CREATE_IDLE         0
+#define BASE_CREATE_HOOK         2 /* asking the scene's hook */
+#define BASE_CREATE_STAGING      3
+#define BASE_CREATE_CONSTRUCTING 4 /* the profile's classInit */
+#define BASE_CREATE_RUNNING      5 /* runCreate */
+#define NO_SPAWN_ID              0xffff /* gCurrentSpawnID */
+
 fBase_c *fBase_c::fBase_make(int actorID, void *parentNode, u32 param1, int groupType) {
     fBase_c *actor;
     gCurrentSpawnID = (u16)actorID;
-    gBaseCreationState = 2;
-    if (RunBeforeCreateHook(actorID) == 3)
+    gBaseCreationState = BASE_CREATE_HOOK;
+    if (RunBeforeCreateHook(actorID) == FBASE_PROCESS_ERROR)
         return 0;
-    gBaseCreationState = 3;
+    gBaseCreationState = BASE_CREATE_STAGING;
     setTmpCtData(actorID, parentNode, param1, groupType);
-    gBaseCreationState = 4;
+    gBaseCreationState = BASE_CREATE_CONSTRUCTING;
     actor = gActorInfoTable[actorID]->classInit();
     if (actor == 0) {
-        gBaseCreationState = 0;
-        gCurrentSpawnID = 0xffff;
+        gBaseCreationState = BASE_CREATE_IDLE;
+        gCurrentSpawnID = NO_SPAWN_ID;
         return 0;
     }
-    gBaseCreationState = 5;
+    gBaseCreationState = BASE_CREATE_RUNNING;
     actor->runCreate();
-    gBaseCreationState = 0;
-    gCurrentSpawnID = 0xffff;
+    gBaseCreationState = BASE_CREATE_IDLE;
+    gCurrentSpawnID = NO_SPAWN_ID;
     return actor;
 }
 
 int RunBeforeCreateHook(int actorID) {
     if (gBeforeCreateHook == 0)
-        return 2;
+        return FBASE_PROCESS_SUCCESS;
     return gBeforeCreateHook(actorID);
 }
 
