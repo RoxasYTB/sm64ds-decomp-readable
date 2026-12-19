@@ -75,15 +75,15 @@ u32 SaveData::EraseAllSaveData() {
 }
 
 void SaveData::SetDefaultValues(FileSaveData *fsd_) {
-    MI_CpuClear8(fsd_, 0x44);
-    fsd_->magic8000 = 0x30303038;
-    fsd_->mCharacter = 3;
-    fsd_->flags2 |= 8;
+    MI_CpuClear8(fsd_, FILE_SAVE_DATA_SIZE);
+    fsd_->magic8000 = SAVE_MAGIC_FILE;
+    fsd_->mCharacter = SAVE_CHAR_YOSHI;
+    fsd_->flags2 |= FILE_FLAGS2_YOSHI;
     fsd_->controllerMode = 0;
 }
 
 int SaveData::ReadFileData(u32 fileID, FileSaveData *dest) {
-    s32 result = SaveData::ReadDataFromCart((char *)dest, 0x44, fileID);
+    s32 result = SaveData::ReadDataFromCart((char *)dest, FILE_SAVE_DATA_SIZE, fileID);
     if (result) {
         SaveData::SetDefaultValues(dest);
         if (result == 2)
@@ -95,21 +95,21 @@ int SaveData::ReadFileData(u32 fileID, FileSaveData *dest) {
 }
 
 int SaveData::SaveFile(u32 fileID, FileSaveData *data) {
-    data->flags1 |= 1;
-    if (SaveData::SaveDataToCart((char *)data, 0x44, fileID) == 0)
+    data->flags1 |= FILE_FLAGS1_SAVED;
+    if (SaveData::SaveDataToCart((char *)data, FILE_SAVE_DATA_SIZE, fileID) == 0)
         return 1;
     return 0;
 }
 
 int SaveData::EraseSaveFile(u32 fileID, char *saveArea) {
     SaveData::SetDefaultValues((FileSaveData *)saveArea);
-    if (SaveData::SaveDataToCart(saveArea, 0x44, fileID) == 0)
+    if (SaveData::SaveDataToCart(saveArea, FILE_SAVE_DATA_SIZE, fileID) == 0)
         return 1;
     return 0;
 }
 
 extern "C" int CopyFileSaveData(int fileID, FileSaveData *src, s32 fileIndex, FileSaveData *dest) {
-    MI_CpuCopy8(src, dest, 0x44);
+    MI_CpuCopy8(src, dest, FILE_SAVE_DATA_SIZE);
     if (fileIndex < 0) {
         gSaveBlock.activeFile = fileID;
         return 1;
@@ -118,12 +118,12 @@ extern "C" int CopyFileSaveData(int fileID, FileSaveData *src, s32 fileIndex, Fi
 }
 
 void SaveData::SetDefaultValuesMg(MinigameSaveData *mg_) {
-    MI_CpuClear8(mg_, 0x2e4);
-    mg_->magic5000 = 0x30303035;
+    MI_CpuClear8(mg_, MINIGAME_SAVE_DATA_SIZE);
+    mg_->magic5000 = SAVE_MAGIC_MINIGAMES;
 }
 
 int SaveData::ReadMinigameData(MinigameSaveData *dest) {
-    s32 result = SaveData::ReadDataFromCart((char *)dest, 0x2e4, 3);
+    s32 result = SaveData::ReadDataFromCart((char *)dest, MINIGAME_SAVE_DATA_SIZE, SAVE_SLOT_MINIGAMES);
     if (result) {
         SaveData::SetDefaultValuesMg(dest);
         if (result == 2)
@@ -134,7 +134,7 @@ int SaveData::ReadMinigameData(MinigameSaveData *dest) {
 }
 
 int SaveData::SaveMinigames(MinigameSaveData *data) {
-    if (SaveData::SaveDataToCart((char *)data, 0x2e4, 3) == 0)
+    if (SaveData::SaveDataToCart((char *)data, MINIGAME_SAVE_DATA_SIZE, SAVE_SLOT_MINIGAMES) == 0)
         return 1;
     return 0;
 }
@@ -150,7 +150,7 @@ static inline int IsVsMode(void) {
 }
 
 int SaveData::CanPlayerHaveCap() {
-    if (gSaveBlock.file.mCharacter != 3) {
+    if (gSaveBlock.file.mCharacter != SAVE_CHAR_YOSHI) {
         if (!IsVsMode())
             return 1;
     }
@@ -197,14 +197,14 @@ void ClearCapHeldByToad(void) {
 int SaveData::NumGlowingRabbitsFound() {
     int count = 0;
     int f = gSaveBlock.file.flags2;
-    unsigned int mask = 0x100000;
+    unsigned int mask = FILE_FLAGS2_GLOWING_RABBIT_0;
     int i = 0;
     do {
         i++;
         if (f & mask)
             count++;
         mask <<= 1;
-    } while (i < 8);
+    } while (i < NUM_GLOWING_RABBITS);
     return count;
 }
 
@@ -228,7 +228,7 @@ int NumRabbitsCaught(void) {
     int count = 0;
     int i;
     int f = gSaveBlock.file.minigameRabbits;
-    for (i = 0; i < 28; i++) {
+    for (i = 0; i < NUM_MINIGAME_RABBITS; i++) {
         if (f & (1 << i))
             count++;
     }
@@ -315,8 +315,8 @@ u8 NumStars(void) {
     u8 count = 0;
     s8 level = 0;
     s32 star;
-    for (level = 0; level < 0x1e; level++) {
-        for (star = 0; star < 8; star++) {
+    for (level = 0; level < SAVE_NUM_COURSES; level++) {
+        for (star = 0; star < SAVE_STAR_BITS; star++) {
             if (IsStarCollected(level, star))
                 count++;
         }

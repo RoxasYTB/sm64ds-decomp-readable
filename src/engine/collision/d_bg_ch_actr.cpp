@@ -63,12 +63,12 @@ void dBgCh_Actr::Init(dActor_c *actor, fx32 radius, fx32 height, Vector3_16 *a, 
 void dBgCh_Actr_LatchGroundNormal(dBgCh_Actr *clsn) {
     const int *src;
 
-    clsn->mFlags &= ~0x100;
+    clsn->mFlags &= ~BGCH_ACTR_GROUND_NORMAL;
     if (clsn->IsOnGround() == 0)
         return;
     if (((daPly_c *)clsn->mActor)->IsInAir())
         return;
-    clsn->mFlags |= 0x100;
+    clsn->mFlags |= BGCH_ACTR_GROUND_NORMAL;
     src = &clsn->mSphereClsn.mFloorNormal.x;
     clsn->mGroundNormal.x = src[0];
     clsn->mGroundNormal.y = src[1];
@@ -79,11 +79,11 @@ void dBgCh_Actr_LatchGroundNormal(dBgCh_Actr *clsn) {
    floor hit and the actor is close to a dBgCh_Gnd probed surface, snap the
    actor's position onto it and raise the on-ground state. */
 void dBgCh_Actr::SnapToGroundOnLanding() {
-    if ((mSphereClsn.flags & 1) == 0)
+    if ((mSphereClsn.flags & SPHCRR_HIT) == 0)
         return;
-    if ((mSphereClsn.flags & 8) == 0)
+    if ((mSphereClsn.flags & SPHCRR_WALL) == 0)
         return;
-    if ((mFlags & 0x100) == 0)
+    if ((mFlags & BGCH_ACTR_GROUND_NORMAL) == 0)
         return;
     if (mGroundNormal.y >= 0xf20)
         return;
@@ -102,7 +102,7 @@ void dBgCh_Actr::SnapToGroundOnLanding() {
             int diff = actorPos->y - groundY;
             if (diff > 0 && diff < (mRadius << 1)) {
                 actorPos->y = groundY;
-                mSphereClsn.flags |= 4;
+                mSphereClsn.flags |= SPHCRR_FLOOR;
                 mSphereClsn.mClsnResult1 = ground;
                 SetGroundFlag();
             }
@@ -145,11 +145,11 @@ void dBgCh_Actr::UpdateDiscreteNoLava()
     mSphereClsn.SetObjAndSphere(sphere, mRadius, mActor);
     mSphereClsn.mMaxNormalY = mMaxNormalY;
     if (pos->y - prev->y > 0) {
-        mSphereClsn.flags |= 0x20;
+        mSphereClsn.flags |= SPHCRR_RISING;
     }
     if (mSphereClsn.DetectClsn()) {
         disp = &mSphereClsn.disp;
-        if (mSphereClsn.flags & 4) {
+        if (mSphereClsn.flags & SPHCRR_FLOOR) {
             CommitFloorHit(onGround);
         }
         if (ShouldUpdatePos()) {
@@ -186,11 +186,11 @@ void dBgCh_Actr::UpdateDiscreteNoLava_2()
     mSphereClsn.SetObjAndSphere(sphere, mRadius, mActor);
     mSphereClsn.mMaxNormalY = mMaxNormalY;
     if (pos->y - actor->mPrevPos.y > 0) {
-        mSphereClsn.flags |= 0x20;
+        mSphereClsn.flags |= SPHCRR_RISING;
     }
     if (mSphereClsn.DetectClsnSlot0()) {
         disp = &mSphereClsn.disp;
-        if (mSphereClsn.flags & 4) {
+        if (mSphereClsn.flags & SPHCRR_FLOOR) {
             CommitFloorHit(onGround);
         }
         if (ShouldUpdatePos()) {
@@ -305,27 +305,27 @@ void dBgCh_Actr::UpdateContinuousExceptSlot0() {
     sphere.y += height;
     mSphereClsn.SetObjAndSphere(sphere, mRadius, mActor);
     if (IsWaterTrackFlagClear() == 0)
-        mSphereClsn.flags |= 0x40;
+        mSphereClsn.flags |= SPHCRR_WATER_TRACK;
     mSphereClsn.mMaxNormalY = mMaxNormalY;
     if (pos->y - prev->y > 0)
-        mSphereClsn.flags |= 0x20;
+        mSphereClsn.flags |= SPHCRR_RISING;
     if (hitFloor) {
-        mSphereClsn.flags |= 4;
+        mSphereClsn.flags |= SPHCRR_FLOOR;
         mSphereClsn.SetFloorResult(floorHit);
-        mSphereClsn.flags |= 1;
+        mSphereClsn.flags |= SPHCRR_HIT;
         (dBgPi &)mSphereClsn = floorHit;
         CommitFloorHit(onGround);
         floorCommitted = true;
     }
     if (hitWall) {
-        mSphereClsn.flags |= 8;
+        mSphereClsn.flags |= SPHCRR_WALL;
         mSphereClsn.SetWallResult(wallHit);
-        mSphereClsn.flags |= 1;
+        mSphereClsn.flags |= SPHCRR_HIT;
         (dBgPi &)mSphereClsn = wallHit;
     }
     if (mSphereClsn.DetectClsnExceptSlot0()) {
         Vector3 *disp = &mSphereClsn.disp;
-        if ((mSphereClsn.flags & 4) && !floorCommitted)
+        if ((mSphereClsn.flags & SPHCRR_FLOOR) && !floorCommitted)
             CommitFloorHit(onGround);
         if (ShouldUpdatePos()) {
             pos->x += disp->x;
@@ -432,27 +432,27 @@ void dBgCh_Actr::UpdateContinuous()
     sphere.y += height;
     mSphereClsn.SetObjAndSphere(sphere, mRadius, mActor);
     if (IsWaterTrackFlagClear() == 0)
-        mSphereClsn.flags |= 0x40;
+        mSphereClsn.flags |= SPHCRR_WATER_TRACK;
     mSphereClsn.mMaxNormalY = mMaxNormalY;
     if (pos->y - prev->y > 0)
-        mSphereClsn.flags |= 0x20;
+        mSphereClsn.flags |= SPHCRR_RISING;
     if (hitFloor) {
-        mSphereClsn.flags |= 4;
+        mSphereClsn.flags |= SPHCRR_FLOOR;
         mSphereClsn.SetFloorResult(floorHit);
-        mSphereClsn.flags |= 1;
+        mSphereClsn.flags |= SPHCRR_HIT;
         (dBgPi &)mSphereClsn = floorHit;
         CommitFloorHit(onGround);
         floorCommitted = true;
     }
     if (hitWall) {
-        mSphereClsn.flags |= 8;
+        mSphereClsn.flags |= SPHCRR_WALL;
         mSphereClsn.SetWallResult(wallHit);
-        mSphereClsn.flags |= 1;
+        mSphereClsn.flags |= SPHCRR_HIT;
         (dBgPi &)mSphereClsn = wallHit;
     }
     if (mSphereClsn.DetectClsn()) {
         Vector3 *disp = &mSphereClsn.disp;
-        if ((mSphereClsn.flags & 4) && !floorCommitted)
+        if ((mSphereClsn.flags & SPHCRR_FLOOR) && !floorCommitted)
             CommitFloorHit(onGround);
         if (ShouldUpdatePos()) {
             pos->x += disp->x;
@@ -555,24 +555,24 @@ void dBgCh_Actr::UpdateContinuousNoLava()
     mSphereClsn.SetObjAndSphere(sphere, mRadius, mActor);
     mSphereClsn.mMaxNormalY = mMaxNormalY;
     if (pos->y - prev->y > 0)
-        mSphereClsn.flags |= 0x20;
+        mSphereClsn.flags |= SPHCRR_RISING;
     if (hitFloor) {
-        mSphereClsn.flags |= 4;
+        mSphereClsn.flags |= SPHCRR_FLOOR;
         mSphereClsn.SetFloorResult(floorHit);
-        mSphereClsn.flags |= 1;
+        mSphereClsn.flags |= SPHCRR_HIT;
         (dBgPi &)mSphereClsn = floorHit;
         CommitFloorHit(onGround);
         floorCommitted = true;
     }
     if (hitWall) {
-        mSphereClsn.flags |= 8;
+        mSphereClsn.flags |= SPHCRR_WALL;
         mSphereClsn.SetWallResult(wallHit);
-        mSphereClsn.flags |= 1;
+        mSphereClsn.flags |= SPHCRR_HIT;
         (dBgPi &)mSphereClsn = wallHit;
     }
     if (mSphereClsn.DetectClsnSlot0()) {
         Vector3 *disp = &mSphereClsn.disp;
-        if ((mSphereClsn.flags & 4) && !floorCommitted)
+        if ((mSphereClsn.flags & SPHCRR_FLOOR) && !floorCommitted)
             CommitFloorHit(onGround);
         if (ShouldUpdatePos()) {
             pos->x += disp->x;
@@ -728,32 +728,32 @@ void dBgCh_Actr::UpdateExtraContinous()
         if (TestFlag200())
             mSphereClsn.flags |= 2;
         if (pos->y - prev->y > 0)
-            mSphereClsn.flags |= 0x20;
+            mSphereClsn.flags |= SPHCRR_RISING;
 
         if (hitFloor) {
-            mSphereClsn.flags |= 4;
+            mSphereClsn.flags |= SPHCRR_FLOOR;
             mSphereClsn.SetFloorResult(floorHit);
-            mSphereClsn.flags |= 1;
+            mSphereClsn.flags |= SPHCRR_HIT;
             (dBgPi &)mSphereClsn = floorHit;
             CommitFloorHit(wasOnGround);
             floorCommitted = true;
         }
         if (hitWall) {
-            mSphereClsn.flags |= 8;
+            mSphereClsn.flags |= SPHCRR_WALL;
             mSphereClsn.SetWallResult(wallHit);
-            mSphereClsn.flags |= 1;
+            mSphereClsn.flags |= SPHCRR_HIT;
             (dBgPi &)mSphereClsn = wallHit;
         }
         if (hitUnderside) {
-            mSphereClsn.flags |= 0x10;
+            mSphereClsn.flags |= SPHCRR_UNDERSIDE;
             mSphereClsn.SetUnderResult(undersideHit);
-            mSphereClsn.flags |= 1;
+            mSphereClsn.flags |= SPHCRR_HIT;
             (dBgPi &)mSphereClsn = undersideHit;
         }
 
         if (mSphereClsn.DetectClsn()) {
             Vector3 *disp = &mSphereClsn.disp;
-            if ((mSphereClsn.flags & 4) && !floorCommitted) {
+            if ((mSphereClsn.flags & SPHCRR_FLOOR) && !floorCommitted) {
                 CommitFloorHit(wasOnGround);
                 floorCommitted = true;
             }
@@ -778,7 +778,7 @@ void dBgCh_Actr::UpdateExtraContinous()
             }
 
             s32 flags = mSphereClsn.flags;
-            if (!(flags & 4) && (flags & 8)) {
+            if (!(flags & SPHCRR_FLOOR) && (flags & SPHCRR_WALL)) {
                 dBgPi wallResult(*mSphereClsn.GetWallResult());
 
                 if (((Vector3 *)SurfaceInfo_GetNormal((int)&wallResult.surface))->y >= 0) {
@@ -794,25 +794,25 @@ void dBgCh_Actr::UpdateExtraContinous()
                         pos->y = hit->y + (normal->y >> 2);
                         pos->z = hit->z + (normal->z >> 2);
                         s32 band = dBgW_Kc::ClassifyNormalY(normal->y);
-                        if (band == 1 && !(mSphereClsn.flags & 8)) {
+                        if (band == 1 && !(mSphereClsn.flags & SPHCRR_WALL)) {
                             const dBgPi &lineHit = mRaycastLine;
-                            mSphereClsn.flags |= 8;
+                            mSphereClsn.flags |= SPHCRR_WALL;
                             mSphereClsn.SetWallResult(lineHit);
-                            mSphereClsn.flags |= 1;
+                            mSphereClsn.flags |= SPHCRR_HIT;
                             (dBgPi &)mSphereClsn = lineHit;
-                        } else if (band == 0 && !(mSphereClsn.flags & 4)) {
+                        } else if (band == 0 && !(mSphereClsn.flags & SPHCRR_FLOOR)) {
                             const dBgPi &lineHit = mRaycastLine;
-                            mSphereClsn.flags |= 4;
+                            mSphereClsn.flags |= SPHCRR_FLOOR;
                             mSphereClsn.SetFloorResult(lineHit);
-                            mSphereClsn.flags |= 1;
+                            mSphereClsn.flags |= SPHCRR_HIT;
                             (dBgPi &)mSphereClsn = lineHit;
                             if (!floorCommitted)
                                 CommitFloorHit(wasOnGround);
-                        } else if (band == 2 && !(mSphereClsn.flags & 0x10)) {
+                        } else if (band == 2 && !(mSphereClsn.flags & SPHCRR_UNDERSIDE)) {
                             const dBgPi &lineHit = mRaycastLine;
-                            mSphereClsn.flags |= 0x10;
+                            mSphereClsn.flags |= SPHCRR_UNDERSIDE;
                             mSphereClsn.SetUnderResult(lineHit);
-                            mSphereClsn.flags |= 1;
+                            mSphereClsn.flags |= SPHCRR_HIT;
                             (dBgPi &)mSphereClsn = lineHit;
                         }
                     }
@@ -924,62 +924,62 @@ int dBgCh_Actr::TestFlag200() {
 
 void dBgCh_Actr::ClearAllGroundFlags()
 {
-    mFlags &= ~0x70;
+    mFlags &= ~BGCH_ACTR_GROUND_FLAGS;
 }
 
 void dBgCh_Actr::SetJustHitGroundFlag() {
-    mFlags |= 0x20;
+    mFlags |= BGCH_ACTR_JUST_HIT_GROUND;
 }
 
 void dBgCh_Actr::ClearJustHitGroundFlag()
 {
-    mFlags &= ~0x20;
+    mFlags &= ~BGCH_ACTR_JUST_HIT_GROUND;
 }
 
 /* Returns 0 or 0x20, the mask itself -- no normalisation. */
 s32 dBgCh_Actr::JustHitGround() const
 {
-    return mFlags & 0x20;
+    return mFlags & BGCH_ACTR_JUST_HIT_GROUND;
 }
 
 void dBgCh_Actr::SetGroundFlag()
 {
-    mFlags |= 0x10;
+    mFlags |= BGCH_ACTR_ON_GROUND;
 }
 
 void dBgCh_Actr::ClearGroundFlag()
 {
-    mFlags &= ~0x10;
+    mFlags &= ~BGCH_ACTR_ON_GROUND;
 }
 
 /* Returns 0 or 0x10, the mask itself -- no normalisation. */
 s32 dBgCh_Actr::IsOnGround() const
 {
-    return mFlags & 0x10;
+    return mFlags & BGCH_ACTR_ON_GROUND;
 }
 
 void dBgCh_Actr::SetLeftGroundFlag() {
-    mFlags |= 0x40;
+    mFlags |= BGCH_ACTR_LEFT_GROUND;
 }
 
 int dBgCh_Actr::TestLeftGroundFlag() {
-    return mFlags & 0x40;
+    return mFlags & BGCH_ACTR_LEFT_GROUND;
 }
 
 void dBgCh_Actr::SetLimMovFlag()
 {
-    mFlags |= 0x80;
+    mFlags |= BGCH_ACTR_LIMITED_MOVEMENT;
 }
 
 void dBgCh_Actr::ClearLimMovFlag()
 {
-    mFlags &= ~0x80;
+    mFlags &= ~BGCH_ACTR_LIMITED_MOVEMENT;
 }
 
 /* The limited-movement flag: 0 or 0x80, the mask itself. */
 s32 dBgCh_Actr::GetLimMovFlag() const
 {
-    return mFlags & 0x80;
+    return mFlags & BGCH_ACTR_LIMITED_MOVEMENT;
 }
 
 void dBgCh_Actr::SetRadius(fx32 radius) {
@@ -1011,19 +1011,19 @@ void dBgCh_Actr_SetWallRejectionHalfExtent(int *p, int v) {
 }
 
 extern "C" int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn) {
-    return clsn->mSphereClsn.flags & 0x10; /* the ceiling bit */
+    return clsn->mSphereClsn.flags & SPHCRR_UNDERSIDE; /* the ceiling bit */
 }
 
 /* Returns 0 or 8, the mask itself -- no normalisation. */
 s32 dBgCh_Actr::IsOnWall() const
 {
-    return mSphereClsn.flags & 0x8;
+    return mSphereClsn.flags & SPHCRR_WALL;
 }
 
 /* True when the sphere query found any collision at all: mClsnFlags & 1. */
 s32 dBgCh_Actr::GetResultFlag1() const
 {
-    return mSphereClsn.flags & 0x1;
+    return mSphereClsn.flags & SPHCRR_HIT;
 }
 
 s32 dBgCh_Actr::TouchesWater() const
@@ -1056,25 +1056,25 @@ int dBgCh_Actr::IsFlag800Clear() {
 }
 
 void dBgCh_Actr::SetNoUpdatePosYFlag() {
-    mFlags |= 0x1000;
+    mFlags |= BGCH_ACTR_NO_UPDATE_POS_Y;
 }
 
 /* The inverse of the no-update-pos-Y flag, normalised to 0/1. */
 s32 dBgCh_Actr::ShouldUpdatePosY() const
 {
-    return (mFlags & 0x1000) == 0;
+    return (mFlags & BGCH_ACTR_NO_UPDATE_POS_Y) == 0;
 }
 
 /* The inverse of the no-update-pos flag, normalised to 0/1. */
 s32 dBgCh_Actr::ShouldUpdatePos() const
 {
-    return (mFlags & 0x2000) == 0;
+    return (mFlags & BGCH_ACTR_NO_UPDATE_POS) == 0;
 }
 
 void dBgCh_Actr::SetWaterTrackFlag() {
-    mFlags |= 0x4000;
+    mFlags |= BGCH_ACTR_WATER_TRACK;
 }
 
 int dBgCh_Actr::IsWaterTrackFlagClear() {
-    return (mFlags & 0x4000) == 0;
+    return (mFlags & BGCH_ACTR_WATER_TRACK) == 0;
 }

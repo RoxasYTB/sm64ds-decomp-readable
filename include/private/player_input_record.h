@@ -7,6 +7,13 @@
  * samples this console's into gLocalInputRecord every frame; gPlayerInputRecords holds
  * the four players' (Link_Init clears all 0x90 bytes). The layout is
  * Link_Step's. Every user is in src/engine/link/Link.cpp. */
+/* PlayerInputRecord.flags bits. */
+#define INPUT_RECORD_WAITING        0x0001 /* waiting for the others: Link_Init, the profile exchange */
+#define INPUT_RECORD_HANDSHAKE      0x1000 /* Link_RaiseHandshakeFlag, Link_PollHandshake */
+#define INPUT_RECORD_LOAD_SIGNAL    0x2000 /* player 0: every present child asked to load */
+#define INPUT_RECORD_LOAD_REQUEST   0x4000 /* Link_RaiseLoadRequest, Link_DropLoadRequest */
+#define INPUT_RECORD_PRESENT        0x8000 /* set every frame by Link_Step */
+
 typedef struct PlayerInputRecord {
     s32 frame;    /* 0x00 -- counted up once per frame by Link_Step */
     TPData touch; /* 0x04 -- the calibrated sample ReadTouchPanel returns */

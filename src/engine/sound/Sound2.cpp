@@ -34,6 +34,7 @@
 
 #include "types.h"
 #include "Sound.h"
+#include "sound_data.h"
 #include "nnsys/snd/player.h"
 #include "nitro/cp/sqrt.h"
 #include "private/sound_positional.h"
@@ -43,13 +44,19 @@
    and the voice priority (prio). The voice slots are SoundSlots
    (private/sound_positional.h). */
 
+#define SOUND_RANGE_LAST_MODE      8
+#define SOUND_NUM_SCENE_SLOTS      6 /* gSeqPlayer9Slots */
+#define SOUND_NUM_UNUSED_SLOTS     2
+#define SOUND_NUM_PLAYER_SLOTS     2 /* gSeqPlayer2Slots */
+#define SOUND_SCENE_SLOTS_PLAYABLE 4 /* the slot-9 voice count, all three modes */
+
 /* Pan channel mask, near range, far range, and the slot-9 voice count.
  * Retail stores them in .data, already set to the mode-0 pair. */
 #pragma cplusplus off
 u16 gPanTrackMask = 0xf;
 u32 gSoundNearRange = 90;
 u32 gSoundFarRange = 550;
-int gSeqPlayer9SlotCount = 4;
+int gSeqPlayer9SlotCount = SOUND_SCENE_SLOTS_PLAYABLE;
 #pragma cplusplus on
 /* Near/far range pairs for the sound modes SetSoundRange copies. */
 extern const u32 sSoundRanges[16] = {
@@ -83,7 +90,7 @@ void SetSoundRange(int mode) {
     int j;
     if (mode < 0)
         return;
-    if (mode > 8)
+    if (mode > SOUND_RANGE_LAST_MODE)
         return;
     tbl = sSoundRanges;
     j = mode * 2;
@@ -95,11 +102,11 @@ void SetSoundRange(int mode) {
 extern "C" void Sound2_Init(void *owner) {
     int i;
     gSound2SndArc = owner;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < SOUND_NUM_SCENE_SLOTS; i++)
         NNS_SndHandleInit(&gSeqPlayer9Slots[i].handle);
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < SOUND_NUM_UNUSED_SLOTS; i++)
         NNS_SndHandleInit(&gSeqPlayerUnusedSlots[i].handle);
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < SOUND_NUM_PLAYER_SLOTS; i++)
         NNS_SndHandleInit(&gSeqPlayer2Slots[i].handle);
     NNS_SndHandleInit(&gSeqPlayerUnusedSlot.handle);
     SetSoundRange(0);
@@ -146,18 +153,18 @@ void SetSoundRange0() {
 }
 
 extern "C" void SetPlayerLimitsForSurround(void) {
-    gSeqPlayer9SlotCount = 4;
-    Sound::Player::SetPlayableSeqCount(9, 4);
+    gSeqPlayer9SlotCount = SOUND_SCENE_SLOTS_PLAYABLE;
+    Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_SCENE_TRG, SOUND_SCENE_SLOTS_PLAYABLE);
 }
 
 extern "C" void SetPlayerLimitsForEcho(void) {
-    gSeqPlayer9SlotCount = 4;
-    Sound::Player::SetPlayableSeqCount(9, 4);
+    gSeqPlayer9SlotCount = SOUND_SCENE_SLOTS_PLAYABLE;
+    Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_SCENE_TRG, SOUND_SCENE_SLOTS_PLAYABLE);
 }
 
 extern "C" void SetPlayerLimitsForNoEffect(void) {
-    gSeqPlayer9SlotCount = 4;
-    Sound::Player::SetPlayableSeqCount(9, 4);
+    gSeqPlayer9SlotCount = SOUND_SCENE_SLOTS_PLAYABLE;
+    Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_SCENE_TRG, SOUND_SCENE_SLOTS_PLAYABLE);
 }
 
 extern "C" void Sound_SetVolumePanFromPos(NNSSndHandle *handle, const Vector3 *p) {
@@ -174,15 +181,15 @@ extern "C" void Sound_SetVolumePanFromPos(NNSSndHandle *handle, const Vector3 *p
     if ((unsigned)dist >= (unsigned)farRange)
         return;
     if ((unsigned)nearRange > (unsigned)dist)
-        volume = 127;
+        volume = SOUND_VOLUME_MAX;
     else
         volume = (farRange - dist) * 127 / (farRange - nearRange);
     NNS_SndPlayerSetVolume(handle, volume);
     pan = pan / 2;
-    if (pan > 63)
-        pan = 63;
-    else if (pan < -64)
-        pan = -64;
+    if (pan > SOUND_PAN_MAX)
+        pan = SOUND_PAN_MAX;
+    else if (pan < SOUND_PAN_MIN)
+        pan = SOUND_PAN_MIN;
     NNS_SndPlayerSetTrackPan(handle, gPanTrackMask, pan);
 }
 
@@ -202,7 +209,7 @@ extern "C" void Sound_SetVolumePanFromPosScaled(NNSSndHandle *handle, const Vect
         if (n < hi) {
             lo = gSoundNearRange;
             if (lo > n) {
-                t = 127;
+                t = SOUND_VOLUME_MAX;
             } else {
                 t = (int)((hi - n) * 127) / (int)(hi - lo);
             }
@@ -210,7 +217,7 @@ extern "C" void Sound_SetVolumePanFromPosScaled(NNSSndHandle *handle, const Vect
             NNS_SndPlayerStopSeq(handle, 0);
         }
     } else {
-        t = 127;
+        t = SOUND_VOLUME_MAX;
         a = 64;
     }
     if (b < 0) {
@@ -220,10 +227,10 @@ extern "C" void Sound_SetVolumePanFromPosScaled(NNSSndHandle *handle, const Vect
     }
     NNS_SndPlayerSetVolume(handle, t);
     a = a / 2;
-    if (a > 63) {
-        a = 63;
-    } else if (a < -64) {
-        a = -64;
+    if (a > SOUND_PAN_MAX) {
+        a = SOUND_PAN_MAX;
+    } else if (a < SOUND_PAN_MIN) {
+        a = SOUND_PAN_MIN;
     }
     NNS_SndPlayerSetTrackPan(handle, gPanTrackMask, a);
 }
@@ -242,7 +249,7 @@ extern "C" void Sound_SetVolumePanPitchFromPos(NNSSndHandle *handle, const Vecto
     if (n < hi) {
         lo = gSoundNearRange;
         if (lo > n) {
-            t = 127;
+            t = SOUND_VOLUME_MAX;
         } else {
             t = (int)((hi - n) * 127) / (int)(hi - lo);
         }
@@ -254,10 +261,10 @@ extern "C" void Sound_SetVolumePanPitchFromPos(NNSSndHandle *handle, const Vecto
         NNS_SndPlayerSetVolume(handle, t);
         NNS_SndPlayerSetTrackPitch(handle, 3, (b - 40) * 2);
         a = a / 2;
-        if (a > 63) {
-            a = 63;
-        } else if (a < -64) {
-            a = -64;
+        if (a > SOUND_PAN_MAX) {
+            a = SOUND_PAN_MAX;
+        } else if (a < SOUND_PAN_MIN) {
+            a = SOUND_PAN_MIN;
         }
         NNS_SndPlayerSetTrackPan(handle, gPanTrackMask, a);
         return;
@@ -268,21 +275,21 @@ extern "C" void Sound_SetVolumePanPitchFromPos(NNSSndHandle *handle, const Vecto
 extern "C" int Sound_IsInRange(const Vector3 *pos, int kind, int id) {
     u32 lim = gSoundFarRange;
     u32 dist;
-    if (kind == 3) {
-        if (id >= 0x100 && id <= 0x103) {
+    if (kind == NCS_SEQARC_SCENE) {
+        if (id >= NCS_SE_SCL_BIRD0 && id <= NCS_SE_SCL_BIRD3) {
             lim = 2236;
-        } else if (id == 0x18d) {
+        } else if (id == NCS_SE_SCL_TELESA) {
             lim = 500;
-        } else if (id == 0x81) {
+        } else if (id == NCS_SE_SCL_FALL) {
             lim = 1200;
         } else {
-            if (id >= 0x99 && id <= 0x9a) {
+            if (id >= NCS_SE_SCL_PYRAMID_SHAKE_LV && id <= NCS_SE_SCL_PYRAMID_EXPLODE_LV) {
                 lim = 900;
             }
         }
-    } else if (kind == 1) {
-        if (id >= 0xea) {
-            if (id <= 0x2b) {
+    } else if (kind == NCS_SEQARC_VOICE) {
+        if (id >= NCS_SE_VO_SLEEP0_Y) {
+            if (id <= NCS_SE_VO_SLEEP1) {
                 lim = 1100;
             }
         }
@@ -306,7 +313,7 @@ extern "C" int Sound_SelectIdForPitch(int a, int b) {
 extern "C" void SoundSlot_SetVolumePanFromPos(SoundSlot *slot, const Vector3 *p) {
     int num = gSoundFarRange;
     int den = gSoundNearRange;
-    int a = 127;
+    int a = SOUND_VOLUME_MAX;
     int b = 0;
     NNSSndSeqPlayer *s;
     int typ, val;
@@ -322,17 +329,17 @@ extern "C" void SoundSlot_SetVolumePanFromPos(SoundSlot *slot, const Vector3 *p)
     typ = s->seqNo;
     val = s->seqArcIndex;
 
-    if (typ == 3) {
-        if (val >= 0x4b && val <= 0x4c) {
+    if (typ == NCS_SEQARC_SCENE) {
+        if (val >= NCS_SE_SCT_PYRAMID_SHAKE && val <= NCS_SE_SCT_PYRAMID_EXPLODE) {
             num = 900;
             den = 200;
             b = 40;
-        } else if (val == 0x28) {
+        } else if (val == NCS_SE_SCT_OUTOFPICTURE) {
             b = 120;
-            a = 127;
+            a = SOUND_VOLUME_MAX;
         }
-    } else if (typ == 1) {
-        if (val >= 0x2a && val <= 0x2b) {
+    } else if (typ == NCS_SEQARC_VOICE) {
+        if (val >= NCS_SE_VO_SLEEP0 && val <= NCS_SE_VO_SLEEP1) {
             num = 1100;
             den = 200;
         }
@@ -347,10 +354,10 @@ extern "C" void SoundSlot_SetVolumePanFromPos(SoundSlot *slot, const Vector3 *p)
 
     half = p->x >> 12;
     half = half / 2;
-    if (half > 63)
-        half = 63;
-    else if (half < -64)
-        half = -64;
+    if (half > SOUND_PAN_MAX)
+        half = SOUND_PAN_MAX;
+    else if (half < SOUND_PAN_MIN)
+        half = SOUND_PAN_MIN;
     NNS_SndPlayerSetTrackPan(&slot->handle, gPanTrackMask, half);
 }
 
@@ -384,11 +391,11 @@ extern "C" SoundSlot *Sound_PickVoiceSlot(const Vector3 *v, int kind, int id) {
     pri = ((u8 *)elem)[4];
 
     switch (typ) {
-    case 2:
-        count = 2;
+    case NCS_PLAYER_SE_PLAYER_TRG:
+        count = SOUND_NUM_PLAYER_SLOTS;
         table = gSeqPlayer2Slots;
         break;
-    case 9:
+    case NCS_PLAYER_SE_SCENE_TRG:
         count = gSeqPlayer9SlotCount;
         table = gSeqPlayer9Slots;
         break;
@@ -398,7 +405,7 @@ extern "C" SoundSlot *Sound_PickVoiceSlot(const Vector3 *v, int kind, int id) {
 
     dist = Sound_DistanceTo(v);
 
-    if (id >= 0x4b && id <= 0x4c) {
+    if (id >= NCS_SE_SCT_PYRAMID_SHAKE && id <= NCS_SE_SCT_PYRAMID_EXPLODE) {
         lim = 900;
     }
     if (dist > lim) {
@@ -455,28 +462,28 @@ extern "C" void Sound_SetVolumePanLongRange(NNSSndHandle *handle, const Vector3 
         return;
     dist = Sound_DistanceTo(pos);
     id = handle->player->seqArcIndex;
-    if (id == 0x81) {
+    if (id == NCS_SE_SCL_FALL) {
         if (dist > 1200)
             volume = 0;
         else if (dist <= 100)
-            volume = 127;
+            volume = SOUND_VOLUME_MAX;
         else
             volume = (int)(1200 - dist) * 127 / 1100;
     } else {
         if (dist >= 2236)
             volume = 0;
         else if (dist < 1000)
-            volume = 127;
+            volume = SOUND_VOLUME_MAX;
         else
             volume = (int)(2236 - dist) * 127 / 1236;
     }
     NNS_SndPlayerSetVolume(handle, volume);
     pan = pan >> 4;
-    if (pan > 63)
-        pan = 63;
-    else if (pan < -64)
-        pan = -64;
-    if (id == 0x103) {
+    if (pan > SOUND_PAN_MAX)
+        pan = SOUND_PAN_MAX;
+    else if (pan < SOUND_PAN_MIN)
+        pan = SOUND_PAN_MIN;
+    if (id == NCS_SE_SCL_BIRD3) {
         NNS_SndPlayerSetTrackPan(handle, 1, pan);
     } else {
         NNS_SndPlayerSetTrackPan(handle, gPanTrackMask, pan);
@@ -495,15 +502,15 @@ extern "C" void Sound_SetVolumePanShortRange(NNSSndHandle *handle, const Vector3
     if (dist >= 500) {
         volume = 30;
     } else if (dist < 20) {
-        volume = 127;
+        volume = SOUND_VOLUME_MAX;
     } else {
         volume = (int)(500 - dist) * 97 / 480 + 30;
     }
     NNS_SndPlayerSetVolume(handle, volume);
     pan = pan >> 2;
-    if (pan > 63)
-        pan = 63;
-    else if (pan < -64)
-        pan = -64;
+    if (pan > SOUND_PAN_MAX)
+        pan = SOUND_PAN_MAX;
+    else if (pan < SOUND_PAN_MIN)
+        pan = SOUND_PAN_MIN;
     NNS_SndPlayerSetTrackPan(handle, gPanTrackMask, pan);
 }

@@ -37,6 +37,14 @@ enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 #include "sound_data.h"
 #include "Link.h"
 
+/* The two confirm buttons on the sub screen's BG1 map. */
+#define BOOT_NUM_BUTTONS        2
+#define BOOT_BUTTONS_ROW        19
+#define BOOT_BUTTON_WIDTH_TILES 16
+#define BOOT_SCR_TILE_MASK      0x3ff
+#define BOOT_PLTT_NORMAL        0x1000 /* palette bank 1 */
+#define BOOT_PLTT_HIGHLIGHT     0x2000 /* bank 2 */
+
 /* The erase prompt's two buttons on the touch screen, and its timings. */
 #define BOOT_LEFT_BUTTON_X       40
 #define BOOT_RIGHT_BUTTON_X      136
@@ -172,9 +180,9 @@ s32 dScBoot_c::InitResources() {
     gFrameStep = 1;
     ClearDebugFontLoaded();
 
-    gSceneColorFader.color = 0x7fff;
+    gSceneColorFader.color = FADE_COLOR_WHITE;
     Sound::Play2D(NCS_SEQARC_NINTENDO, NCS_SE_SYS_NINTENDO);
-    sBootJobDone = AsyncJob_Start(RunBootJob, 0, 0xf, 0, 0x1000);
+    sBootJobDone = AsyncJob_Start(RunBootJob, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
     return 1;
 }
 
@@ -392,16 +400,16 @@ s32 dScBoot_c::Behavior() {
  * other tiles use bank 1. */
 void dScBoot_c::UpdateButtonPalettes() {
     int button;
-    for (button = 0; button < 2; button++) {
+    for (button = 0; button < BOOT_NUM_BUTTONS; button++) {
         u16(*rows)[32];
         int column;
-        u16 paletteBits = (button == mSelectedButton && mButtonFlashTimer == 0) ? 0x2000 : 0x1000;
-        rows = (u16(*)[32])((u16 *)G2S_GetBG1ScrPtr() + 19 * 0x20 + button * 0x10);
-        for (column = 0; column < 16; column++) {
-            rows[0][column] = paletteBits + (rows[0][column] & 0x3ff);
-            rows[1][column] = paletteBits + (rows[1][column] & 0x3ff);
-            rows[2][column] = paletteBits + (rows[2][column] & 0x3ff);
-            rows[3][column] = paletteBits + (rows[3][column] & 0x3ff);
+        u16 paletteBits = (button == mSelectedButton && mButtonFlashTimer == 0) ? BOOT_PLTT_HIGHLIGHT : BOOT_PLTT_NORMAL;
+        rows = (u16(*)[32])((u16 *)G2S_GetBG1ScrPtr() + BOOT_BUTTONS_ROW * 0x20 + button * 0x10);
+        for (column = 0; column < BOOT_BUTTON_WIDTH_TILES; column++) {
+            rows[0][column] = paletteBits + (rows[0][column] & BOOT_SCR_TILE_MASK);
+            rows[1][column] = paletteBits + (rows[1][column] & BOOT_SCR_TILE_MASK);
+            rows[2][column] = paletteBits + (rows[2][column] & BOOT_SCR_TILE_MASK);
+            rows[3][column] = paletteBits + (rows[3][column] & BOOT_SCR_TILE_MASK);
         }
     }
 }

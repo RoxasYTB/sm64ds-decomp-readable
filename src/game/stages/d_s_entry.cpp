@@ -149,14 +149,14 @@ void dScEntry_c::icon_c::Render() {
     case ENTRY_ICON_OPTION_ROW:
     case ENTRY_ICON_SOUND_MODE:
     case ENTRY_ICON_BACKLIGHT_SWITCH:
-        paletteBits = (mOn != 0) ? 0x6000 : 0x5000;
+        paletteBits = (mOn != 0) ? ENTRY_PLTT_OPTION_ON : ENTRY_PLTT_OPTION_OFF;
         /* Cases 0..2 share the fill loop with cases 8..11. */
         if (0) {
         case ENTRY_ICON_HALF_BUTTON:
         case ENTRY_ICON_UNUSED_PANEL:
         case ENTRY_ICON_WIDE_BUTTON:
         case ENTRY_ICON_CENTER_BUTTON:
-            paletteBits = (mOn != 0) ? 0x2000 : 0x1000;
+            paletteBits = (mOn != 0) ? ENTRY_PLTT_BUTTON_ON : ENTRY_PLTT_BUTTON_OFF;
         }
         halfWidth = mHalfW;
         screenMap = (u16 *)G2S_GetBG2ScrPtr();
@@ -170,7 +170,7 @@ void dScEntry_c::icon_c::Render() {
         screenMap += (y >> 3) << 5;
         for (row = 0; row < mHalfH >> 2; row++) {
             for (column = 0; column < halfWidth >> 2; column++) {
-                screenMap[column] = (u16)(paletteBits | (screenMap[column] & 0xfff));
+                screenMap[column] = (u16)(paletteBits | (screenMap[column] & ENTRY_SCR_NO_PALETTE));
                 halfWidth = mHalfW;
             }
             screenMap += 0x20;
@@ -333,7 +333,7 @@ int Session_GetSlotOfRank(int val);
 extern u8 gSessionPlayerCount;
 
 static inline void SetPalette(u16 *entry, u16 pal) {
-    *entry = (*entry & 0xfff) | (u16)(pal << 12);
+    *entry = (*entry & ENTRY_SCR_NO_PALETTE) | (u16)(pal << 12);
 }
 
 /* Paints the border of player slot slot in its station's palette, dimmer when dim. */

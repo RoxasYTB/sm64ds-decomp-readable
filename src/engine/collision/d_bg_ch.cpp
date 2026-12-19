@@ -12,7 +12,7 @@
 
 dBgCh::dBgCh()
 {
-    mDetectFlags = 1;
+    mDetectFlags = BGCH_DETECT_ENABLED;
     mOwner = 0;
     mOwnerUniqueID = -1;
 }
@@ -23,66 +23,66 @@ dBgCh::~dBgCh()
 
 void dBgCh::StopDetectingOrdinary()
 {
-    mDetectFlags &= ~1;
+    mDetectFlags &= ~BGCH_DETECT_ENABLED;
 }
 
 int dBgCh::IsDetectingOrdinary() const {
-    return mDetectFlags & 1;
+    return mDetectFlags & BGCH_DETECT_ENABLED;
 }
 
 void dBgCh::StartDetectingWater()
 {
-    mDetectFlags |= 2;
+    mDetectFlags |= BGCH_DETECT_WATER;
 }
 
 void dBgCh::StopDetectingWater()
 {
-    mDetectFlags &= ~2;
+    mDetectFlags &= ~BGCH_DETECT_WATER;
 }
 
 int dBgCh::IsDetectingWater() const {
-    return mDetectFlags & 2;
+    return mDetectFlags & BGCH_DETECT_WATER;
 }
 
 void dBgCh::EnableCameraMode() {
-    mDetectFlags |= 4;
+    mDetectFlags |= BGCH_DETECT_CAMERA_MODE;
 }
 
 int dBgCh::IsCameraMode() const {
-    return mDetectFlags & 4;
+    return mDetectFlags & BGCH_DETECT_CAMERA_MODE;
 }
 
 void dBgCh::StartDetectingToxic()
 {
-    mDetectFlags |= 8;
+    mDetectFlags |= BGCH_DETECT_TOXIC;
 }
 
 int dBgCh::IsDetectingToxic() const {
-    return mDetectFlags & 8;
+    return mDetectFlags & BGCH_DETECT_TOXIC;
 }
 
 void dBgCh::StartIgnoringVanishSurfaces() {
-    mDetectFlags |= 0x20;
+    mDetectFlags |= BGCH_IGNORE_VANISH;
 }
 
 void dBgCh::StopIgnoringVanishSurfaces() {
-    mDetectFlags &= ~0x20;
+    mDetectFlags &= ~BGCH_IGNORE_VANISH;
 }
 
 int dBgCh::IsIgnoringVanishSurfaces() const {
-    return mDetectFlags & 0x20;
+    return mDetectFlags & BGCH_IGNORE_VANISH;
 }
 
 void dBgCh::StartIgnoringType14Walls() {
-    mDetectFlags |= 0x40;
+    mDetectFlags |= BGCH_IGNORE_TYPE14_WALLS;
 }
 
 void dBgCh::StopIgnoringType14Walls() {
-    mDetectFlags &= ~0x40;
+    mDetectFlags &= ~BGCH_IGNORE_TYPE14_WALLS;
 }
 
 int dBgCh::IsIgnoringType14Walls() const {
-    return mDetectFlags & 0x40;
+    return mDetectFlags & BGCH_IGNORE_TYPE14_WALLS;
 }
 
 void dBgCh::SetActor(dActor_c *actor) {

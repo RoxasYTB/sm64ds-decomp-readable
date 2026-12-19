@@ -27,6 +27,19 @@
 #include "Vector3s.h"
 #include "SaveData.h"
 
+/* Object table fields. */
+#define OBJ_CATEGORY_MASK             0x1f /* categoryAndStar: the loader */
+#define OBJ_STAR_FILTER_MASK          7    /* ...and, above it, the star (0: all) */
+#define OBJ_SIMPLE_ID_MASK            0x1ff
+#define OBJ_SIMPLE_ID_MINIMAP_CHANGE  0x1ff
+#define OBJ_MINIMAP_AREA_MASK         15
+#define DOOR_TYPE_MASK                0x1f
+#define ENTRANCE_AREA_MASK            7
+#define ENTRANCE_CAMERA_MASK          15
+#define ENTRANCE_CAMERA_DEFAULT       15
+#define ENTRANCE_KIND_MASK            15
+#define NUM_ENTRANCE_KINDS            19 /* sEntranceWipes */
+
 /* The old per-loader files disagreed on four externs. One TU can keep
  * one spelling of each. */
 extern "C" {
@@ -469,10 +482,10 @@ void LoadSimpleObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     LVL_Overlay::SimpleEntry *entry = (LVL_Overlay::SimpleEntry *)table.entries;
     for (int objectIndex = 0; objectIndex < table.count; objectIndex++, entry++) {
         Vector3 position(entry->x << 12, entry->y << 12, entry->z << 12);
-        u16 actorIndex = entry->raw & 0x1ff;
+        u16 actorIndex = entry->raw & OBJ_SIMPLE_ID_MASK;
         int actorParam = entry->raw >> 9;
-        if (actorIndex == 0x1ff) {
-            LoadMinimapChangeObject(areaID, position.y, actorParam & 15);
+        if (actorIndex == OBJ_SIMPLE_ID_MINIMAP_CHANGE) {
+            LoadMinimapChangeObject(areaID, position.y, actorParam & OBJ_MINIMAP_AREA_MASK);
         } else {
             dActor_c::Spawn(sObjToActorIdTable[actorIndex], actorParam, position, 0, areaID,
                             sNextDeathTableID++);
@@ -504,26 +517,26 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
     entry->SetEntranceObjs(table.count);
     entry += entranceIndex;
     entranceKind = 0;
-    int cameraParam = 15;
+    int cameraParam = ENTRANCE_CAMERA_DEFAULT;
 
     for (u8 playerIndex = 0; playerIndex < gNumPlayers; entry++, playerIndex++) {
         Vector3 pos(entry->x << 12, entry->y << 12, entry->z << 12);
 
         u16 param = entry->param;
-        entranceKind = (param >> 7) & 15;
+        entranceKind = (param >> 7) & ENTRANCE_KIND_MASK;
 
         int savedCharacter = gSaveBlock.file.mCharacter;
         int playerCharacter = gPlayerCharacters[playerIndex];
         if (IsGameMode(GAME_MODE_VS)) {
-            savedCharacter = 3;
-            playerCharacter = 3;
+            savedCharacter = SAVE_CHAR_YOSHI;
+            playerCharacter = SAVE_CHAR_YOSHI;
         }
         u32 spawnParam =
             savedCharacter | (playerCharacter << 3) | (playerIndex << 6) | (entranceKind << 8);
 
         daPly_c *player =
             (daPly_c *)dActor_c::Spawn(sObjToActorIdTable[entry->raw], spawnParam, pos,
-                                       (const Vector3_16 *)&entry->rot, param & 7, -1);
+                                       (const Vector3_16 *)&entry->rot, param & ENTRANCE_AREA_MASK, -1);
 
         if (gSessionSlotPresent[playerIndex] == 0)
             gPlayers[playerIndex] = 0;
@@ -531,7 +544,7 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
             gPlayers[playerIndex] = player;
 
         if (playerIndex == gLocalPlayerId)
-            cameraParam = (entry->param >> 3) & 15;
+            cameraParam = (entry->param >> 3) & ENTRANCE_CAMERA_MASK;
     }
 
     gCamera = (dCamera_c *)dBase_c::Spawn(PROFILE_CAMERA, gCurrentScene, cameraParam, 0);
@@ -539,7 +552,7 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
     if (IsGameMode(GAME_MODE_CASTLE_FALL))
         return;
 
-    if (entranceKind >= 19)
+    if (entranceKind >= NUM_ENTRANCE_KINDS)
         entranceKind = 0;
     int wipeType = sEntranceWipes[entranceKind];
     if (wipeType < 0)
@@ -604,7 +617,7 @@ void LoadDoorObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
         rot.x = rx;
         rot.y = ry;
         rot.z = rz;
-        int doorType = entry->type & 0x1f;
+        int doorType = entry->type & DOOR_TYPE_MASK;
         u32 actorID = sDoorActorIds[doorType];
         u32 spawnParam = entry->param | (sDoorVariants[doorType] << 16);
         dActor_c::Spawn(actorID, spawnParam, pos, &rot, -1, -1);
@@ -681,9 +694,9 @@ void LoadObjects(LVL_Overlay::ObjTable &table, s8 areaID, u32 param) {
     LVL_Overlay::ObjSubTable *entry = (LVL_Overlay::ObjSubTable *)table.entries;
     for (int tableIndex = 0; tableIndex < table.count; tableIndex++) {
         u8 categoryAndStar = entry->categoryAndStar;
-        int starFilter = (categoryAndStar >> 5) & 7;
+        int starFilter = (categoryAndStar >> 5) & OBJ_STAR_FILTER_MASK;
         if (starFilter == 0 || starFilter == gCurrentStarId) {
-            ObjectLoader loader = sObjectLoaders[categoryAndStar & 0x1f];
+            ObjectLoader loader = sObjectLoaders[categoryAndStar & OBJ_CATEGORY_MASK];
             if (loader != 0)
                 loader(*entry, areaID, param);
         }

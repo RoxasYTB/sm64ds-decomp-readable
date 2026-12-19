@@ -28,10 +28,22 @@
 #define MSG_STATE_WAIT_CLOSE    8 /* the last page: a press closes the box */
 #define MSG_STATE_CLOSED        9
 
+/* The control bytes of a message's text. */
+#define MSG_CODE_LINE_END 0xfd /* ends the line */
+#define MSG_CODE_ESCAPE   0xfe /* a text code and its arguments follow */
+#define MSG_CODE_END      0xff /* ends the message */
+
+/* gMsgChoiceMode, set by the choice text code: the state LayoutLine picks once
+   the last line is drawn. */
+#define MSG_CHOICE_MODE_ROW    1 /* MSG_STATE_CHOICE_ROW */
+#define MSG_CHOICE_MODE_3      2 /* MSG_STATE_CHOICE_3 */
+#define MSG_CHOICE_MODE_COLUMN 3 /* MSG_STATE_CHOICE_COLUMN */
+
 /* Message ids of the stage and menu screens (gCurrentMsgId); MSG_SOUND_MODES
    is the first of the three sound modes, MSG_YES is followed by "no". */
 #define MSG_PAUSE_COURSE    0x277
 #define MSG_LEVEL_CLEAR     0x27a
+#define MSG_GAME_OVER       0x27d /* and its second line, the next message */
 #define MSG_CONTROLLER_MODE 0x280
 #define MSG_SOUND_MODES     0x284
 #define MSG_QUIT_MENU       0x290
@@ -45,6 +57,22 @@
 #define MSG_ERASED_ALL              0x29d
 /* The screen entry of the cleared message layers: a blank tile. */
 #define MSG_BLANK_TILE      0x2ff
+/* Message tables indexed by course (enum Course, Sublevel.h). */
+#define MSG_NUM_MAIN_COURSES    0xf  /* COURSE_KOOPA1: the fifteen main courses come first */
+#define MSG_FIRST_SECRET_COURSE 0x15 /* COURSE_PEACH_SLIDER, after the Bowser and Ex courses */
+#define MSG_COURSE_NAMES    0x196 /* + course */
+#define MSG_STAR_NAMES      0x1b3 /* + course * 7 + star */
+#define MSG_CREDITS         0x24e /* + the credit text's index */
+#define MSG_SAVE_AUTO_CLOSE_FRAMES 60 /* DisplaySaving: the box saves at once, then closes */
+/* Message glyphs drawn by code. */
+#define MSG_CHAR_STAR       0xf0
+#define MSG_CHAR_STAR_EMPTY 0xf1
+/* The text layer's glyph tiles start this far into the BG character base. */
+#define MSG_GLYPH_CHAR_OFFSET 0x4000
+#define MSG_GLYPH_CHAR_SIZE   0x2000
+#define MSG_SCREEN_SIZE       0x800 /* a 256x256 text screen, in bytes */
+/* The VS message bank (Message3.cpp). */
+#define VS_MSG_SOUND_MODES    9 /* + the sound mode */
 
 /* fwd */
 struct msg;

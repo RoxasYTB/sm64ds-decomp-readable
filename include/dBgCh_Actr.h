@@ -1,6 +1,17 @@
 #ifndef DBGCH_ACTR_H
 #define DBGCH_ACTR_H
 
+/* dBgCh_Actr.mFlags bits (see below). */
+#define BGCH_ACTR_ON_GROUND        0x0010
+#define BGCH_ACTR_JUST_HIT_GROUND  0x0020
+#define BGCH_ACTR_LEFT_GROUND      0x0040
+#define BGCH_ACTR_GROUND_FLAGS     0x0070
+#define BGCH_ACTR_LIMITED_MOVEMENT 0x0080
+#define BGCH_ACTR_GROUND_NORMAL    0x0100 /* mGroundNormal holds a latched floor normal */
+#define BGCH_ACTR_NO_UPDATE_POS_Y  0x1000
+#define BGCH_ACTR_NO_UPDATE_POS    0x2000
+#define BGCH_ACTR_WATER_TRACK      0x4000 /* SetWaterTrackFlag */
+
 #include "types.h"
 #include "dBgCh.h"
 

@@ -73,24 +73,24 @@ extern void Session_DrawStub(void);
    gSessionStateHandlers runs. Always 1. */
 int Session_Update(void) {
     void (*fn)(void);
-    if (gSessionState != SESSION_NONE && gSessionState < 5 && GetLinkStatus(0x9d)) {
-        if (GetLinkStatus(4)) {
-            gSessionDisconnectBits |= 0x10;
-        } else if (GetLinkStatus(0x80)) {
-            gSessionDisconnectBits |= 0x20;
+    if (gSessionState != SESSION_NONE && gSessionState < SESSION_SYNC_HOST_MASK && GetLinkStatus(LINK_STATUS_ERRORS)) {
+        if (GetLinkStatus(LINK_STATUS_PLAYERS_CHANGED)) {
+            gSessionDisconnectBits |= SESSION_DISCONNECT_COUNT_CHANGED;
+        } else if (GetLinkStatus(LINK_STATUS_FILE_READ_FAILED)) {
+            gSessionDisconnectBits |= SESSION_DISCONNECT_LOST;
         } else {
-            gSessionDisconnectBits |= 15;
-            if (gSessionState < 4)
-                gSessionDisconnectBits |= 0x20;
+            gSessionDisconnectBits |= SESSION_DISCONNECT_ALL_PLAYERS;
+            if (gSessionState < SESSION_WATCH_PEERS)
+                gSessionDisconnectBits |= SESSION_DISCONNECT_LOST;
         }
         Session_EndOnError();
-    } else if (gSessionState >= 3 && gSessionState < 5) {
+    } else if (gSessionState >= SESSION_RANK_PLAYERS && gSessionState < SESSION_SYNC_HOST_MASK) {
         if (Link_IsPlayerPresent(0) == 0 || gSessionAbortRequested != 0) {
-            gSessionDisconnectBits |= 1;
-            if (gSessionState < 4)
-                gSessionDisconnectBits |= 0x20;
+            gSessionDisconnectBits |= SESSION_DISCONNECT_PLAYER_0;
+            if (gSessionState < SESSION_WATCH_PEERS)
+                gSessionDisconnectBits |= SESSION_DISCONNECT_LOST;
             if (gSessionAbortRequested != 0)
-                gSessionDisconnectBits |= 0x40;
+                gSessionDisconnectBits |= SESSION_DISCONNECT_ABORTED;
             Session_EndOnError();
         }
     }
@@ -206,7 +206,7 @@ void Session_SyncHostPlayerMask(void) {
         return;
     if (gSessionSlotPresent[GetLocalPlayerId()] != 0)
         return;
-    gSessionDisconnectBits |= 15;
+    gSessionDisconnectBits |= SESSION_DISCONNECT_ALL_PLAYERS;
     Session_EndOnError();
 }
 
@@ -355,7 +355,7 @@ void Session_DrawStub(void) {}
 extern s32 GetLanguageIndexVS(void);
 void ShowConnectionErrorScreen(void);
 
-/* End the VS session on an error: session state gSessionState becomes 6,
+/* End the VS session on an error: session state gSessionState becomes SESSION_CONNECTION_ERROR (6),
    which dScEntry_c::HandlePlayerDisconnect reads as a connection error. If
    a session was running (gSessionActive, which d_s_entry_methods.cpp sets),
    drop to local link mode (Link_SetMode(LINK_MODE_LOCAL)), put the BG1 picture up on
@@ -366,7 +366,7 @@ void ShowConnectionErrorScreen(void);
    and Session_CheckPeersPresent and the error checks in Session_Update call it after
    setting their disconnect bits in gSessionDisconnectBits. */
 extern "C" void Session_EndOnError(void) {
-    gSessionState = 6;
+    gSessionState = SESSION_CONNECTION_ERROR;
     if (gSessionActive == 0)
         return;
     Link_SetMode(LINK_MODE_LOCAL);
@@ -427,7 +427,7 @@ void ShowConnectionErrorScreen(void) {
     GX_LoadBGPltt(&sConnectionErrorPalette, 0, 0x40);
     GXS_LoadBGPltt(&sConnectionErrorPalette, 0, 0x40);
 
-    if (gSessionDisconnectBits & 0x30) {
+    if (gSessionDisconnectBits & SESSION_DISCONNECT_LOST_MASK) {
         p = sConnectionLostScreens[GetLanguageIndexVS()];
     } else {
         p = sConnectionErrorScreens[GetLanguageIndexVS()];

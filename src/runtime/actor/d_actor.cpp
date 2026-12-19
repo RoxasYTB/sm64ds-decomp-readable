@@ -59,6 +59,15 @@
 
 /* The edge of the world on each axis, 32000.0 (ClampPosToWorldBounds). */
 #define ACTOR_WORLD_LIMIT 0x7d00000
+
+/* The actor ids (ProfileId.h) this file spawns or tests. */
+#define ACTOR_ID_STAR        0xb2
+#define ACTOR_ID_PLAYER      0xbf
+#define ACTOR_ID_FPAKUN_BALL 0xfe
+#define ACTOR_ID_COIN        0x120
+#define ACTOR_ID_OBJ_NUMBER  0x14a
+#define ACTOR_ID_SOUND_OBJ   0x167
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -585,7 +594,7 @@ void dActor_c::SpawnCoins(const Vector3 &pos, s32 count, fx32 spread, s16 angle)
 
     ang0 = angle;
     rot = 0;
-    id = 0x120;
+    id = ACTOR_ID_COIN;
     param = 2;
     deathId = -1;
     prev = 0xff;
@@ -742,7 +751,7 @@ dActor_c *dActor_c::FindEgg(dCc_c &clsn)
     u32 flags;
 
     if (id != 0) {
-        flags = clsn.hitFlags & 0x2000;
+        flags = clsn.hitFlags & DCC_EGG;
         if (flags != 0)
             return FindWithID(id);
     }
@@ -755,7 +764,7 @@ dActor_c *dActor_c::FindExplosionActor(dCc_c &clsn)
     u32 flags;
 
     if (id != 0) {
-        flags = clsn.hitFlags & 0x4000;
+        flags = clsn.hitFlags & DCC_EXPLOSION;
         if (flags != 0)
             return FindWithID(id);
     }
@@ -768,8 +777,8 @@ dActor_c *dActor_c::FindExplosionActor(dCc_c &clsn)
 daPly_c *dActor_c::GetGrabbingPlayer(dCc_c *clsn) {
     u32 id = clsn->otherOwner;
     dActor_c *found;
-    if (id != 0 && (found = dActor_c::FindWithID(id)) != 0 && (clsn->hitFlags & 0x1000)) {
-        int isPlayer = found->actorID == 0xbf;
+    if (id != 0 && (found = dActor_c::FindWithID(id)) != 0 && (clsn->hitFlags & DCC_GRAB)) {
+        int isPlayer = found->actorID == ACTOR_ID_PLAYER;
         if (isPlayer && ((daPly_c *)found)->TryGrab(*this))
             return (daPly_c *)found;
     }
@@ -781,7 +790,7 @@ daPly_c *dActor_c::GetGrabbingPlayer(dCc_c *clsn) {
    holds it from the Spawn call to the `bx lr`, and daTrs_c reads it back. */
 dActor_c *dActor_c::SpawnFireball(const Vector3 &pos, const Vector3_16 *rot, fx32 horzSpeed,
                                   fx32 targetSpeed, u32 param1) {
-    dActor_c *ball = dActor_c::Spawn(0xfe, param1, pos, rot, mAreaId, -1);
+    dActor_c *ball = dActor_c::Spawn(ACTOR_ID_FPAKUN_BALL, param1, pos, rot, mAreaId, -1);
     if (ball != 0) {
         ball->mHorzSpeed = horzSpeed;
         static_cast<daFPknBall_c *>(ball)->mTargetSpeed = targetSpeed;
@@ -885,9 +894,9 @@ dActor_c *dActor_c::SpawnNumber(const Vector3 &pos, u32 value, bool packLowNibbl
 
     if (packLowNibble)
         number =
-            static_cast<daObjNumber_c *>(Spawn(0x14a, (value & 0xf) | 0x10, pos, 0, mAreaId, -1));
+            static_cast<daObjNumber_c *>(Spawn(ACTOR_ID_OBJ_NUMBER, (value & 0xf) | 0x10, pos, 0, mAreaId, -1));
     else
-        number = static_cast<daObjNumber_c *>(Spawn(0x14a, value, pos, 0, mAreaId, -1));
+        number = static_cast<daObjNumber_c *>(Spawn(ACTOR_ID_OBJ_NUMBER, value, pos, 0, mAreaId, -1));
 
     if (number == 0)
         return number;
@@ -942,8 +951,8 @@ dActor_c *dActor_c::UntrackAndSpawnStar(s8 &trackStarID, u32 starID,
 {
     UntrackStar(trackStarID);
 
-    /* 0xb2 is the star actor. */
-    return Spawn(0xb2, starID | (howToSpawnStar << 4), spawnPos, 0,
+    /* ACTOR_ID_STAR is the star actor. */
+    return Spawn(ACTOR_ID_STAR, starID | (howToSpawnStar << 4), spawnPos, 0,
                  mAreaId, -1);
 }
 
@@ -1152,7 +1161,7 @@ void dActor_c::KillAndTrackInDeathTable()
 }
 
 dActor_c *dActor_c::SpawnSoundObj(u32 soundObjParam) {
-    return Spawn(0x167, soundObjParam, mPos, 0, mAreaId, -1);
+    return Spawn(ACTOR_ID_SOUND_OBJ, soundObjParam, mPos, 0, mAreaId, -1);
 }
 
 /* PlaySub's distance for the is-it-finished poll. */
@@ -1161,9 +1170,9 @@ namespace Sound {
 
 int PlaySecretSound(dActor_c *actor, u16 *counter) {
     if (*counter < 75) {
-        Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(107), 0);
+        Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
-    } else if (Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, kPoolDist, 0)) {
+    } else if (Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, kPoolDist, 0)) {
         return 1;
     }
     return 0;
@@ -1174,9 +1183,9 @@ namespace Sound {
 
 int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
     if (*counter < 25) {
-        Sound::PlaySub(NCS_BGM_HAPPY, 0x14, 0x7f, FX32_CONST(107), 0);
+        Sound::PlaySub(NCS_BGM_HAPPY, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
-    } else if (Sound::PlaySub(NCS_BGM_HAPPY, 0x7f, 0, kPoolDist, 0)) {
+    } else if (Sound::PlaySub(NCS_BGM_HAPPY, SOUND_VOLUME_MAX, 0, kPoolDist, 0)) {
         return 1;
     }
     return 0;
@@ -1185,9 +1194,9 @@ int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
 
 int PlayStarSound(dActor_c *actor, u16 *counter) {
     if (*counter < 105) {
-        Sound::PlaySub(NCS_BGM_STAR, 0x14, 0x7f, FX32_CONST(107), 0);
+        Sound::PlaySub(NCS_BGM_STAR, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
-    } else if (Sound::PlaySub(NCS_BGM_STAR, 0x7f, 0, kPoolDist, 0)) {
+    } else if (Sound::PlaySub(NCS_BGM_STAR, SOUND_VOLUME_MAX, 0, kPoolDist, 0)) {
         return 1;
     }
     return 0;

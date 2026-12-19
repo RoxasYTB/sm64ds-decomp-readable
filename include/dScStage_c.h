@@ -1,6 +1,13 @@
 #ifndef DSCSTAGE_C_H
 #define DSCSTAGE_C_H
 
+/* The menus on BG1 (pause, level clear, game over) are painted by rewriting
+   the palette bits (12-15) of their screen entries and keeping the tile number. */
+#define BG_SCR_TILE_MASK    0x3ff
+#define BG_SCR_WIDTH_TILES  32
+#define MENU_PLTT_NORMAL    0x1000
+#define MENU_PLTT_HIGHLIGHT 0x2000
+
 #include "dScene_c.h"
 #include "dExtSimpleModel_c.h"
 #include "dBgW_Kc.h"

@@ -32,6 +32,12 @@
 #include "nitro/gx/gx.h"
 #include "nitro/mi/memory.h"
 
+/* wipeInterp runs from 0 to WIPE_INTERP_END (FX32_CONST(512)) over a wipe. */
+#define WIPE_INTERP_END   0x200000
+#define WIPE_SCREEN_LINES 192 /* one window entry per scanline */
+/* BLDCNT bit 7: one of the two brightness effects (up or down) is on. */
+#define BLDCNT_EFFECT_BRIGHTNESS 0x80
+
 void Wipe_HBlankHandler(void);
 
 extern "C" {
@@ -45,7 +51,7 @@ u8 gWipeMainScreenOnly[0x18]; /* display engine, then the line-ready flag, the t
 extern volatile u8  gWipeLineReady;   /* the next HBlank has a fresh line */
 extern volatile u32 gWipeIrqTableIndex;   /* table index the IRQ reads */
 extern volatile u32 gWipeFillTableIndex;   /* table index the CPU fills */
-int gWipeScanlineTables[2][192];           /* the two 0x300-byte scanline tables */
+int gWipeScanlineTables[2][WIPE_SCREEN_LINES];           /* the two 0x300-byte scanline tables */
 
 /* NitroSDK's inline IME helpers (os/common/interrupt.h): each returns the
    previous master enable. File-local because an inline body in a shared
@@ -107,7 +113,7 @@ int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
             wipeAccel = 0;
         } else {
             t = (type == WIPE_TYPE_STAR) ? WIPE_STAR_FRAMES : WIPE_FRAMES;
-            wipeSpeed = 0x200000 / t;
+            wipeSpeed = WIPE_INTERP_END / t;
             wipeAccel = (wipeSpeed << 1) / t;
             wipeSpeed = 0;
         }
@@ -169,7 +175,7 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
             wipeAccel = 0;
         } else {
             t = (type == WIPE_TYPE_STAR) ? WIPE_STAR_FRAMES : WIPE_FRAMES;
-            wipeSpeed = -0x200000 / t;
+            wipeSpeed = -WIPE_INTERP_END / t;
             wipeAccel = (-wipeSpeed << 1) / t;
             wipeSpeed = wipeSpeed << 1;
         }
@@ -184,7 +190,7 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
             GXS_LoadBGPltt(sStarWipeCloseColor, 0, 2);
         }
 
-        wipeInterp = 0x200000;
+        wipeInterp = WIPE_INTERP_END;
         G2_SetWnd0Position(0, 0, 0x7f, 0xc0);
         G2S_SetWnd0Position(0, 0, 0x7f, 0xc0);
         G2_SetWnd1Position(0x80, 0, 0xff, 0xc0);
@@ -251,9 +257,9 @@ void dWipe_c::EnableWindows() {
     gWipeLineReady = 0;
     BuildTable();
 
-    if ((REG_BLDCNT & 0x80) == 0x80)
+    if ((REG_BLDCNT & BLDCNT_EFFECT_BRIGHTNESS) == BLDCNT_EFFECT_BRIGHTNESS)
         G2_BlendNone();
-    if ((REG_DB_BLDCNT & 0x80) == 0x80)
+    if ((REG_DB_BLDCNT & BLDCNT_EFFECT_BRIGHTNESS) == BLDCNT_EFFECT_BRIGHTNESS)
         G2S_BlendNone();
 }
 
@@ -274,8 +280,8 @@ void dWipe_c::AdvanceFade()
     case WIPE_STATE_OPENING:
         wipeInterp += wipeSpeed;
         wipeSpeed += wipeAccel;
-        if (wipeInterp >= 0x200000) {
-            wipeInterp = 0x200000;
+        if (wipeInterp >= WIPE_INTERP_END) {
+            wipeInterp = WIPE_INTERP_END;
             needsCleanup = 0;
             DisableWindows();
             state = WIPE_STATE_OPEN;
@@ -324,7 +330,7 @@ void Wipe_HBlankHandler(void) {
 
     line = REG_VCOUNT + 1;
 
-    if (line >= 192) {
+    if (line >= WIPE_SCREEN_LINES) {
         if (gWipeLineReady != 1)
             Wipe_LatchTable();
         return;
@@ -381,7 +387,7 @@ void dWipe_c::BuildStarTable() {
         d64 = dur;
         step = (int)(0x100000000LL / d64);
         while (pos < 0) {
-            if (i >= 192)
+            if (i >= WIPE_SCREEN_LINES)
                 break;
             pos += step;
             i++;
@@ -389,7 +395,7 @@ void dWipe_c::BuildStarTable() {
 
         v = (int)(d64 * ((s64)pos * 0x532DLL) / 0x10000000000LL);
         while (pos < 0xB0E00) {
-            if (i >= 192)
+            if (i >= WIPE_SCREEN_LINES)
                 break;
             v += 0x53;
             a = (0x8000 - v) / 256;
@@ -403,7 +409,7 @@ void dWipe_c::BuildStarTable() {
 
         v = (int)((s64)wipeInterp * 0x0F37292CLL / 0x100000000LL);
         while (pos < 0x11E200) {
-            if (i >= 192)
+            if (i >= WIPE_SCREEN_LINES)
                 break;
             v -= 0x160;
             a = (0x8000 - v) / 256;
@@ -416,7 +422,7 @@ void dWipe_c::BuildStarTable() {
         }
 
         while (pos < 0x161D00) {
-            if (i >= 192)
+            if (i >= WIPE_SCREEN_LINES)
                 break;
             v += 0x53;
             a = (0x8000 - v) / 256;
@@ -430,7 +436,7 @@ void dWipe_c::BuildStarTable() {
 
         w = 0;
         while (pos < 0x1CF200) {
-            if (i >= 192)
+            if (i >= WIPE_SCREEN_LINES)
                 break;
             v += 0x53;
             w += 0x160;
@@ -510,7 +516,7 @@ int dWipe_c::IsAtStart()
 {
     if (type == WIPE_TYPE_FADE)
         return dFdBrightness_c::IsAtStart();
-    return state == WIPE_STATE_IDLE || wipeInterp >= 0x200000;
+    return state == WIPE_STATE_IDLE || wipeInterp >= WIPE_INTERP_END;
 }
 
 /* Vtable slot 6. Mirror of IsAtStart: an idle state machine counts as

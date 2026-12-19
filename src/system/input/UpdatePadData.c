@@ -1,5 +1,10 @@
 #include "types.h"
 #include "private/controller_input.h"
+#include "nitro/pad/pad_keys.h"
+
+#define PAD_KEYS_LEFT_RIGHT (PAD_KEY_RIGHT | PAD_KEY_LEFT)
+#define PAD_KEYS_UP_DOWN    (PAD_KEY_UP | PAD_KEY_DOWN)
+#define PAD_SOFT_RESET_COMBO (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_START | PAD_BUTTON_SELECT)
 
 extern unsigned char gSoftResetComboPressed;
 extern u16 gReleasedKeys[4];
@@ -16,12 +21,12 @@ void UpdatePadData(void) {
         u16 keys = Link_GetPlayerKeys(i);
         u16 old;
         int changed;
-        if ((keys & 0x30) == 0x30)
-            keys &= ~0x30;
-        if ((keys & 0xc0) == 0xc0)
-            keys &= ~0xc0;
+        if ((keys & PAD_KEYS_LEFT_RIGHT) == PAD_KEYS_LEFT_RIGHT)
+            keys &= ~PAD_KEYS_LEFT_RIGHT;
+        if ((keys & PAD_KEYS_UP_DOWN) == PAD_KEYS_UP_DOWN)
+            keys &= ~PAD_KEYS_UP_DOWN;
         /* L+R+START+SELECT: the soft reset combo (SoftReset.cpp). */
-        if (keys == 0x30c)
+        if (keys == PAD_SOFT_RESET_COMBO)
             gSoftResetComboPressed = 1;
         old = gPreviousKeys[i];
         changed = keys ^ old;

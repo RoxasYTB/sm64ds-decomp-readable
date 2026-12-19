@@ -1,6 +1,22 @@
 #ifndef FBASE_C_H
 #define FBASE_C_H
 
+/* fBase_c.pauseFlags (see the field). */
+#define FBASE_PAUSE_CHILDREN 0x01
+#define FBASE_PAUSED         0x02 /* effective: BeforeBehavior skips the tick */
+#define FBASE_HIDE_CHILDREN  0x04
+#define FBASE_HIDDEN         0x08 /* effective: BeforeRender skips the draw */
+/* fBase_c.aliveState. */
+#define FBASE_STATE_PENDING  0
+#define FBASE_STATE_ALIVE    1
+#define FBASE_STATE_DYING    2
+/* What Process hands the after hook: the before hook refused, the action
+   returned 0, 1 or -1. */
+#define FBASE_PROCESS_SKIPPED  0
+#define FBASE_PROCESS_NOT_DONE 1
+#define FBASE_PROCESS_SUCCESS  2
+#define FBASE_PROCESS_ERROR    3
+
 #include "types.h"
 
 /* The root of the actor hierarchy. Its code is one contiguous run in arm9,

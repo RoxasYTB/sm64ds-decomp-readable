@@ -171,7 +171,7 @@ extern dBgPc gKcScratchPc;
             s32 fh;                                                                \
             if (cls != 0)                                                          \
                 continue;                                                          \
-            if (((const dBgCh_SphCrr &)sphere).flags & 0x20)                       \
+            if (((const dBgCh_SphCrr &)sphere).flags & SPHCRR_RISING)              \
                 continue;                                                          \
             dh = (d) >> 4;                                                         \
             fh = faceDot >> 4;                                                     \
@@ -783,7 +783,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                     v31:  VERTEX_BLOCK(nn, nnh, den31, en3, en1, dot3, dot1)
 
                     vtail:
-                        if (sphere.flags & 0x40)
+                        if (sphere.flags & SPHCRR_WATER_TRACK)
                             v = z154;
                         else
                             v = k1;
@@ -877,22 +877,22 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                             contactKind = k1;
 
                         ((dBgPi &)sphere).RecordHit(triID, &gKcScratchPc.surface);
-                        sphere.flags |= 1;
+                        sphere.flags |= SPHCRR_HIT;
 
                         if (cls == 0) {
-                            if (!(sphere.flags & 4)) {
+                            if (!(sphere.flags & SPHCRR_FLOOR)) {
                                 sphere.RecordFloorHit(triID, &gKcScratchPc.surface);
-                                hitFlags |= 1;
+                                hitFlags |= BGW_HIT_FLOOR;
                             }
                             hitFlags2 = k1;
-                            sphere.flags |= 4;
+                            sphere.flags |= SPHCRR_FLOOR;
                             WIDEN_PUSH_OUT(loPY, hiPY, sn.y)
                             if (sn.y > sphere.mFloorNormal.y)
                                 sphere.SetFloorNormal((const s32 *)&sn);
                         } else if (cls == 1) {
-                            sphere.flags |= 8;
+                            sphere.flags |= SPHCRR_WALL;
                             sphere.RecordWallHit(triID, &gKcScratchPc.surface);
-                            hitFlags |= 2;
+                            hitFlags |= BGW_HIT_WALL;
                             if (contactKind == 1) {
                                 WIDEN_PUSH_OUT(loPX, hiPX, sn.x)
                                 WIDEN_PUSH_OUT(loPZ, hiPZ, sn.z)
@@ -902,9 +902,9 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                                 WIDEN_PUSH_OUT(loPZ, hiPZ, sn.z)
                             }
                         } else {
-                            sphere.flags |= 0x10;
+                            sphere.flags |= SPHCRR_UNDERSIDE;
                             sphere.RecordUnderHit(triID, &gKcScratchPc.surface);
-                            hitFlags |= 4;
+                            hitFlags |= BGW_HIT_UNDER;
                             WIDEN_PUSH_OUT(loPX, hiPX, sn.x)
                             WIDEN_PUSH_OUT(loPY, hiPY, sn.y)
                             WIDEN_PUSH_OUT(loPZ, hiPZ, sn.z)

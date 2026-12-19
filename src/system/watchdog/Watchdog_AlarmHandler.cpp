@@ -19,7 +19,7 @@ extern "C" void Watchdog_AlarmHandler(void *arg) {
         if ((unsigned int)((rest << 6) / 33514) != 0)
             SetAlarmIfAvailable(&w->alarm, rest, Watchdog_AlarmHandler, w);
     } else {
-        if (GetLinkStatus(0x2000) == 0)
+        if (GetLinkStatus(LINK_STATUS_BUSY) == 0)
             FatalSpin::SpinOnCrashScreen();
     }
 }

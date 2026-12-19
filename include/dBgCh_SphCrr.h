@@ -10,6 +10,14 @@
  */
 #ifndef DBGCH_SPHCRR_H
 #define DBGCH_SPHCRR_H
+
+/* dBgCh_SphCrr.flags, the query's result bits. */
+#define SPHCRR_HIT         0x01 /* any hit */
+#define SPHCRR_FLOOR       0x04
+#define SPHCRR_WALL        0x08
+#define SPHCRR_UNDERSIDE   0x10 /* hit from underneath */
+#define SPHCRR_RISING      0x20 /* the actor moved up this frame */
+#define SPHCRR_WATER_TRACK 0x40
 #include "types.h"
 #include "dBgPi.h"
 

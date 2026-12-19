@@ -16,6 +16,35 @@
 #include "Link.h"
 #include "private/watchdog_alarm.h"
 #include "fManager_c.h"
+#include "sound_data.h"
+
+/* gLidState: closing the lid mutes, dims, plays the sleep sound, then sleeps;
+   opening wakes, plays the wake sound and unmutes after a settle time. */
+#define LID_OPEN          0
+#define LID_CLOSING       1 /* backlights off; the sleep sound after gLidTimer */
+#define LID_CLOSED        2 /* the sound plays out, then sleep */
+#define LID_ASLEEP        3
+#define LID_WAKING        4 /* until the LCDs are back on */
+#define LID_OPENED        5 /* the wake sound after gLidTimer */
+#define LID_SETTLING      6 /* then sound comes back */
+#define LID_SCREENS_FORCED_ON 7 /* TurnScreensBackOn, for the link error loop */
+/* gLidTimer loads, in frames. */
+#define LID_SOUND_FRAMES_CHILD  60  /* a download-play child's shorter sounds */
+#define LID_SLEEP_SOUND_FRAMES  120
+#define LID_WAKE_SOUND_FRAMES   180
+
+/* gMainLoopStep: the step of RunMainLoop under way. */
+#define MAIN_LOOP_STEP_BEGIN_FRAME   2
+#define MAIN_LOOP_STEP_SPAWN_SCENE   3
+#define MAIN_LOOP_STEP_MANAGERS      4
+#define MAIN_LOOP_STEP_GRAPH         5
+#define MAIN_LOOP_STEP_SWAP          6
+#define MAIN_LOOP_STEP_WAIT_FRAME    7
+#define MAIN_LOOP_STEP_SOUND         9
+#define MAIN_LOOP_STEP_LID           0xb
+#define MAIN_LOOP_STEP_LINK          0x15
+#define MAIN_LOOP_STEP_TOUCH         0x16
+#define MAIN_LOOP_STEP_PAD           0x17
 
 extern int gMainLoopStep;
 extern unsigned char gHeldKeysHistoryIndex;
@@ -124,44 +153,44 @@ void UpdateLidState(void) {
     closed = PAD_DetectFold();
     t = gSessionState;
     delta = gFrameStep;
-    /* materialized compare kept: if (t == 6) or an inline predicate drops 3 insns */
-    t = t == 6;
+    /* materialized compare kept: if (t == SESSION_CONNECTION_ERROR) or an inline predicate drops 3 insns */
+    t = t == SESSION_CONNECTION_ERROR;
     if (t != false)
         gLidSoundsEnabled = 0;
-    if (gLidState == 0) {
+    if (gLidState == LID_OPEN) {
         if (closed != 0) {
             if (gSoundInitialized != 0) {
                 gSoundMuted = 1;
                 TurnBacklightsOffForLid();
-                gLidState = 1;
+                gLidState = LID_CLOSING;
             }
         }
     }
-    if (gLidState == 1) {
+    if (gLidState == LID_CLOSING) {
         short tv = gLidTimer;
         if (tv <= 0) {
             if (gLidSoundsEnabled != 0) {
                 int arg;
                 if (Link_IsNotHost() != 0) {
-                    gLidTimer = 60;
-                    arg = 0x44;
+                    gLidTimer = LID_SOUND_FRAMES_CHILD;
+                    arg = NCS_SE_SYS_SLEEP_IN_CHILD;
                 } else {
-                    gLidTimer = 120;
-                    arg = 0x10;
+                    gLidTimer = LID_SLEEP_SOUND_FRAMES;
+                    arg = NCS_SE_SYS_SLEEP_IN;
                 }
                 Sound_PlayBank2_2D(arg);
             } else {
                 gLidTimer = 0;
             }
-            gLidState = 2;
+            gLidState = LID_CLOSED;
         } else {
             gLidTimer = tv - delta;
         }
     }
-    if (gLidState == 2) {
+    if (gLidState == LID_CLOSED) {
         if (closed == 0) {
             RestoreBacklights();
-            gLidState = 6;
+            gLidState = LID_SETTLING;
         } else {
             short tv = gLidTimer;
             if (tv <= 0) {
@@ -171,57 +200,57 @@ void UpdateLidState(void) {
                 }
                 if (skip != 0)
                     PM_SetLCDPower(PM_LCD_POWER_OFF);
-                gLidState = 3;
+                gLidState = LID_ASLEEP;
             } else {
                 gLidTimer = tv - delta;
             }
         }
     }
-    if (gLidState == 3) {
+    if (gLidState == LID_ASLEEP) {
         if (skip == 0) {
             SleepUntilLidOpens();
-            gLidState = 4;
+            gLidState = LID_WAKING;
         } else {
             if (closed == 0)
-                gLidState = 4;
+                gLidState = LID_WAKING;
         }
     }
-    if (gLidState == 4) {
+    if (gLidState == LID_WAKING) {
         if (PM_GetLCDPower() == PM_LCD_POWER_ON || PM_SetLCDPower(PM_LCD_POWER_ON) == true) {
             if (gSoundAsleepForLid != 0) {
                 Sound_LeaveSleep();
                 gSoundAsleepForLid = 0;
             }
             RestoreBacklights();
-            gLidState = 5;
+            gLidState = LID_OPENED;
             gLidTimer = 1;
         }
     }
-    if (gLidState == 5) {
+    if (gLidState == LID_OPENED) {
         short tv = gLidTimer;
         if (tv <= 0) {
             if (gLidSoundsEnabled != 0) {
                 int arg;
                 if (Link_IsNotHost() != 0) {
-                    gLidTimer = 60;
-                    arg = 0x45;
+                    gLidTimer = LID_SOUND_FRAMES_CHILD;
+                    arg = NCS_SE_SYS_SLEEP_OUT_CHILD;
                 } else {
-                    gLidTimer = 180;
-                    arg = 0x11;
+                    gLidTimer = LID_WAKE_SOUND_FRAMES;
+                    arg = NCS_SE_SYS_SLEEP_OUT;
                 }
                 Sound_PlayBank2_2D(arg);
             } else {
                 gLidTimer = 0;
             }
-            gLidState = 6;
+            gLidState = LID_SETTLING;
         } else {
             gLidTimer = tv - delta;
         }
     }
-    if (gLidState == 6) {
+    if (gLidState == LID_SETTLING) {
         short tv = gLidTimer;
         if (tv <= 0) {
-            gLidState = 0;
+            gLidState = LID_OPEN;
             gSoundMuted = 0;
         } else {
             gLidTimer = tv - delta;
@@ -239,13 +268,13 @@ void TurnScreensBackOn(void) {
         gSoundAsleepForLid = 0;
         WaitForVBlank();
     }
-    gLidState = 7;
+    gLidState = LID_SCREENS_FORCED_ON;
 }
 
 void RunLinkErrorLoop(void) {
     int sl = 0xb4;
-    if (gLidState == 7)
-        gLidState = 0;
+    if (gLidState == LID_SCREENS_FORCED_ON)
+        gLidState = LID_OPEN;
     Watchdog_Suspend(&gWatchdog);
     for (;;) {
         int b = !(gGameMode == 1);
@@ -275,42 +304,42 @@ void RunMainLoop(void) {
     G2S_SetBlendBrightness(0x3f, 0x1f);
     do {
         unsigned short v;
-        gMainLoopStep = 0xb;
+        gMainLoopStep = MAIN_LOOP_STEP_LID;
         UpdateLidState();
-        gMainLoopStep = 2;
+        gMainLoopStep = MAIN_LOOP_STEP_BEGIN_FRAME;
         BeginFrame();
-        gMainLoopStep = 0x16;
+        gMainLoopStep = MAIN_LOOP_STEP_TOUCH;
         UpdateTouchInfo();
-        gMainLoopStep = 0x17;
+        gMainLoopStep = MAIN_LOOP_STEP_PAD;
         UpdatePadData();
         v = gPadData[gActivePlayerSlot].held;
         gHeldKeysHistory[gHeldKeysHistoryIndex] = v;
         gLastHeldKeys = v;
         gHeldKeysHistoryIndex = (gHeldKeysHistoryIndex + 1) & 0x1f;
         UpdateSoftReset();
-        gMainLoopStep = 3;
+        gMainLoopStep = MAIN_LOOP_STEP_SPAWN_SCENE;
         dScene_c::SpawnIfNecessary();
-        gMainLoopStep = 4;
+        gMainLoopStep = MAIN_LOOP_STEP_MANAGERS;
         fManager_c::mainLoop();
-        gMainLoopStep = 5;
+        gMainLoopStep = MAIN_LOOP_STEP_GRAPH;
         RunGraphCallback1();
-        gMainLoopStep = 6;
+        gMainLoopStep = MAIN_LOOP_STEP_SWAP;
         gGlobalTimer = gGlobalTimer + 1;
         OS_DisableIrqMask(OS_IE_V_BLANK);
         SwapBuffers3d();
         gWaitingForFrame = 1;
         OS_EnableIrqMask(OS_IE_V_BLANK);
-        gMainLoopStep = 7;
+        gMainLoopStep = MAIN_LOOP_STEP_WAIT_FRAME;
         WaitForNextFrame();
         gWaitingForFrame = 0;
-        gMainLoopStep = 0x15;
+        gMainLoopStep = MAIN_LOOP_STEP_LINK;
         Link_RunFrame();
         if ((*(int *)(gDebugSettings + 0x108) & 0x10) == 0)
             gVBlanksThisFrame = 0;
-        gMainLoopStep = 9;
+        gMainLoopStep = MAIN_LOOP_STEP_SOUND;
         if (gSoundInitialized != 0)
             Sound_Update();
-        if (gLinkStarted != 0 || GetLinkStatus(0x9d) != 0)
+        if (gLinkStarted != 0 || GetLinkStatus(LINK_STATUS_ERRORS) != 0)
             Session_Update();
     } while (1);
 }
