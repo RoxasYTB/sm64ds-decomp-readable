@@ -606,7 +606,7 @@ void daBmb_c::BeginRespawn() {
 
     mFlags &= ~0x10000000;
     variant = mVariant;
-    if (!(variant < 2 || variant == 5)) {
+    if (!(variant < BMB_VARIANT_INERT || variant == BMB_VARIANT_HOME_BOUND)) {
         KillAndTrackInDeathTable();
         return;
     }

@@ -34,6 +34,7 @@
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_STAR 178
+#define ACTOR_ICE_BLOCK_LL 18
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjBlockL_c_ActorId {
@@ -161,7 +162,7 @@ void daObjBlockL_c::OnKicked(dActor_c &other) {
  * through an unqualified virtual call. */
 void daObjBlockL_c::OnAttacked2(dActor_c &other) {
     if (IsActorID(this, ACTOR_BLOCK_LL)) {
-        if (other.param1 != 2)
+        if (other.param1 != PLAYER_CHAR_WARIO)
             return;
         Kill();
         return;
@@ -182,10 +183,10 @@ void daObjBlockL_c::OnAttacked1(dActor_c &other) {
  * `return;` in this `void` override compiles to the same bytes as the ROM's
  * stub, which never touches r0 either. */
 void daObjBlockL_c::OnGroundPounded(dActor_c &other) {
-    if (other.param1 == 3)
+    if (other.param1 == PLAYER_CHAR_YOSHI)
         return;
     if (IsActorID(this, ACTOR_BLOCK_LL)) {
-        if (other.param1 != 2)
+        if (other.param1 != PLAYER_CHAR_WARIO)
             return;
         Kill();
     } else {
@@ -382,17 +383,17 @@ int daObjBlockL_c::InitResources() {
     u8 idx;
 
     switch (id) {
-    case 0xf:
-    case 0x10:
-    case 0x13:
+    case ACTOR_BLOCK_L:
+    case ACTOR_DP_BLOCK_L:
+    case ACTOR_SW_BLOCK_L:
         mVariant = 0;
         break;
-    case 0x11:
+    case ACTOR_BLOCK_LL:
         mVariant = 1;
         break;
-    case 0x12:
+    case ACTOR_ICE_BLOCK_LL:
         break;
-    case 0x2e:
+    case ACTOR_BK_FUTA:
         mVariant = 2;
         break;
     }
