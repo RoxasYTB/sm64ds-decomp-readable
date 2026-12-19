@@ -55,6 +55,8 @@ enum {
     kBbhSegments = 9,
     kPhaseFrames = 60,
     kAltParam = 0xff,
+    kKindMask = 0xff, /* param1's low byte: the kind */
+    kSoundBank = 3, /* Sound::PlayLong's bank argument */
     kOffScreen = 8,
     kPlayerActorId = 0xbf,
     kFlameSound = 0x180,
@@ -181,7 +183,7 @@ int daObjFlamethrower_c::Behavior() {
     }
 
     if (mActiveFlames != 0) {
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, kFlameSound, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, kSoundBank, kFlameSound, mCamSpacePos, 0);
     }
 
     if ((mFlags & kOffScreen) != 0)
@@ -191,14 +193,14 @@ int daObjFlamethrower_c::Behavior() {
     if (hidden != 0)
         return 1;
 
-    if (((param1 & 0xff) != kAltParam) || (gCurrentSublevel == kBigBoosHaunt))
+    if (((param1 & kKindMask) != kAltParam) || (gCurrentSublevel == kBigBoosHaunt))
         Matrix4x3_FromRotationXYZExt(&mTransform, mAngle.x, mAngle.y, mAngle.z);
 
     if (mActiveFlames != 0) {
         for (i = 0; i < count; i++) {
             if (i == mActiveFlames)
                 break;
-            if (((param1 & 0xff) != kAltParam) || (gCurrentSublevel == kBigBoosHaunt)) {
+            if (((param1 & kKindMask) != kAltParam) || (gCurrentSublevel == kBigBoosHaunt)) {
                 im1 = i - 1;
                 in.x = 0;
                 in.y = 0;
@@ -235,7 +237,7 @@ int daObjFlamethrower_c::Behavior() {
             }
             part = mFlamePositions[i];
             part.y += kParticleLift;
-            if ((param1 & 0xff) != kAltParam) {
+            if ((param1 & kKindMask) != kAltParam) {
                 ang = sFlamethrowerSegmentScales[i];
                 Particle::System::NewFlamethrowerBlueA(part.x, part.y, part.z, ang, 0);
                 Particle::System::NewFlamethrowerBlueB(part.x, part.y, part.z, ang,

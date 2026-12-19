@@ -31,6 +31,8 @@
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+#define MFLAG_SPAT_OUT 0x80000 /* let out of Yoshi's mouth (ACTOR_FLAG_SPAT_OUT) */
 
 
 /* Actor IDs, named after the ROM debug name of their profile. */
@@ -123,7 +125,7 @@ int daObjFire_c::Behavior() {
     mPos.x = mFlamePos.x;
     mPos.y = mFlamePos.y;
     mPos.z = mFlamePos.z;
-    mFlags &= ~0xc0000;
+    mFlags &= ~(MFLAG_YOSHI_MOUTH_B | MFLAG_SPAT_OUT);
 
     if (IsBlueFlame(this))
         Particle::System::NewBlueFlame(pos.x, pos.y, pos.z);
