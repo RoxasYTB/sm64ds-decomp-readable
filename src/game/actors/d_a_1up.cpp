@@ -93,6 +93,12 @@
 #include "math/MtxStack.h"
 #include "Sublevel.h"
 
+/* da1up_c::mState: shared by the per-type update functions (0 waits or starts, 1 moves, 2 has stopped and counts down, 3 is the pop-out arc of the hidden types). */
+#define STATE_START 0
+#define STATE_MOVE 1
+#define STATE_STOPPED 2
+#define STATE_POP_OUT 3
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
@@ -532,17 +538,17 @@ void da1up_c::UpdateFallThenWait() {
 
     UpdatePhysics();
     switch (mState) {
-    case 0:
+    case STATE_START:
         Sound::PlayBank3(SND3_UNK_69, mCamSpacePos);
         mState += 1;
         break;
-    case 1:
+    case STATE_MOVE:
         if (mWithMeshClsn.IsOnGround() != 0) {
             mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
             mState += 1;
         }
         break;
-    case 2:
+    case STATE_STOPPED:
         CollectOnTouch();
         break;
     }
@@ -566,7 +572,7 @@ void da1up_c::UpdateRiseThenPopOut() {
         return;
     mPos.y = mSpawnPos.y + 0x64000;
     mMushroomType = 0;
-    mState = 0;
+    mState = STATE_START;
     mStateTimer = 0xffff;
     mStateFrames = 0xffff;
 }
@@ -630,25 +636,25 @@ void da1up_c::UpdateTriggerFor7() {
 void da1up_c::UpdateHiddenChase() {
 
     switch (mState) {
-    case 0:
+    case STATE_START:
       mShown = 0;
       if (mUnlockCount != 0)
         return;
 
       mSpeed.y = 0x28000;
-      mState = 3;
+      mState = STATE_POP_OUT;
       mShown = 1;
       OpenToYoshiTongue();
       Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
       mFlags &= ~ACTOR_FLAG_CLIP_TEST;
       return;
 
-    case 1:
+    case STATE_MOVE:
         SteerTowardPlayer();
         UpdatePhysics();
         return;
 
-    case 3:
+    case STATE_POP_OUT:
         UpdatePhysics();
         if (mStateTimer > 17)
             UpdateTrailEffect();
@@ -657,7 +663,7 @@ void da1up_c::UpdateHiddenChase() {
             return;
 
         mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
-        mState = 1;
+        mState = STATE_MOVE;
         mVertAccel = 0;
         mHorzSpeed = 0xa000;
         return;
@@ -695,28 +701,28 @@ void da1up_c::UpdateTriggerFor5() {
 void da1up_c::UpdateHiddenFlee() {
 
     switch (mState) {
-    case 0:
+    case STATE_START:
         mShown = 0;
         if (mUnlockCount != 0)
             return;
         mSpeed.y = 0x28000;
-        mState = 3;
+        mState = STATE_POP_OUT;
         mShown = 1;
         OpenToYoshiTongue();
         Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
         mFlags &= ~ACTOR_FLAG_CLIP_TEST;
         return;
-    case 1:
+    case STATE_MOVE:
         UpdatePhysics();
         WalkAwayFromPlayer();
         UpdateTrailEffect();
         return;
-    case 2:
+    case STATE_STOPPED:
         UpdatePhysics();
         CollectOnTouch();
         UpdateExpiryCountdown(0x1e);
         return;
-    case 3:
+    case STATE_POP_OUT:
         UpdatePhysics();
         if (mStateTimer > 17) {
             UpdateTrailEffect();
@@ -725,7 +731,7 @@ void da1up_c::UpdateHiddenFlee() {
         if (mStateTimer != 37)
             return;
         mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
-        mState = 1;
+        mState = STATE_MOVE;
         mHorzSpeed = 0x8000;
         return;
     }
@@ -743,18 +749,18 @@ void da1up_c::UpdateHiddenFlee() {
 void da1up_c::UpdateWaitThenFaceAway() {
 
     switch (mState) {
-    case 0:
+    case STATE_START:
         if (IsPlayerInRange(0x3e8)) {
             mSpeed.y = 0x28000;
-            mState = 1;
+            mState = STATE_MOVE;
         }
         break;
-    case 1:
+    case STATE_MOVE:
         UpdatePhysics();
         WalkAwayFromPlayer();
         UpdateTrailEffect();
         break;
-    case 2:
+    case STATE_STOPPED:
         UpdatePhysics();
         CollectOnTouch();
         UpdateExpiryCountdown(0x1e);
@@ -790,7 +796,7 @@ void da1up_c::AccelerateOnGround() {
         mHorzSpeed = 0x28000;
     }
     if (IsPlayerInRange(0x1388) == 0) {
-        mState = 2;
+        mState = STATE_STOPPED;
     }
 }
 
@@ -802,7 +808,7 @@ void da1up_c::AccelerateOnGround() {
    (-0x4000) and goes to state 1. State 1: AccelerateOnGround. State 2: the
    expiry countdown (30 frames, then 40 blinking, then removed). Every frame ends with the touch check and the trail effect. */
 void da1up_c::UpdateWaitThenAccelerate() {
-    if (mState != 0) {
+    if (mState != STATE_START) {
         Vector3 speed;
         speed.x = mSpeed.x;
         speed.y = mSpeed.y;
@@ -813,17 +819,17 @@ void da1up_c::UpdateWaitThenAccelerate() {
     }
 
     switch (mState) {
-    case 0:
+    case STATE_START:
         UpdateShown(0xbb8);
         if (IsPlayerInRange(0x3e8)) {
             mVertAccel = -0x4000;
-            mState = 1;
+            mState = STATE_MOVE;
         }
         break;
-    case 1:
+    case STATE_MOVE:
         AccelerateOnGround();
         break;
-    case 2:
+    case STATE_STOPPED:
         UpdateExpiryCountdown(0x1e);
         break;
     }
@@ -844,9 +850,9 @@ void da1up_c::WalkAwayFromPlayer() {
     }
     CollectOnTouch();
     if (mWithMeshClsn.IsOnWall())
-        mState = 2;
+        mState = STATE_STOPPED;
     if (IsPlayerInRange(0xbb8) == 0)
-        mState = 2;
+        mState = STATE_STOPPED;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -860,21 +866,21 @@ void da1up_c::UpdatePopOutFlee() {
 
     UpdatePhysics();
     switch (mState) {
-    case 0:
+    case STATE_START:
         if (mStateTimer == 0) {
             Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
         }
         UpdateLaunchArc();
         if (mStateTimer == 37) {
             mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
-            mState = 1;
+            mState = STATE_MOVE;
             mHorzSpeed = 0x8000;
         }
         break;
-    case 1:
+    case STATE_MOVE:
         WalkAwayFromPlayer();
         break;
-    case 2:
+    case STATE_STOPPED:
         UpdateExpiryCountdown(0x1e);
         CollectOnTouch();
         break;
@@ -894,22 +900,22 @@ void da1up_c::UpdatePopOutDrift() {
 
     UpdatePhysics();
     switch (mState) {
-    case 0:
+    case STATE_START:
         if (mStateTimer == 0)
             Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
         UpdateLaunchArc();
         if (mStateTimer != 37)
             break;
         mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
-        mState = 1;
+        mState = STATE_MOVE;
         mHorzSpeed = 0x2000;
         break;
-    case 1:
+    case STATE_MOVE:
         if (mStateTimer > 300)
-            mState = 2;
+            mState = STATE_STOPPED;
         CollectOnTouch();
         break;
-    case 2:
+    case STATE_STOPPED:
         UpdateExpiryCountdown(0x1e);
         CollectOnTouch();
         break;
@@ -1072,7 +1078,7 @@ int da1up_c::InitResources() {
         }
     }
 
-    mState = 0;
+    mState = STATE_START;
     if (sCollisionEnabledByType[mMushroomType] == 0) {
         mdCcAc_c.flags |= CC_FLAGS_DISABLED;
     }

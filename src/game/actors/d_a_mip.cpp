@@ -53,6 +53,20 @@ enum daMip_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* daMip_c::mActionStep in StateCaughtMain. */
+#define CAUGHT_STEP_MESSAGE 0
+#define CAUGHT_STEP_WAIT_TALK_END 1
+
+/* daMip_c::mActionStep in StateFleeMain. */
+#define FLEE_STEP_RUN 0
+#define FLEE_STEP_JUMP_OFF_WALL 1
+
+/* daMip_c::mActionStep in StateIdleMain. */
+#define IDLE_STEP_WAIT 0
+#define IDLE_STEP_RUN_START 1
+#define IDLE_STEP_RUN 2
+#define IDLE_STEP_RUN_END 3
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
@@ -417,7 +431,7 @@ int daMip_c::StateCaughtMain()
         return 1;
     }
 
-    if (mActionStep == 0) {
+    if (mActionStep == CAUGHT_STEP_MESSAGE) {
         {
             const Vector3 &playerPos = pl->mPos;
             pv = playerPos;
@@ -494,7 +508,7 @@ int daMip_c::StateCaughtMain()
 
             pos.y += 0x64000;
             if (pl->ShowMessage(*this, msg, &pos, 0, 0) == 1) {
-                mActionStep = 1;
+                mActionStep = CAUGHT_STEP_WAIT_TALK_END;
                 if (soundId != 0)
                     PlayBank3SoundAtPosition(soundId, &mCamSpacePos);
             }
@@ -502,7 +516,7 @@ int daMip_c::StateCaughtMain()
         }
     }
 
-    if (mActionStep != 1)
+    if (mActionStep != CAUGHT_STEP_WAIT_TALK_END)
         return 1;
 
     if (pl->GetTalkState() != PLAYER_TALK_NONE) {
@@ -578,7 +592,7 @@ int daMip_c::StateCaughtInit()
 {
     extern AnimFile gMipHoldAnimationFile;
 
-    mActionStep = 0;
+    mActionStep = CAUGHT_STEP_MESSAGE;
     mHorzSpeed = 0;
     mdCcAc_c.radius = 0x28000;
     mAnmModel.SetAnim((BCA_File *)gMipHoldAnimationFile.filePtr, 0, 0x1000, 0);
@@ -696,10 +710,10 @@ int daMip_c::StateFleeMain() {
             if (mSpeed.y > 0) {
                 mPos.y = ysave;
             }
-            if (mActionStep == 0) {
+            if (mActionStep == FLEE_STEP_RUN) {
                 if (mWithMeshClsn.IsOnWall() != 0) {
                     mSpeed.y = 0xa000;
-                    mActionStep = 1;
+                    mActionStep = FLEE_STEP_JUMP_OFF_WALL;
                 }
             }
         }
@@ -718,7 +732,7 @@ int daMip_c::StateFleeInit()
     int d0;
 
     daPly_c *p = ClosestPlayer();
-    mActionStep = 0;
+    mActionStep = FLEE_STEP_RUN;
     if (p) {
         const Vector3 &playerPos = p->mPos;
         v = playerPos;
@@ -819,29 +833,29 @@ int daMip_c::StateIdleMain()
 
     if (mAnmModel.Finished() != 0) {
         switch (mActionStep) {
-        case 1:
+        case IDLE_STEP_RUN_START:
             mHorzSpeed = 0x4000;
             mAnmModel.SetAnim((BCA_File *)gMipRunAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             (mActionStep)++;
             break;
-        case 2:
+        case IDLE_STEP_RUN:
             mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
             mHorzSpeed = 0;
             (mActionStep)++;
             break;
-        case 3:
+        case IDLE_STEP_RUN_END:
             mStateTimer = (s16)((r & 0x1f) + 30);
             mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
-            mActionStep = 0;
+            mActionStep = IDLE_STEP_WAIT;
             break;
         }
     }
 
-    if (mActionStep == 0 && mStateTimer == 0) {
+    if (mActionStep == IDLE_STEP_WAIT && mStateTimer == 0) {
         mTargetAngY = Vec3_HorzAngle(&mPos, &mIdlePos);
         mTargetAngY += 0x1800 - ((r & 3) << 12);
         mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-        mActionStep = 1;
+        mActionStep = IDLE_STEP_RUN_START;
     }
 
     ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, 0x500, 0x500);
@@ -854,7 +868,7 @@ int daMip_c::StateIdleInit()
 
     mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
     mIdlePos = mPos;
-    mActionStep = 0;
+    mActionStep = IDLE_STEP_WAIT;
     mStateTimer = 0;
     return 1;
 }

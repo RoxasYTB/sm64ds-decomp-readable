@@ -81,6 +81,26 @@ enum d_a_btn_AssetId {
 #include "player_talk_ids.h"
 #include "enemy_death_ids.h"
 
+/* daBtn_c::mSubState in UpdateWaiting (the king's greeting). */
+#define INTRO_STEP_WAIT_PLAYER 0
+#define INTRO_STEP_TURN_TO_PLAYER 1
+#define INTRO_STEP_TALK 2
+#define INTRO_STEP_WAIT_MSG_OPEN 3
+#define INTRO_STEP_WAIT_MSG_CLOSE 4
+#define INTRO_STEP_WAIT_TALK_END 5
+#define INTRO_STEP_START_WALKING 6
+
+/* daBtn_c::mSubState while lying flat (state 6): below LIE_STEP_HURT_DONE the class's own handler runs. */
+#define LIE_STEP_IDLE 0
+#define LIE_STEP_HURT_DONE 10
+#define LIE_STEP_GET_UP 11
+
+/* daBtn_c::mSubState in UpdateDefeated (king only). */
+#define DEFEAT_STEP_START_TALK 0
+#define DEFEAT_STEP_MESSAGE 1
+#define DEFEAT_STEP_WAIT_TALK_END 2
+#define DEFEAT_STEP_SPAWN_STAR 3
+
 /* daBtn_c::mState, the index into sBtnStates. */
 #define STATE_WAITING 0
 #define STATE_WALKING 1
@@ -479,7 +499,7 @@ void daBtn_c::UpdateWaiting() {
         mAnmModel.speed = 0x1000;
 
         switch (mSubState) {
-        case 0:
+        case INTRO_STEP_WAIT_PLAYER:
             if (mNearestDist < 0x190000) {
                 daPly_c *p = mPlayers[mNearestPlayer];
                 if (p->mPos.y >= mPos.y - 0xa000) {
@@ -491,13 +511,13 @@ void daBtn_c::UpdateWaiting() {
             }
             mHitPoints = 3;
             break;
-        case 1:
+        case INTRO_STEP_TURN_TO_PLAYER:
             if (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x800) != 0) {
                 mSubState++;
             }
             mAngle.y = mPrevAngle.y;
             break;
-        case 2:
+        case INTRO_STEP_TALK:
             if (mPlayers[mNearestPlayer]->GetTalkState() == PLAYER_TALK_STARTING) {
                 u16 ang;
                 int y;
@@ -520,12 +540,12 @@ void daBtn_c::UpdateWaiting() {
                 }
             }
             break;
-        case 3:
+        case INTRO_STEP_WAIT_MSG_OPEN:
             if (gMsgBoxOpen != 0) {
                 mSubState++;
             }
             break;
-        case 4:
+        case INTRO_STEP_WAIT_MSG_CLOSE:
             if (gMsgBoxOpen == 0) {
                 Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
                 Sound_SetRange3();
@@ -533,12 +553,12 @@ void daBtn_c::UpdateWaiting() {
                 mSubState++;
             }
             break;
-        case 5:
+        case INTRO_STEP_WAIT_TALK_END:
             if (mPlayers[mNearestPlayer]->GetTalkState() == PLAYER_TALK_NONE) {
                 mSubState++;
             }
             break;
-        case 6:
+        case INTRO_STEP_START_WALKING:
             mState = STATE_KING_WALKING;
             mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
                               0);
@@ -892,7 +912,7 @@ void daBtn_c::OnStoodOn(dActor_c *other) {
     mTouched = 1;
     if (((daPly_c *)other)->IsGroundPounding() != 0) {
         if (mResumePending != 0 && mIsKing != 0) {
-            if (mResumeState == 0)
+            if (mResumeState == STATE_WAITING)
                 return;
         }
         mPounded = 1;
@@ -936,7 +956,7 @@ void daBtn_c::OnStoodOn(dActor_c *other) {
 void daBtn_c::KingOnGround() {
     mAnmModel.Advance();
     mCoinGiven = 0;
-    if (mSubState == 0) {
+    if (mSubState == LIE_STEP_IDLE) {
         if (mPounded != 0) {
             mPounded = 0;
             mHitPoints--;
@@ -969,7 +989,7 @@ void daBtn_c::KingOnGround() {
             }
             return;
         }
-        mSubState = 10;
+        mSubState = LIE_STEP_HURT_DONE;
         mSubTimer = 0;
     }
 }
@@ -983,7 +1003,7 @@ void daBtn_c::OnGround() {
     Vector3 v1;
     Vector3 w1;
     mAnmModel.Advance();
-    if (mSubState == 0) {
+    if (mSubState == LIE_STEP_IDLE) {
         if (mTouched != 0) {
             if (mPounded != 0) {
                 int x = mPos.x;
@@ -1009,7 +1029,7 @@ void daBtn_c::OnGround() {
         }
     } else {
         if (mTouched == 0)
-            mSubState = 0;
+            mSubState = LIE_STEP_IDLE;
     }
 }
 
@@ -1023,7 +1043,7 @@ void daBtn_c::OnGround() {
 void daBtn_c::UpdateGettingUp() {
     u8 st = mSubState;
 
-    if (st < 0xa) {
+    if (st < LIE_STEP_HURT_DONE) {
         mHorzSpeed = 0;
         mPitchSpeed = 0;
         mUnusedPitchWordA = 0;
@@ -1043,7 +1063,7 @@ void daBtn_c::UpdateGettingUp() {
                     return;
             }
             mPlayerSquashed = 0;
-            mSubState = 0xb;
+            mSubState = LIE_STEP_GET_UP;
             mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 2]->filePtr, ANIM_PLAY_ONCE,
                               0x1000, 0);
             mSubTimer = 0;
@@ -1051,7 +1071,7 @@ void daBtn_c::UpdateGettingUp() {
         }
     }
 
-    if (st == 0xa) {
+    if (st == LIE_STEP_HURT_DONE) {
         mAnmModel.Advance();
         mSubTimer++;
         if (mSubTimer <= 30)
@@ -1086,7 +1106,7 @@ void daBtn_c::UpdateGettingUp() {
                 mState = mResumeState;
                 mResumePending = 0;
                 if (mState == STATE_TURNING_BACK)
-                    mResumeState = 0xb;
+                    mResumeState = STATE_KNOCKED_OVER;
                 return;
             }
             if (mIsKing != 0)
@@ -1113,10 +1133,10 @@ void daBtn_c::UpdateGettingUp() {
    off at the class's pace and hand over to state 1 after 42. A hit that
    interrupted this state resumes it where it left off. */
 void daBtn_c::UpdateTurningBack() {
-    if ((unsigned int)(mResumeState - 10) <= 1) {
+    if ((unsigned int)(mResumeState - STATE_WOBBLING) <= 1) {
         mSubState = mSavedSubState;
         mStateTimer = mSavedStateTimer + 1;
-        mResumeState = 7;
+        mResumeState = STATE_TURNING_BACK;
     }
     if (mSubState == 0) {
         mHorzSpeed = 0;
@@ -1152,12 +1172,12 @@ void daBtn_c::UpdateDefeated() {
 
     if (mIsKing != 0) {
         switch (mSubState) {
-        case 0:
+        case DEFEAT_STEP_START_TALK:
             if (mPounder->StartTalk(*this, true) == 0)
                 return;
             mSubState++;
             return;
-        case 1:
+        case DEFEAT_STEP_MESSAGE:
             if (mPounder->GetTalkState() != PLAYER_TALK_STARTING)
                 return;
             {
@@ -1172,12 +1192,12 @@ void daBtn_c::UpdateDefeated() {
                 PlayBank3SoundAt(NCS_SE_SCT_BTK_VOICE, &mCamSpacePos);
             }
             return;
-        case 2:
+        case DEFEAT_STEP_WAIT_TALK_END:
             if (mPounder->GetTalkState() != PLAYER_TALK_NONE)
                 return;
             mSubState++;
             return;
-        case 3:
+        case DEFEAT_STEP_SPAWN_STAR:
             mState = STATE_KING_BEATEN;
             starPos = mPos;
             starPos.y += 0x64000;
@@ -1229,7 +1249,7 @@ void daBtn_c::UpdateWobbling() {
     }
     mState = mResumeState;
     if (mState == STATE_TURNING_BACK)
-        mResumeState = 10;
+        mResumeState = STATE_WOBBLING;
     mResumePending = 0;
 }
 
@@ -1632,11 +1652,11 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
 
     if (AngleDiff(ang, (s16)(mAngle.y + mBodyYaw)) < 0x3c00) {
         int r1 = mState;
-        if (!(r1 == 1 || r1 == 2 || r1 == 7 || r1 == 0xa)) {
-            if (r1 != 0)
+        if (!(r1 == STATE_WALKING || r1 == STATE_KING_WALKING || r1 == STATE_TURNING_BACK || r1 == STATE_WOBBLING)) {
+            if (r1 != STATE_WAITING)
                 return;
             if (mIsKing != 0) {
-                if (mSubState != 0)
+                if (mSubState != LIE_STEP_IDLE)
                     return;
             }
         }
@@ -1657,11 +1677,11 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
 
     {
         int r1 = mState;
-        if (!(r1 == 1 || r1 == 2 || r1 == 7 || r1 == 0xa)) {
-            if (r1 != 0)
+        if (!(r1 == STATE_WALKING || r1 == STATE_KING_WALKING || r1 == STATE_TURNING_BACK || r1 == STATE_WOBBLING)) {
+            if (r1 != STATE_WAITING)
                 return;
             if (mIsKing != 0) {
-                if (mSubState != 0)
+                if (mSubState != LIE_STEP_IDLE)
                     return;
             }
         }
