@@ -40,6 +40,9 @@
 #include "nitro/pxi/fifo.h"
 #include "nitro/pxi/init.h"
 
+#define PM_DATA_BYTE_MASK 0xff /* the data byte of a command word */
+#define PM_SPIN_100MS 0x332340 /* OS_SpinWait cycles: 100 ms at the 33.5 MHz system clock */
+
 /* The SDK's nitro/types.h spellings; include/types.h has no BOOL. */
 typedef int BOOL;
 #define TRUE 1
@@ -49,11 +52,11 @@ typedef int BOOL;
 /* pm.c's packet builders: a start/end bit pair, the packet's sequence number,
  * then a command and one data byte, or a halfword of data. */
 inline u32 PMi_MakeData1(u32 bit, u32 seq, u32 command, u32 data) {
-    return (bit) | ((seq) << SPI_PXI_INDEX_SHIFT) | ((command) << 8) | ((data) & 0xff);
+    return (bit) | ((seq) << SPI_PXI_INDEX_SHIFT) | ((command) << 8) | ((data) & PM_DATA_BYTE_MASK);
 }
 
 inline u32 PMi_MakeData2(u32 bit, u32 seq, u32 data) {
-    return (bit) | ((seq) << SPI_PXI_INDEX_SHIFT) | ((data) & 0xffff);
+    return (bit) | ((seq) << SPI_PXI_INDEX_SHIFT) | ((data) & 0xffff); // the data field is a halfword
 }
 
 #define PMi_SetCallback(callback, arg)      do {                                        PMi_Work.callback = (callback);         PMi_Work.callbackArg = (arg);       } while (0)
@@ -184,7 +187,7 @@ void PMi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err) {
 
     if (SPI_PXI_COMMAND_PM_REG0VALUE <= command && command <= SPI_PXI_COMMAND_PM_REG3VALUE) {
         int num = (command - SPI_PXI_COMMAND_PM_REG0VALUE);
-        u16 value = (pxiResult & 0xff);
+        u16 value = (pxiResult & SPI_PXI_RESULT_DATA_MASK);
         u16 *buffer = PMi_RegisterBuffer[num].buffer;
 
         if (buffer) {
@@ -429,7 +432,7 @@ void PM_GoSleepMode(PMWakeUpTrigger trigger, PMLogic logic, u16 keyPattern) {
     OS_Halt();
 
     /* 100 ms at the 33.5 MHz system clock. */
-    OS_SpinWait(0x332340);
+    OS_SpinWait(PM_SPIN_100MS);
 
     if (trigger & PM_TRIGGER_CARD) {
         if (REG_IF & OS_IE_CARD_IREQ) {

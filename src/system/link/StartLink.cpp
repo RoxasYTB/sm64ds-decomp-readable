@@ -96,24 +96,30 @@ extern void OS_GetOwnerInfo(unsigned char *dst);
 extern "C" void Link_Init(void *a, const void *b);
 extern "C" int Link_GetPresentPlayerCount(void);
 
+#define OWNER_INFO_SIZE    0x50 /* the older SDK OSOwnerInfo, see OS_GetOwnerInfo */
+#define OWNER_LANG_FRENCH  2 /* the owner language byte, NitroSDK OS_LANGUAGE order */
+#define OWNER_LANG_GERMAN  3
+#define OWNER_LANG_ITALIAN 4
+#define OWNER_LANG_SPANISH 5
+
 void StartLink(void)
 {
-    unsigned char buf[0x50];
+    unsigned char buf[OWNER_INFO_SIZE];
     unsigned char saved;
     if (gLinkStarted != 0) return;
     saved = Watchdog_Suspend(&gWatchdog);
     OS_GetOwnerInfo(buf);
     switch (buf[0]) {
-    case 2:
+    case OWNER_LANG_FRENCH:
         Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryFR);
         break;
-    case 3:
+    case OWNER_LANG_GERMAN:
         Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryDE);
         break;
-    case 4:
+    case OWNER_LANG_ITALIAN:
         Link_Init((void *)sLinkParentParam, sDownloadPlayRegistries);
         break;
-    case 5:
+    case OWNER_LANG_SPANISH:
         Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryES);
         break;
     default:
@@ -130,6 +136,7 @@ void StartLink(void)
    defined in InitBacklightAndRandom.cpp, so this declaration is not emitted. */
 extern "C" void RandomState_Seed(int *p, int v);
 #include "LevelRng.h"
+
 
 inline LevelRng::LevelRng() {
     RandomState_Seed(&value, 1);
