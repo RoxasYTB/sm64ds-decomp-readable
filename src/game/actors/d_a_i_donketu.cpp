@@ -35,6 +35,14 @@ enum d_a_i_donketu_AssetId {
 #include "SharedFilePtr.h"
 
 #define I_DONKETU_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+#define I_DONKETU_KILL_MODE 0 /* last argument of UpdateKillByInvincibleChar */
+#define I_DONKETU_KILL_POOFS 2 /* its result that makes it poof and drop its star */
+#define I_DONKETU_STAR_PARAM_FLAG 0x40 /* or-ed into the star's spawnParam */
+#define I_DONKETU_BYTE_MASK 0xff
+#define I_DONKETU_STAR_SPAWN_HOW 4 /* UntrackAndSpawnStar's howToSpawnStar */
+#define I_DONKETU_WINDUP_FRAMES 10 /* mStateTimer values the hold-still branch spans before it resets to 0 */
+#define I_DONKETU_WINDUP_TURN_STEP 0x700 /* TurnTowardPlayer's per-frame step */
+#define I_DONKETU_RUN_FRAMES 36 /* mStateTimer values the run branch spans before it resets to 0 */
 
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define I_DONKETU_STAR_IDX_PARAM_MASK 0xf
@@ -69,16 +77,16 @@ int daIDonketu_c::InitResources() {
  * signatures become falsifiable -- including UntrackAndSpawnStar's `s8 &`, which is
  * why mStarSlot is signed. See the long note on that symbol in dActor_c.h. */
 int daIDonketu_c::Behavior() {
-    int r = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 0);
+    int r = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, I_DONKETU_KILL_MODE);
     if (r != 0) {
-        if (r == 2) {
+        if (r == I_DONKETU_KILL_POOFS) {
             Vector3 v;
             TriplePoofDust();
             v.x = mPos.x;
             v.y = mPos.y;
             v.z = mPos.z;
             v.y = v.y + FX32_CONST(100);
-            UntrackAndSpawnStar(mStarSlot, (mStarIdx | 0x40) & 0xff, v, 4);
+            UntrackAndSpawnStar(mStarSlot, (mStarIdx | I_DONKETU_STAR_PARAM_FLAG) & I_DONKETU_BYTE_MASK, v, I_DONKETU_STAR_SPAWN_HOW);
             MarkForDestruction();
         }
         return 1;
@@ -99,22 +107,22 @@ void daIDonketu_c::UpdateDeathState() {
     pos.y = mPos.y;
     pos.z = mPos.z;
     pos.y += FX32_CONST(100);
-    UntrackAndSpawnStar(mStarSlot, (mStarIdx | 0x40) & 0xff, pos, 4);
+    UntrackAndSpawnStar(mStarSlot, (mStarIdx | I_DONKETU_STAR_PARAM_FLAG) & I_DONKETU_BYTE_MASK, pos, I_DONKETU_STAR_SPAWN_HOW);
 }
 
 /* -------------------------------------------------------------------------- */
 /* daIDonketu_c::UpdateRunState -- vtable slot 31, daOts_c's state-1 hook.
  * Hold still while the wind-up plays out over the first ten frames, then run. */
 void daIDonketu_c::UpdateRunState() {
-    if (mStateTimer < 10) {
+    if (mStateTimer < I_DONKETU_WINDUP_FRAMES) {
         mHorzSpeed = 0;
-        if (TurnTowardPlayer(0x700))
+        if (TurnTowardPlayer(I_DONKETU_WINDUP_TURN_STEP))
             return;
-        if (mStateTimer == 9)
+        if (mStateTimer == I_DONKETU_WINDUP_FRAMES - 1)
             mStateTimer = 0;
     } else {
         mHorzSpeed = FX32_CONST(20);
-        if (mStateTimer > 35)
+        if (mStateTimer > I_DONKETU_RUN_FRAMES - 1)
             mStateTimer = 0;
     }
 }

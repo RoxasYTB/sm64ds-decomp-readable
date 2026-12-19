@@ -26,6 +26,8 @@ enum daObjKm2_Nobiru_c_AssetId { ASSET_KM2_NOBIRU_BMD = 0x0663, ASSET_KM2_NOBIRU
 #include "SharedFilePtr.h"
 #include "math/MtxStack.h"
 
+#define OBJ_KM2_NOBIRU_SCALE_STEP 8 /* fx32 added to or removed from the collider's ScaleY each frame */
+#define OBJ_KM2_NOBIRU_EDGE_TOLERANCE_SHIFT 4 /* SetEdgeToleranceShift argument */
 #pragma defer_codegen off
 
 extern ClsnFile PoleLift_ClsnFile;
@@ -73,11 +75,11 @@ int daObjKm2_Nobiru_c::Behavior() {
      * mCollider.scaleY load makes Behavior differ. */
     s32 scaleY = mCollider.GetScaleY();
     if (mGrowing) {
-        mCollider.SetScaleY(scaleY + 8);
+        mCollider.SetScaleY(scaleY + OBJ_KM2_NOBIRU_SCALE_STEP);
         if (mCollider.GetScaleY() > FX32_CONST(1.0))
             mGrowing = 0;
     } else {
-        mCollider.SetScaleY(scaleY - 8);
+        mCollider.SetScaleY(scaleY - OBJ_KM2_NOBIRU_SCALE_STEP);
         if (mCollider.GetScaleY() < FX32_CONST(0.5))
             mGrowing = 1;
     }
@@ -93,7 +95,7 @@ int daObjKm2_Nobiru_c::InitResources() {
      * mCollider.edgeToleranceShift = 4 store makes InitResources differ. */
     mCollider.SetFile(dBgW_Kc::LoadFile(PoleLift_ClsnFile), mColliderTransform, FX32_CONST(1.0), mAngle.y,
                       sObjKm2NobiruClps);
-    mCollider.SetEdgeToleranceShift(4);
+    mCollider.SetEdgeToleranceShift(OBJ_KM2_NOBIRU_EDGE_TOLERANCE_SHIFT);
     mCollider.tolerantWallEdges = true;
     mCollider.Enable(this);
     mGrowing = 1;

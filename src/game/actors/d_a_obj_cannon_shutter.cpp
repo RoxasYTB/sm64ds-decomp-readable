@@ -159,7 +159,7 @@ int daObjCannonShutter_c::Behavior() {
 
 /* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::Render() {
-    if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP && gCurrentStarId == 1 && (param1 & 0xff) == 1)
+    if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP && gCurrentStarId == 1 && (param1 & 0xff) == 1) /* param1 low byte 1: this shutter is not drawn at the Bob-omb Battlefield cannon in star 1 */
         return 1;
     if (mCannonOpen != 0)
         return 1;

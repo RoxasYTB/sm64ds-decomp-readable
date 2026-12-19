@@ -35,6 +35,7 @@ enum d_a_obj_bk_rotebar_AssetId { ASSET_BK_ROTEBAR_BMD = 0x059b, ASSET_BK_ROTEBA
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_BK_ROTEBAR_CLSN_SCALE 0x199
+#define OBJ_BK_ROTEBAR_HALF_TURN_MASK 0x7fff /* mPrevAngle.y & this is 0 at every half turn, where the bar pauses */
 
 struct KCL_File;
 struct CLPS_Block;
@@ -66,7 +67,7 @@ s32 daObjBk_Rotebar_c::Behavior() {
         mPrevAngle.y += DEG(1.40625);
         mAngle.y = mPrevAngle.y;
         mTurnSound = Sound::PlayLong(mTurnSound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
-        if ((mPrevAngle.y & 0x7fff) == 0)
+        if ((mPrevAngle.y & OBJ_BK_ROTEBAR_HALF_TURN_MASK) == 0)
             mPauseTimer = OBJ_BK_ROTEBAR_BEHAVIOR_PAUSE_TIMER_FRAMES;
     }
 

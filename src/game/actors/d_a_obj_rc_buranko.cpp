@@ -50,6 +50,7 @@ enum d_a_obj_rc_buranko_AssetId { ASSET_RC_BURANKO_BMD = 0x0695, ASSET_RC_BURANK
 #include "dBgW.h"
 #include "math/MtxStack.h"
 
+#define OBJ_RC_BURANKO_SWING_ACCEL 4 /* mSwingVelZ change per frame, always toward angle zero */
 struct KCL_File;
 extern ClsnFile gRcBurankoCollisionFile;  /* the collision KCL  */
 extern ModelFile gRcBurankoModelFile; /* the platform's BMD */
@@ -90,9 +91,9 @@ int daObjRcBuranko_c::Behavior() {
        always pointed back at zero, integrated into the angle. There is no
        damping term, so the swing never decays and never needs re-kicking. */
     if (mAngle.z < 0)
-        mSwingVelZ += 4;
+        mSwingVelZ += OBJ_RC_BURANKO_SWING_ACCEL;
     else
-        mSwingVelZ -= 4;
+        mSwingVelZ -= OBJ_RC_BURANKO_SWING_ACCEL;
 
     mAngle.z += mSwingVelZ;
 

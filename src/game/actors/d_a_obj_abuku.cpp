@@ -35,6 +35,8 @@
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_ABUKU_INIT_RESOURCES_LIFE_TIMER_FRAMES 300
+#define OBJ_ABUKU_DRIFT_DECEL 0x332 /* ApproachLinear step of mDriftSpeed toward 6.0 per frame, fx32 (about 0.2) */
+#define OBJ_ABUKU_HEAL_AMOUNT 0x300 /* daPly_c::Heal amount (a coin heals 0x100) */
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjAbuku_c_ActorId {
@@ -67,14 +69,14 @@ static inline int IsPlayerActor(dActor_c *actor) {
 int daObjAbuku_c::Behavior() {
     mSwayAngle += DEG(5.625);
     mHorzSpeed = FX_MUL(mDriftSpeed, FX_CosIdx((u16)mSwayAngle >> 4));
-    ApproachLinear(mDriftSpeed, FX32_CONST(6), 0x332);
+    ApproachLinear(mDriftSpeed, FX32_CONST(6), OBJ_ABUKU_DRIFT_DECEL);
     UpdatePos((dCc_c *)0);
     unsigned int id = mdCcAc_c.otherOwner;
     if (id) {
         dActor_c *found = dActor_c::FindWithID(id);
         if (found) {
             if (IsPlayerActor(found)) {
-                ((daPly_c *)found)->Heal(0x300);
+                ((daPly_c *)found)->Heal(OBJ_ABUKU_HEAL_AMOUNT);
                 Pop();
             }
         }

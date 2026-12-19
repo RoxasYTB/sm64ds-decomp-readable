@@ -116,6 +116,23 @@ enum daMip_c_AssetId {
 #define MIP_MUSIC_FADE_OUT 0x8777      /* fade argument (fx32, about 8.5) for the end of a catch jingle */
 #define MIP_RABBIT_ID_ALT_VOICE 6      /* mRabbitId whose talk, caught and eaten lines differ from the others */
 #define MIP_ID_UNSET 0xff              /* mPathId / mRabbitId value that means none */
+#define MIP_SAVE_CHOICE_DECLINE 2       /* gMsgChoiceResult when the player turns the save offer down (1 saves) */
+#define MIP_SAVE_STEP_ASK 0             /* mActionStep of the save talk: show the offer */
+#define MIP_SAVE_STEP_CHOOSE 1          /* wait for the player's choice */
+#define MIP_SAVE_STEP_WAIT_SAVED 2      /* wait for the saving message to close */
+#define MIP_GLOW_KEY_PARAM 0x4d         /* spawnParam of the OBJ_MIP_KEY a glowing rabbit hands out */
+#define MIP_NUM_PATH_NODES_TRACKED 2    /* the two path nodes (current and next) the rabbit moves between */
+#define MIP_CARRY_WARIO_ROWS 2          /* rows added to sMipCarryOffsets' index when Wario carries it */
+#define MIP_CARRY_INDEX_MASK 0xff       /* the index is kept to a byte */
+#define MIP_IDLE_RAND_MASK 0x1f         /* random extra frames of the idle wait, 0..31 */
+#define MIP_IDLE_HEADING_BIAS 0x1800    /* angle units (33.75 degrees) added to the heading back toward its idle spot */
+#define MIP_IDLE_HEADING_RAND_MASK 3    /* random 0..3 steps of 0x1000 angle units (22.5 degrees) subtracted from it */
+#define MIP_MIRROR_FLAG_BACK 0x80       /* material flag cleared for the mirrored render and set again after it */
+#define MIP_MIRROR_FLAG_FRONT 0x40      /* material flag set for the mirrored render (x scale -1) and cleared after it */
+#define MIP_GLOW_ODDS_HIGH_YOSHI 0xf    /* high star tier, Yoshi: glows when a random roll masked by this is 0 (1 in 16) */
+#define MIP_GLOW_ODDS_HIGH 7            /* high star tier, other characters: 1 in 8 */
+#define MIP_GLOW_ODDS_LOW_YOSHI 0x1f    /* low star tier, Yoshi: 1 in 32 */
+#define MIP_GLOW_ODDS_LOW 0xf           /* low star tier, other characters: 1 in 16 */
 #define MIP_STARS_GLOW_TIER_HIGH 81    /* NumStars() from which a rabbit may glow most often */
 #define MIP_STARS_GLOW_TIER_LOW 40     /* NumStars() from which a rabbit may glow at all */
 #define MIP_GLOW_PARTICLE 0x10d        /* particle the glowing rabbit emits */
@@ -308,19 +325,19 @@ int daMip_c::StateSaveTalkMain()
 
     state = mActionStep;
     switch (state) {
-    case 0:
+    case MIP_SAVE_STEP_ASK:
         if (player->ShowMessage(*this, MIP_MSG_STATE_SAVE_TALK_MAIN, &vec, 0, 0)) {
             Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
             mActionStep++;
         }
         break;
-    case 1:
+    case MIP_SAVE_STEP_CHOOSE:
         if (gMsgBoxOpen == 0) {
             if (gb == 1) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                 Message::DisplaySaving(MSG_SAVING);
                 mActionStep++;
-            } else if (gb == 2) {
+            } else if (gb == MIP_SAVE_CHOICE_DECLINE) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                 player->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
                 Message::EndTalk();
@@ -328,7 +345,7 @@ int daMip_c::StateSaveTalkMain()
             }
         }
         break;
-    case 2:
+    case MIP_SAVE_STEP_WAIT_SAVED:
         if (gMsgBoxOpen == 0) {
             player->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
             Message::EndTalk();
@@ -442,7 +459,7 @@ int daMip_c::StateReleasedMain()
     cp = ClosestPlayer();
     if (cp != 0) {
         h = cp->mStateFlags;
-        h = (unsigned short)(h & 0x800);
+        h = (unsigned short)(h & PLAYER_SF_HELD_BY_MESSAGE);
         if (h != 0)
             return 1;
     }
@@ -622,7 +639,7 @@ int daMip_c::StateCaughtMain()
         {
             u32 param = mRabbitId;
             if (mIsGlowing != 0) {
-                param = 0x4d;
+                param = MIP_GLOW_KEY_PARAM;
                 MarkGlowingRabbitFound();
             }
             posR.y += FX32_CONST(50);
@@ -817,7 +834,7 @@ int daMip_c::StateFleeInit()
         if (mPathNodeIndex + 1 >= mNumPathNodes)
             indices[1] = 0;
 
-        for (i = 0; i < 2; i++)
+        for (i = 0; i < MIP_NUM_PATH_NODES_TRACKED; i++)
             pathptr.GetNode(nodes[i], indices[i]);
 
         mPathDir = 1;
@@ -881,8 +898,8 @@ int daMip_c::StateIdleMain()
         int t = mRabbitId;
         int cond = 0;
         if (t == MIP_KEY_RABBIT_ID || t == 1 ||
-            (t == 4 && mCharacterId == PLAYER_CHAR_LUIGI) ||
-            (t == 4 && mCharacterId == PLAYER_CHAR_YOSHI)) {
+            (t == 4 && mCharacterId == PLAYER_CHAR_LUIGI) || /* rabbit 4 with Luigi */
+            (t == 4 && mCharacterId == PLAYER_CHAR_YOSHI)) { /* rabbit 4 with Yoshi */
             if (mPos.y + FX32_CONST(100) <= pp.y)
                 cond = 1;
         }
@@ -914,7 +931,7 @@ int daMip_c::StateIdleMain()
             (mActionStep)++;
             break;
         case IDLE_STEP_RUN_END:
-            mStateTimer = (s16)((r & 0x1f) + MIP_STATE_IDLE_MAIN_STATE_TIMER_FRAMES);
+            mStateTimer = (s16)((r & MIP_IDLE_RAND_MASK) + MIP_STATE_IDLE_MAIN_STATE_TIMER_FRAMES);
             mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             mActionStep = IDLE_STEP_WAIT;
             break;
@@ -923,7 +940,7 @@ int daMip_c::StateIdleMain()
 
     if (mActionStep == IDLE_STEP_WAIT && mStateTimer == 0) {
         mTargetAngY = Vec3_HorzAngle(&mPos, &mIdlePos);
-        mTargetAngY += 0x1800 - ((r & 3) << 12);
+        mTargetAngY += MIP_IDLE_HEADING_BIAS - ((r & MIP_IDLE_HEADING_RAND_MASK) << 12);
         mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mActionStep = IDLE_STEP_RUN_START;
     }
@@ -985,7 +1002,7 @@ void daMip_c::UpdateCarriedMatrix()
         idx = 1;
     }
     if (mTalkingPlayer->param1 == PLAYER_CHAR_WARIO) {
-        idx = (idx + 2) & 0xff;
+        idx = (idx + MIP_CARRY_WARIO_ROWS) & MIP_CARRY_INDEX_MASK;
     }
     res = UpdateCarry(*mTalkingPlayer, sMipCarryOffsets[idx]);
     mAnmModel.mat4x3 = *res;
@@ -1092,12 +1109,12 @@ void daMip_c::RenderMirrorImage()
     mAnmModel.mat4x3.t.x = FX32_CONST(1057.5) - mAnmModel.mat4x3.t.x;
     MTX_Scale43_Veneer(&gScratchMtx, -FX32_CONST(1.0), FX32_CONST(1.0), FX32_CONST(1.0));
     MTX_Concat33(&mAnmModel.mat4x3, &gScratchMtx, &mAnmModel.mat4x3);
-    mAnmModel.ClearMaterialFlags(0x80);
-    mAnmModel.SetMaterialFlags(0x40);
+    mAnmModel.ClearMaterialFlags(MIP_MIRROR_FLAG_BACK);
+    mAnmModel.SetMaterialFlags(MIP_MIRROR_FLAG_FRONT);
     mAnmModel.dExtAnmModel_c::Render(&mScale);
     mAnmModel.ApplyOpacity(MIP_OPACITY_FULL, 0);
-    mAnmModel.SetMaterialFlags(0x80);
-    mAnmModel.ClearMaterialFlags(0x40);
+    mAnmModel.SetMaterialFlags(MIP_MIRROR_FLAG_BACK);
+    mAnmModel.ClearMaterialFlags(MIP_MIRROR_FLAG_FRONT);
     mAnmModel.mat4x3 = saved;
 }
 
@@ -1327,8 +1344,8 @@ int daMip_c::InitResources()
             return 0;
     }
 
-    if ((rabbitId == 5 && mCharacterId == PLAYER_CHAR_MARIO) || (rabbitId == 1 && mCharacterId == PLAYER_CHAR_LUIGI) ||
-        (rabbitId == 6 && mCharacterId == PLAYER_CHAR_YOSHI)) {
+    if ((rabbitId == 5 && mCharacterId == PLAYER_CHAR_MARIO) || (rabbitId == 1 && mCharacterId == PLAYER_CHAR_LUIGI) || /* rabbit 5 with Mario, rabbit 1 with Luigi */
+        (rabbitId == MIP_RABBIT_ID_ALT_VOICE && mCharacterId == PLAYER_CHAR_YOSHI)) {
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
             return 0;
     }
@@ -1383,18 +1400,18 @@ int daMip_c::InitResources()
                 u32 rnd = (u32)RandomIntInternal(&gActorRng.value) >> 8;
                 if (NumStars() >= MIP_STARS_GLOW_TIER_HIGH) {
                     if (((daPly_c *)closest)->param1 == PLAYER_CHAR_YOSHI) {
-                        if ((rnd & 0xf) == 0)
+                        if ((rnd & MIP_GLOW_ODDS_HIGH_YOSHI) == 0)
                             mColorVariant = MIP_COLOR_VARIANT_GLOWING;
                     } else {
-                        if ((rnd & 7) == 0)
+                        if ((rnd & MIP_GLOW_ODDS_HIGH) == 0)
                             mColorVariant = MIP_COLOR_VARIANT_GLOWING;
                     }
                 } else if (NumStars() >= MIP_STARS_GLOW_TIER_LOW) {
                     if (((daPly_c *)closest)->param1 == PLAYER_CHAR_YOSHI) {
-                        if ((rnd & 0x1f) == 0)
+                        if ((rnd & MIP_GLOW_ODDS_LOW_YOSHI) == 0)
                             mColorVariant = MIP_COLOR_VARIANT_GLOWING;
                     } else {
-                        if ((rnd & 0xf) == 0)
+                        if ((rnd & MIP_GLOW_ODDS_LOW) == 0)
                             mColorVariant = MIP_COLOR_VARIANT_GLOWING;
                     }
                 }

@@ -36,6 +36,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+#define OBJ_PATH_LIFT_BLINK_FRAMES 0x5a /* while mWaitTimer is below this the lift is drawn every other frame */
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_PATH_LIFT_INIT_RESOURCES_TIMER_FRAMES 180
 
@@ -128,7 +129,7 @@ int daObjPathLift_c::Behavior() {
 
 int daObjPathLift_c::Render() {
     unsigned short h = mWaitTimer;
-    if (h < 0x5a) {
+    if (h < OBJ_PATH_LIFT_BLINK_FRAMES) {
         if (h & 1)
             return 1;
     }

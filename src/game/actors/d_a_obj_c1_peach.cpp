@@ -71,7 +71,7 @@ int daObjC1Peach_c::Behavior()
         mOpacity = 0;
     } else {
         int fraction = FX_Div(distance - FX32_CONST(3060), FX32_CONST(540));
-        int opacity = FX_MUL(fraction, 255);
+        int opacity = FX_MUL(fraction, OBJ_C1_PEACH_OPACITY_FULL);
         mOpacity = (u8)(opacity >> 3);
     }
 

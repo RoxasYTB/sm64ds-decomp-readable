@@ -30,6 +30,8 @@
 #include "private/BTA_File.h"
 #include "SpawnInfo.h"
 
+#define OBJ_MC_WATER_MODEL_ARG_B 0x14 /* SetFile's third argument (opaque scalar) */
+#define OBJ_MC_WATER_NUM_WATERFALLS 7 /* entries in each waterfall position table */
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjMcWater_c_ActorId {
     ACTOR_WATERFALL = 197,
@@ -99,7 +101,7 @@ int daObjMcWater_c::InitResources() {
     }
     {
         BMD_File *bmd = dExtSimpleModel_c::LoadFile(gMcWaterModelFile);
-        mModel.SetFile(bmd, 1, 0x14);
+        mModel.SetFile(bmd, 1, OBJ_MC_WATER_MODEL_ARG_B);
     }
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gMcWaterModelFile.filePtr, sObjMcWaterTexAnim);
     mTexTransformer.SetFile(sObjMcWaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
@@ -153,7 +155,7 @@ void daObjMcWater_c::SpawnWaterfalls() {
     } else {
         vec = (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) ? sMcWaterLoweredWaterfallPositions : sMcWaterWaterfallPositions;
     }
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < OBJ_MC_WATER_NUM_WATERFALLS; i++) {
         dActor_c::Spawn(ACTOR_WATERFALL, 0, vec[i], 0, mAreaId, -1);
     }
 }

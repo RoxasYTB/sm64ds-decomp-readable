@@ -60,6 +60,7 @@ enum daObjEwbIce_c_AssetId {
 #define EWB_ICE_VARIANT_A 0
 #define EWB_ICE_VARIANT_B 1
 #define EWB_ICE_VARIANT_C 2
+#define EWB_ICE_SLOT_STRIDE 0xc /* bytes between the Vector3 slots indexed by mSpawnIndex */
 
 struct CLPS_Block;
 
@@ -249,14 +250,14 @@ int daObjEwbIce_c::StateReport_Update() {
                 mBossID = ((dActor_c *)boss)->uniqueID;
                 break;
             case ACTOR_EWB_ICE_B: {
-                char *slot = boss + mSpawnIndex * 0xc;
+                char *slot = boss + mSpawnIndex * EWB_ICE_SLOT_STRIDE;
                 ((daKing_Donketu_c *)slot)->mWaypointsA[0].x = mPos.x;
                 ((daKing_Donketu_c *)slot)->mWaypointsA[0].y = mPos.y;
                 ((daKing_Donketu_c *)slot)->mWaypointsA[0].z = mPos.z;
                 break;
             }
             case ACTOR_EWB_ICE_C: {
-                char *slot = boss + mSpawnIndex * 0xc;
+                char *slot = boss + mSpawnIndex * EWB_ICE_SLOT_STRIDE;
                 ((daKing_Donketu_c *)slot)->mWaypointsB[0].x = mPos.x;
                 ((daKing_Donketu_c *)slot)->mWaypointsB[0].y = mPos.y;
                 ((daKing_Donketu_c *)slot)->mWaypointsB[0].z = mPos.z;

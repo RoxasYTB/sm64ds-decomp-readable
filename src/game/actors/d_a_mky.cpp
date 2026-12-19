@@ -37,6 +37,26 @@
 #define MKY_PATH_ID_MASK 0xff        /* param1 low byte: path id */
 #define MKY_CAGE_PUSH_STEP 0x400     /* mCagePushProgress gained per frame while he pushes the cage */
 #define MKY_CAGE_PUSH_END 0x17ffd    /* mCagePushProgress at which the push is over */
+#define MKY_RUN_STEP_FRAME_A 0xa /* run animation frames that play the footstep sound */
+#define MKY_RUN_STEP_FRAME_B 0xc
+#define MKY_WAIT1_SCRATCH_FRAME_A 7 /* wait animation 1 frames that play the scratch sound */
+#define MKY_WAIT1_SCRATCH_FRAME_B 0x28
+#define MKY_WAIT3_VOICE_FRAME 8 /* wait animation 3 frame that plays the voice */
+#define MKY_ANIM_IDX_WRAP 0xb /* mAnimIdx wraps to 0 at this value */
+#define MKY_TURN_DIV 2 /* UpdateAngle divisor of his turn toward the next path node */
+#define MKY_CARRY_WARIO_ROWS 2 /* rows added to sMkyCarryOffsets' index when Wario carries him */
+#define MKY_CARRY_INDEX_MASK 0xff /* the index is kept to a byte */
+#define MKY_CAP_PITCH (-0x3f00) /* pitch of the cap on his head, angle units (about -89 degrees) */
+#define MKY_HEAD_JOINT 5 /* the head joint of mAnmModel */
+#define MKY_PUSH_VEC_Y 0x77a /* y of the local vector set at the top of St_PushCage_Main (fx32, about 0.47) */
+#define MKY_PUSH_VEC_Z 0x501 /* its z (fx32, about 0.31) */
+#define MKY_CAGE_FACING_YAW (-0x1fb2) /* yaw he turns to before pushing the cage, angle units (about -45 degrees) */
+#define MKY_NO_CLSN_ID 0xffffffff /* GetClsnID result when the sphere touched nothing */
+#define MKY_CHOICE_DECLINE 2 /* gMsgChoiceResult for the second answer */
+#define MKY_CAP_TYPE_TOUCH_WAIT 2 /* OBJ_MARIO_CAP type 2: waits for a touch */
+#define MKY_CAP_TYPE_SLIDE_TIMED 5 /* OBJ_MARIO_CAP type 5: slides, then times out */
+#define MKY_TALK_CAMERA_FLAG_3 2 /* ShowMessage's camera argument: the player calls the camera's SetFlag_3 */
+#define MKY_NUM_PLAYABLE_CAP_OWNERS 3 /* characters with a cap: Mario, Luigi, Wario */
 
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define MKY_NUM_MONKEY_ANIM_FILES 10
@@ -242,14 +262,14 @@ void daMky_c::PlayRunFootstepSound() {
     if (!IsPlayingAnim(this, gMonkeyRunAnimationFile))
         return;
     int v = (short)((unsigned int)this->mAnmModel.currFrame << 4 >> 16);
-    if (v == 0xa || v == 0xc)
+    if (v == MKY_RUN_STEP_FRAME_A || v == MKY_RUN_STEP_FRAME_B)
         PlayBank3SoundAt(NCS_SE_SCT_UKY_RUNNING, &this->mCamSpacePos);
 }
 void daMky_c::PlayIdleSounds() {
     int frame = (short)(((unsigned)(this->mAnmModel.currFrame << 4)) >> 16);
 
     if (IsPlayingAnim(this, gMonkeyWait1AnimationFile)) {
-        if (frame == 7 || frame == 0x28)
+        if (frame == MKY_WAIT1_SCRATCH_FRAME_A || frame == MKY_WAIT1_SCRATCH_FRAME_B)
             PlayBank3SoundAt(NCS_SE_SCT_UKY_SCRATCH, &this->mCamSpacePos);
     } else if (IsPlayingAnim(this, gMonkeyWait2AnimationFile)) {
         if (frame == 1) {
@@ -257,7 +277,7 @@ void daMky_c::PlayIdleSounds() {
             PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE1, &this->mCamSpacePos);
         }
     } else if (IsPlayingAnim(this, gMonkeyWait3AnimationFile)) {
-        if (frame == 8)
+        if (frame == MKY_WAIT3_VOICE_FRAME)
             PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE2, &this->mCamSpacePos);
     }
 }
@@ -273,7 +293,7 @@ int daMky_c::CycleIdleAnimation() {
             this->mAnmModel.speed = FX32_ONE;
             this->mAnimIdx++;
         }
-        if (this->mAnimIdx >= 0xb)
+        if (this->mAnimIdx >= MKY_ANIM_IDX_WRAP)
             this->mAnimIdx = 0;
         return 1;
     }
@@ -290,7 +310,7 @@ int daMky_c::FollowPath() {
   mPathPtr.GetNode(v, mPathNode);
   d = Vec3_HorzDist(&this->mPos, &v);
   ang = Vec3_HorzAngle(&this->mPos, &v);
-  UpdateAngle(this->mAngle.y, ang, 2, DEG(5.625));
+  UpdateAngle(this->mAngle.y, ang, MKY_TURN_DIV, DEG(5.625));
   this->mPrevAngle.y = this->mAngle.y;
   if (d < this->mHorzSpeed) {
       n = mPathPtr.NumNodes();
@@ -429,7 +449,7 @@ void daMky_c::UpdateModelAndCap() {
             idx = 1;
         }
         if (this->mPlayer->param1 == PLAYER_CHAR_WARIO) {
-            idx = (idx + 2) & 0xff;
+            idx = (idx + MKY_CARRY_WARIO_ROWS) & MKY_CARRY_INDEX_MASK;
         }
         res = UpdateCarry(*this->mPlayer, sMkyCarryOffsets[idx].offset);
         mAnmModel.mat4x3 = *res;
@@ -451,12 +471,12 @@ void daMky_c::UpdateModelAndCap() {
     obj = dActor_c::FindWithID(id);
 
     trans = Vector3(FX32_CONST(0.625), 0, -FX32_CONST(2.9375));
-    rot.x = -0x3f00;
+    rot.x = MKY_CAP_PITCH;
     rot.y = 0;
     rot.z = -FX32_CONST(4);
 
     MtxStack::copy(mAnmModel.mat4x3);
-    MtxStack::concat(mAnmModel.data.transforms[5]);
+    MtxStack::concat(mAnmModel.data.transforms[MKY_HEAD_JOINT]);
     MtxStack::transM(trans);
     MtxStack::XYZrotM(rot.x, rot.y, rot.z);
     mCapMtx = MtxStack::get();
@@ -547,8 +567,8 @@ int daMky_c::St_PushCage_Main() {
     daPly_c *player = this->ClosestPlayer();
     Vector3 v;
     v.x = FX32_CONST(0.594);
-    v.y = 0x77a;
-    v.z = 0x501;
+    v.y = MKY_PUSH_VEC_Y;
+    v.z = MKY_PUSH_VEC_Z;
 
     switch (this->mSubState) {
     case PUSH_STEP_FOLLOW_PATH:
@@ -590,7 +610,7 @@ int daMky_c::St_PushCage_Main() {
         }
         break;
     case PUSH_STEP_TURN_TO_CAGE:
-        if (ApproachLinear(this->mAngle.y, -0x1fb2, DEG(5.625)) != 0) {
+        if (ApproachLinear(this->mAngle.y, MKY_CAGE_FACING_YAW, DEG(5.625)) != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE,
                                     FX32_ONE, 0);
             this->mPrevAngle.y = this->mAngle.y;
@@ -675,7 +695,7 @@ int daMky_c::St_LeaveMouth_Main() {
         this->mSpeed.y = 0;
         if (IsUkikiThief(this)) {
             dBgPi res = *mWithMeshClsn.GetSphereResult();
-            if (res.GetClsnID() != 0xffffffff)
+            if (res.GetClsnID() != MKY_NO_CLSN_ID)
                 ChangeState(STATE_WAIT);
             else
                 ChangeState(this->mPrevState);
@@ -797,7 +817,7 @@ int daMky_c::St_StarEaten_Main() {
                 this->mPlayer->DropActor();
                 this->mPrevState = STATE_PUSH_CAGE;
                 ChangeState(STATE_LEAVE_MOUTH);
-            } else if (g == 2) {
+            } else if (g == MKY_CHOICE_DECLINE) {
                 this->mSubState++;
             }
         }
@@ -873,7 +893,7 @@ int daMky_c::St_ThiefEaten_Main() {
     case THIEF_EATEN_STEP_WAIT_SPAT: {
         if (IsFlagSet(this, ACTOR_FLAG_SPAT_OUT)) {
             if (this->mHasSpawnedCap != 0) {
-                Spawn(ACTOR_OBJ_MARIO_CAP, (this->mCapPlayerNo << 8) | 5, this->mPlayer->mPos, 0, this->mAreaId,
+                Spawn(ACTOR_OBJ_MARIO_CAP, (this->mCapPlayerNo << 8) | MKY_CAP_TYPE_SLIDE_TIMED, this->mPlayer->mPos, 0, this->mAreaId,
                       -1);
                 ((fBase_c *)::dActor_c::FindWithID(this->mCapUniqueID))->MarkForDestruction();
                 this->mCapUniqueID = 0;
@@ -957,7 +977,7 @@ int daMky_c::St_StarGrabbed_Main() {
                 msgPos.z = MtxStack::get().t.z;
                 msgPos.y = this->mPos.y + FX32_CONST(100);
 
-                if (this->mPlayer->ShowMessage(*this, MKY_MSG_ST_STAR_GRABBED_MAIN, &msgPos, 0, 2) != 0) {
+                if (this->mPlayer->ShowMessage(*this, MKY_MSG_ST_STAR_GRABBED_MAIN, &msgPos, 0, MKY_TALK_CAMERA_FLAG_3) != 0) {
                     PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
                     this->mSubState++;
                 }
@@ -971,7 +991,7 @@ int daMky_c::St_StarGrabbed_Main() {
             if (g == 1) {
                 this->mPlayer->DropActor();
                 ChangeState(STATE_PUSH_CAGE);
-            } else if (g == 2) {
+            } else if (g == MKY_CHOICE_DECLINE) {
                 this->mSubState++;
             }
         }
@@ -1041,7 +1061,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
                 void *spawned;
                 this->mCapPlayerNo = p->param1;
                 msg = this->mAreaId;
-                spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (this->mCapPlayerNo << 8) | 2, this->mPos, 0, msg, -1);
+                spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (this->mCapPlayerNo << 8) | MKY_CAP_TYPE_TOUCH_WAIT, this->mPos, 0, msg, -1);
                 this->mCapUniqueID = ((dActor_c *)spawned)->uniqueID;
             }
         } else {
@@ -1079,7 +1099,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
             msgPos.y = my;
             msgPos.z = mz;
             msgPos.y = this->mPos.y + FX32_CONST(100);
-            if (this->mPlayer->ShowMessage(*this, msgArg, &msgPos, 0, 2) != 0) {
+            if (this->mPlayer->ShowMessage(*this, msgArg, &msgPos, 0, MKY_TALK_CAMERA_FLAG_3) != 0) {
                 PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
                 this->mSubState++;
             }
@@ -1406,10 +1426,10 @@ s32 daMky_c::Behavior()
         if (IsUkikiThief(this) && mHasSpawnedCap == 0 && SaveData::HasPlayerLostCap() != 0) {
             daPly_c *pl = ClosestPlayer();
             unsigned cp = pl->param1;
-            if (cp < 3) {
+            if (cp < MKY_NUM_PLAYABLE_CAP_OWNERS) {
                 dActor_c *spawned;
                 mCapPlayerNo = cp;
-                spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (mCapPlayerNo << 8) | 2, mPos, 0, mAreaId, -1);
+                spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (mCapPlayerNo << 8) | MKY_CAP_TYPE_TOUCH_WAIT, mPos, 0, mAreaId, -1);
                 mCapUniqueID = spawned->uniqueID;
                 mHasSpawnedCap = 1;
                 ChangeState(STATE_KEEP_AWAY);
@@ -1458,7 +1478,7 @@ s32 daMky_c::InitResources()
             if (player->param1 < PLAYER_CHAR_YOSHI) {
                 dActor_c *spawned;
                 mCapPlayerNo = player->param1;
-                spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (mCapPlayerNo << 8) | 2, mPos, 0, mAreaId, -1);
+                spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (mCapPlayerNo << 8) | MKY_CAP_TYPE_TOUCH_WAIT, mPos, 0, mAreaId, -1);
                 mCapUniqueID = spawned->uniqueID;
                 mHasSpawnedCap = 1;
                 ChangeState(STATE_KEEP_AWAY);

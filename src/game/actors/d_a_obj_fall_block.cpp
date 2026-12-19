@@ -45,6 +45,13 @@
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_FALL_BLOCK_CLSN_SCALE 0x199
+#define OBJ_FALL_BLOCK_STAR_ID_PARAM_MASK 0xf /* param1's low nibble: the star it is linked to */
+#define OBJ_FALL_BLOCK_PTCL 0x48 /* effect spawned when it crumbles */
+#define OBJ_FALL_BLOCK_PTCL_KM2 0x49 /* the same for KM2_KUZURE */
+#define OBJ_FALL_BLOCK_SHAKE_FRAMES 4 /* mStateTimer when the shake starts */
+#define OBJ_FALL_BLOCK_FALL_FRAMES 90 /* mStateTimer when it starts to fall */
+#define OBJ_FALL_BLOCK_BOB_PHASE_STEP DEG(67.5) /* mBobPhase advance per frame while it waits */
+#define OBJ_FALL_BLOCK_SHAKE_STEP 0x80 /* mShakeX gained per frame while it tips over */
 
 /* Profile actor ids (symbols/profile_reconstruction_registry.json). */
 enum { ACTOR_FL_KUZURE = 0x53, ACTOR_KM2_KUZURE = 0x8b, ACTOR_STAR = 0xb2 };
@@ -144,7 +151,7 @@ void daObjFallBlock_c::FindLinkedStar() {
     dActor_c *star;
     star = dActor_c::FindWithActorID(ACTOR_STAR, 0);
     while (star) {
-        if (static_cast<daStar_c *>(star)->mStarID == (param1 & 0xf)) {
+        if (static_cast<daStar_c *>(star)->mStarID == (param1 & OBJ_FALL_BLOCK_STAR_ID_PARAM_MASK)) {
             mLinkedStarID = star->uniqueID;
         }
         star = dActor_c::FindWithActorID(ACTOR_STAR, star);
@@ -183,9 +190,9 @@ void daObjFallBlock_c::Kill() {
     pos.y = mPos.y;
     pos.z = mPos.z;
     pos.y += FX32_CONST(50);
-    u32 id = 0x48;
+    u32 id = OBJ_FALL_BLOCK_PTCL;
     if (IsActorID(this, ACTOR_KM2_KUZURE)) {
-        id = 0x49;
+        id = OBJ_FALL_BLOCK_PTCL_KM2;
     }
     Particle::System::NewSimple(id, pos.x, pos.y, pos.z);
     dustPos.x = pos.x;
@@ -301,7 +308,7 @@ s32 daObjFallBlock_c::Behavior() {
     case STATE_WAIT:
         if (mShakeRequested != 0) {
             mReady = 0;
-            mStateTimer = 4;
+            mStateTimer = OBJ_FALL_BLOCK_SHAKE_FRAMES;
             mState++;
         }
         break;
@@ -310,19 +317,19 @@ s32 daObjFallBlock_c::Behavior() {
         if (DecIfAbove0_Short(&mStateTimer) == 0) {
             mState++;
             Sound::PlayBank3(NCS_SE_SCT_BRIDGEFALL, mCamSpacePos);
-            mStateTimer = 90;
+            mStateTimer = OBJ_FALL_BLOCK_FALL_FRAMES;
         } else {
             sinv = FX_SinIdx((u16)mBobPhase >> 4);
             /* (long long) is load-bearing: a plain int mul changes the code
                size. */
             mPos.y = mRestPos.y + FX_MUL(sinv, FX32_CONST(25));
-            mBobPhase += 0x3000;
+            mBobPhase += OBJ_FALL_BLOCK_BOB_PHASE_STEP;
         }
         break;
 
     case STATE_FALL:
         if (mAngle.x < DEG(5.625)) {
-            mShakeX += 0x80;
+            mShakeX += OBJ_FALL_BLOCK_SHAKE_STEP;
         } else {
             if (mMeshCollider.IsEnabled() != 0)
                 mMeshCollider.Disable();

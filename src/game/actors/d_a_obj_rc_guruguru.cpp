@@ -33,6 +33,7 @@ enum d_a_obj_rc_guruguru_AssetId { ASSET_RC_GURUGURU_BMD = 0x06a4, ASSET_RC_GURU
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
+#define OBJ_RC_GURUGURU_DEFAULT_SPIN -0x80 /* default mAngVelY: clockwise, 0x80 units of yaw per frame */
 /* The BMD's SharedFilePtr, the KCL's and the
    CLPS block dBgW_KcMbg::SetFile is handed. */
 struct RcGuruguruAssets {
@@ -80,7 +81,7 @@ s32 daObjRc_Guruguru_c::InitResources() {
 
     /* The default spin is clockwise at 0x80 units of yaw a frame; a level
        author overrides both rate and direction through the spawn's mAngle.z. */
-    mAngVelY = -0x80;
+    mAngVelY = OBJ_RC_GURUGURU_DEFAULT_SPIN;
     if (mAngle.z != 0)
         mAngVelY = mAngle.z;
     return 1;

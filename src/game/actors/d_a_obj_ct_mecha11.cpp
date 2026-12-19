@@ -46,6 +46,12 @@ enum daObjCtMecha11_c_AssetId {
 
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA11_SHADOW_ALPHA 15
+#define CLOCK_SETTING_RANDOM 2 /* gLevelEntryBand in TTC: the spinner picks a random direction */
+#define OBJ_CT_MECHA11_CLIP_MAX_DIST FX32_CONST(2000) /* height difference above which the clip volume is left alone */
+#define OBJ_CT_MECHA11_CLIP_BASE FX32_CONST(848) /* clip radius base: the height difference is added to it */
+#define OBJ_CT_MECHA11_RAND_HALF 0x7fff /* a 16-bit roll at or above this spins it forward */
+#define OBJ_CT_MECHA11_PHASE_FRAME_STEP 30 /* a random phase lasts 1..4 steps of this many frames */
+#define OBJ_CT_MECHA11_STOP_FRAMES 5 /* the first frames of a phase, in which the spin is not applied */
 
 /* Resource handles constructed by this TU's static initializer. */
 extern ClsnFile RotatingClockHand_ClsnFile;
@@ -65,12 +71,12 @@ daObjCtMecha11_c::~daObjCtMecha11_c() {}
 void daObjCtMecha11_c::UpdateShadow() {
     int d1 = mPos.y - mFloorPosY;
     int ad = d1 < 0 ? -d1 : d1;
-    if (ad > 0x7d0000)
+    if (ad > OBJ_CT_MECHA11_CLIP_MAX_DIST)
         return;
-    int clipD = ad + 0x350000;
+    int clipD = ad + OBJ_CT_MECHA11_CLIP_BASE;
     int half = ad / 2;
-    if (clipD < 0x350000)
-        clipD = 0x350000;
+    if (clipD < OBJ_CT_MECHA11_CLIP_BASE)
+        clipD = OBJ_CT_MECHA11_CLIP_BASE;
     mClipOffsetY = -half;
     mClipRadius = (int)(clipD + ((unsigned)clipD >> 31)) >> 4;
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
@@ -107,17 +113,17 @@ int daObjCtMecha11_c::Render() {
 int daObjCtMecha11_c::Behavior() {
     unsigned char idx = gLevelEntryBand;
     mPrevAngle.x = sTTCSpinnerSpeeds[idx];
-    if (idx == 2) {
+    if (idx == CLOCK_SETTING_RANDOM) {
         if (DecIfAbove0_Short(&mRandTimer) == 0) {
             int r = (unsigned short)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
-            if ((unsigned)r >= 0x7fff)
+            if ((unsigned)r >= OBJ_CT_MECHA11_RAND_HALF)
                 mRandDirection = 1;
             else
                 mRandDirection = -1;
-            mRandTimer = ((r % 4 + 1) * 30);
+            mRandTimer = ((r % 4 + 1) * OBJ_CT_MECHA11_PHASE_FRAME_STEP);
             mRandFrames = mRandTimer;
         } else {
-            if (mRandTimer < mRandFrames - 5) {
+            if (mRandTimer < mRandFrames - OBJ_CT_MECHA11_STOP_FRAMES) {
                 mPrevAngle.x *= mRandDirection;
             } else {
                 mPrevAngle.x = 0;

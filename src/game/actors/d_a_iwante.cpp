@@ -84,6 +84,26 @@ enum Eyerok_AssetId {
 #include "sound_data.h"
 
 #define IWANTE_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+#define IWANTE_STAR_SPAWN_HOW 4 /* UntrackAndSpawnStar's howToSpawnStar */
+#define IWANTE_HIT_DEFEATED 2 /* hit check result: this hit took the hand's last point */
+#define IWANTE_FOLLOW_ENTERED_WAIT 3 /* FollowPhase result: the hand was just sent into its waiting state */
+#define IWANTE_TURN_DIV 2 /* ApproachAngle's divisor argument for the hand's facing */
+#define IWANTE_BLINK_WAIT_RAND_MASK 0xf /* random part of the wait before the next texture change, in steps of 2 frames */
+#define IWANTE_BLINK_WAIT_MIN_FRAMES 50 /* minimum wait before the next texture change */
+#define IWANTE_DEFEAT_STOP_FRAME 12 /* defeat animation frame after which the hand stops moving */
+#define IWANTE_BOTH_HANDS_DEFEATED IWANTE_NUM_HANDS /* sCompletionCount value once both hands have finished */
+#define IWANTE_HOP_WAIT_FRAMES 0xf /* mTimer1 after a landing pound in pattern 8 */
+#define IWANTE_HOP_COUNT 3 /* hops a hand makes in pattern 8 before waiting for the other hand */
+#define IWANTE_HITTABLE_WAIT_FRAMES 0x14 /* frames a hand stays hittable in pattern 5 once its counter has started */
+#define IWANTE_DUST_Z_CENTER 0x7e /* centre of the dust puff's random z offset before it is rotated by the facing, units */
+#define IWANTE_DUST_Z_RAND_MASK 0x3f /* the spread is this random value times 4 */
+#define IWANTE_DUST_SIDE_RAND_MASK 3 /* random sideways steps when facing 0 */
+#define IWANTE_DUST_SIDE_STEP 0x28 /* units per sideways step */
+#define IWANTE_DUST_RISE_PER_PUFF 10 /* units each puff is higher than the previous */
+#define IWANTE_DUST_BASE_HEIGHT 0x23 /* units the first puff is above the hand */
+#define IWANTE_DEATH_DUST_RAND_MASK 7 /* random steps of the defeat dust spread */
+#define IWANTE_DEATH_DUST_STEP 0x1e /* units per step */
+#define IWANTE_DEATH_DUST_CENTER 0x69 /* centre of the defeat dust spread, units */
 
 #define IWANTE_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
 
@@ -538,7 +558,7 @@ int daIwante_c::CheckAttacked() {
             }
             PlayBank3SoundAtPosition(SE_HAND_DEFEATED, &mCamSpacePos);
             SetState(&sHandDefeatState);
-            return 2;
+            return IWANTE_HIT_DEFEATED;
         }
     }
     return 0;
@@ -589,7 +609,7 @@ void daIwante_c::UpdateTexturePattern() {
         else
             mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                                      0);
-        mTexTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) * 2 + 50;
+        mTexTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & IWANTE_BLINK_WAIT_RAND_MASK) * 2 + IWANTE_BLINK_WAIT_MIN_FRAMES;
     } else {
         if (mPartIdx == PART_HAND_2)
             mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
@@ -711,7 +731,7 @@ int daIwante_c::FollowPhase() {
     if (m == PHASE_REST) {
         if (mState != &sHandWaitingState) {
             SetState(&sHandWaitingState);
-            return 3;
+            return IWANTE_FOLLOW_ENTERED_WAIT;
         }
     }
     if ((unsigned char)(m + 0xfc) <= 5 /* m is PATTERN_4 .. PATTERN_9 */
@@ -831,7 +851,7 @@ int daIwante_c::ClampToArena() {
  * 0x7c and 0x7d at the hand, a triple poof of dust, plays SE_DEFEAT_POOF and
  * marks the actor for destruction. */
 int daIwante_c::HandDefeatExecute() {
-    if (((unsigned int)(mBlendAnmModel.currFrame << 4) >> 0x10) > 0xc) {
+    if (((unsigned int)(mBlendAnmModel.currFrame << 4) >> 0x10) > IWANTE_DEFEAT_STOP_FRAME) {
         mHorzSpeed = 0;
     }
     if (mBlendAnmModel.Finished() != 0) {
@@ -928,7 +948,7 @@ int daIwante_c::HandPattern9Execute() {
             }
 
             ang = Vec3_HorzAngle(&mPos, &mTargetPos);
-            ApproachAngle(&mAngle.y, ang, 2, DEG(5.625), DEG(2.8125));
+            ApproachAngle(&mAngle.y, ang, IWANTE_TURN_DIV, DEG(5.625), DEG(2.8125));
         }
 
         if (mStateWork1 == 1) {
@@ -974,13 +994,13 @@ int daIwante_c::HandPattern9Execute() {
 
     case P9_STEP_RETURN:
         SetRestHitVolume();
-        ApproachAngle(&mAngle.y, 0, 2, DEG(5.625), DEG(2.8125));
+        ApproachAngle(&mAngle.y, 0, IWANTE_TURN_DIV, DEG(5.625), DEG(2.8125));
         Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(55));
         if (Vec3_HorzDist(&mPos, &mRestPos) <= FX32_CONST(55)) {
             mPos.x = mRestPos.x;
             mPos.y = mRestPos.y;
             mPos.z = mRestPos.z;
-            sCompletionCount = 2;
+            sCompletionCount = IWANTE_BOTH_HANDS_DEFEATED;
             mAngle.y = 0;
             mSubState = P9_STEP_WAIT_PHASE_END;
         }
@@ -1094,7 +1114,7 @@ int daIwante_c::HandPattern8Execute() {
         mPos.y = mTargetPos.y;
         mPos.z = mTargetPos.z;
         PoundGround(FX32_CONST(2000));
-        mTimer1 = 0xf;
+        mTimer1 = IWANTE_HOP_WAIT_FRAMES;
         mSubState = P8_STEP_HOP;
         break;
     case P8_STEP_HOP: {
@@ -1117,9 +1137,9 @@ int daIwante_c::HandPattern8Execute() {
         mVertAccel = 0;
         mHorzSpeed = 0;
         PoundGround(FX32_CONST(2000));
-        mTimer1 = 0xf;
+        mTimer1 = IWANTE_HOP_WAIT_FRAMES;
         mStateWork0 += 1;
-        if (mStateWork0 < 3)
+        if (mStateWork0 < IWANTE_HOP_COUNT)
             mSubState = P8_STEP_HOP;
         else
             mSubState = P8_STEP_WAIT_OTHER_HAND;
@@ -1578,7 +1598,7 @@ int daIwante_c::HandPattern5Execute() {
     case P5_STEP_WAIT_HITTABLE:
         if (mStateWork1 == 1) {
             if (sCompletionCount != 0) {
-                if (mStateWork0 > 0x14) {
+                if (mStateWork0 > IWANTE_HITTABLE_WAIT_FRAMES) {
                     mStateWork0 = 0;
                     EndVulnerable();
                     mSubState = P5_STEP_RESTORE;
@@ -1672,7 +1692,7 @@ int daIwante_c::HandPattern5Enter() {
  * Sub-state 1: on landing, snap to rest, landing effect, clear this hand's bit
  * in sHandsReady -> 0. */
 int daIwante_c::HandPattern4Execute() {
-    if (FollowPhase() != 0 && FollowPhase() != 4) {
+    if (FollowPhase() != 0 && FollowPhase() != PATTERN_4) {
         mFlags = 0;
         SetRestHitVolume();
         return 1;
@@ -2178,7 +2198,7 @@ int daIwante_c::BodyTalkExecute() {
                     star.x = 0;
                     star.y = -FX32_CONST(1500);
                     star.z = -FX32_CONST(3660);
-                    UntrackAndSpawnStar(mStarTracked, mStarId, star, 4);
+                    UntrackAndSpawnStar(mStarTracked, mStarId, star, IWANTE_STAR_SPAWN_HOW);
                     MarkForDestruction();
                 }
             }
@@ -2385,32 +2405,32 @@ int daIwante_c::Behavior() {
             vout.z = 0;
             if (mState != &sHandDefeatState) {
                 if (mAngle.y != 0) {
-                    vin.z = (0x7e - (((rnd >> 8) & 0x3f) << 2)) << 12;
+                    vin.z = (IWANTE_DUST_Z_CENTER - (((rnd >> 8) & IWANTE_DUST_Z_RAND_MASK) << 2)) << 12;
                     Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - DEG(90)));
                     MTX_MultVec43(&vin, &gScratchMtx, &vout);
                     mDustPos[idx].x += vout.x;
                     mDustPos[idx].z += vout.z;
                 } else {
                     if (((rnd >> 16) & 1) == 0)
-                        mDustPos[idx].x += (((rnd >> 8) & 3) * 0x28) << 12;
+                        mDustPos[idx].x += (((rnd >> 8) & IWANTE_DUST_SIDE_RAND_MASK) * IWANTE_DUST_SIDE_STEP) << 12;
                     else
-                        mDustPos[idx].x -= (((rnd >> 8) & 3) * 0x28) << 12;
+                        mDustPos[idx].x -= (((rnd >> 8) & IWANTE_DUST_SIDE_RAND_MASK) * IWANTE_DUST_SIDE_STEP) << 12;
                     mDustPos[idx].z += FX32_CONST(25);
                 }
-                mDustPos[idx].y += ((mDustCounter * 0xa) + 0x23) << 12;
+                mDustPos[idx].y += ((mDustCounter * IWANTE_DUST_RISE_PER_PUFF) + IWANTE_DUST_BASE_HEIGHT) << 12;
             } else {
                 if (mAngle.y != 0) {
-                    vin.z = (0x7e - (((rnd >> 8) & 0x3f) << 2)) << 12;
+                    vin.z = (IWANTE_DUST_Z_CENTER - (((rnd >> 8) & IWANTE_DUST_Z_RAND_MASK) << 2)) << 12;
                     Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - DEG(90)));
                     MTX_MultVec43(&vin, &gScratchMtx, &vout);
                     mDustPos[idx].x += vout.x;
                     mDustPos[idx].z += vout.z;
                 } else {
-                    int a = ((rnd >> 24) & 7) * 0x1e;
-                    int b = ((rnd >> 16) & 7) * 0x1e;
+                    int a = ((rnd >> 24) & IWANTE_DEATH_DUST_RAND_MASK) * IWANTE_DEATH_DUST_STEP;
+                    int b = ((rnd >> 16) & IWANTE_DEATH_DUST_RAND_MASK) * IWANTE_DEATH_DUST_STEP;
                     mDustPos[idx].z -= FX32_CONST(100);
-                    mDustPos[idx].x += (0x69 - a) << 12;
-                    mDustPos[idx].z += (0x69 - b) << 12;
+                    mDustPos[idx].x += (IWANTE_DEATH_DUST_CENTER - a) << 12;
+                    mDustPos[idx].z += (IWANTE_DEATH_DUST_CENTER - b) << 12;
                 }
                 mDustPos[idx].y += FX32_CONST(150);
             }
@@ -2476,7 +2496,7 @@ int daIwante_c::Behavior() {
  * Hand: the rest and spawn positions are set from the position, then the rest X
  * moves 0x31f000 (799.0) toward -X (hand 1) or +X (hand 2) and the rest Z
  * 0x32000 (50.0) toward -Z; the matching collision file is loaded;
- * mHitPoints = 3; sPattern8Hands = 0; it enters the rise state
+ * mHitPoints = IWANTE_HAND_HIT_POINTS; sPattern8Hands = 0; it enters the rise state
  * (sHandRiseState). */
 int daIwante_c::InitResources() {
     Vector3 v;
@@ -2602,7 +2622,7 @@ int daIwante_c::InitResources() {
         mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
         mMeshCollider2.SetFilterByMoveDir();
         mRestPos.z -= FX32_CONST(50);
-        mHitPoints = 3;
+        mHitPoints = IWANTE_HAND_HIT_POINTS;
         sPattern8Hands = 0;
         SetState(&sHandRiseState);
     }

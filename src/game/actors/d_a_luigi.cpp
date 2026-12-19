@@ -193,7 +193,7 @@ int daLuigi_c::Render() {
         return 1;
 
     mAnmModel.dExtSimpleModel_c::Render(0);
-    mModel.data.transforms[0] = mAnmModel.data.transforms[15];
+    mModel.data.transforms[0] = mAnmModel.data.transforms[15]; /* joint 15 of the mirrored body model: copied to joint 0 of mModel */
     mTextureSequences[0].Update(mAnmModel.data);
     mTextureSequences[0].currFrame = player->mIsVanish << 12;
     mTextureSequences[1].Update(mModel.data);

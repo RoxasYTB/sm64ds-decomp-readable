@@ -45,6 +45,8 @@ enum d_a_linelift2_AssetId {
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define LINELIFT2_CLSN_SCALE 0x199
+#define LINELIFT2_PATH_ID_PARAM_MASK 15 /* param1's low nibble is the path id */
+#define LINELIFT2_TURN_BACK_NODES 2 /* at the end it turns back to the second-to-last node: mNodeCount minus this */
 
 /* daLinelift2_c::mState, the index into gLinelift2StateFuncs. */
 #define STATE_WAIT 0
@@ -120,7 +122,7 @@ int daLinelift2_c::InitResources() {
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 
-    mPathPtr.FromID(param1 & 15);
+    mPathPtr.FromID(param1 & LINELIFT2_PATH_ID_PARAM_MASK);
     mNodeCount = mPathPtr.NumNodes();
     mNodeIndex = 0;
     mBasePos.x = mPos.x;
@@ -252,7 +254,7 @@ int daLinelift2_c::StepAlongPath() {
         if (mState == STATE_FORWARD) {
             mNodeIndex++;
             if (mNodeIndex >= mNodeCount) {
-                mNodeIndex = mNodeCount - 2;
+                mNodeIndex = mNodeCount - LINELIFT2_TURN_BACK_NODES;
                 result = -1;
             }
         } else {

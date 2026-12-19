@@ -29,6 +29,9 @@ enum daObjKanban_c_AssetId { ASSET_OBJ_KANBAN_BMD = 0x0474 };
 #include "math/CalcLib.h"
 #include "player_talk_ids.h"
 
+#define OBJ_KANBAN_STAND_DIST FX32_CONST(90) /* the player stands this far in front of the sign */
+#define OBJ_KANBAN_STATE_TURN_TO_SIGN 2 /* talk step: turn the player to face the sign */
+#define OBJ_KANBAN_NO_MESSAGE 0xffff /* param1 when no message id is set */
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjKanban_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -80,8 +83,8 @@ int daObjKanban_c::Behavior() {
     if (tgt != 0) {
         mine = mPos;
         pos = mPos;
-        pos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), 0x5a000);
-        pos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), 0x5a000);
+        pos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), OBJ_KANBAN_STAND_DIST);
+        pos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), OBJ_KANBAN_STAND_DIST);
         {
             const Vector3 &plyPos = tgt->mPos;
             tpos = plyPos;
@@ -104,10 +107,10 @@ int daObjKanban_c::Behavior() {
                     mState += 1;
                 }
                 break;
-            case 2:
+            case OBJ_KANBAN_STATE_TURN_TO_SIGN:
                 if (ApproachLinear(tgt->mAngle.y, (s16)(mAngle.y + DEG(180)), DEG(11.25))) {
                     mMessageID = 0;
-                    if (param1 != 0xffff)
+                    if (param1 != OBJ_KANBAN_NO_MESSAGE)
                         mMessageID = param1;
                     tgt->ShowMessage2(*this, mMessageID, &mine, 0, 1);
                     mState = 0;

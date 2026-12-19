@@ -30,6 +30,9 @@ enum daObjFl_KomaU_c_AssetId { ASSET_FL_KOMA_U_BMD = 0x05f7, ASSET_FL_KOMA_U_KCL
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_FL_KOMA_U_CLSN_SCALE 0x199
+#define OBJ_FL_KOMA_U_FLAMES_PER_SIDE 4 /* collider positions on each side of the hub */
+#define OBJ_FL_KOMA_U_FLAME_SPACING 0x96000L /* 150 units between flames (long: see the note in the loop) */
+#define OBJ_FL_KOMA_U_FLAME_INNER 0x64000L /* the innermost flame is this far from the hub, 100 units */
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
@@ -88,7 +91,7 @@ s32 daObjFl_KomaU_c::Behavior() {
     UpdateModelPosAndRotY();
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
 
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < OBJ_FL_KOMA_U_NUM_COLLIDERS; i++) {
         Vector3 in;
         Vector3 out;
         /* The early in.z store is dead but load-bearing: without it the
@@ -103,7 +106,7 @@ s32 daObjFl_KomaU_c::Behavior() {
            innermost 250 units out. The long spacing is NitroSDK's fx32
            (signed long; the tree's fx.h says int): with an int, the
            multiply is strength-reduced away. */
-        in.z = i < 4 ? (i - 4) * 0x96000L - 0x64000 : (i - 3) * 0x96000L + 0x64000;
+        in.z = i < OBJ_FL_KOMA_U_FLAMES_PER_SIDE ? (i - OBJ_FL_KOMA_U_FLAMES_PER_SIDE) * OBJ_FL_KOMA_U_FLAME_SPACING - OBJ_FL_KOMA_U_FLAME_INNER : (i - (OBJ_FL_KOMA_U_FLAMES_PER_SIDE - 1)) * OBJ_FL_KOMA_U_FLAME_SPACING + OBJ_FL_KOMA_U_FLAME_INNER;
 
         MTX_MultVec43(&in, &gScratchMtx, &out);
         VEC_Add(&out, &mPos, &out);

@@ -142,7 +142,7 @@ int daKpFr_c::Chase() {
     player = ClosestNonVanishPlayer();
     if (player) {
         short angleToPlayer = Vec3_HorzAngle(&mPos, &player->mPos);
-        ApproachLinear(mAngle.y, angleToPlayer, 0x180);
+        ApproachLinear(mAngle.y, angleToPlayer, 0x180); /* turn step per frame, angle units (about 2.1 degrees) */
         mPrevAngle.y = mAngle.y;
     }
   UpdatePos(&mdCcAc_c);

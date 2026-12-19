@@ -120,6 +120,40 @@ enum daKpa_c_AssetId {
 #define KPA_VANISH_CHANCE_REDUCED 3       /* mVanishChance after a vanish-dash while it was above this */
 #define KPA_HOLD_FRAMES 150               /* mHoldCountdown a freed or grabbed tail restarts from */
 #define KPA_MAX_FIREBALL_SHOTS 3          /* mFireballShots ranges 1..this */
+#define KPA_HEALTH_FULL_SPEED 2           /* turn speed in the chase: faster above this many hit points, medium at it, slow below */
+#define KPA_SOUND_BANK 3                  /* Sound::PlayLong's bank argument (the bank PlayBank3SoundAt* use) */
+#define KPA_TALK_CAMERA_FLAG_3 2          /* ShowMessage's camera argument: the player calls the camera's SetFlag_3 */
+#define KPA_FOOT_A 1                      /* UpdateFootfalls: the foot at mFootPosA lands */
+#define KPA_FOOT_B 2                      /* UpdateFootfalls: the foot at mFootPosB lands */
+#define KPA_FOOT_B_JOINT 3                /* joint of mAnmModel that mFootPosB follows */
+#define KPA_FOOT_A_JOINT 6                /* joint of mAnmModel that mFootPosA follows */
+#define KPA_DIST_UNKNOWN 0x7fffffff       /* mDistToTarget when there is no target player */
+#define KPA_INTRO_MSG_OFFSET 0xc8         /* sin/cos scale: how far in front of Bowser (and, in units, how far up) the intro message point is */
+#define KPA_WALK_STEP_LOOK_DOWN 3         /* mStep of the look-down-and-stop animation after the slow gait */
+#define KPA_WALK_STEPS_SLOW_GAIT 2        /* mSteps up to this one play the slow gait */
+#define KPA_BREATH_STEPS 5                /* mStepCounter frames the breathing flag stays set */
+#define KPA_FIRE_PERIOD 5                 /* a KOOPAFIRE is spawned every this many frames while breathing */
+#define KPA_SKY_FIRE_START_FRAME 0xf      /* sky fire: animation frame from which the flames use the aimed parameter */
+#define KPA_SKY_FIRE_END_FRAME 0x14       /* sky fire: animation frame at which that stops */
+#define KPA_FIRE_ROW_SHIFT 10             /* KOOPAFIRE spawnParam: the random row 0..9 sits in bits 10 and up */
+#define KPA_FIRE_PARAM_AIMED 0x11         /* KOOPAFIRE spawnParam bits for the aimed flames */
+#define KPA_DAMAGE_FALL_STEPS 3           /* mStepCounter frames the damage landing plays before he stops */
+#define KPA_JUMP_RELEASE_FRAME 0x20       /* jump animation frame on which he leaves the ground */
+#define KPA_LOW_HEALTH 4                  /* fireball volley is full size when the player's health is this or lower */
+#define KPA_FLOOR_FIRE_FRAME 5            /* fire-onto-floor animation frame on which the fireball is spawned */
+#define KPA_CHARGE_MAX_STEPS 0xa          /* mStepCounter (dash cycles) after which the charge brakes */
+#define KPA_CHARGE_MIN_STEPS 2            /* mStepCounter from which a turn of more than 45 degrees makes the charge brake */
+#define KPA_CHARGE_SETTLE_FRAMES_SKY 10   /* mTimer wait after braking in the sky fight */
+#define KPA_CHARGE_SETTLE_FRAMES 30       /* mTimer wait after braking in the other fights */
+#define KPA_DAMAGE_WAIT_STEP 2            /* mStep of the last damage step, which waits for ANIM_DAMAGE2_ED to end */
+#define KPA_SWING_TO_THROW 70             /* throw speed = swing speed * 70 / 6000 */
+#define KPA_SWING_RANGE 6000
+#define KPA_FAST_THROW_SPEED 0x2d         /* a throw faster than this is boosted */
+#define KPA_FAST_THROW_BOOST 25           /* the boost is 25 / 10, that is 2.5x */
+#define KPA_TILT_ROW_SHORTS 3             /* shorts per row of sBowsertiltPlatformData */
+#define KPA_COND_FACING_MASK 0xff         /* mCondFlags bits recomputed each frame by the facing tests (BOWSER_COND_FACING_*) */
+#define KPA_FIRE_ST_ROW_FIRST_FRAME 0x31  /* animation 8: first frame that has a mouth fire row; row = frame - this */
+#define KPA_FIRE_ROW_OFFSET 0xb           /* animation 6: row = frame + this */
 #define KPA_OPACITY_STEP 0x14             /* mOpacity change per frame while Bowser vanishes or appears */
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
@@ -627,7 +661,7 @@ int daKpa_c::Behavior()
         mDistToTarget = Vec3_HorzDist(&mPos, &mTargetPlayer->mPos);
     } else {
         mAngleToTarget = mAngle.y;
-        mDistToTarget = ~0x80000000;
+        mDistToTarget = KPA_DIST_UNKNOWN;
     }
     BowserLoop();
     UpdateFootfalls();
@@ -933,21 +967,21 @@ void daKpa_c::UpdateModelMatrix() {
     this->mFootPosB.x = 0;
     this->mFootPosB.y = 0;
     this->mFootPosB.z = 0;
-    MTX_Concat43(&this->mAnmModel.data.transforms[3], &gScratchMtx, &gScratchMtx);
+    MTX_Concat43(&this->mAnmModel.data.transforms[KPA_FOOT_B_JOINT], &gScratchMtx, &gScratchMtx);
     this->mFootPosB.x = gScratchMtx.t.x;
     this->mFootPosB.y = gScratchMtx.t.y;
     this->mFootPosB.z = gScratchMtx.t.z;
-    Vec3_LslInPlace(&this->mFootPosB, 3);
+    Vec3_LslInPlace(&this->mFootPosB, KPA_POS_SHIFT);
     this->mFootPosB.y = this->mPos.y;
     this->mFootPosA.x = 0;
     this->mFootPosA.y = 0;
     this->mFootPosA.z = 0;
     gScratchMtx = saved;
-    MTX_Concat43(&this->mAnmModel.data.transforms[6], &gScratchMtx, &gScratchMtx);
+    MTX_Concat43(&this->mAnmModel.data.transforms[KPA_FOOT_A_JOINT], &gScratchMtx, &gScratchMtx);
     this->mFootPosA.x = gScratchMtx.t.x;
     this->mFootPosA.y = gScratchMtx.t.y;
     this->mFootPosA.z = gScratchMtx.t.z;
-    Vec3_LslInPlace(&this->mFootPosA, 3);
+    Vec3_LslInPlace(&this->mFootPosA, KPA_POS_SHIFT);
     this->mFootPosA.y = this->mPos.y;
     if (this->mDropsShadow == 0)
         return;
@@ -1050,7 +1084,7 @@ void daKpa_c::RunIntroTalk() {
                 x = this->mPos.x;
                 pos[0] = x;
                 y = this->mPos.y;
-                scale = 0xc8;
+                scale = KPA_INTRO_MSG_OFFSET;
                 pos[1] = y;
                 z = this->mPos.z;
                 y2 = y + FX32_CONST(200);
@@ -1120,7 +1154,7 @@ void daKpa_c::ActIntroWalk() {
         this->mStep++;
         return;
     }
-    if (step <= 2) {
+    if (step <= KPA_WALK_STEPS_SLOW_GAIT) {
         if (SetAnimSlowGait() == 0)
             return;
         this->mStep++;
@@ -1129,7 +1163,7 @@ void daKpa_c::ActIntroWalk() {
         }
         return;
     }
-    if (step == 3) {
+    if (step == KPA_WALK_STEP_LOOK_DOWN) {
         if (SetAnimLookDownStopWalk() == 0)
             return;
         InitAnimation(BOWSER_ANIM_IDLE, 0);
@@ -1380,9 +1414,9 @@ void daKpa_c::ActWalkToMario() {
         step = DEG(5.625);
     } else {
         int t = this->mHealth;
-        if (t > 2) {
+        if (t > KPA_HEALTH_FULL_SPEED) {
             step = DEG(5.625);
-        } else if (t == 2) {
+        } else if (t == KPA_HEALTH_FULL_SPEED) {
             step = DEG(4.21875);
         } else {
             step = DEG(2.8125);
@@ -1397,12 +1431,12 @@ void daKpa_c::ActWalkToMario() {
         (this->mStep)++;
         return;
     }
-    if (this->mStep <= 2) {
+    if (this->mStep <= KPA_WALK_STEPS_SLOW_GAIT) {
         if (SetAnimSlowGait() == 0)
             return;
         (this->mStepCounter)++;
         if (this->mCondFlags & BOWSER_COND_BREATHING) {
-            if (this->mStepCounter < 5) return;
+            if (this->mStepCounter < KPA_BREATH_STEPS) return;
             this->mCondFlags &= ~BOWSER_COND_BREATHING;
             return;
         }
@@ -1516,20 +1550,20 @@ void daKpa_c::ActSpitFireIntoSky() {
         if (mSoundID != BOWSER_SND_FIRE_LOOP)
             mSoundHandle = 0;
         mSoundID = BOWSER_SND_FIRE_LOOP;
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, mSoundID, mCamSpacePos, 0);
-        if (mFireTimer % 5 == 0) {
+        mSoundHandle = Sound::PlayLong(mSoundHandle, KPA_SOUND_BANK, mSoundID, mCamSpacePos, 0);
+        if (mFireTimer % KPA_FIRE_PERIOD == 0) {
             Vector3 pos = mPos;
             pos.x += FX_SinIdx((u16)mPrevAngle.y >> 4) * KPA_SKY_FIRE_MOUTH_OFFSET;
             pos.y += FX32_CONST(180);
             pos.z += FX_CosIdx((u16)mPrevAngle.y >> 4) * KPA_SKY_FIRE_MOUTH_OFFSET;
-            if (frame >= 0xf && frame < 0x14) {
+            if (frame >= KPA_SKY_FIRE_START_FRAME && frame < KPA_SKY_FIRE_END_FRAME) {
                 dActor_c::Spawn(BOWSER_ACTOR_KOOPAFIRE,
-                                ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 10 << 10 |
-                                    0x11,
+                                ((u32)RandomIntInternal(&gActorRng.value) >> 16) % KPA_CHANCE_DIVISOR << KPA_FIRE_ROW_SHIFT |
+                                    KPA_FIRE_PARAM_AIMED,
                                 pos, &mPrevAngle, mAreaId, -1);
             } else {
                 dActor_c::Spawn(BOWSER_ACTOR_KOOPAFIRE,
-                                ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 10 << 10 | 1,
+                                ((u32)RandomIntInternal(&gActorRng.value) >> 16) % KPA_CHANCE_DIVISOR << KPA_FIRE_ROW_SHIFT | 1,
                                 pos, &mPrevAngle, mAreaId, -1);
             }
         }
@@ -1604,13 +1638,13 @@ void daKpa_c::ActHitMine() {
             BounceEffects(&this->mStepCounter);
             if (this->mStepCounter == 1)
                 InitAnimation(ANIM_DAMAGE2_ED, ANIM_PLAY_ONCE);
-            if (this->mStepCounter < 3) return;
+            if (this->mStepCounter < KPA_DAMAGE_FALL_STEPS) return;
             this->mSpeed.y = 0;
             this->mHorzSpeed = 0;
             this->mStep++;
             return;
         }
-        if (st != 2) return;
+        if (st != KPA_DAMAGE_WAIT_STEP) return;
         if (Bowser_IsAnimAtLastFrame() != 0) {
             if (this->mHealth == 1) this->mState = BOWSER_STATE_PLAY_ANIM_0F;
             else this->mState = BOWSER_STATE_IDLE;
@@ -1624,7 +1658,7 @@ Jump wind-up: play animation 0xb once; return 1 when the animation will cross
 frame 0x20 on this advance, otherwise 0. */
 int daKpa_c::SetAnimJump() {
     InitAnimation(ANIM_JUMP1, ANIM_PLAY_ONCE);
-    int r = this->mAnmModel.WillHitFrame(0x20);
+    int r = this->mAnmModel.WillHitFrame(KPA_JUMP_RELEASE_FRAME);
     if (r != 0) return 1;
     return 0;
 }
@@ -1792,17 +1826,17 @@ otherwise start animation 0x14; then restart the animation from frame 0. */
 void daKpa_c::ActSpitFireOntoFloor() {
     if (this->mTimer == 0) {
         daPly_c *player = this->mTargetPlayer;
-        if (player == 0 || player->GetHealth() > 4) {
+        if (player == 0 || player->GetHealth() > KPA_LOW_HEALTH) {
             u32 rnd = RandomIntInternal(&gActorRng.value);
             u32 hi = rnd >> 16;
-            u32 m = hi % 10u;
+            u32 m = hi % KPA_CHANCE_DIVISOR;
             this->mFireballShots = (char)((m % KPA_MAX_FIREBALL_SHOTS) + 1);
         } else {
             this->mFireballShots = KPA_MAX_FIREBALL_SHOTS;
         }
     }
     if ((int)this->mAnmModel.file == (int)gKoopaFire2AnimationFile.filePtr) {
-        if (this->mAnmModel.WillHitFrame(5)) {
+        if (this->mAnmModel.WillHitFrame(KPA_FLOOR_FIRE_FRAME)) {
             Vector3 pos = mPos;
             Vector3_16 dir = mAngle;
             pos.x += FX_SinIdx((u16)dir.y >> 4) * KPA_FLOOR_FIRE_MOUTH_OFFSET;
@@ -1897,9 +1931,9 @@ void daKpa_c::ActChargeMario() {
         this->mHorzSpeed = FX32_CONST(42);
         if (Bowser_IsAnimAtLastFrame() != 0) {
             this->mStepCounter++;
-            if (this->mStepCounter > 0xa)
+            if (this->mStepCounter > KPA_CHARGE_MAX_STEPS)
                 this->mStep = CHARGE_STEP_BRAKE;
-            if (this->mStepCounter >= 2) {
+            if (this->mStepCounter >= KPA_CHARGE_MIN_STEPS) {
                 if (this->GetSubtraction(this->mAngleToTarget, this->mAngle.y) > DEG(45)) {
                     this->mStep = CHARGE_STEP_BRAKE;
                     this->mParticleHandle = 0;
@@ -1921,9 +1955,9 @@ void daKpa_c::ActChargeMario() {
         this->mHorzSpeed = 0;
         if (Bowser_IsAnimAtLastFrame() != 0) {
             if (this->mVariantID == BOWSER_FIGHT_SKY)
-                this->mTimer = 10;
+                this->mTimer = KPA_CHARGE_SETTLE_FRAMES_SKY;
             else
-                this->mTimer = 30;
+                this->mTimer = KPA_CHARGE_SETTLE_FRAMES;
             if (this->mStepCounter > this->mTimer) {
                 this->mState = BOWSER_STATE_IDLE;
                 this->mAnimSpeed = FX32_CONST(1.0);
@@ -2117,14 +2151,14 @@ void daKpa_c::ActJumpOntoStage() {
         }
         this->mAngle.x += DEG(11.25);
         this->mAngle.z += DEG(11.25);
-        if ((this->mAngle.x & 0xffff) == 0)
+        if ((this->mAngle.x & 0xffff) == 0 /* a full turn of mAngle.x */)
             (this->mStep)++;
         SetGoalInvisible();
         return;
     }
     case JUMP_ON_STEP_JUMP:
         InitAnimation(ANIM_JUMP1, ANIM_PLAY_ONCE);
-        if ((((u32)this->mAnmModel.currFrame << 4) >> 16) >= 0x20) {
+        if ((((u32)this->mAnmModel.currFrame << 4) >> 16) >= KPA_JUMP_RELEASE_FRAME) {
             this->mAngle.y = this->mAngleToCenter;
             this->mPrevAngle.y = this->mAngle.y;
             this->mSpeed.y = FX32_CONST(40);
@@ -2339,7 +2373,7 @@ int daKpa_c::DeadTwirlUp() {
             this->mSoundHandle = 0;
         this->mSoundID = BOWSER_SND_SHRINK_LOOP;
         this->mSoundHandle =
-            Sound::PlayLong(this->mSoundHandle, 3, this->mSoundID, this->mCamSpacePos, 0);
+            Sound::PlayLong(this->mSoundHandle, KPA_SOUND_BANK, this->mSoundID, this->mCamSpacePos, 0);
     }
     return done;
 }
@@ -2397,7 +2431,7 @@ int daKpa_c::DeadDefaultStageEnding() {
         case BOWSER_TALK_STEP_MESSAGE:
             if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_STARTING) {
                 int msg = (this->mVariantID == BOWSER_FIGHT_DARK_WORLD) ? KPA_MSG_DEFEATED_DARK_WORLD : KPA_MSG_DEFEATED_OTHER;
-                if (this->mTargetPlayer->ShowMessage(*this, msg, &mPos, 0, 2))
+                if (this->mTargetPlayer->ShowMessage(*this, msg, &mPos, 0, KPA_TALK_CAMERA_FLAG_3))
                     this->mTalkStep++;
             }
             break;
@@ -2452,7 +2486,7 @@ int daKpa_c::DeadFinalStageEnding() {
         case BOWSER_TALK_STEP_MESSAGE:
             if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_STARTING) {
                 unsigned m = (NumStars() != KPA_TOTAL_STARS) ? KPA_MSG_LAST_STAR : KPA_MSG_LAST_STAR_ALL_STARS;
-                if (this->mTargetPlayer->ShowMessage(*this, m, &mPos, 0, 2)) {
+                if (this->mTargetPlayer->ShowMessage(*this, m, &mPos, 0, KPA_TALK_CAMERA_FLAG_3)) {
                     this->mTalkStep++;
                     Message::PrepareTalk();
                 }
@@ -2577,7 +2611,7 @@ void daKpa_c::ActTiltLavaPlatform() {
             }
             flag = 0; break;
         }
-        p += 3;
+        p += KPA_TILT_ROW_SHORTS;
         i += 1;
     }
     if (flag != 0) {
@@ -2665,7 +2699,7 @@ void daKpa_c::FreeUpdate() {
         ((dBgPi *)fr)->surface.CopyNormalTo(this->mGroundNormal);
         this->mLastGroundPos = this->mPos;
         if (this->mBounceOnLand != 0 && this->mWithMeshClsn.JustHitGround()) {
-            this->mSpeed.y = (this->mSpeed.y * -KPA_BOUNCE_PERCENT) / 100;
+            this->mSpeed.y = (this->mSpeed.y * -KPA_BOUNCE_PERCENT) / 100; /* percent */
             if (this->mSpeed.y >= FX32_CONST(20))
                 this->mSpeed.y = FX32_CONST(20);
         } else if (this->mGroundNormal.y != 0) {
@@ -2767,9 +2801,9 @@ void daKpa_c::ThrownDroppedUpdate() {
     v = this->mSwingSpeed;
     if (v < 0)
         v = -v;
-    v = v * 0x46 / 6000; /* swing speed to throw speed, 70/6000 */
-    if (v > 0x2d)
-        v = v * 0x19 / 10; /* fast swings are boosted 2.5x */
+    v = v * KPA_SWING_TO_THROW / KPA_SWING_RANGE; /* swing speed to throw speed, 70/6000 */
+    if (v > KPA_FAST_THROW_SPEED)
+        v = v * KPA_FAST_THROW_BOOST / KPA_CHANCE_DIVISOR; /* fast swings are boosted 2.5x */
     this->mHorzSpeed = v * FX_CosIdx((u16)mAngle.x >> 4);
     this->mSpeed.y = -v * FX_SinIdx((u16)mAngle.x >> 4);
     tail = (daKpaTail_c *)dActor_c::FindWithID(this->mTailUniqueID);
@@ -2802,7 +2836,7 @@ void daKpa_c::BowserLoop() {
     int toTarget = this->GetSubtraction(this->mAngle.y, this->mAngleToTarget);
     int toCenter = this->GetSubtraction(this->mAngle.y, this->mAngleToCenter);
 
-    this->mCondFlags &= ~0xff;
+    this->mCondFlags &= ~KPA_COND_FACING_MASK;
     if (toTarget < DEG(45))
         this->mCondFlags |= BOWSER_COND_FACING_TARGET;
     if (toCenter < DEG(78.75))
@@ -3047,10 +3081,10 @@ int daKpa_c::GetMouthFireRow() {
     int anim = (int)this->mAnmModel.file;
     if (anim == (int)gKoopaFireStAnimationFile.filePtr) {
         unsigned int frame = ((unsigned int)this->mAnmModel.currFrame << 4) >> 0x10;
-        if (frame >= 0x31) return frame - 0x31;
+        if (frame >= KPA_FIRE_ST_ROW_FIRST_FRAME) return frame - KPA_FIRE_ST_ROW_FIRST_FRAME;
     }
     if (anim == (int)gKoopaFireAnimationFile.filePtr) {
-        return (((unsigned int)this->mAnmModel.currFrame << 4) >> 0x10) + 0xb;
+        return (((unsigned int)this->mAnmModel.currFrame << 4) >> 0x10) + KPA_FIRE_ROW_OFFSET;
     }
     return -1;
 }
@@ -3078,33 +3112,33 @@ void daKpa_c::UpdateFootfalls() {
     this->mFootfallLatch = 0;
 
     if (anim == (int)gKoopaWalkAnimationFile.filePtr) {
-        if (n >= 0x14 && n <= 0x17)
-            foot = 2;
-        else if (n == 0x29 || n < 2)
+        if (n >= 0x14 && n <= 0x17) /* foot B window */
+            foot = KPA_FOOT_B;
+        else if (n == 0x29 || n < 2) /* walk cycle wrap: last and first frames, foot A */
             foot = 1;
     } else if (anim == (int)gKoopaWalkEdAnimationFile.filePtr) {
-        if (n >= 0xf && n <= 0x12)
-            foot = 2;
+        if (n >= 0xf && n <= 0x12) /* foot B window */
+            foot = KPA_FOOT_B;
     } else if (anim == (int)gKoopaDushStAnimationFile.filePtr) {
-        if (n >= 0x1c)
+        if (n >= 0x1c) /* from the 29th frame on, foot A */
             foot = 1;
     } else if (anim == (int)gKoopaDushAnimationFile.filePtr) {
-        if (n >= 6 && n <= 9)
-            foot = 2;
-        else if (n >= 0xf)
+        if (n >= 6 && n <= 9) /* foot B window */
+            foot = KPA_FOOT_B;
+        else if (n >= 0xf) /* second half of the dash cycle, foot A */
             foot = 1;
     } else if (anim == (int)gKoopaVexingAnimationFile.filePtr) {
-        if (n >= 0x10 && n <= 0x13)
+        if (n >= 0x10 && n <= 0x13) /* foot A window */
             foot = 1;
-        else if (n >= 0x1e && n <= 0x21)
-            foot = 2;
-        else if (n >= 0x2d && n <= 0x30)
+        else if (n >= 0x1e && n <= 0x21) /* foot B window */
+            foot = KPA_FOOT_B;
+        else if (n >= 0x2d && n <= 0x30) /* foot A window */
             foot = 1;
     } else if (anim == (int)gKoopaStandUpAnimationFile.filePtr) {
-        if (n >= 0xa && n <= 0xd)
+        if (n >= 0xa && n <= 0xd) /* foot A window */
             foot = 1;
-        else if (n >= 0x18 && n <= 0x1b)
-            foot = 2;
+        else if (n >= 0x18 && n <= 0x1b) /* foot B window */
+            foot = KPA_FOOT_B;
     }
 
     if (foot == 0)

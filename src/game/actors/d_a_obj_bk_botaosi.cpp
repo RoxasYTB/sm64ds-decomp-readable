@@ -134,11 +134,11 @@ void daObjBk_Botaosi_c::HandleHit(dActor_c *other) {
 
     angle = Vec3_HorzAngle(&mPos, &other->mPos);
     diff = AngleDiff(angle, mAngle.y);
-    if (diff < 0x2000) {
+    if (diff < DEG(45)) {
         mKnockDir = -1;
     } else {
-        if (diff < 0x2000) {
-        } else if (diff < 0x6000) {
+        if (diff < DEG(45)) {
+        } else if (diff < DEG(135)) {
             return;
         }
         mKnockDir = 1;
@@ -231,7 +231,7 @@ int daObjBk_Botaosi_c::Behavior() {
             mWobbleAng = 0;
             mState = STATE_STAND;
         } else {
-            mWobbleTimer -= 8;
+            mWobbleTimer -= 8; /* wobble timer units drained per frame */
         }
         mWobbleAng += DEG(5.625);
         break;

@@ -35,6 +35,9 @@ enum daObjCtMecha08_c_AssetId {
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CT_MECHA08_CLSN_SCALE 0x199
+#define OBJ_CT_MECHA08_TIMER_STEPS 6 /* the random move timer is 0..5 steps */
+#define OBJ_CT_MECHA08_TIMER_STEP_FRAMES 20 /* frames per step */
+#define OBJ_CT_MECHA08_TIMER_MIN_FRAMES 10 /* plus this */
 
 struct CLPS_Block;
 
@@ -136,7 +139,7 @@ int daObjCtMecha08_c::Behavior() {
                 mSpeed.y = sCtMecha08LiftMotions[setting][d].vertSpeed;
                 if (gLevelEntryBand == CLOCK_SETTING_RANDOM) {
                     u32 rnd = RandomIntInternal(&gActorRng.value);
-                    mMoveTimer = (u16)((rnd % 6) * 20 + 10);
+                    mMoveTimer = (u16)((rnd % OBJ_CT_MECHA08_TIMER_STEPS) * OBJ_CT_MECHA08_TIMER_STEP_FRAMES + OBJ_CT_MECHA08_TIMER_MIN_FRAMES);
                 }
             }
         }

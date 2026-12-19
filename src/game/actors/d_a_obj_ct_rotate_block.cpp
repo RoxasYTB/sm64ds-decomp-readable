@@ -75,6 +75,19 @@ s16 sCtRotateBlockTurnSteps[2] = {
 #define CLOCK_SETTING_FAST 1
 #define CLOCK_SETTING_RANDOM 2
 #define CLOCK_SETTING_STOPPED 3
+#define OBJ_CT_ROTATE_BLOCK_ACTOR_A 0x6c /* actorID that makes mVariant 0 */
+#define OBJ_CT_ROTATE_BLOCK_ACTOR_B 0x6d /* actorID that makes mVariant 1 */
+#define OBJ_CT_ROTATE_BLOCK_STATE_WAIT_DROP 0 /* wait, then drop with the chair-down sound */
+#define OBJ_CT_ROTATE_BLOCK_STATE_FALL 1 /* fall to its resting height */
+#define OBJ_CT_ROTATE_BLOCK_STATE_TURN 2 /* wait, then turn about mAngle.z, over and over */
+#define OBJ_CT_ROTATE_BLOCK_MAX_FLOOR_DIST 0x9c4000 /* height above the floor beyond which no shadow is drawn (fx32, about 2500) */
+#define OBJ_CT_ROTATE_BLOCK_SHADOW_RADIUS FX32_CONST(50) /* shadow size over even ground */
+#define OBJ_CT_ROTATE_BLOCK_SHADOW_RADIUS_UNEVEN 0x17c000 /* shadow size and extent over uneven ground (fx32, about 380) */
+#define OBJ_CT_ROTATE_BLOCK_SHADOW_Y FX32_CONST(1) /* how far above the floor the shadow is drawn */
+#define OBJ_CT_ROTATE_BLOCK_TURN_STEP 0x4b0 /* ApproachLinear step of mAngle.z toward the target, angle units (about 6.6 degrees) */
+#define OBJ_CT_ROTATE_BLOCK_WAIT_STEPS 7 /* the random wait is 0..6 steps */
+#define OBJ_CT_ROTATE_BLOCK_WAIT_STEP_FRAMES 20 /* frames per step */
+#define OBJ_CT_ROTATE_BLOCK_WAIT_MIN_FRAMES 5 /* plus this */
 
 /* dActor_c::mFlags bit: off screen. */
 #define MFLAG_OFF_SCREEN 0x8
@@ -101,17 +114,17 @@ void daObjCtRotateBlock_c::UpdateShadow() {
     int diff = aval - bval;
     if (diff < 0)
         diff = -diff;
-    if (diff > 0x9c4000)
+    if (diff > OBJ_CT_ROTATE_BLOCK_MAX_FLOOR_DIST)
         return;
-    b = 0x32000;
+    b = OBJ_CT_ROTATE_BLOCK_SHADOW_RADIUS;
     d = FX32_CONST(400);
     if (mUnevenGround) {
-        b = 0x17c000;
+        b = OBJ_CT_ROTATE_BLOCK_SHADOW_RADIUS_UNEVEN;
         d = b;
     }
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
     mShadowMat.t.x = mPos.x >> 3;
-    mShadowMat.t.y = (mFloorY + 0x1000) >> 3;
+    mShadowMat.t.y = (mFloorY + OBJ_CT_ROTATE_BLOCK_SHADOW_Y) >> 3;
     mShadowMat.t.z = mPos.z >> 3;
     {
         int s = FX_SinIdx((u16)(s16)(mAngle.z << 1) >> 4);
@@ -165,14 +178,14 @@ int daObjCtRotateBlock_c::Render() {
 int daObjCtRotateBlock_c::Behavior() {
     if (gLevelEntryBand != CLOCK_SETTING_STOPPED) {
         switch (mState) {
-        case 0:
+        case OBJ_CT_ROTATE_BLOCK_STATE_WAIT_DROP:
             if (DecIfAbove0_Short(&mWaitTimer) != 0)
                 break;
             Sound::PlayBank3(NCS_SE_SCT_CHAIR_DOWN, mCamSpacePos);
             mState++;
             mSpeed.y = -FX32_CONST(5);
             break;
-        case 1:
+        case OBJ_CT_ROTATE_BLOCK_STATE_FALL:
             mSpeed.y += FX32_CONST(0.5);
             mOffsetY += mSpeed.y;
             if (mOffsetY < 0)
@@ -181,16 +194,16 @@ int daObjCtRotateBlock_c::Behavior() {
             mWaitTimer = OBJ_CT_ROTATE_BLOCK_BEHAVIOR_WAIT_TIMER_FRAMES;
             mState++;
             break;
-        case 2:
+        case OBJ_CT_ROTATE_BLOCK_STATE_TURN:
             if (DecIfAbove0_Short(&mWaitTimer) != 0)
                 break;
-            if (ApproachLinear(mAngle.z, mTargetAngleZ, 0x4b0) == 0)
+            if (ApproachLinear(mAngle.z, mTargetAngleZ, OBJ_CT_ROTATE_BLOCK_TURN_STEP) == 0)
                 break;
             Sound::PlayBank3(NCS_SE_SCT_METALBALL_BOUND, mCamSpacePos);
             mState = 0;
             mWaitTimer = sTTCRotatingSolidInitialDelays[gLevelEntryBand];
             if (gLevelEntryBand == CLOCK_SETTING_RANDOM)
-                mWaitTimer = (unsigned int)RandomIntInternal(&gActorRng.value) % 7 * 20 + 5;
+                mWaitTimer = (unsigned int)RandomIntInternal(&gActorRng.value) % OBJ_CT_ROTATE_BLOCK_WAIT_STEPS * OBJ_CT_ROTATE_BLOCK_WAIT_STEP_FRAMES + OBJ_CT_ROTATE_BLOCK_WAIT_MIN_FRAMES;
             mTargetAngleZ += sCtRotateBlockTurnSteps[mVariant];
             break;
         }
@@ -205,8 +218,8 @@ int daObjCtRotateBlock_c::Behavior() {
 int daObjCtRotateBlock_c::InitResources() {
     u16 id = actorID;
 
-    if (id != 0x6c) {
-        if (id == 0x6d) {
+    if (id != OBJ_CT_ROTATE_BLOCK_ACTOR_A) {
+        if (id == OBJ_CT_ROTATE_BLOCK_ACTOR_B) {
             mVariant = 1;
         }
     } else {

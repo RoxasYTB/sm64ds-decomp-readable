@@ -29,6 +29,7 @@ enum daObjFl_Seesaw_c_AssetId { ASSET_FL_SHISO_BMD = 0x0610, ASSET_FL_SHISO_KCL 
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_FL_SEESAW_BEHAVIOR_SWING_COOLDOWN_FRAMES 30
+#define OBJ_FL_SEESAW_SWING_STEP 0x10 /* initial angle step (negative: one way) of the swing, angle units */
 
 /* File-scope objects at the end of this file construct the two resource
  * handles (model file 0x610, collision file 0x611). mwcc emits
@@ -90,7 +91,7 @@ s32 daObjFl_Seesaw_c::InitResources() {
     KCL_File *kcl = dBgW_Kc::LoadFile(gFlShisoCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sFlShisoClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mSwingStep = -0x10;
+    mSwingStep = -OBJ_FL_SEESAW_SWING_STEP;
     return 1;
 }
 

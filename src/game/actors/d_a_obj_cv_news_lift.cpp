@@ -74,6 +74,14 @@
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_CV_NEWS_LIFT_POS_SHIFT 3
+#define OBJ_CV_NEWS_LIFT_TILT_SCALE 48 /* the player's height in the lift's frame is multiplied by this before the target tilt is built */
+#define OBJ_CV_NEWS_LIFT_PLATFORM_2 2 /* mLoweredPlatform values of the two platforms that tip about z: 2 one way, 3 the other */
+#define OBJ_CV_NEWS_LIFT_PLATFORM_3 3
+#define OBJ_CV_NEWS_LIFT_WOBBLE_PHASE_STEP 0x1f00 /* mWobblePhase advance per frame, angle units (about 44 degrees) */
+#define OBJ_CV_NEWS_LIFT_WOBBLE_AMP 0x1a /* wobble amplitude per remaining frame of mWobbleTimer */
+#define OBJ_CV_NEWS_LIFT_NUM_RAYS 3 /* probe lines cast ahead of the lift */
+#define OBJ_CV_NEWS_LIFT_BUMP_SOUND NCS_SE_SCT_OPELIFT_STOP /* played when a probe line hits the wall */
+#define OBJ_CV_NEWS_LIFT_TILT_SLERP 0x199 /* Quaternion_SLerp factor of the tilt toward its target (fx32, about 0.1) */
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjCvNewsLift_c_ActorId {
@@ -141,7 +149,7 @@ void daObjCvNewsLift_c::OnMainMeshRide(dActor_c *player) {
         MTX_Inverse43(&gScratchMtx, &gScratchMtx);
         Vector3 inFrame;
         MTX_MultVec43(&player->mPos, &gScratchMtx, &inFrame);
-        inFrame.y *= 48;
+        inFrame.y *= OBJ_CV_NEWS_LIFT_TILT_SCALE;
         Vector3 axis;
         axis.x = 0;
         axis.y = FX32_ONE;
@@ -182,7 +190,7 @@ void daObjCvNewsLift_c::Platform2Callback(dBgW *clsn, dActor_c *owner, dActor_c 
 
 void daObjCvNewsLift_c::OnPlatform2Ride(dActor_c *player) {
     mResetTimer = OBJ_CV_NEWS_LIFT_ON_PLATFORM2_RIDE_RESET_TIMER_FRAMES;
-    mLoweredPlatform = 2;
+    mLoweredPlatform = OBJ_CV_NEWS_LIFT_PLATFORM_2;
 }
 
 void daObjCvNewsLift_c::Platform3Callback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
@@ -193,7 +201,7 @@ void daObjCvNewsLift_c::Platform3Callback(dBgW *clsn, dActor_c *owner, dActor_c 
 
 void daObjCvNewsLift_c::OnPlatform3Ride(dActor_c *player) {
     mResetTimer = OBJ_CV_NEWS_LIFT_ON_PLATFORM3_RIDE_RESET_TIMER_FRAMES;
-    mLoweredPlatform = 3;
+    mLoweredPlatform = OBJ_CV_NEWS_LIFT_PLATFORM_3;
 }
 
 s32 daObjCvNewsLift_c::InitResources() {
@@ -218,7 +226,7 @@ s32 daObjCvNewsLift_c::InitResources() {
 
     for (int i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_COLLIDERS; i++) {
         mPlatformColliders[i].SetFile((KCL_File *)gCvLiftButtonCollisionFile.filePtr,
-                                      mPlatformMats[i], 0x199, mAngle.y, sObjCvNewsLiftClps1);
+                                      mPlatformMats[i], OBJ_CV_NEWS_LIFT_CLSN_SCALE, mAngle.y, sObjCvNewsLiftClps1);
         mPlatformColliders[i].SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     }
 
@@ -262,10 +270,10 @@ s32 daObjCvNewsLift_c::Behavior() {
 
     if (mBumped) {
         if (DecIfAbove0_Short(&mWobbleTimer)) {
-            mWobblePhase += 0x1f00;
+            mWobblePhase += OBJ_CV_NEWS_LIFT_WOBBLE_PHASE_STEP;
             {
                 s16 sine = FX_SinIdx((u16)(s16)mWobblePhase >> 4);
-                s32 amp = mWobbleTimer * 0x1a;
+                s32 amp = mWobbleTimer * OBJ_CV_NEWS_LIFT_WOBBLE_AMP;
                 s8 which = mLoweredPlatform;
                 s16 wobble = (s16)FX_MUL(amp, sine);
                 switch (which) {
@@ -275,17 +283,17 @@ s32 daObjCvNewsLift_c::Behavior() {
                 case 1:
                     mAngle.x = wobble;
                     break;
-                case 2:
+                case OBJ_CV_NEWS_LIFT_PLATFORM_2:
                     mAngle.z = wobble;
                     break;
-                case 3:
+                case OBJ_CV_NEWS_LIFT_PLATFORM_3:
                     mAngle.z = -wobble;
                     break;
                 }
             }
         } else {
             s8 which = mLoweredPlatform;
-            if (which == 0 || which == 2)
+            if (which == 0 || which == OBJ_CV_NEWS_LIFT_PLATFORM_2)
                 mLoweredPlatform++;
             else
                 mLoweredPlatform--;
@@ -351,7 +359,7 @@ s32 daObjCvNewsLift_c::Behavior() {
                 Vector3 *start = rayStart;
                 Vector3 *from = rayFrom;
                 Vector3 *to = rayTo;
-                for (i = 0; i < 3; i++) {
+                for (i = 0; i < OBJ_CV_NEWS_LIFT_NUM_RAYS; i++) {
                     ahead = *start;
                     ahead.z += FX32_CONST(40);
                     MTX_MultVec43(start, &gScratchMtx, from);
@@ -372,8 +380,8 @@ s32 daObjCvNewsLift_c::Behavior() {
                     Vector3 *to = rayTo;
                     Vector3 *from = rayFrom;
                     dBgCh_Lin *line = &l0;
-                    u32 hitSound = 0x1b;
-                    for (; j < 3; j++) {
+                    u32 hitSound = OBJ_CV_NEWS_LIFT_BUMP_SOUND;
+                    for (; j < OBJ_CV_NEWS_LIFT_NUM_RAYS; j++) {
                         line->SetObjAndLine(*from, *to, this);
                         if (line->DetectClsn() && line->clsnDist <= FX32_CONST(31)) {
                             mHorzSpeed = 0;
@@ -393,7 +401,7 @@ s32 daObjCvNewsLift_c::Behavior() {
             mTargetRotation = gIdentityQuaternion;
         }
     }
-    Quaternion_SLerp((int *)&mRotation, (int *)&mTargetRotation, 0x199, (int *)&mRotation);
+    Quaternion_SLerp((int *)&mRotation, (int *)&mTargetRotation, OBJ_CV_NEWS_LIFT_TILT_SLERP, (int *)&mRotation);
     if (Vec3_Equal(&mPos, &mHomePos))
         mResetTimer = OBJ_CV_NEWS_LIFT_BEHAVIOR_RESET_TIMER_FRAMES;
     if (!DecIfAbove0_Short(&mResetTimer)) {
@@ -507,7 +515,7 @@ void daObjCvNewsLift_c::UpdateClsnTransforms() {
     cursor = this;
     platformMat = mPlatformMats;
     platformCollider = mPlatformColliders;
-    for (; i < 4; i++) {
+    for (; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_MODELS; i++) {
         hang = *offset;
         if (mLoweredPlatform == i && !mBumped)
             hang.y -= FX32_CONST(30.0);

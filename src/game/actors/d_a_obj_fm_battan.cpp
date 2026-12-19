@@ -47,6 +47,14 @@ enum d_a_obj_fm_battan_AssetId { ASSET_FM_BATTAN_BMD = 0x0616, ASSET_FM_BATTAN_K
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT 60
+#define BATTAN_STATE_WAIT_PLAYER 0 /* waits for the player to come within 1000 units */
+#define BATTAN_STATE_TIP_DOWN 1 /* swings down until it hits (wall-hit sound) */
+#define BATTAN_STATE_LIE 2 /* waits, then starts to rise (wall-up sound) */
+#define BATTAN_STATE_RISE 3 /* swings back up to level */
+#define BATTAN_STATE_WAIT_RESET 4 /* waits, then goes back to the first state */
+#define OBJ_FM_BATTAN_DOWN_ACCEL 0x40 /* mAngVelX lost per frame while it tips down, angle units */
+#define OBJ_FM_BATTAN_RISE_SPEED 0x80 /* mAngVelX while it rises, angle units per frame */
+#define OBJ_FM_BATTAN_DUST_OFFSET FX32_CONST(400) /* how far back along its facing the wall-hit effect is placed */
 
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_FM_BATTAN_SHADOW_ALPHA 15
@@ -89,15 +97,15 @@ int daObjFm_Battan_c::InitResources() {
 
 int daObjFm_Battan_c::Behavior() {
     switch (mState) {
-    case 0:
+    case BATTAN_STATE_WAIT_PLAYER:
         if (DistToCPlayer() < FX32_CONST(1000)) {
             mState++;
             Sound::PlayBank3(NCS_SE_SCT_WALL_DOWN, mCamSpacePos);
         }
         break;
 
-    case 1:
-        mAngVelX -= 0x40;
+    case BATTAN_STATE_TIP_DOWN:
+        mAngVelX -= OBJ_FM_BATTAN_DOWN_ACCEL;
         if (mAngVelX <= -FX32_CONST(1.0))
             mAngVelX = -DEG(22.5);
         mAngle.x += mAngVelX;
@@ -114,8 +122,8 @@ int daObjFm_Battan_c::Behavior() {
             Earthquake(pos, FX32_CONST(16384));
             Sound::PlayBank3(NCS_SE_SCT_WALL_HIT, mCamSpacePos);
 
-            offset.x = FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), -0x190000);
-            offset.z = FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), -0x190000);
+            offset.x = FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), -OBJ_FM_BATTAN_DUST_OFFSET);
+            offset.z = FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), -OBJ_FM_BATTAN_DUST_OFFSET);
             VEC_Add(&offset, &mPos, &offset);
 
             dustPos.x = offset.x;
@@ -126,9 +134,9 @@ int daObjFm_Battan_c::Behavior() {
         }
         break;
 
-    case 2:
+    case BATTAN_STATE_LIE:
         if (mStateTimer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
-            mAngVelX = 0x80;
+            mAngVelX = OBJ_FM_BATTAN_RISE_SPEED;
             mState++;
             Sound::PlayBank3(NCS_SE_SCT_WALL_UP, mCamSpacePos);
         } else {
@@ -136,7 +144,7 @@ int daObjFm_Battan_c::Behavior() {
         }
         break;
 
-    case 3:
+    case BATTAN_STATE_RISE:
         mAngle.x += mAngVelX;
         if (mAngle.x >= 0) {
             mAngVelX = 0;
@@ -146,7 +154,7 @@ int daObjFm_Battan_c::Behavior() {
         }
         break;
 
-    case 4:
+    case BATTAN_STATE_WAIT_RESET:
         if (mStateTimer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT)
             mState = 0;
         else

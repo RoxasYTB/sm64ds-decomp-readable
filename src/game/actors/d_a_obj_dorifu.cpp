@@ -32,6 +32,7 @@
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define OBJ_DORIFU_NUM_PLANK_CLSN 5
 #define OBJ_DORIFU_NUM_PLANK_MODELS 5
+#define OBJ_DORIFU_LAST_PLANK 4 /* index of the last plank; mActivePlank stops here */
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_DORIFU_BEHAVIOR_STEP_TIMER_FRAMES 2
@@ -76,7 +77,7 @@ void daObjDorifu_c_EmitDestructor(daObjDorifu_c *p) {
 /* daObjDorifu_c::CleanupResources. Shared cleanup for the three concrete drifting-platform
  * descendants. Their slot-3 overrides pass their own five-entry resource table here. */
 s32 daObjDorifu_c::CleanupResources(daObjDorifuResources *resources) {
-    for (s32 i = 0; i < 5; ++i) {
+    for (s32 i = 0; i < OBJ_DORIFU_NUM_PLANK_CLSN; ++i) {
         if (mPlankClsn[i].IsEnabled())
             mPlankClsn[i].Disable();
         resources[i].modelFile->Release();
@@ -137,8 +138,8 @@ s32 daObjDorifu_c::Behavior() {
             mActivePlank++;
             mStepTimer = OBJ_DORIFU_BEHAVIOR_STEP_TIMER_FRAMES;
         }
-        if (mActivePlank >= 4) {
-            mActivePlank = 4;
+        if (mActivePlank >= OBJ_DORIFU_LAST_PLANK) {
+            mActivePlank = OBJ_DORIFU_LAST_PLANK;
             mState = STATE_AWAIT_EVENT_SET;
         }
         break;
@@ -171,7 +172,7 @@ s32 daObjDorifu_c::InitResources(daObjDorifuResources *resources) {
     for (i = 0; i < OBJ_DORIFU_NUM_PLANK_MODELS; ++i)
         mPlankModels[i].SetFile(dExtSimpleModel_c::LoadFile(*resources[i].modelFile), 1, -1);
 
-    mActivePlank = 4;
+    mActivePlank = OBJ_DORIFU_LAST_PLANK;
     mStepTimer = OBJ_DORIFU_INIT_RESOURCES_STEP_TIMER_FRAMES;
     mEventBit = param1 & OBJ_DORIFU_EVENT_BIT_PARAM_MASK;
     Matrix4x3_FromRotationY(&mPlankModels[0].mat4x3, mAngle.y);
@@ -187,7 +188,7 @@ s32 daObjDorifu_c::InitResources(daObjDorifuResources *resources) {
     sourceMat = &mPlankModels[0].mat4x3;
     modelDst = mPlankModels;
     clsn = mPlankClsn;
-    for (; j < 5; ++j) {
+    for (; j < OBJ_DORIFU_NUM_PLANK_MODELS; ++j) {
         modelDst->mat4x3 = *sourceMat;
         clsn->SetFile(dBgW_Kc::LoadFile(*clsnResource->clsnFile), mPlatformMat, FX32_CONST(1.0), mAngle.y,
                       *clsnResource->clps);

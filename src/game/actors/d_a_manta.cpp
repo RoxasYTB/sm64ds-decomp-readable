@@ -14,6 +14,7 @@
 
 #include "decl_common.h"
 #include "daManta_c.h"
+#include "GameMode.h"
 #include "daWater_Ring_c.h"
 #include "PathPtr.h"
 #include "daPly_c.h"
@@ -30,6 +31,11 @@
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define MANTA_POS_SHIFT 3
+#define MANTA_YAW_STEP 0x60 /* ApproachLinear step of the yaw toward the next node, angle units (about 0.5 degrees) */
+#define MANTA_PITCH_STEP 0x40 /* the same for the pitch */
+#define MANTA_FALL_NODE 3 /* path node the manta is snapped onto during the castle-fall script */
+#define MANTA_FALL_PITCH (-0xcfd) /* its fixed pitch there, angle units (about -18 degrees) */
+#define MANTA_FALL_YAW 0xb50 /* its fixed yaw there, angle units (about 16 degrees) */
 
 /* init at +0, execute at +8. Same shape as daWater_Ring_c::State.
  * The overlay image stores each as (function, this-delta) with delta 0. */
@@ -260,8 +266,8 @@ int daManta_c::Behavior() {
             if (mPathNode >= mNumNodes)
                 mPathNode = 0;
         }
-        ApproachLinear(mPrevAngle.y, Vec3_HorzAngle(&mPos, &node), 0x60);
-        ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &node), 0x40);
+        ApproachLinear(mPrevAngle.y, Vec3_HorzAngle(&mPos, &node), MANTA_YAW_STEP);
+        ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &node), MANTA_PITCH_STEP);
         mAngle.x = mPrevAngle.x;
         mAngle.y = mPrevAngle.y;
         mAngle.z = mPrevAngle.z;
@@ -328,10 +334,10 @@ int daManta_c::InitResources() {
     {
         /* ContinueKuppaScriptIfNecessary stores 2 here. That visit snaps
          * the manta onto node 3 at a fixed pose and clears mFlags. */
-        if (IsGameMode(2)) {
-            mPathNode = 3;
-            mPrevAngle.x = -0xcfd;
-            mPrevAngle.y = 0xb50;
+        if (IsGameMode(GAME_MODE_CASTLE_FALL)) {
+            mPathNode = MANTA_FALL_NODE;
+            mPrevAngle.x = MANTA_FALL_PITCH;
+            mPrevAngle.y = MANTA_FALL_YAW;
             mPrevAngle.z = 0;
             mPos.x = -FX32_CONST(8264);
             mPos.y = -FX32_CONST(1800);

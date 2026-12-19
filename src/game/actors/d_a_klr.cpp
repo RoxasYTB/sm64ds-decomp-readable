@@ -34,6 +34,9 @@
 #include "sound_data.h"
 
 #define KLR_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define KLR_SHIVER_FRAMES 40 /* mStateTimer below which it only shivers at +3 speed in the barrel */
+#define KLR_FIRE_FRAME 50 /* mStateTimer at which the cannon sound plays and its collision is enabled */
+#define KLR_LIFETIME_FRAMES 150 /* mStateTimer after which it disappears in a poof */
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KLR_STATE_SHOT_DOWN_STATE_TIMER_FRAMES_LIMIT 90
@@ -170,11 +173,11 @@ s32 daKlr_c::CleanupResources() {
 void daKlr_c::StateFly() {
     Vector3 nose;
     u16 timer = this->mStateTimer;
-    if (timer < 40) {
+    if (timer < KLR_SHIVER_FRAMES) {
         this->mHorzSpeed = FX32_CONST(3);
         return;
     }
-    if (timer < 50) {
+    if (timer < KLR_FIRE_FRAME) {
         if (timer % 2)
             this->mHorzSpeed = FX32_CONST(3);
         else
@@ -191,13 +194,13 @@ void daKlr_c::StateFly() {
     if (this->DistToCPlayer() > FX32_CONST(300))
         ApproachLinear(this->mPrevAngle.y, this->HorzAngleToCPlayer(), DEG(2.8125));
     this->mAngle.y = this->mPrevAngle.y;
-    if (this->mStateTimer == 50) {
+    if (this->mStateTimer == KLR_FIRE_FRAME) {
         PlayBank3SoundAt(NCS_SE_SCT_TAIHOU, &this->mCamSpacePos);
         this->mCylClsn.flags &= ~DCC_DISABLED;
     }
     {
         int hit = 0;
-        if (this->mStateTimer > 150)
+        if (this->mStateTimer > KLR_LIFETIME_FRAMES)
             hit = 1;
         if (this->mWallClsn.IsOnWall() != 0) {
             dBgPi *wall = this->mWallClsn.GetWallResult();
@@ -211,7 +214,7 @@ void daKlr_c::StateFly() {
         if (hit == 0)
             return;
     }
-    if (this->mStateTimer > 150) {
+    if (this->mStateTimer > KLR_LIFETIME_FRAMES) {
         PlayBank3SoundAtPosition(NCS_SE_KILLER_DISAPPEAR, &this->mCamSpacePos);
         this->PoofDust();
     } else {
