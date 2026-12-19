@@ -114,7 +114,7 @@ void ThrowContext::UnwindToAction(ActionIterator *s, char *end) {
             fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
             adv = q + sizeof(void *);
             if (fl != 0)
-                t = this->mFrame.mGPR[v0] & 0xff;
+                t = this->mFrame.mGPR[v0] & 0xff; // the condition byte, kept in a saved register
             else
                 t = (unsigned char)this->mFP[v0];
             if (t != 0)
@@ -298,7 +298,7 @@ void ThrowContext::UnwindToAction(ActionIterator *s, char *end) {
             fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
             adv = q + sizeof(void *);
             if ((op & EH_ACTION_COND_IN_REG) != 0)
-                t = this->mFrame.mGPR[v0] & 0xff;
+                t = this->mFrame.mGPR[v0] & 0xff; // the condition byte, kept in a saved register
             else
                 t = (unsigned char)this->mFP[v0];
             if (t != 0) {
@@ -317,7 +317,7 @@ void ThrowContext::UnwindToAction(ActionIterator *s, char *end) {
             unsigned char *q;
             if (end == (char *)p)
                 return;
-            q = ReadSignedVarInt(ReadUnsignedVarInt(p + 5, &v0), &v1);
+            q = ReadSignedVarInt(ReadUnsignedVarInt(p + 1 + sizeof(void *), &v0), &v1);
             s->mAction = q;
             break;
         }
@@ -364,7 +364,7 @@ void ThrowContext::UnwindToAction(ActionIterator *s, char *end) {
             fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
             q = ReadSignedVarInt(ReadSignedVarInt(p + 1, &v0), &v1);
             k = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
-            q = ReadSignedVarInt(q + 4, &v2);
+            q = ReadSignedVarInt(q + sizeof(void *), &v2);
             fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
             adv = q + sizeof(void *);
             if (fl != 0)
@@ -375,7 +375,7 @@ void ThrowContext::UnwindToAction(ActionIterator *s, char *end) {
             s->mAction = adv;
             break;
         }
-        case 0x11: {
+        case 0x11: { // unnamed action 0x11: two objects, each with its own in-register flag
             int v0;
             int v1;
             int v2;
@@ -389,7 +389,7 @@ void ThrowContext::UnwindToAction(ActionIterator *s, char *end) {
             int b;
             fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
             q = ReadSignedVarInt(ReadSignedVarInt(p + 1, &v0), &v2);
-            fl2 = *q++ & 0x20;
+            fl2 = *q++ & 0x20; // EH_ACTION_OBJ_IN_REG for the second object
             q = ReadSignedVarInt(ReadSignedVarInt(q, &v1), &v3);
             fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
             adv = q + sizeof(void *);
@@ -405,7 +405,7 @@ void ThrowContext::UnwindToAction(ActionIterator *s, char *end) {
             s->mAction = adv;
             break;
         }
-        case 0x12: {
+        case 0x12: { // unnamed action 0x12: a call taking an object and a displacement, with a second pair
             int v0;
             int v1;
             int v2;
@@ -418,7 +418,7 @@ void ThrowContext::UnwindToAction(ActionIterator *s, char *end) {
             int n;
             fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
             q = ReadSignedVarInt(p + 1, &v0);
-            fl2 = *q++ & 0x20;
+            fl2 = *q++ & 0x20; // EH_ACTION_OBJ_IN_REG for the second object
             q = ReadUnsignedVarInt(ReadSignedVarInt(q, &v1), &v2);
             fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
             adv = q + sizeof(void *);
@@ -444,7 +444,7 @@ void ThrowContext::UnwindToAction(ActionIterator *s, char *end) {
             s->mAction = adv;
             break;
         }
-        case 0x13: {
+        case 0x13: { // unnamed action 0x13
             int v0;
             unsigned char *q;
             q = ReadSignedVarInt(p + 1, &v0);
