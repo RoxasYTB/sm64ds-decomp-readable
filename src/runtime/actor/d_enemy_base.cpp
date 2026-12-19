@@ -62,6 +62,16 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
+
+/* Actor ids (ProfileId.h) this file tests. */
+#define ENEMY_ACTOR_ID_PLAYER   0xbf
+#define ENEMY_ACTOR_ID_COIN     0x120
+#define ENEMY_ACTOR_ID_RED_COIN 0x121
+/* mDeathTimer starts, in frames. */
+#define ENEMY_STOMP_DEATH_FRAMES          15
+#define ENEMY_SHORT_KNOCKBACK_DEATH_FRAMES 8
+#define ENEMY_INVINCIBLE_DEATH_FRAMES     30
 
 /* Written as the real constructor, which is the form the legacy shard recovered
    and byte-matched. Two steps, and neither is spelled below: the dActor_c
@@ -187,7 +197,7 @@ typedef void (dEnemyBase_c::*DeathStartPMF)(dActor_c *, dBgCh_Actr *);
 extern DeathStartPMF sEnemyDeathStartFuncs[];
 
 void dEnemyBase_c::KillByAttack(dActor_c *a, dBgCh_Actr *b) {
-    if (mDeathState == 0)
+    if (mDeathState == ENEMY_DEATH_NONE)
         return;
     mFlags &= ~0x10000000;
     mDeathTimer = 0;
@@ -208,7 +218,7 @@ int dEnemyBase_c::UpdateInvincibleCharDeath(dBgCh_Actr &) {
 void dEnemyBase_c::StartStompDeath(dActor_c *, dBgCh_Actr *) {
     mHorzSpeed = 0;
     mSpeed.y = 0;
-    mDeathTimer = 15;
+    mDeathTimer = ENEMY_STOMP_DEATH_FRAMES;
     mFlags &= ~0x1;
 }
 
@@ -223,7 +233,7 @@ extern const u16 sPlayerKnockbackStrength[];
 /* Actor ID 0xbf is the player. Int-returning, as the 0/1 the ROM
    materialises before testing it requires. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ENEMY_ACTOR_ID_PLAYER;
 }
 
 /* The flatter of the two knock-backs: 20.0 up and, from a player,
@@ -298,7 +308,7 @@ void dEnemyBase_c::StartShortKnockbackDeath(dActor_c *a, dBgCh_Actr *) {
         mHorzSpeed = FX32_CONST(20);
 
     mHorzSpeed /= 6;
-    mDeathTimer = 8;
+    mDeathTimer = ENEMY_SHORT_KNOCKBACK_DEATH_FRAMES;
     mFlags &= ~1;
     Sound::PlayBank0(NCS_SE_PT_HIT_H, mCamSpacePos);
 }
@@ -310,7 +320,7 @@ extern DeathPMF sEnemyDeathFuncs[];
 
 int dEnemyBase_c::UpdateDeath(dBgCh_Actr &clsn) {
     int ret;
-    if (mDeathState == 0)
+    if (mDeathState == ENEMY_DEATH_NONE)
         return 0;
     DecIfAbove0_Short(&mDeathTimer);
     ret = (this->*sEnemyDeathFuncs[mDeathState - 1])(clsn);
@@ -348,7 +358,7 @@ int dEnemyBase_c::UpdateKnockbackDeath(dBgCh_Actr &clsn) {
         return 0;
     SpawnCoin();
     KillAndTrackInDeathTable();
-    mDeathState = 0;
+    mDeathState = ENEMY_DEATH_NONE;
     return 1;
 }
 
@@ -358,7 +368,7 @@ int dEnemyBase_c::FinishStompDeath(int x) {
         return 0;
     SpawnCoin();
     KillAndTrackInDeathTable();
-    mDeathState = 0;
+    mDeathState = ENEMY_DEATH_NONE;
     return 1;
 }
 
@@ -383,7 +393,7 @@ int dEnemyBase_c::UpdateFireDeath(dBgCh_Actr &clsn) {
     if (clsn.IsOnGround()) {
         SpawnCoin();
         KillAndTrackInDeathTable();
-        mDeathState = 0;
+        mDeathState = ENEMY_DEATH_NONE;
         return 1;
     }
     mDeathParticleID0 = Particle::System::New(mDeathParticleID0, kPtclDeathA, v.x, v.y, v.z, 0, 0);
@@ -396,7 +406,7 @@ int dEnemyBase_c::UpdateShortKnockbackDeath(dBgCh_Actr &clsn) {
     if (mDeathTimer == 0 || clsn.IsOnGround() != 0 || clsn.IsOnWall() != 0) {
         SpawnCoin();
         KillAndTrackInDeathTable();
-        mDeathState = 0;
+        mDeathState = ENEMY_DEATH_NONE;
         return 1;
     }
     return 0;
@@ -585,9 +595,9 @@ int dEnemyBase_c::SpawnParticlesIfHitOtherObj(dCc_c &clsn) {
             dActor_c *other = dActor_c::FindWithID(id);
             if (other != 0) {
                 unsigned short otherID = other->actorID;
-                int isCoin = otherID == 0x120;
+                int isCoin = otherID == ENEMY_ACTOR_ID_COIN;
                 if (!isCoin) {
-                    int isRedCoin = otherID == 0x121;
+                    int isRedCoin = otherID == ENEMY_ACTOR_ID_RED_COIN;
                     if (!isRedCoin) {
                         SpawnMegaCharParticles(*other, (char *)&clsn);
                         return 1;
@@ -681,11 +691,11 @@ void dEnemyBase_c::KillByInvincibleChar(const Vector3_16 &spin, daPly_c &player,
     mPrevAngle.y = Vec3_HorzAngle(&player.mPos, &mPos);
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = FX32_CONST(40);
-    mDeathTimer = 30;
+    mDeathTimer = ENEMY_INVINCIBLE_DEATH_FRAMES;
     mSpinRateX = spin.x;
     mSpinRateY = spin.y;
     mSpinRateZ = spin.z;
-    mDeathState = 8;
+    mDeathState = ENEMY_DEATH_INVINCIBLE_CHAR;
     mVertAccel = -FX32_CONST(2);
     mTerminalVelocity = -FX32_CONST(50);
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
@@ -707,7 +717,7 @@ int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &a
                                              unsigned int flags) {
     Vector3 v;
 
-    if (mDeathState != 8)
+    if (mDeathState != ENEMY_DEATH_INVINCIBLE_CHAR)
         return 0;
 
     if (mDeathTimer != 0)
@@ -718,7 +728,7 @@ int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &a
             SpawnCoin();
         if (flags & 2)
             KillAndTrackInDeathTable();
-        mDeathState = 0;
+        mDeathState = ENEMY_DEATH_NONE;
         return 2;
     }
 
