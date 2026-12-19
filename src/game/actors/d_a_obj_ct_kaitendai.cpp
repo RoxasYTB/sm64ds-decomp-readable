@@ -53,6 +53,11 @@ enum daObjCtKaitendai_c_AssetId {
 
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_KAITENDAI_SHADOW_ALPHA 15
+#define OBJ_CT_KAITENDAI_CLSN_SCALE 0x199
+#define OBJ_CT_KAITENDAI_TURN_STEP 0x32 /* ApproachLinear step of mPrevAngle.z toward its target (a turn speed), angle units */
+#define OBJ_CT_KAITENDAI_RAND_STEPS 7 /* the random target speed is 0..6 steps */
+#define OBJ_CT_KAITENDAI_RAND_STEP_SIZE 0xc8 /* angle units per step */
+#define OBJ_CT_KAITENDAI_SHADOW_Y FX32_CONST(50) /* how far above the ground its shadow is drawn */
 
 /* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
 #define CLOCK_SETTING_SLOW 0
@@ -111,7 +116,7 @@ int daObjCtKaitendai_c::InitResources() {
     UpdateClsnPosAndRot();
 
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sCtKaitendaiResources[mVariant].collision), mClsnMat,
-                          0x199, mAngle.y, *sCtKaitendaiResources[mVariant].clps);
+                          OBJ_CT_KAITENDAI_CLSN_SCALE, mAngle.y, *sCtKaitendaiResources[mVariant].clps);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 
@@ -140,10 +145,10 @@ int daObjCtKaitendai_c::Behavior() {
         break;
 
     case CLOCK_SETTING_RANDOM:
-        if (ApproachLinear(mPrevAngle.z, mPrevAngle.x, 0x32) != 0) {
+        if (ApproachLinear(mPrevAngle.z, mPrevAngle.x, OBJ_CT_KAITENDAI_TURN_STEP) != 0) {
             u16 roll = ((u32)RandomIntInternal(&gActorRng.value) >> 16);
 
-            mPrevAngle.x = ((roll % 7) * 0xc8);
+            mPrevAngle.x = ((roll % OBJ_CT_KAITENDAI_RAND_STEPS) * OBJ_CT_KAITENDAI_RAND_STEP_SIZE);
             if (roll >= DEG(179.995)) {
                 mPrevAngle.x *= -1;
             }
@@ -184,7 +189,7 @@ int daObjCtKaitendai_c::CleanupResources() {
  * and drop the shadow. */
 void daObjCtKaitendai_c::UpdateShadow() {
     mShadowMat = mModel.mat4x3;
-    mShadowMat.t.y = (mGroundY + 0x32000) >> 3;
+    mShadowMat.t.y = (mGroundY + OBJ_CT_KAITENDAI_SHADOW_Y) >> 3;
     DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(600), FX32_CONST(200), OBJ_CT_KAITENDAI_SHADOW_ALPHA);
 }
 

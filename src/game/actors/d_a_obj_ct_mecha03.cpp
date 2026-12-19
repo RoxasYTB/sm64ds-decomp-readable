@@ -51,6 +51,11 @@ enum daObjCtMecha03_c_AssetId {
 
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA03_SHADOW_ALPHA 15
+#define OBJ_CT_MECHA03_FAST_ODDS 3 /* in the random setting a roll divisible by this picks the strong swing acceleration (1 in 3) */
+#define OBJ_CT_MECHA03_ACCEL_NORMAL 0xd /* mSwingAccel of the usual (2 in 3) swing */
+#define OBJ_CT_MECHA03_ACCEL_STRONG 0x2a /* mSwingAccel of the strong (1 in 3) swing */
+#define OBJ_CT_MECHA03_PAUSE_MIN_FRAMES 3 /* mPauseTimer is this plus a random 0..31 */
+#define OBJ_CT_MECHA03_SOUND_LEAD_FRAMES 15 /* mSoundTimer is mPauseTimer plus this */
 
 /* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
 #define CLOCK_SETTING_SLOW 0
@@ -122,16 +127,16 @@ int daObjCtMecha03_c::Behavior() {
             }
             if (gLevelEntryBand == CLOCK_SETTING_RANDOM && mSwingSpeed == 0) {
                 u32 roll = RandomIntInternal(&gActorRng.value);
-                if (roll % 3 != 0)
-                    mSwingAccel = 0xd;
+                if (roll % OBJ_CT_MECHA03_FAST_ODDS != 0)
+                    mSwingAccel = OBJ_CT_MECHA03_ACCEL_NORMAL;
                 else
-                    mSwingAccel = 0x2a;
+                    mSwingAccel = OBJ_CT_MECHA03_ACCEL_STRONG;
                 if ((roll & 1) == 0) {
-                    mPauseTimer = (roll >> 0x1b) + 3;
+                    mPauseTimer = (roll >> 0x1b) + OBJ_CT_MECHA03_PAUSE_MIN_FRAMES;
                 }
             }
             if (mSwingSpeed == 0) {
-                mSoundTimer = mPauseTimer + 15;
+                mSoundTimer = mPauseTimer + OBJ_CT_MECHA03_SOUND_LEAD_FRAMES;
             }
             mSwingAngle += mSwingSpeed;
         }

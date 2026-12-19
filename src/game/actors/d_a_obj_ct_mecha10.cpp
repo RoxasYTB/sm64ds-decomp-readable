@@ -60,6 +60,16 @@ enum daObjCtMecha10_c_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+#define OBJ_CT_MECHA10_TURN_STEP 0xc8 /* ApproachLinear step of mAngle.y toward its target, angle units (about 1.1 degrees) */
+#define OBJ_CT_MECHA10_REVERSE_ODDS 3 /* a roll divisible by this reverses the spin (1 in 3) */
+#define OBJ_CT_MECHA10_FORWARD_STEPS_MASK 3 /* random 0..3 steps of the forward hold */
+#define OBJ_CT_MECHA10_HOLD_FORWARD_STEP_FRAMES 60 /* frames per step */
+#define OBJ_CT_MECHA10_HOLD_FORWARD_MIN_FRAMES 90 /* plus this */
+#define OBJ_CT_MECHA10_HOLD_REVERSE_STEP_FRAMES 30 /* the reversed spin is held for 1..3 steps of this */
+#define OBJ_CT_MECHA10_PAUSE_STEPS 3 /* mStepTimer is 0..2 steps */
+#define OBJ_CT_MECHA10_PAUSE_STEP_FRAMES 20 /* frames per step */
+#define OBJ_CT_MECHA10_PAUSE_MIN_FRAMES 10 /* plus this */
+
 /* Actor ids are the registry profile ids. Clock settings are the byte at
  * gLevelEntryBand: 2 re-rolls the dwell, 3 holds the cog still. */
 enum {
@@ -143,7 +153,7 @@ int daObjCtMecha10_c::Behavior() {
         return 1;
     }
 
-    if (ApproachLinear(mAngle.y, mTargetAngleY, 0xc8) && DecIfAbove0_Short(&mStepTimer) == 0) {
+    if (ApproachLinear(mAngle.y, mTargetAngleY, OBJ_CT_MECHA10_TURN_STEP) && DecIfAbove0_Short(&mStepTimer) == 0) {
         mTargetAngleY += mAngleYStep;
 
         u8 setting = gLevelEntryBand;
@@ -151,15 +161,15 @@ int daObjCtMecha10_c::Behavior() {
         if (setting == CLOCK_SETTING_RANDOM) {
             u32 rnd = RandomIntInternal(&gActorRng.value);
             if (DecIfAbove0_Short(&mDirTimer) == 0) {
-                if (rnd % 3 != 0) {
+                if (rnd % OBJ_CT_MECHA10_REVERSE_ODDS != 0) {
                     mAngleYStep = sTTC2DRotatorSpeeds[mRotationState];
-                    mDirTimer = (rnd & 3) * 60 + 90;
+                    mDirTimer = (rnd & OBJ_CT_MECHA10_FORWARD_STEPS_MASK) * OBJ_CT_MECHA10_HOLD_FORWARD_STEP_FRAMES + OBJ_CT_MECHA10_HOLD_FORWARD_MIN_FRAMES;
                 } else {
                     mAngleYStep = -sTTC2DRotatorSpeeds[mRotationState];
-                    mDirTimer = ((rnd % 3) + 1) * 30;
+                    mDirTimer = ((rnd % OBJ_CT_MECHA10_REVERSE_ODDS) + 1) * OBJ_CT_MECHA10_HOLD_REVERSE_STEP_FRAMES;
                 }
             }
-            mStepTimer = (rnd % 3) * 20 + 10;
+            mStepTimer = (rnd % OBJ_CT_MECHA10_PAUSE_STEPS) * OBJ_CT_MECHA10_PAUSE_STEP_FRAMES + OBJ_CT_MECHA10_PAUSE_MIN_FRAMES;
         }
     }
 

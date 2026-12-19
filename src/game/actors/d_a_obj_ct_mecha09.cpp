@@ -41,6 +41,13 @@ enum daObjCtMecha09_c_AssetId {
 
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA09_SHADOW_ALPHA 15
+#define CLOCK_SETTING_RANDOM 2 /* gLevelEntryBand in TTC: the elevator picks random legs */
+#define OBJ_CT_MECHA09_SHADOW_Y FX32_CONST(1) /* how far above the ground its shadow is drawn */
+#define OBJ_CT_MECHA09_RAND_HALF 0x7fff /* a 16-bit roll at or above this sends it up */
+#define OBJ_CT_MECHA09_LEG_STEPS 6 /* a random leg lasts 1..6 steps */
+#define OBJ_CT_MECHA09_LEG_STEP_FRAMES 30 /* frames per step */
+#define OBJ_CT_MECHA09_STOP_FRAMES 5 /* frames at the start of a leg during which it stands still */
+#define OBJ_CT_MECHA09_DISTANCE_UNSET 0xff /* param1 distance value read as 'default distance' like 0 */
 
 /* Resource handles constructed by this TU's static initializer. */
 extern ClsnFile gCtMechaObj09CollisionFile;
@@ -68,7 +75,7 @@ void daObjCtMecha09_c::UpdateShadow() {
         return;
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
     mShadowMat.t.x = mPos.x >> 3;
-    mShadowMat.t.y = (mGroundY + 0x1000) >> 3;
+    mShadowMat.t.y = (mGroundY + OBJ_CT_MECHA09_SHADOW_Y) >> 3;
     mShadowMat.t.z = mPos.z >> 3;
     DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(480), FX32_CONST(50), FX32_CONST(250), OBJ_CT_MECHA09_SHADOW_ALPHA);
 }
@@ -93,16 +100,16 @@ int daObjCtMecha09_c::Behavior() {
     u8 setting = gLevelEntryBand;
     mSpeed.y = mDirection * sTTCElevatorSpeeds[setting];
 
-    if (setting == 2) {
+    if (setting == CLOCK_SETTING_RANDOM) {
         if (DecIfAbove0_Short(&mLegTimer) == 0) {
             u16 rnd = (u32)RandomIntInternal(&gActorRng.value) >> 16;
-            if (rnd >= 0x7fff)
+            if (rnd >= OBJ_CT_MECHA09_RAND_HALF)
                 mDirection = 1;
             else
                 mDirection = -1;
-            mLegTimer = (rnd % 6 + 1) * 30;
+            mLegTimer = (rnd % OBJ_CT_MECHA09_LEG_STEPS + 1) * OBJ_CT_MECHA09_LEG_STEP_FRAMES;
             mLegLength = mLegTimer;
-        } else if (mLegTimer >= mLegLength - 5) {
+        } else if (mLegTimer >= mLegLength - OBJ_CT_MECHA09_STOP_FRAMES) {
             mSpeed.y = 0;
         }
     }
@@ -149,7 +156,7 @@ int daObjCtMecha09_c::InitResources() {
     mStartPosY = mPos.y;
     {
         int distance = param1 & OBJ_CT_MECHA09_DISTANCE_PARAM_MASK;
-        if (distance != 0xff && distance != 0)
+        if (distance != OBJ_CT_MECHA09_DISTANCE_UNSET && distance != 0)
             mEndPosY = distance * FX32_CONST(10) + mStartPosY;
         else
             mEndPosY = mStartPosY + FX32_CONST(500);
