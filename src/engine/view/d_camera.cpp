@@ -2871,7 +2871,7 @@ int dCamera_c::LookAtExitState_Main() {
 
     Vec3_RotateYAndTranslate(&goal, this->mLookTarget, this->mTargetAngleY, &offset);
 
-    ApproachLinear(this->mLookTargetPos, goal, 0x8000);
+    ApproachLinear(this->mLookTargetPos, goal, FX32_CONST(8));
 
     this->ApproachDist(0x300000);
 
@@ -3796,8 +3796,8 @@ int CutsceneGrandStarFlyMoveToMario(dCamera_c *cam) {
     Vector3 offset = sGrandStarFlyLookAtGoal;
 
     ApproachVec3fAsymptoticUniform(&cam->savedLookAt, &offset, 0xcc);
-    ApproachLinear(cam->savedPos.y, 0, 0x2000);
-    ApproachLinear(cam->savedPos.z, -0xc8000, 0x6aaa);
+    ApproachLinear(cam->savedPos.y, 0, FX32_CONST(2));
+    ApproachLinear(cam->savedPos.z, -FX32_CONST(200), 0x6aaa);
     return 1;
 }
 
@@ -3806,13 +3806,13 @@ int CutsceneGrandStarFlyMoveToMario(dCamera_c *cam) {
    paced by it. Its member-function constant is sCamOp_CutsceneGrandStarFlyMarioOffscreen. Defined last, so
    it lands at the run's low edge. */
 int CutsceneGrandStarFlyMarioOffscreen(dCamera_c *cam) {
-    ApproachLinear(cam->mRampSpeed, 0xf000, 0x199);
+    ApproachLinear(cam->mRampSpeed, FX32_CONST(15), 0x199);
     ApproachLinear(cam->savedLookAt.x, 0x7d0000, cam->mRampSpeed);
     ApproachLinear(cam->savedLookAt.y, 0x4b0000, cam->mRampSpeed / 10);
     ApproachLinear(cam->savedLookAt.z, 0x3e8000, cam->mRampSpeed / 10);
     ApproachLinear(cam->savedPos.x, 0, cam->mRampSpeed);
-    ApproachLinear(cam->savedPos.y, 0x4b0000, cam->mRampSpeed >> 1);
-    ApproachLinear(cam->savedPos.z, 0x3e8000, cam->mRampSpeed * 10 / 15);
+    ApproachLinear(cam->savedPos.y, FX32_CONST(1200), cam->mRampSpeed >> 1);
+    ApproachLinear(cam->savedPos.z, FX32_CONST(1000), cam->mRampSpeed * 10 / 15);
     return 1;
 }
 
