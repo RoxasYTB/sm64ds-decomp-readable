@@ -1757,7 +1757,7 @@ void daKpa_c::ActSpitFireOntoFloor() {
             pos.x += FX_SinIdx((u16)dir.y >> 4) * 0xe8;
             pos.y += FX32_CONST(88);
             pos.z += FX_CosIdx((u16)dir.y >> 4) * 0xe8;
-            dir.x = 0x1000;
+            dir.x = FX32_CONST(1);
             SpawnFireball(pos, &dir, FX32_CONST(30), FX32_CONST(10), 0);
             PlayBank3SoundAtPosition(BOWSER_SND_FIREBALL, &mCamSpacePos);
         }
@@ -2095,7 +2095,7 @@ void daKpa_c::ActJumpOntoStage() {
             if (this->mDistToCenter < thr) {
                 int d = ground - this->mHomePos.y;
                 if (d < 0) d = -d;
-                if (d < 0x64000)
+                if (d < FX32_CONST(100))
                     ApproachLinear(this->mHorzSpeed, 0, FX32_CONST(5));
                 else
                     ApproachLinear(this->mHorzSpeed, FX32_CONST(75), FX32_CONST(2));
@@ -2897,15 +2897,15 @@ int daKpa_c::UpdateIntroCamera() {
         sp = *pv;
         dist = Vec3_HorzDist(&mPos, &sp);
         d = FX_MUL(dist, 0x600);
-        if (d < 0x1f4000)
-            d = 0x1f4000;
+        if (d < FX32_CONST(500))
+            d = FX32_CONST(500);
         k = (unsigned short)(short)(Vec3_HorzAngle(&mPos, &sp) - DEG(22.5)) >> 4;
         sp.x = this->mPos.x + FX_MUL(d, FX_SinIdx(k));
         sp.z = this->mPos.z + FX_MUL(d, FX_CosIdx(k));
         ApproachLinear(this->mCamPos.x, sp.x, FX32_CONST(4));
         ApproachLinear(this->mCamPos.z, sp.z, FX32_CONST(4));
-        ApproachLinear(this->mCamLookAt.x, this->mPos.x, 0x1e000);
-        ApproachLinear(this->mCamLookAt.z, this->mPos.z, 0x1e000);
+        ApproachLinear(this->mCamLookAt.x, this->mPos.x, FX32_CONST(30));
+        ApproachLinear(this->mCamLookAt.z, this->mPos.z, FX32_CONST(30));
         Camera_EaseOutToward(cam, &cam->pos, &this->mCamPos);
         if (Camera_EaseOutToward(cam, &cam->lookAt, &this->mCamLookAt) != 0)
             this->mCutsceneStep++;
@@ -2919,9 +2919,9 @@ int daKpa_c::UpdateIntroCamera() {
         sp.y = ty;
         sp.z = tz;
     }
-        ApproachLinear(this->mCamLookAt.x, sp.x, 0xa000);
-        ApproachLinear(this->mCamLookAt.y, sp.y, 0xa000);
-        ApproachLinear(this->mCamLookAt.z, sp.z, 0xa000);
+        ApproachLinear(this->mCamLookAt.x, sp.x, FX32_CONST(10));
+        ApproachLinear(this->mCamLookAt.y, sp.y, FX32_CONST(10));
+        ApproachLinear(this->mCamLookAt.z, sp.z, FX32_CONST(10));
         if (Camera_EaseOutToward(cam, &cam->lookAt, &this->mCamLookAt) != 0)
             return 1;
         break;

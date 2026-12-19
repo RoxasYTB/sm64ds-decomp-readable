@@ -676,7 +676,7 @@ void daObjTatefuda_c::Talk()
             }
             break;
         case 1:
-            if (Vec3_ApproachHorz(&player->mPos, &tgt, 0xa000) != 0) {
+            if (Vec3_ApproachHorz(&player->mPos, &tgt, FX32_CONST(10)) != 0) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
             }

@@ -436,7 +436,7 @@ int daTgz_c::St_Spit_Main() {
     }
 
     d = mWaterY ? mPos.y - mWaterY : 0;
-    if (d < -0xc8000) {
+    if (d < -FX32_CONST(200)) {
         PoofDust();
         PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
         MarkForDestruction();
@@ -478,10 +478,10 @@ int daTgz_c::St_Spit_Init() {
     mPos.z = src[2];
 
     sinv = FX_SinIdx((u16)mAngle.y >> 4);
-    mPos.x = mPos.x + FX_MUL(sinv, 0x3c000);
+    mPos.x = mPos.x + FX_MUL(sinv, FX32_CONST(60));
     mPos.y = mPos.y + FX32_CONST(133);
     cosv = FX_CosIdx((u16)mAngle.y >> 4);
-    mPos.z = mPos.z + FX_MUL(cosv, 0x3c000);
+    mPos.z = mPos.z + FX_MUL(cosv, FX32_CONST(60));
 
     carrier = mEatingPlayer;
     {
@@ -593,7 +593,7 @@ int daTgz_c::St_Walk_Main() {
         d = mPos.y - mWaterY;
     else
         d = 0;
-    if (d < -0xc8000) {
+    if (d < -FX32_CONST(200)) {
         PoofDust();
         PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
         MarkForDestruction();
@@ -654,7 +654,7 @@ int daTgz_c::St_Spin_Main() {
     if (mWithMeshClsn.JustHitGround()) {
         mSpeed.y = (mSpeed.y * -0x3c) / 100;
         d = mWaterY ? mPos.y - mWaterY : 0;
-        if (d < -0xc8000) {
+        if (d < -FX32_CONST(200)) {
             PoofDust();
             PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
             MarkForDestruction();

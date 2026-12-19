@@ -99,7 +99,7 @@ int daObjKanban_c::Behavior() {
                 }
                 break;
             case 1:
-                if (Vec3_ApproachHorz(&tgt->mPos, &pos, 0xa000)) {
+                if (Vec3_ApproachHorz(&tgt->mPos, &pos, FX32_CONST(10))) {
                     tgt->SetSignAnim(SIGN_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                     mState += 1;
                 }

@@ -383,9 +383,9 @@ int daKinopio_c::Behavior()
 
     daPly_c *player = ClosestPlayer();
     if (player != 0) {
-        s32 threshold = 0xfa000;
+        s32 threshold = FX32_CONST(250);
         if (gCurrentSublevel == SUBLEVEL_PLAYROOM)
-            threshold = 0x1f4000;
+            threshold = FX32_CONST(500);
 
         Vector3 *psrc = &player->mPos;
         Vector3 playerPos;

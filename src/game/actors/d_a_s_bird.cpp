@@ -94,7 +94,7 @@ void daSBird_c::StateFly() {
         s32 hl = Vec3_HorzLen(&diff);
         mTargetPitch = cstd::atan2(hl, -diff.y);
         mTargetYaw = cstd::atan2(diff.z, diff.x);
-        mFlySpeed = VEC_Mag(&diff) / 25 + 0x14000;
+        mFlySpeed = VEC_Mag(&diff) / 25 + FX32_CONST(20);
     }
 
     ApproachLinear(mPrevAngle.x, mTargetPitch, 0x8c);
@@ -200,9 +200,9 @@ void daSBird_c::StateSpawnFlock() {
             Vector3_16 rot = mPrevAngle;
             for (int i = 0; i < n - 1; i++) {
                 Vector3 pos;
-                pos.x = mPos.x + (int)((Random() % 400) - 160) * 0x1000;
+                pos.x = mPos.x + (int)((Random() % 400) - 160) * FX32_CONST(1);
                 pos.y = mPos.y;
-                pos.z = mPos.z + (int)((Random() % 400) - 160) * 0x1000;
+                pos.z = mPos.z + (int)((Random() % 400) - 160) * FX32_CONST(1);
                 rot.y = (short)(rot.y + (short)(Random() >> 16));
                 daSBird_c *follower =
                     (daSBird_c *)dActor_c::Spawn(ACTOR_SBIRD, 0, pos, &rot, mAreaId, -1);

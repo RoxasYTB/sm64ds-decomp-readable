@@ -96,7 +96,7 @@ int daObjFl_Amilift_c::MoveAlongPath() {
     Vector3 b;
     int r;
     UpdatePos(0);
-    r = (Vec3_HorzDist(&mPos, &mTo) < FX32_CONST(105)) ? 0 : 0xa000;
+    r = (Vec3_HorzDist(&mPos, &mTo) < FX32_CONST(105)) ? 0 : FX32_CONST(10);
     if (ApproachLinear(mHorzSpeed, r, FX32_CONST(0.5)) != 0 && r == 0) {
         mFrom.x = mTo.x;
         mFrom.y = mTo.y;

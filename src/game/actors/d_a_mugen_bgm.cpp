@@ -132,8 +132,8 @@ int daMugenBGM_c::Behavior() {
                 d = AngleDiff(mAngle.y, gCamera->mAngleY) - DEG(45);
                 if (d < 0)
                     d = 0;
-                else if (d > 0x4000)
-                    d = 0x4000;
+                else if (d > FX32_CONST(4))
+                    d = FX32_CONST(4);
                 depth = FX_MUL(rotated.z, (0x40 - (d >> 8))) + 0xffff;
                 if (depth < 0x700)
                     depth = 0x700;

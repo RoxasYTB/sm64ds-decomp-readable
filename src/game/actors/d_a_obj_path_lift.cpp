@@ -166,14 +166,14 @@ void daObjPathLift_c::UpdateShadow() {
     if (mGroundY > mPos.y)
         return;
 
-    groundDepth = (mPos.y - mGroundY) + 0x64000;
+    groundDepth = (mPos.y - mGroundY) + FX32_CONST(100);
 
     sinVal = FX_SinIdx((u16)mAngle.x >> 4);
-    yOff = FX_MUL(sinVal, 0x17c000);
+    yOff = FX_MUL(sinVal, FX32_CONST(380));
     if (yOff < 0)
         yOff = -yOff;
     cosVal = FX_CosIdx((u16)mAngle.x >> 4);
-    scaleZ = FX_MUL(cosVal, 0x17c000);
+    scaleZ = FX_MUL(cosVal, FX32_CONST(380));
     if (scaleZ < 0)
         scaleZ = -scaleZ;
 

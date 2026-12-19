@@ -308,7 +308,7 @@ s32 daObjFallBlock_c::Behavior() {
             sinv = FX_SinIdx((u16)mBobPhase >> 4);
             /* (long long) is load-bearing: a plain int mul changes the code
                size. */
-            mPos.y = mRestPos.y + FX_MUL(sinv, 0x19000);
+            mPos.y = mRestPos.y + FX_MUL(sinv, FX32_CONST(25));
             mBobPhase += 0x3000;
         }
         break;
@@ -352,9 +352,9 @@ s32 daObjFallBlock_c::Behavior() {
         if (!IsActorID(this, ACTOR_FL_KUZURE)) {
             pl = ClosestPlayer();
             dist = Vec3_HorzDist(&mRestPos, &((dActor_c *)pl)->mPos);
-            thresh = 0x28a000;
+            thresh = FX32_CONST(650);
             if (gCurrentSublevel == SUBLEVEL_EX_L_MAP)
-                thresh = 0xa000;
+                thresh = FX32_CONST(10);
             if (IsOffScreen(this) && dist > thresh)
                 mReady = 1;
             else

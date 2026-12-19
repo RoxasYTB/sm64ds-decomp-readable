@@ -695,7 +695,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
     ApproachAngle(&mPrevAngle.x, vAngle, 0xa, DEG(2.8125), DEG(1.40625));
 
     v.z = FX32_CONST(17);
-    if (mPos.y <= abovePlayer.y + 0x5000 || mPos.y <= player->mPos.y + 0x5000 ||
+    if (mPos.y <= abovePlayer.y + FX32_CONST(5) || mPos.y <= player->mPos.y + FX32_CONST(5) ||
         Vec3_Dist(&mPos, &mHomePos) > kHomeLeashDist) {
         DecIfAbove0_Short(&mStateTimer);
         v.z = FX32_CONST(9);

@@ -200,7 +200,7 @@ void daMenbo_c::HandleContact() {
         return;
     }
     if (flags & DCC_MEGA_CHARACTER) {
-        hv.x = 0x1000;
+        hv.x = FX32_CONST(1);
         hv.y = 0;
         hv.z = 0;
         KillByInvincibleChar(hv, *(daPly_c *)p, 0);
@@ -354,7 +354,7 @@ int daMenbo_c::St_Patrol_Main() {
     selfY = mPos.y;
     a.y = selfY;
     a.z = mPos.z;
-    a.y = selfY + 0x64000;
+    a.y = selfY + FX32_CONST(100);
     in.y = FX32_CONST(100);
     in.z = FX32_CONST(500);
 

@@ -398,7 +398,7 @@ void daShl_c::HandlePlayerTouch() {
     hit = mdCc_c.hitFlags;
     if (hit & DCC_MEGA_CHARACTER) {
         Vector3_16 dir;
-        dir.x = 0x2000;
+        dir.x = FX32_CONST(2);
         dir.y = 0;
         dir.z = 0;
         KillByInvincibleChar(dir, *player, mdCc_c.height >> 1);

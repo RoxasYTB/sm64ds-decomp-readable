@@ -180,7 +180,7 @@ void daObjBk_Dossunbar_c::EnterEaseToMid() {
 
 /* State 1 body: ease X towards home minus 0x168000, then wait-mid. */
 void daObjBk_Dossunbar_c::ExecuteEaseToMid() {
-    ApproachAsymptotic(&mPos.x, mHomePos.x - FX32_CONST(360), 0x800, 0x46000);
+    ApproachAsymptotic(&mPos.x, mHomePos.x - FX32_CONST(360), 0x800, FX32_CONST(70));
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;
@@ -212,7 +212,7 @@ void daObjBk_Dossunbar_c::EnterEaseHome() {
 
 /* State 3 body: ease X back to home, then wait-home. */
 void daObjBk_Dossunbar_c::ExecuteEaseHome() {
-    ApproachAsymptoticMinStep(&mPos.x, mHomePos.x, 0x800, 0xb4000, 0x28000);
+    ApproachAsymptoticMinStep(&mPos.x, mHomePos.x, 0x800, FX32_CONST(180), FX32_CONST(40));
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;

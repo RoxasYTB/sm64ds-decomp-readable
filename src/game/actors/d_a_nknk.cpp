@@ -192,7 +192,7 @@ int daNknk_c::InitResources()
         mScale.y = 0x599;
         mScale.z = 0x599;
         r = 0x1e000;
-        h = 0x32000;
+        h = FX32_CONST(50);
     }
     else
     {
@@ -202,7 +202,7 @@ int daNknk_c::InitResources()
         mScale.y = FX32_CONST(0.65);
         mScale.z = FX32_CONST(0.65);
         r = 0x3c000;
-        h = 0x64000;
+        h = FX32_CONST(100);
         dExtSimpleModel_c::LoadFile(*sNknkShellModelFiles[mModelIndex]);
     }
 
@@ -729,7 +729,7 @@ void daNknk_c::TryStartRun() {
     int d = mPlayerDist;
     if (o != 0)
         d = Vec3_Dist(&mPos, &o->mPos);
-    if (d >= 0x12c000)
+    if (d >= FX32_CONST(300))
         return;
     int s = GetSubtraction(mAimAngle, mPrevAngle.y);
     if (s >= 0x3000)
@@ -769,7 +769,7 @@ void daNknk_c::HandleCollision() {
 
     if (flags & DCC_MEGA_CHARACTER) {
         Vector3_16 v;
-        v.x = -0x2000;
+        v.x = -FX32_CONST(2);
         v.y = turnAround;
         v.z = turnAround;
         KillByInvincibleChar(v, *(daPly_c *)found, FX32_CONST(70));

@@ -801,7 +801,7 @@ void daKrb_c::ReactToCollision() {
         capReleaseOnHit.z = 0; /* 108.0 */
         ReleaseCap(capReleaseOnHit);
         if (IsActorID(this, ACTOR_KURIBO)) {
-            killDirNormal.x = -0x2000;
+            killDirNormal.x = -FX32_CONST(2);
             killDirNormal.y = 0;
             killDirNormal.z = 0;
             KillByInvincibleChar(killDirNormal, *other, FX32_CONST(65)); /* 65.0 */
@@ -853,7 +853,7 @@ void daKrb_c::ReactToCollision() {
                         capReleaseOnKill.y = FX32_CONST(108);
                         capReleaseOnKill.z = 0; /* 108.0 */
                         ReleaseCap(capReleaseOnKill);
-                        killDirPlayer.x = 0x2000;
+                        killDirPlayer.x = FX32_CONST(2);
                         killDirPlayer.y = 0;
                         killDirPlayer.z = 0;
                         KillByInvincibleChar(killDirPlayer, *other, FX32_CONST(65)); /* 65.0 */
@@ -1363,7 +1363,7 @@ void daKrb_c::UpdateMinionWalk() {
                 s32 v = sRunSpeedByType[idx];
                 mTargetHorzSpeed = v + king->mGoombaTargetSpeed;
             }
-            ApproachAsymptoticMinStep(&mHorzSpeed, mTargetHorzSpeed, 0x800, 0x10000, 4);
+            ApproachAsymptoticMinStep(&mHorzSpeed, mTargetHorzSpeed, 0x800, FX32_CONST(16), 4);
         }
     }
 

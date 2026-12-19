@@ -467,7 +467,7 @@ void daPkn_c::StateDoze()
         mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mState = STATE_SLEEP;
     } else {
-        int thresh = (mPlayerAirborne != 0) ? 0x12c000 : 0x190000;
+        int thresh = (mPlayerAirborne != 0) ? FX32_CONST(300) : FX32_CONST(400);
         if (mPlayerDist < thresh) {
             if (PlayerMovingFast() != 0) {
                 mAnmModel.currFrame = 0;
@@ -744,7 +744,7 @@ void daPkn_c::UpdatePose()
     bubblePos.x += FX_SinIdx((u16)mAngle.y >> 4) * 0xe0;
     scale = scale - FX32_CONST(0.75);
     bubblePos.z += FX_CosIdx((u16)mAngle.y >> 4) * 0xe0;
-    bubblePos.y += scale * 0x18 + 0x38000;
+    bubblePos.y += scale * 0x18 + FX32_CONST(56);
 
     mBubblePos = bubblePos;
 

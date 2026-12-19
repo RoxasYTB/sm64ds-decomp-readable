@@ -156,7 +156,7 @@ int daObjFloatBoard_c::Behavior() {
     mMeshCollider.SetClipRadius(FX32_CONST(768));
 
     if (UpdateWaterY() != 0) {
-        if (ApproachLinear(mSinkOffset, mRider != 0 ? -0x28000 : 0, FX32_CONST(5)) != 0) {
+        if (ApproachLinear(mSinkOffset, mRider != 0 ? -FX32_CONST(40) : 0, FX32_CONST(5)) != 0) {
             mBobPhase += 0xa00;
             mBobOffset = 10 * FX_SinIdx((unsigned short)mBobPhase >> 4);
         }

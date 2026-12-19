@@ -172,7 +172,7 @@ int daObjCtMecha05_c::Behavior() {
 
     case STATE_SWING: {
         int d = mTravel;
-        if (d == 0xfa000 || FX_MUL((0xfa000 - d), (0xfa000 - mPrevTravel)) < 0) {
+        if (d == FX32_CONST(250) || FX_MUL((FX32_CONST(250) - d), (FX32_CONST(250) - mPrevTravel)) < 0) {
             int sp = mHorzSpeed;
             if (sp > -0x8000 && sp < 0x8000) {
                 mState++;

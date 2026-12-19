@@ -352,17 +352,17 @@ void daOts_c::UpdateModelAndShadow() {
     this->mAnmModel.mat4x3.t.y = (this->mPos.y + tail().mModelYOffset) >> 3;
     this->mAnmModel.mat4x3.t.z = this->mPos.z >> 3;
     int d = this->mPos.y - tail().mFloorY; /* height above the floor, at least 1 unit */
-    if (d <= 0x1000)
-        d = 0x1000;
+    if (d <= FX32_CONST(1))
+        d = FX32_CONST(1);
     int rad = FX_MUL(d, 0x180); /* how much the shadow shrinks */
     int h = tail().mShadowRadius - rad;
-    if (h < 0xa000)
+    if (h < FX32_CONST(10))
         h = 0xa000; /* shadow radius, at least 10 units */
     Matrix4x3_FromRotationY(&tail().mShadowMtx, this->mAngle.y);
     tail().mShadowMtx.t.x = this->mPos.x >> 3;
     tail().mShadowMtx.t.y = this->mPos.y >> 3;
     tail().mShadowMtx.t.z = this->mPos.z >> 3;
-    DropShadowRadHeight(this->mShadowModel, tail().mShadowMtx, h, d + 0x28000, OTS_SHADOW_ALPHA);
+    DropShadowRadHeight(this->mShadowModel, tail().mShadowMtx, h, d + FX32_CONST(40), OTS_SHADOW_ALPHA);
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -447,7 +447,7 @@ void daOts_c::CheckMarioCollision() {
     {
         if (!IsActorID(this, kBigBullyActorId) && (hitFlags & kHitMegaChar)) {
             Vector3_16 v;
-            v.x = 0x2000;
+            v.x = FX32_CONST(2);
             v.y = 0;
             v.z = 0;
             KillByInvincibleChar(v, *hitPlayer, mFileTable->eggAimHeight);

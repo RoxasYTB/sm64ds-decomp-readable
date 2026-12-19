@@ -94,9 +94,9 @@ int daObjRcCarpet_c::InitResources() {
 
 int daObjRcCarpet_c::Behavior() {
     if (mAfterClsnRan)
-        ApproachLinear(mRideDipY, -0x14000, 0x5000);
+        ApproachLinear(mRideDipY, -FX32_CONST(20), FX32_CONST(5));
     else
-        ApproachLinear(mRideDipY, 0, 0x5000);
+        ApproachLinear(mRideDipY, 0, FX32_CONST(5));
     BaseBehavior();
     mAnmModel.Advance();
     UpdateModelTransform();

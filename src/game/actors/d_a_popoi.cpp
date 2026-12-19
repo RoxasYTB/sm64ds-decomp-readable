@@ -491,7 +491,7 @@ int daPopoi_c::UpdateChaseState() {
 
     spd = mStateTimer;
     if (spd < 0x64) {
-        mAnmModel.speed = 0x1000 / (5 - spd / 20);
+        mAnmModel.speed = FX32_CONST(1) / (5 - spd / 20);
     }
 
     if (dist > FX32_CONST(1500) || mStateTimer == 0 || IsBlockedAhead() != 0)

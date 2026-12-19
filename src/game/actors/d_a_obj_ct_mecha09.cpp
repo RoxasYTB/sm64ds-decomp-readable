@@ -147,7 +147,7 @@ int daObjCtMecha09_c::InitResources() {
     {
         int distance = param1 & 0xff;
         if (distance != 0xff && distance != 0)
-            mEndPosY = distance * 0xa000 + mStartPosY;
+            mEndPosY = distance * FX32_CONST(10) + mStartPosY;
         else
             mEndPosY = mStartPosY + FX32_CONST(500);
     }

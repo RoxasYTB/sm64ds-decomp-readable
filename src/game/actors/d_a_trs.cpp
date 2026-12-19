@@ -518,7 +518,7 @@ void daTrs_c::UpdateModelAndShadow() {
         else
             DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, FX32_CONST(100), FX32_CONST(200), TRS_SHADOW_ALPHA);
     }
-    this->mCapPos.y = this->mClsnOff.y + FX_MUL(this->mScale.x, 0x60000);
+    this->mCapPos.y = this->mClsnOff.y + FX_MUL(this->mScale.x, FX32_CONST(96));
     pos = this->mCapPos;
     {
         /* The angle triple copies as two halfword loads, then two stores, then
@@ -1143,9 +1143,9 @@ void daTrs_c::UpdateKeyBooIntro() {
         this->mTalkCamPos.x = w.x;
         this->mTalkCamPos.y = w.y;
         this->mTalkCamPos.z = w.z;
-        this->mTalkCamPos.x -= 0x3c000 - (w.x / 8);
+        this->mTalkCamPos.x -= FX32_CONST(60) - (w.x / 8);
         this->mTalkCamPos.y = FX32_CONST(100);
-        this->mTalkCamPos.z -= 0x64000 - (w.x / 6);
+        this->mTalkCamPos.z -= FX32_CONST(100) - (w.x / 6);
         this->mTalkCamLook.x = w.x;
         this->mTalkCamLook.y = w.y;
         this->mTalkCamLook.z = w.z;
@@ -1205,7 +1205,7 @@ void daTrs_c::UpdateKeyBooIntro() {
             }
         }
         w = this->mTalkPlayer->mPos;
-        this->mTalkCamLook.z += 0x50000 - (w.x / 3);
+        this->mTalkCamLook.z += FX32_CONST(80) - (w.x / 3);
         this->mPos.x = w.x - FX32_CONST(200);
         this->mPos.z = (this->mTalkCamLook.z + FX32_CONST(300)) - ((w.x * 2) / 3);
         this->mTalkCamPos.x = w.x - FX32_CONST(130);
@@ -2207,7 +2207,7 @@ void daTrs_c::ChaseMario(int a1, short a2, int a3) {
                 int otherY = p->mPos.y;
                 int dy = myY - otherY;
                 if ((a1 << 0xc) < dy && dy < FX32_CONST(500) && (this->mHomePos.y - myY) < 0xfa000) {
-                    this->mSpeed.y = this->DeadbandStep(myY, otherY, 0xa000, 0x2000);
+                    this->mSpeed.y = this->DeadbandStep(myY, otherY, FX32_CONST(10), FX32_CONST(2));
                 }
             }
         }
@@ -2328,7 +2328,7 @@ int daTrs_c::GetAttackStatus() {
                         this->mTalkPlayer =
                             (daPly_c *)dActor_c::FindWithID(this->mdCcAcPos_c.otherOwner);
 
-                        spin.x = -0x2000;
+                        spin.x = -FX32_CONST(2);
                         spin.y = 0;
                         spin.z = 0;
                         KillByInvincibleChar(spin, *found2, 0);

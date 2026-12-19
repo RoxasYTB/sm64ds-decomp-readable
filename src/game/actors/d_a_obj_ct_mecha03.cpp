@@ -191,7 +191,7 @@ void daObjCtMecha03_c::UpdateShadow() {
         pos.x = bobPos.x;
         pos.z = bobPos.z;
         pos.y = bobY;
-        pos.y = bobY - 0xc8000;
+        pos.y = bobY - FX32_CONST(200);
     }
     dBgCh_Gnd rc;
     rc.SetObjAndPos(pos, 0);

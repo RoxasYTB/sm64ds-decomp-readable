@@ -221,7 +221,7 @@ void daObjPowerUpItem_c::StateLaunched()
 
     a = mSpeed.y;
     mag = (a < 0) ? -a : a;
-    y = FX_MUL(mag, 0x120000);
+    y = FX_MUL(mag, FX32_CONST(288));
     X = (s16)(y / 0x1000);
     delta = 0x250;
     if (X > 0)
@@ -378,7 +378,7 @@ void daObjPowerUpItem_c::DropShadow() {
     r3 = 0x78000;
     if (mState == FLOWER_STATE_LAUNCHED) {
         int d = mPos.y - mGroundY;
-        if (d <= 0x1000) d = 0x1000;
+        if (d <= FX32_CONST(1)) d = FX32_CONST(1);
         r3 = FX32_CONST(100) - FX_MUL(d, 0x180);
         if (r3 < 0x3c000) r3 = 0x3c000;
     }

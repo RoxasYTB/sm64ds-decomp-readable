@@ -283,8 +283,8 @@ void daObjBlockS_c::UpdateBouncing() {
     if (mWithMeshClsn.IsOnGround() != 0) {
         Sound::PlayBank3(NCS_SE_SCT_BOX_BOUND, mCamSpacePos);
         DecIfAbove0_Byte(&mBounceCount);
-        mSpeed.y = mBounceCount * 0xa000;
-        mHorzSpeed = mBounceCount * 0x5000;
+        mSpeed.y = mBounceCount * FX32_CONST(10);
+        mHorzSpeed = mBounceCount * FX32_CONST(5);
     }
     if (mHorzSpeed == 0 && mBounceCount == 0) {
         SetState(STATE_IDLE);
@@ -315,8 +315,8 @@ void daObjBlockS_c::EnterBouncing() {
     mClsnYOffset = 0;
     mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     mBounceCount = 3;
-    mSpeed.y = mBounceCount * 0xa000;
-    mHorzSpeed = mBounceCount * 0x5000;
+    mSpeed.y = mBounceCount * FX32_CONST(10);
+    mHorzSpeed = mBounceCount * FX32_CONST(5);
     mEatingPlayer = 0;
     mHoldingPlayer = 0;
     mdCcAcPos_c1.flags &= ~DCC_EGG;
@@ -375,12 +375,12 @@ void daObjBlockS_c::EnterSpitOut() {
     mPos = mEatingPlayer->mPos;
 
     xw = FX_SinIdx((unsigned short)mAngle.y >> 4);
-    mPos.x += FX_MUL(xw, 0x50000);
+    mPos.x += FX_MUL(xw, FX32_CONST(80));
 
     mPos.y += FX32_CONST(80);
 
     zw = FX_CosIdx((unsigned short)mAngle.y >> 4);
-    mPos.z += FX_MUL(zw, 0x50000);
+    mPos.z += FX_MUL(zw, FX32_CONST(80));
 
     mFlags &= ~ACTOR_FLAG_SPAT_OUT;
 
@@ -995,7 +995,7 @@ void daObjBlockS_c::UpdateDropShadow() {
     mShadowMtx.t.x = mPos.x >> 3;
     mShadowMtx.t.y = (mPos.y - FX32_CONST(20)) >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + 0x28000, r4, OBJ_BLOCK_S_SHADOW_ALPHA);
+    DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + FX32_CONST(40), r4, OBJ_BLOCK_S_SHADOW_ALPHA);
 }
 
 /* Collider transform. Copies the model matrix (mModel's mat4x3, at 0xf0)
@@ -1044,9 +1044,9 @@ void daObjBlockS_c::UpdateModelMatrix() {
             if (mHoldingPlayer->param1 == PLAYER_CHAR_WARIO) {
                 r5 = (r5 + 2) & 0xff;
             }
-            ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, 0x800, 0x3e8000, 4);
-            ApproachAsymptoticMinStep(&mCarryOffset.y, sWbmCarryOffsets[r5].y, 0x800, 0x3e8000, 4);
-            ApproachAsymptoticMinStep(&mCarryOffset.z, sWbmCarryOffsets[r5].z, 0x800, 0x3e8000, 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, 0x800, FX32_CONST(1000), 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.y, sWbmCarryOffsets[r5].y, 0x800, FX32_CONST(1000), 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.z, sWbmCarryOffsets[r5].z, 0x800, FX32_CONST(1000), 4);
             {
                 Matrix4x3 *carry = UpdateCarry(*mHoldingPlayer, mCarryOffset);
                 mModel.mat4x3 = *carry;

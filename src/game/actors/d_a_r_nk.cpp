@@ -503,8 +503,8 @@ void daRNk_c::StateRace() {
            (135 degrees), scale by normalY * 7 - 6 (1.0 on level ground, less
            on a slope); otherwise full speed (1.0). */
         if (this->GetSubtraction(this->mPrevAngle.y,
-                                 cstd::atan2(this->mFloorNormal.x, this->mFloorNormal.z)) >= 0x6000)
-            speedScale = this->mFloorNormal.y * 7 - 0x6000;
+                                 cstd::atan2(this->mFloorNormal.x, this->mFloorNormal.z)) >= FX32_CONST(6))
+            speedScale = this->mFloorNormal.y * 7 - FX32_CONST(6);
         else
             speedScale = FX32_CONST(1.0);
         if (this->mHasPlayerUsedCannon == 0)
@@ -527,7 +527,7 @@ void daRNk_c::StateRace() {
         {
             /* target = speedMul * 6 units * speedScale (fix12 multiply, rounded);
                the step is speedMul * 0.1 units a frame. */
-            int acc = speedMul * 0x6000;
+            int acc = speedMul * FX32_CONST(6);
             ApproachLinear(this->mHorzSpeed, FX_MUL(acc, speedScale), speedMul * 0x19a);
         }
         ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep);

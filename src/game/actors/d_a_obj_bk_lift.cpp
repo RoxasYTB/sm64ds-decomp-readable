@@ -125,10 +125,10 @@ int daObjBk_Lift_c::InitResources() {
 
     u16 angle = mAngle.y;
     int sine = FX_SinIdx(angle >> 4);
-    mShadowOffsetX = FX_MUL(sine, 0xc8000);
+    mShadowOffsetX = FX_MUL(sine, FX32_CONST(200));
     angle = mAngle.y;
     int cosine = FX_CosIdx(angle >> 4);
-    mShadowOffsetY = FX_MUL(cosine, 0xc8000);
+    mShadowOffsetY = FX_MUL(cosine, FX32_CONST(200));
 
     UpdateShadow();
 

@@ -196,7 +196,7 @@ daPly_c *daStarGate_c::CalculateRelativePlayerPos() {
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::IsInFrontOfPlayer(daPly_c *player) {
     int a;
-    if (Abs(mScale.x) <= 0x82000 && Abs(mScale.y) <= 0x32000 && Abs(mScale.z) <= 0x78000) {
+    if (Abs(mScale.x) <= FX32_CONST(130) && Abs(mScale.y) <= FX32_CONST(50) && Abs(mScale.z) <= FX32_CONST(120)) {
         if (mScale.z < 0)
             a = mAngle.y;
         else

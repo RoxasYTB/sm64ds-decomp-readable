@@ -734,10 +734,10 @@ int daStarBase_c::Behavior()
         mShadowMtx.t.z = mPos.z >> 3;
         {
             int d = mPos.y - mGroundY;
-            int rad = 0xa0000;
+            int rad = FX32_CONST(160);
             if (mState != 0)
-                rad = 0xc8000;
-            this->DropShadowRadHeight(mShadowModel, mShadowMtx, rad, d + 0x28000, STAR_SHADOW_ALPHA);
+                rad = FX32_CONST(200);
+            this->DropShadowRadHeight(mShadowModel, mShadowMtx, rad, d + FX32_CONST(40), STAR_SHADOW_ALPHA);
         }
     }
     if (mState != 0) {
@@ -928,7 +928,7 @@ void daStar_c::StateRise() {
             yv = pp->y;
             v.y = yv;
             v.z = pp->z;
-            v.y = yv + 0xc8000;
+            v.y = yv + FX32_CONST(200);
             /* The ROM copies v word by word into a second vector and passes
              * that one's address (r1 = sp+0xc at the bl). */
             Vector3 w = v;

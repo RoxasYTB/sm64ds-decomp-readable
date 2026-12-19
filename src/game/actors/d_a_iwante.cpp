@@ -893,7 +893,7 @@ int daIwante_c::HandPattern9Execute() {
                     mSubState = P9_STEP_HIT;
                 break;
             }
-            Vec3_ApproachHorz(&mPos, &mTargetPos, 0x37000);
+            Vec3_ApproachHorz(&mPos, &mTargetPos, FX32_CONST(55));
             if (ClampToArena() == 1 || Vec3_HorzDist(&mPos, &mTargetPos) <= FX32_CONST(55)) {
                 EndVulnerable();
                 mSubState = P9_STEP_RESTORE_COLLISION;
@@ -930,7 +930,7 @@ int daIwante_c::HandPattern9Execute() {
     case P9_STEP_RETURN:
         SetRestHitVolume();
         ApproachAngle(&mAngle.y, 0, 2, DEG(5.625), DEG(2.8125));
-        Vec3_ApproachHorz(&mPos, &mRestPos, 0x37000);
+        Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(55));
         if (Vec3_HorzDist(&mPos, &mRestPos) <= FX32_CONST(55)) {
             mPos.x = mRestPos.x;
             mPos.y = mRestPos.y;
@@ -1086,7 +1086,7 @@ int daIwante_c::HandPattern8Execute() {
         }
         if (sPattern8Hands != 0)
             break;
-        Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
+        Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(40));
         if (Vec3_HorzDist(&mPos, &mRestPos) > FX32_CONST(40))
             break;
         sHandsReady = 0;
@@ -1279,7 +1279,7 @@ int daIwante_c::HandPattern7Execute() {
         break;
     case P7_STEP_RETURN:
         if (mTimer1 == 0) {
-            Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
+            Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(40));
             if (Vec3_HorzDist(&mPos, &mRestPos) <= FX32_CONST(40)) {
                 sHandsReady ^= mPartIdx;
                 mPos.x = mRestPos.x;
@@ -1372,7 +1372,7 @@ int daIwante_c::HandPattern6Execute() {
         }
         break;
     case P6_STEP_WALK:
-        Vec3_ApproachHorz(&mPos, &mTargetPos, 0x28000);
+        Vec3_ApproachHorz(&mPos, &mTargetPos, FX32_CONST(40));
         if (Vec3_HorzDist(&mPos, &mTargetPos) <= FX32_CONST(40)) {
             mSubState = P6_STEP_RETURN;
             if (GetPlayerDepthBand() == 0) {
@@ -1454,7 +1454,7 @@ int daIwante_c::HandPattern6Execute() {
         }
         break;
     case P6_STEP_RETURN:
-        Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
+        Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(40));
         if (Vec3_HorzDist(&mPos, &mRestPos) <= FX32_CONST(40)) {
             sHandsReady ^= mPartIdx;
             mPos.x = mRestPos.x;
@@ -1719,7 +1719,7 @@ int daIwante_c::HandRiseExecute() {
         return 1;
     }
 
-    Vec3_ApproachHorz(&mPos, &mRestPos, 0x14000);
+    Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(20));
     if (mVertAccel != 0) {
         int v = mRestPos.y;
         if (v >= mPos.y) {
@@ -2230,9 +2230,9 @@ void daIwante_c::UpdateModelMatrices() {
     {
         int d;
         if (mPartIdx == PART_HAND_2)
-            d = 0x64000;
+            d = FX32_CONST(100);
         else
-            d = -0x64000;
+            d = -FX32_CONST(100);
         Matrix4x3_FromTranslation(&gScratchMtx, (mPos.x + d) >> 3, (mPos.y - FX32_CONST(8)) >> 3,
                                   (mPos.z + FX32_CONST(160)) >> 3);
     }

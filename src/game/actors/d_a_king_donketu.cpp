@@ -278,7 +278,7 @@ void daKing_Donketu_c::RenewLoopedParticles() {
     y = mPos.y;
     pos.y = y;
     pos.z = mPos.z;
-    pos.y = y + FX_MUL(mScale.x, 0x1e000);
+    pos.y = y + FX_MUL(mScale.x, FX32_CONST(30));
 
     Vec3_HorzAngle(&mPos, &mSpawnPos);
     in.z = 0; in.z = FX32_CONST(200); in.x = 0; in.y = 0;
@@ -1131,7 +1131,7 @@ int daKing_Donketu_c::UpdateEdgeWobble() {
     in.x = mEdgePos.x + out.x;
     in.y = mEdgePos.y;
     in.z = mEdgePos.z + out.z;
-    Vec3_ApproachHorz(&mPos, &in, 0x14000);
+    Vec3_ApproachHorz(&mPos, &in, FX32_CONST(20));
     mAngle.y = Vec3_HorzAngle(&mPos, &mSpawnPos);
     mPrevAngle.y = mAngle.y + DEG(180);
     mStateScratch += 0x500;

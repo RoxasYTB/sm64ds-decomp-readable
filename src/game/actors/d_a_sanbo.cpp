@@ -526,7 +526,7 @@ void daSanbo_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
             int z = FX_MUL(n0.z, mSpeed.z);
             int dot = x + z;
             int slope = FX_Div(dot, n0.y);
-            mSpeed.y = -(slope + 0x8000);
+            mSpeed.y = -(slope + FX32_CONST(8));
         }
     }
     if (clsn->IsOnWall()) {

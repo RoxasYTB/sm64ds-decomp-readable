@@ -416,7 +416,7 @@ void daJgm_c::UpdateModels()
     if (t > 0x3a)
         return;
 
-    Vector3 offset(-0x2000, FX32_CONST(1.5), FX32_ONE);
+    Vector3 offset(-FX32_CONST(2), FX32_CONST(1.5), FX32_ONE);
     Vector3 pos;
 
     gScratchMtx = mAnmModel.mat4x3;

@@ -101,7 +101,7 @@ void daObjCtRotateBlock_c::UpdateShadow() {
     if (diff > 0x9c4000)
         return;
     b = 0x32000;
-    d = 0x190000;
+    d = FX32_CONST(400);
     if (mUnevenGround) {
         b = 0x17c000;
         d = b;
@@ -113,7 +113,7 @@ void daObjCtRotateBlock_c::UpdateShadow() {
     {
         int s = FX_SinIdx((u16)(s16)(mAngle.z << 1) >> 4);
         int sa = s < 0 ? -s : s;
-        int depthAdd = FX_MUL(sa, 0x64000);
+        int depthAdd = FX_MUL(sa, FX32_CONST(100));
         DropShadowScaleXYZ(mShadowModel, mShadowMat, d + depthAdd, b, d, OBJ_CT_ROTATE_BLOCK_SHADOW_ALPHA);
     }
 }

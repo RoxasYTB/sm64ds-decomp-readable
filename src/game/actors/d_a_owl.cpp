@@ -380,7 +380,7 @@ int daOwl_c::UpdateDormant() {
         pp.x = playerPos->x;
         pp.y = playerPos->y;
         pp.z = playerPos->z;
-        mPos.y = p->mGroundY + 0x190000;
+        mPos.y = p->mGroundY + FX32_CONST(400);
         mTalkTarget = p;
         Vec3_Sub(&d, &mPos, &pp);
         if (VEC_Mag(&d) < FX32_CONST(40)) {

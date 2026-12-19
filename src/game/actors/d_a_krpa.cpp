@@ -307,8 +307,8 @@ int daKrpa_c::ExecuteSpit() {
         Vector3 firePos;
         int cosv = FX_CosIdx((u16)this->mAngle.y >> 4);
         int sinv = FX_SinIdx((u16)this->mAngle.y >> 4);
-        int offZ = FX_MUL(cosv, 0x50000);
-        int offX = FX_MUL(sinv, 0x50000);
+        int offZ = FX_MUL(cosv, FX32_CONST(80));
+        int offX = FX_MUL(sinv, FX32_CONST(80));
         int x = this->mPos.x + offX;
         int z = this->mPos.z + offZ;
         int y = this->mPos.y - FX32_CONST(41);

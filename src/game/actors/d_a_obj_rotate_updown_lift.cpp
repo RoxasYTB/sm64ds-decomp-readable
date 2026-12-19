@@ -263,7 +263,7 @@ void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
 
     int sine = FX_SinIdx((u16)mAngle.x >> 4);
     int sineAbs = sine < 0 ? -sine : sine;
-    int scaled = FX_MUL(sineAbs, 0xa0000);
+    int scaled = FX_MUL(sineAbs, FX32_CONST(160));
     int variantA = mVariant;
     int base = shadowBaseY.v[variantA];
     int sum = base + scaled;
@@ -273,11 +273,11 @@ void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
 
     int variantB = mVariant;
     int h = mPos.y - mGroundY;
-    if (h <= 0x1000)
-        h = 0x1000;
+    if (h <= FX32_CONST(1))
+        h = FX32_CONST(1);
     int cap = clipCap.v[variantB];
-    if (h + 0x100000 >= cap)
-        cap = h + 0x100000;
+    if (h + FX32_CONST(256) >= cap)
+        cap = h + FX32_CONST(256);
     mClipOffsetY = -((int)(h + ((unsigned)h >> 31)) >> 1);
     mClipRadius = (int)(cap + ((unsigned)cap >> 31)) >> 4;
 

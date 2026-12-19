@@ -79,7 +79,7 @@ void daObjCtMecha11_c::UpdateShadow() {
     mShadowMat.t.z = mPos.z >> 3;
     int s = FX_CosIdx((u16)mAngle.x >> 4);
     int sa = s < 0 ? -s : s;
-    int scaled = FX_MUL(sa, 0x26c000);
+    int scaled = FX_MUL(sa, FX32_CONST(620));
     DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(50), scaled + FX32_CONST(80.0), OBJ_CT_MECHA11_SHADOW_ALPHA);
 }
 

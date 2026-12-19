@@ -420,7 +420,7 @@ void daObjSwitch_c::ScaleOverTime(int mask, fx32 frames, fx32 base, fx32 target)
     fx32 diff = target - base;
     fx32 e = FX_MUL(diff, d);
     fx32 v = base + FX_Div(e, FX32_ONE);
-    fx32 h = FX_MUL(v, 0x3c000);
+    fx32 h = FX_MUL(v, FX32_CONST(60));
     mDisplacementY = FX32_CONST(60) - h;
     if (mask & 1) mDrawScale.x = v;
     if (mask & 2) mDrawScale.y = v;

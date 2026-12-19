@@ -230,7 +230,7 @@ void daPgDfdr_c::InitStateWalk() {
         mAnmModel.speed = FX32_ONE;
     } else {
         mAnmModel.SetAnim((BCA_File *)gPenguinWalk2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        mAnmModel.speed = FX_MUL(sPgDfdrPatrolSteps[mStepIndex].speed, 0x5000);
+        mAnmModel.speed = FX_MUL(sPgDfdrPatrolSteps[mStepIndex].speed, FX32_CONST(5));
     }
     mIsWalking = 1;
 }

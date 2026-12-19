@@ -52,9 +52,9 @@ s32 daObjEmmLog_c::InitResources() {
     mBasePosY = mPos.y;
     u8 amplitude = param1 & 0xff;
     if (amplitude == 0xff || param1 == 0)
-        mBobAmplitude = 0x64000;
+        mBobAmplitude = FX32_CONST(100);
     else
-        mBobAmplitude = amplitude * 0xa000;
+        mBobAmplitude = amplitude * FX32_CONST(10);
 
     mBobPhase = mAngle.x;
     return 1;

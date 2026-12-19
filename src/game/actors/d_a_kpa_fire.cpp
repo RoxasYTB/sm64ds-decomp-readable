@@ -485,7 +485,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
     } else {
         KeepParticlePair(kPtclFlame, 1, this->mFireScale * 0xc);
         this->mdCcAc_c.flags &= ~DCC_DISABLED;
-        if (this->mFrameCount > this->mFireScale * 0xa / 0x1000 + 5) {
+        if (this->mFrameCount > this->mFireScale * 0xa / FX32_CONST(1) + 5) {
             this->mFireScale -= 0x266;
             if (this->mFireScale <= 0)
                 EndBurnOut();

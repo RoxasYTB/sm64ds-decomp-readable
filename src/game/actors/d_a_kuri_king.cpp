@@ -902,7 +902,7 @@ int daKuriKing_c::StepScaleTransition() {
             v.x = this->mPos.x;
             v.y = this->mPos.y;
             v.z = this->mPos.z;
-            v.y += FX_MUL(this->mCurrentScale, 0x190000);
+            v.y += FX_MUL(this->mCurrentScale, FX32_CONST(400));
             Particle::System::NewSimple(kPtclHugeLandingDust, v.x, v.y, v.z);
         }
     }
@@ -984,9 +984,9 @@ Vector3 daKuriKing_c::GoombaSpawnPos(int n_) {
         if (mode == 3) {
             scale = FX32_CONST(1350.0);
         } else if (mode == 2) {
-            scale = quo * 0xb4000 + 0x4ec000;
+            scale = quo * FX32_CONST(180) + 0x4ec000;
         } else {
-            scale = quo * 0xb4000 + 0x438000;
+            scale = quo * FX32_CONST(180) + 0x438000;
         }
 
         q = mScale.x / 0x1000;
@@ -1205,7 +1205,7 @@ void daKuriKing_c::HandleCylinderHits() {
                                     dActor_c::FindWithID(this->mMegaMushroomID) == 0) {
                                     int k =
                                         ((u16)(s16)(this->mDirection *
-                                                        ((s16)((this->mScale.x / 0x1000) * 0x350 +
+                                                        ((s16)((this->mScale.x / FX32_CONST(1)) * 0x350 +
                                                                0x500) +
                                                          0x600) +
                                                     (this->mWalkAngle + this->mMaxWalkSpeed))) >>
@@ -1288,18 +1288,18 @@ void daKuriKing_c::UpdateCylindersAndFootsteps() {
     int d, a, b;
     int tx, ty, tz;
 
-    y0 = FX_MUL(this->mScale.y, 0x40000);
-    rad[1] = FX_MUL(this->mScale.x, 0x50000);
-    hgt[1] = FX_MUL(this->mScale.y, 0x40000);
-    yoff[1] = FX_MUL(this->mScale.y, -0x10000);
-    rad[2] = FX_MUL(this->mScale.x, 0x50000);
-    hgt[2] = FX_MUL(this->mScale.y, 0x40000);
-    yoff[2] = FX_MUL(this->mScale.y, -0x10000);
-    h0 = FX_MUL(this->mScale.y, 0x96000);
-    r0 = FX_MUL(this->mScale.x, 0x5a000);
-    yoff[0] = FX_MUL(this->mScale.y, 0x14000);
-    rad[0] = FX_MUL(this->mScale.x, 0xb4000);
-    hgt[0] = FX_MUL(this->mScale.y, 0x104000);
+    y0 = FX_MUL(this->mScale.y, FX32_CONST(64));
+    rad[1] = FX_MUL(this->mScale.x, FX32_CONST(80));
+    hgt[1] = FX_MUL(this->mScale.y, FX32_CONST(64));
+    yoff[1] = FX_MUL(this->mScale.y, -FX32_CONST(16));
+    rad[2] = FX_MUL(this->mScale.x, FX32_CONST(80));
+    hgt[2] = FX_MUL(this->mScale.y, FX32_CONST(64));
+    yoff[2] = FX_MUL(this->mScale.y, -FX32_CONST(16));
+    h0 = FX_MUL(this->mScale.y, FX32_CONST(150));
+    r0 = FX_MUL(this->mScale.x, FX32_CONST(90));
+    yoff[0] = FX_MUL(this->mScale.y, FX32_CONST(20));
+    rad[0] = FX_MUL(this->mScale.x, FX32_CONST(180));
+    hgt[0] = FX_MUL(this->mScale.y, FX32_CONST(260));
     for (i = 0; i < 3; i++) {
         int ax, ay, az;
         KuriKing_GetBoneWorldPos(&v[2], this, bone.v[i]);
@@ -1325,7 +1325,7 @@ void daKuriKing_c::UpdateCylindersAndFootsteps() {
     this->mdCc_cs[0].pos.y = ty;
     this->mdCc_cs[0].pos.z = tz;
 
-    d = FX_MUL(this->mScale.y, -0x4a000);
+    d = FX_MUL(this->mScale.y, -FX32_CONST(74));
     a = this->mCylClsnPos[2].y + d;
     b = this->mCylClsnPos[1].y + d;
     if (a < this->mPos.y) {
@@ -1388,8 +1388,8 @@ void daKuriKing_c::UpdateShadows() {
         if (height <= FX32_CONST(1.0))
             height = FX32_CONST(1.0);
         rad = (mdCc_cs[i + 1].radius << 1) - FX_MUL(height, 0x180);
-        if (rad < 0xa000)
-            rad = 0xa000;
+        if (rad < FX32_CONST(10))
+            rad = FX32_CONST(10);
         mShadowMatrices[i] = mtx;
         mShadowMatrices[i].t.x = mCylClsnPos[i].x >> 3;
         mShadowMatrices[i].t.y = mPos.y >> 3;

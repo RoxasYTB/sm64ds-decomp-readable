@@ -425,7 +425,7 @@ void daMky_c::UpdateModelAndCap() {
     trans = Vector3(FX32_CONST(0.625), 0, -FX32_CONST(2.9375));
     rot.x = -0x3f00;
     rot.y = 0;
-    rot.z = -0x4000;
+    rot.z = -FX32_CONST(4);
 
     MtxStack::copy(mAnmModel.mat4x3);
     MtxStack::concat(mAnmModel.data.transforms[5]);
@@ -1179,7 +1179,7 @@ int daMky_c::EnterState2() {
 
     this->mPrevAngle.y = this->mAngle.y;
     this->mHorzSpeed = FX32_CONST(13);
-    this->mSpeed.y = IsUkikiThief(this) ? 0x23000 : 0x1e000;
+    this->mSpeed.y = IsUkikiThief(this) ? FX32_CONST(35) : FX32_CONST(30);
 
     this->mWithMeshClsn.SetLimMovFlag();
     this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
