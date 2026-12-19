@@ -56,6 +56,9 @@
 #define ASSET_FACE_WIN_BTP              0x01ff
 #define ASSET_F_DEMO_BACK_BMD           0x0200
 #define ASSET_F_PARTS_BMD               0x0201
+#define ASSET_KINO_D_BMD                0x0205
+#define ASSET_KINO_WAIT_BCA             0x0206
+#define ASSET_KINO_WALK_BCA             0x0207
 #define ASSET_LUIGI_D_BMD               0x0208
 #define ASSET_LUIGI_D_DEAL_BCA          0x0209
 #define ASSET_LUIGI_D_DEAL_END_BCA      0x020a
@@ -785,7 +788,7 @@ void Camera_InitPresenterView(MgCamera *camera) {
 /* ---- Mascot::Mascot ---- */
 /* The two file handles and the model are members, so the compiler builds
    them in declaration order before the body runs. */
-Mascot::Mascot() : mModelFile(0x205), mWaitAnimFile(0x206) {
+Mascot::Mascot() : mModelFile(ASSET_KINO_D_BMD), mWaitAnimFile(ASSET_KINO_WAIT_BCA) {
     mLooking = 0;
 }
 
@@ -1334,7 +1337,9 @@ void Camera_InitDealerView(MgCamera *camera) {
 /* ---- MascotWalker::MascotWalker ---- */
 /* The file handles, the model and the shadow are members, so the compiler
    constructs them in declaration order before the body runs. */
-MascotWalker::MascotWalker() : mModelFile(0x205), mPauseAnimFile(0x206), mWalkAnimFile(0x207) {
+MascotWalker::MascotWalker()
+    : mModelFile(ASSET_KINO_D_BMD), mPauseAnimFile(ASSET_KINO_WAIT_BCA),
+      mWalkAnimFile(ASSET_KINO_WALK_BCA) {
     mPathIndex = 0;
     mHeadAngle = 0;
     mPaused = 0;
