@@ -77,14 +77,12 @@
 #define MG_SCORING_LOWER_BETTER 5 /* a time in frames: the lowest wins */
 
 /* GetGameLanguage's value: the row of sMgSpriteTables and the other per-language tables. */
-#define MG_GAME_LANG_OTHER      0
 #define MG_GAME_LANG_SPANISH    1
 #define MG_GAME_LANG_FRENCH     2
 #define MG_GAME_LANG_GERMAN     3
 #define MG_GAME_LANG_ITALIAN    4
 
 /* Words of a language's sMgSpriteTables row, named by where the scene draws them. */
-#define MG_SPR_STOCK_ICON       0
 #define MG_SPR_STOCK_X          1  /* beside the stock count; the record rows' second label */
 #define MG_SPR_CREDITS_ICON     2
 #define MG_SPR_TOP_CENTER_LABEL 3
@@ -127,9 +125,7 @@
 #define MG_NUM_FX               0x40
 #define MG_SPARKLE_FRAMES       16
 #define MG_NUM_BANNERS          3
-#define MG_FX_DRIFT_DAMPING     FX32_CONST(0.998)
 #define MG_FX_ROUND             FX32_CONST(0.5) /* rounds the 12-bit shift of a product */
-#define MG_NUM_PALETTE_SLOTS    3
 
 /* Music volumes, Sound::PlaySub's second and third arguments. */
 #define MG_MUSIC_VOLUME_FULL    0x7f
@@ -175,7 +171,6 @@
 #define MG_MENU_PHASE_STEP      0x1000
 #define MG_QUIT_SOUND_ARG       0x3c   /* StopMinigameMusicAndSounds's argument: 60 frames */
 #define MG_QUIT_FADE_TYPE       5
-#define MG_DIRECTION_KEYS       (PAD_KEY_UP | PAD_KEY_DOWN | PAD_KEY_LEFT | PAD_KEY_RIGHT)
 #define MG_FONT_ID              2
 
 /* Display registers the menu saves and restores. */
@@ -221,7 +216,14 @@
 #define MG_DIGIT_SET_C          50
 #define MG_ROT_PITCH            32   /* Mg_DrawNumberRotated's digit spacing at scale 1 */
 #define MG_BIG_DIGIT_PITCH      16
-#define MG_NUMBER_ROW_COLS      4    /* sprite columns, see Mg_DrawNumberRotated */
+#define MG_ALIGN_START          2    /* starts at x */
+#define MG_TALLY_STEP_D3D       2    /* the tally timer's step in a 3D scene (1 otherwise) */
+#define MG_SCORING_TALLY        1    /* record rows labelled with the tally icon and the stock label */
+#define MG_SCORING_CREDITS      2    /* ... with the credits icon and the stock label */
+#define MG_SCORING_PLAIN        3    /* a bare number */
+#define MG_SCORING_LABEL_4      4    /* ... with sprite word 0x13 and the stock label */
+#define MG_TOP_RIGHT_LABEL_DX   0x44 /* the top-right counter's label, left of its number */
+#define MG_COUNTER_DIGITS_MAX   6
 
 /* Tally of units drawn upward from (MG_TALLY_X, MG_TALLY_Y): MG_TALLY_GROUP of them close up
    into a number. */
@@ -1336,6 +1338,7 @@ extern void Mg_RenderSpriteOnNoMtx(OamAttr *a0, int a1, int a2, int a3, int a4);
    bits of mTimer. */
 void MgFx::DrawSparkle() {
     if ((sMgSparkleSpritesGuard & 1) == 0) {
+        /* d[n] is the sprite of step n of the 16-step twinkle; s[0..4] are its five source sprites. */
         OamAttr **s = sMgSparkleSourceSprites;
         OamAttr **d = sMgSparkleSprites;
         d[0] = s[0];
@@ -2013,12 +2016,12 @@ void dScMgBase_c::UpdateMenu() {
         d2.SetDiff(touchPos, &mMenuItem2X);
         if (Abs(d0.x) < MG_MENU_ITEM0_HALF_W && Abs(d0.y) < MG_MENU_ITEM0_HALF_H) {
             Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
-            mMenuCursor = 0;
+            mMenuCursor = MG_MENU_RESUME;
             /* 0x10 for item 0 and 0 for the others */
             mMenuPickDelay = MG_MENU_PICK_DELAY;
         } else if (Abs(d1.x) < MG_BUTTON_HALF_W && Abs(d1.y) < MG_BUTTON_HALF_H) {
             Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
-            mMenuCursor = 1;
+            mMenuCursor = MG_MENU_QUIT;
             mMenuPickDelay = 0;
         } else if (Abs(d2.x) < MG_BUTTON_HALF_W && Abs(d2.y) < MG_BUTTON_HALF_H) {
             Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
@@ -2035,10 +2038,10 @@ void dScMgBase_c::UpdateMenu() {
         return;
 
     switch (mMenuCursor) {
-    case 0:
+    case MG_MENU_RESUME:
         CloseMenu();
         return;
-    case 1:
+    case MG_MENU_QUIT:
         dScene_c::SetFaders(&gSceneWipe);
         gSceneWipe.SetType(1);
         dScene_c::StartSceneFade(MG_QUIT_FADE_TYPE, 0, 0);
@@ -3017,8 +3020,8 @@ int Mg_CheckBannerButton(int arg) {
         for (j = 0; j < MG_NUM_BANNERS; j++, o++) {
             if (arg == o->mFileIndex) {
                 if (Banner_IsPressFinished(o) != 0) {
-                    if (arg == 1) {
-                    } else if (arg == 2) {
+                    if (arg == MG_BANNER_GIVE_UP) {
+                    } else if (arg == MG_BANNER_QUIT) {
                     } else {
                         sMgBannerButtonsArmed = 1;
                     }
@@ -3161,7 +3164,7 @@ void dScMgBase_c::DrawTally(int sb) {
             mTallyShown = sb;
         } else if (mTallyAnimTimer > 0) {
             if (GetDisplayMode() == MG_DISPLAY_D3D) {
-                mTallyAnimTimer += 2;
+                mTallyAnimTimer += MG_TALLY_STEP_D3D;
             } else {
                 mTallyAnimTimer += 1;
             }
@@ -3169,19 +3172,19 @@ void dScMgBase_c::DrawTally(int sb) {
     }
 
     r8 = sMgSpriteTables[GetGameLanguage()];
-    r7 = 0xa8;
+    r7 = MG_TALLY_Y;
 
-    if (sb < 5) {
-        r7 -= 8;
+    if (sb < MG_TALLY_GROUP) {
+        r7 -= MG_TALLY_HALF_PITCH;
         i = 0;
         if (sb > 0) {
             do {
-                if (i == sb - 1 && mTallyAnimTimer > 0 && mTallyAnimTimer % 60 >= 30) {
+                if (i == sb - 1 && mTallyAnimTimer > 0 && mTallyAnimTimer % MG_TALLY_BLINK_PERIOD >= MG_TALLY_BLINK_HALF) {
                     break;
                 }
-                RenderOamMainScreen(r8[9], 240, r7, -1, -1);
+                RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                 i += 1;
-                r7 -= 16;
+                r7 -= MG_TALLY_PITCH;
             } while (i < sb);
         }
         if (mTallyAnimTimer >= mTimeLimit) {
@@ -3190,34 +3193,34 @@ void dScMgBase_c::DrawTally(int sb) {
         return;
     }
 
-    if (sb == 5) {
+    if (sb == MG_TALLY_GROUP) {
         int u = mTallyAnimTimer;
         if (u == 0) {
-            Mg_DrawNumber(240, r7, 5, 1, 0, 0, 0x14);
-            RenderOamMainScreen(r8[11], 240, r7, -1, -1);
+            Mg_DrawNumber(MG_TALLY_X, r7, MG_TALLY_GROUP, 1, 0, 0, MG_DIGIT_SET_B);
+            RenderOamMainScreen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
         } else if (u < mTimeLimit) {
-            r7 -= 8;
+            r7 -= MG_TALLY_HALF_PITCH;
             i = 0;
             do {
-                RenderOamMainScreen(r8[9], 240, r7, -1, -1);
+                RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                 i += 1;
-                r7 -= 16;
-            } while (i < 4);
-            if (mTallyAnimTimer % 60 < 30) {
-                RenderOamMainScreen(r8[9], 240, r7, -1, -1);
+                r7 -= MG_TALLY_PITCH;
+            } while (i < MG_TALLY_GROUP - 1);
+            if (mTallyAnimTimer % MG_TALLY_BLINK_PERIOD < MG_TALLY_BLINK_HALF) {
+                RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
             }
         } else {
-            int d = (mTimeLimit + 32) - mTallyAnimTimer;
+            int d = (mTimeLimit + MG_TALLY_CLOSE_FRAMES) - mTallyAnimTimer;
             r7 -= sdiv4(d);
             i = 0;
             do {
-                RenderOamMainScreen(r8[9], 240, r7, -1, -1);
+                RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                 {
-                    unsigned e = (mTimeLimit + 32) - mTallyAnimTimer;
+                    unsigned e = (mTimeLimit + MG_TALLY_CLOSE_FRAMES) - mTallyAnimTimer;
                     r7 -= sdiv2(e);
                 }
                 i += 1;
-            } while (i < 5);
+            } while (i < MG_TALLY_GROUP);
         }
         if (GetDisplayMode() == MG_DISPLAY_D3D) {
             int b = mTimeLimit;
@@ -3228,45 +3231,45 @@ void dScMgBase_c::DrawTally(int sb) {
         } else if (mTallyAnimTimer == mTimeLimit) {
             Sound_PlayBank2_2D(NCS_SE_MGS_STAR1);
         }
-        if (mTallyAnimTimer >= mTimeLimit + 32) {
+        if (mTallyAnimTimer >= mTimeLimit + MG_TALLY_CLOSE_FRAMES) {
             mTallyAnimTimer = 0;
         }
         return;
     }
 
     {
-        int rem = sb % 5;
+        int rem = sb % MG_TALLY_GROUP;
         if (rem == 0) {
             int u = mTallyAnimTimer;
             if (u == 0) {
-                Mg_DrawNumber(240, r7, sb, 1, 0, 0, 0x14);
-                RenderOamMainScreen(r8[11], 240, r7, -1, -1);
+                Mg_DrawNumber(MG_TALLY_X, r7, sb, 1, 0, 0, MG_DIGIT_SET_B);
+                RenderOamMainScreen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
             } else if (u < mTimeLimit) {
-                Mg_DrawNumber(240, r7, sb - 5, 1, 0, 0, 0x14);
-                RenderOamMainScreen(r8[11], 240, r7, -1, -1);
-                r7 -= 24;
+                Mg_DrawNumber(MG_TALLY_X, r7, sb - MG_TALLY_GROUP, 1, 0, 0, MG_DIGIT_SET_B);
+                RenderOamMainScreen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
+                r7 -= MG_TALLY_NUMBER_GAP;
                 i = 0;
                 do {
-                    if (i == 4 && mTallyAnimTimer > 0 && mTallyAnimTimer % 60 >= 30) {
+                    if (i == MG_TALLY_GROUP - 1 && mTallyAnimTimer > 0 && mTallyAnimTimer % MG_TALLY_BLINK_PERIOD >= MG_TALLY_BLINK_HALF) {
                         break;
                     }
-                    RenderOamMainScreen(r8[9], 240, r7, -1, -1);
+                    RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                     i += 1;
-                    r7 -= 16;
-                } while (i < 5);
+                    r7 -= MG_TALLY_PITCH;
+                } while (i < MG_TALLY_GROUP);
             } else {
                 int d;
-                Mg_DrawNumber(240, r7, sb - 5, 1, 0, 0, 0x14);
-                RenderOamMainScreen(r8[11], 240, r7, -1, -1);
-                d = (mTimeLimit + 32) - mTallyAnimTimer;
+                Mg_DrawNumber(MG_TALLY_X, r7, sb - MG_TALLY_GROUP, 1, 0, 0, MG_DIGIT_SET_B);
+                RenderOamMainScreen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
+                d = (mTimeLimit + MG_TALLY_CLOSE_FRAMES) - mTallyAnimTimer;
                 r7 -= sdiv4(d);
                 i = 0;
                 do {
-                    unsigned e = (mTimeLimit + 32) - mTallyAnimTimer;
+                    unsigned e = (mTimeLimit + MG_TALLY_CLOSE_FRAMES) - mTallyAnimTimer;
                     r7 -= sdiv2(e);
-                    RenderOamMainScreen(r8[9], 240, r7, -1, -1);
+                    RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                     i += 1;
-                } while (i < 5);
+                } while (i < MG_TALLY_GROUP);
             }
             if (GetDisplayMode() == MG_DISPLAY_D3D) {
                 int b = mTimeLimit;
@@ -3277,28 +3280,28 @@ void dScMgBase_c::DrawTally(int sb) {
             } else if (mTallyAnimTimer == mTimeLimit) {
                 Sound_PlayBank2_2D(NCS_SE_MGS_STAR1);
             }
-            if (mTallyAnimTimer >= mTimeLimit + 32) {
+            if (mTallyAnimTimer >= mTimeLimit + MG_TALLY_CLOSE_FRAMES) {
                 mTallyAnimTimer = 0;
             }
             return;
         }
 
         {
-            int base5 = (sb / 5) * 5;
-            Mg_DrawNumber(240, r7, base5, 1, 0, 0, 0x14);
+            int base5 = (sb / MG_TALLY_GROUP) * MG_TALLY_GROUP;
+            Mg_DrawNumber(MG_TALLY_X, r7, base5, 1, 0, 0, MG_DIGIT_SET_B);
         }
-        RenderOamMainScreen(r8[11], 240, r7, -1, -1);
-        r7 -= 24;
+        RenderOamMainScreen(r8[MG_SPR_TALLY_MARK], MG_TALLY_X, r7, -1, -1);
+        r7 -= MG_TALLY_NUMBER_GAP;
         sb = 0;
         if (rem > 0) {
             pin = rem - 1;
             do {
-                if (sb == pin && mTallyAnimTimer > 0 && mTallyAnimTimer % 60 >= 30) {
+                if (sb == pin && mTallyAnimTimer > 0 && mTallyAnimTimer % MG_TALLY_BLINK_PERIOD >= MG_TALLY_BLINK_HALF) {
                     break;
                 }
-                RenderOamMainScreen(r8[9], 240, r7, -1, -1);
+                RenderOamMainScreen(r8[MG_SPR_TALLY_ICON], MG_TALLY_X, r7, -1, -1);
                 sb += 1;
-                r7 -= 16;
+                r7 -= MG_TALLY_PITCH;
             } while (sb < rem);
         }
         if (mTallyAnimTimer >= mTimeLimit) {
@@ -3314,65 +3317,65 @@ void dScMgBase_c::DrawTally(int sb) {
    through GetLastRecordRank), or in a row below the five when it placed
    nowhere. GetLastRecordRank ignores the score passed to it. */
 void dScMgBase_c::DrawRecordTable() {
-    int a2 = 0x28;
+    int a2 = MG_RECORD_Y;
     int n;
     int i;
     int j;
     int k;
 
     mRecordRevealTimer += 1;
-    if (mRecordRevealTimer >= 140)
-        mRecordRevealTimer = 100;
+    if (mRecordRevealTimer >= MG_RECORD_LOOP_END)
+        mRecordRevealTimer = MG_RECORD_LOOP_START;
 
     n = GetLastRecordRank(mRankedScore);
     if (n >= 0) {
         i = 0;
         if (n > 0) {
             do {
-                if (mRecordRevealTimer >= i * 20)
-                    DrawRecordRow(0xa8, a2, GetMinigameRecord(GetSaveTable(), i));
-                a2 += 0x18;
+                if (mRecordRevealTimer >= i * MG_RECORD_REVEAL_STEP)
+                    DrawRecordRow(MG_RECORD_X, a2, GetMinigameRecord(GetSaveTable(), i));
+                a2 += MG_RECORD_PITCH;
                 i++;
             } while (i < n);
         }
 
-        if (mRecordRevealTimer >= n * 20) {
-            if (mRecordRevealTimer < 100 || mRecordRevealTimer - 100 < 20)
-                DrawRecordRow(0xa8, a2, mRankedScore);
+        if (mRecordRevealTimer >= n * MG_RECORD_REVEAL_STEP) {
+            if (mRecordRevealTimer < MG_RECORD_LOOP_START || mRecordRevealTimer - MG_RECORD_LOOP_START < MG_RECORD_REVEAL_STEP)
+                DrawRecordRow(MG_RECORD_X, a2, mRankedScore);
             else
-                DrawRecordRow(0xa8, a2, -1);
+                DrawRecordRow(MG_RECORD_X, a2, -1);
         }
 
-        a2 += 0x18;
+        a2 += MG_RECORD_PITCH;
         j = n + 1;
-        if (j >= 5)
+        if (j >= MG_NUM_RECORDS)
             return;
         do
         {
-            if (mRecordRevealTimer >= j * 20)
-                DrawRecordRow(0xa8, a2, GetMinigameRecord(GetSaveTable(), j));
-            a2 += 0x18;
+            if (mRecordRevealTimer >= j * MG_RECORD_REVEAL_STEP)
+                DrawRecordRow(MG_RECORD_X, a2, GetMinigameRecord(GetSaveTable(), j));
+            a2 += MG_RECORD_PITCH;
             j++;
-        } while (j < 5);
+        } while (j < MG_NUM_RECORDS);
         return;
     }
 
     k = 0;
     do
     {
-        if (mRecordRevealTimer >= k * 20)
-            DrawRecordRow(0xa8, a2, GetMinigameRecord(GetSaveTable(), k));
-        a2 += 0x18;
+        if (mRecordRevealTimer >= k * MG_RECORD_REVEAL_STEP)
+            DrawRecordRow(MG_RECORD_X, a2, GetMinigameRecord(GetSaveTable(), k));
+        a2 += MG_RECORD_PITCH;
         k++;
-    } while (k < 5);
+    } while (k < MG_NUM_RECORDS);
 
-    if (mRecordRevealTimer < 100)
+    if (mRecordRevealTimer < MG_RECORD_LOOP_START)
         return;
 
-    if (mRecordRevealTimer - 100 < 20)
-        DrawRecordRow(0xa8, a2 + 0x10, mRankedScore);
+    if (mRecordRevealTimer - MG_RECORD_LOOP_START < MG_RECORD_REVEAL_STEP)
+        DrawRecordRow(MG_RECORD_X, a2 + MG_RECORD_BELOW_DY, mRankedScore);
     else
-        DrawRecordRow(0xa8, a2 + 0x10, -1);
+        DrawRecordRow(MG_RECORD_X, a2 + MG_RECORD_BELOW_DY, -1);
 }
 
 namespace DrawRecordRowExterns {
@@ -3395,54 +3398,54 @@ void dScMgBase_c::DrawRecordRow(int x, int y, int val) {
     OamAttr **tbl = sMgSpriteTables[idx];
     int flag = 0;
 
-    if (mode == 5) {
+    if (mode == MG_SCORING_LOWER_BETTER) {
         int major;
         int rem;
         int pct;
         if (val < 0)
             return;
-        major = val / 60;
-        Mg_DrawNumber(x - 24, y, major, flag, -1, 1, 0xa);
-        Hud_RenderSprite(tbl[7], x - 0x10, y, -1, -1);
+        major = val / MG_FRAMES_PER_SEC;
+        Mg_DrawNumber(x - MG_RECORD_TIME_SECS_DX, y, major, flag, -1, 1, MG_DIGIT_SET_A);
+        Hud_RenderSprite(tbl[MG_SPR_MINUTES_MARK], x - MG_RECORD_TIME_MARK_DX, y, -1, -1);
 
-        rem = val % 60;
-        pct = rem * 100;
-        Mg_DrawNumber(x - 8, y, pct / 600, 0, -1, 1, 0xa);
+        rem = val % MG_FRAMES_PER_SEC;
+        pct = rem * MG_CENTISECS;
+        Mg_DrawNumber(x - MG_RECORD_TIME_TENS_DX, y, pct / (MG_FRAMES_PER_SEC * MG_RADIX), 0, -1, 1, MG_DIGIT_SET_A);
 
-        rem = val % 60;
-        pct = rem * 100 / 60;
-        Mg_DrawNumber(x, y, pct % 10, 0, -1, 1, 0xa);
+        rem = val % MG_FRAMES_PER_SEC;
+        pct = rem * MG_CENTISECS / MG_FRAMES_PER_SEC;
+        Mg_DrawNumber(x, y, pct % MG_RADIX, 0, -1, 1, MG_DIGIT_SET_A);
         return;
     }
 
-    if (mode == 3)
+    if (mode == MG_SCORING_PLAIN)
         flag = 1;
     switch (mode) {
-    case 1:
-        Hud_RenderSprite(tbl[9], 0x58, y, -1, -1);
-        Hud_RenderSprite(tbl[1], 0x68, y, -1, -1);
+    case MG_SCORING_TALLY:
+        Hud_RenderSprite(tbl[MG_SPR_TALLY_ICON], MG_RECORD_LABEL_A_X, y, -1, -1);
+        Hud_RenderSprite(tbl[MG_SPR_STOCK_X], MG_RECORD_LABEL_B_X, y, -1, -1);
         break;
-    case 2:
-        Hud_RenderSprite(tbl[2], 0x58, y, -1, -1);
-        Hud_RenderSprite(tbl[1], 0x68, y, -1, -1);
+    case MG_SCORING_CREDITS:
+        Hud_RenderSprite(tbl[MG_SPR_CREDITS_ICON], MG_RECORD_LABEL_A_X, y, -1, -1);
+        Hud_RenderSprite(tbl[MG_SPR_STOCK_X], MG_RECORD_LABEL_B_X, y, -1, -1);
         break;
-    case 3:
+    case MG_SCORING_PLAIN:
         flag = 1;
         break;
-    case 4:
-        Hud_RenderSprite(tbl[0x13], 0x58, y, -1, -1);
-        Hud_RenderSprite(tbl[1], 0x68, y, -1, -1);
+    case MG_SCORING_LABEL_4:
+        Hud_RenderSprite(tbl[MG_SPR_RECORD_LABEL_4], MG_RECORD_LABEL_A_X, y, -1, -1);
+        Hud_RenderSprite(tbl[MG_SPR_STOCK_X], MG_RECORD_LABEL_B_X, y, -1, -1);
         break;
     default:
         break;
     }
 
     if (flag == 1)
-        x -= 4;
+        x -= MG_RECORD_NUMBER_DX;
     if (val < 0)
         return;
     if (flag == 1)
-        Mg_DrawNumber(x, y, val, 0, -1, 1, 0xa);
+        Mg_DrawNumber(x, y, val, 0, -1, 1, MG_DIGIT_SET_A);
     else
         Mg_DrawBigNumber(x, y, val, 0, -1, 1, 0);
 }
@@ -3455,8 +3458,8 @@ void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
    0x48, through Mg_DrawNumber. */
 void Mg_DrawTopLeftCounter(int value) {
     int i = GetGameLanguage();
-    RenderOamMainScreen(sMgSpriteTables[i][8], 32, 12, -1, -1);
-    Mg_DrawNumber(72, 12, value, 1, -1, 2, 0xa);
+    RenderOamMainScreen(sMgSpriteTables[i][MG_SPR_TOP_LEFT_LABEL], MG_TOP_LEFT_X, MG_HUD_Y, -1, -1);
+    Mg_DrawNumber(MG_TOP_LEFT_NUMBER_X, MG_HUD_Y, value, 1, -1, MG_ALIGN_START, MG_DIGIT_SET_A);
 }
 }
 }
@@ -3470,14 +3473,14 @@ void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
 void Mg_DrawTopRightCounter(int a0, int a1){
     int lim = sMgCounterMaxByDigits[a1];
     int c = a0;
-    int r4 = 0xf4;
+    int r4 = MG_TOP_RIGHT_X;
     int i;
     if (c >= lim)
         c = lim;
-    Mg_DrawNumber(244, 12, c, 1, -1, 1, 0xa);
-    r4 = r4 - (0x44 - (6 - a1) * 8);
+    Mg_DrawNumber(MG_TOP_RIGHT_NUMBER_X, MG_HUD_Y, c, 1, -1, 1, MG_DIGIT_SET_A);
+    r4 = r4 - (MG_TOP_RIGHT_LABEL_DX - (MG_COUNTER_DIGITS_MAX - a1) * MG_DIGIT_PITCH);
     i = GetGameLanguage();
-    RenderOamMainScreen(sMgSpriteTables[i][4], r4, 12, -1, -1);
+    RenderOamMainScreen(sMgSpriteTables[i][MG_SPR_TOP_RIGHT_LABEL], r4, MG_HUD_Y, -1, -1);
 }
 }
 }
@@ -3544,10 +3547,10 @@ void dScMgBase_c::AddCredits(s32 delta) {
 void dScMgBase_c::DrawCredits(int x, int y, int screen) {
     Mg_DrawCreditsIcon(x, y, screen, -1);
     int shown = mCreditsShown;
-    if (shown < 100) {
-        Mg_DrawBigNumber(x + 18, y, shown, screen, -1, 2, 0);
+    if (shown < MG_CREDITS_BIG_LIMIT) {
+        Mg_DrawBigNumber(x + MG_CREDITS_BIG_DX, y, shown, screen, -1, MG_ALIGN_START, 0);
     } else {
-        Mg_DrawNumber(x + 12, y, shown, screen, -1, 2, 50);
+        Mg_DrawNumber(x + MG_CREDITS_NUMBER_DX, y, shown, screen, -1, MG_ALIGN_START, MG_DIGIT_SET_C);
     }
 }
 
@@ -3636,9 +3639,9 @@ extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 /* Draws `arg` centred at (0x80, 0xc) and sprite word 3 at (0x60, 0xc). */
 void Mg_DrawTopCenterCounter(int arg) {
     int r;
-    Mg_DrawBigNumber(0x80, 0xc, arg, 1, -1, 0, 0);
+    Mg_DrawBigNumber(MG_TOP_CENTER_X, MG_HUD_Y, arg, 1, -1, 0, 0);
     r = GetGameLanguage();
-    DrawOamSprite(sMgSpriteTables[r][3], 96, 12, 0);
+    DrawOamSprite(sMgSpriteTables[r][MG_SPR_TOP_CENTER_LABEL], MG_TOP_CENTER_LABEL_X, MG_HUD_Y, 0);
 }
 }
 }
@@ -3653,77 +3656,77 @@ extern void Mg_RenderSpriteOnNoMtx(OamAttr *glyph, int x, int a2, int a3, int a4
    0x1e. Mode 0 centres the number on x, mode 1 ends it at x, any other
    mode starts it at x. */
 void Mg_DrawNumber(int x, int a1, int val, int a3, int a4, int mode, int fb) {
-    int d[6];
+    int d[MG_NUMBER_DIGITS];
     int i;
-    if (val >= 0xf423f) val = 0xf423f;
-    for (i = 0; i < 6; i++) d[i] = 0;
+    if (val >= MG_NUMBER_MAX) val = MG_NUMBER_MAX;
+    for (i = 0; i < MG_NUMBER_DIGITS; i++) d[i] = 0;
     d[0] = val;
-    while (d[0] >= 0x186a0) { d[5]++; d[0] -= 0x186a0; }
-    while (d[0] >= 0x2710) { d[4]++; d[0] -= 0x2710; }
-    while (d[0] >= 0x3e8) { d[3]++; d[0] -= 0x3e8; }
-    while (d[0] >= 0x64) { d[2]++; d[0] -= 0x64; }
-    while (d[0] >= 0xa) { d[1]++; d[0] -= 0xa; }
-    if (fb == 0) fb = 0xa;
-    else if (fb == 0) fb = 0xa;
-    else if (fb == 0x14) fb = 0x1e;
-    else if (fb == 0xa) fb = 0xa;
+    while (d[0] >= MG_PLACE_VALUE_E5) { d[MG_PLACE_E5]++; d[0] -= MG_PLACE_VALUE_E5; }
+    while (d[0] >= MG_PLACE_VALUE_E4) { d[MG_PLACE_E4]++; d[0] -= MG_PLACE_VALUE_E4; }
+    while (d[0] >= MG_PLACE_VALUE_E3) { d[MG_PLACE_E3]++; d[0] -= MG_PLACE_VALUE_E3; }
+    while (d[0] >= MG_PLACE_VALUE_E2) { d[MG_PLACE_E2]++; d[0] -= MG_PLACE_VALUE_E2; }
+    while (d[0] >= MG_PLACE_VALUE_E1) { d[MG_PLACE_E1]++; d[0] -= MG_PLACE_VALUE_E1; }
+    if (fb == 0) fb = MG_DIGIT_SET_A;
+    else if (fb == 0) fb = MG_DIGIT_SET_A;
+    else if (fb == MG_DIGIT_SET_B) fb = MG_DIGIT_SET_B_REMAP;
+    else if (fb == MG_DIGIT_SET_A) fb = MG_DIGIT_SET_A;
 
-    if (d[5] != 0) {
+    if (d[MG_PLACE_E5] != 0) {
         int r5;
         int k;
         if (mode == 0)
-            x -= 20;
+            x -= MG_DIGIT_PITCH * MG_PLACE_E5 / 2;
         else if (mode == 1)
-            x -= 40;
-        r5 = 5;
-        for (k = 0; k < 5; k++) {
+            x -= MG_DIGIT_PITCH * MG_PLACE_E5;
+        r5 = MG_PLACE_E5;
+        for (k = 0; k < MG_PLACE_E5; k++) {
             Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
-            x += 8;
+            x += MG_DIGIT_PITCH;
             r5--;
         }
-    } else if (d[4] != 0) {
+    } else if (d[MG_PLACE_E4] != 0) {
         int r5;
         int k;
         if (mode == 0)
-            x -= 16;
+            x -= MG_DIGIT_PITCH * MG_PLACE_E4 / 2;
         else if (mode == 1)
-            x -= 32;
-        r5 = 4;
-        for (k = 0; k < 4; k++) {
+            x -= MG_DIGIT_PITCH * MG_PLACE_E4;
+        r5 = MG_PLACE_E4;
+        for (k = 0; k < MG_PLACE_E4; k++) {
             Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
-            x += 8;
+            x += MG_DIGIT_PITCH;
             r5--;
         }
-    } else if (d[3] != 0) {
+    } else if (d[MG_PLACE_E3] != 0) {
         int r5;
         int k;
         if (mode == 0)
-            x -= 12;
+            x -= MG_DIGIT_PITCH * MG_PLACE_E3 / 2;
         else if (mode == 1)
-            x -= 24;
-        r5 = 3;
-        for (k = 0; k < 3; k++) {
+            x -= MG_DIGIT_PITCH * MG_PLACE_E3;
+        r5 = MG_PLACE_E3;
+        for (k = 0; k < MG_PLACE_E3; k++) {
             Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
-            x += 8;
+            x += MG_DIGIT_PITCH;
             r5--;
         }
-    } else if (d[2] != 0) {
+    } else if (d[MG_PLACE_E2] != 0) {
         int r5;
         int k;
-        if (mode == 0) x -= 8;
+        if (mode == 0) x -= MG_DIGIT_PITCH * MG_PLACE_E2 / 2;
         else if (mode == 1)
-            x -= 16;
-        r5 = 2;
-        for (k = 0; k < 2; k++) {
+            x -= MG_DIGIT_PITCH * MG_PLACE_E2;
+        r5 = MG_PLACE_E2;
+        for (k = 0; k < MG_PLACE_E2; k++) {
             Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[r5]], x, a1, a3, a4);
-            x += 8;
+            x += MG_DIGIT_PITCH;
             r5--;
         }
-    } else if (d[1] != 0) {
-        if (mode == 0) x -= 4;
-        else if (mode == 1) x -= 8;
-        Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[1]], x, a1, a3, a4);
-        x += 8;
+    } else if (d[MG_PLACE_E1] != 0) {
+        if (mode == 0) x -= MG_DIGIT_PITCH * MG_PLACE_E1 / 2;
+        else if (mode == 1) x -= MG_DIGIT_PITCH * MG_PLACE_E1;
+        Mg_RenderSpriteOnNoMtx(sMgDigitSprites[fb + d[MG_PLACE_E1]], x, a1, a3, a4);
+        x += MG_DIGIT_PITCH;
     }
     Mg_RenderSpriteOnNoMtx(sMgDigitSprites[d[0] + fb], x, a1, a3, a4);
 }
@@ -3755,7 +3758,7 @@ extern OamAttr *sMgDigitSprites[];
 static inline int FX_Mul(int v1, int v2)
 {
     s64 t = (s64)v1 * v2;
-    return ((t + 0x800) >> 12);
+    return ((t + MG_FX_ROUND) >> 12);
 }
 
 static inline void MTX_Rot22(Matrix2x2 *p, int sinVal, int cosVal) {
@@ -3773,25 +3776,25 @@ void Mg_DrawNumberRotated(int x, int y, int value, int a3, int a4, int scale, u1
 
     if (value >= MG_COUNTER_MAX) value = MG_COUNTER_MAX;
     te = hu = th = 0;
-    while (value >= 1000) { value -= 1000; th++; }
-    while (value >= 100) { value -= 100; hu++; }
-    while (value >= 10) { value -= 10; te++; }
+    while (value >= MG_PLACE_VALUE_E3) { value -= MG_PLACE_VALUE_E3; th++; }
+    while (value >= MG_PLACE_VALUE_E2) { value -= MG_PLACE_VALUE_E2; hu++; }
+    while (value >= MG_PLACE_VALUE_E1) { value -= MG_PLACE_VALUE_E1; te++; }
 
     idx = angle >> 4;
     MTX_Rot22(&m, FX_Mul(FX_SinIdx(idx), scale), FX_Mul(FX_CosIdx(idx), scale));
 
     if (th != 0) {
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[th], x - 48, y, a3, a4, &m);
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[hu], x - 16, y, a3, a4, &m);
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x + 16, y, a3, a4, &m);
-        x += 0x30;
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[th], x - (MG_ROT_PITCH + MG_ROT_PITCH / 2), y, a3, a4, &m);
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[hu], x - MG_ROT_PITCH / 2, y, a3, a4, &m);
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x + MG_ROT_PITCH / 2, y, a3, a4, &m);
+        x += MG_ROT_PITCH + MG_ROT_PITCH / 2;
     } else if (hu != 0) {
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[hu], x - 32, y, a3, a4, &m);
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[hu], x - MG_ROT_PITCH, y, a3, a4, &m);
         Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x, y, a3, a4, &m);
-        x += 0x20;
+        x += MG_ROT_PITCH;
     } else if (te != 0) {
-        Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x - 16, y, a3, a4, &m);
-        x += 0x10;
+        Mg_RenderSpriteOnMtx(sMgDigitSprites[te], x - MG_ROT_PITCH / 2, y, a3, a4, &m);
+        x += MG_ROT_PITCH / 2;
     }
     Mg_RenderSpriteOnMtx(sMgDigitSprites[value], x, y, a3, a4, &m);
 }
@@ -3816,19 +3819,19 @@ void Mg_DrawBigNumber(int a1, int a2, int num, int a4, int a5, int sel, int idx)
     int off;
     if (num != 0) {
         do {
-            t /= 10;
+            t /= MG_RADIX;
             digits++;
         } while (t != 0);
     }
     off = 0;
     switch (sel) {
     case 0:
-        off = (digits << 3) - 8;
+        off = (digits << 3) - MG_DIGIT_PITCH;
         break;
     case 1:
         break;
-    case 2:
-        off = (digits << 4) - 0x10;
+    case MG_ALIGN_START:
+        off = (digits << 4) - MG_BIG_DIGIT_PITCH;
         break;
     }
     if (num == 0) {
@@ -3838,9 +3841,9 @@ void Mg_DrawBigNumber(int a1, int a2, int num, int a4, int a5, int sel, int idx)
     if (num <= 0)
         return;
     do {
-        Mg_RenderSpriteOnNoMtx(sMgDigitSprites[num % 10 + idx], a1 + off, a2, a4, a5);
-        num /= 10;
-        off -= 0x10;
+        Mg_RenderSpriteOnNoMtx(sMgDigitSprites[num % MG_RADIX + idx], a1 + off, a2, a4, a5);
+        num /= MG_RADIX;
+        off -= MG_BIG_DIGIT_PITCH;
     } while (num > 0);
 }
 }
@@ -3857,16 +3860,16 @@ extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 void Mg_DrawStockCounter(int count, int asIcons) {
     OamAttr **table = sMgSpriteTables[GetGameLanguage()];
     OamAttr *sb = table[0];
-    int b = 12;
+    int b = MG_STOCK_ICON_X;
     if (asIcons != 1) {
         DrawOamSprite(sb, b, b, 0);
-        DrawOamSprite(sMgSpriteTables[GetGameLanguage()][1], 30, b, 0);
-        Mg_DrawBigNumber(0x30, b, count, 1, -1, 2, 0);
+        DrawOamSprite(sMgSpriteTables[GetGameLanguage()][MG_SPR_STOCK_X], MG_STOCK_LABEL_X, b, 0);
+        Mg_DrawBigNumber(MG_STOCK_COUNT_X, b, count, 1, -1, MG_ALIGN_START, 0);
     } else {
         int i;
         for (i = 0; i < count; i++) {
-            Mg_RenderSubSpriteMtx(sb, b, 12, 0);
-            b += 16;
+            Mg_RenderSubSpriteMtx(sb, b, MG_HUD_Y, 0);
+            b += MG_STOCK_PITCH;
         }
     }
 }
@@ -3942,13 +3945,13 @@ void dScMgBase_c::InitEngines() {
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
     p = Ov004_LoadFile(sMgStockCounterFiles[GetGameLanguage()]);
-    DecompressLZ16(p, (u8 *)G2_GetOBJCharPtr() + 0x4000);
-    DecompressLZ16(p, (u8 *)G2S_GetOBJCharPtr() + 0x4000);
+    DecompressLZ16(p, (u8 *)G2_GetOBJCharPtr() + MG_OBJ_CHAR_OFFSET);
+    DecompressLZ16(p, (u8 *)G2S_GetOBJCharPtr() + MG_OBJ_CHAR_OFFSET);
     Ov004_Deallocate(p);
     p = Ov004_LoadFile(ASSET_D_2D_MG_COMMON_NCL_BIN);
-    DC_FlushRange(p, 0x100u);
-    GX_LoadOBJPltt(p, 0x100u, 0x100u);
-    GXS_LoadOBJPltt(p, 0x100u, 0x100u);
+    DC_FlushRange(p, MG_COMMON_PLTT_SIZE);
+    GX_LoadOBJPltt(p, MG_COMMON_PLTT_SIZE, MG_COMMON_PLTT_SIZE);
+    GXS_LoadOBJPltt(p, MG_COMMON_PLTT_SIZE, MG_COMMON_PLTT_SIZE);
     Ov004_Deallocate(p);
     gSubScreenLayers = DISPLAY_LAYER_OBJ;
     sMgGraphCallback.mScene = this;
@@ -4104,16 +4107,16 @@ dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), mUnusedPromptFlag(1) {
     gMgScene = this;
     mLevel = gMgMenuRow.level; /* dScMiniGm_c::mStartLevel */
 
-    mSceneKind = sMgSceneKindByGame[(param1 >> 16) & 0xff];
-    param1 = GetParam1() & 0xffff;
+    mSceneKind = sMgSceneKindByGame[(param1 >> 16) & MG_PARAM_BYTE_MASK];
+    param1 = GetParam1() & MG_PARAM_LOW_MASK;
     mTallyShown = 0;
     mTallyAnimTimer = 0;
 
     if (actorID == MG_PROFILE_LUIGI || actorID == MG_PROFILE_3DESP ||
         actorID == MG_PROFILE_SLOT3 || actorID == MG_PROFILE_HANACHAN)
-        mTimeLimit = 0x3c;
+        mTimeLimit = MG_TALLY_TIME_SHORT;
     else
-        mTimeLimit = 0x78;
+        mTimeLimit = MG_TALLY_TIME_LONG;
 
     mRecordRevealTimer = 0;
     mFrameCounter = 0;
