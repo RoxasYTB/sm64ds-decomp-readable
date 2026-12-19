@@ -265,7 +265,7 @@ int daHolhei_c::CleanupResources()
    the carried matrix onto the model. */
 void daHolhei_c::HomeCarryOffset() {
     int idx = 0;
-    if (mHeld->param1 == 2)
+    if (mHeld->param1 == PLAYER_CHAR_WARIO)
         idx = 1;
     ApproachAsymptoticMinStep(&mCarryOffs.x, sHolheiCarryOffsets[idx].x, 0x800, 0x3e8000, 4);
     ApproachAsymptoticMinStep(&mCarryOffs.y, sHolheiCarryOffsets[idx].y, 0x800, 0x3e8000, 4);
@@ -529,7 +529,7 @@ int daHolhei_c::St_Grabbed_Main() {
         mPrevAngle.y = held->mAngle.y;
         mdCc_c.flags |= DCC_CHAR_MOVEMENT;
         ChangeState(&sHolheiThrownState);
-        if (mHeld->param1 == 2) {
+        if (mHeld->param1 == PLAYER_CHAR_WARIO) {
             mSpeed.y = 0x50000;
             mHorzSpeed = 0x14000;
         }

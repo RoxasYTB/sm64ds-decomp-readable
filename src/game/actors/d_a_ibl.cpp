@@ -166,7 +166,7 @@ void daIbl_c::CheckContact() {
         return;
     }
     if ((fl & daIbl_HIT_ATTACK) != 0) {
-        if (a->param1 == 2) {
+        if (a->param1 == PLAYER_CHAR_WARIO) {
             Particle::System::NewSimple(daIbl_PTCL_BREAK, mPos.x, mPos.y, mPos.z);
             PoofDust();
             MarkForDestruction();

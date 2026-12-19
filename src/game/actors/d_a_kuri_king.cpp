@@ -360,7 +360,7 @@ int daKuriKing_c::SpawnVanishCopy() {
     spawnTarget=sGoombasToSummonBySize[this->mSizeIndex];
     player=this->ClosestPlayer();
     if (this->mSizeIndex == 1) {
-        if (player->param1 != 3)
+        if (player->param1 != PLAYER_CHAR_YOSHI)
             spawnTarget += 1;
     }
     return this->mSpawnedCount >= spawnTarget;
@@ -615,7 +615,7 @@ void daKuriKing_c::UpdateSummonGoombas() {
 
     int spawnTarget = sGoombasToSummonBySize[this->mSizeIndex];
     daPly_c *pl = this->ClosestPlayer();
-    if (this->mSizeIndex == 1 && pl->param1 != 3)
+    if (this->mSizeIndex == 1 && pl->param1 != PLAYER_CHAR_YOSHI)
         spawnTarget = spawnTarget + 1;
 
     if (this->mAnmModel.Finished() == 0)
@@ -630,7 +630,7 @@ void daKuriKing_c::UpdateSummonGoombas() {
     this->DisappearPoofDustAt(pp);
 
     u32 sid = 0xeeee;
-    if (pl->param1 != 3) {
+    if (pl->param1 != PLAYER_CHAR_YOSHI) {
         if (this->mSpawnedCount % 2 == 0) sid = 0xeeef;
     }
 
@@ -650,7 +650,7 @@ void daKuriKing_c::UpdateSummonGoombas() {
 
     daPly_c *pl2 = this->ClosestPlayer();
     int dv = 3;
-    if (pl2->param1 != 3) {
+    if (pl2->param1 != PLAYER_CHAR_YOSHI) {
         if (this->mSizeIndex == 1) dv = 5;
     }
     if (this->mSpawnedCount % dv == 0)
@@ -915,7 +915,7 @@ Vector3 daKuriKing_c::GoombaSpawnPos(int n_) {
     out->y = mPos.y;
     out->z = mPos.z;
 
-    if (ClosestPlayer()->param1 == 3) {
+    if (ClosestPlayer()->param1 == PLAYER_CHAR_YOSHI) {
         int rem;
         int quo;
         int scale;
@@ -1144,7 +1144,7 @@ void daKuriKing_c::HandleCylinderHits() {
                                 ChangeState(2);
                             else
                                 ChangeState(4);
-                            if (pl->param1 == 0) {
+                            if (pl->param1 == PLAYER_CHAR_MARIO) {
                                 v0.x = this->mPos.x;
                                 v0.y = this->mPos.y;
                                 v0.z = this->mPos.z;

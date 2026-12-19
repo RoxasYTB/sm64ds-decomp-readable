@@ -778,7 +778,7 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
     }
     {
         int ang = Vec3_HorzAngle(&mPos, &other->mPos);
-        if (other->param1 != 2)
+        if (other->param1 != PLAYER_CHAR_WARIO)
             return;
         if (AngleDiff(ang, mAngle.y) <= 0x4000)
             return;

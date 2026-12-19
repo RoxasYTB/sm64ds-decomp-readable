@@ -344,7 +344,7 @@ void daRNk_c::StateShowInitText() {
             SET_ANIM(this, ANIM_TALK, kAnimLoop);
             this->mStep += 1;
             PlayBank3SoundAt(kSfxTurnToTalk, &this->mCamSpacePos);
-            if (this->mPlayer->param1 == 0) {
+            if (this->mPlayer->param1 == PLAYER_CHAR_MARIO) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
                 this->mIsTalkingToMario = 1;
             }
@@ -653,7 +653,7 @@ void daRNk_c::StateAfterRace() {
         this->mAngle.y = this->mPrevAngle.y;
         return;
     case 2:
-        if (this->mPlayer->param1 == 0) {
+        if (this->mPlayer->param1 == PLAYER_CHAR_MARIO) {
             if (this->mPlayerWon == 0) {
                 msg = MSG_RESULT_KOOPA_FIRST;
             } else if (this->mHasPlayerUsedCannon != 0) {
@@ -725,7 +725,7 @@ void daRNk_c::StateAfterRace() {
         return;
     case 7: {
         daPly_c *p = this->mPlayer;
-        if (p->param1 == 0)
+        if (p->param1 == PLAYER_CHAR_MARIO)
             msg = MSG_CHAT_MARIO;
         else
             msg = MSG_CHAT_NOT_MARIO;

@@ -1023,7 +1023,7 @@ int daObjMarioCap_c::InitTaken()
 
     if (!IsVsMode()) {
         daPly_c *p = mPlayer;
-        if (p->mCharacter == 3) {
+        if (p->mCharacter == PLAYER_CHAR_YOSHI) {
             if (mModelIndex == p->param1) {
                 struct Vector3 v;
                 Sound::PlayBank3(kSfx1Up, mCamSpacePos);
@@ -1280,7 +1280,7 @@ void daObjMarioCap_c::CheckTouch()
     if ((mdCcAc_c.hitFlags & DCC_YOSHI_TONGUE) != 0) return;
     if (mPlayer->IsCollectingCap() != 0) return;
 
-    if (mPlayer->param1 == 3) {
+    if (mPlayer->param1 == PLAYER_CHAR_YOSHI) {
         if (mPlayer->mObjInMouth != 0) return;
     }
 

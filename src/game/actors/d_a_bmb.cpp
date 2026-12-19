@@ -728,7 +728,7 @@ void daBmb_c::UpdateAttachedPose() {
                 ((((u32)(ret->currFrame << 4)) >> 0x10) < 0xe)) {
                 idx = 1;
             }
-            if (mCarrier->param1 == 2) {
+            if (mCarrier->param1 == PLAYER_CHAR_WARIO) {
                 idx = (idx + 2);
             }
             ApproachAsymptoticMinStep(mCarryOff, gBmbCarryOffsets[idx].x, 0x800, 0x3e8000, 4);

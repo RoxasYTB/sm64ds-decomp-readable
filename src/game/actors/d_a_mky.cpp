@@ -350,7 +350,7 @@ void daMky_c::UpdateModelAndCap() {
         if (this->mPlayer->IsFrontSliding() || this->mPlayer->LostGrabbedObject()) {
             idx = 1;
         }
-        if (this->mPlayer->param1 == 2) {
+        if (this->mPlayer->param1 == PLAYER_CHAR_WARIO) {
             idx = (idx + 2) & 0xff;
         }
         res = UpdateCarry(*this->mPlayer, sMkyCarryOffsets[idx].offset);

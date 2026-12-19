@@ -435,7 +435,7 @@ int daMip_c::StateCaughtMain()
 
             if (mRabbitId != 7) {
                 if (IsRabbitCaught(mRabbitId, pl->param1) == 0) {
-                    if (pl->param1 != 3) {
+                    if (pl->param1 != PLAYER_CHAR_YOSHI) {
                         Message::PrepareTalk();
                         Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, false);
                         if (mRabbitId != 6) {
@@ -452,7 +452,7 @@ int daMip_c::StateCaughtMain()
                             msg = 0x12c;
                     }
                 } else {
-                    if (pl->param1 != 3) {
+                    if (pl->param1 != PLAYER_CHAR_YOSHI) {
                         Message::PrepareTalk();
                         if (mIsGlowing == 0) {
                             Sound::PlaySub(0x26, 0x12, 0x7f, 0x15ccc, false);
@@ -899,7 +899,7 @@ void daMip_c::UpdateCarriedMatrix()
     if (mTalkingPlayer->IsFrontSliding() || mTalkingPlayer->LostGrabbedObject()) {
         idx = 1;
     }
-    if (mTalkingPlayer->param1 == 2) {
+    if (mTalkingPlayer->param1 == PLAYER_CHAR_WARIO) {
         idx = (idx + 2) & 0xff;
     }
     res = UpdateCarry(*mTalkingPlayer, sMipCarryOffsets[idx]);
@@ -1297,7 +1297,7 @@ int daMip_c::InitResources()
             if (IsRabbitCaught(mRabbitId, v) != 0 && sGlowingRabbitsFound < 8) {
                 u32 rnd = (u32)RandomIntInternal(&gActorRng.value) >> 8;
                 if (NumStars() >= 0x51) {
-                    if (((daPly_c *)closest)->param1 == 3) {
+                    if (((daPly_c *)closest)->param1 == PLAYER_CHAR_YOSHI) {
                         if ((rnd & 0xf) == 0)
                             mColorVariant = 5;
                     } else {
@@ -1305,7 +1305,7 @@ int daMip_c::InitResources()
                             mColorVariant = 5;
                     }
                 } else if (NumStars() >= 0x28) {
-                    if (((daPly_c *)closest)->param1 == 3) {
+                    if (((daPly_c *)closest)->param1 == PLAYER_CHAR_YOSHI) {
                         if ((rnd & 0x1f) == 0)
                             mColorVariant = 5;
                     } else {

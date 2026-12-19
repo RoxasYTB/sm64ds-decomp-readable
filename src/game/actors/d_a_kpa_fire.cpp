@@ -355,7 +355,7 @@ void daKpaFire_c::EndBurnOut() {
     {
         daPly_c *player = this->ClosestPlayer();
         daKpa_c* koopa;
-        if (player != 0 && player->param1 == 3 &&
+        if (player != 0 && player->param1 == PLAYER_CHAR_YOSHI &&
             (koopa = (daKpa_c*)dActor_c::FindWithActorID(ACTOR_KOOPA, 0)) != 0 &&
             koopa->mCapActorAlive == 0) {
             int chr;

@@ -259,7 +259,7 @@ int daJango_c::InitResources()
            start out holding a cap object, spawned with the player's mCharacter
            shifted left 8. (HandleCylinderHit builds the same shape from
            param1 when it takes the cap off the player.) */
-        if (pl != 0 && pl->param1 != 3 && SaveData::HasPlayerLostCap() != 0) {
+        if (pl != 0 && pl->param1 != PLAYER_CHAR_YOSHI && SaveData::HasPlayerLostCap() != 0) {
             {
                 unsigned int hat = pl->mCharacter;
                 int area = mAreaId;
@@ -1025,7 +1025,7 @@ int daJango_c::HandleCylinderHit() {
     st = mSilverStarFlag;
     hc = pl->mCharacter;
     if (st != 2 && pl->mHasWings == 0 && pl->mIsBalloon == 0 && pl->mIsVanish == 0 &&
-        pl->mIsMetal == 0 && pl->param1 != 3) {
+        pl->mIsMetal == 0 && pl->param1 != PLAYER_CHAR_YOSHI) {
         newchar = pl->param1;
         if (hc != newchar) {
             pl->SetNewHatCharacter(hc, 0, 0);
@@ -1051,7 +1051,7 @@ int daJango_c::HandleCylinderHit() {
 
     mHitPlayer = 1;
     flag = 0;
-    if (mSilverStarFlag == 2 || pl->param1 == 3)
+    if (mSilverStarFlag == 2 || pl->param1 == PLAYER_CHAR_YOSHI)
         flag = 1;
 
     pos.x = mPos.x;

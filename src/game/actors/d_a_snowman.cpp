@@ -258,7 +258,7 @@ void daSnowman_c::CheckAttacks() {
             PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &this->mCamSpacePos);
             hit = 1;
         }
-        if ((flags & 0x40) && found->param1 == 2) {
+        if ((flags & 0x40) && found->param1 == PLAYER_CHAR_WARIO) {
             this->mDeathState = 2;
             KillByAttack(found, 0);
             this->mDeathSound = 2;

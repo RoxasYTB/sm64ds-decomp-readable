@@ -123,7 +123,7 @@ int daFeather_c::Behavior() {
     {
         if (!IsVsMode()) {
             daPly_c *p = ClosestPlayer();
-            if (p->param1 != 0 || p->IsCollectingCap() != 0) {
+            if (p->param1 != PLAYER_CHAR_MARIO || p->IsCollectingCap() != 0) {
                 SmallPoofDust();
                 MarkForDestruction();
                 return 1;

@@ -512,7 +512,7 @@ void daPgBby_c::UpdateModelAndShadow() {
         if (mCarrier->IsFrontSliding() || mCarrier->LostGrabbedObject()) {
             idx = 1;
         }
-        if (mCarrier->param1 == 2) {
+        if (mCarrier->param1 == PLAYER_CHAR_WARIO) {
             idx = (idx + 2) & 0xff;
         }
         carry = UpdateCarry(*mCarrier, gPenguinBabyCarryOffsets[idx]);

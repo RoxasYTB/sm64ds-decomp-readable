@@ -230,7 +230,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
         entry = &sStarGateInfos[param1];
         isSpecial = entry->numStars == 0x50;
         notEnoughStars = NumStars() < entry->numStars;
-        isMario = gSaveBlock.file.mCharacter == 0;
+        isMario = gSaveBlock.file.mCharacter == PLAYER_CHAR_MARIO;
 
         /* A door already unlocked in the save just opens. So does the 80-star
            door from behind (mScale.z <= 0), or for Mario with enough stars.

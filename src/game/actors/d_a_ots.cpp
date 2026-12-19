@@ -416,7 +416,7 @@ void daOts_c::CheckMarioCollision() {
     hitFlags = this->mdCcAc_c.hitFlags;
     if ((hitFlags & kHitAttackMask) || hitPlayer->mIsMetal != 0) {
         this->mPrevAngle.y = hitPlayer->mAngle.y;
-        if (hitPlayer->param1 == 2)
+        if (hitPlayer->param1 == PLAYER_CHAR_WARIO)
             this->mHorzSpeed = kHitSpeedHeavy;
         else
             this->mHorzSpeed = kHitSpeedLight;
@@ -467,7 +467,7 @@ void daOts_c::CheckMarioCollision() {
 
     if (this->JumpedOnByPlayer(this->mdCcAc_c, *hitPlayer) != 0) {
         this->mPrevAngle.y = hitPlayer->mAngle.y;
-        if (hitPlayer->param1 == 2)
+        if (hitPlayer->param1 == PLAYER_CHAR_WARIO)
             this->mHorzSpeed = kHitSpeedHeavy;
         else
             this->mHorzSpeed = kHitSpeedLight;

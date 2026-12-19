@@ -398,7 +398,7 @@ int daIwante_c::CheckAttacked() {
         if (hit == 0) {
             if (flags & HIT_HAND_VULNERABLE) {
                 if (flags & HIT_PUNCH) {
-                    if (actor->param1 == 2)
+                    if (actor->param1 == PLAYER_CHAR_WARIO)
                         (mHitPoints)--;
                 }
                 if (flags & HIT_FIRE)

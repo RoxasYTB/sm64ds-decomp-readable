@@ -864,7 +864,7 @@ int daBombking_c::TickHeldByPlayer() {
         this->mdCcAcPos_c.flags &= ~DCC_CHAR_MOVEMENT;
         KingBobOmb_SetState(&sThrownState);
         daPly_c *p = this->mHeldActor;
-        if (p != 0 && p->param1 == 2) {
+        if (p != 0 && p->param1 == PLAYER_CHAR_WARIO) {
             this->mSpeed.y = 0x32000;
             this->mHorzSpeed = 0x1e000;
         }
@@ -945,7 +945,7 @@ int daBombking_c::TickThrowBomb() {
     if ((&this->mBlendAnmModel)->Finished() != 0) {
         player = this->ClosestPlayer();
         if (player != 0) {
-            if (player->param1 != 3) {
+            if (player->param1 != PLAYER_CHAR_YOSHI) {
                 this->mThrowCooldown = 100;
             }
         }
@@ -1332,7 +1332,7 @@ void daBombking_c::AttachHeldPlayer() {
     daPly_c *player = mHeldActor;
     int idx = 0;
     if (player == 0) return;
-    if (player->param1 == 2) idx = 1;
+    if (player->param1 == PLAYER_CHAR_WARIO) idx = 1;
     Matrix4x3 *res = this->UpdateCarry(*player, sHeldPlayerCarryOffsets[idx]);
     this->mBlendAnmModel.mat4x3 = *res;
 }

@@ -1032,7 +1032,7 @@ void daObjBlockS_c::UpdateModelMatrix() {
                 if ((unsigned int)(body->currFrame << 4) >> 0x10 < 0xe)
                     r5 = 1;
             }
-            if (mHoldingPlayer->param1 == 2) {
+            if (mHoldingPlayer->param1 == PLAYER_CHAR_WARIO) {
                 r5 = (r5 + 2) & 0xff;
             }
             ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, 0x800, 0x3e8000, 4);
