@@ -12,14 +12,14 @@ void PointList_BindLinks(Ov007PointList *list) {
     if (count <= 1) {
         n = 0;
     } else {
-        n = count - !(list->flags & 2);
+        n = count - !(list->flags & POINTLIST_CLOSED);
     }
 
     switch (list->springMode) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
+    case SPRING_MODE_LENGTH:
+    case SPRING_MODE_OFFSET:
+    case SPRING_MODE_XY:
+    case SPRING_MODE_Z:
         for (i = 0; i < n; i++) {
             int j;
             if (i < list->count - 1)

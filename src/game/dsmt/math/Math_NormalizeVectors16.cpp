@@ -1,5 +1,6 @@
 //cpp
 #include "common.h"
+#include "Ov007Fixed.h"
 #include "nitro/cp/divider.h"
 #include "nitro/cp/sqrt.h"
 
@@ -21,7 +22,7 @@ void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp) {
     s64 scale;
 
     len2 = v->x * v->x + v->y * v->y + v->z * v->z;
-    CP_SetDiv64_64((u64)0x1000000 << 32, len2);
+    CP_SetDiv64_64((u64)RECIPROCAL_NUMERATOR_Q24 << 32, len2);
     CP_SetSqrt64((u64)len2 << 2);
 
     if (count > 1) {
@@ -34,18 +35,18 @@ void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp) {
             CP_SetSqrtImm64((u64)nextLen2 << 2);
             CP_WaitDiv();
             recip = CP_GetDivResultImm64();
-            CP_SetDivImm64_64((u64)0x1000000 << 32, nextLen2);
+            CP_SetDivImm64_64((u64)RECIPROCAL_NUMERATOR_Q24 << 32, nextLen2);
             scale = recip * root;
             v->x = (s16)((scale * v->x + (1LL << 44)) >> 45);
             v->y = (s16)((scale * v->y + (1LL << 44)) >> 45);
             v->z = (s16)((scale * v->z + (1LL << 44)) >> 45);
             if (clamp != 0) {
-                if (v->x > 0xfff)
-                    v->x = 0xfff;
-                if (v->y > 0xfff)
-                    v->y = 0xfff;
-                if (v->z > 0xfff)
-                    v->z = 0xfff;
+                if (v->x > NORMAL_COMPONENT_MAX)
+                    v->x = NORMAL_COMPONENT_MAX;
+                if (v->y > NORMAL_COMPONENT_MAX)
+                    v->y = NORMAL_COMPONENT_MAX;
+                if (v->z > NORMAL_COMPONENT_MAX)
+                    v->z = NORMAL_COMPONENT_MAX;
             }
             v = next;
             next = next + 1;
@@ -62,12 +63,12 @@ void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp) {
     v->y = (s16)((scale * v->y + (1LL << 44)) >> 45);
     v->z = (s16)((scale * v->z + (1LL << 44)) >> 45);
     if (clamp != 0) {
-        if (v->x > 0xfff)
-            v->x = 0xfff;
-        if (v->y > 0xfff)
-            v->y = 0xfff;
-        if (v->z > 0xfff)
-            v->z = 0xfff;
+        if (v->x > NORMAL_COMPONENT_MAX)
+            v->x = NORMAL_COMPONENT_MAX;
+        if (v->y > NORMAL_COMPONENT_MAX)
+            v->y = NORMAL_COMPONENT_MAX;
+        if (v->z > NORMAL_COMPONENT_MAX)
+            v->z = NORMAL_COMPONENT_MAX;
     }
 }
 }

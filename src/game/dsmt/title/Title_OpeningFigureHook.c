@@ -11,11 +11,26 @@
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "Ov007Work.h"
+#include "Ov007Fixed.h"
+#include "menu_sound_ids.h"
 #include "Ov007Figure.h"
 #include "math/ProgressRatio.h"
 #include "math/MtxStack.h"
 
 /* stateWork bits, by what this file does with them; medium confidence */
+#define OPENING_TOUCH_FIRST_TICK 4 /* touches count from this tick of the step */
+#define OPENING_TOUCH_X_MIN 0x60   /* the touch box around the figure, px */
+#define OPENING_TOUCH_X_MAX 0xa0
+#define OPENING_TOUCH_Y_MIN 0x40
+#define OPENING_TOUCH_Y_MAX 0x80
+#define OPENING_BOB_FRAMES 40      /* one up-and-down of the figure */
+#define OPENING_ROCK_FRAMES 160    /* one full rock of the figure about z */
+#define OPENING_ROCK_REACH_BIAS 0x2000 /* Q12 2.0, added to the reach sine so the swing is one-sided */
+#define OPENING_ROCK_GAIN 0x82     /* Q12 gain of the swing sine in the tilt */
+#define OPENING_ROCK_BASE_ANGLE 0x3fff /* the rest angle about z: a quarter turn less one */
+#define OPENING_ROCK_ANGLE_RANGE 0x7fff /* the tilt's reach, about half a turn */
+#define OPENING_RISE_TICKS 80      /* length of the rise */
+#define OPENING_RISE_UNITS 30      /* how far it rises, in model units */
 #define OV007_FIGURE_SWAY 1    /* rock the model and bob it (periods 160 and 40 ticks) */
 #define OV007_FIGURE_TOUCHED 2 /* a touch landed in the box below; stop at the next rest */
 #define OV007_FIGURE_RISE 4    /* lift it 30 units over the 80 ticks after gOpeningRiseTick */
@@ -49,17 +64,17 @@ void Title_OpeningFigureHook(Ov007Figure *figure) {
         offset.x = 0;
         offset.z = 0;
 
-        if (!(step->stateWork & OV007_FIGURE_TOUCHED) && ticks >= 4) {
+        if (!(step->stateWork & OV007_FIGURE_TOUCHED) && ticks >= OPENING_TOUCH_FIRST_TICK) {
             Ov007Touch *touch = gMenuWork->touch;
             if (touch->cur.touch != 0) {
                 int x = touch->cur.x;
-                if (x >= 0x60 && x <= 0xa0) {
+                if (x >= OPENING_TOUCH_X_MIN && x <= OPENING_TOUCH_X_MAX) {
                     int y = touch->cur.y;
-                    if (y >= 0x40 && y <= 0x80) {
+                    if (y >= OPENING_TOUCH_Y_MIN && y <= OPENING_TOUCH_Y_MAX) {
                         step->stateWork |= OV007_FIGURE_TOUCHED;
                         gOpeningTouchTick = ticks;
-                        MenuSound_Play(0x34);
-                        gMenuWork->itemNodes[8]->item->state->requestedState = ITEM_SLIDE_OUT;
+                        MenuSound_Play(MENU_SOUND_TOUCH_STAR);
+                        gMenuWork->itemNodes[ITEM_NODE_OPENING_PROMPT]->item->state->requestedState = ITEM_SLIDE_OUT;
                     }
                 }
             }
@@ -68,20 +83,20 @@ void Title_OpeningFigureHook(Ov007Figure *figure) {
         if (step->stateWork & OV007_FIGURE_SWAY) {
             int bob, rock;
             /* The cartridge calls this once more and drops the result. */
-            FX_ModS32(ticks, 40);
-            bob = ProgressRatio(FX_ModS32(ticks, 40), 40);
-            offset.y = FX_SinIdx((u16)((bob * 0xffff) >> 12) >> 4) >> 2;
+            FX_ModS32(ticks, OPENING_BOB_FRAMES);
+            bob = ProgressRatio(FX_ModS32(ticks, OPENING_BOB_FRAMES), OPENING_BOB_FRAMES);
+            offset.y = FX_SinIdx((u16)((bob * ANGLE_TURN_MAX) >> 12) >> 4) >> 2;
 
-            rock = ProgressRatio(FX_ModS32(ticks, 160), 160);
+            rock = ProgressRatio(FX_ModS32(ticks, OPENING_ROCK_FRAMES), OPENING_ROCK_FRAMES);
             MTX_Identity43_(bone);
             {
-                int swing = FX_SinIdx((u16)(((rock * 2 + 0x800) * 0xffff) >> 12) >> 4);
-                int reach = FX_SinIdx((u16)((rock * 0xffff) >> 12) >> 4);
-                int tilt = FX_MUL((reach + 0x2000) / 2, FX_MUL(swing, 0x82));
-                Math_RotateZYX(bone, 0, 0, (u16)(short)(0x3fff + ((tilt * 0x7fff) >> 12)));
+                int swing = FX_SinIdx((u16)(((rock * 2 + FX32_CONST(0.5)) * ANGLE_TURN_MAX) >> 12) >> 4);
+                int reach = FX_SinIdx((u16)((rock * ANGLE_TURN_MAX) >> 12) >> 4);
+                int tilt = FX_MUL((reach + OPENING_ROCK_REACH_BIAS) / 2, FX_MUL(swing, OPENING_ROCK_GAIN));
+                Math_RotateZYX(bone, 0, 0, (u16)(short)(OPENING_ROCK_BASE_ANGLE + ((tilt * OPENING_ROCK_ANGLE_RANGE) >> 12)));
             }
 
-            if ((step->stateWork & OV007_FIGURE_TOUCHED) && (bob == 0 || bob == 0x800)) {
+            if ((step->stateWork & OV007_FIGURE_TOUCHED) && (bob == 0 || bob == FX32_CONST(0.5))) {
                 gMenuWork->figure->update = 0;
             }
         }
@@ -92,14 +107,14 @@ void Title_OpeningFigureHook(Ov007Figure *figure) {
             /* FX_Div here, not FX_DivS32: the rise calls the SDK's out-of-line divide. */
             if (sinceRise <= 0) {
                 ratio = 0;
-            } else if (sinceRise >= 80) {
-                ratio = 0x1000;
+            } else if (sinceRise >= OPENING_RISE_TICKS) {
+                ratio = FX32_CONST(1.0);
             } else {
-                ratio = FX_Div(sinceRise, 80);
+                ratio = FX_Div(sinceRise, OPENING_RISE_TICKS);
             }
             riseSquared = (fx32)(((fx64)ratio * ratio) >> FX32_SHIFT);
-            offset.y = riseSquared * 30;
-            if (ratio >= 0x1000) {
+            offset.y = riseSquared * OPENING_RISE_UNITS;
+            if (ratio >= FX32_CONST(1.0)) {
                 gMenuWork->figure->update = 0;
             }
         }

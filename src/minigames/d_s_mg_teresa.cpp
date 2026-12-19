@@ -966,12 +966,12 @@ void dScMgTeresa_c::BigBoo_StateExit(int i) {
     int *add;
     int v;
     *p16 = *p16 + 1;
-    if (*p16 >= 8) {
+    if (*p16 >= 8) { /* the big Boo advances a frame every 8 ticks */
         unsigned char *p8;
         *p16 = 0;
         p8 = &mBigBoo[i].frame;
         *p8 = *p8 + 1;
-        if (*p8 >= 4)
+        if (*p8 >= 4) /* of 4 frames */
             *p8 = 0;
     }
     add = &mBigBoo[i].xVel;
@@ -1522,9 +1522,9 @@ void dScMgTeresa_c::StartCountdown() {
     if (mCountdownRunning != 0)
         return;
     if (mLevel >= TERESA_NUM_PATTERNS)
-        mTimeLeft = 2;
+        mTimeLeft = 2; /* seconds */
     else
-        mTimeLeft = 3;
+        mTimeLeft = 3; /* seconds */
     mCountdownFrames = 0;
     mCountdownShown = 1;
     mCountdownRunning = 1;
@@ -1667,7 +1667,7 @@ void dScMgTeresa_c::AreBoosSettled()
     int i = 0;
     for (; i < BOO_NUM; i++) {
         if (mBoos[i].mInPlay != 0) {
-            unsigned int t = (mBoos[i].mState + TERESA_BOO_STATE_BIAS) & 0xff;
+            unsigned int t = (mBoos[i].mState + TERESA_BOO_STATE_BIAS) & 0xff; /* u8 wrap */
             if (t <= 1) {
                 mBoos[i].mState = BOO_FADE_IN;
                 mBoos[i].mTimer = 0;

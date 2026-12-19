@@ -25,7 +25,7 @@ void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
     if (layer->dirty != 0) {
         size = layer->width * layer->height * 2;
         DC_FlushRange(layer->screen, size);
-        if (engines & 1) {
+        if (engines & BG_ENGINE_MAIN) {
             switch (layer->bg) {
             case 0:
                 GX_LoadBG0Scr(layer->screen, layer->screenOffset, size);
@@ -33,15 +33,15 @@ void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
             case 1:
                 GX_LoadBG1Scr(layer->screen, layer->screenOffset, size);
                 break;
-            case 2:
+            case OV007_BG2:
                 GX_LoadBG2Scr(layer->screen, layer->screenOffset, size);
                 break;
-            case 3:
+            case OV007_BG3:
                 GX_LoadBG3Scr(layer->screen, layer->screenOffset, size);
                 break;
             }
         }
-        if (engines & 2) {
+        if (engines & BG_ENGINE_SUB) {
             switch (layer->bg) {
             case 0:
                 GXS_LoadBG0Scr(layer->screen, layer->screenOffset, size);
@@ -49,10 +49,10 @@ void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
             case 1:
                 GXS_LoadBG1Scr(layer->screen, layer->screenOffset, size);
                 break;
-            case 2:
+            case OV007_BG2:
                 GXS_LoadBG2Scr(layer->screen, layer->screenOffset, size);
                 break;
-            case 3:
+            case OV007_BG3:
                 GXS_LoadBG3Scr(layer->screen, layer->screenOffset, size);
                 break;
             }
@@ -60,7 +60,7 @@ void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
         layer->dirty = 0;
     }
 
-    if (engines & 1) {
+    if (engines & BG_ENGINE_MAIN) {
         switch (layer->bg) {
         case 0:
             G2_SetBG0Offset(x, y);
@@ -68,16 +68,16 @@ void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
         case 1:
             G2_SetBG1Offset(x, y);
             break;
-        case 2:
+        case OV007_BG2:
             G2_SetBG2Offset(x, y);
             break;
-        case 3:
+        case OV007_BG3:
             G2_SetBG3Offset(x, y);
             break;
         }
     }
 
-    if (engines & 2) {
+    if (engines & BG_ENGINE_SUB) {
         switch (layer->bg) {
         case 0:
             G2S_SetBG0Offset(x, y);
@@ -85,10 +85,10 @@ void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
         case 1:
             G2S_SetBG1Offset(x, y);
             break;
-        case 2:
+        case OV007_BG2:
             G2S_SetBG2Offset(x, y);
             break;
-        case 3:
+        case OV007_BG3:
             G2S_SetBG3Offset(x, y);
             break;
         }

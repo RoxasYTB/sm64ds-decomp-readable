@@ -9,38 +9,44 @@ extern "C" void Camera_Reset(Ov007Camera *cam);
 extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
 extern void Camera_LoadProjection(Ov007Camera *cam);
 
+#define CAMERA_FOVY_FIGURE_0 15 /* vertical field of view, degrees */
+#define CAMERA_FOVY_FIGURE_1 18
+#define CAMERA_FOVY_MESH_BACKDROP 20
+#define CAMERA_FIGURE_TARGET_Y   (-0x3e8) /* raw Q12: the target sits a little below the origin, over figure 0 */
+#define CAMERA_FIGURE_1_TARGET_Y (-0x7d0) /* the same over figure 1 */
+
 /* Resets camera 0 and frames the figure for `preset`, then rebuilds its
  * view matrix and records cameraPreset. */
-/* preset: 1 (Title_UpdateShortOpening), 4 (Title_UpdateOpening), 2 and 3. */
+/* preset: CAMERA_PRESET_FIGURE (Title_UpdateShortOpening), CAMERA_PRESET_OPENING (Title_UpdateOpening), the picker and the mesh backdrop. */
 extern "C" void Camera_ApplyPreset(int preset) {
     Ov007Camera *cam = gMenuWork->cameras[0];
     Camera_Reset(cam);
     switch (preset) {
-    case 1:
+    case CAMERA_PRESET_FIGURE:
         switch (gMenuWork->figureIndex) {
         case 0:
-            cam->target.y = -0x3e8;
+            cam->target.y = CAMERA_FIGURE_TARGET_Y;
             cam->distance = FX32_CONST(30);
-            cam->fovy = (short)FX_DivS32(0xf0000, 360);
+            cam->fovy = (short)FX_DivS32(CAMERA_FOVY_FIGURE_0 << 16, DEGREES_PER_TURN);
             break;
-        case 1:
-            cam->target.y = -0x7d0;
+        case CAMERA_PRESET_FIGURE:
+            cam->target.y = CAMERA_FIGURE_1_TARGET_Y;
             cam->distance = FX32_CONST(40);
-            cam->fovy = (short)FX_DivS32(0x120000, 360);
+            cam->fovy = (short)FX_DivS32(CAMERA_FOVY_FIGURE_1 << 16, DEGREES_PER_TURN);
             break;
         }
         break;
-    case 2:
+    case CAMERA_PRESET_PICKER:
         cam->distance = FX32_CONST(10);
         break;
-    case 3:
+    case CAMERA_PRESET_MESH_BACKDROP:
         cam->distance = FX32_CONST(5);
-        cam->fovy = (short)FX_DivS32(0x140000, 360);
+        cam->fovy = (short)FX_DivS32(CAMERA_FOVY_MESH_BACKDROP << 16, DEGREES_PER_TURN);
         break;
-    case 4:
-        cam->target.y = -0x3e8;
+    case CAMERA_PRESET_OPENING:
+        cam->target.y = CAMERA_FIGURE_TARGET_Y;
         cam->distance = FX32_CONST(30);
-        cam->fovy = (short)FX_DivS32(0xf0000, 360);
+        cam->fovy = (short)FX_DivS32(CAMERA_FOVY_FIGURE_0 << 16, DEGREES_PER_TURN);
         break;
     }
     Camera_PlaceEyeOnOrbit(cam);

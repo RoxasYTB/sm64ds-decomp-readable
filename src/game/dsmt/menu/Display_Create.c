@@ -10,14 +10,14 @@ extern Ov007BgList *BgList_Create(int engines, int mask);
  * buffers; every table starts empty. */
 Ov007Display *Display_Create(int maskMain, int maskSub) {
     Ov007Display *display = MenuMem_Alloc(0, sizeof(Ov007Display));
-    display->oamMain = MenuMem_Alloc(0, 0x400);
-    display->oamSub = MenuMem_Alloc(0, 0x400);
-    Oam_ClearEntries((int(*)[2])display->oamMain, 128);
-    Oam_ClearEntries((int(*)[2])display->oamSub, 128);
+    display->oamMain = MenuMem_Alloc(0, MENU_OAM_BYTES);
+    display->oamSub = MenuMem_Alloc(0, MENU_OAM_BYTES);
+    Oam_ClearEntries((int(*)[2])display->oamMain, MENU_OAM_ENTRIES);
+    Oam_ClearEntries((int(*)[2])display->oamSub, MENU_OAM_ENTRIES);
     display->oamListMain = OamList_Create();
     display->oamListSub = OamList_Create();
-    display->bgListMain = BgList_Create(1, maskMain);
-    display->bgListSub = BgList_Create(2, maskSub);
+    display->bgListMain = BgList_Create(BG_ENGINE_MAIN, maskMain);
+    display->bgListSub = BgList_Create(BG_ENGINE_SUB, maskSub);
     display->transitionCount = 0;
     display->transitions = 0;
     display->characterCount = 0;

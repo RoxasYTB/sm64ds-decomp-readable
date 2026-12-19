@@ -1198,7 +1198,7 @@ void dScMgLuigi_c::CheckTouch() {
             level = mLevel;
             soundTier = 0;
             if (level >= LUIGI_TIER2_LEVEL)
-                soundTier = 2;
+                soundTier = 2; /* tiers 0..2, picked by level */
             else if (level >= LUIGI_TIER1_LEVEL)
                 soundTier = 1;
             Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
@@ -1270,7 +1270,7 @@ void dScMgLuigi_c::PlaceBoardLayout() {
                 pictureIndex++;
             }
         }
-    } else if (layout == 2) {
+    } else if (layout == 2) { /* board mode 2 */
         int i;
         int pictureIndex;
         int column;
@@ -1297,7 +1297,7 @@ void dScMgLuigi_c::PlaceBoardLayout() {
                 pictureIndex++;
             }
         }
-    } else if (layout == 3) {
+    } else if (layout == 3) { /* board mode 3 */
         int i;
         int pictureIndex;
         int column;

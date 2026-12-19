@@ -25,6 +25,34 @@ enum ItemState {
     ITEM_SLIDE_OUT_AND_BACK = 7 /* slides out, then in again */
 };
 
+/* The nine item nodes (Ov007Work::itemNodes), those the code tells apart. */
+#define ITEM_NODE_BOBBER          0 /* bobs about its home row (ItemNode_UpdateIdleEffects); owns a child node */
+#define ITEM_NODE_BANNER          1 /* ItemNode_PlayModeAnim picks its animation by the button layout */
+#define ITEM_NODE_UNLISTED        2 /* on no OAM list; the title leave does not slide it out */
+#define ITEM_NODE_SUB_LIST_3      3 /* the sub OAM list's other nodes, priority 2 */
+#define ITEM_NODE_SUB_LIST_4      4
+#define ITEM_NODE_SUB_LIST_5      5
+#define ITEM_NODE_SETTINGS_CURSOR 7 /* Settings_HighlightRow moves it beside the row it highlights */
+#define ITEM_NODE_OPENING_PROMPT  8 /* slides out when the opening's figure is touched */
+
+/* The banner node's animations (Sprite_SetAnimation), by the button layout that
+ * ItemNode_PlayModeAnim shows each for. */
+#define BANNER_ANIM_TITLE          0
+#define BANNER_ANIM_PICKER_SHOW    1
+#define BANNER_ANIM_PICKER_DRAW    2
+#define BANNER_ANIM_SETTINGS       3
+#define BANNER_ANIM_FILE_ACTIONS   4
+#define BANNER_ANIM_FILE_SLOTS     5
+#define BANNER_ANIM_RECORDS_PICK   6
+#define BANNER_ANIM_COPY_SOURCE    7 /* no file picked yet */
+#define BANNER_ANIM_COPY_TARGET    8
+#define BANNER_ANIM_ERASE          9
+
+/* Ov007ItemLayout::kind of the item nodes (sItemNodeLayouts), by what
+ * ItemNode_PickNextState does with each. */
+#define ITEM_NODE_KIND_SLIDES 1 /* slides in and out with the buttons */
+#define ITEM_NODE_KIND_SHOWN  5 /* shown with the file actions */
+
 /* Ov007ItemLayout::kind of the item views (gItemLayouts), by the buttons
  * layouts they react to in ItemView_PickItemState. Other values are not
  * told apart there. */
@@ -34,6 +62,7 @@ enum ItemState {
 #define ITEM_VIEW_KIND_FILE_PAGE   4 /* slides out when a file is being picked */
 #define ITEM_VIEW_KIND_TITLE_FADE  6 /* fades in with the title */
 #define ITEM_VIEW_KIND_SETTINGS    7 /* slides in with the settings, out with the title */
+#define ITEM_VIEW_KIND_SLIDER      8 /* ItemView_UpdateLook: its alpha follows its slide only */
 
 /* The 10-byte layout row an item points at (ItemNode_Create passes
  * sItemNodeLayouts + index * 10, ItemView_Create gItemLayouts

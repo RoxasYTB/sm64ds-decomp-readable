@@ -2,6 +2,7 @@
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "Ov007Mesh.h"
+#include "Ov007Fixed.h"
 #include "Ov007Texture.h"
 #include "nitro/fx/fx_cp.h"
 
@@ -22,7 +23,7 @@ extern void Mesh_EmitFlat(VecFx32 *points, Vector3_16 *faceNormals, s32 cellColu
  * attributes, translates by pos and scales z by scaleZ, then emits the
  * grid. With smooth set it is drawn textured with the per-point normals
  * (Mesh_EmitSmooth), otherwise flat with the face normals clamped to
- * 0xfff (Mesh_EmitFlat). */
+ * NORMAL_COMPONENT_MAX (Mesh_EmitFlat). */
 extern "C" void Mesh_Draw(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
                                     int scaleZ, int smooth) {
     Ov007Texture *tex = mat->texture;
@@ -56,14 +57,14 @@ extern "C" void Mesh_Draw(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
     } else {
         int i;
         for (i = 0; i < cellRows * cellCols * 2; i++) {
-            if (mesh->faceNormals[i].x > 0xfff) {
-                mesh->faceNormals[i].x = 0xfff;
+            if (mesh->faceNormals[i].x > NORMAL_COMPONENT_MAX) {
+                mesh->faceNormals[i].x = NORMAL_COMPONENT_MAX;
             }
-            if (mesh->faceNormals[i].y > 0xfff) {
-                mesh->faceNormals[i].y = 0xfff;
+            if (mesh->faceNormals[i].y > NORMAL_COMPONENT_MAX) {
+                mesh->faceNormals[i].y = NORMAL_COMPONENT_MAX;
             }
-            if (mesh->faceNormals[i].z > 0xfff) {
-                mesh->faceNormals[i].z = 0xfff;
+            if (mesh->faceNormals[i].z > NORMAL_COMPONENT_MAX) {
+                mesh->faceNormals[i].z = NORMAL_COMPONENT_MAX;
             }
         }
         Mesh_EmitFlat(mesh->verts, mesh->faceNormals, cellCols, cellRows, 6);

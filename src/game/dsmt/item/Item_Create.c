@@ -18,8 +18,8 @@ Ov007Item *Item_Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox) {
     item->posY = 0;
     item->posX = item->posY;
     item->visible = 1;
-    item->fade = 0x1000;
-    item->slideOut = 0x1000;
+    item->fade = FX32_CONST(1.0);
+    item->slideOut = FX32_CONST(1.0);
     item->wiggleTimer = 0;
     Item_ResetPosition(item);
     return item;

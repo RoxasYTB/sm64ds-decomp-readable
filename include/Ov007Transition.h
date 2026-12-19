@@ -89,6 +89,22 @@ typedef struct Ov007Transition {
 #define TRANSITION_SCREEN_MAIN 1
 #define TRANSITION_SCREEN_SUB  2
 
+/* RequestScreenFade's kinds and flags (ScreenFade_Start sets each one up). */
+#define SCREEN_FADE_FROM_WHITE        1
+#define SCREEN_FADE_FROM_BLACK        2
+#define SCREEN_FADE_FROM_BLACK_NO_OBJ 3
+#define SCREEN_FADE_FROM_BLACK_SLOW   4
+#define SCREEN_FADE_CLEAR             5
+#define SCREEN_FADE_BLACK             6
+#define SCREEN_FADE_BLACK_NO_OBJ      7
+#define SCREEN_FADE_DIM               8
+#define SCREEN_FADE_CROSSFADE         9
+#define SCREEN_FADE_MODEL             0x01
+#define SCREEN_FADE_FORWARD           0x02
+#define SCREEN_FADE_MAIN_ONLY         0x04
+#define SCREEN_FADE_SUB_ONLY          0x08
+#define SCREEN_FADE_CLEAR_FIRST       0x10
+
 typedef char Ov007Transition_size_must_be_0x34[sizeof(Ov007Transition) == 0x34 ? 1 : -1];
 
 #endif

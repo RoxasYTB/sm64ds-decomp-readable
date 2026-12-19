@@ -31,11 +31,11 @@ Ov007Model *Model_Create(struct BMD_File *file, int flags) {
     model->texSeqAnim = 0;
     n = BMD_GetTransformBufferSize(file);
     model->transforms = MenuMem_Alloc(0, n);
-    if (model->flags & 2)
+    if (model->flags & OV007_MODEL_HALF_RATE_FILL)
         model->nextTransforms = MenuMem_Alloc(0, n);
     else
         model->nextTransforms = 0;
-    if (model->flags & 4) {
+    if (model->flags & OV007_MODEL_CROSSFADE) {
         model->blendBuffer = MenuMem_Alloc(0, BMD_GetBlendBufferSize(file));
         model->blendAnim = AnimPlayer_Create();
     } else {

@@ -14,22 +14,22 @@ void PointList_StepSprings(Ov007PointList *list, int stiffness, int damping) {
     if (list->count <= 1) {
         n = 0;
     } else {
-        n = list->count - ((list->flags & 2) ? 0 : 1);
+        n = list->count - ((list->flags & POINTLIST_CLOSED) ? 0 : 1);
     }
     switch (list->springMode) {
-    case 0:
+    case SPRING_MODE_LENGTH:
         for (i = 0; i < n; i++)
             Link_SpringToLength(list->links[i], stiffness, damping);
         break;
-    case 1:
+    case SPRING_MODE_OFFSET:
         for (i = 0; i < n; i++)
             Link_SpringToOffset(list->links[i], stiffness, damping);
         break;
-    case 2:
+    case SPRING_MODE_XY:
         for (i = 0; i < n; i++)
             Link_SpringXY(list->links[i], stiffness, damping);
         break;
-    case 3:
+    case SPRING_MODE_Z:
         for (i = 0; i < n; i++)
             Link_SpringZ(list->links[i], stiffness, damping);
         break;

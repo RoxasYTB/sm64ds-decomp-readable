@@ -9,6 +9,6 @@ void Follower_Clear(Ov007Follower *follower) {
     follower->velocity.y = follower->velocity.z;
     follower->velocity.x = follower->velocity.y;
     follower->target = 0;
-    follower->invMass = 0x1000;
+    follower->invMass = FX32_CONST(1.0);
     follower->flags = 0;
 }

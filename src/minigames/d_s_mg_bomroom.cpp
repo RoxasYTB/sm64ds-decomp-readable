@@ -13,6 +13,8 @@
 // before FX_MUL: FX_CosIdx inside the FX_MUL argument swaps the table and
 // speed registers.
 
+#define BOMROOM_BOMB_SOUND_TRACK 4 /* track of the bombs' looping smoke and drag sounds */
+
 #include "dScMgBomroom_c.h"
 #include "OamAttr.h"
 #include "nitro/hw/registers.h"
@@ -649,7 +651,7 @@ void dScMgBomroom_c::TopDoor_Draw() {
     if (mTopDoor[0].level == 0)
         return;
     RenderOamMainScreen(sBomroomTopDoorSprites[mTopDoor[0].idx], mTopDoor[0].x >> 0xc,
-                        mTopDoor[0].y >> 0xc, -1, 2);
+                        mTopDoor[0].y >> 0xc, -1, 2); /* OAM priority 2 */
 }
 
 // The top door is a one-record array: its state handlers take the index the
@@ -981,7 +983,7 @@ void dScMgBomroom_c::Bomb_Animate(int index) {
     frame = mBombs[index].frame;
 
     if (type != BOMB_TYPE_EXPLOSION && type != 0 && mSceneState != ROUND_END) {
-        mBombs[index].sound = Sound_KeepLoopingWithTrackParams(mBombs[index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BSMOKE, 4, 0, 0,
+        mBombs[index].sound = Sound_KeepLoopingWithTrackParams(mBombs[index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BSMOKE, BOMROOM_BOMB_SOUND_TRACK, 0, 0,
                                ScreenXToPan(mBombs[index].x), 0);
     }
 
@@ -1587,7 +1589,7 @@ void dScMgBomroom_c::Bomb_StateHeld(int idx) {
             PlayBank2AtScreenX(NCS_SE_MGS_BOMEREA, mBombs[idx].x);
         }
 
-        mBombs[idx].dragSound = Sound_KeepLoopingWithTrackParams(mBombs[idx].dragSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BOMDRAG, 4, 0, 0,
+        mBombs[idx].dragSound = Sound_KeepLoopingWithTrackParams(mBombs[idx].dragSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BOMDRAG, BOMROOM_BOMB_SOUND_TRACK, 0, 0,
                                               ScreenXToPan(mBombs[idx].x), 0);
         mBombs[idx].prevX = mBombs[idx].x;
         mBombs[idx].prevY = mBombs[idx].y;

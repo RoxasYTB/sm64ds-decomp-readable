@@ -15,12 +15,12 @@ void Mesh_Push(Ov007Mesh *mesh, int i, int j, int strength) {
     hi = mesh->params.pushMax;
     lo = mesh->params.pushMin;
 
-    if (strength >= 0x1000) {
+    if (strength >= FX32_CONST(1.0)) {
         push = hi;
     } else if (strength <= 0) {
         push = lo;
     } else {
-        push = (((s64)(0x1000 - strength) * lo + (s64)strength * hi) >> 12);
+        push = (((s64)(FX32_CONST(1.0) - strength) * lo + (s64)strength * hi) >> 12);
     }
 
     lr->force.z += push;

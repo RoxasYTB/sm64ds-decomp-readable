@@ -6,7 +6,7 @@
  * Follower_IntegrateXYZ: a is the damping factor, s the step shift. */
 void Follower_IntegrateZ(Ov007Follower *follower, int damping, int shift) {
     if (!(follower->flags & 1)) {
-        if (follower->invMass == 0x1000) {
+        if (follower->invMass == FX32_CONST(1.0)) {
             follower->velocity.z += (follower->force.z - FX_MUL(damping, follower->velocity.z)) >> shift;
         } else {
             follower->force.z -= FX_MUL(damping, follower->velocity.z);

@@ -25,6 +25,7 @@
  * returns the machine to idle (mState -1).
  */
 
+#include "mg_number.h"
 #include "ProfileId.h"
 
 #define MG_STATE_CENTRE_X        0x80 /* middle of the 256x192 screen */
@@ -42,6 +43,7 @@
 #define MG_STATE_RESULT_WAIT     100   /* the win and lose banners wait until mTimer is below this */
 #define MG_STATE_RETRY_WAIT_FRAMES 10
 #define MG_STATE_HI_SCORE_Y      0x14
+#define MG_STATE_COUNT           20    /* entries of sEnterTable */
 #define MG_STATE_HUNDREDS_DX     4     /* x offsets (px) of the score digits and labels from sMgScoreDigitsX */
 #define MG_STATE_TENS_DX         0x1c
 #define MG_STATE_ONES_DX         0x2c
@@ -158,7 +160,7 @@ void Mg_ResetBannerLayout(void) {
 dMgState_c::dMgState_c() : mState(-1), mTimer(0), mUnusedValue(0), mSuspended(0) {}
 
 void dMgState_c::SetState(s32 state) {
-    static Callback sEnterTable[20] = {
+    static Callback sEnterTable[MG_STATE_COUNT] = {
         &dMgState_c::RoundClear_Enter,       /*  0 */
         &dMgState_c::NextRound_Enter,        /*  1 */
         &dMgState_c::RoundBanner5_Enter,     /*  2 */
@@ -864,13 +866,13 @@ void dMgState_c::DrawScoreDigits() {
         return;
 
     r = Mg_GetSubmittedScore();
-    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_HUNDREDS_DX, sMgScoreDigitsY, r / 100, -1, -1, 1, 0);
+    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_HUNDREDS_DX, sMgScoreDigitsY, r / 100, -1, -1, MG_BIGNUM_END, 0);
 
     r = Mg_GetSubmittedScore();
-    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_TENS_DX, sMgScoreDigitsY, r % 100 / 10, -1, -1, 1, 0);
+    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_TENS_DX, sMgScoreDigitsY, r % 100 / 10, -1, -1, MG_BIGNUM_END, 0);
 
     r = Mg_GetSubmittedScore();
-    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_ONES_DX, sMgScoreDigitsY, r % 10, -1, -1, 1, 0);
+    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_ONES_DX, sMgScoreDigitsY, r % 10, -1, -1, MG_BIGNUM_END, 0);
 
     idx = GetGameLanguage();
     Mg_RenderSubSpriteMtx(sMgStateTextSpritesByLanguage[idx][3], sMgScoreDigitsX - MG_STATE_LABEL_DX,

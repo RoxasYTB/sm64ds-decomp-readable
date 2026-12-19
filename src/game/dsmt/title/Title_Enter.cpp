@@ -1,6 +1,7 @@
 //cpp
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
+#include "Ov007Transition.h"
 #include "Ov007Settings.h"
 #include "Ov007Model.h"
 #include "Ov007Figure.h"
@@ -41,13 +42,13 @@ void Title_Enter(void) {
     }
 
     Menu_ResetVisit();
-    Menu_LoadScreenSet(1);
-    Menu_ShowBgLayerSet(0);
+    Menu_LoadScreenSet(MENU_SET_TITLE);
+    Menu_ShowBgLayerSet(MENU_BGSET_TITLE);
 
     {
         Ov007Work *work = gMenuWork;
         /* back from the picker exit, the file select or a restart */
-        if ((unsigned short)(short)(work->states[STATES_SCREEN]->previousState - SCREEN_PICKER_EXIT) <= 2) {
+        if ((unsigned short)(short)(work->states[STATES_SCREEN]->previousState - SCREEN_PICKER_EXIT) <= SCREEN_TITLE_RESTART - SCREEN_PICKER_EXIT) {
             work->states[STATES_STEP]->requestedState = TITLE_RETURN;
         } else {
             switch (work->settings->bootArgs->status) {
@@ -57,7 +58,7 @@ void Title_Enter(void) {
                 break;
             case BOOT_STATUS_SOFT_RESET:
                 work->states[STATES_STEP]->requestedState = TITLE_SHORT_OPENING;
-                RequestScreenFade(3, 0xa, 0);
+                RequestScreenFade(SCREEN_FADE_FROM_BLACK_NO_OBJ, SCREEN_FADE_FORWARD | SCREEN_FADE_SUB_ONLY, 0);
                 break;
             }
         }

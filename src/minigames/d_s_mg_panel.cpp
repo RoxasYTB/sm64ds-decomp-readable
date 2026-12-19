@@ -1247,7 +1247,7 @@ void dScMgPanel_c::ScramblePanels() {
             }
             if (nv == mFaceSet) {
                 if (sPanelPuzzleSizes[t] == PANEL_MIN_WIDTH) {
-                    nv = (nv + (((PANEL_RAND * 3) >> 15) + 1)) & 3;
+                    nv = (nv + (((PANEL_RAND * 3) >> 15) + 1)) & 3; /* adds 1..3, wraps at 4 */
                 } else {
                     nv = nv + (((PANEL_RAND * 4) >> 15) + 1);
                     if (nv >= PANEL_MAX_WIDTH + PANEL_MIN_WIDTH)

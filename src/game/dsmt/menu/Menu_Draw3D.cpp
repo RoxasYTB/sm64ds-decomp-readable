@@ -48,22 +48,22 @@ void Menu_Draw3D(void) {
     case 0:
         break;
     case 1:
-        if (step->currentState == 2) {
+        if (step->currentState == PICKER_ENTRY_RUN) {
             PickerScene_DrawSprites(gMenuWork->cameras[1]);
         }
         break;
-    case 2:
-    case 3:
-    case 4:
+    case SCREEN_PICKER_SHOW:
+    case SCREEN_PICKER_DRAW:
+    case SCREEN_PICKER_EXIT:
         PickerScene_DrawSprites(gMenuWork->cameras[1]);
         break;
-    case 5:
+    case SCREEN_FILE_SELECT:
         for (i = BUTTON_FILE_A; i <= BUTTON_FILE_C; i++) {
             s16 *total = &gMenuWork->settings->starCounts[i - BUTTON_FILE_A];
             ItemView_DrawNumber(gMenuWork->itemViews[i], *total);
         }
         break;
-    case 6:
+    case SCREEN_TITLE_RESTART:
         break;
     }
 
@@ -87,19 +87,19 @@ void Menu_Draw3D(void) {
         Light_Load(gMenuWork->lights[1]);
         break;
     case 1:
-        if (step->currentState == 2) {
+        if (step->currentState == PICKER_ENTRY_RUN) {
             PickerScene_UpdateDisplay();
         }
         break;
-    case 2:
-    case 3:
-    case 4:
+    case SCREEN_PICKER_SHOW:
+    case SCREEN_PICKER_DRAW:
+    case SCREEN_PICKER_EXIT:
         PickerScene_UpdateDisplay();
         break;
-    case 5:
+    case SCREEN_FILE_SELECT:
         MeshScene_Draw();
         break;
-    case 6:
+    case SCREEN_TITLE_RESTART:
         break;
     }
 

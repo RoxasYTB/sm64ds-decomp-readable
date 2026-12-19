@@ -32,6 +32,8 @@
 #define FLOWER_STREAK_SCORE     3 /* points for a petal on such a streak, 1 otherwise */
 #define FLOWER_RESULT_FRAMES    60
 #define FLOWER_TOP_SCREEN_Y_OFFSET 0x20
+#define FLOWER_RARE_ROUND_ODDS 10 /* 1 round in this many has 20 or 21 petals */
+#define FLOWER_BUTTON_ROW_Y 0xa0 /* retry and quit buttons share this y, px */
 #define FLOWER_LAST_HOLD        20 /* mHoldTimer counts rounds 0..20; the round at 20 deals only 1-2 petals */
 #define FLOWER_BLEND_PLANE1     4  /* G2S_SetBlendAlpha arguments of the sub screen */
 #define FLOWER_BLEND_PLANE2     8
@@ -172,7 +174,7 @@ void dScMgFlower_c::DealPetals() {
     }
     if (mHoldTimer == FLOWER_LAST_HOLD) {
         mPetalsLeft = MG_RAND(2) + 1; /* 1 or 2 petals */
-    } else if (MG_RAND(10) == 0) {
+    } else if (MG_RAND(FLOWER_RARE_ROUND_ODDS) == 0) {
         mPetalsLeft = MG_RAND(2) + 20; /* 1 round in 10: 20 or 21 petals */
     } else {
         mPetalsLeft = MG_RAND(8) + 8; /* otherwise 8 to 15 */
@@ -552,9 +554,9 @@ s32 dScMgFlower_c::InitResources() {
     Ov004_Deallocate(fileData);
 
     sMgPlayAgainX = 0x40; /* retry button, px */
-    sMgPlayAgainY = 0xa0;
+    sMgPlayAgainY = FLOWER_BUTTON_ROW_Y;
     sMgQuitX = 0xc0; /* quit button, px */
-    sMgQuitY = 0xa0;
+    sMgQuitY = FLOWER_BUTTON_ROW_Y;
 
     mWinStreak = 0;
     mLoseStreak = 0;

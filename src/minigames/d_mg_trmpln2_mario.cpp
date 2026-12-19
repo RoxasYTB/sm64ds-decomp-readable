@@ -8,6 +8,11 @@
 #define ASSET_MARIO_MODEL_MG_BMD 0x0216
 #define TRMP2_BOUNCE_RATIO       0xb4b
 #define TRMP2_SPAWN_SPREAD       0xc0
+#define TRMP2_ANIM_WALL_JUMP     2 /* index into sTrmpBounceAnimTable */
+#define TRMP2_CONTACT_LINE_A     2 /* mContact values: 1 is line B (compared as a bare 1), 2 line A, 3 a side wall */
+#define TRMP2_CONTACT_WALL       3
+#define TRMP2_RESPAWN_WAIT_FRAMES 60
+#define TRMP2_STRUGGLE_FRAMES    40
 #define TRMP2_NUM_POINTERS       5
 #define TRMP2_POPUP_DY           0x20
 #define ASSET_2JMP1_BCA          0x801d
@@ -259,7 +264,7 @@ void dMgTrmpln2Mario_c::StateBounce() {
         if (mItemPushCount == 0 && ApproachLinear(mWallBumpTimer, TRMP_WALL_BUMP_FRAMES, 1) == 0) {
             int t;
 
-            mAnim = 2;
+            mAnim = TRMP2_ANIM_WALL_JUMP;
             mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
             mAnmModel.currFrame = 0;
@@ -307,7 +312,7 @@ void dMgTrmpln2Mario_c::StateBounce() {
             }
             mVel.y = v40;
         }
-    } else if (mContact == 3) {
+    } else if (mContact == TRMP2_CONTACT_WALL) {
         Clear();
         mVel.x *= -1;
     }
@@ -435,7 +440,7 @@ void dMgTrmpln2Mario_c::StateWallBounce() {
                 v40 = mVel.y;
             mVel.y = v40;
 
-            mAnim = 2;
+            mAnim = TRMP2_ANIM_WALL_JUMP;
             mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
             mAnmModel.currFrame = 0;
@@ -468,7 +473,7 @@ void dMgTrmpln2Mario_c::StateWallBounce() {
             }
             mVel.y = v40;
         }
-    } else if (mContact == 3) {
+    } else if (mContact == TRMP2_CONTACT_WALL) {
         Clear();
         mVel.x *= -1;
     }
@@ -593,7 +598,7 @@ void dMgTrmpln2Mario_c::StateRespawnWait() {
 }
 
 void dMgTrmpln2Mario_c::EnterRespawnWait() {
-    mTimer = 60;
+    mTimer = TRMP2_RESPAWN_WAIT_FRAMES;
     mPos.y = FX32_CONST(256);
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
@@ -632,7 +637,7 @@ void dMgTrmpln2Mario_c::EnterMissed() {
     else
         Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
     mAnmModel.SetAnim(sTrmpAnimStruggle, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mTimer = 40;
+    mTimer = TRMP2_STRUGGLE_FRAMES;
     mState = &dMgTrmpln2Mario_c::StateMissed;
 }
 
@@ -644,7 +649,7 @@ void dMgTrmpln2Mario_c::StateFall() {
         BounceOffLineB();
         return;
     }
-    if (state == 2) {
+    if (state == TRMP2_CONTACT_LINE_A) {
         BounceOffLineA();
         return;
     }
@@ -666,7 +671,7 @@ void dMgTrmpln2Mario_c::StateFall() {
         if (mVel.y > -FX32_CONST(0.5)) {
             if (mItemPushCount == 0 && ApproachLinear(mWallBumpTimer, TRMP_WALL_BUMP_FRAMES, 1) == 0) {
                 mVel.y = FX32_CONST(0.5);
-                mAnim = 2;
+                mAnim = TRMP2_ANIM_WALL_JUMP;
                 mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
                 mAnmModel.currFrame = 0;
@@ -688,7 +693,7 @@ void dMgTrmpln2Mario_c::StateFall() {
                 mPos.x = pos;
             }
         }
-    } else if (mContact == 3) {
+    } else if (mContact == TRMP2_CONTACT_WALL) {
         Clear();
         mVel.x *= -1;
     }
@@ -1072,7 +1077,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
     }
 
     if (mAnmModel.file == sTrmpAnimRollJumpEnd) {
-        UpdateAngle(mRotY, 0, 2, DEG(22.5));
+        UpdateAngle(mRotY, 0, 2, DEG(22.5)); /* divisor 2, at most 22.5 deg per frame */
         if (mAnmModel.Finished() == 0)
             return;
         mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
@@ -1263,7 +1268,7 @@ void dMgTrmpln3DMario_c::StateHardBounce() {
         }
 
         if (mVel.y > 0) {
-            mAnim = 2;
+            mAnim = TRMP2_ANIM_WALL_JUMP;
             mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
             mAnmModel.currFrame = 0;
@@ -1272,7 +1277,7 @@ void dMgTrmpln3DMario_c::StateHardBounce() {
 
         PlayBank2AtScreenX(NCS_SE_MGS_MCLASH, mPos.x + FX32_CONST(128));
         mVel.x *= -1;
-    } else if (mContact == 3) {
+    } else if (mContact == TRMP2_CONTACT_WALL) {
         Clear();
         mVel.x *= -1;
     }
@@ -1427,7 +1432,7 @@ void dMgTrmpln3DMario_c::StateBounce() {
         }
 
         if (mVel.y > 0) {
-            mAnim = 2;
+            mAnim = TRMP2_ANIM_WALL_JUMP;
             mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
             mAnmModel.currFrame = 0;
@@ -1436,7 +1441,7 @@ void dMgTrmpln3DMario_c::StateBounce() {
 
         PlayBank2AtScreenX(NCS_SE_MGS_MCLASH, mPos.x + FX32_CONST(128));
         mVel.x *= -1;
-    } else if (mContact == 3) {
+    } else if (mContact == TRMP2_CONTACT_WALL) {
         Clear();
         mVel.x *= -1;
     }
@@ -1579,7 +1584,7 @@ void dMgTrmpln3DMario_c::EnterMissed() {
     else
         Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
     mAnmModel.SetAnim(sTrmpAnimStruggle, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mTimer = 40;
+    mTimer = TRMP2_STRUGGLE_FRAMES;
     mState = &dMgTrmpln3DMario_c::StateMissed;
 }
 
@@ -1591,7 +1596,7 @@ void dMgTrmpln3DMario_c::StateFall() {
         BounceOffLineB();
         return;
     }
-    if (state == 2) {
+    if (state == TRMP2_CONTACT_LINE_A) {
         BounceOffLineA();
         return;
     }
@@ -1638,7 +1643,7 @@ void dMgTrmpln3DMario_c::StateFall() {
 
         D3D_PlaySeAtX(NCS_SE_MGS_MCLASH, v);
         mVel.x *= -1;
-    } else if (mContact == 3) {
+    } else if (mContact == TRMP2_CONTACT_WALL) {
         Clear();
         mVel.x *= -1;
     }

@@ -1,5 +1,7 @@
 #include "Ov007Work.h"
 #include "Ov007Display.h"
+#include "Ov007LayerSlot.h"
+#include "Ov007Transition.h"
 
 extern void FigureScene_Destroy(void);
 extern void MenuEffect_RemoveAll(void);
@@ -19,18 +21,18 @@ void FileSelect_Enter(void) {
     gMenuWork->callback(MENU_CMD_PLAY_FILE_SELECT_MUSIC);
     FigureScene_Destroy();
     MenuEffect_RemoveAll();
-    Menu_LoadScreenSet(3);
-    Menu_ShowBgLayerSet(3);
+    Menu_LoadScreenSet(MENU_SET_FILE_SELECT);
+    Menu_ShowBgLayerSet(MENU_BGSET_FILE_SELECT);
     Menu_SetupScene3D(SCENE3D_MESH_BACKDROP);
-    RequestScreenFade(1, 2, 0);
+    RequestScreenFade(SCREEN_FADE_FROM_WHITE, SCREEN_FADE_FORWARD, 0);
     FileSelect_CountStars();
     layers = gMenuWork->display->bgLayers;
-    layer = layers[6];
+    layer = layers[LAYER_SLOT_MAIN_TEXT];
     layer->scrollX = 0;
     layer->scrollY = 0;
     layer->fineScrollY = 0;
     layer->fineScrollX = layer->fineScrollY;
-    layer = layers[7];
+    layer = layers[LAYER_SLOT_SUB_TEXT];
     layer->scrollX = 0;
     layer->scrollY = 0;
     layer->fineScrollY = 0;

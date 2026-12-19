@@ -1,6 +1,8 @@
 #include "Ov007StrokePath.h"
 #include "nitro/fx/fx.h"
 
+#define STROKE_PREVIOUS_POINT_FROM_END 2 /* with the new point appended, the point before it is 2 from the end */
+
 extern int StrokePath_AcceptsPoint(Ov007StrokePath *path, const VecFx32 *point, const VecFx32 *last,
                                    int minLen, int maxLen);
 extern void StrokePath_UpdateSegment(Ov007StrokePath *path, int pointIndex);
@@ -30,7 +32,7 @@ int StrokePath_AppendPoint(Ov007StrokePath *path, int x, int y, int minLen, int 
         StrokePath_UpdateSegment(path, path->pointCount);
         path->pointCount++;
         if (StrokePath_IsGentleTurn(path, path->pointCount - 1, minTurn) != 0)
-            StrokePath_RemovePoint(path, path->pointCount - 2);
+            StrokePath_RemovePoint(path, path->pointCount - STROKE_PREVIOUS_POINT_FROM_END);
         return 1;
     }
     return 0;

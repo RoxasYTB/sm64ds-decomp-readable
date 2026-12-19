@@ -5,14 +5,14 @@
 void Item_SetSlidePosition(Ov007Item *item, int t) {
     Ov007ItemLayout *layout = item->layout;
     int dx = layout->slideX << 12;
-    if (t < 0x1000) {
+    if (t < FX32_CONST(1.0)) {
         if (t <= 0)
             dx = 0;
         else
             dx = (int)(((s64)t * dx) >> 12);
     }
     int dy = layout->slideY << 12;
-    if (t < 0x1000) {
+    if (t < FX32_CONST(1.0)) {
         if (t <= 0)
             dy = 0;
         else

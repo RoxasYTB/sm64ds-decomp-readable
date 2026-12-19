@@ -15,7 +15,7 @@ int Picker_CommitStroke(Ov007Picker *self) {
         Picker_CommitStrokeAt(self, self->groupCount);
         self->groupCount++;
         if (self->groupCount >= self->maxGroups)
-            status = 2;
+            status = PICKER_COMMIT_LAST;
         StrokePath_Clear(strokePath);
     }
     return status;

@@ -401,7 +401,7 @@ void dScMgCard_c::OnDealDone() {
     int v;
     if (x < 5) { /* the bet-raise tier steps up every 5 points of mHudScore */
         v = 1;
-    } else if (x < 10) {
+    } else if (x < 10) { /* tier 2 from 5, 3 from 10, 4 from 15 points */
         v = 2;
     } else if (x < 15) {
         v = 3;

@@ -56,14 +56,14 @@ extern "C" void Menu_SetupScene3D(int scene) {
             void *languageTextures;
             languageFile = languageOffset + FILE_SLOT_FRENCH_TEXTURES;
             languageTextures = FileCache_Get(languageFile);
-            Texture_BindBmdRecord(gMenuWork->textures[2], languageTextures, 0);
-            Texture_BindBmdRecord(gMenuWork->textures[6], languageTextures, 1);
+            Texture_BindBmdRecord(gMenuWork->textures[MENU_TEXTURE_FILE_SELECT], languageTextures, 0);
+            Texture_BindBmdRecord(gMenuWork->textures[MENU_TEXTURE_TITLE_BUTTONS], languageTextures, 1);
         }
     }
 
     switch (scene) {
     case SCENE3D_TITLE_FACE: {
-        Camera_ApplyPreset(1);
+        Camera_ApplyPreset(CAMERA_PRESET_FIGURE);
         G3X_SetShading(GX_SHADING_TOON);
         *(Vector3Bits *)&gMenuWork->lights[1]->source = *(Vector3Bits *)&gTitleLight1Source;
         gMenuWork->lights[1]->color = GX_RGB(6, 6, 6);
@@ -72,33 +72,33 @@ extern "C" void Menu_SetupScene3D(int scene) {
         gMenuWork->modelGrowth = 0;
         gMenuWork->cameras[0]->PlaceScreenFadeModel();
         Menu_InitVramAllocators(1);
-        ((Ov007Texture *)gMenuWork->textures[8])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[7])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[6])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[9])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[10])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_SETTINGS_BUTTONS])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_OK_LOCALIZED])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_TITLE_BUTTONS])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[9])->UploadToVram(); /* texture 9 of the menu file: no other code names it */
+        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_MESSAGE_WINDOW])->UploadToVram();
         MenuEffect_UploadVram();
     } break;
     case SCENE3D_PICKER:
-        Camera_ApplyPreset(2);
+        Camera_ApplyPreset(CAMERA_PRESET_PICKER);
         Menu_InitVramAllocators(0);
         gMenuWork->cameras[0]->PlaceScreenFadeModel();
         Menu_InitVramAllocators(1);
-        ((Ov007Texture *)gMenuWork->textures[1])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[3])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[4])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_PICKER_BUTTONS])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_PICKER_BOARD])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_PICKER_TRACE])->UploadToVram();
         PickerScene_Create(gMenuWork->transitionMode, gMenuWork->figureIndex);
         break;
     case SCENE3D_MESH_BACKDROP: {
-        Camera_ApplyPreset(3);
+        Camera_ApplyPreset(CAMERA_PRESET_MESH_BACKDROP);
         G3X_SetShading(GX_SHADING_HIGHLIGHT);
-        Menu_FadeToonPalette(4, 0);
+        Menu_FadeToonPalette(TOON_PALETTE_THEME_A, 0);
         Menu_InitVramAllocators(0);
         gMenuWork->cameras[0]->PlaceScreenFadeModel();
         Menu_InitVramAllocators(1);
-        ((Ov007Texture *)gMenuWork->textures[2])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_FILE_SELECT])->UploadToVram();
         ((Ov007Texture *)gMenuWork->textures[0])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[10])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_MESSAGE_WINDOW])->UploadToVram();
         MeshScene_Create();
     } break;
     }

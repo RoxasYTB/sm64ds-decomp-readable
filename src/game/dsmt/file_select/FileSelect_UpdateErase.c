@@ -49,11 +49,11 @@ void FileSelect_UpdateErase(void) {
             if (slot == -1)
                 return;
             if (fileUsed[slot] == 0) {
-                MessageWindow_Open(3);
+                MessageWindow_Open(MSGWIN_EMPTY_FILE);
                 gMenuWork->selectedSlot = -1;
                 step->stateWork = ERASE_EMPTY_NOTICE;
             } else {
-                Choice_Open(0xc);
+                Choice_Open(MSGWIN_ERASE_CONFIRM);
                 step->stateWork = ERASE_CONFIRM;
             }
             return;
@@ -78,7 +78,7 @@ void FileSelect_UpdateErase(void) {
 
     case FILE_ERASE_RUN:
         if (ticks == 0) {
-            MessageWindow_Open(0xa);
+            MessageWindow_Open(MSGWIN_ERASING);
             InputLock_Set(0);
         }
         switch (step->stateWork) {
@@ -106,7 +106,7 @@ void FileSelect_UpdateErase(void) {
         case ERASE_RUN_FAILED:
             if (MessageWindow_IsOpen() != 0)
                 return;
-            MessageWindow_Open(0xb);
+            MessageWindow_Open(MSGWIN_ERASE_DONE);
             step->stateWork = ERASE_RUN_WAIT_CLOSE;
             return;
         case ERASE_RUN_WAIT_CLOSE:

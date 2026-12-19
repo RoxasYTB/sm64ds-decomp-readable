@@ -1,5 +1,8 @@
 //cpp
 #include "Ov007StrokePath.h"
+#include "Ov007Work.h"
+
+#define STROKE_FIRST_TURN_POINT 2 /* the third point is the first with two segments behind it */
 #include "nitro/fx/fx_cp.h"
 
 extern "C" {
@@ -12,8 +15,8 @@ int StrokePath_IsGentleTurn(Ov007StrokePath *path, int pointIndex, int maxDegree
     int maxAngle;
     unsigned short *angles;
     int turn;
-    if (maxDegrees >= 0 && pointIndex >= 2 && pointIndex < path->pointCount) {
-        maxAngle = (unsigned short)FX_DivS32(maxDegrees << 0x10, 360);
+    if (maxDegrees >= 0 && pointIndex >= STROKE_FIRST_TURN_POINT && pointIndex < path->pointCount) {
+        maxAngle = (unsigned short)FX_DivS32(maxDegrees << 0x10, DEGREES_PER_TURN);
         angles = path->segmentAngles;
         turn = (short)(angles[pointIndex] - angles[pointIndex - 1]);
         return turn * turn < maxAngle * maxAngle;

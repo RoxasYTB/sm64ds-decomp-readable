@@ -17,13 +17,13 @@ void Work_CreatePalettes(void) {
     gMenuWork->altFigure = 0;
     gMenuWork->figureIndex = gMenuWork->nextFigureIndex = 0;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < MENU_NUM_FIGURES; i++) {
         gMenuWork->strokeStage[i] = 0;
     }
 
     gMenuWork->paletteState = (Ov007MenuState *)MenuState_Create(0);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < MENU_PALETTE_BUF_COUNT; i++) {
         gMenuWork->paletteBufs[i] = PaletteBuf_Create(0);
     }
 

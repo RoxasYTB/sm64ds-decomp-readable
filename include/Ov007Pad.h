@@ -10,15 +10,17 @@
  * Pad_Update updates it each frame. heldFrames and releasedFrames
  * keep one counter per button, in the order Pad_Update tests the
  * key bits: up, down, right, left, A, B, X, Y, L, R, START, SELECT. */
+#define PAD_NUM_BUTTONS 12
+
 typedef struct Ov007Pad {
     u16 keys;     /* 0x00: held this frame */
     u16 prevKeys; /* 0x02: held last frame */
     /* 0x04: frames each button has been held, 1 on the press frame; 0 while
      * it is up */
-    u32 heldFrames[12];
+    u32 heldFrames[PAD_NUM_BUTTONS];
     /* 0x34: frames each button has been up, 1 on the release frame; 0 while
      * it is held */
-    u32 releasedFrames[12];
+    u32 releasedFrames[PAD_NUM_BUTTONS];
     /* 0x64: bit 0 makes Pad_Update read no keys until every key is
      * released, then clears it */
     int inputLock;

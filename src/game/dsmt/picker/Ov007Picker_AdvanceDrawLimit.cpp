@@ -13,13 +13,19 @@ static inline int GetProgressThreshold(const Ov007StrokePath *path, int k) {
     return path->progressThresholds[k];
 }
 
+/* AdvanceDrawLimit's results: the limit moved within its group, onto the next
+ * group, or past the last point of the last group. */
+#define DRAW_LIMIT_ADVANCING 0
+#define DRAW_LIMIT_NEXT_GROUP 1
+#define DRAW_LIMIT_REACHED_END 2
+
 int Ov007Picker::AdvanceDrawLimit(int x) {
     Ov007StrokePath *strokePath;
     int i;
     int j;
     int *arr;
     int d, den;
-    limitFraction = 0x1000;
+    limitFraction = FX32_CONST(1.0);
     i = limitGroup;
     if (i < groupCount) {
         strokePath = groups[i];
@@ -35,11 +41,11 @@ int Ov007Picker::AdvanceDrawLimit(int x) {
                         if (limitGroup >= cnt) {
                             limitGroup = cnt;
                             limitIndex = strokePath->pointCount;
-                            return 2;
+                            return DRAW_LIMIT_REACHED_END;
                         }
                     }
                     limitIndex = 0;
-                    return 1;
+                    return DRAW_LIMIT_NEXT_GROUP;
                 }
                 if (x < GetProgressThreshold(strokePath, j))
                     break;
@@ -51,9 +57,9 @@ int Ov007Picker::AdvanceDrawLimit(int x) {
             den = arr[j] - arr[j - 1];
             if (den == 0)
                 den = 1;
-            limitFraction = 0x1000 - FX_DivS32(d << 12, den);
+            limitFraction = FX32_CONST(1.0) - FX_DivS32(d << 12, den);
         }
-        return 0;
+        return DRAW_LIMIT_ADVANCING;
     }
-    return 2;
+    return DRAW_LIMIT_REACHED_END;
 }

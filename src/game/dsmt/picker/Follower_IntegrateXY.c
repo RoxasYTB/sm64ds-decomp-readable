@@ -5,7 +5,7 @@
  * damping is the factor, shift the step shift. Force is cleared either way. */
 void Follower_IntegrateXY(Ov007Follower *follower, int damping, int shift) {
     if (!(follower->flags & 1)) {
-        if (follower->invMass == 0x1000) {
+        if (follower->invMass == FX32_CONST(1.0)) {
             follower->velocity.x += (follower->force.x - FX_MUL(damping, follower->velocity.x)) >> shift;
             follower->velocity.y += (follower->force.y - FX_MUL(damping, follower->velocity.y)) >> shift;
         } else {

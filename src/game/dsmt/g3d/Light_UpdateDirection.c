@@ -1,4 +1,5 @@
 #include "Ov007Light.h"
+#include "Ov007Fixed.h"
 #include "nitro/fx/fx_vec.h"
 
 /* Rederives the light's direction from its two points. */
@@ -9,10 +10,10 @@ void Light_UpdateDirection(Ov007Light *light) {
     light->dirX = v.x;
     light->dirY = v.y;
     light->dirZ = v.z;
-    if (light->dirX > 0xfff)
-        light->dirX = 0xfff;
-    if (light->dirY > 0xfff)
-        light->dirY = 0xfff;
-    if (light->dirZ > 0xfff)
-        light->dirZ = 0xfff;
+    if (light->dirX > NORMAL_COMPONENT_MAX)
+        light->dirX = NORMAL_COMPONENT_MAX;
+    if (light->dirY > NORMAL_COMPONENT_MAX)
+        light->dirY = NORMAL_COMPONENT_MAX;
+    if (light->dirZ > NORMAL_COMPONENT_MAX)
+        light->dirZ = NORMAL_COMPONENT_MAX;
 }
