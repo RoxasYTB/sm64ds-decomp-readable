@@ -95,6 +95,7 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #include "sound_data.h"
 #include "meter_ids.h"
 #include "nitro/pad/pad_keys.h"
+#include "Link.h"
 
 /* sPauseState / sNextPauseState: the page of the pause screen PS_Update runs.
  * Each page has an _INIT state that draws it and goes on to its input state. */
@@ -5017,7 +5018,7 @@ int dScStage_c::InitResources() {
             }
         }
 
-        if (Link_GetMode() != 2 && levelArchive != 0xBF) {
+        if (Link_GetMode() != LINK_MODE_CHILD && levelArchive != 0xBF) {
             UnloadArchive(levelArchive);
         }
         LoadDebugFont();

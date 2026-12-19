@@ -237,10 +237,10 @@ void Session_Start(int arg) {
     gSoftResetDisabled = 1;
 }
 
-/* Leave the session: local link mode (Link_SetMode(0)) and session state
+/* Leave the session: local link mode (Link_SetMode(LINK_MODE_LOCAL)) and session state
    0. dScEntry_c and dScStage_c call it once a disconnect is handled. */
 void Session_Leave(void) {
-    Link_SetMode(0);
+    Link_SetMode(LINK_MODE_LOCAL);
     gSessionState = 0;
 }
 
@@ -360,7 +360,7 @@ void ShowConnectionErrorScreen(void);
 /* End the VS session on an error: session state gSessionState becomes 6,
    which dScEntry_c::HandlePlayerDisconnect reads as a connection error. If
    a session was running (gSessionActive, which d_s_entry_methods.cpp sets),
-   drop to local link mode (Link_SetMode(0)), put the BG1 picture up on
+   drop to local link mode (Link_SetMode(LINK_MODE_LOCAL)), put the BG1 picture up on
    both screens (ShowConnectionErrorScreen), and with the link started (gLinkStarted)
    and gSoundInitialized set, play sound 0x123 and stop the loaded music.
    Link_RunFrame then runs one more link step with the watchdog held, and
@@ -371,7 +371,7 @@ extern "C" void Session_EndOnError(void) {
     gSessionState = 6;
     if (gSessionActive == 0)
         return;
-    Link_SetMode(0);
+    Link_SetMode(LINK_MODE_LOCAL);
     ShowConnectionErrorScreen();
     gSessionUnusedFlag = 0;
     TurnScreensBackOn();

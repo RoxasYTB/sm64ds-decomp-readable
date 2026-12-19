@@ -10,6 +10,21 @@
  * settings bytes each console posts are LinkSettings.h's.
  *
  * The names are coined; parameters are unnamed as in LinkSettings.h. */
+/* The wireless link's status (gWirelessStatus, Wireless_GetStatus) and the mode
+ * it is heading for (gWirelessTargetMode): Wireless_OnStartMP copies the target
+ * into the status once the link runs, so the parent and child values are shared. */
+#define WIRELESS_IDLE     0
+#define WIRELESS_ERROR    1
+#define WIRELESS_STARTING 2
+#define WIRELESS_PARENT   3
+#define WIRELESS_CHILD    4
+
+/* The link mode (gLinkMode, Link_GetMode/Link_SetMode): which step Link_Step runs. */
+#define LINK_MODE_LOCAL                0 /* no link, this console alone */
+#define LINK_MODE_PARENT               1 /* Link_StepWireless, as the parent */
+#define LINK_MODE_CHILD                2 /* Link_StepWireless, as a child */
+#define LINK_MODE_DOWNLOAD_PLAY_PARENT 3 /* Link_StepDownloadPlayParent */
+
 #ifdef __cplusplus
 extern "C" {
 #endif

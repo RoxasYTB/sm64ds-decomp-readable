@@ -1,5 +1,6 @@
 //cpp
 #include "types.h"
+#include "Link.h"
 #include "nitro/os/system.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/os/thread.h"
@@ -36,14 +37,14 @@ void CardPulledOutThread(void *arg) {
     PMi_SendLEDPatternCommand(PM_LED_PATTERN_BLINK_HIGH);
     PMi_SetLED(PM_LED_ON);
     r = Wireless_GetStatus();
-    if (r != 0 && r != 1) {
+    if (r != WIRELESS_IDLE && r != WIRELESS_ERROR) {
         do {
             Wireless_Shutdown();
             WaitForVBlank();
             r = Wireless_GetStatus();
-            if (r == 0)
+            if (r == WIRELESS_IDLE)
                 break;
-        } while (r != 1);
+        } while (r != WIRELESS_ERROR);
     }
     PMi_SendLEDPatternCommand(PM_LED_PATTERN_ON);
     PMi_SetLED(PM_LED_ON);

@@ -108,6 +108,7 @@ extern dFdBrightness_c *gSceneFader;
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 #include "nitro/pad/pad_keys.h"
+#include "Link.h"
 
 /* ChangeStepsAfterDelay delays: after a menu choice, after a sync. */
 #define ENTRY_MENU_DELAY_FRAMES 20
@@ -538,7 +539,7 @@ s32 dScEntry_c::InitEntryResources() {
     mIconCount = 0;
 
     if (param1 == ENTRY_START_NEW) {
-        if (Link_GetMode() == 0) {
+        if (Link_GetMode() == LINK_MODE_LOCAL) {
             Session_Start(0);
             SetSteps(&sEntryRecruitSteps);
         } else {
@@ -1745,7 +1746,7 @@ void dScEntry_c::UpdateSessionStart() {
         mEntObj->WalkPlayersToSlots();
         mStepPhase = mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId());
     }
-    if (Link_GetMode() != 0)
+    if (Link_GetMode() != LINK_MODE_LOCAL)
         return;
     LoadTextNarcs();
     LoadArchive(0);
@@ -2176,7 +2177,7 @@ s32 dScEntry_c::InitResources() {
         if (IsEntryScene(this)) {
             InitEntryResources();
             if (param1 == ENTRY_START_NEW) {
-                if (Link_GetMode() == 0) {
+                if (Link_GetMode() == LINK_MODE_LOCAL) {
                     gSessionWaitingScreen = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
                     UnloadArchive(0);
                     Session_Start(3);

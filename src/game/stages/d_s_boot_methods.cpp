@@ -35,6 +35,7 @@ enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 #include "private/controller_input.h"
 #include "nitro/pad/pad.h"
 #include "sound_data.h"
+#include "Link.h"
 
 /* The erase prompt's two buttons on the touch screen, and its timings. */
 #define BOOT_LEFT_BUTTON_X       40
@@ -221,7 +222,7 @@ s32 dScBoot_c::Behavior() {
             if (mFadeTimer != 0) {
                 mFadeTimer -= frameStep;
                 if (mFadeTimer == 0) {
-                    StartSceneFade(Link_GetMode() != 0 ? PROFILE_ENTRY : PROFILE_DSMT, 0,
+                    StartSceneFade(Link_GetMode() != LINK_MODE_LOCAL ? PROFILE_ENTRY : PROFILE_DSMT, 0,
                                    FADE_COLOR_BLACK);
                 } else if (mState == STATE_BOOT_WAIT &&
                            keysHeld == (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y |
