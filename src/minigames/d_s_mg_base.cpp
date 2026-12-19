@@ -2668,7 +2668,7 @@ bool dScMgBase_c::BeforeInitResources()
     if (sMgWorkBuffer == 0)
         sMgWorkBuffer = ::operator new[](0x4000);
     if (gMgScene != 0)
-        gMgScene->unk_0b0 = 0;
+        gMgScene->mUnusedHudWord = 0;
     mHudScore = 0;
     mBestHudScore = 0;
     mNewRecord = 0;
@@ -3885,7 +3885,7 @@ inline u32 dScMgBase_c::GetParam1() const {
     return param1;
 }
 
-dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), unk_0c2(1) {
+dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), mUnusedPromptFlag(1) {
     using dScMgBase_cExterns::sMgSceneKindByGame;
     mMenuOpen = 0;
     mMenuScreenSaved = 0;

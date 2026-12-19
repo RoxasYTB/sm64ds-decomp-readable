@@ -1622,7 +1622,7 @@ void dScMgAmida_c::SetupRound() {
     }
 
     Amida_SaveBgChars(this);
-    unk_5370 = 1;
+    mUnusedRoundFlag = 1;
     G2_BlendNone();
     G2S_SetBlendAlpha(4, 8, 6, 0x10);
     Mg_ShowBanner(0xd, 0x80, 0x60, 1, -1, 0xd);

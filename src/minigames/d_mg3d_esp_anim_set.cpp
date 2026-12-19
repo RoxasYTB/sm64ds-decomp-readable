@@ -7,9 +7,8 @@
  *   arrays, indexed by element.
  * - EspCardOamAttr stands in for a card sprite's part record; RenderCards walks
  *   the list until f6 is 0xffff.
- * - dMg3DEspModel_c's unk_000..unk_008 are set by its constructor
- *   (0x8c000, 0x8c000, 0) and read nowhere in this unit, so they stay
- *   unnamed.
+ * - dMg3DEspModel_c's mUnusedPosX..mUnusedPosZ are set by its constructor
+ *   (0x8c000, 0x8c000, 0) and read nowhere in this unit (unused).
  */
 
 #pragma defer_codegen off
@@ -367,9 +366,9 @@ dMg3DEspModel_c::~dMg3DEspModel_c()
 }
 
 dMg3DEspModel_c::dMg3DEspModel_c()
-    : unk_000(0x8c000),
-      unk_004(0x8c000),
-      unk_008(0),
+    : mUnusedPosX(0x8c000),
+      mUnusedPosY(0x8c000),
+      mUnusedPosZ(0),
       mMuted(0),
       mTextureFrame(0),
       mPolygonID(0x1f)

@@ -3065,7 +3065,7 @@ void cMgSmartball_ball_c::SaveSnapshot() {
                 mCurrent.y < 0xa8000) {
                 if (mZoneCooldown <= 0) {
                     mUpperWallSolid = 1;
-                    unk_039 = 0;
+                    mUnusedWallFlag = 0;
                     state3a = 0;
                 }
             }
@@ -3166,7 +3166,7 @@ void cMgSmartball_ball_c::RestoreInitial() {
     anyHit = 0;
     specialHit = 0;
     mUpperWallSolid = 0;
-    unk_039 = 0;
+    mUnusedWallFlag = 0;
     mZoneCooldown = 0;
     state3a = 0;
     state3b = 0;

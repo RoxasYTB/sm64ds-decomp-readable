@@ -17,7 +17,7 @@ struct dMgMemory2Card_c {
     s16 angle;
     u16 animTimer;
     u8 value;
-    u8 unk_11;
+    u8 unusedFlag;
     u8 visible;
     u8 active;
     u8 state;
@@ -35,7 +35,7 @@ struct dMgMemory2Player_c {
      * after the decrement reads it as signed, `(s16)delay < 0`. */
     u16 delay;
     u8 active;
-    u8 unk_11;
+    u8 dropped;
     u8 state;
     u8 pad_13;
 };
@@ -167,7 +167,7 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     u8 mPreviewCards[8];             /* 0x53fd */
     u8 mPairsFound;                  /* 0x5405 */
     u8 mSelectedCount;               /* 0x5406 */
-    u8 unk_5407;                     /* 0x5407 */
+    u8 mUnusedCount;                     /* 0x5407 */
     u8 mMisses;                      /* 0x5408 */
     u8 mMaxMisses;                   /* 0x5409 */
     u8 mDifficulty;                  /* 0x540a */

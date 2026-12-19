@@ -12,7 +12,7 @@
 //   declares, keeps its char* parameter. mMeter stays bytes in
 //   the header, reached through the local RouletteStrip view. Most func_
 //   and data_ helpers are unnamed in symbols.txt.
-// - unk_53e0..unk_53f4 are only written in this unit (StartRound and phase 3), so
+// - mUnusedScale..mUnusedPayout are only written in this unit (StartRound and phase 3), so
 //   they stay unnamed.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -392,7 +392,7 @@ s32 dScMgRoulette_c::Behavior() {
                     mScore += payout;
                 }
                 Mg_SaveRecordPair(mScore + SCENE_BONUS, 0);
-                unk_53f4 = 0;
+                mUnusedPayout = 0;
                 mDealIndex = 0;
                 mPhaseTimer = 90;
                 mPhase += 1;
@@ -587,13 +587,13 @@ void dScMgRoulette_c::StartRound(int /* arg */) {
 
     sRouletteLandedRacer = 0;
     mCameraPreset = 0;
-    unk_53e0 = 0x100;
-    unk_53ea = 0;
-    unk_53ec = 0;
-    unk_53ed = 0;
-    unk_53ee = 0;
-    unk_53ef = 0;
-    unk_53f0 = 0;
+    mUnusedScale = 0x100;
+    mUnusedTimer = 0;
+    mUnusedByteA = 0;
+    mUnusedByteB = 0;
+    mUnusedByteC = 0;
+    mUnusedByteD = 0;
+    mUnusedByteE = 0;
     mPhase = 1;
 
     MgCoins_Reset();

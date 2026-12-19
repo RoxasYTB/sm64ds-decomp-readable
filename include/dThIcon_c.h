@@ -10,7 +10,7 @@
  * stride.
  *
  * Field names are coined from how the code uses them; the cartridge
- * carries none. unk_01c / unk_020 stay unk_ because each derived icon
+ * carries none. mParamA / mParamB stay generic because each derived icon
  * gives them a different role: dScMgSlot1_c::betIcon_c the bet count and
  * the payout countdown, dScEntry_c::icon_c the icon type and index,
  * dMgPsOpt_c::TouchIcon_c the graphic style and variant.
@@ -44,8 +44,8 @@ struct dThIcon_c {
     /* mPressTimer's reload: Place stores 10 and
        dScMgSlot1_c::betIcon_c::Place 6. */
     s32 mPressTime; /* 0x018 */
-    s32 unk_01c;
-    s32 unk_020;
+    s32 mParamA;
+    s32 mParamB;
 
     dThIcon_c() {}
     ~dThIcon_c() {}

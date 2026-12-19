@@ -10,7 +10,7 @@
  *   pointer both change that loop.
  * - CheckFinished's clear-bonus call reads mCredits through WordAt, as
  *   dScMgMemory_c's twin does; the plain read changes four words.
- *   unk_5407 is only cleared.
+ *   mUnusedCount is only cleared.
  * - Camera_InitDealerView sets mCamera and tail-calls
  *   Camera_UpdateMatrices. Render and InitResources call that wrapper.
  * - Mg_SaveRecordPair stays the linker name. Its body is not in this
@@ -250,7 +250,7 @@ void dScMgMemory2_c::PlayerDrop(int player) {
     }
     mPlayers[player].x = 0xc000;
     mPlayers[player].y = 0xc000;
-    mPlayers[player].unk_11 = 1;
+    mPlayers[player].dropped = 1;
     mPlayers[player].state = PLAYER_MOVE;
     mPlayers[player].speed = 0xc00;
 }
@@ -979,7 +979,7 @@ void dScMgMemory2_c::ResetGame() {
         mCards[i].angle = 0;
         mCards[i].animTimer = 0;
         mCards[i].value = 0;
-        mCards[i].unk_11 = 0;
+        mCards[i].unusedFlag = 0;
         mCards[i].visible = 0;
         mCards[i].active = 0;
         mCards[i].state = 0;
@@ -993,7 +993,7 @@ void dScMgMemory2_c::ResetGame() {
         mPlayers[j].delay = 0;
         mPlayers[j].angle = 0;
         mPlayers[j].active = 0;
-        mPlayers[j].unk_11 = 0;
+        mPlayers[j].dropped = 0;
         mPlayers[j].state = 0;
     }
     mCursor.visible = 0;
@@ -1006,7 +1006,7 @@ void dScMgMemory2_c::ResetGame() {
     mResultTimer = 0;
     mPairsFound = 0;
     mSelectedCount = 0;
-    unk_5407 = 0;
+    mUnusedCount = 0;
     mMisses = 0;
     for (i = 0; i < 2; i++) {
         mSelectedValues[i] = 0;

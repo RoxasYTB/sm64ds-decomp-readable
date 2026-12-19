@@ -1,0 +1,66 @@
+module	addr	old	new	evidence
+type	-	cMgSmartball_ball_c::unk_039	mUnusedWallFlag	cleared with mUpperWallSolid and by RestoreInitial, never read
+type	-	dMg3DEspModel_c::unk_000	mUnusedPosX	constructor stores fx32 140.0, read nowhere
+type	-	dMg3DEspModel_c::unk_004	mUnusedPosY	constructor stores fx32 140.0, read nowhere
+type	-	dMg3DEspModel_c::unk_008	mUnusedPosZ	constructor stores 0, read nowhere
+type	-	dMgJump3DMario_c::unk_0b0	pad_0b0	untouched by every member, sizeof only
+type	-	dMgState_c::unk_020	mUnusedValue	constructor and every state exit clear it with mState/mTimer, never read
+type	-	dThIcon_c::unk_01c	mParamA	first per-icon parameter: entry icon type, PsOpt style, slot bet count
+type	-	dThIcon_c::unk_020	mParamB	second per-icon parameter: entry icon index, PsOpt variant, slot payout ticks
+type	-	dScMgAmida_c::unk_5370	mUnusedRoundFlag	SetupRound stores 1, nothing reads it
+type	-	dScMgBase_c::unk_0b0	mUnusedHudWord	BeforeInitResources zeroes it beside mHudScore, no reader
+type	-	dScMgBase_c::unk_0c2	mUnusedPromptFlag	constructor seeds 1 beside the prompt fields, no reader
+type	-	dScMgBomroom_Bomb::unk_14	unusedX	cleared with x/y/grab/speed on reset, never read
+type	-	dScMgBomroom_Bomb::unk_18	unusedY	cleared with x/y/grab/speed on reset, never read
+type	-	dScMgBomroom_Slot::unk_0a	pad_0a	never read or written
+type	-	dScMgBomroom_c::unk_62e4	mUnusedTimerA	u16 cleared with the timers on reset, never read
+type	-	dScMgBomroom_c::unk_62e6	mUnusedTimerB	u16 cleared with the timers on reset, never read
+type	-	dScMgBomroom_c::unk_62f7	mUnusedFlag	cleared on reset, never read
+type	-	dScMgCard_c::unk_539a	mUnusedFlag	cleared at init, never read
+type	-	dScMgCoin_c::unk_51dc	mUnusedMode	set to 2 at init, never read
+type	-	dScMgCurling2_c::unk_55a0	mUnusedDragX	DragBegin zeroes it beside the grab offsets, never read
+type	-	dScMgCurling2_c::unk_55a4	mUnusedDragY	DragBegin zeroes it beside the grab offsets, never read
+type	-	dScMgCurling2_c::unk_55b0	mUnusedThrowWord	ResetGame zeroes it beside mThrowAngle, never read
+type	-	dScMgCurling2_c::unk_55c0	mUnusedStoneFlagA	StoneWait zeroes it, never read
+type	-	dScMgCurling2_c::unk_55c1	mUnusedStoneFlagB	StoneWait zeroes it, never read
+type	-	dScMgCurling2_c::unk_55c2	pad_55c2	never read or written
+type	-	dScMgCurling2_mark::unk0e	pad0e	never read or written
+type	-	dScMgCurling2_stone::unk2c	unusedFlag	NextStone and ClearStoneFlags zero it, never read
+type	-	dScMgCurling2_stone::unk2e	pad2e	never read or written
+type	-	dScMgCurling_c::unk_4ecc	mUnusedDragX	Aim_WaitTouch zeroes it beside the grab fields, never read
+type	-	dScMgCurling_c::unk_4ed0	mUnusedDragY	Aim_WaitTouch zeroes it beside the grab fields, never read
+type	-	dScMgCurling_c::unk_4edc	mUnusedThrowWord	ClearStones zeroes it beside mSwingAng, never read
+type	-	dScMgD3DBase_c::unk_5000	mUnusedTailWord	BeforeInitResources writes 0, last word of the scene, no reader
+type	-	dScMgLuigi_c::unk_516c	mUnusedTimer	set to 10 as play starts, never read
+type	-	dScMgLuigi_c::unk_516e	mUnusedCount	cleared as play starts, never read
+type	-	dMgMemory2Card_c::unk_11	unusedFlag	ResetGame zeroes it, never read
+type	-	dMgMemory2Player_c::unk_11	dropped	PlayerDrop sets 1, ResetGame zeroes it; never read
+type	-	dScMgMemory2_c::unk_5407	mUnusedCount	ResetGame clears it beside the pair counters, never read
+type	-	dMgMemoryCard_c::unk_11	unusedFlag	ResetGame zeroes it, never read
+type	-	dMgMemoryPlayer_c::unk_11	dropped	PlayerDrop sets 1, ResetGame zeroes it; never read
+type	-	dScMgMemory_c::unk_5339	mUnusedCount	ResetGame clears it beside the pair counters, never read
+type	-	dScMgPachinko2_ScorePop::unk_0c	unusedWord	Popup_Spawn zeroes it, never read
+type	-	dScMgPachinko2_c::unk_5672	mUnusedTimer	ResetRound zeroes it among the timers, never read
+type	-	dScMgPachinko_ball::unk2a	pad2a	never read or written
+type	-	dScMgPachinko_ball::unk2e	pad2e	never read or written
+type	-	dScMgPachinko_ball::unk37	pad37	never read or written
+type	-	dScMgPachinko_row::unk12	unusedAngleStep	zeroed with angle when a row spawns, never read
+type	-	dScMgPanel_Shake::unk_00	unusedWord	Shake_Start zeroes it with offset/timer, never read
+type	-	dScMgPanel_c::unk_466c	mUnusedSlideWord	ResetRound writes 0 beside mSlideY/mSlideVel, never read
+type	-	dScMgPanel_c::unk_4ec2	mUnusedDelay	ResetRound writes 0 beside mDelay, never read
+type	-	dScMgPanel_c::unk_4fea	mUnusedFlag	only ever written 0, never read
+type	-	RouletteRacer::unk33	pad33	never read or written
+type	-	dScMgRoulette_c::unk_53e0	mUnusedScale	StartRound stores 0x100, never read
+type	-	dScMgRoulette_c::unk_53ea	mUnusedTimer	StartRound zeroes it after mPhaseTimer, never read
+type	-	dScMgRoulette_c::unk_53ec	mUnusedByteA	StartRound zeroes it, never read
+type	-	dScMgRoulette_c::unk_53ed	mUnusedByteB	StartRound zeroes it, never read
+type	-	dScMgRoulette_c::unk_53ee	mUnusedByteC	StartRound zeroes it, never read
+type	-	dScMgRoulette_c::unk_53ef	mUnusedByteD	StartRound zeroes it, never read
+type	-	dScMgRoulette_c::unk_53f0	mUnusedByteE	StartRound zeroes it, never read
+type	-	dScMgRoulette_c::unk_53f4	mUnusedPayout	cleared when the payout is posted, never read
+type	-	dScMgSlot1_c::unk_4707	mUnusedFlag	InitHud stores 1, never read
+type	-	dMgSoundPop_c::unk_1f	unusedFlag	ResetRound clears it, never read
+type	-	Reveal::unk_1b	unusedFlag	Reveal_Start clears it, never read
+type	-	dScMiniGm_c::unk_060	mUnusedWordA	InitResources zeroes it, never read
+type	-	dScMiniGm_c::unk_0a4	mUnusedWordB	InitResources zeroes it, never read
+type	-	dScMiniGm_c::unk_0a8	mUnusedWordC	InitResources zeroes it, never read

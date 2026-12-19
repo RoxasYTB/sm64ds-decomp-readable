@@ -41,12 +41,12 @@ struct dScMgPachinko_ball {
     u16 timer;          /* 0x28 StateWaiting holds the ball until it runs
                            out; a hit forces state 6 with 16 and StatePop
                            pops the ball when it reaches zero */
-    u8  unk2a[0x2];     /* 0x2a */
+    u8  pad2a[0x2];     /* 0x2a */
     u8  active;         /* 0x2c */
     u8 visible;         /* 0x2d Ball_DrawAll draws only balls with
                            it set; StateWaiting sets it, StateSpinAway and
                            the clears drop it with active */
-    u8  unk2e;          /* 0x2e */
+    u8  pad2e;          /* 0x2e */
     u8  state;          /* 0x2f 0 rests; a hit below 5 jumps to 6 */
     u8 started;         /* 0x30 Ball_StateFall/_StateDrift seed the
                            velocity on the frame it is 0 and bump it */
@@ -61,7 +61,7 @@ struct dScMgPachinko_ball {
                            on the frame it sets this */
     u8 level;           /* 0x36 mWaveLevel when SpawnWave spawned it;
                            _AimAtTarget passes it to the sound call */
-    u8  unk37;          /* 0x37 */
+    u8  pad37;          /* 0x37 */
 };
 
 typedef char dScMgPachinko_ball_size_must_be_0x38[sizeof(struct dScMgPachinko_ball) == 0x38 ? 1 : -1];
@@ -115,7 +115,7 @@ struct dScMgPachinko_row {
     s32 y;              /* 0x04 */
     u8  pad08[0x8];
     u16 angle;          /* 0x10 -- swings +-0x1000; compared signed */
-    s16 unk12;          /* 0x12 */
+    s16 unusedAngleStep;          /* 0x12 */
     u8  active;         /* 0x14 */
     u8  visible;        /* 0x15 */
     u8  dir;            /* 0x16 */

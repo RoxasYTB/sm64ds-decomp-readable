@@ -24,12 +24,12 @@
 /* The blitter's 2x2 matrix. This panel always passes none. */
 struct Matrix2x2;
 
-/* dThIcon_c leaves these two unk_. The other derived icons do not agree
+/* dThIcon_c keeps these two generic. The other derived icons do not agree
    on names, so the names stay in this file.
-     unk_01c mStyle                  which graphic
-     unk_020 mVariant                sound mode, or 0 */
-#define mStyle unk_01c
-#define mVariant unk_020
+     mParamA mStyle                  which graphic
+     mParamB mVariant                sound mode, or 0 */
+#define mStyle mParamA
+#define mVariant mParamB
 
 enum {
     kIconSoundPrev = 0,
