@@ -79,6 +79,17 @@ enum daKuriKing_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* daKuriKing_c::mState, the index into sKuriKingStateTable that ChangeState takes. */
+#define STATE_INTRO_TALK 0
+#define STATE_INTRO_TALK_END 1
+#define STATE_SUMMON_GOOMBAS 2
+#define STATE_WALK 3
+#define STATE_PLAYER_BEHIND 4
+#define STATE_KNOCKBACK 5
+#define STATE_SCALE_CHANGE 6
+#define STATE_DEFEAT 7
+#define STATE_MEGA_KNOCKBACK 8
+
 /* Indices into sKuriKingAnims, the clips PlayAnim and IsAnimPlaying take. */
 #define ANIM_ANGER 0
 #define ANIM_DAMAGE_B 1
@@ -553,7 +564,7 @@ void daKuriKing_c::UpdateScaleChange() {
             return;
         if (b == 0)
             return;
-        ChangeState(2);
+        ChangeState(STATE_SUMMON_GOOMBAS);
         }
         return;
     }
@@ -572,7 +583,7 @@ void daKuriKing_c::EnterScaleChange() {
 
 void daKuriKing_c::UpdateMegaKnockback() {
     if(ApproachAngle(&this->mWalkSpeed, 0, 0xa, 0x100, 1)==0)
-        ChangeState(3);
+        ChangeState(STATE_WALK);
     else
         WalkAlongRing();
 }
@@ -594,11 +605,11 @@ void daKuriKing_c::UpdateKnockback() {
                 PlayAnim(ANIM_WAIT_ONCE);
                 return;
             }
-            ChangeState(7);
+            ChangeState(STATE_DEFEAT);
             this->mTalkPlayer = player;
             return;
         }
-        ChangeState(6);
+        ChangeState(STATE_SCALE_CHANGE);
         return;
     }
     WalkAlongRing();
@@ -672,7 +683,7 @@ void daKuriKing_c::UpdateSummonGoombas() {
         this->mAnmModel.currFrame = 0;
 
     if (this->mSpawnedCount < spawnTarget) return;
-    ChangeState(3);
+    ChangeState(STATE_WALK);
 }
 
 void daKuriKing_c::EnterSummonGoombas() {
@@ -688,22 +699,22 @@ void daKuriKing_c::UpdatePlayerBehind() {
         return;
     }
   if (this->DistToCPlayer() >= 0x4b0000) {
-      ChangeState(3);
+      ChangeState(STATE_WALK);
   } else {
       if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) < 0x3000) {
-          ChangeState(3);
+          ChangeState(STATE_WALK);
           return;
       }
   }
   if (this->mSpawnedCount != 0) return;
-  ChangeState(2);
+  ChangeState(STATE_SUMMON_GOOMBAS);
 }
 
 void KuriKing_EnterPlayerBehind(void) {}
 
 void daKuriKing_c::UpdateWalk() {
     if (this->mSpawnedCount == 0) {
-        ChangeState(2);
+        ChangeState(STATE_SUMMON_GOOMBAS);
         return;
     }
     if (IsAnimPlaying(ANIM_WALK_START) != 0) {
@@ -718,7 +729,7 @@ void daKuriKing_c::UpdateWalk() {
         return;
     if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) <= 0x4000)
         return;
-    ChangeState(4);
+    ChangeState(STATE_PLAYER_BEHIND);
 }
 
 void daKuriKing_c::EnterWalk() {
@@ -734,7 +745,7 @@ void daKuriKing_c::UpdateIntroTalkEnd() {
     Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
     Sound_SetRange5();
     Message::EndTalk();
-    ChangeState(2);
+    ChangeState(STATE_SUMMON_GOOMBAS);
 }
 
 void KuriKing_EnterIntroTalkEnd(void) {}
@@ -801,7 +812,7 @@ void daKuriKing_c::UpdateIntroTalk() {
     msg = (unsigned short)((int)player->param1 + 0xd3);
     if (player->ShowMessage(*this, msg, &msgpos[1], 0, 2) == 0) return;
     PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_MESSAGE, &this->mCamSpacePos);
-    ChangeState(1);
+    ChangeState(STATE_INTRO_TALK_END);
 }
 
 void KuriKing_EnterIntroTalk(void) {}
@@ -860,7 +871,7 @@ int daKuriKing_c::StepScaleTransition() {
         }
         if (this->mScaleSteps <= 1) return 1;
         this->mScaleSteps--;
-        if (this->mState == 6) {
+        if (this->mState == STATE_SCALE_CHANGE) {
             v.x = this->mPos.x;
             v.y = this->mPos.y;
             v.z = this->mPos.z;
@@ -1147,7 +1158,7 @@ void daKuriKing_c::HandleCylinderHits() {
                         if (AngleDiff(ang, this->mAngle.y) > 0x4000)
                             dir = -1;
                         PlayAnim(ANIM_WAIT);
-                        ChangeState(8);
+                        ChangeState(STATE_MEGA_KNOCKBACK);
                         SpawnHitParticles(pl, cur, 0);
                         PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_MESSAGE, &this->mCamSpacePos);
                         this->mWalkSpeed = dir * (this->mDirection * -0xc8);
@@ -1155,10 +1166,10 @@ void daKuriKing_c::HandleCylinderHits() {
                 } else {
                     if (cur == &this->mdCc_cs[1]) {
                         if (cur->hitFlags & DCC_KICK) {
-                            if (this->mState == 4)
-                                ChangeState(2);
+                            if (this->mState == STATE_PLAYER_BEHIND)
+                                ChangeState(STATE_SUMMON_GOOMBAS);
                             else
-                                ChangeState(4);
+                                ChangeState(STATE_PLAYER_BEHIND);
                             if (pl->param1 == PLAYER_CHAR_MARIO) {
                                 v0.x = this->mPos.x;
                                 v0.y = this->mPos.y;
@@ -1205,7 +1216,7 @@ void daKuriKing_c::HandleCylinderHits() {
         }
     }
     this->mWalkSpeed = dir2 * (this->mDirection * -0x190);
-    ChangeState(5);
+    ChangeState(STATE_KNOCKBACK);
     SpawnHitParticles(player, cur, 1);
 }
 
@@ -1474,7 +1485,7 @@ int daKuriKing_c::Behavior()
 
     /* The camera frames the main boss (not param1 0x1111) every frame
        except in state 7 (defeat). */
-    if (mState != 7) {
+    if (mState != STATE_DEFEAT) {
         gCamera->mFramedActor = this;
     }
 
@@ -1495,7 +1506,7 @@ int daKuriKing_c::Behavior()
         }
     }
 
-    if (mState != 1 && mState != 0) {
+    if (mState != STATE_INTRO_TALK_END && mState != STATE_INTRO_TALK) {
         quake = sQuakeBySize[mSizeIndex];
 
         if (mLeftFootSteppedOnGround != 0) {

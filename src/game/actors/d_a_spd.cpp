@@ -118,7 +118,7 @@ void daSpd_c::OnTurnIntoEgg(daPly_c &player) {
     if (param1 != 0) {
         mCoinCount = 0;
         mFlags &= ~MFLAG_YOSHI_MOUTH_B;
-        SetState(0);
+        SetState(STATE_WAIT);
     } else {
         MarkForDestruction();
     }
@@ -141,9 +141,9 @@ int daSpd_c::InitResources() {
     mAnchor.y = mPos.y;
     mAnchor.z = mPos.z;
     if (param1 != 0)
-        SetState(0);
+        SetState(STATE_WAIT);
     else
-        SetState(2);
+        SetState(STATE_WALK);
     mCoinCount = 3;
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
@@ -235,7 +235,7 @@ int daSpd_c::St_Wait_Init() {
 
 int daSpd_c::St_Wait_Main() {
     if (mTimer) return 1;
-    if (DistToCPlayer() < 0x5dc000) SetState(1);
+    if (DistToCPlayer() < 0x5dc000) SetState(STATE_DROP);
     return 1;
 }
 
@@ -268,7 +268,7 @@ int daSpd_c::St_Drop_Main() {
         mAnchor.y = mPos.y;
         mAnchor.z = mPos.z;
         mFlags |= 0x10000001;
-        SetState(2);
+        SetState(STATE_WALK);
     }
     CheckInteractions();
     mdCcAc_c.Clear();
@@ -278,7 +278,7 @@ int daSpd_c::St_Drop_Main() {
 
 int daSpd_c::St_Walk_Init() {
     if (Vec3_Dist(&mPos, &mAnchor) > 0x5dc000) {
-        SetState(5);
+        SetState(STATE_RETURN);
         return 1;
     }
     mVertAccel = -0x2000;
@@ -328,7 +328,7 @@ int daSpd_c::St_Leap_Main() {
     mLeapDist -= 0xf000;
     if (mLeapDist <= 0) {
         mTimer = 60;
-        SetState(2);
+        SetState(STATE_WALK);
     }
     UpdatePos(&mdCcAc_c);
     UpdateClsnStopAtLedge(&mWithMeshClsn);
@@ -360,7 +360,7 @@ int daSpd_c::St_Recoil_Main() {
     mAnmModel.Advance();
     if (mWithMeshClsn.IsOnGround()) {
         mTimer = 60;
-        SetState(2);
+        SetState(STATE_WALK);
     }
     UpdatePos(&mdCcAc_c);
     UpdateClsnStopAtLedge(&mWithMeshClsn);
@@ -386,7 +386,7 @@ int daSpd_c::St_Return_Main() {
     mPrevAngle.y = mAngle.y;
     mAnmModel.Advance();
     if (Vec3_Dist(&mPos, &mAnchor) < 0x12c000)
-        SetState(2);
+        SetState(STATE_WALK);
     TryLeapAtPlayer();
     UpdatePos(&mdCcAc_c);
     UpdateClsnStopAtLedge(&mWithMeshClsn);
@@ -421,10 +421,10 @@ int daSpd_c::St_Eaten_Main() {
         mPos.z = src[2];
     }
     if (IsFlagSet(this, 0x80000)) {
-        SetState(7);
+        SetState(STATE_SPIT);
     } else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
         mEatingPlayer = 0;
-        SetState(2);
+        SetState(STATE_WALK);
     }
     mdCcAc_c.Clear();
     return 1;
@@ -465,7 +465,7 @@ int daSpd_c::St_Spit_Main() {
         mAngle.x = 0;
         mAngle.y = heading;
         mAngle.z = 0;
-        SetState(2);
+        SetState(STATE_WALK);
     }
     UpdatePos(&mdCcAc_c);
     CheckInteractions();
@@ -539,7 +539,7 @@ void daSpd_c::KillWithCoins() {
     PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &mCamSpacePos);
     if (param1) {
         mCoinCount = 0;
-        SetState(0);
+        SetState(STATE_WAIT);
         return;
     }
     MarkForDestruction();
@@ -570,7 +570,7 @@ void daSpd_c::CheckInteractions() {
 
     b = ((mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (b != 0) {
-        SetState(6);
+        SetState(STATE_EATEN);
         return;
     }
 
@@ -586,7 +586,7 @@ void daSpd_c::CheckInteractions() {
         mPrevAngle.y = Vec3_HorzAngle(&hitPlayer->mPos, &mPos);
         mAngle.y = (short)(mPrevAngle.y + 0x8000);
         hitPlayer->IncMegaKillCount();
-        SetState(8);
+        SetState(STATE_KNOCKED_AWAY);
         return;
     }
 
@@ -605,7 +605,7 @@ void daSpd_c::CheckInteractions() {
         v.y = mPos.y;
         v.z = mPos.z;
         if (hitPlayer->Hurt(v, 1, 0xc000, 1, 0, 1) != 0)
-            SetState(4);
+            SetState(STATE_RECOIL);
     }
 }
 
@@ -650,7 +650,7 @@ void daSpd_c::TryLeapAtPlayer() {
         return;
     mLeapDist = d;
     mLeapAngle = ang;
-    SetState(3);
+    SetState(STATE_LEAP);
 }
 
 /* Vtable slot 29. Ignores `this` and returns a constant. */

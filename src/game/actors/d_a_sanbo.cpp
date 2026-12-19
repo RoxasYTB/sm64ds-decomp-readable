@@ -158,7 +158,7 @@ int daSanbo_c::InitResources()
         }
     }
 
-    ChangeState(1);
+    ChangeState(STATE_LEADER);
     mMatrix = IDENTITY_MATRIX4X3;
     UpdateModelAndShadow();
     return 1;
@@ -246,7 +246,7 @@ int daSanbo_c::UpdateStackedBody() {
     daSanbo_c *next = mNextSegment;
 
     if (!next) {
-        ChangeState(1);
+        ChangeState(STATE_LEADER);
     } else {
         int vy;
         int clamped;
@@ -318,7 +318,7 @@ int daSanbo_c::UpdateLeader() {
             dActor_c *spawned = dActor_c::Spawn(SANBO_BODY, uniqueID, mPos, &mAngle, mAreaId, -1);
             if (spawned != 0) {
                 mNextSegment = (daSanbo_c *)spawned;
-                ChangeState(4);
+                ChangeState(STATE_STACKED_GROWING);
                 if (GetSegmentIndex() >= 3)
                     GetHead()->mInstantSprout = 0;
             }
@@ -411,7 +411,7 @@ int daSanbo_c::UpdateStackedOnGrowingBody() {
     daSanbo_c *next = mNextSegment;
 
     if (!next) {
-        ChangeState(1);
+        ChangeState(STATE_LEADER);
     } else {
         int fullHeight = 0x6e000;
         int scale = next->mScale.x;
@@ -426,7 +426,7 @@ int daSanbo_c::UpdateStackedOnGrowingBody() {
         mOffset.y = 0;
         mOffset.z = FX_MUL(FX_CosIdx((u16)mSegAngY >> 4), 0xe000);
         if (raised == fullHeight)
-            ChangeState(0);
+            ChangeState(STATE_STACKED);
     }
     HandleAttacks();
     mdCcAc_c.Clear();
@@ -612,16 +612,16 @@ void daSanbo_c::HandleAttacks() {
                 Particle::System::NewCleanParticle(mParticle1, kPtclDeathB, pos.x, pos.y, pos.z, 0);
             Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
-            ChangeState(2);
+            ChangeState(STATE_KNOCKBACK);
         } else if ((flags & 0x26fe0) || player->IsOnShell() != 0 ||
                    player->mIsMetal != 0) {
             Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
-            ChangeState(2);
+            ChangeState(STATE_KNOCKBACK);
         } else if (mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
             mHitActor = player;
             player->IncMegaKillCount();
-            ChangeState(5);
+            ChangeState(STATE_MEGA_KILL);
         } else {
             state = mState;
             if (state == 0) {
@@ -665,7 +665,7 @@ void daSanbo_c::HandleAttacks() {
     {
         int inMouth = (mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
         if (inMouth)
-            ChangeState(3);
+            ChangeState(STATE_IN_MOUTH);
     }
 }
 
