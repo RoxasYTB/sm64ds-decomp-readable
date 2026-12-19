@@ -49,6 +49,15 @@ enum daTor_c_AssetId {
 #define TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT 900
 #define TOR_STATE0_CHASE_TIMER_FRAMES_LIMIT 900
 #define TOR_STATE0_STATE_TIMER_FRAMES_LIMIT 60
+#define TOR_SPIN_FRAME_SCALE 0x666 /* UpdateSpin's overall scale factor: 0.4 */
+#define TOR_SPIN_RADIUS_GAIN 0x4cc /* how much the width swells with the spin phase (~0.3) */
+#define TOR_SPIN_HEIGHT_BASE 0x800 /* the height factor never goes below this (0.5) */
+#define TOR_SPIN_YAW_STEP 0x2c00 /* mAngle.y advance per frame */
+#define TOR_CLSN_RADIUS_PER_SCALE 0x514 /* collider radius per unit of scale.x, in units of 1/4096 */
+#define TOR_CLSN_HEIGHT_PER_SCALE 0xfa0 /* collider height per unit of scale.y */
+#define TOR_GROW_FRAMES 60 /* frames the tornado takes to grow, and to shrink when it vanishes */
+#define TOR_MATERIAL_POLYGON_ID 0x16 /* SetMaterialPolygonIdAt: polygon ID of material 1 */
+#define TOR_CHASE_RANGE_UNSET 0xff /* param1 low byte meaning "use the default chase range" */
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_ONIMASU 309
@@ -76,23 +85,23 @@ void daTor_c::UpdateSpin(s32 scale)
 {
     u16 idx = mSpinPhase;
     s16 wave = FX_CosIdx(idx >> 4);
-    s32 radiusScale = (wave + 0x1000) >> 1;
-    s32 frameScale = FX_MUL(scale, 0x666);
-    s32 radius = FX_MUL(radiusScale, 0x4cc);
+    s32 radiusScale = (wave + FX32_ONE) >> 1;
+    s32 frameScale = FX_MUL(scale, TOR_SPIN_FRAME_SCALE);
+    s32 radius = FX_MUL(radiusScale, TOR_SPIN_RADIUS_GAIN);
     radius += FX32_CONST(1.0);
     mScale.x = FX_MUL(radius, frameScale);
 
     u16 idx2 = mSpinPhase;
     s16 wave2 = FX_CosIdx(idx2 >> 4);
-    s32 heightScale = ((0x1000 - wave2) >> 2) + 0x800;
+    s32 heightScale = ((FX32_ONE - wave2) >> 2) + TOR_SPIN_HEIGHT_BASE;
     mScale.y = FX_MUL(heightScale, frameScale);
 
     mScale.z = mScale.x;
     mSpinPhase += DEG(2.8125);
     mHorzSpeed = FX32_CONST(14);
-    mAngle.y += 0x2c00;
-    mdCcAc_c.radius = mScale.x * 0x514;
-    mdCcAc_c.height = mScale.y * 0xfa0;
+    mAngle.y += TOR_SPIN_YAW_STEP;
+    mdCcAc_c.radius = mScale.x * TOR_CLSN_RADIUS_PER_SCALE;
+    mdCcAc_c.height = mScale.y * TOR_CLSN_HEIGHT_PER_SCALE;
     mScale.x <<= 1;
     mScale.y <<= 2;
     mScale.z <<= 1;
@@ -106,9 +115,9 @@ void daTor_c::UpdateSpin(s32 scale)
 
 void daTor_c::State2()
 {
-    s32 scale = (60 - mStateTimer) << 12;
+    s32 scale = (TOR_GROW_FRAMES - mStateTimer) << 12;
     if (scale >= 0) {
-        UpdateSpin(scale / 60);
+        UpdateSpin(scale / TOR_GROW_FRAMES);
         return;
     }
     mdCcAc_c.flags |= DCC_DISABLED;
@@ -208,7 +217,7 @@ void daTor_c::State0()
         mChaseTimer = 0;
     } else {
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, mCamSpacePos, 0);
-        UpdateSpin((mStateTimer << 12) / 60);
+        UpdateSpin((mStateTimer << 12) / TOR_GROW_FRAMES);
         if (mStateTimer >= TOR_STATE0_STATE_TIMER_FRAMES_LIMIT)
             mState = TOR_STATE_CHASE;
     }
@@ -266,7 +275,7 @@ int daTor_c::InitResources()
 {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gSandTornadoModelFile), 1, TOR_SAND_TORNADO_POLYGON_ID);
     dExtFrameCtrl_c::LoadFile(gSandTornadoAnimationFile);
-    mAnmModel.SetMaterialPolygonIdAt(0x16, 1);
+    mAnmModel.SetMaterialPolygonIdAt(TOR_MATERIAL_POLYGON_ID, 1);
     mAnmModel.SetAnim((BCA_File *)((void *)gSandTornadoAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gSandTornadoModelFile.filePtr, sTorTexAnim);
     mTextureTransformer.SetFile(sTorTexAnim, ANIM_LOOP, FX32_ONE, 0);
@@ -282,8 +291,8 @@ int daTor_c::InitResources()
     mVertAccel = -FX32_CONST(1.0);
     mTerminalVelocity = -FX32_CONST(30);
     {
-        unsigned int t = param1 & 0xff;
-        if (t == 0xff)
+        unsigned int t = param1 & TOR_CHASE_RANGE_UNSET;
+        if (t == TOR_CHASE_RANGE_UNSET)
             mChaseRange = FX32_CONST(1500);
         else
             mChaseRange = t * FX32_CONST(100);
