@@ -10,10 +10,10 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daTgz_c : dActor_c {
-    typedef int (daTgz_c::*StateFunc)();
+    typedef int (daTgz_c::*state_func)();
     struct State {
-        StateFunc enter;
-        StateFunc update;
+        state_func enter;
+        state_func update;
     };
 
     dExtSimpleModel_c m_model;
@@ -45,11 +45,11 @@ struct daTgz_c : dActor_c {
     virtual void on_turn_into_egg(daPly_c& player);
     virtual int on_aimed_at_with_egg();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     int st_knocked_away_main();
     int st_knocked_away_init();

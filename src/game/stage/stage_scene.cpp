@@ -926,17 +926,17 @@ void dScStage_c::render_bouncing_arrows()
         || (paused != 0
             && (unsigned char)(s_pause_state + (u8)-PAUSE_STATE_OPTIONS_INIT)
                     <= (unsigned)(PAUSE_STATE_NO_MENU - PAUSE_STATE_OPTIONS_INIT))) {
-        g_oam::Render(
+        g_oam::render(
                 0, g_oam::g_bouncing_arrow, BOUNCING_ARROW_X_LEFT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
         );
-        g_oam::Render(
+        g_oam::render(
                 0, g_oam::g_bouncing_arrow, STAGE_SCREEN_CENTER_X, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
         );
-        g_oam::Render(
+        g_oam::render(
                 0, g_oam::g_bouncing_arrow, BOUNCING_ARROW_X_RIGHT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
         );
     } else {
-        g_oam::Render(
+        g_oam::render(
                 0,
                 g_oam::g_bouncing_arrow,
                 BOUNCING_ARROW_X_EDGE_LEFT,
@@ -948,7 +948,7 @@ void dScStage_c::render_bouncing_arrows()
                 0,
                 -1
         );
-        g_oam::Render(
+        g_oam::render(
                 0,
                 g_oam::g_bouncing_arrow,
                 BOUNCING_ARROW_X_EDGE_RIGHT,
@@ -984,7 +984,7 @@ void dScStage_c::lc_render()
     if (sublevel_to_level(g_last_course_sublevel) >= COURSE_KOOPA1
         && sublevel_to_level(g_last_course_sublevel) < COURSE_PEACH_SLIDER) {
         if (get_owner_language() == OS_LANGUAGE_SPANISH)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_lc_congratulations_es,
                     STAGE_SCREEN_CENTER_X,
@@ -997,7 +997,7 @@ void dScStage_c::lc_render()
                     -1
             );
         else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_lc_congratulations_it,
                     STAGE_SCREEN_CENTER_X,
@@ -1010,7 +1010,7 @@ void dScStage_c::lc_render()
                     -1
             );
         else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_lc_congratulations_de,
                     STAGE_SCREEN_CENTER_X,
@@ -1023,7 +1023,7 @@ void dScStage_c::lc_render()
                     -1
             );
         else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_lc_congratulations_fr,
                     STAGE_SCREEN_CENTER_X,
@@ -1036,7 +1036,7 @@ void dScStage_c::lc_render()
                     -1
             );
         else
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_lc_congratulations,
                     STAGE_SCREEN_CENTER_X,
@@ -1053,7 +1053,7 @@ void dScStage_c::lc_render()
     if (s_level_clear_new_record != 0) {
         if (g_level_clear_screen_active != 0 && sublevel_to_level(g_last_course_sublevel) >= COURSE_KOOPA1) {
             if (get_owner_language() == OS_LANGUAGE_SPANISH)
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_lc_high_score_es,
                         STAGE_SCREEN_CENTER_X,
@@ -1066,7 +1066,7 @@ void dScStage_c::lc_render()
                         -1
                 );
             else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_lc_high_score_it,
                         STAGE_SCREEN_CENTER_X,
@@ -1079,7 +1079,7 @@ void dScStage_c::lc_render()
                         -1
                 );
             else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_lc_high_score_de,
                         STAGE_SCREEN_CENTER_X,
@@ -1092,7 +1092,7 @@ void dScStage_c::lc_render()
                         -1
                 );
             else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_lc_high_score_fr,
                         STAGE_SCREEN_CENTER_X,
@@ -1105,7 +1105,7 @@ void dScStage_c::lc_render()
                         -1
                 );
             else
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_lc_high_score,
                         STAGE_SCREEN_CENTER_X,
@@ -1119,7 +1119,7 @@ void dScStage_c::lc_render()
                 );
         } else {
             if (get_owner_language() == OS_LANGUAGE_SPANISH)
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_lc_high_score_es,
                         STAGE_SCREEN_CENTER_X,
@@ -1132,7 +1132,7 @@ void dScStage_c::lc_render()
                         -1
                 );
             else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_lc_high_score_it,
                         STAGE_SCREEN_CENTER_X,
@@ -1145,7 +1145,7 @@ void dScStage_c::lc_render()
                         -1
                 );
             else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_lc_high_score_de,
                         STAGE_SCREEN_CENTER_X,
@@ -1158,7 +1158,7 @@ void dScStage_c::lc_render()
                         -1
                 );
             else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_lc_high_score_fr,
                         STAGE_SCREEN_CENTER_X,
@@ -1171,7 +1171,7 @@ void dScStage_c::lc_render()
                         -1
                 );
             else
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_lc_high_score,
                         STAGE_SCREEN_CENTER_X,
@@ -1487,21 +1487,21 @@ void dScStage_c::check_camera_input()
                     s_camera_touch_masks[i] = 0;
                 }
                 {
-                    u8 state2 = g_controller_inputs[i].mode;
-                    if (state2 != CONTROLLER_MODE_STANDARD) {
+                    u8 state2_value = g_controller_inputs[i].mode;
+                    if (state2_value != CONTROLLER_MODE_STANDARD) {
                         if (is_touch_just_begun(i)
-                            && ((state2 == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 215
+                            && ((state2_value == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 215
                                  && g_touch_info[i].y >= 141)
-                                || (state2 == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 215
+                                || (state2_value == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 215
                                     && g_touch_info[i].y >= 115 && g_touch_info[i].y < 151))) {
                             g_zoom_button_active_timer = ZOOM_BUTTON_ACTIVE_FRAMES;
                             cam->pressed |= PLAYER_INPUT_CAMERA_VIEW;
                             *st = CAMERA_TOUCH_ZOOM;
                             cam->touching = 0;
                         } else if (*st == CAMERA_TOUCH_ZOOM) {
-                            if ((state2 == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 213
+                            if ((state2_value == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 213
                                  && g_touch_info[i].y >= 141)
-                                || (state2 == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 213
+                                || (state2_value == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 213
                                     && g_touch_info[i].y >= 115 && g_touch_info[i].y < 151)) {
                                 cam->touching = 0;
                             } else {
@@ -1543,9 +1543,9 @@ void dScStage_c::render_number(unsigned char num, int x, int y, bool b, int p5)
         int digit = num / s_decimal_divisors[i];
         if (digit != 0 || leading != 0 || i == RENDER_NUMBER_MAX_DIGITS - 1) {
             if (b == 0) {
-                g_oam::Render(true, g_oam::g_numbers[digit], x, y, p5, -1, mtx);
+                g_oam::render(true, g_oam::g_numbers[digit], x, y, p5, -1, mtx);
             } else {
-                g_oam::Render(false, g_oam::g_numbers[digit], x, y, p5, -1, 0);
+                g_oam::render(false, g_oam::g_numbers[digit], x, y, p5, -1, 0);
             }
             leading = 1;
             x += RENDER_NUMBER_DIGIT_WIDTH;
@@ -1564,7 +1564,7 @@ void dScStage_c::ps_render()
     }
 
     if (IsVsMode() && g_session_state == SESSION_NONE) {
-        g_oam::Render(
+        g_oam::render(
                 0, &g_oam::g_vs_pause, STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
         );
     } else if (s_pause_state == PAUSE_STATE_CASTLE
@@ -1584,7 +1584,7 @@ void dScStage_c::ps_render()
         }
         if (s_pause_state == PAUSE_STATE_CASTLE && s_course_arrows_hidden == 0) {
             if (s_pressed_pause_arrow == PAUSE_ARROW_PREV_PAGE) {
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_arrow_pointing_left,
                         PAUSE_ARROW_LEFT_X_PRESSED,
@@ -1600,7 +1600,7 @@ void dScStage_c::ps_render()
                         &g_oam::g_arrow_pointing_left, PAUSE_ARROW_LEFT_X_PRESSED, PAUSE_ARROW_SUB_Y
                 );
             } else {
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_arrow_pointing_left,
                         PAUSE_ARROW_LEFT_X,
@@ -1615,7 +1615,7 @@ void dScStage_c::ps_render()
                 g_oam::render_sub(&g_oam::g_arrow_pointing_left, PAUSE_ARROW_LEFT_X, PAUSE_ARROW_SUB_Y);
             }
             if (s_pressed_pause_arrow == PAUSE_ARROW_NEXT_PAGE) {
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_arrow_pointing_right,
                         PAUSE_ARROW_RIGHT_X_PRESSED,
@@ -1631,7 +1631,7 @@ void dScStage_c::ps_render()
                         &g_oam::g_arrow_pointing_right, PAUSE_ARROW_RIGHT_X_PRESSED, PAUSE_ARROW_SUB_Y
                 );
             } else {
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &g_oam::g_arrow_pointing_right,
                         PAUSE_ARROW_RIGHT_X,
@@ -1652,10 +1652,10 @@ void dScStage_c::ps_render()
             if (star_count != 0) {
                 do {
                     if (is_star_collected(s_pause_displayed_course, star) != 0) {
-                        g_oam::Render(false, &g_oam::g_mm_small_star, x, STAR_ROW_Y, -1, -1, 0);
+                        g_oam::render(false, &g_oam::g_mm_small_star, x, STAR_ROW_Y, -1, -1, 0);
                         shown = (shown + 1) & 0xff;
                     } else {
-                        g_oam::Render(false, &g_oam::g_small_star_empty, x, STAR_ROW_Y, -1, -1, 0);
+                        g_oam::render(false, &g_oam::g_small_star_empty, x, STAR_ROW_Y, -1, -1, 0);
                         missing = 1;
                     }
                     x += STAR_ROW_STEP;
@@ -1663,29 +1663,29 @@ void dScStage_c::ps_render()
                 } while (shown != star_count);
             }
             if (missing == 0 && star_count != NUM_STARS_PER_COURSE) {
-                g_oam::Render(false, &g_oam::g_small_star_empty, x, STAR_ROW_Y, -1, -1, 0);
+                g_oam::render(false, &g_oam::g_small_star_empty, x, STAR_ROW_Y, -1, -1, 0);
             }
             unsigned char coin_record = SaveData::get_coin_record(s_pause_displayed_course);
-            g_oam::Render(false, &g_oam::COIN, 112, 112, -1, -1, 0);
-            g_oam::Render(false, &g_oam::g_times, 128, 120, -1, -1, 0);
+            g_oam::render(false, &g_oam::COIN, 112, 112, -1, -1, 0);
+            g_oam::render(false, &g_oam::g_times, 128, 120, -1, -1, 0);
             render_number(coin_record, 136, 112, 1, 8);
             if (is_star_collected(s_pause_displayed_course, 0) != 0) {
-                g_oam::Render(false, &g_oam::g_mm_small_star, 176, 120, -1, -1, 0);
+                g_oam::render(false, &g_oam::g_mm_small_star, 176, 120, -1, -1, 0);
             }
         } else {
-            g_oam::Render(false, &g_oam::g_mm_small_star, 112, 96, -1, -1, 0);
-            g_oam::Render(false, &g_oam::g_times, 128, 96, -1, -1, 0);
+            g_oam::render(false, &g_oam::g_mm_small_star, 112, 96, -1, -1, 0);
+            g_oam::render(false, &g_oam::g_times, 128, 96, -1, -1, 0);
             render_number(count_stars_collected_in_level_to_display(COURSE_CASTLE), 136, 88, 1, 8);
         }
     } else if (g_main_screen_layers & DISPLAY_LAYER_BG3) {
         if (s_pause_displayed_course < PAUSE_PAGE_TOTAL) {
             unsigned char r4v = count_stars_collected_in_level_to_display(s_pause_displayed_course);
-            g_oam::Render(false, &g_oam::g_mm_small_star, 88, 140, -1, -1, 0);
-            g_oam::Render(false, &g_oam::g_times, 104, 140, -1, -1, 0);
+            g_oam::render(false, &g_oam::g_mm_small_star, 88, 140, -1, -1, 0);
+            g_oam::render(false, &g_oam::g_times, 104, 140, -1, -1, 0);
             render_number(r4v, 112, 132, 1, 1);
             unsigned char r4v2 = SaveData::get_coin_record(s_pause_displayed_course);
-            g_oam::Render(false, &g_oam::COIN, 136, 132, -1, -1, 0);
-            g_oam::Render(false, &g_oam::g_times, 152, 140, -1, -1, 0);
+            g_oam::render(false, &g_oam::COIN, 136, 132, -1, -1, 0);
+            g_oam::render(false, &g_oam::g_times, 152, 140, -1, -1, 0);
             render_number(r4v2, 160, 132, 1, 1);
         }
         if (s_pause_state == PAUSE_STATE_NO_MENU) {
@@ -1699,28 +1699,28 @@ void dScStage_c::ps_render()
         if (s_selected_menu_button == CONTROLS_ROW_OK_BACK) {
             if (s_back_button_selected == 0) {
                 if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-                    g_oam::Render(
+                    g_oam::render(
                             true, &g_oam::g_tiny_star, 70, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0
                     );
                 } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-                    g_oam::Render(
+                    g_oam::render(
                             true, &g_oam::g_tiny_star, 78, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0
                     );
                 } else {
-                    g_oam::Render(
+                    g_oam::render(
                             true, &g_oam::g_tiny_star, 86, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0
                     );
                 }
             } else {
-                g_oam::Render(
+                g_oam::render(
                         true, &g_oam::g_tiny_star, 206, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0
                 );
             }
         } else {
-            g_oam::Render(true, &g_oam::g_tiny_star, 38, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0);
+            g_oam::render(true, &g_oam::g_tiny_star, 38, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0);
         }
         if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-            g_oam::Render(
+            g_oam::render(
                     0,
                     g_controller_mode_texts_es[s_selected_controller_mode],
                     STAGE_SCREEN_CENTER_X,
@@ -1735,7 +1735,7 @@ void dScStage_c::ps_render()
             return;
         }
         if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
-            g_oam::Render(
+            g_oam::render(
                     0,
                     g_controller_mode_texts_it[s_selected_controller_mode],
                     STAGE_SCREEN_CENTER_X,
@@ -1750,7 +1750,7 @@ void dScStage_c::ps_render()
             return;
         }
         if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-            g_oam::Render(
+            g_oam::render(
                     0,
                     g_controller_mode_texts_de[s_selected_controller_mode],
                     STAGE_SCREEN_CENTER_X,
@@ -1765,7 +1765,7 @@ void dScStage_c::ps_render()
             return;
         }
         if (get_owner_language() == OS_LANGUAGE_FRENCH) {
-            g_oam::Render(
+            g_oam::render(
                     0,
                     g_controller_mode_texts_fr[s_selected_controller_mode],
                     STAGE_SCREEN_CENTER_X,
@@ -1779,7 +1779,7 @@ void dScStage_c::ps_render()
             );
             return;
         }
-        g_oam::Render(
+        g_oam::render(
                 0,
                 g_oam::g_controller_mode_texts[s_selected_controller_mode],
                 STAGE_SCREEN_CENTER_X,
@@ -1801,30 +1801,30 @@ void dScStage_c::ps_render()
     if (s_selected_menu_button == OPTIONS_ROW_OK_BACK) {
         if (s_back_button_selected == 0) {
             if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-                g_oam::Render(true, &g_oam::g_tiny_star, 70, 168, -1, -1, 0);
+                g_oam::render(true, &g_oam::g_tiny_star, 70, 168, -1, -1, 0);
             } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-                g_oam::Render(true, &g_oam::g_tiny_star, 78, 168, -1, -1, 0);
+                g_oam::render(true, &g_oam::g_tiny_star, 78, 168, -1, -1, 0);
             } else {
-                g_oam::Render(true, &g_oam::g_tiny_star, 86, 168, -1, -1, 0);
+                g_oam::render(true, &g_oam::g_tiny_star, 86, 168, -1, -1, 0);
             }
         } else {
-            g_oam::Render(true, &g_oam::g_tiny_star, 206, 168, -1, -1, 0);
+            g_oam::render(true, &g_oam::g_tiny_star, 206, 168, -1, -1, 0);
         }
     } else {
-        g_oam::Render(true, &g_oam::g_tiny_star, 14, ((s_selected_menu_button * 6) + 7) * 8, -1, -1, 0);
+        g_oam::render(true, &g_oam::g_tiny_star, 14, ((s_selected_menu_button * 6) + 7) * 8, -1, -1, 0);
     }
 
     if (s_pressed_pause_arrow == OPTIONS_ARROW_LEFT) {
-        g_oam::Render(true, &g_oam::g_small_arrow_pointing_left, 98, 56, -1, -1, 0);
+        g_oam::render(true, &g_oam::g_small_arrow_pointing_left, 98, 56, -1, -1, 0);
     } else {
-        g_oam::Render(true, &g_oam::g_small_arrow_pointing_left, 100, 56, -1, -1, 0);
+        g_oam::render(true, &g_oam::g_small_arrow_pointing_left, 100, 56, -1, -1, 0);
     }
 
     if (s_pressed_pause_arrow == OPTIONS_ARROW_RIGHT) {
-        g_oam::Render(true, &g_oam::g_small_arrow_pointing_right, 246, 56, -1, -1, 0);
+        g_oam::render(true, &g_oam::g_small_arrow_pointing_right, 246, 56, -1, -1, 0);
         return;
     }
-    g_oam::Render(true, &g_oam::g_small_arrow_pointing_right, 244, 56, -1, -1, 0);
+    g_oam::render(true, &g_oam::g_small_arrow_pointing_right, 244, 56, -1, -1, 0);
 }
 
 void dScStage_c::ps_update_ok_and_back_buttons(bool b)
@@ -3686,7 +3686,7 @@ void dScStage_c::render_vs_mode_new_star()
     s_vs_new_star_timer = timer - g_frame_step;
     if (s_vs_new_star_timer % VS_NEW_STAR_BLINK_PERIOD >= VS_NEW_STAR_BLINK_OFF_FRAMES) {
         if (get_owner_language() == OS_LANGUAGE_SPANISH)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_vs_new_star_appeared_es,
                     STAGE_SCREEN_CENTER_X,
@@ -3699,7 +3699,7 @@ void dScStage_c::render_vs_mode_new_star()
                     -1
             );
         else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_vs_new_star_appeared_it,
                     STAGE_SCREEN_CENTER_X,
@@ -3712,7 +3712,7 @@ void dScStage_c::render_vs_mode_new_star()
                     -1
             );
         else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_vs_new_star_appeared_de,
                     STAGE_SCREEN_CENTER_X,
@@ -3725,7 +3725,7 @@ void dScStage_c::render_vs_mode_new_star()
                     -1
             );
         else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_vs_new_star_appeared_fr,
                     STAGE_SCREEN_CENTER_X,
@@ -3738,7 +3738,7 @@ void dScStage_c::render_vs_mode_new_star()
                     -1
             );
         else
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_vs_new_star_appeared,
                     STAGE_SCREEN_CENTER_X,
@@ -3783,7 +3783,7 @@ void dScStage_c::render_vs_mode_countdown()
         return;
     if (g_vs_countdown_number != 0) {
         if (get_owner_language() == OS_LANGUAGE_SPANISH)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_vs_get_the_star_es,
                     STAGE_SCREEN_CENTER_X,
@@ -3796,7 +3796,7 @@ void dScStage_c::render_vs_mode_countdown()
                     -1
             );
         else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_vs_get_the_star_it,
                     STAGE_SCREEN_CENTER_X,
@@ -3809,7 +3809,7 @@ void dScStage_c::render_vs_mode_countdown()
                     -1
             );
         else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_vs_get_the_star_de,
                     STAGE_SCREEN_CENTER_X,
@@ -3822,7 +3822,7 @@ void dScStage_c::render_vs_mode_countdown()
                     -1
             );
         else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_vs_get_the_star_fr,
                     STAGE_SCREEN_CENTER_X,
@@ -3835,7 +3835,7 @@ void dScStage_c::render_vs_mode_countdown()
                     -1
             );
         else
-            g_oam::Render(
+            g_oam::render(
                     0,
                     &g_oam::g_vs_get_the_star,
                     STAGE_SCREEN_CENTER_X,
@@ -3847,7 +3847,7 @@ void dScStage_c::render_vs_mode_countdown()
                     0,
                     -1
             );
-        g_oam::Render(
+        g_oam::render(
                 0,
                 g_oam::g_vs_red_numbers[VS_COUNTDOWN_START - g_vs_countdown_number],
                 STAGE_SCREEN_CENTER_X,
@@ -3864,7 +3864,7 @@ void dScStage_c::render_vs_mode_countdown()
     if (s_vs_countdown_timer == 0)
         return;
     if (get_owner_language() == OS_LANGUAGE_SPANISH)
-        g_oam::Render(
+        g_oam::render(
                 0,
                 &g_oam::g_vs_go_es,
                 STAGE_SCREEN_CENTER_X,
@@ -3877,7 +3877,7 @@ void dScStage_c::render_vs_mode_countdown()
                 -1
         );
     else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
-        g_oam::Render(
+        g_oam::render(
                 0,
                 &g_oam::g_vs_go_it,
                 STAGE_SCREEN_CENTER_X,
@@ -3890,7 +3890,7 @@ void dScStage_c::render_vs_mode_countdown()
                 -1
         );
     else if (get_owner_language() == OS_LANGUAGE_GERMAN)
-        g_oam::Render(
+        g_oam::render(
                 0,
                 &g_oam::g_vs_go_de,
                 STAGE_SCREEN_CENTER_X,
@@ -3903,7 +3903,7 @@ void dScStage_c::render_vs_mode_countdown()
                 -1
         );
     else if (get_owner_language() == OS_LANGUAGE_FRENCH)
-        g_oam::Render(
+        g_oam::render(
                 0,
                 &g_oam::g_vs_go_fr,
                 STAGE_SCREEN_CENTER_X,
@@ -3916,7 +3916,7 @@ void dScStage_c::render_vs_mode_countdown()
                 -1
         );
     else
-        g_oam::Render(
+        g_oam::render(
                 0, &g_oam::g_vs_go, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
         );
 }
@@ -4077,10 +4077,10 @@ extern "C" int give_health(int idx, int amt)
     return v;
 }
 
-extern "C" void set_level_height_bounds(int minY, int maxY)
+extern "C" void set_level_height_bounds(int min_y, int max_y)
 {
-    g_level_min_y = minY;
-    g_level_max_y = maxY;
+    g_level_min_y = min_y;
+    g_level_max_y = max_y;
     g_level_min_y -= 100 * FX32_ONE;
     g_level_max_y += 100 * FX32_ONE;
 }
@@ -4466,7 +4466,7 @@ void dScStage_c::render_model_transparent()
             }
         }
     }
-    m_model.Render(&s_stage_model_scale);
+    m_model.render(&s_stage_model_scale);
 }
 
 void dScStage_c::render_model()
@@ -4511,7 +4511,7 @@ void dScStage_c::render_model()
         bone++;
     }
 
-    m_model.Render(&s_stage_model_scale);
+    m_model.render(&s_stage_model_scale);
 }
 
 struct Tex {
@@ -4669,7 +4669,7 @@ void dScStage_c::load_fog()
             } else {
                 unsigned short color = ((fog_record->red >> 3) | ((fog_record->green >> 3) << 5))
                         | ((fog_record->blue >> 3) << 10);
-                fog->Init(color, fog_record->nearv, fog_record->farv);
+                fog->init(color, fog_record->nearv, fog_record->farv);
             }
             fog_record++;
             fog++;
@@ -4694,14 +4694,14 @@ void dScStage_c::on_pending_destroy()
 void stage_render_hook_stub(void);
 extern "C" void session_draw_link_icon(void);
 void cap_icon_mgr_update(void);
-int dScStage_c::Render()
+int dScStage_c::render()
 {
     if (((g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) & 0xff) == 0) {
         StageArea* area = m_areas;
         int area_index;
         for (area_index = 0; area_index < s_level_info->count; area_index++, area++) {
             if (area->m_showing != 0 && area->m_transformer != 0)
-                area->m_transformer->Advance();
+                area->m_transformer->advance();
         }
         m_particle.Update();
     }
@@ -4710,12 +4710,12 @@ int dScStage_c::Render()
     {
         dExtSimpleModel_c* skybox = m_skybox_model;
         if (skybox != 0) {
-            Matrix4x3* transform = &skybox->mat4x3;
+            Matrix4x3* transform_value = &skybox->mat4x3;
             Vector3* camera_position = &g_camera->pos;
-            transform->t.x = camera_position->x >> 3;
-            transform->t.y = camera_position->y >> 3;
-            transform->t.z = camera_position->z >> 3;
-            m_skybox_model->Render(0);
+            transform_value->t.x = camera_position->x >> 3;
+            transform_value->t.y = camera_position->y >> 3;
+            transform_value->t.z = camera_position->z >> 3;
+            m_skybox_model->render(0);
         }
     }
     render_model();
@@ -4760,8 +4760,8 @@ int dScStage_c::Render()
                 : LC_COIN_COUNTER_Y_BELOW_CONGRATS;
         if (s_level_clear_new_record != 0)
             coin_counter_y += LC_NEW_RECORD_SHIFT_Y;
-        g_oam::Render(0, &g_oam::COIN, LC_COIN_ICON_X, coin_counter_y, -1, -1, 0);
-        g_oam::Render(0, &g_oam::g_times, LC_COIN_TIMES_X, coin_counter_y + LC_COIN_TIMES_DY, -1, -1, 0);
+        g_oam::render(0, &g_oam::COIN, LC_COIN_ICON_X, coin_counter_y, -1, -1, 0);
+        g_oam::render(0, &g_oam::g_times, LC_COIN_TIMES_X, coin_counter_y + LC_COIN_TIMES_DY, -1, -1, 0);
         render_number(s_level_clear_coin_count, LC_COIN_NUMBER_X, coin_counter_y, 1, 8);
     }
     lc_render();
@@ -4787,7 +4787,7 @@ static inline u32 mask_off(u32 x, u32 m)
     return x & ~m;
 }
 
-int dScStage_c::Behavior()
+int dScStage_c::behavior()
 {
     g_actor_update_mask = g_next_actor_update_mask;
     check_camera_input();
@@ -5093,7 +5093,7 @@ void dScStage_c::check_input()
     } while (player_index < g_num_players);
 }
 
-void Fog::Init(unsigned short color, fx32 nearv, fx32 farv)
+void Fog::init(unsigned short color, fx32 nearv, fx32 farv)
 {
     int dist;
     int step;
@@ -5161,10 +5161,10 @@ static inline void destroy_virt(void** o)
 
 int dScStage_c::cleanup_resources()
 {
-    u32 fileIndex;
+    u32 file_index;
 
-    for (fileIndex = 0; fileIndex < NUM_STAGE_COMMON_MODEL_FILES; fileIndex++)
-        s_stage_common_model_files[fileIndex]->Release();
+    for (file_index = 0; file_index < NUM_STAGE_COMMON_MODEL_FILES; file_index++)
+        s_stage_common_model_files[file_index]->release();
 
     {
         if (!is_castle_fall_cutscene_running())
@@ -5354,9 +5354,9 @@ int dScStage_c::init_resources()
         load_text_narcs();
         load_archive(ARCHIVE_AR0);
         if (g_current_sublevel == SUBLEVEL_MAIN_CASTLE) {
-            mHeap::Heap_t* previous_heap = GAME_HEAP_PTR->SetDefault();
+            mHeap::Heap_t* previous_heap = GAME_HEAP_PTR->set_default();
             load_archive(ARCHIVE_AR1);
-            previous_heap->SetDefault();
+            previous_heap->set_default();
         }
         if (level_archive != ARCHIVE_NONE) {
             load_archive(level_archive);
@@ -5390,7 +5390,7 @@ int dScStage_c::init_resources()
         g_graph_callback = &s_stage_graph_callback;
         g_next_actor_update_mask = 0;
         clear_active_mesh_colliders();
-        KuppaScript::Reset();
+        KuppaScript::reset();
 
         if (IsVsMode()) {
             g_vs_countdown_number = VS_COUNTDOWN_START;

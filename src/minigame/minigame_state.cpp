@@ -172,7 +172,7 @@ void DMgStateC::set_state(s32 state)
         (this->*m_enter)();
 }
 
-void DMgStateC::Behavior()
+void DMgStateC::behavior()
 {
     if (m_state == -1)
         return;
@@ -182,7 +182,7 @@ void DMgStateC::Behavior()
     (this->*m_behavior)();
 }
 
-void DMgStateC::Render()
+void DMgStateC::render()
 {
     if (m_state == -1)
         return;

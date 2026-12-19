@@ -18,10 +18,10 @@ struct daObjCtMecha10_c : dBgActor_c {
     virtual ~daObjCtMecha10_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 };
 
 typedef char DaObjCtMecha10CSizeMustBe0x330[sizeof(daObjCtMecha10_c) == 0x330 ? 1 : -1];

@@ -6,7 +6,7 @@
 void model_update(Ov007Model* self, void* other)
 {
     struct ModelComponents* model = self->model;
-    int advance = 0;
+    int advance_value = 0;
 
     if (self->flags & OV007_MODEL_HALF_RATE_FILL) {
         Ov007AnimPlayer* anim_player = self->bone_anim;
@@ -14,7 +14,7 @@ void model_update(Ov007Model* self, void* other)
             if (anim_player->anim != -1) {
                 if (anim_player->state == 0) {
                     if (anim_player->anim == -1 || anim_player->frame != anim_player->frameCount - 1)
-                        advance = 1;
+                        advance_value = 1;
                 }
             }
         }
@@ -24,7 +24,7 @@ void model_update(Ov007Model* self, void* other)
     if (self->anim_tick != 0) {
         model_step_anims(self);
         model->update_verts_using_bones();
-    } else if (advance != 0) {
+    } else if (advance_value != 0) {
         Ov007AnimPlayer* bone_anim = self->bone_anim;
         struct BCAFile** bones = self->bone_anims;
         model->update_bones(bones[bone_anim->anim], (u16)(bone_anim->frame + 1));
@@ -51,7 +51,7 @@ void model_update(Ov007Model* self, void* other)
         }
     }
 
-    if (self->anim_tick != 0 || advance != 0) {
+    if (self->anim_tick != 0 || advance_value != 0) {
         if (self->blend_frames > 0)
             model_blend_pose(self);
         if (model->model_file->num_weighted_matrices != 0)

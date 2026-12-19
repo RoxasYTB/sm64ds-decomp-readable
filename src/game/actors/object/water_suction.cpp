@@ -30,7 +30,7 @@ void daWater_Suikomi_c::check_contact()
         return;
 }
 
-int daWater_Suikomi_c::State0()
+int daWater_Suikomi_c::state0()
 {
     check_contact();
     return 1;
@@ -61,12 +61,12 @@ int daWater_Suikomi_c::cleanup_resources()
 void daWater_Suikomi_c::on_pending_destroy()
 { }
 
-int daWater_Suikomi_c::Render()
+int daWater_Suikomi_c::render()
 {
     return 1;
 }
 
-int daWater_Suikomi_c::Behavior()
+int daWater_Suikomi_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
     State* s = m_state;
@@ -88,7 +88,7 @@ int daWater_Suikomi_c::init_resources()
     Vector3 vec;
     m_unused_param = param1 & WATER_SUIKOMI_UNUSED_PARAM_MASK;
     vec = s_suikomi_collider_offset;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this,
             vec,
             FX32_CONST(100),

@@ -23,10 +23,10 @@ struct daObjCtMecha09_c : dBgActor_c {
 
     virtual ~daObjCtMecha09_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void update_shadow();
 

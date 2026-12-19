@@ -249,7 +249,7 @@ s32 dScDSMT_c::cleanup_resources()
     return 1;
 }
 
-s32 dScDSMT_c::Behavior()
+s32 dScDSMT_c::behavior()
 {
     int result;
 
@@ -277,11 +277,11 @@ s32 dScDSMT_c::Behavior()
     } else if (result == DSMT_RESULT_VS) {
         if (g_overlay_gap_heap == 0) {
             Heap* archive_heap = (Heap*)create_overlay_gap_heap();
-            Heap* previous_heap = archive_heap->SetDefault();
+            Heap* previous_heap = archive_heap->set_default();
             load_archive(ARCHIVE_EN1);
             load_text_narcs();
             archive_heap->rescue();
-            previous_heap->SetDefault();
+            previous_heap->set_default();
             load_overlay((int)&OVERLAY_100_ID);
             load_overlay((int)&OVERLAY_102_ID);
         }
@@ -296,7 +296,7 @@ s32 dScDSMT_c::Behavior()
     return 1;
 }
 
-s32 dScDSMT_c::Render()
+s32 dScDSMT_c::render()
 {
     menu_draw();
     return 1;

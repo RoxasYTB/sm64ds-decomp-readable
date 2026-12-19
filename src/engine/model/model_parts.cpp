@@ -532,7 +532,7 @@ void ModelComponents::draw_billboard_display_list(int index, Matrix4x3* mtx, con
     } while (i < cnt);
 }
 
-void ModelComponents::Render(Matrix4x3* mat, const VecFx32* vec)
+void ModelComponents::render(Matrix4x3* mat, const VecFx32* vec)
 {
     g_model_render_scale = 1u << (model_file->scale_shift + MODEL_SCALE_SHIFT_BASE);
     if (!mat) {

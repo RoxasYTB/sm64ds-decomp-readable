@@ -235,7 +235,7 @@ s32 dScTitle_c::cleanup_resources()
     return 1;
 }
 
-s32 dScTitle_c::Behavior()
+s32 dScTitle_c::behavior()
 {
     if (g_scene_fader->is_at_start()
         && ((g_pad_data[0].pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) | is_touch_started()) != 0) {
@@ -283,7 +283,7 @@ s32 dScTitle_c::Behavior()
     return 1;
 }
 
-s32 dScTitle_c::Render()
+s32 dScTitle_c::render()
 {
     OamTmp tmp;
     g_oam::enable_sub_oam(&tmp);

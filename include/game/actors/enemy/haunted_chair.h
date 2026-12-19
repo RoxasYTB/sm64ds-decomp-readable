@@ -31,13 +31,13 @@ struct daChair_c : dActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 
-    void State0();
-    void State1();
-    void State2();
-    void State3();
+    void state0();
+    void state1();
+    void state2();
+    void state3();
 
     int approach_state_value(
             s16* value, s16* velocity, s32 target, s16 threshold, s16 acceleration, s16 multiplier

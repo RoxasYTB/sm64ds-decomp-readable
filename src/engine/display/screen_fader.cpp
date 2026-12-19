@@ -152,7 +152,7 @@ void dFdWipe_c::advance_fade()
             matrix4_x3_from_translation(&g_scratch_mtx, 0, 0, -FX32_ONE);
             matrix4_x3_apply_in_place_to_scale(&g_scratch_mtx, scale, scale, scale);
             matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, DEG(90));
-            model.data.Render(&g_scratch_mtx, 0);
+            model.data.render(&g_scratch_mtx, 0);
         }
     }
     if (curr_interp == old)

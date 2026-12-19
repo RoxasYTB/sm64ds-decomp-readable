@@ -67,15 +67,15 @@ int daObjHsBillboard_c::init_resources()
     return 1;
 }
 
-int daObjHsBillboard_c::Render()
+int daObjHsBillboard_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 int daObjHsBillboard_c::cleanup_resources()
 {
-    s_hs_billboard_model_files[m_variant]->Release();
+    s_hs_billboard_model_files[m_variant]->release();
     return 1;
 }
 

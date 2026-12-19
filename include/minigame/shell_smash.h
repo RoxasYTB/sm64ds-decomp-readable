@@ -79,8 +79,8 @@ struct dScMgCurling2_c : dScMgBase_c {
     virtual ~dScMgCurling2_c();
 
     virtual s32 init_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void start_round(int arg);
 
     void pick_step_mode(int entry);
@@ -112,7 +112,7 @@ struct dScMgCurling2_c : dScMgBase_c {
     void Play();
     void next_throw();
     void end_round();
-    void Idle();
+    void idle();
 
     void stone_wait(int i);
     void StoneSlide(int i);

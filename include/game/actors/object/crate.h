@@ -53,10 +53,10 @@ struct daObjBlockS_c : dBgActor_c {
 
     virtual ~daObjBlockS_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     virtual int on_yoshi_try_eat();
     virtual void on_turn_into_egg(daPly_c& player);

@@ -62,9 +62,9 @@ int daPiano_c::init_resources()
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
     m_home_pos.z = m_pos.z;
-    m_with_mesh_clsn.Init(this, FX32_CONST(345), FX32_CONST(345), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(345), FX32_CONST(345), 0, 0);
     for (i = 0, cylinder = m_cylinder_clsn; i < PIANO_NUM_CYLINDER_CLSN; i++) {
-        cylinder->Init(this, m_pos, FX32_CONST(155), FX32_CONST(250), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+        cylinder->init(this, m_pos, FX32_CONST(155), FX32_CONST(250), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
         cylinder++;
     }
     f = dBgW_Kc::load_file(s_piano_collision_file);
@@ -75,7 +75,7 @@ int daPiano_c::init_resources()
     return 1;
 }
 
-int daPiano_c::Behavior()
+int daPiano_c::behavior()
 {
     call_state_behavior();
     update_pos(0);
@@ -101,9 +101,9 @@ int daPiano_c::Behavior()
     return 1;
 }
 
-int daPiano_c::Render()
+int daPiano_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -112,9 +112,9 @@ int daPiano_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    s_piano_model_file.Release();
-    s_piano_attack_animation_file.Release();
-    s_piano_collision_file.Release();
+    s_piano_model_file.release();
+    s_piano_attack_animation_file.release();
+    s_piano_collision_file.release();
     return 1;
 }
 
@@ -161,20 +161,20 @@ void daPiano_c::state_search()
 
     Vector3 tip;
     Vector3 v;
-    int bestDist;
+    int best_dist;
     int i;
     daPly_c* cand;
     int dist;
     int j;
 
-    bestDist = PIANO_DIST_NONE;
+    best_dist = PIANO_DIST_NONE;
     for (i = 0; i < g_num_players; i++) {
         cand = g_players[i];
         if (cand == 0)
             continue;
         vec3_sub(&v, &this->m_pos, &cand->m_pos);
         dist = VEC_Mag(&v);
-        if (is_target_moving(cand) != 0 && dist < FX32_CONST(500) && dist < bestDist) {
+        if (is_target_moving(cand) != 0 && dist < FX32_CONST(500) && dist < best_dist) {
             this->m_target = cand;
             set_state(kStateAttack);
             return;
@@ -228,7 +228,7 @@ void daPiano_c::state_attack()
             if (victim != 0) {
                 if (is_player_actor(victim)) {
                     hurt_pos = this->m_pos;
-                    victim->Hurt(hurt_pos, PIANO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                    victim->hurt(hurt_pos, PIANO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             }
         }
@@ -260,7 +260,7 @@ void daPiano_c::state_attack()
         }
     }
 
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
 
     tip = this->m_pos;
     tip.x += FX_MUL(FX_SinIdx((u16)this->m_angle.y >> 4), PIANO_CLSN_REACH);
@@ -291,7 +291,7 @@ void daPiano_c::update_clsn_matrix()
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_pos.y;
     m_clsn_mat.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 void daPiano_c::update_shadows()

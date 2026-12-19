@@ -15,9 +15,9 @@ struct daBDonketu_c : daOts_c {
     virtual ~daBDonketu_c()
     { }
 
-    int Behavior();
+    int behavior();
     int init_resources();
-    int Render();
+    int render();
     virtual void update_run_state();
     virtual void update_death_state();
 };

@@ -47,13 +47,13 @@ int daObjShell_c::init_resources()
     BMDFile* model_file = dExtSimpleModel_c::load_file(g_obj_shell_model_file);
     m_anm_model.set_file(model_file, 1, -1);
     m_anm_model.set_anim((BCAFile*)g_obj_shell_close_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    md_cc_ac_c.init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     update_model_transform();
     m_state = STATE_SHUT;
     return 1;
 }
 
-int daObjShell_c::Behavior()
+int daObjShell_c::behavior()
 {
     switch (m_state) {
         case STATE_SHUT:
@@ -107,28 +107,28 @@ int daObjShell_c::Behavior()
             int isPlayer = touched->actorID == ACTOR_PLAYER;
             if (isPlayer != 0) {
                 Vector3 hurt_from = m_pos;
-                touched->Hurt(hurt_from, OBJ_SHELL_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                touched->hurt(hurt_from, OBJ_SHELL_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
             }
         }
     }
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
     md_cc_ac_c.clear();
     md_cc_ac_c.Update();
     return 1;
 }
 
-int daObjShell_c::Render()
+int daObjShell_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
 int daObjShell_c::cleanup_resources()
 {
-    g_obj_shell_model_file.Release();
-    g_obj_shell_open_animation_file.Release();
-    g_obj_shell_close_animation_file.Release();
+    g_obj_shell_model_file.release();
+    g_obj_shell_open_animation_file.release();
+    g_obj_shell_close_animation_file.release();
     return 1;
 }
 

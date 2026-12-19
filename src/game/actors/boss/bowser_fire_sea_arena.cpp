@@ -38,7 +38,7 @@ void daKpa2Bg_c::update_clsn_matrix()
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle.x);
     matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, m_angle.z);
     m_clsn_mat = g_scratch_mtx;
-    m_moving_mesh_collider2.Transform(m_clsn_mat, m_angle.y);
+    m_moving_mesh_collider2.transform(m_clsn_mat, m_angle.y);
 }
 
 void daKpa2Bg_c::update_model_matrix()
@@ -56,18 +56,18 @@ s32 daKpa2Bg_c::cleanup_resources()
     if (m_moving_mesh_collider2.is_enabled()) {
         m_moving_mesh_collider2.disable();
     }
-    da_kpa2_bg_c_model_file.Release();
-    da_kpa2_bg_c_clsn_file.Release();
+    da_kpa2_bg_c_model_file.release();
+    da_kpa2_bg_c_clsn_file.release();
     return 1;
 }
 
-s32 daKpa2Bg_c::Render()
+s32 daKpa2Bg_c::render()
 {
-    m_model2.Render(0);
+    m_model2.render(0);
     return 1;
 }
 
-s32 daKpa2Bg_c::Behavior()
+s32 daKpa2Bg_c::behavior()
 {
     m_angle.x += m_angle_x_speed;
     m_angle.y += m_angle_y_speed;

@@ -31,8 +31,8 @@ struct dMeter_c : dBase_c {
     { }
 
     s32 init_resources();
-    s32 Behavior();
-    int Render();
+    s32 behavior();
+    int render();
     s32 cleanup_resources();
     void calculate_digits(unsigned short value);
     void on_pending_destroy();

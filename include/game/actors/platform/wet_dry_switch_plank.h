@@ -17,8 +17,8 @@ struct daObjWc_Obj04_c : dBgActor_c {
 
     int init_resources();
     int cleanup_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
 
     void update_clsn_matrix();
     void update_model_matrix();

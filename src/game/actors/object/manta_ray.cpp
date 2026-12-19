@@ -24,7 +24,7 @@
 #define MANTA_FALL_YAW 0xb50
 
 struct MantaState {
-    int (daManta_c::*init)();
+    int (daManta_c::*m_init_slot)();
     int (daManta_c::*execute)();
 };
 
@@ -84,7 +84,7 @@ void daManta_c::hurt_touching_player()
         hit.x = m_pos.x;
         hit.y = m_pos.y;
         hit.z = m_pos.z;
-        ((daPly_c*)actor)->Hurt(hit, 1, FX32_CONST(12), 1, 0, 1);
+        ((daPly_c*)actor)->hurt(hit, 1, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -94,7 +94,7 @@ int daManta_c::execute_swim()
     Vector3 num1;
     Vector3 num2;
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
     hurt_touching_player();
 
     if (m_ring_count < MANTA_RING_GOAL) {
@@ -178,9 +178,9 @@ int daManta_c::change_state(MantaState* state)
 {
     m_state = state;
     MantaState* current = m_state;
-    if (current->init == 0)
+    if (current->m_init_slot == 0)
         return 1;
-    return (this->*(current->init))();
+    return (this->*(current->m_init_slot))();
 }
 
 void daManta_c::update_model_and_ring_pos()
@@ -205,23 +205,23 @@ void daManta_c::update_model_and_ring_pos()
 
 int daManta_c::cleanup_resources()
 {
-    g_manta_model_file.Release();
-    g_w_ring_model_file.Release();
-    g_number_model_file.Release();
-    g_manta_swim_animation_file.Release();
+    g_manta_model_file.release();
+    g_w_ring_model_file.release();
+    g_number_model_file.release();
+    g_manta_swim_animation_file.release();
     return 1;
 }
 
 void daManta_c::on_pending_destroy()
 { }
 
-int daManta_c::Render()
+int daManta_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
-int daManta_c::Behavior()
+int daManta_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
     {
@@ -302,7 +302,7 @@ int daManta_c::init_resources()
         offset.x = s_manta_hurt_offset.x;
         offset.y = s_manta_hurt_offset.y;
         offset.z = s_manta_hurt_offset.z;
-        md_cc_ac_pos_c.Init(
+        md_cc_ac_pos_c.init(
                 this, offset, FX32_CONST(336), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0
         );
     }

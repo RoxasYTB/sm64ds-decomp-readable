@@ -18,10 +18,10 @@ struct daObjBC_Switch_c : dBgActor_c {
     virtual ~daObjBC_Switch_c()
     { }
 
-    s32 Behavior();
+    s32 behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
     void on_stood_on(dActor_c*);

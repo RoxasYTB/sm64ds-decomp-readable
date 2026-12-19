@@ -106,7 +106,7 @@ void daObjCtRotateBlock_c::update_clsn()
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_pos.y + m_offset_y;
     m_clsn_mat.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 void daObjCtRotateBlock_c::update_model()
@@ -125,13 +125,13 @@ int daObjCtRotateBlock_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_ct_rotate_block_model_files[m_variant]->Release();
-    s_ct_rotate_block_files[m_variant].model->Release();
-    s_ct_rotate_block_files[m_variant].collision->Release();
+    s_ct_rotate_block_model_files[m_variant]->release();
+    s_ct_rotate_block_files[m_variant].model->release();
+    s_ct_rotate_block_files[m_variant].collision->release();
     return 1;
 }
 
-int daObjCtRotateBlock_c::Render()
+int daObjCtRotateBlock_c::render()
 {
     int flags;
     int b;
@@ -139,13 +139,13 @@ int daObjCtRotateBlock_c::Render()
     b = flags & MFLAG_OFF_SCREEN;
     b = (b != 0);
     if (!b) {
-        m_model.Render(0);
-        m_rotating_model.Render(0);
+        m_model.render(0);
+        m_rotating_model.render(0);
     }
     return 1;
 }
 
-int daObjCtRotateBlock_c::Behavior()
+int daObjCtRotateBlock_c::behavior()
 {
     if (g_level_entry_band != CLOCK_SETTING_STOPPED) {
         switch (m_state) {

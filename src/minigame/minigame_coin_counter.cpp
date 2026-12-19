@@ -47,7 +47,7 @@ struct Sprite {
     Sprite();
     ~Sprite();
 
-    void Reset();
+    void reset();
     void Update();
     void Draw();
     void hide();
@@ -156,7 +156,7 @@ void mg_coins_reset(void)
 {
     int i;
     for (i = 0; i < MGCOINS_POOL; i++)
-        s_mg_coins[i].Reset();
+        s_mg_coins[i].reset();
     s_mg_coins_index = 0;
     g_mg_coins_in_play = 0;
     s_mg_coins_bet_cap = MGCOINS_BET_CAP;
@@ -682,7 +682,7 @@ void mg_coins_step_payout_finish(void)
     s_mg_coins_step = 0;
 }
 
-void Sprite::Reset()
+void Sprite::reset()
 {
     hide();
     m_delay = 0;
@@ -803,7 +803,7 @@ void Sprite::Rise()
     if (approach_linear2(m_delay, 0, 1) == 0)
         return;
     approach_linear(g_mg_coins_in_play, 0, 1);
-    Reset();
+    reset();
 }
 
 void Sprite::spend()
@@ -857,7 +857,7 @@ void Sprite::rise_spent()
     if (approach_linear2(m_delay, 0, 1) == 0)
         return;
     approach_linear(g_mg_coins_in_play, 0, 1);
-    Reset();
+    reset();
 }
 
 void Sprite::Return()
@@ -894,7 +894,7 @@ void Sprite::move_then_refund()
         return;
     approach_linear(g_mg_coins_in_play, 0, 1);
     mg_gain_credits(1);
-    Reset();
+    reset();
 }
 
 void Sprite::place_payout(Vector2* in)
@@ -943,7 +943,7 @@ void Sprite::fly_to_counter()
     Sound::play_bank2_2_d(NCS_SE_MGM_COIN_GET);
     mg_gain_credits(1);
     approach_linear(s_mg_coins_payout_left, 0, 1);
-    Reset();
+    reset();
 }
 
 inline Sprite::~Sprite()

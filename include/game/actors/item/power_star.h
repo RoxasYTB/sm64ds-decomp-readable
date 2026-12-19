@@ -143,10 +143,10 @@ struct daStar_c : dEnemyBase_c {
 
     void add_star_marker();
     void set_switch_state(int r1);
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     s32 init_resources();
-    int Render();
+    int render();
 
     void reset_appearance();
     void init_kind9();

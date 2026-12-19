@@ -109,7 +109,7 @@ s32 daJgm_c::init_resources()
     }
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this,
             s_jgm_cylinder_offset,
             FX32_CONST(65),
@@ -117,7 +117,7 @@ s32 daJgm_c::init_resources()
             DCC_CHAR_MOVEMENT | DCC_ENEMY,
             JGM_VULN_FLAGS
     );
-    m_with_mesh_clsn.Init(this, FX32_CONST(45), FX32_CONST(45), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(45), FX32_CONST(45), 0, 0);
 
     m_vert_accel = 0;
     m_terminal_velocity = 0;
@@ -133,7 +133,7 @@ s32 daJgm_c::init_resources()
     return 1;
 }
 
-s32 daJgm_c::Behavior()
+s32 daJgm_c::behavior()
 {
     int v = param1;
     if (is_too_far_away_from_player(v ? JGM_ACTIVE_RANGE_PARAM1 : JGM_ACTIVE_RANGE))
@@ -148,16 +148,16 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-s32 daJgm_c::Render()
+s32 daJgm_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
     m_texture_sequence.Update(m_anm_model.data);
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     if (m_state == STATE_THROW) {
         unsigned int v = ((unsigned int)(m_anm_model.curr_frame << 4)) >> 0x10;
         if (v >= JGM_THROW_BALL_FIRST_FRAME && v <= JGM_THROW_RELEASE_FRAME)
-            m_model.Render(0);
+            m_model.render(0);
     }
     return 1;
 }
@@ -167,15 +167,15 @@ void daJgm_c::on_pending_destroy()
 
 s32 daJgm_c::cleanup_resources()
 {
-    g_jugem_model_file.Release();
-    g_paipo_model_file.Release();
-    g_togezo_model_file.Release();
+    g_jugem_model_file.release();
+    g_paipo_model_file.release();
+    g_togezo_model_file.release();
 
     for (int i = 0; i < JGM_NUM_ANIM_FILES; i++)
-        s_jgm_anim_files[i]->Release();
+        s_jgm_anim_files[i]->release();
 
     for (int i = 0; i < JGM_NUM_TEX_SEQ_FILES; i++)
-        s_jgm_tex_seq_files[i]->Release();
+        s_jgm_tex_seq_files[i]->release();
 
     return 1;
 }
@@ -229,8 +229,8 @@ s32 daJgm_c::update_hover_state()
     }
     update_flight();
     update_hover_bob();
-    m_anm_model.Advance();
-    m_texture_sequence.Advance();
+    m_anm_model.advance();
+    m_texture_sequence.advance();
     handle_player_collision();
     {
         const Vector3& offset = s_jgm_cylinder_offset;
@@ -270,12 +270,12 @@ s32 daJgm_c::update_throw_state()
         dActor_c::spawn(ACTOR_TOGEZO, 0, m_throw_pos, &m_angle, m_area_id, -1);
         play_bank3_sound_at(NCS_SE_SCT_THROW_S, &m_cam_space_pos);
     }
-    if (m_anm_model.Finished())
+    if (m_anm_model.finished())
         set_state(STATE_HOVER);
     update_flight();
     update_hover_bob();
-    m_anm_model.Advance();
-    m_texture_sequence.Advance();
+    m_anm_model.advance();
+    m_texture_sequence.advance();
     handle_player_collision();
     {
         const Vector3& offset = s_jgm_cylinder_offset;
@@ -381,7 +381,7 @@ s32 daJgm_c::enter_fall_state()
 s32 daJgm_c::update_fall_state()
 {
     m_angle.x = (short)(m_angle.x - DEG(22.5));
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_pos(&md_cc_ac_pos_c);
     d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
     if (m_with_mesh_clsn.just_hit_ground() || !dec_if_above0_byte(&m_timer))
@@ -526,7 +526,7 @@ void daJgm_c::handle_player_collision()
 
     {
         Vector3 v = m_pos;
-        player->Hurt(v, JGM_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+        player->hurt(v, JGM_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
 }
 

@@ -649,7 +649,7 @@ void round_decimal(Decimal* dec, int new_length)
     int len;
 
     if (new_length < 0) {
-    reset:
+    reset_value:
         dec->exp = 0;
         dec->sig.length = 1;
         dec->sig.text[0] = '0';
@@ -696,7 +696,7 @@ void round_decimal(Decimal* dec, int new_length)
         return;
     }
     if (new_length == 0)
-        goto reset;
+        goto reset_value;
     dec->sig.length = new_length;
 }
 

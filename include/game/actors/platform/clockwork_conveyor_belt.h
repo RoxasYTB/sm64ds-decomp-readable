@@ -19,10 +19,10 @@ struct daObjCtMecha04_c : dBgActor_c {
     u16 m_direction_timer;
     u8 m_variant;
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void update_shadow();
 

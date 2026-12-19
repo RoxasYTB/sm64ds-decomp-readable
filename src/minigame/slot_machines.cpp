@@ -651,7 +651,7 @@ void dScMgSlot3_c::start_round(int mode)
 
 #pragma opt_strength_reduction off
 
-s32 dScMgSlot3_c::Render()
+s32 dScMgSlot3_c::render()
 {
     char* c = (char*)this;
     int i;
@@ -661,7 +661,7 @@ s32 dScMgSlot3_c::Render()
 
     if (m_reel_draw_y > 0) {
         for (i = 0; i < SLOT3_FACE_PARTS; i++) {
-            g_oam::Render(
+            g_oam::render(
                     0,
                     s_slot3_face_sprites[m_win_symbol * SLOT3_FACE_PARTS + i],
                     SLOT3_REEL_CENTRE_X,
@@ -675,7 +675,7 @@ s32 dScMgSlot3_c::Render()
             );
         }
         for (i = 0; i < SLOT3_FACE_PARTS; i++) {
-            g_oam::Render(
+            g_oam::render(
                     0,
                     s_slot3_face_sprites[m_next_win_symbol * SLOT3_FACE_PARTS + i],
                     SLOT3_REEL_CENTRE_X,
@@ -690,7 +690,7 @@ s32 dScMgSlot3_c::Render()
         }
     } else {
         for (i = 0; i < SLOT3_FACE_PARTS; i++) {
-            g_oam::Render(
+            g_oam::render(
                     0,
                     s_slot3_face_sprites[m_win_symbol * SLOT3_FACE_PARTS + i],
                     SLOT3_REEL_CENTRE_X,
@@ -867,7 +867,7 @@ s32 dScMgSlot3_c::Render()
 
 #pragma opt_strength_reduction on
 
-s32 dScMgSlot3_c::Behavior()
+s32 dScMgSlot3_c::behavior()
 {
     int i;
     u8 lights_on;
@@ -961,7 +961,7 @@ s32 dScMgSlot3_c::init_resources()
     g_sub_screen_layers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     G2_SetBlendAlpha(0, SLOT3_BLEND_PLANE2, SLOT3_BLEND_EV1, SLOT3_BLEND_EV2);
 
-    m_mascot.Load();
+    m_mascot.load();
     camera_init_slots_view(&m_camera);
 
     m_reel_difficulty = m_level;
@@ -1101,7 +1101,7 @@ void dScMgSlot1_c::betIcon_c::on_touch()
     Sound::play_bank2_2_d(sid);
 }
 
-void dScMgSlot1_c::betIcon_c::Reset()
+void dScMgSlot1_c::betIcon_c::reset()
 {
     BET_ICON(this)->m_bet_count = 0;
     BET_ICON(this)->m_payout_ticks = 0;
@@ -1109,7 +1109,7 @@ void dScMgSlot1_c::betIcon_c::Reset()
         m_ready = 1;
 }
 
-void dScMgSlot1_c::betIcon_c::Render()
+void dScMgSlot1_c::betIcon_c::render()
 {
     g_oam::render_sub(s_slot_bet_icon_sprites[m_on], m_x, m_y, -1, 1);
     int i;
@@ -1123,7 +1123,7 @@ void dScMgSlot1_c::betIcon_c::Render()
     }
 }
 
-void dScMgSlot1_c::betIcon_c::Behavior()
+void dScMgSlot1_c::betIcon_c::behavior()
 {
     int val;
     if (this->touch_area_update(-1))
@@ -1136,7 +1136,7 @@ void dScMgSlot1_c::betIcon_c::Behavior()
         }
         BET_ICON(this)->m_payout_ticks -= 1;
     }
-    dThIcon_c::Behavior();
+    dThIcon_c::behavior();
 }
 
 void dScMgSlot1_c::betIcon_c::Place()
@@ -1210,11 +1210,11 @@ void dScMgSlot1_c::start_round(int i)
     } else if (i == MG_STATE_RETRY_PROMPT) {
         init_hud();
     }
-    m_bet_icon.Reset();
+    m_bet_icon.reset();
     m_state = SLOT1_START;
 }
 
-s32 dScMgSlot1_c::Render()
+s32 dScMgSlot1_c::render()
 {
     int i, pos, draw_y, j;
     unsigned char wild_count;
@@ -1235,7 +1235,7 @@ s32 dScMgSlot1_c::Render()
                 pos += SLOT1_STRIP_LENGTH;
         }
     }
-    m_bet_icon.Render();
+    m_bet_icon.render();
     mg_draw_big_number(SLOT1_CREDITS_X, SLOT1_CREDITS_Y, m_credits, 0, 1, MG_BIGNUM_END, MG_BIGNUM_SET_20);
     if (m_state >= SLOT1_PAYOUT_DELAY
         && (m_has_match != 0 || (m_wild_count != 0 && m_wild_count < SLOT_REEL_COUNT))) {
@@ -1315,7 +1315,7 @@ s32 dScMgSlot1_c::Render()
     return 1;
 }
 
-s32 dScMgSlot1_c::Behavior()
+s32 dScMgSlot1_c::behavior()
 {
     int i;
 
@@ -1520,7 +1520,7 @@ s32 dScMgSlot1_c::Behavior()
             }
             break;
     }
-    m_bet_icon.Behavior();
+    m_bet_icon.behavior();
     m_match_blink.Tick();
     m_wild_blink.Tick();
     m_payout_lamp.Tick();

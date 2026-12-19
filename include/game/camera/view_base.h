@@ -15,7 +15,7 @@ struct dView_c : dBase_c {
     }
     virtual ~dView_c()
     { }
-    virtual s32 Render();
+    virtual s32 render();
 };
 
 typedef char DViewCSizeMustBe0x80[sizeof(dView_c) == 0x80 ? 1 : -1];

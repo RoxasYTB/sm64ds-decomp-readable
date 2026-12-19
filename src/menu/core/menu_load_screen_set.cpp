@@ -39,7 +39,7 @@ void menu_load_screen_set(int idx)
             menu_text_init(0, sheet, 0, main_bg1, sub_bg1, 0, messages);
 
             GX_LoadOBJ(display->characters[1]->tiles, 0, SCREEN_SET_OBJ_HALF_SIZE);
-            display->palettes[1]->Load(0, 0, 0);
+            display->palettes[1]->load(0, 0, 0);
             GX_LoadOBJ(
                     file_cache_get(SCREEN_SET_OBJ_CHAR), SCREEN_SET_OBJ_HALF_SIZE, SCREEN_SET_OBJ_HALF_SIZE
             );
@@ -59,8 +59,8 @@ void menu_load_screen_set(int idx)
             file_cache_release(SCREEN_SET_BG_PLTT);
 
             menu_load_sub_obj_chars(MENU_OBJ_CHARS_TITLE);
-            display->characters[0]->Load(CHAR_TARGET_SUB_BG2, 0);
-            display->palettes[0]->Load(PALETTE_TARGET_SUB_BG, 0, 0);
+            display->characters[0]->load(CHAR_TARGET_SUB_BG2, 0);
+            display->palettes[0]->load(PALETTE_TARGET_SUB_BG, 0, 0);
             menu_text_load_font_palette();
         } break;
         case MENU_SET_FILE_SELECT: {
@@ -72,8 +72,8 @@ void menu_load_screen_set(int idx)
             menu_text_init(0, sheet, 0, main_bg1, sub_bg1, main_bg3, messages);
 
             menu_load_sub_obj_chars(MENU_OBJ_CHARS_FILE_SELECT);
-            display->characters[3]->Load(CHAR_TARGET_SUB_BG3, 0);
-            display->palettes[2]->Load(PALETTE_TARGET_SUB_BG, 0, 0);
+            display->characters[3]->load(CHAR_TARGET_SUB_BG3, 0);
+            display->palettes[2]->load(PALETTE_TARGET_SUB_BG, 0, 0);
             menu_text_load_font_palette();
         } break;
         case MENU_SET_PICKER:

@@ -16,7 +16,7 @@ struct daObjAbuku_c : dActor_c {
     int is_near_water_surface();
 
     virtual s32 init_resources();
-    virtual s32 Behavior();
+    virtual s32 behavior();
 
     virtual ~daObjAbuku_c()
     { }

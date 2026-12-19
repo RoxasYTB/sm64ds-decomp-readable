@@ -30,7 +30,7 @@ daObjWc_Obj03_c* da_obj_wc_obj03_c_class_init()
 int daObjWc_Obj03_c::init_resources()
 {
     m_model.set_file(dExtSimpleModel_c::load_file(g_wc_obj03_model_file), 1, -1);
-    m_cylinder.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
+    m_cylinder.init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
     m_water_id = 0;
     m_water_param = param1 & 1;
     m_active = 0;
@@ -38,7 +38,7 @@ int daObjWc_Obj03_c::init_resources()
     return 1;
 }
 
-int daObjWc_Obj03_c::Behavior()
+int daObjWc_Obj03_c::behavior()
 {
     set_water_id();
     if (m_water_id == 0)
@@ -64,15 +64,15 @@ int daObjWc_Obj03_c::Behavior()
     return 1;
 }
 
-int daObjWc_Obj03_c::Render()
+int daObjWc_Obj03_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 int daObjWc_Obj03_c::cleanup_resources()
 {
-    g_wc_obj03_model_file.Release();
+    g_wc_obj03_model_file.release();
     return 1;
 }
 

@@ -49,8 +49,8 @@ typedef char DScMgBomroomSlotSizeMustBe0x10[sizeof(struct DScMgBomroomSlot) == 0
 struct dScMgBomroom_c : dScMgBase_c {
     virtual ~dScMgBomroom_c();
     virtual s32 init_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void start_round(int arg);
 
     void draw_round_over();

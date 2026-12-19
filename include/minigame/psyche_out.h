@@ -81,8 +81,8 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
 
     s32 init_resources();
     s32 cleanup_resources();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 
     void Wait();
     void Play();

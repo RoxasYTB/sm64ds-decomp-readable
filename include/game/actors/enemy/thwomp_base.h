@@ -40,12 +40,12 @@ struct daDsnBase_c : dBgActor_c {
     { }
 
     virtual s32 init_resources() = 0;
-    virtual s32 Behavior() = 0;
+    virtual s32 behavior() = 0;
 
     virtual s32 cleanup_resources();
-    virtual s32 Render();
+    virtual s32 render();
 
-    s32 Init();
+    s32 init();
 
     void state_rise();
     void state_hover();

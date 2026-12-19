@@ -52,7 +52,7 @@ void Ov007LayerSlot::Update()
             Ov007Item* item = g_menu_work->item_views[LAYER_FOLLOWED_ITEM_VIEW]->item;
             s16 item_state = item->state->current_state;
             if (item_state == ITEM_SLIDE_IN || item_state == ITEM_SLIDE_OUT) {
-                layer->scroll(0, (item->posY >> 12) - item->layout->home_y, 0);
+                layer->scroll(0, (item->pos_y >> 12) - item->layout->home_y, 0);
             }
             return;
         }

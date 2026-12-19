@@ -241,27 +241,27 @@ void daKirai_c::state_armed()
     hurt_pos.x = m_pos.x;
     hurt_pos.y = m_pos.y;
     hurt_pos.z = m_pos.z;
-    ((daPly_c*)a)->Hurt(hurt_pos, KIRAI_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c*)a)->hurt(hurt_pos, KIRAI_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     disarm();
 }
 
 int daKirai_c::cleanup_resources()
 {
-    g_koopa_bomb_model_file.Release();
+    g_koopa_bomb_model_file.release();
     return 1;
 }
 
-int daKirai_c::Render()
+int daKirai_c::render()
 {
     if (m_state_index != STATE_ARMED)
         return 1;
     if (m_opacity < KIRAI_MIN_VISIBLE_OPACITY)
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daKirai_c::Behavior()
+int daKirai_c::behavior()
 {
     (this->*s_kirai_states[m_state_index])();
     update_model_transform();
@@ -284,7 +284,7 @@ int daKirai_c::init_resources()
     v.x = 0;
     v.y = -FX32_CONST(150);
     v.z = 0;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this, v, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0
     );
     m_scale.x = FX32_ONE;

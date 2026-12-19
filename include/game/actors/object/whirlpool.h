@@ -42,9 +42,9 @@ struct daWater_Tatumaki_c : dEnemyBase_c {
     int set_state(const State*);
     void update_model_matrix();
 
-    int Behavior();
+    int behavior();
     int init_resources();
-    int Render();
+    int render();
     int cleanup_resources();
     void on_pending_destroy();
 };

@@ -96,7 +96,7 @@ WMErrCode WM_SetMPDataToPortEx(
     u16 childBitmap;
     WMArm9Buf* p;
     WMErrCode result;
-    BOOL isParent;
+    BOOL is_parent;
 
     childBitmap = 0x0001;
     p = WM_GetSystemWork();
@@ -107,8 +107,8 @@ WMErrCode WM_SetMPDataToPortEx(
     DC_InvalidateRange(&p->status->mp_maxSendSize, sizeof(u16));
     max_send_size = p->status->mp_maxSendSize;
     DC_InvalidateRange(&p->status->aid, sizeof(u16));
-    isParent = (p->status->aid == 0) ? TRUE : FALSE;
-    if (isParent == TRUE) {
+    is_parent = (p->status->aid == 0) ? TRUE : FALSE;
+    if (is_parent == TRUE) {
         DC_InvalidateRange(&p->status->child_bitmap, sizeof(u16));
         childBitmap = p->status->child_bitmap;
         DC_InvalidateRange(&p->status->mp_readyBitmap, sizeof(u16));
@@ -118,7 +118,7 @@ WMErrCode WM_SetMPDataToPortEx(
         return WM_ERRCODE_INVALID_PARAM;
     if (childBitmap == 0)
         return WM_ERRCODE_NO_CHILD;
-    if (send_data_size + (isParent ? WM_MP_PARENT_OVERHEAD : WM_MP_CHILD_OVERHEAD) > max_send_size)
+    if (send_data_size + (is_parent ? WM_MP_PARENT_OVERHEAD : WM_MP_CHILD_OVERHEAD) > max_send_size)
         return WM_ERRCODE_INVALID_PARAM;
     if (send_data_size == 0)
         return WM_ERRCODE_INVALID_PARAM;

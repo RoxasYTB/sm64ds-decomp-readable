@@ -121,7 +121,7 @@ void daBtfly_c::state7()
                     pos.x = m_pos.x;
                     pos.y = m_pos.y;
                     pos.z = m_pos.z;
-                    ((daPly_c*)hit)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
+                    ((daPly_c*)hit)->hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
                 }
             }
         }
@@ -208,7 +208,7 @@ void daBtfly_c::state5()
     );
 }
 
-void daBtfly_c::State4()
+void daBtfly_c::state4()
 {
     int typ = param1 & 0xff;
     if ((typ & BTFLY_PARAM_KIND_MASK) != 0) {
@@ -250,7 +250,7 @@ void daBtfly_c::State4()
     m_state = BTFLY_STATE_WANDER;
 }
 
-void daBtfly_c::State3()
+void daBtfly_c::state3()
 {
     approach_linear(m_prev_angle.y, vec3_horz_angle(&m_pos, &m_home_pos), DEG(11.25));
     approach_linear(m_prev_angle.x, vec3_vert_angle(&m_pos, &m_home_pos), DEG(0.44));
@@ -272,7 +272,7 @@ void daBtfly_c::State3()
     m_state = BTFLY_STATE_WAIT;
 }
 
-void daBtfly_c::State2()
+void daBtfly_c::state2()
 {
     daPly_c* player;
     Vector3 v;
@@ -325,7 +325,7 @@ void daBtfly_c::State2()
     m_pos.z = m_prev_pos.z;
 }
 
-void daBtfly_c::State1()
+void daBtfly_c::state1()
 {
     if (is_player_in_range(BTFLY_WAKE_RANGE) == 0)
         return;
@@ -334,7 +334,7 @@ void daBtfly_c::State1()
     m_prev_angle.y = vec3_horz_angle(&m_pos, &p->m_pos);
 }
 
-void daBtfly_c::State0()
+void daBtfly_c::state0()
 {
     int n;
     int i;
@@ -358,28 +358,28 @@ void daBtfly_c::State0()
 
 int daBtfly_c::cleanup_resources()
 {
-    g_butterfly_model_file.Release();
-    g_butterfly_fly_animation_file.Release();
-    g_one_up_mushroom_model_file.Release();
-    g_iron_ball_model_file.Release();
+    g_butterfly_model_file.release();
+    g_butterfly_fly_animation_file.release();
+    g_one_up_mushroom_model_file.release();
+    g_iron_ball_model_file.release();
     return 1;
 }
 
 void daBtfly_c::on_pending_destroy()
 { }
 
-int daBtfly_c::Render()
+int daBtfly_c::render()
 {
     if (m_state == BTFLY_STATE_RELEASE)
         return 1;
     if (m_use_anim_model != 0)
-        m_anm_model.Render(0);
+        m_anm_model.render(0);
     else
-        m_model.Render(&this->dActor_c::m_scale);
+        m_model.render(&this->dActor_c::m_scale);
     return 1;
 }
 
-int daBtfly_c::Behavior()
+int daBtfly_c::behavior()
 {
     (this->*s_btfly_states[m_state])();
 
@@ -414,7 +414,7 @@ int daBtfly_c::Behavior()
             drop_shadow_rad_height(
                     m_shadow_model1, m_anm_model.mat4x3, FX32_CONST(20), FX32_CONST(300), BTFLY_SHADOW_ALPHA
             );
-            m_anm_model.Advance();
+            m_anm_model.advance();
         } else {
             m_model.mat4x3 = g_scratch_mtx;
             drop_shadow_rad_height(
@@ -442,13 +442,13 @@ int daBtfly_c::init_resources()
     if (m_shadow_model2.init_cylinder() == 0)
         return 0;
 
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
     Vector3 v;
     v.x = 0;
     v.y = -FX32_CONST(50);
     v.z = 0;
-    md_cc_ac_pos_c.Init(this, v, FX32_CONST(50), FX32_CONST(100), DCC_ENEMY, 0);
+    md_cc_ac_pos_c.init(this, v, FX32_CONST(50), FX32_CONST(100), DCC_ENEMY, 0);
 
     int sub = (u8)(param1 & BTFLY_PARAM_GROUP_MASK);
     if (sub != BTFLY_GROUP_PLAIN && sub != BTFLY_GROUP_BOMB) {
@@ -494,6 +494,6 @@ ModelFile g_butterfly_model_file(ASSET_BUTTERFLY_BMD);
 AnimFile g_butterfly_fly_animation_file(ASSET_BUTTERFLY_FLY_BCA);
 
 butterfly_state s_btfly_states[8] = {
-    &daBtfly_c::State0, &daBtfly_c::State1, &daBtfly_c::State2, &daBtfly_c::State3,
-    &daBtfly_c::State4, &daBtfly_c::state5, &daBtfly_c::state6, &daBtfly_c::state7,
+    &daBtfly_c::state0, &daBtfly_c::state1, &daBtfly_c::state2, &daBtfly_c::state3,
+    &daBtfly_c::state4, &daBtfly_c::state5, &daBtfly_c::state6, &daBtfly_c::state7,
 };

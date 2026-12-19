@@ -98,7 +98,7 @@ dScMB_c::graphCallback_c s_mb_graph_callback;
 dScMB_c::~dScMB_c()
 { }
 
-void dScMB_c::graphCallback_c::Init(void* owner)
+void dScMB_c::graphCallback_c::init(void* owner)
 {
     dScMB_c::graphCallback_c* callback = (dScMB_c::graphCallback_c*)this;
     callback->m_owner = owner;
@@ -114,7 +114,7 @@ int dScMB_c::graphCallback_c::graph_callback3()
     if (m_owner != 0) {
         ((dScMB_c*)m_owner)->update_fader();
     }
-    g_oam::Reset();
+    g_oam::reset();
 
     if (m_enabled != 0) {
         int language = get_language_index();
@@ -134,8 +134,8 @@ int dScMB_c::graphCallback_c::graph_callback3()
                     y = MB_WAVE_CENTER_Y;
                 }
 
-                g_oam::Render(false, sprite, MB_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
-                g_oam::Render(true, sprite, MB_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
+                g_oam::render(false, sprite, MB_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
+                g_oam::render(true, sprite, MB_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
 
                 if (sprite->attr3 == OAM_ATTR3_LAST)
                     break;
@@ -149,7 +149,7 @@ int dScMB_c::graphCallback_c::graph_callback3()
                     m_still_timer = MB_STILL_FRAMES;
             }
         } else {
-            g_oam::Render(0, sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            g_oam::render(0, sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             g_oam::render_sub(sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y);
             m_still_timer -= g_frame_step;
             m_spin_angle = 0;
@@ -158,7 +158,7 @@ int dScMB_c::graphCallback_c::graph_callback3()
 
     session_draw_link_icon();
     g_oam::Flush();
-    g_oam::Load();
+    g_oam::load();
     return 1;
 }
 
@@ -186,12 +186,12 @@ s32 dScMB_c::cleanup_resources()
     return 1;
 }
 
-s32 dScMB_c::Render()
+s32 dScMB_c::render()
 {
     return 1;
 }
 
-s32 dScMB_c::Behavior()
+s32 dScMB_c::behavior()
 {
     switch (m_step) {
         case MB_STEP_WAIT_LOAD_SIGNAL:
@@ -257,16 +257,16 @@ void load_multi_boot_resources(int unused)
 {
     load_archive(ARCHIVE_AR0);
     mHeap::Heap_t* heap = (mHeap::Heap_t*)create_overlay_gap_heap();
-    static mHeap::Heap_t* s_prev_heap = heap->SetDefault();
+    static mHeap::Heap_t* s_prev_heap = heap->set_default();
     load_text_narcs();
     load_archive(ARCHIVE_EN1);
-    s_prev_heap->SetDefault();
+    s_prev_heap->set_default();
     run_scene_overlay_hooks(6);
     load_overlay((int)&OVERLAY_100_ID);
     load_overlay((int)&OVERLAY_102_ID);
-    s_prev_heap = ((mHeap::Heap_t*)create_heap_in_sound_memory())->SetDefault();
+    s_prev_heap = ((mHeap::Heap_t*)create_heap_in_sound_memory())->set_default();
     load_archive(ARCHIVE_AR1);
-    s_prev_heap->SetDefault();
+    s_prev_heap->set_default();
 }
 
 s32 dScMB_c::init_resources()
@@ -320,7 +320,7 @@ s32 dScMB_c::init_resources()
     GX_DispOn();
 
     GXS_DispOn();
-    s_mb_graph_callback.Init(this);
+    s_mb_graph_callback.init(this);
 
     g_graph_callback = &s_mb_graph_callback;
     m_step = MB_STEP_WAIT_LOAD_SIGNAL;

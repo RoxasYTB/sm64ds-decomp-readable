@@ -105,8 +105,8 @@ struct dScMgTeresa_c : dScMgBase_c {
 
     virtual ~dScMgTeresa_c();
     virtual s32 init_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void start_round(int arg);
     virtual void on_new_record();
     virtual void paint_square(int cx, int cy, int colour, int size);

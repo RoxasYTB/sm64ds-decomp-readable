@@ -15,8 +15,8 @@ struct daObjSeesaw_c : dBgActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual ~daObjSeesaw_c();
     virtual void on_ground_pounded(dActor_c& other);
 

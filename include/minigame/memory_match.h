@@ -51,8 +51,8 @@ struct dScMgMemory_c : dScMgSingle3DBase_c {
     virtual ~dScMgMemory_c();
 
     s32 init_resources();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
     virtual void start_round(int arg);
     virtual int can_end_state(int mode);
     virtual void on_deal_done();

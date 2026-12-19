@@ -739,13 +739,13 @@ void dScEntry_c::render_sound_settings()
 
     m_step_work[1] += 1;
     int arrow_y = (m_step_work[1] & ENTRY_ARROW_BOB_BIT) ? ENTRY_ARROW_Y_UP : ENTRY_ARROW_Y_DOWN;
-    g_oam::Render(
+    g_oam::render(
             false, g_oam::g_bouncing_arrow, ENTRY_ARROW_X_LEFT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
     );
-    g_oam::Render(
+    g_oam::render(
             false, g_oam::g_bouncing_arrow, ENTRY_SCREEN_CENTER_X, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
     );
-    g_oam::Render(
+    g_oam::render(
             false, g_oam::g_bouncing_arrow, ENTRY_ARROW_X_RIGHT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
     );
 }
@@ -905,7 +905,7 @@ void dScEntry_c::render_control_settings()
 {
     int* tbl = s_controller_mode_texts_by_language[get_language_index()];
     OamAttr* attr = (OamAttr*)tbl[m_step_work[0]];
-    g_oam::Render(
+    g_oam::render(
             false, attr, ENTRY_SCREEN_CENTER_X, ENTRY_CONTROL_TEXT_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
     );
 
@@ -1145,7 +1145,7 @@ void dScEntry_c::enter_quit_confirm()
         s_entry_graph_callback.queue_bg2_screen(fh);
         Message::display_dont_save_text_vs(0x16);
         g_sub_screen_layers = g_sub_screen_layers | DISPLAY_LAYER_BG2;
-        m_render_step = s_entry_rematch_prompt_steps.render;
+        m_render_step = s_entry_rematch_prompt_steps.m_render_slot;
     }
     g_sub_screen_layers = g_sub_screen_layers | DISPLAY_LAYER_BG0;
     m_icon_count = ENTRY_ICON_COUNT_PAIR;
@@ -1214,7 +1214,7 @@ void dScEntry_c::render_win_counts()
             n = n % ENTRY_SCORE_MODULUS;
             tens = n / ENTRY_SCORE_BASE;
             if (tens != 0) {
-                p = (int*)g_oam::Render(
+                p = (int*)g_oam::render(
                         false, s_digit_sprite, ENTRY_SCORE_TENS_X, y_base + y_off, 8, -1, FX32_ONE, 0
                 );
                 if (p != 0) {
@@ -1224,7 +1224,7 @@ void dScEntry_c::render_win_counts()
                             | ((tens + ((u32)(val << 22) >> 22)) & ENTRY_OAM_TILE_MASK);
                 }
             }
-            p = (int*)g_oam::Render(
+            p = (int*)g_oam::render(
                     false, s_digit_sprite, ENTRY_SCORE_ONES_X, y_base + y_off, 8, -1, FX32_ONE, 0
             );
             if (p != 0) {
@@ -1313,7 +1313,7 @@ void dScEntry_c::enter_rematch_prompt()
 void dScEntry_c::render_results()
 {
     int id = get_local_player_id();
-    g_oam::Render(
+    g_oam::render(
             false,
             s_results_title_sprite,
             ENTRY_SCREEN_CENTER_X,
@@ -1338,7 +1338,7 @@ void dScEntry_c::render_results()
         int i = 0;
         do {
             int fix = (i == m_step_work[1]) ? FX32_CONST(0.875) : FX32_ONE;
-            g_oam::Render(true, sb, ENTRY_SCREEN_CENTER_X, ENTRY_RESULT_TEXT_Y, -1, -1, fix, 0);
+            g_oam::render(true, sb, ENTRY_SCREEN_CENTER_X, ENTRY_RESULT_TEXT_Y, -1, -1, fix, 0);
             if (sb->attr3 == OAM_ATTR3_LAST)
                 break;
             sb++;
@@ -1440,15 +1440,15 @@ void dScEntry_c::enter_results()
 
     if (g_vs_round_winners[id] != 0) {
         load_compressed_file_at(FILE_D_2D_BATTLE_BTM_RESULTS_WINS_NSC_BIN, G2S_GetBG3ScrPtr());
-        m_oam_animations[0].Init((int*)&s_winner_oam_anim0, 1, 1, 1, 1);
-        m_oam_animations[1].Init((int*)&s_winner_oam_anim1, 1, 0, 0, 0);
-        m_oam_animations[2].Init((int*)&s_winner_oam_anim2, 1, 1, 1, 1);
+        m_oam_animations[0].init((int*)&s_winner_oam_anim0, 1, 1, 1, 1);
+        m_oam_animations[1].init((int*)&s_winner_oam_anim1, 1, 0, 0, 0);
+        m_oam_animations[2].init((int*)&s_winner_oam_anim2, 1, 1, 1, 1);
     } else {
         load_compressed_file_at(FILE_D_2D_BATTLE_BTM_RESULTS_LOSES_NSC_BIN, G2S_GetBG3ScrPtr());
-        m_oam_animations[0].Init(&s_loser_oam_anim0, 1, 1, 1, 1);
-        m_oam_animations[1].Init(&s_loser_oam_anim1, 1, 0, 0, 0);
-        m_oam_animations[2].Init(&s_loser_oam_anim2, 1, 0, 0, 0);
-        m_oam_animations[3].Init(&s_loser_oam_anim3, 1, 0, 0, 0);
+        m_oam_animations[0].init(&s_loser_oam_anim0, 1, 1, 1, 1);
+        m_oam_animations[1].init(&s_loser_oam_anim1, 1, 0, 0, 0);
+        m_oam_animations[2].init(&s_loser_oam_anim2, 1, 0, 0, 0);
+        m_oam_animations[3].init(&s_loser_oam_anim3, 1, 0, 0, 0);
     }
 
     m_oam_animations[0].palette = id + ENTRY_RESULT_FIGURE_PLTT_BASE;
@@ -1520,7 +1520,7 @@ void dScEntry_c::update_match_loading()
 
 void dScEntry_c::load_course_resources(int course)
 {
-    mHeap::Heap_t* previous_heap = GAME_HEAP_PTR->SetDefault();
+    mHeap::Heap_t* previous_heap = GAME_HEAP_PTR->set_default();
     load_archive(ARCHIVE_AR1);
     int selected_archive = course + ARCHIVE_VS1;
     unsigned int archive;
@@ -1530,7 +1530,7 @@ void dScEntry_c::load_course_resources(int course)
         unload_archive(archive);
     }
     load_archive(selected_archive);
-    previous_heap->SetDefault();
+    previous_heap->set_default();
     g_game_mode = GAME_MODE_VS;
     preload_level_overlays(s_vs_course_sublevels[course]);
 }
@@ -1548,7 +1548,7 @@ void dScEntry_c::enter_match_loading()
 
 void dScEntry_c::render_course_select_title()
 {
-    g_oam::Render(
+    g_oam::render(
             0,
             s_course_select_title_sprite,
             ENTRY_SCREEN_CENTER_X,
@@ -1826,7 +1826,7 @@ void dScEntry_c::render_waiting_text()
             } else {
                 y = ENTRY_WAVE_CENTER_Y;
             }
-            g_oam::Render(true, glyph, ENTRY_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
+            g_oam::render(true, glyph, ENTRY_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
             if (glyph->attr3 == OAM_ATTR3_LAST)
                 break;
             ++glyph;
@@ -1962,7 +1962,7 @@ void dScEntry_c::render_recruit_text()
                 y = ENTRY_WAVE_SUB_CENTER_Y;
             }
 
-            g_oam::Render(true, attr, ENTRY_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
+            g_oam::render(true, attr, ENTRY_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
 
             if (attr->attr3 == OAM_ATTR3_LAST)
                 break;
@@ -2132,25 +2132,25 @@ void dScEntry_c::handle_player_disconnect(const StepSet* resume_steps)
 void dScEntry_c::change_steps_with_fade(const StepSet* steps)
 {
     m_pending_steps = steps;
-    Step render = m_render_step;
+    Step m_render_slot = m_render_step;
     set_steps(&entry_fade_out_steps);
-    m_render_step = render;
+    m_render_step = m_render_slot;
 }
 
 void dScEntry_c::change_steps_after_delay(const StepSet* steps, s32 delay)
 {
     m_pending_steps = steps;
     m_step_delay = delay;
-    Step render = m_render_step;
+    Step m_render_slot = m_render_step;
     set_steps(&entry_delay_steps);
-    m_render_step = render;
+    m_render_step = m_render_slot;
 }
 
 void dScEntry_c::set_steps(const StepSet* steps)
 {
     m_enter_step = steps->enter;
-    m_behavior_step = steps->behavior;
-    m_render_step = steps->render;
+    m_behavior_step = steps->m_behavior_slot;
+    m_render_step = steps->m_render_slot;
     if (m_enter_step != 0)
         (this->*m_enter_step)();
 }
@@ -2171,7 +2171,7 @@ s32 dScEntry_c::cleanup_resources()
 void dScEntry_c::on_pending_destroy()
 { }
 
-s32 dScEntry_c::Render()
+s32 dScEntry_c::render()
 {
     if (m_render_step != 0)
         (this->*m_render_step)();
@@ -2179,7 +2179,7 @@ s32 dScEntry_c::Render()
     return 1;
 }
 
-s32 dScEntry_c::Behavior()
+s32 dScEntry_c::behavior()
 {
     if (m_is_fading != 0) {
         m_fade_tick++;
@@ -2211,7 +2211,7 @@ s32 dScEntry_c::Behavior()
         if (n > 0) {
             icon_c* o = m_icons;
             do {
-                o->Behavior();
+                o->behavior();
                 i++;
                 o++;
             } while (i < m_icon_count);
@@ -2291,7 +2291,7 @@ s32 dScEntry_c::init_resources()
         }
     }
 
-    s_entry_graph_callback.Init(this, 1);
+    s_entry_graph_callback.init(this, 1);
     g_graph_callback = &s_entry_graph_callback;
     Sound::load_initial_group(ENTRY_SOUND_GROUP);
 

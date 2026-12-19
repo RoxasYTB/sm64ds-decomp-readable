@@ -11,7 +11,7 @@ struct daObjHmMaruta_c : daObjMaruta_c {
     virtual ~daObjHmMaruta_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
 };

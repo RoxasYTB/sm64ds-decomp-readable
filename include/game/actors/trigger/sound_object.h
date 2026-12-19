@@ -16,7 +16,7 @@ struct daSoundObj_c : dActor_c {
     { }
 
     virtual int init_resources();
-    virtual int Behavior();
+    virtual int behavior();
 };
 
 typedef char DaSoundObjCSizeMustBe0xe4[sizeof(daSoundObj_c) == 0xe4 ? 1 : -1];

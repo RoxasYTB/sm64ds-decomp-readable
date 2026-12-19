@@ -22,8 +22,8 @@ struct dExtFrameCtrl_c {
 
     void set_animation(u16 num_frames, int flags, fx32 speed, u16 start_frame);
     void Copy(const dExtFrameCtrl_c& anim);
-    void Advance();
-    int Finished();
+    void advance();
+    int finished();
     int get_flags();
     void set_flags(int flags);
     u32 get_frame_count() const;

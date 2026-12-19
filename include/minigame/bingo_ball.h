@@ -51,8 +51,8 @@ struct dScMgSmartball_c : dScMgBase_c {
     virtual void init_sub_screen_bg();
     s32 init_resources();
     void after_cleanup_resources(u32 vf_success);
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 
     int sparks_active();
     void emit_sparks(Vector2* pair, int a3);

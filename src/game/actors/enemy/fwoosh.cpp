@@ -105,13 +105,13 @@ int daHyuhyu_c::init_resources()
     if (m_variant == HYUHYU_PARAM_MASK)
         m_variant = 0;
     if (m_variant == 1) {
-        md_cc_ac_c.Init(this, FX32_CONST(60), FX32_CONST(20), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+        md_cc_ac_c.init(this, FX32_CONST(60), FX32_CONST(20), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
         set_state(&s_hyuhyu_gust_fly_state);
-        m_with_mesh_clsn.Init(this, FX32_CONST(20), 0, 0, 0);
+        m_with_mesh_clsn.init(this, FX32_CONST(20), 0, 0, 0);
         m_flags = 0;
         return 1;
     }
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this,
             FX32_CONST(100),
             FX32_CONST(100),
@@ -130,7 +130,7 @@ int daHyuhyu_c::init_resources()
     return 1;
 }
 
-int daHyuhyu_c::Behavior()
+int daHyuhyu_c::behavior()
 {
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         md_cc_ac_c.clear();
@@ -169,18 +169,18 @@ int daHyuhyu_c::Behavior()
         return 1;
     }
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_model_transform();
     return 1;
 }
 
-int daHyuhyu_c::Render()
+int daHyuhyu_c::render()
 {
     if (m_variant == 1)
         return 1;
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -191,12 +191,12 @@ int daHyuhyu_c::cleanup_resources()
 {
     if (m_variant == 1)
         return 1;
-    g_mario_cap_model_file.Release();
-    g_luigi_cap_model_file.Release();
-    g_wario_cap_model_file.Release();
-    g_hyuhyu_model_file.Release();
-    g_hyuhyu_attack_animation_file.Release();
-    g_hyuhyu_wait_animation_file.Release();
+    g_mario_cap_model_file.release();
+    g_luigi_cap_model_file.release();
+    g_wario_cap_model_file.release();
+    g_hyuhyu_model_file.release();
+    g_hyuhyu_attack_animation_file.release();
+    g_hyuhyu_wait_animation_file.release();
     return 1;
 }
 
@@ -310,7 +310,7 @@ int daHyuhyu_c::state_blow_main()
         }
     }
 
-    if (m_anm_model.Finished() != 0) {
+    if (m_anm_model.finished() != 0) {
         m_state_timer = HYUHYU_WAIT_TIME;
         set_state(&s_hyuhyu_wait_state);
     }

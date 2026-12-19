@@ -15,8 +15,8 @@ struct daRFlag_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
 
     void update_model_matrix();
 };

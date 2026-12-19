@@ -9,7 +9,7 @@ struct daSldMng_c : dActor_c {
     u8 pad_0d7;
 
     virtual int init_resources();
-    virtual int Behavior();
+    virtual int behavior();
 
     virtual ~daSldMng_c()
     { }

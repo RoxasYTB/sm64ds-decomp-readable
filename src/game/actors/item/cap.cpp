@@ -252,8 +252,8 @@ int daObjMarioCap_c::init_resources()
 
     flag = 0;
 
-    md_cc_ac_c.Init(this, CLSN_SIZE_SMALL, CLSN_SIZE_SMALL, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
-    m_with_mesh_clsn.Init(this, CLSN_SIZE_SMALL, FX32_CONST(22), 0, 0);
+    md_cc_ac_c.init(this, CLSN_SIZE_SMALL, CLSN_SIZE_SMALL, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
+    m_with_mesh_clsn.init(this, CLSN_SIZE_SMALL, FX32_CONST(22), 0, 0);
 
     m_home_pos = m_pos;
 
@@ -355,7 +355,7 @@ int daObjMarioCap_c::init_resources()
     return 1;
 }
 
-int daObjMarioCap_c::Behavior()
+int daObjMarioCap_c::behavior()
 {
     if (m_icon_kind != CAP_ICON_NONE) {
         if (((Flags3Eb*)&m_cap_icon.m_flags)->real == 0) {
@@ -398,7 +398,7 @@ int daObjMarioCap_c::Behavior()
     }
 
     update_matrix();
-    m_anm_model.Advance();
+    m_anm_model.advance();
 
     if (m_anm_model.file != 0) {
         m_anm_model.update_bones_only();
@@ -425,7 +425,7 @@ int daObjMarioCap_c::Behavior()
     return 1;
 }
 
-int daObjMarioCap_c::Render()
+int daObjMarioCap_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
@@ -437,10 +437,10 @@ int daObjMarioCap_c::Render()
         || t == TYPE_SLIDE_TOUCH_A || t == TYPE_SLIDE_TIMED_LONG
         || (unsigned)(t - TYPE_VANISH_LUIGI_A) <= TYPE_METAL_WARIO_B - TYPE_VANISH_LUIGI_A) {
         if (!(m_blink_hidden & 1) || m_state_entry == (int)&s_mario_cap_taken_state) {
-            m_anm_model.dExtSimpleModel_c::Render(&m_scale);
+            m_anm_model.dExtSimpleModel_c::render(&m_scale);
         }
     } else {
-        m_anm_model.dExtSimpleModel_c::Render(&m_scale);
+        m_anm_model.dExtSimpleModel_c::render(&m_scale);
     }
     return 1;
 }
@@ -457,28 +457,28 @@ int daObjMarioCap_c::cleanup_resources()
     int i = m_model_index;
     if (i >= CAP_NUM_MODELS)
         return 1;
-    s_mario_cap_model_files[i]->Release();
+    s_mario_cap_model_files[i]->release();
     switch (m_type) {
         case TYPE_FIRST_CHANGE:
-            g_mario_cap_w_first_change_animation_file.Release();
-            g_mario_cap_l_first_change_animation_file.Release();
-            g_mario_cap_m_first_change_animation_file.Release();
+            g_mario_cap_w_first_change_animation_file.release();
+            g_mario_cap_l_first_change_animation_file.release();
+            g_mario_cap_m_first_change_animation_file.release();
             break;
         case TYPE_ENDING_A:
         case TYPE_ENDING_B:
         case TYPE_ENDING_C:
-            g_mario_cap_ed_m_cap_off_animation_file.Release();
-            g_mario_cap_ed_l_cap_off_animation_file.Release();
-            g_mario_cap_ed_w_cap_off_animation_file.Release();
-            g_mario_cap_ed_m_cap_off_wait_animation_file.Release();
-            g_mario_cap_ed_l_cap_off_wait_animation_file.Release();
-            g_mario_cap_ed_w_cap_off_wait_animation_file.Release();
-            g_mario_cap_ed_m_kiss_wait_animation_file.Release();
-            g_mario_cap_ed_m_kiss_to_pose_animation_file.Release();
+            g_mario_cap_ed_m_cap_off_animation_file.release();
+            g_mario_cap_ed_l_cap_off_animation_file.release();
+            g_mario_cap_ed_w_cap_off_animation_file.release();
+            g_mario_cap_ed_m_cap_off_wait_animation_file.release();
+            g_mario_cap_ed_l_cap_off_wait_animation_file.release();
+            g_mario_cap_ed_w_cap_off_wait_animation_file.release();
+            g_mario_cap_ed_m_kiss_wait_animation_file.release();
+            g_mario_cap_ed_m_kiss_to_pose_animation_file.release();
             break;
         default:
-            g_mario_cap_puton_animation_file.Release();
-            g_mario_cap_puton_true_animation_file.Release();
+            g_mario_cap_puton_animation_file.release();
+            g_mario_cap_puton_true_animation_file.release();
             break;
     }
     return 1;
@@ -874,7 +874,7 @@ int daObjMarioCap_c::taken()
             }
             break;
         case TAKEN_STEP_WAIT_ANIM:
-            if (m_anm_model.Finished() != 0) {
+            if (m_anm_model.finished() != 0) {
                 mark_for_destruction();
             }
             break;
@@ -894,7 +894,7 @@ int daObjMarioCap_c::taken()
     }
 
     if (m_anim_started == 1) {
-        if (m_anm_model.Finished() != 0) {
+        if (m_anm_model.finished() != 0) {
             if (m_type == TYPE_RESPAWNING) {
                 dActor_c::spawn(ACTOR_MARIO_CAP, param1, m_home_pos, 0, m_area_id, -1);
             }
@@ -989,7 +989,7 @@ int daObjMarioCap_c::Anim()
         }
     }
 
-    if (m_anm_model.Finished() != 0) {
+    if (m_anm_model.finished() != 0) {
         switch (m_type) {
             case TYPE_ANIM:
             case TYPE_FIRST_CHANGE:

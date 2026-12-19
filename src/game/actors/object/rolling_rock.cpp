@@ -136,7 +136,7 @@ void daGrock_c::handle_cylinder_hit()
         pos.x = m_pos.x;
         pos.y = m_pos.y;
         pos.z = m_pos.z;
-        ((daPly_c*)other)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
+        ((daPly_c*)other)->hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -209,18 +209,18 @@ void daGrock_c::apply_gravity_and_move()
 
 int daGrock_c::cleanup_resources()
 {
-    g_cv_goro_rock_model_file.Release();
+    g_cv_goro_rock_model_file.release();
     return 1;
 }
 
-int daGrock_c::Render()
+int daGrock_c::render()
 {
     if (m_type >= GROCK_ROLLING)
-        m_model.Render(0);
+        m_model.render(0);
     return 1;
 }
 
-int daGrock_c::Behavior()
+int daGrock_c::behavior()
 {
     if (m_type >= GROCK_ROLLING) {
         make_vanish_luigi_work_by_ptr(&md_cc_ac_pos_c);
@@ -319,7 +319,7 @@ int daGrock_c::init_resources()
         if (m_shadow_model.init_cylinder() == 0)
             return 0;
 
-        m_with_mesh_clsn.Init(this, FX32_CONST(300), 0, 0, 0);
+        m_with_mesh_clsn.init(this, FX32_CONST(300), 0, 0, 0);
         m_with_mesh_clsn.set_lim_mov_flag();
         m_roll_sound_id = 0;
 
@@ -329,7 +329,7 @@ int daGrock_c::init_resources()
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            md_cc_ac_pos_c.Init(
+            md_cc_ac_pos_c.init(
                     this,
                     offset,
                     FX32_CONST(270),
@@ -342,7 +342,7 @@ int daGrock_c::init_resources()
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            md_cc_ac_pos_c.Init(
+            md_cc_ac_pos_c.init(
                     this,
                     offset,
                     FX32_CONST(243),

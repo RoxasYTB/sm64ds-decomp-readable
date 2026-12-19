@@ -64,8 +64,8 @@ struct dScEntry_c : dScene_c {
     struct icon_c : dThIcon_c {
         icon_c();
         ~icon_c();
-        virtual void Behavior();
-        virtual void Render();
+        virtual void behavior();
+        virtual void render();
 
         void Place(int, int, s16, s16);
     };
@@ -75,8 +75,8 @@ struct dScEntry_c : dScene_c {
     typedef void (dScEntry_c::*Step)();
     struct StepSet {
         Step enter;
-        Step behavior;
-        Step render;
+        Step m_behavior_slot;
+        Step m_render_slot;
     };
 
     dEntObj_c* m_ent_obj;
@@ -184,8 +184,8 @@ struct dScEntry_c : dScene_c {
     virtual s32 init_resources();
     virtual bool before_init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void on_pending_destroy();
 };
 
@@ -224,7 +224,7 @@ struct dScEntry_c::graphCallback_c : dGraph_c::callback_c {
     graphCallback_c();
     virtual int graph_callback2();
 
-    void Init(dScEntry_c*, int);
+    void init(dScEntry_c*, int);
     void set_bg2_screen_base(int);
     void queue_bg2_screen(void*);
 };

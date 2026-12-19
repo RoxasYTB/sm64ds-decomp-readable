@@ -209,11 +209,11 @@ void dExtSimpleModel_c::virtual10(Matrix4x3& mat)
     data.compose_bone_tree(data.model_file->bones);
 }
 
-void dExtSimpleModel_c::Render(const VecFx32* scale)
+void dExtSimpleModel_c::render(const VecFx32* scale)
 {
     Matrix4x3 model_view;
     MTX_Concat43(&mat4x3, &g_view_mtx, &model_view);
-    data.Render(&model_view, scale);
+    data.render(&model_view, scale);
 }
 
 void dExtSimpleModel_c::set_material_flags(u32 mask)
@@ -318,16 +318,16 @@ void dExtAnmModel_c::virtual10(Matrix4x3& mat)
     dExtSimpleModel_c::virtual10(mat);
 }
 
-void dExtAnmModel_c::Render(const VecFx32* scale)
+void dExtAnmModel_c::render(const VecFx32* scale)
 {
     update_verts();
-    dExtSimpleModel_c::Render(scale);
+    dExtSimpleModel_c::render(scale);
 }
 
 void dExtAnmModel_c::virtual18(u32 mat, const Vector3* scale)
 {
     virtual10(*(Matrix4x3*)mat);
-    dExtSimpleModel_c::Render(scale);
+    dExtSimpleModel_c::render(scale);
 }
 
 void dExtAnmModel_c::update_bones_only()
@@ -408,21 +408,21 @@ void dExtBlendAnmModel_c::virtual10(Matrix4x3& mat)
     }
 }
 
-void dExtBlendAnmModel_c::Render(const VecFx32* scale)
+void dExtBlendAnmModel_c::render(const VecFx32* scale)
 {
     update_verts();
-    dExtSimpleModel_c::Render(scale);
+    dExtSimpleModel_c::render(scale);
 }
 
 void dExtBlendAnmModel_c::virtual18(u32 mat, const Vector3* scale)
 {
     virtual10(*(Matrix4x3*)mat);
-    dExtSimpleModel_c::Render(scale);
+    dExtSimpleModel_c::render(scale);
 }
 
-void dExtBlendAnmModel_c::Advance()
+void dExtBlendAnmModel_c::advance()
 {
-    dExtFrameCtrl_c::Advance();
+    dExtFrameCtrl_c::advance();
     if (blend_weight < FX32_ONE) {
         blend_weight += blend_step;
     }
@@ -509,11 +509,11 @@ int dExtCommonModel_c::do_set_file(char* file, int a, int b)
     return 1;
 }
 
-void dExtCommonModel_c::Render(const VecFx32* scale)
+void dExtCommonModel_c::render(const VecFx32* scale)
 {
     Matrix4x3 model_view;
     MTX_Concat43(&mat4x3, &g_view_mtx, &model_view);
-    data->Render(&model_view, scale);
+    data->render(&model_view, scale);
 }
 
 void dExtCommonModel_c::set_material_flags(u32 flags)
@@ -624,9 +624,9 @@ void dExtShadowModel_c::render_all()
             g_scratch_mtx.t.y += FX32_CONST(2);
             MTX_Concat43(&g_scratch_mtx, &g_view_mtx, &g_scratch_mtx);
             model->set_shadow_mask(node->opacity);
-            model->Render(&g_scratch_mtx, 0);
+            model->render(&g_scratch_mtx, 0);
             model->set_shadow_draw(node->opacity, 1);
-            model->Render(&g_scratch_mtx, 0);
+            model->render(&g_scratch_mtx, 0);
             node = node->next;
         } while (node);
     }
@@ -642,7 +642,7 @@ dExtFrameCtrl_c::dExtFrameCtrl_c()
 dExtFrameCtrl_c::~dExtFrameCtrl_c()
 { }
 
-void dExtFrameCtrl_c::Advance()
+void dExtFrameCtrl_c::advance()
 {
     u32 f = num_frames_and_flags;
     s32 len = f & ~ANIM_FLAG_MASK;
@@ -681,7 +681,7 @@ int dExtFrameCtrl_c::get_flags()
     return num_frames_and_flags & ANIM_FLAG_MASK;
 }
 
-int dExtFrameCtrl_c::Finished()
+int dExtFrameCtrl_c::finished()
 {
     u32 f = num_frames_and_flags;
     int cur = curr_frame;

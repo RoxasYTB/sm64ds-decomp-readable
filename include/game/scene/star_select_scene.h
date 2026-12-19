@@ -63,8 +63,8 @@ struct dScStarSel_c : dScene_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void on_pending_destroy();
 
     s32 get_character_slot(u32 chr);

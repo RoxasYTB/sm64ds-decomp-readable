@@ -23,8 +23,8 @@ struct daEyBm_c : dActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void on_pending_destroy();
     virtual int on_yoshi_try_eat();
 

@@ -61,8 +61,8 @@ struct dScMgTrampoline2_c : dScMgD3DBase_c {
 
     s32 init_resources();
     s32 cleanup_resources();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 };
 
 typedef char DScMgTrampoline2CStateSizeMustBe0x8[sizeof(dScMgTrampoline2_c::State) == 0x8 ? 1 : -1];

@@ -17,7 +17,7 @@ struct dCcAc_c : dCc_c {
 
     dCcAc_c();
 
-    void Init(dActor_c* actor, fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
+    void init(dActor_c* actor, fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
 };
 
 typedef char DCcAcCSizeMustBe0x34[sizeof(dCcAc_c) == 0x34 ? 1 : -1];

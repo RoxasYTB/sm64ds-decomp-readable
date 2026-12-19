@@ -91,7 +91,7 @@ int daStarGate_c::init_resources()
     return 1;
 }
 
-int daStarGate_c::Behavior()
+int daStarGate_c::behavior()
 {
     daPly_c* player = calculate_relative_player_pos();
     if (m_state->main != 0)
@@ -99,20 +99,20 @@ int daStarGate_c::Behavior()
     return 1;
 }
 
-int daStarGate_c::Render()
+int daStarGate_c::render()
 {
     if (is_area_showing((s8)m_angle.x) != 0 || is_area_showing((s8)m_angle.z) != 0) {
         matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
         m_model.mat4x3.t.x = (m_pos.x + m_speed.x) >> 3;
         m_model.mat4x3.t.y = (m_pos.y + m_speed.y) >> 3;
         m_model.mat4x3.t.z = (m_pos.z + m_speed.z) >> 3;
-        m_model.Render(0);
+        m_model.render(0);
 
         matrix4_x3_from_rotation_y(&m_model.mat4x3, (s16)(m_angle.y + DEG(180)));
         m_model.mat4x3.t.x = (m_pos.x - m_speed.x) >> 3;
         m_model.mat4x3.t.y = (m_pos.y - m_speed.y) >> 3;
         m_model.mat4x3.t.z = (m_pos.z - m_speed.z) >> 3;
-        m_model.Render(0);
+        m_model.render(0);
     }
 
     return 1;
@@ -123,16 +123,16 @@ void daStarGate_c::on_pending_destroy()
 
 int daStarGate_c::cleanup_resources()
 {
-    g_obj_stargate_model_file.Release();
+    g_obj_stargate_model_file.release();
     return 1;
 }
 
 bool daStarGate_c::change_state(State* next_state, daPly_c* player)
 {
     m_state = next_state;
-    if (m_state->init == 0)
+    if (m_state->m_init_slot == 0)
         return true;
-    return (this->*(m_state->init))(player);
+    return (this->*(m_state->m_init_slot))(player);
 }
 
 daPly_c* daStarGate_c::calculate_relative_player_pos()

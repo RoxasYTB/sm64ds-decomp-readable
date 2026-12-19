@@ -22,18 +22,18 @@ int daObjUkiyuka_c::cleanup_resources_from(Resources* resources)
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    resources->model->Release();
-    resources->collision->Release();
+    resources->model->release();
+    resources->collision->release();
     return 1;
 }
 
-s32 daObjUkiyuka_c::Render()
+s32 daObjUkiyuka_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daObjUkiyuka_c::Behavior()
+s32 daObjUkiyuka_c::behavior()
 {
     if (dec_if_above0_short(&m_rest_timer) != 0) {
         is_clsn_in_range(0, 0);

@@ -23,7 +23,7 @@ What a symbol rename does:
      version overrides, exception lists).
   3. src/ and include/: the identifier, as a whole word, comments included. If the
      identifier is unique (no other symbol in any module uses it) this is tree-wide.
-     If it is not (a member name like `Render`), --files is required and only those
+     If it is not (a member name like `render`), --files is required and only those
      files are edited.
   4. the ledger (symbols/renames/Nk.tsv with --owner): module, address, old, new, evidence.
 Refused: a name that already exists (a symbol in any module, or an identifier in

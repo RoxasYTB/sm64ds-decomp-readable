@@ -100,15 +100,15 @@ Ov007ParticleSprites* s_particle_sprites;
 void Ov007Figure::aim_particles()
 {
     struct ModelComponents* comps = this->model->model;
-    Matrix4x3* bone0 = comps->transforms;
-    int* row = bone0->r.m[2];
+    Matrix4x3* bone0_value = comps->transforms;
+    int* row = bone0_value->r.m[2];
     int yaw;
     VecFx16 motion;
     Particle::System* sys;
     int frames;
     int vel;
     int speed;
-    VecFx32* pos = &bone0->t;
+    VecFx32* pos = &bone0_value->t;
     yaw = FX_Atan2(row[0], row[2]);
     motion.x = (pos->x - this->prev_pos.x);
     motion.y = (pos->y - this->prev_pos.y);
@@ -402,7 +402,7 @@ void particle_sprites_copy_affine(void)
     }
 }
 
-static inline Matrix4x3* Bone0(Ov007Figure* fig)
+static inline Matrix4x3* bone0(Ov007Figure* fig)
 {
     return fig->model->model->transforms;
 }
@@ -443,7 +443,7 @@ int particle_sprites_update(void)
             } break;
         }
 
-        pos = &Bone0(fig)->t;
+        pos = &bone0(fig)->t;
         camera_project(g_menu_work->cameras[0], pos, &screen_x, &screen_y);
 
         if (g_menu_work->camera_preset == CAMERA_PRESET_OPENING)
@@ -459,7 +459,7 @@ int particle_sprites_update(void)
         }
 
         {
-            int* row = Bone0(fig)->r.m[2];
+            int* row = bone0(fig)->r.m[2];
             int yaw = FX_Atan2(row[0], row[2]);
             int turn = FX_DivS32(yaw << 12, 0xffff);
             unsigned int scale = ((turn * FIGURE_YAW_SPRITE_FRAMES) >> 12) & 0xff;

@@ -5,7 +5,7 @@
 #define CHAR_TILE_BYTES_4BPP 0x20
 #define CHAR_TILE_BYTES_8BPP 0x40
 
-void Ov007CharRecord::Load(int target, unsigned int offset)
+void Ov007CharRecord::load(int target, unsigned int offset)
 {
     unsigned int tile_size = is8bpp == 0 ? CHAR_TILE_BYTES_4BPP : CHAR_TILE_BYTES_8BPP;
     unsigned int size = (unsigned int)width * height * tile_size;

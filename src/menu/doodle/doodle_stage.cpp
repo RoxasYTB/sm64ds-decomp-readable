@@ -1610,11 +1610,11 @@ void picker_scene_draw_sprites(Ov007Camera* camera)
     if (scale <= other) {
         scale = other;
     }
-    p_c->screen_x = p5->item->posX + ((p_c->width * scale) / 2);
-    p_c->screen_y = p5->item->posY;
+    p_c->screen_x = p5->item->pos_x + ((p_c->width * scale) / 2);
+    p_c->screen_y = p5->item->pos_y;
     p_c->scale_x = FX32_CONST(1.0) - scale;
-    p_10->screen_x = p5->item->posX;
-    p_10->screen_y = p5->item->posY;
+    p_10->screen_x = p5->item->pos_x;
+    p_10->screen_y = p5->item->pos_y;
     p_c->place_in_world(camera);
     p_10->place_in_world(camera);
     p_c->Draw();

@@ -294,7 +294,7 @@ void fBase_c::after_cleanup_resources(u32 vf_success)
     Memory::deallocate(this, GAME_HEAP_PTR);
 }
 
-s32 fBase_c::Behavior()
+s32 fBase_c::behavior()
 {
     return 1;
 }
@@ -309,7 +309,7 @@ int fBase_c::before_behavior()
 void fBase_c::after_behavior(u32 vf_success)
 { }
 
-s32 fBase_c::Render()
+s32 fBase_c::render()
 {
     return 1;
 }

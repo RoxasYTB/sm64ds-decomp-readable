@@ -104,7 +104,7 @@ int daSoundObj_c::init_resources()
     return 1;
 }
 
-int daSoundObj_c::Behavior()
+int daSoundObj_c::behavior()
 {
     SoundObjectCallbackOwner* owner = (SoundObjectCallbackOwner*)this;
     int done = (owner->*s_sound_obj_starters_by_param[param1])(&m_counter);

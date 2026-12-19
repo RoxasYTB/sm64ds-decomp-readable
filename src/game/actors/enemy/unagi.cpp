@@ -197,7 +197,7 @@ void daMoray_c::update_hit_cylinders()
     hv.x = this->m_pos.x;
     hv.y = this->m_pos.y;
     hv.z = this->m_pos.z;
-    ((daPly_c*)p)->Hurt(hv, MORAY_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c*)p)->hurt(hv, MORAY_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 int daMoray_c::state_retreat_main()
@@ -295,7 +295,7 @@ int daMoray_c::state_lunge_main()
         world_target.z += this->m_home_pos.z;
         approach_linear(this->m_pos, world_target, FX32_CONST(20));
     }
-    if (this->m_blend_anm_model.Finished()) {
+    if (this->m_blend_anm_model.finished()) {
         this->m_horz_speed = 0;
         set_state(&s_swim_out_state);
     }
@@ -429,9 +429,9 @@ int daMoray_c::set_state(State* state)
 {
     this->m_state = state;
     const daMoray_c::State* installed = this->m_state;
-    if (installed->init == 0)
+    if (installed->m_init_slot == 0)
         return 1;
-    return (this->*installed->init)();
+    return (this->*installed->m_init_slot)();
 }
 
 void daMoray_c::update_pose()
@@ -519,17 +519,17 @@ void daMoray_c::update_pose()
 
 s32 daMoray_c::cleanup_resources()
 {
-    g_moray_model_file.Release();
-    g_moray_search_animation_file.Release();
-    g_moray_swim_animation_file.Release();
-    g_moray_swim_start_animation_file.Release();
+    g_moray_model_file.release();
+    g_moray_search_animation_file.release();
+    g_moray_swim_animation_file.release();
+    g_moray_swim_start_animation_file.release();
     return 1;
 }
 
 void daMoray_c::on_pending_destroy()
 { }
 
-s32 daMoray_c::Render()
+s32 daMoray_c::render()
 {
     int i;
     MorayRenderStep* step;
@@ -546,11 +546,11 @@ s32 daMoray_c::Render()
         bone++;
     }
     m_blend_anm_model.data.blend_bones(m_blend_anm_model.blend_weight);
-    m_blend_anm_model.dExtSimpleModel_c::Render(0);
+    m_blend_anm_model.dExtSimpleModel_c::render(0);
     return 1;
 }
 
-s32 daMoray_c::Behavior()
+s32 daMoray_c::behavior()
 {
     dActor_c* star;
     unsigned star_unique_id;
@@ -594,7 +594,7 @@ s32 daMoray_c::Behavior()
         md_cc_ac_pos_c2.clear();
         md_cc_ac_pos_c2.Update();
     }
-    m_blend_anm_model.Advance();
+    m_blend_anm_model.advance();
     return 1;
 }
 
@@ -634,13 +634,13 @@ s32 daMoray_c::init_resources()
     cyl_offset1.x = s_moray_cylinder_offset.x;
     cyl_offset1.y = s_moray_cylinder_offset.y;
     cyl_offset1.z = s_moray_cylinder_offset.z;
-    md_cc_ac_pos_c1.Init(
+    md_cc_ac_pos_c1.init(
             this, cyl_offset1, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0
     );
     cyl_offset2.x = s_moray_cylinder_offset.x;
     cyl_offset2.y = s_moray_cylinder_offset.y;
     cyl_offset2.z = s_moray_cylinder_offset.z;
-    md_cc_ac_pos_c2.Init(this, cyl_offset2, FX32_CONST(50), FX32_CONST(80), DCC_ENEMY, 0);
+    md_cc_ac_pos_c2.init(this, cyl_offset2, FX32_CONST(50), FX32_CONST(80), DCC_ENEMY, 0);
 
     {
         PathPtr path;

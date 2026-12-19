@@ -671,9 +671,9 @@ int da1up_c::cleanup_resources()
     int s = m_mushroom_type;
     if (s != MUSHROOM_SPIN_TRIGGER_FOR_5 && s != MUSHROOM_SPIN_TRIGGER_FOR_7) {
         if (is_actor_id(this, ACTOR_ONEUPKINOKO))
-            g_one_up_mushroom_model_file.Release();
+            g_one_up_mushroom_model_file.release();
         else
-            g_scale_up_kinoko_model_file.Release();
+            g_scale_up_kinoko_model_file.release();
     }
     if ((unsigned int)(m_mushroom_type - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1)
         Particle::System::new_simple(PTCL_TYPE_11_12_CLEANUP, m_pos.x, m_pos.y + FX32_CONST(40), m_pos.z);
@@ -688,17 +688,17 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-int da1up_c::Render()
+int da1up_c::render()
 {
     if (m_shown == 0 || m_blink_on == 0)
         return 1;
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int da1up_c::Behavior()
+int da1up_c::behavior()
 {
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         update_model_and_shadow();
@@ -766,16 +766,16 @@ int da1up_c::init_resources()
 
     if (m_mushroom_type == MUSHROOM_TRIGGER_FOR_5 || m_mushroom_type == MUSHROOM_TRIGGER_FOR_7
         || (unsigned int)(m_mushroom_type - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
-        md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+        md_cc_ac_c.init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
         if ((unsigned int)(m_mushroom_type - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
             md_cc_ac_c.vuln_flags |= CC_VULN_YOSHI_TONGUE;
         }
     } else {
         is_mega = (actorID == ACTOR_SCALEUP_KINOKO);
         if (is_mega) {
-            md_cc_ac_c.Init(this, FX32_CONST(65), FX32_CONST(65), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+            md_cc_ac_c.init(this, FX32_CONST(65), FX32_CONST(65), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
         } else {
-            md_cc_ac_c.Init(this, FX32_CONST(50), FX32_CONST(50), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+            md_cc_ac_c.init(this, FX32_CONST(50), FX32_CONST(50), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
         }
     }
 
@@ -798,7 +798,7 @@ int da1up_c::init_resources()
     m_spawn_pos.z = m_pos.z;
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(50);
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     m_with_mesh_clsn.set_lim_mov_flag();
     mParticleID = 0;
 

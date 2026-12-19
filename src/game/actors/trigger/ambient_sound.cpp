@@ -63,7 +63,7 @@ int daSetSE_c::init_resources()
     return 1;
 }
 
-int daSetSE_c::Behavior()
+int daSetSE_c::behavior()
 {
     u32 effect;
     int music;
@@ -87,7 +87,7 @@ int daSetSE_c::Behavior()
     return 1;
 }
 
-int daSetSE_c::Render()
+int daSetSE_c::render()
 {
     return 1;
 }

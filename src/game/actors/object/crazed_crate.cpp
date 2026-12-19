@@ -270,13 +270,13 @@ int daBttBk_c::state_fall_init()
 
 void daBttBk_c::update_state()
 {
-    StateFunc* p = &m_state_row->update;
+    state_func* p = &m_state_row->update;
     (this->**p)();
 }
 
 void daBttBk_c::enter_state()
 {
-    StateFunc* p = &m_state_row->enter;
+    state_func* p = &m_state_row->enter;
     (this->**p)();
 }
 
@@ -288,22 +288,22 @@ void daBttBk_c::set_state(int i)
 
 s32 daBttBk_c::cleanup_resources()
 {
-    g_batta_block_model_file.Release();
+    g_batta_block_model_file.release();
     return 1;
 }
 
 void daBttBk_c::on_pending_destroy()
 { }
 
-int daBttBk_c::Render()
+int daBttBk_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daBttBk_c::Behavior()
+int daBttBk_c::behavior()
 {
     update_state();
     update_model_transform();
@@ -316,7 +316,7 @@ int daBttBk_c::init_resources()
     BMDFile* file = dExtSimpleModel_c::load_file(g_batta_block_model_file);
     m_model.set_file(file, 1, 1);
     m_shadow_model.init_cuboid();
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this,
             FX32_CONST(100),
             FX32_CONST(120),
@@ -342,7 +342,7 @@ int daBttBk_c::init_resources()
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     m_carrier = 0;
     set_state(STATE_FALL);
     update_model_transform();

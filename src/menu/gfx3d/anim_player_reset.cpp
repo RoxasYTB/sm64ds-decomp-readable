@@ -5,7 +5,7 @@
 Ov007AnimPlayer* Ov007AnimPlayer::create(void)
 {
     Ov007AnimPlayer* c = (Ov007AnimPlayer*)menu_mem_alloc(0, sizeof(Ov007AnimPlayer));
-    c->Reset();
+    c->reset();
     return c;
 }
 
@@ -16,7 +16,7 @@ void anim_player_free(void* anim_player)
 }
 #pragma long_calls off
 
-void Ov007AnimPlayer::Reset()
+void Ov007AnimPlayer::reset()
 {
     state = ANIM_STATE_STOPPED;
     loop_mode = 0;

@@ -14,7 +14,7 @@
 #define MI_CNT_SEND32_IF(size) (0xc4400000 | ((size) >> 2))
 
 typedef struct MIiGXDmaParams {
-    int isBusy;
+    int is_busy;
     u32 dmaNo;
     u32 src;
     u32 length;
@@ -42,13 +42,13 @@ void MI_SendGXCommandAsync(u32 dmaNo, const void* src, u32 command_length, MIDma
         return;
     }
 
-    while (MIi_GXDmaParams.isBusy) {
+    while (MIi_GXDmaParams.is_busy) {
     }
 
     while (!((REG_GXSTAT & REG_G3X_GXSTAT_FIFO_MASK) >> REG_G3X_GXSTAT_FIFO_SHIFT & GX_FIFOSTAT_UNDERHALF)) {
     }
 
-    MIi_GXDmaParams.isBusy = 1;
+    MIi_GXDmaParams.is_busy = 1;
     MIi_GXDmaParams.dmaNo = dmaNo;
     MIi_GXDmaParams.src = (u32)src;
     MIi_GXDmaParams.length = command_length;
@@ -101,7 +101,7 @@ void MIi_DMACallback(void* arg)
     REG_GXSTAT = (MIi_GXDmaParams.fifo_cond << 30) | (REG_GXSTAT & ~GXSTAT_FIFO_COND_MASK);
     OS_SetIrqFunction(OS_IE_GXFIFO, MIi_GXDmaParams.fifo_func);
 
-    MIi_GXDmaParams.isBusy = 0;
+    MIi_GXDmaParams.is_busy = 0;
 
     MIi_CallCallback(MIi_GXDmaParams.callback, MIi_GXDmaParams.arg);
 }

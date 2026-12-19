@@ -202,6 +202,7 @@ def plan():
     asm_only = set()
     keep = set()
     types = set()
+    member, called = set(), set()
     for p in code_files():
         text = p.read_text(encoding="utf-8", errors="replace")
         sdk = is_sdk_file(p)
@@ -211,12 +212,19 @@ def plan():
             types.add(m.group(1) or m.group(2))
         for m in TEMPLATE_PARAM.finditer(text):
             types.add(m.group(1))
-        for kind, tok, in_asm, directive in tokens(text):
+        toks = [t for t in tokens(text) if t[0] not in ("nl",) and t[1].strip()]
+        for i, (kind, tok, in_asm, directive) in enumerate(toks):
             if kind != "id":
                 continue
-            if directive in ("include", "pragma"):
+            if directive == "include":
+                continue
+            if directive == "pragma":
                 keep.add(tok)
                 continue
+            if i and toks[i - 1][1] in (".", ">") and (toks[i - 1][1] == "." or toks[i - 2][1] == "-"):
+                member.add(tok)
+            if i + 1 < len(toks) and toks[i + 1][1] == "(":
+                called.add(tok)
             if in_asm:
                 asm_only.add(tok)
                 continue
@@ -240,6 +248,22 @@ def plan():
     by_target = collections.defaultdict(list)
     for a, b in mapping.items():
         by_target[b].append(a)
+    for b, srcs in list(by_target.items()):
+        if (len(srcs) != 1 or b not in seen or b in keep or b in mapping or imposed(b, romwords)
+                or seen[b] > seen[srcs[0]] or not re.match(r"^[a-z][a-z0-9_]*$", b)):
+            continue
+        if b in member:
+            options = ["m_" + b, "m_" + b + "_slot"]
+        elif b not in called:
+            options = [b + "_value"]
+        else:
+            continue
+        for moved in options:
+            if moved not in universe and moved not in by_target:
+                mapping[b] = moved
+                by_target[moved].append(b)
+                universe.discard(b)
+                break
     for b, srcs in by_target.items():
         if len(srcs) > 1 or b in universe or b in KEYWORDS or not re.match(r"^[A-Za-z_]\w*$", b):
             for a in srcs:

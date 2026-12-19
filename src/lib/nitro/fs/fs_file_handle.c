@@ -156,10 +156,12 @@ BOOL FS_ConvertPathToFileID(FSFileID* p_file_id, const char* path)
     return TRUE;
 }
 
-BOOL FS_OpenFileDirect(FSFile* p_file, FSArchive* p_arc, u32 image_top, u32 image_bottom, u32 file_index)
+BOOL FS_OpenFileDirect(
+        FSFile* p_file, FSArchive* p_arc, u32 image_top, u32 image_bottom, u32 file_index_value
+)
 {
     p_file->arc = p_arc;
-    p_file->arg.openfiledirect.index = file_index;
+    p_file->arg.openfiledirect.index = file_index_value;
     p_file->arg.openfiledirect.top = image_top;
     p_file->arg.openfiledirect.bottom = image_bottom;
 

@@ -47,7 +47,7 @@ Ov007SpriteGroup* Ov007SpriteGroup::create(int* layout, int extra_anims)
     while (i < *layout) {
         grp->items[i] = Ov007SpriteItem::create(layout[2]);
         Ov007SpriteItem* item = grp->items[i];
-        item->Reset();
+        item->reset();
         oam_node_add_child(grp->root, item->node);
         i++;
     }

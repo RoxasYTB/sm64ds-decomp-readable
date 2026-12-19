@@ -39,7 +39,7 @@ daDkk_c* da_dkk_c_class_init()
 int daDkk_c::init_resources()
 {
     m_file_table = &s_donkaku_file_table;
-    int r = Init();
+    int r = init();
     if (param1 & 1) {
         m_state = STATE_LAND_PAUSE;
     } else {
@@ -67,7 +67,7 @@ int daDkk_c::init_resources()
     return r;
 }
 
-int daDkk_c::Behavior()
+int daDkk_c::behavior()
 {
     switch (m_state) {
         case STATE_RISE:

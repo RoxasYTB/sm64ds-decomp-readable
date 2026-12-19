@@ -1565,16 +1565,16 @@ void dScMgBomroom_c::bomb_state_held(int idx)
         bomb_check_sorted(idx);
         bomb_check_wrong_pen(idx);
     } else {
-        int old_x = m_bombs[idx].x;
-        int old_y = m_bombs[idx].y;
+        int old_x_value = m_bombs[idx].x;
+        int old_y_value = m_bombs[idx].y;
         int cx, cy;
         u8 was;
         int t = g_active_player_slot;
 
         m_bombs[idx].x = (g_touch_info[t].x << 12) - m_bombs[idx].grab_x;
         m_bombs[idx].y = (g_touch_info[t].y << 12) - m_bombs[idx].grab_y;
-        cx = old_x >> 12;
-        cy = old_y >> 12;
+        cx = old_x_value >> 12;
+        cy = old_y_value >> 12;
 
         bomb_push_apart(idx);
 
@@ -2124,7 +2124,7 @@ void dScMgBomroom_c::start_round(int)
     set_bg0_offset(0, 0);
 }
 
-s32 dScMgBomroom_c::Render()
+s32 dScMgBomroom_c::render()
 {
     bomroom_draw_score();
     pen_gate_draw_all();
@@ -2138,7 +2138,7 @@ s32 dScMgBomroom_c::Render()
 }
 
 extern "C" pm_fv s_bomroom_round_state_table[];
-s32 dScMgBomroom_c::Behavior()
+s32 dScMgBomroom_c::behavior()
 {
     if (m_dispatch_delay != 0) {
         m_dispatch_delay--;

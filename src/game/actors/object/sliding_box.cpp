@@ -83,18 +83,18 @@ int daSlide_Box_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_ki_slide_box_model_file.Release();
-    g_ki_slide_box_collision_file.Release();
+    g_ki_slide_box_model_file.release();
+    g_ki_slide_box_collision_file.release();
     return 1;
 }
 
-int daSlide_Box_c::Render()
+int daSlide_Box_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daSlide_Box_c::Behavior()
+int daSlide_Box_c::behavior()
 {
     Vector3 normal;
 
@@ -172,7 +172,7 @@ int daSlide_Box_c::init_resources()
     KCLFile* clsn_file = dBgW_Kc::load_file(g_ki_slide_box_collision_file);
     m_mesh_collider.set_file((clsn_file), m_clsn_mat, MESH_SCALE, m_angle.y, s_slide_box_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_with_mesh_clsn.Init(this, CLSN_RADIUS, CLSN_RADIUS, 0, 0);
+    m_with_mesh_clsn.init(this, CLSN_RADIUS, CLSN_RADIUS, 0, 0);
     m_vert_accel = kGravity;
     m_terminal_velocity = TERMINAL_VELOCITY;
     m_ship = 0;

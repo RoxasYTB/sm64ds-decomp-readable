@@ -139,43 +139,43 @@ extern "C" void spl_manager_load_resources(Particle::Manager* manager, char* res
         if (definition->num_behaviors != 0) {
             definition->behaviors
                     = (SPLBehavior*)manager->allocator(definition->num_behaviors * sizeof(SPLBehavior));
-            SPLBehavior* behavior = definition->behaviors;
+            SPLBehavior* m_behavior_slot = definition->behaviors;
 
             if (flags.has_acceleration) {
-                behavior->object = resource + offset;
-                behavior->apply_func = spl_behavior_apply_gravity;
+                m_behavior_slot->object = resource + offset;
+                m_behavior_slot->apply_func = spl_behavior_apply_gravity;
                 offset += sizeof(SPLGravityBehavior);
-                behavior++;
+                m_behavior_slot++;
             }
             if (flags.has_jitter) {
-                behavior->object = resource + offset;
-                behavior->apply_func = spl_behavior_apply_random;
+                m_behavior_slot->object = resource + offset;
+                m_behavior_slot->apply_func = spl_behavior_apply_random;
                 offset += sizeof(SPLRandomBehavior);
-                behavior++;
+                m_behavior_slot++;
             }
             if (flags.has_converge) {
-                behavior->object = resource + offset;
-                behavior->apply_func = spl_behavior_apply_magnet;
+                m_behavior_slot->object = resource + offset;
+                m_behavior_slot->apply_func = spl_behavior_apply_magnet;
                 offset += sizeof(SPLMagnetBehavior);
-                behavior++;
+                m_behavior_slot++;
             }
             if (flags.has_turn) {
-                behavior->object = resource + offset;
-                behavior->apply_func = spl_behavior_apply_spin;
+                m_behavior_slot->object = resource + offset;
+                m_behavior_slot->apply_func = spl_behavior_apply_spin;
                 offset += sizeof(SPLSpinBehavior);
-                behavior++;
+                m_behavior_slot++;
             }
             if (flags.has_limit_plane) {
-                behavior->object = resource + offset;
-                behavior->apply_func = spl_behavior_apply_collision_plane;
+                m_behavior_slot->object = resource + offset;
+                m_behavior_slot->apply_func = spl_behavior_apply_collision_plane;
                 offset += sizeof(SPLCollisionPlaneBehavior);
-                behavior++;
+                m_behavior_slot++;
             }
             if (flags.has_radius_converge) {
-                behavior->object = resource + offset;
-                behavior->apply_func = spl_behavior_apply_convergence;
+                m_behavior_slot->object = resource + offset;
+                m_behavior_slot->apply_func = spl_behavior_apply_convergence;
                 offset += sizeof(SPLConvergenceBehavior);
-                behavior++;
+                m_behavior_slot++;
             }
         } else {
             definition->behaviors = 0;

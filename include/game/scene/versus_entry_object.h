@@ -90,10 +90,10 @@ struct UnknownVsPlayer {
     void start_run_off_stage();
     int is_at_exit();
     void restore_bone_translations();
-    void Render();
+    void render();
 
-    void Behavior();
-    int Init(unsigned char kind, unsigned char playerNo, int x);
+    void behavior();
+    int init(unsigned char kind, unsigned char playerNo, int x);
 };
 
 typedef char UnknownVsPlayerSizeMustBe0x158[sizeof(UnknownVsPlayer) == 0x158 ? 1 : -1];
@@ -121,8 +121,8 @@ struct dEntObj_c : dBase_c {
     virtual ~dEntObj_c();
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
 
     void send_players_to_exits();
     void stop_select_anim();

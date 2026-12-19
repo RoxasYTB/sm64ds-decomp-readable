@@ -36,11 +36,11 @@ struct daC_Jugem_c : dEnemyBase_c {
 
     virtual ~daC_Jugem_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     int set_state(state_fn* record);
 

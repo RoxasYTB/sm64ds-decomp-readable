@@ -333,7 +333,7 @@ int daObjHatenaBlock_c::init_resources()
     return 1;
 }
 
-int daObjHatenaBlock_c::Behavior()
+int daObjHatenaBlock_c::behavior()
 {
     call_state_update();
     if (m_state != STATE_POPPED) {
@@ -350,7 +350,7 @@ int daObjHatenaBlock_c::Behavior()
             m_mesh_collider.disable();
         }
     } else if ((g_save_block.file.flags1 & SAVE_FLAGS1_BIT31) == 0 && is_actor_id(this, ACTOR_HATENA_BLOCK)) {
-        m_anm_model.Advance();
+        m_anm_model.advance();
         if (m_mesh_collider.is_enabled() != 0) {
             m_mesh_collider.disable();
         }
@@ -368,13 +368,13 @@ int daObjHatenaBlock_c::Behavior()
     return 1;
 }
 
-int daObjHatenaBlock_c::Render()
+int daObjHatenaBlock_c::render()
 {
     if (m_state != STATE_POPPED) {
         if ((g_save_block.file.flags1 & SAVE_FLAGS1_BIT31) == 0 && is_actor_id(this, ACTOR_HATENA_BLOCK))
-            m_anm_model.Render(0);
+            m_anm_model.render(0);
         else
-            m_model.Render(&m_scale);
+            m_model.render(&m_scale);
     }
     return 1;
 }
@@ -385,7 +385,7 @@ int daObjHatenaBlock_c::cleanup_resources()
         m_mesh_collider.disable();
 
     if (is_actor_id(this, ACTOR_VS_ITEM_BLOCK))
-        g_feather_model_file.Release();
+        g_feather_model_file.release();
 
     if (is_actor_id(this, ACTOR_HATENA_BLOCK) || is_actor_id(this, ACTOR_ITEM_BLOCK)) {
         switch (m_content_type) {
@@ -393,58 +393,58 @@ int daObjHatenaBlock_c::cleanup_resources()
                 untrack_star(m_star_tracked);
                 break;
             case CONTENT_SHELL:
-                g_shell_green_model_file.Release();
+                g_shell_green_model_file.release();
                 break;
             case CONTENT_ONEUP:
-                g_one_up_mushroom_model_file.Release();
+                g_one_up_mushroom_model_file.release();
                 break;
             case CONTENT_SCALEUP_KINOKO:
-                g_scale_up_kinoko_model_file.Release();
+                g_scale_up_kinoko_model_file.release();
                 break;
             case CONTENT_POWER_UP_7:
-                g_p_flower_open_model_file.Release();
-                g_p_flower_close_model_file.Release();
-                g_bombhei_model_file.Release();
+                g_p_flower_open_model_file.release();
+                g_p_flower_close_model_file.release();
+                g_bombhei_model_file.release();
                 break;
             case CONTENT_POWER_UP_5:
-                g_feather_model_file.Release();
-                g_p_flower_open_model_file.Release();
-                g_p_flower_close_model_file.Release();
+                g_feather_model_file.release();
+                g_p_flower_open_model_file.release();
+                g_p_flower_close_model_file.release();
                 break;
             case CONTENT_POWER_UP_6:
-                g_p_flower_open_model_file.Release();
-                g_p_flower_close_model_file.Release();
+                g_p_flower_open_model_file.release();
+                g_p_flower_close_model_file.release();
                 break;
         }
     }
 
     switch (actorID - ACTOR_HATENA_BLOCK) {
         case BLOCK_KIND_HATENA:
-            g_hatena_box_model_file.Release();
-            g_hatena_karabox_model_file.Release();
-            g_hatena_karabox_animation_file.Release();
-            g_bombhei_model_file.Release();
+            g_hatena_box_model_file.release();
+            g_hatena_karabox_model_file.release();
+            g_hatena_karabox_animation_file.release();
+            g_bombhei_model_file.release();
             break;
         case BLOCK_KIND_ITEM:
         case BLOCK_KIND_VS_ITEM:
-            g_obj_hatena_y_box_model_file.Release();
+            g_obj_hatena_y_box_model_file.release();
             break;
         case BLOCK_KIND_CAP_M:
-            g_obj_cap_box_m_model_file.Release();
-            g_mario_cap_model_file.Release();
-            g_bombhei_model_file.Release();
+            g_obj_cap_box_m_model_file.release();
+            g_mario_cap_model_file.release();
+            g_bombhei_model_file.release();
             break;
         case BLOCK_KIND_CAP_L:
-            g_obj_cap_box_l_model_file.Release();
-            g_luigi_cap_model_file.Release();
-            g_bombhei_model_file.Release();
+            g_obj_cap_box_l_model_file.release();
+            g_luigi_cap_model_file.release();
+            g_bombhei_model_file.release();
             break;
         case BLOCK_KIND_CAP_W:
-            g_obj_cap_box_w_model_file.Release();
-            g_wario_cap_model_file.Release();
-            g_bombhei_model_file.Release();
+            g_obj_cap_box_w_model_file.release();
+            g_wario_cap_model_file.release();
+            g_bombhei_model_file.release();
     }
-    g_hatena_box_collision_file.Release();
+    g_hatena_box_collision_file.release();
     return 1;
 }
 
@@ -500,7 +500,7 @@ void daObjHatenaBlock_c::update_mesh_collider()
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_pos.y + m_bounce_y_offs;
     m_clsn_mat.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 void daObjHatenaBlock_c::call_state_update()

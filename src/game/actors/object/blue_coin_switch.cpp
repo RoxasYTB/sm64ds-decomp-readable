@@ -98,7 +98,7 @@ int daObjBC_Switch_c::init_resources()
     return 1;
 }
 
-s32 daObjBC_Switch_c::Behavior()
+s32 daObjBC_Switch_c::behavior()
 {
     u16 t;
 
@@ -143,10 +143,10 @@ s32 daObjBC_Switch_c::Behavior()
     return 1;
 }
 
-int daObjBC_Switch_c::Render()
+int daObjBC_Switch_c::render()
 {
     if (m_pos.y > m_stop_pos_y)
-        m_model.Render(0);
+        m_model.render(0);
     return 1;
 }
 
@@ -154,8 +154,8 @@ int daObjBC_Switch_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    da_obj_bc_switch_c_model_file.Release();
-    da_obj_bc_switch_c_clsn_file.Release();
+    da_obj_bc_switch_c_model_file.release();
+    da_obj_bc_switch_c_clsn_file.release();
     return 1;
 }
 

@@ -13,7 +13,7 @@ struct dCcPos_c : dCc_c {
 
     dCcPos_c();
 
-    void Init(const Vector3& pos, fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
+    void init(const Vector3& pos, fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
 };
 
 typedef char DCcPosCSizeMustBe0x3c[sizeof(dCcPos_c) == 0x3c ? 1 : -1];

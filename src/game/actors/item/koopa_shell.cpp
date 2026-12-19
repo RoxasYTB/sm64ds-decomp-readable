@@ -71,7 +71,7 @@ s32 daShl_c::init_resources()
         return 0;
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    md_cc_c.Init(this, FX32_CONST(60), FX32_CONST(70), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, SHL_VULN_FLAGS);
+    md_cc_c.init(this, FX32_CONST(60), FX32_CONST(70), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, SHL_VULN_FLAGS);
     m_spawn_pos.x = m_pos.x;
     m_spawn_pos.y = m_pos.y;
     m_spawn_pos.z = m_pos.z;
@@ -79,7 +79,7 @@ s32 daShl_c::init_resources()
     m_terminal_velocity = -FX32_CONST(50);
     m_state_timer = SHL_INIT_RESOURCES_STATE_TIMER_FRAMES;
     m_carrier = 0;
-    m_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
+    m_mesh_clsn.init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     m_mesh_clsn.start_detecting_water();
     set_state(&s_shell_idle_state);
     m_particle_handle_3d_4 = 0;
@@ -89,7 +89,7 @@ s32 daShl_c::init_resources()
     return 1;
 }
 
-s32 daShl_c::Behavior()
+s32 daShl_c::behavior()
 {
     if (this->update_kill_by_wall_or_ground(&m_mesh_clsn, &m_model, SHL_DEATH_FLAGS_COIN_AND_TRACK) != 0)
         return 1;
@@ -161,7 +161,7 @@ s32 daShl_c::Behavior()
     return 1;
 }
 
-s32 daShl_c::Render()
+s32 daShl_c::render()
 {
     int b = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (b != 0)
@@ -173,7 +173,7 @@ s32 daShl_c::Render()
                 return 1;
         }
     }
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -182,7 +182,7 @@ void daShl_c::on_pending_destroy()
 
 s32 daShl_c::cleanup_resources()
 {
-    s_shl_model_files[m_model_index]->Release();
+    s_shl_model_files[m_model_index]->release();
     return 1;
 }
 
@@ -219,7 +219,7 @@ int daShl_c::st_sliding_init()
     m_angle.y = m_prev_angle.y;
     m_horz_speed = FX32_CONST(30);
     m_vert_accel = -FX32_CONST(2);
-    md_cc_c2.Init(this, FX32_CONST(40), FX32_CONST(60), DCC_CHAR_MOVEMENT | DCC_EGG | DCC_COLLECTABLE, 0);
+    md_cc_c2.init(this, FX32_CONST(40), FX32_CONST(60), DCC_CHAR_MOVEMENT | DCC_EGG | DCC_COLLECTABLE, 0);
     return 1;
 }
 
@@ -233,7 +233,7 @@ int daShl_c::st_sliding_main()
 
 int daShl_c::st_ridden_init()
 {
-    md_cc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+    md_cc_c.init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     m_flags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
     m_despawn_timer = SHL_ST_RIDDEN_INIT_DESPAWN_TIMER_FRAMES;
     return 1;
@@ -289,8 +289,8 @@ int daShl_c::on_kicked(dActor_c* kicker)
 
 void daShl_c::update_model_and_shadow()
 {
-    int carried = (m_flags & ACTOR_FLAG_CARRIED) != 0;
-    if (carried) {
+    int carried_value = (m_flags & ACTOR_FLAG_CARRIED) != 0;
+    if (carried_value) {
         Vector3 offset;
         offset.x = FX32_CONST(30);
         offset.y = -FX32_CONST(30);
@@ -368,7 +368,7 @@ void daShl_c::handle_player_touch()
         v1.x = m_pos.x;
         v1.y = m_pos.y;
         v1.z = m_pos.z;
-        player->Hurt(v1, 1, FX32_CONST(12), 1, 0, 1);
+        player->hurt(v1, 1, FX32_CONST(12), 1, 0, 1);
         return;
     }
 
@@ -376,7 +376,7 @@ void daShl_c::handle_player_touch()
         v2.x = m_pos.x;
         v2.y = m_pos.y;
         v2.z = m_pos.z;
-        player->Hurt(v2, 1, FX32_CONST(12), 1, 0, 1);
+        player->hurt(v2, 1, FX32_CONST(12), 1, 0, 1);
         return;
     }
 

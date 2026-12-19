@@ -42,7 +42,7 @@ int daDonketu_c::init_resources()
     return init_resources_common();
 }
 
-int daDonketu_c::Behavior()
+int daDonketu_c::behavior()
 {
     int outcome = update_kill_by_invincible_char(m_with_mesh_clsn, m_anm_model, DONKETU_KILL_MODE);
     if (outcome != 0) {

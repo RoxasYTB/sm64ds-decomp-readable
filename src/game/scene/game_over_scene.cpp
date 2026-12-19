@@ -299,7 +299,7 @@ s32 dScGameOver_c::cleanup_resources()
     return 1;
 }
 
-s32 dScGameOver_c::Behavior()
+s32 dScGameOver_c::behavior()
 {
     if (g_scene_fader->is_at_start() != 0) {
         update_intro();
@@ -361,11 +361,11 @@ s32 dScGameOver_c::Behavior()
     return 1;
 }
 
-s32 dScGameOver_c::Render()
+s32 dScGameOver_c::render()
 {
     int i;
     for (i = 0; i < GAME_OVER_NUM_GLYPHS; i++) {
-        g_oam::Render(
+        g_oam::render(
                 0,
                 s_game_over_glyph_templates[i],
                 m_glyph_x[i],

@@ -57,9 +57,9 @@ struct TrmpItem {
     void project_on_line(TrampolineObjectCallbacks* jumper, Vector2* current, Vector2* previous);
     void update_matrix();
     void Update();
-    void Init(const VecFx32* pos, const Vector3* normal, int item_type, short motion);
+    void init(const VecFx32* pos, const Vector3* normal, int item_type, short motion);
     void hide();
-    void Load();
+    void load();
 
     static void update_with_jumper(TrampolineObjectCallbacks* jumper, int arg);
     static void update_matrices_all();

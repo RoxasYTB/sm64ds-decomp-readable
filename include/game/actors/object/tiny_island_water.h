@@ -17,10 +17,10 @@ struct daObjTtWater_c : dBgActor_c {
 
     virtual ~daObjTtWater_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 };
 
 typedef char DaObjTtWaterCSizeMustBe0x340[sizeof(daObjTtWater_c) == 0x340 ? 1 : -1];

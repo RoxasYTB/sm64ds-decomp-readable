@@ -17,10 +17,10 @@ struct daObjCannonShutter_c : dBgActor_c {
     virtual ~daObjCannonShutter_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
     void start_opening();
 };
 

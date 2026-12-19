@@ -39,7 +39,7 @@ extern "C" SpawnInfo<daObjKinokoTag_c> g_profile_kinoko_create_tag
 
 s32 daObjKinokoTag_c::init_resources()
 {
-    m_moving_cylinder_clsn.Init(
+    m_moving_cylinder_clsn.init(
             this, FX32_CONST(300), FX32_CONST(50), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_GROUND_POUND
     );
     m_group_id = param1;
@@ -52,7 +52,7 @@ static inline int is_actor_id(dActor_c* actor, int id)
     return actor->actorID == id;
 }
 
-s32 daObjKinokoTag_c::Behavior()
+s32 daObjKinokoTag_c::behavior()
 {
     dActor_c* other;
     if (is_actor_id(this, ACTOR_KINOKO_TAG)) {
@@ -98,7 +98,7 @@ s32 daObjKinokoTag_c::Behavior()
 
 s32 daObjKinokoTag_c::cleanup_resources()
 {
-    g_scale_up_kinoko_model_file.Release();
+    g_scale_up_kinoko_model_file.release();
     return 1;
 }
 

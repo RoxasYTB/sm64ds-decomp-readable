@@ -47,7 +47,7 @@ int daObjC1Hikari_c::init_resources()
     if (g_save_block.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED)
         return 0;
     m_model.set_file((BMDFile*)g_c1_hikari_model_file.file_ptr, 1, OBJ_C1_HIKARI_C1_HIKARI_POLYGON_ID);
-    m_cylinder.Init(
+    m_cylinder.init(
             this,
             m_pos,
             FX32_CONST(240),
@@ -64,7 +64,7 @@ static inline int is_player_actor(dActor_c* actor)
     return actor->actorID == ACTOR_PLAYER;
 }
 
-int daObjC1Hikari_c::Behavior()
+int daObjC1Hikari_c::behavior()
 {
     Vector3 v_in, v_mid;
     Vector3 v_res;
@@ -141,15 +141,15 @@ int daObjC1Hikari_c::Behavior()
     return 1;
 }
 
-int daObjC1Hikari_c::Render()
+int daObjC1Hikari_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 int daObjC1Hikari_c::cleanup_resources()
 {
-    g_c1_hikari_model_file.Release();
+    g_c1_hikari_model_file.release();
     return 1;
 }
 

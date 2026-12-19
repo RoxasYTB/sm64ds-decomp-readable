@@ -6,5 +6,5 @@ void model_render(Ov007Model* model)
 {
     if (model->visible == 0)
         return;
-    model->model->Render(&model->matrix, &model->scale);
+    model->model->render(&model->matrix, &model->scale);
 }

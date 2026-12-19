@@ -78,7 +78,7 @@ int daObjClock_c::init_resources()
     return 1;
 }
 
-int daObjClock_c::Behavior()
+int daObjClock_c::behavior()
 {
     if (g_next_sublevel <= 0) {
         m_angle.z += s_clock_hand_speeds[m_hand_index];
@@ -99,15 +99,15 @@ int daObjClock_c::Behavior()
     return 1;
 }
 
-int daObjClock_c::Render()
+int daObjClock_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 int daObjClock_c::cleanup_resources()
 {
-    s_clock_hand_model_files[m_hand_index]->Release();
+    s_clock_hand_model_files[m_hand_index]->release();
     return 1;
 }
 

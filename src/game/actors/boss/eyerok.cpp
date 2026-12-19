@@ -214,7 +214,7 @@ typedef int (daIwante_c::*eyerok_pmf)();
 
 struct EyerokState {
     eyerok_pmf enter;
-    eyerok_pmf run;
+    eyerok_pmf m_run;
 };
 struct CLPSBlock;
 
@@ -710,7 +710,7 @@ int daIwante_c::hand_defeat_execute()
     if (((unsigned int)(m_blend_anm_model.curr_frame << 4) >> 0x10) > IWANTE_DEFEAT_STOP_FRAME) {
         m_horz_speed = 0;
     }
-    if (m_blend_anm_model.Finished() != 0) {
+    if (m_blend_anm_model.finished() != 0) {
         Particle::System::new_simple(PTCL_EYEROK_DEFEAT_A, m_pos.x, m_pos.y, m_pos.z);
         Particle::System::new_simple(PTCL_EYEROK_DEFEAT_B, m_pos.x, m_pos.y, m_pos.z);
         {
@@ -818,7 +818,7 @@ int daIwante_c::hand_pattern9_execute()
             break;
 
         case P9_STEP_RESTORE_COLLISION:
-            if (m_blend_anm_model.Finished() != 0) {
+            if (m_blend_anm_model.finished() != 0) {
                 if (m_mesh_collider2.is_enabled() != 0)
                     m_mesh_collider2.disable();
                 if (m_part_idx == PART_HAND_1)
@@ -846,7 +846,7 @@ int daIwante_c::hand_pattern9_execute()
             break;
 
         case P9_STEP_HIT:
-            if (m_blend_anm_model.Finished() != 0) {
+            if (m_blend_anm_model.finished() != 0) {
                 end_vulnerable();
                 m_sub_state = P9_STEP_RESTORE_COLLISION;
             }
@@ -1125,13 +1125,13 @@ int daIwante_c::hand_pattern7_execute()
             }
             break;
         case P7_STEP_HIT:
-            if (m_blend_anm_model.Finished() != 0) {
+            if (m_blend_anm_model.finished() != 0) {
                 end_vulnerable();
                 m_sub_state = P7_STEP_RESTORE;
             }
             break;
         case P7_STEP_RESTORE:
-            if (m_blend_anm_model.Finished() != 0) {
+            if (m_blend_anm_model.finished() != 0) {
                 set_rest_hit_volume();
                 if (m_mesh_collider2.is_enabled() != 0)
                     m_mesh_collider2.disable();
@@ -1290,13 +1290,13 @@ int daIwante_c::hand_pattern6_execute()
             }
             break;
         case P6_STEP_HIT:
-            if (m_blend_anm_model.Finished() != 0) {
+            if (m_blend_anm_model.finished() != 0) {
                 end_vulnerable();
                 m_sub_state = P6_STEP_RESTORE;
             }
             break;
         case P6_STEP_RESTORE:
-            if (m_blend_anm_model.Finished() != 0) {
+            if (m_blend_anm_model.finished() != 0) {
                 set_rest_hit_volume();
                 if (m_mesh_collider2.is_enabled() != 0)
                     m_mesh_collider2.disable();
@@ -1420,14 +1420,14 @@ int daIwante_c::hand_pattern5_execute()
             break;
 
         case P5_STEP_HIT:
-            if (m_blend_anm_model.Finished() == 0)
+            if (m_blend_anm_model.finished() == 0)
                 break;
             end_vulnerable();
             m_sub_state = P5_STEP_RESTORE;
             break;
 
         case P5_STEP_RESTORE:
-            if (m_blend_anm_model.Finished() == 0)
+            if (m_blend_anm_model.finished() == 0)
                 break;
             set_rest_hit_volume();
             if (m_mesh_collider2.is_enabled() != 0)
@@ -1573,7 +1573,7 @@ int daIwante_c::hand_rise_execute()
     }
 
     if (m_vert_accel == 0 && vec3_horz_dist(&m_pos, &m_rest_pos) <= FX32_CONST(20)
-        && m_blend_anm_model.Finished()) {
+        && m_blend_anm_model.finished()) {
         m_mesh_collider2.Enable(this);
         s_hands_ready |= m_part_idx;
         set_state(&s_hand_waiting_state);
@@ -2011,7 +2011,7 @@ void daIwante_c::update_collision_matrix()
     m_clsn_mat2.t.x = m_pos.x;
     m_clsn_mat2.t.y = m_pos.y;
     m_clsn_mat2.t.z = m_pos.z;
-    m_mesh_collider2.Transform(m_clsn_mat2, m_angle.y);
+    m_mesh_collider2.transform(m_clsn_mat2, m_angle.y);
 }
 
 void daIwante_c::update_model_matrices()
@@ -2052,28 +2052,28 @@ int daIwante_c::cleanup_resources()
     if (m_mesh_collider2.is_enabled())
         m_mesh_collider2.disable();
     if (m_part_idx == PART_MAIN) {
-        g_iwante_dummy_model_file.Release();
-        g_iwante_rhand_model_file.Release();
-        g_iwante_lhand_model_file.Release();
-        g_iwante_close_r_texture_sequence_file.Release();
-        g_iwante_open_r_texture_sequence_file.Release();
-        g_iwante_close_l_texture_sequence_file.Release();
-        g_iwante_open_l_texture_sequence_file.Release();
-        g_iwante_damage_l_animation_file.Release();
-        g_iwante_damage_r_animation_file.Release();
-        g_iwante_dead_l_animation_file.Release();
-        g_iwante_dead_r_animation_file.Release();
-        g_iwante_wait_end_l_animation_file.Release();
-        g_iwante_wait_end_r_animation_file.Release();
-        g_iwante_wait_l_animation_file.Release();
-        g_iwante_wait_r_animation_file.Release();
-        g_iwante_wake_up_l_animation_file.Release();
-        g_iwante_wake_up_r_animation_file.Release();
-        g_iwante_collision_file.Release();
-        g_iwante_move_l_collision_file.Release();
-        g_iwante_move_r_collision_file.Release();
-        g_iwante_wait_l_collision_file.Release();
-        g_iwante_wait_r_collision_file.Release();
+        g_iwante_dummy_model_file.release();
+        g_iwante_rhand_model_file.release();
+        g_iwante_lhand_model_file.release();
+        g_iwante_close_r_texture_sequence_file.release();
+        g_iwante_open_r_texture_sequence_file.release();
+        g_iwante_close_l_texture_sequence_file.release();
+        g_iwante_open_l_texture_sequence_file.release();
+        g_iwante_damage_l_animation_file.release();
+        g_iwante_damage_r_animation_file.release();
+        g_iwante_dead_l_animation_file.release();
+        g_iwante_dead_r_animation_file.release();
+        g_iwante_wait_end_l_animation_file.release();
+        g_iwante_wait_end_r_animation_file.release();
+        g_iwante_wait_l_animation_file.release();
+        g_iwante_wait_r_animation_file.release();
+        g_iwante_wake_up_l_animation_file.release();
+        g_iwante_wake_up_r_animation_file.release();
+        g_iwante_collision_file.release();
+        g_iwante_move_l_collision_file.release();
+        g_iwante_move_r_collision_file.release();
+        g_iwante_wait_l_collision_file.release();
+        g_iwante_wait_r_collision_file.release();
     }
     return 1;
 }
@@ -2081,18 +2081,18 @@ int daIwante_c::cleanup_resources()
 void daIwante_c::on_pending_destroy()
 { }
 
-int daIwante_c::Render()
+int daIwante_c::render()
 {
     if (m_part_idx == PART_MAIN) {
         if (s_fight_phase == PHASE_DORMANT) {
-            m_model2.Render(0);
+            m_model2.render(0);
         }
         return 1;
     }
     if (s_fight_phase == PHASE_DORMANT)
         return 1;
     m_texture_sequence.dExtAnmTexPat_c::Update(m_blend_anm_model.data);
-    m_blend_anm_model.Render(0);
+    m_blend_anm_model.render(0);
     return 1;
 }
 
@@ -2101,13 +2101,13 @@ static inline u32 new_dust(u32 handle, u32 id, const Vector3& pos)
     return Particle::System::New(handle, id, pos.x, pos.y, pos.z, 0, 0);
 }
 
-int daIwante_c::Behavior()
+int daIwante_c::behavior()
 {
     dec_if_above0_short(&m_timer1);
     dec_if_above0_short(&m_timer2);
 
-    if (m_state->run)
-        (this->*m_state->run)();
+    if (m_state->m_run)
+        (this->*m_state->m_run)();
 
     if (m_dust_counter != 0) {
         if ((m_dust_counter & 1) == 0) {
@@ -2198,8 +2198,8 @@ int daIwante_c::Behavior()
             update_collision_matrix();
         md_cc_ac_pos_c.clear();
         md_cc_ac_pos_c.dCc_c::Update();
-        m_blend_anm_model.Advance();
-        m_texture_sequence.Advance();
+        m_blend_anm_model.advance();
+        m_texture_sequence.advance();
     }
     return 1;
 }
@@ -2273,7 +2273,7 @@ int daIwante_c::init_resources()
         w.x = s_hand_hit_volume_offset[0];
         w.y = s_hand_hit_volume_offset[1];
         w.z = s_hand_hit_volume_offset[2];
-        md_cc_ac_pos_c.Init(this, w, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+        md_cc_ac_pos_c.init(this, w, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     }
 
     for (int i = 0; i < IWANTE_NUM_DUST_PUFFS; i++) {

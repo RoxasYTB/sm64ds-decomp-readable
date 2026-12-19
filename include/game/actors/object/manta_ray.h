@@ -31,11 +31,11 @@ struct daManta_c : dEnemyBase_c {
 
     virtual ~daManta_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     void hurt_touching_player();
     int execute_swim();

@@ -28,10 +28,10 @@ struct daObjBlockL_c : dBgActor_c {
 
     virtual void kill();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void notify_linked_actor();
     bool has_nonzero_angle_x();

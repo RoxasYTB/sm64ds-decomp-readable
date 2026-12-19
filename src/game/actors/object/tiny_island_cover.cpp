@@ -38,18 +38,18 @@ s32 daObjTtFuta_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_tt_obj_futa_model_file.Release();
-    g_tt_obj_futa_collision_file.Release();
+    g_tt_obj_futa_model_file.release();
+    g_tt_obj_futa_collision_file.release();
     return 1;
 }
 
-s32 daObjTtFuta_c::Render()
+s32 daObjTtFuta_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daObjTtFuta_c::Behavior()
+s32 daObjTtFuta_c::behavior()
 {
     is_clsn_in_range(0, 0);
     return 1;

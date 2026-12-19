@@ -8,7 +8,7 @@ struct dMgPsOpt_c {
         TouchIcon_c();
         ~TouchIcon_c();
 
-        void Render();
+        void render();
     };
 
     TouchIcon_c m_icons[8];

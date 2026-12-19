@@ -12,11 +12,11 @@
 struct daPly_c;
 
 struct daKinopio_c : dActor_c {
-    typedef void (daKinopio_c::*StateFunc)();
+    typedef void (daKinopio_c::*state_func)();
 
     struct State {
-        StateFunc init;
-        StateFunc main;
+        state_func m_init_slot;
+        state_func main;
         const char* name;
     };
 
@@ -44,8 +44,8 @@ struct daKinopio_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
 
     int get_message_id();
     void st_talk_main();

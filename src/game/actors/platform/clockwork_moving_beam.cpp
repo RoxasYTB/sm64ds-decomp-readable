@@ -63,18 +63,18 @@ int daObjCtMecha09_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    g_ct_mecha_obj09_model_file.Release();
-    g_ct_mecha_obj09_collision_file.Release();
+    g_ct_mecha_obj09_model_file.release();
+    g_ct_mecha_obj09_collision_file.release();
     return 1;
 }
 
-int daObjCtMecha09_c::Render()
+int daObjCtMecha09_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjCtMecha09_c::Behavior()
+int daObjCtMecha09_c::behavior()
 {
     u8 setting = g_level_entry_band;
     m_speed.y = m_direction * s_ttc_elevator_speeds[setting];

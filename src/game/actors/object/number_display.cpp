@@ -85,7 +85,7 @@ s32 daObjNumber_c::init_resources()
     return 1;
 }
 
-s32 daObjNumber_c::Behavior()
+s32 daObjNumber_c::behavior()
 {
     Vector3 pos;
 
@@ -128,7 +128,7 @@ s32 daObjNumber_c::Behavior()
     return 1;
 }
 
-s32 daObjNumber_c::Render()
+s32 daObjNumber_c::render()
 {
     if (g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) {
         daStar_c* a = 0;
@@ -148,18 +148,18 @@ s32 daObjNumber_c::Render()
     }
 
     m_texture_sequence.Update(m_model.data);
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 s32 daObjNumber_c::cleanup_resources()
 {
     if (param1 & OBJ_NUMBER_SILVER_PARAM) {
-        g_silver_number_model_file.Release();
-        g_s_number_texture_sequence_file.Release();
+        g_silver_number_model_file.release();
+        g_s_number_texture_sequence_file.release();
     } else {
-        g_number_model_file.Release();
-        g_number_texture_sequence_file.Release();
+        g_number_model_file.release();
+        g_number_texture_sequence_file.release();
     }
     return 1;
 }

@@ -78,7 +78,7 @@ int daObjFlamethrower_c::init_resources()
         }
         {
             short segment_size = s_flamethrower_segment_scales[i];
-            m_colliders[i].Init(
+            m_colliders[i].init(
                     m_flame_positions[i], segment_size * RADIUS_MUL, segment_size * HEIGHT_MUL, CLSN_FLAGS, 0
             );
         }
@@ -86,7 +86,7 @@ int daObjFlamethrower_c::init_resources()
     return 1;
 }
 
-int daObjFlamethrower_c::Behavior()
+int daObjFlamethrower_c::behavior()
 {
     int count;
     int i;

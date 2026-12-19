@@ -115,7 +115,7 @@ s32 daObjBk_Dossunbar_c::init_resources()
     return 1;
 }
 
-s32 daObjBk_Dossunbar_c::Behavior()
+s32 daObjBk_Dossunbar_c::behavior()
 {
     (this->*(s_bk_dossunbar_execute_states[m_state].handler))();
     update_model_pos_and_rot_y();
@@ -124,9 +124,9 @@ s32 daObjBk_Dossunbar_c::Behavior()
     return 1;
 }
 
-s32 daObjBk_Dossunbar_c::Render()
+s32 daObjBk_Dossunbar_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -134,9 +134,9 @@ s32 daObjBk_Dossunbar_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    (*(SharedFilePtr**)((char*)&s_bk_dossunbar_files + m_variant * OBJ_BK_DOSSUNBAR_FILES_STRIDE))->Release();
+    (*(SharedFilePtr**)((char*)&s_bk_dossunbar_files + m_variant * OBJ_BK_DOSSUNBAR_FILES_STRIDE))->release();
     (*(SharedFilePtr**)((char*)&s_bk_dossunbar_files[1] + m_variant * OBJ_BK_DOSSUNBAR_FILES_STRIDE))
-            ->Release();
+            ->release();
     return 1;
 }
 

@@ -13,11 +13,11 @@ struct dExtBlendAnmModel_c : dExtAnmModel_c {
     virtual int do_set_file(char* file, int a, int b);
     virtual void update_verts();
     virtual void virtual10(Matrix4x3& mat);
-    virtual void Render(const VecFx32* scale);
+    virtual void render(const VecFx32* scale);
     virtual void virtual18(u32 mat, const Vector3* scale);
 
     dExtBlendAnmModel_c();
-    void Advance();
+    void advance();
     void set_anim(BCAFile& anim_file, int num_blend_frames, int flags, fx32 speed, u16 start_frame);
     int init_blend_buffer(char*);
 };

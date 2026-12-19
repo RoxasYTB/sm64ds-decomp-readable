@@ -17,7 +17,7 @@ struct daESwitch_c : dActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
+    virtual s32 behavior();
 };
 
 typedef char EnemySwitchTagSizeMustBe0x110[sizeof(daESwitch_c) == 0x110 ? 1 : -1];

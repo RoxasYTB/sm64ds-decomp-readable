@@ -562,7 +562,7 @@ void dScMgHanachan_c::Wiggler::draw_target()
         px = pos.y >> 12;
         py = pos.x >> 12;
         a2i = get_flag(i);
-        g_oam::Render(0, s_wiggler_sprites[a2i], py, px, res, -1, FX32_ONE, (u16)rot);
+        g_oam::render(0, s_wiggler_sprites[a2i], py, px, res, -1, FX32_ONE, (u16)rot);
         if (i == 0) {
             if (bloom != 0) {
                 if (is_star_visible() != 0) {
@@ -571,7 +571,7 @@ void dScMgHanachan_c::Wiggler::draw_target()
                     vb.rotate(rot);
                     vb.x = vb.x + pos.x;
                     vb.y = vb.y + pos.y;
-                    g_oam::Render(
+                    g_oam::render(
                             0,
                             s_hana_wiggler_target_sprites[0],
                             vb.x >> 12,
@@ -642,7 +642,7 @@ void dScMgHanachan_c::Wiggler::draw_field()
         t.res = get_frame(i);
         px = s.pos.y >> 12;
         py = s.pos.x >> 12;
-        g_oam::Render(
+        g_oam::render(
                 1,
                 s_wiggler_sprites[(a2i = get_flag(i), (t.urot = (unsigned short)rot), a2i)],
                 py,
@@ -667,7 +667,7 @@ void dScMgHanachan_c::Wiggler::draw_field()
                     scale = FX32_CONST(1.0);
                 else
                     scale = FX_Inv((FX_SinIdx((unsigned short)sway >> 4) >> 2) + WIGGLER_TARGET_PULSE_BASE);
-                g_oam::Render(
+                g_oam::render(
                         1,
                         s_hana_wiggler_target_sprites[fp2],
                         s.vb.x >> 12,
@@ -689,7 +689,7 @@ void dScMgHanachan_c::Wiggler::draw_field()
                     s.vc.rotate(rot);
                     s.vc.x += s.pos.x;
                     s.vc.y += s.pos.y;
-                    g_oam::Render(
+                    g_oam::render(
                             1,
                             s_hana_wiggler_field_sprites[idx],
                             s.vc.x >> 12,
@@ -1638,7 +1638,7 @@ s32 dScMgHanachan_c::cleanup_resources()
     return 1;
 }
 
-s32 dScMgHanachan_c::Render()
+s32 dScMgHanachan_c::render()
 {
     draw_score_tally(HANA_TALLY_X, HANA_TALLY_Y, 1);
     hana_popup_draw_all();
@@ -1672,7 +1672,7 @@ s32 dScMgHanachan_c::Render()
     return 1;
 }
 
-s32 dScMgHanachan_c::Behavior()
+s32 dScMgHanachan_c::behavior()
 {
     s_hana_spin_angle[0] = s_hana_spin_angle[0] + DEG(11.25);
     (this->*m_phase)();

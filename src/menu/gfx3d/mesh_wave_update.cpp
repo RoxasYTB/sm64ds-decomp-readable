@@ -79,8 +79,8 @@ void Ov007MeshWave::Step(Ov007Mesh* mesh, int i)
             return;
     }
     {
-        int idle = params->idle_chance;
-        if (math_random(WAVE_CHANCE_SCALE) <= idle * WAVE_CHANCE_PER_UNIT - 1) {
+        int idle_value = params->idle_chance;
+        if (math_random(WAVE_CHANCE_SCALE) <= idle_value * WAVE_CHANCE_PER_UNIT - 1) {
             waves[i]->requested_state = -1;
             return;
         }

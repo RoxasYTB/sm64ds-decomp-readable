@@ -29,8 +29,8 @@ s32 daObjRc_Tikuwa_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    g_rc_tikuwa_model_file.Release();
-    g_rc_tikuwa_collision_file.Release();
+    g_rc_tikuwa_model_file.release();
+    g_rc_tikuwa_collision_file.release();
     return 1;
 }
 
@@ -42,14 +42,14 @@ void daObjRc_Tikuwa_c::on_pending_destroy()
 #define TIKUWA_STATE_GONE 2
 
 #define TIKUWA_GRAVITY (-0x199)
-s32 daObjRc_Tikuwa_c::Render()
+s32 daObjRc_Tikuwa_c::render()
 {
     if (m_state != TIKUWA_STATE_GONE)
-        m_model.Render(0);
+        m_model.render(0);
     return 1;
 }
 
-s32 daObjRc_Tikuwa_c::Behavior()
+s32 daObjRc_Tikuwa_c::behavior()
 {
     switch (m_state) {
         case TIKUWA_STATE_WAIT:
@@ -107,7 +107,7 @@ s32 daObjRc_Tikuwa_c::init_resources()
     m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_rc_tikuwa_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
     m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);
     m_terminal_velocity = -FX32_CONST(30);
     m_vert_accel = TIKUWA_GRAVITY;
     m_home_pos.x = m_pos.x;

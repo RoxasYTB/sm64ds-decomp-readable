@@ -12,7 +12,7 @@ struct daDkk_c : daDsnBase_c {
     { }
 
     int init_resources();
-    int Behavior();
+    int behavior();
     int on_aimed_at_with_egg();
 
     int state_turn();

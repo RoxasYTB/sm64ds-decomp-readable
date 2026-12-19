@@ -49,7 +49,7 @@ int daMugenBGM_c::init_resources()
         p = new Fog;
         s_endless_stairs_fog = p;
         if (p != 0) {
-            p->Init(0, FX32_CONST(0.4375), FX32_CONST(0.8125));
+            p->init(0, FX32_CONST(0.4375), FX32_CONST(0.8125));
         }
         s_endless_stairs_fog_area_id = m_area_id;
     }
@@ -58,7 +58,7 @@ int daMugenBGM_c::init_resources()
     return 1;
 }
 
-int daMugenBGM_c::Behavior()
+int daMugenBGM_c::behavior()
 {
     int vol;
     int flag;
@@ -115,7 +115,7 @@ int daMugenBGM_c::Behavior()
     {
         Fog* fog = s_endless_stairs_fog;
         if (fog != 0)
-            fog->Init(0, (u16)depth, color);
+            fog->init(0, (u16)depth, color);
     }
 
     if (m_horz_speed == 0) {
@@ -131,7 +131,7 @@ int daMugenBGM_c::Behavior()
     return 1;
 }
 
-int daMugenBGM_c::Render()
+int daMugenBGM_c::render()
 {
     return 1;
 }

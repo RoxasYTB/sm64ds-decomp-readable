@@ -34,9 +34,9 @@ struct daFPknBall_c : dEnemyBase_c {
 
     virtual s32 on_yoshi_try_eat();
 
-    int Behavior();
+    int behavior();
     int init_resources();
-    int Render();
+    int render();
 
     void try_drop_coin();
     void try_drop_item();

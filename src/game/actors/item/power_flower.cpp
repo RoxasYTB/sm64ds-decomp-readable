@@ -350,12 +350,12 @@ void daObjPowerUpItem_c::update_matrices()
 
 s32 daObjPowerUpItem_c::cleanup_resources()
 {
-    g_p_flower_close_model_file.Release();
-    g_p_flower_open_model_file.Release();
+    g_p_flower_close_model_file.release();
+    g_p_flower_open_model_file.release();
     return 1;
 }
 
-int daObjPowerUpItem_c::Render()
+int daObjPowerUpItem_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
@@ -364,19 +364,19 @@ int daObjPowerUpItem_c::Render()
         return 1;
     switch (m_state) {
         case FLOWER_STATE_LAUNCHED:
-            m_close_model.Render(&m_scale);
+            m_close_model.render(&m_scale);
             break;
         case FLOWER_STATE_OPENING:
-            m_open_model.Render(&m_scale);
+            m_open_model.render(&m_scale);
             break;
         case FLOWER_STATE_RESTING:
-            m_open_model.Render(&m_scale);
+            m_open_model.render(&m_scale);
             break;
     }
     return 1;
 }
 
-int daObjPowerUpItem_c::Behavior()
+int daObjPowerUpItem_c::behavior()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
@@ -417,10 +417,10 @@ int daObjPowerUpItem_c::init_resources()
     m_scale.y = FLOWER_SCALE;
     m_scale.z = FLOWER_SCALE;
 
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_YOSHI_TONGUE
     );
-    m_with_mesh_clsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
     m_with_mesh_clsn.start_detecting_water();
 
     pos.x = m_pos.x;

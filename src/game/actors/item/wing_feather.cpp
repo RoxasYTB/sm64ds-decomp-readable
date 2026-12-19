@@ -52,9 +52,9 @@ int daFeather_c::init_resources()
 
     m_vert_accel = -FEATHER_FALL_ACCEL;
     m_terminal_velocity = -FX32_CONST(40);
-    md_cc_ac_c.Init(this, FX32_CONST(110), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+    md_cc_ac_c.init(this, FX32_CONST(110), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     update_model_and_shadow();
-    m_with_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(10), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(40), FX32_CONST(10), 0, 0);
 
     m_angle.x = DEG(90);
     m_angle.z = -DEG(90);
@@ -77,7 +77,7 @@ static inline int IsVsMode(void)
     return g_game_mode == GAME_MODE_VS;
 }
 
-int daFeather_c::Behavior()
+int daFeather_c::behavior()
 {
     {
         if (!IsVsMode()) {
@@ -137,18 +137,18 @@ int daFeather_c::Behavior()
     return 1;
 }
 
-int daFeather_c::Render()
+int daFeather_c::render()
 {
     u8 b = m_life_timer;
     if (b < FEATHER_BLINK_FRAMES && (b & 1) != 0)
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 int daFeather_c::cleanup_resources()
 {
-    g_feather_model_file.Release();
+    g_feather_model_file.release();
     return 1;
 }
 

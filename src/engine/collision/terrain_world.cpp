@@ -25,13 +25,13 @@ void dBgW_Kc::set_edge_tolerance_shift(int value)
 
 dBgW::dBgW()
 {
-    Reset();
+    reset();
 }
 
 dBgW::~dBgW()
 { }
 
-void dBgW::Reset()
+void dBgW::reset()
 {
     owner = 0;
     owner_unique_id = -1;

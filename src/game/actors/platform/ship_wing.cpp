@@ -47,7 +47,7 @@ s32 daObjRc_Hane_c::init_resources()
     return 1;
 }
 
-s32 daObjRc_Hane_c::Behavior()
+s32 daObjRc_Hane_c::behavior()
 {
     s16 a = mFrame << 10;
     if (m_reverse_motion == 0) {
@@ -71,9 +71,9 @@ s32 daObjRc_Hane_c::Behavior()
     return 1;
 }
 
-s32 daObjRc_Hane_c::Render()
+s32 daObjRc_Hane_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -93,7 +93,7 @@ void daObjRc_Hane_c::update_model_transform()
 
 s32 daObjRc_Hane_c::cleanup_resources()
 {
-    g_rc_hane_model_file.Release();
+    g_rc_hane_model_file.release();
     return 1;
 }
 

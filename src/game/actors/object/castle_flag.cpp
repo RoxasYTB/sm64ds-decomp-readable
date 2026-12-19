@@ -23,9 +23,9 @@ s32 daMcFlag_c::init_resources()
     return 1;
 }
 
-s32 daMcFlag_c::Behavior()
+s32 daMcFlag_c::behavior()
 {
-    m_anm_model.Advance();
+    m_anm_model.advance();
     matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
     m_anm_model.mat4x3.t.x = m_pos.x >> 3;
     m_anm_model.mat4x3.t.y = m_pos.y >> 3;
@@ -33,16 +33,16 @@ s32 daMcFlag_c::Behavior()
     return 1;
 }
 
-s32 daMcFlag_c::Render()
+s32 daMcFlag_c::render()
 {
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
 s32 daMcFlag_c::cleanup_resources()
 {
-    g_mc_flag_model_file.Release();
-    g_mc_flag_wait_animation_file.Release();
+    g_mc_flag_model_file.release();
+    g_mc_flag_wait_animation_file.release();
     return 1;
 }
 

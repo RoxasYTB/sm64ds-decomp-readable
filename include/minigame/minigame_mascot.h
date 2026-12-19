@@ -9,7 +9,7 @@ struct Mascot {
     Mascot();
     ~Mascot();
 
-    void Load();
+    void load();
     void Update();
     void Draw();
     void update_matrix();

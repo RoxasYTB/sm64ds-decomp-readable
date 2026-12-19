@@ -18,6 +18,6 @@ void Ov007Item::set_slide_position(int t)
         else
             dy = (int)(((s64)t * dy) >> 12);
     }
-    posX = dx + (layout->home_x << 12);
-    posY = dy + (layout->home_y << 12);
+    pos_x = dx + (layout->home_x << 12);
+    pos_y = dy + (layout->home_y << 12);
 }

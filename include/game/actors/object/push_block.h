@@ -20,8 +20,8 @@ struct daObjPushblock_c : dBgActor_c {
 
     int init_resources();
     int cleanup_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
 
     void on_pushed(dActor_c& other);
 

@@ -697,7 +697,7 @@ int dCamera_c::init_resources()
     reset_camera();
     if (start_with_far_camera() != 0)
         zoom_out(g_local_player_id);
-    return this->Render();
+    return this->render();
 }
 
 static inline int is_kuppa_script_running()
@@ -721,7 +721,7 @@ static inline int is_rain_weather_level()
             || g_current_sublevel == SUBLEVEL_WATER_CITY || g_current_sublevel == SUBLEVEL_SUISOU;
 }
 
-int dCamera_c::Behavior()
+int dCamera_c::behavior()
 {
     Vector3 weather_pos;
     s32 flags;
@@ -836,7 +836,7 @@ static inline void to_camera_units(Vector3& v)
             (v.z + CAM_VIEW_SCALE_ROUND) >> CAM_VIEW_SCALE_SHIFT);
 }
 
-int dCamera_c::Render()
+int dCamera_c::render()
 {
     Vector3 target;
     Vector3 eye;
@@ -858,7 +858,7 @@ int dCamera_c::Render()
         s32 flags = m_flags;
         if (!(flags & CAM_FLAG_SCRIPT_HOLD)) {
             if ((u8*)m_mode == &s_camera_mode_inside_cannon) {
-                g_oam::Render(
+                g_oam::render(
                         0,
                         &s_cannon_reticle_sprite,
                         CAM_SCREEN_CENTER_X,
@@ -875,7 +875,7 @@ int dCamera_c::Render()
                 );
             } else {
                 if (flags & CAM_FLAG_TURN_LEFT) {
-                    g_oam::Render(
+                    g_oam::render(
                             0,
                             g_camera_turn_arrows[0],
                             CAM_TURN_ARROW_LEFT_X,
@@ -889,7 +889,7 @@ int dCamera_c::Render()
                     );
                 }
                 if (m_flags & CAM_FLAG_TURN_RIGHT) {
-                    g_oam::Render(
+                    g_oam::render(
                             0,
                             g_camera_turn_arrows[1],
                             CAM_TURN_ARROW_RIGHT_X,
@@ -959,7 +959,7 @@ int dCamera_c::Render()
         MTX_Concat43(&view_mat, &g_scratch_mtx, &view_mat);
     }
 
-    dView_c::Render();
+    dView_c::render();
     return 1;
 }
 
@@ -2393,7 +2393,7 @@ s32 dCamera_c::update_default_camera()
     s32 look_at_ground_y;
     s32 near_dist;
     s32 far_dist;
-    s32 minY;
+    s32 min_y;
     s32 prev_dist;
     u16 pitch;
     struct CamMode* mode;
@@ -2503,7 +2503,7 @@ s32 dCamera_c::update_default_camera()
                 vec3_sub(&offset, &pos, &lookAt);
                 dist = VEC_Mag(&offset);
                 {
-                    minY = CAM_HEIGHT_NONE;
+                    min_y = CAM_HEIGHT_NONE;
                     Vector3 probe(m_target_pos.x, m_target_pos.y + FX32_CONST(1000), m_target_pos.z);
                     Vector3 wall_from;
                     Vector3 wall_normal;
@@ -2737,12 +2737,12 @@ s32 dCamera_c::update_default_camera()
                             if (ceil < sb + CAM_MIN_ABOVE_TARGET)
                                 ceil = probe.y;
                             if (sb + CAM_MIN_ABOVE_TARGET > (s32)CAM_HEIGHT_NONE)
-                                minY = sb + CAM_MIN_ABOVE_TARGET;
+                                min_y = sb + CAM_MIN_ABOVE_TARGET;
                         }
                         if (mode != &s_camera_mode_climb_low && mode != &s_camera_mode_climb
                             && mode != &s_camera_mode_headstand) {
-                            if ((s32)goal_y < minY)
-                                goal_y = minY;
+                            if ((s32)goal_y < min_y)
+                                goal_y = min_y;
                             else if ((s32)goal_y > ceil)
                                 goal_y = ceil;
                         }

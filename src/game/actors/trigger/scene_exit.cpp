@@ -76,7 +76,7 @@ s32 daChScene_c::init_resources()
     return 1;
 }
 
-s32 daChScene_c::Behavior()
+s32 daChScene_c::behavior()
 {
     Vector3 out1;
     Vector3 out2;
@@ -164,7 +164,7 @@ s32 daChScene_c::Behavior()
     return 1;
 }
 
-s32 daChScene_c::Render()
+s32 daChScene_c::render()
 {
     return 1;
 }

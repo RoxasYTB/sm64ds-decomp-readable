@@ -108,16 +108,16 @@ int daWbm_c::init_resources()
             m_scale.x = FX32_CONST(0.5);
             m_scale.y = FX32_CONST(0.5);
             m_scale.z = FX32_CONST(0.5);
-            md_cc_ac_c.Init(this, FX32_CONST(20), FX32_CONST(40), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
-            m_with_mesh_clsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
+            md_cc_ac_c.init(this, FX32_CONST(20), FX32_CONST(40), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+            m_with_mesh_clsn.init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
         } else {
             m_scale.x = FX32_ONE;
             m_scale.y = FX32_ONE;
             m_scale.z = FX32_ONE;
-            md_cc_ac_c.Init(
+            md_cc_ac_c.init(
                     this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0
             );
-            m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+            m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
         }
     }
 
@@ -136,7 +136,7 @@ int daWbm_c::init_resources()
     return 1;
 }
 
-int daWbm_c::Behavior()
+int daWbm_c::behavior()
 {
     if (check_burst_hit()) {
         update_model_and_shadow();
@@ -165,10 +165,10 @@ int daWbm_c::Behavior()
     return 1;
 }
 
-int daWbm_c::Render()
+int daWbm_c::render()
 {
     if (m_variant != WBM_VARIANT_DROPPER) {
-        m_model.Render(&m_scale);
+        m_model.render(&m_scale);
     }
     return 1;
 }
@@ -176,10 +176,10 @@ int daWbm_c::Render()
 int daWbm_c::cleanup_resources()
 {
     if (m_variant == WBM_VARIANT_FRAGMENT) {
-        g_abuku_model_file.Release();
+        g_abuku_model_file.release();
     } else {
-        g_abuku_model_file.Release();
-        g_water_bomb_model_file.Release();
+        g_abuku_model_file.release();
+        g_water_bomb_model_file.release();
     }
     return 1;
 }
@@ -318,7 +318,7 @@ int daWbm_c::check_burst_hit()
                 pos.x = m_pos.x;
                 pos.y = m_pos.y;
                 pos.z = m_pos.z;
-                other->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
+                other->hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
                 if (m_variant == WBM_VARIANT_BOMB) {
                     Particle::System::new_simple(PTCL_WATER_BOMB_BURST_A, m_pos.x, m_pos.y, m_pos.z);
                     Particle::System::new_simple(PTCL_WATER_BOMB_BURST_B, m_pos.x, m_pos.y, m_pos.z);

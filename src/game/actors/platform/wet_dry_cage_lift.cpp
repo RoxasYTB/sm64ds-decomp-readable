@@ -68,7 +68,7 @@ s32 daObjWc_Obj05_c::init_resources()
     return 1;
 }
 
-s32 daObjWc_Obj05_c::Behavior()
+s32 daObjWc_Obj05_c::behavior()
 {
     m_mesh_collider.set_clip_radius(FX32_CONST(592));
 
@@ -121,14 +121,14 @@ s32 daObjWc_Obj05_c::Behavior()
     if (is_clsn_in_range(0, 0)) {
         update_clsn_pos_and_rot();
     }
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
     m_player_on_top = 0;
     return 1;
 }
 
-s32 daObjWc_Obj05_c::Render()
+s32 daObjWc_Obj05_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -137,8 +137,8 @@ s32 daObjWc_Obj05_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_wc_obj05_model_file.Release();
-    g_wc_obj05_collision_file.Release();
+    g_wc_obj05_model_file.release();
+    g_wc_obj05_collision_file.release();
     return 1;
 }
 

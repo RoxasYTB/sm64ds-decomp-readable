@@ -84,16 +84,16 @@ int changeScanChannel(WMScanParam* param)
 int MBi_IsSendEnabled(void)
 {
     int ready = 0;
-    int idle = 0;
+    int idle_value = 0;
     int running = 0;
 
     if (sWmWork->mpStarted == 1 && sWmWork->mpSending == 0) {
         running = 1;
     }
     if (running && sWmWork->resetting == 0) {
-        idle = 1;
+        idle_value = 1;
     }
-    if (idle && sWmWork->childBitmap != 0) {
+    if (idle_value && sWmWork->childBitmap != 0) {
         ready = 1;
     }
     return ready;

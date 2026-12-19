@@ -10,10 +10,10 @@
 #include "game/actor/game_actor.h"
 
 struct daPgMthr_c : dActor_c {
-    typedef int (daPgMthr_c::*StateFunc)();
+    typedef int (daPgMthr_c::*state_func)();
     struct State {
-        StateFunc enter;
-        StateFunc update;
+        state_func enter;
+        state_func update;
     };
 
     dExtAnmModel_c m_anm_model;
@@ -41,8 +41,8 @@ struct daPgMthr_c : dActor_c {
     { }
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual void on_pending_destroy();
 
     daPly_c* find_new_toucher();

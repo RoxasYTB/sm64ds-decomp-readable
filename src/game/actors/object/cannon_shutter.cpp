@@ -61,7 +61,7 @@ int daObjCannonShutter_c::init_resources()
     return 1;
 }
 
-int daObjCannonShutter_c::Behavior()
+int daObjCannonShutter_c::behavior()
 {
     if (m_cannon_open != 0) {
         if (closest_player()->m_is_mega != 0) {
@@ -116,13 +116,13 @@ int daObjCannonShutter_c::Behavior()
     return 1;
 }
 
-int daObjCannonShutter_c::Render()
+int daObjCannonShutter_c::render()
 {
     if (g_current_sublevel == SUBLEVEL_BOMBHEI_MAP && g_current_star_id == 1 && (param1 & 0xff) == 1)
         return 1;
     if (m_cannon_open != 0)
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -131,8 +131,8 @@ int daObjCannonShutter_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_cannon_shutter_model_file.Release();
-    g_cannon_shutter_collision_file.Release();
+    g_cannon_shutter_model_file.release();
+    g_cannon_shutter_collision_file.release();
     return 1;
 }
 

@@ -712,10 +712,10 @@ s32 daCoin_c::cleanup_resources()
 
     dActor_c* manager;
     if (is_actor_id(this, ACTOR_RED_COIN))
-        g_number_model_file.Release();
+        g_number_model_file.release();
     if (m_coin_type == COIN_BLUE) {
-        s_coin_poly32_model_files[m_coin_type]->Release();
-        s_coin_poly4_model_files[m_coin_type]->Release();
+        s_coin_poly32_model_files[m_coin_type]->release();
+        s_coin_poly4_model_files[m_coin_type]->release();
     }
     untrack_star(m_track_star_id);
     manager = dActor_c::find_with_id(m_puzzle_manager_id);
@@ -732,7 +732,7 @@ s32 daCoin_c::cleanup_resources()
     return 1;
 }
 
-int daCoin_c::Render()
+int daCoin_c::render()
 {
     int flags;
     int in_yoshi_mouth;
@@ -749,13 +749,13 @@ int daCoin_c::Render()
             return 1;
     }
     if (!(flags & MFLAG_BEYOND_FAR))
-        m_common_model1.Render(0);
+        m_common_model1.render(0);
     else
-        m_common_model2.Render(0);
+        m_common_model2.render(0);
     return 1;
 }
 
-int daCoin_c::Behavior()
+int daCoin_c::behavior()
 {
     typedef void (daCoin_c::*Handler)();
     extern Handler s_coin_states[];
@@ -812,29 +812,29 @@ s32 daCoin_c::init_resources()
 
     s32 cc_radius;
     s32 cc_height;
-    s32 behavior;
+    s32 m_behavior_slot;
     s8 slot;
     s32 type;
 
     m_coin_flags = 0;
     cc_radius = FX32_CONST(100);
-    behavior = param1 & COIN_BEHAVIOR_MASK;
-    m_behavior_type = behavior;
+    m_behavior_slot = param1 & COIN_BEHAVIOR_MASK;
+    m_behavior_type = m_behavior_slot;
     cc_height = FX32_CONST(64);
-    behavior = m_behavior_type;
-    if (behavior >= COIN_NUM_BEHAVIORS) {
-        behavior = 1;
-        m_behavior_type = behavior;
+    m_behavior_slot = m_behavior_type;
+    if (m_behavior_slot >= COIN_NUM_BEHAVIORS) {
+        m_behavior_slot = 1;
+        m_behavior_type = m_behavior_slot;
     }
-    behavior = m_behavior_type;
-    if (behavior == COIN_BEHAVIOR_NO_SHADOW) {
+    m_behavior_slot = m_behavior_type;
+    if (m_behavior_slot == COIN_BEHAVIOR_NO_SHADOW) {
         m_speed.y = FX32_CONST(20);
         m_vert_accel = -FX32_CONST(4);
         m_terminal_velocity = -FX32_CONST(55);
         *(u8*)((int)&m_coin_flags) = (*(u8*)((int)&m_coin_flags) & ~COIN_FLOOR_STATE_MASK)
                 | (FLOOR_NO_SHADOW << COIN_FLOOR_STATE_SHIFT);
-    } else if (behavior != 1 && behavior != COIN_BEHAVIOR_FIXED_FLOOR) {
-        if (behavior != COIN_BEHAVIOR_FACING) {
+    } else if (m_behavior_slot != 1 && m_behavior_slot != COIN_BEHAVIOR_FIXED_FLOOR) {
+        if (m_behavior_slot != COIN_BEHAVIOR_FACING) {
             m_speed.y = FX32_CONST(36);
             m_coin_flags |= COIN_FLAG_LAUNCH_SOUND;
         } else {
@@ -921,16 +921,16 @@ s32 daCoin_c::init_resources()
         return 0;
     }
 
-    md_cc_c.Init(this, cc_radius, cc_height, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
-    m_with_mesh_clsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
+    md_cc_c.init(this, cc_radius, cc_height, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
+    m_with_mesh_clsn.init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
     m_with_mesh_clsn.set_lim_mov_flag();
     m_with_mesh_clsn.start_detecting_water();
 
-    behavior = m_behavior_type;
-    if (behavior == COIN_BEHAVIOR_NO_SHADOW) {
+    m_behavior_slot = m_behavior_type;
+    if (m_behavior_slot == COIN_BEHAVIOR_NO_SHADOW) {
         m_disappear_timer = COIN_BLINK_FRAMES;
         md_cc_c.flags |= DCC_DISABLED;
-    } else if (behavior == COIN_BEHAVIOR_VS_ONLY && !IsVsMode()) {
+    } else if (m_behavior_slot == COIN_BEHAVIOR_VS_ONLY && !IsVsMode()) {
         m_disappear_timer = COIN_TIMER_FOREVER;
         md_cc_c.flags |= DCC_DISABLED;
     } else {
@@ -939,9 +939,9 @@ s32 daCoin_c::init_resources()
 
     *(u8*)((int)&m_coin_flags) = (*(u8*)((int)&m_coin_flags) & ~1) | 1;
 
-    behavior = m_behavior_type;
-    if (behavior != 1 && behavior != COIN_BEHAVIOR_FIXED_FLOOR) {
-        if (behavior == COIN_BEHAVIOR_FACING) {
+    m_behavior_slot = m_behavior_type;
+    if (m_behavior_slot != 1 && m_behavior_slot != COIN_BEHAVIOR_FIXED_FLOOR) {
+        if (m_behavior_slot == COIN_BEHAVIOR_FACING) {
             m_no_clsn_timer = 0;
         } else {
             m_no_clsn_timer = COIN_NO_CLSN_FRAMES;

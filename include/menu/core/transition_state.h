@@ -43,7 +43,7 @@ typedef struct Ov007Transition {
     void finish();
     void start_backward(int v);
     void start_forward(int v);
-    void Stop();
+    void stop();
     void Update();
 #endif
 } Ov007Transition;

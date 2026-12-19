@@ -30,8 +30,8 @@ void Ov007ItemNode::Update()
             break;
     }
     update_wiggle();
-    node->x = item->posX;
-    node->y = item->posY;
+    node->x = item->pos_x;
+    node->y = item->pos_y;
     node->visible = item->visible;
     if (node->visible != 0) {
         if (node->y <= -FX32_CONST(100))

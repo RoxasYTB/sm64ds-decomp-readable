@@ -19,8 +19,8 @@ struct daObjFl_Ring_c : dBgActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 
     void on_stood_on(dActor_c*);
     static void StoodOnCallback(dBgW*, daObjFl_Ring_c*, dActor_c*);

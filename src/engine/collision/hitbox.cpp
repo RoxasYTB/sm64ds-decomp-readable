@@ -18,7 +18,7 @@ dCc_c::~dCc_c()
     unlink();
 }
 
-void dCc_c::Init(fx32 radius_, fx32 height_, u32 flags_, u32 vuln_flags_)
+void dCc_c::init(fx32 radius_, fx32 height_, u32 flags_, u32 vuln_flags_)
 {
     radius = radius_;
     height = height_;

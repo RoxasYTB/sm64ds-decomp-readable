@@ -35,16 +35,16 @@ int daObjIceBoard_c::init_resources()
     return 1;
 }
 
-int daObjIceBoard_c::Behavior()
+int daObjIceBoard_c::behavior()
 {
     if (!m_mesh_collider.is_enabled())
         m_mesh_collider.Enable(this);
     return 1;
 }
 
-int daObjIceBoard_c::Render()
+int daObjIceBoard_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -53,8 +53,8 @@ int daObjIceBoard_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    da_obj_ice_board_c_model_file.Release();
-    da_obj_ice_board_c_clsn_file.Release();
+    da_obj_ice_board_c_model_file.release();
+    da_obj_ice_board_c_clsn_file.release();
     return 1;
 }
 

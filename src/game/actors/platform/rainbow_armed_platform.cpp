@@ -47,7 +47,7 @@ s32 daObjRc_Guruguru_c::init_resources()
     return 1;
 }
 
-s32 daObjRc_Guruguru_c::Behavior()
+s32 daObjRc_Guruguru_c::behavior()
 {
     m_angle.y += m_ang_vel_y;
 
@@ -63,9 +63,9 @@ s32 daObjRc_Guruguru_c::Behavior()
     return 1;
 }
 
-s32 daObjRc_Guruguru_c::Render()
+s32 daObjRc_Guruguru_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -74,8 +74,8 @@ s32 daObjRc_Guruguru_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    s_rc_guruguru_assets.model_file->Release();
-    s_rc_guruguru_assets.clsn_file->Release();
+    s_rc_guruguru_assets.model_file->release();
+    s_rc_guruguru_assets.clsn_file->release();
     return 1;
 }
 

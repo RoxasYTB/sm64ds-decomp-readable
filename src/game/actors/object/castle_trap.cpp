@@ -32,11 +32,11 @@ enum DAObjC1TrapActorId {
 typedef void (daObjC1_Trap_c::*trap_state)();
 
 struct TrapStateRec {
-    trap_state state0;
-    trap_state state1;
-    trap_state state2;
-    trap_state state3;
-    trap_state state4;
+    trap_state m_state0;
+    trap_state state1_value;
+    trap_state state2_value;
+    trap_state state3_value;
+    trap_state state4_value;
 };
 
 extern CLPSBlock s_obj_c1_trap_clps;
@@ -174,24 +174,24 @@ int daObjC1_Trap_c::init_resources()
     return 1;
 }
 
-int daObjC1_Trap_c::Behavior()
+int daObjC1_Trap_c::behavior()
 {
     if (m_is_spawner) {
         m_player_dist = dist_to_c_player();
         return 1;
     }
 
-    trap_state* states = &s_c1_trap_states.state0;
+    trap_state* states = &s_c1_trap_states.m_state0;
     (this->*states[m_state])();
     update_model_transform();
     update_collision_transform();
     return 1;
 }
 
-int daObjC1_Trap_c::Render()
+int daObjC1_Trap_c::render()
 {
     if (!m_is_spawner)
-        m_door_model.Render(0);
+        m_door_model.render(0);
     return 1;
 }
 
@@ -200,8 +200,8 @@ int daObjC1_Trap_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     if ((param1 & C1_TRAP_KIND_PARAM_MASK) != C1_TRAP_KIND_SPAWNER) {
-        g_c1_trap_model_file.Release();
-        g_c1_trap_collision_file.Release();
+        g_c1_trap_model_file.release();
+        g_c1_trap_collision_file.release();
     }
     return 1;
 }
@@ -230,7 +230,7 @@ void daObjC1_Trap_c::update_collision_transform()
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
     matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, m_angle.z);
     m_door_mat = g_scratch_mtx;
-    m_mesh_collider.Transform(m_door_mat, m_angle.y);
+    m_mesh_collider.transform(m_door_mat, m_angle.y);
 }
 
 daObjC1_Trap_c* daObjC1_Trap_c::get_spawner()

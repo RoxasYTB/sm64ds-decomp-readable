@@ -233,15 +233,15 @@ void* SolidHeap_t::v_allocate(u32 size, int align)
     return NNS_FndAllocFromFrmHeapEx(allocator, size, align);
 }
 
-bool Heap_t::Intact()
+bool Heap_t::intact()
 {
-    bool intact = v_intact();
-    if (intact)
-        return intact;
+    bool intact_value = v_intact();
+    if (intact_value)
+        return intact_value;
 
     if (!Memory::heap_damaged)
         Memory::heap_damaged = 1;
-    return intact;
+    return intact_value;
 }
 
 bool ExpHeap_t::v_intact()
@@ -427,7 +427,7 @@ u32 SolidHeap_t::v_resize_to_fit()
     return total;
 }
 
-Heap_t* Heap_t::SetDefault()
+Heap_t* Heap_t::set_default()
 {
     Heap* previous = Memory::default_heap_ptr;
     Memory::default_heap_ptr = this;
@@ -441,7 +441,7 @@ void* Heap_t::setup_solid_heap_as_default(u32 size, Heap_t* root, int align)
         return 0;
 
     Memory::tmp_heap_ptr = Memory::default_heap_ptr;
-    heap->SetDefault();
+    heap->set_default();
     return heap;
 }
 
@@ -452,7 +452,7 @@ void* Heap_t::initialize_solid_heap_as_default(u32 size, Heap_t* root, int align
 
 void Heap_t::restore_from_temporary()
 {
-    Memory::tmp_heap_ptr->SetDefault();
+    Memory::tmp_heap_ptr->set_default();
     Memory::tmp_heap_ptr = 0;
 }
 

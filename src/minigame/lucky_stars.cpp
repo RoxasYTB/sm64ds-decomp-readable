@@ -111,7 +111,7 @@ s32 dScMgBSC_c::init_resources()
     GXS_LoadOBJPltt(palette_data, 0, BSC_OBJ_PLTT_BYTES);
     deallocate(palette_data);
     camera_init_dealer_view(&m_camera);
-    if (m_dealer.Load() == 0)
+    if (m_dealer.load() == 0)
         return 0;
     mg_set_top_screen_y_offset(BSC_TOP_SCREEN_Y_OFFSET);
     mg_place_banners_on_top_screen();
@@ -122,7 +122,7 @@ s32 dScMgBSC_c::init_resources()
     return 1;
 }
 
-s32 dScMgBSC_c::Behavior()
+s32 dScMgBSC_c::behavior()
 {
     (this->*s_bsc_state_table[m_state])();
     mg_coins_update();
@@ -130,7 +130,7 @@ s32 dScMgBSC_c::Behavior()
     return 1;
 }
 
-s32 dScMgBSC_c::Render()
+s32 dScMgBSC_c::render()
 {
     int card_index;
 

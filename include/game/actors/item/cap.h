@@ -56,10 +56,10 @@ struct daObjMarioCap_c : dEnemyBase_c {
 
     virtual s32 on_yoshi_try_eat();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
     void on_pending_destroy();
     void on_turn_into_egg(daPly_c& player);
 

@@ -36,11 +36,11 @@ struct daOwl_c : dEnemyBase_c {
 
     virtual ~daOwl_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     void try_pick_up_rider();
     int update_return();

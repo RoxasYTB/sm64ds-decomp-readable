@@ -32,13 +32,13 @@ daFRing_c::~daFRing_c()
 
 s32 daFRing_c::cleanup_resources()
 {
-    g_kpa_shwave_model_file.Release();
-    g_kpa_shwave_animation_file.Release();
-    g_kpa_shwave_texture_sequence_file.Release();
+    g_kpa_shwave_model_file.release();
+    g_kpa_shwave_animation_file.release();
+    g_kpa_shwave_texture_sequence_file.release();
     return 1;
 }
 
-s32 daFRing_c::Render()
+s32 daFRing_c::render()
 {
     m_texture_sequence1.Update(m_anm_model1.data);
     m_texture_sequence2.Update(m_anm_model2.data);
@@ -46,16 +46,16 @@ s32 daFRing_c::Render()
     m_material_changer2.Update(m_anm_model2.data);
     m_texture_transformer1.Update(m_anm_model1.data);
     m_texture_transformer2.Update(m_anm_model2.data);
-    m_anm_model1.Render(0);
+    m_anm_model1.render(0);
     Vector3 scale;
     scale.x = FX32_CONST(0.5);
     scale.y = FX32_CONST(0.5);
     scale.z = FX32_CONST(0.5);
-    m_anm_model2.Render(&scale);
+    m_anm_model2.render(&scale);
     return 1;
 }
 
-s32 daFRing_c::Behavior()
+s32 daFRing_c::behavior()
 {
     mFrame++;
     daPly_c* player = closest_player();
@@ -70,17 +70,17 @@ s32 daFRing_c::Behavior()
         if ((band0 < dist && dist < band1) || (band2 < dist && dist < band3))
             player->shock(1);
     }
-    m_texture_sequence1.Advance();
-    m_texture_sequence2.Advance();
-    m_material_changer1.Advance();
-    m_material_changer2.Advance();
-    m_texture_transformer1.Advance();
-    m_texture_transformer2.Advance();
-    static_cast<dExtFrameCtrl_c&>(m_anm_model1).Advance();
-    static_cast<dExtFrameCtrl_c&>(m_anm_model2).Advance();
+    m_texture_sequence1.advance();
+    m_texture_sequence2.advance();
+    m_material_changer1.advance();
+    m_material_changer2.advance();
+    m_texture_transformer1.advance();
+    m_texture_transformer2.advance();
+    static_cast<dExtFrameCtrl_c&>(m_anm_model1).advance();
+    static_cast<dExtFrameCtrl_c&>(m_anm_model2).advance();
     matrix4_x3_from_translation(&m_anm_model1.mat4x3, m_pos.x >> 3, m_pos.y >> 3, m_pos.z >> 3);
     matrix4_x3_from_translation(&m_anm_model2.mat4x3, m_pos.x >> 3, m_pos.y >> 3, m_pos.z >> 3);
-    if (static_cast<dExtFrameCtrl_c&>(m_anm_model1).Finished())
+    if (static_cast<dExtFrameCtrl_c&>(m_anm_model1).finished())
         mark_for_destruction();
     return 1;
 }

@@ -69,7 +69,7 @@ extern "C" { }
 
 extern ModelFile g_sanbo_head_model_file;
 extern ModelFile g_sanbo_body_model_file;
-extern daSanbo_c::StateFunc s_sanbo_states[];
+extern daSanbo_c::state_func s_sanbo_states[];
 
 daSanbo_c* da_sanbo_c_class_init_sanbo(void)
 {
@@ -116,8 +116,8 @@ int daSanbo_c::init_resources()
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    md_cc_ac_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_ENEMY, SANBO_VULN_FLAGS);
-    m_with_mesh_clsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
+    md_cc_ac_c.init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_ENEMY, SANBO_VULN_FLAGS);
+    m_with_mesh_clsn.init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
 
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
@@ -149,7 +149,7 @@ int daSanbo_c::init_resources()
     return 1;
 }
 
-int daSanbo_c::Behavior()
+int daSanbo_c::behavior()
 {
     int s = m_state;
     if (s != STATE_KNOCKBACK && s != STATE_MEGA_KILL) {
@@ -167,11 +167,11 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-int daSanbo_c::Render()
+int daSanbo_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_model.Render(&m_scale);
+    m_model.render(&m_scale);
     return 1;
 }
 
@@ -194,11 +194,11 @@ int daSanbo_c::cleanup_resources()
 {
     if (is_actor_id(this, SANBO_HEAD)) {
         unload_blue_coin_model();
-        g_sanbo_head_model_file.Release();
-        g_sanbo_body_model_file.Release();
+        g_sanbo_head_model_file.release();
+        g_sanbo_body_model_file.release();
     } else {
         if (is_actor_id(this, SANBO_BODY)) {
-            g_sanbo_body_model_file.Release();
+            g_sanbo_body_model_file.release();
         }
     }
     return 1;
@@ -212,13 +212,13 @@ void daSanbo_c::change_state(int a)
 
 void daSanbo_c::call_state_enter()
 {
-    daSanbo_c::StateFunc* p = m_state_functions;
+    daSanbo_c::state_func* p = m_state_functions;
     (this->**p)();
 }
 
 void daSanbo_c::call_state_update()
 {
-    daSanbo_c::StateFunc* p = m_state_functions + 1;
+    daSanbo_c::state_func* p = m_state_functions + 1;
     (this->**p)();
 }
 
@@ -633,13 +633,13 @@ void daSanbo_c::handle_attacks()
                         vv1.x = m_pos.x;
                         vv1.y = m_pos.y;
                         vv1.z = m_pos.z;
-                        player->Hurt(vv1, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                        player->hurt(vv1, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     }
                 } else if (m_speed.y == 0 && prev->m_speed.y == 0) {
                     vv2.x = m_pos.x;
                     vv2.y = m_pos.y;
                     vv2.z = m_pos.z;
-                    player->Hurt(vv2, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                    player->hurt(vv2, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             } else if (state == 1) {
                 if (m_prev_segment == 0) {
@@ -647,19 +647,19 @@ void daSanbo_c::handle_attacks()
                         vv3.x = m_pos.x;
                         vv3.y = m_pos.y;
                         vv3.z = m_pos.z;
-                        player->Hurt(vv3, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                        player->hurt(vv3, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     }
                 } else if (m_with_mesh_clsn.is_on_ground() != 0 && m_prev_segment->m_speed.y == 0) {
                     vv4.x = m_pos.x;
                     vv4.y = m_pos.y;
                     vv4.z = m_pos.z;
-                    player->Hurt(vv4, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                    player->hurt(vv4, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             } else {
                 vv5.x = m_pos.x;
                 vv5.y = m_pos.y;
                 vv5.z = m_pos.z;
-                player->Hurt(vv5, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+                player->hurt(vv5, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
             }
         }
     }
@@ -768,7 +768,7 @@ int daSanbo_c::on_yoshi_try_eat()
 ModelFile g_sanbo_head_model_file(ASSET_SANBO_HEAD_BMD);
 ModelFile g_sanbo_body_model_file(ASSET_SANBO_BODY_BMD);
 
-daSanbo_c::StateFunc s_sanbo_states[12] = {
+daSanbo_c::state_func s_sanbo_states[12] = {
     &daSanbo_c::enter_stacked,         &daSanbo_c::update_stacked_body,
     &daSanbo_c::enter_leader,          &daSanbo_c::update_leader,
     &daSanbo_c::enter_knockback,       &daSanbo_c::update_knockback,

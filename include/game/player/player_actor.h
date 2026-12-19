@@ -678,8 +678,8 @@ struct daPly_c : dActor_c {
     virtual ~daPly_c();
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void on_pending_destroy();
     virtual int on_yoshi_try_eat();
 
@@ -695,7 +695,7 @@ struct daPly_c : dActor_c {
     int has_finished_talking();
     int has_no_cap();
     int heal(const int amt);
-    int Hurt(const Vector3&, const u32, const fx32, const u8, const u8, const u8);
+    int hurt(const Vector3&, const u32, const fx32, const u8, const u8, const u8);
     int is_anim(const u32 a);
     int is_being_shot_out_of_cannon();
     int is_collecting_cap();

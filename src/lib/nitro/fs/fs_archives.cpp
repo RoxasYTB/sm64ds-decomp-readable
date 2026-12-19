@@ -383,10 +383,10 @@ int FS_UnloadArchive(FSArchive* p_arc)
     return 1;
 }
 
-u32 FS_LoadArchiveTables(FSArchive* p_arc, void* p_mem, u32 max_size)
+u32 FS_LoadArchiveTables(FSArchive* p_arc, void* p_mem, u32 max_size_value)
 {
     u32 total_size = ALIGN_BYTE(p_arc->fat_size + p_arc->fnt_size + FS_TABLE_ALIGN, FS_TABLE_ALIGN);
-    if (total_size <= max_size) {
+    if (total_size <= max_size_value) {
         u8* p_cache = (u8*)ALIGN_BYTE(p_mem, FS_TABLE_ALIGN);
         FSFile tmp;
         FS_InitFile(&tmp);

@@ -322,7 +322,7 @@ void dScMgJump2_c::State_Result()
 void dScMgJump2_c::State_Idle()
 { }
 
-s32 dScMgJump2_c::Behavior()
+s32 dScMgJump2_c::behavior()
 {
     mParticleID = Particle::System::new_clean_particle(
             mParticleID, JUMP2_PARTICLE_LIFE_FRAMES, FX32_CONST(1024), FX32_CONST(2048), -FX32_CONST(1152), 0
@@ -364,7 +364,7 @@ struct MaterialScrollView {
     s32 texture_offset_t;
 };
 
-s32 dScMgJump2_c::Render()
+s32 dScMgJump2_c::render()
 {
     MaterialScrollView* material;
     int count;
@@ -385,7 +385,7 @@ s32 dScMgJump2_c::Render()
         components->set_material_tex_coord_gen(1, 0);
     }
     material->texture_offset_t = m_texture_offset_t;
-    m_model.Render(&scale);
+    m_model.render(&scale);
 
     jump3_d_draw_all();
     heyho_draw_all();
@@ -409,7 +409,7 @@ s32 dScMgJump2_c::Render()
 
 s32 dScMgJump2_c::cleanup_resources()
 {
-    s_jump2_back_file->Release();
+    s_jump2_back_file->release();
     s_jump2_back_file = 0;
     mg_commit_records();
     return 1;

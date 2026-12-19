@@ -24,7 +24,7 @@ daECreate_c* da_e_create_c_class_init()
 
 int daESwitch_c::init_resources()
 {
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this, ((m_angle.x + 1) * 100) << 12, ((m_angle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER
     );
     mEventID = param1 & ESWITCH_EVENT_MASK;
@@ -49,11 +49,11 @@ int daECreate_c::init_resources()
 
 int daECreate_c::cleanup_resources()
 {
-    g_bombhei_model_file.Release();
+    g_bombhei_model_file.release();
     return 1;
 }
 
-int daESwitch_c::Behavior()
+int daESwitch_c::behavior()
 {
     if (m_hold_timer != 0) {
         --m_hold_timer;
@@ -75,7 +75,7 @@ int daESwitch_c::Behavior()
     return 1;
 }
 
-int daECreate_c::Behavior()
+int daECreate_c::behavior()
 {
     if (Event::get_bit(m_event_bit) && m_previous_event_bit == 0) {
         daBmb_c* actor = (daBmb_c*)dActor_c::spawn(

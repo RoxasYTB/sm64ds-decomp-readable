@@ -62,9 +62,9 @@ void Isd_EndBusAccess(struct CardBusState* s)
 namespace cstd {
 void __builtin_trap();
 
-void __assert(const char* file, int line, const char* exp, int stop)
+void __assert(const char* file, int line, const char* exp, int stop_value)
 {
-    if (stop) {
+    if (stop_value) {
         Isd_AssertPrintf(sAssertFailedFormat, file, line, exp);
         __builtin_trap();
         for (;;) {

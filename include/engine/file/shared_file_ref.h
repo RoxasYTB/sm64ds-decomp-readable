@@ -14,10 +14,10 @@ struct SharedFilePtr {
     ~SharedFilePtr();
 
     void reallocate_model_file();
-    void Release();
+    void release();
     void* load_file();
 
-    void* Load();
+    void* load();
     void init_handle(unsigned int);
     void free_file();
     int set_model_file_of(dExtModel_c*, int);

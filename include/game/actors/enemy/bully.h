@@ -12,9 +12,9 @@ struct daDonketu_c : daOts_c {
     virtual ~daDonketu_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
-    int Render();
+    int render();
     int init_resources();
     virtual void update_run_state();
     virtual void update_death_state();

@@ -36,18 +36,18 @@ s32 daObjFl_Seesaw_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_fl_shiso_model_file.Release();
-    g_fl_shiso_collision_file.Release();
+    g_fl_shiso_model_file.release();
+    g_fl_shiso_collision_file.release();
     return 1;
 }
 
-s32 daObjFl_Seesaw_c::Render()
+s32 daObjFl_Seesaw_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daObjFl_Seesaw_c::Behavior()
+s32 daObjFl_Seesaw_c::behavior()
 {
     m_mesh_collider.set_clip_radius(FX32_CONST(1616));
     if (dec_if_above0_byte(&m_swing_cooldown) == 0) {

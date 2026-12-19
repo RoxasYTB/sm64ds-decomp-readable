@@ -84,19 +84,19 @@ int daObjFloatBoard_c::cleanup_resources()
         m_mesh_collider.disable();
     }
     files = m_file_table;
-    files->model->Release();
+    files->model->release();
     files = m_file_table;
-    files->collision->Release();
+    files->collision->release();
     return 1;
 }
 
-s32 daObjFloatBoard_c::Render()
+s32 daObjFloatBoard_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjFloatBoard_c::Behavior()
+int daObjFloatBoard_c::behavior()
 {
     Vector3 tpos;
     int dist;

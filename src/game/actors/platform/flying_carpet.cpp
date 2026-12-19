@@ -67,25 +67,25 @@ int daObjRcCarpet_c::init_resources()
     return 1;
 }
 
-int daObjRcCarpet_c::Behavior()
+int daObjRcCarpet_c::behavior()
 {
     if (m_after_clsn_ran)
         approach_linear(m_ride_dip_y, -FX32_CONST(20), FX32_CONST(5));
     else
         approach_linear(m_ride_dip_y, 0, FX32_CONST(5));
     base_behavior();
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_model_transform();
     update_clsn_transform();
     is_clsn_in_range(0, 0);
     return 1;
 }
 
-int daObjRcCarpet_c::Render()
+int daObjRcCarpet_c::render()
 {
     if (m_wait_timer < OBJ_RC_CARPET_RENDER_WAIT_TIMER_FRAMES_LIMIT && (m_wait_timer & 1))
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -93,10 +93,10 @@ int daObjRcCarpet_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    g_kokuten_model_file.Release();
-    s_rc_carpet_resources.model->Release();
-    s_rc_carpet_resources.collision->Release();
-    g_rc_carpet_wait_animation_file.Release();
+    g_kokuten_model_file.release();
+    s_rc_carpet_resources.model->release();
+    s_rc_carpet_resources.collision->release();
+    g_rc_carpet_wait_animation_file.release();
     return 1;
 }
 
@@ -114,7 +114,7 @@ void daObjRcCarpet_c::update_clsn_transform()
     m_clsn_mat.t.x = m_pos.x;
     m_clsn_mat.t.y = m_pos.y + m_ride_dip_y;
     m_clsn_mat.t.z = m_pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 ModelFile g_rc_carpet_model_file(ASSET_RC_CARPET_BMD);

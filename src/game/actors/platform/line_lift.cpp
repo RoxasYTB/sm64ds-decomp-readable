@@ -24,7 +24,7 @@ enum DALinelift2AssetId {
 
 struct Vec3;
 
-typedef void (daLinelift2_c::*StateFunc)();
+typedef void (daLinelift2_c::*state_func)();
 
 extern ClsnFile g_km3_rift_collision_file;
 extern ClsnFile g_km2_susumu_collision_file;
@@ -44,7 +44,7 @@ CLPSBlock* g_linelift2_clps_blocks[2] = {
     &s_km3_rift_clps_block,
     &s_km2_susumu_clps_block,
 };
-extern StateFunc g_linelift2_state_funcs[];
+extern state_func g_linelift2_state_funcs[];
 
 enum {
     kPlayerActorID = 0xbf,
@@ -115,7 +115,7 @@ int daLinelift2_c::init_resources()
     return 1;
 }
 
-int daLinelift2_c::Behavior()
+int daLinelift2_c::behavior()
 {
     int old = m_state;
     (this->*g_linelift2_state_funcs[old])();
@@ -140,16 +140,16 @@ int daLinelift2_c::Behavior()
     return 1;
 }
 
-int daLinelift2_c::Render()
+int daLinelift2_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 int daLinelift2_c::cleanup_resources()
 {
-    g_linelift2_model_files[m_variant]->Release();
-    g_linelift2_collision_files[m_variant]->Release();
+    g_linelift2_model_files[m_variant]->release();
+    g_linelift2_collision_files[m_variant]->release();
     m_mesh_collider.disable();
     return 1;
 }
@@ -268,7 +268,7 @@ ModelFile g_km2_susumu_model_file(ASSET_KM2_SUSUMU_BMD);
 ClsnFile g_km3_rift_collision_file(ASSET_KM3_RIFT_KCL);
 ClsnFile g_km2_susumu_collision_file(ASSET_KM2_SUSUMU_KCL);
 
-StateFunc g_linelift2_state_funcs[3] = {
+state_func g_linelift2_state_funcs[3] = {
     &daLinelift2_c::state_wait,
     &daLinelift2_c::state_forward,
     &daLinelift2_c::state_return,

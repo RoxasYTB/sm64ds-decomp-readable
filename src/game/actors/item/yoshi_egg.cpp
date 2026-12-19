@@ -449,7 +449,7 @@ void daYegg_c::enter_seek()
                 this->burst_and_pay_out();
         }
     }
-    md_cc_ac_c.Init(this, FX32_CONST(100), FX32_CONST(200), DCC_EGG | DCC_ENEMY, 0);
+    md_cc_ac_c.init(this, FX32_CONST(100), FX32_CONST(200), DCC_EGG | DCC_ENEMY, 0);
     m_prev_angle.y = m_angle.y;
 }
 
@@ -880,7 +880,7 @@ int daYegg_c::handle_cylinder_hit()
                         pos.x = m_pos.x;
                         pos.y = m_pos.y;
                         pos.z = m_pos.z;
-                        actor->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
+                        actor->hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
                     }
                 }
             }
@@ -914,14 +914,14 @@ int daYegg_c::handle_cylinder_hit()
 
 int daYegg_c::cleanup_resources()
 {
-    g_y_egg_run_animation_file.Release();
-    g_y_egg_wait_animation_file.Release();
+    g_y_egg_run_animation_file.release();
+    g_y_egg_wait_animation_file.release();
     if (has_blue_coin_payout() != 0)
         unload_blue_coin_model();
     return 1;
 }
 
-int daYegg_c::Render()
+int daYegg_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
@@ -930,17 +930,17 @@ int daYegg_c::Render()
         return 1;
     if (m_player->m_opacity < 1)
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
-int daYegg_c::Behavior()
+int daYegg_c::behavior()
 {
     Vector3 vin;
     Vector3 vmid;
     Vector3 vout;
     run_state();
-    m_anm_model.Advance();
+    m_anm_model.advance();
     if (m_state != da_yegg_state_seek) {
         if (m_player->m_opacity < YEGG_FAINT_PLAYER_OPACITY) {
             s16* ang;
@@ -1013,27 +1013,27 @@ int daYegg_c::init_resources()
             m_scale.x = FX32_ONE;
             m_scale.y = FX32_ONE;
             m_scale.z = FX32_ONE;
-            md_cc_ac_c.Init(
+            md_cc_ac_c.init(
                     this,
                     FX32_CONST(70),
                     FX32_CONST(140),
                     DCC_CHAR_MOVEMENT | DCC_ENEMY,
                     DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT
             );
-            m_with_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
+            m_with_mesh_clsn.init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
             break;
         case YEGG_LARGE_VARIANT:
             m_scale.x = FX32_CONST(2);
             m_scale.y = FX32_CONST(2);
             m_scale.z = FX32_CONST(2);
-            md_cc_ac_c.Init(
+            md_cc_ac_c.init(
                     this,
                     FX32_CONST(120),
                     FX32_CONST(160),
                     DCC_CHAR_MOVEMENT | DCC_ENEMY,
                     DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT
             );
-            m_with_mesh_clsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
+            m_with_mesh_clsn.init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
             break;
         default:
             break;

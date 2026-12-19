@@ -791,7 +791,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
     bool found;
     u16* row_leaf;
     u16* prev_leaf;
-    s32 bestDist;
+    s32 best_dist;
     u32 y, x, z;
     Vector3 s;
     Vector3 e, min, max, best;
@@ -868,7 +868,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
     found = false;
     row_leaf = 0;
     prev_leaf = 0;
-    bestDist = ray.clsn_dist >> 6;
+    best_dist = ray.clsn_dist >> 6;
 
     z = lo_z;
     do {
@@ -972,7 +972,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
                         hit.y = rel.y + v0[1];
                         hit.z = rel.z + v0[2];
                         dist = vec3_dist(&hit, &s) >> 6;
-                        if (bestDist <= dist)
+                        if (best_dist <= dist)
                             continue;
 
                         {
@@ -987,7 +987,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
                                 best.x = hit.x;
                                 best.y = hit.y;
                                 best.z = hit.z;
-                                bestDist = dist;
+                                best_dist = dist;
                                 ((dBgPi&)ray).record_hit(tri_idx, &pc.surface);
                                 found = true;
                             }
@@ -1005,7 +1005,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
     if (!found)
         return 0;
 
-    ray.clsn_dist = bestDist << 6;
+    ray.clsn_dist = best_dist << 6;
     {
         Vector3 pos;
         pos.x = best.x << 6;

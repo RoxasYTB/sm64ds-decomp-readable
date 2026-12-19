@@ -146,7 +146,7 @@ void daBasabasa_c::check_touch()
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
-    p->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
+    p->hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
     if (m_current_state != &s_basabasa_chase_state)
         return;
     m_perch_timer = 0;
@@ -241,16 +241,16 @@ int daBasabasa_c::enter_chase()
 
 int daBasabasa_c::execute_drop()
 {
-    int floorY, posY;
+    int floorY, pos_y;
     daPly_c* p;
     m_prev_angle.y += DEG(22.5);
     p = closest_player();
-    posY = m_pos.y;
-    floorY = posY - FX32_CONST(200);
+    pos_y = m_pos.y;
+    floorY = pos_y - FX32_CONST(200);
     if (p != 0) {
         floorY = p->m_ground_y + FX32_CONST(80);
     }
-    if (m_state_timer == 0 || floorY > posY) {
+    if (m_state_timer == 0 || floorY > pos_y) {
         set_state(&s_basabasa_chase_state);
     }
     return 1;
@@ -325,30 +325,30 @@ void daBasabasa_c::update_model_transform()
 
 int daBasabasa_c::cleanup_resources()
 {
-    g_basabasa_model_file.Release();
-    g_basabasa_wait_model_file.Release();
-    g_basabasa_fly_animation_file.Release();
-    g_basabasa_wait_animation_file.Release();
+    g_basabasa_model_file.release();
+    g_basabasa_wait_model_file.release();
+    g_basabasa_fly_animation_file.release();
+    g_basabasa_wait_animation_file.release();
     return 1;
 }
 
 void daBasabasa_c::on_pending_destroy()
 { }
 
-int daBasabasa_c::Render()
+int daBasabasa_c::render()
 {
     int flag = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (flag != 0)
         return 1;
     if (m_is_flying == 1) {
-        m_anm_model1.Render(0);
+        m_anm_model1.render(0);
     } else {
-        m_anm_model2.Render(0);
+        m_anm_model2.render(0);
     }
     return 1;
 }
 
-int daBasabasa_c::Behavior()
+int daBasabasa_c::behavior()
 {
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         md_cc_ac_c.clear();
@@ -404,9 +404,9 @@ int daBasabasa_c::Behavior()
         }
     }
     if (m_is_flying == 1) {
-        m_anm_model1.Advance();
+        m_anm_model1.advance();
     } else {
-        m_anm_model2.Advance();
+        m_anm_model2.advance();
     }
     return 1;
 }
@@ -419,14 +419,14 @@ int daBasabasa_c::init_resources()
     dExtFrameCtrl_c::load_file(g_basabasa_fly_animation_file);
     dExtFrameCtrl_c::load_file(g_basabasa_wait_animation_file);
     m_terminal_velocity = -FX32_CONST(10);
-    md_cc_ac_c.Init(this, FX32_CONST(40), FX32_CONST(40), DCC_ENEMY, BASA_HIT_FLAGS);
+    md_cc_ac_c.init(this, FX32_CONST(40), FX32_CONST(40), DCC_ENEMY, BASA_HIT_FLAGS);
     m_angle.y = m_prev_angle.y;
     m_prev_angle.x = DEG(-180);
     m_angle.x = m_prev_angle.x;
     m_is_flying = 0;
     m_anm_model1.speed = FX32_ONE;
     m_anm_model2.speed = FX32_ONE;
-    m_with_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(30), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(40), FX32_CONST(30), 0, 0);
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
     m_home_pos.z = m_pos.z;

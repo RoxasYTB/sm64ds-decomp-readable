@@ -26,7 +26,7 @@ void dBgW_KcMbg::set_file(KCLFile* file, const Matrix4x3& mtx, fx32 scale, s16 a
         VecFx32 up;
     } scratch;
     dBgW_Kc::set_file(file, clps);
-    Reset();
+    reset();
     this->scale = scale;
     mat = mtx;
     inv_mat = mat;
@@ -62,7 +62,7 @@ void dBgW_KcMbg::set_file(KCLFile* file, const Matrix4x3& mtx, fx32 scale, s16 a
 void dBgW_KcMbg::virtual08()
 { }
 
-void dBgW_KcMbg::Transform(const Matrix4x3& mtx, s16 angle)
+void dBgW_KcMbg::transform(const Matrix4x3& mtx, s16 angle)
 {
     inv_mat = mat;
     MTX_Inverse43(&inv_mat, &inv_mat);

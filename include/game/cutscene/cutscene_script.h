@@ -11,10 +11,10 @@ s16 read_unaligned_short(u8*);
 u16 read_unaligned_ushort(u8*);
 
 namespace KuppaScript {
-int Run(u8*);
+int run(u8*);
 void process();
 void End();
-void Reset();
+void reset();
 int continue_if_necessary();
 
 void start_dance_cutscene(s32);

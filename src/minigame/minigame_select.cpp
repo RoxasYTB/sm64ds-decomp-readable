@@ -714,7 +714,7 @@ s32 dScMiniGm_c::cleanup_resources()
     return 1;
 }
 
-s32 dScMiniGm_c::Behavior()
+s32 dScMiniGm_c::behavior()
 {
     if ((g_pad_data_pressed[g_active_player_slot << 1] & MINIGM_ANY_BUTTON_MASK) != 0) {
         sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
@@ -892,7 +892,7 @@ void dScMiniGm_c::draw_new_badges()
     }
 }
 
-s32 dScMiniGm_c::Render()
+s32 dScMiniGm_c::render()
 {
     int i;
     int blink;
@@ -902,7 +902,7 @@ s32 dScMiniGm_c::Render()
     int scale;
 
     if (g_mg_save_dirty == 1) {
-        g_oam::Render(
+        g_oam::render(
                 0,
                 s_mini_gm_saving_caption,
                 MINIGM_CAPTION_X,
@@ -915,7 +915,7 @@ s32 dScMiniGm_c::Render()
                 -1
         );
     } else {
-        g_oam::Render(
+        g_oam::render(
                 0, s_mini_gm_caption, MINIGM_CAPTION_X, MINIGM_CAPTION_Y, -1, 0, FX32_ONE, FX32_ONE, 0, -1
         );
     }
@@ -953,7 +953,7 @@ s32 dScMiniGm_c::Render()
             else
                 scale = (((MINIGM_PAGE_TURN_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
             if (m_arrow_bob_phase < MINIGM_BLINK_HALF)
-                g_oam::Render(
+                g_oam::render(
                         1,
                         s_mini_gm_page_arrows[0],
                         MINIGM_PREV_ARROW_X - m_arrow_bob_phase / 2,
@@ -964,7 +964,7 @@ s32 dScMiniGm_c::Render()
                         0
                 );
             else
-                g_oam::Render(
+                g_oam::render(
                         1,
                         s_mini_gm_page_arrows[0],
                         MINIGM_PREV_ARROW_X - (MINIGM_BLINK_PERIOD - m_arrow_bob_phase) / 2,
@@ -983,7 +983,7 @@ s32 dScMiniGm_c::Render()
             else
                 scale = (((MINIGM_PAGE_TURN_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
             if (m_arrow_bob_phase < MINIGM_BLINK_HALF)
-                g_oam::Render(
+                g_oam::render(
                         1,
                         s_mini_gm_page_arrows[1],
                         m_arrow_bob_phase / 2 + MINIGM_NEXT_ARROW_X,
@@ -994,7 +994,7 @@ s32 dScMiniGm_c::Render()
                         0
                 );
             else
-                g_oam::Render(
+                g_oam::render(
                         1,
                         s_mini_gm_page_arrows[1],
                         (MINIGM_BLINK_PERIOD - m_arrow_bob_phase) / 2 + MINIGM_NEXT_ARROW_X,
@@ -1017,7 +1017,7 @@ s32 dScMiniGm_c::Render()
         scale = (((t - MINIGM_EXIT_BUMP_START) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
     else
         scale = (((MINIGM_EXIT_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
-    g_oam::Render(1, s_mini_gm_exit_button, MINIGM_EXIT_X, MINIGM_EXIT_Y, -1, 0, scale, 0);
+    g_oam::render(1, s_mini_gm_exit_button, MINIGM_EXIT_X, MINIGM_EXIT_Y, -1, 0, scale, 0);
     return 1;
 }
 

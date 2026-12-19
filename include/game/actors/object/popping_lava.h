@@ -10,7 +10,7 @@ struct daObjLava_c : dActor_c {
     virtual ~daObjLava_c()
     { }
     virtual s32 init_resources();
-    virtual s32 Behavior();
+    virtual s32 behavior();
 };
 
 typedef char DaObjLavaCSizeMustBe0xd8[sizeof(daObjLava_c) == 0xd8 ? 1 : -1];

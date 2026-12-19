@@ -14,7 +14,7 @@ struct dMgTrmpln3DMario_c : dMgTrmpObjAdapter_c {
     virtual Vector3* get_velocity();
     virtual int is_active();
 
-    void Render();
+    void render();
     void update_matrix();
     void Update();
     void apply_gravity();
@@ -45,7 +45,7 @@ struct dMgTrmpln3DMario_c : dMgTrmpObjAdapter_c {
     void enter_on_ground();
     void state_offstage();
     void enter_offstage();
-    int Load();
+    int load();
 
     Vector3 m_pos;
     Vector3 m_prev_pos;

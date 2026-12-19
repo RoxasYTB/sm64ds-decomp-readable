@@ -8,10 +8,10 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daBttBk_c : dActor_c {
-    typedef int (daBttBk_c::*StateFunc)();
+    typedef int (daBttBk_c::*state_func)();
     struct StateRow {
-        StateFunc enter;
-        StateFunc update;
+        state_func enter;
+        state_func update;
     };
 
     dExtSimpleModel_c m_model;
@@ -30,8 +30,8 @@ struct daBttBk_c : dActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     virtual void on_pending_destroy();
     virtual s32 on_yoshi_try_eat();
     virtual void on_turn_into_egg(daPly_c& player);

@@ -499,14 +499,14 @@ void daObjBlockS_c::reset_to_home()
     a1.x = zero.x;
     a1.y = zero.y;
     a1.z = zero.z;
-    md_cc_ac_pos_c1.Init(
+    md_cc_ac_pos_c1.init(
             this, a1, FX32_CONST(60), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_ENEMY, OBJ_BLOCK_S_VULN_FLAGS
     );
 
     a2.x = zero.x;
     a2.y = zero.y;
     a2.z = zero.z;
-    md_cc_ac_pos_c2.Init(
+    md_cc_ac_pos_c2.init(
             this, a2, FX32_CONST(60), FX32_CONST(30), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0
     );
 }
@@ -603,7 +603,7 @@ void daObjBlockS_c::handle_hits()
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
-        a->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
+        a->hurt(v, 1, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -814,7 +814,7 @@ void daObjBlockS_c::update_mesh_collider()
     m_clsn_mat.t.x = pos.x;
     m_clsn_mat.t.y = pos.y;
     m_clsn_mat.t.z = pos.z;
-    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 void daObjBlockS_c::update_model_matrix()
@@ -890,13 +890,13 @@ int daObjBlockS_c::cleanup_resources()
     if (actorID == ACTOR_BLOCK_S)
         res = &s_block_s_resources;
     if (res) {
-        res->model->Release();
-        res->collision->Release();
+        res->model->release();
+        res->collision->release();
     }
     return 1;
 }
 
-int daObjBlockS_c::Render()
+int daObjBlockS_c::render()
 {
     if (m_state == STATE_BROKEN)
         return 1;
@@ -904,11 +904,11 @@ int daObjBlockS_c::Render()
         if (is_in_yoshi_mouth(this))
             return 1;
     }
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjBlockS_c::Behavior()
+int daObjBlockS_c::behavior()
 {
     struct Vector3 v;
     struct Vector3 vec;
@@ -993,7 +993,7 @@ int daObjBlockS_c::init_resources()
             m_angle.y,
             *res->clps
     );
-    m_with_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     m_with_mesh_clsn.start_detecting_water();
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);

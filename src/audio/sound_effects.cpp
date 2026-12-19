@@ -347,17 +347,17 @@ extern "C" SoundSlot* sound_pick_voice_slot(const Vector3* v, int kind, int id)
     u32 dist;
     u32 p;
     u32 best_pri;
-    u32 best_dist;
-    int best_idx;
+    u32 best_dist_value;
+    int best_idx_value;
     int pick;
     int count;
     SoundSlot* table;
 
     lim = g_sound_far_range;
-    best_idx = -1;
-    pick = best_idx;
+    best_idx_value = -1;
+    pick = best_idx_value;
     best_pri = 0xff;
-    best_dist = 0;
+    best_dist_value = 0;
 
     elem = NNS_SndArcGetSeqArcParam(kind, id);
     if (elem == 0) {
@@ -399,20 +399,20 @@ extern "C" SoundSlot* sound_pick_voice_slot(const Vector3* v, int kind, int id)
             p = table[i].handle.player->prio;
             if (best_pri > p) {
                 best_pri = p;
-                best_idx = i;
-                best_dist = table[i].dist;
+                best_idx_value = i;
+                best_dist_value = table[i].dist;
             } else if (best_pri == p) {
-                if (best_dist < (u32)table[i].dist) {
-                    best_dist = table[i].dist;
-                    best_idx = i;
+                if (best_dist_value < (u32)table[i].dist) {
+                    best_dist_value = table[i].dist;
+                    best_idx_value = i;
                 }
             }
         }
 
         if (pri > best_pri) {
-            pick = best_idx;
-        } else if (pri == best_pri && dist <= best_dist) {
-            pick = best_idx;
+            pick = best_idx_value;
+        } else if (pri == best_pri && dist <= best_dist_value) {
+            pick = best_idx_value;
         }
     }
 

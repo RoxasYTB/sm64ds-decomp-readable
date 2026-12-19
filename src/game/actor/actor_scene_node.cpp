@@ -15,10 +15,10 @@ typedef char SceneNodeSizeMustBe0x14[sizeof(fBase_c::SceneNode) == 0x14 ? 1 : -1
 
 fBase_c::SceneNode::SceneNode()
 {
-    Reset();
+    reset();
 }
 
-void fBase_c::SceneNode::Reset()
+void fBase_c::SceneNode::reset()
 {
     parent = 0;
     child = 0;

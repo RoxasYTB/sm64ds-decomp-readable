@@ -365,7 +365,7 @@ static inline int IsVsMode(void)
     return g_game_mode == 1;
 }
 
-int dMap_c::Render()
+int dMap_c::render()
 {
     u8 flag20c = g_level_clear_screen_active;
     u8 flag2c4 = g_game_paused;
@@ -393,7 +393,7 @@ int dMap_c::Render()
                 this->m_arrow_matrix_b = (s16)FX_MUL(sn, this->m_arrow_scale);
                 this->m_arrow_matrix_c = -this->m_arrow_matrix_b;
                 this->m_arrow_matrix_d = this->m_arrow_matrix_a;
-                g_oam::Render(
+                g_oam::render(
                         1,
                         &g_oam::g_mm_arrow,
                         this->m_player_icon_x[idx],
@@ -458,7 +458,7 @@ int dMap_c::Render()
                             this->m_arrow_matrix_b = (s16)FX_MUL(sn, this->m_arrow_scale);
                             this->m_arrow_matrix_c = -this->m_arrow_matrix_b;
                             this->m_arrow_matrix_d = this->m_arrow_matrix_a;
-                            g_oam::Render(
+                            g_oam::render(
                                     1,
                                     &g_oam::g_mm_arrow,
                                     this->m_player_icon_x[idx],
@@ -513,7 +513,7 @@ int dMap_c::Render()
                         }
                     } else {
                         if (g_show_red_coin_markers != 0) {
-                            g_oam::Render(
+                            g_oam::render(
                                     true,
                                     &g_oam::g_mm_red_coin,
                                     this->m_star_icon_x[i],
@@ -541,7 +541,7 @@ int dMap_c::Render()
                         if (ICON_Y_VISIBLE(y)) {
                             int x = this->m_cap_icon_x[i];
                             if (ICON_X_VISIBLE(x)) {
-                                g_oam::Render(true, tbl[*p2], x, y, -1, DMAP_ICON_PRIORITY, 0);
+                                g_oam::render(true, tbl[*p2], x, y, -1, DMAP_ICON_PRIORITY, 0);
                             }
                         }
                     }
@@ -557,7 +557,7 @@ int dMap_c::Render()
             if (this->m_star_key_map_id >= 0) {
                 if (g_msg_box_open == 0 || !(g_global_timer & DMAP_MSGBOX_BLINK_BIT)) {
                     int sel = this->m_star_key_blink_timer < DMAP_STAR_KEY_LIT_FRAMES;
-                    g_oam::Render(
+                    g_oam::render(
                             true,
                             g_oam::g_mm_star_keys[sel],
                             this->m_star_key_icon_x,
@@ -576,7 +576,7 @@ int dMap_c::Render()
                 if (ICON_Y_VISIBLE(y)) {
                     int x = this->m_spike_bomb_icon_x[i];
                     if (ICON_X_VISIBLE(x)) {
-                        g_oam::Render(true, &g_oam::g_mm_spike_bomb, x, y, -1, DMAP_ICON_PRIORITY, 0);
+                        g_oam::render(true, &g_oam::g_mm_spike_bomb, x, y, -1, DMAP_ICON_PRIORITY, 0);
                     }
                 }
             }
@@ -586,7 +586,7 @@ int dMap_c::Render()
     return 1;
 }
 
-s32 dMap_c::Behavior()
+s32 dMap_c::behavior()
 {
     dActor_c* focus;
     Vector3 mini_pos, focus_pos, clamped_world, player_pos, scroll_delta;

@@ -17,8 +17,8 @@ struct daSlide_Box_c : dBgActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 
     void update_model();
 };

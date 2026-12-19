@@ -12,8 +12,8 @@ struct daObjKm1_Ukishima_c : dBgActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 };
 
 typedef char DaObjKm1UkishimaCSizeMustBe0x320[sizeof(daObjKm1_Ukishima_c) == 0x320 ? 1 : -1];

@@ -10,7 +10,7 @@
 
 struct daMoray_c : dEnemyBase_c {
     struct State {
-        int (daMoray_c::*init)();
+        int (daMoray_c::*m_init_slot)();
         int (daMoray_c::*execute)();
     };
 
@@ -46,8 +46,8 @@ struct daMoray_c : dEnemyBase_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
     void on_pending_destroy();
 
     void update_hit_cylinders();

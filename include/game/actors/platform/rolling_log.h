@@ -25,7 +25,7 @@ struct daObjMaruta_c : dBgActor_c {
 
     void on_hit_by_mega_char(daPly_c& player);
 
-    s32 Render();
+    s32 render();
 
     void update_model_transform();
 
@@ -37,7 +37,7 @@ struct daObjMaruta_c : dBgActor_c {
 
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;
-    virtual s32 Behavior() = 0;
+    virtual s32 behavior() = 0;
 };
 
 typedef char DaObjMarutaCSizeMustBe0x344[sizeof(daObjMaruta_c) == 0x344 ? 1 : -1];

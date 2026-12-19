@@ -38,18 +38,18 @@ int daObjEmmYuka_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_emm_yuka_resources.model->Release();
-    s_emm_yuka_resources.collision->Release();
+    s_emm_yuka_resources.model->release();
+    s_emm_yuka_resources.collision->release();
     return 1;
 }
 
-int daObjEmmYuka_c::Render()
+int daObjEmmYuka_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjEmmYuka_c::Behavior()
+int daObjEmmYuka_c::behavior()
 {
     Vector3 prev, node, diff, scaled1, scaled2;
     int looped;

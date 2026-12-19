@@ -1246,7 +1246,7 @@ void dScMgCurling2_c::clear_stone_flags()
     }
 }
 
-void dScMgCurling2_c::Idle()
+void dScMgCurling2_c::idle()
 { }
 
 void dScMgCurling2_c::end_round()
@@ -1441,7 +1441,7 @@ void dScMgCurling2_c::start_round(int)
     m_top_record = mg_get_top_record();
 }
 
-s32 dScMgCurling2_c::Render()
+s32 dScMgCurling2_c::render()
 {
     mg_draw_top_left_counter(mg_get_top_record());
     draw_marks();
@@ -1453,7 +1453,7 @@ s32 dScMgCurling2_c::Render()
     return 1;
 }
 
-s32 dScMgCurling2_c::Behavior()
+s32 dScMgCurling2_c::behavior()
 {
     (this->*s_curling2_behavior_table[m_state])();
     step_pieces();
@@ -1572,7 +1572,7 @@ BaseSpawnInfo<void> g_profile_mg_curling_j = { d_sc_mg_curling2_c_class_init, 37
 
 PMF0 s_curling2_behavior_table[5] = {
     &dScMgCurling2_c::begin_round, &dScMgCurling2_c::Play, &dScMgCurling2_c::next_throw,
-    &dScMgCurling2_c::end_round,   &dScMgCurling2_c::Idle,
+    &dScMgCurling2_c::end_round,   &dScMgCurling2_c::idle,
 };
 PMF1 s_curling2_stone_table[4] = {
     &dScMgCurling2_c::stone_wait,

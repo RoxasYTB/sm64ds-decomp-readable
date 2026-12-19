@@ -251,18 +251,18 @@ int daObjEwbIce_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    ((EwbIceFileSlot*)s_ewb_ice_model_column)[m_variant].file->Release();
-    ((EwbIceFileSlot*)s_ewb_ice_collision_column)[m_variant].file->Release();
+    ((EwbIceFileSlot*)s_ewb_ice_model_column)[m_variant].file->release();
+    ((EwbIceFileSlot*)s_ewb_ice_collision_column)[m_variant].file->release();
     return 1;
 }
 
-int daObjEwbIce_c::Render()
+int daObjEwbIce_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjEwbIce_c::Behavior()
+int daObjEwbIce_c::behavior()
 {
     if (m_state->update != 0)
         (this->*(m_state->update))();

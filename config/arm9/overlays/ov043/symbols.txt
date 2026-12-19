@@ -1,8 +1,8 @@
 _ZN19daObjKm1_Ukishima_cD1Ev kind:function(arm,size=0x44) addr:0x021111a0
 _ZN19daObjKm1_Ukishima_cD0Ev kind:function(arm,size=0x58) addr:0x021111e4
 _ZN19daObjKm1_Ukishima_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x0211123c
-_ZN19daObjKm1_Ukishima_c6RenderEv kind:function(arm,size=0x28) addr:0x02111280
-_ZN19daObjKm1_Ukishima_c8BehaviorEv kind:function(arm,size=0x78) addr:0x021112a8
+_ZN19daObjKm1_Ukishima_c6renderEv kind:function(arm,size=0x28) addr:0x02111280
+_ZN19daObjKm1_Ukishima_c8behaviorEv kind:function(arm,size=0x78) addr:0x021112a8
 _ZN19daObjKm1_Ukishima_c14init_resourcesEv kind:function(arm,size=0xac) addr:0x02111320
 _Z32da_obj_km1_ukishima_c_class_initv kind:function(arm,size=0x30) addr:0x021113cc
 _ZN21daObjKm1_Kurumajiku_cD1Ev kind:function(arm,size=0x50) addr:0x021113fc

@@ -12,8 +12,8 @@ struct daObjBk_Rotebar_c : dBgActor_c {
     { }
 
     s32 init_resources();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
     s32 cleanup_resources();
 };
 

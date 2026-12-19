@@ -428,10 +428,10 @@ void dMgJump3DMario_c::Draw()
         mp[3] = 0;
         mtx.m11 = scale_y;
         mtx.m00 = scale_x;
-        g_oam::Render(false, s_jump3_d_marker_sprite, screen[0], screen[1], -1, -1, &mtx);
+        g_oam::render(false, s_jump3_d_marker_sprite, screen[0], screen[1], -1, -1, &mtx);
     }
 
-    m_anm_model.Render(&s_jump3_d_mario_scale);
+    m_anm_model.render(&s_jump3_d_mario_scale);
 }
 
 void dMgJump3DMario_c::Update()
@@ -441,7 +441,7 @@ void dMgJump3DMario_c::Update()
     (this->*m_state)();
     camera_project_to_screen16(s_mg_main_camera, &m_pos, &m_screen_x);
     update_model_matrix();
-    m_anm_model.dExtFrameCtrl_c::Advance();
+    m_anm_model.dExtFrameCtrl_c::advance();
 }
 
 void dMgJump3DMario_c::state_damp()
@@ -865,13 +865,13 @@ int dMgJump3DMario_c::load_resources()
 
 dMgJump3DMario_c::~dMgJump3DMario_c()
 {
-    g_mario_model_mg_model_file.Release();
-    s_jump3_d_mario_jump_anim_file.Release();
-    s_jump3_d_mario_double_jump1_anim_file.Release();
-    s_jump3_d_mario_roll_jump_anim_file.Release();
-    s_jump3_d_mario_wall_jump_anim_file.Release();
-    s_jump3_d_mario_sdown_anim_file.Release();
-    s_jump3_d_mario_struggle_anim_file.Release();
+    g_mario_model_mg_model_file.release();
+    s_jump3_d_mario_jump_anim_file.release();
+    s_jump3_d_mario_double_jump1_anim_file.release();
+    s_jump3_d_mario_roll_jump_anim_file.release();
+    s_jump3_d_mario_wall_jump_anim_file.release();
+    s_jump3_d_mario_sdown_anim_file.release();
+    s_jump3_d_mario_struggle_anim_file.release();
     s_jump3_d_anim_jump = 0;
     s_jump3_d_anim_double_jump1 = 0;
     s_jump3_d_anim_wall_jump = 0;

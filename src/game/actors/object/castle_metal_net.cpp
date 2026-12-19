@@ -51,7 +51,7 @@ s32 daObjMc_Metalnet_c::init_resources()
     return 1;
 }
 
-s32 daObjMc_Metalnet_c::Behavior()
+s32 daObjMc_Metalnet_c::behavior()
 {
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
@@ -65,9 +65,9 @@ s32 daObjMc_Metalnet_c::Behavior()
     return 1;
 }
 
-s32 daObjMc_Metalnet_c::Render()
+s32 daObjMc_Metalnet_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -79,8 +79,8 @@ s32 daObjMc_Metalnet_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    g_mc_metalnet_model_file.Release();
-    g_mc_metalnet_collision_file.Release();
+    g_mc_metalnet_model_file.release();
+    g_mc_metalnet_collision_file.release();
     return 1;
 }
 

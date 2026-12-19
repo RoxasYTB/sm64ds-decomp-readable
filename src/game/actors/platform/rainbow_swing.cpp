@@ -36,7 +36,7 @@ int daObjRcBuranko_c::init_resources()
     return 1;
 }
 
-int daObjRcBuranko_c::Behavior()
+int daObjRcBuranko_c::behavior()
 {
     if (m_angle.z < 0)
         m_swing_vel_z += OBJ_RC_BURANKO_SWING_ACCEL;
@@ -52,9 +52,9 @@ int daObjRcBuranko_c::Behavior()
     return 1;
 }
 
-int daObjRcBuranko_c::Render()
+int daObjRcBuranko_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -63,8 +63,8 @@ int daObjRcBuranko_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    g_rc_buranko_model_file.Release();
-    g_rc_buranko_collision_file.Release();
+    g_rc_buranko_model_file.release();
+    g_rc_buranko_collision_file.release();
     return 1;
 }
 

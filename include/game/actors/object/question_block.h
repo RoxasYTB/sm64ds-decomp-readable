@@ -35,10 +35,10 @@ struct daObjHatenaBlock_c : dBgActor_c {
     virtual ~daObjHatenaBlock_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void on_ground_pounded(dActor_c& other);
     void on_attacked1(dActor_c& other);

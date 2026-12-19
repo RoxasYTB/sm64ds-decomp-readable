@@ -16,8 +16,8 @@ struct daPgRcer_c;
 typedef int (daPgRcer_c::*da_pg_rcer_state_method)();
 
 struct DaPgRcerState {
-    da_pg_rcer_state_method init;
-    da_pg_rcer_state_method behavior;
+    da_pg_rcer_state_method m_init_slot;
+    da_pg_rcer_state_method m_behavior_slot;
 };
 
 typedef char DaPgRcerStateSizeMustBe0x10[sizeof(DaPgRcerState) == 0x10 ? 1 : -1];
@@ -53,8 +53,8 @@ struct daPgRcer_c : dActor_c {
     { }
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual void on_pending_destroy();
 
     int get_target_speed(int player_lead);

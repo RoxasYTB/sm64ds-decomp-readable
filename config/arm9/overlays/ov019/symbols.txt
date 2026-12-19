@@ -24,13 +24,13 @@ _ZN10daPgRcer_c15call_state_initEv kind:function(arm,size=0x38) addr:0x021122a4
 _ZN10daPgRcer_c9set_stateEi kind:function(arm,size=0x1c) addr:0x021122dc
 _ZN10daPgRcer_c17cleanup_resourcesEv kind:function(arm,size=0x64) addr:0x021122f8
 _ZN10daPgRcer_c18on_pending_destroyEv kind:function(arm,size=0x4) addr:0x0211235c
-_ZN10daPgRcer_c6RenderEv kind:function(arm,size=0x34) addr:0x02112360
-_ZN10daPgRcer_c8BehaviorEv kind:function(arm,size=0x40) addr:0x02112394
+_ZN10daPgRcer_c6renderEv kind:function(arm,size=0x34) addr:0x02112360
+_ZN10daPgRcer_c8behaviorEv kind:function(arm,size=0x40) addr:0x02112394
 _ZN10daPgRcer_c14init_resourcesEv kind:function(arm,size=0x1e8) addr:0x021123d4
 _Z23da_pg_rcer_c_class_initv kind:function(arm,size=0x60) addr:0x021125bc
 _ZN10daSldMng_cD1Ev kind:function(arm,size=0x24) addr:0x0211261c
 _ZN10daSldMng_cD0Ev kind:function(arm,size=0x38) addr:0x02112640
-_ZN10daSldMng_c8BehaviorEv kind:function(arm,size=0xa4) addr:0x02112678
+_ZN10daSldMng_c8behaviorEv kind:function(arm,size=0xa4) addr:0x02112678
 _ZN10daSldMng_c14init_resourcesEv kind:function(arm,size=0x30) addr:0x0211271c
 _Z23da_sld_mng_c_class_initv kind:function(arm,size=0x30) addr:0x0211274c
 s_pg_rcer_model_files kind:data(any) addr:0x0211277c

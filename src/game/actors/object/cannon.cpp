@@ -101,14 +101,14 @@ int daCnn_c::init_resources()
         m_target_angle_y = m_angle.y;
         m_state = STATE_AIM;
         pick_next_aim();
-        md_cc_ac_c.Init(this, FX32_CONST(160), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+        md_cc_ac_c.init(this, FX32_CONST(160), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     } else {
         m_pos.y -= FX32_CONST(400);
         m_target_angle_y = m_angle.z;
         m_target_pitch = DEG(45);
         m_state = STATE_WAIT_FOR_RIDER;
         m_flags &= ~MFLAG_CLIP_BEHAVIOR;
-        md_cc_ac_c.Init(this, FX32_CONST(80), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+        md_cc_ac_c.init(this, FX32_CONST(80), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     }
 
     dExtSimpleModel_c::load_file(g_water_bomb_model_file);
@@ -116,7 +116,7 @@ int daCnn_c::init_resources()
     return 1;
 }
 
-int daCnn_c::Behavior()
+int daCnn_c::behavior()
 {
     if (m_variant != 1)
         (this->*s_cnn_states[m_state])();
@@ -127,21 +127,21 @@ int daCnn_c::Behavior()
     return 1;
 }
 
-int daCnn_c::Render()
+int daCnn_c::render()
 {
     if (m_state == STATE_LOAD && m_load_step >= LOAD_STEP_WAIT_FOR_SHOT)
         return 1;
 
     m_model.update_verts();
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 int daCnn_c::cleanup_resources()
 {
-    g_houdai_model_file.Release();
-    g_water_bomb_model_file.Release();
-    g_abuku_model_file.Release();
+    g_houdai_model_file.release();
+    g_water_bomb_model_file.release();
+    g_abuku_model_file.release();
     return 1;
 }
 

@@ -119,13 +119,13 @@ int daObjBlockItemTag_c::cleanup_resources()
 {
     switch (actorID) {
         case ACTOR_BLK_OKINOKO_TAG:
-            g_one_up_mushroom_model_file.Release();
+            g_one_up_mushroom_model_file.release();
             break;
         case ACTOR_BLK_SKINOKO_TAG:
-            g_scale_up_kinoko_model_file.Release();
+            g_scale_up_kinoko_model_file.release();
             break;
         case ACTOR_BLK_GNSHELL_TAG:
-            g_shell_green_model_file.Release();
+            g_shell_green_model_file.release();
             break;
         case ACTOR_BLK_SLVSTAR_TAG:
             unload_silver_star_and_number();
@@ -134,7 +134,7 @@ int daObjBlockItemTag_c::cleanup_resources()
     return 1;
 }
 
-int daObjBlockItemTag_c::Behavior()
+int daObjBlockItemTag_c::behavior()
 {
     if (m_is_attached == 0) {
         dActor_c* block;

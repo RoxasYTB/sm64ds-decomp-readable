@@ -69,7 +69,7 @@ int daObjYajirusi_c::init_resources()
     return 1;
 }
 
-int daObjYajirusi_c::Behavior()
+int daObjYajirusi_c::behavior()
 {
     if (update_kill_by_mega_char(-DEG(45), 0, 0, FX32_CONST(150)))
         return 1;
@@ -87,9 +87,9 @@ int daObjYajirusi_c::Behavior()
     return 1;
 }
 
-int daObjYajirusi_c::Render()
+int daObjYajirusi_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -97,8 +97,8 @@ int daObjYajirusi_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_yajirusi_assets[m_variant].model_file->Release();
-    s_yajirusi_assets[m_variant].clsn_file->Release();
+    s_yajirusi_assets[m_variant].model_file->release();
+    s_yajirusi_assets[m_variant].clsn_file->release();
     return 1;
 }
 

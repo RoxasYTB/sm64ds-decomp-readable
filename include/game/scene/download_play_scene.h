@@ -15,8 +15,8 @@ struct dScMB_c : dScene_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 
     void update_fader();
 };
@@ -31,7 +31,7 @@ public:
     u8 m_advancing;
     u8 m_unused_flag;
 
-    void Init(void* owner);
+    void init(void* owner);
 
     graphCallback_c()
         : m_owner(0)

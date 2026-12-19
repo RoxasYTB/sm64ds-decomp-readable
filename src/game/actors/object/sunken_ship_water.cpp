@@ -49,7 +49,7 @@ int daObjKsWater_c::init_resources()
     return 1;
 }
 
-int daObjKsWater_c::Behavior()
+int daObjKsWater_c::behavior()
 {
     if (m_chests_open == 0) {
         int ok = 1;
@@ -79,16 +79,16 @@ int daObjKsWater_c::Behavior()
         }
     }
     m_texture_transformer.speed = FX32_ONE;
-    m_texture_transformer.Advance();
+    m_texture_transformer.advance();
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
     return 1;
 }
 
-int daObjKsWater_c::Render()
+int daObjKsWater_c::render()
 {
     m_texture_transformer.Update(m_model.data);
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -97,8 +97,8 @@ int daObjKsWater_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_ks_mizu_model_file.Release();
-    g_ks_mizu_collision_file.Release();
+    g_ks_mizu_model_file.release();
+    g_ks_mizu_collision_file.release();
     return 1;
 }
 

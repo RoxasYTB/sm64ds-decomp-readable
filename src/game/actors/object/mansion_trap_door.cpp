@@ -131,7 +131,7 @@ void daTrsTrap_c::update_clsn_matrix()
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
     m_clsn_mat = g_scratch_mtx;
-    m_moving_mesh_collider.Transform(m_clsn_mat, m_angle.y);
+    m_moving_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
 int daTrsTrap_c::settle_staircase(int frame)
@@ -338,23 +338,23 @@ void daTrsTrap_c::update_staircase()
 int daTrsTrap_c::cleanup_resources()
 {
     m_moving_mesh_collider.disable();
-    s_trap_model_files[m_index]->Release();
-    s_trap_collision_files[m_index]->Release();
+    s_trap_model_files[m_index]->release();
+    s_trap_collision_files[m_index]->release();
     return 1;
 }
 
 void daTrsTrap_c::on_pending_destroy()
 { }
 
-int daTrsTrap_c::Render()
+int daTrsTrap_c::render()
 {
     if (m_visible == 0)
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daTrsTrap_c::Behavior()
+int daTrsTrap_c::behavior()
 {
     unsigned char before = m_state;
     int idx = m_index;

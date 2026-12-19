@@ -23,10 +23,10 @@ struct daObjDlPyramid_c : dBgActor_c {
 
     virtual ~daObjDlPyramid_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void finish_descent();
     void descend();

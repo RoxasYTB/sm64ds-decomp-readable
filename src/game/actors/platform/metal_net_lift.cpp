@@ -156,18 +156,18 @@ void daObjFl_Amilift_c::state_wait()
 s32 daObjFl_Amilift_c::cleanup_resources()
 {
     m_mesh_collider.disable();
-    g_fl_amilift_model_file.Release();
-    g_fl_amilift_collision_file.Release();
+    g_fl_amilift_model_file.release();
+    g_fl_amilift_collision_file.release();
     return 1;
 }
 
-s32 daObjFl_Amilift_c::Render()
+s32 daObjFl_Amilift_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daObjFl_Amilift_c::Behavior()
+s32 daObjFl_Amilift_c::behavior()
 {
     int idx = m_state;
     (this->*s_fl_amilift_states[idx].pmf)();

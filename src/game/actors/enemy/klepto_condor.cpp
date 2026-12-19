@@ -190,9 +190,9 @@ int daJango_c::init_resources()
     m_spawn_pos.x = m_pos.x;
     m_spawn_pos.y = m_pos.y;
     m_spawn_pos.z = m_pos.z;
-    md_cc_ac_c1.Init(this, FX32_CONST(100), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, JANGO_VULN_FLAGS);
-    md_cc_ac_c2.Init(this, FX32_CONST(60), FX32_CONST(160), DCC_ENEMY, 0);
-    m_with_mesh_clsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
+    md_cc_ac_c1.init(this, FX32_CONST(100), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, JANGO_VULN_FLAGS);
+    md_cc_ac_c2.init(this, FX32_CONST(60), FX32_CONST(160), DCC_ENEMY, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
 
     PathPtr path2;
     path2.from_id(mPathId);
@@ -247,7 +247,7 @@ struct StateRecord {
 struct dCc_c;
 struct dBgCh_Actr;
 
-int daJango_c::Behavior()
+int daJango_c::behavior()
 {
     StateRecord* m;
 
@@ -306,7 +306,7 @@ int daJango_c::Behavior()
             mark_for_destruction();
     }
 
-    m_blend_anm_model.Advance();
+    m_blend_anm_model.advance();
     if (m_state != (void*)s_hurt_state) {
         handle_cylinder_hit();
     }
@@ -319,9 +319,9 @@ int daJango_c::Behavior()
     return 1;
 }
 
-int daJango_c::Render()
+int daJango_c::render()
 {
-    m_blend_anm_model.Render(0);
+    m_blend_anm_model.render(0);
     return 1;
 }
 
@@ -330,13 +330,13 @@ void daJango_c::on_pending_destroy()
 
 int daJango_c::cleanup_resources()
 {
-    g_mario_cap_model_file.Release();
-    g_luigi_cap_model_file.Release();
-    g_wario_cap_model_file.Release();
-    g_jango_model_file.Release();
-    g_jango_attack_animation_file.Release();
-    g_jango_damage_animation_file.Release();
-    g_jango_fly_animation_file.Release();
+    g_mario_cap_model_file.release();
+    g_luigi_cap_model_file.release();
+    g_wario_cap_model_file.release();
+    g_jango_model_file.release();
+    g_jango_attack_animation_file.release();
+    g_jango_damage_animation_file.release();
+    g_jango_fly_animation_file.release();
     return 1;
 }
 
@@ -907,7 +907,7 @@ int daJango_c::handle_cylinder_hit()
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
-    r = pl->Hurt(pos, flag, FX32_CONST(12), 1, 0, 1);
+    r = pl->hurt(pos, flag, FX32_CONST(12), 1, 0, 1);
     if (r == 0)
         return r;
     m_timer = JANGO_HANDLE_CYLINDER_HIT_TIMER_FRAMES;
@@ -921,8 +921,8 @@ int daJango_c::change_target()
     Vector3 best;
     Vector3 ppos;
     int i;
-    int bestIdx;
-    int bestDist;
+    int best_idx;
+    int best_dist;
 
     m_path_pick_tick++;
     m_path_pick_tick &= JANGO_PATH_PICK_PERIOD - 1;
@@ -933,26 +933,26 @@ int daJango_c::change_target()
     PathPtr path;
     path.from_id(mPathId);
 
-    bestIdx = 0;
-    node.x = bestIdx;
-    node.y = bestIdx;
-    node.z = bestIdx;
-    best.x = bestIdx;
-    best.y = bestIdx;
-    best.z = bestIdx;
+    best_idx = 0;
+    node.x = best_idx;
+    node.y = best_idx;
+    node.z = best_idx;
+    best.x = best_idx;
+    best.y = best_idx;
+    best.z = best_idx;
 
     if (player != 0) {
         int* pp = &player->m_pos.x;
         ppos.x = *pp;
-        i = bestIdx;
+        i = best_idx;
         ppos.y = pp[1];
-        bestDist = FX32_CONST(65536);
+        best_dist = FX32_CONST(65536);
         ppos.z = pp[2];
         while (i < JANGO_NUM_PATH_NODES) {
             path.get_node(node, i);
-            if (bestDist > vec3_horz_dist(&node, &ppos)) {
-                bestIdx = i;
-                bestDist = vec3_horz_dist(&node, &ppos);
+            if (best_dist > vec3_horz_dist(&node, &ppos)) {
+                best_idx = i;
+                best_dist = vec3_horz_dist(&node, &ppos);
                 best = node;
             }
             i = i + 1;
@@ -964,10 +964,10 @@ int daJango_c::change_target()
 
     if (g_current_sublevel == SUBLEVEL_DESERT_LAND) {
         m_rise_to_far_node = 0;
-        if (m_path_node_index == (bestIdx ^ (JANGO_NUM_PATH_NODES / 2)))
+        if (m_path_node_index == (best_idx ^ (JANGO_NUM_PATH_NODES / 2)))
             m_rise_to_far_node = 1;
     }
-    m_path_node_index = bestIdx;
+    m_path_node_index = best_idx;
     return 1;
 }
 

@@ -482,7 +482,7 @@ int daMky_c::st_flee_main()
     this->m_prev_angle.y = this->m_angle.y;
     if (dec_if_above0_byte(&this->m_action_timer) == 0)
         change_state(STATE_FOLLOW);
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     if (is_ukiki_thief(this)) {
         this->update_pos(&this->md_cc_ac_c);
         update_safe_pos();
@@ -512,7 +512,7 @@ int daMky_c::enter_state10()
 int daMky_c::st_wait_main()
 {
     cycle_idle_animation();
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     this->update_pos(&this->md_cc_ac_c);
     update_floor_and_walls(&this->m_with_mesh_clsn);
     handle_contact();
@@ -618,7 +618,7 @@ int daMky_c::st_push_cage_main()
             }
             break;
         case PUSH_STEP_LAND:
-            if (this->m_anm_model.Finished() != 0) {
+            if (this->m_anm_model.finished() != 0) {
                 this->m_anm_model.set_anim(
                         (BCAFile*)g_monkey_wait2_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
                 );
@@ -659,7 +659,7 @@ int daMky_c::st_push_cage_main()
             break;
     }
 
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     update_pos(&this->md_cc_ac_c);
     update_floor_and_walls(&this->m_with_mesh_clsn);
     this->md_cc_ac_c.clear();
@@ -698,7 +698,7 @@ int daMky_c::st_leave_mouth_main()
         }
     }
 
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     this->update_pos(&this->md_cc_ac_c);
     handle_contact();
     this->md_cc_ac_c.clear();
@@ -993,7 +993,7 @@ int daMky_c::st_star_grabbed_main()
             break;
     }
 
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     this->md_cc_ac_c.clear();
     return 1;
 }
@@ -1152,7 +1152,7 @@ int daMky_c::st_thief_grabbed_main()
             break;
     }
 
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     this->md_cc_ac_c.clear();
     return 1;
 }
@@ -1177,7 +1177,7 @@ int daMky_c::enter_state3()
 
 int daMky_c::st_jump_main()
 {
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     this->update_pos(&this->md_cc_ac_c);
     update_floor_and_walls(&this->m_with_mesh_clsn);
     if (this->m_with_mesh_clsn.just_hit_ground() != 0) {
@@ -1276,7 +1276,7 @@ int daMky_c::st_keep_away_main()
     else
         cycle_idle_animation();
 
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
 
     if (is_ukiki_thief(this)) {
         update_pos(&this->md_cc_ac_c);
@@ -1324,7 +1324,7 @@ int daMky_c::st_follow_main()
     approach_linear(this->m_angle.y, this->horz_angle_to_c_player(), MKY_TURN_STEP_SLOW);
     this->m_prev_angle.y = this->m_angle.y;
     this->m_anm_model.speed = FX32_ONE;
-    this->m_anm_model.Advance();
+    this->m_anm_model.advance();
     if (is_ukiki_thief(this)) {
         this->update_pos(&this->md_cc_ac_c);
         update_safe_pos();
@@ -1374,27 +1374,27 @@ extern SharedFilePtr* s_monkey_anim_files[10];
 s32 daMky_c::cleanup_resources()
 {
     int i;
-    g_mario_cap_model_file.Release();
-    g_luigi_cap_model_file.Release();
-    g_wario_cap_model_file.Release();
-    g_monkey_model_file.Release();
+    g_mario_cap_model_file.release();
+    g_luigi_cap_model_file.release();
+    g_wario_cap_model_file.release();
+    g_monkey_model_file.release();
     for (i = 0; i < MKY_NUM_MONKEY_ANIM_FILES; i++)
-        s_monkey_anim_files[i]->Release();
+        s_monkey_anim_files[i]->release();
     return 1;
 }
 
 void daMky_c::on_pending_destroy()
 { }
 
-s32 daMky_c::Render()
+s32 daMky_c::render()
 {
     if (is_in_yoshi_mouth(this))
         return 1;
-    m_anm_model.dExtSimpleModel_c::Render(0);
+    m_anm_model.dExtSimpleModel_c::render(0);
     return 1;
 }
 
-s32 daMky_c::Behavior()
+s32 daMky_c::behavior()
 {
     if (is_too_far_away_from_player(FX32_CONST(1500)) != 0 && m_state != STATE_PUSH_CAGE) {
         if (is_ukiki_thief(this) && m_has_spawned_cap == 0 && SaveData::has_player_lost_cap() != 0) {
@@ -1438,14 +1438,14 @@ s32 daMky_c::init_resources()
         return 0;
     m_anm_model.set_anim((BCAFile*)g_monkey_wait1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
-    md_cc_ac_c.Init(
+    md_cc_ac_c.init(
             this,
             FX32_CONST(40),
             FX32_CONST(100),
             DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT,
             DCC_GRAB | DCC_YOSHI_TONGUE | DCC_FIRE
     );
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
     m_perch_pos = m_pos;

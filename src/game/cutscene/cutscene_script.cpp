@@ -4535,17 +4535,17 @@ void KuppaScript::process()
 {
     u8* s = g_running_kuppa_script;
     u8* next;
-    int finished;
+    int finished_value;
     if (s == 0)
         return;
     next = 0;
-    finished = 1;
+    finished_value = 1;
     while (*s != 0) {
         int first = read_unaligned_short(s + KS_CMD_FIRST);
         int last = read_unaligned_short(s + KS_CMD_LAST);
         u16 frame = g_kuppa_script_frame;
         if (first > frame) {
-            finished = 0;
+            finished_value = 0;
         } else if (last < 0 || last >= frame) {
             u8 command = s[KS_CMD_TYPE];
             if (command == KS_SKIP_ON_INPUT) {
@@ -4556,7 +4556,7 @@ void KuppaScript::process()
                         Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
                     }
                 }
-                finished = 0;
+                finished_value = 0;
             } else if (command == KS_JUMP) {
                 next = (u8*)read_unaligned_int(s + KS_CMD_ARG);
             } else if (command == KS_MUSIC) {
@@ -4623,7 +4623,7 @@ void KuppaScript::process()
                 KuppaScript::run_demo_command(s, first, last);
             }
             if (last >= 0)
-                finished = 0;
+                finished_value = 0;
         }
         s += *s;
     }
@@ -4632,7 +4632,7 @@ void KuppaScript::process()
         g_kuppa_script_frame = 0;
         return;
     }
-    if (finished != 0 && g_next_sublevel < 0) {
+    if (finished_value != 0 && g_next_sublevel < 0) {
         KuppaScript::End();
         return;
     }
@@ -4650,21 +4650,21 @@ void KuppaScript::start_dance_cutscene(s32 setting)
 {
     if (setting < 0)
         setting = get_star_camera_setting(g_last_collected_star_id);
-    KuppaScript::Run(s_dance_cutscene_table[setting]);
+    KuppaScript::run(s_dance_cutscene_table[setting]);
 }
 
 void KuppaScript::start_ending_cutscene()
 {
-    KuppaScript::Run(s_cutscene_grand_star);
+    KuppaScript::run(s_cutscene_grand_star);
 }
 
 void KuppaScript::start_intro_cutscene()
 {
     Sound::load_initial_group(KS_SOUND_GROUP_INTRO);
-    KuppaScript::Run(s_cutscene_intro_peach_letter);
+    KuppaScript::run(s_cutscene_intro_peach_letter);
 }
 
-int KuppaScript::Run(u8* script)
+int KuppaScript::run(u8* script)
 {
     if (g_running_kuppa_script != 0)
         return 0;
@@ -4692,12 +4692,12 @@ int KuppaScript::continue_if_necessary()
         disable_sound_players_for_credits();
     }
     g_running_kuppa_script = 0;
-    KuppaScript::Run(g_saved_kuppa_script);
+    KuppaScript::run(g_saved_kuppa_script);
     g_saved_kuppa_script = 0;
     return 1;
 }
 
-void KuppaScript::Reset()
+void KuppaScript::reset()
 {
     int i;
 

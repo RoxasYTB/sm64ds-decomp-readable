@@ -43,14 +43,14 @@ s32 daObjFl_KomaU_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_fl_koma_u_files.model->Release();
-    s_fl_koma_u_files.collision->Release();
+    s_fl_koma_u_files.model->release();
+    s_fl_koma_u_files.collision->release();
     return 1;
 }
 
-s32 daObjFl_KomaU_c::Render()
+s32 daObjFl_KomaU_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -64,7 +64,7 @@ static inline int is_player_actor(dActor_c* actor)
     return actor->actorID == ACTOR_PLAYER;
 }
 
-s32 daObjFl_KomaU_c::Behavior()
+s32 daObjFl_KomaU_c::behavior()
 {
     m_angle.y -= DEG(1.40625);
 
@@ -127,7 +127,7 @@ s32 daObjFl_KomaU_c::init_resources()
 
     m_model.set_file(dExtSimpleModel_c::load_file(*s_fl_koma_u_files.model), 1, -1);
     for (i = 0; i < OBJ_FL_KOMA_U_NUM_COLLIDERS; i++)
-        m_colliders[i].Init(m_pos, FX32_CONST(75), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+        m_colliders[i].init(m_pos, FX32_CONST(75), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
     m_mesh_collider.set_file(

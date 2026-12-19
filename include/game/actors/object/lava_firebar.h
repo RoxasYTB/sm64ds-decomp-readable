@@ -17,8 +17,8 @@ struct daObjFl_KomaU_c : dBgActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 };
 
 typedef char DaObjFlKomaUCSizeMustBe0x540[sizeof(daObjFl_KomaU_c) == 0x540 ? 1 : -1];

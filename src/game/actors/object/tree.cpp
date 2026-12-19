@@ -68,7 +68,7 @@ int daTree_c::init_resources()
     node->pos.z = m_pos.z;
     vec3_asr_in_place(&node->pos, TREE_POS_SHIFT);
     node->pos.y += CANOPY_LIFT;
-    node->clsn.Init(m_pos, CLSN_RADIUS, CLSN_HEIGHT, CLSN_FLAGS, 0);
+    node->clsn.init(m_pos, CLSN_RADIUS, CLSN_HEIGHT, CLSN_FLAGS, 0);
     node->next = *slot;
     *slot = node;
     if (node->next != 0) {
@@ -78,7 +78,7 @@ int daTree_c::init_resources()
     }
 }
 
-int daTree_c::Behavior()
+int daTree_c::behavior()
 {
     TreeNode** slot = s_tree_list_by_variant;
     int i;
@@ -95,7 +95,7 @@ int daTree_c::Behavior()
     return 1;
 }
 
-int daTree_c::Render()
+int daTree_c::render()
 {
     dCamera_c* cam = g_camera;
     TreeNode** slot = s_tree_list_by_variant;
@@ -120,7 +120,7 @@ int daTree_c::Render()
                 mat->t.x = node->pos.x;
                 mat->t.y = node->pos.y - CANOPY_LIFT;
                 mat->t.z = node->pos.z;
-                model->Render(0);
+                model->render(0);
             }
             node = node->next;
         }

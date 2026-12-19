@@ -98,18 +98,18 @@ int daObjSimpleLift_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_simple_lift_assets[m_variant].model_file->Release();
-    s_simple_lift_assets[m_variant].clsn_file->Release();
+    s_simple_lift_assets[m_variant].model_file->release();
+    s_simple_lift_assets[m_variant].clsn_file->release();
     return 1;
 }
 
-int daObjSimpleLift_c::Render()
+int daObjSimpleLift_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjSimpleLift_c::Behavior()
+int daObjSimpleLift_c::behavior()
 {
     if (dec_if_above0_byte(&m_pause_timer) == 0) {
         if (dec_if_above0_short(&m_move_timer) == 0) {

@@ -53,7 +53,7 @@ static inline int OS_EnableIrq(void)
 dWipe_c::dWipe_c()
     : dFdColor_c(0)
 {
-    Reset();
+    reset();
 }
 
 dWipe_c::~dWipe_c()
@@ -511,10 +511,10 @@ void wipe_reset(void)
 {
     if (g_scene_wipe.needs_cleanup == 1)
         g_scene_wipe.disable_windows();
-    g_scene_wipe.Reset();
+    g_scene_wipe.reset();
 }
 
-void dWipe_c::Reset()
+void dWipe_c::reset()
 {
     needs_cleanup = 0;
     unused_flag = 1;

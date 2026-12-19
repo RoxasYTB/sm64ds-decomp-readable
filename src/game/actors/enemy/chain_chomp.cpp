@@ -117,7 +117,7 @@ int daWanwan_c::init_resources()
         v.x = s_wanwan_contact_offset[0];
         v.y = s_wanwan_contact_offset[1];
         v.z = s_wanwan_contact_offset[2];
-        md_cc_ac_pos_c.Init(
+        md_cc_ac_pos_c.init(
                 this, v, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_ENEMY, WANWAN_VULN_FLAGS
         );
     }
@@ -156,7 +156,7 @@ int daWanwan_c::init_resources()
     return 1;
 }
 
-int daWanwan_c::Behavior()
+int daWanwan_c::behavior()
 {
     m_is_on_ground = 0;
     {
@@ -197,14 +197,14 @@ int daWanwan_c::Behavior()
     return 1;
 }
 
-int daWanwan_c::Render()
+int daWanwan_c::render()
 {
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
 
     int j = 0;
     dExtSimpleModel_c* p = m_link_models;
     for (;;) {
-        p->Render(0);
+        p->render(0);
         j++;
         p = p + 1;
         if (j >= WANWAN_NUM_LINKS)
@@ -215,10 +215,10 @@ int daWanwan_c::Render()
 
 int daWanwan_c::cleanup_resources()
 {
-    g_wanwan_model_file.Release();
-    g_wanwan_chain_model_file.Release();
-    g_wanwan_wait_animation_file.Release();
-    g_wanwan_attack_animation_file.Release();
+    g_wanwan_model_file.release();
+    g_wanwan_chain_model_file.release();
+    g_wanwan_wait_animation_file.release();
+    g_wanwan_attack_animation_file.release();
     return 1;
 }
 
@@ -513,7 +513,7 @@ void daWanwan_c::handle_cylinder_hit()
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
-            ((daPly_c*)other)->Hurt(v, WANWAN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+            ((daPly_c*)other)->hurt(v, WANWAN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
         }
     }
 
@@ -657,7 +657,7 @@ void daWanwan_c::state_walk_main()
             set_state(STATE_ATTACK);
         }
     }
-    static_cast<dExtFrameCtrl_c&>(m_anm_model).Advance();
+    static_cast<dExtFrameCtrl_c&>(m_anm_model).advance();
 }
 
 void daWanwan_c::state_attack_init()
@@ -706,7 +706,7 @@ void daWanwan_c::state_attack_main()
         )
         && !dec_if_above0_short(&m_action_timer))
         set_state(STATE_WALK);
-    static_cast<dExtFrameCtrl_c&>(m_anm_model).Advance();
+    static_cast<dExtFrameCtrl_c&>(m_anm_model).advance();
 }
 
 void daWanwan_c::state_escape_demo_init()
@@ -834,7 +834,7 @@ void daWanwan_c::state_escape_demo_main()
                 mark_for_destruction();
             break;
     }
-    static_cast<dExtFrameCtrl_c&>(m_anm_model).Advance();
+    static_cast<dExtFrameCtrl_c&>(m_anm_model).advance();
 }
 
 void daWanwan_c::state_bomb_damage_init()

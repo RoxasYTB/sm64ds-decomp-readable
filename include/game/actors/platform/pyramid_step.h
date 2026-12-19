@@ -21,10 +21,10 @@ struct daObjDpBrock_c : dBgActor_c {
     virtual ~daObjDpBrock_c()
     { }
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void update_step_clsn_pos_and_rot();
     void update_step_model_pos_and_rot_y();

@@ -386,7 +386,7 @@ extern "C" SpawnInfo<daKpaTail_c> g_profile_koopatail = {
 
 int daKpaTail_c::init_resources()
 {
-    md_cc_ac_c.Init(this, FX32_CONST(50), FX32_CONST(80), DCC_PLAYER_INTERACT, DCC_GRAB);
+    md_cc_ac_c.init(this, FX32_CONST(50), FX32_CONST(80), DCC_PLAYER_INTERACT, DCC_GRAB);
     return 1;
 }
 
@@ -426,7 +426,7 @@ int daKpa_c::init_resources()
     pos.x = 0;
     pos.y = 0;
     pos.z = 0;
-    this->md_cc_ac_pos_c.Init(
+    this->md_cc_ac_pos_c.init(
             this, pos, FX32_CONST(120), FX32_CONST(280), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0
     );
 
@@ -434,7 +434,7 @@ int daKpa_c::init_resources()
     this->m_vert_accel = -FX32_CONST(2);
     this->m_terminal_velocity = -FX32_CONST(60);
     this->m_target_player = 0;
-    this->m_with_mesh_clsn.Init(this, FX32_CONST(80), FX32_CONST(80), 0, 0);
+    this->m_with_mesh_clsn.init(this, FX32_CONST(80), FX32_CONST(80), 0, 0);
     this->m_with_mesh_clsn.set_lim_mov_flag();
 
     this->m_state = BOWSER_STATE_IDLE;
@@ -470,7 +470,7 @@ int daKpa_c::init_resources()
     return 1;
 }
 
-int daKpaTail_c::Behavior()
+int daKpaTail_c::behavior()
 {
     dActor_c* a = dActor_c::find_with_id(m_bowser_unique_id);
     if (!a)
@@ -488,7 +488,7 @@ int daKpaTail_c::Behavior()
     return 1;
 }
 
-int daKpa_c::Behavior()
+int daKpa_c::behavior()
 {
     random_int_internal(&g_actor_rng.value);
     m_target_player = closest_player();
@@ -503,7 +503,7 @@ int daKpa_c::Behavior()
     update_footfalls();
     m_prev_angle.y = m_angle.y;
     m_anm_model.speed = m_anim_speed;
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_model_matrix();
     g_camera->m_framed_actor = this;
     md_cc_ac_pos_c.clear();
@@ -521,19 +521,19 @@ int daKpa_c::Behavior()
     return 1;
 }
 
-int daKpaTail_c::Render()
+int daKpaTail_c::render()
 {
     return 1;
 }
 
-int daKpa_c::Render()
+int daKpa_c::render()
 {
     if (m_opacity < KPA_FAINT_OPACITY)
         return 1;
-    m_texture_sequence.Advance();
+    m_texture_sequence.advance();
     m_texture_sequence.Update(m_anm_model.data);
 
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
     return 1;
 }
 
@@ -548,13 +548,13 @@ int daKpaTail_c::cleanup_resources()
 int daKpa_c::cleanup_resources()
 {
     int i;
-    s_koopa_model_file.Release();
+    s_koopa_model_file.release();
     for (i = 0; i < KPA_NUM_ANIMATION_FILES; i++)
-        s_koopa_animation_files[i]->Release();
+        s_koopa_animation_files[i]->release();
     for (i = 0; i < KPA_NUM_TEXTURE_SEQUENCE_FILES; i++)
-        s_koopa_texture_sequence_files[i]->Release();
-    g_kpa_shwave_model_file.Release();
-    g_koopa_key_model_file.Release();
+        s_koopa_texture_sequence_files[i]->release();
+    g_kpa_shwave_model_file.release();
+    g_koopa_key_model_file.release();
     sound_set_range0();
     return 1;
 }
@@ -640,7 +640,7 @@ void daKpaTail_c::act_holding()
         goto do_drop;
 
     if (held->m_angle_y_speed != 0)
-        goto set_default;
+        goto set_default_value;
     if (this->m_hold_countdown == 0)
         goto tail;
     this->m_hold_countdown -= 1;
@@ -655,7 +655,7 @@ do_drop:
     bowser->m_hold_state = BOWSER_HOLD_RELEASE_AFTER_ANIM;
     goto tail;
 
-set_default:
+set_default_value:
     this->m_hold_countdown = KPA_HOLD_FRAMES;
 
 tail:
@@ -707,7 +707,7 @@ void daKpa_c::bounce_effects(u16* counter)
 
 bool daKpa_c::bowser_is_anim_at_last_frame()
 {
-    return m_anm_model.Finished()
+    return m_anm_model.finished()
             || m_anm_model.will_hit_frame((unsigned short)(m_anm_model.get_frame_count() - 1));
 }
 
@@ -1506,8 +1506,8 @@ int daKpa_c::turn_on_timer(unsigned short min_frames, int turn_step)
 
 void daKpa_c::act_turn_from_edge()
 {
-    int finished = turn_on_timer(KPA_TURN_FROM_EDGE_FRAMES, DEG(2.8125));
-    if (finished != 0) {
+    int finished_value = turn_on_timer(KPA_TURN_FROM_EDGE_FRAMES, DEG(2.8125));
+    if (finished_value != 0) {
         this->m_state = BOWSER_STATE_IDLE;
     }
 }
@@ -2163,7 +2163,7 @@ void daKpa_c::free_update()
                 v.x = this->m_pos.x;
                 v.y = this->m_pos.y;
                 v.z = this->m_pos.z;
-                f->Hurt(v, KPA_HURT_DAMAGE, FX32_CONST(8), 1, 0, 1);
+                f->hurt(v, KPA_HURT_DAMAGE, FX32_CONST(8), 1, 0, 1);
             }
         }
     }
@@ -2371,8 +2371,8 @@ void daKpa_c::set_tangible(int enable)
 
 void daKpa_c::loop_lay_down_animation()
 {
-    int finished = this->m_anm_model.Finished();
-    if (!finished)
+    int finished_value = this->m_anm_model.finished();
+    if (!finished_value)
         return;
     if ((int)this->m_anm_model.file != (int)g_koopa_dead_st_animation_file.file_ptr)
         return;

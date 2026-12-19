@@ -102,7 +102,7 @@ int daObjCtKaitendai_c::init_resources()
     return 1;
 }
 
-int daObjCtKaitendai_c::Behavior()
+int daObjCtKaitendai_c::behavior()
 {
     switch (g_level_entry_band) {
         case CLOCK_SETTING_SLOW:
@@ -138,9 +138,9 @@ int daObjCtKaitendai_c::Behavior()
     return 1;
 }
 
-int daObjCtKaitendai_c::Render()
+int daObjCtKaitendai_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -148,8 +148,8 @@ int daObjCtKaitendai_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    s_ct_kaitendai_resources[m_variant].model->Release();
-    s_ct_kaitendai_resources[m_variant].collision->Release();
+    s_ct_kaitendai_resources[m_variant].model->release();
+    s_ct_kaitendai_resources[m_variant].collision->release();
     return 1;
 }
 

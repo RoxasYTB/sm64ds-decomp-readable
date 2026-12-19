@@ -48,14 +48,14 @@ daDsn_c* da_dsn_c_class_init()
 int daDsn_c::init_resources()
 {
     m_file_table = &s_dosune_file_table;
-    int result = Init();
+    int result = init();
     m_state = DSN_STATE_RISE;
     m_hold_timer = 0;
     m_triggered = 0;
     return result;
 }
 
-int daDsn_c::Behavior()
+int daDsn_c::behavior()
 {
     if (m_state < DSN_STATE_SLAM) {
         if (m_triggered != 0)
@@ -85,8 +85,8 @@ int daDsn_c::Behavior()
                 m_texture_sequence.curr_frame = 0;
                 state_slam();
             } else {
-                m_texture_sequence.Advance();
-                if (m_texture_sequence.Finished() != 0) {
+                m_texture_sequence.advance();
+                if (m_texture_sequence.finished() != 0) {
                     if (m_hold_timer != 0)
                         m_hold_timer--;
                     else

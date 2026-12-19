@@ -103,7 +103,7 @@ int WM_GetMPSendBufferSize(void)
 int WM_GetMPReceiveBufferSize(void)
 {
     WMErrCode result;
-    BOOL isParent;
+    BOOL is_parent;
     int max_receive_size;
     int maxEntry;
     WMArm9Buf* p = WM_GetSystemWork();
@@ -117,11 +117,11 @@ int WM_GetMPReceiveBufferSize(void)
         return 0;
 
     DC_InvalidateRange(&(p->status->aid), sizeof(u16));
-    isParent = (p->status->aid == 0) ? TRUE : FALSE;
+    is_parent = (p->status->aid == 0) ? TRUE : FALSE;
     DC_InvalidateRange(&(p->status->mp_maxRecvSize), sizeof(u16));
     max_receive_size = p->status->mp_maxRecvSize;
 
-    if (isParent == TRUE) {
+    if (is_parent == TRUE) {
         DC_InvalidateRange(&(p->status->pparam.maxEntry), sizeof(u16));
         maxEntry = p->status->pparam.maxEntry;
         return (int)((sizeof(WMMpRecvHeader) - sizeof(WMMpRecvData)

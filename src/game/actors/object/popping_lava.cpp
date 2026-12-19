@@ -21,7 +21,7 @@ s32 daObjLava_c::init_resources()
     return 1;
 }
 
-s32 daObjLava_c::Behavior()
+s32 daObjLava_c::behavior()
 {
     Vector3* pos = &closest_player()->m_pos;
     m_effect_handle = Particle::System::new_check_yogan(

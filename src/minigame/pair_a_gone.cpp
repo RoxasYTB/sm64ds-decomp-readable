@@ -153,7 +153,7 @@ s32 dScMgMCarlo2_c::init_resources()
     G2_SetBG0Priority(1);
     G2S_SetBG1Priority(0);
     camera_init_dealer_view(&m_camera);
-    if (m_dealer.Load() == 0)
+    if (m_dealer.load() == 0)
         return 0;
     mg_place_banners_on_top_screen();
     start_round(-1);
@@ -217,7 +217,7 @@ static inline int has_selected_pair()
     return s_m_carlo2_first_pick != 0 && s_m_carlo2_second_pick != 0;
 }
 
-s32 dScMgMCarlo2_c::Behavior()
+s32 dScMgMCarlo2_c::behavior()
 {
     switch (m_round_state) {
         case 1:
@@ -283,7 +283,7 @@ s32 dScMgMCarlo2_c::Behavior()
     return 1;
 }
 
-s32 dScMgMCarlo2_c::Render()
+s32 dScMgMCarlo2_c::render()
 {
     short score;
     dMgMCarlo2CardObj_c* lifted;
@@ -308,7 +308,7 @@ s32 dScMgMCarlo2_c::Render()
         if (lifted == 0)
             break;
         if (lifted->m_step.y > 0)
-            lifted->Render();
+            lifted->render();
         lifted = lifted->m_prev;
     }
 
@@ -317,7 +317,7 @@ s32 dScMgMCarlo2_c::Render()
         if (flat == 0)
             break;
         if (flat->m_step.y == 0)
-            flat->Render();
+            flat->render();
         flat = flat->m_prev;
     }
 
@@ -331,7 +331,7 @@ s32 dScMgMCarlo2_c::cleanup_resources()
     return 1;
 }
 
-void dMgMCarlo2CardObj_c::Init(int slot)
+void dMgMCarlo2CardObj_c::init(int slot)
 {
     m_slot = slot;
     if (slot >= MC2_BOARD_SLOTS) {
@@ -505,7 +505,7 @@ void dMgMCarlo2CardObj_c::Update(int slot)
     }
 }
 
-void dMgMCarlo2CardObj_c::Render()
+void dMgMCarlo2CardObj_c::render()
 {
     unsigned char state;
     if (m_visible == 0)
@@ -544,7 +544,7 @@ void dScMgMCarlo2_c::setup_board(dMgMCarlo2CardObj_c* base)
             s16 j = 0;
             dMgMCarlo2CardObj_c* p = base;
             do {
-                p->Init(j);
+                p->init(j);
                 p = p + 1;
                 j = j + 1;
             } while (j < MCARLO2_DECK_CARDS);
@@ -787,7 +787,7 @@ void dScMgMCarlo2_c::update_board()
                                 p->m_next->m_prev = p->m_prev;
                             p->m_next = 0;
                             p->m_prev = p->m_next;
-                            p->Init((s16)(s_m_carlo2_card_tail->m_slot + 1));
+                            p->init((s16)(s_m_carlo2_card_tail->m_slot + 1));
                             {
                                 dMgMCarlo2CardObj_c* h = s_m_carlo2_card_tail;
                                 dMgMCarlo2CardObj_c* save = h->m_next;

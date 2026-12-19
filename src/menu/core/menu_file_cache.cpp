@@ -16,14 +16,14 @@ void* g_file_cache_slots[FILE_CACHE_SLOT_COUNT];
 
 extern "C" void decompress_lz16(void* src, void* dst);
 
-void file_cache_init(int load, int release)
+void file_cache_init(int load_value, int release_value)
 {
     int i;
     for (i = 0; i < FILE_CACHE_SLOT_COUNT; i++) {
         g_file_cache_slots[i] = 0;
     }
-    g_file_cache_load_hook = (Ov007FileLoad)load;
-    g_file_cache_release_hook = (Ov007FileRelease)release;
+    g_file_cache_load_hook = (Ov007FileLoad)load_value;
+    g_file_cache_release_hook = (Ov007FileRelease)release_value;
 }
 
 void file_cache_release_all(void)

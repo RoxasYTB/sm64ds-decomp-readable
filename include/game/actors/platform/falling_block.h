@@ -33,8 +33,8 @@ struct daObjFallBlock_c : dBgActor_c {
 
     virtual void kill();
 
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
     virtual void on_hit_by_mega_char(daPly_c& player);
 
     virtual s32 init_resources() = 0;

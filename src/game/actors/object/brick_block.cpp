@@ -226,12 +226,12 @@ int daObjBlockL_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    g_big_brick_block_assets[m_variant].model_file->Release();
-    g_big_brick_block_assets[m_variant].clsn_file->Release();
+    g_big_brick_block_assets[m_variant].model_file->release();
+    g_big_brick_block_assets[m_variant].clsn_file->release();
     return 1;
 }
 
-int daObjBlockL_c::Render()
+int daObjBlockL_c::render()
 {
     if (is_actor_id(this, ACTOR_SW_BLOCK_L)) {
         if (!(Event::get_bit(mEventID) != 0 && m_broken == 0)) {
@@ -248,14 +248,14 @@ int daObjBlockL_c::Render()
     }
     if (is_actor_id(this, ACTOR_DP_BLOCK_L)) {
         VecFx32 v = s_block_l_render_scale;
-        m_model.Render(&v);
+        m_model.render(&v);
     } else {
-        m_model.Render(0);
+        m_model.render(0);
     }
     return 1;
 }
 
-int daObjBlockL_c::Behavior()
+int daObjBlockL_c::behavior()
 {
     if (is_actor_id(this, ACTOR_SW_BLOCK_L)) {
         if (m_prev_event_bit != Event::get_bit(mEventID))

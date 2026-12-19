@@ -39,23 +39,23 @@ int daObjC0_Switch_c::init_resources()
     return 1;
 }
 
-s32 daObjC0_Switch_c::Behavior()
+s32 daObjC0_Switch_c::behavior()
 {
     is_clsn_in_range(0, 0);
     return 1;
 }
 
-s32 daObjC0_Switch_c::Render()
+s32 daObjC0_Switch_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
 s32 daObjC0_Switch_c::cleanup_resources()
 {
     m_mesh_collider.disable();
-    g_c0_switch_model_file.Release();
-    g_c0_switch_collision_file.Release();
+    g_c0_switch_model_file.release();
+    g_c0_switch_collision_file.release();
     return 1;
 }
 

@@ -35,7 +35,7 @@ s32 daObjWaterfall_c::init_resources()
     return 1;
 }
 
-s32 daObjWaterfall_c::Behavior()
+s32 daObjWaterfall_c::behavior()
 {
     m_particle_handle
             = Particle::System::New(m_particle_handle, mParticleID, m_pos.x, m_pos.y, m_pos.z, 0, 0);

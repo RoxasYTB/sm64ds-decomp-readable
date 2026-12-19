@@ -8,7 +8,7 @@
 void picker_jitter_links(Ov007Picker* self, int mode, int percent, int range_x, int range_y, int scale)
 {
     int i, j;
-    int threshold, minX, span_x, minY, span_y;
+    int threshold, min_x, span_x, min_y, span_y;
     VecFx32* dir;
     int dx;
     int offset;
@@ -18,10 +18,10 @@ void picker_jitter_links(Ov007Picker* self, int mode, int percent, int range_x, 
         return;
 
     threshold = percent * JITTER_CHANCE_PER_PERCENT - 1;
-    minX = -range_x;
-    minY = -range_y;
-    span_x = range_x - minX;
-    span_y = range_y - minY;
+    min_x = -range_x;
+    min_y = -range_y;
+    span_x = range_x - min_x;
+    span_y = range_y - min_y;
 
     do {
         j = 0;
@@ -32,8 +32,8 @@ void picker_jitter_links(Ov007Picker* self, int mode, int percent, int range_x, 
 
                 if (math_random(JITTER_CHANCE_RANGE) <= threshold) {
                     dir = &self->group_links[i][j]->dir;
-                    dx = scale * (minX + math_random(span_x));
-                    dy = scale * (minY + math_random(span_y));
+                    dx = scale * (min_x + math_random(span_x));
+                    dy = scale * (min_y + math_random(span_y));
 
                     switch (mode) {
                         case PICKER_JITTER_SET:

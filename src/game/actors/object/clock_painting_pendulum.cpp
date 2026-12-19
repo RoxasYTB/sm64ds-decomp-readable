@@ -29,7 +29,7 @@ s32 daObjClockHuriko_c::init_resources()
     return 1;
 }
 
-s32 daObjClockHuriko_c::Behavior()
+s32 daObjClockHuriko_c::behavior()
 {
     if (g_next_sublevel <= 0) {
         if (m_angle.z > 0) {
@@ -48,9 +48,9 @@ s32 daObjClockHuriko_c::Behavior()
     return 1;
 }
 
-s32 daObjClockHuriko_c::Render()
+s32 daObjClockHuriko_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -64,7 +64,7 @@ void daObjClockHuriko_c::update_model_transform()
 
 s32 daObjClockHuriko_c::cleanup_resources()
 {
-    g_c2_huriko_model_file.Release();
+    g_c2_huriko_model_file.release();
     return 1;
 }
 

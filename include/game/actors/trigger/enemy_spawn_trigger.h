@@ -15,7 +15,7 @@ struct daECreate_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
+    virtual int behavior();
 };
 
 typedef char EnemySpawnerSizeMustBe0xe0[sizeof(daECreate_c) == 0xe0 ? 1 : -1];

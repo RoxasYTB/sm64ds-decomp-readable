@@ -15,11 +15,11 @@ struct daPeach_c : dActor_c {
     dCcAc_c m_cylinder;
     dBgCh_Actr m_with_mesh_clsn;
 
-    typedef int (daPeach_c::*StateFunc)();
+    typedef int (daPeach_c::*state_func)();
 
     struct StateEntry {
-        StateFunc init;
-        StateFunc behavior;
+        state_func m_init_slot;
+        state_func m_behavior_slot;
     };
     StateEntry* m_state;
     s32 m_state_value;
@@ -37,20 +37,20 @@ struct daPeach_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
     virtual void on_pending_destroy();
 
     int init_state0();
-    int State0();
+    int state0();
     int init_state1();
-    int State1();
+    int state1();
     int init_state2();
-    int State2();
+    int state2();
     int init_state3();
-    int State3();
+    int state3();
     int init_state4();
-    int State4();
+    int state4();
 
     void update_look_at();
     void update_ground_collision(dBgCh_Actr* collision);

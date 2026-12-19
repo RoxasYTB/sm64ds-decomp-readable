@@ -50,10 +50,10 @@ struct daHanachan_c : dEnemyBase_c {
 
     virtual ~daHanachan_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
-    int Render();
+    int render();
 
     void state_damage_start_main();
     void state_damage_start_init();

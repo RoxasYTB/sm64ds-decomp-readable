@@ -254,7 +254,7 @@ void show_crash_screen(void)
         nds_print(scr + CRASH_POS(CRASH_ROW_ASSERT_MSG, 0), g_crash_assert_message);
     }
 
-    if (Memory::root_heap_ptr->Intact()) {
+    if (Memory::root_heap_ptr->intact()) {
         int mx = Memory::root_heap_ptr->max_allocation_unit_size();
         nds_printf(
                 scr + CRASH_POS(CRASH_ROW_ROOT_HEAP, 0),
@@ -266,7 +266,7 @@ void show_crash_screen(void)
         nds_print(scr + CRASH_POS(CRASH_ROW_ROOT_HEAP, 0), s_crash_root_heap_broken_string);
     }
 
-    if (GAME_HEAP_PTR->Intact()) {
+    if (GAME_HEAP_PTR->intact()) {
         int mx = GAME_HEAP_PTR->max_allocation_unit_size();
         nds_printf(
                 scr + CRASH_POS(CRASH_ROW_GAME_HEAP, 0),

@@ -25,7 +25,7 @@ void menu_update_screens(void)
     menu_state_update(screen);
 
     if (screen->state_ticks == 0) {
-        step->Init(0);
+        step->init(0);
         switch (screen->current_state) {
             case SCREEN_TITLE:
                 title_enter();

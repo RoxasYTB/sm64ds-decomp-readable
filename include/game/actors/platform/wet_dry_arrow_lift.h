@@ -17,8 +17,8 @@ struct daObjWc_Obj02_c : dBgActor_c {
 
     int init_resources();
     int cleanup_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
 
     void on_stood_on(dActor_c*);
     static void StoodOnCallback(void*, daObjWc_Obj02_c*, dActor_c*);

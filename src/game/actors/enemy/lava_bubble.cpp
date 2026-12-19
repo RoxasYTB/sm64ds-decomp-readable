@@ -32,9 +32,9 @@ int daBbl_c::init_resources()
 {
     m_jumps = (param1 & 1) ^ 1;
     if (m_jumps == 0) {
-        md_cc_ac_c.Init(this, 0, 0, DCC_DISABLED, 0);
+        md_cc_ac_c.init(this, 0, 0, DCC_DISABLED, 0);
     } else {
-        md_cc_ac_c.Init(
+        md_cc_ac_c.init(
                 this, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE
         );
     }
@@ -48,7 +48,7 @@ int daBbl_c::init_resources()
         m_terminal_velocity = -FX32_CONST(60);
     }
     m_state_timer = 0;
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     m_with_mesh_clsn.set_lim_mov_flag();
     if (m_jumps != 0) {
         set_state(&s_jump_state);
@@ -63,7 +63,7 @@ static inline int is_player_actor(dActor_c* actor)
     return actor->actorID == ACTOR_PLAYER;
 }
 
-int daBbl_c::Behavior()
+int daBbl_c::behavior()
 {
     int flags = m_flags;
     int held = (flags & MFLAG_YOSHI_MOUTH_A) != 0;
@@ -116,7 +116,7 @@ int daBbl_c::Behavior()
     return 1;
 }
 
-int daBbl_c::Render()
+int daBbl_c::render()
 {
     return 1;
 }

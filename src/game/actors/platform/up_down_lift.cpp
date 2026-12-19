@@ -141,7 +141,7 @@ int daUdlift_c::init_resources()
     return 1;
 }
 
-int daUdlift_c::Behavior()
+int daUdlift_c::behavior()
 {
     int old_state;
 
@@ -168,9 +168,9 @@ int daUdlift_c::Behavior()
     return 1;
 }
 
-int daUdlift_c::Render()
+int daUdlift_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -179,8 +179,8 @@ int daUdlift_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    s_udlift_model_files[m_variant]->Release();
-    s_udlift_collision_files[m_variant]->Release();
+    s_udlift_model_files[m_variant]->release();
+    s_udlift_collision_files[m_variant]->release();
     return 1;
 }
 

@@ -50,15 +50,15 @@ void settings_highlight_row(int mode)
     switch (mode) {
         case SETTINGS_ROW_SOUND: {
             Ov007ItemLayout* item_layout = item->layout;
-            item->posX = item_layout->home_x << 12;
-            item->posY = CURSOR_Y_SOUND << FX32_SHIFT;
+            item->pos_x = item_layout->home_x << 12;
+            item->pos_y = CURSOR_Y_SOUND << FX32_SHIFT;
             break;
         }
 
         case SETTINGS_ROW_BACKLIGHT: {
             Ov007ItemLayout* item_layout = item->layout;
-            item->posX = item_layout->home_x << 12;
-            item->posY = CURSOR_Y_BACKLIGHT << FX32_SHIFT;
+            item->pos_x = item_layout->home_x << 12;
+            item->pos_y = CURSOR_Y_BACKLIGHT << FX32_SHIFT;
             break;
         }
 
@@ -67,8 +67,8 @@ void settings_highlight_row(int mode)
             unsigned int cursor_gap = item_view->sprite->width;
             cursor_gap = cursor_gap >> 1;
             cursor_gap = cursor_gap + CURSOR_GAP_PX;
-            item->posX = item_view->item->posX - (cursor_gap << 12);
-            item->posY = CURSOR_Y_OK << FX32_SHIFT;
+            item->pos_x = item_view->item->pos_x - (cursor_gap << 12);
+            item->pos_y = CURSOR_Y_OK << FX32_SHIFT;
             break;
         }
     }

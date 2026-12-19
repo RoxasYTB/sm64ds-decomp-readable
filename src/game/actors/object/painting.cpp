@@ -122,7 +122,7 @@ u8* daPicGate_c::load_texture(s32 i)
         e->spe_emi = b->specular_emission;
         e->param = a->flags;
         *fl = 1;
-        sfp->Release();
+        sfp->release();
     }
     return (u8*)e;
 }

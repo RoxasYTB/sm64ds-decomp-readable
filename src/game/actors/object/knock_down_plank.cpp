@@ -142,18 +142,18 @@ int daObjBk_Botaosi_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    g_bk_botaosi_model_file.Release();
-    g_bk_botaosi_collision_file.Release();
+    g_bk_botaosi_model_file.release();
+    g_bk_botaosi_collision_file.release();
     return 1;
 }
 
-int daObjBk_Botaosi_c::Render()
+int daObjBk_Botaosi_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjBk_Botaosi_c::Behavior()
+int daObjBk_Botaosi_c::behavior()
 {
     switch (m_state) {
         case STATE_STAND:

@@ -37,7 +37,7 @@ typedef struct Ov007OamNode {
 #ifdef __cplusplus
     static Ov007OamNode* create(int n);
     void destroy();
-    void Reset();
+    void reset();
     void step_anim(Ov007CellAnim* anim);
 #endif
 } Ov007OamNode;

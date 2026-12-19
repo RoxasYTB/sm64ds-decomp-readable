@@ -11,7 +11,7 @@ struct daBookGen_c : dActor_c {
 
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
+    virtual int behavior();
 };
 
 typedef char DaBookGenCSizeMustBe0xd8[sizeof(daBookGen_c) == 0xd8 ? 1 : -1];

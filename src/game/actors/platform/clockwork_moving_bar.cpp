@@ -101,7 +101,7 @@ int daObjCtMecha05_c::init_resources()
     return 1;
 }
 
-int daObjCtMecha05_c::Behavior()
+int daObjCtMecha05_c::behavior()
 {
     if (g_level_entry_band == CLOCK_SETTING_STOPPED) {
         int ang;
@@ -210,9 +210,9 @@ void daObjCtMecha05_c::reset_to_home()
             [(u16)((u32)random_int_internal(&g_actor_rng.value) >> 16) & OBJ_CT_MECHA05_DELAY_MASK];
 }
 
-int daObjCtMecha05_c::Render()
+int daObjCtMecha05_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -220,8 +220,8 @@ int daObjCtMecha05_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    ttc_moving_bar_model_file.Release();
-    ttc_moving_bar_clsn_file.Release();
+    ttc_moving_bar_model_file.release();
+    ttc_moving_bar_clsn_file.release();
     return 1;
 }
 

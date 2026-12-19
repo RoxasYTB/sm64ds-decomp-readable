@@ -16,8 +16,8 @@ struct daObjKuruma_c : dBgActor_c {
     virtual ~daObjKuruma_c()
     { }
 
-    s32 Render();
-    s32 Behavior();
+    s32 render();
+    s32 behavior();
 
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;

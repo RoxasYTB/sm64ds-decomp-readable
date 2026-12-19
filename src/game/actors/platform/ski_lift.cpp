@@ -67,18 +67,18 @@ s32 daObjSm_Lift_c::cleanup_resources()
     if (m_mesh_collider.is_enabled()) {
         m_mesh_collider.disable();
     }
-    g_sm_lift_model_file.Release();
-    g_sm_lift_collision_file.Release();
+    g_sm_lift_model_file.release();
+    g_sm_lift_collision_file.release();
     return 1;
 }
 
-s32 daObjSm_Lift_c::Render()
+s32 daObjSm_Lift_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-int daObjSm_Lift_c::Behavior()
+int daObjSm_Lift_c::behavior()
 {
     Vector3 node_a, node_b, diff, scaled;
     s16 target;

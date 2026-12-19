@@ -96,7 +96,7 @@ int daLuigi_c::init_resources()
     return 1;
 }
 
-int daLuigi_c::Behavior()
+int daLuigi_c::behavior()
 {
     int depth, radius;
     daPly_c* player;
@@ -120,7 +120,7 @@ int daLuigi_c::Behavior()
     return 1;
 }
 
-int daLuigi_c::Render()
+int daLuigi_c::render()
 {
     daPly_c* player;
     dExtSimpleModel_c* body;
@@ -157,13 +157,13 @@ int daLuigi_c::Render()
     if (g_mirror_luigi_fade_dither & HIDE_BIT)
         return 1;
 
-    m_anm_model.dExtSimpleModel_c::Render(0);
+    m_anm_model.dExtSimpleModel_c::render(0);
     m_model.data.transforms[0] = m_anm_model.data.transforms[15];
     m_texture_sequences[0].Update(m_anm_model.data);
     m_texture_sequences[0].curr_frame = player->m_is_vanish << 12;
     m_texture_sequences[1].Update(m_model.data);
     m_texture_sequences[1].curr_frame = player->m_is_vanish << 12;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -172,9 +172,9 @@ void daLuigi_c::on_pending_destroy()
 
 int daLuigi_c::cleanup_resources()
 {
-    g_luigi_model_file.Release();
-    g_luigi_head_cap_model_file.Release();
-    g_l_wait_animation_file.Release();
+    g_luigi_model_file.release();
+    g_luigi_head_cap_model_file.release();
+    g_l_wait_animation_file.release();
     return 1;
 }
 

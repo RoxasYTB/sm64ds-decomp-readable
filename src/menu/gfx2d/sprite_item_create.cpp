@@ -9,6 +9,6 @@ Ov007SpriteItem* Ov007SpriteItem::create(int anim_count)
     item->half6 = 0;
     item->half4 = item->half6;
     item->margin = 0;
-    item->Reset();
+    item->reset();
     return item;
 }

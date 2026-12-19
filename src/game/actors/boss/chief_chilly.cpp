@@ -406,7 +406,7 @@ s32 daKing_Donketu_c::handle_hit()
     v2.x = m_pos.x;
     v2.y = m_pos.y;
     v2.z = m_pos.z;
-    if (((daPly_c*)target)->Hurt(v2, 0, FX32_CONST(20), 1, 0, 1) != 0) {
+    if (((daPly_c*)target)->hurt(v2, 0, FX32_CONST(20), 1, 0, 1) != 0) {
         s32* pv = &target->m_pos.x;
         Particle::System::new_simple(PTCL_CHIEF_CHILLY_HIT_PLAYER, pv[0], pv[1], pv[2]);
         if (m_state == &s_edge_wobble_state) {
@@ -657,7 +657,7 @@ short daKing_Donketu_c::enter_defeat_cutscene1()
 
 int daKing_Donketu_c::update_jump_end()
 {
-    if (m_blend_anm_model.Finished()) {
+    if (m_blend_anm_model.finished()) {
         m_landed_waypoint = KING_DONKETU_LANDED_WAYPOINT;
         chief_chilly_change_state((C*)(this), (PMF*)&s_king_donketu_chase_state);
     }
@@ -1072,7 +1072,7 @@ int daKing_Donketu_c::update_hit_reaction()
         return 1;
     }
     approach_linear(m_horz_speed, 0, FX32_ONE);
-    if (m_blend_anm_model.Finished()) {
+    if (m_blend_anm_model.finished()) {
         int b = m_horz_speed;
         if (b < 0)
             b = -b;
@@ -1455,31 +1455,31 @@ void daKing_Donketu_c::update_model_and_shadow()
 int daKing_Donketu_c::cleanup_resources()
 {
     unload_key_models(KING_DONKETU_NUM_KEY_MODELS);
-    g_king_ice_donketu_dead_animation_file.Release();
-    g_king_ice_donketu_hit_animation_file.Release();
-    g_king_ice_donketu_walk_animation_file.Release();
-    g_king_ice_donketu_damage_animation_file.Release();
-    g_king_ice_donketu_jump_ed_animation_file.Release();
-    g_king_ice_donketu_jump_st_animation_file.Release();
-    g_king_ice_donketu_wait_animation_file.Release();
-    g_scale_up_kinoko_model_file.Release();
-    g_king_ice_donketu_model_model_file.Release();
+    g_king_ice_donketu_dead_animation_file.release();
+    g_king_ice_donketu_hit_animation_file.release();
+    g_king_ice_donketu_walk_animation_file.release();
+    g_king_ice_donketu_damage_animation_file.release();
+    g_king_ice_donketu_jump_ed_animation_file.release();
+    g_king_ice_donketu_jump_st_animation_file.release();
+    g_king_ice_donketu_wait_animation_file.release();
+    g_scale_up_kinoko_model_file.release();
+    g_king_ice_donketu_model_model_file.release();
     return 1;
 }
 
 void daKing_Donketu_c::on_pending_destroy()
 { }
 
-int daKing_Donketu_c::Render()
+int daKing_Donketu_c::render()
 {
-    m_blend_anm_model.Render(&m_scale);
+    m_blend_anm_model.render(&m_scale);
     return 1;
 }
 
 #pragma push
 #pragma opt_propagation off
 
-int daKing_Donketu_c::Behavior()
+int daKing_Donketu_c::behavior()
 {
     Vector3 bone_pos;
     Vector3 start;
@@ -1587,7 +1587,7 @@ int daKing_Donketu_c::Behavior()
     md_cc_ac_pos_c.clear();
     md_cc_ac_pos_c.Update();
     update_model_and_shadow();
-    m_blend_anm_model.Advance();
+    m_blend_anm_model.advance();
     return 1;
 }
 
@@ -1617,9 +1617,9 @@ int daKing_Donketu_c::init_resources()
     v.x = s_king_donketu_cylinder_offset.x;
     v.y = s_king_donketu_cylinder_offset.y;
     v.z = s_king_donketu_cylinder_offset.z;
-    md_cc_ac_pos_c.Init(this, v, FX32_CONST(164), FX32_CONST(484), DCC_ENEMY, KING_DONKETU_VULN_FLAGS);
+    md_cc_ac_pos_c.init(this, v, FX32_CONST(164), FX32_CONST(484), DCC_ENEMY, KING_DONKETU_VULN_FLAGS);
     m_blend_anm_model.speed = FX32_CONST(2);
-    m_with_mesh_clsn.Init(this, FX32_CONST(150), FX32_CONST(148), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(150), FX32_CONST(148), 0, 0);
     m_spawn_pos.x = m_pos.x;
     m_spawn_pos.y = m_pos.y;
     m_spawn_pos.z = m_pos.z;

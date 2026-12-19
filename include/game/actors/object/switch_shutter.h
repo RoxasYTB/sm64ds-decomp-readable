@@ -12,11 +12,11 @@ struct daObjSwdoor_c : dBgActor_c {
     virtual ~daObjSwdoor_c()
     { }
 
-    s32 Render();
+    s32 render();
 
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;
-    virtual s32 Behavior() = 0;
+    virtual s32 behavior() = 0;
 
     s32 init_resources_from(ResourceDescriptor*);
     s32 cleanup_resources_from(ResourceDescriptor*);

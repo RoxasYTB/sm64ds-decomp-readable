@@ -83,8 +83,8 @@ struct daKpa_c : dActor_c {
     int init_resources();
     int cleanup_resources();
     void on_pending_destroy();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
 
     void update_footfalls();
     int get_mouth_fire_row();

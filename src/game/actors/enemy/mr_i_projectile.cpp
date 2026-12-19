@@ -47,7 +47,7 @@ int daEyBm_c::init_resources()
     if (!m_shadow_model.init_cylinder())
         return 0;
 
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this,
             s_ey_bm_collider_offset,
             FX32_CONST(35),
@@ -58,7 +58,7 @@ int daEyBm_c::init_resources()
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
-    m_with_mesh_clsn.Init(this, FX32_CONST(25), FX32_CONST(25), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(25), FX32_CONST(25), 0, 0);
     m_vert_accel = 0;
     m_terminal_velocity = 0;
     m_horz_speed = FX32_CONST(10);
@@ -68,7 +68,7 @@ int daEyBm_c::init_resources()
     return 1;
 }
 
-int daEyBm_c::Behavior()
+int daEyBm_c::behavior()
 {
     Vector3 offset;
     Vector3 velocity;
@@ -104,7 +104,7 @@ int daEyBm_c::Behavior()
     return 1;
 }
 
-int daEyBm_c::Render()
+int daEyBm_c::render()
 {
     m_particle1 = Particle::System::new_clean_particle(
             m_particle1, PTCL_MR_I_BEAM_A, m_pos.x, m_pos.y, m_pos.z, 0
@@ -159,7 +159,7 @@ void daEyBm_c::hurt_player()
     position.x = m_pos.x;
     position.y = m_pos.y;
     position.z = m_pos.z;
-    player->Hurt(position, 1, FX32_CONST(12), 1, 0, 1);
+    player->hurt(position, 1, FX32_CONST(12), 1, 0, 1);
     spawn_destroy_effect();
 }
 

@@ -110,7 +110,7 @@ s32 daFish_c::init_resources()
     return 1;
 }
 
-s32 daFish_c::Behavior()
+s32 daFish_c::behavior()
 {
     Vector3 shifted_pos;
     daFish_c* spawner;
@@ -130,15 +130,15 @@ s32 daFish_c::Behavior()
         m_angle.y = m_prev_angle.y;
         matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
         m_anm_model.mat4x3 = g_scratch_mtx;
-        m_anm_model.Advance();
+        m_anm_model.advance();
     }
     return 1;
 }
 
-s32 daFish_c::Render()
+s32 daFish_c::render()
 {
     if (m_is_spawner == 0)
-        m_anm_model.Render(0);
+        m_anm_model.render(0);
     return 1;
 }
 
@@ -148,9 +148,9 @@ void daFish_c::on_pending_destroy()
 s32 daFish_c::cleanup_resources()
 {
     daFish_c* spawner;
-    g_fish_wait_animation_file.Release();
-    s_fish_model_files[m_model_index]->Release();
-    s_fish_swim_animation_files[m_model_index]->Release();
+    g_fish_wait_animation_file.release();
+    s_fish_model_files[m_model_index]->release();
+    s_fish_swim_animation_files[m_model_index]->release();
     if (m_is_spawner == 0 && (spawner = (daFish_c*)dActor_c::find_with_id(m_spawner_id)) != 0)
         spawner->on_fish_gone();
     return 1;

@@ -33,14 +33,14 @@ struct daSnowball_c : dEnemyBase_c {
 
     virtual ~daSnowball_c();
 
-    int Behavior();
+    int behavior();
     int init_resources();
-    int Render();
+    int render();
     int cleanup_resources();
     void on_pending_destroy();
 
     void handle_contact();
-    int State0();
+    int state0();
     int init_state0();
     int set_state(DaSnowballStateRec*);
     void update_model_matrix();

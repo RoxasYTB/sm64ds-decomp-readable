@@ -12,12 +12,12 @@ struct DMg3DEspModelC {
     ~DMg3DEspModelC();
 
     void reset_transform();
-    void Render();
-    void Behavior();
-    void Reset();
+    void render();
+    void behavior();
+    void reset();
     int init_resources();
 
-    void Idle();
+    void idle();
     void Hit();
     void start_hit();
     void intro();

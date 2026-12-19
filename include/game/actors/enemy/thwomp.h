@@ -14,7 +14,7 @@ struct daDsn_c : daDsnBase_c {
     virtual ~daDsn_c()
     { }
 
-    int Behavior();
+    int behavior();
     int init_resources();
 
     virtual void on_hit_by_mega_char(daPly_c& player);

@@ -154,7 +154,7 @@ int daBook_c::check_attacks()
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
-        m_touched_player->Hurt(v, 0, FX32_CONST(12), 1, 0, 1);
+        m_touched_player->hurt(v, 0, FX32_CONST(12), 1, 0, 1);
         die();
         return 1;
     }
@@ -164,13 +164,13 @@ int daBook_c::check_attacks()
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
-            m_touched_player->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+            m_touched_player->hurt(v, 2, FX32_CONST(12), 1, 0, 1);
         } else {
             Vector3 v;
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
-            m_touched_player->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
+            m_touched_player->hurt(v, 1, FX32_CONST(12), 1, 0, 1);
         }
         m_coin_type = ENEMY_COIN_NONE;
         die();
@@ -351,7 +351,7 @@ void daBook_c::state_spawned()
 void daBook_c::state_fly()
 {
     if (m_uses_anm_model != 0) {
-        m_anm_model.Advance();
+        m_anm_model.advance();
     }
     VEC_Add(&m_pos, &m_speed, &m_pos);
     if (check_attacks() != 0)
@@ -383,14 +383,14 @@ void daBook_c::state_wind_up()
     if (check_attacks())
         return;
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
 
     {
         if (approach_linear(m_horz_speed, FX32_CONST(10), FX32_CONST(0.625)) == 0)
             return;
     }
 
-    if (m_anm_model.Finished()) {
+    if (m_anm_model.finished()) {
         m_anm_model.set_anim((BCAFile*)g_book_attack_loop_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
         m_state = STATE_FLY;
         m_horz_speed = 0;
@@ -539,37 +539,37 @@ void daBook_c::update_model_matrix()
 
 int daBook_c::cleanup_resources()
 {
-    g_book_model_file.Release();
-    g_nom_book_model_file.Release();
-    g_book_attack_animation_file.Release();
-    g_book_attack_loop_animation_file.Release();
+    g_book_model_file.release();
+    g_nom_book_model_file.release();
+    g_book_attack_animation_file.release();
+    g_book_attack_loop_animation_file.release();
     unload_blue_coin_model();
     return 1;
 }
 
 int daBookGen_c::cleanup_resources()
 {
-    g_book_model_file.Release();
-    g_nom_book_model_file.Release();
+    g_book_model_file.release();
+    g_nom_book_model_file.release();
     unload_blue_coin_model();
     return 1;
 }
 
-int daBook_c::Render()
+int daBook_c::render()
 {
     bool is_hidden = m_flags & MFLAG_YOSHI_MOUTH_B;
     if (is_hidden != 0)
         return 1;
 
     if (m_uses_anm_model != 0)
-        m_anm_model.Render(&m_scale);
+        m_anm_model.render(&m_scale);
     else
-        m_model.Render(&m_scale);
+        m_model.render(&m_scale);
 
     return 1;
 }
 
-int daBook_c::Behavior()
+int daBook_c::behavior()
 {
     make_vanish_luigi_work_by_ptr(&md_cc_ac_pos_c);
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
@@ -598,7 +598,7 @@ int daBook_c::Behavior()
     return 1;
 }
 
-int daBookGen_c::Behavior()
+int daBookGen_c::behavior()
 {
     if (m_spawn_timer > BOOK_GEN_INTERVAL) {
         daPly_c* player = closest_player();
@@ -633,12 +633,12 @@ int daBook_c::init_resources()
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
     m_clsn_offset.x = 0;
     m_clsn_offset.y = 0;
     m_clsn_offset.z = 0;
-    md_cc_ac_pos_c.Init(this, m_clsn_offset, FX32_CONST(25), FX32_CONST(50), HIT_ATTACKED | DCC_ENEMY, 0);
+    md_cc_ac_pos_c.init(this, m_clsn_offset, FX32_CONST(25), FX32_CONST(50), HIT_ATTACKED | DCC_ENEMY, 0);
 
     m_linked_actor_id = 0;
     m_touched_player = 0;

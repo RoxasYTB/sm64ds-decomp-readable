@@ -31,8 +31,8 @@ struct daRedBombhei_c : dActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 
     void update_cannon_opening();
     void enter_cannon_opening();

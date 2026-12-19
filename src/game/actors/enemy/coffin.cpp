@@ -24,18 +24,18 @@ enum DaObjCasketCAssetId {
 #define OBJ_CASKET_RISE_ANG_SPEED 0x3e8
 #define OBJ_CASKET_SHAKE 0xc8
 
-typedef void (daObjCasket_c::*StateFunc)();
+typedef void (daObjCasket_c::*state_func)();
 
 struct CasketState {
-    StateFunc init;
-    StateFunc exec;
+    state_func m_init_slot;
+    state_func exec;
     const char* name;
 };
 
-extern StateFunc s_wait_init_pmf;
-extern StateFunc s_stand_up_main_pmf;
-extern StateFunc s_stand_up_init_pmf;
-extern StateFunc s_wait_main_pmf;
+extern state_func s_wait_init_pmf;
+extern state_func s_stand_up_main_pmf;
+extern state_func s_stand_up_init_pmf;
+extern state_func s_wait_main_pmf;
 extern char s_casket_wait_name[];
 extern char s_casket_stand_up_name[];
 extern CasketState s_casket_states[];
@@ -88,7 +88,7 @@ int daObjCasket_c::init_resources()
     return 1;
 }
 
-int daObjCasket_c::Behavior()
+int daObjCasket_c::behavior()
 {
     if ((param1 & OBJ_CASKET_KIND_PARAM_MASK) == OBJ_CASKET_FIXED_SETTING) {
         update_model_transform();
@@ -105,9 +105,9 @@ int daObjCasket_c::Behavior()
     return 1;
 }
 
-int daObjCasket_c::Render()
+int daObjCasket_c::render()
 {
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -116,8 +116,8 @@ int daObjCasket_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
 
-    g_casket_model_file.Release();
-    g_casket_collision_file.Release();
+    g_casket_model_file.release();
+    g_casket_collision_file.release();
     return 1;
 }
 
@@ -129,7 +129,7 @@ void daObjCasket_c::run_state()
 void daObjCasket_c::set_state(int state)
 {
     m_state = state;
-    (this->*s_casket_states[m_state].init)();
+    (this->*s_casket_states[m_state].m_init_slot)();
 }
 
 void daObjCasket_c::st_wait_init()

@@ -911,8 +911,8 @@ Heyho::Heyho()
 
 Heyho::~Heyho()
 {
-    g_mg_p_heyho_mini_model_file.Release();
-    g_mg_p_heyho_wait_anim_file.Release();
+    g_mg_p_heyho_mini_model_file.release();
+    g_mg_p_heyho_wait_anim_file.release();
 }
 
 int Heyho::load_resources()
@@ -1251,11 +1251,11 @@ void Heyho::start_motion_bob_vertical()
 void Heyho::motion_bob_vertical()
 {
     int goal_y = m_path.goal.y;
-    int posY = m_pos.y;
-    if (posY < goal_y + m_path.range.bottom && m_vel.y < 0) {
+    int pos_y = m_pos.y;
+    if (pos_y < goal_y + m_path.range.bottom && m_vel.y < 0) {
         m_vel.y = -m_vel.y;
         m_phase = 0;
-    } else if (posY > goal_y + m_path.range.top && m_vel.y > 0) {
+    } else if (pos_y > goal_y + m_path.range.top && m_vel.y > 0) {
         m_vel.y = -m_vel.y;
         m_phase = 0;
     }
@@ -1275,21 +1275,21 @@ void Heyho::start_motion_bounce_near()
 void Heyho::motion_bounce_near()
 {
     int goal_y = m_path.goal.y;
-    int posY = m_pos.y;
-    if (posY < goal_y && m_vel.y < 0) {
+    int pos_y = m_pos.y;
+    if (pos_y < goal_y && m_vel.y < 0) {
         m_vel.y = -m_vel.y;
         m_phase = 0;
-    } else if (posY > goal_y + FX32_CONST(96) && m_vel.y > 0) {
+    } else if (pos_y > goal_y + FX32_CONST(96) && m_vel.y > 0) {
         m_vel.y = -m_vel.y;
         m_phase = 0;
     }
 
     int goalX = m_path.goal.x;
-    int posX = m_pos.x;
-    if (posX < goalX - FX32_CONST(96) && m_vel.x < 0) {
+    int pos_x = m_pos.x;
+    if (pos_x < goalX - FX32_CONST(96) && m_vel.x < 0) {
         m_vel.x = -m_vel.x;
         m_phase = 0;
-    } else if (posX > goalX + FX32_CONST(96) && m_vel.x > 0) {
+    } else if (pos_x > goalX + FX32_CONST(96) && m_vel.x > 0) {
         m_vel.x = -m_vel.x;
         m_phase = 0;
     }
@@ -1899,7 +1899,7 @@ void Heyho::StateIdle()
 void Heyho::Update()
 {
     (this->*m_motion)();
-    m_anm_model.Advance();
+    m_anm_model.advance();
     update_matrix();
 }
 
@@ -1909,7 +1909,7 @@ void Heyho::Draw()
     if (m_motion == &Heyho::StateIdle)
         return;
     vec3_mul_scalar(&v, &m_scale, m_size);
-    m_anm_model.Render(&v);
+    m_anm_model.render(&v);
 }
 
 void Heyho::update_matrix()

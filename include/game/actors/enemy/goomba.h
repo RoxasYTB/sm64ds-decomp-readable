@@ -60,11 +60,11 @@ struct daKrb_c : dCapEnemy_c {
 
     virtual ~daKrb_c();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     int on_yoshi_try_eat();
     void on_turn_into_egg(daPly_c& player);

@@ -32,18 +32,18 @@ s32 daBar_c::init_resources()
     s32 half_height = height >> 1;
 
     set_ranges(half_height, half_height, half_height + CLIP_PAD, 0);
-    m_clsn.Init(this, CYLINDER_RADIUS, height, (param1 & PARAM_HURT_BIT) ? CLSN_FLAGS_HURT : CLSN_FLAGS, 0);
+    m_clsn.init(this, CYLINDER_RADIUS, height, (param1 & PARAM_HURT_BIT) ? CLSN_FLAGS_HURT : CLSN_FLAGS, 0);
     return 1;
 }
 
-s32 daBar_c::Behavior()
+s32 daBar_c::behavior()
 {
     m_clsn.clear();
     m_clsn.Update();
     return 1;
 }
 
-s32 daBar_c::Render()
+s32 daBar_c::render()
 {
     return 1;
 }

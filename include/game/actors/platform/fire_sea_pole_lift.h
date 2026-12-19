@@ -15,8 +15,8 @@ struct daObjKm2_Ami_Bou_c : dBgActor_c {
 
     virtual s32 init_resources();
     virtual s32 cleanup_resources();
-    virtual s32 Behavior();
-    virtual s32 Render();
+    virtual s32 behavior();
+    virtual s32 render();
 };
 
 typedef char DaObjKm2AmiBouCSizeMustBe0x358[sizeof(daObjKm2_Ami_Bou_c) == 0x358 ? 1 : -1];

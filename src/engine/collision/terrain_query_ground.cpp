@@ -27,7 +27,7 @@ void dBgCh_Gnd::set_obj_and_pos(const Vector3& pos, dActor_c* actor)
 
 void dBgCh_Gnd::reset_result()
 {
-    dBgPi::Reset();
+    dBgPi::reset();
     clsn_y = BGCH_GND_NO_FLOOR;
     has_clsn = 0;
 }

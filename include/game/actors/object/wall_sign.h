@@ -15,8 +15,8 @@ struct daObjKanban_c : dBgActor_c {
 
     int cleanup_resources();
     int init_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
 
     daPly_c* m_talking_player;
     u8 m_state;

@@ -175,22 +175,22 @@ s32 daObjFallBlock_c::cleanup_resources_from(ResourceDescriptor* files)
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    files->model->Release();
-    files->collision->Release();
+    files->model->release();
+    files->collision->release();
     return 1;
 }
 
-s32 daObjFallBlock_c::Render()
+s32 daObjFallBlock_c::render()
 {
     if (m_suppressed)
         return 1;
     if (m_state == STATE_GONE)
         return 1;
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
-s32 daObjFallBlock_c::Behavior()
+s32 daObjFallBlock_c::behavior()
 {
     int all;
     daObjFallBlock_c* p;

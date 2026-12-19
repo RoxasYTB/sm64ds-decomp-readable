@@ -24,8 +24,8 @@ struct daUdlift_c : dBgActor_c {
     { }
     virtual int init_resources();
     virtual int cleanup_resources();
-    virtual int Behavior();
-    virtual int Render();
+    virtual int behavior();
+    virtual int render();
 
     void state_wait();
     void state_move_up();

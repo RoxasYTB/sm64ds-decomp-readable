@@ -53,7 +53,7 @@ static inline int is_player_actor(dActor_c* actor)
     return actor->actorID == PLAYER_ACTOR;
 }
 
-s32 daObjCloset_c::Behavior()
+s32 daObjCloset_c::behavior()
 {
     Vector3 self_pos, front_pos, player_pos;
     Vector3 actorPos;
@@ -163,7 +163,7 @@ s32 daObjCloset_c::Behavior()
 s32 daObjCloset_c::init_resources()
 {
     for (int i = 0; i < CYLINDER_COUNT; i++)
-        m_colliders[i].Init(this, m_pos, CYLINDER_RADIUS, CYLINDER_HEIGHT, CYLINDER_FLAGS, 0);
+        m_colliders[i].init(this, m_pos, CYLINDER_RADIUS, CYLINDER_HEIGHT, CYLINDER_FLAGS, 0);
     return 1;
 }
 

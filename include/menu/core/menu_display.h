@@ -34,7 +34,7 @@ typedef struct Ov007Palette {
 #ifdef __cplusplus
     static Ov007Palette* create(const u16* colors, int color_count);
     static Ov007Palette* create_from_file(int x);
-    void Load(int target, unsigned int row, int skip);
+    void load(int target, unsigned int row, int skip);
 #endif
 } Ov007Palette;
 
@@ -47,7 +47,7 @@ typedef struct Ov007CharRecord {
 #ifdef __cplusplus
     static Ov007CharRecord* create(const void* tiles, int width, int height, int is8bpp);
     static Ov007CharRecord* create_from_file(int char_file);
-    void Load(int target, unsigned int offset);
+    void load(int target, unsigned int offset);
 #endif
 } Ov007CharRecord;
 

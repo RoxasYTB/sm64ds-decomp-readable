@@ -47,7 +47,7 @@ s32 daObjWlPolelift_c::init_resources()
     offset.x = s_wl_polelift_collider_offset[0];
     offset.y = s_wl_polelift_collider_offset[1];
     offset.z = s_wl_polelift_collider_offset[2];
-    clsn.Init(
+    clsn.init(
             this,
             offset,
             FX32_CONST(80),
@@ -59,7 +59,7 @@ s32 daObjWlPolelift_c::init_resources()
     return 1;
 }
 
-s32 daObjWlPolelift_c::Behavior()
+s32 daObjWlPolelift_c::behavior()
 {
     Vector3 node;
     Vector3 prev_node;
@@ -148,15 +148,15 @@ s32 daObjWlPolelift_c::Behavior()
     return 1;
 }
 
-s32 daObjWlPolelift_c::Render()
+s32 daObjWlPolelift_c::render()
 {
-    model.Render(0);
+    model.render(0);
     return 1;
 }
 
 s32 daObjWlPolelift_c::cleanup_resources()
 {
-    g_wl_pole_lift_model_file.Release();
+    g_wl_pole_lift_model_file.release();
     return 1;
 }
 

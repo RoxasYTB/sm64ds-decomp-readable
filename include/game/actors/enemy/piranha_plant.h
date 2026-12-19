@@ -39,11 +39,11 @@ struct daPkn_c : dEnemyBase_c {
 
     virtual s32 on_aimed_at_with_egg();
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     void state_wait();
     void state_sleep();

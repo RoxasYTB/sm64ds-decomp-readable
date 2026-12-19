@@ -96,7 +96,7 @@ void daShark_c::check_player_hit()
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
-    ((daPly_c*)hit)->Hurt(pos, SHARK_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c*)hit)->hurt(pos, SHARK_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 int daShark_c::state_swim(daShark_c* self)
@@ -104,7 +104,7 @@ int daShark_c::state_swim(daShark_c* self)
     if ((u16)(self->m_anm_model.curr_frame >> 12) == 0)
         play_bank3_sound_at_position(NCS_SE_SCT_FISH, &self->m_cam_space_pos);
     self->m_anm_model.speed = FX32_ONE;
-    self->m_anm_model.Advance();
+    self->m_anm_model.advance();
     self->check_player_hit();
     return 1;
 }
@@ -138,21 +138,21 @@ void daShark_c::update_model_matrix()
 
 int daShark_c::cleanup_resources()
 {
-    g_hojiro_model_file.Release();
-    g_hojiro_swim_animation_file.Release();
+    g_hojiro_model_file.release();
+    g_hojiro_swim_animation_file.release();
     return 1;
 }
 
 void daShark_c::on_pending_destroy()
 { }
 
-int daShark_c::Render()
+int daShark_c::render()
 {
-    m_anm_model.Render((const Vector3*)0);
+    m_anm_model.render((const Vector3*)0);
     return 1;
 }
 
-int daShark_c::Behavior()
+int daShark_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
     {
@@ -223,7 +223,7 @@ int daShark_c::init_resources()
     m_clsn_offset.x = 0;
     m_clsn_offset.y = 0;
     m_clsn_offset.z = 0;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this, m_clsn_offset, FX32_CONST(66), FX32_CONST(110), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0
     );
     {

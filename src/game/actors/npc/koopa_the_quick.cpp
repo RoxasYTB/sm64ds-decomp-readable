@@ -129,7 +129,7 @@ enum {
     kAnimPlayOnce = 0x40000000
 };
 
-typedef void (daRNk_c::*StateFunc)();
+typedef void (daRNk_c::*state_func)();
 
 #define ANIM_IDLE      (gda_r_nk_nokonoko_wait1_animation_file.file_ptr)
 #define ANIM_TALK      (gda_r_nk_nokonoko_wait2_animation_file.file_ptr)
@@ -154,7 +154,7 @@ enum {
     BALL_AHEAD_JUMP = 1
 };
 
-extern StateFunc s_r_nk_states[6];
+extern state_func s_r_nk_states[6];
 
 extern "C" unsigned int sound_play_bank3_2_d(unsigned int id);
 extern signed char g_current_sublevel;
@@ -195,7 +195,7 @@ int daRNk_c::init_resources()
     m_scale.x = R_NK_MODEL_SCALE;
     m_scale.y = R_NK_MODEL_SCALE;
     m_scale.z = R_NK_MODEL_SCALE;
-    md_cc_ac_c.Init(this, FX32_CONST(120), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    md_cc_ac_c.init(this, FX32_CONST(120), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     m_state = STATE_WAIT_FOR_PLAYER;
     m_unused_angle = 0;
     m_has_finished = 0;
@@ -204,7 +204,7 @@ int daRNk_c::init_resources()
     m_spawn_pos.z = m_pos.z;
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
-    m_with_mesh_clsn.Init(this, FX32_CONST(120), FX32_CONST(120), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(120), FX32_CONST(120), 0, 0);
     m_path_ptr.from_id(param1 & R_NK_PARAM_PATH_ID_MASK);
     m_num_path_pts = m_path_ptr.NumNodes();
     m_cur_path_pt = 0;
@@ -230,24 +230,24 @@ int daRNk_c::init_resources()
 
 int daRNk_c::cleanup_resources()
 {
-    gda_r_nk_nokonoko_model_file.Release();
-    g_r_nk_nokonoko_walk_st_animation_file.Release();
-    g_r_nk_nokonoko_walk_animation_file.Release();
-    gda_r_nk_nokonoko_walk_ed_animation_file.Release();
-    gda_r_nk_nokonoko_wait1_animation_file.Release();
-    gda_r_nk_nokonoko_wait2_animation_file.Release();
-    g_nokonoko_jump_st_animation_file.Release();
-    g_nokonoko_jump_ed_animation_file.Release();
+    gda_r_nk_nokonoko_model_file.release();
+    g_r_nk_nokonoko_walk_st_animation_file.release();
+    g_r_nk_nokonoko_walk_animation_file.release();
+    gda_r_nk_nokonoko_walk_ed_animation_file.release();
+    gda_r_nk_nokonoko_wait1_animation_file.release();
+    gda_r_nk_nokonoko_wait2_animation_file.release();
+    g_nokonoko_jump_st_animation_file.release();
+    g_nokonoko_jump_ed_animation_file.release();
     if (m_is_racing)
         Sound::stop_loaded_music_layer2();
     return 1;
 }
 
-int daRNk_c::Behavior()
+int daRNk_c::behavior()
 {
-    StateFunc* states = s_r_nk_states;
+    state_func* states = s_r_nk_states;
     (this->*states[m_state])();
-    m_anm_model.Advance();
+    m_anm_model.advance();
     m_angle.y = m_prev_angle.y;
     update_pos(&md_cc_ac_c);
     update_wm_clsn(m_with_mesh_clsn, 0);
@@ -257,10 +257,10 @@ int daRNk_c::Behavior()
     return 1;
 }
 
-int daRNk_c::Render()
+int daRNk_c::render()
 {
     m_anm_model.hide_material(0, 1);
-    m_anm_model.Render(&m_scale);
+    m_anm_model.render(&m_scale);
     return 1;
 }
 
@@ -468,7 +468,7 @@ void daRNk_c::state_race()
                 this->m_anm_model.speed = this->m_horz_speed >> 3;
             } else {
                 this->m_anm_model.speed = FX32_ONE;
-                if (this->m_anm_model.Finished() != 0
+                if (this->m_anm_model.finished() != 0
                     && (this->m_anm_model.file == (BCAFile*)ANIM_RUN_START
                         || this->m_anm_model.file == (BCAFile*)ANIM_LAND))
                     SET_ANIM(this, ANIM_RUN, kAnimLoop);
@@ -539,7 +539,7 @@ void daRNk_c::state_decelerate()
 void daRNk_c::state_stop()
 {
     approach_linear(this->m_horz_speed, 0, FX32_CONST(4));
-    if (!this->m_anm_model.Finished())
+    if (!this->m_anm_model.finished())
         return;
     SET_ANIM(this, ANIM_IDLE, kAnimLoop);
     this->m_state = daRNk_c::STATE_POST_RACE_TALK;
@@ -705,16 +705,16 @@ int daRNk_c::follow_path()
     int dx;
     int dz;
     int target_x;
-    int posX;
+    int pos_x;
     int prev_x;
     int target_z;
     int pos_z;
     int prev_z;
 
     target_x = p->m_path_target.x;
-    posX = p->m_pos.x;
+    pos_x = p->m_pos.x;
     prev_x = p->m_prev_path_pt.x;
-    dx = target_x - posX;
+    dx = target_x - pos_x;
     dxc = target_x - prev_x;
     target_z = p->m_path_target.z;
     pos_z = p->m_pos.z;
@@ -813,7 +813,7 @@ void daRNk_c::play_footsteps()
     }
 }
 
-StateFunc s_r_nk_states[6] = {
+state_func s_r_nk_states[6] = {
     &daRNk_c::state_wait_before_race, &daRNk_c::state_show_init_text, &daRNk_c::state_race,
     &daRNk_c::state_decelerate,       &daRNk_c::state_stop,           &daRNk_c::state_after_race,
 };

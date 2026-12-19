@@ -33,8 +33,8 @@ struct daObjFl_Puzzle_c : dBgActor_c {
 
     int init_resources();
     int cleanup_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
 
     void spawn_coin();
     void state_move_pos_z();

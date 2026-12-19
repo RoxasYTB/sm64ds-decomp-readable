@@ -285,7 +285,7 @@ void daSnowman_c::check_attacks()
         if (hit == 0) {
             Vector3 hv;
             hv = this->m_pos;
-            found->Hurt(hv, SNOWMAN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
+            found->hurt(hv, SNOWMAN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
         }
     }
     if (hit != 1)
@@ -512,7 +512,7 @@ int daSnowman_c::state_throw_snowball_execute()
             }
         }
     }
-    if (this->m_anm_model.Finished() != 0) {
+    if (this->m_anm_model.finished() != 0) {
         set_state(&s_rotate_state);
     }
     return 1;
@@ -827,20 +827,20 @@ void daSnowman_c::update_model_matrices()
 
 int daSnowman_c::cleanup_resources()
 {
-    g_snow_ball_model_file.Release();
-    g_snowman_model_model_file.Release();
-    g_snowman_wait_animation_file.Release();
-    g_snowman_throw_animation_file.Release();
-    g_snowman_sleep_animation_file.Release();
-    g_snowman_jump_st_animation_file.Release();
-    g_snowman_jump_ed_animation_file.Release();
+    g_snow_ball_model_file.release();
+    g_snowman_model_model_file.release();
+    g_snowman_wait_animation_file.release();
+    g_snowman_throw_animation_file.release();
+    g_snowman_sleep_animation_file.release();
+    g_snowman_jump_st_animation_file.release();
+    g_snowman_jump_ed_animation_file.release();
     return 1;
 }
 
 void daSnowman_c::on_pending_destroy()
 { }
 
-int daSnowman_c::Render()
+int daSnowman_c::render()
 {
     int s = m_type;
     if (s == SNOWMAN_TYPE_WATCHER)
@@ -851,11 +851,11 @@ int daSnowman_c::Render()
         else
             m_anm_model.show_material(0, SNOWMAN_CAP_MATERIAL);
     }
-    m_anm_model.dExtSimpleModel_c::Render(&m_scale);
+    m_anm_model.dExtSimpleModel_c::render(&m_scale);
     return 1;
 }
 
-int daSnowman_c::Behavior()
+int daSnowman_c::behavior()
 {
     daPly_c* p;
     dActor_c* cap;
@@ -925,7 +925,7 @@ int daSnowman_c::Behavior()
             md_cc_ac_pos_c.Update();
     }
     m_anm_model.speed = FX32_ONE;
-    m_anm_model.Advance();
+    m_anm_model.advance();
     return 1;
 }
 
@@ -982,7 +982,7 @@ int daSnowman_c::init_resources()
     v.x = s_cylinder_offset.x;
     v.y = s_cylinder_offset.y;
     v.z = s_cylinder_offset.z;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this,
             v,
             FX32_CONST(60),
@@ -993,7 +993,7 @@ int daSnowman_c::init_resources()
 
     m_angle.y = m_prev_angle.y;
     m_init_angle_y = m_angle.y;
-    m_with_mesh_clsn.Init(this, FX32_CONST(20), FX32_CONST(15), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(20), FX32_CONST(15), 0, 0);
 
     m_coin_type = ENEMY_COIN_PLAIN;
     m_extra_coin_count = SNOWMAN_EXTRA_COIN_COUNT;

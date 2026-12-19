@@ -810,11 +810,11 @@ void Message::Update()
                 int r5 = g_msg_choice_positions[g_msg_choice_index] + g_msg_box_left + MSG_CURSOR_OFFSET_X;
                 int r4 = g_msg_box_top + (g_msg_choice_line * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
-                    g_oam::Render(
+                    g_oam::render(
                             0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
                     );
                 } else {
-                    g_oam::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 }
                 return;
             }
@@ -848,11 +848,11 @@ void Message::Update()
                 int r4 = g_msg_box_top + (g_msg_choice_positions[g_msg_choice_index] * MSG_CHOICE_LINE_PX)
                         + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
-                    g_oam::Render(
+                    g_oam::render(
                             0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
                     );
                 } else {
-                    g_oam::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 }
                 return;
             }
@@ -929,11 +929,11 @@ void Message::Update()
                 int r4 = g_msg_box_top + (g_msg_choice_positions[g_msg_choice_index] * MSG_CHOICE_LINE_PX)
                         + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
-                    g_oam::Render(
+                    g_oam::render(
                             0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
                     );
                 } else {
-                    g_oam::Render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 }
                 return;
             }
@@ -959,11 +959,11 @@ void Message::Update()
                     return;
                 }
                 if (g_msg_box_style != 0) {
-                    g_oam::Render(
+                    g_oam::render(
                             0, &g_message_wait_marker_tinted, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
                     );
                 } else {
-                    g_oam::Render(0, &g_message_wait_marker, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(0, &g_message_wait_marker, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 }
                 return;
             }

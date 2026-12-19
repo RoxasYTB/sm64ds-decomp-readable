@@ -98,13 +98,13 @@ int daPopoi_c::init_resources()
     dExtFrameCtrl_c::load_file(g_popoi_move2_animation_file);
     m_vert_accel = -FX32_CONST(1.0);
     m_terminal_velocity = -FX32_CONST(30);
-    md_cc_ac_c.Init(this, FX32_CONST(82), FX32_CONST(82), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    md_cc_ac_c.init(this, FX32_CONST(82), FX32_CONST(82), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     v.x = s_popoi_sensor_offset.x;
     v.y = s_popoi_sensor_offset.y;
     v.z = s_popoi_sensor_offset.z;
-    md_cc_ac_pos_c.Init(this, v, FX32_CONST(84), FX32_CONST(50), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    md_cc_ac_pos_c.init(this, v, FX32_CONST(84), FX32_CONST(50), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     m_angle.y = m_prev_angle.y;
-    m_with_mesh_clsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
+    m_with_mesh_clsn.init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
     m_caught_player = 0;
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
@@ -117,7 +117,7 @@ int daPopoi_c::init_resources()
     return 1;
 }
 
-int daPopoi_c::Behavior()
+int daPopoi_c::behavior()
 {
     int going_off_cliff;
     Vector3 floorNormal;
@@ -171,15 +171,15 @@ int daPopoi_c::Behavior()
     md_cc_ac_pos_c.clear();
     md_cc_ac_pos_c.Update();
 
-    m_anm_model.Advance();
+    m_anm_model.advance();
     return 1;
 }
 
-int daPopoi_c::Render()
+int daPopoi_c::render()
 {
     if (m_pos.y < g_water_height)
         return 1;
-    m_anm_model.Render(0);
+    m_anm_model.render(0);
     return 1;
 }
 
@@ -188,10 +188,10 @@ void daPopoi_c::on_pending_destroy()
 
 int daPopoi_c::cleanup_resources()
 {
-    g_popoi_model_file.Release();
-    g_popoi_attack_animation_file.Release();
-    g_popoi_move1_animation_file.Release();
-    g_popoi_move2_animation_file.Release();
+    g_popoi_model_file.release();
+    g_popoi_attack_animation_file.release();
+    g_popoi_move1_animation_file.release();
+    g_popoi_move2_animation_file.release();
     return 1;
 }
 
@@ -422,7 +422,7 @@ int daPopoi_c::update_grab_state()
             }
         }
     }
-    if (m_anm_model.Finished() != 0) {
+    if (m_anm_model.finished() != 0) {
         change_state(&s_popoi_pause_state);
     }
     return 1;

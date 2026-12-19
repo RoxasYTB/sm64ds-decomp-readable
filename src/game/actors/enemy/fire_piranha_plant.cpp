@@ -298,7 +298,7 @@ void daFPkn_c::check_clsn_hits()
     pos1.x = m_pos.x;
     pos1.y = m_pos.y;
     pos1.z = m_pos.z;
-    ((daPly_c*)hitter)->Hurt(pos1, 2, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c*)hitter)->hurt(pos1, 2, FX32_CONST(12), 1, 0, 1);
 
 second:
     otherId = md_cc_ac_pos_c.other_owner;
@@ -341,7 +341,7 @@ second:
     pos2.x = m_pos.x;
     pos2.y = m_pos.y;
     pos2.z = m_pos.z;
-    ((daPly_c*)hitter)->Hurt(pos2, 2, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c*)hitter)->hurt(pos2, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 void daFPkn_c::state_grow()
@@ -393,7 +393,7 @@ void daFPkn_c::state_spit()
     daPly_c* player;
 
     if (approach_linear(m_scale, m_max_scale, m_scale_rate) != 0) {
-        if (m_anm_model.Finished() != 0) {
+        if (m_anm_model.finished() != 0) {
             cmp = (actorID == ACTOR_FIREPAKUN_S);
             if (cmp != 0)
                 play_bank3_sound_at(SND_SPIT_END_S, &m_cam_space_pos);
@@ -445,7 +445,7 @@ void daFPkn_c::state_wait()
         m_angle.y += m_spin_speed;
         approach_linear(m_spin_speed, 0, DEG(1.1));
         spawn_death_burst();
-        if (m_anm_model.Finished() == 0)
+        if (m_anm_model.finished() == 0)
             return;
         m_spin_count--;
         if (m_spin_count != 0)
@@ -590,15 +590,15 @@ int daFPkn_c::state_init()
 
 int daFPkn_c::cleanup_resources()
 {
-    g_pakkun_model_model_file.Release();
+    g_pakkun_model_model_file.release();
     for (int i = 0; i < PKN_NUM_ANIMS; i++)
-        s_pkn_anim_files[i]->Release();
-    g_abuku_model_file.Release();
+        s_pkn_anim_files[i]->release();
+    g_abuku_model_file.release();
     unload_blue_coin_model();
     return 1;
 }
 
-int daFPkn_c::Render()
+int daFPkn_c::render()
 {
     int scale = m_scale;
     int in_mouth;
@@ -609,11 +609,11 @@ int daFPkn_c::Render()
     size.x = scale;
     size.y = scale;
     size.z = scale;
-    m_anm_model.Render(&size);
+    m_anm_model.render(&size);
     return 1;
 }
 
-int daFPkn_c::Behavior()
+int daFPkn_c::behavior()
 {
     make_vanish_luigi_work(md_cc_ac_c);
     int in_yoshi_mouth = (m_flags & (MFLAG_YOSHI_MOUTH_A | MFLAG_YOSHI_MOUTH_B)) != 0;
@@ -621,7 +621,7 @@ int daFPkn_c::Behavior()
         update_clsn_offset();
         return 1;
     }
-    m_anm_model.Advance();
+    m_anm_model.advance();
     int prev_state = m_state;
     switch (prev_state) {
         case STATE_INIT:
@@ -674,12 +674,12 @@ int daFPkn_c::init_resources()
 
     m_anm_model.set_anim((BCAFile*)g_pakkun_sleep_loop_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
-    md_cc_ac_c.Init(this, 0, 0, DCC_DISABLED | DCC_ENEMY, HIT_DAMAGE & ~HIT_MEGA_CHARACTER);
+    md_cc_ac_c.init(this, 0, 0, DCC_DISABLED | DCC_ENEMY, HIT_DAMAGE & ~HIT_MEGA_CHARACTER);
 
     clsn_pos.x = 0;
     clsn_pos.y = 0;
     clsn_pos.z = 0;
-    md_cc_ac_pos_c.Init(
+    md_cc_ac_pos_c.init(
             this,
             clsn_pos,
             FX32_CONST(75),

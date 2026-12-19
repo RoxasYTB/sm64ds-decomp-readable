@@ -27,8 +27,8 @@ struct daObjBk_Lift_c : dBgActor_c {
 
     int init_resources();
     int cleanup_resources();
-    int Behavior();
-    int Render();
+    int behavior();
+    int render();
     void update_shadow();
     static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
     void on_stood_on(dActor_c*);

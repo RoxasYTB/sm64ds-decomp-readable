@@ -40,19 +40,19 @@ void daObj1UpLogo_c::set_follow_target(dActor_c* owner)
 
 s32 daObj1UpLogo_c::cleanup_resources()
 {
-    g_big1_up_number_model_file.Release();
-    g_big1_up_number_texture_sequence_file.Release();
+    g_big1_up_number_model_file.release();
+    g_big1_up_number_texture_sequence_file.release();
     return 1;
 }
 
-s32 daObj1UpLogo_c::Render()
+s32 daObj1UpLogo_c::render()
 {
     if (m_delay != 0) {
         m_delay--;
         return 1;
     }
     m_texture_sequence.Update(m_model.data);
-    m_model.Render(0);
+    m_model.render(0);
     return 1;
 }
 
@@ -61,7 +61,7 @@ static inline void spawn_pop_particle(const Vector3& pos)
     Particle::System::new_simple(POP_PARTICLE, pos.x, pos.y, pos.z);
 }
 
-s32 daObj1UpLogo_c::Behavior()
+s32 daObj1UpLogo_c::behavior()
 {
     Vector3 pos;
 

@@ -14,8 +14,8 @@ struct daObjEmmLog_c : dBgActor_c {
 
     s32 init_resources();
     s32 cleanup_resources();
-    s32 Behavior();
-    s32 Render();
+    s32 behavior();
+    s32 render();
 };
 
 typedef char DaObjEmmLogCSizeMustBe0x328[sizeof(daObjEmmLog_c) == 0x328 ? 1 : -1];

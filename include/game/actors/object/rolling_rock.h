@@ -40,9 +40,9 @@ struct daGrock_c : dEnemyBase_c {
 
     virtual s32 on_aimed_at_with_egg();
 
-    int Behavior();
+    int behavior();
     int init_resources();
-    int Render();
+    int render();
     int cleanup_resources();
 
     void spawn_star();

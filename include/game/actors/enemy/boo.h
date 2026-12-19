@@ -133,11 +133,11 @@ struct daTrs_c : dCapEnemy_c {
 
     u32 get_param1() const;
 
-    int Behavior();
+    int behavior();
     int cleanup_resources();
     int init_resources();
     void on_pending_destroy();
-    int Render();
+    int render();
 
     void update_clsn_offset();
     int is_player_beyond_limit();
@@ -211,7 +211,7 @@ struct daTrs_c : dCapEnemy_c {
     void spawn_courtyard_boo_triplet();
     int should_be_active();
     int should_be_stopped();
-    void Stop();
+    void stop();
 };
 
 typedef char DaTrsCSizeMustBe0x5e0[sizeof(daTrs_c) == 0x5e0 ? 1 : -1];
