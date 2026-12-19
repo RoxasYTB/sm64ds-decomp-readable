@@ -138,4 +138,7 @@ void SPLEmitter_Update(void *manager, void *self);
 void SPLManager_DoDraw(void *self);
 void SPLEmitter_Emit(void *self, void *list);
 
+#define SPL_RAND_MUL  0x5eedf715u /* the particle random generator: state = state * MUL + ADD */
+#define SPL_RAND_ADD  0x1b0cb173u
+
 #endif

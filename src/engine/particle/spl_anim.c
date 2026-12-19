@@ -166,7 +166,7 @@ void SPLAnim_Alpha(struct ParticleAlphaView *ptcl, PtclDef *def, int lifeRate) {
         value = step + end;
     }
     u16 *visibility = &ptcl->visibility;
-    u32 s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+    u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = s;
     int range = anim->randomRange;
     u16 old = *visibility;
