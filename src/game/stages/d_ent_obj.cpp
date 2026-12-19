@@ -180,7 +180,7 @@ UnknownVsPlayer::~UnknownVsPlayer() {}
  * (the footfalls) play a step sound at the figure's screen position. */
 void UnknownVsPlayer::AnimFastGait() {
     if (mSpeed < mMaxSpeed / 2) {
-        mModel.SetAnim(*(BCA_File *)sEntObjYWalkAnim.filePtr, 4, 0, FX32_ONE, 0);
+        mModel.SetAnim(*(BCA_File *)sEntObjYWalkAnim.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
         mAnimState = ANIM_SLOW_GAIT;
     }
     mModel.speed = FX_Div(mSpeed, mMaxSpeed) + FX32_ONE;
@@ -197,7 +197,7 @@ void UnknownVsPlayer::AnimFastGait() {
  * it at half speed. */
 void UnknownVsPlayer::AnimSlowGait() {
     if (mSpeed >= mMaxSpeed / 2) {
-        mModel.SetAnim(*(BCA_File *)sEntObjYRunAnim.filePtr, 4, 0, FX32_ONE, 0);
+        mModel.SetAnim(*(BCA_File *)sEntObjYRunAnim.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
         mAnimState = ANIM_FAST_GAIT;
     }
     mModel.speed = FX_Div(mSpeed, mMaxSpeed) + FX32_ONE;
@@ -215,7 +215,7 @@ void UnknownVsPlayer::AnimSlowGait() {
 void UnknownVsPlayer::AnimWaitForIdle() {
     if (!mModel.Finished())
         return;
-    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandupWaitAnim.filePtr, 4, 0, FX32_ONE, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandupWaitAnim.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
     mAnimState = ANIM_NONE;
 }
 
@@ -224,7 +224,7 @@ void UnknownVsPlayer::AnimWaitForIdle() {
 void UnknownVsPlayer::AnimWaitForNext() {
     if (!mModel.Finished())
         return;
-    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandUpAnim.filePtr, 4, 0x40000000, FX32_ONE, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandUpAnim.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mAnimState = ANIM_WAIT_FOR_IDLE;
 }
 
@@ -284,17 +284,17 @@ void UnknownVsPlayer::MoveChoosePose() {
             sPosePatterns[((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % 6];
     }
     if (gVsRoundWinners[mPlayerNo] != 0) {
-        mModel.SetAnim(*(BCA_File *)sEntObjYVsWinWaitAnim.filePtr, 0, 0, FX32_ONE, 0);
+        mModel.SetAnim(*(BCA_File *)sEntObjYVsWinWaitAnim.filePtr, 0, ANIM_LOOP, FX32_ONE, 0);
         textureFile = (BTP_File *)sEntObjYTxWaitTexSeq.filePtr;
         mMoveState = MOVE_WAIT_FOR_POSE_SOUND;
     } else {
-        mModel.SetAnim(*sLosePoseAnims[sPosePattern & 3]->file, 0, 0, FX32_ONE, 0);
+        mModel.SetAnim(*sLosePoseAnims[sPosePattern & 3]->file, 0, ANIM_LOOP, FX32_ONE, 0);
         textureFile = (BTP_File *)sEntObjYTxSleepWaitTexSeq.filePtr;
         mMoveState = MOVE_POSE_PARTICLES;
         sPosePattern >>= 2;
     }
     dExtAnmTexPat_c::Prepare(*(BMD_File *)sEntObjYoshiHeadModel.filePtr, *textureFile);
-    mTextureSequence.SetFile(*textureFile, 0, FX32_ONE, 0);
+    mTextureSequence.SetFile(*textureFile, ANIM_LOOP, FX32_ONE, 0);
     {
         unsigned int randomValue = RandomIntInternal(&gActorRng.value);
         int frameCount = mModel.GetFrameCount();
@@ -311,7 +311,7 @@ void UnknownVsPlayer::MoveRunOffStage() {
     if (mPosition.z < sVsPlayerTakeoffZ[mPlayerNo] && mInAir == 0) {
         mVertSpeed = FX32_CONST(42);
         mInAir = 1;
-        mModel.SetAnim(*(BCA_File *)sEntObjJumpAnim.filePtr, 4, 0x40000000, FX32_ONE, 0);
+        mModel.SetAnim(*(BCA_File *)sEntObjJumpAnim.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mAnimState = ANIM_NONE;
     }
 
@@ -400,7 +400,7 @@ void UnknownVsPlayer::MoveNone() {}
 void UnknownVsPlayer::StartRunOffStage() {
     mSpeed = 0;
     mVertSpeed = 0;
-    mModel.SetAnim(*(BCA_File *)sEntObjYWalkAnim.filePtr, 4, 0, FX32_ONE, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYWalkAnim.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
     mMoveState = MOVE_RUN_OFF_STAGE;
     mAnimState = ANIM_SLOW_GAIT;
     mInAir = 0;
@@ -414,7 +414,7 @@ int UnknownVsPlayer::IsAtExit() {
 /* Send the figure toward the exit at x = exitX after a short random wait
  * (movement state 2). */
 void UnknownVsPlayer::GoToExit(int exitX) {
-    mModel.SetAnim(*(BCA_File *)sEntObjYWaitAnim.filePtr, 8, 0x40000000, FX32_ONE, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYWaitAnim.filePtr, 8, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mWaitTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) + 30) & 15;
     mExitPos.x = exitX;
     mExitPos.y = 0;
@@ -425,7 +425,7 @@ void UnknownVsPlayer::GoToExit(int exitX) {
 
 /* The selected figure's one-shot, followed by animation state 3. */
 int UnknownVsPlayer::PlaySelectAnim() {
-    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandUpAnim.filePtr, 8, 0x40000000, FX32_ONE, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandUpAnim.filePtr, 8, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mAnimState = ANIM_WAIT_FOR_IDLE;
     return 3;
 }
@@ -441,7 +441,7 @@ void UnknownVsPlayer::WalkToSlot(int targetX) {
         mSpeed = -FX32_CONST(8);
     mMoveState = MOVE_TO_SLOT;
     mAnimState = ANIM_WALK_SOUNDS;
-    mModel.SetAnim(*(BCA_File *)sEntObjYRunAnim.filePtr, 4, 0, FX32_ONE, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYRunAnim.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
     mModel.speed = FX32_ONE;
 }
 
@@ -453,7 +453,7 @@ int UnknownVsPlayer::IsIdle() {
 /* Go idle in the player's own standing animation. */
 int UnknownVsPlayer::StartIdle() {
     unsigned char playerNo = mPlayerNo;
-    mModel.SetAnim(*sWaitAnimsByPlayer[playerNo]->file, 4, 0, FX32_ONE, 0);
+    mModel.SetAnim(*sWaitAnimsByPlayer[playerNo]->file, 4, ANIM_LOOP, FX32_ONE, 0);
     mModel.speed = FX32_ONE;
     mMoveState = MOVE_IDLE;
     mAnimState = ANIM_NONE;
@@ -570,20 +570,20 @@ int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x) {
     mModel.SetFile((BMD_File *)sEntObjYoshiModel.filePtr, 1, 1);
     mMaterialColor = mModel.data.materials->texImageParam + (playerNo << 1);
     mAnimation.SetFile((BMD_File *)sEntObjYoshiHeadModel.filePtr, 1, 1);
-    mAnimation.SetAnim((BCA_File *)sEntObjYHeadEatAnim.filePtr, 0, FX32_ONE, 0);
+    mAnimation.SetAnim((BCA_File *)sEntObjYHeadEatAnim.filePtr, ANIM_LOOP, FX32_ONE, 0);
 
     if (kind == 0 || kind == 2) {
-        mModel.SetAnim(*sWaitAnimsByPlayer[playerNo]->file, 0, 0, FX32_ONE, 0);
+        mModel.SetAnim(*sWaitAnimsByPlayer[playerNo]->file, 0, ANIM_LOOP, FX32_ONE, 0);
         textureFile = (BTP_File *)sEntObjYTxWaitTexSeq.filePtr;
         mMoveState = MOVE_IDLE;
     } else {
-        mModel.SetAnim(*(BCA_File *)sEntObjYVsWinWaitAnim.filePtr, 0, 0, FX32_ONE, 0);
+        mModel.SetAnim(*(BCA_File *)sEntObjYVsWinWaitAnim.filePtr, 0, ANIM_LOOP, FX32_ONE, 0);
         textureFile = (BTP_File *)sEntObjYTxWaitTexSeq.filePtr;
         mMoveState = MOVE_CHOOSE_POSE;
     }
 
     dExtAnmTexPat_c::Prepare(*(BMD_File *)sEntObjYoshiHeadModel.filePtr, *textureFile);
-    mTextureSequence.SetFile(*textureFile, 0, FX32_ONE, 0);
+    mTextureSequence.SetFile(*textureFile, ANIM_LOOP, FX32_ONE, 0);
 
     {
         unsigned randomValue = RandomIntInternal(&gActorRng.value);
@@ -893,7 +893,7 @@ int dEntObj_c::InitResources() {
 
     if (param1 != ENT_OBJ_RESULTS) {
         mAnmModel.SetFile((BMD_File *)sArrowModel.filePtr, 1, -1);
-        mAnmModel.SetAnim((BCA_File *)sArrowAnim.filePtr, 0, FX32_ONE, 0);
+        mAnmModel.SetAnim((BCA_File *)sArrowAnim.filePtr, ANIM_LOOP, FX32_ONE, 0);
     }
 
     mMesh.Init(&sEntryMeshPos, 0);

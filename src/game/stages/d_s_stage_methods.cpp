@@ -3973,7 +3973,7 @@ void dScStage_c::LoadTextureTransformers() {
         if (entry->bta) {
             dExtAnmTexSRT_c::Prepare(*modelFile, *entry->bta);
             area->mTransformer = new dExtAnmTexSRT_c;
-            area->mTransformer->SetFile(*entry->bta, 0, FX32_ONE, 0);
+            area->mTransformer->SetFile(*entry->bta, ANIM_LOOP, FX32_ONE, 0);
         }
         entry++;
         area++;
