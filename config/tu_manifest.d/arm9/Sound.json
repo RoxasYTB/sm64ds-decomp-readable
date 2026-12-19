@@ -753,7 +753,7 @@
    "evidence": "SoundPlayerDefault[10], {player, playable sequence count} pairs {9,6} {10,3} {15,1} {17,5} {18,1} {19,1} {28,1} {13,3} {2,2} {3,1}. func_02011c8c applies each pair through Sound::Player::SetPlayableSeqCount; DisableSoundPlayersForCredits sets each player's count to 0. Those two only, so static in the source; no reader outside this TU in config/**/relocs.txt."
   },
   {
-   "symbol": "data_0208e498",
+   "symbol": "sSoundDataSdatPath",
    "address": "0x0208e498",
    "size": "0x16",
    "binding": "STB_GLOBAL",
@@ -906,7 +906,7 @@
  "defined_symbol_renames": [
   {
    "from": "@2048",
-   "to": "data_0208e498",
+   "to": "sSoundDataSdatPath",
    "evidence": "compiler string literal: the one literal in this TU (func_020133bc's archive path), numbered @2050 by mwcc, keeps its configured address name Re-keyed from @2050 to @2048 after SndRegTable's two this-alias locals were removed (measured from the compiled object). Re-keyed from @2048 to @2050 when the Matrix4x3 union (#821 r69) composed with the r71-r78 stack (#821 r79a) (measured from the compiled object). Re-keyed from @2050 to @2042 when the folded free helpers became SndRegTable and SndRegEntry methods (measured from the compiled object)."
   }
  ],
@@ -1344,7 +1344,7 @@
    "evidence": "file-scope static; mwcc emits it local, and dsd cannot record a local symbol in symbols.txt, so the owned object is published global at its configured address"
   },
   {
-   "symbol": "data_0208e498",
+   "symbol": "sSoundDataSdatPath",
    "from": "STB_LOCAL",
    "to": "STB_GLOBAL",
    "evidence": "compiler string literal (@2050, renamed by defined_symbol_renames); mwcc emits it local after the TU's statics, so it is published global with them at its configured address, as the other statics are"

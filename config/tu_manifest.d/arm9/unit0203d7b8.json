@@ -1325,14 +1325,14 @@
       "address": "0x020a1680",
       "size": "0x930",
       "binding": "STB_GLOBAL",
-      "evidence": "the 32-byte-aligned WM_ReadStatus work area; data_020a1780 is an interior label at +0x100"
+      "evidence": "the 32-byte-aligned WM_ReadStatus work area; gWmStatusTail is an interior label at +0x100"
     },
     {
       "symbol": "gWfsWork",
       "address": "0x020a1fc0",
       "size": "0x2b80",
       "binding": "STB_GLOBAL",
-      "evidence": "the WFSWork file-sharing block; its aligned context union rounds the type to 0x2b80. gWfsWorkContext, gWfsRecvMsgArgs, gWfsRecvMsgPacketLows, gWfsRecvMsgTailBytes and data_020a3fc0 are interior labels"
+      "evidence": "the WFSWork file-sharing block; its aligned context union rounds the type to 0x2b80. gWfsWorkContext, gWfsRecvMsgArgs, gWfsRecvMsgPacketLows, gWfsRecvMsgTailBytes and gWfsWorkParentContextTail are interior labels"
     }
   ],
   "init": [

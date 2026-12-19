@@ -216,7 +216,7 @@
       "address": "0x020a6760",
       "size": "0x1800",
       "binding": "STB_GLOBAL",
-      "evidence": "sCommandArray, 256 SNDCommand records. data_020a7760 and sCommandArrayLast are interior labels."
+      "evidence": "sCommandArray, 256 SNDCommand records. sCommandArrayTail and sCommandArrayLast are interior labels."
     }
   ],
   "relocations": [],
@@ -224,7 +224,7 @@
   "notes": [
     "Hand-assembled, following arm9/FS_Rom: tu_map cannot segment arm9/main.",
     "All fifteen were renamed from their func_ names in this change. symbols/actor_renames.tsv records the evidence.",
-    "Text-only. The data symbols keep their address names and owners: sSndFreeList (sFreeList), sFinishedTag (sFinishedTag), sReserveList and sReserveListEnd (sReserveList and its end), sFreeListEnd (sFreeListEnd), sWaitingCommandListQueueRead..sWaitingCommandListCount (the waiting queue's read and write indexes and count), sCurrentTag (sCurrentTag), sWaitingCommandListQueue (sWaitingCommandListQueue), sSharedWork (sSharedWork), sCommandArray (sCommandArray, with the labels data_020a7760 and sCommandArrayLast inside it)."
+    "Text-only. The data symbols keep their address names and owners: sSndFreeList (sFreeList), sFinishedTag (sFinishedTag), sReserveList and sReserveListEnd (sReserveList and its end), sFreeListEnd (sFreeListEnd), sWaitingCommandListQueueRead..sWaitingCommandListCount (the waiting queue's read and write indexes and count), sCurrentTag (sCurrentTag), sWaitingCommandListQueue (sWaitingCommandListQueue), sSharedWork (sSharedWork), sCommandArray (sCommandArray, with the labels sCommandArrayTail and sCommandArrayLast inside it)."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

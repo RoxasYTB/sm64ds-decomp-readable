@@ -8,7 +8,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "ONE FUNCTION. Watchdog_SetSuspended is the whole .text run 0x0201a96c..0x0201a9ec. TOP EDGE: Watchdog_AlarmHandler ends at 0x0201a96c. BOTTOM EDGE: Watchdog_Suspend begins there.",
-    "static initializer: __sinit_02074e0c (.init 0x02074e0c..0x02074e44, .ctor word 0x02086b7c) calls func_0201aa18 on data_0209d574 and registers func_0201aaec on node data_0209d528. The 32-entry ring gHeldKeysHistory sits between the node and the alarm, so the one .bss run is 0x0209d528..0x0209d5b8. gAsyncJobThread follows it."
+    "static initializer: __sinit_02074e0c (.init 0x02074e0c..0x02074e44, .ctor word 0x02086b7c) calls func_0201aa18 on data_0209d574 and registers func_0201aaec on node gWatchdogDtorNode. The 32-entry ring gHeldKeysHistory sits between the node and the alarm, so the one .bss run is 0x0209d528..0x0209d5b8. gAsyncJobThread follows it."
   ],
   "sections": [
     {
@@ -44,7 +44,7 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_0209d528",
+      "symbol": "gWatchdogDtorNode",
       "address": "0x0209d528",
       "size": "0xc",
       "evidence": "compiler-generated destructor-registration node for data_0209d574. mwcc numbers it @45, and the configured address name is kept. Retail __sinit passes it as the third __register_global_object argument.",
@@ -69,7 +69,7 @@
       "address": "0x0209d5b8",
       "size": "0x94",
       "binding": "STB_GLOBAL",
-      "evidence": "The OSThread AsyncJob_IsDone runs the card/IRQ work on, after this TU's watchdog state (data_0209d528..gAsyncJobThread)."
+      "evidence": "The OSThread AsyncJob_IsDone runs the card/IRQ work on, after this TU's watchdog state (gWatchdogDtorNode..gAsyncJobThread)."
     }
   ],
   "compiler_only_output": [],
@@ -125,7 +125,7 @@
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
     },
     {
-      "symbol": "data_0209d528",
+      "symbol": "gWatchdogDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x0209d528"
@@ -134,7 +134,7 @@
   "defined_symbol_renames": [
     {
       "from": "@51",
-      "to": "data_0209d528",
+      "to": "gWatchdogDtorNode",
       "evidence": "compiler temp: the destructor-registration node for data_0209d574. mwcc numbers it @45 and it keeps its configured address name. Re-keyed from @53 to @48 when include/IRQ.h, whose five named parameters each held an @NNN number, gave way to the unnamed-parameter nitro/os/system.h and nitro/os/interrupt.h, and from @48 to @45 when the local Struct_0201a96c view, the raw-byte WatchdogAlarm and the file's own externs gave way to private/watchdog_alarm.h. Re-keyed from @45 to @51 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -184,7 +184,7 @@
       "source": "0x02074e40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209d528",
+      "symbol": "gWatchdogDtorNode",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209d528"

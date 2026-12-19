@@ -1,0 +1,125 @@
+module	addr	old	new	evidence
+main	0x020736f4	data_020736f4	gExceptionActionTable0	exception action table #0 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x020736fc	data_020736fc	gExceptionActionTable1	exception action table #1 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073704	data_02073704	gExceptionActionTable2	exception action table #2 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x0207370c	data_0207370c	gExceptionActionTable3	exception action table #3 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073714	data_02073714	gExceptionActionTable4	exception action table #4 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073724	data_02073724	gExceptionActionTable5	exception action table #5 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x0207372c	data_0207372c	gExceptionActionTable6	exception action table #6 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073740	data_02073740	gExceptionActionTable7	exception action table #7 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073768	data_02073768	gExceptionActionTable8	exception action table #8 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x0207377c	data_0207377c	gExceptionActionTable9	exception action table #9 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073794	data_02073794	gExceptionActionTable10	exception action table #10 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02075650	data_02075650	sButtonMapControlMode0	entry 0 of gButtonMapsByControlMode, indexed by control->mode in d_s_stage_methods.cpp
+main	0x02075670	data_02075670	sButtonMapControlMode1	entry 1 of gButtonMapsByControlMode, indexed by control->mode in d_s_stage_methods.cpp
+main	0x02075690	data_02075690	sButtonMapControlMode2	entry 2 of gButtonMapsByControlMode, indexed by control->mode in d_s_stage_methods.cpp
+main	0x02078000	data_02078000	gEmbeddedParticleResourceBody	not referenced: bytes inside gEmbeddedParticleResource (0x02075f14..0x02082128), after its first 0x20ec bytes
+main	0x02081967	data_02081967	gEmbeddedParticleResourceTail	inside gEmbeddedParticleResource; the SVC_SoftReset ref is a stray literal-pool load, no code reads it as data
+main	0x02082314	data_02082314	FX_SinCosTableAngleIdx64	FX_SinCosTable_ sin/cos pair 64 (byte offset 0x100); callers address the pair directly instead of indexing
+main	0x02082414	data_02082414	FX_SinCosTableAngleIdx128	FX_SinCosTable_ sin/cos pair 128 (byte offset 0x200); callers address the pair directly instead of indexing
+main	0x02082614	data_02082614	FX_SinCosTableAngleIdx256	FX_SinCosTable_ sin/cos pair 256 (byte offset 0x400); callers address the pair directly instead of indexing
+main	0x02082714	data_02082714	FX_SinCosTableAngleIdx320	FX_SinCosTable_ sin/cos pair 320 (byte offset 0x500); callers address the pair directly instead of indexing
+main	0x0208e498	data_0208e498	sSoundDataSdatPath	ASCII "/data/sound_data.sdat", read by Sound_InitArchive
+main	0x02092718	data_02092718	gVTableHeaderDView	offset-to-top 0 + typeinfo pointer (_ZTI7dView_c) right before _ZTV7dView_c
+main	0x02099360	data_02099360	gVTableHeaderDBgPi	vtable header (offset 0 + typeinfo pointer) right before _ZTV5dBgPi
+main	0x0209a73c	data_0209a73c	gVTableHeaderTypeInfo	offset 0 + pointer to _ZTISt9type_info, right before _ZTVSt9type_info
+main	0x0209a74c	data_0209a74c	gVTableHeaderVmiClassTypeInfo	offset 0 + pointer to _ZTIN3abi21__vmi_class_type_infoE, right before its vtable
+main	0x0209a75c	data_0209a75c	gVTableHeaderSiClassTypeInfo	offset 0 + pointer to the __si_class_type_info typeinfo, right before its vtable
+main	0x0209a76c	data_0209a76c	gVTableHeaderClassTypeInfo	offset 0 + pointer to _ZTIN3abi17__class_type_infoE, right before its vtable
+main	0x02092780	data_02092780	gLinkIconOamSignalLevel0	entry 0 of gLinkIconOamTable, indexed by Link_GetSignalLevel() in Session.cpp (an OAM record)
+main	0x02092788	data_02092788	gLinkIconOamSignalLevel1	entry 1 of gLinkIconOamTable, indexed by Link_GetSignalLevel() in Session.cpp (an OAM record)
+main	0x02092790	data_02092790	gLinkIconOamSignalLevel2	entry 2 of gLinkIconOamTable, indexed by Link_GetSignalLevel() in Session.cpp (an OAM record)
+main	0x02092798	data_02092798	gLinkIconOamSignalLevel3	entry 3 of gLinkIconOamTable, indexed by Link_GetSignalLevel() in Session.cpp (an OAM record)
+main	0x020945f0	data_020945f0	sConnectionErrorCharsEn	entry 0 (En, VS language index) of sConnectionErrorChars, indexed by GetLanguageIndexVS
+main	0x02096394	data_02096394	sConnectionErrorScreenEn	entry 0 (En, VS language index) of sConnectionErrorScreens, indexed by GetLanguageIndexVS
+main	0x02097fd4	data_02097fd4	sConnectionLostScreenEn	entry 0 (En, VS language index) of sConnectionLostScreens, indexed by GetLanguageIndexVS
+main	0x02094be4	data_02094be4	sConnectionErrorCharsFr	entry 1 (Fr, VS language index) of sConnectionErrorChars, indexed by GetLanguageIndexVS
+main	0x020965e0	data_020965e0	sConnectionErrorScreenFr	entry 1 (Fr, VS language index) of sConnectionErrorScreens, indexed by GetLanguageIndexVS
+main	0x02098214	data_02098214	sConnectionLostScreenFr	entry 1 (Fr, VS language index) of sConnectionLostScreens, indexed by GetLanguageIndexVS
+main	0x020951c4	data_020951c4	sConnectionErrorCharsDe	entry 2 (De, VS language index) of sConnectionErrorChars, indexed by GetLanguageIndexVS
+main	0x02096808	data_02096808	sConnectionErrorScreenDe	entry 2 (De, VS language index) of sConnectionErrorScreens, indexed by GetLanguageIndexVS
+main	0x0209843c	data_0209843c	sConnectionLostScreenDe	entry 2 (De, VS language index) of sConnectionLostScreens, indexed by GetLanguageIndexVS
+main	0x020957f8	data_020957f8	sConnectionErrorCharsIt	entry 3 (It, VS language index) of sConnectionErrorChars, indexed by GetLanguageIndexVS
+main	0x02096a7c	data_02096a7c	sConnectionErrorScreenIt	entry 3 (It, VS language index) of sConnectionErrorScreens, indexed by GetLanguageIndexVS
+main	0x020986e0	data_020986e0	sConnectionLostScreenIt	entry 3 (It, VS language index) of sConnectionLostScreens, indexed by GetLanguageIndexVS
+main	0x02095dfc	data_02095dfc	sConnectionErrorCharsEs	entry 4 (Es, VS language index) of sConnectionErrorChars, indexed by GetLanguageIndexVS
+main	0x02096cb4	data_02096cb4	sConnectionErrorScreenEs	entry 4 (Es, VS language index) of sConnectionErrorScreens, indexed by GetLanguageIndexVS
+main	0x02098918	data_02098918	sConnectionLostScreenEs	entry 4 (Es, VS language index) of sConnectionLostScreens, indexed by GetLanguageIndexVS
+main	0x0209a414	data_0209a414	sLocaleEmptyString	zero string, last pointer of the locale time table (data_0209a470 order)
+main	0x0209a418	data_0209a418	sLocaleTimeFormat	ASCII "%T"
+main	0x0209a41c	data_0209a41c	sLocaleAmPm	ASCII "AM|PM"
+main	0x0209a424	data_0209a424	sLocaleNoconvFunctions	pointers to __mbtowc_noconv and __wctomb_noconv, read by _current_locale
+main	0x0209a42c	data_0209a42c	sLocaleDateFormat	ASCII "%m/%d/%y"
+main	0x0209a444	data_0209a444	sLocaleTime12HourFormat	ASCII "%I:%M:%S %p"
+main	0x0209a450	data_0209a450	sLocaleDateTimeFormat	ASCII "%a %b %e %T %Y"
+main	0x0209a460	data_0209a460	sLocaleCharPairAndTablePtr	bytes "A" ":" and a pointer to the halfword table at the next entry; read by _current_locale
+main	0x0209a470	data_0209a470	sLocaleTimeStrings	eight pointers (AM/PM, date-time, 12-hour, date, time, day names, month names, empty) read by _current_locale
+main	0x0209a490	data_0209a490	sLocaleDayNames	ASCII "Sun|Sunday|Mon|Monday|..." table
+main	0x0209a4e8	data_0209a4e8	sLocaleHalfwordOffsetTable	halfwords 2,4,6,... referenced by the locale char-pair record data_0209a460
+main	0x0209a55c	data_0209a55c	sLocaleMonthNames	ASCII "Jan|January|Feb|February|..." table
+main	0x0209b2ed	data_0209b2ed	gVsRoundWinsFromPlayer1	gVsRoundWins[1..3]; ov075 dScEntry_c::TallyRoundWinners reads them (like gPlayerMacAddressesFromAid1)
+main	0x0209d4bc	data_0209d4bc	gMinigameRngDtorNode	12-byte destructor registration node __sinit_Timer.cpp writes after constructing gMinigameRng
+main	0x0209d528	data_0209d528	gWatchdogDtorNode	12-byte destructor registration node __sinit_Watchdog_SetSuspended.cpp writes (see the comment in that file)
+main	0x0209e67c	data_0209e67c	gOamBufferMainEntries1To3	OAM::Reset copies entry 0 over 0x18 bytes of bufferMain+8 (entries 1-3)
+main	0x0209e694	data_0209e694	gOamBufferMainEntries4To127	OAM::Reset copies entry 0 over 0x3e0 bytes of bufferMain+0x20 (entries 4-127)
+main	0x0209f388	data_0209f388	gStarMarkerTypesDtorNode	12-byte destructor registration node of the object before it, written by __sinit_d_s_stage_methods.cpp
+main	0x0209fc5d	data_0209fc5d	gSessionSlotPresentFromSlot1	gSessionSlotPresent[1..3], read by Session_CheckPeersPresent and ov075 TallyRoundWinners
+main	0x020a0ce0	data_020a0ce0	gActiveMeshCollidersDtorNode	12-byte destructor registration node written by __sinit_d_bg_w_kc.cpp after gActiveMeshColliders
+main	0x020a0d1c	data_020a0d1c	gKcMbgScratchLineBgPiAndLine	gKcMbgScratchLine from +0x10 (dBgPi base and dM3dGLin) to +0x54; DetectClsn(dBgCh_Lin) passes it
+main	0x020a0d60	data_020a0d60	gKcMbgScratchLineClsnPos	gKcMbgScratchLine from +0x54 (the clsn position/end Vector3 DetectClsn reads and writes) to the end
+main	0x020a0de9	data_020a0de9	gTouchInfoEdge	gTouchInfo[0].edge, indexed by slot * 4 by every reader
+main	0x020a0dea	data_020a0dea	gTouchInfoX	gTouchInfo[0].x, indexed by slot * 4
+main	0x020a0deb	data_020a0deb	gTouchInfoY	gTouchInfo[0].y, indexed by slot * 4 (covers slots 1-3 too)
+main	0x020a1022	data_020a1022	gLinkSendPacketFrame	gLinkSendPacket field, LINK_PKT_FRAME/PROFILE_INDEX at +2; read by Link_StepWireless
+main	0x020a1023	data_020a1023	gLinkSendPacketProfile	gLinkSendPacket field, LINK_PKT_PROFILE at +3; read by Link_StepWireless
+main	0x020a1026	data_020a1026	gLinkSendPacketKeys	gLinkSendPacket field, LINK_PKT_KEYS at +6; read by Link_StepWireless
+main	0x020a1028	data_020a1028	gLinkSendPacketTouchX	gLinkSendPacket field, LINK_PKT_TOUCH_X at +8; read by Link_StepWireless
+main	0x020a1029	data_020a1029	gLinkSendPacketTouchY	gLinkSendPacket field, LINK_PKT_TOUCH_Y at +9; read by Link_StepWireless
+main	0x020a102a	data_020a102a	gLinkSendPacketTouchDown	gLinkSendPacket field, LINK_PKT_TOUCH_DOWN at +0xa; read by Link_StepWireless
+main	0x020a102b	data_020a102b	gLinkSendPacketInputYaw	gLinkSendPacket field, LINK_PKT_INPUT_YAW at +0xb; read by Link_StepWireless
+main	0x020a102d	data_020a102d	gLinkSendPacketPlayerCount	gLinkSendPacket field, LINK_PKT_PLAYER_COUNT at +0xd; read by Link_StepWireless
+main	0x020a102e	data_020a102e	gLinkSendPacketLanguage	gLinkSendPacket field, LINK_PKT_LANGUAGE at +0xe; read by Link_StepWireless
+main	0x020a102f	data_020a102f	gLinkSendPacketSettings	gLinkSendPacket field, LINK_PKT_SETTINGS at +0xf; read by Link_StepWireless
+main	0x020a1044	data_020a1044	gLocalInputRecordTouchX	gLocalInputRecord touch.x at +4; read by Link_StepWireless
+main	0x020a1046	data_020a1046	gLocalInputRecordTouchY	gLocalInputRecord touch.y at +6; read by Link_StepWireless
+main	0x020a1048	data_020a1048	gLocalInputRecordTouchState	gLocalInputRecord touch.touch and validity at +8; read by Link_StepWireless
+main	0x020a104c	data_020a104c	gLocalInputRecordFlags	gLocalInputRecord flags at +0xc; read by Link_StepWireless
+main	0x020a104e	data_020a104e	gLocalInputRecordKeys	gLocalInputRecord keys at +0xe; read by Link_StepWireless
+main	0x020a1050	data_020a1050	gLocalInputRecordInputYaw	gLocalInputRecord inputYaw at +0x10; read by Link_StepWireless
+main	0x020a1052	data_020a1052	gLocalInputRecordSettings	gLocalInputRecord settings[] at +0x12; read by Link_StepWireless
+main	0x020a10a6	data_020a10a6	gPlayerProfile0Name	gPlayerProfiles[0].name (+2), read by Link_Init
+main	0x020a10ba	data_020a10ba	gPlayerProfile1	gPlayerProfiles[1], one 0x16-byte MBUserInfo, read by Link_StepWireless
+main	0x020a10d0	data_020a10d0	gPlayerProfile2	gPlayerProfiles[2], one 0x16-byte MBUserInfo, read by Link_StepWireless
+main	0x020a10e6	data_020a10e6	gPlayerProfile3	gPlayerProfiles[3], one 0x16-byte MBUserInfo, read by Link_StepWireless
+main	0x020a10fe	data_020a10fe	gDownloadPlayProfile0Name	gDownloadPlayProfiles[0].name (+2), read by Link_Init
+main	0x020a1112	data_020a1112	gDownloadPlayProfilesFrom1	gDownloadPlayProfiles[1..3], filled in by Link_StepDownloadPlayParent
+main	0x020a1160	data_020a1160	gPlayerInputRecord0Flags	gPlayerInputRecords[0].flags (+0xc)
+main	0x020a1162	data_020a1162	gPlayerInputRecord0Keys	gPlayerInputRecords[0].keys (+0xe), read by Link_GetPlayerKeys
+main	0x020a1164	data_020a1164	gPlayerInputRecord0InputYaw	gPlayerInputRecords[0].inputYaw (+0x10), read by Link_SetPlayerInputYaw
+main	0x020a1166	data_020a1166	gPlayerInputRecord0Settings	gPlayerInputRecords[0].settings (+0x12), read by GetLinkByte
+main	0x020a1178	data_020a1178	gPlayerInputRecord1Frame	gPlayerInputRecords[1].frame (+0x24)
+main	0x020a117c	data_020a117c	gPlayerInputRecord1TouchOnward	gPlayerInputRecords[1] from .touch to the record end (+0x28); Link_StepLocal and Link_StepDownloadPlayParent copy it
+main	0x020a11a0	data_020a11a0	gPlayerInputRecord2TouchOnward	gPlayerInputRecords[2] from .touch to the record end (+0x4c); Link_StepLocal and Link_StepDownloadPlayParent copy it
+main	0x020a11c4	data_020a11c4	gPlayerInputRecord3TouchOnward	gPlayerInputRecords[3] from .touch to the record end (+0x70); Link_StepLocal and Link_StepDownloadPlayParent copy it
+main	0x020a1780	data_020a1780	gWmStatusTail	gWmStatus from +0x100 to the end of the WM status block; read by Link_StepDownloadPlayParent
+main	0x020a3fc0	data_020a3fc0	gWfsWorkParentContextTail	gWfsWork+0x2000 to its end, holding the parent context sync_bitmap and all_bitmap WFS_EnableSync/WFS_GetCurrentBitmap use
+main	0x020a4c70	data_020a4c70	gCaptureEffectWork	gCaptureEffect.work (+0xc, 0xc0 bytes), filled by CaptureEffect_Start and _SetKind
+main	0x020a4d84	data_020a4d84	sPlayerPlayableSeqCount	sPlayer[i].mPlayableSeqCount base (+0x18) written by Sound::Player::SetPlayableSeqCount
+main	0x020a608a	data_020a608a	gGXStateBg	gGXState.bg, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a608c	data_020a608c	gGXStateObj	gGXState.obj, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a608e	data_020a608e	gGXStateArm7	gGXState.arm7, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a6090	data_020a6090	gGXStateTex	gGXState.tex, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a6092	data_020a6092	gGXStateTexPltt	gGXState.texPltt, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a6094	data_020a6094	gGXStateClrImg	gGXState.clrImg, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a6096	data_020a6096	gGXStateBgExtPltt	gGXState.bgExtPltt, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a6098	data_020a6098	gGXStateObjExtPltt	gGXState.objExtPltt, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a609a	data_020a609a	gGXStateSubBg	gGXState.sub_bg, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a609c	data_020a609c	gGXStateSubObj	gGXState.sub_obj, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a609e	data_020a609e	gGXStateSubBgExtPltt	gGXState.sub_bgExtPltt, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a60a0	data_020a60a0	gGXStateSubObjExtPltt	gGXState.sub_objExtPltt, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a60c8	data_020a60c8	OSi_IrqCallbackInfo_Dma0Enable	OSi_IrqCallbackInfo[0].enable (+4), read by OSi_EnterDmaCallback/OSi_EnterTimerCallback
+main	0x020a60cc	data_020a60cc	OSi_IrqCallbackInfo_Dma0ArgToDma3	OSi_IrqCallbackInfo[0].arg through entry 3 (DMA channels), +8, read by OSi_EnterDmaCallback/OSi_EnterTimerCallback
+main	0x020a60f4	data_020a60f4	OSi_IrqCallbackInfo_Timer0Func	OSi_IrqCallbackInfo[4].func (+0x30, timer 0), read by OSi_EnterDmaCallback/OSi_EnterTimerCallback
+main	0x020a60f8	data_020a60f8	OSi_IrqCallbackInfo_Timer0Enable	OSi_IrqCallbackInfo[4].enable (+0x34), read by OSi_EnterDmaCallback/OSi_EnterTimerCallback
+main	0x020a60fc	data_020a60fc	OSi_IrqCallbackInfo_Timer0ArgToTimer3	OSi_IrqCallbackInfo[4].arg through entry 7 (timers), +0x38, read by OSi_EnterDmaCallback/OSi_EnterTimerCallback
+main	0x020a7760	data_020a7760	sCommandArrayTail	sCommandArray+0x1000 to the end of the array, linked by SND_CommandInit
