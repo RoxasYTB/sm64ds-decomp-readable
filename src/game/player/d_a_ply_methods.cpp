@@ -2497,9 +2497,9 @@ int daPly_c::CountMashInputs() {
   unsigned char count = 0;
   unsigned short f = gControllerInputs[idx].pressed;
   if (f & PLAYER_SF_ON_SLIPPERY_FLOOR) count++;
-  if (f & 2) count++;
-  if (f & 0x400) count++;
-  if (f & 0x800) count++;
+  if (f & PLAYER_INPUT_JUMP) count++;
+  if (f & PLAYER_INPUT_CROUCH) count++;
+  if (f & PLAYER_INPUT_DASH) count++;
   if (gPadData[idx].pressed & PAD_PLUS_KEY_MASK)
       count++;
   if (AngleDiff(mPrevDesiredAngleY, mDesiredAngleY) >= 0x4000) count += 8;
@@ -2995,7 +2995,7 @@ int daPly_c::ApplyCurrentFlow() {
     s32 scale;
 
     if (mSurfaceType != SURFACE_TYPE_CURRENT) return 0;
-    if (mFloorPathID != 0xff) {
+    if (mFloorPathID != CLPS_NO_PATH) {
         PathPtr path;
         Vector3_16f dir;
         Vector3 nodes[2];
@@ -3088,20 +3088,20 @@ int daPly_c::UpdateQuicksand() {
     if (mSinkDepth < 0x1100) mSinkDepth = 0x1100;
 
     switch (state) {
-    case 6:
+    case SURFACE_TYPE_QUICKSAND_SHALLOW:
         mSinkDepth += inc;
         if (mSinkDepth >= FX32_CONST(10)) mSinkDepth = FX32_CONST(10);
         break;
-    case 7:
+    case SURFACE_TYPE_QUICKSAND_MEDIUM:
         mSinkDepth += inc;
         if (mSinkDepth >= FX32_CONST(60)) mSinkDepth = FX32_CONST(60);
         break;
-    case 8:
+    case SURFACE_TYPE_QUICKSAND_DEEP:
         mSinkDepth += inc;
         if (mSinkDepth < FX32_CONST(160))
             break;
         /* fallthrough */
-    case 9:
+    case SURFACE_TYPE_QUICKSAND_SINK:
         Die(PLAYER_DEATH_QUICKSAND);
         return 1;
     default:
@@ -3127,7 +3127,7 @@ int daPly_c::ApplyFloorPathPush(int p1) {
     if (this->mSurfaceType == SURFACE_TYPE_CURRENT)
         return 0;
 
-    if (mFloorPathID != 0xff) {
+    if (mFloorPathID != CLPS_NO_PATH) {
         s32 s;
         s32 iX, iY;
         s32 w;
@@ -8181,9 +8181,9 @@ int daPly_c::St_DebugFly_Main() {
 
     idx = gActivePlayerSlot;
     flags = gControllerInputs[idx].held;
-    if (flags & 2) {
+    if (flags & PLAYER_INPUT_JUMP) {
         mPos.y += FX32_CONST(40);
-    } else if (flags & 1) {
+    } else if (flags & PLAYER_INPUT_ATTACK) {
         mPos.y -= FX32_CONST(40);
     }
 
@@ -8634,7 +8634,7 @@ int daPly_c::St_Climb_Main() {
         s16 v;
         u16 flagsE = gControllerInputs[gActivePlayerSlot].pressed;
         u16 flagsC = gControllerInputs[gActivePlayerSlot].held;
-        if (flagsE & 0x400) {
+        if (flagsE & PLAYER_INPUT_CROUCH) {
             s16 ang = (s16)(mAngle.y + 0x8000);
             s32 t = (u16)ang;
             s32 ti = (t >> 4) * 2;
@@ -11282,7 +11282,7 @@ int daPly_c::St_HoldHeavy_Main() {
 
         {
             u16 flags = gControllerInputs[gActivePlayerSlot].pressed;
-            if (flags & 1) {
+            if (flags & PLAYER_INPUT_ATTACK) {
                 this->ChangeState(St_Throw);
                 return 1;
             }
@@ -11438,16 +11438,16 @@ int daPly_c::St_HoldLight_Main() {
 
         {
             u16 flags = gControllerInputs[gActivePlayerSlot].pressed;
-            if (flags & 1) {
+            if (flags & PLAYER_INPUT_ATTACK) {
                 this->ChangeState(St_Throw);
                 return 1;
             }
-            if (flags & 2) {
+            if (flags & PLAYER_INPUT_JUMP) {
                 mJumpComboTimer = 0;
                 this->ChangeState(St_Jump);
                 return 1;
             }
-            if (flags & 0x400) {
+            if (flags & PLAYER_INPUT_CROUCH) {
                 if (ReleaseHeldActor()) {
                     this->ChangeState(St_Walk);
                 }
@@ -12181,7 +12181,7 @@ int daPly_c::CheckGroundCancels(int arg) {
 
     {
         unsigned short buttons = gControllerInputs[gActivePlayerSlot].pressed;
-        if (buttons & 1) {
+        if (buttons & PLAYER_INPUT_ATTACK) {
             return BeginAttack() != 0;
         }
         if ((gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_CROUCH) && (arg & 1) == 0) {
@@ -12193,7 +12193,7 @@ int daPly_c::CheckGroundCancels(int arg) {
             }
             return 1;
         }
-        if (buttons & 2) {
+        if (buttons & PLAYER_INPUT_JUMP) {
             if (mCrouchTimer == 0) {
                 ChangeState(St_Jump);
                 return 1;
@@ -16384,7 +16384,7 @@ int daPly_c::St_SlideKick_Main() {
 
             {
                 u16 r1 = gControllerInputs[gActivePlayerSlot].pressed;
-                if ((r1 & 1) || (r1 & 2)) {
+                if ((r1 & PLAYER_INPUT_ATTACK) || (r1 & PLAYER_INPUT_JUMP)) {
                     if (mSlideType == 0) {
                         this->ChangeState(St_SlideKickRecover);
                     }
@@ -16684,7 +16684,7 @@ int daPly_c::St_StomachSlide_Main() {
             }
             {
                 u16 flags = gControllerInputs[gActivePlayerSlot].pressed;
-                if ((flags & 1) || (flags & 2)) {
+                if ((flags & PLAYER_INPUT_ATTACK) || (flags & PLAYER_INPUT_JUMP)) {
                     if (!(u16)(mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR)) {
                         this->ChangeState(St_SlideKickRecover);
                     }
@@ -16863,7 +16863,7 @@ int daPly_c::St_PunchKick_Main() {
         if (mPunchKickCooldown == 0) {
             u8 idx = gActivePlayerSlot;
             u16 flags = gControllerInputs[idx].pressed;
-            if ((flags & 1) != 0 && mPunchKickStep < PUNCH_KICK_STEP_KICK) {
+            if ((flags & PLAYER_INPUT_ATTACK) != 0 && mPunchKickStep < PUNCH_KICK_STEP_KICK) {
                 mPunchKickStep++;
                 this->St_PunchKick_Init();
                 return 1;
@@ -17359,13 +17359,13 @@ s32 daPly_c::St_Balloon_Main() {
     }
 
     u16 flags = gControllerInputs[gActivePlayerSlot].pressed;
-    if (flags & 0x400) {
+    if (flags & PLAYER_INPUT_CROUCH) {
         EndBalloon();
         this->ChangeState(St_GroundPound);
         return 1;
     }
 
-    if ((flags & 2) && mStateWaitTimer == 0) {
+    if ((flags & PLAYER_INPUT_JUMP) && mStateWaitTimer == 0) {
         if (mStateTimer == 0) {
             mSpeed.y += FX32_CONST(12);
             if (mSpeed.y < FX32_CONST(12))
@@ -18631,7 +18631,7 @@ int daPly_c::St_SideFlip_Main() {
     } else {
         if (!IsState(St_SlideKickRecover)) {
             u16 r0v = gControllerInputs[gActivePlayerSlot].pressed;
-            if (r0v & 0x400) {
+            if (r0v & PLAYER_INPUT_CROUCH) {
                 if (IsState(St_BackFlip)) {
                     mPrevAngle.y = mAngle.y;
                 }
@@ -18649,7 +18649,7 @@ int daPly_c::St_SideFlip_Main() {
 
         if (mSpeed.y >= 0) {
             u16 r1v = gControllerInputs[gActivePlayerSlot].held;
-            if ((r1v & 2) != 0 || IsState(St_SideFlip) || IsState(St_SlideKickRecover) ||
+            if ((r1v & PLAYER_INPUT_JUMP) != 0 || IsState(St_SideFlip) || IsState(St_SlideKickRecover) ||
                 IsState(St_BackFlip)) {
                 mVertAccel = -FX32_CONST(3.25);
             }
@@ -19151,7 +19151,7 @@ int daPly_c::CheckAirCancels() {
         return 1;
 
     buttons = gControllerInputs[gActivePlayerSlot].pressed;
-    if (buttons & 0x400) {
+    if (buttons & PLAYER_INPUT_CROUCH) {
         if (IsState(St_SideFlip)) {
             mAngle.y = mAngle.y + 0x8000;
         }
@@ -19163,7 +19163,7 @@ int daPly_c::CheckAirCancels() {
         return 1;
     }
 
-    if (buttons & 1) {
+    if (buttons & PLAYER_INPUT_ATTACK) {
         held = mHeldObj;
         if (IsHoldingObject(this)) {
             if (!IsFlagSet(held, ACTOR_FLAG_NOT_THROWABLE)) {
