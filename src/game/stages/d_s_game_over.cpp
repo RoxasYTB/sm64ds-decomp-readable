@@ -60,6 +60,14 @@ enum dScGameOver_c_AssetId {
 #include "sound_data.h"
 
 #define GAME_OVER_NUM_GLYPHS    8 /* G A M E  O V E R: GAME slides in from the left, OVER from the right */
+#define GAME_OVER_BG_PLTT_BYTES  0x1a0
+#define GAME_OVER_PLTT_BYTES     0x200
+#define GAME_OVER_SOUND_GROUP    2
+#define GAME_OVER_BUTTON_X       8 /* the Continue and Quit rows on the touch screen: full width */
+#define GAME_OVER_BUTTON_WIDTH   240
+#define GAME_OVER_BUTTON_HEIGHT  32
+#define GAME_OVER_CONTINUE_Y     56
+#define GAME_OVER_QUIT_Y         104
 #define GAME_OVER_NUM_BUTTONS   2
 #define GAME_OVER_RETRY         0 /* mSelection */
 #define GAME_OVER_QUIT          1
@@ -235,7 +243,7 @@ s32 dScGameOver_c::InitResources() {
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_GAME_OVER_BG_NCL_BIN);
-    GX_LoadBGPltt(f, 0, 0x1a0);
+    GX_LoadBGPltt(f, 0, GAME_OVER_BG_PLTT_BYTES);
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_GAME_OVER_BG_NSC_BIN);
@@ -257,7 +265,7 @@ s32 dScGameOver_c::InitResources() {
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_GAME_OVER_NCL_BIN);
-    GX_LoadOBJPltt(f, 0, 0x200);
+    GX_LoadOBJPltt(f, 0, GAME_OVER_PLTT_BYTES);
     Deallocate(f);
 
     gMainScreenLayers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
@@ -289,7 +297,7 @@ s32 dScGameOver_c::InitResources() {
     Deallocate(f);
 
     f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
-    GXS_LoadBGPltt(f, 0, 0x200);
+    GXS_LoadBGPltt(f, 0, GAME_OVER_PLTT_BYTES);
     Deallocate(f);
 
     f = LoadFile(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN);
@@ -325,7 +333,7 @@ s32 dScGameOver_c::InitResources() {
     GX_SetVisiblePlane(gMainScreenLayers);
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ);
     gGameOverScreenActive = 1;
-    Sound::LoadInitialGroup(2);
+    Sound::LoadInitialGroup(GAME_OVER_SOUND_GROUP);
     Sound::LoadAndSetMusic_Layer1(NCS_BGM_GAMEOVER);
     gFrameStep = 1;
     return 1;
@@ -355,8 +363,8 @@ s32 dScGameOver_c::Behavior() {
             if (!IsTouchStarted() && !IsButtonInputValid())
                 break;
             idx = gActivePlayerSlot;
-            if (((unsigned char)(gTouchInfo[idx].x - 8) < 240 &&
-                 (unsigned char)(gTouchInfo[idx].y - 56) < 32) ||
+            if (((unsigned char)(gTouchInfo[idx].x - GAME_OVER_BUTTON_X) < GAME_OVER_BUTTON_WIDTH &&
+                 (unsigned char)(gTouchInfo[idx].y - GAME_OVER_CONTINUE_Y) < GAME_OVER_BUTTON_HEIGHT) ||
                 (mSelection == GAME_OVER_RETRY && IsButtonInputValid())) {
                 if (mSelection == GAME_OVER_RETRY)
                     mFlashTimer = (gFrameStep << 3);
@@ -368,8 +376,8 @@ s32 dScGameOver_c::Behavior() {
                 break;
             }
             idx = gActivePlayerSlot;
-            if (((unsigned char)(gTouchInfo[idx].x - 8) < 240 &&
-                 (unsigned char)(gTouchInfo[idx].y - 104) < 32) ||
+            if (((unsigned char)(gTouchInfo[idx].x - GAME_OVER_BUTTON_X) < GAME_OVER_BUTTON_WIDTH &&
+                 (unsigned char)(gTouchInfo[idx].y - GAME_OVER_QUIT_Y) < GAME_OVER_BUTTON_HEIGHT) ||
                 (mSelection == GAME_OVER_QUIT && IsButtonInputValid())) {
                 if (mSelection == GAME_OVER_QUIT)
                     mFlashTimer = (gFrameStep << 3);
@@ -409,7 +417,7 @@ s32 dScGameOver_c::Behavior() {
 s32 dScGameOver_c::Render() {
     int i;
     for (i = 0; i < GAME_OVER_NUM_GLYPHS; i++) {
-        OAM::Render(0, sGameOverGlyphTemplates[i], mGlyphX[i], mGlyphY[i], -1, -1, 0x1000, 0x1000,
+        OAM::Render(0, sGameOverGlyphTemplates[i], mGlyphX[i], mGlyphY[i], -1, -1, FX32_ONE, FX32_ONE,
                     0, -1);
     }
     if (mIntroPhase >= GAME_OVER_INTRO_DONE)
@@ -445,9 +453,9 @@ void dScGameOver_c::UpdateButtonPalettes(int unselectAll) {
         }
         for (j = 0; j < BG_SCR_WIDTH_TILES; j++) {
             p[0] = (p[0] & BG_SCR_TILE_MASK) | v;
-            p[0x20] = (p[0x20] & BG_SCR_TILE_MASK) | v;
-            p[0x40] = (p[0x40] & BG_SCR_TILE_MASK) | v;
-            p[0x60] = (p[0x60] & BG_SCR_TILE_MASK) | v;
+            p[BG_SCR_WIDTH_TILES] = (p[BG_SCR_WIDTH_TILES] & BG_SCR_TILE_MASK) | v;
+            p[BG_SCR_WIDTH_TILES * 2] = (p[BG_SCR_WIDTH_TILES * 2] & BG_SCR_TILE_MASK) | v;
+            p[BG_SCR_WIDTH_TILES * 3] = (p[BG_SCR_WIDTH_TILES * 3] & BG_SCR_TILE_MASK) | v;
             p += 1;
         }
     }

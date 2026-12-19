@@ -25,6 +25,16 @@ enum ItemState {
     ITEM_SLIDE_OUT_AND_BACK = 7 /* slides out, then in again */
 };
 
+/* Ov007ItemLayout::kind of the item views (gItemLayouts), by the buttons
+ * layouts they react to in ItemView_PickItemState. Other values are not
+ * told apart there. */
+#define ITEM_VIEW_KIND_TITLE       0 /* slides in with the title and out when it is left */
+#define ITEM_VIEW_KIND_PICKER      2 /* the face picker's buttons */
+#define ITEM_VIEW_KIND_FILE_ACTION 3 /* shown with the file select's action buttons */
+#define ITEM_VIEW_KIND_FILE_PAGE   4 /* slides out when a file is being picked */
+#define ITEM_VIEW_KIND_TITLE_FADE  6 /* fades in with the title */
+#define ITEM_VIEW_KIND_SETTINGS    7 /* slides in with the settings, out with the title */
+
 /* The 10-byte layout row an item points at (ItemNode_Create passes
  * sItemNodeLayouts + index * 10, ItemView_Create gItemLayouts
  * + index * 10). Item_ResetPosition seeds the item position from home;
