@@ -40,6 +40,7 @@ enum d_a_pg_mthr_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "player_talk_ids.h"
 
 /* sPgMthrStates indices: the state ChangeState installs. */
 #define STATE_STAND 0
@@ -262,7 +263,7 @@ int daPgMthr_c::StateTalkUpdate() {
         }
         break;
     case 2:
-        if (mPlayer->GetTalkState() == -1) {
+        if (mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             if (mMessageId == MSG_OWN_BABY) {
                 unsigned starParam;
                 unsigned char slot;

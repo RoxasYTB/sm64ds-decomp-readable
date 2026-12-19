@@ -62,6 +62,7 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
+#include "player_talk_ids.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
@@ -296,7 +297,7 @@ int daBgSnmBdy_c::State1()
         mSubstate++;
         break;
     case 1:
-        if (mTalkPlayer->GetTalkState() != -1)
+        if (mTalkPlayer->GetTalkState() != PLAYER_TALK_NONE)
             break;
         mSubstate++;
         break;

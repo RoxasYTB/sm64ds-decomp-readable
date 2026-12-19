@@ -27,6 +27,7 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* sPgRcerStates indices: the state SetState installs. */
 #define STATE_WAIT_FOR_MARIO 0
@@ -265,7 +266,7 @@ int daPgRcer_c::StateShowInitText() {
         break;
     }
     case 1:
-        if (mTalkPlayer->GetTalkState() == 2) {
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD) {
             unsigned char choice = gMsgChoiceResult;
             if (choice == 1) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
@@ -317,7 +318,7 @@ int daPgRcer_c::StatePrepareForRace() {
         if (mAnmModel.dExtFrameCtrl_c::Finished() != 0) {
             mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, 0, 0x1000, 0);
         }
-        if (mTalkPlayer->GetTalkState() == -1) {
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             Sound::PlaySub(0x1f, 0x7f, 0, 0x15666, 0);
             PlayBank3SoundAt(NCS_SE_SCT_READY_GO_SHOT, &mCamSpacePos);
             SetState(STATE_RACE);
@@ -553,7 +554,7 @@ int daPgRcer_c::StateShowFinalText() {
         break;
     }
     case 2:
-        if (mTalkPlayer->GetTalkState() == 2) {
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD) {
             if (mPenguinWon == 0) {
                 UntrackAndSpawnStar(mStarSlot, (unsigned char)((param1 >> 8) & 0xf), mPos, 4);
             }

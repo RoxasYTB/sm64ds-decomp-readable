@@ -70,6 +70,7 @@ enum daHanachan_c_AssetId {
 #include "SpawnInfo.h"
 #include "CLPS.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* sHanachanStates indices: the state SetState installs. */
 #define STATE_DEMOWAIT 0
@@ -272,7 +273,7 @@ void daHanachan_c::StateDeadInit() {
 /* DAMAGETALK: once the message is done, MOVE_START while health remains, else DEAD. */
 void daHanachan_c::StateDamageTalkMain() {
     ApproachLinear(mHorzSpeed, 0, 0x1000);
-    if (mPlayer->GetTalkState() != 2)
+    if (mPlayer->GetTalkState() != PLAYER_TALK_HELD)
         return;
     if (mHealth > 1) {
         SetState(STATE_MOVE_START);
@@ -504,7 +505,7 @@ void daHanachan_c::StateMoveStopMain() {
                 flag = 0;
         }
         if (flag == 1) {
-            if (player->GetTalkState() == 2) {
+            if (player->GetTalkState() == PLAYER_TALK_HELD) {
                 Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
                 Message::EndTalk();
                 SetState(STATE_MOVE_START);

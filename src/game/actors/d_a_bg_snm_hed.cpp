@@ -23,6 +23,7 @@
 #include "ParticleIds.h"
 #include "nitro/fx/fx.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
@@ -88,7 +89,7 @@ int daBgSnmHed_c::State3() {
             mSubstate++;
         break;
     case 2:
-        if (mTalkPlayer->GetTalkState() == -1) {
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u8 starID = param1 & 0xf;
             Spawn(ACTOR_STAR, starID | 0x40, mPos, 0, mAreaId, -1);
             mSubstate++;
@@ -165,7 +166,7 @@ int daBgSnmHed_c::State1() {
         break;
     }
     case 1:
-        if (mTalkPlayer->GetTalkState() == -1)
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE)
             SetState(0);
         break;
     }

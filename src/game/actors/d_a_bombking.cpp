@@ -39,6 +39,7 @@
 #include "ParticleIds.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
@@ -189,7 +190,7 @@ int daBombking_c::TickDefeated() {
     Vector3 t;
     Vector3 u;
 
-    if (this->mTalkingPlayer->GetTalkState() != -1) {
+    if (this->mTalkingPlayer->GetTalkState() != PLAYER_TALK_NONE) {
         cam->SetFlag_3();
         return 1;
     }
@@ -578,7 +579,7 @@ int daBombking_c::TickHomeTalk() {
         this->HugeLandingDustAt(dust, 1);
     }
     player = this->mTalkingPlayer;
-    if (player->GetTalkState() != -1) {
+    if (player->GetTalkState() != PLAYER_TALK_NONE) {
         pp = &player->mPos.x;
         in.x = 0;
         in.y = 0;
@@ -1152,7 +1153,7 @@ int daBombking_c::TickIntroTalk() {
     short ang = Vec3_HorzAngle(&this->mPos, &v);
     ApproachLinear(this->mAngle.y, ang, 0x800);
     this->mPrevAngle.y = this->mAngle.y;
-    if (target->GetTalkState() == -1) {
+    if (target->GetTalkState() == PLAYER_TALK_NONE) {
         Message::EndTalk();
         Sound_SetRange2();
         Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);

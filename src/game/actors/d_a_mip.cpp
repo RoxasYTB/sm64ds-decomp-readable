@@ -51,6 +51,7 @@ enum daMip_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -284,7 +285,7 @@ int daMip_c::StateTalkMain()
 
     id = 0x139;
     switch (player->GetTalkState()) {
-    case 0:
+    case PLAYER_TALK_STARTING:
         pos.y = pos.y + 0x46000;
         if (mRabbitId == 7) {
             id = 0x13d;
@@ -299,7 +300,7 @@ int daMip_c::StateTalkMain()
             }
         }
         break;
-    case 1:
+    case PLAYER_TALK_ACTIVE:
         break;
     default:
         if (Sound::PlaySub(0x26, 0x7f, 0, 0x7444, 0)) {
@@ -504,7 +505,7 @@ int daMip_c::StateCaughtMain()
     if (mActionStep != 1)
         return 1;
 
-    if (pl->GetTalkState() != -1) {
+    if (pl->GetTalkState() != PLAYER_TALK_NONE) {
         if (gMsgBoxOpen != 0 && gMsgState == 9 &&
             (mRabbitId == 7 || IsRabbitCaught(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
             Sound::PlaySub(0x27, 0x12, 0, 0x8777, false);
@@ -1112,7 +1113,7 @@ int daMip_c::Behavior()
                             PlayBank3SoundAtPosition(soundId, &mCamSpacePos);
                             mTalkState = 1;
                         }
-                    } else if (talkStep == 1 && talker->GetTalkState() == -1) {
+                    } else if (talkStep == 1 && talker->GetTalkState() == PLAYER_TALK_NONE) {
                         talker->DropActor();
                         mTalkState = 2;
                         talker->mStateFlags |= 0x800;

@@ -146,6 +146,7 @@ extern daC_Jugem_c::StateFn sStateIntroMainPmf;
 #include "Message.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
 
 #pragma defer_codegen off
 
@@ -553,7 +554,7 @@ int daC_Jugem_c::StateTalkMain()
         if (gMsgState == 9) { mTalkStep += 1; }
         break;
     case 4:
-        if (mTalkPlayer->GetTalkState() == 2)
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD)
             SetState(sLeaveState);
         break;
     }

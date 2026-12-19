@@ -146,6 +146,7 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #include "daLuigi_c.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
 
 /* daTrs_c::mState for the plain, leashed and caged Boos (UpdateBoo, UpdateLeashedBoo, UpdateCageBoo). */
 #define BOO_STATE_INACTIVE 0
@@ -977,7 +978,7 @@ void daTrs_c::UpdateKeyBooTalk() {
         this->mSubState++;
         break;
     case 2:
-        if (this->mTalkPlayer->GetTalkState() != 0)
+        if (this->mTalkPlayer->GetTalkState() != PLAYER_TALK_STARTING)
             return;
         {
             int y = this->mPos.y;
@@ -999,7 +1000,7 @@ void daTrs_c::UpdateKeyBooTalk() {
         }
         break;
     case 3:
-        if (this->mTalkPlayer->GetTalkState() != -1)
+        if (this->mTalkPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
         this->mState = KEY_BOO_STATE_DEFEATED;
         Sound::StopLoadedMusic_Layer3();
@@ -2749,7 +2750,7 @@ int daTrs_c::Behavior()
                     }
                     break;
                 case 1:
-                    if (pl->GetTalkState() == -1) {
+                    if (pl->GetTalkState() == PLAYER_TALK_NONE) {
                         pl->DropActor();
                         bp = &this->mTalkStep;
                         *bp = (*bp) + 1;

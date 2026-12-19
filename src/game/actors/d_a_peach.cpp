@@ -21,6 +21,7 @@
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
 #include "nitro/fx/fx_cp.h"
+#include "player_talk_ids.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
@@ -245,7 +246,7 @@ int daPeach_c::State3() {
         }
         break;
     case 2:
-        if (mTalkPlayer->GetTalkState() == -1)
+        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE)
             SetState(0);
         break;
     }

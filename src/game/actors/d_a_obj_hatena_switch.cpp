@@ -41,6 +41,7 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "nitro/fx/fx.h"
 #include "SaveBlock.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
@@ -156,7 +157,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
         daPly_c *player = mTalkingPlayer;
         if (player != 0) {
             switch (player->GetTalkState()) {
-            case 0:
+            case PLAYER_TALK_STARTING:
                 Sound::PlaySub(0x20, 0x14, 0x7f, 0x6b000, false);
                 mSoundDelay = 75;
                 if (mAnmModel.Finished() != 0) {
@@ -164,7 +165,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
                     player->ShowMessage(*this, 0x183, 0, 1, 2);
                 }
                 break;
-            case 1:
+            case PLAYER_TALK_ACTIVE:
                 break;
             default:
                 if (gMsgChoiceResult == 1) {

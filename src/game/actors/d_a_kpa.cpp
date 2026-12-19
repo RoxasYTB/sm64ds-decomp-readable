@@ -95,6 +95,7 @@ enum daKpa_c_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* Indices into sKoopaAnimationFiles, named after their files. */
 #define ANIM_DAMAGE 0
@@ -926,7 +927,7 @@ void daKpa_c::RunIntroTalk() {
             return;
 
         case 1:
-            if (player->GetTalkState() != 0) {
+            if (player->GetTalkState() != PLAYER_TALK_STARTING) {
                 return;
             }
             {
@@ -2292,7 +2293,7 @@ int daKpa_c::DeadDefaultStageEnding() {
             break;
 
         case 1:
-            if (this->mTargetPlayer->GetTalkState() == 0) {
+            if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_STARTING) {
                 int msg = (this->mVariantID == 0) ? 0xcd : 0xcf;
                 if (this->mTargetPlayer->ShowMessage(*this, msg, &mPos, 0, 2))
                     this->mTalkStep++;
@@ -2300,7 +2301,7 @@ int daKpa_c::DeadDefaultStageEnding() {
             break;
 
         case 2:
-            if (this->mTargetPlayer->GetTalkState() == -1) {
+            if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_NONE) {
                 this->mStepCounter++;
                 this->mTalkStep++;
                 InitAnimation(ANIM_DEAD_ED, ANIM_PLAY_ONCE);
@@ -2347,7 +2348,7 @@ int daKpa_c::DeadFinalStageEnding() {
             break;
 
         case 1:
-            if (this->mTargetPlayer->GetTalkState() == 0) {
+            if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_STARTING) {
                 unsigned m = (NumStars() != 0x96) ? 0xd1 : 0xd2;
                 if (this->mTargetPlayer->ShowMessage(*this, m, &mPos, 0, 2)) {
                     this->mTalkStep++;
@@ -2357,7 +2358,7 @@ int daKpa_c::DeadFinalStageEnding() {
             break;
 
         case 2:
-            if (this->mTargetPlayer->GetTalkState() == -1) {
+            if (this->mTargetPlayer->GetTalkState() == PLAYER_TALK_NONE) {
                 Sound::StopLoadedMusic_Layer1(0x3c);
                 SpawnCollectable();
                 this->mStepCounter++;

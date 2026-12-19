@@ -130,6 +130,7 @@ enum daKing_Donketu_c_AssetId {
 #include "math/Approach.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 
 /* Actor ids (symbols/actor_debug_names.tsv gives them in decimal) that this
@@ -618,7 +619,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene3() {
     mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
     gCamera->SetFlag_3();
     RenewLoopedParticles();
-    if (pl->GetTalkState() == -1) {
+    if (pl->GetTalkState() == PLAYER_TALK_NONE) {
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sDefeatState);
     }
     return 1;
@@ -1435,7 +1436,7 @@ int daKing_Donketu_c::UpdateIntroTalkEnd() {
     cam->SetLookAt(la);
     cam->SetPos(ps);
 
-    if (player->GetTalkState() == -1) {
+    if (player->GetTalkState() == PLAYER_TALK_NONE) {
         cam->mFlags &= ~8;
         Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
         Sound_SetRange7();

@@ -78,6 +78,7 @@ enum d_a_btn_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
 
 /* daBtn_c::mState, the index into sBtnStates. */
 #define STATE_WAITING 0
@@ -496,7 +497,7 @@ void daBtn_c::UpdateWaiting() {
             mAngle.y = mPrevAngle.y;
             break;
         case 2:
-            if (mPlayers[mNearestPlayer]->GetTalkState() == 0) {
+            if (mPlayers[mNearestPlayer]->GetTalkState() == PLAYER_TALK_STARTING) {
                 u16 ang;
                 int y;
                 {
@@ -532,7 +533,7 @@ void daBtn_c::UpdateWaiting() {
             }
             break;
         case 5:
-            if (mPlayers[mNearestPlayer]->GetTalkState() == -1) {
+            if (mPlayers[mNearestPlayer]->GetTalkState() == PLAYER_TALK_NONE) {
                 mSubState++;
             }
             break;
@@ -1156,7 +1157,7 @@ void daBtn_c::UpdateDefeated() {
             mSubState++;
             return;
         case 1:
-            if (mPounder->GetTalkState() != 0)
+            if (mPounder->GetTalkState() != PLAYER_TALK_STARTING)
                 return;
             {
                 pos = mPlayers[mNearestPlayer]->mPos;
@@ -1171,7 +1172,7 @@ void daBtn_c::UpdateDefeated() {
             }
             return;
         case 2:
-            if (mPounder->GetTalkState() != -1)
+            if (mPounder->GetTalkState() != PLAYER_TALK_NONE)
                 return;
             mSubState++;
             return;

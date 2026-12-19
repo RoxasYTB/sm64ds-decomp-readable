@@ -40,6 +40,7 @@ enum d_a_star_gate_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 void PlayBank3SoundAtPosition(unsigned int soundID, const Vector3 *position);
 extern "C" void ChangeArea(int areaID);
@@ -275,7 +276,7 @@ bool daStarGate_c::St_TalkingToPlayer_Init(daPly_c *) {
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::St_TalkingToPlayer_Main(daPly_c *player) {
     daDoor_c::UpdateKuppaMsgBgm();
-    if (player->GetTalkState() == -1) {
+    if (player->GetTalkState() == PLAYER_TALK_NONE) {
         if (sStarGateInfos[param1].numStars == 0x50) {
             TryOpenDoor(player);
         } else if (!IsInFrontOfPlayer(player)) {

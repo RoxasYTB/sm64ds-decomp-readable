@@ -18,6 +18,7 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* gPenguinBabyStates indices: the state ChangeState installs. */
 #define STATE_KEEP_DISTANCE 0
@@ -389,7 +390,7 @@ int daPgBby_c::StateEatenUpdate()
         break;
     }
     case 2:
-        if (mCarrier->GetTalkState() == -1) {
+        if (mCarrier->GetTalkState() == PLAYER_TALK_NONE) {
             mCarrier->DropActor();
             mSubState++;
         }

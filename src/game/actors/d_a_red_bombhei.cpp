@@ -31,6 +31,7 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
 
 /* sRedBombheiStates indices: the state ChangeState installs. */
 #define STATE_IDLE 0
@@ -448,7 +449,7 @@ void daRedBombhei_c::UpdateTalk() {
     }
 
     switch (player->GetTalkState()) {
-    case 0:
+    case PLAYER_TALK_STARTING:
         if (ApproachLinear(this->mAngle.y, angle, 0x800) != 0) {
             if (IsRedCoinRole() != 0) {
                 if ((gSaveBlock.file.flags2 & 0x8000) == 0) {
@@ -486,7 +487,7 @@ void daRedBombhei_c::UpdateTalk() {
             }
         }
         break;
-    case 1:
+    case PLAYER_TALK_ACTIVE:
         break;
     default:
         ChangeState(kStateIdle);
@@ -571,7 +572,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
     case 0:
         /* Show the cannon message; on talk state 2 save the camera and take it. */
         switch (player->GetTalkState()) {
-        case 0: {
+        case PLAYER_TALK_STARTING: {
             int msg;
             if (ApproachLinear(this->mAngle.y, angle, 0x800) == 0)
                 return;
@@ -582,7 +583,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
                 ShowTalkMessage(msg, 0);
             return;
         }
-        case 2: {
+        case PLAYER_TALK_HELD: {
             Vector3 *lookAt = &cam->lookAt;
             Vector3 *pos = &cam->pos;
             this->mSavedCamLookAt.x = lookAt->x;
@@ -596,7 +597,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
             this->mCutsceneStep += 1;
             return;
         }
-        case -1:
+        case PLAYER_TALK_NONE:
             OpenCannonInCurLevel();
             this->mCannonOpened = 1;
             ChangeState(kStateIdle);

@@ -78,6 +78,7 @@ enum daKuriKing_c_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* daKuriKing_c::mState, the index into sKuriKingStateTable that ChangeState takes. */
 #define STATE_INTRO_TALK 0
@@ -739,7 +740,7 @@ void daKuriKing_c::EnterWalk() {
 
 void Sound_SetRange5(void);
 void daKuriKing_c::UpdateIntroTalkEnd() {
-    if (this->mTalkPlayer->GetTalkState() != -1)
+    if (this->mTalkPlayer->GetTalkState() != PLAYER_TALK_NONE)
         return;
     gCamera->mFlags &= ~8;
     Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);

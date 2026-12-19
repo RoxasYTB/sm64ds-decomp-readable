@@ -77,6 +77,7 @@ enum daStar_c_AssetId {
 #include "KuppaScript.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
 
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
@@ -1355,7 +1356,7 @@ void daStar_c::StateSaveMessage() {
     mPrevAngle.y = mPlayer->mAngle.y;
     switch (mTalkStep) {
     case 2:
-        if (mPlayer->GetTalkState() == -1) {
+        if (mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u32 t = mBits.answer;
             if (t == 1) {
                 Message::DisplaySaving(0x295);

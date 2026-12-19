@@ -40,6 +40,7 @@ enum daRNk_c_AssetId {
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -352,7 +353,7 @@ void daRNk_c::StateShowInitText() {
         this->mAngle.y = this->mPrevAngle.y;
         return;
     case 1:
-        if (this->mPlayer->GetTalkState() != 0)
+        if (this->mPlayer->GetTalkState() != PLAYER_TALK_STARTING)
             return;
         {
             unsigned int msg;
@@ -378,7 +379,7 @@ void daRNk_c::StateShowInitText() {
         }
         return;
     case 2:
-        if (this->mPlayer->GetTalkState() != 2)
+        if (this->mPlayer->GetTalkState() != PLAYER_TALK_HELD)
             return;
         if (this->mIsTalkingToMario != 0) {
             if (gMsgChoiceResult == 1) {
@@ -438,7 +439,7 @@ void daRNk_c::StateRace() {
         return;
     case 1:
         Sound::PlaySub(0x1f, 0x14, 0x7f, 0x6b000, 0);
-        if (this->mPlayer->GetTalkState() != -1)
+        if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
         Sound::PlaySub(0x1f, 0x7f, 0, 0x7f000, 0);
         PlayBank3SoundAtPosition(kSfx4D, &this->mCamSpacePos);
@@ -712,7 +713,7 @@ void daRNk_c::StateAfterRace() {
             this->mStep++;
         return;
     case 5:
-        if (this->mPlayer->GetTalkState() != 0)
+        if (this->mPlayer->GetTalkState() != PLAYER_TALK_STARTING)
             return;
         this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &this->mPlayer->mPos);
         SET_ANIM(this, ANIM_TALK, kAnimLoop);

@@ -92,6 +92,7 @@ enum daDoor_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* The vector temps below are VecFx32: a stack Vector3 would run its destructor. */
 /* One entry of gDoorVariantTable, indexed by param1 (the variant). */
@@ -574,7 +575,7 @@ int daDoor_c::St_UnlockingWithStar_Init() {
    go to state sWaitState. Was a C source. */
 int daDoor_c::St_TalkingToPlayer_Main(daPly_c *r1) {
     daDoor_c::UpdateKuppaMsgBgm();
-    if (r1->GetTalkState() == -1) {
+    if (r1->GetTalkState() == PLAYER_TALK_NONE) {
         if (IsInFrontOfPlayer(r1) == 0) {
             SetState(&sWaitState, (int)r1);
         }

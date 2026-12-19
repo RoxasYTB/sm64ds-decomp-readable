@@ -28,6 +28,7 @@
 #include "LevelRng.h"
 #include "Sound.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
@@ -275,7 +276,7 @@ int daSnmBth_c::Behavior()
             mTalkState++;
             break;
         case 2:
-            if (mTalkPlayer->GetTalkState() == -1) {
+            if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
                 mTalkPlayer->HasFinishedTalking();
                 mTalkDone = 1;
             }

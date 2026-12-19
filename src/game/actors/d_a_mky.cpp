@@ -26,6 +26,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* sMkyStates indices: the state ChangeState takes. */
 #define STATE_FOLLOW 0
@@ -505,7 +506,7 @@ int daMky_c::St_PushCage_Main() {
         break;
     }
     case 3:
-        if (player->GetTalkState() == 2) {
+        if (player->GetTalkState() == PLAYER_TALK_HELD) {
             player->HasFinishedTalking();
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyRunAnimationFile.filePtr, 0, 0x1000, 0);
             this->mSubState++;
@@ -713,7 +714,7 @@ int daMky_c::St_StarEaten_Main() {
         mActionTimer = 60;
         break;
     case 2:
-        if (this->mPlayer->GetTalkState() == -1) {
+        if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u8 g = gMsgChoiceResult;
             if (g == 1) {
                 this->mPlayer->DropActor();
@@ -787,7 +788,7 @@ int daMky_c::St_ThiefEaten_Main() {
         break;
     }
     case 2:
-        if (this->mPlayer->GetTalkState() == -1) {
+        if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             this->mPlayer->DropActor();
             this->mSubState++;
         }
@@ -888,7 +889,7 @@ int daMky_c::St_StarGrabbed_Main() {
         this->mActionTimer = 60;
         break;
     case 1:
-        if (this->mPlayer->GetTalkState() == -1) {
+        if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             unsigned char g = gMsgChoiceResult;
             if (g == 1) {
                 this->mPlayer->DropActor();
@@ -1009,7 +1010,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
         break;
     }
     case 2:
-        if (this->mPlayer->GetTalkState() == -1) {
+        if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             if (this->mHasSpawnedCap != 0) {
                 this->mFlags &= ~0x200u;
                 this->mPlayer->DropActor();
