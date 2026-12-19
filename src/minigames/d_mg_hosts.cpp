@@ -11,6 +11,20 @@
 #define HOST_LAMP_DIM            0x14
 #define HOST_LIFE_FRAMES         0xb4 /* 3 seconds */
 #define HOST_SWAY_DAMPING        0xE00 /* the sway keeps 0xE00/0x1000 of itself each frame */
+#define HOST_WALK_SPEED          0x1a9 /* fraction (20.12) of the path direction covered per frame */
+#define HOST_PAUSE_FRAMES        120
+#define HOST_WALK_FRAMES_MIN     0x258 /* a walk lasts 600 to 1199 frames */
+#define HOST_ASPECT              FX32_CONST(4.0 / 3.0) /* screen aspect ratio of the minigame cameras */
+#define HOST_SCREEN_HALF_H       FX32_CONST(95.5)  /* half the 191-px usable height, 20.12 */
+#define HOST_SCREEN_HALF_W       FX32_CONST(127.5) /* half the 255-px usable width, 20.12 */
+#define HOST_SHUFFLE_FIRST_LEFT  4
+#define HOST_SHUFFLE_FIRST_DEAL_AT 3
+#define HOST_SHUFFLE_ROUNDS      5
+#define HOST_NUM_LAMP_PATTERNS   7
+#define HOST_NUM_LAMPS           3
+#define HOST_THROW_SOUND_FRAME   0x14
+#define HOST_WIN_CLAPS           5
+#define HOST_PATH_LAST           3
 
 #include "types.h"
 #include "dFdBrightness_c.h"
@@ -395,11 +409,11 @@ void FallingPetal::Update() {
     sway.x = wave;
     sway.y = 0;
     sway.z = wave;
-    Vec3_MulScalarInPlace(&sway, 0x400);
+    Vec3_MulScalarInPlace(&sway, FX32_CONST(0.25));
     Vec3_Add(&flow, &mVel, &sway);
     dot = VEC_DotProduct(&mAxis, &flow);
     Vec3_MulScalar(&drag, &mAxis, dot);
-    Vec3_MulScalarInPlace(&drag, 0x300);
+    Vec3_MulScalarInPlace(&drag, FX32_CONST(0.1875));
     VEC_Subtract(&mVel, &drag, &mVel);
     dir.x = flow.x;
     dir.y = flow.y;
@@ -408,7 +422,7 @@ void FallingPetal::Update() {
         return;
     Quaternion turn = gIdentityQuaternion;
     Quaternion_FromVector3(&target, &mAxis, &dir);
-    Quaternion_SLerp((int *)&turn, (int *)&target, 0x200, (int *)&turn);
+    Quaternion_SLerp((int *)&turn, (int *)&target, FX32_CONST(0.125), (int *)&turn);
     Quaternion_Normalize((int *)&turn);
     Quaternion_Multiply(mRot, &turn, mRot);
 }
@@ -996,7 +1010,7 @@ void Dealer::Update() {
     mModel.Advance();
     if (ApproachLinear2(mLampTimer, 0, 1) != 0) {
         mLampPattern++;
-        if (mLampPattern > 7)
+        if (mLampPattern > HOST_NUM_LAMP_PATTERNS)
             mLampPattern = 1;
         mLampTimer = sDealerLampTimes[mLampPattern];
     }
@@ -1033,7 +1047,7 @@ void Dealer::Draw() {
         /* Filled through a walking pointer with an if/else body: indexing the
            array, or a value-select, moves 3 words (measured). */
         unsigned char *p = lamp;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < HOST_NUM_LAMPS; i++) {
             if ((pattern >> i) & 1)
                 *p = HOST_LAMP_ON;
             else
@@ -1043,7 +1057,7 @@ void Dealer::Draw() {
     }
 
     mTable.SetMaterialEmissionColor(0, (unsigned short)(lamp[0] | (lamp[1] << 5) | (lamp[2] << 10)));
-    mTable.SetMaterialEmissionColor(4, GX_RGB(24, 24, 24));
+    mTable.SetMaterialEmissionColor(4, GX_RGB(24, 24, 24)); /* the table's fixed grey emission */
     mTable.SetMaterialEmissionColor(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
 
     mModel.Render(0);
@@ -1078,13 +1092,13 @@ int Dealer::IsIdleAtRest() {
 
 void Dealer::StartShuffle(int, short count, s16 *counter) {
     if (mShuffleRound == 0) {
-        mShuffleLeft = 4;
-        mDealDoneAt = 3;
+        mShuffleLeft = HOST_SHUFFLE_FIRST_LEFT;
+        mDealDoneAt = HOST_SHUFFLE_FIRST_DEAL_AT;
     } else {
         mShuffleLeft = 1;
         mDealDoneAt = 1;
     }
-    if (ApproachLinear2(mShuffleRound, 5, 1) != 0) {
+    if (ApproachLinear2(mShuffleRound, HOST_SHUFFLE_ROUNDS, 1) != 0) {
         mShuffleRound = 0;
     }
     mDealSoundPlayed = 0;
@@ -1270,7 +1284,7 @@ void Dealer::StateSwap() {
         mModel.ShowMaterial(2, 0);
         return;
     }
-    if (mModel.WillHitFrame(0x14))
+    if (mModel.WillHitFrame(HOST_THROW_SOUND_FRAME))
         Sound::PlayBank2_2D(NCS_SE_MGM_RL_THROW);
 }
 
@@ -1299,7 +1313,7 @@ void Dealer::StateLose() {
 void Dealer::PlayWin() {
     Sound::PlayBank2_2D(NCS_SE_MGM_L_CLAP);
     mModel.SetAnim(*(BCA_File *)mWinStartAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mShuffleLeft = 5;
+    mShuffleLeft = HOST_WIN_CLAPS;
     mState = &Dealer::StateWin;
 }
 
@@ -1397,10 +1411,10 @@ void MascotWalker::Update() {
         int angle;
         angle = Vec3_HorzAngle(&mPos, &target);
         turn = (angle - mAngleY);
-        if (turn < -0x3000)
-            turn = -0x3000;
-        else if (turn > 0x3000)
-            turn = 0x3000;
+        if (turn < -DEG(67.5))
+            turn = -DEG(67.5);
+        else if (turn > DEG(67.5))
+            turn = DEG(67.5);
         UpdateAngle(mHeadAngle, turn, 8, DEG(2.8125));
 
         if (mState == &MascotWalker::StateWalk)
@@ -1414,7 +1428,7 @@ void MascotWalker::Update() {
 
 void MascotWalker::Draw() {
     UpdateMatrix();
-    mShadow.InitModel(&mModel.mat4x3, FX32_CONST(60), FX32_CONST(20), FX32_CONST(60), 0xc);
+    mShadow.InitModel(&mModel.mat4x3, FX32_CONST(60), FX32_CONST(20), FX32_CONST(60), 0xc /* shadow alpha/size parameter */);
     /* dExtSimpleModel_c's own render, called directly, as Mascot::Draw does. */
     mModel.dExtSimpleModel_c::Render(0);
 }
@@ -1434,7 +1448,7 @@ void MascotWalker::StartNextPath() {
     Vector3 toNext;
     Vector3 target;
     mModel.SetAnim(*(BCA_File *)mWalkAnimFile.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
-    if (mPathIndex < 3) {
+    if (mPathIndex < HOST_PATH_LAST) {
         mPathIndex += 1;
     } else {
         mPathIndex = 0;
@@ -1477,7 +1491,7 @@ void MascotWalker::StateWalk() {
     dx = mDir.x;
     if (dx < 0)
         dx = -dx;
-    stepX = FX_MUL(dx, 0x1a9);
+    stepX = FX_MUL(dx, HOST_WALK_SPEED);
 
     dz = mDir.z;
     if (dz < 0)
@@ -1485,7 +1499,7 @@ void MascotWalker::StateWalk() {
 
     doneX = ApproachLinear(mPos.x, mPath->points[mPathPoint].x, stepX);
 
-    stepZ = FX_MUL(dz, 0x1a9);
+    stepZ = FX_MUL(dz, HOST_WALK_SPEED);
 
     doneZ = ApproachLinear(mPos.z, mPath->points[mPathPoint].z, stepZ);
 
@@ -1534,7 +1548,7 @@ void MascotWalker::StateWalk() {
 
 void MascotWalker::StartPause() {
     mModel.SetAnim(*(BCA_File *)mPauseAnimFile.filePtr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mStateTimer = 120;
+    mStateTimer = HOST_PAUSE_FRAMES;
     mPaused = 1;
     mState = &MascotWalker::StatePause;
 }
@@ -1544,7 +1558,7 @@ void MascotWalker::StatePause() {
         return;
     mModel.SetAnim(*(BCA_File *)mWalkAnimFile.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
     /* Walk for 0x258 to 0x4af frames. */
-    mStateTimer = RAND_FX_SCALE(0x258) + 0x258;
+    mStateTimer = RAND_FX_SCALE(HOST_WALK_FRAMES_MIN) + HOST_WALK_FRAMES_MIN;
     mPaused = 0;
     mState = &MascotWalker::StateWalk;
 }
@@ -1575,14 +1589,14 @@ void Camera_UpdateMatrices(MgCamera *camera) {
         }
     }
 
-    G3i_PerspectiveW_(FX_SinIdx(camera->mFovAngle >> 4), FX_CosIdx(camera->mFovAngle >> 4), 0x1555,
+    G3i_PerspectiveW_(FX_SinIdx(camera->mFovAngle >> 4), FX_CosIdx(camera->mFovAngle >> 4), HOST_ASPECT,
                       FX32_ONE, FX32_CONST(5000), FX32_ONE, 1, (Matrix4x3 *)camera->mProjMtx);
 
     G3i_LookAt_(&camera->mPos, &up, &camera->mLookAt, true, &camera->mViewMtx);
 
     CopyToViewMat((Matrix4x3 *)&camera->mViewMtx);
 
-    gClipper.SetProjection(0x1555, camera->mFovAngle, FX32_ONE, FX32_CONST(5000));
+    gClipper.SetProjection(HOST_ASPECT, camera->mFovAngle, FX32_ONE, FX32_CONST(5000));
 }
 
 
@@ -1593,12 +1607,12 @@ void Camera_ProjectToScreen(MgCamera *camera, void *pos, int *screenX, int *scre
     int tanFov = FX_Div(FX_SinIdx(fovIdx), FX_CosIdx(fovIdx));
     int height = FX_MUL(tanFov, -view.z);
     int fracY = FX_Div(view.y, height);
-    int pixelY = FX_MUL(fracY, 0x5f800u);
-    screenY[0] = -((pixelY - 0x5f800) >> 0xc);
-    int width = FX_MUL(height, 0x1555u);
+    int pixelY = FX_MUL(fracY, HOST_SCREEN_HALF_H);
+    screenY[0] = -((pixelY - HOST_SCREEN_HALF_H) >> 12);
+    int width = FX_MUL(height, HOST_ASPECT);
     int fracX = FX_Div(view.x, width);
-    int pixelX = FX_MUL(fracX, 0x7f800u);
-    screenX[0] = (pixelX + 0x7f800) >> 0xc;
+    int pixelX = FX_MUL(fracX, HOST_SCREEN_HALF_W);
+    screenX[0] = (pixelX + HOST_SCREEN_HALF_W) >> 12;
 }
 
 
@@ -1609,10 +1623,10 @@ void Camera_ProjectToScreen16(MgCamera *camera, void *pos, short *screen) {
     int tanFov = FX_Div(FX_SinIdx(fovIdx), FX_CosIdx(fovIdx));
     int height = FX_MUL(tanFov, -view.z);
     int fracY = FX_Div(view.y, height);
-    int pixelY = FX_MUL(fracY, 0x5f800u);
-    screen[1] = -((pixelY - 0x5f800) >> 0xc);
-    int width = FX_MUL(height, 0x1555u);
+    int pixelY = FX_MUL(fracY, HOST_SCREEN_HALF_H);
+    screen[1] = -((pixelY - HOST_SCREEN_HALF_H) >> 12);
+    int width = FX_MUL(height, HOST_ASPECT);
     int fracX = FX_Div(view.x, width);
-    int pixelX = FX_MUL(fracX, 0x7f800u);
-    screen[0] = (pixelX + 0x7f800) >> 0xc;
+    int pixelX = FX_MUL(fracX, HOST_SCREEN_HALF_W);
+    screen[0] = (pixelX + HOST_SCREEN_HALF_W) >> 12;
 }

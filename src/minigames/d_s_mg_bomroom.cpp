@@ -632,7 +632,7 @@ void dScMgBomroom_c::Marker_HideAll() {
 
 void Bomroom_DrawScore(void)
 {
-    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 4);
+    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 4 /* digits */);
 }
 
 void dScMgBomroom_c::TopDoor_Close() {

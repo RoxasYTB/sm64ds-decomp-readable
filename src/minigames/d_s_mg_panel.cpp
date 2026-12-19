@@ -59,6 +59,45 @@ enum dScMgPanel_c_AssetId {
 
 #define PANEL_NUM_PARTICLES   64
 #define PANEL_NUM_CELLS       36 /* the board is at most 6 x 6 */
+#define PANEL_PARTICLE_FRAME_TICKS 4 /* frames per particle animation frame */
+#define PANEL_PARTICLE_FRAMES 5
+#define PANEL_PARTICLE_COLUMNS 7 /* the side particles start in one of 7 columns, 5 px apart, from either edge */
+#define PANEL_PARTICLE_COLUMN_W 5
+#define PANEL_PARTICLE_ROW_Y  0xb0 /* the particles start in a 16 px band from this y (px) */
+#define PANEL_PARTICLE_ROW_Y_ABOVE 0x20
+#define PANEL_SPAWN_DELAY_SIDES 3
+#define PANEL_SPAWN_DELAY_FALL  2
+#define PANEL_SCROLL_PHASE_FRAMES 60
+#define PANEL_SHAKE_FRAMES    32
+#define PANEL_BANNER_SETTLE_FRAMES 8
+#define PANEL_BANNER_POP_FRAMES 4
+#define PANEL_BANNER_SHOW_FRAMES 48
+#define PANEL_CURSOR_X        0xf0
+#define PANEL_CURSOR_Y        0x24
+#define PANEL_HUD_ICON_DX     44  /* x of the move icon relative to the move counter, px */
+#define PANEL_INTRO_OFFSCREEN_X 0x40
+#define PANEL_INTRO_HOLD_X    0x58 /* x (px) where the sliding intro card stops */
+#define PANEL_INTRO_HOLD_FRAMES 0x80
+#define PANEL_DELAY_32        32  /* mDelay values of the scene states, in frames */
+#define PANEL_DELAY_48        48
+#define PANEL_DELAY_64        64
+#define PANEL_CHECK_DELAY_FRAMES 40
+#define PANEL_MIN_WIDTH       4   /* boards are 4 to 5 cells wide */
+#define PANEL_MAX_WIDTH       5
+#define PANEL_NUM_PUZZLES     15  /* scramble tables of the IsAltVariant mode */
+#define PANEL_NUM_PUZZLES_ALT 25  /* scramble tables of the other mode */
+#define PANEL_NUM_FACE_SETS   8
+#define PANEL_HISTORY_ROWS    5   /* past pick sets remembered by HasDuplicateRows */
+#define PANEL_HISTORY_COLS    10
+#define PANEL_FALL_END_Y      0xd0
+#define PANEL_ANIM_FRAMES     64
+#define PANEL_FAST_FLIP_TICKS 4
+#define PANEL_FLIP_TICKS      8
+#define PANEL_RESULT_PAUSE_FRAMES 16
+#define PANEL_GOAL_LAST_FRAME 2
+#define PANEL_GOAL_FRAME_TICKS 8
+#define PANEL_FLIP_LOG_SIZE   32
+#define PANEL_TOUCH_LOG_SIZE  16
 #define PANEL_NONE            0xff
 #define PANEL_FLIP_LARGE      3 /* a flip covers 3 x 3 cells, or 2 x 2 on the small boards */
 #define PANEL_FLIP_SMALL      2
@@ -206,9 +245,9 @@ void dScMgPanel_c::Particle_UpdateAll() {
                     mParticles[i].vx -= FX32_CONST(0.75);
             }
             mParticles[i].tick += 1;
-            if (mParticles[i].tick >= 4) {
+            if (mParticles[i].tick >= PANEL_PARTICLE_FRAME_TICKS) {
                 mParticles[i].frame += 1;
-                if (mParticles[i].frame >= 5) {
+                if (mParticles[i].frame >= PANEL_PARTICLE_FRAMES) {
                     mParticles[i].active = 0;
                     mParticles[i].visible = 0;
                 }
@@ -274,20 +313,20 @@ void dScMgPanel_c::Scroll_Update() {
             mScroll.spawnDelay -= 1;
         } else {
             r = ((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK;
-            x = ((r * 7) >> 15) * 5;
+            x = ((r * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
             r = ((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK;
-            y = ((r << 4) >> 15) + 0xb0;
+            y = ((r << 4) >> 15) + PANEL_PARTICLE_ROW_Y;
             Particle_Spawn(x << 12, y << 12, 0);
 
             r = RandomIntInternal(&gMinigameRng.value);
             r2 = RandomIntInternal(&gMinigameRng.value);
-            x = (((r >> 16 & PANEL_RAND_MASK) * 7) >> 15) * 5;
-            y = ((((r2 >> 16) & PANEL_RAND_MASK) << 4) >> 15) + 0xb0;
+            x = (((r >> 16 & PANEL_RAND_MASK) * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
+            y = ((((r2 >> 16) & PANEL_RAND_MASK) << 4) >> 15) + PANEL_PARTICLE_ROW_Y;
             Particle_Spawn((PANEL_SCREEN_W - x) << 12, y << 12, 0);
-            mScroll.spawnDelay = 3;
+            mScroll.spawnDelay = PANEL_SPAWN_DELAY_SIDES;
         }
 
-        if (mScroll.timer >= 60) {
+        if (mScroll.timer >= PANEL_SCROLL_PHASE_FRAMES) {
             mScroll.phase += 1;
             mScroll.timer = 0;
             mScroll.spawnDelay = 0;
@@ -307,13 +346,13 @@ void dScMgPanel_c::Scroll_Update() {
             if (y >= 0 && y <= PANEL_SCREEN_H)
                 y = (PANEL_SCREEN_H - y) << 12;
             else if (y >= PANEL_SCREEN_W)
-                y = (-0x20 - (y - PANEL_SCREEN_W)) << 12;
+                y = (-PANEL_PARTICLE_ROW_Y_ABOVE - (y - PANEL_SCREEN_W)) << 12;
 
-            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) * 7) >> 15) * 5;
+            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
             Particle_Spawn(x << 12, y, 1);
-            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) * 7) >> 15) * 5;
+            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
             Particle_Spawn((PANEL_SCREEN_W - x) << 12, y, 1);
-            mScroll.spawnDelay = 2;
+            mScroll.spawnDelay = PANEL_SPAWN_DELAY_FALL;
         }
     }
 
@@ -359,7 +398,7 @@ extern const int sPanelLoseShakeOffsets[5] = {1, -1, 1, -1, 1};
 void dScMgPanel_c::Shake_StateLoseTry(int index) {
     extern u8 gSubScreenLayers;
     mShake[index].timer++;
-    if (mShake[index].timer >= 32) {
+    if (mShake[index].timer >= PANEL_SHAKE_FRAMES) {
         mShake[index].timer = 0;
         mShake[index].state = SHAKE_IDLE;
         SetSubBg0Offset(0, 0);
@@ -369,7 +408,7 @@ void dScMgPanel_c::Shake_StateLoseTry(int index) {
         return;
     }
     mShake[index].offset = sPanelLoseShakeOffsets[mShake[index].timer >> 3];
-    if (mShake[index].timer == 1 || mShake[index].timer == 17)
+    if (mShake[index].timer == 1 || mShake[index].timer == PANEL_SHAKE_FRAMES / 2 + 1) /* sound at the start of each half */
         Sound::PlayBank2_2D(NCS_SE_MGS_PNLYOSI);
     SetSubBg0Offset(0, mShake[index].offset);
 }
@@ -379,13 +418,13 @@ void SetSubBg0Offset(int a, int b);
 }
 void dScMgPanel_c::Shake_StateShake(int index) {
     mShake[index].timer++;
-    if (mShake[index].timer >= 32) {
+    if (mShake[index].timer >= PANEL_SHAKE_FRAMES) {
         mShake[index].timer = 0;
         mShake[index].state = SHAKE_LOSE_TRY;
         return;
     }
     mShake[index].offset = sPanelShakeOffsets[mShake[index].timer >> 3];
-    if (mShake[index].timer == 1 || mShake[index].timer == 17)
+    if (mShake[index].timer == 1 || mShake[index].timer == PANEL_SHAKE_FRAMES / 2 + 1) /* sound at the start of each half */
         Sound::PlayBank2_2D(NCS_SE_MGS_PNLYOSI);
     SetSubBg0Offset(0, mShake[index].offset);
 }
@@ -423,7 +462,7 @@ void dScMgPanel_c::Banner_StateIdle() {}
 
 void dScMgPanel_c::Banner_StateSettle() {
     mBanner.hold++;
-    if (mBanner.hold < 8)
+    if (mBanner.hold < PANEL_BANNER_SETTLE_FRAMES)
         return;
     mBanner.hold = 0;
     mBanner.y += FX32_CONST(4);
@@ -432,7 +471,7 @@ void dScMgPanel_c::Banner_StateSettle() {
 
 void dScMgPanel_c::Banner_StatePopUp() {
     mBanner.hold++;
-    if (mBanner.hold < 4)
+    if (mBanner.hold < PANEL_BANNER_POP_FRAMES)
         return;
     mBanner.hold = 0;
     mBanner.y -= FX32_CONST(4);
@@ -458,7 +497,7 @@ void dScMgPanel_c::Banner_Show(int i) {
     mBanner.visible = 1;
     mBanner.x = mX[i];
     mBanner.y = mY[i] + FX32_CONST(8);
-    mBanner.timer = 48;
+    mBanner.timer = PANEL_BANNER_SHOW_FRAMES;
     mBanner.hold = 0;
     mBanner.state = BANNER_POP_UP;
 }
@@ -467,7 +506,7 @@ void dScMgPanel_c::DrawCursor() {
     extern OamAttr *sPanelCursorSprites[];
     if (mCreditsOn == 0)
         return;
-    Hud_RenderSprite(sPanelCursorSprites[mCredits], 0xf0, 0x24, -1, -1);
+    Hud_RenderSprite(sPanelCursorSprites[mCredits], PANEL_CURSOR_X, PANEL_CURSOR_Y, -1, -1);
 }
 
 void dScMgPanel_c::DrawHud() {
@@ -481,9 +520,9 @@ void dScMgPanel_c::DrawHud() {
         int index;
         Mg_DrawBigNumber(a, b, mFlipCount, -1, -1, 0, 0);
         index = 1;
-        if (mFlipCount >= 2)
+        if (mFlipCount >= PANEL_FLIP_SMALL)
             index = 0;
-        Mg_RenderSpriteBoth(sPanelHudSprites[index], a + 44, b, -1, -1);
+        Mg_RenderSpriteBoth(sPanelHudSprites[index], a + PANEL_HUD_ICON_DX, b, -1, -1);
     } else {
         int x = mSlideLeft;
         Hud_RenderSprite(sPanelFlipCountdownSprites[x], mSlide >> 12, mSlideY >> 12, -1, -1);
@@ -514,7 +553,7 @@ void dScMgPanel_c::IntroCard_StateDone() {}
 void dScMgPanel_c::IntroCard_StateSlideOut() {
     mSlide += mSlideVel;
     mSlideVel -= FX32_CONST(0.25);
-    if ((mSlide >> 12) > -0x40)
+    if ((mSlide >> 12) > -PANEL_INTRO_OFFSCREEN_X) /* x (px) past which the intro card has left the screen */
         return;
     mIntro++;
     mSlideStep = INTRO_CARD_DONE;
@@ -547,11 +586,11 @@ void dScMgPanel_c::IntroCard_StateHold() {
 void dScMgPanel_c::IntroCard_StateSlideIn() {
     mSlide += mSlideVel;
     mSlideVel -= FX32_CONST(0.25);
-    if (mSlide >> 12 > 0x58)
+    if (mSlide >> 12 > PANEL_INTRO_HOLD_X)
         return;
     mSlide = FX32_CONST(88);
     mSlideStep = INTRO_CARD_HOLD;
-    mHold = 0x80;
+    mHold = PANEL_INTRO_HOLD_FRAMES;
 }
 
 void dScMgPanel_c::IntroCard_StateStart() {
@@ -651,7 +690,7 @@ void dScMgPanel_c::Answer_StateFlipSolution() {
 
     Banner_Show(index);
     mFlipDelay[index] = 0;
-    mDelay = 48;
+    mDelay = PANEL_DELAY_48;
     mReplayStep++;
 }
 
@@ -736,7 +775,7 @@ void dScMgPanel_c::Answer_StateFindSolution() {
         }
     }
 
-    mDelay = 64;
+    mDelay = PANEL_DELAY_64;
     mInputState = ANSWER_FLIP_SOLUTION;
     mReplayStep = 0;
 }
@@ -756,7 +795,7 @@ void dScMgPanel_c::Answer_StateResetBoard() {
             mFastFlip[k] = 1;
         }
         mInputState = ANSWER_FIND_SOLUTION;
-        mDelay = 32;
+        mDelay = PANEL_DELAY_32;
     }
 }
 
@@ -793,7 +832,7 @@ void dScMgPanel_c::Answer_StateWaitButton() {
     }
     mInputState = ANSWER_RESET_BOARD;
     mState = SCENE_SHOW_ANSWER;
-    mDelay = 32;
+    mDelay = PANEL_DELAY_32;
 }
 
 void dScMgPanel_c ::Answer_Update() {
@@ -1043,7 +1082,7 @@ void dScMgPanel_c::UpdateTouch() {
             }
 
             mFlipDelay[i] = 0;
-            mCheckDelay = 40;
+            mCheckDelay = PANEL_CHECK_DELAY_FRAMES;
             mMovesUsed++;
             Sound::PlayBank2_2D(NCS_SE_MGS_PNLTURN);
             TickSlideDelay();
@@ -1117,7 +1156,7 @@ void dScMgPanel_c::DealPuzzle() {
     do {
         mFlipCount = 0;
         for (i = 0; i < (cnt1 = mCount); i++) {
-            int m = mWidth - 4;
+            int m = mWidth - PANEL_MIN_WIDTH;
             int idx4 = mFaceSet;
             mX[i] = sPanelPuzzleXPerMode[m][i] << 12;
             mY[i] = sPanelPuzzleYPerMode[m][i] << 12;
@@ -1174,20 +1213,20 @@ void dScMgPanel_c::ScramblePanels() {
     int t = mLevel;
     if (IsAltVariant() != 0) {
         int nv;
-        if (t >= 0xf) {
-            t = (PANEL_RAND * 0xf) >> 15;
+        if (t >= PANEL_NUM_PUZZLES) {
+            t = (PANEL_RAND * PANEL_NUM_PUZZLES) >> 15;
             if (t == mLastPuzzle) {
-                t += ((PANEL_RAND * 0xe) >> 15) + 1;
-                if (t >= 0xf)
-                    t -= 0xf;
+                t += ((PANEL_RAND * (PANEL_NUM_PUZZLES - 1)) >> 15) + 1;
+                if (t >= PANEL_NUM_PUZZLES)
+                    t -= PANEL_NUM_PUZZLES;
             }
         }
         if (sPanelScrambleFlipEnabled[t] != 0 || mDealt == 0) {
             if (mDealt == 0)
                 mDealt += 1;
-            nv = (PANEL_RAND * 8) >> 15;
+            nv = (PANEL_RAND * PANEL_NUM_FACE_SETS) >> 15;
             if (nv == mFaceSet) {
-                nv = (nv + (((PANEL_RAND * 7) >> 15) + 1)) & 7;
+                nv = (nv + (((PANEL_RAND * (PANEL_NUM_FACE_SETS - 1)) >> 15) + 1)) & (PANEL_NUM_FACE_SETS - 1);
             }
             mFaceSet = nv;
         }
@@ -1197,22 +1236,22 @@ void dScMgPanel_c::ScramblePanels() {
         mLastPuzzle = t;
     } else {
         int nv;
-        while (t >= 25)
-            t -= 25;
+        while (t >= PANEL_NUM_PUZZLES_ALT)
+            t -= PANEL_NUM_PUZZLES_ALT;
         if (sPanelScrambleFlipEnabledAlt[t] != 0 || mDealt == 0) {
             if (mDealt == 0)
                 mDealt += 1;
             nv = (PANEL_RAND * 4) >> 15;
-            if (sPanelPuzzleSizes[t] == 5) {
-                nv = ((PANEL_RAND * 5) >> 15) + 4;
+            if (sPanelPuzzleSizes[t] == PANEL_MAX_WIDTH) {
+                nv = ((PANEL_RAND * PANEL_MAX_WIDTH) >> 15) + PANEL_MIN_WIDTH; /* face sets 4..8 for the 5-wide boards */
             }
             if (nv == mFaceSet) {
-                if (sPanelPuzzleSizes[t] == 4) {
+                if (sPanelPuzzleSizes[t] == PANEL_MIN_WIDTH) {
                     nv = (nv + (((PANEL_RAND * 3) >> 15) + 1)) & 3;
                 } else {
                     nv = nv + (((PANEL_RAND * 4) >> 15) + 1);
-                    if (nv >= 9)
-                        nv -= 5;
+                    if (nv >= PANEL_MAX_WIDTH + PANEL_MIN_WIDTH)
+                        nv -= PANEL_MAX_WIDTH;
                 }
             }
             mFaceSet = nv;
@@ -1228,9 +1267,9 @@ int dScMgPanel_c::HasDuplicateRows() {
     int i, bad, j;
 
     /* Refuse a pick set that repeats any of the last five. */
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < PANEL_HISTORY_ROWS; i++) {
         bad = 0;
-        for (j = 0; j < 10; j++) {
+        for (j = 0; j < PANEL_HISTORY_COLS; j++) {
             if (mFlipAt[j] != mPastFlips[i][j]) {
                 bad = 1;
                 break;
@@ -1242,13 +1281,13 @@ int dScMgPanel_c::HasDuplicateRows() {
     /* Shift the history down one row, then record this pick set as row 0. */
     {
         int r, k;
-        for (r = 0; r < 4; r++) {
-            for (k = 0; k < 10; k++) {
+        for (r = 0; r < PANEL_HISTORY_ROWS - 1; r++) {
+            for (k = 0; k < PANEL_HISTORY_COLS; k++) {
                 mPastFlips[r + 1][k] = mPastFlips[r][k];
             }
         }
     }
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < PANEL_HISTORY_COLS; i++) {
         mPastFlips[0][i] = mFlipAt[i];
     }
     return 1;
@@ -1256,8 +1295,8 @@ int dScMgPanel_c::HasDuplicateRows() {
 
 void dScMgPanel_c::ClearGrid() {
     int i, j;
-    for (i = 0; i < 5; i++) {
-        for (j = 0; j < 10; j++) {
+    for (i = 0; i < PANEL_HISTORY_ROWS; i++) {
+        for (j = 0; j < PANEL_HISTORY_COLS; j++) {
             mPastFlips[i][j] = PANEL_NONE;
         }
     }
@@ -1287,10 +1326,10 @@ void dScMgPanel_c::ResetRound() {
     mFlipCount = 0;
     mMovesUsed = 0;
     mCredits = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < PANEL_FLIP_LOG_SIZE; i++) {
         mFlipAt[i] = PANEL_NONE;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < PANEL_TOUCH_LOG_SIZE; i++) {
         mTouchLog[i] = 0;
     }
     mTouchCount = 0;
@@ -1326,7 +1365,7 @@ void dScMgPanel_c::Panel_StartAll() {
 void dScMgPanel_c::Panel_StateFall(int index) {
     int old = mY[index];
     mY[index] = old + FX32_CONST(16);
-    if ((mY[index] >> 12) >= 0xd0) {
+    if ((mY[index] >> 12) >= PANEL_FALL_END_Y) {
         mKind[index] = PANEL_KIND_IDLE;
         mVisible[index] = 0;
     }
@@ -1371,7 +1410,7 @@ void dScMgPanel_c::Panel_StateBlink(int idx) {
     } else {
         mVisible[idx] = 0;
     }
-    if (mAnimTimer[idx] < 64)
+    if (mAnimTimer[idx] < PANEL_ANIM_FRAMES)
         return;
     mAnimTimer[idx] = 0;
     mKind[idx] = PANEL_KIND_IDLE;
@@ -1394,7 +1433,7 @@ void dScMgPanel_c::Panel_StateFlip(int index) {
         }
     } else {
         mAnimTimer[index]++;
-        u32 limit = mFastFlip[index] != 0 ? 4 : 8;
+        u32 limit = mFastFlip[index] != 0 ? PANEL_FAST_FLIP_TICKS : PANEL_FLIP_TICKS;
         if (mAnimTimer[index] < limit) {
             return;
         }
@@ -1478,7 +1517,7 @@ void dScMgPanel_c::Scene_StateResult() {
             Mg_SubmitScore(gMgScene != 0 ? gMgScene->mHudScore : 0);
             return;
         }
-        mResultTimer = 16;
+        mResultTimer = PANEL_RESULT_PAUSE_FRAMES;
         mState = SCENE_GAME_OVER;
         Panel_StartAll();
         return;
@@ -1525,7 +1564,7 @@ void dScMgPanel_c::Scene_StateShowMisses() {
     if (found == 0) {
         mState = SCENE_REWIND;
         mClear = 1;
-        mDelay = 64;
+        mDelay = PANEL_DELAY_64;
     }
 }
 
@@ -1547,11 +1586,11 @@ void dScMgPanel_c::Scene_StateIntro() {
     if (mIntro == 0) {
         IntroCard_Update();
         mGoalTimer = 0;
-        mGoalFrame = 2;
+        mGoalFrame = PANEL_GOAL_LAST_FRAME;
         return;
     }
     mGoalTimer += 1;
-    if (mGoalTimer >= 8) {
+    if (mGoalTimer >= PANEL_GOAL_FRAME_TICKS) {
         mGoalTimer = 0;
         mGoalFrame -= 1;
     }

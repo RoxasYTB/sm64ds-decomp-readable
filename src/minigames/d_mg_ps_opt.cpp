@@ -60,6 +60,25 @@ enum { kSndMode = 0x64, kSndBack = 0x65, kSndLight = 0x66, kSndReject = 0x67 };
 
 /* Sub-screen BG enable shadow. Value 2 is this panel. */
 enum { kSubBgBit = 2 };
+#define PSOPT_SOUND_ROW_Y        0x38 /* y of the sound row icons, px */
+#define PSOPT_SOUND_MODE_X       0xac
+#define PSOPT_SOUND_PREV_X       0x64
+#define PSOPT_SOUND_NEXT_X       0xf4
+#define PSOPT_LIGHT_ROW_Y        0x68 /* y of the light row icons, px */
+#define PSOPT_LIGHT_ON_X         0x8c
+#define PSOPT_LIGHT_OFF_X        0xcc
+#define PSOPT_LABEL_X            0x18 /* a row's label sits this far right of its half width */
+#define PSOPT_BACK_X             0x80
+#define PSOPT_BACK_Y             0xa8
+#define PSOPT_CLOSE_FRAMES       20
+#define PSOPT_LAST_SOUND_MODE    2    /* sound modes 0..2 */
+#define PSOPT_PRESS_SHIFT        2    /* a pressed arrow moves 2 px towards its direction */
+#define PSOPT_MODE_SCREEN_OFFSET 0x19e /* byte offset in the BG1 screen of the mode caption (tile row 6, column 15) */
+#define PSOPT_MODE_FIRST_TILE    0x13
+#define PSOPT_MODE_TILES         13
+#define PSOPT_DIM_PALETTE_BITS   0x3000 /* screen-entry palette bits of a dimmed icon */
+#define PSOPT_TILE_MASK          0xfff
+#define PSOPT_SCREEN_ROW_TILES   0x20
 
 extern "C" {
 extern void Mg_DrawSpriteListEntry(void *sprite, int x, int y, Matrix2x2 *matrix);
@@ -113,16 +132,16 @@ PsOptHalfSize sPsOptStylePos[7] = {
 dMgPsOpt_c::TouchIcon_c::TouchIcon_c() {}
 
 dMgPsOpt_c::dMgPsOpt_c() {
-    PsOpt_PlaceIcon(&mIcons[kIconSoundMode], kStyleSoundMode, GetSoundMode(), 0xac, 0x38);
-    PsOpt_PlaceIcon(&mIcons[kIconSoundPrev], kStyleSoundPrev, 0, 0x64, 0x38);
-    PsOpt_PlaceIcon(&mIcons[kIconSoundNext], kStyleSoundNext, 0, 0xf4, 0x38);
+    PsOpt_PlaceIcon(&mIcons[kIconSoundMode], kStyleSoundMode, GetSoundMode(), PSOPT_SOUND_MODE_X, PSOPT_SOUND_ROW_Y);
+    PsOpt_PlaceIcon(&mIcons[kIconSoundPrev], kStyleSoundPrev, 0, PSOPT_SOUND_PREV_X, PSOPT_SOUND_ROW_Y);
+    PsOpt_PlaceIcon(&mIcons[kIconSoundNext], kStyleSoundNext, 0, PSOPT_SOUND_NEXT_X, PSOPT_SOUND_ROW_Y);
     PsOpt_PlaceIcon(&mIcons[kIconSoundLabel], kStyleSoundLabel, 0,
-                    sPsOptIconPosA[GetGameLanguage()].mHalfW + 0x18, 0x38);
-    PsOpt_PlaceIcon(&mIcons[kIconLightOn], kStyleLight, 0, 0x8c, 0x68);
-    PsOpt_PlaceIcon(&mIcons[kIconLightOff], kStyleLight, 0, 0xcc, 0x68);
+                    sPsOptIconPosA[GetGameLanguage()].mHalfW + PSOPT_LABEL_X, PSOPT_SOUND_ROW_Y);
+    PsOpt_PlaceIcon(&mIcons[kIconLightOn], kStyleLight, 0, PSOPT_LIGHT_ON_X, PSOPT_LIGHT_ROW_Y);
+    PsOpt_PlaceIcon(&mIcons[kIconLightOff], kStyleLight, 0, PSOPT_LIGHT_OFF_X, PSOPT_LIGHT_ROW_Y);
     PsOpt_PlaceIcon(&mIcons[kIconLightLabel], kStyleLightLabel, 0,
-                    sPsOptIconPosB[GetGameLanguage()].mHalfW + 0x18, 0x68);
-    PsOpt_PlaceIcon(&mIcons[kIconBack], kStyleBack, 0, 0x80, 0xa8);
+                    sPsOptIconPosB[GetGameLanguage()].mHalfW + PSOPT_LABEL_X, PSOPT_LIGHT_ROW_Y);
+    PsOpt_PlaceIcon(&mIcons[kIconBack], kStyleBack, 0, PSOPT_BACK_X, PSOPT_BACK_Y);
 
     /* The ROM stores the full count and then clears it. Both stores stay. */
     mIconCount = kIconCount;
@@ -171,7 +190,7 @@ u8 dMgPsOpt_c::Update() {
         if (mIcons[kIconBack].TouchArea_Update(-1)) {
             /* Back: pulse the button, then let state 2 run the delay down. */
             mIcons[kIconBack].Press();
-            mCloseTimer = 20;
+            mCloseTimer = PSOPT_CLOSE_FRAMES;
             mActive = kPanelClosing;
             Sound_PlayBank2_2D(kSndBack);
         } else {
@@ -184,7 +203,7 @@ u8 dMgPsOpt_c::Update() {
                 if (mIcons[kIconSoundMode].TouchArea_Update(-1) ||
                     mIcons[kIconSoundNext].TouchArea_Update(-1) ||
                     mIcons[kIconSoundLabel].TouchArea_Update(-1)) {
-                    if (mode == 2)
+                    if (mode == PSOPT_LAST_SOUND_MODE)
                         mode = 0;
                     else
                         mode = (mode + 1) & 0xff;
@@ -193,7 +212,7 @@ u8 dMgPsOpt_c::Update() {
                     changed = 1;
                 } else if (mIcons[kIconSoundPrev].TouchArea_Update(-1)) {
                     if (mode == 0)
-                        mode = 2;
+                        mode = PSOPT_LAST_SOUND_MODE;
                     else
                         mode = (mode - 1) & 0xff;
                     mIcons[kIconSoundPrev].mOn = 0;
@@ -293,7 +312,7 @@ void PsOpt_PlaceIcon(dMgPsOpt_c::TouchIcon_c *icon, int style, int variant, shor
     int lang, lang2;
 
     icon->mStyle = style;
-    kind = (style < kStyleBack) ? 2 : 1;
+    kind = (style < kStyleBack) ? 2 : 1; /* icon kind index: 2 for the sound and light group, 1 for Back */
     icon->mVariant = variant;
 
     if (style == kStyleSoundLabel) {
@@ -336,20 +355,20 @@ void dMgPsOpt_c::TouchIcon_c::Render() {
     switch (mStyle) {
     case kStyleSoundPrev:
         if (mOn != 0)
-            xy[0] = (xy[0] - 2);
+            xy[0] = (xy[0] - PSOPT_PRESS_SHIFT);
         sprites = sPsOptSoundPrevSprite;
         break;
 
     case kStyleSoundNext:
         if (mOn != 0)
-            xy[0] = (xy[0] + 2);
+            xy[0] = (xy[0] + PSOPT_PRESS_SHIFT);
         sprites = sPsOptSoundNextSprite;
         break;
 
     case kStyleSoundMode:
-        scr = (u16 *)((char *)G2S_GetBG1ScrPtr() + 0x19e);
-        tile = ((mVariant << 6) + 0x13);
-        for (i = 0; i < 13; i++) {
+        scr = (u16 *)((char *)G2S_GetBG1ScrPtr() + PSOPT_MODE_SCREEN_OFFSET);
+        tile = ((mVariant << 6) + PSOPT_MODE_FIRST_TILE);
+        for (i = 0; i < PSOPT_MODE_TILES; i++) {
             scr[0] = tile;
             scr[0x20] = (tile + 0x20);
             scr++;
@@ -359,7 +378,7 @@ void dMgPsOpt_c::TouchIcon_c::Render() {
     case kStyleLight:
     case kStyleBack:
         /* Lit keeps palette 0. Dim sets screen-entry bits 0x3000. */
-        mask = (mOn != 0) ? 0 : 0x3000;
+        mask = (mOn != 0) ? 0 : PSOPT_DIM_PALETTE_BITS;
         w = mHalfW;
         scr = (u16 *)G2S_GetBG1ScrPtr();
         x = mX;
@@ -372,10 +391,10 @@ void dMgPsOpt_c::TouchIcon_c::Render() {
         scr += (y >> 3) << 5;
         for (row = 0; row < mHalfH >> 2; row++) {
             for (col = 0; col < w >> 2; col++) {
-                scr[col] = (mask | (scr[col] & 0xfff));
+                scr[col] = (mask | (scr[col] & PSOPT_TILE_MASK));
                 w = mHalfW;
             }
-            scr += 0x20;
+            scr += PSOPT_SCREEN_ROW_TILES;
         }
         return;
 

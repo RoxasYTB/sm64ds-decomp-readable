@@ -26,6 +26,30 @@ enum d_s_mg_jump2_AssetId {
 };
 
 #include "dScMgJump2_c.h"
+
+#define JUMP2_START_HEYHOS      3  /* Heyhos in play when a round starts; more join at combos 3, 10 and 20 */
+#define JUMP2_MAX_HEYHOS        6
+#define JUMP2_NUM_POPUPS        0x10
+#define JUMP2_NUM_PLAYERS       3
+#define JUMP2_MAX_LIVES         3
+#define JUMP2_OBJ_PLTT_BYTES    0x80
+#define JUMP2_TOP_SCREEN_Y_OFFSET 0x10
+#define JUMP2_INTRO_FRAMES      120
+#define JUMP2_SETTLE_FRAMES     240 /* frames between two settle steps at combo 0 */
+#define JUMP2_SETTLE_SPEEDUP    6   /* frames shaved off per combo */
+#define JUMP2_MIN_SETTLE_FRAMES 0x3c
+#define JUMP2_TUNING_BASE       0x1600 /* Jump3D_SetTuning: base value plus 16 per combo, capped */
+#define JUMP2_TUNING_MAX        0x2200
+#define JUMP2_COMBO_FOURTH      3
+#define JUMP2_COMBO_FIFTH       0xa
+#define JUMP2_COMBO_SIXTH       0x14
+#define JUMP2_END_FRAMES        32
+#define JUMP2_PARTICLE_LIFE_FRAMES 0xf0
+#define JUMP2_PARTICLE_INTERVAL 0x2c
+#define JUMP2_LIFE_X            0x6e /* x of the first life icon, then JUMP2_LIFE_STEP apart */
+#define JUMP2_LIFE_Y            12
+#define JUMP2_LIFE_STEP         0x12
+#define JUMP2_POPUP_LIFE_FRAMES 0x80
 #include "nitro/hw/registers.h"
 #include "nitro/gx/g3imm_cmd.h"
 #include "nitro/gx/g3imm_light.h"
@@ -123,7 +147,7 @@ BaseSpawnInfo<dScMgJump2_c> g_profile_MG_JUMP2 = {
 void dScMgJump2_c::StartRound(int /* arg */) {
     Jump3D_DisableInput();
     Jump3D_Arrange(0, 0);
-    sHeyhoCount = 3;
+    sHeyhoCount = JUMP2_START_HEYHOS;
     Heyho_SpawnAll(0, 0);
     Jump2Popup_ClearAll();
     BeginIntro();
@@ -144,7 +168,7 @@ s32 dScMgJump2_c::InitResources() {
     tiles = LoadFile(sJump2NcgByLanguage[GetGameLanguage()]);
     palette = LoadFile(ASSET_D_2D_MG_JUMP_NCL_BIN);
     DecompressLZ16(tiles, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(palette, 0, 0x80);
+    GX_LoadOBJPltt(palette, 0, JUMP2_OBJ_PLTT_BYTES);
     Deallocate(tiles);
     Deallocate(palette);
 
@@ -172,13 +196,13 @@ s32 dScMgJump2_c::InitResources() {
     this->mCameras[1].mFovAngle = DEG(11.25);
     Camera_UpdateMatrices(&mCameras[1]);
 
-    if (Heyho_InitPool(mHeyhos, 6) == 0)
+    if (Heyho_InitPool(mHeyhos, JUMP2_MAX_HEYHOS) == 0)
         return 0;
 
-    Jump2Popup_InitPool((int)mPopups, 0x10);
+    Jump2Popup_InitPool((int)mPopups, JUMP2_NUM_POPUPS);
 
     sHeyhoScorePopups = 1;
-    if (Jump3D_InitPool(mPlayers, 3) == 0)
+    if (Jump3D_InitPool(mPlayers, JUMP2_NUM_PLAYERS) == 0)
         return 0;
 
     sJump2BackFile = &sJump2Back02ModelFile;
@@ -190,7 +214,7 @@ s32 dScMgJump2_c::InitResources() {
         return 0;
     }
 
-    Mg_SetTopScreenYOffset(0x10);
+    Mg_SetTopScreenYOffset(JUMP2_TOP_SCREEN_Y_OFFSET);
     StartRound(-1);
     return 1;
 }
@@ -202,7 +226,7 @@ s32 dScMgJump2_c::InitResources() {
  *
  * This one arms the countdown and installs the next state. */
 void dScMgJump2_c::BeginIntro() {
-    mStateTimer = 120;
+    mStateTimer = JUMP2_INTRO_FRAMES;
     mTextureOffsetT = 0;
     mTextureScrollRate = DEG(90);
     mState = &dScMgJump2_c::State_Intro;
@@ -223,7 +247,7 @@ void dScMgJump2_c::State_Intro() {
 }
 
 void dScMgJump2_c::BeginPlay() {
-    mStateTimer = 240;
+    mStateTimer = JUMP2_SETTLE_FRAMES;
     mState = &dScMgJump2_c::State_Play;
 }
 
@@ -233,8 +257,8 @@ void dScMgJump2_c::State_Play() {
     int mode;
 
     mTextureOffsetT += mTextureScrollRate >> 12;
-    if (mTextureOffsetT > 0x1000)
-        mTextureOffsetT -= 0x1000;
+    if (mTextureOffsetT > FX32_CONST(1.0))
+        mTextureOffsetT -= FX32_CONST(1.0);
 
     done = 0;
     mode = sHeyhoUnsettledCount;
@@ -256,14 +280,14 @@ void dScMgJump2_c::State_Play() {
         int value;
         s16 countdown;
         Heyho_SettleAll();
-        mStateTimer = 240 - sJumpComboCount * 6;
+        mStateTimer = JUMP2_SETTLE_FRAMES - sJumpComboCount * JUMP2_SETTLE_SPEEDUP;
         countdown = mStateTimer;
-        if (countdown < 0x3c)
-            countdown = 0x3c;
+        if (countdown < JUMP2_MIN_SETTLE_FRAMES)
+            countdown = JUMP2_MIN_SETTLE_FRAMES;
         mStateTimer = countdown;
-        value = (sJumpComboCount << 4) + 0x1600;
-        if (value > 0x2200)
-            value = 0x2200;
+        value = (sJumpComboCount << 4) + JUMP2_TUNING_BASE;
+        if (value > JUMP2_TUNING_MAX)
+            value = JUMP2_TUNING_MAX;
         Jump3D_SetTuning(value);
     }
 
@@ -272,14 +296,14 @@ void dScMgJump2_c::State_Play() {
 
     if (prevScore != sJumpComboCount) {
         switch (sJumpComboCount) {
-        case 3:
+        case JUMP2_COMBO_FOURTH:
             sHeyhoCount = 4;
             mPromptEnabled = 0;
             break;
-        case 0xa:
+        case JUMP2_COMBO_FIFTH:
             sHeyhoCount = 5;
             break;
-        case 0x14:
+        case JUMP2_COMBO_SIXTH:
             sHeyhoCount = 6;
             break;
         }
@@ -292,14 +316,14 @@ void dScMgJump2_c::State_Play() {
 }
 
 void dScMgJump2_c::BeginEnd() {
-    mStateTimer = 32;
+    mStateTimer = JUMP2_END_FRAMES;
     mState = &dScMgJump2_c::State_End;
 }
 
 void dScMgJump2_c::State_End() {
     mTextureOffsetT += mTextureScrollRate >> 12;
-    if (mTextureOffsetT > 0x1000)
-        mTextureOffsetT -= 0x1000;
+    if (mTextureOffsetT > FX32_CONST(1.0))
+        mTextureOffsetT -= FX32_CONST(1.0);
     Heyho_SeparateAll();
     Jump3D_UpdateAll();
     if (ApproachLinear2(mStateTimer, 0, 1) == 0) {
@@ -330,11 +354,11 @@ void dScMgJump2_c::State_Idle() {}
  * a Particle::System. */
 s32 dScMgJump2_c::Behavior() {
     mParticleID =
-        Particle::System::NewCleanParticle(mParticleID, 0xf0, FX32_CONST(1024), FX32_CONST(2048), -FX32_CONST(1152), 0);
+        Particle::System::NewCleanParticle(mParticleID, JUMP2_PARTICLE_LIFE_FRAMES, FX32_CONST(1024), FX32_CONST(2048), -FX32_CONST(1152), 0);
     Particle::System *system = Particle::System::FromUniqueID(mParticleID);
     if (system != 0) {
         system->callbackScale = FX32_CONST(4.0);
-        system->emitInterval = 0x2c;
+        system->emitInterval = JUMP2_PARTICLE_INTERVAL;
     }
     Jump2Popup_UpdateAll();
     (this->*mState)();
@@ -376,10 +400,10 @@ s32 dScMgJump2_c::Render() {
     int x;
     int i;
 
-    Mg_DrawTopRightCounter(sJumpComboCount, 4);
+    Mg_DrawTopRightCounter(sJumpComboCount, 4 /* digits */);
     Jump2Popup_DrawAll();
     Jump2_SetLights();
-    Matrix4x3_FromTranslation(&gScratchMtx, 0, 0xffead000, -FX32_CONST(160));
+    Matrix4x3_FromTranslation(&gScratchMtx, 0, -FX32_CONST(339), -FX32_CONST(160));
     mModel.mat4x3 = gScratchMtx;
 
     /* The ROM copy-initializes the scale with one ldm/stm block move, which
@@ -398,16 +422,16 @@ s32 dScMgJump2_c::Render() {
     Heyho_DrawAll();
 
     if (mDrawSubScreen == 1) {
-        x = 0x6e;
+        x = JUMP2_LIFE_X;
         count = sJump3DMariosLeft;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < JUMP2_MAX_LIVES; i++) {
             if (i >= count) {
                 int idx = GetGameLanguage();
-                DrawOamSprite(sJump2TextSpritesByLanguage[idx][1], x, 12, 0);
+                DrawOamSprite(sJump2TextSpritesByLanguage[idx][1], x, JUMP2_LIFE_Y, 0);
             } else {
-                RenderOamMainScreen(sJumpLifeIconSprite, x, 12, -1, -1);
+                RenderOamMainScreen(sJumpLifeIconSprite, x, JUMP2_LIFE_Y, -1, -1);
             }
-            x += 0x12;
+            x += JUMP2_LIFE_STEP;
         }
     }
 
@@ -491,9 +515,9 @@ void Jump2Popup ::Spawn(int startX, int startY, int value) {
     targetY = startY - FX32_CONST(64);
     if (targetY < FX32_CONST(8) && targetY > -(Mg_GetTopScreenYOffset() << 12))
         targetY = FX32_CONST(8);
-    else if (targetY < -0xb8000 - (Mg_GetTopScreenYOffset() << 12))
-        targetY = -0xb8000 - (Mg_GetTopScreenYOffset() << 12);
-    life = 0x80;
+    else if (targetY < -FX32_CONST(184) - (Mg_GetTopScreenYOffset() << 12))
+        targetY = -FX32_CONST(184) - (Mg_GetTopScreenYOffset() << 12);
+    life = JUMP2_POPUP_LIFE_FRAMES;
     active = 1;
     number = (short)value;
     Link();

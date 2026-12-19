@@ -891,7 +891,7 @@ void dScMgPachinko2_c::Spark_Spawn(int x, int y) {
 void dScMgPachinko2_c::DrawScore() {
     if (mPhase < PACHINKO2_TIME_UP)
         return;
-    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 6);
+    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 6 /* digits */);
 }
 
 void dScMgPachinko2_c::DrawTopRecord() {
@@ -1683,7 +1683,7 @@ void dScMgPachinko2_c::Paddle_StateSpawn(int idx) {
     mPaddles[idx].vy = FX32_CONST(2);
 
     mPaddles[idx].sound =
-        Sound_KeepLoopingWithTrackParams(mPaddles[idx].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 4, 0, 0, ScreenXToPan(mPaddles[idx].x), 0);
+        Sound_KeepLoopingWithTrackParams(mPaddles[idx].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 4 /* track of the float loop */, 0, 0, ScreenXToPan(mPaddles[idx].x), 0);
 }
 
 void dScMgPachinko2_c::Paddle_UpdateAll() {
@@ -2608,7 +2608,7 @@ s32 dScMgPachinko2_c::InitResources() {
     ChooseLaneConfig();
     Paddle_SpawnForLanes();
     Cup_ShowAll();
-    Mg_SetTopScreenYOffset(0x20);
+    Mg_SetTopScreenYOffset(0x20); /* top screen y offset, px */
 
     mRunDuringFade = 1;
     mNextBallDelay = PACHINKO2_FIRST_BALL_DELAY;

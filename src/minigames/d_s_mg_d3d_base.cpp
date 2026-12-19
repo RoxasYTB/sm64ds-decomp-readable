@@ -13,6 +13,21 @@
  */
 
 #include "dScMgD3DBase_c.h"
+
+#define D3D_OAM_ENTRIES          128
+#define D3D_OAM_BYTES            0x400 /* 128 OAM entries of 8 bytes */
+#define D3D_SCREEN_W             256
+#define D3D_SCREEN_H             192
+#define D3D_CAPTURE_TILE_PX      64    /* the capture sprites are 64x64 and tile the screen */
+#define D3D_CAPTURE_TILE_STEP    8     /* tile index step of one 64 px sprite */
+#define D3D_CAPTURE_OAM_FLAGS    0xc0000c00 /* attr0/attr1: bitmap object mode, 64x64 size */
+#define D3D_CAPTURE_OAM_ATTR2    0xf000
+#define D3D_SUB_OBJ_CHAR_OFFSET  0x2000
+#define D3D_MAIN_OBJ_CHAR_OFFSET 0x4000
+#define D3D_OBJ_PLTT_BYTES       0x100
+#define D3D_LATE_LINE            0xb9  /* scanline from which AfterRender waits for the bottom of the screen */
+#define D3D_VF_SUCCESS           2
+#define D3D_SOUND_X_BIAS         FX32_CONST(128) /* sound x positions are shifted by half the screen width */
 #include "nitro/hw/registers.h"
 #include "nitro/gx/g3imm_light.h"
 #include "decl_common.h"
@@ -112,10 +127,10 @@ void D3D_CaptureToMain(void) {
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
     GX_SetBankForLCDC(GX_VRAM_LCDC_D);
-    REG_DISPCAPCNT = 0x80330010;
+    REG_DISPCAPCNT = 0x80330010; /* capture enabled; the remaining bits select the source, size and write offset */
     gSubScreenLayers &= ~DISPLAY_LAYER_OBJ;
     gSubScreenLayers |= DISPLAY_LAYER_BG2;
-    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (gSubScreenLayers << 8);
+    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (gSubScreenLayers << 8); /* bits 8-12: BG0-3 and OBJ display */
     G2S_SetBG2ControlDCBmp(GX_BG_SCRSIZE_DCBMP_256x256, GX_BG_AREAOVER_XLU,
                            GX_BG_BMPSCRBASE_0x08000);
     G2S_SetBG2Priority(0);
@@ -127,11 +142,11 @@ void D3D_CaptureToSub(void) {
     GX_ResetBankForSubBG();
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
     GX_SetBankForLCDC(GX_VRAM_LCDC_C);
-    REG_DISPCAPCNT = 0x80360010;
+    REG_DISPCAPCNT = 0x80360010; /* differs from the other capture word in bits 16-23 (the capture size, source and destination fields) */
     GXS_SetGraphicsMode(GX_BGMODE_5);
     gSubScreenLayers |= DISPLAY_LAYER_OBJ;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
-    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (gSubScreenLayers << 8);
+    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (gSubScreenLayers << 8); /* bits 8-12: BG0-3 and OBJ display */
 }
 
 void D3D_DrawSpriteTable(void) {
@@ -149,7 +164,7 @@ void D3D_DrawSpriteTable(void) {
     /* Keep the index round trips through long long: without them this
      * function grows from 0xe0 to 0xe8 bytes. */
     sprite = 0;
-    for (entry = 0; entry < 128; entry++) {
+    for (entry = 0; entry < D3D_OAM_ENTRIES; entry++) {
         sD3DOamShadow[entry].attr01 = 0;
         /* Kept (#821 r76): genuine; the ROM clears attr2 and attr3 with one word store. */
         *(u32 *)&sD3DOamShadow[(((long long)entry))].attr2 = 0;
@@ -157,25 +172,25 @@ void D3D_DrawSpriteTable(void) {
 
     y = 0;
     tileY = 0;
-    for (; y < 192; y += 64) {
+    for (; y < D3D_SCREEN_H; y += D3D_CAPTURE_TILE_PX) {
         x = 0;
         tileX = 0;
-        for (; x < 256; x += 64) {
-            sD3DOamShadow[sprite].attr01 = ((y & 0xff) | 0xc0000c00) | ((x & 0x1ff) << 16);
+        for (; x < D3D_SCREEN_W; x += D3D_CAPTURE_TILE_PX) {
+            sD3DOamShadow[sprite].attr01 = ((y & 0xff) | D3D_CAPTURE_OAM_FLAGS) | ((x & 0x1ff) << 16); /* y in attr0 bits 0-7, x in attr1 bits 0-8 */
             sD3DOamShadow[sprite].attr2 =
-                (((int)(((long long)tileX)) + ((int)(((long long)tileY)) << 5)) | 0xf000);
-            tileX += 8;
+                (((int)(((long long)tileX)) + ((int)(((long long)tileY)) << 5)) | D3D_CAPTURE_OAM_ATTR2); /* tile index and palette 15 */
+            tileX += D3D_CAPTURE_TILE_STEP;
             sprite++;
         }
-        tileY += 8;
+        tileY += D3D_CAPTURE_TILE_STEP;
     }
 
-    DC_FlushRange(sD3DOamShadow, 0x400);
-    GXS_LoadOAM(sD3DOamShadow, 0, 0x400);
+    DC_FlushRange(sD3DOamShadow, D3D_OAM_BYTES);
+    GXS_LoadOAM(sD3DOamShadow, 0, D3D_OAM_BYTES);
 }
 
 void D3D_ClearCaptureTable(void) {
-    GXS_LoadOAM(sD3DOamShadow, 0, 0x400u);
+    GXS_LoadOAM(sD3DOamShadow, 0, D3D_OAM_BYTES);
 }
 
 void D3D_InitDualScreen(void) {
@@ -194,7 +209,7 @@ void dScMgD3DBase_c::InitSubScreenBg() {
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_16_I);
     LoadCompressedFileAt(sD3DCommonNcgByLanguage[GetGameLanguage()], G2S_GetOBJCharPtr());
     DecompressLZ16((void *)sD3DSubScreenBgByLanguage[GetGameLanguage()],
-                   (u8 *)G2S_GetOBJCharPtr() + 0x2000);
+                   (u8 *)G2S_GetOBJCharPtr() + D3D_SUB_OBJ_CHAR_OFFSET);
     GX_SetBankForSubOBJ(mSavedSubObjBank);
     mSubBgBank = GX_GetBankForSubBG();
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_32_H);
@@ -228,18 +243,18 @@ void dScMgD3DBase_c::InitEngines()
     GX::DisableAllBanks();
     GX_SetBankForTex(GX_VRAM_TEX_0_A);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_0_G);
-    REG_DISPCNT &= ~0x7000000u;
-    REG_DISPCNT &= ~0x38000000u;
+    REG_DISPCNT &= ~0x7000000u; /* bits 24-26: character base */
+    REG_DISPCNT &= ~0x38000000u; /* bits 27-29: screen base */
     GX_SetBankForBGExtPltt(GX_VRAM_BGEXTPLTT_NONE);
     GX_SetBankForOBJ(GX_VRAM_OBJ_64_E);
     GX_SetBankForBG(GX_VRAM_BG_128_B);
     file = Ov004_LoadFile(sD3DCommonNcgByLanguage[GetGameLanguage()]);
     sD3DLanguageFile = file;
-    DecompressLZ16(file, (u8 *)G2_GetOBJCharPtr() + 0x4000);
+    DecompressLZ16(file, (u8 *)G2_GetOBJCharPtr() + D3D_MAIN_OBJ_CHAR_OFFSET);
     file = Ov004_LoadFile(ASSET_D_2D_MG_COMMON_NCL_BIN);
     sD3DSubObjPalette = file;
-    GX_LoadOBJPltt(file, 0x100u, 0x100u);
-    GXS_LoadOBJPltt(sD3DSubObjPalette, 0x100u, 0x100u);
+    GX_LoadOBJPltt(file, D3D_OBJ_PLTT_BYTES, D3D_OBJ_PLTT_BYTES);
+    GXS_LoadOBJPltt(sD3DSubObjPalette, D3D_OBJ_PLTT_BYTES, D3D_OBJ_PLTT_BYTES);
     InitialiseVramGlobals();
     Mg_ResetOverlays();
     D3D_DrawSpriteTable();
@@ -297,8 +312,8 @@ void dScMgD3DBase_c::AfterRender(unsigned int arg)
 {
     int line = REG_VCOUNT;
 
-    if (line > 0xb9 && line <= 0xc0) {
-        while ((int)REG_VCOUNT < 192) {
+    if (line > D3D_LATE_LINE && line <= D3D_SCREEN_H) { /* in the last scanlines before vblank, wait for it */
+        while ((int)REG_VCOUNT < D3D_SCREEN_H) {
         }
     }
 
@@ -307,7 +322,7 @@ void dScMgD3DBase_c::AfterRender(unsigned int arg)
 
 void dScMgD3DBase_c::AfterCleanupResources(unsigned int vfSuccess)
 {
-    if (vfSuccess == 2) {
+    if (vfSuccess == D3D_VF_SUCCESS) {
         CleanCommonModelDataArr();
         G3_LightVector(GX_LIGHTID_0, 0, -FX16_CONST(0.707), -FX16_CONST(0.707));
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
@@ -341,7 +356,7 @@ int dScMgD3DBase_c::OnGraphCallback2()
         } else {
             D3D_CaptureToMain();
             if (gWipeMainScreenOnly == 0) {
-                REG_DISPCNT_SUB &= ~0xe000;
+                REG_DISPCNT_SUB &= ~0xe000; /* bits 13-15: the window enables */
                 gWipeMainScreenOnly = 1;
             }
         }
@@ -362,22 +377,22 @@ int dScMgD3DBase_c::GetDisplayMode()
 }
 
 void D3D_PlaySeAtX(int a, int b) {
-    PlayBank2AtScreenX(a, b + 0x80000);
+    PlayBank2AtScreenX(a, b + D3D_SOUND_X_BIAS);
 }
 
 void Sound_PlayBank1Panned(int a0, int a1, int a2) {
     a1 += sD3DSoundPanOffsets[a0];
     int pan = D3D_PanForX(a2);
-    PlaySoundWithTrackParams(NCS_SEQARC_VOICE, a1, 4, 0, 0, pan);
+    PlaySoundWithTrackParams(NCS_SEQARC_VOICE, a1, 4 /* track */, 0, 0, pan);
 }
 
 void D3D_PlaySePannedLoop(int a0, int a1, int a2) {
-    int pan = ScreenXToPan(a1 + 0x80000);
-    PlayBank2WithTrackParams(a0, 6, 0, a2, pan);
+    int pan = ScreenXToPan(a1 + D3D_SOUND_X_BIAS);
+    PlayBank2WithTrackParams(a0, 6 /* track */, 0, a2, pan);
 }
 
 int D3D_PanForX(int a) {
-    return ScreenXToPan(a + 0x80000);
+    return ScreenXToPan(a + D3D_SOUND_X_BIAS);
 }
 
 /* Slot 27: a long-branch veneer to the base. */
@@ -394,7 +409,7 @@ void dScMgD3DBase_c::CloseMenu() {
 /* Slot 29: claims the sub-screen banks before the base opens the menu. */
 void dScMgD3DBase_c::SaveScreenForMenu() {
     D3D_InitDualScreen();
-    GXS_LoadOBJPltt(sD3DSubObjPalette, 0x100, 0x100);
+    GXS_LoadOBJPltt(sD3DSubObjPalette, D3D_OBJ_PLTT_BYTES, D3D_OBJ_PLTT_BYTES);
     gOamMainScreenOnly = 0;
     mSubBgBank = GX_GetBankForSubBG();
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_32_H);

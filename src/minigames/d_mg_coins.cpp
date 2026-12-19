@@ -21,6 +21,26 @@
 #define MGCOINS_WAIT_ONE_SECOND 0x3c
 #define MGCOINS_WAIT_REFUND     0x1e
 #define MGCOINS_WAIT_PAYOUT     0x18
+#define MGCOINS_TOUCH_W         0x40 /* a tap in the top-left corner of this size (px) places a bet coin */
+#define MGCOINS_TOUCH_H         0x50
+#define MGCOINS_DELTA_PLUS_SPRITE 13 /* sMgCoinsDeltaSprites entries: the + and - signs */
+#define MGCOINS_DELTA_MINUS_SPRITE 14
+#define MGCOINS_DELTA_PLUS_COLOR 0x14 /* last argument of Mg_DrawBigNumber, per sign */
+#define MGCOINS_DELTA_MINUS_COLOR 0x28
+#define MGCOINS_DELTA_ICON_X    0x6e
+#define MGCOINS_DELTA_SIGN_X    0x80
+#define MGCOINS_DELTA_NUMBER_X  0x92
+#define MGCOINS_DELTA_Y         0x60
+#define MGCOINS_BUTTON_BLINK_BIT 0x10 /* gGlobalTimer bit that alternates the two button sprites */
+#define MGCOINS_BUTTON_X        0x14
+#define MGCOINS_BUTTON_Y        0x30
+#define MGCOINS_SPRITE_HALF     0x10 /* coins are placed this far above the screen top */
+#define MGCOINS_WAIT_LAST_RETURN 0xc
+#define MGCOINS_PAYOUT_STEP     8
+#define MGCOINS_PAYOUT_COLUMNS  5   /* payout coins are laid out 5 per row */
+#define MGCOINS_CENTER_X        0x80
+#define MGCOINS_SCORING_CREDITS 2   /* Mg_GetScoringMode: the credits are submitted as the score */
+#define MGCOINS_SPRITE_DELAY    20
 
 #include "types.h"
 #include "PlayerInput.h"
@@ -184,7 +204,7 @@ void MgCoins_Update(void) {
         if (flag) {
             int a = gTouchInfo[idx].x;
             int b = gTouchInfo[idx].y;
-            if (a < 0x40 && b < 0x50) {
+            if (a < MGCOINS_TOUCH_W && b < MGCOINS_TOUCH_H) { /* the corner of the screen that adds a bet coin */
                 MgCoins_AddBetCoin();
             }
         }
@@ -213,17 +233,17 @@ void MgCoins_DrawDelta(int arg) {
 
     if (arg >= 0) {
         int idx = GetGameLanguage();
-        r4 = 0x14;
-        gfx = sMgCoinsDeltaSprites[idx][13];
+        r4 = MGCOINS_DELTA_PLUS_COLOR;
+        gfx = sMgCoinsDeltaSprites[idx][MGCOINS_DELTA_PLUS_SPRITE];
     } else {
         int idx = GetGameLanguage();
-        r4 = 0x28;
-        gfx = sMgCoinsDeltaSprites[idx][14];
+        r4 = MGCOINS_DELTA_MINUS_COLOR;
+        gfx = sMgCoinsDeltaSprites[idx][MGCOINS_DELTA_MINUS_SPRITE];
     }
 
-    Mg_DrawCreditsIcon(0x6e, 0x60, 0, -1);
-    Mg_RenderSubSpriteMtx(gfx, 0x80, 0x60, 0);
-    Mg_DrawBigNumber(0x92, 0x60, absv, 0, -1, 2, r4);
+    Mg_DrawCreditsIcon(MGCOINS_DELTA_ICON_X, MGCOINS_DELTA_Y, 0, -1);
+    Mg_RenderSubSpriteMtx(gfx, MGCOINS_DELTA_SIGN_X, MGCOINS_DELTA_Y, 0);
+    Mg_DrawBigNumber(MGCOINS_DELTA_NUMBER_X, MGCOINS_DELTA_Y, absv, 0, -1, 2, r4);
 }
 
 /* Draw: the touch button at (0x14, 0x30) while MgCoins_Update would
@@ -233,12 +253,12 @@ void MgCoins_Draw(void) {
     int i;
     Sprite *p;
     if (sMgCoinsBetPlaced == 0 && gMgCoinsInPlay != 0) {
-        if (gGlobalTimer & 0x10) {
-            Hud_RenderSprite(sMgCoinsButtonSprites[GetGameLanguage()][0], 0x14, 0x30, -1, -1);
+        if (gGlobalTimer & MGCOINS_BUTTON_BLINK_BIT) {
+            Hud_RenderSprite(sMgCoinsButtonSprites[GetGameLanguage()][0], MGCOINS_BUTTON_X, MGCOINS_BUTTON_Y, -1, -1);
         } else {
-            Hud_RenderSprite(sMgCoinsButtonSprites[GetGameLanguage()][1], 0x14, 0x30, -1, -1);
+            Hud_RenderSprite(sMgCoinsButtonSprites[GetGameLanguage()][1], MGCOINS_BUTTON_X, MGCOINS_BUTTON_Y, -1, -1);
         }
-        Hud_RenderSprite(sMgCoinsButtonSprites[GetGameLanguage()][2], 0x14, 0x30, -1, -1);
+        Hud_RenderSprite(sMgCoinsButtonSprites[GetGameLanguage()][2], MGCOINS_BUTTON_X, MGCOINS_BUTTON_Y, -1, -1);
     }
     if (sMgCoinsDeltaShown != 0) {
         MgCoins_DrawDelta(sMgCoinsDelta);
@@ -316,8 +336,8 @@ void MgCoins_StepLaunch(void) {
     if (ApproachLinear(sMgCoinsWait, 0, 1) == 0) return;
     n = -Mg_GetTopScreenYOffset();
     idx = sMgCoinsIndex;
-    n = (n - 0x10) << 12;
-    in.x = (idx * 16 + 8) << 12;
+    n = (n - MGCOINS_SPRITE_HALF) << 12;
+    in.x = (idx * 16 + 8) << 12; /* centres of 16 px slots */
     in.y = n;
     sMgCoins[idx].Launch(&in);
     Sound::PlayBank2_2D(NCS_SE_MGM_COIN_AUTOBET);
@@ -345,7 +365,7 @@ void MgCoins_StepLaunchQuick(void) {
         if (ApproachLinear(sMgCoinsWait, 0, 1) == 0)
             return;
         {
-            int v1 = (-Mg_GetTopScreenYOffset() - 0x10) << 12;
+            int v1 = (-Mg_GetTopScreenYOffset() - MGCOINS_SPRITE_HALF) << 12;
             int v0 = (sMgCoinsIndex * 16 + 8) << 12;
             inA.x = v0;
             inA.y = v1;
@@ -363,7 +383,7 @@ void MgCoins_StepLaunchQuick(void) {
         return;
     }
     {
-        int v1 = (-Mg_GetTopScreenYOffset() - 0x10) << 12;
+        int v1 = (-Mg_GetTopScreenYOffset() - MGCOINS_SPRITE_HALF) << 12;
         int v0 = (sMgCoinsIndex * 16 + 8) << 12;
         inB.x = v0;
         inB.y = v1;
@@ -534,7 +554,7 @@ void MgCoins_StepRefund() {
         sMgCoinsLastReturned = sMgCoinsIndex;
         ApproachLinear(sMgCoinsIndex, 0, 1);
         if (ApproachLinear(sMgCoinsToStep, 0, 1) == 0) {
-            sMgCoinsWait = 0xc;
+            sMgCoinsWait = MGCOINS_WAIT_LAST_RETURN;
         }
         return;
     }
@@ -575,7 +595,7 @@ void MgCoins_StepPayoutLayout(void) {
     int delay;
     if (ApproachLinear(sMgCoinsWait, 0, 1) == 0)
         return;
-    step = 8;
+    step = MGCOINS_PAYOUT_STEP;
     n = sMgCoinsPayoutLeft;
     if (n > MGCOINS_POOL) limit = MGCOINS_POOL; else limit = n;
     if (n > MGCOINS_POOL) step >>= 1;
@@ -584,19 +604,19 @@ void MgCoins_StepPayoutLayout(void) {
         e = sMgCoins;
         delay = idx;
         do {
-            int row = idx / 5;
-            int col = idx % 5;
+            int row = idx / MGCOINS_PAYOUT_COLUMNS;
+            int col = idx % MGCOINS_PAYOUT_COLUMNS;
             cx = col << 0x10;
             rx = -(row << 0x10);
             {
                 int ret = -Mg_GetTopScreenYOffset();
-                sp.y = (ret - 0x10) << 0xc;
+                sp.y = (ret - MGCOINS_SPRITE_HALF) << 12;
             }
             sp.x = FX32_CONST(96);
             {
                 int c2 = sMgCoinsPayoutLeft;
-                if (c2 < 5)
-                    sp.x = (0x80 - ((c2 - 1) << 3)) << 0xc;
+                if (c2 < MGCOINS_PAYOUT_COLUMNS)
+                    sp.x = (MGCOINS_CENTER_X - ((c2 - 1) << 3)) << 12;
             }
             sp.x = sp.x + cx;
             sp.y = sp.y + rx;
@@ -628,12 +648,12 @@ void MgCoins_StepPayoutNext(void) {
 
     n = sMgCoinsPayoutLeft;
     if (n > 0) {
-        if (n > 0x14)
-            limit = 0x14;
+        if (n > MGCOINS_POOL)
+            limit = MGCOINS_POOL;
         else
             limit = n;
-        step = 8;
-        if (n > 0x14)
+        step = MGCOINS_PAYOUT_STEP;
+        if (n > MGCOINS_POOL)
             step >>= 1;
         /* idx counts the sprites placed; i is the next start delay */
         idx = 0;
@@ -641,17 +661,17 @@ void MgCoins_StepPayoutNext(void) {
             e = sMgCoins;
             i = idx;
             do {
-                int row = idx / 5;
-                int col = idx % 5;
+                int row = idx / MGCOINS_PAYOUT_COLUMNS;
+                int col = idx % MGCOINS_PAYOUT_COLUMNS;
                 int cx = col << 0x10;
                 int rx = -(row << 0x10);
                 int ret = -Mg_GetTopScreenYOffset();
-                sp.y = (ret - 0x10) << 0xc;
+                sp.y = (ret - MGCOINS_SPRITE_HALF) << 12;
                 sp.x = FX32_CONST(96);
                 {
                     int c2 = sMgCoinsPayoutLeft;
-                    if (c2 < 5) {
-                        sp.x = (0x80 - ((c2 - 1) << 3)) << 0xc;
+                    if (c2 < MGCOINS_PAYOUT_COLUMNS) {
+                        sp.x = (MGCOINS_CENTER_X - ((c2 - 1) << 3)) << 12;
                     }
                 }
                 sp.x = sp.x + cx;
@@ -676,7 +696,7 @@ void MgCoins_StepPayoutNext(void) {
 void MgCoins_StepPayoutFinish(void) {
     if (ApproachLinear(sMgCoinsWait, 0, 1) == 0)
         return;
-    if (Mg_GetScoringMode() == 2) {
+    if (Mg_GetScoringMode() == MGCOINS_SCORING_CREDITS) {
         dScMgBase_c *p = gMgScene;
         Mg_SubmitScore(p ? p->mCredits : 0);
     }
@@ -777,7 +797,7 @@ void Sprite::SendOff() {
         if (y < 0) y = -y;
         mStep.y = y;
     }
-    mDelay = 20;
+    mDelay = MGCOINS_SPRITE_DELAY;
     Sound::PlayBank2_2D(NCS_SE_MGM_COIN_LOST);
     mState = &Sprite::MoveThenRise;
 }
@@ -801,7 +821,7 @@ void Sprite::MoveThenRise() {
 void Sprite::Rise() {
     int g = sMgCoinRiseFrames;
     int n = -((mDelay - (g >> 1)) << 12);
-    mPos.y += FX_MUL(n / g - 0x600, 0x4000);
+    mPos.y += FX_MUL(n / g - FX32_CONST(0.375), FX32_CONST(4.0));
     if (ApproachLinear2(mDelay, 0, 1) == 0)
         return;
     ApproachLinear(gMgCoinsInPlay, 0, 1);
@@ -819,7 +839,7 @@ void Sprite::Spend() {
     mPos.x = FX32_CONST(12);
     mPos.y = FX32_CONST(12);
     mTarget.x = FX32_CONST(128);
-    mTarget.y = ((-Mg_GetTopScreenYOffset()) - 0x10) << 12;
+    mTarget.y = ((-Mg_GetTopScreenYOffset()) - MGCOINS_SPRITE_HALF) << 12;
     a.SetDiff(&mTarget, &mPos);
     b.SetScaled(&a, FX32_CONST(0.046875));
     mStep.x = b.x;
@@ -834,7 +854,7 @@ void Sprite::Spend() {
         if (y < 0) y = -y;
         mStep.y = y;
     }
-    mDelay = 20;
+    mDelay = MGCOINS_SPRITE_DELAY;
     Sound::PlayBank2_2D(NCS_SE_MGM_COIN_LOST);
     mState = &Sprite::MoveThenRiseSpent;
 }
@@ -855,7 +875,7 @@ void Sprite::MoveThenRiseSpent() {
 void Sprite::RiseSpent() {
     int g = sMgCoinRiseFrames;
     int n = -((mDelay - (g >> 1)) << 12);
-    mPos.y += FX_MUL(n / g - 0x600, 0x4000);
+    mPos.y += FX_MUL(n / g - FX32_CONST(0.375), FX32_CONST(4.0));
     if (ApproachLinear2(mDelay, 0, 1) == 0)
         return;
     ApproachLinear(gMgCoinsInPlay, 0, 1);

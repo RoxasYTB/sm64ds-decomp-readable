@@ -15,6 +15,27 @@
  */
 
 #include "dScMgJump_c.h"
+
+#define JUMP_FIRST_RANDOM_LEVEL 0xf /* from this level the layout is picked at random (never the same twice) */
+#define JUMP_NUM_RANDOM_LAYOUTS 10
+#define JUMP_LEVEL_FIFTH_HEYHO  20 /* levels from which the 5th and 6th Heyho join (the 4th joins at 15) */
+#define JUMP_LEVEL_SIXTH_HEYHO  25
+#define JUMP_BONUS_PERIOD       5
+#define JUMP_MAX_LIVES          3
+#define JUMP_MAX_HEYHOS         6
+#define JUMP_RESTORE_FRAMES     60
+#define JUMP_OBJ_PLTT_BYTES     0x80
+#define JUMP_TOP_SCREEN_Y_OFFSET 0x10
+#define JUMP_INTRO_FRAMES       120
+#define JUMP_LEVEL_BANNER_FRAME 0x77 /* mStateTimer value at which the level banner is shown */
+#define JUMP_BANNER_X           0x80
+#define JUMP_BANNER_Y           0x60
+#define JUMP_END_FRAMES         32
+#define JUMP_TALLY_X            0xe0
+#define JUMP_TALLY_Y            0x14
+#define JUMP_LIFE_X             0x6e /* x of the first life icon, then JUMP_LIFE_STEP apart */
+#define JUMP_LIFE_Y             12
+#define JUMP_LIFE_STEP          0x12
 #include "nitro/hw/registers.h"
 #include "nitro/gx/g3imm_light.h"
 #include "decl_common.h"
@@ -169,22 +190,22 @@ void dScMgJump_c::StartRound(int arg)
     else
         Jump3D_EnableInput();
 
-    if (mLevel < 0xf) {
+    if (mLevel < JUMP_FIRST_RANDOM_LEVEL) {
         idx = mLevel;
     } else {
         do {
-            idx = RAND_FX_SCALE(10);
+            idx = RAND_FX_SCALE(JUMP_NUM_RANDOM_LAYOUTS);
         } while (idx == sJumpLastPick);
         sJumpLastPick = idx;
     }
 
     Jump3D_Arrange(mLevel, idx);
 
-    if (mLevel < 0xf)
+    if (mLevel < JUMP_FIRST_RANDOM_LEVEL)
         sHeyhoCount = 3;
-    else if (mLevel < FX32_CONST(0.0048828125))
+    else if (mLevel < JUMP_LEVEL_FIFTH_HEYHO)
         sHeyhoCount = 4;
-    else if (mLevel < FX32_CONST(0.0061035156))
+    else if (mLevel < JUMP_LEVEL_SIXTH_HEYHO)
         sHeyhoCount = 5;
     else
         sHeyhoCount = 6;
@@ -197,12 +218,12 @@ void dScMgJump_c::StartRound(int arg)
 int dScMgJump_c::CanEndState(int sel)
 {
     if (sel == MG_STATE_ROUND_CLEAR) {
-        if (mLevel % 5 == 4) {
+        if (mLevel % JUMP_BONUS_PERIOD == JUMP_BONUS_PERIOD - 1) { /* every fifth level restores a lost Mario */
             if (ApproachLinear2(mStateTimer, 0, 1) != 0) {
-                if (sJump3DMariosLeft < 3) {
+                if (sJump3DMariosLeft < JUMP_MAX_LIVES) {
                     Jump3D_RestoreCount();
                     Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
-                    mStateTimer = 60;
+                    mStateTimer = JUMP_RESTORE_FRAMES;
                     return 0;
                 }
             } else {
@@ -227,7 +248,7 @@ s32 dScMgJump_c::InitResources()
     buf1 = LoadFile(sJumpNcgByLanguage[idx]);
     buf2 = LoadFile(ASSET_D_2D_MG_JUMP_NCL_BIN);
     DecompressLZ16(buf1, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(buf2, 0, 0x80);
+    GX_LoadOBJPltt(buf2, 0, JUMP_OBJ_PLTT_BYTES);
     Deallocate(buf1);
     Deallocate(buf2);
 
@@ -255,9 +276,9 @@ s32 dScMgJump_c::InitResources()
     this->mCameras[1].mFovAngle = DEG(11.25);
     Camera_UpdateMatrices(&mCameras[1]);
 
-    if (Heyho_InitPool(mHeyhos, 6) == 0)
+    if (Heyho_InitPool(mHeyhos, JUMP_MAX_HEYHOS) == 0)
         return 0;
-    if (Jump3D_InitPool(mPlayers, 3) == 0)
+    if (Jump3D_InitPool(mPlayers, JUMP_MAX_LIVES) == 0)
         return 0;
 
     if (param1 & 1) {
@@ -272,7 +293,7 @@ s32 dScMgJump_c::InitResources()
         mModel.mat4x3 = gScratchMtx;
         return 0;
     }
-    Mg_SetTopScreenYOffset(0x10);
+    Mg_SetTopScreenYOffset(JUMP_TOP_SCREEN_Y_OFFSET);
     StartRound(-1);
     return 1;
 }
@@ -284,9 +305,9 @@ s32 dScMgJump_c::InitResources()
  * This one arms the countdown; its only caller is StartRound. */
 void dScMgJump_c::BeginIntro()
 {
-    mStateTimer = 120;
+    mStateTimer = JUMP_INTRO_FRAMES;
     mAccum = 0;
-    mAccumStep = 0x4000;
+    mAccumStep = DEG(90);
     mState = &dScMgJump_c::State_Intro;
 }
 
@@ -307,8 +328,8 @@ void dScMgJump_c::State_Intro()
         }
         Jump3D_StartRoundLayout();
         BeginPlay();
-    } else if (left == 0x77) {
-        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, MG_BANNER_STYLE_AUTO);
+    } else if (left == JUMP_LEVEL_BANNER_FRAME) {
+        Mg_ShowBanner(MG_BANNER_LEVEL, JUMP_BANNER_X, JUMP_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
     }
     Heyho_SeparateAll();
 }
@@ -321,8 +342,8 @@ void dScMgJump_c::BeginPlay()
 void dScMgJump_c::State_Play()
 {
     mAccum += mAccumStep >> 12;
-    if (mAccum > 0x1000) {
-        mAccum -= 0x1000;
+    if (mAccum > FX32_CONST(1.0)) {
+        mAccum -= FX32_CONST(1.0);
     }
     Heyho_SeparateAll();
     Jump3D_UpdateAll();
@@ -337,14 +358,14 @@ void dScMgJump_c::State_Play()
 
 void dScMgJump_c::BeginEnd()
 {
-    mStateTimer = 32;
+    mStateTimer = JUMP_END_FRAMES;
     mState = &dScMgJump_c::State_End;
 }
 
 void dScMgJump_c::State_End() {
     mAccum += mAccumStep >> 12;
-    if (mAccum > 0x1000) {
-        mAccum -= 0x1000;
+    if (mAccum > FX32_CONST(1.0)) {
+        mAccum -= FX32_CONST(1.0);
     }
     Heyho_SeparateAll();
     Jump3D_UpdateAll();
@@ -387,7 +408,7 @@ static inline int AllMariosRisenOut() {
 void dScMgJump_c::State_Final()
 {
   mAccum += mAccumStep >> 12;
-  mAccumStep += 0x600;
+  mAccumStep += DEG(8.4375) /* the spin accelerates by this angle each frame */;
   Jump3D_UpdateAll();
   if (!AllMariosRisenOut())
       return;
@@ -431,18 +452,18 @@ s32 dScMgJump_c::Render()
         int y;
         int i;
 
-        DrawScoreTally(0xe0, 0x14, 1);
+        DrawScoreTally(JUMP_TALLY_X, JUMP_TALLY_Y, 1);
 
         count = sJump3DMariosLeft;
-        y = 0x6e;
-        for (i = 0; i < 3; i++) {
+        y = JUMP_LIFE_X;
+        for (i = 0; i < JUMP_MAX_LIVES; i++) {
             if (i >= count) {
                 int idx = GetGameLanguage();
-                DrawOamSprite(sJumpTextSpritesByLanguage[idx][1], y, 12, 0);
+                DrawOamSprite(sJumpTextSpritesByLanguage[idx][1], y, JUMP_LIFE_Y, 0);
             } else {
-                RenderOamMainScreen(sJumpLifeIconSprite, y, 12, -1, -1);
+                RenderOamMainScreen(sJumpLifeIconSprite, y, JUMP_LIFE_Y, -1, -1);
             }
-            y += 0x12;
+            y += JUMP_LIFE_STEP;
         }
     }
 
