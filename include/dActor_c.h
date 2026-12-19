@@ -446,6 +446,17 @@ typedef char dActor_c_size_must_be_0xd4[sizeof(struct dActor_c) == 0xd4 ? 1 : -1
 #define ACTOR_FLAG_CARRIED    0x4000    /* lifted: follows the carrier's hands */
 #define ACTOR_FLAG_SPAT_OUT   0x80000   /* let out of Yoshi's mouth */
 
+/* mFlags bits of the clip test (see the table at mFlags): the first two and the
+ * last are authored by the profile, the three in between are written by BeforeBehavior
+ * and BeforeRender. */
+#define ACTOR_MFLAG_CLIP_BEHAVIOR 0x1 /* run the clip test; when off screen, skip behaviour */
+#define ACTOR_MFLAG_CLIP_RENDER   0x2 /* run the clip test; when off screen, skip render */
+#define ACTOR_MFLAG_OFF_SCREEN    0x8
+#define ACTOR_MFLAG_BEYOND_FAR    0x10 /* past mFarDistance (also kills the drop shadow) */
+#define ACTOR_MFLAG_AREA_HIDDEN   0x20 /* its area is not showing */
+#define ACTOR_MFLAG_NOT_VISIBLE   (ACTOR_MFLAG_OFF_SCREEN | ACTOR_MFLAG_BEYOND_FAR | ACTOR_MFLAG_AREA_HIDDEN) /* AfterInitResources seeds all three */
+#define ACTOR_MFLAG_NO_FORCE_THINK 0x10000 /* defeat the global force-think override while invisible */
+
 /* OnYoshiTryEat's answer: what Yoshi's tongue does with the actor. */
 #define YOSHI_EAT_NONE     0   /* not eatable */
 #define YOSHI_EAT_PLAYER   1   /* another player (or daBttBk_c): St_Swallow, then St_YoshiPower */
