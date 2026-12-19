@@ -37,6 +37,8 @@ enum d_a_jgm_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+#define JGM_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define JGM_NUM_ANIM_FILES 2
 #define JGM_NUM_TEX_SEQ_FILES 2
@@ -530,7 +532,7 @@ void daJgm_c::HandlePlayerCollision()
 
     {
         Vector3 v = mPos;
-        player->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+        player->Hurt(v, JGM_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -611,7 +613,7 @@ void daJgm_c::UpdateHoverBob()
 
 int daJgm_c::OnAimedAtWithEgg()
 {
-    return 245760;
+    return FX32_CONST(60);
 }
 
 ModelFile gJugemModelFile(ASSET_JUGEM_BMD);

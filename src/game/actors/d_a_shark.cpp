@@ -36,6 +36,8 @@ enum daShark_c_AssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x03
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+#define SHARK_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define SHARK_PATH_ID_PARAM_MASK 0xff
 
@@ -118,7 +120,7 @@ void daShark_c::CheckPlayerHit() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    ((daPly_c *)hit)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c *)hit)->Hurt(pos, SHARK_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Swim per-frame: the swim sound at the clip's first frame, the clip, then

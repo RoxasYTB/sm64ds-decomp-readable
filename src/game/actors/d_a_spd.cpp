@@ -670,7 +670,7 @@ void daSpd_c::TryLeapAtPlayer() {
 /* Vtable slot 29. Ignores `this` and returns a constant. */
 
 int daSpd_c::OnAimedAtWithEgg() {
-    return 204800;
+    return FX32_CONST(50);
 }
 
 /* Vtable slot 18. First non-inline virtual, so this is the key function:

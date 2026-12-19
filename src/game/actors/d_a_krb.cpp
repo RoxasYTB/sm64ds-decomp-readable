@@ -1418,10 +1418,10 @@ void daKrb_c::ActWalk() {
 int daKrb_c::OnAimedAtWithEgg()
 {
     if (IsActorID(this, ACTOR_KURIBO))
-        return 0x41000;
+        return FX32_CONST(65);
     if (IsActorID(this, ACTOR_KURIBO_L))
-        return 0x96000;
-    return 0x14000;
+        return FX32_CONST(150);
+    return FX32_CONST(20);
 }
 
 /* Yoshi turns the Goomba into an egg. A Goomba with a cap (mCapId < 6) or

@@ -29,6 +29,9 @@
 #include "Sublevel.h"
 #include "enemy_death_ids.h"
 
+#define MENBO_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define MENBO_EXTRA_COIN_COUNT 2  /* mExtraCoinCount: SpawnCoin drops this plus one coins */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define MENBO_ST_PATROL_MAIN_TURN_TIMER_FRAMES 10
 #define MENBO_ST_PATROL_MAIN_SPEED_HOLD_TIMER_FRAMES 30
@@ -233,7 +236,7 @@ void daMenbo_c::HandleContact() {
     hurt.x = mPos.x;
     hurt.y = mPos.y;
     hurt.z = mPos.z;
-    ((daPly_c *)p)->Hurt(hurt, 2, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c *)p)->Hurt(hurt, MENBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Ground probe. Mode 2 on course 0x12 skips it and only spawns ripples.
@@ -745,7 +748,7 @@ int daMenbo_c::InitResources()
     mWithMeshClsn.SetNoUpdatePosYFlag();
 
     mCoinType = ENEMY_COIN_PLAIN;
-    mExtraCoinCount = 2;
+    mExtraCoinCount = MENBO_EXTRA_COIN_COUNT;
     mVertAccel = -FX32_CONST(3);
 
     if (IsGameMode(2) && gCurrentSublevel == SUBLEVEL_WATER_LAND) {
@@ -808,7 +811,7 @@ int daMenbo_c::InitResources()
 /* How far Yoshi's aim leads this target. */
 s32 daMenbo_c::OnAimedAtWithEgg()
 {
-    return 0x20000;
+    return FX32_CONST(32);
 }
 
 void daMenbo_c::OnTurnIntoEgg(daPly_c &player) {

@@ -58,6 +58,8 @@ enum daSanbo_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+#define SANBO_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define SANBO_ENTER_MEGA_KILL_TIMER_FRAMES 45
 
@@ -644,13 +646,13 @@ void daSanbo_c::HandleAttacks() {
                         vv1.x = mPos.x;
                         vv1.y = mPos.y;
                         vv1.z = mPos.z;
-                        player->Hurt(vv1, 2, FX32_CONST(12), 1, 0, 1);
+                        player->Hurt(vv1, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     }
                 } else if (mSpeed.y == 0 && prev->mSpeed.y == 0) {
                     vv2.x = mPos.x;
                     vv2.y = mPos.y;
                     vv2.z = mPos.z;
-                    player->Hurt(vv2, 2, FX32_CONST(12), 1, 0, 1);
+                    player->Hurt(vv2, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             } else if (state == 1) {
                 if (mPrevSegment == 0) {
@@ -658,19 +660,19 @@ void daSanbo_c::HandleAttacks() {
                         vv3.x = mPos.x;
                         vv3.y = mPos.y;
                         vv3.z = mPos.z;
-                        player->Hurt(vv3, 2, FX32_CONST(12), 1, 0, 1);
+                        player->Hurt(vv3, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     }
                 } else if (mWithMeshClsn.IsOnGround() != 0 && mPrevSegment->mSpeed.y == 0) {
                     vv4.x = mPos.x;
                     vv4.y = mPos.y;
                     vv4.z = mPos.z;
-                    player->Hurt(vv4, 2, FX32_CONST(12), 1, 0, 1);
+                    player->Hurt(vv4, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             } else {
                 vv5.x = mPos.x;
                 vv5.y = mPos.y;
                 vv5.z = mPos.z;
-                player->Hurt(vv5, 2, FX32_CONST(12), 1, 0, 1);
+                player->Hurt(vv5, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
             }
         }
     }
@@ -764,7 +766,7 @@ daSanbo_c *daSanbo_c::GetHead() {
 /* Constant height used by the segment particles and the head's shadow. */
 int daSanbo_c::OnAimedAtWithEgg()
 {
-    return 245760;
+    return FX32_CONST(60);
 }
 
 /* Returns a constant. The body ignores `this`. */

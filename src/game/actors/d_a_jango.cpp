@@ -201,7 +201,7 @@ daJango_c *daJango_c_classInit() {
    Returns the constant 458752 (0x70000, which is 112.0 if read as fx32) and
    does nothing else. */
 s32 daJango_c::OnAimedAtWithEgg() {
-    return 458752;
+    return FX32_CONST(112);
 }
 
 /* Loads the model and the three animations, decodes the spawn parameter, sets

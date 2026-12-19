@@ -25,6 +25,8 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+#define PKN_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define PKN_NUM_ANIM_FILES 6
 #define PKN_NUM_POSE_BONES 5
@@ -386,7 +388,7 @@ void daPkn_c::StateBite()
                     pos1.x = mPos.x;
                     pos1.y = mPos.y;
                     pos1.z = mPos.z;
-                    ((daPly_c *)actor)->Hurt(pos1, 3, FX32_CONST(12), 1, 0, 1);
+                    ((daPly_c *)actor)->Hurt(pos1, PKN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     return;
                 }
                 if ((flags & DCC_FIRE) == 0)
@@ -451,7 +453,7 @@ void daPkn_c::StateBite()
     pos2.x = mPos.x;
     pos2.y = mPos.y;
     pos2.z = mPos.z;
-    ((daPly_c *)actor)->Hurt(pos2, 3, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c *)actor)->Hurt(pos2, PKN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -638,7 +640,7 @@ int daPkn_c::CheckHits()
                     v.x = mPos.x;
                     v.y = mPos.y;
                     v.z = mPos.z;
-                    actor->Hurt(v, 3, FX32_CONST(12), 1, 0, 1);
+                    actor->Hurt(v, PKN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
                     mAnmModel.SetFlags(ANIM_PLAY_ONCE);
                     mState = STATE_WAKE;
@@ -763,7 +765,7 @@ void daPkn_c::UpdatePose()
 /* Vtable slot 29. */
 s32 daPkn_c::OnAimedAtWithEgg()
 {
-    return 0x46000;
+    return FX32_CONST(70);
 }
 
 /* -------------------------------------------------------------------------- */

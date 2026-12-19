@@ -55,6 +55,8 @@ enum daObjShell_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+#define OBJ_SHELL_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_SHELL_BEHAVIOR_SHUT_TIMER_FRAMES 10
 #define OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT 150
@@ -179,7 +181,7 @@ int daObjShell_c::Behavior() {
             int isPlayer = touched->actorID == ACTOR_PLAYER;
             if (isPlayer != 0) {
                 Vector3 hurtFrom = mPos;
-                touched->Hurt(hurtFrom, 2, FX32_CONST(12), 1, 0, 1);
+                touched->Hurt(hurtFrom, OBJ_SHELL_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
             }
         }
     }

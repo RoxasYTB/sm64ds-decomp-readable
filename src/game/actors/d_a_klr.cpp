@@ -33,6 +33,8 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+#define KLR_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KLR_STATE_SHOT_DOWN_STATE_TIMER_FRAMES_LIMIT 90
 
@@ -121,7 +123,7 @@ s32 daKlr_c::Behavior() {
                         pos.x = mPos.x;
                         pos.y = mPos.y;
                         pos.z = mPos.z;
-                        ((daPly_c *)o)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
+                        ((daPly_c *)o)->Hurt(pos, KLR_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                         mState = STATE_SHOT_DOWN;
                         Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, mCamSpacePos);
                     }

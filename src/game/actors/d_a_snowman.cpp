@@ -48,6 +48,9 @@ enum daSnowman_c_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define SNOWMAN_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define SNOWMAN_EXTRA_COIN_COUNT 2  /* mExtraCoinCount: SpawnCoin drops this plus one coins */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define SNOWMAN_ROTATE_TOWARD_PLAYER_TIMER_FRAMES_LIMIT 40
 #define SNOWMAN_STATE_MELT_EXECUTE_STATE_TIMER_FRAMES 20
@@ -295,7 +298,7 @@ void daSnowman_c::CheckAttacks() {
         if (hit == 0) {
             Vector3 hv;
             hv = this->mPos;
-            found->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
+            found->Hurt(hv, SNOWMAN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
         }
     }
     if (hit != 1) return;
@@ -980,7 +983,7 @@ int daSnowman_c::InitResources()
     mWithMeshClsn.Init(this, FX32_CONST(20), FX32_CONST(15), 0, 0);
 
     mCoinType = ENEMY_COIN_PLAIN;
-    mExtraCoinCount = 2;
+    mExtraCoinCount = SNOWMAN_EXTRA_COIN_COUNT;
 
     if (mType == 0) {
         PathPtr pp;
@@ -1009,7 +1012,7 @@ int daSnowman_c::InitResources()
 
 /* Slot 29. Callers add this to the actor's Y before the egg-aim particles. */
 s32 daSnowman_c::OnAimedAtWithEgg() {
-    return 0x98000;
+    return FX32_CONST(152);
 }
 
 daSnowman_c *daSnowman_c_classInit() {

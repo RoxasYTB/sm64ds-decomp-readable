@@ -31,6 +31,8 @@ enum d_a_propeller_heyho_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+#define PROPELLER_HEYHO_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES_LIMIT 20
 #define PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES 20
@@ -945,7 +947,7 @@ void daPropeller_Heyho_c::HandleContact() {
         v.x = this->mPos.x;
         v.y = this->mPos.y;
         v.z = this->mPos.z;
-        hitPlayer->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+        hitPlayer->Hurt(v, PROPELLER_HEYHO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
     if (this->mHitDuringAttack != 0)
         return;

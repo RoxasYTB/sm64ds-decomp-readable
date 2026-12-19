@@ -43,6 +43,8 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+#define TGZ_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define TGZ_ST_KNOCKED_AWAY_INIT_ACTION_TIMER_FRAMES 45
 #define TGZ_INIT_RESOURCES_DESPAWN_TIMER_FRAMES 44
@@ -124,7 +126,7 @@ int daTgz_c::OnYoshiTryEat()
 /* Vtable slot 29: the height an egg aims at (30.0). */
 int daTgz_c::OnAimedAtWithEgg()
 {
-    return 122880;
+    return FX32_CONST(30);
 }
 
 /* Until one is found, probe for a water surface below the Spiny and cache
@@ -270,7 +272,7 @@ void daTgz_c::HandlePlayerCollision() {
         v.x = this->mPos.x;
         v.y = this->mPos.y;
         v.z = this->mPos.z;
-        player->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+        player->Hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -313,7 +315,7 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
     v.x = this->mPos.x;
     v.y = this->mPos.y;
     v.z = this->mPos.z;
-    player->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+    player->Hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Tumble matrix: translate to pos>>3, up by the egg-aim height, rotate, then

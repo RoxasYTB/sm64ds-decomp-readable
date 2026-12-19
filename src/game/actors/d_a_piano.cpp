@@ -29,6 +29,8 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+#define PIANO_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define PIANO_NUM_CYLINDER_CLSN 2
 
@@ -261,7 +263,7 @@ void daPiano_c::StateAttack() {
                 /* The actor profile is PLAYER before the daPly_c-specific call. */
                 if (IsPlayerActor(victim)) {
                     hurtPos = this->mPos;
-                    victim->Hurt(hurtPos, 3, FX32_CONST(12), 1, 0, 1);
+                    victim->Hurt(hurtPos, PIANO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             }
         }

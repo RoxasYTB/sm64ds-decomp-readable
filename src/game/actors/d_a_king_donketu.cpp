@@ -1895,7 +1895,7 @@ int daKing_Donketu_c::InitResources()
 
 s32 daKing_Donketu_c::OnAimedAtWithEgg()
 {
-    return 0x64000;
+    return FX32_CONST(100);
 }
 
 /* Construct the KING_DONKETU actor and its members in declaration order. */

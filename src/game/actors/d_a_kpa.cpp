@@ -97,6 +97,8 @@ enum daKpa_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define KPA_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KPA_ACT_COOLDOWN_TIMER_FRAMES_LIMIT 30
 #define KPA_ACT_THROWN_TIMER_FRAMES_LIMIT 2
@@ -2605,7 +2607,7 @@ void daKpa_c::FreeUpdate() {
                 v.x = this->mPos.x;
                 v.y = this->mPos.y;
                 v.z = this->mPos.z;
-                f->Hurt(v, 2, FX32_CONST(8), 1, 0, 1);
+                f->Hurt(v, KPA_HURT_DAMAGE, FX32_CONST(8), 1, 0, 1);
             }
         }
     }

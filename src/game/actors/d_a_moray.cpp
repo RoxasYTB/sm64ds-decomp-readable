@@ -48,6 +48,8 @@ enum daMoray_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 
+#define MORAY_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define MORAY_NUM_SEGMENT_POS 7
 #define MORAY_NUM_SEGMENT_ANGLE 7
@@ -239,7 +241,7 @@ void daMoray_c::UpdateHitCylinders() {
     hv.x = this->mPos.x;
     hv.y = this->mPos.y;
     hv.z = this->mPos.z;
-    ((daPly_c *)p)->Hurt(hv, 3, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c *)p)->Hurt(hv, MORAY_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Retreat execute. When the timer set by the retreat init runs out, stops,
