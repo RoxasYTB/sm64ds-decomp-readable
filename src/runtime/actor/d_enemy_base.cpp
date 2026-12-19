@@ -543,8 +543,8 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
                 mPos.y += FX32_CONST(50);
                 {
                     u16 ang = mEatingPlayer->mAngle.y;
-                    mPos.x += FX_MUL(FX_SinIdx(ang >> 4), 0x32000);
-                    mPos.z += FX_MUL(FX_CosIdx(ang >> 4), 0x32000);
+                    mPos.x += FX_MUL(FX_SinIdx(ang >> 4), FX32_CONST(50));
+                    mPos.z += FX_MUL(FX_CosIdx(ang >> 4), FX32_CONST(50));
                 }
                 {
                     Vector3_16 *p = &mEatingPlayer->mAngle;
