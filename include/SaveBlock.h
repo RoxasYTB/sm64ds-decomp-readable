@@ -9,6 +9,19 @@
  * include it renumbers that TU's `@NNN` locals. */
 #ifndef SAVEBLOCK_H
 #define SAVEBLOCK_H
+
+#define FILE_SAVE_DATA_SIZE     0x44  /* sizeof(FileSaveData) */
+#define MINIGAME_SAVE_DATA_SIZE 0x2e4 /* sizeof(MinigameSaveData) */
+#define SAVE_SLOT_MINIGAMES     3     /* the cart slot after the three files */
+#define SAVE_MAGIC_FILE         0x30303038 /* "8000" */
+#define SAVE_MAGIC_MINIGAMES    0x30303035 /* "5000" */
+#define SAVE_CHAR_YOSHI         3     /* mCharacter: a new file starts as Yoshi, who has no cap */
+#define FILE_FLAGS2_YOSHI       0x08  /* flags2 bit 3: Yoshi unlocked from the start */
+#define FILE_FLAGS2_GLOWING_RABBIT_0 0x100000 /* bits 20..27, one per glowing rabbit */
+#define NUM_GLOWING_RABBITS     8
+#define NUM_MINIGAME_RABBITS    28
+#define SAVE_NUM_COURSES        0x1e  /* stars[] */
+#define SAVE_STAR_BITS          8     /* per course byte */
 #include "types.h"
 
 /* fwd */
