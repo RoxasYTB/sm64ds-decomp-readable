@@ -60,6 +60,11 @@
 /* The commands the menu passes DSMT_MenuCallback. A sound item is the menu's
    order (DSMT_UpdateBootArgs): item 0 is sound mode 2, item 1 mode 0, item 2
    mode 1. */
+#define DSMT_FILE_2                 2 /* the third save file */
+#define DSMT_SOUND_GROUP            2
+#define DSMT_STATUS_SOFT_RESET      1 /* gDsmtBootArgs.status: set after a soft reset */
+#define DSMT_STATUS_EXITED          2 /* set when the scene is torn down */
+#define DSMT_NUM_CHARACTERS         3 /* Mario, Luigi and Wario */
 #define DSMT_CMD_SOUND_ITEM_0       1
 #define DSMT_CMD_SOUND_ITEM_1       2
 #define DSMT_CMD_SOUND_ITEM_2       3
@@ -173,11 +178,11 @@ u8 DSMT_MenuCallback(s32 command) {
     u8 failed = 0;
 
     if (command == DSMT_CMD_SOUND_ITEM_0) {
-        SetSoundMode(2);
+        SetSoundMode(2); // item 0 is sound mode 2: the items are ordered differently from the modes
     } else if (command == DSMT_CMD_SOUND_ITEM_1) {
-        SetSoundMode(0);
+        SetSoundMode(0); // item 1 is mode 0
     } else if (command == DSMT_CMD_SOUND_ITEM_2) {
-        SetSoundMode(1);
+        SetSoundMode(1); // item 2 is mode 1
     } else if (command == DSMT_CMD_BACKLIGHT_ON) {
         TurnBacklightOn();
     } else if (command == DSMT_CMD_BACKLIGHT_OFF) {
@@ -189,8 +194,8 @@ u8 DSMT_MenuCallback(s32 command) {
         SaveData::EraseSaveFile(1, (char *)DSMT_GetFileBuffer(1));
         CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
     } else if (command == DSMT_CMD_ERASE_FILE_2) {
-        SaveData::EraseSaveFile(2, (char *)DSMT_GetFileBuffer(2));
-        CopyFileSaveData(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
+        SaveData::EraseSaveFile(DSMT_FILE_2, (char *)DSMT_GetFileBuffer(DSMT_FILE_2));
+        CopyFileSaveData(DSMT_FILE_2, DSMT_GetFileBuffer(DSMT_FILE_2), -1, &gSaveBlock.file);
     } else if (command == DSMT_CMD_COPY_FILE_0_TO_1) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(0);
         if (CopyFileSaveData(0, fileBuffer, 1, DSMT_GetFileBuffer(1)) == 0)
@@ -198,9 +203,9 @@ u8 DSMT_MenuCallback(s32 command) {
         CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
     } else if (command == DSMT_CMD_COPY_FILE_0_TO_2) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(0);
-        if (CopyFileSaveData(0, fileBuffer, 2, DSMT_GetFileBuffer(2)) == 0)
+        if (CopyFileSaveData(0, fileBuffer, DSMT_FILE_2, DSMT_GetFileBuffer(DSMT_FILE_2)) == 0)
             failed = 1;
-        CopyFileSaveData(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
+        CopyFileSaveData(DSMT_FILE_2, DSMT_GetFileBuffer(DSMT_FILE_2), -1, &gSaveBlock.file);
     } else if (command == DSMT_CMD_COPY_FILE_1_TO_0) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(1);
         if (CopyFileSaveData(1, fileBuffer, 0, DSMT_GetFileBuffer(0)) == 0)
@@ -208,17 +213,17 @@ u8 DSMT_MenuCallback(s32 command) {
         CopyFileSaveData(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
     } else if (command == DSMT_CMD_COPY_FILE_1_TO_2) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(1);
-        if (CopyFileSaveData(1, fileBuffer, 2, DSMT_GetFileBuffer(2)) == 0)
+        if (CopyFileSaveData(1, fileBuffer, DSMT_FILE_2, DSMT_GetFileBuffer(DSMT_FILE_2)) == 0)
             failed = 1;
-        CopyFileSaveData(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
+        CopyFileSaveData(DSMT_FILE_2, DSMT_GetFileBuffer(DSMT_FILE_2), -1, &gSaveBlock.file);
     } else if (command == DSMT_CMD_COPY_FILE_2_TO_0) {
-        FileSaveData *fileBuffer = DSMT_GetFileBuffer(2);
-        if (CopyFileSaveData(2, fileBuffer, 0, DSMT_GetFileBuffer(0)) == 0)
+        FileSaveData *fileBuffer = DSMT_GetFileBuffer(DSMT_FILE_2);
+        if (CopyFileSaveData(DSMT_FILE_2, fileBuffer, 0, DSMT_GetFileBuffer(0)) == 0)
             failed = 1;
         CopyFileSaveData(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
     } else if (command == DSMT_CMD_COPY_FILE_2_TO_1) {
-        FileSaveData *fileBuffer = DSMT_GetFileBuffer(2);
-        if (CopyFileSaveData(2, fileBuffer, 1, DSMT_GetFileBuffer(1)) == 0)
+        FileSaveData *fileBuffer = DSMT_GetFileBuffer(DSMT_FILE_2);
+        if (CopyFileSaveData(DSMT_FILE_2, fileBuffer, 1, DSMT_GetFileBuffer(1)) == 0)
             failed = 1;
         CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
     } else if (command == DSMT_CMD_TITLE_MUSIC) {
@@ -257,7 +262,7 @@ u8 DSMT_MenuCallback(s32 command) {
 /* InitResources (key function): engines on, graph callback registered, session seeded. */
 s32 dScDSMT_c::InitResources() {
     if (gSoftResetPending != 0)
-        gDsmtBootArgs.status = 1;
+        gDsmtBootArgs.status = DSMT_STATUS_SOFT_RESET;
 
     ClearSoftReset();
     UnloadArchives();
@@ -280,7 +285,7 @@ s32 dScDSMT_c::InitResources() {
     sPendingMusicId = -1;
     sDsmtMenuHooks.StartMenu(&gDsmtBootArgs);
     Menu_Update(0, 0, 0, 0, 0);
-    Sound::LoadInitialGroup(2);
+    Sound::LoadInitialGroup(DSMT_SOUND_GROUP);
     return 1;
 }
 
@@ -289,7 +294,7 @@ s32 dScDSMT_c::CleanupResources() {
     gGraphCallback = 0;
     dScene_c::SetAndStopColorFader();
     gDsmtBootArgs.bootFlags = Menu_Shutdown();
-    gDsmtBootArgs.status = 2;
+    gDsmtBootArgs.status = DSMT_STATUS_EXITED;
     Sound::UnsetPlayerVoiceGroup();
     ::operator delete[](gDsmtSaveFiles);
     gDsmtSaveFiles = 0;
@@ -311,12 +316,12 @@ s32 dScDSMT_c::Behavior() {
                                      Link_GetPlayerKeys(GetLocalPlayerId()));
     }
 
-    if ((unsigned int)(result - DSMT_RESULT_START_FILE_0) <= 2) {
+    if ((unsigned int)(result - DSMT_RESULT_START_FILE_0) <= DSMT_FILE_2) {
         int saveSlot = 0;
         if (result == DSMT_RESULT_START_FILE_1) {
             saveSlot = 1;
         } else if (result == DSMT_RESULT_START_FILE_2) {
-            saveSlot = 2;
+            saveSlot = DSMT_FILE_2;
         }
         CopyFileSaveData(saveSlot, gDsmtSaveFiles + saveSlot, -1, &gSaveBlock.file);
         StartFile(SUBLEVEL_MAIN_CASTLE, 0);
@@ -361,16 +366,16 @@ void DSMT_UpdateBootArgs(u32 saveSlot) {
     if (GetSoundMode() == 0) {
         gDsmtBootArgs.soundModeItem = 1;
     } else if (GetSoundMode() == 1) {
-        gDsmtBootArgs.soundModeItem = 2;
-    } else if (GetSoundMode() == 2) {
+        gDsmtBootArgs.soundModeItem = 2; // mode 1 is item 2
+    } else if (GetSoundMode() == 2) { // mode 2 is item 0
         gDsmtBootArgs.soundModeItem = 0;
     }
 
     gDsmtBootArgs.backlightOn = gBacklightEnabled;
     gDsmtBootArgsFileUsed[saveSlot] = (gSaveBlock.file.flags1 & FILE_FLAGS1_SAVED) != 0;
 
-    highestUnlockedPlusOne = 3;
-    character = 2;
+    highestUnlockedPlusOne = DSMT_NUM_CHARACTERS;
+    character = DSMT_NUM_CHARACTERS - 1;
     do {
         if (SaveData::IsCharacterUnlocked(character))
             break;
@@ -385,7 +390,7 @@ void DSMT_UpdateBootArgs(u32 saveSlot) {
         gDsmtBootArgs.coinRecords[saveSlot][course] = SaveData::GetCoinRecord(course);
     }
 
-    gDsmtBootArgsLevel1dStars[saveSlot] = CountStarsCollectedInLevelToDisplay(0x1d);
+    gDsmtBootArgsLevel1dStars[saveSlot] = CountStarsCollectedInLevelToDisplay(0x1d); // the stars of level 0x1d, kept apart from the main courses
 }
 
 /* Arm the deferred music change Behavior commits. Declines if one is pending. */
