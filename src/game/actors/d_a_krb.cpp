@@ -411,8 +411,8 @@ void daKrb_c::CheckGroundSurface() {
     dBgPi floor(*mWithMeshClsn.GetFloorResult());
     int surfaceType = floor.surface.clps.GetSurfaceType();
     if ((floor.surface.clps.GetSoundType() == 8 &&
-         (surfaceType == 6 || surfaceType == 7 || surfaceType == 8 || surfaceType == 9)) ||
-        surfaceType == 0x13 || surfaceType == 1 || surfaceType == 4 || surfaceType == 5) {
+         (surfaceType == SURFACE_TYPE_QUICKSAND_SHALLOW || surfaceType == SURFACE_TYPE_QUICKSAND_MEDIUM || surfaceType == SURFACE_TYPE_QUICKSAND_DEEP || surfaceType == SURFACE_TYPE_QUICKSAND_SINK)) ||
+        surfaceType == SURFACE_TYPE_WIND || surfaceType == SURFACE_TYPE_LAVA || surfaceType == SURFACE_TYPE_DEATH_PIT || surfaceType == SURFACE_TYPE_SAFE_PIT) {
         SpawnCoin();
         RemoveSelf();
         if ((mCapId & 0xf) < 6 || mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {

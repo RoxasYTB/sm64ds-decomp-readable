@@ -2035,12 +2035,12 @@ void daStar_c::OnBounceLand() {
         mSpeed.y = FX32_CONST(23);
     }
     r = mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType();
-    if (r == 1 || r == 9) {
+    if (r == SURFACE_TYPE_LAVA || r == SURFACE_TYPE_QUICKSAND_SINK) {
         w = mSafePos;
         AimArcTo(&w, 0xc8000);
         return;
     }
-    if (r == 4 || r == 5) {
+    if (r == SURFACE_TYPE_DEATH_PIT || r == SURFACE_TYPE_SAFE_PIT) {
         ReturnToHome();
         return;
     }

@@ -858,16 +858,16 @@ int daObjBlockS_c::UpdateFloorContact() {
 
     fr = mWithMeshClsn.GetFloorResult();
     switch (fr->surface.clps.GetSurfaceType()) {
-    case 6:
+    case SURFACE_TYPE_QUICKSAND_SHALLOW:
         mClsnYOffsetTarget = FX32_CONST(30);
         break;
-    case 7:
+    case SURFACE_TYPE_QUICKSAND_MEDIUM:
         mClsnYOffsetTarget = FX32_CONST(45);
         break;
-    case 8:
+    case SURFACE_TYPE_QUICKSAND_DEEP:
         mClsnYOffsetTarget = FX32_CONST(60);
         break;
-    case 9:
+    case SURFACE_TYPE_QUICKSAND_SINK:
         mClsnYOffsetTarget = FX32_CONST(100);
         if (mClsnYOffsetTarget == mClsnYOffset) {
             SetState(STATE_BROKEN);

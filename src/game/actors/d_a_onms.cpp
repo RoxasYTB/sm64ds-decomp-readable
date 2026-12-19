@@ -205,7 +205,7 @@ void daOnms_c::StateKnocked()
        hoisted-address probe differed by 13 words. */
     dBgPi *floor = mWithMeshClsn.GetFloorResult();
 
-    if (floor->surface.clps.GetSurfaceType() == 9) {
+    if (floor->surface.clps.GetSurfaceType() == SURFACE_TYPE_QUICKSAND_SINK) {
         mMoveDir = kDirSink;
         mHorzSpeed = 0;
         mSpeed.y = 0;

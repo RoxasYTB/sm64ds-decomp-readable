@@ -137,7 +137,7 @@ int daObjC1Hikari_c::Behavior() {
                     hv = *op;
                     if (AngleDiff(Vec3_HorzAngle(&mPos, &hv), mAngle.y) < 0x4000) {
                         daPly_c *player = static_cast<daPly_c *>(o);
-                        if (player->mSurfaceType == 0xd) {
+                        if (player->mSurfaceType == SURFACE_TYPE_LIGHT_BEAM) {
                             if (player->StartTalk(*this, false)) {
                                 mTalkPlayer = player;
                                 mSoundTimers[0] = 0;

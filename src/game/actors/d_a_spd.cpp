@@ -452,7 +452,7 @@ int daSpd_c::St_Spit_Main() {
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
     mAngle.x = mAngle.x + 0x1000;
     if (mWithMeshClsn.JustHitGround()) {
-        if (mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType() == 4) {
+        if (mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType() == SURFACE_TYPE_DEATH_PIT) {
             KillWithCoins();
         } else {
             mSpeed.y = (mSpeed.y * -0x3c) / 0x64;

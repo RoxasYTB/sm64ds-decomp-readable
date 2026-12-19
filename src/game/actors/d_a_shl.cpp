@@ -473,7 +473,7 @@ void daShl_c::UpdateRideTrail() {
                 mSoundHandle = Sound::PlayLong(mSoundHandle, 0, mSoundID, mCamSpacePos, 0);
                 return;
             }
-            if (ground.surface.clps.GetSurfaceType() == 1) {
+            if (ground.surface.clps.GetSurfaceType() == SURFACE_TYPE_LAVA) {
                 if (ground.surface.clps.GetSoundType() == 7) {
                     trail.y = ground.clsnY + FX32_CONST(60);
                     mParticleHandle_3d4 = 0;
