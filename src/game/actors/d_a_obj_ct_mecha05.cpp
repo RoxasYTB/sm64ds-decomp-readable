@@ -134,9 +134,9 @@ int daObjCtMecha05_c::Behavior() {
         int ang;
         /* ldrh, not the ldrsh a plain s16 mPrevAngle.y read would emit. */
         ang = (u16)mPrevAngle.y;
-        mPos.x = mHomePos.x + FX_MUL(FX_SinIdx(ang >> 4), 0xfa000);
+        mPos.x = mHomePos.x + FX_MUL(FX_SinIdx(ang >> 4), FX32_CONST(250));
         ang = (u16)mPrevAngle.y;
-        mPos.z = mHomePos.z + FX_MUL(FX_CosIdx(ang >> 4), 0xfa000);
+        mPos.z = mHomePos.z + FX_MUL(FX_CosIdx(ang >> 4), FX32_CONST(250));
         UpdateModelPosAndRotY();
         UpdateShadow();
         if (IsClsnInRange(0, 0) != 0)

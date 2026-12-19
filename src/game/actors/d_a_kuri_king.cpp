@@ -1406,7 +1406,7 @@ void daKuriKing_c::UpdateShadows() {
         height = mPos.y - mSpawnPosY;
         if (height <= FX32_CONST(1.0))
             height = FX32_CONST(1.0);
-        rad = (mdCc_cs[i + 1].radius << 1) - FX_MUL(height, 0x180);
+        rad = (mdCc_cs[i + 1].radius << 1) - FX_MUL(height, FX32_CONST(0.09375));
         if (rad < FX32_CONST(10))
             rad = FX32_CONST(10);
         mShadowMatrices[i] = mtx;

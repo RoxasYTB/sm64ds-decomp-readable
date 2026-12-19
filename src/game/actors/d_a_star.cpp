@@ -2253,7 +2253,7 @@ void daStar_c::DrawShadow() {
     if (delta <= FX32_CONST(1))
         delta = FX32_CONST(1);
 
-    r8 = rad - FX_MUL(delta, 0x180);
+    r8 = rad - FX_MUL(delta, FX32_CONST(0.09375));
     if (r8 < FX32_CONST(10))
         r8 = FX32_CONST(10);
 

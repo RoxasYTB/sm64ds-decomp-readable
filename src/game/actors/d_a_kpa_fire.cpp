@@ -798,7 +798,7 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
         }
 
         if (kind == PARTICLE_SCALED_9A) {
-            sys->emitRadius = FX_MUL((this->mFireScale), 0x2800);
+            sys->emitRadius = FX_MUL((this->mFireScale), FX32_CONST(2.5));
             sys->callbackVelocity = (short)FX_MUL((this->mFireScale), 0xa66);
         }
     }
@@ -820,7 +820,7 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
     if (kind != PARTICLE_SCALED_9A)
         return;
 
-    sys->emitRadius = FX_MUL((this->mFireScale), 0x2800);
+    sys->emitRadius = FX_MUL((this->mFireScale), FX32_CONST(2.5));
     sys->callbackVelocity = (short)FX_MUL((this->mFireScale), 0xa66);
 }
 

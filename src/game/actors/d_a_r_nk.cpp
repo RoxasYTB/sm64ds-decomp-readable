@@ -562,7 +562,7 @@ void daRNk_c::StateRace() {
            of his speed, and go to the in-the-air step. */
         SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
         this->mSpeed.y = FX32_CONST(10);
-        this->mHorzSpeed = FX_MUL(this->mHorzSpeed, 0xd00);
+        this->mHorzSpeed = FX_MUL(this->mHorzSpeed, FX32_CONST(0.8125));
         this->mStep = RACE_STEP_JUMP;
         return;
     case RACE_STEP_JUMP:

@@ -600,7 +600,7 @@ void daObjHatenaBlock_c::UpdateDropShadow() {
         mFloorY = GetFloorY();
     height = mPos.y - mFloorY;
     if (height <= FX32_CONST(1.0)) height = FX32_CONST(1.0);
-    shadowScale = FX_MUL(height, 0x180);
+    shadowScale = FX_MUL(height, FX32_CONST(0.09375));
     shadowScale = FX32_CONST(180.0) - shadowScale;
     paddedHeight = height + FX32_CONST(532);
     if (shadowScale < FX32_CONST(10.0)) shadowScale = FX32_CONST(10.0);

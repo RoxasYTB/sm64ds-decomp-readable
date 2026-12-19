@@ -365,9 +365,9 @@ int daNknk_c::Render()
     }
     Vector3 saved = mScale;
     if (mDeathState == ENEMY_DEATH_STOMP && mKoopaVariant == KOOPA_VARIANT_SMALL) {
-        mScale.x = FX_MUL(mScale.x, 0x800);
-        mScale.y = FX_MUL(mScale.y, 0x800);
-        mScale.z = FX_MUL(mScale.z, 0x800);
+        mScale.x = FX_MUL(mScale.x, FX32_CONST(0.5));
+        mScale.y = FX_MUL(mScale.y, FX32_CONST(0.5));
+        mScale.z = FX_MUL(mScale.z, FX32_CONST(0.5));
     }
     mAnmModel.Render(&mScale);
     mScale = saved;
@@ -1038,9 +1038,9 @@ void daNknk_c::SpawnFootstepDust(
         if (ps == 0) return;
         iscb2 = actorID == ACTOR_NOKONOKO;
         if (iscb2)
-            ps->callbackScale = (short)FX_MUL(ps->callbackScale, 0x800);
+            ps->callbackScale = (short)FX_MUL(ps->callbackScale, FX32_CONST(0.5));
         else
-            ps->callbackScale = (short)FX_MUL(ps->callbackScale, 0x500);
+            ps->callbackScale = (short)FX_MUL(ps->callbackScale, FX32_CONST(0.3125));
     } else {
         mFootstep = 0;
     }
@@ -1086,11 +1086,11 @@ void daNknk_c::SpawnLandingDust() {
         t2 = t2 == 0xcb;
         if (t2 != 0) {
             int v = particle->callbackScale;
-            int r = FX_MUL(v, 0x800);
+            int r = FX_MUL(v, FX32_CONST(0.5));
             particle->callbackScale = (short)r;
         } else {
             int v = particle->callbackScale;
-            int r = FX_MUL(v, 0x500);
+            int r = FX_MUL(v, FX32_CONST(0.3125));
             particle->callbackScale = (short)r;
         }
     }

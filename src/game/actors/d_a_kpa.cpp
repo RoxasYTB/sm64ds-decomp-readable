@@ -2895,7 +2895,7 @@ int daKpa_c::UpdateIntroCamera() {
         this->mCamLookAt = sp;
         dist = Vec3_HorzDist(&mPos, &sp);
         k = (unsigned short)(short)(Vec3_HorzAngle(&mPos, &sp) - DEG(45)) >> 4;
-        v = FX_MUL(dist, 0xA00);
+        v = FX_MUL(dist, FX32_CONST(0.625));
         this->mCamPos.x = this->mPos.x + FX_MUL(v, FX_SinIdx(k));
         this->mCamPos.y = this->mPos.y + FX32_CONST(200);
         this->mCamPos.z = this->mPos.z + FX_MUL(v, FX_CosIdx(k));
@@ -2915,7 +2915,7 @@ int daKpa_c::UpdateIntroCamera() {
         pv = &((dActor_c *)player)->mPos;
         sp = *pv;
         dist = Vec3_HorzDist(&mPos, &sp);
-        d = FX_MUL(dist, 0x600);
+        d = FX_MUL(dist, FX32_CONST(0.375));
         if (d < FX32_CONST(500))
             d = FX32_CONST(500);
         k = (unsigned short)(short)(Vec3_HorzAngle(&mPos, &sp) - DEG(22.5)) >> 4;

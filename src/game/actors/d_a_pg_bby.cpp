@@ -566,7 +566,7 @@ void daPgBby_c::UpdateModelAndShadow() {
         if (ground.DetectClsn()) {
             shadowHeight = mPos.y - ground.clsnY;
             if (shadowHeight < FX32_CONST(1.0)) shadowHeight = FX32_CONST(1.0);
-            shadowRadius = shadowRadius - FX_MUL(shadowHeight, 0x180);
+            shadowRadius = shadowRadius - FX_MUL(shadowHeight, FX32_CONST(0.09375));
             if (shadowRadius < FX32_CONST(1.0)) shadowRadius = FX32_CONST(1.0);
             if (shadowRadius > FX32_CONST(90)) shadowRadius = FX32_CONST(90);
             shadowHeight = shadowHeight + FX32_CONST(40);

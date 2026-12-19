@@ -1178,7 +1178,7 @@ void daKrb_c::ActAttackedMario() {
     BeginJump();
     large = (actorID == ACTOR_KURIBO_L);
     if (large != 0) {
-        mSpeed.y = FX_MUL(mSpeed.y, 0x1800);
+        mSpeed.y = FX_MUL(mSpeed.y, FX32_CONST(1.5));
     }
     mTargetAngleY = mInitAngleY;
     mMoveFlags &= ~daKrb_c::MOVE_AVOIDING;

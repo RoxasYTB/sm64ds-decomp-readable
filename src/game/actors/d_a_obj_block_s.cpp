@@ -993,7 +993,7 @@ void daObjBlockS_c::UpdateDropShadow() {
     }
     r5 = mPos.y - mGroundY;
     if (r5 <= FX32_CONST(1)) r5 = FX32_CONST(1);
-    r4 = FX32_CONST(100) - FX_MUL(r5, 0x180);
+    r4 = FX32_CONST(100) - FX_MUL(r5, FX32_CONST(0.09375));
     if (r4 < FX32_CONST(10)) r4 = FX32_CONST(10);
     Matrix4x3_FromRotationY(&mShadowMtx, mAngle.y);
     mShadowMtx.t.x = mPos.x >> 3;
