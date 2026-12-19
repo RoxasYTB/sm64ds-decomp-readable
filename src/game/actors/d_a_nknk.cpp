@@ -52,6 +52,8 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define NKNK_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
+
 #define NKNK_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
 
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
@@ -525,7 +527,7 @@ void daNknk_c::WaitUntilGrounded() {
 }
 
 void daNknk_c::UpdateChaseShell() {
-    int dist = 0x7fffffff;
+    int dist = NKNK_DIST_NONE;
     dActor_c *other;
 
     if (mAnimIndex == 3)
@@ -635,7 +637,7 @@ void daNknk_c::UpdateDive() {
 }
 
 void daNknk_c::UpdateWalkNoShell() {
-    int dist = 0x7fffffff;
+    int dist = NKNK_DIST_NONE;
     dActor_c *other;
 
     if (mAnmModel.Finished())

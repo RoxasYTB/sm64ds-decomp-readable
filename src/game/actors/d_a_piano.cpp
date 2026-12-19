@@ -29,6 +29,8 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+#define PIANO_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
+
 #define PIANO_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
 
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
@@ -199,7 +201,7 @@ void daPiano_c::StateSearch() {
     int dist;
     int j;
 
-    bestDist = 0x7fffffff;
+    bestDist = PIANO_DIST_NONE;
     for (i = 0; i < gNumPlayers; i++) {
         cand = gPlayers[i];
         if (cand == 0)

@@ -25,6 +25,8 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+#define PKN_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
+
 #define PKN_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
 
 #define PKN_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
@@ -169,7 +171,7 @@ int daPkn_c::InitResources()
     mScale.z = FX32_ONE;
     mState = STATE_WAIT;
     mTargetAngleY = mPrevAngle.y;
-    mPlayerDist = 0x7fffffff;
+    mPlayerDist = PKN_DIST_NONE;
     mClosestPlayer = 0;
     mClsnEnabled = 0;
     mSubSoundFadedOut = 1;
@@ -594,7 +596,7 @@ void daPkn_c::TrackClosestPlayer()
         mTargetAngleY = Vec3_HorzAngle(&mPos, &v);
         mPlayerAirborne = mClosestPlayer->mIsAirborne;
     } else {
-        mPlayerDist = 0x7fffffff;
+        mPlayerDist = PKN_DIST_NONE;
         mTargetAngleY = mAngle.y;
     }
 }

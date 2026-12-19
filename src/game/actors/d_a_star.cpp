@@ -35,6 +35,8 @@
 #include "GameMode.h"
 #include "ParticleIds.h"
 
+#define STAR_GROUND_Y_NONE 0x7fffffff /* mGroundY when the ground probe hits nothing */
+
 /* The last argument of each model's SetFile. */
 #define STAR_TRANSPARENT_STAR_SETFILE_ARG 0x18
 #define STAR_BASE_SETFILE_ARG 0x18
@@ -2466,7 +2468,7 @@ void daStar_c::ProbeGround() {
     if (rc.DetectClsn())
         mGroundY = rc.clsnY;
     else
-        mGroundY = 0x7fffffff;
+        mGroundY = STAR_GROUND_Y_NONE;
 }
 
 /* -------------------------------------------------------------------------- */

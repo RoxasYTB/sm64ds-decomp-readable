@@ -81,6 +81,12 @@ enum daKrb_c_AssetId {
 #include "daStar_c.h"
 #include "Sublevel.h"
 
+#define KRB_NO_CAP 6 /* mCapId values from here up mean no cap */
+#define KRB_CAP_ID_MASK 0xf /* mCapId is the low nibble of the stored value */
+
+#define KRB_NO_FLOOR_Y 0x80000000 /* clsnY of a floor probe that found no floor */
+#define KRB_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
+
 #define KRB_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
 
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
@@ -263,7 +269,7 @@ void daKrb_c::UpdateChaseRadius() {
         }
         return;
     }
-    if ((self2 = this)->mCapId < 6) {
+    if ((self2 = this)->mCapId < KRB_NO_CAP) {
         *chaseRadius(self2) = FX32_CONST(500);     /* 500.0 */
         return;
     }
@@ -334,7 +340,7 @@ void daKrb_c::CheckHazardBelow() {
         rg.SetObjAndPos(pos, this);
         if (rg.DetectClsn() != 0) {
             if (CLPS_IsToxic((int *)&rg.surface) != 0) {
-                if (rg.clsnY != 0x80000000) {
+                if (rg.clsnY != KRB_NO_FLOOR_Y) {
                     if (mPos.y < rg.clsnY) {
                         SpawnCoin();
                         PoofDust();
@@ -408,7 +414,7 @@ void daKrb_c::PlayFootstepSound() {
  * it is only marked for destruction (MarkForDestruction); otherwise it goes
  * through KillAndTrackInDeathTable. */
 void daKrb_c::RemoveSelf() {
-    if ((mCapId & 0xf) < 6)
+    if ((mCapId & KRB_CAP_ID_MASK) < 6)
         MarkForDestruction();
     else
         KillAndTrackInDeathTable();
@@ -446,7 +452,7 @@ void daKrb_c::CheckGroundSurface() {
         surfaceType == SURFACE_TYPE_WIND || surfaceType == SURFACE_TYPE_LAVA || surfaceType == SURFACE_TYPE_DEATH_PIT || surfaceType == SURFACE_TYPE_SAFE_PIT) {
         SpawnCoin();
         RemoveSelf();
-        if ((mCapId & 0xf) < 6 || mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
+        if ((mCapId & KRB_CAP_ID_MASK) < 6 || mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
             mPos = mHomePos;
             ReleaseCap(Vector3(0, FX32_CONST(108), 0)); /* 108.0 */
             RespawnIfHasCap();
@@ -565,13 +571,13 @@ int daKrb_c::UpdateDeathState() {
     if (deathState != 0) {
         PlayBank3SoundAtPosition(sDeathSoundByType[mGoombaType], &mCamSpacePos);
         PayOutReward();
-        if ((mCapId & 0xf) < 6 || mRewardType == daKrb_c::REWARD_SILVER_STAR_IF_CURRENT) {
+        if ((mCapId & KRB_CAP_ID_MASK) < 6 || mRewardType == daKrb_c::REWARD_SILVER_STAR_IF_CURRENT) {
             mPos.x = mHomePos.x;
             mPos.y = mHomePos.y;
             mPos.z = mHomePos.z;
             RespawnIfHasCap();
         }
-        if ((mCapId & 0xf) < 6)
+        if ((mCapId & KRB_CAP_ID_MASK) < 6)
             UntrackInDeathTable();
     }
     return deathState;
@@ -703,7 +709,7 @@ void daKrb_c::ChooseTarget(fx32 distThresh) {
 
     mClosestPlayer = ClosestPlayer();
 
-    if (mClosestPlayer == 0 || (Vec3_Dist(&mPos, &mHomePos) > distThresh && mCapId >= 6)) {
+    if (mClosestPlayer == 0 || (Vec3_Dist(&mPos, &mHomePos) > distThresh && mCapId >= KRB_NO_CAP)) {
         mInitAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
         mDistToPlayer = KRB_NO_TARGET_DIST;
         return;
@@ -716,7 +722,7 @@ void daKrb_c::ChooseTarget(fx32 distThresh) {
         ppos.z = ppos_src[2];
     }
 
-    if (mCapId < 6) {
+    if (mCapId < KRB_NO_CAP) {
         if (Vec3_Dist(&mPos, &mHomePos) > distThresh && !mWithMeshClsn.IsOnWall()) {
             mDistToPlayer = KRB_NO_TARGET_DIST;
             mInitAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
@@ -1219,7 +1225,7 @@ void daKrb_c::UpdateWalk() {
         return;
     }
     if (mUnstickTimer != 0) {
-        if (mCapId < 6) {
+        if (mCapId < KRB_NO_CAP) {
             if (mTargetHorzSpeed <= sWalkSpeedByType[mGoombaType]) {
                 BeginJump();
             } else {
@@ -1249,13 +1255,13 @@ void daKrb_c::UpdateWalk() {
     }
     if (!((Flags *)&mMoveFlags)->b0) {
         if (mDistToPlayer < mChaseRadius ||
-            (mCapId < 6 && Vec3_Dist(&mPos, &mHomePos) > FX32_CONST(1000))) {
+            (mCapId < KRB_NO_CAP && Vec3_Dist(&mPos, &mHomePos) > FX32_CONST(1000))) {
             if (mTargetHorzSpeed <= sWalkSpeedByType[mGoombaType]) {
                 BeginJump();
             } else {
                 mAnmModel.SetAnim((BCA_File *)gKuriboRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             }
-            if (mCapId >= 6 || mUnstickTimer != KRB_UPDATE_WALK_UNSTICK_TIMER_FRAMES_LIMIT) {
+            if (mCapId >= KRB_NO_CAP || mUnstickTimer != KRB_UPDATE_WALK_UNSTICK_TIMER_FRAMES_LIMIT) {
                 mTargetAngleY = mInitAngleY;
             } else {
                 step = 0x600;
@@ -1278,7 +1284,7 @@ void daKrb_c::UpdateWalk() {
             }
         }
     }
-    if (mCapId >= 6) {
+    if (mCapId >= KRB_NO_CAP) {
         if (mStuckTimer > KRB_UPDATE_WALK_STUCK_TIMER_FRAMES_LIMIT)
             mUnstickTimer = mStuckTimer;
     }
@@ -1438,7 +1444,7 @@ void daKrb_c::OnTurnIntoEgg(daPly_c &playerRef) {
     int b5;
     bool b4;
 
-    if ((mCapId & 0xf) < 6 || mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
+    if ((mCapId & KRB_CAP_ID_MASK) < 6 || mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
         mPos.x = mHomePos.x;
         mPos.y = mHomePos.y;
         mPos.z = mHomePos.z;
@@ -1634,7 +1640,7 @@ int daKrb_c::Behavior() {
 
     ReactToCollision();
 
-    if (mCapId < 6)
+    if (mCapId < KRB_NO_CAP)
         UpdatePos(0);
     else
         UpdatePos(&mdCcAc_c);
@@ -1676,7 +1682,7 @@ int daKrb_c::Behavior() {
     if (mState == STATE_WALK && !IsOffScreen(this)) {
         if (Vec3_Dist(&mPos, &mStuckCheckPos) < FX32_CONST(10)) { /* moved less than 10.0 */
             mStuckTimer += 1;
-            if (mCapId < 6 && mStuckTimer == 30) {
+            if (mCapId < KRB_NO_CAP && mStuckTimer == 30) {
                 BeginJump();
                 mUnstickTimer = KRB_BEHAVIOR_UNSTICK_TIMER_FRAMES;
             }
@@ -1738,7 +1744,7 @@ int daKrb_c::InitResources() {
 
     AddCap((unsigned char)(param1 & 0xf));
 
-    if ((mCapId & 0xf) < 6)
+    if ((mCapId & KRB_CAP_ID_MASK) < 6)
         param1 = GetParam1() & KRB_PARAM1_2_PARAM_MASK;
 
     if (DestroyIfCapNotNeeded() == 0)
@@ -1793,7 +1799,7 @@ int daKrb_c::InitResources() {
     mState = STATE_WALK;
     mDeathState = DEATH_NONE;
     mClosestPlayer = 0;
-    mDistToPlayer = 0x7fffffff;
+    mDistToPlayer = KRB_DIST_NONE;
     mInitAngleY = mPrevAngle.y;
     mTargetHorzSpeed = sWalkSpeedByType[mGoombaType];
     mHeadingHoldTimer = 0;

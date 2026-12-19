@@ -80,6 +80,8 @@ enum daKuriKing_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define KURI_KING_NO_FLOOR_Y 0x80000000 /* clsnY of a floor probe that found no floor */
+
 /* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
 #define KURI_KING_MSG_UPDATE_DEFEAT_BASE 0xd7
 #define KURI_KING_MSG_UPDATE_INTRO_TALK_BASE 0xd3
@@ -1803,7 +1805,7 @@ int daKuriKing_c::BehaviorVanish() {
     rg.SetObjAndPos(pos, this);
 
     if (rg.DetectClsn() != 0 && CLPS_IsToxic((int *)&rg.surface) != 0 &&
-        rg.clsnY != (int)0x80000000 && this->mPos.y < rg.clsnY) {
+        rg.clsnY != KURI_KING_NO_FLOOR_Y && this->mPos.y < rg.clsnY) {
         this->PoofDust();
         this->MarkForDestruction();
         return 1;
