@@ -133,6 +133,12 @@ int SurfaceInfo_TestFlag0x20(int *p);
 #include "BgChEvt.h"
 #include "sound_data.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define OBJ_BLOCK_S_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_GRAB | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE)
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_BLOCK_S_SHADOW_ALPHA 15
+
 int Slope_GetSlideLossFactor(int x);
 
 extern "C" int ApproachAsymptoticMinStep(int *dst, int a, int b, int c, int d);
@@ -633,7 +639,7 @@ void daObjBlockS_c::ResetToHome() {
     a1.x = zero.x;
     a1.y = zero.y;
     a1.z = zero.z;
-    mdCcAcPos_c1.Init(this, a1, FX32_CONST(60), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x4d390);
+    mdCcAcPos_c1.Init(this, a1, FX32_CONST(60), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_ENEMY, OBJ_BLOCK_S_VULN_FLAGS);
 
     a2.x = zero.x;
     a2.y = zero.y;
@@ -986,7 +992,7 @@ void daObjBlockS_c::UpdateDropShadow() {
     mShadowMtx.t.x = mPos.x >> 3;
     mShadowMtx.t.y = (mPos.y - FX32_CONST(20)) >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + 0x28000, r4, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + 0x28000, r4, OBJ_BLOCK_S_SHADOW_ALPHA);
 }
 
 /* Collider transform. Copies the model matrix (mModel's mat4x3, at 0xf0)

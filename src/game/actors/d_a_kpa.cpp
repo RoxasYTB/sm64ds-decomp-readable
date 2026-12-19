@@ -97,6 +97,9 @@ enum daKpa_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define KPA_SHADOW_ALPHA 15
+
 /* daKpa_c::mStep in ActTeleport. */
 #define TELEPORT_STEP_FADE_OUT 0
 #define TELEPORT_STEP_DASH 1
@@ -906,7 +909,7 @@ void daKpa_c::UpdateModelMatrix() {
         Vec3_Asr(&v2, &pos, 3);
         Matrix4x3_FromTranslation(&gScratchMtx, v2.x, v2.y, v2.z);
         this->mShadowMtx = gScratchMtx;
-        DropShadowRadHeight(this->mShadowModel, this->mShadowMtx, FX32_CONST(320), FX32_CONST(100), 0xf);
+        DropShadowRadHeight(this->mShadowModel, this->mShadowMtx, FX32_CONST(320), FX32_CONST(100), KPA_SHADOW_ALPHA);
     }
 }
 

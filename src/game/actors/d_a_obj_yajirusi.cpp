@@ -53,6 +53,9 @@
 #include "decl_ShadowModel.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_YAJIRUSI_SHADOW_ALPHA 15
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjYajirusi_c_ActorId {
     ACTOR_BOMBHEI = 206,
@@ -116,7 +119,7 @@ int daObjYajirusi_c::Behavior() {
         return 1;
     mMeshCollider.SetClipOffsetY(FX32_CONST(192));
     mMeshCollider.SetClipRadius(FX32_CONST(224));
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(270), FX32_CONST(100), FX32_CONST(70), 15);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(270), FX32_CONST(100), FX32_CONST(70), OBJ_YAJIRUSI_SHADOW_ALPHA);
     IsClsnInRangeOnScreen(FX32_CONST(1536), 0);
     return 1;
 }

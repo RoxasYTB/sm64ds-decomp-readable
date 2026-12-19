@@ -38,6 +38,9 @@ enum daObjCtMecha05_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_MECHA05_SHADOW_ALPHA 15
+
 /* mState. */
 #define STATE_WAIT 0
 #define STATE_PULL_BACK 1
@@ -269,7 +272,7 @@ void daObjCtMecha05_c::UpdateShadow() {
     mShadowMatrix.t.y = mGroundY >> 3;
     mShadowMatrix.t.z = shadowPos.z >> 3;
 
-    DropShadowScaleXYZ(mShadowModel, mShadowMatrix, FX32_CONST(220), FX32_CONST(50), FX32_CONST(650), 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMatrix, FX32_CONST(220), FX32_CONST(50), FX32_CONST(650), OBJ_CT_MECHA05_SHADOW_ALPHA);
 }
 /* -------------------------------------------------------------------------- */
 /* No separate body lives here. The inline virtual destructor in the class

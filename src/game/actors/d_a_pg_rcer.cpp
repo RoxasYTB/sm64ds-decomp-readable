@@ -29,6 +29,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define PG_RCER_SHADOW_ALPHA 15
+
 /* daPgRcer_c::mActionStep in StateShowInitText. */
 #define INIT_TEXT_STEP_TURN_TO_PLAYER 0
 #define INIT_TEXT_STEP_WAIT_ANSWER 1
@@ -596,7 +599,7 @@ void daPgRcer_c::UpdateModelMatrix() {
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(320), FX32_CONST(80), 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(320), FX32_CONST(80), PG_RCER_SHADOW_ALPHA);
 }
 
 void daPgRcer_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {

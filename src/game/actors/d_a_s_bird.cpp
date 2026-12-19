@@ -21,6 +21,9 @@
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define S_BIRD_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_THINK_WHILE_INVISIBLE 0x10000
 
@@ -232,7 +235,7 @@ s32 daSBird_c::Behavior() {
     Matrix4x3_ApplyInPlaceToRotationZ(&MtxStack::get(), mAngle.z);
     MtxStack::YrotM(mAngle.y);
     mAnmModel.mat4x3 = MtxStack::get();
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(30), FX32_CONST(2000), 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(30), FX32_CONST(2000), S_BIRD_SHADOW_ALPHA);
     mAnmModel.Advance();
     return 1;
 }

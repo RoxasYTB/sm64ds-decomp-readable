@@ -42,6 +42,9 @@ enum d_a_pg_mthr_AssetId {
 #include "math/MtxStack.h"
 #include "player_talk_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define PG_MTHR_SHADOW_ALPHA 15
+
 /* sPgMthrStates indices: the state ChangeState installs. */
 #define STATE_STAND 0
 #define STATE_TALK 1
@@ -327,7 +330,7 @@ void daPgMthr_c::UpdateModelAndShadow() {
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(320), FX32_CONST(80), 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(320), FX32_CONST(80), PG_MTHR_SHADOW_ALPHA);
     if (mLookAngX != 0 || mLookAngY != 0) {
         Matrix4x3 *bone = &mAnmModel.data.transforms[LOOK_BONE];
         gScratchMtx = *bone;

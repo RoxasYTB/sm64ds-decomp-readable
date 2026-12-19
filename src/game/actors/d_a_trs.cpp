@@ -149,6 +149,12 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #include "player_talk_ids.h"
 #include "enemy_death_ids.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define TRS_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | 0x20000)
+
+/* Opacity (0..31) of the drop shadow. */
+#define TRS_SHADOW_ALPHA 15
+
 /* daTrs_c::mSubState in UpdateKeyBooIntro. */
 #define INTRO_STEP_WAIT_PLAYER_ENTER 0
 #define INTRO_STEP_WAIT 1
@@ -415,13 +421,13 @@ void daTrs_c::UpdatePose() {
     if (this->mOpacity >= 0x10) {
         Matrix4x3_FromTranslation(&gScratchMtx, pos.x >> 3, pos.y >> 3, pos.z >> 3);
         this->mShadowMtx = gScratchMtx;
-        DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, FX32_CONST(300), FX32_CONST(200), 0xf);
+        DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, FX32_CONST(300), FX32_CONST(200), TRS_SHADOW_ALPHA);
 
         if (this->mBooFlags.mirrored) {
             pos.x *= -1;
             Matrix4x3_FromTranslation(&gScratchMtx, pos.x >> 3, pos.y >> 3, pos.z >> 3);
             this->mShadowMtx2 = gScratchMtx;
-            DropShadowRadHeight(this->mShadowModel2, this->mShadowMtx2, FX32_CONST(300), FX32_CONST(200), 0xf);
+            DropShadowRadHeight(this->mShadowModel2, this->mShadowMtx2, FX32_CONST(300), FX32_CONST(200), TRS_SHADOW_ALPHA);
         }
     }
 
@@ -484,9 +490,9 @@ void daTrs_c::UpdateModelAndShadow() {
     this->mShadowMtx = gScratchMtx;
     {
         if (IsActorID(this, TRS_ID_BOSS_TERESA))
-            DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, FX32_CONST(300), FX32_CONST(200), 0xf);
+            DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, FX32_CONST(300), FX32_CONST(200), TRS_SHADOW_ALPHA);
         else
-            DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, FX32_CONST(100), FX32_CONST(200), 0xf);
+            DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, FX32_CONST(100), FX32_CONST(200), TRS_SHADOW_ALPHA);
     }
     this->mCapPos.y = this->mClsnOff.y + FX_MUL(this->mScale.x, 0x60000);
     pos = this->mCapPos;
@@ -512,7 +518,7 @@ void daTBasket_c::UpdateBasketShadow() {
 
     Matrix4x3_FromTranslation(&this->mModel.mat4x3, this->mPos.x >> 3, this->mPos.y >> 3,
                               this->mPos.z >> 3);
-    DropShadowRadHeight(this->mShadowModel, this->mModel.mat4x3, FX32_CONST(100), FX32_CONST(100), 0xf);
+    DropShadowRadHeight(this->mShadowModel, this->mModel.mat4x3, FX32_CONST(100), FX32_CONST(100), TRS_SHADOW_ALPHA);
 }
 
 
@@ -2233,7 +2239,7 @@ int daTrs_c::GetAttackStatus() {
 
     id = this->mdCcAcPos_c.otherOwner;
     if (id != 0) {
-        if (this->mdCcAcPos_c.hitFlags & 0x207e0) {
+        if (this->mdCcAcPos_c.hitFlags & TRS_HIT_MASK) {
             void *found;
 
             this->mdCcAcPos_c.flags |= DCC_DISABLED;
@@ -3029,7 +3035,7 @@ int daTrs_c::InitResources()
         mClsnOff.x = 0;
         mClsnOff.y = 0;
         mClsnOff.z = zBias;
-        mdCcAcPos_c.Init(this, mClsnOff, mClsnRadius << 0xc, mClsnHeight << 0xc, DCC_ENEMY, 0x207e0);
+        mdCcAcPos_c.Init(this, mClsnOff, mClsnRadius << 0xc, mClsnHeight << 0xc, DCC_ENEMY, TRS_HIT_MASK);
         if (mVariant != TRS_VARIANT_BIG_KEY) {
             mWithMeshClsn.Init(this, FX32_CONST(220), FX32_CONST(220), 0, 0);
         } else {
@@ -3058,7 +3064,7 @@ int daTrs_c::InitResources()
             mClsnRadius = 0x4a;
             mClsnHeight = 0x64;
         }
-        mdCcAcPos_c.Init(this, mClsnOff, mClsnRadius << 0xc, mClsnHeight << 0xc, DCC_ENEMY, 0x207e0);
+        mdCcAcPos_c.Init(this, mClsnOff, mClsnRadius << 0xc, mClsnHeight << 0xc, DCC_ENEMY, TRS_HIT_MASK);
         if (gCurrentSublevel == SUBLEVEL_TERESA_HOUSE && mPos.x == FX32_CONST(3000) && mAreaId == 2) {
             mBooFlags.limitZ = 1;
         }

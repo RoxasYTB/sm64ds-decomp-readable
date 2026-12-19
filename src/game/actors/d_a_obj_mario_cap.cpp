@@ -138,6 +138,9 @@ enum daObjMarioCap_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_MARIO_CAP_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_A 0x20000
@@ -746,7 +749,7 @@ void daObjMarioCap_c::UpdateMatrix()
         mShadowMat.t.x = mPos.x >> 3;
         mShadowMat.t.y = (y + (off << 12)) >> 3;
         mShadowMat.t.z = mPos.z >> 3;
-        DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(50), 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(50), OBJ_MARIO_CAP_SHADOW_ALPHA);
     }
 }
 

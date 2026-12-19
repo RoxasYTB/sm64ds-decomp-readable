@@ -36,6 +36,9 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_PATH_LIFT_SHADOW_ALPHA 15
+
 extern CLPS_Block gPathLiftClps;
 extern signed char gCurrentSublevel;
 extern unsigned char gGameMode;
@@ -181,9 +184,9 @@ void daObjPathLift_c::UpdateShadow() {
 
     t = gGameMode == GAME_MODE_VS;
     if (t != false) {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), FX32_CONST(2000), scaleZ, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), FX32_CONST(2000), scaleZ, OBJ_PATH_LIFT_SHADOW_ALPHA);
     } else {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), groundDepth, scaleZ, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), groundDepth, scaleZ, OBJ_PATH_LIFT_SHADOW_ALPHA);
     }
 }
 /* -------------------------------------------------------------------------- */

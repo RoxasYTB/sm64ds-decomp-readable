@@ -52,6 +52,9 @@
 #include "math/CalcLib.h"
 #include "Sound.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define KPA_FIRE_SHADOW_ALPHA 15
+
 /* The variant tables. Behavior calls sUpdateByVariant[mVariant].pmf and
  * InitResources calls sInitByVariant[mVariant]. Both hold
  * pointer-to-member on dActor_c, which is what the sinit records store. */
@@ -248,7 +251,7 @@ void daKpaFire_c::UpdateShadow() {
         return;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, mGroundY >> 3, mPos.z >> 3);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mShadowRadiusMul * mFireScale, FX32_CONST(30), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, mShadowRadiusMul * mFireScale, FX32_CONST(30), KPA_FIRE_SHADOW_ALPHA);
 }
 
 /* Variant 0 Behavior: ride Bowser's mouth.

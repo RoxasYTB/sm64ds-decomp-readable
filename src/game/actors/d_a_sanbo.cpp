@@ -58,6 +58,13 @@ enum daSanbo_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define SANBO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define SANBO_SHADOW_ALPHA 15
+
+
 /* mState values, named after the function that enters each one. */
 #define STATE_STACKED 0
 #define STATE_LEADER 1
@@ -131,7 +138,7 @@ int daSanbo_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x6eff0);
+    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_ENEMY, SANBO_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
 
     mVertAccel = -FX32_CONST(2);
@@ -489,7 +496,7 @@ void daSanbo_c::UpdateModelAndShadow() {
             mMatrix.t.y = mPos.y >> 3;
             mMatrix.t.z = mPos.z >> 3;
 
-            DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(160), FX32_CONST(700), 0xf);
+            DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(160), FX32_CONST(700), SANBO_SHADOW_ALPHA);
             return;
         }
     }
@@ -500,7 +507,7 @@ void daSanbo_c::UpdateModelAndShadow() {
     mModel.mat4x3.t.z = (mPos.z + mOffset.z) >> 3;
 
     if (mNextSegment == 0 || mState == STATE_KNOCKBACK || mState == STATE_MEGA_KILL) {
-        DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(130), FX32_CONST(700), 0xf);
+        DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(130), FX32_CONST(700), SANBO_SHADOW_ALPHA);
     }
 }
 
@@ -526,7 +533,6 @@ void daSanbo_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
 
 #include "decl_Actor.h"
 #include "decl_Player.h"
-
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }

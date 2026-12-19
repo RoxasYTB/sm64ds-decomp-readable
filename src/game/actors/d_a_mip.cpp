@@ -53,6 +53,9 @@ enum daMip_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define MIP_SHADOW_ALPHA 15
+
 /* daMip_c::mActionStep in StateCaughtMain. */
 #define CAUGHT_STEP_MESSAGE 0
 #define CAUGHT_STEP_WAIT_TALK_END 1
@@ -901,7 +904,7 @@ void daMip_c::UpdateMatrixAndShadow()
     MTX_Concat43(mAnmModel.data.transforms, &mAnmModel.mat4x3, &result);
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(14)) >> 3, mPos.z >> 3);
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel1, mShadowMtx, FX32_CONST(70), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel1, mShadowMtx, FX32_CONST(70), FX32_CONST(600), MIP_SHADOW_ALPHA);
 }
 
 /* While carried, the matrix comes from UpdateCarry plus one of four hold
@@ -924,7 +927,7 @@ void daMip_c::UpdateCarriedMatrix()
     mAnmModel.mat4x3 = *res;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(12)) >> 3, mPos.z >> 3);
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel1, mShadowMtx, FX32_CONST(70), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel1, mShadowMtx, FX32_CONST(70), FX32_CONST(600), MIP_SHADOW_ALPHA);
 }
 
 /* Second shadow, on the far side of the mirror plane at x = 0x1086000. */
@@ -952,7 +955,7 @@ void daMip_c::UpdateMirrorShadow()
         Matrix4x3_FromTranslation(&gScratchMtx, vd.x >> 3, (t - 0xc000) >> 3, vd.z >> 3);
     }
     mMirrorMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel2, mMirrorMtx, FX32_CONST(70), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel2, mMirrorMtx, FX32_CONST(70), FX32_CONST(600), MIP_SHADOW_ALPHA);
 }
 
 /* Seven releases, straight-line. Not address order, so not a table walk.

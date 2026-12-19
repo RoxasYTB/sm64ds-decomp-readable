@@ -56,6 +56,9 @@ enum daObjBk_Botaosi_c_AssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_BK_BOTAOSI_SHADOW_ALPHA 15
+
 /* daObjBk_Botaosi_c::mState values. */
 #define STATE_STAND 0
 #define STATE_WOBBLE 1
@@ -177,7 +180,7 @@ void daObjBk_Botaosi_c::UpdateShadow() {
     }
     if (mState >= STATE_FALL)
         mShadowMat.t.y = mFrontFloorY >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(200), FX32_CONST(300), lean, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(200), FX32_CONST(300), lean, OBJ_BK_BOTAOSI_SHADOW_ALPHA);
 }
 
 /* -------------------------------------------------------------------------- */

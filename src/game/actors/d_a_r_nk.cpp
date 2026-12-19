@@ -42,6 +42,9 @@ enum daRNk_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define R_NK_SHADOW_ALPHA 15
+
 /* daRNk_c::mStep in StateShowInitText. */
 #define INIT_TEXT_STEP_TURN 0
 #define INIT_TEXT_STEP_START_TALK 1
@@ -299,7 +302,7 @@ void daRNk_c::UpdateModelAndShadow() {
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
     this->mAnmModel.mat4x3 = gScratchMtx;
-    DropShadowRadHeight(this->mShadowModel, this->mAnmModel.mat4x3, FX32_CONST(160), FX32_CONST(160), 0xf);
+    DropShadowRadHeight(this->mShadowModel, this->mAnmModel.mat4x3, FX32_CONST(160), FX32_CONST(160), R_NK_SHADOW_ALPHA);
 }
 
 /* STATE_WAIT_FOR_PLAYER. Count mStateTimer down first (a declined offer sets

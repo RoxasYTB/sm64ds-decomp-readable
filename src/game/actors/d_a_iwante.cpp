@@ -83,6 +83,9 @@ enum Eyerok_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define IWANTE_SHADOW_ALPHA 15
+
 /* daIwante_c::mSubState in HandPattern9Execute: aim and charge at the player. */
 #define P9_STEP_LOWER 0
 #define P9_STEP_AIM 1
@@ -2228,7 +2231,7 @@ void daIwante_c::UpdateModelMatrices() {
                                   (mPos.z + FX32_CONST(160)) >> 3);
     }
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(320), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(320), FX32_CONST(600), IWANTE_SHADOW_ALPHA);
 }
 
 /* Disables the collision if it is still enabled; the body (mPartIdx 0) alone

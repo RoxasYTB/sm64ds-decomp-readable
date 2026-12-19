@@ -80,6 +80,9 @@ enum daStar_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define STAR_SHADOW_ALPHA 15
+
 /* daStar_c::mTalkStep in STATE_SAVE_MESSAGE (it starts at 2). */
 #define SAVE_STEP_WAIT_ANSWER 2
 #define SAVE_STEP_WAIT_SAVED 3
@@ -731,7 +734,7 @@ int daStarBase_c::Behavior()
             int rad = 0xa0000;
             if (mState != 0)
                 rad = 0xc8000;
-            this->DropShadowRadHeight(mShadowModel, mShadowMtx, rad, d + 0x28000, 0xf);
+            this->DropShadowRadHeight(mShadowModel, mShadowMtx, rad, d + 0x28000, STAR_SHADOW_ALPHA);
         }
     }
     if (mState != 0) {
@@ -2228,7 +2231,7 @@ void daStar_c::DrawShadow() {
     mShadowMtx.t.y = mPos.y >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
 
-    DropShadowRadHeight(mShadowModel, mShadowMtx, r8, t, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, r8, t, STAR_SHADOW_ALPHA);
 }
 
 /* -------------------------------------------------------------------------- */

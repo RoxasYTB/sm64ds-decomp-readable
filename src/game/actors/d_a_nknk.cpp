@@ -52,6 +52,12 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define NKNK_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | DCC_COLLECTABLE | DCC_ENEMY | DCC_PLAYER_INTERACT | 0x20800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define NKNK_SHADOW_ALPHA 15
+
 /* Indices into sNknkAnimFiles, named after their files. */
 #define ANIM_WALK_ST 0
 #define ANIM_WALK 1
@@ -197,7 +203,7 @@ int daNknk_c::InitResources()
         dExtSimpleModel_c::LoadFile(*sNknkShellModelFiles[mModelIndex]);
     }
 
-    mdCc_c.Init(this, r, h, DCC_ENEMY, 0xb6efe0);
+    mdCc_c.Init(this, r, h, DCC_ENEMY, NKNK_VULN_FLAGS);
 
     mStateTimer = 0;
     mWalkState = WALK_STATE_START;
@@ -659,7 +665,7 @@ void daNknk_c::UpdateModelMatrixAndShadow() {
     int inMouth = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (inMouth != 0)
         return;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(80), 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(80), NKNK_SHADOW_ALPHA);
 }
 
 void daNknk_c::UpdateClosestPlayer(int lim) {

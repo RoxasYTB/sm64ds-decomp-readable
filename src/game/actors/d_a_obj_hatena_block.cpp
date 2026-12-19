@@ -128,6 +128,9 @@ enum daObjHatenaBlock_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_HATENA_BLOCK_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -594,7 +597,7 @@ void daObjHatenaBlock_c::UpdateDropShadow() {
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = (mPos.y - FX32_CONST(32)) >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, shadowScale, height + FX32_CONST(20), shadowScale, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, shadowScale, height + FX32_CONST(20), shadowScale, OBJ_HATENA_BLOCK_SHADOW_ALPHA);
 }
 
 /* Puts the mesh collider where the model is: the model matrix with the

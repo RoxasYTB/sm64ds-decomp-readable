@@ -20,6 +20,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define PG_BBY_SHADOW_ALPHA 15
+
 /* daPgBby_c::mSubState in StateKeepDistance. */
 #define KEEP_STEP_FLEE 0
 #define KEEP_STEP_APPROACH 1
@@ -558,7 +561,7 @@ void daPgBby_c::UpdateModelAndShadow() {
         }
     }
 
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, shadowRadius, shadowHeight, 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, shadowRadius, shadowHeight, PG_BBY_SHADOW_ALPHA);
 }
 
 /* Wall/floor pass: on a slope, turn horizontal motion into vertical speed. */

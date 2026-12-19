@@ -25,6 +25,10 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define PKN_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EGG | DCC_FIRE)
+#define PKN_HIT_MASK (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | 0x20800)
+
 /* daPkn_c::mState, the index into sPknStates. */
 #define STATE_WAIT 0
 #define STATE_SLEEP 1
@@ -141,8 +145,8 @@ int daPkn_c::InitResources()
         return 0;
     if (mModel.SetFile((BMD_File *)gAbukuModelFile.filePtr, 1, -1) == 0)
         return 0;
-    mdCcAc_c1.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x423e0);
-    mdCcAc_c2.Init(this, FX32_CONST(130), FX32_CONST(100), DCC_CHAR_MOVEMENT, 0x423e0);
+    mdCcAc_c1.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, PKN_VULN_FLAGS);
+    mdCcAc_c2.Init(this, FX32_CONST(130), FX32_CONST(100), DCC_CHAR_MOVEMENT, PKN_VULN_FLAGS);
     v.x = 0; v.y = 0; v.z = 0;
     mdCcAcPos_c.Init(this, v, FX32_CONST(70), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     mScale.x = FX32_ONE;
@@ -605,7 +609,7 @@ int daPkn_c::CheckHits()
         actor = static_cast<daPly_c *>(dActor_c::FindWithID(id));
         if (actor != 0) {
             if (IsPlayerActor(actor)) {
-                flags = mdCcAc_c1.hitFlags & 0x26ff0;
+                flags = mdCcAc_c1.hitFlags & PKN_HIT_MASK;
                 if (flags != 0) {
                     if (flags & DCC_MEGA_CHARACTER) {
                         actor->IncMegaKillCount();
@@ -645,7 +649,7 @@ int daPkn_c::CheckHits()
         actor = static_cast<daPly_c *>(dActor_c::FindWithID(id));
         if (actor != 0) {
             if (IsPlayerActor(actor)) {
-                flags = mdCcAc_c2.hitFlags & 0x26ff0;
+                flags = mdCcAc_c2.hitFlags & PKN_HIT_MASK;
                 if (flags != 0) {
                     if (flags & DCC_MEGA_CHARACTER) {
                         actor->IncMegaKillCount();

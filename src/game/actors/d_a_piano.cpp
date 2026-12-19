@@ -29,6 +29,9 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define PIANO_SHADOW_ALPHA 15
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
@@ -363,9 +366,9 @@ void daPiano_c::UpdateShadows() {
     mShadowMats[1].t.y = mPos.y >> 3;
     mShadowMats[1].t.z = out.z >> 3;
 
-    DropShadowRadHeight(mShadowModel3, mShadowMats[2], FX32_CONST(240), FX32_CONST(80), 0xf);
-    DropShadowScaleXYZ(mShadowModel1, mShadowMats[0], FX32_CONST(160), FX32_CONST(80), FX32_CONST(272), 0xf);
-    DropShadowScaleXYZ(mShadowModel2, mShadowMats[1], FX32_CONST(128), FX32_CONST(80), FX32_CONST(240), 0xf);
+    DropShadowRadHeight(mShadowModel3, mShadowMats[2], FX32_CONST(240), FX32_CONST(80), PIANO_SHADOW_ALPHA);
+    DropShadowScaleXYZ(mShadowModel1, mShadowMats[0], FX32_CONST(160), FX32_CONST(80), FX32_CONST(272), PIANO_SHADOW_ALPHA);
+    DropShadowScaleXYZ(mShadowModel2, mShadowMats[1], FX32_CONST(128), FX32_CONST(80), FX32_CONST(240), PIANO_SHADOW_ALPHA);
 }
 
 /* _ZN9daPiano_cD1Ev and _ZN9daPiano_cD0Ev are NOT

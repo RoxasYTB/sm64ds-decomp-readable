@@ -24,6 +24,9 @@
 #include "SaveBlock.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_MIP_KEY_SHADOW_ALPHA 15
+
 /* daObj_Mip_Key_c::mTalkState, the save conversation while the key is carried. */
 #define TALK_STEP_START_JINGLE 0
 #define TALK_STEP_WAIT_CHOICE 1
@@ -257,7 +260,7 @@ void daObj_Mip_Key_c::UpdateModelAndShadow() {
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(50)) >> 3, mPos.z >> 3);
-    DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(35), FX32_CONST(300), 15);
+    DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(35), FX32_CONST(300), OBJ_MIP_KEY_SHADOW_ALPHA);
 }
 
 

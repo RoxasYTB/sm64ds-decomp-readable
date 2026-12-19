@@ -69,6 +69,12 @@ extern "C" int AngleDiff(int a, int b);
 #include "Sound.h"
 #include "Sublevel.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define JANGO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | 0x30800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define JANGO_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -226,7 +232,7 @@ int daJango_c::InitResources()
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
     /* Init(radius, height, flags, vulnFlags): radii 100 and 60 units, both 160 high. */
-    mdCcAc_c1.Init(this, FX32_CONST(100), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x3eff0);
+    mdCcAc_c1.Init(this, FX32_CONST(100), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, JANGO_VULN_FLAGS);
     mdCcAc_c2.Init(this, FX32_CONST(60), FX32_CONST(160), DCC_ENEMY, 0);
     mWithMeshClsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
 
@@ -465,7 +471,7 @@ void daJango_c::UpdateModelAndShadow() {
 
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(24)) >> 3, mPos.z >> 3);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(64), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(64), FX32_CONST(600), JANGO_SHADOW_ALPHA);
 }
 
 /* Select a state: store the record (its address) in mState, then call the

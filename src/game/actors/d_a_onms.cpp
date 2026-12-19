@@ -22,6 +22,9 @@ enum daOnms_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define ONMS_VULN_FLAGS (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_ENEMY | DCC_PLAYER)
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
@@ -575,7 +578,7 @@ int daOnms_c::InitResources()
         offset.x = 0;
         offset.y = -FX32_CONST(250);
         offset.z = 0;
-        mdCcAcPos_c.Init(this, offset, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_MOVEMENT, 0x6003c0);
+        mdCcAcPos_c.Init(this, offset, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_MOVEMENT, ONMS_VULN_FLAGS);
     }
 
     mPlayerActor = 0;

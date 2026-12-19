@@ -101,6 +101,9 @@
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OTS_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
@@ -359,7 +362,7 @@ void daOts_c::UpdateModelAndShadow() {
     tail().mShadowMtx.t.x = this->mPos.x >> 3;
     tail().mShadowMtx.t.y = this->mPos.y >> 3;
     tail().mShadowMtx.t.z = this->mPos.z >> 3;
-    DropShadowRadHeight(this->mShadowModel, tail().mShadowMtx, h, d + 0x28000, 0xf);
+    DropShadowRadHeight(this->mShadowModel, tail().mShadowMtx, h, d + 0x28000, OTS_SHADOW_ALPHA);
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {

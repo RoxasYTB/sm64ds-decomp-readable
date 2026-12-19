@@ -28,6 +28,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define MKY_SHADOW_ALPHA 15
+
 /* daMky_c::mSubState in St_PushCage_Main. */
 #define PUSH_STEP_FOLLOW_PATH 0
 #define PUSH_STEP_TURN_TO_PLAYER 1
@@ -407,7 +410,7 @@ void daMky_c::UpdateModelAndCap() {
     }
 
     if (!IsInYoshiMouth(this)) {
-        DropShadowRadHeight(this->mShadowModel, this->mAnmModel.mat4x3, FX32_CONST(90), FX32_CONST(400), 0xf);
+        DropShadowRadHeight(this->mShadowModel, this->mAnmModel.mat4x3, FX32_CONST(90), FX32_CONST(400), MKY_SHADOW_ALPHA);
     }
 
     id = this->mCapUniqueID;

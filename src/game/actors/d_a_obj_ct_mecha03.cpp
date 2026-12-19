@@ -49,6 +49,9 @@ enum daObjCtMecha03_c_AssetId {
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_MECHA03_SHADOW_ALPHA 15
+
 /* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
 #define CLOCK_SETTING_SLOW 0
 #define CLOCK_SETTING_FAST 1
@@ -199,7 +202,7 @@ void daObjCtMecha03_c::UpdateShadow() {
     mShadowMat.t.x = bobPos.x >> 3;
     mShadowMat.t.y = mGroundY >> 3;
     mShadowMat.t.z = bobPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(300), FX32_CONST(120), 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(300), FX32_CONST(120), OBJ_CT_MECHA03_SHADOW_ALPHA);
 }
 /* No separate body lives here. The inline virtual destructor in the directly
  * included class header makes mwccarm emit retail's D1 then D0 order without

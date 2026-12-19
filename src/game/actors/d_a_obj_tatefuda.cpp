@@ -79,6 +79,9 @@ enum daObjTatefuda_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_TATEFUDA_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -314,7 +317,7 @@ int daObjTatefuda_c::Behavior()
             Reset();
             return 1;
         }
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), OBJ_TATEFUDA_SHADOW_ALPHA);
         return 1;
     }
 
@@ -329,7 +332,7 @@ int daObjTatefuda_c::Behavior()
         if (s == STATE_THROWN) {
             RebuildModelMatrix();
         } else if (mPoundsLeft == 2 && (u32)s <= 1) {  /* STATE_IDLE or STATE_TALK */
-            DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), 0xf);
+            DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), OBJ_TATEFUDA_SHADOW_ALPHA);
         }
     }
     return 1;

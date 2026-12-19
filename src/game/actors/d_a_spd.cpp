@@ -34,6 +34,13 @@ enum Scuttlebug_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define SPD_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
+#define SPD_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_FIRE | 0x20800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define SPD_SHADOW_ALPHA 15
+
 /* mState values, named after the function that enters each one. */
 #define STATE_WAIT 0
 #define STATE_DROP 1
@@ -130,7 +137,7 @@ int daSpd_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gSpiderWalkAnimationFile);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, FX32_CONST(70), FX32_CONST(100), DCC_ENEMY, 0x6eff0);
+    mdCcAc_c.Init(this, FX32_CONST(70), FX32_CONST(100), DCC_ENEMY, SPD_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(80), (Vector3_16 *)0, (Vector3_16 *)0);
     mWithMeshClsn.StartDetectingWater();
     mHome.x = mPos.x;
@@ -526,7 +533,7 @@ void daSpd_c::UpdateModelAndShadow() {
     mShadowMtx.t.z = mPos.z >> 3;
 
     int dh = (mState == STATE_KNOCKED_AWAY) ? 0x190000 : 0xc8000;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(160), dh, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(160), dh, SPD_SHADOW_ALPHA);
 }
 
 void daSpd_c::KillWithCoins() {
@@ -574,7 +581,7 @@ void daSpd_c::CheckInteractions() {
         return;
     }
 
-    if ((mdCcAc_c.hitFlags & 0x66fe0)
+    if ((mdCcAc_c.hitFlags & SPD_HIT_MASK)
         || hitPlayer->IsOnShell() != 0
         || hitPlayer->mIsMetal != 0) {
         Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);

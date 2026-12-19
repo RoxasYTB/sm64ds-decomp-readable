@@ -57,6 +57,9 @@ enum daObjBk_Lift_c_AssetId { ASSET_BK_LIFT01_BMD = 0x0599, ASSET_BK_LIFT01_KCL 
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_BK_LIFT_SHADOW_ALPHA 15
+
 extern ClsnFile gBkLift01CollisionFile;  /* collision KCL */
 extern ModelFile gBkLift01ModelFile; /* step BMD */
 extern struct CLPS_Block sObjBkLiftClps;
@@ -223,7 +226,7 @@ void daObjBk_Lift_c::UpdateShadow() {
     mShadowMat.t.x = (mPos.x - mShadowOffsetX) >> 3;
     mShadowMat.t.y = mFloorPosY >> 3;
     mShadowMat.t.z = (mPos.z - mShadowOffsetY) >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(400), FX32_CONST(40), FX32_CONST(600), 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(400), FX32_CONST(40), FX32_CONST(600), OBJ_BK_LIFT_SHADOW_ALPHA);
 }
 
 /* Slot 27. daPly_c::IncMegaKillCount is a real method, and the trailing

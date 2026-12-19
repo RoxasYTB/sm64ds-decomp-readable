@@ -46,6 +46,9 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define KRPA_SHADOW_ALPHA 15
+
 /* sKrpaStates indices: the state ChangeState installs. */
 #define STATE_IDLE 0
 #define STATE_SPIT 1
@@ -389,7 +392,7 @@ void daKrpa_c::UpdateModelAndShadow() {
     this->mMatrix.t.y = this->mPos.y >> 3;
     this->mMatrix.t.z = this->mPos.z >> 3;
     DropShadowRadHeight(this->mShadowModel, this->mMatrix, this->mScale.x * 0x46,
-                        this->mGroundDistance, 0xf);
+                        this->mGroundDistance, KRPA_SHADOW_ALPHA);
 }
 
 void daKrpa_c::TrackClosestPlayer() {

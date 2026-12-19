@@ -52,6 +52,9 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_POWER_UP_ITEM_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -379,7 +382,7 @@ void daObjPowerUpItem_c::DropShadow() {
         r3 = FX32_CONST(100) - FX_MUL(d, 0x180);
         if (r3 < 0x3c000) r3 = 0x3c000;
     }
-    DropShadowRadHeight(mShadowModel, mShadowMat, r3, FX32_CONST(60), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, r3, FX32_CONST(60), OBJ_POWER_UP_ITEM_SHADOW_ALPHA);
 }
 
 /* dExtSimpleModel_c matrices: rotates mOpenModel's matrix by mAngle.y, sets its translation

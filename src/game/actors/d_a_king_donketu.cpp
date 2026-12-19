@@ -132,6 +132,14 @@ enum daKing_Donketu_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define KING_DONKETU_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | 0x10000)
+#define KING_DONKETU_HIT_MASK_2 (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_FIRE | 0x10000)
+#define KING_DONKETU_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_FIRE | 0x10000)
+
+/* Opacity (0..31) of the drop shadow. */
+#define KING_DONKETU_SHADOW_ALPHA 15
+
 /* daKing_Donketu_c::mPhase in the chase state. */
 #define CHASE_PHASE_WALK 0
 #define CHASE_PHASE_BRAKE 1
@@ -427,14 +435,14 @@ s32 daKing_Donketu_c::HandleHit() {
         if (isBf == 1) {
             daPly_c *player = (daPly_c *)target;
             if (player->mIsMega != 0) {
-                s32 flags = mdCcAcPos_c.hitFlags & 0x107e0;
+                s32 flags = mdCcAcPos_c.hitFlags & KING_DONKETU_HIT_MASK;
                 if (flags) {
                     mHorzSpeed = FX32_CONST(65);
                     hit = 1;
                 }
             }
             if (hit == 0) {
-                s32 flags = mdCcAcPos_c.hitFlags & 0x50380;
+                s32 flags = mdCcAcPos_c.hitFlags & KING_DONKETU_HIT_MASK_2;
                 if (flags) {
                     SpawnHitParticles(this);
                     mHorzSpeed = FX32_CONST(45);
@@ -1595,7 +1603,7 @@ void daKing_Donketu_c::UpdateModelAndShadow() {
 
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(10)) >> 3, mPos.z >> 3);
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(1000), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(1000), KING_DONKETU_SHADOW_ALPHA);
 }
 
 int daKing_Donketu_c::CleanupResources() {
@@ -1834,7 +1842,7 @@ int daKing_Donketu_c::InitResources()
     v.x = sKingDonketuCylinderOffset.x;
     v.y = sKingDonketuCylinderOffset.y;
     v.z = sKingDonketuCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, FX32_CONST(164), FX32_CONST(484), DCC_ENEMY, 0x567f0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(164), FX32_CONST(484), DCC_ENEMY, KING_DONKETU_VULN_FLAGS);
     mBlendAnmModel.speed = FX32_CONST(2);
     mWithMeshClsn.Init(this, FX32_CONST(150), FX32_CONST(148), 0, 0);
     mSpawnPos.x = mPos.x;

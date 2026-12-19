@@ -41,6 +41,9 @@ SpawnInfo<daKpFr_c> g_profile_KERONPA_FIRE = {
 #include "dBgCh_Actr.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define KP_FR_SHADOW_ALPHA 15
+
 /* sKpFrStates indices: the state SetState installs. */
 #define STATE_CHASE 0
 #define STATE_EATEN 1
@@ -180,7 +183,7 @@ void daKpFr_c::UpdateShadow() {
         shadowDepth = (mPos.y - ground.clsnY) + FX32_CONST(30);
     else
         shadowDepth = FX32_CONST(300);
-    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(100), shadowDepth, 15);
+    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(100), shadowDepth, KP_FR_SHADOW_ALPHA);
 }
 
 /* GetFloorResult is not declared in the shared header yet; keep only that

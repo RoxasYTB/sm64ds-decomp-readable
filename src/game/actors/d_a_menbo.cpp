@@ -29,6 +29,9 @@
 #include "Sublevel.h"
 #include "enemy_death_ids.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define MENBO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x30800)
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -722,7 +725,7 @@ int daMenbo_c::InitResources()
     v.x = sMenboCylinderOffset.x;
     v.y = sMenboCylinderOffset.y;
     v.z = sMenboCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, FX32_CONST(90), FX32_CONST(90), DCC_ENEMY, 0x7eff0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(90), FX32_CONST(90), DCC_ENEMY, MENBO_VULN_FLAGS);
 
     mAngle.y = mPrevAngle.y;
     mAnimSpeed = FX32_CONST(1.0);

@@ -80,6 +80,12 @@ enum daKuriKing_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define KURI_KING_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | 0x20800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define KURI_KING_SHADOW_ALPHA 15
+
 /* daKuriKing_c::mSubState in the defeat state. */
 #define DEFEAT_STEP_MESSAGE 0
 #define DEFEAT_STEP_CLEAR_GOOMBAS 1
@@ -1383,7 +1389,7 @@ void daKuriKing_c::UpdateShadows() {
         mShadowMatrices[i].t.y = mPos.y >> 3;
         height += FX32_CONST(40);
         mShadowMatrices[i].t.z = mCylClsnPos[i].z >> 3;
-        DropShadowRadHeight(mShadowModels[i], mShadowMatrices[i], rad, height, 0xf);
+        DropShadowRadHeight(mShadowModels[i], mShadowMatrices[i], rad, height, KURI_KING_SHADOW_ALPHA);
     }
 }
 
@@ -1631,7 +1637,7 @@ int daKuriKing_c::InitResources()
 
     k = 0;
     do {
-        mdCc_cs[k].Init(this, mPos, mScale.x * 0xa, mScale.y * 0xa, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x26fe0);
+        mdCc_cs[k].Init(this, mPos, mScale.x * 0xa, mScale.y * 0xa, DCC_CHAR_PROJECTILE | DCC_ENEMY, KURI_KING_VULN_FLAGS);
         k++;
     } while (k < 4);
 
@@ -1794,7 +1800,7 @@ int daKuriKing_c::BehaviorVanish() {
     mShadowMatrices[0].t.y = this->mPos.y >> 3;
     mShadowMatrices[0].t.z = this->mPos.z >> 3;
 
-    DropShadowRadHeight(this->mShadowModels[0], mShadowMatrices[0], FX32_CONST(140), FX32_CONST(1000), 0xf);
+    DropShadowRadHeight(this->mShadowModels[0], mShadowMatrices[0], FX32_CONST(140), FX32_CONST(1000), KURI_KING_SHADOW_ALPHA);
 
     return 1;
 }

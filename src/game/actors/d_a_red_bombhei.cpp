@@ -33,6 +33,9 @@
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define RED_BOMBHEI_SHADOW_ALPHA 15
+
 /* sRedBombheiStates indices: the state ChangeState installs. */
 #define STATE_IDLE 0
 
@@ -231,7 +234,7 @@ void daRedBombhei_c::UpdateModelTransform() {
     this->mShadowMat.t.x = this->mPos.x >> 3;
     this->mShadowMat.t.y = (this->mPos.y - FX32_CONST(8)) >> 3;
     this->mShadowMat.t.z = this->mPos.z >> 3;
-    DropShadowRadHeight(this->mShadowModel, this->mShadowMat, FX32_CONST(100), FX32_CONST(50), 15);
+    DropShadowRadHeight(this->mShadowModel, this->mShadowMat, FX32_CONST(100), FX32_CONST(50), RED_BOMBHEI_SHADOW_ALPHA);
 }
 
 /* Moves the camera point *cur one step toward target, easing the distance

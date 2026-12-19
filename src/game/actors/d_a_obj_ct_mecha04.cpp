@@ -42,6 +42,9 @@ enum daObjCtMecha04_c_AssetId {
 #include "Sound.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_MECHA04_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -247,11 +250,11 @@ void daObjCtMecha04_c::UpdateShadow() {
     mShadowMat.t.z = mPos.z >> 3;
 
     if (IsLargeBelt(this)) {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(1000), 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(1000), OBJ_CT_MECHA04_SHADOW_ALPHA);
         return;
     }
 
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(800), 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(800), OBJ_CT_MECHA04_SHADOW_ALPHA);
 }
 
 /* No separate body lives here. The inline virtual destructor in the directly

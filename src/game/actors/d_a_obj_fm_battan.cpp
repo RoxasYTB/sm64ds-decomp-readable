@@ -45,6 +45,9 @@ enum d_a_obj_fm_battan_AssetId { ASSET_FM_BATTAN_BMD = 0x0616, ASSET_FM_BATTAN_K
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_FM_BATTAN_SHADOW_ALPHA 15
+
 extern CLPS_Block sFmBattanClpsBlock;
 
 /* The retail static initializer constructs these two 8-byte resource handles
@@ -182,5 +185,5 @@ void daObjFm_Battan_c::UpdateShadow() {
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = mPos.y >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(600), FX32_CONST(50), -depth, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(600), FX32_CONST(50), -depth, OBJ_FM_BATTAN_SHADOW_ALPHA);
 }

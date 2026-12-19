@@ -62,6 +62,9 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_RENDER 0x2
 #define MFLAG_OFF_SCREEN 0x8
@@ -283,7 +286,7 @@ void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
     if (cosine < 0)
         cosine = -cosine;
     DropShadowScaleXYZ(mShadowModel, mShadowMat, sx, h,
-                       shadowSizeZ.v[variantC] + FX_MUL(fac, cosine), 15);
+                       shadowSizeZ.v[variantC] + FX_MUL(fac, cosine), OBJ_ROTATE_UPDOWN_LIFT_SHADOW_ALPHA);
 }
 
 /* Write the model matrix: full rotation, translation at 1/8 of position. */

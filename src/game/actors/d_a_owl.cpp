@@ -56,6 +56,9 @@ int sOwlRiderOffset[3] = {0, 0xfffe0000, 0};
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OWL_SHADOW_ALPHA 15
+
 /* One BSS state: two pointer-to-member constants, copied by the initializer. */
 struct OwlState {
     int (daOwl_c::*enter)();
@@ -427,7 +430,7 @@ void daOwl_c::UpdateModelTransform() {
     MTX_Concat43(&mAnmModel.data.transforms[1], &mAnmModel.mat4x3, &out);
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(56)) >> 3, mPos.z >> 3);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(100), FX32_CONST(800), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(100), FX32_CONST(800), OWL_SHADOW_ALPHA);
 }
 
 /* Carry state's placement: take the rider's matrix (pointer at rider + 0xc8),

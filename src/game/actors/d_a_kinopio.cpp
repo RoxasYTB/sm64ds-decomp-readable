@@ -39,6 +39,9 @@
 #include "Sublevel.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define KINOPIO_SHADOW_ALPHA 15
+
 /* sKinopioStates indices: the state SetState installs. */
 #define STATE_WAIT 0
 #define STATE_TALK 1
@@ -320,7 +323,7 @@ void daKinopio_c::UpdateModelPose()
     mShadowTransform.t.x = mPos.x >> 3;
     mShadowTransform.t.y = (mPos.y - FX32_CONST(8)) >> 3;
     mShadowTransform.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowTransform, FX32_CONST(80), FX32_CONST(100), 15);
+    DropShadowRadHeight(mShadowModel, mShadowTransform, FX32_CONST(80), FX32_CONST(100), KINOPIO_SHADOW_ALPHA);
 }
 
 /* The three ov002 handles are released only by the variant that took them. */

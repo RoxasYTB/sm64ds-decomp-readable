@@ -61,6 +61,9 @@ s16 sCtRotateBlockTurnSteps[2] = {
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_ROTATE_BLOCK_SHADOW_ALPHA 15
+
 /* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
 #define CLOCK_SETTING_SLOW 0
 #define CLOCK_SETTING_FAST 1
@@ -108,7 +111,7 @@ void daObjCtRotateBlock_c::UpdateShadow() {
         int s = FX_SinIdx((u16)(s16)(mAngle.z << 1) >> 4);
         int sa = s < 0 ? -s : s;
         int depthAdd = FX_MUL(sa, 0x64000);
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, d + depthAdd, b, d, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, d + depthAdd, b, d, OBJ_CT_ROTATE_BLOCK_SHADOW_ALPHA);
     }
 }
 

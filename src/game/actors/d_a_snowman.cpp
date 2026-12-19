@@ -48,6 +48,9 @@ enum daSnowman_c_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define SNOWMAN_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_CLIP_RENDER 0x2
@@ -793,7 +796,7 @@ void daSnowman_c::UpdateModelMatrices() {
     Matrix4x3_FromTranslation(&gScratchMtx, this->mPos.x >> 3, (this->mPos.y - FX32_CONST(14)) >> 3,
                               this->mPos.z >> 3);
     this->mShadowMatrix = gScratchMtx;
-    DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(120), FX32_CONST(200), 0xf);
+    DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(120), FX32_CONST(200), SNOWMAN_SHADOW_ALPHA);
 }
 
 int daSnowman_c::CleanupResources()

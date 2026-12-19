@@ -43,6 +43,12 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define TGZ_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EGG | DCC_YOSHI_TONGUE | DCC_FIRE)
+
+/* Opacity (0..31) of the drop shadow. */
+#define TGZ_SHADOW_ALPHA 15
+
 #pragma defer_codegen off
 
 /* gTgzStates indices: the state SetState installs. */
@@ -349,7 +355,7 @@ void daTgz_c::UpdateMatrixAndShadow() {
     this->mShadowMatrix.t.x = this->mPos.x >> 3;
     this->mShadowMatrix.t.y = this->mPos.y >> 3;
     this->mShadowMatrix.t.z = this->mPos.z >> 3;
-    this->DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(80), FX32_CONST(800), 0xf);
+    this->DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(80), FX32_CONST(800), TGZ_SHADOW_ALPHA);
 }
 
 /* State 5 update: tumble backward until the ground or the 45-frame timer. */
@@ -757,7 +763,7 @@ int daTgz_c::InitResources()
     mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
     if (!mShadowModel.InitCylinder())
         return 0;
-    mdCcAc_c.Init(this, FX32_CONST(45), FX32_CONST(60), DCC_ENEMY, 0x4a3d0);
+    mdCcAc_c.Init(this, FX32_CONST(45), FX32_CONST(60), DCC_ENEMY, TGZ_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(45.0), 0, &mPrevAngle, &mAngle);
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;

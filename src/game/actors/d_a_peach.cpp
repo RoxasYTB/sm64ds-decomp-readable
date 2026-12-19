@@ -23,6 +23,9 @@
 #include "nitro/fx/fx_cp.h"
 #include "player_talk_ids.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define PEACH_SHADOW_ALPHA 15
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
@@ -179,7 +182,7 @@ void daPeach_c::UpdateModel() {
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mLookHorzAngle);
     Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mLookVertAngle);
     mAnmModel.data.transforms[18] = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(140), FX32_CONST(50), 15);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(140), FX32_CONST(50), PEACH_SHADOW_ALPHA);
 }
 
 int daPeach_c::InitState0() {

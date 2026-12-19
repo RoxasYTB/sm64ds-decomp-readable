@@ -33,6 +33,9 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define KLR_SHADOW_ALPHA 15
+
 /* daKlr_c::mState, the index into sKlrStates. */
 #define STATE_FLY 0
 #define STATE_SHOT_DOWN 1
@@ -237,7 +240,7 @@ void daKlr_c::UpdateModelAndShadow() {
     /* One 0x30-byte block copy. Matrix4x3's own assignment goes member by
        member through Vector3 and comes out 0x18 bytes longer. */
     mModel2.mat4x3 = mModel.mat4x3;
-    DropShadowRadHeight(mShadow, mModel.mat4x3, FX32_CONST(80), FX32_CONST(80), 15);
+    DropShadowRadHeight(mShadow, mModel.mat4x3, FX32_CONST(80), FX32_CONST(80), KLR_SHADOW_ALPHA);
 }
 
 int daKlr_c::OnAimedAtWithEgg() {

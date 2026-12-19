@@ -81,6 +81,12 @@ enum daKrb_c_AssetId {
 #include "daStar_c.h"
 #include "Sublevel.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define KRB_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | DCC_ENEMY | DCC_PLAYER_INTERACT | 0x20800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define KRB_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_RENDER 0x2
 #define MFLAG_OFF_SCREEN 0x8
@@ -962,9 +968,9 @@ void daKrb_c::UpdatePose() {
     rotation = mAngle;
     if (!IsInYoshiMouth(this)) {
         if (mWithMeshClsn.IsOnGround())
-            DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, mScale.x * 0x50, FX32_CONST(30), 0xf);
+            DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, mScale.x * 0x50, FX32_CONST(30), KRB_SHADOW_ALPHA);
         else
-            DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, mScale.x * 0x50, FX32_CONST(150), 0xf);
+            DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, mScale.x * 0x50, FX32_CONST(150), KRB_SHADOW_ALPHA);
     }
     pos.x = 0;
     pos.z = 0;
@@ -1750,7 +1756,7 @@ int daKrb_c::InitResources() {
         mScale.y = scale;
         mScale.z = scale;
     }
-    mdCcAc_c.Init(this, mScale.x * 0x3c, sHitHeightByType[mGoombaType], DCC_ENEMY, 0xa6efe0);
+    mdCcAc_c.Init(this, mScale.x * 0x3c, sHitHeightByType[mGoombaType], DCC_ENEMY, KRB_VULN_FLAGS);
 
     if (mGoombaType == GOOMBA_LARGE)
         mdCcAc_c.vulnFlags &= ~HIT_YOSHI_TONGUE;

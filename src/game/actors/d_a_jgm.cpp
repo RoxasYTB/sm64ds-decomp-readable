@@ -37,6 +37,13 @@ enum d_a_jgm_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define JGM_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
+#define JGM_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_FIRE | 0x20800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define JGM_SHADOW_ALPHA 15
+
 /* sJgmStates indices: the state SetState installs. */
 #define STATE_HOVER 0
 #define STATE_THROW 1
@@ -105,7 +112,7 @@ s32 daJgm_c::InitResources()
     }
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAcPos_c.Init(this, sJgmCylinderOffset, FX32_CONST(65), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x6eff0);
+    mdCcAcPos_c.Init(this, sJgmCylinderOffset, FX32_CONST(65), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, JGM_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(45), FX32_CONST(45), 0, 0);
 
     mVertAccel = 0;
@@ -395,7 +402,7 @@ void daJgm_c::UpdateModels()
     mMatrix.t.y = mPos.y >> 3;
     mMatrix.t.z = mPos.z >> 3;
 
-    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(90), FX32_CONST(800), 0xf);
+    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(90), FX32_CONST(800), JGM_SHADOW_ALPHA);
 
     if (mState != STATE_THROW)
         return;
@@ -482,7 +489,7 @@ void daJgm_c::HandlePlayerCollision()
     }
 
     daPly_c *player = (daPly_c *)other;
-    if ((mdCcAcPos_c.hitFlags & 0x66fe0)
+    if ((mdCcAcPos_c.hitFlags & JGM_HIT_MASK)
         || BumpedUnderneathByPlayer(*player) != 0
         || player->IsOnShell() != 0
         || player->mIsMetal != 0) {
