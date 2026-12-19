@@ -20,6 +20,12 @@
 #include "nitro/os/mutex.h"
 #include "msl/critical_regions.h"
 
+#define STR_WORD_BYTES        4          /* bytes per word copied or compared at a time */
+#define RAISE_MAX_SIGNAL      7          /* raise accepts signal numbers 1 to this */
+#define RAND_MULTIPLIER       0x41c64e6d /* the linear congruential generator behind rand */
+#define RAND_INCREMENT        0x3039
+#define RAND_RESULT_MASK      0x7fff     /* rand returns 15 bits */
+
 
 #define STR_ALIGN_MASK    3          /* the byte offset within a word */
 #define STR_ZERO_BYTE_ADD 0xfefefeff /* -0x01010101: with STR_HIGH_BITS, tests a word for a zero byte (word - 1 in every byte) */
@@ -53,11 +59,11 @@ char *strcpy(char *dst, const char *src) {
     u8 *d2 = (u8 *)dst;
     u32 a;
     if (((u32)dst & STR_ALIGN_MASK) == ((u32)src & STR_ALIGN_MASK)) {
-        a = ((u32)src & STR_ALIGN_MASK) & 0xFFFFFFFFFFFFFFFFull;
+        a = ((u32)src & STR_ALIGN_MASK) & 0xFFFFFFFFFFFFFFFFull; // the 64-bit mask is compiled as written: it makes the and a long long operation
         if (a != 0) {
             *d = *s;
             if (*d == 0) return dst;
-            a = 3 - a;
+            a = STR_ALIGN_MASK - a;
             if (a != 0) {
                 do {
                     *++d2 = *++s;
@@ -70,14 +76,14 @@ char *strcpy(char *dst, const char *src) {
         {
             u32 w = *(u32 *)s;
             if (((w + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS) == 0) {
-                d2 -= 4;
+                d2 -= STR_WORD_BYTES;
                 do {
-                    d2 += 4;
+                    d2 += STR_WORD_BYTES;
                     *(u32 *)d2 = w;
-                    s += 4;
+                    s += STR_WORD_BYTES;
                     w = *(u32 *)s;
                 } while (((w + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS) == 0);
-                d2 += 4;
+                d2 += STR_WORD_BYTES;
             }
         }
     }
@@ -124,13 +130,13 @@ int strcmp(const char *a, const char *b) {
     if (diff != 0)
         return diff;
 
-    align_a = (unsigned int)a & 3;
-    align_b = (unsigned int)b & 3;
+    align_a = (unsigned int)a & STR_ALIGN_MASK;
+    align_b = (unsigned int)b & STR_ALIGN_MASK;
     if (align_b == align_a) {
         if (align_a != 0) {
             if (ca == 0)
                 return 0;
-            for (cnt = 3 - align_a; cnt != 0; cnt--) {
+            for (cnt = STR_ALIGN_MASK - align_a; cnt != 0; cnt--) {
                 c3 = *(++a);
                 cb = *(++b);
                 diff = c3 - cb;
@@ -149,8 +155,8 @@ int strcmp(const char *a, const char *b) {
         if (t != 0)
             goto scalar_reload;
         while (wa == wb) {
-            wa = *(unsigned int *)(a += 4);
-            wb = *(unsigned int *)(b += 4);
+            wa = *(unsigned int *)(a += STR_WORD_BYTES);
+            wb = *(unsigned int *)(b += STR_WORD_BYTES);
             t = (wa + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
             if (t != 0)
                 goto scalar_reload;
@@ -203,7 +209,7 @@ char *strchr(const char *s, int ch_in) {
 extern "C" {
 int raise(int sig) {
     sig_func signal_func;
-    if (sig < 1 || sig > 7)
+    if (sig < 1 || sig > RAISE_MAX_SIGNAL)
         return -1;
     if (OS_TryLockMutex(&__cs[signal_funcs_access]) == 0) {
         __cs_id[signal_funcs_access] = OSi_ThreadInfo.current->id;
@@ -232,8 +238,8 @@ int raise(int sig) {
 
 extern "C" {
 int rand(void) {
-    unsigned int s = random_next * 0x41c64e6d + 0x3039;
+    unsigned int s = random_next * RAND_MULTIPLIER + RAND_INCREMENT;
     random_next = s;
-    return (s >> 16) & 0x7fff;
+    return (s >> 16) & RAND_RESULT_MASK;
 }
 }
