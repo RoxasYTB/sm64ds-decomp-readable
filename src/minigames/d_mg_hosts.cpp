@@ -5,6 +5,13 @@
  * falling petals, and the minigame camera helpers. The cartridge names none of these
  * records, so every type name here is descriptive. */
 
+#define HOST_BLEND_FRAMES        8 /* SetAnim cross-fade length */
+#define HOST_BLEND_FRAMES_QUICK  4
+#define HOST_LAMP_ON             0x1f /* 5-bit colour channel, full */
+#define HOST_LAMP_DIM            0x14
+#define HOST_LIFE_FRAMES         0xb4 /* 3 seconds */
+#define HOST_SWAY_DAMPING        0xE00 /* the sway keeps 0xE00/0x1000 of itself each frame */
+
 #include "types.h"
 #include "dFdBrightness_c.h"
 #include "nitro/fx/fx.h"
@@ -297,9 +304,9 @@ void FlowerFace::PlayPetalPulled() {
             b.vel.y = FX32_CONST(0.625);
             b.vel.z = FX32_CONST(0.625);
             /* Each component gets 0..0x3ff of jitter from a fresh random. */
-            b.vel.x += (int)((RandomIntInternal(&gActorRng.value) & ~0x80000000) >> 19) >> 2;
-            b.vel.y += (int)((RandomIntInternal(&gActorRng.value) & ~0x80000000) >> 19) >> 2;
-            b.vel.z += (int)((RandomIntInternal(&gActorRng.value) & ~0x80000000) >> 19) >> 2;
+            b.vel.x += RAND_FX() >> 2;
+            b.vel.y += RAND_FX() >> 2;
+            b.vel.z += RAND_FX() >> 2;
             b.pos2.x = b.pos.x;
             b.pos2.y = b.pos.y;
             b.pos2.z = b.pos.z;
@@ -353,7 +360,7 @@ void FallingPetal::Spawn(const VecFx32 *pos, const VecFx32 *vel) {
     mAccel.x = 0;
     mAccel.y = -FX32_CONST(0.015625);
     mAccel.z = 0;
-    mLife = 0xb4;
+    mLife = HOST_LIFE_FRAMES;
     mAxis.x = sAxis.x;
     mAxis.y = sAxis.y;
     mAxis.z = sAxis.z;
@@ -578,10 +585,10 @@ void Presenter::TrackStylus() {
             return;
         }
     }
-    mSway[0] = FX_MUL(mSway[0], 0xE00);
-    mSway[1] = FX_MUL(mSway[1], 0xE00);
-    mSway[2] = FX_MUL(mSway[2], 0xE00);
-    mSway[3] = FX_MUL(mSway[3], 0xE00);
+    mSway[0] = FX_MUL(mSway[0], HOST_SWAY_DAMPING);
+    mSway[1] = FX_MUL(mSway[1], HOST_SWAY_DAMPING);
+    mSway[2] = FX_MUL(mSway[2], HOST_SWAY_DAMPING);
+    mSway[3] = FX_MUL(mSway[3], HOST_SWAY_DAMPING);
 }
 
 void Presenter::Update() {
@@ -659,7 +666,7 @@ void Presenter::PlayIdle() {
         int blendFrames = 0;
         if (gSceneFader->IsAtEnd() == 0) {
             if (mFace.Finished() == 0 || mFace.file == mSurprisedAnim.filePtr) {
-                blendFrames = 8;
+                blendFrames = HOST_BLEND_FRAMES;
             }
         }
         mFace.SetAnim(*(BCA_File *)mWaitAnim.filePtr, blendFrames, ANIM_LOOP, FX32_CONST(0.5), 0);
@@ -681,7 +688,7 @@ void Presenter::PlayMatch() {
     if (mQuiet == 0) {
         PlayCharVoice2D(0, 0x1c);
     }
-    mFace.SetAnim(*(BCA_File *)mWinAnim.filePtr, 4, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    mFace.SetAnim(*(BCA_File *)mWinAnim.filePtr, HOST_BLEND_FRAMES_QUICK, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexSeq.SetFile(*(BTP_File *)mWinTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexAnim.SetFile(sPresenterMatchTexAnim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mState = &Presenter::StateWin;
@@ -695,7 +702,7 @@ void Presenter::StateWin() {
 }
 
 void Presenter::PlayMiss() {
-    mFace.SetAnim(*(BCA_File *)mMistakeAnim.filePtr, 4, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    mFace.SetAnim(*(BCA_File *)mMistakeAnim.filePtr, HOST_BLEND_FRAMES_QUICK, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexSeq.SetFile(*(BTP_File *)mMistakeTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexAnim.SetFile(sPresenterMissTexAnim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mState = &Presenter::StateMistake;
@@ -712,7 +719,7 @@ void Presenter::PlayCheer() {
     if ((mQuiet) == 0) {
         PlayCharVoice2D(0, 3);
     }
-    mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, 8, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, HOST_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexAnim.SetFile(sPresenterCheerTexAnim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mState = &Presenter::StateSurprisedThenSmile;
@@ -725,7 +732,7 @@ void Presenter::StateSurprisedThenSmile() {
         return;
     if (mQuiet == 0)
         Sound::PlayBank2_2D(NCS_SE_MGS_MVKANKI);
-    mFace.SetAnim(*(BCA_File *)mSmileAnim.filePtr, 8, ANIM_LOOP, FX32_CONST(0.5), 0);
+    mFace.SetAnim(*(BCA_File *)mSmileAnim.filePtr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
     mTexSeq.SetFile(*(BTP_File *)mSmileTexSeq.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
     mTexAnim.SetFile(sPresenterSmileTexAnim, ANIM_LOOP, FX32_CONST(0.5), 0);
 }
@@ -753,7 +760,7 @@ void Presenter::PlayCheerLoop() {
     if (mQuiet == 0) {
         PlayCharVoice2D(0, 3);
     }
-    mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, 8, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, HOST_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexAnim.SetFile(sPresenterCheerTexAnim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mState = &Presenter::StateSurprisedThenIdle;
@@ -1028,15 +1035,15 @@ void Dealer::Draw() {
         unsigned char *p = lamp;
         for (i = 0; i < 3; i++) {
             if ((pattern >> i) & 1)
-                *p = 0x1f;
+                *p = HOST_LAMP_ON;
             else
-                *p = 0x14;
+                *p = HOST_LAMP_DIM;
             p++;
         }
     }
 
     mTable.SetMaterialEmissionColor(0, (unsigned short)(lamp[0] | (lamp[1] << 5) | (lamp[2] << 10)));
-    mTable.SetMaterialEmissionColor(4, 0x6318);
+    mTable.SetMaterialEmissionColor(4, GX_RGB(24, 24, 24));
     mTable.SetMaterialEmissionColor(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
 
     mModel.Render(0);
@@ -1190,7 +1197,7 @@ void Dealer::StateDeal() {
 void Dealer::StartReveal(int count, s16 *counter) {
     mDealLeft = count;
     mDealCounter = counter;
-    mModel.SetAnim(*(BCA_File *)mDealAnim.filePtr, 8, ANIM_LOOP, FX32_CONST(0.5), 0);
+    mModel.SetAnim(*(BCA_File *)mDealAnim.filePtr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
     mState = &Dealer::StateReveal;
 }
 
@@ -1526,7 +1533,7 @@ void MascotWalker::StateWalk() {
 }
 
 void MascotWalker::StartPause() {
-    mModel.SetAnim(*(BCA_File *)mPauseAnimFile.filePtr, 8, ANIM_LOOP, FX32_CONST(0.5), 0);
+    mModel.SetAnim(*(BCA_File *)mPauseAnimFile.filePtr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
     mStateTimer = 120;
     mPaused = 1;
     mState = &MascotWalker::StatePause;
