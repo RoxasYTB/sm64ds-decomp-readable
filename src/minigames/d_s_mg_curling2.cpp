@@ -18,6 +18,21 @@ enum dScMgCurling2_c_AssetId {
     ASSET_D_2D_MG_CURLING_NCL_BIN = 0x00c8
 };
 
+/* Falling background pieces (the 50 mPiece entries). */
+#define CURLING2_PIECE_RESEED_BASE    32   /* a countdown is reseeded with RAND(SPREAD) + BASE frames */
+#define CURLING2_PIECE_RESEED_SPREAD  32
+#define CURLING2_PIECE_Y_REST         0x100 /* yInc the ramp eases back to */
+#define CURLING2_PIECE_Y_STEP         0x10
+#define CURLING2_PIECE_Y_TARGET_BASE  0x300
+#define CURLING2_PIECE_X_SLOW_LIMIT   0x300 /* |xInc| cap, slow sideways drift */
+#define CURLING2_PIECE_X_SLOW_STEP    8
+#define CURLING2_PIECE_X_FAST_LIMIT   0x400 /* |xInc| cap, fast sideways drift */
+#define CURLING2_PIECE_X_FAST_STEP    0x20
+#define CURLING2_PIECE_X_SLOTS        32    /* x is a random multiple of 8 pixels over the 256 pixel screen (<< 15) */
+#define CURLING2_PIECE_WRAP_Y         0xc8  /* in pixels */
+#define CURLING2_VALUE_SCORE_STEP     10    /* a throw is worth 10, or 100 when both stones miss, times (combo + 1) */
+#define CURLING2_VALUE_SCORE_PLAIN    100
+
 #pragma defer_codegen off
 
 #include "types.h"
@@ -254,11 +269,11 @@ void dScMgCurling2_c::SpawnValue(int stone, int other) {
         /* The && and || arms really do compute the same value; collapsing them
            into one `||` changes the code, so the ROM branched twice too. */
         if (mStone[stone].target != 0 && mStone[other].target != 0) {
-            mValue[i].value = (combo + 1) * 10;
+            mValue[i].value = (combo + 1) * CURLING2_VALUE_SCORE_STEP;
         } else if (mStone[stone].target != 0 || mStone[other].target != 0) {
-            mValue[i].value = (combo + 1) * 10;
+            mValue[i].value = (combo + 1) * CURLING2_VALUE_SCORE_STEP;
         } else {
-            mValue[i].value = (combo + 1) * 100;
+            mValue[i].value = (combo + 1) * CURLING2_VALUE_SCORE_PLAIN;
             mValue[i].mode = CURLING2_VALUE_PLAIN;
         }
 
@@ -299,10 +314,10 @@ void dScMgCurling2_c::StepYRampDown(int entry) {
         mPiece[entry].countdown3--;
         if ((s16)mPiece[entry].countdown3 < 0)
             mPiece[entry].countdown3 = 0;
-    } else if (mPiece[entry].yInc > 0x100) {
-        mPiece[entry].yInc -= 0x10;
-        if ((short)mPiece[entry].yInc < 0x100)
-            mPiece[entry].yInc = 0x100;
+    } else if (mPiece[entry].yInc > CURLING2_PIECE_Y_REST) {
+        mPiece[entry].yInc -= CURLING2_PIECE_Y_STEP;
+        if ((short)mPiece[entry].yInc < CURLING2_PIECE_Y_REST)
+            mPiece[entry].yInc = CURLING2_PIECE_Y_REST;
     } else {
         mPiece[entry].yIndex = 0;
     }
@@ -312,7 +327,7 @@ void dScMgCurling2_c::StepYRampDown(int entry) {
  * expires, set yIndex to 2 and reseed the countdown. */
 void dScMgCurling2_c::StepYRampUp(int entry) {
     if (mPiece[entry].yTarget > mPiece[entry].yInc) {
-        mPiece[entry].yInc += 0x10;
+        mPiece[entry].yInc += CURLING2_PIECE_Y_STEP;
         if (mPiece[entry].yTarget > mPiece[entry].yInc)
             mPiece[entry].yInc = mPiece[entry].yTarget;
     }
@@ -322,16 +337,16 @@ void dScMgCurling2_c::StepYRampUp(int entry) {
             mPiece[entry].countdown3 = 0;
     } else {
         mPiece[entry].yIndex = 2;
-        mPiece[entry].countdown3 = (u8)(MG_RAND(32) + 32);
+        mPiece[entry].countdown3 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
     }
 }
 
 /* Zero yInc, pick a fresh yTarget and countdown3, set yIndex to 1. */
 void dScMgCurling2_c::StepYRestart(int entry) {
     mPiece[entry].yInc = 0;
-    mPiece[entry].yTarget = (MG_RAND(16) << 4) + 0x300;
+    mPiece[entry].yTarget = (MG_RAND(16) << 4) + CURLING2_PIECE_Y_TARGET_BASE;
     mPiece[entry].yIndex = 1;
-    mPiece[entry].countdown3 = (u8)(MG_RAND(32) + 32);
+    mPiece[entry].countdown3 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
 }
 
 /* Step the piece, hold while countdown is set (the hold decrements
@@ -346,13 +361,13 @@ void dScMgCurling2_c::StepXSettle(int entry) {
         return;
     }
     if (mPiece[entry].xInc > 0) {
-        mPiece[entry].xInc = mPiece[entry].xInc - 8;
+        mPiece[entry].xInc = mPiece[entry].xInc - CURLING2_PIECE_X_SLOW_STEP;
         if ((s16)mPiece[entry].xInc < 0)
             mPiece[entry].xInc = 0;
         return;
     }
     if (mPiece[entry].xInc < 0) {
-        mPiece[entry].xInc = mPiece[entry].xInc + 8;
+        mPiece[entry].xInc = mPiece[entry].xInc + CURLING2_PIECE_X_SLOW_STEP;
         if (mPiece[entry].xInc > 0)
             mPiece[entry].xInc = 0;
         return;
@@ -360,7 +375,7 @@ void dScMgCurling2_c::StepXSettle(int entry) {
     mPiece[entry].xIndex = 0;
 }
 
-/* Step the piece, hold for countdown, push xInc down to a -0x300
+/* Step the piece, hold for countdown, push xInc down to a -CURLING2_PIECE_X_SLOW_LIMIT
  * floor (the store at the floor is +0x300), hold for countdown2, then
  * hand xIndex to 3. */
 void dScMgCurling2_c::StepXPushNeg(int entry) {
@@ -374,10 +389,10 @@ void dScMgCurling2_c::StepXPushNeg(int entry) {
         return;
     }
 
-    if (mPiece[entry].xInc > -0x300) {
-        mPiece[entry].xInc -= 8;
-        if (mPiece[entry].xInc <= -0x300)
-            mPiece[entry].xInc = 0x300;
+    if (mPiece[entry].xInc > -CURLING2_PIECE_X_SLOW_LIMIT) {
+        mPiece[entry].xInc -= CURLING2_PIECE_X_SLOW_STEP;
+        if (mPiece[entry].xInc <= -CURLING2_PIECE_X_SLOW_LIMIT)
+            mPiece[entry].xInc = CURLING2_PIECE_X_SLOW_LIMIT;
     }
 
     if (mPiece[entry].countdown2 != 0) {
@@ -388,7 +403,7 @@ void dScMgCurling2_c::StepXPushNeg(int entry) {
     }
 
     mPiece[entry].xIndex = 3;
-    mPiece[entry].countdown2 = (u8)(MG_RAND(32) + 32);
+    mPiece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
 }
 
 /* The mirror of StepXPushNeg: same shape, x increment pushed the
@@ -404,10 +419,10 @@ void dScMgCurling2_c::StepXPushPos(int entry) {
         return;
     }
 
-    if (mPiece[entry].xInc < 0x300) {
-        mPiece[entry].xInc += 8;
-        if (mPiece[entry].xInc >= 0x300)
-            mPiece[entry].xInc = 0x300;
+    if (mPiece[entry].xInc < CURLING2_PIECE_X_SLOW_LIMIT) {
+        mPiece[entry].xInc += CURLING2_PIECE_X_SLOW_STEP;
+        if (mPiece[entry].xInc >= CURLING2_PIECE_X_SLOW_LIMIT)
+            mPiece[entry].xInc = CURLING2_PIECE_X_SLOW_LIMIT;
     }
 
     if (mPiece[entry].countdown2 != 0) {
@@ -418,7 +433,7 @@ void dScMgCurling2_c::StepXPushPos(int entry) {
     }
 
     mPiece[entry].xIndex = 3;
-    mPiece[entry].countdown2 = (u8)(MG_RAND(32) + 32);
+    mPiece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
 }
 
 /* Hold for countdown, then zero xInc, pick xIndex from
@@ -449,11 +464,11 @@ void dScMgCurling2_c::StepXSettleFast(int entry) {
     mPiece[entry].x += mPiece[entry].xInc;
     mPiece[entry].y += mPiece[entry].yInc;
     if (mPiece[entry].xInc > 0) {
-        mPiece[entry].xInc -= 0x20;
+        mPiece[entry].xInc -= CURLING2_PIECE_X_FAST_STEP;
         if ((short)mPiece[entry].xInc < 0)
             mPiece[entry].xInc = 0;
     } else if (mPiece[entry].xInc < 0) {
-        mPiece[entry].xInc += 0x20;
+        mPiece[entry].xInc += CURLING2_PIECE_X_FAST_STEP;
         if (mPiece[entry].xInc > 0)
             mPiece[entry].xInc = 0;
     } else {
@@ -474,10 +489,10 @@ void dScMgCurling2_c::StepXPushNegFast(int entry) {
         return;
     }
 
-    if (mPiece[entry].xInc > -0x400) {
-        mPiece[entry].xInc -= 0x20;
-        if (mPiece[entry].xInc <= -0x400)
-            mPiece[entry].xInc = 0x400;
+    if (mPiece[entry].xInc > -CURLING2_PIECE_X_FAST_LIMIT) {
+        mPiece[entry].xInc -= CURLING2_PIECE_X_FAST_STEP;
+        if (mPiece[entry].xInc <= -CURLING2_PIECE_X_FAST_LIMIT)
+            mPiece[entry].xInc = CURLING2_PIECE_X_FAST_LIMIT;
     }
 
     if (mPiece[entry].countdown2 != 0) {
@@ -503,10 +518,10 @@ void dScMgCurling2_c::StepXPushPosFast(int entry) {
         return;
     }
 
-    if (mPiece[entry].xInc < 0x400) {
-        mPiece[entry].xInc += 0x20;
-        if (mPiece[entry].xInc >= 0x400)
-            mPiece[entry].xInc = 0x400;
+    if (mPiece[entry].xInc < CURLING2_PIECE_X_FAST_LIMIT) {
+        mPiece[entry].xInc += CURLING2_PIECE_X_FAST_STEP;
+        if (mPiece[entry].xInc >= CURLING2_PIECE_X_FAST_LIMIT)
+            mPiece[entry].xInc = CURLING2_PIECE_X_FAST_LIMIT;
     }
 
     if (mPiece[entry].countdown2 != 0) {
@@ -560,8 +575,8 @@ void dScMgCurling2_c::StepPieces() {
         if (mPiece[i].updateEnable != 0) {
             unsigned char idx = mPiece[i].modeIndex;
             (this->*sCurling2StepModeTable[idx])(i);
-            if ((mPiece[i].y >> 0xc) >= 0xc8) {
-                mPiece[i].x = MG_RAND(32) << 15;
+            if ((mPiece[i].y >> 0xc) >= CURLING2_PIECE_WRAP_Y) {
+                mPiece[i].x = MG_RAND(CURLING2_PIECE_X_SLOTS) << 15;
                 mPiece[i].y = -FX32_CONST(8);
                 mPiece[i].xIndex = 0;
                 mPiece[i].modeIndex = 0;
@@ -600,7 +615,7 @@ void dScMgCurling2_c::SeedPieces() {
 
     i = 0;
     for (; i < CURLING2_PIECE_COUNT; i++) {
-        mPiece[i].x = MG_RAND(32) << 15;
+        mPiece[i].x = MG_RAND(CURLING2_PIECE_X_SLOTS) << 15;
         mPiece[i].y = -FX32_CONST(8);
         mPiece[i].updateEnable = 1;
         mPiece[i].drawEnable = 1;
@@ -617,7 +632,7 @@ void dScMgCurling2_c::SeedPieces() {
 
         mPiece[i].countdown = (((i & 7) << 6) + MG_RAND(0x30));
 
-        mPiece[i].x = MG_RAND(32) << 15;
+        mPiece[i].x = MG_RAND(CURLING2_PIECE_X_SLOTS) << 15;
 
         mPiece[i].y = ((MG_RAND(0x1a) << 3) - 8) << 0xc;
         mPiece[i].countdown = 0;
