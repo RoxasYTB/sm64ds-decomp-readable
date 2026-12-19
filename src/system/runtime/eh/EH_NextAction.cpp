@@ -22,7 +22,7 @@ u8 EH_NextAction(ActionWalk *c) {
     u8 *p4;
     ActionWalk *ctx;
     void *x;
-    int buf[40];
+    int buf[40]; // one slot per operand decoded below
 
     for (;;) {
         ip = c->iterator.mAction;
@@ -47,93 +47,93 @@ u8 EH_NextAction(ActionWalk *c) {
 
     switch (op & EH_ACTION_OP_MASK) {
     case EH_ACTION_DESTROY_LOCAL:
-        p1 = ReadSignedVarInt(ip + 1, &buf[0]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[0]); // first operand, a signed varint
         c->iterator.mAction = p1 + sizeof(void *);
         break;
     case EH_ACTION_DESTROY_LOCAL_COND:
-        p1 = ReadSignedVarInt(ip + 1, &buf[1]);
-        p2 = ReadSignedVarInt(p1, &buf[2]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[1]); // first operand, a signed varint
+        p2 = ReadSignedVarInt(p1, &buf[2]); // second operand, a signed varint
         c->iterator.mAction = p2 + sizeof(void *);
         break;
     case EH_ACTION_DESTROY_LOCAL_POINTER:
-        p1 = ReadSignedVarInt(ip + 1, &buf[3]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[3]); // first operand, a signed varint
         c->iterator.mAction = p1 + sizeof(void *);
         break;
     case EH_ACTION_DESTROY_LOCAL_ARRAY:
-        p1 = ReadSignedVarInt(ip + 1, &buf[4]);
-        p2 = ReadUnsignedVarInt(p1, &buf[5]);
-        p3 = ReadUnsignedVarInt(p2, &buf[6]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[4]); // first operand, a signed varint
+        p2 = ReadUnsignedVarInt(p1, &buf[5]); // second operand, an unsigned varint
+        p3 = ReadUnsignedVarInt(p2, &buf[6]); // third operand, an unsigned varint
         c->iterator.mAction = p3 + sizeof(void *);
         break;
     case EH_ACTION_DESTROY_BASE:
-        p1 = ReadSignedVarInt(ip + 1, &buf[7]);
-        p2 = ReadSignedVarInt(p1, &buf[8]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[7]); // first operand, a signed varint
+        p2 = ReadSignedVarInt(p1, &buf[8]); // second operand, a signed varint
         c->iterator.mAction = p2 + sizeof(void *);
         break;
     case EH_ACTION_DESTROY_MEMBER:
-        p1 = ReadSignedVarInt(ip + 1, &buf[9]);
-        p2 = ReadSignedVarInt(p1, &buf[10]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[9]); // first operand, a signed varint
+        p2 = ReadSignedVarInt(p1, &buf[10]); // second operand, a signed varint
         c->iterator.mAction = p2 + sizeof(void *);
         break;
     case EH_ACTION_DESTROY_MEMBER_COND:
-        p1 = ReadSignedVarInt(ip + 1, &buf[11]);
-        p2 = ReadSignedVarInt(p1, &buf[12]);
-        p3 = ReadSignedVarInt(p2, &buf[13]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[11]); // first operand, a signed varint
+        p2 = ReadSignedVarInt(p1, &buf[12]); // second operand, a signed varint
+        p3 = ReadSignedVarInt(p2, &buf[13]); // third operand, a signed varint
         c->iterator.mAction = p3 + sizeof(void *);
         break;
     case EH_ACTION_DESTROY_MEMBER_ARRAY:
-        p1 = ReadSignedVarInt(ip + 1, &buf[14]);
-        p2 = ReadSignedVarInt(p1, &buf[15]);
-        p3 = ReadUnsignedVarInt(p2, &buf[16]);
-        p4 = ReadUnsignedVarInt(p3, &buf[17]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[14]); // first operand, a signed varint
+        p2 = ReadSignedVarInt(p1, &buf[15]); // second operand, a signed varint
+        p3 = ReadUnsignedVarInt(p2, &buf[16]); // third operand, an unsigned varint
+        p4 = ReadUnsignedVarInt(p3, &buf[17]); // fourth operand, an unsigned varint
         c->iterator.mAction = p4 + sizeof(void *);
         break;
     case EH_ACTION_DELETE_POINTER:
-        p1 = ReadSignedVarInt(ip + 1, &buf[18]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[18]); // first operand, a signed varint
         c->iterator.mAction = p1 + sizeof(void *);
         break;
     case EH_ACTION_DELETE_POINTER_COND:
-        p1 = ReadSignedVarInt(ip + 1, &buf[19]);
-        p2 = ReadSignedVarInt(p1, &buf[20]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[19]); // first operand, a signed varint
+        p2 = ReadSignedVarInt(p1, &buf[20]); // second operand, a signed varint
         c->iterator.mAction = p2 + sizeof(void *);
         break;
     case EH_ACTION_CATCH_BLOCK:
-        p1 = ReadUnsignedVarInt(ip + 5, &buf[21]);
-        p2 = ReadSignedVarInt(p1, &buf[22]);
+        p1 = ReadUnsignedVarInt(ip + 5, &buf[21]); // first operand, an unsigned varint (after four skipped bytes)
+        p2 = ReadSignedVarInt(p1, &buf[22]); // second operand, a signed varint
         c->iterator.mAction = p2;
         break;
     case EH_ACTION_ACTIVE_CATCH_BLOCK:
-        p1 = ReadSignedVarInt(ip + 1, &buf[23]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[23]); // first operand, a signed varint
         c->iterator.mAction = p1;
         break;
     case EH_ACTION_SPECIFICATION:
-        p1 = ReadUnsignedVarInt(ip + 1, &buf[24]);
-        p2 = ReadUnsignedVarInt(p1, &buf[25]);
-        p3 = ReadSignedVarInt(p2, &buf[26]);
-        c->iterator.mAction = p3 + (buf[24] * 4);
+        p1 = ReadUnsignedVarInt(ip + 1, &buf[24]); // first operand, an unsigned varint
+        p2 = ReadUnsignedVarInt(p1, &buf[25]); // second operand, an unsigned varint
+        p3 = ReadSignedVarInt(p2, &buf[26]); // third operand, a signed varint
+        c->iterator.mAction = p3 + (buf[24] * 4); // 4 bytes for each of the buf[24] entries that follow
         break;
     case EH_ACTION_CATCH_BLOCK_32:
-        p1 = ReadSignedVarInt(ip + 1, &buf[27]);
-        p2 = ReadSignedVarInt(p1, &buf[28]);
-        buf[30] = ((p2[0] | (p2[1] << 8)) | (p2[2] << 16)) | (p2[3] << 24);
-        p3 = ReadSignedVarInt(p2 + 4, &buf[29]);
+        p1 = ReadSignedVarInt(ip + 1, &buf[27]); // first operand, a signed varint
+        p2 = ReadSignedVarInt(p1, &buf[28]); // second operand, a signed varint
+        buf[30] = ((p2[0] | (p2[1] << 8)) | (p2[2] << 16)) | (p2[3] << 24); // third operand: a little-endian word
+        p3 = ReadSignedVarInt(p2 + 4, &buf[29]); // third operand, a signed varint
         c->iterator.mAction = p3 + sizeof(void *);
         break;
-    case 17:
-        p1 = ReadSignedVarInt(ip + 1, &buf[31]);
-        p2 = ReadSignedVarInt(p1, &buf[33]);
-        p3 = ReadSignedVarInt(p2 + 1, &buf[32]);
-        p4 = ReadSignedVarInt(p3, &buf[34]);
+    case 17: // an action the SDK does not name: four signed varints
+        p1 = ReadSignedVarInt(ip + 1, &buf[31]); // first operand, a signed varint
+        p2 = ReadSignedVarInt(p1, &buf[33]); // second operand, a signed varint
+        p3 = ReadSignedVarInt(p2 + 1, &buf[32]); // third operand, a signed varint (after a skipped byte)
+        p4 = ReadSignedVarInt(p3, &buf[34]); // fourth operand, a signed varint
         c->iterator.mAction = p4 + sizeof(void *);
         break;
-    case 18:
-        p1 = ReadSignedVarInt(ip + 1, &buf[35]);
-        p2 = ReadSignedVarInt(p1 + 1, &buf[36]);
-        p3 = ReadUnsignedVarInt(p2, &buf[37]);
+    case 18: // unnamed: three varints
+        p1 = ReadSignedVarInt(ip + 1, &buf[35]); // first operand, a signed varint
+        p2 = ReadSignedVarInt(p1 + 1, &buf[36]); // second operand, a signed varint (after a skipped byte)
+        p3 = ReadUnsignedVarInt(p2, &buf[37]); // third operand, an unsigned varint
         c->iterator.mAction = p3 + sizeof(void *);
         break;
-    case 19:
-        p1 = ReadSignedVarInt(ip + 1, &buf[38]);
+    case 19: // unnamed: one varint, then the next action follows at once
+        p1 = ReadSignedVarInt(ip + 1, &buf[38]); // first operand, a signed varint
         c->iterator.mAction = p1;
         break;
     case 0:
@@ -151,11 +151,11 @@ tail:
         return op;
     }
     {
-        int *pv = &buf[39];
+        int *pv = &buf[39]; // the branch operand
         u8 **curptr = &c->iterator.mAction;
         do {
             ReadSignedVarInt(ctx->iterator.mAction + 1, pv);
-            *curptr = (*curptr) + buf[39];
+            *curptr = (*curptr) + buf[39]; // branch offset
             op = (*c->iterator.mAction) & EH_ACTION_OP_MASK;
         } while (op == 1);
     }
