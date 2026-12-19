@@ -33,14 +33,14 @@ void Picker_Grab(Ov007Picker *self, VecFx32 *target, int flag) {
     Ov007Follower *hit = self->pointLists[self->hitGroup]->items[self->hitIndex];
 
     switch (self->mode) {
-    case 0:
+    case PICKER_MODE_MOVE:
         self->pos = *hit->target;
         Picker_MeasureAllRestLinks(self, 1);
         break;
-    case 1:
+    case PICKER_MODE_DRAG:
         VEC_Subtract(&self->pos, hit->target, &self->hitOffset);
         break;
-    case 2: {
+    case PICKER_MODE_LINK: {
         self->pos.z = self->anchorPos.z;
         self->anchorPos = *hit->target;
         Ov007Link *link = self->link;

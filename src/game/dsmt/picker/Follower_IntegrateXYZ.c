@@ -6,7 +6,7 @@
 void Follower_IntegrateXYZ(Ov007Follower *follower, int damping, int shift) {
     if ((follower->flags & 1) == 0) {
         VEC_MultAdd(-damping, &follower->velocity, &follower->force, &follower->force);
-        if (follower->invMass == 0x1000) {
+        if (follower->invMass == FX32_CONST(1.0)) {
             follower->velocity.x = follower->force.x >> shift;
             follower->velocity.y = follower->force.y >> shift;
             follower->velocity.z = follower->force.z >> shift;

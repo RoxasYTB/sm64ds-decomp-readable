@@ -11,14 +11,14 @@ void PointList_RemeasureLinks(Ov007PointList *list) {
     if (n <= 1) {
         cnt = 0;
     } else {
-        cnt = n - ((list->flags & 2) ? 0 : 1);
+        cnt = n - ((list->flags & POINTLIST_CLOSED) ? 0 : 1);
     }
 
     switch (list->springMode) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
+    case SPRING_MODE_LENGTH:
+    case SPRING_MODE_OFFSET:
+    case SPRING_MODE_XY:
+    case SPRING_MODE_Z:
         for (i = 0; i < cnt; i++) {
             Ov007Link *link = list->links[i];
             VEC_Subtract(link->from->target, link->to->target, &link->dir);

@@ -19,14 +19,14 @@ void Picker_MeasureBlendedLinks(Ov007Picker *self, int groupIndex, int weight) {
     if ((int)self->groups[groupIndex]->pointCount <= 0)
         return;
 
-    inverseWeight = 0x1000 - weight;
+    inverseWeight = FX32_CONST(1.0) - weight;
     do {
         VecFx32 *points = self->groupPoints[groupIndex];
         VecFx32 *copies = self->groupPointCopies[groupIndex];
         int pointValue = points[i].x;
         int copyValue = copies[i].x;
         int blended = pointValue;
-        if (weight < 0x1000) {
+        if (weight < FX32_CONST(1.0)) {
             if (weight <= 0) blended = copyValue;
             else
                 blended = (((s64)inverseWeight * copyValue + (s64)weight * pointValue) >> 12);
@@ -38,7 +38,7 @@ void Picker_MeasureBlendedLinks(Ov007Picker *self, int groupIndex, int weight) {
         pointValue = points[i].y;
         copyValue = copies[i].y;
         blended = pointValue;
-        if (weight < 0x1000) {
+        if (weight < FX32_CONST(1.0)) {
             if (weight <= 0) blended = copyValue;
             else
                 blended = (((s64)inverseWeight * copyValue + (s64)weight * pointValue) >> 12);

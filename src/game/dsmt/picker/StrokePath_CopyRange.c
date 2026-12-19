@@ -1,3 +1,4 @@
+#include "nitro/fx/fx.h"
 #include "Ov007StrokePath.h"
 #include "nitro/mi/memory.h"
 
@@ -20,7 +21,7 @@ Ov007StrokePath *StrokePath_CopyRange(Ov007StrokePath *src, int start, int end) 
         MI_CpuCopy32(src->yCoords + start, strokePath->yCoords, n << 2);
         break;
     case 1:
-        MI_CpuCopy32((char *)src->pointStorage + start * 0xc, strokePath->pointStorage, n * 0xc);
+        MI_CpuCopy32((char *)src->pointStorage + start * sizeof(VecFx32), strokePath->pointStorage, n * sizeof(VecFx32));
         break;
     }
     if (src->flags & OV007_PATH_HAS_PROGRESS) {

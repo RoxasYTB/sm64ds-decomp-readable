@@ -20,6 +20,50 @@ struct Ov007Camera;
 #define PICKER_DISPLAY_SHOW      5
 #define PICKER_DISPLAY_IDLE      8
 
+/* Ov007Picker::mode (Picker_Grab, Picker_MoveGrab, Picker_Simulate). */
+#define PICKER_MODE_MOVE 0
+#define PICKER_MODE_DRAG 1
+#define PICKER_MODE_LINK 2
+
+/* Picker_AppendPoint's results, and Picker_CommitStroke's. */
+#define PICKER_APPEND_REJECTED 0 /* the path refused the point */
+#define PICKER_APPEND_ADDED    1
+#define PICKER_APPEND_FULL     2 /* the picker's point budget is used up */
+#define PICKER_COMMIT_NOTHING  0
+#define PICKER_COMMIT_OK       1
+#define PICKER_COMMIT_LAST     2 /* this commit used the last group */
+
+/* An unset headLinkGroups / tailLinkGroups / headLinkPoints / tailLinkPoints entry. */
+#define PICKER_LINK_UNSET 0xffff
+
+/* The six words of Ov007Picker::springConstants, as (stiffness, damping) pairs. */
+#define PICKER_SPRING_LIST_STIFFNESS      0 /* PointList_StepSprings per point list */
+#define PICKER_SPRING_LIST_DAMPING        1
+#define PICKER_SPRING_POINT_STIFFNESS     2 /* Link_SpringXY per groupLinks entry */
+#define PICKER_SPRING_POINT_DAMPING       3
+#define PICKER_SPRING_ENDLINK_STIFFNESS   4 /* Link_SpringXY per headLinks/tailLinks entry */
+#define PICKER_SPRING_ENDLINK_DAMPING     5
+
+/* Picker_JitterLinks' modes (0 sets dir to the offset); the picker scene
+ * (dsmt_picker_scene.cpp) defines the same two. */
+#define PICKER_JITTER_SET        0
+#define PICKER_JITTER_ADD        1
+#define PICKER_JITTER_FROM_REST  2
+
+/* The picker scene's scale and move animations (PickerShow_PickAnims picks
+ * them; dsmt_picker_scene.cpp defines the same). */
+#define SCALE_ANIM_RESET         0
+#define SCALE_ANIM_JITTER        1
+#define SCALE_ANIM_SWELL         2
+#define SCALE_ANIM_WOBBLE        3
+#define SCALE_ANIM_JITTER_BURSTS 4
+#define MOVE_ANIM_STILL          0
+#define MOVE_ANIM_SWAY_X         1
+#define MOVE_ANIM_SWAY_Y         2
+#define MOVE_ANIM_CIRCLE         3
+#define MOVE_ANIM_CIRCLE_BACK    4
+#define MOVE_ANIM_SCATTER        6
+
 /* The 0x20-byte picker parameters, gPickerParams
  * (PickerScene_Create passes it to Picker_Create). */
 typedef struct Ov007PickerParams {

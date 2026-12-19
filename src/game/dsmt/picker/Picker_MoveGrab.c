@@ -54,7 +54,7 @@ void Picker_MoveGrab(Ov007Picker *picker, VecFx32 *src) {
         if (max->y < dst->y)
             dst->y = max->y;
         break;
-    case 2:
+    case PICKER_MODE_LINK:
         picker->anchorPos = *src;
         break;
     }

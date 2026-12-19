@@ -4,6 +4,8 @@
 #include "nitro/fx/fx_trig.h"
 #include "nitro/gx/g3imm_cmd.h"
 
+#define RIBBON_MIN_POINTS 2 /* a ribbon needs a segment; fewer points draw a single end cap or nothing */
+
 extern "C" {
 extern void MTX_RotZ33_(Matrix3x3 *matrix, int sine, int cosine);
 extern void G3_MultTransMtx33(int *mtx, int *trans);
@@ -35,7 +37,7 @@ void Stroke_DrawRibbon(int count, VecFx32 *points, int halfWidth, int lastFracti
     lowerXY = GX_FX16PAIR(0, negWidth);
     heading = 0;
 
-    if (count < 2) {
+    if (count < RIBBON_MIN_POINTS) {
         if (count == 1) {
             int negHalf;
             G3_Begin(GX_BEGIN_QUAD_STRIP);

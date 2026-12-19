@@ -1,4 +1,5 @@
 #include "types.h"
+#include "nitro/fx/fx.h"
 #include "Ov007StrokePath.h"
 #include "nitro/mi/memory.h"
 
@@ -20,7 +21,7 @@ void StrokePath_Clear(Ov007StrokePath *strokePath) {
     }
     case 1: {
         volatile int zero = 0;
-        MI_CpuFill32(strokePath->pointStorage, zero, strokePath->capacity * 0xc);
+        MI_CpuFill32(strokePath->pointStorage, zero, strokePath->capacity * sizeof(VecFx32));
         break;
     }
     }
