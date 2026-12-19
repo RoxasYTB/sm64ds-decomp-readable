@@ -36,6 +36,19 @@
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
 
+/* dScMB_c::mStep, the multiboot download; Behavior gives up after
+   MB_TIMEOUT_FRAMES short of MB_STEP_DONE. */
+#define MB_STEP_WAIT_LOAD_SIGNAL 0 /* then the language's OBJ graphics */
+#define MB_STEP_WAIT_JOB         1
+#define MB_STEP_UNUSED_2         2
+#define MB_STEP_UNUSED_3         3
+#define MB_STEP_START_LOAD       4 /* LoadMultiBootResources in a job */
+#define MB_STEP_WAIT_LOAD        5
+#define MB_STEP_WAIT_FILES       6
+#define MB_STEP_WAIT_HANDSHAKE   7 /* then the fade to the VS entry */
+#define MB_STEP_DONE             8
+#define MB_TIMEOUT_FRAMES        5400
+
 extern "C" {
 /* The multiboot scene's OBJ graphics: palettes 0 and 5 and the LZ16 tiles. */
 u8 sMultibootObjPalette[32] = {
@@ -212,7 +225,7 @@ s32 dScMB_c::Render() {
  * job, wait for the session, then fade to the VS entry scene; gives up after 5400 frames. */
 s32 dScMB_c::Behavior() {
     switch (mStep) {
-    case 0:
+    case MB_STEP_WAIT_LOAD_SIGNAL:
         if (Link_IsLoadSignalRaised() == 0)
             break;
         DecompressLZ16(gLanguageObjGraphics[GetLanguageIndex()], G2_GetOBJCharPtr());
@@ -224,7 +237,7 @@ s32 dScMB_c::Behavior() {
         mStep++;
         break;
 
-    case 1: {
+    case MB_STEP_WAIT_JOB: {
         int done = AsyncJob_IsDone();
         sMBJobDone = done;
         if (done == 0)
@@ -232,22 +245,22 @@ s32 dScMB_c::Behavior() {
     }
         mStep++;
         /* fallthrough */
-    case 2:
+    case MB_STEP_UNUSED_2:
         mStep++;
         /* fallthrough */
-    case 3:
+    case MB_STEP_UNUSED_3:
         mStep++;
         /* fallthrough */
-    case 4:
+    case MB_STEP_START_LOAD:
         AsyncJob_Start(LoadMultiBootResources, 0, 0xf, 0, 0x1000);
         mStep++;
         /* fallthrough */
-    case 5:
+    case MB_STEP_WAIT_LOAD:
         if (AsyncJob_IsDone() == 0)
             break;
         mStep++;
         /* fallthrough */
-    case 6:
+    case MB_STEP_WAIT_FILES:
         if (Link_HasFileReadFailed() != 0)
             break;
         MultiplayerScreens_LoadSubGraphics();
@@ -256,7 +269,7 @@ s32 dScMB_c::Behavior() {
         Session_ArmHandshake();
         mStep++;
         /* fallthrough */
-    case 7:
+    case MB_STEP_WAIT_HANDSHAKE:
         if (Session_IsHandshakeDone() == 0)
             break;
         dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_WHITE);
@@ -265,9 +278,9 @@ s32 dScMB_c::Behavior() {
         break;
     }
 
-    if (mStep < 8) {
+    if (mStep < MB_STEP_DONE) {
         mTimeout++;
-        if (mTimeout >= 5400) {
+        if (mTimeout >= MB_TIMEOUT_FRAMES) {
             gSessionAbortRequested = 1;
         }
     }
@@ -337,7 +350,7 @@ s32 dScMB_c::InitResources() {
     sMBGraphCallback.Init(this);
 
     gGraphCallback = &sMBGraphCallback;
-    mStep = 0;
+    mStep = MB_STEP_WAIT_LOAD_SIGNAL;
     mTimeout = 0;
     dScene_c::SetFaders(&fader);
 

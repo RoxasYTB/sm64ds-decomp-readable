@@ -1,5 +1,19 @@
 #ifndef DWIPE_C_H
 #define DWIPE_C_H
+
+/* dWipe_c::state. */
+#define WIPE_STATE_IDLE    0
+#define WIPE_STATE_OPENING 1
+#define WIPE_STATE_OPEN    2
+#define WIPE_STATE_CLOSING 3
+#define WIPE_STATE_CLOSED  4
+/* dWipe_c::type; WIPE_TYPE_FADE is the base's plain colour fade. */
+#define WIPE_TYPE_STAR   0
+#define WIPE_TYPE_FADE   1
+#define WIPE_TYPE_CIRCLE 2
+/* How long a timed wipe takes: the star wipe is quicker. */
+#define WIPE_STAR_FRAMES 45
+#define WIPE_FRAMES      60
 #include "dFdColor_c.h"
 
 /* Hardware screen wipe. Unlike dFdColor_c, which just drives a blend register,

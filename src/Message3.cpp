@@ -672,7 +672,7 @@ void Message::MeasureLineVS(void *arg) {
         cmd = base[i];
         switch (cmd) {
         case 0xff:
-            gVsMsgState = 8;
+            gVsMsgState = MSG_STATE_WAIT_CLOSE;
             return;
         case 0xfe:
             entry = base + i;
@@ -685,7 +685,7 @@ void Message::MeasureLineVS(void *arg) {
             i += entry[1];
             break;
         case 0xfd:
-            gVsMsgState = 2;
+            gVsMsgState = MSG_STATE_DRAW_LINE;
             return;
         default:
             if (arg == 0)
@@ -722,9 +722,9 @@ void Message::LayoutLineVS() {
         case 0xff:
             if (flag != 0) {
                 if (gVsMsgPageScrolls == 0) {
-                    gVsMsgState = 2;
+                    gVsMsgState = MSG_STATE_DRAW_LINE;
                 } else {
-                    gVsMsgState = 3;
+                    gVsMsgState = MSG_STATE_SCROLL;
                     gVsMsgScrollStep = 0;
                 }
                 gVsMsgLineIndex++;
@@ -736,37 +736,37 @@ void Message::LayoutLineVS() {
                     if (cc < s[6]) {
                         gVsMsgLineIndex = cc + 1;
                         gVsMsgScrollStep = 0;
-                        gVsMsgState = 3;
+                        gVsMsgState = MSG_STATE_SCROLL;
                         flag = 0;
                         return;
                     }
                     m = gVsMsgChoiceMode;
                     if (m == 1) {
-                        gVsMsgState = 4;
+                        gVsMsgState = MSG_STATE_CHOICE_ROW;
                         gVsMsgChoiceIndex = 0;
                     } else if (m == 2) {
-                        gVsMsgState = 6;
+                        gVsMsgState = MSG_STATE_CHOICE_3;
                         gVsMsgChoiceIndex = 0;
                     } else if (m == 3) {
-                        gVsMsgState = 5;
+                        gVsMsgState = MSG_STATE_CHOICE_COLUMN;
                         gVsMsgChoiceIndex = 0;
                     } else {
-                        gVsMsgState = 8;
+                        gVsMsgState = MSG_STATE_WAIT_CLOSE;
                     }
                     return;
                 } else {
                     m = gVsMsgChoiceMode;
                     if (m == 1) {
-                        gVsMsgState = 4;
+                        gVsMsgState = MSG_STATE_CHOICE_ROW;
                         gVsMsgChoiceIndex = 0;
                     } else if (m == 2) {
-                        gVsMsgState = 6;
+                        gVsMsgState = MSG_STATE_CHOICE_3;
                         gVsMsgChoiceIndex = 0;
                     } else if (m == 3) {
-                        gVsMsgState = 5;
+                        gVsMsgState = MSG_STATE_CHOICE_COLUMN;
                         gVsMsgChoiceIndex = 0;
                     } else {
-                        gVsMsgState = 8;
+                        gVsMsgState = MSG_STATE_WAIT_CLOSE;
                     }
                     return;
                 }
@@ -785,12 +785,12 @@ void Message::LayoutLineVS() {
                 u8 cc = gVsMsgLineIndex;
                 if (cc != s[6]) {
                     gVsMsgLineIndex = cc + 1;
-                    gVsMsgState = 3;
+                    gVsMsgState = MSG_STATE_SCROLL;
                     gVsMsgScrollStep = 0;
                     if (gVsMsgLineIndex != s[6])
                         gVsMsgTextCursor = p + 1;
                 } else {
-                    gVsMsgState = 7;
+                    gVsMsgState = MSG_STATE_WAIT_PAGE;
                 }
                 return;
             } else {
@@ -800,9 +800,9 @@ void Message::LayoutLineVS() {
                     gVsMsgLineIndex = cc + 1;
                     if (gVsMsgLineIndex != s[6])
                         gVsMsgTextCursor = p + 1;
-                    gVsMsgState = 2;
+                    gVsMsgState = MSG_STATE_DRAW_LINE;
                 } else {
-                    gVsMsgState = 7;
+                    gVsMsgState = MSG_STATE_WAIT_PAGE;
                 }
                 return;
             }
@@ -906,32 +906,32 @@ int Message::UpdateWindowVS(void) {
 
 void Message::UpdateVS(void) {
     switch (gVsMsgState) {
-    case 0:
-    case 8:
+    case MSG_STATE_IDLE:
+    case MSG_STATE_WAIT_CLOSE:
         break;
-    case 1: {
+    case MSG_STATE_LAYOUT: {
         gVsMsgLineIndent = 0;
         Message::LayoutLineVS();
         return;
     }
-    case 2: {
+    case MSG_STATE_DRAW_LINE: {
         DrawLineVS(gVsMsgLineTiles);
-        gVsMsgState = 1;
+        gVsMsgState = MSG_STATE_LAYOUT;
         return;
     }
-    case 3: {
+    case MSG_STATE_SCROLL: {
         gVsMsgLineIndent = 0;
         ScrollTextVS();
         gVsMsgScrollStep += 1;
         if (gVsMsgScrollStep != 16) {
             return;
         }
-        gVsMsgState = 1;
+        gVsMsgState = MSG_STATE_LAYOUT;
         gVsMsgLineIndent = 0;
         Message::LayoutLineVS();
         return;
     }
-    case 4: {
+    case MSG_STATE_CHOICE_ROW: {
         s16 t;
         if (IsButtonInputValid() != 0) {
             gVsMsgChoiceResult = gVsMsgChoiceIndex + 1;
@@ -958,7 +958,7 @@ void Message::UpdateVS(void) {
             return;
         }
     }
-    case 5: {
+    case MSG_STATE_CHOICE_COLUMN: {
         s16 t;
         if (IsButtonInputValid() != 0) {
             gVsMsgChoiceResult = gVsMsgChoiceIndex + 1;
@@ -985,7 +985,7 @@ void Message::UpdateVS(void) {
             return;
         }
     }
-    case 6: {
+    case MSG_STATE_CHOICE_3: {
         int hasf1;
         int idx;
         u8 f0;
@@ -1060,12 +1060,12 @@ void Message::UpdateVS(void) {
             return;
         }
     }
-    case 7: {
+    case MSG_STATE_WAIT_PAGE: {
         if ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) && IsButtonInputValid() != 0) {
             gVsMsgTextCursor += 1;
             gVsMsgPageScrolls = 1;
             gVsMsgLineIndex = 0;
-            gVsMsgState = 1;
+            gVsMsgState = MSG_STATE_LAYOUT;
         }
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
             return;
@@ -1158,7 +1158,7 @@ void Message::DisplayWinnerTextVS(int a) {
     MI_CpuFill32((void *)p, li, 0x2000);
 
     s = (int)G2_GetBG3ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
 
     if (a < 0) {
@@ -1330,7 +1330,7 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
         gVsMsgDrawOnSubBg0 = 1;
         t = x >> 16;
         d = (char *)((u32)G2S_GetBG0ScrPtr() + (((x >> 16) & 0xffe0) << 1));
-        sv0 = 0x2ff;
+        sv0 = MSG_BLANK_TILE;
         MI_CpuFill16(d, sv0, 0x80);
         if (arg1 < 0)
             return;
@@ -1377,7 +1377,7 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
     } else {
         gVsMsgDrawOnSubBg0 = 0;
         d = (char *)G2_GetBG3ScrPtr() + (arg0 << 1);
-        sv2 = 0x2ff;
+        sv2 = MSG_BLANK_TILE;
         MI_CpuFill16(d, sv2, 0x80);
         LoadPlayerNameVS(0);
         n = gVsPlayerNameLength;
@@ -1440,7 +1440,7 @@ void Message::DisplayRecruitTextVS(void) {
     }
     {
         char *dst = (char *)G2S_GetBG0ScrPtr();
-        v = 0x2ff;
+        v = MSG_BLANK_TILE;
         MI_CpuFill16(dst, v, 0x800);
     }
     gVsCurrentMsgId = 0x18;
@@ -1479,7 +1479,7 @@ void Message::DisplayMessageVS(int a, int b, short c, int d) {
         li1 = 0;
         MI_CpuFill32((void *)p, li1, 0x2000);
         s = (u32)G2S_GetBG0ScrPtr();
-        ls1 = 0x2ff;
+        ls1 = MSG_BLANK_TILE;
         MI_CpuFill16((void *)s, ls1, 0x800);
         break;
     }
@@ -1500,7 +1500,7 @@ void Message::DisplayVsExitText(unsigned short n) {
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     Message_DrawCenteredLineVS(0x100, 0x20);
     gVsCurrentMsgId = 0x22;
@@ -1530,7 +1530,7 @@ void Message::DisplayOptionsMenuTextVS(s16 arg) {
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     DisplayCenteredMessageVS(arg);
     gVsCurrentMsgId = 0xc;
@@ -1570,7 +1570,7 @@ void Message::DisplayControlSettingsTextVS(int param0) {
 
     {
         char *scr0 = (char *)G2S_GetBG0ScrPtr();
-        sv = 0x2ff;
+        sv = MSG_BLANK_TILE;
         MI_CpuFill16(scr0, sv, 0x800);
     }
 
@@ -1648,7 +1648,7 @@ void Message::DrawCenteredLinesVS(int p0, int p1) {
         (u8 *)(gVsMessageBankBase + (sizeof(MessageBankHeader) + sizeof(MessageDataSection)) +
                ((MessageInfoSection *)gVsMessageInfoSection)->sectionSize +
                ((MessageEntry *)(base + idx * 8))->textOffset);
-    gVsMsgState = 0;
+    gVsMsgState = MSG_STATE_IDLE;
 
     do {
         MeasureLineVS(0);
@@ -1712,8 +1712,8 @@ void Message::DrawCenteredLinesVS(int p0, int p1) {
             gVsMsgLineTiles = gVsMsgLineTiles + n;
             p0 = (unsigned short)(p0 + 0x40);
         }
-    } while (gVsMsgState != 8);
-    gVsMsgState = 0;
+    } while (gVsMsgState != MSG_STATE_WAIT_CLOSE);
+    gVsMsgState = MSG_STATE_IDLE;
 }
 
 void Message_DrawLineBG2VS(void) {
@@ -1782,7 +1782,7 @@ void Message::DisplayPauseTextVS(unsigned short n) {
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     Message_DrawCenteredLineVS(0xc0, 0x20);
     gVsCurrentMsgId = gVsCurrentMsgId + 1;
@@ -1805,7 +1805,7 @@ void Message::DisplayDontSaveTextVS(unsigned short n) {
     li = 0;
     MI_CpuFill32((void *)p, li, 0x2000);
     s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
+    ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     gVsCurrentMsgId = n;
     DrawCenteredLinesVS(0x105, 0xb0);
@@ -1820,7 +1820,7 @@ void Message::ResetGlobalsVS(void) {
     gVsMsgDrawnLines = 0;
     gVsMsgLineIndex = 0;
     gVsMsgPageScrolls = 0 * 0;
-    gVsMsgState = 1;
+    gVsMsgState = MSG_STATE_LAYOUT;
     gVsMsgChoiceMode = 0;
     gVsMsgChoiceIndex = 0;
     gVsMsgChoiceResult = 0;
@@ -1914,7 +1914,7 @@ void Message::OpenMessageVS(int msgID) {
     G2_SetWnd0Position(gVsMsgBoxWinLeft, gVsMsgBoxWinTop, gVsMsgBoxCenterX * 2 - gVsMsgBoxWinLeft + 1,
                        gVsMsgBoxCenterY * 2 - gVsMsgBoxWinTop + 1);
 
-    gVsMsgState = 0;
+    gVsMsgState = MSG_STATE_IDLE;
     GX_SetVisibleWnd(GX_WNDMASK_W0);
     gMainScreenLayers |= DISPLAY_LAYER_BG3;
     GX_SetVisiblePlane(gMainScreenLayers);

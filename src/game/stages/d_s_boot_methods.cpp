@@ -36,6 +36,17 @@ enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 #include "nitro/pad/pad.h"
 #include "sound_data.h"
 
+/* The erase prompt's two buttons on the touch screen, and its timings. */
+#define BOOT_LEFT_BUTTON_X       40
+#define BOOT_RIGHT_BUTTON_X      136
+#define BOOT_BUTTON_WIDTH        80
+#define BOOT_BUTTON_Y            152
+#define BOOT_BUTTON_HEIGHT       32
+#define BOOT_BUTTON_FLASH_FRAMES 16
+#define BOOT_INPUT_LOCK_FRAMES   32
+#define BOOT_ERASE_FRAMES        120 /* erased at the half, "erased" from then */
+#define BOOT_FADE_FRAMES         60
+
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
  * language from 0xa000: English, French, German, Italian, Spanish) plus the
@@ -153,7 +164,7 @@ s32 dScBoot_c::InitResources() {
     GX_SetVisiblePlane(DISPLAY_LAYER_BG0);
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2);
 
-    mFadeTimer = 60;
+    mFadeTimer = BOOT_FADE_FRAMES;
     mState = STATE_BOOT_WAIT;
     mButtonFlashTimer = 0;
     mInputLockTimer = 0;
@@ -237,7 +248,7 @@ s32 dScBoot_c::Behavior() {
                                          G2S_GetBG1ScrPtr());
                     LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN,
                                          (char *)G2S_GetBG1ScrPtr() + 0x800);
-                    Message::DisplayBootConfirmText(0x29a);
+                    Message::DisplayBootConfirmText(MSG_ERASE_ALL_CONFIRM);
                     mSelectedButton = 1;
                     UpdateButtonPalettes();
                     SetSubBg0Offset(0, 0);
@@ -266,18 +277,18 @@ s32 dScBoot_c::Behavior() {
                     leftTouchStarted = 0;
                 }
                 /* left button: touch x 0x28..0x78, y 0x98..0xb8, or Left */
-                if ((leftTouchStarted != 0 && (u8)(gTouchInfo[playerSlot].x - 40) < 80 &&
-                     (u8)(gTouchInfo[playerSlot].y - 152) < 32) ||
+                if ((leftTouchStarted != 0 && (u8)(gTouchInfo[playerSlot].x - BOOT_LEFT_BUTTON_X) < BOOT_BUTTON_WIDTH &&
+                     (u8)(gTouchInfo[playerSlot].y - BOOT_BUTTON_Y) < BOOT_BUTTON_HEIGHT) ||
                     (keysPressed & PAD_KEY_LEFT)) {
                     if (mSelectedButton == 0) {
-                        mButtonFlashTimer = 16;
+                        mButtonFlashTimer = BOOT_BUTTON_FLASH_FRAMES;
                     }
                     mSelectedButton = 0;
                     UpdateButtonPalettes();
                     Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
-                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 80 &&
-                        (u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32) {
-                        mInputLockTimer = 32;
+                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - BOOT_LEFT_BUTTON_X) < BOOT_BUTTON_WIDTH &&
+                        (u8)(gTouchInfo[gActivePlayerSlot].y - BOOT_BUTTON_Y) < BOOT_BUTTON_HEIGHT) {
+                        mInputLockTimer = BOOT_INPUT_LOCK_FRAMES;
                         if (mState == STATE_CONFIRM_ERASE) {
                             mState = STATE_OPEN_FINAL_CONFIRM;
                         } else {
@@ -293,24 +304,24 @@ s32 dScBoot_c::Behavior() {
                         rightTouchStarted = 0;
                     }
                     /* right button: touch x 0x88..0xd8, same rows, or Right */
-                    if ((rightTouchStarted != 0 && (u8)(gTouchInfo[playerSlot].x - 136) < 80 &&
-                         (u8)(gTouchInfo[playerSlot].y - 152) < 32) ||
+                    if ((rightTouchStarted != 0 && (u8)(gTouchInfo[playerSlot].x - BOOT_RIGHT_BUTTON_X) < BOOT_BUTTON_WIDTH &&
+                         (u8)(gTouchInfo[playerSlot].y - BOOT_BUTTON_Y) < BOOT_BUTTON_HEIGHT) ||
                         (keysPressed & PAD_KEY_RIGHT)) {
                         if (mSelectedButton == 1) {
-                            mButtonFlashTimer = 16;
+                            mButtonFlashTimer = BOOT_BUTTON_FLASH_FRAMES;
                         }
                         mSelectedButton = 1;
                         UpdateButtonPalettes();
                         Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
-                        if ((u8)(gTouchInfo[gActivePlayerSlot].x - 136) < 80) {
-                            if ((u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32) {
-                                mInputLockTimer = 32;
+                        if ((u8)(gTouchInfo[gActivePlayerSlot].x - BOOT_RIGHT_BUTTON_X) < BOOT_BUTTON_WIDTH) {
+                            if ((u8)(gTouchInfo[gActivePlayerSlot].y - BOOT_BUTTON_Y) < BOOT_BUTTON_HEIGHT) {
+                                mInputLockTimer = BOOT_INPUT_LOCK_FRAMES;
                                 mState = STATE_CANCEL_ERASE;
                             }
                         }
                     } else if (keysPressed & (PAD_BUTTON_A | PAD_BUTTON_START)) {
-                        mButtonFlashTimer = 16;
-                        mInputLockTimer = 32;
+                        mButtonFlashTimer = BOOT_BUTTON_FLASH_FRAMES;
+                        mInputLockTimer = BOOT_INPUT_LOCK_FRAMES;
                         UpdateButtonPalettes();
                         Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
                         if (mSelectedButton == 0) {
@@ -329,7 +340,7 @@ s32 dScBoot_c::Behavior() {
         }
 
         case STATE_OPEN_FINAL_CONFIRM:
-            Message::DisplayBootConfirmText(0x29b);
+            Message::DisplayBootConfirmText(MSG_ERASE_ALL_FINAL_CONFIRM);
             mSelectedButton = 1;
             UpdateButtonPalettes();
             mState = STATE_FINAL_CONFIRM;
@@ -338,13 +349,13 @@ s32 dScBoot_c::Behavior() {
         case STATE_BEGIN_ERASE:
             G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                               GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_01);
-            Message::DisplaySaveStatusText(0x29c);
-            mEraseEffectTimer = 120;
+            Message::DisplaySaveStatusText(MSG_ERASING_ALL);
+            mEraseEffectTimer = BOOT_ERASE_FRAMES;
             mState = STATE_ERASING;
             break;
 
         case STATE_ERASING:
-            if (mEraseEffectTimer == 60) {
+            if (mEraseEffectTimer == BOOT_ERASE_FRAMES / 2) {
                 SaveData::EraseAllSaveData();
             }
             if (mEraseEffectTimer != 0) {
@@ -352,12 +363,12 @@ s32 dScBoot_c::Behavior() {
 
                 mEraseEffectTimer -= frameStep;
                 eraseFramesLeft = mEraseEffectTimer;
-                if (eraseFramesLeft == 60) {
-                    Message::DisplaySaveStatusText(0x29d);
+                if (eraseFramesLeft == BOOT_ERASE_FRAMES / 2) {
+                    Message::DisplaySaveStatusText(MSG_ERASED_ALL);
                 } else if (eraseFramesLeft == 0) {
                     gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
                     gSubScreenLayers |= DISPLAY_LAYER_BG2;
-                    mFadeTimer = 60;
+                    mFadeTimer = BOOT_FADE_FRAMES;
                     mState = STATE_POST_ERASE_WAIT;
                 }
             }
@@ -366,7 +377,7 @@ s32 dScBoot_c::Behavior() {
         case STATE_CANCEL_ERASE:
             gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
             gSubScreenLayers |= DISPLAY_LAYER_BG2;
-            mFadeTimer = 60;
+            mFadeTimer = BOOT_FADE_FRAMES;
             mState = STATE_BOOT_WAIT;
             break;
         }
