@@ -48,6 +48,35 @@ enum dScMgPanel_c_AssetId {
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
+#define PANEL_NUM_PARTICLES   64
+#define PANEL_NUM_CELLS       36 /* the board is at most 6 x 6 */
+#define PANEL_NONE            0xff
+#define PANEL_FLIP_LARGE      3 /* a flip covers 3 x 3 cells, or 2 x 2 on the small boards */
+#define PANEL_FLIP_SMALL      2
+#define PANEL_FLIP_FRAMES     5 /* frames of a cell's flip animation */
+#define PANEL_FACE_FRAMES     3 /* sprites per goal face */
+#define PANEL_START_CREDITS   3
+#define PANEL_MAX_LEVEL       9998
+#define PANEL_RAND_MASK       0x7fff /* RandomIntInternal gives 15 usable bits */
+
+/* Screen layout, px. */
+#define PANEL_SCREEN_W        0x100
+#define PANEL_SCREEN_H        0xc0
+#define PANEL_TALLY_X         0xe0
+#define PANEL_TALLY_Y         0x14
+#define PANEL_BANNER_X        0x80
+#define PANEL_BANNER_Y        0x40
+
+/* Resource loading. */
+#define PANEL_BG3_CHAR_OFFSET 0x4000
+#define PANEL_BG_PLTT_OFFSET  0x1a0
+#define PANEL_BG_PLTT_BYTES   0x60
+#define PANEL_SCREEN_BYTES    0x800 /* one 32x32 BG screen */
+#define PANEL_BG_FILL         0xf361
+#define PANEL_FILL_BYTES      0x1000
+#define PANEL_OBJ_PLTT_BYTES  0x100
+#define PANEL_TOP_SCREEN_Y_OFFSET 0x20
+
 /* Indices into sPanelShakeStateTable, named after the state each row runs. */
 #define SHAKE_IDLE     0
 #define SHAKE_SHAKE    1
@@ -156,7 +185,7 @@ void dScMgPanel_c::Particle_DrawAll() {
    counter on all of them, and retire a slot once its counter runs out. */
 void dScMgPanel_c::Particle_UpdateAll() {
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
         if (mParticles[i].active != 0) {
             if (mParticles[i].stuck == 0) {
                 mParticles[i].x += mParticles[i].vx;
@@ -183,7 +212,7 @@ void dScMgPanel_c::Particle_UpdateAll() {
    fixed-drift variant over the random one. */
 void dScMgPanel_c::Particle_Spawn(int x, int y, int mode) {
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
         if (mParticles[i].active == 0) {
             mParticles[i].active = 1;
             mParticles[i].visible = 1;
@@ -199,7 +228,7 @@ void dScMgPanel_c::Particle_Spawn(int x, int y, int mode) {
                 mParticles[i].drift = 0;
             } else {
                 mParticles[i].drift =
-                    ((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) << 1) >> 15;
+                    ((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) << 1) >> 15;
             }
             if (x >= FX32_CONST(128))
                 mParticles[i].vx = -0x100;
@@ -213,7 +242,7 @@ void dScMgPanel_c::Particle_Spawn(int x, int y, int mode) {
 /* Retire every particle in the 64-slot pool. */
 void dScMgPanel_c::Particle_ClearAll() {
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
         mParticles[i].active = 0;
         mParticles[i].visible = 0;
     }
@@ -235,17 +264,17 @@ void dScMgPanel_c::Scroll_Update() {
         if (mScroll.spawnDelay != 0) {
             mScroll.spawnDelay -= 1;
         } else {
-            r = ((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff;
+            r = ((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK;
             x = ((r * 7) >> 15) * 5;
-            r = ((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff;
+            r = ((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK;
             y = ((r << 4) >> 15) + 0xb0;
             Particle_Spawn(x << 12, y << 12, 0);
 
             r = RandomIntInternal(&gMinigameRng.value);
             r2 = RandomIntInternal(&gMinigameRng.value);
-            x = (((r >> 16 & 0x7fff) * 7) >> 15) * 5;
-            y = ((((r2 >> 16) & 0x7fff) << 4) >> 15) + 0xb0;
-            Particle_Spawn((0x100 - x) << 12, y << 12, 0);
+            x = (((r >> 16 & PANEL_RAND_MASK) * 7) >> 15) * 5;
+            y = ((((r2 >> 16) & PANEL_RAND_MASK) << 4) >> 15) + 0xb0;
+            Particle_Spawn((PANEL_SCREEN_W - x) << 12, y << 12, 0);
             mScroll.spawnDelay = 3;
         }
 
@@ -266,15 +295,15 @@ void dScMgPanel_c::Scroll_Update() {
             mScroll.spawnDelay -= 1;
         } else {
             y = mScroll.y >> 12;
-            if (y >= 0 && y <= 0xc0)
-                y = (0xc0 - y) << 12;
-            else if (y >= 0x100)
-                y = (-0x20 - (y - 0x100)) << 12;
+            if (y >= 0 && y <= PANEL_SCREEN_H)
+                y = (PANEL_SCREEN_H - y) << 12;
+            else if (y >= PANEL_SCREEN_W)
+                y = (-0x20 - (y - PANEL_SCREEN_W)) << 12;
 
-            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * 7) >> 15) * 5;
+            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) * 7) >> 15) * 5;
             Particle_Spawn(x << 12, y, 1);
-            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * 7) >> 15) * 5;
-            Particle_Spawn((0x100 - x) << 12, y, 1);
+            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) * 7) >> 15) * 5;
+            Particle_Spawn((PANEL_SCREEN_W - x) << 12, y, 1);
             mScroll.spawnDelay = 2;
         }
     }
@@ -282,8 +311,8 @@ void dScMgPanel_c::Scroll_Update() {
     x = mScroll.x >> 12;
     y = mScroll.y >> 12;
     SetBg2Offset(x, y);
-    if (y >= 0x100)
-        y = 0x100;
+    if (y >= PANEL_SCREEN_W)
+        y = PANEL_SCREEN_W;
     SetSubBg2Offset(x, y);
 }
 
@@ -419,7 +448,7 @@ void dScMgPanel_c::Banner_Show(int i) {
     mBanner.active = 1;
     mBanner.visible = 1;
     mBanner.x = mX[i];
-    mBanner.y = mY[i] + 0x8000;
+    mBanner.y = mY[i] + FX32_CONST(8);
     mBanner.timer = 48;
     mBanner.hold = 0;
     mBanner.state = BANNER_POP_UP;
@@ -480,8 +509,8 @@ void dScMgPanel_c::IntroCard_StateSlideOut() {
         return;
     mIntro++;
     mSlideStep = INTRO_CARD_DONE;
-    mSlide = 0x10000;
-    mSlideY = 0x24000;
+    mSlide = FX32_CONST(16);
+    mSlideY = FX32_CONST(36);
     FreeGfxSlotsById(MG_BANNER_NONE);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
@@ -511,14 +540,14 @@ void dScMgPanel_c::IntroCard_StateSlideIn() {
     mSlideVel -= FX32_CONST(0.25);
     if (mSlide >> 12 > 0x58)
         return;
-    mSlide = 0x58000;
+    mSlide = FX32_CONST(88);
     mSlideStep = INTRO_CARD_HOLD;
     mHold = 0x80;
 }
 
 void dScMgPanel_c::IntroCard_StateStart() {
-    mSlide = 0x110000;
-    mSlideY = 0x60000;
+    mSlide = FX32_CONST(272);
+    mSlideY = FX32_CONST(96);
     mSlideVel = -FX32_CONST(3);
     mSlideFlag = 1;
     mSlideStep = INTRO_CARD_SLIDE_IN;
@@ -585,16 +614,16 @@ void dScMgPanel_c::Answer_StateFlipSolution() {
 
     index = mFlipAt[mReplayStep];
     w = mWidth;
-    hq = 3;
+    hq = PANEL_FLIP_LARGE;
     wq = hq;
 
     col = index % w;
     row = index / w;
 
     if (col == 0 || col == w - 1)
-        wq = 2;
+        wq = PANEL_FLIP_SMALL;
     if (row == 0 || row == w - 1)
-        hq = 2;
+        hq = PANEL_FLIP_SMALL;
 
     if (--col < 0)
         col = 0;
@@ -624,7 +653,7 @@ void dScMgPanel_c::Answer_StateFindSolution() {
     int i;
     int j;
     int li;
-    int arr[36];
+    int arr[PANEL_NUM_CELLS];
     int idx;
     int wq;
     int hq;
@@ -652,7 +681,7 @@ void dScMgPanel_c::Answer_StateFindSolution() {
         return;
     }
 
-    for (i = 0; i < 36; i++) {
+    for (i = 0; i < PANEL_NUM_CELLS; i++) {
         arr[i] = 0;
     }
 
@@ -667,15 +696,15 @@ void dScMgPanel_c::Answer_StateFindSolution() {
 
     for (li = 0; li < mFlipCount; li++) {
         idx = mFlipAt[li];
-        wq = 3;
-        hq = 3;
+        wq = PANEL_FLIP_LARGE;
+        hq = PANEL_FLIP_LARGE;
         col = idx % mWidth;
         row = idx / mWidth;
         if (col == 0 || col == mWidth - 1) {
-            wq = 2;
+            wq = PANEL_FLIP_SMALL;
         }
         if (row == 0 || row == mWidth - 1) {
-            hq = 2;
+            hq = PANEL_FLIP_SMALL;
         }
         if (--col < 0) {
             col = 0;
@@ -788,7 +817,7 @@ void dScMgPanel_c::UpdateMoves() {
             return;
     }
 
-    if (mTouchCount == 0xff) {
+    if (mTouchCount == PANEL_NONE) {
         mTouchCount = 0;
         mState = SCENE_PLAY;
         SetSlideFlag();
@@ -798,7 +827,7 @@ void dScMgPanel_c::UpdateMoves() {
 
     mTouchCount--;
 
-    if (mTouchCount == 0xff) {
+    if (mTouchCount == PANEL_NONE) {
         mTouchCount = 0;
         mState = SCENE_PLAY;
         mMovesUsed = 0;
@@ -809,18 +838,18 @@ void dScMgPanel_c::UpdateMoves() {
 
     {
         u8 slot = mTouchCount;
-        int hq = 3;
+        int hq = PANEL_FLIP_LARGE;
         int index = mTouchLog[slot];
         int w = mWidth;
-        int wq = 3;
+        int wq = PANEL_FLIP_LARGE;
         int col = index % w;
         int row = index / w;
         int x, y;
 
         if (col == 0 || col == w - 1)
-            wq = 2;
+            wq = PANEL_FLIP_SMALL;
         if (row == 0 || row == w - 1)
-            hq = 2;
+            hq = PANEL_FLIP_SMALL;
         if (--col < 0)
             col = 0;
         if (--row < 0)
@@ -863,10 +892,10 @@ void dScMgPanel_c::DrawPanels() {
             x = mX[panel] >> 12;
             y = mY[panel] >> 12;
 
-            spriteIndex = face * 3;
+            spriteIndex = face * PANEL_FACE_FRAMES;
             if (kind == 1) {
                 int flipFrame = mFlipFrame[panel];
-                spriteIndex = sPanelFlipFrameSprites[face * 5 + flipFrame];
+                spriteIndex = sPanelFlipFrameSprites[face * PANEL_FLIP_FRAMES + flipFrame];
             }
 
             Mg_RenderSubSpritePalMtx(sPanelSprites[spriteIndex], x, y, -1, spritePriority, 0);
@@ -874,10 +903,10 @@ void dScMgPanel_c::DrawPanels() {
             if (mState == SCENE_INTRO) {
                 int goalFace = mGoal[panel];
                 int goalFrame = mGoalFrame;
-                DrawOamSprite(sPanelSprites[goalFace * 3 + goalFrame], x, y, 0);
+                DrawOamSprite(sPanelSprites[goalFace * PANEL_FACE_FRAMES + goalFrame], x, y, 0);
             } else {
                 int goalFace = mGoal[panel];
-                DrawOamSprite(sPanelSprites[goalFace * 3], x, y, 0);
+                DrawOamSprite(sPanelSprites[goalFace * PANEL_FACE_FRAMES], x, y, 0);
             }
         }
     }
@@ -970,8 +999,8 @@ void dScMgPanel_c::UpdateTouch() {
         int dx = touchX - (mX[i] >> 12);
         int dy = touchY - (mY[i] >> 12);
         if (dx >= -0x10 && dx <= 0x10 && dy >= -0x10 && dy <= 0x10) {
-            int flipWidth = 3;
-            int flipHeight = 3;
+            int flipWidth = PANEL_FLIP_LARGE;
+            int flipHeight = PANEL_FLIP_LARGE;
             int gridWidth, col, row;
 
             mTouchLog[mTouchCount] = i;
@@ -981,9 +1010,9 @@ void dScMgPanel_c::UpdateTouch() {
             row = i / gridWidth;
 
             if (col == 0 || col == gridWidth - 1)
-                flipWidth = 2;
+                flipWidth = PANEL_FLIP_SMALL;
             if (row == 0 || row == gridWidth - 1)
-                flipHeight = 2;
+                flipHeight = PANEL_FLIP_SMALL;
 
             if (--col < 0)
                 col = 0;
@@ -1027,14 +1056,14 @@ void dScMgPanel_c::ShowAllPanels() {
    table alone. */
 void dScMgPanel_c::FlipAt(int index) {
     int w = mWidth;
-    int wq = 3;
-    int hq = 3;
+    int wq = PANEL_FLIP_LARGE;
+    int hq = PANEL_FLIP_LARGE;
     int col = index % w;
     int row = index / w;
     if (col == 0 || col == w - 1)
-        wq = 2;
+        wq = PANEL_FLIP_SMALL;
     if (row == 0 || row == w - 1)
-        hq = 2;
+        hq = PANEL_FLIP_SMALL;
     col = col - 1;
     if (col < 0)
         col = 0;
@@ -1095,7 +1124,7 @@ void dScMgPanel_c::DealPuzzle() {
         cnt2 = mFlips;
         for (j = 0; j < cnt2; j++) {
             u32 rnd = RandomIntInternal(&gMinigameRng.value);
-            u32 s = (rnd >> 16) & 0x7fff;
+            u32 s = (rnd >> 16) & PANEL_RAND_MASK;
             v = (cnt1 * s) >> 15;
             FlipAt(v);
             mFlipAt[mFlipCount] = v;
@@ -1219,7 +1248,7 @@ void dScMgPanel_c::ClearGrid() {
     int i, j;
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 10; j++) {
-            mPastFlips[i][j] = 0xff;
+            mPastFlips[i][j] = PANEL_NONE;
         }
     }
 }
@@ -1229,7 +1258,7 @@ void dScMgPanel_c::ClearGrid() {
    cursor, then hand off to the three subsystem resets. */
 void dScMgPanel_c::ResetRound() {
     int i;
-    for (i = 0; i < 36; i++) {
+    for (i = 0; i < PANEL_NUM_CELLS; i++) {
         mX[i] = 0;
         mY[i] = 0;
         mFlipFrame[i] = 0;
@@ -1249,7 +1278,7 @@ void dScMgPanel_c::ResetRound() {
     mMovesUsed = 0;
     mCredits = 0;
     for (i = 0; i < 32; i++) {
-        mFlipAt[i] = 0xff;
+        mFlipAt[i] = PANEL_NONE;
     }
     for (i = 0; i < 16; i++) {
         mTouchLog[i] = 0;
@@ -1286,7 +1315,7 @@ void dScMgPanel_c::Panel_StartAll() {
 
 void dScMgPanel_c::Panel_StateFall(int index) {
     int old = mY[index];
-    mY[index] = old + 0x10000;
+    mY[index] = old + FX32_CONST(16);
     if ((mY[index] >> 12) >= 0xd0) {
         mKind[index] = PANEL_KIND_IDLE;
         mVisible[index] = 0;
@@ -1361,7 +1390,7 @@ void dScMgPanel_c::Panel_StateFlip(int index) {
         }
         mAnimTimer[index] = 0;
         mFlipFrame[index]++;
-        if (mFlipFrame[index] >= 5) {
+        if (mFlipFrame[index] >= PANEL_FLIP_FRAMES) {
             mFlipFrame[index] = 0;
             mKind[index] = PANEL_KIND_IDLE;
         }
@@ -1558,13 +1587,13 @@ void dScMgPanel_c::StartRound(int flag) {
 
     if (flag == MG_STATE_ROUND_CLEAR) {
         mLevel++;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > PANEL_MAX_LEVEL)
+            mLevel = PANEL_MAX_LEVEL;
     } else {
         mUnusedFlag = 0;
         mLevel = 0;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > PANEL_MAX_LEVEL)
+            mLevel = PANEL_MAX_LEVEL;
 
         if (gMgScene != 0)
             gMgScene->mHudScore = 0;
@@ -1578,9 +1607,9 @@ void dScMgPanel_c::StartRound(int flag) {
     DealPuzzle();
     Shake_Start();
 
-    mCredits = 3;
+    mCredits = PANEL_START_CREDITS;
     mState = SCENE_INIT;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, MG_BANNER_STYLE_AUTO);
+    Mg_ShowBanner(MG_BANNER_LEVEL, PANEL_BANNER_X, PANEL_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
     SetSubBg0Offset(0, 0);
 
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
@@ -1588,7 +1617,7 @@ void dScMgPanel_c::StartRound(int flag) {
 
 /* Vtable slot 9. */
 s32 dScMgPanel_c::Render() {
-    DrawScoreTally(0xe0, 0x14, 1);
+    DrawScoreTally(PANEL_TALLY_X, PANEL_TALLY_Y, 1);
     DrawCursor();
     DrawHud();
     Particle_DrawAll();
@@ -1628,15 +1657,15 @@ s32 dScMgPanel_c::InitResources() {
                          GX_BG_CHARBASE_0x10000);
 
     file = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN);
-    DecompressLZ16(file, (void *)((int)G2_GetBG3CharPtr() + 0x4000));
+    DecompressLZ16(file, (void *)((int)G2_GetBG3CharPtr() + PANEL_BG3_CHAR_OFFSET));
     Deallocate(file);
 
     file = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCL_BIN);
-    GX_LoadBGPltt(file, 0x1a0, 0x60);
+    GX_LoadBGPltt(file, PANEL_BG_PLTT_OFFSET, PANEL_BG_PLTT_BYTES);
     Deallocate(file);
 
     file = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_UP_NSC_BIN);
-    GX_LoadBG3Scr(file, 0, 0x800);
+    GX_LoadBG3Scr(file, 0, PANEL_SCREEN_BYTES);
     Deallocate(file);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
@@ -1647,11 +1676,11 @@ s32 dScMgPanel_c::InitResources() {
                          GX_BG_CHARBASE_0x10000);
 
     b = (char *)G2_GetBG2ScrPtr();
-    mainFill = 0xf361;
-    MI_CpuFill16(b, mainFill, 0x1000);
+    mainFill = PANEL_BG_FILL;
+    MI_CpuFill16(b, mainFill, PANEL_FILL_BYTES);
 
     file = LoadFile(ASSET_D_2D_YOSIFINX_NORMAL_NSC_BIN);
-    GX_LoadBG2Scr(file, 0x800, 0x800);
+    GX_LoadBG2Scr(file, PANEL_SCREEN_BYTES, PANEL_SCREEN_BYTES);
     Deallocate(file);
 
     msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_NCG_BIN);
@@ -1667,7 +1696,7 @@ s32 dScMgPanel_c::InitResources() {
 
     file = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_NCL_BIN);
     DecompressLZ16(msgFile, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(file, 0, 0x100);
+    GX_LoadOBJPltt(file, 0, PANEL_OBJ_PLTT_BYTES);
 
     gSubScreenLayers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3Priority(1);
@@ -1679,15 +1708,15 @@ s32 dScMgPanel_c::InitResources() {
 
     {
         void *subFile = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN);
-        DecompressLZ16(subFile, ((char *)G2S_GetBG3CharPtr() + 0x4000));
+        DecompressLZ16(subFile, ((char *)G2S_GetBG3CharPtr() + PANEL_BG3_CHAR_OFFSET));
         Deallocate(subFile);
 
         subFile = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCL_BIN);
-        GXS_LoadBGPltt(subFile, 0x1a0, 0x60);
+        GXS_LoadBGPltt(subFile, PANEL_BG_PLTT_OFFSET, PANEL_BG_PLTT_BYTES);
         Deallocate(subFile);
 
         subFile = LoadFile(ASSET_D_2D_MG_BG_PAZZLE_PANEL_DOWN_NSC_BIN);
-        GXS_LoadBG3Scr(subFile, 0, 0x800);
+        GXS_LoadBG3Scr(subFile, 0, PANEL_SCREEN_BYTES);
         Deallocate(subFile);
 
         gSubScreenLayers |= DISPLAY_LAYER_BG2;
@@ -1698,11 +1727,11 @@ s32 dScMgPanel_c::InitResources() {
                               GX_BG_CHARBASE_0x10000);
 
         b = (char *)G2S_GetBG2ScrPtr();
-        subFill = 0xf361;
-        MI_CpuFill16(b, subFill, 0x1000);
+        subFill = PANEL_BG_FILL;
+        MI_CpuFill16(b, subFill, PANEL_FILL_BYTES);
 
         subFile = LoadFile(ASSET_D_2D_YOSIFINX_NORMAL_NSC_BIN);
-        GXS_LoadBG2Scr(subFile, 0, 0x800);
+        GXS_LoadBG2Scr(subFile, 0, PANEL_SCREEN_BYTES);
         Deallocate(subFile);
 
         G2S_SetBG0Priority(0);
@@ -1710,12 +1739,12 @@ s32 dScMgPanel_c::InitResources() {
                           GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
 
         subFile = LoadFile(ASSET_D_2D_YOSIFINX_BIKKURI_NSC_BIN);
-        GXS_LoadBG0Scr(subFile, 0, 0x800);
+        GXS_LoadBG0Scr(subFile, 0, PANEL_SCREEN_BYTES);
         Deallocate(subFile);
     }
 
     DecompressLZ16(msgFile, G2S_GetOBJCharPtr());
-    GXS_LoadOBJPltt(file, 0, 0x100);
+    GXS_LoadOBJPltt(file, 0, PANEL_OBJ_PLTT_BYTES);
     Deallocate(msgFile);
     Deallocate(file);
 
@@ -1725,7 +1754,7 @@ s32 dScMgPanel_c::InitResources() {
 
     mDealt = 0;
     mUnusedFlag = 0;
-    mFaceSet = 0xff;
+    mFaceSet = PANEL_NONE;
 
     ScramblePanels();
     DealPuzzle();
@@ -1734,10 +1763,10 @@ s32 dScMgPanel_c::InitResources() {
 
     mState = SCENE_INTRO;
     mIntro = 0;
-    mCredits = 3;
+    mCredits = PANEL_START_CREDITS;
 
-    Mg_SetTopScreenYOffset(0x20);
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, MG_BANNER_STYLE_AUTO);
+    Mg_SetTopScreenYOffset(PANEL_TOP_SCREEN_Y_OFFSET);
+    Mg_ShowBanner(MG_BANNER_LEVEL, PANEL_BANNER_X, PANEL_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
     mHudScore = 0;
     return 1;
 }
