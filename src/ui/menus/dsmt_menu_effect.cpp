@@ -38,6 +38,12 @@
 #include "Ov007MenuMem.h"
 #include "file_cache_ids.h"
 
+#define MENU_EFFECT_HEAP_SIZE      0x3c00 /* bytes of the "Effect" heap block */
+#define MENU_EFFECT_SYSTEMS        2      /* particle systems the manager holds (gMenuEffectSystems) */
+#define MENU_EFFECT_PARTICLES      200    /* particles the manager holds */
+#define MENU_EFFECT_POLYGON_ID_MIN 0x23   /* polygon IDs the particles draw with */
+#define MENU_EFFECT_POLYGON_ID_MAX 0x25
+
 extern "C" void SPLManager_Update(Particle::Manager *);
 void ParticleManager_DrawAll(Particle::Manager *, Matrix4x3 *);
 void ParticleManager_FreeSystemParticles(Particle::Manager *, Particle::System *);
@@ -92,7 +98,7 @@ u32 MenuEffect_AllocPaletteVram(u32 size, u32 fromLowAddress) {
 /* The particle manager's allocator: bumps through the effect block. */
 char *MenuEffect_Alloc(int x) {
     char *rv = gMenuEffectHeap + gMenuEffectHeapUsed;
-    gMenuEffectHeapUsed += (x << 1) - (x & ~3);
+    gMenuEffectHeapUsed += (x << 1) - (x & ~3); /* x doubled, less x rounded down to a multiple of 4 */
     return rv;
 }
 
@@ -100,16 +106,17 @@ char *MenuEffect_Alloc(int x) {
 void MenuEffect_Create(void) {
     int i;
     Particle::System *empty;
-    gMenuEffectHeap = (char *)MenuMem_Alloc(gMenuEffectHeapName, 0x3c00);
+    gMenuEffectHeap = (char *)MenuMem_Alloc(gMenuEffectHeapName, MENU_EFFECT_HEAP_SIZE);
     gMenuEffectHeapUsed = 0;
     gMenuEffectManager =
-        (Particle::Manager *)SPLManager_New(MenuEffect_Alloc, 2, 200, 0x23, 0x25);
+        (Particle::Manager *)SPLManager_New(MenuEffect_Alloc, MENU_EFFECT_SYSTEMS, MENU_EFFECT_PARTICLES,
+                       MENU_EFFECT_POLYGON_ID_MIN, MENU_EFFECT_POLYGON_ID_MAX);
     i = 0;
     empty = 0;
     do {
         gMenuEffectSystems[i] = empty;
         i++;
-    } while (i < 2);
+    } while (i < MENU_EFFECT_SYSTEMS);
     SPLManager_LoadResources(gMenuEffectManager, static_cast<char *>(FileCache_Get(FILE_CACHE_MDST_KIRA1_SPA_BIN)));
 }
 

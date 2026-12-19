@@ -64,6 +64,58 @@
 #include "nitro/gx/g3imm_cmd.h"
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
+#include "nitro/gx/g3imm.h"
+#include "nitro/pad/pad.h"
+
+/* ItemView_UpdateChosen: the press animation lasts 24 frames for the picker's face buttons
+ * and 8 frames for the others. */
+#define ITEMVIEW_POP_FRAMES   0x18
+#define ITEMVIEW_PRESS_FRAMES 8
+/* The press curves are piecewise-linear in Q12 (keyframes at 0, 1, 3 of the 0..4 range). */
+#define ITEMVIEW_POP_FIRST_PART   (FX32_CONST(1.0) / 3) /* progress below which the pop shrinks the sprite */
+#define ITEMVIEW_POP_SHRINK       0x4b0 /* how far the first part shrinks it */
+#define ITEMVIEW_POP_GROW         0x640 /* how far the second part grows it */
+#define ITEMVIEW_PRESS_SQUASH     0x514 /* how far a plain button's press squashes it */
+#define ITEMVIEW_PRESS_SLOPE_A    0x2ec /* slope of the second segment of the squash curve */
+#define ITEMVIEW_PRESS_SLOPE_B    0xa28 /* slope (and end value) of the third */
+#define ITEMVIEW_SLIDE_PIXELS     8     /* the sound option arrows nudge this far, px */
+
+/* menu textures (Ov007Work::textures) the item views draw from */
+#define ITEM_TEXTURE_PICKER       1 /* the picker's face buttons */
+#define ITEM_TEXTURE_FILE_SELECT  2 /* file select panels, yes/no, number sprites */
+#define ITEM_TEXTURE_TITLE        6 /* title buttons and the settings button */
+#define ITEM_TEXTURE_OK_LOCALIZED 7 /* the settings ok button's German and Italian labels */
+#define ITEM_TEXTURE_SETTINGS     8 /* the settings panel's buttons */
+
+/* Ov007ItemRow::flags. */
+#define ITEMROW_NEVER_SELECTABLE  1
+#define ITEMROW_SELECTABLE_EARLY  2 /* selectable before the fade-in ends */
+
+/* ItemView_Update leaves items of this layout kind alone; items with this stateWork are locked. */
+#define ITEM_VIEW_KIND_NONE          0xa
+#define ITEMVIEW_STATE_WORK_LOCKED   0xff
+
+/* ItemView_HandleTouch's fallback touch rectangles, px. */
+#define ITEMVIEW_BACKLIGHT_X_MIN 8
+#define ITEMVIEW_BACKLIGHT_X_MAX 0x66
+#define ITEMVIEW_BACKLIGHT_Y_MIN 0x50
+#define ITEMVIEW_BACKLIGHT_Y_MAX 0x60
+#define ITEMVIEW_SOUND_X_MIN     8
+#define ITEMVIEW_SOUND_X_MAX     0x48
+#define ITEMVIEW_SOUND_Y_MIN     0x20
+#define ITEMVIEW_SOUND_Y_MAX     0x30
+#define ITEMVIEW_HOLD_CHOOSE_FRAMES 0x3a /* frames a touch is held on a picker button to choose it */
+#define ITEMVIEW_PICKER_DISPLAY_SHOW 5   /* the picker scene's display state in which the buttons answer */
+
+/* Ov007ItemView sprite settings. */
+#define ITEMVIEW_POLYGON_ID           0x1b
+#define ITEMVIEW_POLYGON_ID_FILE_MENU 0x1c
+#define ITEMVIEW_ALT_LANG_WIDTH       72 /* sprite width of the two main buttons that follow the first, in menu language 5 */
+#define ITEMVIEW_ALT_LANG_DEPTH_SHIFT 0xc /* depth nudge of the first main button in menu language 5 */
+#define ITEMVIEW_NUMBER_DEPTH         0x14
+#define ITEMVIEW_NUM_DIGITS           3
+#define ITEMVIEW_DIGIT_BASE           10
+#define ITEMVIEW_ALPHA_FULL           FX32_CONST(31)
 
 /* The 0xc-byte item rows at gItemRows, one per item id.
  * symbols.txt also names the columns (gItemRowsFlags flags,
@@ -157,47 +209,47 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
     bootArgs = gMenuWork->settings->bootArgs;
     t = item->state->stateTicks;
     kind = layout->kind;
-    pops = (id == 3 || id == 4);
-    thresh = pops ? 0x18 : 8;
-    pv = gMenuWork->states[1];
+    pops = (id == BUTTON_PICKER_SHOW || id == BUTTON_PICKER_DRAW);
+    thresh = pops ? ITEMVIEW_POP_FRAMES : ITEMVIEW_PRESS_FRAMES;
+    pv = gMenuWork->states[STATES_STEP];
     posX = layout->homeX << 12;
     scale = FX32_CONST(1.0);
 
     if (t == 0) {
         InputLock_Set(0);
-        if (kind == 0) {
-            ItemView_RequestItemState(view->item->id, 0, 6);
-            ItemView_RequestItemState(view->item->id, 1, 6);
-            ItemView_RequestItemState(view->item->id, 2, 6);
-            ItemView_RequestItemState(view->item->id, 7, 6);
-        } else if ((u32)(id - 0xe) <= 2 && pv->currentState == FILE_ACTION_BUTTONS) {
-            ItemView_RequestItemState(view->item->id, 0xe, 4);
-            ItemView_RequestItemState(view->item->id, 0xf, 4);
-            ItemView_RequestItemState(view->item->id, 0x10, 4);
-            ItemView_RequestItemState(view->item->id, 0x15, 4);
-            ItemView_RequestItemState(view->item->id, 0x14, 4);
+        if (kind == ITEM_VIEW_KIND_TITLE) {
+            ItemView_RequestItemState(view->item->id, BUTTON_FILE_SELECT, ITEM_FADE_OUT);
+            ItemView_RequestItemState(view->item->id, BUTTON_VS, ITEM_FADE_OUT);
+            ItemView_RequestItemState(view->item->id, BUTTON_MINIGAMES, ITEM_FADE_OUT);
+            ItemView_RequestItemState(view->item->id, BUTTON_SETTINGS, ITEM_FADE_OUT);
+        } else if ((u32)(id - BUTTON_FILE_A) <= BUTTON_FILE_C - BUTTON_FILE_A && pv->currentState == FILE_ACTION_BUTTONS) {
+            ItemView_RequestItemState(view->item->id, BUTTON_FILE_A, ITEM_SLIDE_OUT);
+            ItemView_RequestItemState(view->item->id, BUTTON_FILE_B, ITEM_SLIDE_OUT);
+            ItemView_RequestItemState(view->item->id, BUTTON_FILE_C, ITEM_SLIDE_OUT);
+            ItemView_RequestItemState(view->item->id, BUTTON_FILE_MENU, ITEM_SLIDE_OUT);
+            ItemView_RequestItemState(view->item->id, BUTTON_BACK, ITEM_SLIDE_OUT);
         }
         {
             int flag;
             flag = 1;
             ItemView_PlayChooseSound(id);
             switch (item->id) {
-            case 9:
+            case BUTTON_SOUND_MODE:
                 break;
-            case 11:
+            case BUTTON_SOUND_NEXT:
                 Settings_StepSoundMode(1);
                 break;
-            case 10:
+            case BUTTON_SOUND_PREVIOUS:
                 Settings_StepSoundMode(-1);
                 break;
-            case 12: /* the owner's command 4 turns the backlight on */
+            case BUTTON_BACKLIGHT_ON:
                 if (bootArgs->backlightOn == 0) {
-                    gMenuWork->callback(4);
+                    gMenuWork->callback(MENU_CMD_BACKLIGHT_ON);
                 }
                 break;
-            case 13: /* and command 5 off */
+            case BUTTON_BACKLIGHT_OFF:
                 if (bootArgs->backlightOn != 0) {
-                    gMenuWork->callback(5);
+                    gMenuWork->callback(MENU_CMD_BACKLIGHT_OFF);
                 }
                 break;
             default:
@@ -214,58 +266,58 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
         int q;
         q = ProgressRatio(t, thresh);
         if (pops != 0) {
-            if (q < 0x555) {
+            if (q < ITEMVIEW_POP_FIRST_PART) {
                 int c;
                 int w;
-                w = q * 3;
+                w = q * 3; /* the first third of the progress, stretched to 0..1 (then x4 below) */
                 w <<= 2;
-                if (w <= 0x1000) {
-                    c = FX_MUL(w, 0x1000);
-                } else if (w <= 0x3000) {
-                    c = FX_MUL(w - 0x1000, 0x800) + FX32_CONST(1.0);
+                if (w <= FX32_CONST(1.0)) {
+                    c = FX_MUL(w, FX32_CONST(1.0));
+                } else if (w <= FX32_CONST(3.0)) {
+                    c = FX_MUL(w - FX32_CONST(1.0), FX32_CONST(0.5)) + FX32_CONST(1.0);
                 } else {
-                    c = FX_MUL(w - 0x3000, -0x2000) + FX32_CONST(2.0);
+                    c = FX_MUL(w - FX32_CONST(3.0), -FX32_CONST(2.0)) + FX32_CONST(2.0);
                 }
-                scale = FX32_ONE - FX_MUL(c, 0x4b0);
+                scale = FX32_ONE - FX_MUL(c, ITEMVIEW_POP_SHRINK);
             } else {
                 int c;
                 int w;
-                w = ((q * 3 - 0x1000) / 2) * 4;
-                if (w <= 0x1000) {
-                    c = FX_MUL(w, 0x800);
-                } else if (w <= 0x3000) {
-                    c = FX_MUL(w - 0x1000, 0x400) + FX32_CONST(0.5);
+                w = ((q * 3 - FX32_CONST(1.0)) / 2) * 4; /* the last two thirds, stretched to 0..4 */
+                if (w <= FX32_CONST(1.0)) {
+                    c = FX_MUL(w, FX32_CONST(0.5));
+                } else if (w <= FX32_CONST(3.0)) {
+                    c = FX_MUL(w - FX32_CONST(1.0), FX32_CONST(0.25)) + FX32_CONST(0.5);
                 } else {
-                    c = FX_MUL(w - 0x3000, -0x1000) + FX32_CONST(1.0);
+                    c = FX_MUL(w - FX32_CONST(3.0), -FX32_CONST(1.0)) + FX32_CONST(1.0);
                 }
-                scale = FX_MUL(c, 0x640) + FX32_CONST(1.0);
+                scale = FX_MUL(c, ITEMVIEW_POP_GROW) + FX32_CONST(1.0);
             }
         } else {
             u16 s2;
             s2 = item->id;
-            if (s2 == 10 || s2 == 11) {
+            if (s2 == BUTTON_SOUND_PREVIOUS || s2 == BUTTON_SOUND_NEXT) {
                 int dir;
                 int w;
                 int d8;
-                dir = (s2 == 10) ? -1 : 1;
+                dir = (s2 == BUTTON_SOUND_PREVIOUS) ? -1 : 1;
                 w = q * 2;
-                if (w > 0x1000) {
-                    w = -(w - 0x2000);
+                if (w > FX32_CONST(1.0)) {
+                    w = -(w - FX32_CONST(2.0));
                 }
-                d8 = dir * 8;
+                d8 = dir * ITEMVIEW_SLIDE_PIXELS;
                 posX += d8 * w;
             } else {
                 int c;
                 int w;
                 w = q * 4;
-                if (w <= 0x1000) {
-                    c = FX_MUL(w, 0x1000);
-                } else if (w <= 0x3000) {
-                    c = FX_MUL(w - 0x1000, -0x2ec) + FX32_CONST(1.0);
+                if (w <= FX32_CONST(1.0)) {
+                    c = FX_MUL(w, FX32_CONST(1.0));
+                } else if (w <= FX32_CONST(3.0)) {
+                    c = FX_MUL(w - FX32_CONST(1.0), -ITEMVIEW_PRESS_SLOPE_A) + FX32_CONST(1.0);
                 } else {
-                    c = FX_MUL(w - 0x3000, -0xa28) + 0xa28;
+                    c = FX_MUL(w - FX32_CONST(3.0), -ITEMVIEW_PRESS_SLOPE_B) + ITEMVIEW_PRESS_SLOPE_B;
                 }
-                scale = FX32_ONE - FX_MUL(c, 0x514);
+                scale = FX32_ONE - FX_MUL(c, ITEMVIEW_PRESS_SQUASH);
             }
         }
     } else {
@@ -278,51 +330,51 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
         p->scaleX = p->scaleY;
         s = item->id;
         switch (s) {
-        case 0:
-            Menu_Choose(9);
+        case BUTTON_FILE_SELECT:
+            Menu_Choose(MENU_CHOICE_FILE_SELECT);
             break;
-        case 1:
-            Menu_Choose(6);
+        case BUTTON_VS:
+            Menu_Choose(MENU_CHOICE_VS);
             break;
-        case 2:
-            Menu_Choose(7);
+        case BUTTON_MINIGAMES:
+            Menu_Choose(MENU_CHOICE_MINIGAMES);
             break;
-        case 7:
+        case BUTTON_SETTINGS:
             pv->requestedState = TITLE_SETTINGS;
-            next = 6;
+            next = ITEM_FADE_OUT;
             break;
-        case 3:
-            next = 1;
+        case BUTTON_PICKER_SHOW:
+            next = ITEM_HIDDEN;
             gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_SHOW;
             break;
-        case 4:
-            next = 1;
+        case BUTTON_PICKER_DRAW:
+            next = ITEM_HIDDEN;
             gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_DRAW;
             break;
-        case 6:
+        case BUTTON_PICKER_EXIT:
             gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_EXIT;
             break;
-        case 8:
+        case BUTTON_SETTINGS_OK:
             pv->requestedState = next;
             break;
-        case 14:
-        case 15:
-        case 16:
-            FileSelect_OnSlotTapped(s - 0xe);
+        case BUTTON_FILE_A:
+        case BUTTON_FILE_B:
+        case BUTTON_FILE_C:
+            FileSelect_OnSlotTapped(s - BUTTON_FILE_A);
             break;
-        case 21:
+        case BUTTON_FILE_MENU:
             pv->requestedState = FILE_SLOTS;
             break;
-        case 17:
+        case BUTTON_RECORDS:
             pv->requestedState = FILE_RECORDS_PICK;
             break;
-        case 18:
+        case BUTTON_COPY:
             pv->requestedState = FILE_COPY_PICK;
             break;
-        case 19:
+        case BUTTON_ERASE:
             pv->requestedState = FILE_ERASE_PICK;
             break;
-        case 20:
+        case BUTTON_BACK:
             switch (pv->currentState) {
             case FILE_ACTION_BUTTONS:
                 pv->requestedState = FILE_LEAVE;
@@ -351,17 +403,17 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
                 break;
             }
             break;
-        case 22:
-        case 23:
-            if (s == 0x16) {
-                gChoiceState = 2;
-                gMenuWork->itemViews[0x17]->item->state->requestedState = 4;
-            } else if (s == 0x17) {
-                gChoiceState = 3;
-                gMenuWork->itemViews[0x16]->item->state->requestedState = 4;
+        case BUTTON_YES:
+        case BUTTON_NO:
+            if (s == BUTTON_YES) {
+                gChoiceState = CHOICE_YES;
+                gMenuWork->itemViews[BUTTON_NO]->item->state->requestedState = ITEM_SLIDE_OUT;
+            } else if (s == BUTTON_NO) {
+                gChoiceState = CHOICE_NO;
+                gMenuWork->itemViews[BUTTON_YES]->item->state->requestedState = ITEM_SLIDE_OUT;
             }
             MessageWindow_Close();
-            next = 4;
+            next = ITEM_SLIDE_OUT;
             break;
         }
         item->state->requestedState = next;
@@ -378,13 +430,13 @@ void ItemView_UpdateIdle(Ov007ItemView *view) {
     u16 id = view->item->id;
     Ov007Pad *pad;
 
-    if (id != 8 && id != 0x14 && id != 0x17)
+    if (id != BUTTON_SETTINGS_OK && id != BUTTON_BACK && id != BUTTON_NO)
         return;
 
     pad = gMenuWork->pad;
-    if (!(pad->keys & 2))
+    if (!(pad->keys & PAD_BUTTON_B))
         return;
-    if (pad->prevKeys & 2)
+    if (pad->prevKeys & PAD_BUTTON_B)
         return;
     if (InputLock_IsSet(0))
         return;
@@ -397,18 +449,18 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
     s32 hitBoxIndex;
     u8 t;
 
-    view = (Ov007ItemView *)MenuMem_Alloc(0, 0x1c);
+    view = (Ov007ItemView *)MenuMem_Alloc(0, sizeof(Ov007ItemView));
     hitBoxIndex = gItemRows[id].hitBoxIndex;
     view->item = Item_Create(id, (Ov007ItemLayout *)&gItemLayouts[id],
                                      (Ov007HitBox *)&gItemHitBoxes[hitBoxIndex]);
     view->sprite = Sprite_Create(gItemRows[view->item->id].spriteMode);
     sprite = view->sprite;
-    if (id == 0x15) {
-        sprite->polygonId = 0x1c;
+    if (id == BUTTON_FILE_MENU) {
+        sprite->polygonId = ITEMVIEW_POLYGON_ID_FILE_MENU;
     } else {
-        sprite->polygonId = 0x1b;
+        sprite->polygonId = ITEMVIEW_POLYGON_ID;
     }
-    sprite->texRepeat = 3;
+    sprite->texRepeat = GX_TEXREPEAT_ST;
     sprite->texFlip = 0;
     sprite->texColor0 = 1;
     sprite->width = gItemSpriteSizes[gItemRows[view->item->id].hitBoxIndex][0];
@@ -422,75 +474,75 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
     view->slideToY = view->item->layout->homeY;
     view->slideFromY = view->slideToY;
 
-    if (id >= 0 && id <= 2) {
-        sprite->frames[0] = gMenuWork->textures[6];
+    if (id >= BUTTON_FILE_SELECT && id <= BUTTON_MINIGAMES) {
+        sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_TITLE];
         sprite->texS = gItemTexSFiles[id];
         sprite->texT = gItemTexTFiles[id];
-        if (gMenuWork->settings->language == 5) {
+        if (gMenuWork->settings->language == MENU_LANGUAGE_ITALIAN) {
             view->item->hitBox = (Ov007HitBox *)&gItemHitBoxesEs[hitBoxIndex - 1];
             view->item->layout = (Ov007ItemLayout *)&gItemLayoutsEs[id];
             if (id != 0) {
-                sprite->width = 72;
+                sprite->width = ITEMVIEW_ALT_LANG_WIDTH;
             } else {
-                sprite->depth += 0xc;
+                sprite->depth += ITEMVIEW_ALT_LANG_DEPTH_SHIFT;
             }
         }
-    } else if (id >= 3 && id <= 6) {
-        sprite->frames[0] = gMenuWork->textures[1];
-        sprite->texS = gItemTexSModes[id - 3];
-        sprite->texT = gItemTexTModes[id - 3];
-    } else if (id >= 7 && id <= 0xd) {
-        if (id == 7) {
-            sprite->frames[0] = gMenuWork->textures[6];
+    } else if (id >= BUTTON_PICKER_SHOW && id <= BUTTON_PICKER_EXIT) {
+        sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_PICKER];
+        sprite->texS = gItemTexSModes[id - BUTTON_PICKER_SHOW];
+        sprite->texT = gItemTexTModes[id - BUTTON_PICKER_SHOW];
+    } else if (id >= BUTTON_SETTINGS && id <= BUTTON_BACKLIGHT_OFF) {
+        if (id == BUTTON_SETTINGS) {
+            sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_TITLE];
         } else {
-            sprite->frames[0] = gMenuWork->textures[8];
+            sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_SETTINGS];
         }
         switch (id) {
-        case 7:
-            sprite->texS = 0x60;
+        case BUTTON_SETTINGS:
+            sprite->texS = 0x60; /* texel x of the settings label */
             break;
-        case 8:
-            sprite->texS = 0xc0;
-            sprite->texT = 0x20;
+        case BUTTON_SETTINGS_OK:
+            sprite->texS = 0xc0; /* texel origin of the ok label */
+            sprite->texT = 0x20; /* texel y of the ok label */
             t = gMenuWork->settings->language;
             switch (t) {
-            case 3:
-                sprite->frames[0] = gMenuWork->textures[7];
+            case MENU_LANGUAGE_GERMAN:
+                sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_OK_LOCALIZED];
                 sprite->texS = 0;
                 sprite->texT = 0;
-                sprite->width = 80;
+                sprite->width = 80; /* width of the ok label for German */
                 view->item->hitBox = (Ov007HitBox *)&gItem8HitBoxDe;
                 break;
-            case 4:
-                sprite->frames[0] = gMenuWork->textures[7];
-                sprite->texS = 0x50;
+            case MENU_LANGUAGE_SPANISH:
+                sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_OK_LOCALIZED];
+                sprite->texS = 0x50; /* texel x of the ok label for menu language 4 */
                 sprite->texT = 0;
-                sprite->width = 96;
+                sprite->width = 96; /* width of that label */
                 view->item->hitBox = (Ov007HitBox *)&gItem8HitBoxIt;
                 break;
             }
             break;
-        case 9:
+        case BUTTON_SOUND_MODE:
             break;
-        case 10:
-            sprite->texS = 0x90;
-            sprite->texT = 0x20;
+        case BUTTON_SOUND_PREVIOUS:
+            sprite->texS = 0x90; /* texel origin of the previous arrow */
+            sprite->texT = 0x20; /* (the next arrow is 0x10 rows lower) */
             break;
-        case 11:
-            sprite->texS = 0x90;
-            sprite->texT = 0x30;
+        case BUTTON_SOUND_NEXT:
+            sprite->texS = 0x90; /* texel origin of the next arrow */
+            sprite->texT = 0x30; /* texel y of the next arrow */
             break;
         default:
-            sprite->texT = 0x20;
+            sprite->texT = 0x20; /* texel y of the backlight labels */
             break;
         }
-    } else if (id >= 0xe && id <= 0x15) {
-        sprite->frames[0] = gMenuWork->textures[2];
-        sprite->texS = gItemTexSPanel[id - 0xe];
-        sprite->texT = gItemTexTPanel[id - 0xe];
-    } else if (id >= 0x16 && id <= 0x17) {
-        sprite->frames[0] = gMenuWork->textures[2];
-        sprite->texS = (id - 0x16) * 0x48;
+    } else if (id >= BUTTON_FILE_A && id <= BUTTON_FILE_MENU) {
+        sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_FILE_SELECT];
+        sprite->texS = gItemTexSPanel[id - BUTTON_FILE_A];
+        sprite->texT = gItemTexTPanel[id - BUTTON_FILE_A];
+    } else if (id >= BUTTON_YES && id <= BUTTON_NO) {
+        sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_FILE_SELECT];
+        sprite->texS = (id - BUTTON_YES) * 0x48; /* yes and no labels sit 72 texels apart */
         sprite->texT = 0x80;
     }
     return view;
@@ -510,11 +562,11 @@ extern "C" void ItemView_Destroy(Ov007ItemView *view) {
  * and places it in the world (Sprite_PlaceInWorld). */
 extern "C" void ItemView_ResetSprite(Ov007ItemView *view, Ov007Camera *camera) {
     Ov007Sprite *o = view->sprite;
-    o->scaleY = 0x1000;
+    o->scaleY = FX32_CONST(1.0);
     o->scaleX = o->scaleY;
     Sprite_SizeForCamera(o, camera);
-    o->alpha = 0x1f000;
-    o->color = 0x7fff;
+    o->alpha = ITEMVIEW_ALPHA_FULL;
+    o->color = GX_RGB(31, 31, 31);
     o->screenX = view->item->layout->homeX << 0xc;
     o->screenY = view->item->layout->homeY << 0xc;
     Sprite_PlaceInWorld(o, camera);
@@ -530,11 +582,11 @@ static inline int elem_selectable(Ov007ItemView *elem) {
     int gate2 = 0;
     int gate1 = 0;
     if (obj->state->currentState == 0) {
-        if (obj->fade >= 0x1000 || (gItemRows[elem->item->id].flags & 2))
+        if (obj->fade >= FX32_CONST(1.0) || (gItemRows[elem->item->id].flags & ITEMROW_SELECTABLE_EARLY))
             gate1 = 1;
     }
     if (gate1) {
-        if (!(gItemRows[elem->item->id].flags & 1))
+        if (!(gItemRows[elem->item->id].flags & ITEMROW_NEVER_SELECTABLE))
             gate2 = 1;
     }
     if (gate2) {
@@ -546,7 +598,7 @@ static inline int elem_selectable(Ov007ItemView *elem) {
                 /* NOT a plain `if (id2 == 0x16 || id2 == 0x17) sub = 1;`. That
                  * compiles four bytes short. */
                 int x = ok;
-                if (id2 != 0x16 && id2 != 0x17)
+                if (id2 != BUTTON_YES && id2 != BUTTON_NO)
                     x = sub;
                 if (x)
                     sub = 1;
@@ -633,22 +685,22 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
             ItemView_Choose((Ov007ItemView *)self);
         } else {
             u16 t = elem->item->id;
-            if ((t == 0xc && gMenuWork->settings->bootArgs->backlightOn == 0) ||
-                (t == 0xd && gMenuWork->settings->bootArgs->backlightOn != 0)) {
+            if ((t == BUTTON_BACKLIGHT_ON && gMenuWork->settings->bootArgs->backlightOn == 0) ||
+                (t == BUTTON_BACKLIGHT_OFF && gMenuWork->settings->bootArgs->backlightOn != 0)) {
                 if (touching != 0) {
                     s32 x = tp->cur.x;
-                    if (x >= 8 && x <= 0x66) {
+                    if (x >= ITEMVIEW_BACKLIGHT_X_MIN && x <= ITEMVIEW_BACKLIGHT_X_MAX) {
                         s32 y = tp->cur.y;
-                        if (y >= 0x50 && y <= 0x60)
+                        if (y >= ITEMVIEW_BACKLIGHT_Y_MIN && y <= ITEMVIEW_BACKLIGHT_Y_MAX)
                             ItemView_Choose((Ov007ItemView *)self);
                     }
                 }
-            } else if (t == 9) {
+            } else if (t == BUTTON_SOUND_MODE) {
                 if (touching != 0) {
                     s32 x = tp->cur.x;
-                    if (x >= 8 && x <= 0x48) {
+                    if (x >= ITEMVIEW_SOUND_X_MIN && x <= ITEMVIEW_SOUND_X_MAX) {
                         s32 y = tp->cur.y;
-                        if (y >= 0x20 && y <= 0x30)
+                        if (y >= ITEMVIEW_SOUND_Y_MIN && y <= ITEMVIEW_SOUND_Y_MAX)
                             ItemView_Choose((Ov007ItemView *)self);
                     }
                 }
@@ -658,9 +710,9 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
         /* Through self, not elem: reading it through elem lets the compiler
          * keep the item in a register for elem_selectable and drops 12 bytes. */
         u16 t0 = ((Ov007ItemView *)self)->item->id;
-        if (t0 == 3 || t0 == 6) {
+        if (t0 == BUTTON_PICKER_SHOW || t0 == BUTTON_PICKER_EXIT) {
             if (elem_selectable(elem) && InputLock_IsSet(0) == 0 && tp->cur.touch != 0 &&
-                PickerScene_GetDisplayState()->currentState == 5 &&
+                PickerScene_GetDisplayState()->currentState == ITEMVIEW_PICKER_DISPLAY_SHOW &&
                 PickerScene_IsAwaitingTap() == 0) {
                 int pos_y = elem->sprite->screenY >> 12;
                 int pos_x = elem->sprite->screenX >> 12;
@@ -676,7 +728,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
                     /* Re-dereferences the element rather than reusing `state`
                      * just above it: reusing the bound local compiles eight bytes
                      * short. */
-                    if (elem->item->state->stateWork > 0x3a)
+                    if (elem->item->state->stateWork > ITEMVIEW_HOLD_CHOOSE_FRAMES)
                         ItemView_Choose((Ov007ItemView *)self);
                 }
             }
@@ -687,7 +739,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
         elem->item->state->stateWork = 0;
     {
         Ov007MenuState *st = elem->item->state;
-        if (st->currentState != 2)
+        if (st->currentState != ITEM_PRESSED)
             return;
         if (st->requestedState == -1)
             return;
@@ -704,11 +756,11 @@ void ItemView_TryChoose(Ov007ItemView *view) {
     int b6 = 0;
 
     if (p->state->currentState == 0) {
-        if (p->fade >= 0x1000 || (gItemRows[view->item->id].flags & 2))
+        if (p->fade >= FX32_CONST(1.0) || (gItemRows[view->item->id].flags & ITEMROW_SELECTABLE_EARLY))
             b6 = 1;
     }
     if (b6) {
-        if (!(gItemRows[view->item->id].flags & 1))
+        if (!(gItemRows[view->item->id].flags & ITEMROW_NEVER_SELECTABLE))
             t0 = 1;
     }
     if (t0) {
@@ -718,7 +770,7 @@ void ItemView_TryChoose(Ov007ItemView *view) {
             if (MessageWindow_IsOpen()) {
                 unsigned short id2 = view->item->id;
                 int x = ok;
-                if (id2 != 0x16 && id2 != 0x17)
+                if (id2 != BUTTON_YES && id2 != BUTTON_NO)
                     x = special;
                 if (x)
                     special = 1;
@@ -741,10 +793,10 @@ void ItemView_TryChoose(Ov007ItemView *view) {
 void ItemView_Update(Ov007ItemView *view) {
     Ov007Item *o = view->item;
     Ov007ItemLayout *p24 = o->layout;
-    if (p24->kind == 0xa)
+    if (p24->kind == ITEM_VIEW_KIND_NONE)
         return;
     Ov007MenuState *menu = o->state;
-    if (menu->stateWork == 0xff)
+    if (menu->stateWork == ITEMVIEW_STATE_WORK_LOCKED)
         return;
     short r = (short)ItemView_PickItemState(view);
     menu = o->state;
@@ -752,18 +804,18 @@ void ItemView_Update(Ov007ItemView *view) {
     Item_UpdateState(o);
     menu = o->state;
     switch (menu->currentState) {
-    case 0:
+    case ITEM_SHOWN:
         ItemView_UpdateIdle(view);
         break;
-    case 2:
+    case ITEM_PRESSED:
         ItemView_UpdateChosen(view);
         break;
-    case 1:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
+    case ITEM_HIDDEN:
+    case ITEM_SLIDE_IN:
+    case ITEM_SLIDE_OUT:
+    case ITEM_FADE_IN:
+    case ITEM_FADE_OUT:
+    case ITEM_SLIDE_OUT_AND_BACK:
         break;
     }
     if (o->visible == 0)
@@ -804,9 +856,9 @@ extern "C" int Choice_GetResult(void) {
  * on both items' views, then opens the message window for `kind` (9 or 0xc
  * at the callers) with MessageWindow_Open. */
 extern "C" void Choice_Open(int kind) {
-    gChoiceState = 1;
-    gMenuWork->itemViews[0x16]->item->state->requestedState = 3;
-    gMenuWork->itemViews[0x17]->item->state->requestedState = 3;
+    gChoiceState = CHOICE_OPEN;
+    gMenuWork->itemViews[BUTTON_YES]->item->state->requestedState = ITEM_SLIDE_IN;
+    gMenuWork->itemViews[BUTTON_NO]->item->state->requestedState = ITEM_SLIDE_IN;
     MessageWindow_Open(kind);
 }
 
@@ -814,17 +866,17 @@ extern "C" void Choice_Open(int kind) {
  * texture 2 at the row's screen position, texel cell and size, parented to
  * item view 14's sprite for camera 1. */
 Ov007Sprite *NumberSprite_Create(int index) {
-    Ov007Sprite *parent = gMenuWork->itemViews[14]->sprite;
+    Ov007Sprite *parent = gMenuWork->itemViews[BUTTON_FILE_A]->sprite;
     Ov007Sprite *obj;
     gMenuWork->numberSprites[index] = Sprite_Create(1);
     obj = gMenuWork->numberSprites[index];
     obj->screenX = gNumberSpritePositions[index][0] << 12;
     obj->screenY = gNumberSpritePositions[index][1] << 12;
-    obj->depth = 0x14;
+    obj->depth = ITEMVIEW_NUMBER_DEPTH;
     obj->width = gNumberSpriteSizes[index][0];
     obj->height = gNumberSpriteSizes[index][1];
-    obj->frames[0] = gMenuWork->textures[2];
-    obj->texRepeat = 3;
+    obj->frames[0] = gMenuWork->textures[ITEM_TEXTURE_FILE_SELECT];
+    obj->texRepeat = GX_TEXREPEAT_ST;
     obj->texFlip = 0;
     obj->texColor0 = 1;
     obj->texS = gNumberSpriteTexS[index];
@@ -845,7 +897,7 @@ void ItemView_DrawNumber(Ov007ItemView *view, int number) {
     int width;
     int i;
     int x;
-    char digits[4];
+    char digits[ITEMVIEW_NUM_DIGITS + 1];
 
     G3_PushMtx();
     Sprite_LoadTransform(view->sprite);
@@ -859,8 +911,8 @@ void ItemView_DrawNumber(Ov007ItemView *view, int number) {
         x = lead->screenX;
         baseS = digit->texS;
         width = 0;
-        Math_SplitDigits(number, 3, digits, 0xa);
-        for (i = 0; i < 3; i++) {
+        Math_SplitDigits(number, ITEMVIEW_NUM_DIGITS, digits, ITEMVIEW_DIGIT_BASE);
+        for (i = 0; i < ITEMVIEW_NUM_DIGITS; i++) {
             if (digits[i] >= 0)
                 width += gDigitWidths[digits[i]];
         }
@@ -869,8 +921,8 @@ void ItemView_DrawNumber(Ov007ItemView *view, int number) {
         widths = (unsigned char *)gDigitWidths;
         x = x + ((-width / 2) << 12);
         digit->screenX = x + FX32_CONST(10);
-        d = &digits[2];
-        for (j = 2; j >= 0; j--) {
+        d = &digits[ITEMVIEW_NUM_DIGITS - 1];
+        for (j = ITEMVIEW_NUM_DIGITS - 1; j >= 0; j--) {
             if (*d >= 0) {
                 digit->screenX += ((unsigned)widths[*d] >> 1) << 12;
                 digit->texS = (s16)(*d * digit->width + baseS);

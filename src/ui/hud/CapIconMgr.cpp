@@ -33,6 +33,7 @@
 #include "dActor_c.h"
 #include "daPly_c.h"
 #include "Sound.h"
+#include "Sublevel.h"
 #include "sound_data.h"
 
 /* Per cap slot: dMap_c::Render draws the slot's cap icon while it is set. */
@@ -90,7 +91,7 @@ void CapIconMgr_Update(void)
 
     if (gCapIconFlashTimer != 0) {
         gCapIconFlashTimer -= 1;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < CAPICON_NUM_CHARACTERS; i++) {
             dCapIcon_c *node = gCapIconListHeads[i];
             while (node) {
                 if (node->mSlot != -1 && node->mFlashFrames != 0) {
@@ -99,8 +100,8 @@ void CapIconMgr_Update(void)
                     frames = node->mFlashFrames;
                     if (frames == 0) {
                         CapIconMgr_SetMapIconShown(node, 1);
-                    } else if (frames % 10 == 0) {
-                        CapIconMgr_SetMapIconShown(node, ((frames / 10) & 1) == 0);
+                    } else if (frames % CAPICON_FLASH_TOGGLE_FRAMES == 0) {
+                        CapIconMgr_SetMapIconShown(node, ((frames / CAPICON_FLASH_TOGGLE_FRAMES) & 1) == 0);
                     }
                 }
                 node = node->mNext;
@@ -122,9 +123,9 @@ void CapIconMgr_Update(void)
             gCapIconDispatchLocked = 1;
             return;
         }
-        for (character = 0; character < 3; character++) {
-            if (gCapIconDispatchFlags[character] & 2)
-                gCapIconDispatchFlags[character] &= ~3;
+        for (character = 0; character < CAPICON_NUM_CHARACTERS; character++) {
+            if (gCapIconDispatchFlags[character] & CAPDISP_NOCAP_DONE)
+                gCapIconDispatchFlags[character] &= ~CAPDISP_DONE_MASK;
         }
         CapIconMgr_Dispatch();
         gCapIconDispatchLocked = 0;
@@ -137,13 +138,13 @@ void CapIconMgr_DispatchNoCap(void) {
     u8 character;
     u8 i;
 
-    for (character = 0; character < 3; character++) {
-        if (gCapIconDispatchFlags[character] & 2)
+    for (character = 0; character < CAPICON_NUM_CHARACTERS; character++) {
+        if (gCapIconDispatchFlags[character] & CAPDISP_NOCAP_DONE)
             continue;
         CapIconMgr_ClearDispatched(character);
         node = gCapIconListHeads[character];
         while (node != 0) {
-            node->mFlags &= ~2;
+            node->mFlags &= ~CAPICON_FLAG_REAL;
             if (node->mSlot != -1) {
                 CapIconMgr_SetMapIconShown(node, 0);
                 gMapCapIconOwners[node->mSlot] = 0;
@@ -151,24 +152,24 @@ void CapIconMgr_DispatchNoCap(void) {
             node = node->mNext;
         }
         if (character != player->mCharacter) {
-            gCapIconDispatchFlags[character] |= 2;
+            gCapIconDispatchFlags[character] |= CAPDISP_NOCAP_DONE;
         }
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < CAPICON_NUM_CHARACTERS; i++) {
         u8 *dispatchFlags = &gCapIconDispatchFlags[i];
-        if (*dispatchFlags & 2)
+        if (*dispatchFlags & CAPDISP_NOCAP_DONE)
             continue;
         node = gCapIconListHeads[i];
         while (node != 0) {
             void *found = dActor_c::FindWithID(node->mOwnerUniqueID);
             if (found != 0 || found != node->mOwner) {
-                if (node->mIconKind == 4) {
-                    node->mFlags |= 2;
+                if (node->mIconKind == CAPICON_KIND_RESET) {
+                    node->mFlags |= CAPICON_FLAG_REAL;
                     node->mSlot = ClaimMapCapIconSlot((int)node->mOwner, node->mCharacter);
                     CapIconMgr_SetMapIconShown(node, 1);
                     CapIconMgr_Commit(i, node->mIconKind, 0);
-                    *dispatchFlags |= 2;
+                    *dispatchFlags |= CAPDISP_NOCAP_DONE;
                 }
             } else {
                 node->Unlink();
@@ -193,14 +194,14 @@ void CapIconMgr_Dispatch(void) {
 
     if (player->IsCollectingCap() != 0) {
         u8 i;
-        for (i = 0; i < 3; i++) {
-            if (gCapIconRequestFlags[i] & 0x40)
-                gCapIconRequestFlags[i] |= 0x80;
+        for (i = 0; i < CAPICON_NUM_CHARACTERS; i++) {
+            if (gCapIconRequestFlags[i] & CAPREQ_STAR_PICKED)
+                gCapIconRequestFlags[i] |= CAPREQ_PICKED_COLLECTED;
         }
     }
 
-    for (character = 0; character < 3; character++) {
-        u8 state = gCapIconRequestFlags[character] & 3;
+    for (character = 0; character < CAPICON_NUM_CHARACTERS; character++) {
+        u8 state = gCapIconRequestFlags[character] & CAPREQ_STATE_MASK;
         maxKind = 0;
         bankHadSlot = 0;
         requestState = state;
@@ -220,38 +221,38 @@ void CapIconMgr_Dispatch(void) {
                         maxKind = node->mIconKind;
                     } else {
                         int request = *requestFlags;
-                        if ((request & 0x30) || node->mIconKind >= 2) {
+                        if ((request & CAPREQ_UNLOCKED_OR_KIND2) || node->mIconKind >= CAPICON_KIND_DOSSY) {
                             if (flags->bank) {
                                 if (node->mSlot == -1) {
                                     node->mSlot =
                                         ClaimMapCapIconSlot((int)node->mOwner, node->mCharacter);
-                                    node->mFlags |= 2;
+                                    node->mFlags |= CAPICON_FLAG_REAL;
                                     CapIconMgr_SetMapIconShown(node, 1);
                                 } else {
                                     bankHadSlot = 1;
                                 }
                                 bankSeen = 1;
                                 bankKind = node->mIconKind;
-                                if ((*requestFlags & 3) == 0)
-                                    *requestFlags |= 1;
-                                if (node->mIconKind >= 2)
-                                    *requestFlags |= 0x20;
+                                if ((*requestFlags & CAPREQ_STATE_MASK) == CAPREQ_STATE_UNSET)
+                                    *requestFlags |= CAPREQ_STATE_ACTIVE;
+                                if (node->mIconKind >= CAPICON_KIND_DOSSY)
+                                    *requestFlags |= CAPREQ_KIND2_SEEN;
                             } else {
                                 if (node->mIconKind != 0) {
                                     if (maxKind < node->mIconKind) {
                                         maxKind = node->mIconKind;
                                         best = node;
                                     }
-                                    if ((request & 3) == 0)
-                                        *requestFlags |= 1;
-                                    if (node->mIconKind >= 2)
-                                        *requestFlags |= 0x20;
+                                    if ((request & CAPREQ_STATE_MASK) == CAPREQ_STATE_UNSET)
+                                        *requestFlags |= CAPREQ_STATE_ACTIVE;
+                                    if (node->mIconKind >= CAPICON_KIND_DOSSY)
+                                        *requestFlags |= CAPREQ_KIND2_SEEN;
                                 } else {
-                                    if ((request & 3) == 1 && maxKind == 0) {
+                                    if ((request & CAPREQ_STATE_MASK) == CAPREQ_STATE_ACTIVE && maxKind == 0) {
                                         if (((CapIconFlags *)&node->mFlags)->skipped) {
                                             best = node;
                                         } else {
-                                            node->mFlags |= 8;
+                                            node->mFlags |= CAPICON_FLAG_SKIPPED;
                                         }
                                     }
                                 }
@@ -265,56 +266,56 @@ void CapIconMgr_Dispatch(void) {
             }
 
             if (CapIconMgr_ShouldCommit(character, best, requestState, realSeen, bankSeen) != 0) {
-                best->mFlags |= 2;
+                best->mFlags |= CAPICON_FLAG_REAL;
                 best->mSlot = ClaimMapCapIconSlot((int)best->mOwner, best->mCharacter);
                 CapIconMgr_SetMapIconShown(best, 1);
                 CapIconMgr_Commit(character, best->mIconKind, best);
             } else {
                 if (bankSeen != 0 &&
-                    (player->IsCollectingCap() != 0 || (*requestFlags & 0x40) != 0)) {
+                    (player->IsCollectingCap() != 0 || (*requestFlags & CAPREQ_STAR_PICKED) != 0)) {
                     if (bankHadSlot != 0) {
-                        CapIconMgr_Commit(character, 3, 0);
+                        CapIconMgr_Commit(character, CAPICON_KIND_PRIORITY, 0);
                     } else {
                         CapIconMgr_Commit(character, bankKind, 0);
                     }
                 } else {
                     if (realSeen != 0) {
-                        CapIconMgr_Commit(character, 3, 0);
+                        CapIconMgr_Commit(character, CAPICON_KIND_PRIORITY, 0);
                     }
                 }
             }
         }
 
-        if ((*requestFlags & 3) == 0) {
+        if ((*requestFlags & CAPREQ_STATE_MASK) == CAPREQ_STATE_UNSET) {
             int level = SublevelToLevel(gCurrentSublevel);
-            if ((unsigned)(level - 0xf) <= 2)
-                *requestFlags |= 1;
+            if ((unsigned)(level - COURSE_KOOPA1) <= COURSE_KOOPA3 - COURSE_KOOPA1)
+                *requestFlags |= CAPREQ_STATE_ACTIVE;
             else
-                *requestFlags |= 2;
+                *requestFlags |= CAPREQ_STATE_SUPPRESSED;
         }
     }
 }
 
 int CapIconMgr_ShouldDispatch(int character, daPly_c *player) {
-    if ((gCapIconRequestFlags[character] & 0xc0) == 0xc0)
-        gCapIconRequestFlags[character] &= ~0x40;
+    if ((gCapIconRequestFlags[character] & CAPREQ_PICKED_BOTH) == CAPREQ_PICKED_BOTH)
+        gCapIconRequestFlags[character] &= ~CAPREQ_STAR_PICKED;
     unsigned char request = gCapIconRequestFlags[character];
-    if (request & 8) {
-        gCapIconRequestFlags[character] = request & ~8;
+    if (request & CAPREQ_FORCE_DISPATCH) {
+        gCapIconRequestFlags[character] = request & ~CAPREQ_FORCE_DISPATCH;
         return 1;
     }
     if (gCapIconCounts[character] == 0)
         return 0;
-    if (request & 0x40)
+    if (request & CAPREQ_STAR_PICKED)
         return 0;
     if (character == player->mCharacter)
         return 0;
     if (CapIconMgr_IsDispatched(character))
         return 0;
-    if ((gCapIconRequestFlags[character] & 3) == 2)
+    if ((gCapIconRequestFlags[character] & CAPREQ_STATE_MASK) == CAPREQ_STATE_SUPPRESSED)
         return 0;
     if (!player->IsCollectingCap() && character == player->param1 &&
-        (gCapIconRequestFlags[character] & 3))
+        (gCapIconRequestFlags[character] & CAPREQ_STATE_MASK))
         return 0;
     return 1;
 }
@@ -323,19 +324,19 @@ int CapIconMgr_ShouldDispatch(int character, daPly_c *player) {
 int CapIconMgr_ShouldCommit(int character, dCapIcon_c *best, int requestState, int realSeen,
                             int bankSeen) {
     if (requestState == 0 && character == gStarSelectPickedCharacter) {
-        gCapIconRequestFlags[character] |= 0x40;
-        gCapIconDispatchFlags[character] |= 0x80;
+        gCapIconRequestFlags[character] |= CAPREQ_STAR_PICKED;
+        gCapIconDispatchFlags[character] |= CAPDISP_COMMIT_SEEN;
         return 0;
     }
     if (best == 0)
         return 0;
     unsigned char kind = best->mIconKind;
-    if (kind >= 3)
+    if (kind >= CAPICON_KIND_PRIORITY)
         return 1;
     if (realSeen != 0)
         return 0;
     daPly_c *player = gPlayers[0];
-    if (kind != 4) {
+    if (kind != CAPICON_KIND_RESET) {
         if (player->IsCollectingCap())
             return 0;
     }
@@ -349,7 +350,7 @@ int CapIconMgr_ShouldCommit(int character, dCapIcon_c *best, int requestState, i
 int CapIconMgr_ShouldCommitVs(int character, dCapIcon_c *best) {
     if (best == 0)
         return 0;
-    if (best->mIconKind == 3)
+    if (best->mIconKind == CAPICON_KIND_PRIORITY)
         return 1;
     int i = 0;
     for (i = 0; i < gMatchPlayerCount; i++) {
@@ -365,29 +366,29 @@ int CapIconMgr_ShouldCommitVs(int character, dCapIcon_c *best) {
 }
 
 int CapIconMgr_IsDispatched(int character) {
-    return (gCapIconDispatchFlags[character] & 3) != 0;
+    return (gCapIconDispatchFlags[character] & CAPDISP_DONE_MASK) != 0;
 }
 
 void CapIconMgr_Commit(int character, unsigned iconKind, dCapIcon_c *icon) {
-    gCapIconDispatchFlags[character] |= 1;
-    if ((gCapIconDispatchFlags[character] & 0x80) && gCapIconDispatchLocked == 0) {
+    gCapIconDispatchFlags[character] |= CAPDISP_COMMITTED;
+    if ((gCapIconDispatchFlags[character] & CAPDISP_COMMIT_SEEN) && gCapIconDispatchLocked == 0) {
         if (icon == 0)
             return;
-        if (iconKind >= 3)
+        if (iconKind >= CAPICON_KIND_PRIORITY)
             return;
         if (IsActorOnCurrentMinimap((int)icon->mOwner) == 0)
             return;
         gShowTouchScreenArrows = 1;
         Sound_PlayBank2_2D(NCS_SE_SYS_WATCH_LOWER);
-        icon->mFlashFrames = 60;
+        icon->mFlashFrames = CAPICON_FLASH_FRAMES;
         gCapIconFlashTimer = icon->mFlashFrames;
         return;
     }
-    gCapIconDispatchFlags[character] |= 0x80;
+    gCapIconDispatchFlags[character] |= CAPDISP_COMMIT_SEEN;
 }
 
 void CapIconMgr_ClearDispatched(int character) {
-    gCapIconDispatchFlags[character] &= ~3;
+    gCapIconDispatchFlags[character] &= ~CAPDISP_DONE_MASK;
 }
 
 void CapIconMgr_SetMapIconShown(dCapIcon_c *icon, int shown) {
@@ -411,7 +412,7 @@ extern "C" void CapIconMgr_DispatchVs(void) {
     int idx;
 
     maxKind = 0;
-    for (character = 0; character < 3; character++) {
+    for (character = 0; character < CAPICON_NUM_CHARACTERS; character++) {
         best = 0;
         node = gCapIconListHeads[character];
         bankSeen = 0;
@@ -420,16 +421,16 @@ extern "C" void CapIconMgr_DispatchVs(void) {
 
         if (request == 0) {
             while (node != 0) {
-                node->mFlags &= ~2;
+                node->mFlags &= ~CAPICON_FLAG_REAL;
                 if (node->mIconKind == 1) {
-                    *requestFlags = 1;
+                    *requestFlags = CAPREQ_STATE_ACTIVE;
                 }
                 node = node->mNext;
             }
             if (*requestFlags == 0) {
-                *requestFlags = 2;
+                *requestFlags = CAPREQ_STATE_SUPPRESSED;
             } else {
-                *requestFlags = 1;
+                *requestFlags = CAPREQ_STATE_ACTIVE;
             }
         }
 
@@ -437,7 +438,7 @@ extern "C" void CapIconMgr_DispatchVs(void) {
 
         if (CapIconMgr_IsDispatched(character) != 0)
             continue;
-        if (*requestFlags == 2)
+        if (*requestFlags == CAPREQ_STATE_SUPPRESSED)
             continue;
         if (gCapIconCounts[character] == 0)
             continue;
@@ -448,7 +449,7 @@ extern "C" void CapIconMgr_DispatchVs(void) {
                 if (((CapIconFlags *)&node->mFlags)->bank) {
                     if (node->mSlot == -1) {
                         node->mSlot = ClaimMapCapIconSlot((int)node->mOwner, node->mCharacter);
-                        node->mFlags |= 2;
+                        node->mFlags |= CAPICON_FLAG_REAL;
                         CapIconMgr_SetMapIconShown(node, 1);
                     }
                     bankSeen = 1;
@@ -462,7 +463,7 @@ extern "C" void CapIconMgr_DispatchVs(void) {
                     if (((CapIconFlags *)&node->mFlags)->skipped) {
                         best = node;
                     } else {
-                        node->mFlags |= 8;
+                        node->mFlags |= CAPICON_FLAG_SKIPPED;
                     }
                 }
             } else {
@@ -472,7 +473,7 @@ extern "C" void CapIconMgr_DispatchVs(void) {
         }
 
         if (CapIconMgr_ShouldCommitVs(character, best) != 0) {
-            best->mFlags |= 2;
+            best->mFlags |= CAPICON_FLAG_REAL;
             best->mSlot = ClaimMapCapIconSlot((int)best->mOwner, best->mCharacter);
             CapIconMgr_SetMapIconShown(best, 1);
             CapIconMgr_Commit(character, best->mIconKind, best);

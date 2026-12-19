@@ -46,6 +46,16 @@
 #include "nitro/os/system.h"
 #include "Ov007MenuMem.h"
 
+/* TEXIMAGE_PARAM with only bit 30 set (texture coordinate mode 1): no texture. */
+#define TEXIMAGE_PARAM_NONE 0x40000000
+#define TEXTURE_MIN_SIZE 8 /* smallest texture dimension, px; sizeS and sizeT are log2 steps above it */
+
+/* Texture VRAM is banks A-D of 128 KB each; texture palette VRAM is bank E (64 KB) or
+ * banks F and G (16 KB each). */
+#define TEXTURE_BANK_SIZE   0x20000
+#define TEXPLTT_BANK_E_SIZE 0x10000
+#define TEXPLTT_BANK_FG_SIZE 0x4000
+
 u32 gTextureNextSlot; /* next free texture slot */
 u32 gPaletteRegionEnd; /* end of the palette region */
 u32 gTextureRegionEnd; /* end of the texture region */
@@ -67,49 +77,49 @@ void Texture_ResetRegions(void) {
     gPaletteRegionEnd = 0;
 
     switch (texBanks) {
-    case 1:
-    case 2:
-    case 4:
-    case 8:
-        gTextureRegionEnd = 0x20000;
+    case GX_VRAM_A:
+    case GX_VRAM_B:
+    case GX_VRAM_C:
+    case GX_VRAM_D:
+        gTextureRegionEnd = TEXTURE_BANK_SIZE;
         break;
-    case 3:
-    case 5:
-    case 6:
-    case 9:
-    case 10:
-    case 12:
-        gTextureRegionEnd = 0x40000;
+    case GX_VRAM_A | GX_VRAM_B:
+    case GX_VRAM_A | GX_VRAM_C:
+    case GX_VRAM_B | GX_VRAM_C:
+    case GX_VRAM_A | GX_VRAM_D:
+    case GX_VRAM_B | GX_VRAM_D:
+    case GX_VRAM_C | GX_VRAM_D:
+        gTextureRegionEnd = TEXTURE_BANK_SIZE * 2;
         break;
-    case 7:
-    case 11:
-    case 13:
-    case 14:
-        gTextureRegionEnd = 0x60000;
+    case GX_VRAM_A | GX_VRAM_B | GX_VRAM_C:
+    case GX_VRAM_A | GX_VRAM_B | GX_VRAM_D:
+    case GX_VRAM_A | GX_VRAM_C | GX_VRAM_D:
+    case GX_VRAM_B | GX_VRAM_C | GX_VRAM_D:
+        gTextureRegionEnd = TEXTURE_BANK_SIZE * 2 + TEXTURE_BANK_SIZE;
         break;
-    case 15:
-        gTextureRegionEnd = 0x80000;
+    case GX_VRAM_A | GX_VRAM_B | GX_VRAM_C | GX_VRAM_D:
+        gTextureRegionEnd = TEXTURE_BANK_SIZE * 4;
         break;
     }
 
     switch (plttBanks) {
     case 0:
         break;
-    case 0x20:
-    case 0x40:
-        gPaletteRegionEnd = 0x4000;
+    case GX_VRAM_F:
+    case GX_VRAM_G:
+        gPaletteRegionEnd = TEXPLTT_BANK_FG_SIZE;
         break;
-    case 0x60:
-        gPaletteRegionEnd = 0x8000;
+    case GX_VRAM_F | GX_VRAM_G:
+        gPaletteRegionEnd = TEXPLTT_BANK_FG_SIZE * 2;
         break;
-    case 0x10:
-        gPaletteRegionEnd = 0x10000;
+    case GX_VRAM_E:
+        gPaletteRegionEnd = TEXPLTT_BANK_E_SIZE;
         break;
-    case 0x30:
-        gPaletteRegionEnd = 0x14000;
+    case GX_VRAM_E | GX_VRAM_F:
+        gPaletteRegionEnd = TEXPLTT_BANK_E_SIZE + TEXPLTT_BANK_FG_SIZE;
         break;
-    case 0x70:
-        gPaletteRegionEnd = 0x18000;
+    case GX_VRAM_E | GX_VRAM_F | GX_VRAM_G:
+        gPaletteRegionEnd = TEXPLTT_BANK_E_SIZE + TEXPLTT_BANK_FG_SIZE * 2;
         break;
     }
 }
@@ -132,39 +142,39 @@ int Texture_GetNextPaletteSlot(void) {
 }
 
 /* Texel and palette byte sizes of a width x height texture of format fmt
- * with colorCount palette colours; the direct formats (0, 5 and 7) are
+ * with colorCount palette colours; the direct formats (GX_TEXFMT_NONE, GX_TEXFMT_COMP4x4 and GX_TEXFMT_DIRECT) are
  * given none. */
 void Texture_GetSizes(int fmt, int width, int height, int colorCount, u32 *texSize, u32 *plttSize) {
     switch (fmt) {
-    case 0:
+    case GX_TEXFMT_NONE:
         *texSize = 0;
         *plttSize = 0;
         break;
-    case 1:
+    case GX_TEXFMT_A3I5:
         *texSize = width * height;
         *plttSize = colorCount << 1;
         break;
-    case 2:
+    case GX_TEXFMT_PLTT4:
         *texSize = (unsigned)(width * height) >> 2;
         *plttSize = colorCount << 1;
         break;
-    case 3:
+    case GX_TEXFMT_PLTT16:
         *texSize = (unsigned)(width * height) >> 1;
         *plttSize = colorCount << 1;
         break;
-    case 4:
+    case GX_TEXFMT_PLTT256:
         *texSize = width * height;
         *plttSize = colorCount << 1;
         break;
-    case 5:
+    case GX_TEXFMT_COMP4x4:
         *texSize = 0;
         *plttSize = 0;
         break;
-    case 6:
+    case GX_TEXFMT_A5I3:
         *texSize = width * height;
         *plttSize = colorCount << 1;
         break;
-    case 7:
+    case GX_TEXFMT_DIRECT:
         *texSize = 0;
         *plttSize = 0;
         break;
@@ -179,8 +189,8 @@ void Texture_GetSizes(int fmt, int width, int height, int colorCount, u32 *texSi
 Ov007Texture *Texture_Create(int fmt, int texSrc, int sizeS, int sizeT, int plttSrc,
                              unsigned short plttColorCount) {
     Ov007Texture *tex = (Ov007Texture *)MenuMem_Alloc(0, sizeof(Ov007Texture));
-    int width = 8 << sizeS;
-    int height = 8 << sizeT;
+    int width = TEXTURE_MIN_SIZE << sizeS;
+    int height = TEXTURE_MIN_SIZE << sizeT;
     tex->ClearRecord();
     tex->fmt = fmt;
     tex->texSrc = (const void *)texSrc;
@@ -189,9 +199,9 @@ Ov007Texture *Texture_Create(int fmt, int texSrc, int sizeS, int sizeT, int pltt
     tex->plttSrc = (const void *)plttSrc;
     tex->plttColorCount = plttColorCount;
     if (texSrc != 0)
-        tex->flags |= 1;
+        tex->flags |= OV007_TEXTURE_HAS_TEXELS;
     if (plttSrc != 0)
-        tex->flags |= 2;
+        tex->flags |= OV007_TEXTURE_HAS_PALETTE;
     Texture_GetSizes(fmt, width, height, plttColorCount, &tex->texSize, &tex->plttSize);
     return tex;
 }
@@ -223,7 +233,7 @@ void Ov007Texture::ClearRecord() {
 /* Loads a record's texels at the next free texture slot, if it has any;
  * an overflowing region is fatal. */
 void Texture_LoadTexels(Ov007Texture *tex) {
-    if (!(tex->flags & 1))
+    if (!(tex->flags & OV007_TEXTURE_HAS_TEXELS))
         return;
 
     if (gTextureNextSlot + tex->texSize <= gTextureRegionEnd) {
@@ -241,7 +251,7 @@ void Texture_LoadTexels(Ov007Texture *tex) {
 /* Loads a record's palette at the next free palette slot, if it has one;
  * an overflowing region is fatal. */
 void Texture_LoadPalette(Ov007Texture *tex) {
-    if (!(tex->flags & 2))
+    if (!(tex->flags & OV007_TEXTURE_HAS_PALETTE))
         return;
 
     if (gPaletteNextSlot + tex->plttSize <= gPaletteRegionEnd) {
@@ -271,7 +281,7 @@ void Ov007Texture::BindTexImageParam(u32 texGen, u32 repeat, u32 flip, u32 color
                          (GXTexSizeT)this->sizeT, (GXTexRepeat)repeat, (GXTexFlip)flip,
                          (GXTexPlttColor0)color0, this->texAddr);
     } else {
-        reg_G3_TEXIMAGE_PARAM = 0x40000000;
+        reg_G3_TEXIMAGE_PARAM = TEXIMAGE_PARAM_NONE;
     }
 }
 

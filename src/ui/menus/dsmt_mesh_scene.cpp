@@ -45,13 +45,42 @@
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
 
+#define MESH_COLUMNS            15
+#define MESH_ROWS               14
+#define MESH_WIDTH              FX32_CONST(6.0)
+#define MESH_NUM_SWINGS         8    /* one per swinging item view */
+#define MESH_FIRST_SWING_VIEW   0xe  /* itemViews index of the first swinging item */
+#define MESH_NUM_MATERIALS      2
+#define MESH_SETTLE_FRAMES      20   /* frames MeshScene_Create runs to settle the mesh */
+#define MESH_SPRING_SHIFT       2    /* integration shift of Mesh_StepSprings and StepSwing */
+#define MESH_DRAW_SCALE_Z       1000 /* Mesh_Draw's z scale */
+#define MESH_WAVE_HOLD_TICKS    120  /* ticks the waves stay off after a poke */
+#define MESH_SWING_OFFSET_SCALE 100  /* Q12 factor on a swing's sprite offset */
+#define MESH_ITEM_SLID_IN       2    /* item state stateWork once its file slot has finished sliding (ItemView_UpdateFileSlot): the swing is rebound */
+
+/* Poke strengths (Q12). A touch pokes at full strength, or at 3000 while input is locked; a
+ * stroke scales it by the finger speed. The cursor's settled item pokes with 2000. */
+#define MESH_POKE_TOUCH          FX32_CONST(1.0)
+#define MESH_POKE_TOUCH_LOCKED   3000
+#define MESH_POKE_CURSOR         2000
+#define MESH_STROKE_SPEED_DIV    30 /* finger delta length divided by this gives the stroke speed */
+
+/* The toon palette (Menu_FadeToonPalette) and fade length the backdrop uses for each group of steps. */
+#define MESH_PALETTE_BLUE        4
+#define MESH_PALETTE_ORANGE      5
+#define MESH_PALETTE_LILAC       6
+#define MESH_PALETTE_TEAL        7
+#define MESH_FADE_QUICK_FRAMES   30
+#define MESH_FADE_SLOW_FRAMES    60
+#define MESH_LIGHT_FADE_FRAMES   30 /* ticks the first light takes to turn grey or back */
+
 /* sMeshScene: the 0x30-byte record MeshScene_Create allocates
  * and fills; medium-confidence name. The slot names follow their builders. */
 typedef struct Ov007MeshScene {
     Ov007Mesh *mesh;                 /* 0x00: Mesh_Create */
-    Ov007MeshMaterial *materials[2]; /* 0x04: MeshScene_Draw draws the mesh with each */
+    Ov007MeshMaterial *materials[MESH_NUM_MATERIALS]; /* 0x04: MeshScene_Draw draws the mesh with each */
     Ov007MeshWave *wave;             /* 0x0c: MeshWave_Create */
-    Ov007Swing *swings[8];           /* 0x10: CreateSwing, one per item */
+    Ov007Swing *swings[MESH_NUM_SWINGS];           /* 0x10: CreateSwing, one per item */
 } Ov007MeshScene;
 
 typedef char Ov007MeshScene_size_must_be_0x30[sizeof(Ov007MeshScene) == 0x30 ? 1 : -1];
@@ -106,7 +135,7 @@ int Ov007Mesh::PickVertex(Ov007Camera *camera, int x, int y, int maxDist) {
  * callers), is sized and moved into the world, and the swing takes its
  * position and world size and is bound to the mesh. */
 void MeshScene_BindSwing(Ov007Camera *camera, int idx) {
-    Ov007Sprite *e = gMenuWork->itemViews[idx + 0xe]->sprite;
+    Ov007Sprite *e = gMenuWork->itemViews[idx + MESH_FIRST_SWING_VIEW]->sprite;
     Ov007Swing *swing = sMeshScene->swings[idx];
 
     Ov007Sprite buf = *e;
@@ -131,11 +160,11 @@ extern "C" void MeshScene_Create(void) {
         return;
 
     sMeshScene = (Ov007MeshScene *)MenuMem_Alloc(0, sizeof(Ov007MeshScene));
-    sMeshScene->mesh = Mesh_Create(15, 14, 0x6000, &gMeshTemplate);
+    sMeshScene->mesh = Mesh_Create(MESH_COLUMNS, MESH_ROWS, MESH_WIDTH, &gMeshTemplate);
 
     w = gMeshMaterialTemplates;
     bp = gMeshMaterialTextureIds;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < MESH_NUM_MATERIALS; i++) {
         ret = MeshMaterial_Create(w);
         w++;
         sMeshScene->materials[i] = ret;
@@ -145,7 +174,7 @@ extern "C" void MeshScene_Create(void) {
 
     sMeshScene->wave = MeshWave_Create(&gMeshWaveTemplate);
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < MESH_NUM_SWINGS; i++) {
         sMeshScene->swings[i] = gMeshSwingTemplate.CreateSwing();
         MeshScene_BindSwing(gMenuWork->cameras[0], i);
     }
@@ -154,7 +183,7 @@ extern "C" void MeshScene_Create(void) {
         gMenuWork->numberSprites[i] = NumberSprite_Create(i);
     }
 
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < MESH_SETTLE_FRAMES; i++) {
         MeshScene_Update();
     }
 }
@@ -186,14 +215,14 @@ extern "C" void MeshScene_Destroy(void) {
         }
     }
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < MESH_NUM_MATERIALS; i++) {
         if (sMeshScene->materials[i] != 0) {
             MenuMem_Free(sMeshScene->materials[i]);
             sMeshScene->materials[i] = 0;
         }
     }
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < MESH_NUM_SWINGS; i++) {
         sMeshScene->swings[i]->FreeSwing();
     }
 
@@ -224,16 +253,16 @@ void MeshScene_Update(void) {
     if (gMenuWork->touch->cur.touch != 0) {
         int strength;
         if (InputLock_IsSet(0) == 0)
-            strength = 0x1000;
+            strength = MESH_POKE_TOUCH;
         else
-            strength = 0xbb8;
+            strength = MESH_POKE_TOUCH_LOCKED;
         if (gMenuWork->touch->heldFrames != 0) {
             int dy = gMenuWork->touch->deltaY;
             int dx = gMenuWork->touch->deltaX;
-            int speed = FX_DivS32(FX_Sqrt((dx * dx + dy * dy) << 12), 30);
+            int speed = FX_DivS32(FX_Sqrt((dx * dx + dy * dy) << 12), MESH_STROKE_SPEED_DIV);
             int t = FX_MUL(strength, speed);
-            if (t >= 0x1000)
-                t = 0x1000;
+            if (t >= FX32_CONST(1.0))
+                t = FX32_CONST(1.0);
             strength = (((s64)t * t) >> 12);
         }
         MeshScene_Poke(gMenuWork->touch->cur.x, gMenuWork->touch->cur.y, strength);
@@ -244,68 +273,69 @@ void MeshScene_Update(void) {
         int state;
         if (cursor->stateTicks == 0) {
             state = cursor->currentState;
-            if (state >= 0 && state < 0x18) {
+            if (state >= 0 && state < MENU_ITEM_VIEW_COUNT) {
                 state = cursor->previousState;
-                if (state >= 0 && state < 0x18) {
+                if (state >= 0 && state < MENU_ITEM_VIEW_COUNT) {
                     Ov007ItemView *view = gMenuWork->itemViews[state];
                     Ov007Item *item = view->item;
-                    MeshScene_Poke(item->posX >> 0xc, item->posY >> 0xc, 0x7d0);
+                    MeshScene_Poke(item->posX >> 0xc, item->posY >> 0xc, MESH_POKE_CURSOR);
                 }
             }
         }
     }
 
     MeshWave_Update(sMeshScene->wave, mesh);
-    Mesh_StepSprings(mesh, 2);
+    Mesh_StepSprings(mesh, MESH_SPRING_SHIFT);
 
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < MESH_NUM_SWINGS; i++) {
         Ov007Swing *swing = sMeshScene->swings[i];
-        Ov007ItemView *view = gMenuWork->itemViews[i + 0xe];
-        if (view->item->state->stateWork == 2)
+        Ov007ItemView *view = gMenuWork->itemViews[i + MESH_FIRST_SWING_VIEW];
+        if (view->item->state->stateWork == MESH_ITEM_SLID_IN)
             MeshScene_BindSwing(gMenuWork->cameras[0], i);
         if (view->item->visible != 0) {
-            swing->StepSwing(2);
+            swing->StepSwing(MESH_SPRING_SHIFT);
             swing->GetSpriteOffset(&view->sprite->posOffset, &view->sprite->rotX,
                                        &view->sprite->rotY);
-            view->sprite->posOffset.x = FX_MUL(view->sprite->posOffset.x, 100);
-            view->sprite->posOffset.y = FX_MUL(view->sprite->posOffset.y, 100);
+            view->sprite->posOffset.x = FX_MUL(view->sprite->posOffset.x, MESH_SWING_OFFSET_SCALE);
+            view->sprite->posOffset.y = FX_MUL(view->sprite->posOffset.y, MESH_SWING_OFFSET_SCALE);
         }
     }
 
     int fadeFrames;
-    switch (gMenuWork->states[1]->currentState) {
-    case 0:
-    case 1:
-    case 11:
-    case 12:
-        palette = 4;
-        fadeFrames = 30;
+    switch (gMenuWork->states[STATES_STEP]->currentState) {
+    /* the file select's steps; the title's steps 0 and 1 land in the first group too */
+    case FILE_ACTION_BUTTONS:
+    case FILE_SLOTS:
+    case FILE_LEAVE:
+    case FILE_CHOICE_READY:
+        palette = MESH_PALETTE_BLUE;
+        fadeFrames = MESH_FADE_QUICK_FRAMES;
         diffuseTarget = GX_RGB(31, 31, 31);
         ambientTarget = GX_RGB(0, 0, 18);
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-        palette = 5;
-        fadeFrames = 60;
+    case FILE_RECORDS_WAIT:
+    case FILE_RECORDS_PICK:
+    case FILE_RECORDS_SHOW:
+    case FILE_RECORDS_SWITCH:
+    case FILE_RECORDS_HIDE:
+        palette = MESH_PALETTE_ORANGE;
+        fadeFrames = MESH_FADE_SLOW_FRAMES;
         diffuseTarget = GX_RGB(28, 26, 21);
         ambientTarget = GX_RGB(24, 11, 0);
         break;
-    case 7:
-    case 8:
-        palette = 6;
-        fadeFrames = 60;
+    case FILE_COPY_PICK:
+    case FILE_COPY_RUN:
+        palette = MESH_PALETTE_LILAC;
+        fadeFrames = MESH_FADE_SLOW_FRAMES;
         diffuseTarget = GX_RGB(26, 24, 24);
         ambientTarget = GX_RGB(31, 29, 31);
         break;
-    case 9:
-    case 10:
-        fadeFrames = 60;
+    case FILE_ERASE_PICK:
+    case FILE_ERASE_RUN:
+        fadeFrames = MESH_FADE_SLOW_FRAMES;
         diffuseTarget = GX_RGB(31, 31, 31);
         ambientTarget = GX_RGB(0, 15, 18);
-        palette = 7;
+        palette = MESH_PALETTE_TEAL;
         break;
     default:
         break;
@@ -325,15 +355,15 @@ void MeshScene_Update(void) {
 
     {
         int ratio;
-        Ov007MenuState *fileState = gMenuWork->states[2];
+        Ov007MenuState *fileState = gMenuWork->states[STATES_BUTTONS];
         int color = GX_RGB(31, 31, 31);
-        ratio = 0x1000;
+        ratio = FX32_CONST(1.0);
         int state = fileState->currentState;
-        if (state == 0xb) {
+        if (state == BUTTONS_RECORDS) {
             color = GX_RGB(15, 15, 15);
-            ratio = ProgressRatio(fileState->stateTicks, 30);
-        } else if (state == 0xa) {
-            ratio = ProgressRatio(fileState->stateTicks, 30);
+            ratio = ProgressRatio(fileState->stateTicks, MESH_LIGHT_FADE_FRAMES);
+        } else if (state == BUTTONS_RECORDS_PICK) {
+            ratio = ProgressRatio(fileState->stateTicks, MESH_LIGHT_FADE_FRAMES);
         }
         gMenuWork->lights[0]->color =
             Color_Blend(ratio, gMenuWork->lights[0]->color, color);
@@ -345,10 +375,10 @@ void MeshScene_Update(void) {
 void MeshScene_Draw(void) {
     VecFx32 v = gMeshDrawOrigin;
     v.z += FX32_CONST(0.125);
-    Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[0], &v, 0x3e8, 1);
+    Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[0], &v, MESH_DRAW_SCALE_Z, 1);
     Mesh_UpdateNormals(sMeshScene->mesh);
     v.z += FX32_CONST(0.125);
-    Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[1], &v, 0x3e8, 1);
+    Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[1], &v, MESH_DRAW_SCALE_Z, 1);
 }
 
 /* Pokes the mesh at screen point (x, y): PickVertex picks the
@@ -365,5 +395,5 @@ void MeshScene_Poke(int x, int y, int strength) {
         int d = FX_DivS32(res, mesh->grid->columns);
         Mesh_Push(mesh, m, d, strength);
     }
-    sMeshScene->wave->delay = 120;
+    sMeshScene->wave->delay = MESH_WAVE_HOLD_TICKS;
 }

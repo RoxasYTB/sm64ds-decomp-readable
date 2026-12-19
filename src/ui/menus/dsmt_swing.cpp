@@ -33,6 +33,11 @@
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
 
+/* A swing has two side points per axis, one on each side of the anchor. */
+#define SWING_NUM_SIDE_POINTS 2
+/* PointList_Create's spring mode for the chain (Ov007PointList::springMode). */
+#define SWING_CHAIN_SPRING_MODE 2
+
 extern "C" int Math_FindNearestPoint(VecFx32 *points, int count, VecFx32 *target, int maxDist,
                                    int *outDist);
 extern "C" void PointList_Integrate(Ov007PointList *list, int damping, int shift);
@@ -94,7 +99,7 @@ Ov007Swing *Ov007SwingParams::CreateSwing() {
     /* A temporary, not a named zero: the ROM gives it the frame's last slot. */
     (Vector3Bits &)swing->anchor = Vector3Bits();
     swing->chainPositions = (VecFx32 *)MenuMem_Alloc(0, chainLength * sizeof(VecFx32));
-    swing->chain = PointList_Create(2, this->chainLength, this->chainPointMass, 1);
+    swing->chain = PointList_Create(SWING_CHAIN_SPRING_MODE, this->chainLength, this->chainPointMass, 1);
     chain = swing->chain;
     for (i = 0; i < this->chainLength; i++) {
         VecFx32 v = {0, 0, 0};
@@ -104,7 +109,7 @@ Ov007Swing *Ov007SwingParams::CreateSwing() {
     }
     PointList_BindLinks(chain);
     chain->items[0]->flags |= 1;
-    for (j = 0; j < 2; j++) {
+    for (j = 0; j < SWING_NUM_SIDE_POINTS; j++) {
         {
             VecFx32 a = {0, 0, 0};
             a.x = j << 12;
@@ -128,7 +133,7 @@ Ov007Swing *Ov007SwingParams::CreateSwing() {
  * positions and the swing itself. */
 void Ov007Swing::FreeSwing() {
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < SWING_NUM_SIDE_POINTS; i++) {
         Follower_Free(this->xPoints[i]);
         Follower_Free(this->yPoints[i]);
         Link_Free(this->xLinks[i]);
@@ -173,7 +178,7 @@ void Ov007Swing::BindToMesh(Ov007Mesh *mesh) {
     this->mesh = mesh;
     this->meshPoint = Math_FindNearestPoint(mesh->verts, count, &this->anchor, -1, 0);
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < SWING_NUM_SIDE_POINTS; i++) {
         nearestX = Math_FindNearestPoint(mesh->verts, count, &this->xPointPos[i], -1, 0);
         nearestY = Math_FindNearestPoint(mesh->verts, count, &this->yPointPos[i], -1, 0);
 
@@ -205,7 +210,7 @@ void Ov007Swing::StepSwing(int shift) {
     Vector3_16 *normal;
     s16 nx, ny;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < SWING_NUM_SIDE_POINTS; i++) {
         Link_SpringZ(this->xLinks[i], this->params->sideStiffness,
                             this->params->sideDamping);
         Follower_IntegrateZ(this->xPoints[i], 0, shift);
@@ -272,8 +277,8 @@ void Ov007Swing::GetSpriteOffset(VecFx32 *offset, u16 *rotX, u16 *rotY) {
     sizeY = (tiltY >= 0) ? tiltY : -tiltY;
     fracY = ProgressRatio(sizeY, this->params->maxRotY);
 
-    easeX = MulFx(fracX, 0x2000 - fracX);
-    easeY = MulFx(fracY, 0x2000 - fracY);
+    easeX = MulFx(fracX, FX32_CONST(2.0) - fracX);
+    easeY = MulFx(fracY, FX32_CONST(2.0) - fracY);
     *rotX = (this->params->maxRotX * (easeX * Sign(tiltX))) >> 12;
     *rotY = (this->params->maxRotY * (easeY * Sign(tiltY))) >> 12;
 }

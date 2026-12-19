@@ -46,6 +46,16 @@
 #include "nitro/gx/gx.h"
 #include "Ov007MenuMem.h"
 
+/* Ov007BootArgs::bootFlags: bit 0 is the figure, bits 1-2 and 3-4 the two stroke stages. */
+#define MENU_BOOT_STROKE0_MASK  0x06
+#define MENU_BOOT_STROKE0_SHIFT 1
+#define MENU_BOOT_STROKE1_MASK  0x18
+#define MENU_BOOT_STROKE1_SHIFT 3
+
+/* G2_SetBlendBrightness: all five planes plus backdrop, and the full brightness step. */
+#define MENU_BLEND_ALL_PLANES 0x3f
+#define MENU_BLEND_FULL       16
+
 /* set once the bring-up or a frame's drawing is done; cleared as the
  * bring-up, the frame's logic and the teardown start */
 int sFrameReady;
@@ -99,10 +109,10 @@ int Ov007MenuHooks::StartMenu(Ov007BootArgs *bootArgs) {
     MenuGfx_ResetVram();
     MenuGfx_InitMainEngine();
     MenuGfx_InitSubEngine();
-    MenuGfx_SetBgMode(1);
+    MenuGfx_SetBgMode(MENU_BGMODE_TITLE);
     InitialiseRenderState();
-    G2_SetBlendBrightness(0x3f, -16);
-    G2S_SetBlendBrightness(0x3f, -16);
+    G2_SetBlendBrightness(MENU_BLEND_ALL_PLANES, -MENU_BLEND_FULL);
+    G2S_SetBlendBrightness(MENU_BLEND_ALL_PLANES, -MENU_BLEND_FULL);
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
@@ -111,7 +121,7 @@ int Ov007MenuHooks::StartMenu(Ov007BootArgs *bootArgs) {
     gMenuWork->callback = this->callback;
     Cursor_Create();
     MenuSound_Create();
-    MessageWindow_Create((int)gMenuWork->cameras[1], (int)gMenuWork->textures[10],
+    MessageWindow_Create((int)gMenuWork->cameras[1], (int)gMenuWork->textures[MENU_TEXTURE_COUNT - 1],
                         gMenuWork->settings->language);
     MenuEffect_Create();
     ScreenFade_Create();
@@ -119,8 +129,8 @@ int Ov007MenuHooks::StartMenu(Ov007BootArgs *bootArgs) {
     Menu_ResetVisit();
     flags = bootArgs->bootFlags;
     gMenuWork->nextFigureIndex = flags & 1;
-    gMenuWork->strokeStage[0] = (flags & 6) >> 1;
-    gMenuWork->strokeStage[1] = (flags & 0x18) >> 3;
+    gMenuWork->strokeStage[0] = (flags & MENU_BOOT_STROKE0_MASK) >> MENU_BOOT_STROKE0_SHIFT;
+    gMenuWork->strokeStage[1] = (flags & MENU_BOOT_STROKE1_MASK) >> MENU_BOOT_STROKE1_SHIFT;
     sFrameReady = 1;
     return 1;
 }
@@ -158,18 +168,18 @@ extern "C" int Menu_Draw(void) {
 int Menu_Shutdown(void) {
     Ov007Work *work = gMenuWork;
     int flags = work->nextFigureIndex;
-    unsigned int strokeBits = (work->strokeStage[0] << 1) | (work->strokeStage[1] << 3);
+    unsigned int strokeBits = (work->strokeStage[0] << MENU_BOOT_STROKE0_SHIFT) | (work->strokeStage[1] << MENU_BOOT_STROKE1_SHIFT);
 
     sFrameReady = 0;
     flags |= strokeBits;
-    if (work->pendingChoice != 0xa && work->pendingChoice != 0xb && work->choiceReady != 0) {
-        G2_SetBlendBrightness(0x3f, 16);
-        G2S_SetBlendBrightness(0x3f, 16);
+    if (work->pendingChoice != MENU_CHOICE_UNUSED_A && work->pendingChoice != MENU_CHOICE_UNUSED_B && work->choiceReady != 0) {
+        G2_SetBlendBrightness(MENU_BLEND_ALL_PLANES, MENU_BLEND_FULL);
+        G2S_SetBlendBrightness(MENU_BLEND_ALL_PLANES, MENU_BLEND_FULL);
         GX_SetVisiblePlane(0);
         GXS_SetVisiblePlane(0);
     } else {
-        G2_SetBlendBrightness(0x20, -16);
-        G2S_SetBlendBrightness(0x20, -16);
+        G2_SetBlendBrightness(GX_BLEND_PLANEMASK_BD, -MENU_BLEND_FULL);
+        G2S_SetBlendBrightness(GX_BLEND_PLANEMASK_BD, -MENU_BLEND_FULL);
     }
     Work_Destroy();
     Cursor_Destroy();

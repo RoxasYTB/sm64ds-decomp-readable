@@ -372,6 +372,7 @@ typedef char Camera_size_must_be_0x1a8[sizeof(struct dCamera_c) == 0x1a8 ? 1 : -
 #define CAMERA_FLAG_MEGA          0x80     /* InitMega sets it, EndMega clears it */
 #define CAMERA_FLAG_USER_TURN     0x1000
 #define CAMERA_FLAG_FOV_BLEND     0x2000
+#define CAMERA_FLAG_TALK_SAVED    0x4000   /* the pre-talk save has been taken */
 #define CAMERA_FLAG_TALK_RESTORE  0x8000
 
 #endif

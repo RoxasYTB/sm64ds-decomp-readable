@@ -24,6 +24,10 @@
 
 extern int gFrameStep;
 
+/* mTouchKind values TouchArea_Update fires on. */
+#define DTHICON_TOUCH_ON_BEGIN 1 /* a touch that begins inside the box */
+#define DTHICON_TOUCH_ON_ENTER 2 /* the pen moves into the box */
+
 /* Place an icon: store its touch kind, centre and half extents, clear
  * mPressTimer, mOn and mPenInside, arm it at once when the kind is
  * touchable (the latch Behavior applies), and set the press reload to
@@ -40,7 +44,7 @@ void dThIcon_c::Place(int kind, s16 x, s16 y, s16 halfW, s16 halfH) {
     mPenInside = 0;
     if (mTouchKind >= 1)
         mReady = 1;
-    mPressTime = 10;
+    mPressTime = 10; /* frames the press pulse lasts */
 }
 
 void dThIcon_c::Behavior() {
@@ -86,7 +90,8 @@ int dThIcon_c::TouchArea_Update(int player) {
     if (inside != 0) {
         kind = this->mTouchKind;
         /* The unsigned index is load-bearing; a signed one DIFFs. */
-        if ((kind == 1 && gTouchInfo[player].edge != 0) || (kind == 2 && this->mPenInside == 0))
+        if ((kind == DTHICON_TOUCH_ON_BEGIN && gTouchInfo[player].edge != 0) ||
+            (kind == DTHICON_TOUCH_ON_ENTER && this->mPenInside == 0))
             fired = 1;
     }
     this->mPenInside = inside;

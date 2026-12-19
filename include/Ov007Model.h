@@ -45,6 +45,11 @@ typedef struct Ov007AnimPlayer {
  * Model_Init sets up. The three animation slots are (count, table,
  * player) triples that Model_BindBoneAnims, Model_BindTexSrtAnims and
  * Model_BindTexPatternAnims bind; Model_StepAnims steps them. */
+/* Ov007Model::flags, Model_Create's second argument. */
+#define OV007_MODEL_HALF_RATE_FILL 0x02 /* half-rate animation, in-between frames filled */
+#define OV007_MODEL_CROSSFADE      0x04 /* cross-fade buffers */
+#define OV007_MODEL_SKIP_TEXPAL    0x08 /* skips dExtSimpleModel_c::LoadTexAndPal */
+
 typedef struct Ov007Model {
     struct ModelComponents *model; /* 0x00: Model_Create builds it from the BMD file */
     /* 0x04: the pose model->transforms points at (one matrix per bone);

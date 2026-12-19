@@ -153,6 +153,71 @@ static Vector3 sMapScreenCenter(0x80000, 0, 0x60000);
 #define DMAP_BG3CNT_EXT_PLTT  0x4000 /* BG3CNT: extended palette slot, on the castle maps */
 #define DMAP_MAP_SCREEN_BASE_BLOCKS 0x1f /* BG3CNT's screen base counts down from here by minimap id */
 
+/* UpdateLevelSpecific's tilemap patches, one per sublevel: _BACK is how many bytes below
+   BG3's character base the patch's first entry lies, _TILE the first tile number written,
+   _ROWS the rows; each row writes consecutive tile numbers (DMAP_ROW_n). */
+#define DMAP_BATTAN_KING_BACK 0x734
+#define DMAP_BATTAN_KING_TILE 0x39c
+#define DMAP_BATTAN_KING_ROWS 4
+#define DMAP_KAIZOKU_IRIE_BACK 0x6ea
+#define DMAP_KAIZOKU_IRIE_TILE 0x35c
+#define DMAP_KAIZOKU_IRIE_ROWS 6
+#define DMAP_WATER_LAND_BACK 0x748
+#define DMAP_WATER_LAND_TILE 0x35d
+#define DMAP_WATER_LAND_ROWS 6
+#define DMAP_MAIN_CASTLE_BACK 0x73a
+#define DMAP_MAIN_CASTLE_TILE 0x396
+#define DMAP_MAIN_CASTLE_ROWS 4
+#define DMAP_CASTLE_B1_BACK 0x1ca4
+#define DMAP_CASTLE_B1_TILE 0x38e
+#define DMAP_CASTLE_B1_ROWS 4
+#define DMAP_DESERT_LAND_BACK 0x736
+#define DMAP_DESERT_LAND_TILE 0x3de
+#define DMAP_DESERT_LAND_ROWS 2
+#define DMAP_TIBI_DEKA_D_BACK 0x752
+#define DMAP_TIBI_DEKA_D_TILE 0x3be
+#define DMAP_TIBI_DEKA_D_ROWS 3
+#define DMAP_TIBI_DEKA_T_BACK 0x712
+#define DMAP_TIBI_DEKA_T_TILE 0x3fe
+#define DMAP_PATCH_ROW_ENTRIES   0x10 /* u16 entries from one patch row to the next */
+#define DMAP_B1_PATCH_ROW_ENTRIES 0x20
+#define DMAP_TILE_SHEET_ROW      0x20 /* tiles in a row of the minimap tile sheet */
+#define DMAP_MIN_STAR_ID         2 /* the patches of the first two sublevels wait for star index 2 */
+#define DMAP_THI_ROOM_MINIMAP_ID 2 /* the minimap id of the painting room */
+/* FixTHIPaintingRoomPos: the two anchors and the per-zone scale factors. */
+#define DMAP_THI_FAR_ANCHOR_X (-FX32_CONST(4560))
+#define DMAP_THI_FAR_ANCHOR_Z (-FX32_CONST(2716))
+#define DMAP_THI_NEAR_ANCHOR_Z (-FX32_CONST(2239))
+#define DMAP_THI_FAR_DEPTH_DIV   (-FX32_CONST(2.8984375))
+#define DMAP_THI_FAR_Z_SCALE FX32_CONST(0.125)
+#define DMAP_THI_NEAR_X_SCALE FX32_CONST(0.25)
+#define DMAP_THI_NEAR_Z_SCALE FX32_CONST(0.875)
+#define DMAP_BG_PLTT_BYTES       0x200 /* a 256-colour palette */
+#define DMAP_BG_EXT_PLTT_SLOT3   0x6000 /* BG extended palette slot 3: where BG3 reads it */
+#define DMAP_BACKDROP_COLOR_BYTES 2 /* the first colour: the backdrop */
+#define DMAP_SCREEN_BLOCK_SIDE   32 /* tiles on a side of a 32x32 text screen block */
+#define DMAP_BIG_MAP_WIDTH       256 /* the castle maps, and the others */
+#define DMAP_SMALL_MAP_WIDTH     128
+#define DMAP_SCALE_DIVISOR       10
+/* The arrow's angle for a player yaw: a half turn minus the yaw. */
+#define DMAP_ARROW_ANGLE(yaw) (((yaw) ^ 0xffff) + 0x8001)
+#define DMAP_ARROW_NONE          0
+#define DMAP_ARROW_FIXED_MAP     1 /* the map does not turn: the arrow shows where the player faces */
+#define DMAP_ARROW_ROTATING_MAP  2 /* the map turns with the camera: the arrow adds its angle */
+#define DMAP_ICONS_PER_CHARACTER 4 /* three caps, then no cap */
+#define DMAP_ICON_NO_CAP         3
+#define DMAP_FLICKER_SPAN        10 /* frames of the teleport timer the icon is shown or hidden for */
+#define DMAP_STAR_MARKER_NO_BLINK 3 /* gStarMarkerTypes value drawn without blinking */
+#define DMAP_STAR_KEY_BLINK_FRAMES 5
+#define DMAP_STAR_KEY_LIT_FRAMES 2 /* of those, the frames the lit icon is shown */
+#define DMAP_MSGBOX_BLINK_BIT    8 /* gGlobalTimer bit the star key flashes with under a message box */
+#define DMAP_CIRCLE_CENTER_X     256 /* the circle map is 512x256: its centre */
+#define DMAP_CIRCLE_CENTER_Y     128
+#define DMAP_CIRCLE_BLEND_EV1    4
+#define DMAP_PLANEMASK_BACKDROP  0x20 /* the blend's backdrop plane (no GX_ name) */
+#define DMAP_BG3_PRIORITY        2
+#define DMAP_CIRCLE_BLEND_EV2    0xd
+
 /* The complete-object destructor: store this class's vptr and chain to
  * dBase_c's destructor. dMap_c adds no member with a destructor of its own,
  * so the body is empty and the compiler writes the whole thing.
@@ -182,34 +247,56 @@ void dMap_c::FixTHIPaintingRoomPos(Vector3 &v_) {
     struct Vector3 *v = &v_;
     struct Vector3 p0, p1, out, out2;
 
-    p0.x = 0xfee30000;
+    p0.x = DMAP_THI_FAR_ANCHOR_X;
     p0.y = 0;
-    p0.z = 0xff564000;
+    p0.z = DMAP_THI_FAR_ANCHOR_Z;
     p1.x = -FX32_CONST(5184);
     p1.y = 0;
-    p1.z = 0xff741000;
+    p1.z = DMAP_THI_NEAR_ANCHOR_Z;
 
     if (SublevelToLevel(gCurrentSublevel) != COURSE_CASTLE)
         return;
     if (gCurrentSublevel != SUBLEVEL_CASTLE_2F)
         return;
-    if (gCurrentMinimapID != 2)
+    if (gCurrentMinimapID != DMAP_THI_ROOM_MINIMAP_ID)
         return;
 
     if (v->z <= p0.z) {
         int factor;
         Vec3_Sub(&out, v, &p0);
-        factor = FX32_CONST(0.75) - (FX_Div(out.z, 0xffffd1a0) >> 12);
+        factor = FX32_CONST(0.75) - (FX_Div(out.z, DMAP_THI_FAR_DEPTH_DIV) >> 12);
         v->x = p0.x + FX_MUL(out.x, factor);
-        v->z = p0.z + FX_MUL(out.z, 0x200);
+        v->z = p0.z + FX_MUL(out.z, DMAP_THI_FAR_Z_SCALE);
     } else {
         if (v->x > p1.x)
             return;
         Vec3_Sub(&out2, v, &p1);
-        v->x = p1.x + FX_MUL(out2.x, 0x400);
-        v->z = p1.z + FX_MUL(out2.z, 0xe00);
+        v->x = p1.x + FX_MUL(out2.x, DMAP_THI_NEAR_X_SCALE);
+        v->z = p1.z + FX_MUL(out2.z, DMAP_THI_NEAR_Z_SCALE);
     }
 }
+
+/* DMAP_ROW_n(p, tile) writes the n consecutive tile numbers tile .. tile + n - 1
+ * into p[0 ..], one store each in order (unrolled: the cartridge's code has no
+ * loop here). */
+#define DMAP_TILE_STORE(p, tile, k) (p)[k] = (tile) + (k);
+#define DMAP_ROW_2(p, tile) DMAP_TILE_STORE(p, tile, 0) DMAP_TILE_STORE(p, tile, 1)
+#define DMAP_ROW_3(p, tile) DMAP_ROW_2(p, tile) DMAP_TILE_STORE(p, tile, 2)
+#define DMAP_ROW_4(p, tile) DMAP_ROW_3(p, tile) DMAP_TILE_STORE(p, tile, 3)
+#define DMAP_ROW_5(p, tile) DMAP_ROW_4(p, tile) DMAP_TILE_STORE(p, tile, 4)
+#define DMAP_ROW_6(p, tile) DMAP_ROW_5(p, tile) DMAP_TILE_STORE(p, tile, 5)
+#define DMAP_ROW_7(p, tile) DMAP_ROW_6(p, tile) DMAP_TILE_STORE(p, tile, 6)
+#define DMAP_ROW_8(p, tile) DMAP_ROW_7(p, tile) DMAP_TILE_STORE(p, tile, 7)
+#define DMAP_ROW_9(p, tile) DMAP_ROW_8(p, tile) DMAP_TILE_STORE(p, tile, 8)
+#define DMAP_ROW_10(p, tile) DMAP_ROW_9(p, tile) DMAP_TILE_STORE(p, tile, 9)
+#define DMAP_ROW_11(p, tile) DMAP_ROW_10(p, tile) DMAP_TILE_STORE(p, tile, 10)
+#define DMAP_ROW_12(p, tile) DMAP_ROW_11(p, tile) DMAP_TILE_STORE(p, tile, 11)
+#define DMAP_ROW_13(p, tile) DMAP_ROW_12(p, tile) DMAP_TILE_STORE(p, tile, 12)
+#define DMAP_ROW_14(p, tile) DMAP_ROW_13(p, tile) DMAP_TILE_STORE(p, tile, 13)
+#define DMAP_ROW_15(p, tile) DMAP_ROW_14(p, tile) DMAP_TILE_STORE(p, tile, 14)
+#define DMAP_ROW_16(p, tile) DMAP_ROW_15(p, tile) DMAP_TILE_STORE(p, tile, 15)
+#define DMAP_ROW_17(p, tile) DMAP_ROW_16(p, tile) DMAP_TILE_STORE(p, tile, 16)
+#define DMAP_ROW_18(p, tile) DMAP_ROW_17(p, tile) DMAP_TILE_STORE(p, tile, 17)
 
 /* Per-sublevel touch-ups to the minimap tilemaps. Each tile object is one
  * 32x32 screen block, the blocks stacked downward from just below BG3's
@@ -228,17 +315,14 @@ void dMap_c::UpdateLevelSpecific() {
         int i;
         if (!IsStarCollected(SublevelToLevel(sublevel), 1))
             return;
-        if (gCurrentStarId < 2)
+        if (gCurrentStarId < DMAP_MIN_STAR_ID)
             return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x734);
-        tile = 0x39c;
-        for (i = 0; i < 4; i++) {
-            p[0] = tile;
-            p[1] = tile + 1;
-            p[2] = tile + 2;
-            p[3] = tile + 3;
-            p += 0x10;
-            tile += 0x20;
+        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_BATTAN_KING_BACK);
+        tile = DMAP_BATTAN_KING_TILE;
+        for (i = 0; i < DMAP_BATTAN_KING_ROWS; i++) {
+            DMAP_ROW_4(p, tile);
+            p += DMAP_PATCH_ROW_ENTRIES;
+            tile += DMAP_TILE_SHEET_ROW;
         }
         break;
     }
@@ -248,17 +332,14 @@ void dMap_c::UpdateLevelSpecific() {
         u16 *p;
         if (!IsStarCollected(SublevelToLevel(sublevel), 1))
             return;
-        if (gCurrentStarId < 2)
+        if (gCurrentStarId < DMAP_MIN_STAR_ID)
             return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x6ea);
-        tile = 0x35c;
-        for (i = 0; i < 6; i++) {
-            p[0] = tile;
-            p[1] = tile + 1;
-            p[2] = tile + 2;
-            p[3] = tile + 3;
-            p += 0x10;
-            tile += 0x20;
+        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_KAIZOKU_IRIE_BACK);
+        tile = DMAP_KAIZOKU_IRIE_TILE;
+        for (i = 0; i < DMAP_KAIZOKU_IRIE_ROWS; i++) {
+            DMAP_ROW_4(p, tile);
+            p += DMAP_PATCH_ROW_ENTRIES;
+            tile += DMAP_TILE_SHEET_ROW;
         }
         break;
     }
@@ -268,14 +349,12 @@ void dMap_c::UpdateLevelSpecific() {
         u16 *p;
         if (!(gSaveBlock.file.flags1 & 0x204)) /* two bits of flags1, unnamed: the water-land map's reveal */
             return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x748);
-        tile = 0x35d;
-        for (i = 0; i < 6; i++) {
-            p[0] = tile;
-            p[1] = tile + 1;
-            p[2] = tile + 2;
-            p += 0x10;
-            tile += 0x20;
+        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_WATER_LAND_BACK);
+        tile = DMAP_WATER_LAND_TILE;
+        for (i = 0; i < DMAP_WATER_LAND_ROWS; i++) {
+            DMAP_ROW_3(p, tile);
+            p += DMAP_PATCH_ROW_ENTRIES;
+            tile += DMAP_TILE_SHEET_ROW;
         }
         break;
     }
@@ -285,21 +364,12 @@ void dMap_c::UpdateLevelSpecific() {
         u16 *p;
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
             return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x73a);
-        tile = 0x396;
-        for (i = 0; i < 4; i++) {
-            p[0] = tile;
-            p[1] = tile + 1;
-            p[2] = tile + 2;
-            p[3] = tile + 3;
-            p[4] = tile + 4;
-            p[5] = tile + 5;
-            p[6] = tile + 6;
-            p[7] = tile + 7;
-            p[8] = tile + 8;
-            p[9] = tile + 9;
-            p += 0x10;
-            tile += 0x20;
+        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_MAIN_CASTLE_BACK);
+        tile = DMAP_MAIN_CASTLE_TILE;
+        for (i = 0; i < DMAP_MAIN_CASTLE_ROWS; i++) {
+            DMAP_ROW_10(p, tile);
+            p += DMAP_PATCH_ROW_ENTRIES;
+            tile += DMAP_TILE_SHEET_ROW;
         }
         break;
     }
@@ -309,29 +379,12 @@ void dMap_c::UpdateLevelSpecific() {
         u16 *p;
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
             return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x1ca4);
-        tile = 0x38e;
-        for (i = 0; i < 4; i++) {
-            p[0] = tile;
-            p[1] = tile + 1;
-            p[2] = tile + 2;
-            p[3] = tile + 3;
-            p[4] = tile + 4;
-            p[5] = tile + 5;
-            p[6] = tile + 6;
-            p[7] = tile + 7;
-            p[8] = tile + 8;
-            p[9] = tile + 9;
-            p[10] = tile + 10;
-            p[11] = tile + 11;
-            p[12] = tile + 12;
-            p[13] = tile + 13;
-            p[14] = tile + 14;
-            p[15] = tile + 15;
-            p[16] = tile + 16;
-            p[17] = tile + 17;
-            p += 0x20;
-            tile += 0x20;
+        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_CASTLE_B1_BACK);
+        tile = DMAP_CASTLE_B1_TILE;
+        for (i = 0; i < DMAP_CASTLE_B1_ROWS; i++) {
+            DMAP_ROW_18(p, tile);
+            p += DMAP_B1_PATCH_ROW_ENTRIES;
+            tile += DMAP_TILE_SHEET_ROW;
         }
         break;
     }
@@ -341,13 +394,12 @@ void dMap_c::UpdateLevelSpecific() {
         u16 *p;
         if (!Event::GetBit(DMAP_EVENT_WATER_GONE))
             return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x736);
-        tile = 0x3de;
-        for (i = 0; i < 2; i++) {
-            p[0] = tile;
-            p[1] = tile + 1;
-            p += 0x10;
-            tile += 0x20;
+        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_DESERT_LAND_BACK);
+        tile = DMAP_DESERT_LAND_TILE;
+        for (i = 0; i < DMAP_DESERT_LAND_ROWS; i++) {
+            DMAP_ROW_2(p, tile);
+            p += DMAP_PATCH_ROW_ENTRIES;
+            tile += DMAP_TILE_SHEET_ROW;
         }
         break;
     }
@@ -357,13 +409,12 @@ void dMap_c::UpdateLevelSpecific() {
         u16 *p;
         if (!Event::GetBit(DMAP_EVENT_WATER_GONE))
             return;
-        p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x752);
-        tile = 0x3be;
-        for (i = 0; i < 3; i++) {
-            p[0] = tile;
-            p[1] = tile + 1;
-            p += 0x10;
-            tile += 0x20;
+        p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_TIBI_DEKA_D_BACK);
+        tile = DMAP_TIBI_DEKA_D_TILE;
+        for (i = 0; i < DMAP_TIBI_DEKA_D_ROWS; i++) {
+            DMAP_ROW_2(p, tile);
+            p += DMAP_PATCH_ROW_ENTRIES;
+            tile += DMAP_TILE_SHEET_ROW;
         }
         break;
     }
@@ -371,9 +422,8 @@ void dMap_c::UpdateLevelSpecific() {
         u16 *p;
         if (!Event::GetBit(DMAP_EVENT_WATER_GONE))
             return;
-        p = (u16 *)((int)G2S_GetBG3CharPtr() - 0x712);
-        p[0] = 0x3fe;
-        p[1] = 0x3ff;
+        p = (u16 *)((int)G2S_GetBG3CharPtr() - DMAP_TIBI_DEKA_T_BACK);
+        DMAP_ROW_2(p, DMAP_TIBI_DEKA_T_TILE);
         break;
     }
     }
@@ -412,7 +462,7 @@ int dMap_c::Render() {
             OAM::RenderSub(OAM::MM_VS_PLAYER_ICONS[player->param1 + idx * 4],
                            this->mPlayerIconX[idx], this->mPlayerIconY[idx], -1, DMAP_ICON_PRIORITY);
             {
-                u16 ang = this->mAngle + ((player->mAngle.y ^ 0xffff) + 0x8001);
+                u16 ang = this->mAngle + (DMAP_ARROW_ANGLE(player->mAngle.y));
                 s16 cs = FX_CosIdx((u16)(s16)ang >> 4);
                 this->mArrowMatrixA = (s16)FX_MUL(cs, this->mArrowScale);
                 s16 sn = FX_SinIdx((u16)(s16)ang >> 4);
@@ -443,24 +493,24 @@ int dMap_c::Render() {
             u16 flickerTimer = player->mTeleportTimer;
             /* While the timer is nonzero the icon is skipped on alternate
              * spans of 10. */
-            if (flickerTimer == 0 || ((flickerTimer / 10) & 1) == 0) {
+            if (flickerTimer == 0 || ((flickerTimer / DMAP_FLICKER_SPAN) & 1) == 0) {
                 if (this->mInIntroCutscene == 0) {
                     int icon;
                     if (player->HasNoCap() != 0)
-                        icon = player->mCharacter * 4 + 3;
+                        icon = player->mCharacter * DMAP_ICONS_PER_CHARACTER + DMAP_ICON_NO_CAP;
                     else
-                        icon = player->param1 + player->mCharacter * 4;
+                        icon = player->param1 + player->mCharacter * DMAP_ICONS_PER_CHARACTER;
                     OAM::RenderSub(OAM::MM_PLAYER_ICONS[icon], this->mPlayerIconX[idx],
                                    this->mPlayerIconY[idx], -1, DMAP_ICON_PRIORITY);
                 }
                 if (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) {
-                    u8 s = this->mArrowType;
+                    u8 s = this->mArrowType; /* DMAP_ARROW_* */
                     if (s != 0) {
                         u16 ang;
-                        if (s == 1)
-                            ang = (player->mAngle.y ^ 0xffff) + 0x8001;
+                        if (s == DMAP_ARROW_FIXED_MAP)
+                            ang = DMAP_ARROW_ANGLE(player->mAngle.y);
                         else
-                            ang = this->mAngle + ((player->mAngle.y ^ 0xffff) + 0x8001);
+                            ang = this->mAngle + (DMAP_ARROW_ANGLE(player->mAngle.y));
                         {
                             s16 cs = FX_CosIdx((u16)(s16)ang >> 4);
                             this->mArrowMatrixA = (s16)FX_MUL(cs, this->mArrowScale);
@@ -489,7 +539,7 @@ int dMap_c::Render() {
                             {
                                 int flag = 0;
                                 u8 k = *p;
-                                if (k != 3) {
+                                if (k != DMAP_STAR_MARKER_NO_BLINK) {
                                     if (this->mStarIconAnimFrame[i] % DMAP_STAR_ANIM_FRAMES > 4) /* lit for the first 4 of 12 frames */
                                         flag = 1;
                                 }
@@ -540,11 +590,11 @@ int dMap_c::Render() {
 
         if (!(gSaveBlock.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN) && (gSaveBlock.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)) {
             this->mStarKeyBlinkTimer += 1;
-            if (this->mStarKeyBlinkTimer >= 5)
+            if (this->mStarKeyBlinkTimer >= DMAP_STAR_KEY_BLINK_FRAMES)
                 this->mStarKeyBlinkTimer = 0;
             if (this->mStarKeyMapID >= 0) {
-                if (gMsgBoxOpen == 0 || !(gGlobalTimer & 8)) {
-                    int sel = this->mStarKeyBlinkTimer < 2;
+                if (gMsgBoxOpen == 0 || !(gGlobalTimer & DMAP_MSGBOX_BLINK_BIT)) {
+                    int sel = this->mStarKeyBlinkTimer < DMAP_STAR_KEY_LIT_FRAMES;
                     OAM::Render(true, OAM::MM_STAR_KEYS[sel], this->mStarKeyIconX,
                                 this->mStarKeyIconY, -1, DMAP_ICON_PRIORITY, 0);
                 }
@@ -600,10 +650,10 @@ s32 dMap_c::Behavior() {
             gSubScreenLayers |= DISPLAY_LAYER_BG2;
             if (touching != 0) {
                 this->mTouchCircleTimer = DMAP_TOUCH_CIRCLE_FRAMES;
-                SetSubBg2Offset(256 - gControllerInputs[gActivePlayerSlot].tx, /* the 512x256 circle map's centre follows the stylus */
-                                128 - gControllerInputs[gActivePlayerSlot].ty);
+                SetSubBg2Offset(DMAP_CIRCLE_CENTER_X - gControllerInputs[gActivePlayerSlot].tx, /* the 512x256 circle map's centre follows the stylus */
+                                DMAP_CIRCLE_CENTER_Y - gControllerInputs[gActivePlayerSlot].ty);
             }
-            G2S_SetBlendAlpha(4, 0x28, 4, 0xd);
+            G2S_SetBlendAlpha(GX_PLANEMASK_BG2, GX_PLANEMASK_BG3 | DMAP_PLANEMASK_BACKDROP, DMAP_CIRCLE_BLEND_EV1, DMAP_CIRCLE_BLEND_EV2);
             if (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND)
                 G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16,
                                       GX_BG_SCRBASE_0x9800, GX_BG_CHARBASE_0x00000);
@@ -639,7 +689,7 @@ s32 dMap_c::Behavior() {
                 if ((u16)this->mAngle >= DEG(180))
                     gMapIntroRotating = 0;
             }
-        } else if (gMsgBoxOpen == 0 && !(cam->mFlags & (CAMERA_FLAG_TALK_RESTORE | 0x4000)) && !(cam->mFlags & CAMERA_FLAG_SCRIPT_HOLD)) {
+        } else if (gMsgBoxOpen == 0 && !(cam->mFlags & (CAMERA_FLAG_TALK_RESTORE | CAMERA_FLAG_TALK_SAVED)) && !(cam->mFlags & CAMERA_FLAG_SCRIPT_HOLD)) {
             this->mAngle = (cam->mAngleY & 0xffe0); /* a multiple of 32: the map's sin/cos index is angle >> 4 */
         }
         /* The camera's target player is what the map follows. */
@@ -865,7 +915,7 @@ int dMap_c::InitResources() {
     u16 *p;
     s32 i;
 
-    G2S_SetBG3Priority(2);
+    G2S_SetBG3Priority(DMAP_BG3_PRIORITY);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
                           GX_BG_CHARBASE_0x10000);
     G2S_BG3Mosaic(0);
@@ -884,9 +934,9 @@ int dMap_c::InitResources() {
         if (id2 != 0) {
             void *f2 = LoadFile(id2);
             GXS_BeginLoadBGExtPltt();
-            GXS_LoadBGExtPltt(f2, 0x6000, 0x200);
+            GXS_LoadBGExtPltt(f2, DMAP_BG_EXT_PLTT_SLOT3, DMAP_BG_PLTT_BYTES);
             GXS_EndLoadBGExtPltt();
-            GXS_LoadBGPltt(f2, 0, 2);
+            GXS_LoadBGPltt(f2, 0, DMAP_BACKDROP_COLOR_BYTES);
             Deallocate(f2);
         }
     }
@@ -897,7 +947,7 @@ int dMap_c::InitResources() {
             void *f3 = LoadFile(*p);
             /* Each tile object fills one 32x32 text screen block,
              * stacked downward from BG3's screen base. */
-            DecompressLZ16(f3, (char *)G2S_GetBG3ScrPtr() - i * sizeof(u16[32][32]));
+            DecompressLZ16(f3, (char *)G2S_GetBG3ScrPtr() - i * sizeof(u16[DMAP_SCREEN_BLOCK_SIDE][DMAP_SCREEN_BLOCK_SIDE]));
             Deallocate(f3);
         }
         p++;
@@ -918,8 +968,8 @@ int dMap_c::InitResources() {
             (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
             SublevelToLevel(gCurrentSublevel) == -1) {
             REG_DB_BG3CNT = (((DMAP_MAP_SCREEN_BASE_BLOCKS - gCurrentMinimapID) << 8) | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | (DMAP_BG3CNT_EXT_PLTT | DMAP_BG3CNT_CHAR_BASE)));
-            mMapWidth = 256;
-            mMapCenterOffset = 0x80;
+            mMapWidth = DMAP_BIG_MAP_WIDTH;
+            mMapCenterOffset = DMAP_BIG_MAP_WIDTH / 2;
 
             if (SublevelToLevel(gCurrentSublevel) == COURSE_TERESA_HOUSE) {
                 mMapOrigin.x = FX32_CONST(600);
@@ -936,15 +986,15 @@ int dMap_c::InitResources() {
                 mMapOrigin.y = 0;
                 mMapOrigin.z = 0;
             }
-            mArrowType = 1;
+            mArrowType = DMAP_ARROW_FIXED_MAP;
         } else {
             REG_DB_BG3CNT = (((DMAP_MAP_SCREEN_BASE_BLOCKS - gCurrentMinimapID) << 8) | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | DMAP_BG3CNT_CHAR_BASE));
-            mMapWidth = 128;
-            mMapCenterOffset = 0x40;
+            mMapWidth = DMAP_SMALL_MAP_WIDTH;
+            mMapCenterOffset = DMAP_SMALL_MAP_WIDTH / 2;
             mMapOrigin.x = 0;
             mMapOrigin.y = 0;
             mMapOrigin.z = 0;
-            mArrowType = 2;
+            mArrowType = DMAP_ARROW_ROTATING_MAP;
         }
         gSubScreenLayers |= DISPLAY_LAYER_BG3;
     } else {
@@ -980,7 +1030,7 @@ int dMap_c::InitResources() {
     mUnusedWord3 = 0;
 
     mScale = GetLevelMinimapScale();
-    mScale = ((mMapWidth) << 12) / (mScale) / 10;
+    mScale = ((mMapWidth) << 12) / (mScale) / DMAP_SCALE_DIVISOR;
 
     return 1;
 }

@@ -18,6 +18,7 @@
 #define MENU_ITEM_NODE_COUNT 9   /* the OAM-drawn items */
 #define MENU_LAYER_SLOT_COUNT 8  /* one per BG layer */
 #define MENU_TEXTURE_COUNT 11
+#define MENU_NUM_SCREEN_SPRITES 3 /* full-screen quads of the figure scene */
 
 /* File-cache slots (FileCache_Get): the BMD holding the menu's textures, and
  * the first of the per-language BMDs (French, then German, Spanish, Italian)
@@ -128,7 +129,7 @@ typedef struct Ov007Work {
     struct Ov007Figure *altFigure; /* 0x104 */
     /* the three full-screen quads FigureScene_Create builds: [0] a
      * corner-colour fill, [1] textured, [2] plain white */
-    struct Ov007Sprite *screenSprites[3]; /* 0x108 */
+    struct Ov007Sprite *screenSprites[MENU_NUM_SCREEN_SPRITES]; /* 0x108 */
     /* Work_CreateItemViews, one per ItemView_Create */
     struct Ov007ItemView *itemViews[MENU_ITEM_VIEW_COUNT]; /* 0x114 */
     /* medium confidence: NumberSprite_Create builds them; ItemView_DrawNumber
@@ -143,9 +144,25 @@ typedef struct Ov007Work {
 
 /* The answers of the yes/no window (Choice_Open, Choice_GetResult). */
 enum ChoiceResult {
+    CHOICE_OPEN = 1, /* the window is open and unanswered */
     CHOICE_YES = 2,
     CHOICE_NO = 3
 };
+
+/* MessageWindow_Open's kinds, by the callers that open them. */
+#define MSGWIN_NONE                0
+#define MSGWIN_FILES_FAILED        1  /* the save-error dialog: a file read failed */
+#define MSGWIN_MINIGAMES_FAILED    2  /* ... or the minigame read failed */
+#define MSGWIN_EMPTY_FILE          3  /* the picked file is empty */
+#define MSGWIN_COPYING             4
+#define MSGWIN_COPY_DONE           5
+#define MSGWIN_COPY_FAILED_FILE_A  6  /* + target slot */
+#define MSGWIN_COPY_FAILED_FILE_B  7
+#define MSGWIN_COPY_FAILED_FILE_C  8
+#define MSGWIN_COPY_CONFIRM        9  /* yes/no: overwrite the target file */
+#define MSGWIN_ERASING             10
+#define MSGWIN_ERASE_DONE          11
+#define MSGWIN_ERASE_CONFIRM       12 /* yes/no: erase the file */
 
 /* A save-command answer (Ov007Work::callback, FileSelect_UpdateCopy and
  * FileSelect_UpdateErase): 2 means the card failed, and the menu halts. */
@@ -191,6 +208,23 @@ enum MenuButton {
     BUTTON_NO = 23
 };
 
+/* MenuGfx_SetBgMode values (Ov007Work::pendingBgMode). */
+#define MENU_BGMODE_TITLE           1 /* BG0 3D scene, BG1/BG3 menu layers; set at boot and on return to the title */
+#define MENU_BGMODE_PICKER_ENTRY    2 /* the picker's background; Title_UpdateZoom sets it */
+#define MENU_BGMODE_PICKER_CAPTURE  3 /* BG3 shows the captured frame as a direct-colour bitmap, alpha-blended */
+#define MENU_BGMODE_PICKER_BG0_TOP  4 /* BG0 raised to priority 1, BG0/BG3/OBJ shown */
+#define MENU_BGMODE_PICKER_LEAVE    5 /* only the visible planes change: BG0, BG3, OBJ */
+#define MENU_BGMODE_FILE_SELECT     6 /* Menu_OpenFileSelect: the file select's layers on both screens */
+
+/* Ov007Work::cameraPreset 4: Camera_ApplyPreset's framing for the boot opening
+ * (Title_UpdateOpening). */
+#define CAMERA_PRESET_OPENING 4
+
+/* The menu model's bone animations (Title_StartModelAnim). */
+#define MENU_MODEL_ANIM_IDLE   0
+#define MENU_MODEL_ANIM_TAP    1 /* Title_UpdateIdle: the title was left by a stylus tap */
+#define MENU_MODEL_ANIM_DIALOG 2 /* the save-error dialog and the settings panel */
+
 /* What the menu hands back to its scene (Ov007Work::pendingChoice, returned
  * by Menu_Update once choiceReady is set). dScDSMT_c::Behavior starts the
  * picked save file, the VS entry scene or the minigame menu. */
@@ -202,7 +236,9 @@ enum MenuChoice {
     MENU_CHOICE_VS = 6,             /* the scene loads the VS entry scene */
     MENU_CHOICE_MINIGAMES = 7,      /* the scene opens the minigame menu */
     MENU_CHOICE_REPLAY_OPENING = 8, /* the title idled out: replay the opening */
-    MENU_CHOICE_FILE_SELECT = 9     /* the title's main button: open the file select */
+    MENU_CHOICE_FILE_SELECT = 9,    /* the title's main button: open the file select */
+    MENU_CHOICE_UNUSED_A = 10,      /* no caller issues 10 or 11; Menu_Shutdown fades them to black */
+    MENU_CHOICE_UNUSED_B = 11
 };
 
 /* The commands the menu sends its scene through Ov007Work::callback
