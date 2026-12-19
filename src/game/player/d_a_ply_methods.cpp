@@ -982,6 +982,17 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define YOSHI_MOUTH_HOLD_FRAMES 90
 #define YOSHI_EGG_FRAMES 210
 
+/* St_OnWall's mStateStep, the index into sOnWallAnims. */
+#define ON_WALL_STEP_SIDLE_LEFT 0
+#define ON_WALL_STEP_SIDLE_RIGHT 1
+#define ON_WALL_STEP_PUSH 2
+
+/* St_DeadHit's mStateWork: falling, landed, the dying animation, dead. */
+#define DEAD_HIT_WORK_FALL 0
+#define DEAD_HIT_WORK_LAND 1
+#define DEAD_HIT_WORK_DIE 2
+#define DEAD_HIT_WORK_DEAD 3
+
 /* mStateStep of the smaller states, by state. */
 /* St_CeilingGrate */
 #define CEILING_GRATE_STEP_GRAB 0
@@ -3892,18 +3903,18 @@ int daPly_c::TryEnterOnWall(int ang) {
     if (d < 0x4000) {
         if (d < 0x1555) {
             if (this->IsState(St_OnWall)) {
-                if (this->mStateStep == 2) return 0;
+                if (this->mStateStep == ON_WALL_STEP_PUSH) return 0;
             }
             if (gControllerInputs[gActivePlayerSlot].mag == 0)
                 return 0;
-            this->mStateStep = 2;
+            this->mStateStep = ON_WALL_STEP_PUSH;
         } else {
             if (this->IsState(St_OnWall)) {
-                if (this->mStateStep != 2) return 0;
+                if (this->mStateStep != ON_WALL_STEP_PUSH) return 0;
             }
-            this->mStateStep = 0;
+            this->mStateStep = ON_WALL_STEP_SIDLE_LEFT;
             if ((s16)a == (s16)(this->mAngle.y + d)) {
-                this->mStateStep = 1;
+                this->mStateStep = ON_WALL_STEP_SIDLE_RIGHT;
             }
         }
         mAngle.y = a;
@@ -5875,30 +5886,30 @@ int daPly_c::St_DeadHit_Main() {
     }
 
     switch (mStateWork) {
-    case 0:
+    case DEAD_HIT_WORK_FALL:
         if (mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)]->WillHitFrame(
                 sDeadHitFallFrames[mStateStep & 1]) != 0)
-            mStateWork = 1;
+            mStateWork = DEAD_HIT_WORK_LAND;
         break;
-    case 1:
+    case DEAD_HIT_WORK_LAND:
         if (mIsAirborne != 0) break;
         if (mStateArg == 0) break;
         if (mHorzSpeed != 0) break;
         this->SetAnim(sDeadHitDieAnims[mStateStep & 1], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DOWN, mCamSpacePos);
-        mStateWork = 2;
+        mStateWork = DEAD_HIT_WORK_DIE;
         break;
-    case 2:
+    case DEAD_HIT_WORK_DIE:
         if (this->FinishedAnim() != 0) {
             if (gMeterShownHealth == 0) {
                 KillPlayer();
-                mStateWork = 3;
+                mStateWork = DEAD_HIT_WORK_DEAD;
             }
         }
         break;
     }
 
-    if (mStateWork != 1)
+    if (mStateWork != DEAD_HIT_WORK_LAND)
         AdvanceAnims();
     mPrevVertSpeed = mSpeed.y;
     return 1;
@@ -5911,7 +5922,7 @@ int daPly_c::St_DeadHit_Init() {
     int idx = mStateStep & 1;
     this->SetAnim(sDeadHitFallAnims[idx], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateArg = 0;
-    mStateWork = 0;
+    mStateWork = DEAD_HIT_WORK_FALL;
     gCamera->StartRollShake();
     return 1;
 }
@@ -10401,7 +10412,7 @@ int daPly_c::St_OnWall_Main() {
         this->ChangeState(St_Walk);
         return 1;
     }
-    if (mStateStep == 2) {
+    if (mStateStep == ON_WALL_STEP_PUSH) {
         if (gControllerInputs[gActivePlayerSlot].mag == 0) {
             this->ChangeState(St_Walk);
             return 1;
@@ -10413,9 +10424,9 @@ int daPly_c::St_OnWall_Main() {
             return 1;
         }
         if (d >= 0x1555) {
-            mStateStep = 0;
+            mStateStep = ON_WALL_STEP_SIDLE_LEFT;
             if ((s16)a == (s16)(mDesiredAngleY + d))
-                mStateStep = 1;
+                mStateStep = ON_WALL_STEP_SIDLE_RIGHT;
             this->St_OnWall_Init();
             return 1;
         }
@@ -10432,7 +10443,7 @@ int daPly_c::St_OnWall_Main() {
                 return 1;
             }
             if (d < 0x1555) {
-                mStateStep = 2;
+                mStateStep = ON_WALL_STEP_PUSH;
                 this->St_OnWall_Init();
                 return 1;
             }
@@ -10463,7 +10474,7 @@ int daPly_c::St_OnWall_Main() {
 int daPly_c::St_OnWall_Init() {
   int r3=0x1000;
   if(param1==PLAYER_CHAR_WARIO){
-    if(mStateStep==2) r3=0x2000;
+    if(mStateStep==ON_WALL_STEP_PUSH) r3=0x2000;
   }
   this->SetAnim(sOnWallAnims[mStateStep], PLAYER_ANIM_FLAG_LOOP, r3, 0);
   mHorzSpeed=0;
