@@ -159,7 +159,7 @@ void D3D_DrawSpriteTable(void) {
     u32 displayControl;
 
     displayControl = REG_DISPCNT_SUB;
-    REG_DISPCNT_SUB = (displayControl & 0xffbfff9f) | 0x20;
+    REG_DISPCNT_SUB = (displayControl & 0xffbfff9f) | 0x20; /* clear bits 5, 6 and 22, set bit 5 */
 
     /* Keep the index round trips through long long: without them this
      * function grows from 0xe0 to 0xe8 bytes. */
@@ -198,7 +198,7 @@ void D3D_InitDualScreen(void) {
     GX_ResetBankForSubOBJ();
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
-    REG_DISPCNT_SUB &= ~0x300010;
+    REG_DISPCNT_SUB &= ~0x300010; /* clear bits 4, 20 and 21 */
 }
 
 /* Slot 31: loads the sub-screen BG and OBJ graphics, then restores the
@@ -261,7 +261,7 @@ void dScMgD3DBase_c::InitEngines()
     gFrameStep = 1;
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
     GXS_SetGraphicsMode(GX_BGMODE_5);
-    REG_DISPCNT &= 0xffcfffefu;
+    REG_DISPCNT &= 0xffcfffefu; /* clear bits 4, 20 and 21 */
     sMgCurCamera = &mCameras[0];
     sMgMainCamera = &mCameras[0];
     sMgSubCamera = &mCameras[1];
