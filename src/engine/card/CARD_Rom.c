@@ -70,7 +70,7 @@ static inline int CARDi_IsInTcm(u32 buf, u32 len) {
 /* The ROMCTRL value for a command: the game's own settings from the ROM
  * header, with the command bits replaced. */
 static inline u32 CARDi_GetRomFlag(u32 flag) {
-    const u32 rom_ctrl = *(vu32 *)(HW_ROM_HEADER_BUF + 0x60);
+    const u32 rom_ctrl = *(vu32 *)(HW_ROM_HEADER_BUF + 0x60); // ROM header offset 0x60: the card control word for normal-mode commands
     return ((rom_ctrl & ~CARD_COMMAND_MASK) | flag | CARD_READ_MODE | CARD_START | CARD_RESET_HI);
 }
 
@@ -139,14 +139,14 @@ static void CARDi_SetRomOp(u32 cmd1, u32 cmd2) {
     REG_CARD_MASTERCNT = CARDMST_SEL_ROM | CARDMST_ENABLE | CARDMST_IF_ENABLE;
     {
         vu8 *const p_cmd = REG_CARD_CMD;
-        p_cmd[0] = (cmd1 >> (8 * 3));
+        p_cmd[0] = (cmd1 >> (8 * 3)); // command byte 0: bits 31..24 of cmd1
         p_cmd[1] = (cmd1 >> (8 * 2));
         p_cmd[2] = (cmd1 >> (8 * 1));
         p_cmd[3] = (cmd1 >> (8 * 0));
-        p_cmd[4] = (cmd2 >> (8 * 3));
-        p_cmd[5] = (cmd2 >> (8 * 2));
-        p_cmd[6] = (cmd2 >> (8 * 1));
-        p_cmd[7] = (cmd2 >> (8 * 0));
+        p_cmd[4] = (cmd2 >> (8 * 3)); // command byte 4: bits 31..24 of cmd2
+        p_cmd[5] = (cmd2 >> (8 * 2)); // command byte 5
+        p_cmd[6] = (cmd2 >> (8 * 1)); // command byte 6
+        p_cmd[7] = (cmd2 >> (8 * 0)); // command byte 7: bits 7..0 of cmd2
     }
 }
 
@@ -169,10 +169,10 @@ typedef struct {
 static void CARDi_SetCardDma(void) {
     CARDiCommon *const c = &cardi_common;
     CARDRomStat *const p = &rom_stat;
-    DmaCh *ch = (DmaCh *)(REG_DMA0SAD_ADDR + c->dma * 12);
+    DmaCh *ch = (DmaCh *)(REG_DMA0SAD_ADDR + c->dma * sizeof(DmaCh));
     ch->src = REG_CARD_DATA_ADDR;
     ch->dst = c->dst;
-    ch->ctrl = 0xaf000001;
+    ch->ctrl = 0xaf000001; // MI_CNT_CARDRECV32(4) | MI_DMA_CONTINUOUS_ON
 
     CARDi_SetRomOpReadPage1(c->src);
     REG_CARD_CNT = p->ctrl;
@@ -204,7 +204,7 @@ int CARDi_TryReadCardDma(CARDRomStat *p) {
 
     /* The SDK's one && chain, a test at a time: mwccarm keeps a flag per
      * step here, as the ROM does. */
-    if (!(dst & 3) && c->dma <= MI_DMA_MAX_NUM)
+    if (!(dst & 3) && c->dma <= MI_DMA_MAX_NUM) // dst word aligned
         dma_ok = 1;
     if (dma_ok) {
         len = c->len;
@@ -239,7 +239,7 @@ void CARDi_ReadCard(CARDRomStat *p) {
         u32 src = CARD_ALIGN_HI_BIT(c->src);
         u32 dst;
 
-        if ((src != c->src) || ((c->dst & 3) != 0) || (c->len < len)) {
+        if ((src != c->src) || ((c->dst & 3) != 0) || (c->len < len)) { // dst word aligned
             dst = (u32)p->cache_buf;
             p->cache_page = (void *)src;
         } else {
