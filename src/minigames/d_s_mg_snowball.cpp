@@ -64,6 +64,14 @@ enum dScMgSnowball_c_AssetId {
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 
+/* Behavior's state (mState): count-in, rolling, goal reached, goal end delay, melting, over */
+#define SNOWBALL_COUNT_IN 0
+#define SNOWBALL_ROLLING  1
+#define SNOWBALL_GOAL     2
+#define SNOWBALL_GOAL_END 3
+#define SNOWBALL_MELT     4
+#define SNOWBALL_OVER     5
+
 /* mBits[].driftState: indices into sSnowballBitAStateTable and sSnowballBitBStateTable,
    which have the same four rows. */
 #define BIT_DRIFT_PAUSE 0
@@ -592,7 +600,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 sys->callbackParam = (s16)((mBallSize - 0x4000) * 62 / 10 / 60 + 0x1ccc);
                 sys->callbackScale = (s16)((mBallSize - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
-            if (mState == 1) {
+            if (mState == SNOWBALL_ROLLING) {
                 PlayBank2AtScreenX(NCS_SE_MGM_SB_CRASH, hit.x);
                 if (mSoundPending == 1) {
                     PlayBank2AtScreenX(NCS_SE_MGM_SB_PENGUIN, mHitSound.x);
@@ -600,7 +608,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 }
             }
         }
-    } else if (fastWallHit == 1 && mState == 1) {
+    } else if (fastWallHit == 1 && mState == SNOWBALL_ROLLING) {
         PlayBank2AtScreenX(NCS_SE_MGM_SB_COL, hit.x);
     }
 
@@ -1270,7 +1278,7 @@ void dScMgSnowball_c::ResetScene() {
     mScore = 0;
     mHitBreakable = 0;
     mAllWater = 0;
-    mState = 0;
+    mState = SNOWBALL_COUNT_IN;
     mUphillDebt = 0;
     mMeltStarted = 0;
 
@@ -1374,8 +1382,9 @@ s32 dScMgSnowball_c::Render() {
             Mg_DrawNumberRotated(0x80, 0x60, q, -1, -1, 0x800, 0);
         } else {
             int mode = mState;
-            if (mode == 1 || mode == 2 || (mode == 3 && mEndDelayTimer > 0) ||
-                (mode == 4 && mCrashTimer <= 60)) {
+            if (mode == SNOWBALL_ROLLING || mode == SNOWBALL_GOAL ||
+                (mode == SNOWBALL_GOAL_END && mEndDelayTimer > 0) ||
+                (mode == SNOWBALL_MELT && mCrashTimer <= 60)) {
                 int v = mTimeLeft;
                 int q60 = v / 60;
                 int centis = v % 60 * 100 / 60;
@@ -1442,11 +1451,11 @@ s32 dScMgSnowball_c::Behavior() {
     scrollStart = mScroll.y;
 
     switch (mState) {
-    case 0:
+    case SNOWBALL_COUNT_IN:
         mCountdownTimer -= 1;
         v = mCountdownTimer;
         if (v == 0x3c) {
-            mState = 1;
+            mState = SNOWBALL_ROLLING;
             Mg_ShowBanner(MG_BANNER_START, 0x80, 0x60, 0, -1, MG_BANNER_STYLE_AUTO);
             Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_0);
         } else if (v == 0x78 || v == 0xb4 || v == 0xf0) {
@@ -1454,7 +1463,7 @@ s32 dScMgSnowball_c::Behavior() {
         }
         break;
 
-    case 1:
+    case SNOWBALL_ROLLING:
         if (mCountdownTimer > 0) {
             mCountdownTimer -= 1;
             if (mCountdownTimer == 0)
@@ -1553,7 +1562,7 @@ s32 dScMgSnowball_c::Behavior() {
 
         if (mAllWater == 1 || mTimeLeft <= 0) {
             mMeltStarted = 1;
-            mState = 4;
+            mState = SNOWBALL_MELT;
             break;
         }
         mTimeLeft -= 1;
@@ -1569,22 +1578,22 @@ s32 dScMgSnowball_c::Behavior() {
         }
         if (mPos.y - mBallSize < (mGoalY << 12) + 0x10000) {
             Mg_SubmitScore(mScore);
-            mState = 2;
+            mState = SNOWBALL_GOAL;
             Sound::PlayBank2_2D(NCS_SE_MGH_SB_GOAL);
         }
         break;
 
-    case 2:
+    case SNOWBALL_GOAL:
         mCrashTimer += 1;
         if (mCrashTimer >= 60) {
             Mg_SetNextBanner(MG_BANNER_GOAL);
             Mg_SetSharedState(MG_STATE_FINISHED);
             mEndDelayTimer = 180;
-            mState = 3;
+            mState = SNOWBALL_GOAL_END;
         }
         /* fall through */
 
-    case 3:
+    case SNOWBALL_GOAL_END:
         mPromptEnabled = 0;
         if (mEndDelayTimer > 0)
             mEndDelayTimer -= 1;
@@ -1632,7 +1641,7 @@ s32 dScMgSnowball_c::Behavior() {
             mScroll.y = scrollMax;
         break;
 
-    case 4:
+    case SNOWBALL_MELT:
         if (mCrashTimer < 60) {
             if (mVel.x != 0 || mVel.y != 0) {
                 speed = mVel.Len() + 0x100;
@@ -1679,7 +1688,7 @@ s32 dScMgSnowball_c::Behavior() {
             if (mCrashTimer >= 90) {
                 Mg_SetNextBanner(MG_BANNER_TIME_OVER);
                 Mg_SetSharedState(MG_STATE_RETRY_PROMPT);
-                mState = 5;
+                mState = SNOWBALL_OVER;
             }
         }
 
@@ -1691,7 +1700,7 @@ s32 dScMgSnowball_c::Behavior() {
         }
         break;
 
-    case 5:
+    case SNOWBALL_OVER:
         mPromptEnabled = 0;
         break;
     }

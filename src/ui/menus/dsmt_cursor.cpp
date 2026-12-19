@@ -49,10 +49,21 @@
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
 #include "menu_sound_ids.h"
+#include "nitro/pad/pad.h"
+#include "menu_pad_ids.h"
+
+/* Cursor states past the item ids: parked (hidden), and the two targets
+ * Cursor_NextState resolves (the backlight item by the boot args, a
+ * file-select item by states[STATES_STEP]); then the menu's key repeat. */
+#define CURSOR_TO_BACKLIGHT  0xfd
+#define CURSOR_TO_STEP_ITEM  0xfe
+#define CURSOR_PARKED        0xff
+#define MENU_REPEAT_DELAY    20
+#define MENU_REPEAT_INTERVAL 10
 
 /* sCursor: the 0x1c-byte cursor Cursor_Create allocates. */
 typedef struct Ov007Cursor {
-    Ov007MenuState *state; /* 0x00: MenuState_Create(0xff); Cursor_Update ticks it */
+    Ov007MenuState *state; /* 0x00: MenuState_Create(CURSOR_PARKED); Cursor_Update ticks it */
     Ov007Sprite *sprite;   /* 0x04: Sprite_Create(1) */
     /* 0x08: Cursor_UpdateMode's sprite mode, 0..5; 2 picks the second
      * move sound in Cursor_NextState */
@@ -217,51 +228,51 @@ int Cursor_NextState(void) {
     next = p->requestedState;
 
     switch (cur) {
-    case 0xff:
+    case CURSOR_PARKED:
         playSound = 0;
         break;
     case 0:
-        if (dir == 2)
+        if (dir == MENU_PAD_RIGHT)
             next = 2;
-        else if (dir == 3)
+        else if (dir == MENU_PAD_LEFT)
             next = 1;
-        else if (dir == 0)
+        else if (dir == MENU_PAD_UP)
             next = 7;
         break;
     case 1:
-        if (dir == 2)
+        if (dir == MENU_PAD_RIGHT)
             next = 0;
-        else if (dir == 3)
+        else if (dir == MENU_PAD_LEFT)
             next = 2;
-        else if (dir == 0)
+        else if (dir == MENU_PAD_UP)
             next = 7;
         break;
     case 2:
-        if (dir == 2)
+        if (dir == MENU_PAD_RIGHT)
             next = 1;
-        else if (dir == 3)
+        else if (dir == MENU_PAD_LEFT)
             next = 0;
-        else if (dir == 0)
+        else if (dir == MENU_PAD_UP)
             next = 7;
         break;
     case 7:
-        if (dir == 1) {
+        if (dir == MENU_PAD_DOWN) {
             next = p->previousState;
         }
         break;
     case 8:
-        if (dir == 0) {
-            next = 0xfd;
+        if (dir == MENU_PAD_UP) {
+            next = CURSOR_TO_BACKLIGHT;
         }
         break;
     case 9:
-        if (dir == 1) {
-            next = 0xfd;
-        } else if (dir == 2 || sCursor->confirm != 0) {
+        if (dir == MENU_PAD_DOWN) {
+            next = CURSOR_TO_BACKLIGHT;
+        } else if (dir == MENU_PAD_RIGHT || sCursor->confirm != 0) {
             playSound = 0;
             sCursor->confirm = 0;
             next = 0xb;
-        } else if (dir == 3) {
+        } else if (dir == MENU_PAD_LEFT) {
             playSound = 0;
             sCursor->confirm = 0;
             next = 0xa;
@@ -276,20 +287,20 @@ int Cursor_NextState(void) {
         break;
     case 0xc:
     case 0xd:
-        if (dir == 0) {
+        if (dir == MENU_PAD_UP) {
             next = 9;
-        } else if (dir == 1) {
+        } else if (dir == MENU_PAD_DOWN) {
             next = 8;
         } else if (p->stateTicks == 0 && (u16)(s16)(p->previousState - 0xc) <= 1) {
             sCursor->confirm = 1;
         } else {
             int t;
-            if (dir == 2 || ((t = sCursor->confirm) != 0 && cur == 0xc)) {
+            if (dir == MENU_PAD_RIGHT || ((t = sCursor->confirm) != 0 && cur == 0xc)) {
                 p->currentState = 0xc;
                 playSound = 0;
                 sCursor->confirm = 0;
                 next = 0xd;
-            } else if (dir == 3 || (t != 0 && cur == 0xd)) {
+            } else if (dir == MENU_PAD_LEFT || (t != 0 && cur == 0xd)) {
                 p->currentState = 0xd;
                 playSound = 0;
                 sCursor->confirm = 0;
@@ -298,64 +309,65 @@ int Cursor_NextState(void) {
         }
         break;
     case 0xe:
-        if (dir == 2)
+        if (dir == MENU_PAD_RIGHT)
             next = 0xf;
-        else if (dir == 3)
+        else if (dir == MENU_PAD_LEFT)
             next = 0x10;
-        else if (dir == 1)
-            next = 0xfe;
+        else if (dir == MENU_PAD_DOWN)
+            next = CURSOR_TO_STEP_ITEM;
         break;
     case 0xf:
-        if (dir == 2)
+        if (dir == MENU_PAD_RIGHT)
             next = 0x10;
-        else if (dir == 3)
+        else if (dir == MENU_PAD_LEFT)
             next = 0xe;
-        else if (dir == 1)
-            next = 0xfe;
+        else if (dir == MENU_PAD_DOWN)
+            next = CURSOR_TO_STEP_ITEM;
         break;
     case 0x10:
-        if (dir == 2)
+        if (dir == MENU_PAD_RIGHT)
             next = 0xe;
-        else if (dir == 3)
+        else if (dir == MENU_PAD_LEFT)
             next = 0xf;
-        else if (dir == 1)
-            next = 0xfe;
+        else if (dir == MENU_PAD_DOWN)
+            next = CURSOR_TO_STEP_ITEM;
         break;
     case 0x11:
-        if (dir == 2)
+        if (dir == MENU_PAD_RIGHT)
             next = 0x12;
-        else if (dir == 3)
+        else if (dir == MENU_PAD_LEFT)
             next = 0x13;
-        else if (dir == 0)
+        else if (dir == MENU_PAD_UP)
             next = 0xe;
-        else if (dir == 1)
+        else if (dir == MENU_PAD_DOWN)
             next = 0x14;
         break;
     case 0x12:
-        if (dir == 2)
+        if (dir == MENU_PAD_RIGHT)
             next = 0x13;
-        else if (dir == 3)
+        else if (dir == MENU_PAD_LEFT)
             next = 0x11;
-        else if (dir == 0)
+        else if (dir == MENU_PAD_UP)
             next = 0xf;
-        else if (dir == 1)
+        else if (dir == MENU_PAD_DOWN)
             next = 0x14;
         break;
     case 0x13:
-        if (dir == 2)
+        if (dir == MENU_PAD_RIGHT)
             next = 0x11;
-        else if (dir == 3)
+        else if (dir == MENU_PAD_LEFT)
             next = 0x12;
-        else if (dir == 0)
+        else if (dir == MENU_PAD_UP)
             next = 0x10;
-        else if (dir == 1)
+        else if (dir == MENU_PAD_DOWN)
             next = 0x14;
         break;
     case 0x14:
-        if (dir == 3 && gMenuWork->states[1]->currentState == 0) {
+        if (dir == MENU_PAD_LEFT &&
+            gMenuWork->states[STATES_STEP]->currentState == FILE_ACTION_BUTTONS) {
             next = 0x15;
-        } else if (dir == 0) {
-            if (gMenuWork->states[1]->currentState == 1) {
+        } else if (dir == MENU_PAD_UP) {
+            if (gMenuWork->states[STATES_STEP]->currentState == FILE_SLOTS) {
                 next = 0x13;
             } else {
                 next = p->previousState;
@@ -366,35 +378,35 @@ int Cursor_NextState(void) {
         }
         break;
     case 0x15:
-        if (dir == 0) {
+        if (dir == MENU_PAD_UP) {
             next = p->previousState;
             if ((u16)(s16)(next - 0xe) > 2) {
                 next = 0xf;
             }
-        } else if (dir == 2) {
+        } else if (dir == MENU_PAD_RIGHT) {
             next = 0x14;
         }
         break;
     case 0x16:
-        if (dir == 2) {
+        if (dir == MENU_PAD_RIGHT) {
             next = 0x17;
         }
         break;
     case 0x17:
-        if (dir == 3) {
+        if (dir == MENU_PAD_LEFT) {
             next = 0x16;
         }
         break;
     }
 
-    if (next != 0xfd) {
-        if (next == 0xfe) {
-            int st = gMenuWork->states[1]->currentState;
+    if (next != CURSOR_TO_BACKLIGHT) {
+        if (next == CURSOR_TO_STEP_ITEM) {
+            int st = gMenuWork->states[STATES_STEP]->currentState;
             switch (st) {
-            case 0:
+            case FILE_ACTION_BUTTONS:
                 next = (cur == 0x10) ? 0x14 : 0x15;
                 break;
-            case 1:
+            case FILE_SLOTS:
                 switch (cur) {
                 case 0xe:
                     next = 0x11;
@@ -418,21 +430,22 @@ int Cursor_NextState(void) {
     }
 
     if (sCursor->state->requestedState != next) {
-        if (dir == 2) {
+        if (dir == MENU_PAD_RIGHT) {
             sCursor->nudgeX = 1;
             sCursor->nudgeY = 0;
-        } else if (dir == 3) {
+        } else if (dir == MENU_PAD_LEFT) {
             sCursor->nudgeX = -1;
             sCursor->nudgeY = 0;
-        } else if (dir == 0) {
+        } else if (dir == MENU_PAD_UP) {
             sCursor->nudgeX = 0;
             sCursor->nudgeY = -1;
-        } else if (dir == 1) {
+        } else if (dir == MENU_PAD_DOWN) {
             sCursor->nudgeX = 0;
             sCursor->nudgeY = 1;
         }
         if (playSound != 0) {
-            MenuSound_Play((sCursor->mode != 2) ? 4 : 5);
+            MenuSound_Play((sCursor->mode != 2) ? MENU_SOUND_TITLE_CUR_MOVE
+                                                  : MENU_SOUND_TITLE_CONFIG_BUT);
         }
     }
     return next;
@@ -448,7 +461,7 @@ void Cursor_UpdateState(void) {
     Ov007MenuState *p0 = sCursor->state;
 
     if (p0->stateTicks == 0) {
-        if (p0->previousState == 0xff) {
+        if (p0->previousState == CURSOR_PARKED) {
             sCursor->nudgeX = 0;
             sCursor->nudgeY = 1;
         }
@@ -456,20 +469,20 @@ void Cursor_UpdateState(void) {
     }
 
     {
-        int state1 = gMenuWork->states[0]->currentState;
+        int state1 = gMenuWork->states[STATES_SCREEN]->currentState;
 
         switch (state1) {
-        case 0: {
-            Ov007MenuState *s2 = gMenuWork->states[1];
+        case SCREEN_TITLE: {
+            Ov007MenuState *s2 = gMenuWork->states[STATES_STEP];
             int state2 = s2->currentState;
             switch (state2) {
-            case 0:
+            case TITLE_IDLE:
                 if (s2->requestedState == -1)
                     sCursor->state->requestedState = Cursor_NextState();
                 else
-                    sCursor->state->requestedState = 0xff;
+                    sCursor->state->requestedState = CURSOR_PARKED;
                 break;
-            case 8:
+            case TITLE_SETTINGS:
                 if (s2->stateTicks <= 1) {
                     {
                         Ov007Pad *o = gMenuWork->pad;
@@ -477,47 +490,47 @@ void Cursor_UpdateState(void) {
                     }
                     Pad_ClearFrameCounts(gMenuWork->pad);
                 }
-                if (gMenuWork->states[1]->requestedState == -1)
+                if (gMenuWork->states[STATES_STEP]->requestedState == -1)
                     sCursor->state->requestedState = Cursor_NextState();
                 else
-                    sCursor->state->requestedState = 0xff;
+                    sCursor->state->requestedState = CURSOR_PARKED;
                 break;
             default:
-                sCursor->state->requestedState = 0xff;
+                sCursor->state->requestedState = CURSOR_PARKED;
                 break;
             }
             break;
         }
-        case 5: {
-            Ov007MenuState *s2 = gMenuWork->states[1];
+        case SCREEN_FILE_SELECT: {
+            Ov007MenuState *s2 = gMenuWork->states[STATES_STEP];
             if (s2->stateTicks == 0) {
                 int state3 = s2->currentState;
                 switch (state3) {
-                case 0: {
+                case FILE_ACTION_BUTTONS: {
                     Ov007MenuState *p = sCursor->state;
                     int cur = p->currentState;
                     if ((u16)(s16)(cur - 0x11) <= 2)
                         p->requestedState = 0x15;
                     break;
                 }
-                case 1: {
+                case FILE_SLOTS: {
                     Ov007MenuState *p = sCursor->state;
                     if (p->currentState == 0x15)
                         p->requestedState = 0x11;
                     break;
                 }
-                case 3:
-                case 7:
-                case 9: {
+                case FILE_RECORDS_PICK:
+                case FILE_COPY_PICK:
+                case FILE_ERASE_PICK: {
                     Ov007MenuState *p = sCursor->state;
                     int cur = p->currentState;
                     if ((u16)(s16)(cur - 0x11) <= 2)
                         p->requestedState = 0xe;
                     break;
                 }
-                case 0xb:
-                case 0xc:
-                    sCursor->state->requestedState = 0xff;
+                case FILE_LEAVE:
+                case FILE_CHOICE_READY:
+                    sCursor->state->requestedState = CURSOR_PARKED;
                     return;
                 default:
                     break;
@@ -538,7 +551,7 @@ void Cursor_UpdateState(void) {
                 b = (gMenuWork->itemViews[0x16]->item->state->currentState == 0);
                 if (a == 0 && b != 0) {
                     p->requestedState = 0x17;
-                    if (sCursor->state->currentState == 0xff)
+                    if (sCursor->state->currentState == CURSOR_PARKED)
                         MenuSound_Play(MENU_SOUND_TITLE_CUR_APPER);
                     sCursor->returnState = sCursor->state->currentState;
                     sCursor->nudgeX = 1;
@@ -554,7 +567,7 @@ void Cursor_UpdateState(void) {
             break;
         }
         default:
-            sCursor->state->requestedState = 0xff;
+            sCursor->state->requestedState = CURSOR_PARKED;
             break;
         }
     }
@@ -573,13 +586,13 @@ void Cursor_UpdateState(void) {
  * sound 3. states[1] 8 requests cursor state 9 at once. */
 void Cursor_UpdateParked(void) {
     Ov007Work *g = gMenuWork;
-    int state1 = g->states[0]->currentState;
+    int state1 = g->states[STATES_SCREEN]->currentState;
 
     switch (state1) {
-    case 0: {
-        int state2 = g->states[1]->currentState;
+    case SCREEN_TITLE: {
+        int state2 = g->states[STATES_STEP]->currentState;
         switch (state2) {
-        case 0: {
+        case TITLE_IDLE: {
             int accept = 0;
             int pressed = 0;
             if (InputLock_IsSet(0) == 0) {
@@ -589,7 +602,7 @@ void Cursor_UpdateParked(void) {
             }
             if (pressed) {
                 Ov007Pad *p2 = gMenuWork->pad;
-                if ((p2->keys & 2) == 0)
+                if ((p2->keys & PAD_BUTTON_B) == 0)
                     accept = 1;
             }
             if (accept == 0)
@@ -598,13 +611,13 @@ void Cursor_UpdateParked(void) {
             MenuSound_Play(MENU_SOUND_TITLE_CUR_APPER);
             return;
         }
-        case 8:
+        case TITLE_SETTINGS:
             sCursor->state->requestedState = 9;
             return;
         }
         return;
     }
-    case 5: {
+    case SCREEN_FILE_SELECT: {
         int accept = 0;
         int pressed = 0;
         int st;
@@ -615,15 +628,15 @@ void Cursor_UpdateParked(void) {
         }
         if (pressed) {
             Ov007Pad *p2 = gMenuWork->pad;
-            if ((p2->keys & 2) == 0)
+            if ((p2->keys & PAD_BUTTON_B) == 0)
                 accept = 1;
         }
         if (accept == 0)
             return;
-        st = gMenuWork->states[1]->currentState;
-        if (st == 0xc)
+        st = gMenuWork->states[STATES_STEP]->currentState;
+        if (st == FILE_CHOICE_READY)
             return;
-        if (st == 0xb)
+        if (st == FILE_LEAVE)
             return;
         sCursor->state->requestedState = 0xe;
         MenuSound_Play(MENU_SOUND_TITLE_CUR_APPER);
@@ -639,7 +652,7 @@ void Cursor_Create(void) {
     if (sCursor != 0)
         return;
     sCursor = (Ov007Cursor *)MenuMem_Alloc(0, 0x1c);
-    sCursor->state = (Ov007MenuState *)MenuState_Create(0xff);
+    sCursor->state = (Ov007MenuState *)MenuState_Create(CURSOR_PARKED);
     sCursor->sprite = Sprite_Create(1);
     sCursor->mode = 1;
     sCursor->dirPressed = -1;
@@ -681,14 +694,22 @@ void Cursor_Update(TPData *sample) {
 
     if (InputLock_IsSet(0) != 0) {
         dir = -1;
-    } else if (held[0] == 1 || (held[0] >= 20 && FX_ModS32(held[0] - 20, 10) == 0)) {
-        dir = 0;
-    } else if (held[1] == 1 || (held[1] >= 20 && FX_ModS32(held[1] - 20, 10) == 0)) {
-        dir = 1;
-    } else if (held[2] == 1 || (held[2] >= 20 && FX_ModS32(held[2] - 20, 10) == 0)) {
-        dir = 2;
-    } else if (held[3] == 1 || (held[3] >= 20 && FX_ModS32(held[3] - 20, 10) == 0)) {
-        dir = 3;
+    } else if (held[MENU_PAD_UP] == 1 ||
+               (held[MENU_PAD_UP] >= MENU_REPEAT_DELAY &&
+                FX_ModS32(held[MENU_PAD_UP] - MENU_REPEAT_DELAY, MENU_REPEAT_INTERVAL) == 0)) {
+        dir = MENU_PAD_UP;
+    } else if (held[MENU_PAD_DOWN] == 1 ||
+               (held[MENU_PAD_DOWN] >= MENU_REPEAT_DELAY &&
+                FX_ModS32(held[MENU_PAD_DOWN] - MENU_REPEAT_DELAY, MENU_REPEAT_INTERVAL) == 0)) {
+        dir = MENU_PAD_DOWN;
+    } else if (held[MENU_PAD_RIGHT] == 1 ||
+               (held[MENU_PAD_RIGHT] >= MENU_REPEAT_DELAY &&
+                FX_ModS32(held[MENU_PAD_RIGHT] - MENU_REPEAT_DELAY, MENU_REPEAT_INTERVAL) == 0)) {
+        dir = MENU_PAD_RIGHT;
+    } else if (held[MENU_PAD_LEFT] == 1 ||
+               (held[MENU_PAD_LEFT] >= MENU_REPEAT_DELAY &&
+                FX_ModS32(held[MENU_PAD_LEFT] - MENU_REPEAT_DELAY, MENU_REPEAT_INTERVAL) == 0)) {
+        dir = MENU_PAD_LEFT;
     } else {
         dir = -1;
     }
@@ -699,8 +720,8 @@ void Cursor_Update(TPData *sample) {
     if (InputLock_IsSet(0) == 0) {
         Ov007Pad *p = gMenuWork->pad;
         int flag = 1;
-        if (p->heldFrames[4] != 1) {
-            if (p->heldFrames[10] != 1)
+        if (p->heldFrames[MENU_PAD_A] != 1) {
+            if (p->heldFrames[MENU_PAD_START] != 1)
                 flag = accept;
         }
         if (flag != 0)
@@ -709,7 +730,7 @@ void Cursor_Update(TPData *sample) {
     sCursor->confirm = accept;
     MenuState_Update(sCursor->state);
 
-    if (sCursor->state->currentState != 0xff) {
+    if (sCursor->state->currentState != CURSOR_PARKED) {
         Cursor_UpdateState();
         if (sCursor->confirm == 0) {
             return;
@@ -736,7 +757,7 @@ void Cursor_Draw(void) {
     s16 dx;
     s16 dy;
 
-    if (sCursor->state->currentState == 0xff)
+    if (sCursor->state->currentState == CURSOR_PARKED)
         return;
     if (sCursor->mode == 2)
         return;

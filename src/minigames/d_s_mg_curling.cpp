@@ -39,13 +39,34 @@ enum dScMgCurling_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "sound_data.h"
 
+/* mSwingState: a drag stroke is ready to sound, has reversed, or is under way */
+#define CURLING_SWING_READY    0
+#define CURLING_SWING_REVERSED 1
+#define CURLING_SWING_STROKE   2
+
+/* Size of mBit[] */
+#define CURLING_BIT_COUNT 50
+
+/* Indices into sCurlingStoneTable, named after the state each row runs. */
+#define CURLING_STONE_WAIT_RELEASE 0
+#define CURLING_STONE_SLIDE        1
+#define CURLING_STONE_COLLIDE      2
+#define CURLING_STONE_DRAG         3
+
+/* Indices into sCurlingSceneTable, named after the state each row runs. */
+#define CURLING_SCENE_START_ROUND 0
+#define CURLING_SCENE_PLAY        1
+#define CURLING_SCENE_SCORE       2
+#define CURLING_SCENE_END         3
+#define CURLING_SCENE_IDLE        4
+
+
 /* mBit[].driftState: indices into sCurlingBitAStateTable and sCurlingBitBStateTable,
    which have the same four rows. */
 #define BIT_DRIFT_PAUSE 0
 #define BIT_DRIFT_RIGHT 1
 #define BIT_DRIFT_LEFT  2
 #define BIT_DRIFT_STOP  3
-
 
 /* Indices into sCurlingBitStateTable, named after the state each row runs. */
 #define BIT_FALL_START     0
@@ -136,7 +157,7 @@ dScMgCurling_c::~dScMgCurling_c() {}
  * states: each field is 0x24 * index past its base offset. */
 void dScMgCurling_c::Bit_DrawAll() {
     int i;
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < CURLING_BIT_COUNT; i++) {
         if (mBit[i].visible) {
             int x = mBit[i].x >> 0xc;
             int y = mBit[i].y >> 0xc;
@@ -366,7 +387,7 @@ void dScMgCurling_c::Bit_PickKind(int idx) {
 
 void dScMgCurling_c::Bit_UpdateAll() {
     int i;
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < CURLING_BIT_COUNT; i++) {
         if (mBit[i].active != 0) {
             (this->*sCurlingBitKindTable[mBit[i].kind])(i);
             if ((mBit[i].y >> 0xc) >= 0xc8) {
@@ -388,7 +409,7 @@ void dScMgCurling_c::Bit_InitAll() {
     int i;
     unsigned int v;
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < CURLING_BIT_COUNT; i++) {
         mBit[i].x = 0;
         mBit[i].y = 0;
         mBit[i].vx = 0;
@@ -405,7 +426,7 @@ void dScMgCurling_c::Bit_InitAll() {
         mBit[i].spriteB = 1;
     }
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < CURLING_BIT_COUNT; i++) {
         mBit[i].x = CURL_RAND(32) << 0xf;
         mBit[i].y = -0x8000;
         mBit[i].active = 1;
@@ -563,24 +584,24 @@ void dScMgCurling_c::Aim_Swing() {
         }
 
         diff = (mAimY - mAimHomeY) >> 12;
-        if (mSwingState == 0) {
+        if (mSwingState == CURLING_SWING_READY) {
             PlayBank2AtScreenX(NCS_SE_MGT_CUR_TOUCH_BAR, mAimX);
-            mSwingState = 2;
+            mSwingState = CURLING_SWING_STROKE;
             mLastSwingDeltaY = (mAimY - mAimHomeY) >> 12;
             mAimHomeY = mAimY;
-        } else if (mSwingState == 1) {
+        } else if (mSwingState == CURLING_SWING_REVERSED) {
             if (mLastSwingDeltaY * diff > 0) {
                 if (diff < 0)
                     diff = -diff;
                 if (diff >= 0xa)
-                    mSwingState = 0;
+                    mSwingState = CURLING_SWING_READY;
             } else {
                 mLastSwingDeltaY = diff;
                 mAimHomeY = mAimY;
             }
         } else {
             if (mLastSwingDeltaY * diff < 0)
-                mSwingState = 1;
+                mSwingState = CURLING_SWING_REVERSED;
             mLastSwingDeltaY = (mAimY - mAimHomeY) >> 12;
             mAimHomeY = mAimY;
         }
@@ -661,7 +682,7 @@ void dScMgCurling_c::Aim_WaitTouch() {
     mAimHomeX = mAimX + mGrabX;
     mAimHomeY = mAimY + mGrabY;
     mLastSwingDeltaY = 0xff;
-    mSwingState = 0;
+    mSwingState = CURLING_SWING_READY;
 }
 
 void dScMgCurling_c::DrawStonesLeft() {
@@ -790,9 +811,9 @@ void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
             continue;
         if (stoneIndex == hitIndex)
             continue;
-        if (mStone[hitIndex].state == 0)
+        if (mStone[hitIndex].state == CURLING_STONE_WAIT_RELEASE)
             continue;
-        if (mStone[hitIndex].state == 3)
+        if (mStone[hitIndex].state == CURLING_STONE_DRAG)
             continue;
         dx = (mStone[hitIndex].x - mStone[stoneIndex].x) >> 12;
         dy = (mStone[hitIndex].y - mStone[stoneIndex].y) >> 12;
@@ -895,8 +916,8 @@ void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
             *pHitAngle = cstd::atan2(hitResultY, hitResultX);
             mStone[hitIndex].speed = cstd::sqrt(
                 ((long long)hitResultX * hitResultX + (long long)hitResultY * hitResultY));
-            mStone[stoneIndex].state = 1;
-            mStone[hitIndex].state = 1;
+            mStone[stoneIndex].state = CURLING_STONE_SLIDE;
+            mStone[hitIndex].state = CURLING_STONE_SLIDE;
             if (mStone[hitIndex].speed >= 0x3800) {
                 mStone[hitIndex].fast = 1;
             } else {
@@ -937,7 +958,7 @@ void dScMgCurling_c::Stone_Drag(int stoneIndex) {
         mStone[stoneIndex].grabY = grabYPixels << 12;
     } else {
         int dx, dy;
-        mStone[stoneIndex].state = 0;
+        mStone[stoneIndex].state = CURLING_STONE_WAIT_RELEASE;
         dx = (mAimX - mStone[stoneIndex].x) >> 12;
         dy = (mAimY - mStone[stoneIndex].y) >> 12;
         if (dx < -0x2e)
@@ -1042,7 +1063,7 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
     pd = &mStone[stoneIndex].speed;
     if (mStone[stoneIndex].speed <= 0) {
         mStone[stoneIndex].speed = 0;
-        mStone[stoneIndex].state = 2;
+        mStone[stoneIndex].state = CURLING_STONE_COLLIDE;
     }
 
     ResolveStoneCollision(stoneIndex);
@@ -1079,7 +1100,7 @@ void dScMgCurling_c::Stone_WaitRelease(int idx) {
     if (w > 0x14)
         return;
 
-    mStone[idx].state = 1;
+    mStone[idx].state = CURLING_STONE_SLIDE;
     mStone[idx].angle = mSwingAng;
     mStone[idx].speed = mSwingSpeed;
 
@@ -1157,10 +1178,10 @@ void dScMgCurling_c::Scene_End() {
     }
     if (Mg_IsNewRecord() != 0) {
         mRoundOver = 0;
-        mState = 4;
+        mState = CURLING_SCENE_IDLE;
         Mg_SetSharedState(MG_STATE_RESULTS);
     } else {
-        mState = 4;
+        mState = CURLING_SCENE_IDLE;
         Mg_SetSharedState(MG_STATE_RESULTS);
     }
     mPromptEnabled = 0;
@@ -1187,9 +1208,9 @@ void dScMgCurling_c::Scene_Score() {
         return;
     }
 
-    mState = 1;
+    mState = CURLING_SCENE_PLAY;
     if (mThrown >= 5) {
-        mState = 3;
+        mState = CURLING_SCENE_END;
         mStateDelay = 128;
         mRoundOver = 1;
         sum = 0;
@@ -1241,14 +1262,14 @@ void dScMgCurling_c::Scene_Play() {
                 if (mStone[i].timer != 0)
                     mStone[i].timer--;
                 (this->*sCurlingStoneTable[mStone[i].state])(i);
-                if (mStone[i].state != 2)
+                if (mStone[i].state != CURLING_STONE_COLLIDE)
                     count++;
             }
         }
         if (count != 0)
             return;
     }
-    mState = 2;
+    mState = CURLING_SCENE_SCORE;
     ScoreStones();
     mStateDelay = 192;
 }
@@ -1260,7 +1281,7 @@ void dScMgCurling_c::Scene_StartRound() {
     mNextStone = 1;
     mStoneDelay = 0;
     BringOutNextStone();
-    mState = 1;
+    mState = CURLING_SCENE_PLAY;
 }
 
 /* Picks the house (mHouse): a fresh random one of three that differs from
@@ -1313,7 +1334,7 @@ void dScMgCurling_c::ClearStones() {
         mStone[i].spin = 0;
         mStone[i].heading = 0;
         mStone[i].angle = 0;
-        mStone[i].state = 0;
+        mStone[i].state = CURLING_STONE_WAIT_RELEASE;
         mStone[i].active = 0;
         mStone[i].dealt = 0;
     }
@@ -1348,7 +1369,7 @@ void dScMgCurling_c::ClearStones() {
  * scene: state 0, the stones cleared, a house picked, the blend set up
  * again and the base's handle refreshed. */
 void dScMgCurling_c::StartRound(int /* arg */) {
-    mState = 0;
+    mState = CURLING_SCENE_START_ROUND;
     ClearStones();
     PickHouse();
     G2_SetBlendAlpha(0, 0xd, 2, 0x10);
@@ -1435,7 +1456,7 @@ s32 dScMgCurling_c::InitResources() {
     mStoneDelay = 0;
     BringOutNextStone();
     Bit_InitAll();
-    mState = 1;
+    mState = CURLING_SCENE_PLAY;
     Mg_SetTopScreenYOffset(0x20);
     mStateDelay = 64;
     mRunDuringFade = 1;
