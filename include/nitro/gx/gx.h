@@ -67,6 +67,13 @@ void GXx_SetMasterBrightness_(volatile unsigned short *, int);
  * registers.h, shifted down to bit 0). */
 #define GX_SetVisiblePlane(plane) (REG_DISPCNT = (u32)((REG_DISPCNT & ~0x1f00) | ((plane) << 8)))
 #define GXS_SetVisiblePlane(plane) (REG_DISPCNT_SUB = (u32)((REG_DISPCNT_SUB & ~0x1f00) | ((plane) << 8)))
+/* The plane bits Gx(S)_SetVisiblePlane takes (the SDK's GXPlaneMask). */
+#define GX_PLANEMASK_BG0 0x01
+#define GX_PLANEMASK_BG1 0x02
+#define GX_PLANEMASK_BG2 0x04
+#define GX_PLANEMASK_BG3 0x08
+#define GX_PLANEMASK_OBJ 0x10
+#define GX_PLANEMASK_ALL 0x1f
 
 /* DISPCNT's OBJ character mapping: bit 4 picks 1D over 2D, bits 20-21 the
  * 1D boundary. The SDK's GXOBJVRamModeChar values. */

@@ -119,6 +119,7 @@ enum daObjMarioCap_c_AssetId {
 };
 
 #include "common.h"
+#include "GameMode.h"
 #include "cstd.h"
 #include "nitro/fx/fx.h"
 #include "daObjMarioCap_c.h"
@@ -247,7 +248,7 @@ extern ModelFile gWarioCapModelFile;
 /* gGameMode is 1 in VS mode: PrepareVsMode stores it. This int-returning
    predicate is what makes the ROM materialize 0/1 before testing it. */
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {

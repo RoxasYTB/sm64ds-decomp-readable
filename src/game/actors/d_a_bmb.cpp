@@ -28,6 +28,7 @@
  */
 
 #include "common.h"
+#include "GameMode.h"
 #include "daBmb_c.h"
 #include "SpawnInfo.h"
 #include "daPly_c.h"
@@ -652,7 +653,7 @@ void daBmb_c::BeginRespawn() {
  * ======================================================================== */
 
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 void daBmb_c::State5()

@@ -21,6 +21,7 @@
  */
 
 #include "common.h"
+#include "GameMode.h"
 #include "CLPS.h"
 #include "daObjMcWater_c.h"
 #include "SharedFilePtr.h"
@@ -86,7 +87,7 @@ daObjMcWater_c *daObjMcWater_c_classInit() {
 }
 
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 /* -------------------------------------------------------------------------- */

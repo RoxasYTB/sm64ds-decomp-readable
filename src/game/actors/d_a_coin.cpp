@@ -21,6 +21,7 @@
 #pragma defer_codegen off
 
 #include "common.h"
+#include "GameMode.h"
 #include "nitro/fx/fx.h"
 #include "daCoin_c.h"
 #include "SpawnInfo.h"
@@ -108,7 +109,7 @@ extern unsigned char gGameMode;
    actor is off screen. These int-returning predicates are what make the ROM
    materialize 0/1 before testing it. */
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 static inline int IsBlueCoin(dActor_c *actor) {

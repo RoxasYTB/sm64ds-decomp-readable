@@ -1,5 +1,6 @@
 //cpp
 #include "Vector3s.h"
+#include "GameMode.h"
 #include "math/Approach.h"
 /* daWanwan2_c -- the unchained Chain Chomp (registry profile WANWAN2).
  *
@@ -260,7 +261,7 @@ void daWanwan2_c::CheckChompContact() {
 }
 
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 /* -------------------------------------------------------------------------- */

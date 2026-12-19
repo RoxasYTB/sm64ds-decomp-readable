@@ -47,6 +47,7 @@
 
 #define VECTOR3_DECLARE_STRUCTORS
 #include "KuppaScript.h"
+#include "GameMode.h"
 #include "sound_data.h"
 #include "types.h"
 #include "Vector3s.h"
@@ -766,11 +767,11 @@ static inline int IsPlayerActor(dActor_c *actor) {
 }
 
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 static inline int IsCastleFallCutsceneRunning(void) {
-    return gGameMode == 2;
+    return gGameMode == GAME_MODE_CASTLE_FALL;
 }
 
 static inline int IsFlagSet(dActor_c *actor, u32 bit) {
@@ -5670,7 +5671,7 @@ int daPly_c::St_DeadPit_Init() {
         case 0:
             break;
         case PLAYER_DEATH_FELL_OUT:
-            if (gGameMode == 1)
+            if (gGameMode == GAME_MODE_VS)
                 t = 1;
             if (t == 0) {
                 int a = 2;
@@ -11997,7 +11998,7 @@ int daPly_c::UpdateWaitAnim() {
     mStateWork = 0;
     {
         int flag = 0;
-        if (gGameMode == 1)
+        if (gGameMode == GAME_MODE_VS)
             flag = 1;
         if (flag != 0) {
             SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);

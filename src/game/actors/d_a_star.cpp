@@ -32,6 +32,7 @@
  */
 
 #include "Particle__System.h"
+#include "GameMode.h"
 #include "ParticleIds.h"
 
 /* Runtime asset handles. IDs below 0x8000 index overlay 0's file table;
@@ -133,7 +134,7 @@ extern unsigned char gGameMode;
 /* gGameMode is 1 in VS mode: PrepareVsMode stores it. These int-returning
    predicates are what make the ROM materialize 0/1 before testing it. */
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 static inline int IsSilverStar(dActor_c *actor) {
@@ -586,7 +587,7 @@ int daStarBase_c::InitResources()
     mLinkedStarDeathTableID = -1;
     mHitActor = 0;
 
-    if (gGameMode == 1)
+    if (gGameMode == GAME_MODE_VS)
         r3 = 1;
     if (r3 == 0 && SublevelToLevel(gCurrentSublevel) == 0x1d &&
         IsStarCollectedInCurLevel(mStarID) != 0) {
@@ -1268,7 +1269,7 @@ void daStar_c::StateCollectTalk() {
     } else {
         EmptyCollectTalkStep();
     }
-    r2v = gGameMode == 1;
+    r2v = gGameMode == GAME_MODE_VS;
     if (r2v != false || (b2 = (actorID == ACTOR_SILVER_STAR)) != 0) {
         u32 isSilver;
         u16 mode;
@@ -1724,7 +1725,7 @@ int daStar_c::Collect(daPly_c *player) {
     {
         int t1;
         int t2;
-        if (r4 != 0 && !(t1 = (gGameMode == 1)) && !(t2 = (actorID == ACTOR_SILVER_STAR)) &&
+        if (r4 != 0 && !(t1 = (gGameMode == GAME_MODE_VS)) && !(t2 = (actorID == ACTOR_SILVER_STAR)) &&
             mHomeState != STATE_WAIT_MARKER) {
             if (mStarID == 0) {
                 sb = player->SetNoControlState(r4, 0x186, 0);
@@ -2667,7 +2668,7 @@ u8 daStar_c::PickTalkState() {
     if (r2 == 8)
         return 3;
 
-    a = gGameMode == 1;
+    a = gGameMode == GAME_MODE_VS;
     if (a != false || (b = (actorID == ACTOR_SILVER_STAR)) != false || (c = mHomeState) == 9)
         return 2;
 

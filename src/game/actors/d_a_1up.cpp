@@ -76,6 +76,7 @@
 #pragma defer_codegen off
 
 #include "types.h"
+#include "GameMode.h"
 #include "cstd.h"
 #include "common.h"
 #include "da1up_c.h"
@@ -167,7 +168,7 @@ da1up_c::~da1up_c()
 extern unsigned char gGameMode;
 
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 static inline int IsActorID(dActor_c *actor, int id) {

@@ -24,6 +24,7 @@
  */
 
 #include "daObjPathLift_c.h"
+#include "GameMode.h"
 #include "Sublevel.h"
 #include "SpawnInfo.h"
 #include "dBgCh_Gnd.h"
@@ -85,7 +86,7 @@ int daObjPathLift_c::InitResources() {
         if (rg.DetectClsn() != 0)
             mGroundY = rg.clsnY;
         mRespawnAfterFall = 1;
-        b = (gGameMode == 1);
+        b = (gGameMode == GAME_MODE_VS);
         if (b)
             mTimer = 180;
     }
@@ -93,7 +94,7 @@ int daObjPathLift_c::InitResources() {
 }
 
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 int daObjPathLift_c::Behavior() {
@@ -178,7 +179,7 @@ void daObjPathLift_c::UpdateShadow() {
     mShadowMat.t.y = (mPos.y - yOff) >> 3;
     mShadowMat.t.z = mPos.z >> 3;
 
-    t = gGameMode == 1;
+    t = gGameMode == GAME_MODE_VS;
     if (t != false) {
         DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), FX32_CONST(2000), scaleZ, 0xf);
     } else {
