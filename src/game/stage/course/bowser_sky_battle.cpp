@@ -12,22 +12,22 @@ enum {
 };
 
 extern const u16 s_f_ring_tex_anim_rotations[2];
-extern const BTAMaterialRecord s_f_ring_tex_anim_materials[1];
-extern const BMAMaterialRecord s_f_ring_mat_anim_materials[1];
+extern const BtaMaterialRecord s_f_ring_tex_anim_materials[1];
+extern const BmaMaterialRecord s_f_ring_mat_anim_materials[1];
 extern const u8 s_f_ring_mat_anim_key_values[104];
 extern const fx32 s_f_ring_tex_anim_scales[101];
 extern const fx32 s_f_ring_tex_anim_translations[101];
 extern u16 s_koopa3_boss_minimap_tiles[1];
-extern ObjSubTable s_koopa3_boss_area0_obj_sub_tables[1];
-extern ObjTable s_koopa3_boss_obj_table;
-extern ObjTable s_koopa3_boss_area0_obj_table;
+extern CourseObjectSubList s_koopa3_boss_area0_obj_sub_tables[1];
+extern CourseObjectList s_koopa3_boss_obj_table;
+extern CourseObjectList s_koopa3_boss_area0_obj_table;
 extern char s_f_ring_tex_anim_material_name[10];
-extern Area s_koopa3_boss_areas[1];
-extern ViewEntry s_koopa3_boss_views[1];
+extern CourseArea s_koopa3_boss_areas[1];
+extern CourseViewEntry s_koopa3_boss_views[1];
 extern BMAFile s_f_ring_mat_anim;
 extern BTAFile s_f_ring_tex_anim;
-extern ObjSubTable s_koopa3_boss_obj_sub_tables[3];
-extern LevelRec s_koopa3_boss_level_info;
+extern CourseObjectSubList s_koopa3_boss_obj_sub_tables[3];
+extern CourseRecord s_koopa3_boss_level_info;
 extern CLPSBlock s_kb3_d_clps_block;
 extern CLPSBlock s_kb3_j_clps_block;
 extern CLPSBlock s_kb3_e_clps_block;
@@ -39,8 +39,8 @@ extern CLPSBlock s_kb3_g_clps_block;
 extern CLPSBlock s_kb3_c_clps_block;
 extern CLPSBlock s_kb3_i_clps_block;
 extern CLPSBlock64 s_koopa3_boss_clps;
-extern StandardEntry s_koopa3_boss_entrances[4];
-extern StandardEntry s_koopa3_boss_area0_objects[16];
+extern CourseObject s_koopa3_boss_entrances[4];
+extern CourseObject s_koopa3_boss_area0_objects[16];
 
 u16 s_koopa3_boss_minimap_tiles[1] = { 0x0786 };
 
@@ -49,24 +49,24 @@ const u16 s_f_ring_tex_anim_rotations[2] = {
     0x0000,
 };
 
-ObjTable s_koopa3_boss_obj_table = { 0x0003, { 0x00, 0x00 }, &s_koopa3_boss_obj_sub_tables[0] };
+CourseObjectList s_koopa3_boss_obj_table = { 0x0003, { 0x00, 0x00 }, &s_koopa3_boss_obj_sub_tables[0] };
 
-ObjTable s_koopa3_boss_area0_obj_table = { 0x0001, { 0x00, 0x00 }, &s_koopa3_boss_area0_obj_sub_tables[0] };
+CourseObjectList s_koopa3_boss_area0_obj_table = { 0x0001, { 0x00, 0x00 }, &s_koopa3_boss_area0_obj_sub_tables[0] };
 
-ObjSubTable s_koopa3_boss_area0_obj_sub_tables[1] = {
+CourseObjectSubList s_koopa3_boss_area0_obj_sub_tables[1] = {
     { LVL_OBJ_STANDARD, 16, { 0, 0 }, &s_koopa3_boss_area0_objects[0] },
 };
 
 char s_f_ring_tex_anim_material_name[] = "shockwave";
 
-Area s_koopa3_boss_areas[1]
-        = { { (struct ObjTable*)&s_koopa3_boss_area0_obj_table, 0, 0x00, { 0x00, 0x20, 0x03 } } };
+CourseArea s_koopa3_boss_areas[1]
+        = { { (struct CourseObjectList*)&s_koopa3_boss_area0_obj_table, 0, 0x00, { 0x00, 0x20, 0x03 } } };
 
-ViewEntry s_koopa3_boss_views[1]
+CourseViewEntry s_koopa3_boss_views[1]
         = { { 0x07, 0xff, 0x0000, (s16)0xfa24, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 } };
 
 BMAFile s_f_ring_mat_anim = { 0x0064, 0, (u8*)&s_f_ring_mat_anim_key_values[0],
-                              0x0001, 0, (BMAMaterialRecord*)&s_f_ring_mat_anim_materials[0] };
+                              0x0001, 0, (BmaMaterialRecord*)&s_f_ring_mat_anim_materials[0] };
 
 BTAFile s_f_ring_tex_anim = { 0x0064,
                               0,
@@ -75,15 +75,15 @@ BTAFile s_f_ring_tex_anim = { 0x0064,
                               (fx32*)&s_f_ring_tex_anim_translations[0],
                               0x0001,
                               0,
-                              (BTAMaterialRecord*)&s_f_ring_tex_anim_materials[0] };
+                              (BtaMaterialRecord*)&s_f_ring_tex_anim_materials[0] };
 
-ObjSubTable s_koopa3_boss_obj_sub_tables[3] = {
+CourseObjectSubList s_koopa3_boss_obj_sub_tables[3] = {
     { LVL_OBJ_VIEW, 1, { 0, 0 }, &s_koopa3_boss_views[0] },
     { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_koopa3_boss_minimap_tiles[0] },
     { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_koopa3_boss_entrances[0] },
 };
 
-const BTAMaterialRecord s_f_ring_tex_anim_materials[1] = { { 0xffff,
+const BtaMaterialRecord s_f_ring_tex_anim_materials[1] = { { 0xffff,
                                                              0x0000,
                                                              (char*)&s_f_ring_tex_anim_material_name[0],
                                                              { 0x0001, 0x0000 },
@@ -92,13 +92,13 @@ const BTAMaterialRecord s_f_ring_tex_anim_materials[1] = { { 0xffff,
                                                              { 0x0001, 0x0000 },
                                                              { 0x0064, 0x0001 } } };
 
-LevelRec s_koopa3_boss_level_info = { (struct CLPSBlock*)&s_koopa3_boss_clps,
-                                      (struct ObjTable*)&s_koopa3_boss_obj_table,
+CourseRecord s_koopa3_boss_level_info = { (struct CLPSBlock*)&s_koopa3_boss_clps,
+                                      (struct CourseObjectList*)&s_koopa3_boss_obj_table,
                                       ASSET_KOOPA3_BOSS_ALL_BMD,
                                       ASSET_KOOPA3_BOSS_KCL,
                                       ASSET_KOOPA3_BOSS_ICG_BIN,
                                       ASSET_KOOPA3_BOSS_ICL_BIN,
-                                      (struct Area*)&s_koopa3_boss_areas[0],
+                                      (struct CourseArea*)&s_koopa3_boss_areas[0],
                                       0x01,
                                       0x00,
                                       0x0320,
@@ -194,7 +194,7 @@ CLPSBlock s_kb3_i_clps_block = {
       CLPS_UNUSED_ENTRY },
 };
 
-const BMAMaterialRecord s_f_ring_mat_anim_materials[1] = { { 0xffff,
+const BmaMaterialRecord s_f_ring_mat_anim_materials[1] = { { 0xffff,
                                                              0x0000,
                                                              (char*)&s_f_ring_tex_anim_material_name[0],
                                                              { { 0x01, 0x00, 0x0000 },
@@ -224,7 +224,7 @@ CLPSBlock64 s_koopa3_boss_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_koopa3_boss_entrances[4] = {
+CourseObject s_koopa3_boss_entrances[4] = {
     { 0x0000, 0x0000, 0x044c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278 },
     { 0x0000, 0x0000, 0x012c, 0x012c, 0x0000, (s16)0x8000, 0x0000, 0x0078 },
     { 0x0000, (s16)0xfed4, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078 },
@@ -241,7 +241,7 @@ const u8 s_f_ring_mat_anim_key_values[104] = {
     0x12, 0x10, 0x0f, 0x0d, 0x0c, 0x0a, 0x09, 0x07, 0x06, 0x04, 0x03, 0x02, 0x00, 0x00,
 };
 
-StandardEntry s_koopa3_boss_area0_objects[16] = {
+CourseObject s_koopa3_boss_area0_objects[16] = {
     { 0x0028, (s16)0xfffb, 0x012c, (s16)0xfc86, 0x0000, 0x0000, 0x0000, 0x0002 },
     { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff00 },
     { 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff01 },

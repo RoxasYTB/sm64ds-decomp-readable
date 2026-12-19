@@ -11,7 +11,7 @@
 
 struct daPgMthr_c : dActor_c {
     typedef int (daPgMthr_c::*state_func)();
-    struct State {
+    struct MachineState {
         state_func enter;
         state_func update;
     };
@@ -21,9 +21,9 @@ struct daPgMthr_c : dActor_c {
     dExtShadowModel_c m_shadow_model;
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
 
-    State* m_state;
+    MachineState* m_state;
 
     daPly_c* m_player;
     dActor_c* m_last_player;

@@ -2,8 +2,8 @@
 #include "engine/math/calc.h"
 #include "nitro/fx/fx_coprocessor.h"
 
-#define SPLINE_ONE_SIXTH_FX16   0x2aab
-#define SPLINE_FOUR_SIXTHS_FX16 0xaaab
+#define spl_ine_one_sixth_fx16   0x2aab
+#define spl_ine_four_sixths_fx16 0xaaab
 
 #define TERM(p, w) ((FX_MUL(p, w) + 8) >> 4)
 
@@ -65,7 +65,7 @@ int slope_get_slide_accel(int sel)
     }
 }
 
-void evaluate_cubic_spline(Vector3* out, s32 t, Vector3* p0, Vector3* p1, Vector3* p2, Vector3* p3)
+void evaluate_cubic_spline(FxVec3* out, s32 t, FxVec3* p0, FxVec3* p1, FxVec3* p2, FxVec3* p3)
 {
     s32 half_t3, rest;
     s32 t16, u, u16;
@@ -91,8 +91,8 @@ void evaluate_cubic_spline(Vector3* out, s32 t, Vector3* p0, Vector3* p1, Vector
     w0 = FX_Div(u_cube, FX32_CONST(6));
     w3 = FX_Div(t_cube, FX32_CONST(6));
     rest = ((t_sq + 1) >> 1) - half_t3;
-    w2 = (rest + ((t16 + 1) >> 1)) + SPLINE_ONE_SIXTH_FX16;
-    w1 = (half_t3 - t_sq) + SPLINE_FOUR_SIXTHS_FX16;
+    w2 = (rest + ((t16 + 1) >> 1)) + spl_ine_one_sixth_fx16;
+    w1 = (half_t3 - t_sq) + spl_ine_four_sixths_fx16;
 
     out->x = TERM(p0->x, w0) + TERM(p1->x, w1) + TERM(p2->x, w2) + TERM(p3->x, w3);
     out->y = TERM(p0->y, w0) + TERM(p1->y, w1) + TERM(p2->y, w2) + TERM(p3->y, w3);

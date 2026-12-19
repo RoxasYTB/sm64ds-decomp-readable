@@ -51,22 +51,22 @@ enum DaObjCvNewsLiftCAssetId {
     ASSET_CV_NEWS_LIFT_KCL = 0x05d8
 };
 
-ModelFile g_cv_news_lift_model_file(ASSET_CV_NEWS_LIFT_BMD);
-ClsnFile g_cv_news_lift_collision_file(ASSET_CV_NEWS_LIFT_KCL);
-ModelFile g_cv_lift_button_model_file(ASSET_CV_LIFT_BTN_BMD);
-ClsnFile g_cv_lift_button_collision_file(ASSET_CV_LIFT_BTN_KCL);
+ModelFileRef g_cv_news_lift_model_file(ASSET_CV_NEWS_LIFT_BMD);
+CollisionFileRef g_cv_news_lift_collision_file(ASSET_CV_NEWS_LIFT_KCL);
+ModelFileRef g_cv_lift_button_model_file(ASSET_CV_LIFT_BTN_BMD);
+CollisionFileRef g_cv_lift_button_collision_file(ASSET_CV_LIFT_BTN_KCL);
 
-Vector3 g_news_lift_platform_offsets[4] = {
-    Vector3(0, 0x32000, 0xc8000),
-    Vector3(0, 0x32000, -0xc8000),
-    Vector3(0xc8000, 0x32000, 0),
-    Vector3(-0xc8000, 0x32000, 0),
+FxVec3 g_news_lift_platform_offsets[4] = {
+    FxVec3(0, 0x32000, 0xc8000),
+    FxVec3(0, 0x32000, -0xc8000),
+    FxVec3(0xc8000, 0x32000, 0),
+    FxVec3(-0xc8000, 0x32000, 0),
 };
 
 extern struct CLPSBlock s_obj_cv_news_lift_clps0;
 extern struct CLPSBlock s_obj_cv_news_lift_clps1;
 
-extern Quaternion g_identity_quaternion;
+extern QuatFx g_identity_quaternion;
 u16 s_news_lift_platform_yaws[4] = { 0, 0x8000, 0x4000, 0xc000 };
 
 daObjCvNewsLift_c* da_obj_cv_news_lift_c_class_init()
@@ -90,10 +90,10 @@ void daObjCvNewsLift_c::on_main_mesh_ride(dActor_c* player)
     } else {
         g_scratch_mtx = m_clsn_mat;
         MTX_Inverse43(&g_scratch_mtx, &g_scratch_mtx);
-        Vector3 in_frame;
+        FxVec3 in_frame;
         MTX_MultVec43(&player->m_pos, &g_scratch_mtx, &in_frame);
         in_frame.y *= OBJ_CV_NEWS_LIFT_TILT_SCALE;
-        Vector3 axis;
+        FxVec3 axis;
         axis.x = 0;
         axis.y = FX32_ONE;
         axis.z = 0;
@@ -179,7 +179,7 @@ s32 daObjCvNewsLift_c::init_resources()
     );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_mesh_collider.set_stood_on_callback(&main_mesh_callback);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
 
     for (int i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_COLLIDERS; i++) {
         m_platform_colliders[i].set_file(
@@ -198,11 +198,11 @@ s32 daObjCvNewsLift_c::init_resources()
     m_platform_colliders[3].set_stood_on_callback(&platform3_callback);
 
     for (int i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_COLLIDERS; i++)
-        m_platform_colliders[i].Enable(this);
+        m_platform_colliders[i].enable_for(this);
 
     m_home_pos = m_pos;
 
-    Vector3 probe_pos;
+    FxVec3 probe_pos;
     probe_pos.x = m_pos.x;
     probe_pos.y = m_pos.y;
     probe_pos.z = m_pos.z;
@@ -218,10 +218,10 @@ s32 daObjCvNewsLift_c::init_resources()
 
 s32 daObjCvNewsLift_c::behavior()
 {
-    Vector3 ray_start[3];
-    Vector3 ray_from[3];
-    Vector3 ray_to[3];
-    Vector3 ahead;
+    FxVec3 ray_start[3];
+    FxVec3 ray_from[3];
+    FxVec3 ray_to[3];
+    FxVec3 ahead;
     s32 i;
 
     if (m_bumped) {
@@ -268,7 +268,7 @@ s32 daObjCvNewsLift_c::behavior()
         }
     } else {
         if (m_lowered_platform != -1) {
-            m_motor_sound = Sound::play_long(
+            m_motor_sound = Audio::play_long(
                     m_motor_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, m_cam_space_pos, 0
             );
             m_prev_angle.y = s_news_lift_platform_yaws[m_lowered_platform];
@@ -277,7 +277,7 @@ s32 daObjCvNewsLift_c::behavior()
             ray_start[0].y = -FX32_CONST(10);
             ray_start[0].z = FX32_CONST(270);
             {
-                Vector3* ray = &ray_start[1];
+                FxVec3* ray = &ray_start[1];
                 ray->x = FX32_CONST(300);
                 ray->y = -FX32_CONST(10);
                 ray->z = FX32_CONST(270);
@@ -290,7 +290,7 @@ s32 daObjCvNewsLift_c::behavior()
             ray_from[0].y = 0;
             ray_from[0].z = 0;
             {
-                Vector3* ray = &ray_from[1];
+                FxVec3* ray = &ray_from[1];
                 ray->x = 0;
                 ray->y = 0;
                 ray->z = 0;
@@ -303,7 +303,7 @@ s32 daObjCvNewsLift_c::behavior()
             ray_to[0].y = 0;
             ray_to[0].z = 0;
             {
-                Vector3* ray = &ray_to[1];
+                FxVec3* ray = &ray_to[1];
                 ray->x = 0;
                 ray->y = 0;
                 ray->z = 0;
@@ -314,9 +314,9 @@ s32 daObjCvNewsLift_c::behavior()
             }
             matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
             {
-                Vector3* start = ray_start;
-                Vector3* from = ray_from;
-                Vector3* to = ray_to;
+                FxVec3* start = ray_start;
+                FxVec3* from = ray_from;
+                FxVec3* to = ray_to;
                 for (i = 0; i < OBJ_CV_NEWS_LIFT_NUM_RAYS; i++) {
                     ahead = *start;
                     ahead.z += FX32_CONST(40);
@@ -335,8 +335,8 @@ s32 daObjCvNewsLift_c::behavior()
                 dBgCh_Lin l2;
                 {
                     s32 j = 0;
-                    Vector3* to = ray_to;
-                    Vector3* from = ray_from;
+                    FxVec3* to = ray_to;
+                    FxVec3* from = ray_from;
                     dBgCh_Lin* line = &l0;
                     u32 hit_sound = OBJ_CV_NEWS_LIFT_BUMP_SOUND;
                     for (; j < OBJ_CV_NEWS_LIFT_NUM_RAYS; j++) {
@@ -345,7 +345,7 @@ s32 daObjCvNewsLift_c::behavior()
                             m_horz_speed = 0;
                             m_bumped = 1;
                             m_wobble_timer = OBJ_CV_NEWS_LIFT_BEHAVIOR_WOBBLE_TIMER_FRAMES;
-                            Sound::play_bank3(hit_sound, m_cam_space_pos);
+                            Audio::play_bank3(hit_sound, m_cam_space_pos);
                         }
                         to++;
                         from++;
@@ -385,7 +385,7 @@ s32 daObjCvNewsLift_c::behavior()
     m_player_on_mesh = 0;
     m_horz_speed = 0;
     if (m_prev_lowered_platform != m_lowered_platform)
-        Sound::play_bank3(NCS_SE_SCT_RAFTSWITCH, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_RAFTSWITCH, m_cam_space_pos);
     m_prev_lowered_platform = m_lowered_platform;
     return 1;
 }
@@ -414,18 +414,18 @@ s32 daObjCvNewsLift_c::cleanup_resources()
 
 void daObjCvNewsLift_c::update_model_transforms()
 {
-    Matrix4x3 tilt;
+    Mat4x3 tilt;
     int i;
-    Matrix4x3* main_mat;
-    const Vector3* offset;
-    Vector3 hang;
-    Vector3 pos;
-    Vector3 scaled;
+    Mat4x3* main_mat;
+    const FxVec3* offset;
+    FxVec3 hang;
+    FxVec3 pos;
+    FxVec3 scaled;
 
     matrix4_x3_from_quaternion(&m_rotation, &tilt);
     vec3_asr(&pos, &m_pos, OBJ_CV_NEWS_LIFT_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, pos.x, pos.y, pos.z);
-    MtxStack::concat(tilt);
+    MatrixStack::concat(tilt);
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle.x);
     matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, m_angle.z);
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
@@ -451,17 +451,17 @@ void daObjCvNewsLift_c::update_model_transforms()
 
 void daObjCvNewsLift_c::update_clsn_transforms()
 {
-    Matrix4x3 tilt;
+    Mat4x3 tilt;
     int i;
-    const Vector3* offset;
+    const FxVec3* offset;
     daObjCvNewsLift_c* cursor;
-    Matrix4x3* platform_mat;
+    Mat4x3* platform_mat;
     dBgW_KcMbg* platform_collider;
-    Vector3 hang;
+    FxVec3 hang;
 
     matrix4_x3_from_quaternion(&m_rotation, &tilt);
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
-    MtxStack::concat(tilt);
+    MatrixStack::concat(tilt);
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle.x);
     matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, m_angle.z);
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
@@ -483,7 +483,7 @@ void daObjCvNewsLift_c::update_clsn_transforms()
         cursor->m_platform_mats[0] = g_scratch_mtx;
         platform_collider->transform(*platform_mat, m_angle.y);
         offset++;
-        cursor = (daObjCvNewsLift_c*)((Matrix4x3*)cursor + 1);
+        cursor = (daObjCvNewsLift_c*)((Mat4x3*)cursor + 1);
         platform_mat++;
         platform_collider++;
     }

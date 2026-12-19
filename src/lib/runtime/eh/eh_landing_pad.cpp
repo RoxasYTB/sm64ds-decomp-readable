@@ -1,6 +1,6 @@
 #include "runtime/eh_throw_context.h"
 
-asm void ThrowContext::JumpToLandingPad(ActionIterator *iterator, int pad) {
+asm void EhThrowContext::JumpToLandingPad(EhActionIterator *iterator, int pad) {
     ldr r4, [r0, #0x2c]
     ldr r5, [r0, #0x30]
     ldr r6, [r0, #0x34]

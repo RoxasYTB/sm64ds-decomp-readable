@@ -5,10 +5,10 @@
 #include "nitro/fx/fx_matrix33.h"
 #include "nitro/gx/gx_3d_immediate.h"
 
-void Ov007Sprite::load_transform()
+void MenuSprite::load_transform()
 {
     int vec[3];
-    Matrix3x3 mtx;
+    Mat3x3 mtx;
     vec[0] = pos.x + pos_offset.x;
     vec[1] = pos.y + pos_offset.y;
     vec[2] = pos.z + pos_offset.z;

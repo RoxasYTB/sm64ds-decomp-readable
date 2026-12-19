@@ -1,12 +1,12 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-static inline int get_limit_group(const Ov007Picker* picker)
+static inline int get_limit_group(const MenuPicker* picker)
 {
     return picker->limit_group;
 }
 
-void picker_draw_to_limit(Ov007Picker* self, int half_width, int color, int alpha)
+void picker_draw_to_limit(MenuPicker* self, int half_width, int color, int alpha)
 {
     int i;
 

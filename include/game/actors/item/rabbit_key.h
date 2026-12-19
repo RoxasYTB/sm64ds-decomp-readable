@@ -9,7 +9,7 @@
 
 struct daObj_Mip_Key_c;
 typedef int (daObj_Mip_Key_c::*mip_key_pmf)();
-struct MipKeyState {
+struct RabbitKeyState {
     mip_key_pmf enter;
     mip_key_pmf execute;
 };
@@ -17,7 +17,7 @@ struct MipKeyState {
 struct daObj_Mip_Key_c : dEnemyBase_c {
     dExtSimpleModel_c m_model;
     dExtShadowModel_c m_shadow_model;
-    MipKeyState* m_state;
+    RabbitKeyState* m_state;
     daPly_c* m_player;
     s32 m_mip_unique_id;
     s32 m_talk_state;
@@ -37,7 +37,7 @@ struct daObj_Mip_Key_c : dEnemyBase_c {
     int state_carried_enter();
     int state_loose();
     int state_loose_enter();
-    int change_state(MipKeyState*);
+    int change_state(RabbitKeyState*);
     void update_model_and_shadow();
 };
 

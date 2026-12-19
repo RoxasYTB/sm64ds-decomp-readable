@@ -44,8 +44,8 @@ BTAFile* s_ct_mecha04_texture_animation_files[2] = {
     &s_ct_mecha04_l_texture_animation,
     &s_ct_mecha04_s_texture_animation,
 };
-extern SharedFilePtr* s_ct_mecha04_model_column[][3];
-extern SharedFilePtr* s_ct_mecha04_collision_column[][3];
+extern SharedFileRef* s_ct_mecha04_model_column[][3];
+extern SharedFileRef* s_ct_mecha04_collision_column[][3];
 extern CLPSBlock* s_ct_mecha04_clps_column[][3];
 extern u8 g_level_entry_band;
 extern const int s_ct_mecha04_belt_speeds[4] = {
@@ -102,7 +102,7 @@ void daObjCtMecha04_c::move_actor_on_belt(dActor_c& actor)
 int daObjCtMecha04_c::init_resources()
 {
     BTAFile* animation_files[2];
-    Vector3 position;
+    FxVec3 position;
     unsigned char variant;
     void* model_file;
     void* collision_file;
@@ -199,7 +199,7 @@ int daObjCtMecha04_c::behavior()
             m_texture_transformer.speed = m_belt_speed;
             m_texture_transformer.advance();
             if (m_belt_speed != 0) {
-                m_sound_handle = Sound::play_long(
+                m_sound_handle = Audio::play_long(
                         m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, m_cam_space_pos, 0
                 );
             }
@@ -214,7 +214,7 @@ int daObjCtMecha04_c::behavior()
 
 int daObjCtMecha04_c::render()
 {
-    m_texture_transformer.Update(m_model.data);
+    m_texture_transformer.refresh_frame(m_model.data);
     m_model.render(0);
     return 1;
 }
@@ -262,7 +262,7 @@ void daObjCtMecha04_c::update_shadow()
     );
 }
 
-ModelFile g_ct_mecha_obj04_s_model_file(ASSET_CT_MECHA_OBJ04S_BMD);
-ModelFile g_ct_mecha_obj04_l_model_file(ASSET_CT_MECHA_OBJ04L_BMD);
-ClsnFile g_ct_mecha_obj04_s_collision_file(ASSET_CT_MECHA_OBJ04S_KCL);
-ClsnFile g_ct_mecha_obj04_l_collision_file(ASSET_CT_MECHA_OBJ04L_KCL);
+ModelFileRef g_ct_mecha_obj04_s_model_file(ASSET_CT_MECHA_OBJ04S_BMD);
+ModelFileRef g_ct_mecha_obj04_l_model_file(ASSET_CT_MECHA_OBJ04L_BMD);
+CollisionFileRef g_ct_mecha_obj04_s_collision_file(ASSET_CT_MECHA_OBJ04S_KCL);
+CollisionFileRef g_ct_mecha_obj04_l_collision_file(ASSET_CT_MECHA_OBJ04L_KCL);

@@ -5,16 +5,16 @@
 
 #define SND_ALARM_COUNT 8
 
-typedef struct AlarmCallback {
+typedef struct alarm_fired_callback {
     SNDAlarmCallback cb;
     void* data;
     u8 id;
     u8 padding[3];
-} AlarmCallback;
+} alarm_fired_callback;
 
 extern "C" {
 #pragma cplusplus off
-AlarmCallback sCallbackTable[SND_ALARM_COUNT];
+alarm_fired_callback sCallbackTable[SND_ALARM_COUNT];
 #pragma cplusplus on
 
 void SND_AlarmInit(void)
@@ -28,13 +28,13 @@ void SND_AlarmInit(void)
 
 void SNDi_IncAlarmId(u32 idx)
 {
-    AlarmCallback* ac = &sCallbackTable[idx];
+    alarm_fired_callback* ac = &sCallbackTable[idx];
     ac->id++;
 }
 
 u8 SNDi_SetAlarmHandler(u32 idx, SNDAlarmCallback cb, void* data)
 {
-    AlarmCallback* ac = &sCallbackTable[idx];
+    alarm_fired_callback* ac = &sCallbackTable[idx];
     ac->cb = cb;
     ac->data = data;
     ac->id++;
@@ -43,7 +43,7 @@ u8 SNDi_SetAlarmHandler(u32 idx, SNDAlarmCallback cb, void* data)
 
 void SNDi_CallAlarmHandler(s32 idx)
 {
-    AlarmCallback* ac = &sCallbackTable[idx & SND_ALARM_SLOT_MASK];
+    alarm_fired_callback* ac = &sCallbackTable[idx & SND_ALARM_SLOT_MASK];
     if (((idx >> 8) & SND_ALARM_SLOT_MASK) != ac->id)
         return;
     if (ac->cb == 0)

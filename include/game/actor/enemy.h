@@ -27,11 +27,11 @@ struct mm_;
 struct OutAngle;
 struct ww_;
 
-extern "C" mHeap::Heap_t* GAME_HEAP_PTR;
+extern "C" mHeap::Heap_t* g_game_heap;
 
 struct dEnemyBase_c : dActor_c {
-    Vector3 m_floor_normal;
-    Vector3 m_wall_normal;
+    FxVec3 m_floor_normal;
+    FxVec3 m_wall_normal;
     s16 m_spin_rate_x;
     s16 m_spin_rate_y;
     s16 m_spin_rate_z;
@@ -64,7 +64,7 @@ struct dEnemyBase_c : dActor_c {
 
     void operator delete(void* ptr)
     {
-        Memory::deallocate(ptr, GAME_HEAP_PTR);
+        Memory::deallocate(ptr, g_game_heap);
     }
 
     int angle_away_from_wall_or_cliff(dBgCh_Actr& clsn_, short& OutAngle);

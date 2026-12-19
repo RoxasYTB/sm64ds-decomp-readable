@@ -10,51 +10,51 @@ enum {
     ASSET_EX_L_MAP_ICL_BIN = 0x072b,
 };
 
-extern ObjTable s_ex_l_map_area0_obj_table;
-extern ObjTable s_ex_l_map_area2_obj_table;
-extern ObjTable s_ex_l_map_obj_table;
-extern ObjTable s_ex_l_map_area1_obj_table;
-extern ObjTable s_ex_l_map_area4_obj_table;
-extern ObjTable s_ex_l_map_area3_obj_table;
+extern CourseObjectList s_ex_l_map_area0_obj_table;
+extern CourseObjectList s_ex_l_map_area2_obj_table;
+extern CourseObjectList s_ex_l_map_obj_table;
+extern CourseObjectList s_ex_l_map_area1_obj_table;
+extern CourseObjectList s_ex_l_map_area4_obj_table;
+extern CourseObjectList s_ex_l_map_area3_obj_table;
 extern u16 s_ex_l_map_minimap_tiles[5];
 extern s16 s_ex_l_map_minimap_scales[5];
-extern ObjSubTable s_ex_l_map_area2_obj_sub_tables[2];
-extern ObjSubTable s_ex_l_map_area4_obj_sub_tables[2];
-extern ObjSubTable s_ex_l_map_area1_obj_sub_tables[2];
-extern SimpleEntry s_ex_l_map_area0_simple_objects[2];
-extern ObjSubTable s_ex_l_map_area3_obj_sub_tables[2];
-extern ObjSubTable s_ex_l_map_area0_obj_sub_tables[2];
-extern SimpleEntry s_ex_l_map_area4_simple_objects[3];
-extern SimpleEntry s_ex_l_map_area1_simple_objects[3];
-extern SimpleEntry s_ex_l_map_area3_simple_objects[3];
-extern LevelRec s_ex_l_map_level_info;
-extern struct PathDef s_ex_l_map_paths[7];
-extern Area s_ex_l_map_areas[5];
-extern ObjSubTable s_ex_l_map_obj_sub_tables[8];
-extern StandardEntry s_ex_l_map_entrances[4];
-extern StandardEntry s_ex_l_map_area0_objects[5];
-extern PathNode s_ex_l_map_path_nodes[14];
-extern SimpleEntry s_ex_l_map_area2_simple_objects[11];
-extern StandardEntry s_ex_l_map_area2_objects[6];
-extern ViewEntry s_ex_l_map_views[8];
-extern DoorEntry s_ex_l_map_doors[13];
-extern StandardEntry s_ex_l_map_area3_objects[11];
+extern CourseObjectSubList s_ex_l_map_area2_obj_sub_tables[2];
+extern CourseObjectSubList s_ex_l_map_area4_obj_sub_tables[2];
+extern CourseObjectSubList s_ex_l_map_area1_obj_sub_tables[2];
+extern CourseSimpleObject s_ex_l_map_area0_simple_objects[2];
+extern CourseObjectSubList s_ex_l_map_area3_obj_sub_tables[2];
+extern CourseObjectSubList s_ex_l_map_area0_obj_sub_tables[2];
+extern CourseSimpleObject s_ex_l_map_area4_simple_objects[3];
+extern CourseSimpleObject s_ex_l_map_area1_simple_objects[3];
+extern CourseSimpleObject s_ex_l_map_area3_simple_objects[3];
+extern CourseRecord s_ex_l_map_level_info;
+extern struct PathInfo s_ex_l_map_paths[7];
+extern CourseArea s_ex_l_map_areas[5];
+extern CourseObjectSubList s_ex_l_map_obj_sub_tables[8];
+extern CourseObject s_ex_l_map_entrances[4];
+extern CourseObject s_ex_l_map_area0_objects[5];
+extern PathPoint s_ex_l_map_path_nodes[14];
+extern CourseSimpleObject s_ex_l_map_area2_simple_objects[11];
+extern CourseObject s_ex_l_map_area2_objects[6];
+extern CourseViewEntry s_ex_l_map_views[8];
+extern CourseDoorEntry s_ex_l_map_doors[13];
+extern CourseObject s_ex_l_map_area3_objects[11];
 extern CLPSBlock192 s_ex_l_map_clps;
-extern ExitEntry s_ex_l_map_exits[26];
-extern StandardEntry s_ex_l_map_area1_objects[31];
-extern StandardEntry s_ex_l_map_area4_objects[39];
+extern CourseExitEntry s_ex_l_map_exits[26];
+extern CourseObject s_ex_l_map_area1_objects[31];
+extern CourseObject s_ex_l_map_area4_objects[39];
 
-ObjTable s_ex_l_map_area2_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_l_map_area2_obj_sub_tables[0] };
+CourseObjectList s_ex_l_map_area2_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_l_map_area2_obj_sub_tables[0] };
 
-ObjTable s_ex_l_map_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_l_map_area0_obj_sub_tables[0] };
+CourseObjectList s_ex_l_map_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_l_map_area0_obj_sub_tables[0] };
 
-ObjTable s_ex_l_map_area4_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_l_map_area4_obj_sub_tables[0] };
+CourseObjectList s_ex_l_map_area4_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_l_map_area4_obj_sub_tables[0] };
 
-ObjTable s_ex_l_map_obj_table = { 0x0008, { 0x00, 0x00 }, &s_ex_l_map_obj_sub_tables[0] };
+CourseObjectList s_ex_l_map_obj_table = { 0x0008, { 0x00, 0x00 }, &s_ex_l_map_obj_sub_tables[0] };
 
-ObjTable s_ex_l_map_area1_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_l_map_area1_obj_sub_tables[0] };
+CourseObjectList s_ex_l_map_area1_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_l_map_area1_obj_sub_tables[0] };
 
-ObjTable s_ex_l_map_area3_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_l_map_area3_obj_sub_tables[0] };
+CourseObjectList s_ex_l_map_area3_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_l_map_area3_obj_sub_tables[0] };
 
 u16 s_ex_l_map_minimap_tiles[5] = {
     0x0724, 0x0725, 0x0726, 0x0727, 0x0728,
@@ -64,82 +64,82 @@ s16 s_ex_l_map_minimap_scales[5] = {
     0x05dc, 0x0640, 0x0640, 0x0640, 0x0514,
 };
 
-ObjSubTable s_ex_l_map_area0_obj_sub_tables[2] = {
+CourseObjectSubList s_ex_l_map_area0_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 5, { 0, 0 }, &s_ex_l_map_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 2, { 0, 0 }, &s_ex_l_map_area0_simple_objects[0] },
 };
 
-ObjSubTable s_ex_l_map_area4_obj_sub_tables[2] = {
+CourseObjectSubList s_ex_l_map_area4_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 39, { 0, 0 }, &s_ex_l_map_area4_objects[0] },
     { LVL_OBJ_SIMPLE, 3, { 0, 0 }, &s_ex_l_map_area4_simple_objects[0] },
 };
 
-ObjSubTable s_ex_l_map_area1_obj_sub_tables[2] = {
+CourseObjectSubList s_ex_l_map_area1_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 31, { 0, 0 }, &s_ex_l_map_area1_objects[0] },
     { LVL_OBJ_SIMPLE, 3, { 0, 0 }, &s_ex_l_map_area1_simple_objects[0] },
 };
 
-SimpleEntry s_ex_l_map_area0_simple_objects[2] = {
+CourseSimpleObject s_ex_l_map_area0_simple_objects[2] = {
     { 0x2226, 0x0000, 0x0000, (s16)0xfa24 },
     { 0xe143, 0x076c, 0x0000, 0x0000 },
 };
 
-ObjSubTable s_ex_l_map_area2_obj_sub_tables[2] = {
+CourseObjectSubList s_ex_l_map_area2_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 6, { 0, 0 }, &s_ex_l_map_area2_objects[0] },
     { LVL_OBJ_SIMPLE, 11, { 0, 0 }, &s_ex_l_map_area2_simple_objects[0] },
 };
 
-ObjSubTable s_ex_l_map_area3_obj_sub_tables[2] = {
+CourseObjectSubList s_ex_l_map_area3_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 11, { 0, 0 }, &s_ex_l_map_area3_objects[0] },
     { LVL_OBJ_SIMPLE, 3, { 0, 0 }, &s_ex_l_map_area3_simple_objects[0] },
 };
 
-SimpleEntry s_ex_l_map_area3_simple_objects[3] = {
+CourseSimpleObject s_ex_l_map_area3_simple_objects[3] = {
     { 0x2226, 0x1806, 0x005f, (s16)0xf768 },
     { 0x2226, 0x1eaa, 0x005f, (s16)0xed72 },
     { 0xe143, 0x1b58, 0x0000, (s16)0xeae8 },
 };
 
-SimpleEntry s_ex_l_map_area4_simple_objects[3] = {
+CourseSimpleObject s_ex_l_map_area4_simple_objects[3] = {
     { 0x043d, 0x1b58, 0x0118, (s16)0xd27e },
     { 0x2226, 0x1e46, 0x000a, (s16)0xea23 },
     { 0x023f, 0x189c, 0x0032, (s16)0xe82c },
 };
 
-SimpleEntry s_ex_l_map_area1_simple_objects[3] = {
+CourseSimpleObject s_ex_l_map_area1_simple_objects[3] = {
     { 0x2226, 0x0c4e, 0x0000, (s16)0xfe70 },
     { 0x2226, 0x0dac, 0x0064, 0x0384 },
     { 0xe143, 0x0dac, 0x0000, (s16)0xf894 },
 };
 
-LevelRec s_ex_l_map_level_info = { (struct CLPSBlock*)&s_ex_l_map_clps,
-                                   (struct ObjTable*)&s_ex_l_map_obj_table,
+CourseRecord s_ex_l_map_level_info = { (struct CLPSBlock*)&s_ex_l_map_clps,
+                                   (struct CourseObjectList*)&s_ex_l_map_obj_table,
                                    ASSET_EX_L_MAP_ALL_BMD,
                                    ASSET_EX_L_MAP_KCL,
                                    ASSET_EX_L_MAP_ICG_BIN,
                                    ASSET_EX_L_MAP_ICL_BIN,
-                                   (struct Area*)&s_ex_l_map_areas[0],
+                                   (struct CourseArea*)&s_ex_l_map_areas[0],
                                    0x05,
                                    0x00,
                                    0x0992,
                                    0x0000000f };
 
-struct PathDef s_ex_l_map_paths[7] = {
+struct PathInfo s_ex_l_map_paths[7] = {
     { 0x0000, 0x02, 0xff, 0xff, 0x7f }, { 0x0002, 0x02, 0xff, 0xff, 0x7f },
     { 0x0004, 0x02, 0xff, 0xff, 0x7f }, { 0x0006, 0x02, 0xff, 0xff, 0x7f },
     { 0x0008, 0x02, 0xff, 0xff, 0x7f }, { 0x000a, 0x02, 0xff, 0xff, 0x7f },
     { 0x000c, 0x02, 0xff, 0xff, 0x7f },
 };
 
-Area s_ex_l_map_areas[5] = {
-    { (struct ObjTable*)&s_ex_l_map_area0_obj_table, 0, 0x00, { 0x01, 0xe8, 0x03 } },
-    { (struct ObjTable*)&s_ex_l_map_area1_obj_table, 0, 0x01, { 0x01, 0xe8, 0x03 } },
-    { (struct ObjTable*)&s_ex_l_map_area2_obj_table, 0, 0x02, { 0x01, 0xe8, 0x03 } },
-    { (struct ObjTable*)&s_ex_l_map_area3_obj_table, 0, 0x03, { 0x01, 0xe8, 0x03 } },
-    { (struct ObjTable*)&s_ex_l_map_area4_obj_table, 0, 0x04, { 0x03, 0xd0, 0x07 } },
+CourseArea s_ex_l_map_areas[5] = {
+    { (struct CourseObjectList*)&s_ex_l_map_area0_obj_table, 0, 0x00, { 0x01, 0xe8, 0x03 } },
+    { (struct CourseObjectList*)&s_ex_l_map_area1_obj_table, 0, 0x01, { 0x01, 0xe8, 0x03 } },
+    { (struct CourseObjectList*)&s_ex_l_map_area2_obj_table, 0, 0x02, { 0x01, 0xe8, 0x03 } },
+    { (struct CourseObjectList*)&s_ex_l_map_area3_obj_table, 0, 0x03, { 0x01, 0xe8, 0x03 } },
+    { (struct CourseObjectList*)&s_ex_l_map_area4_obj_table, 0, 0x04, { 0x03, 0xd0, 0x07 } },
 };
 
-ObjSubTable s_ex_l_map_obj_sub_tables[8] = {
+CourseObjectSubList s_ex_l_map_obj_sub_tables[8] = {
     { LVL_OBJ_PATH_NODE, 14, { 0, 0 }, &s_ex_l_map_path_nodes[0] },
     { LVL_OBJ_PATH, 7, { 0, 0 }, &s_ex_l_map_paths[0] },
     { LVL_OBJ_VIEW, 8, { 0, 0 }, &s_ex_l_map_views[0] },
@@ -150,7 +150,7 @@ ObjSubTable s_ex_l_map_obj_sub_tables[8] = {
     { LVL_OBJ_EXIT, 26, { 0, 0 }, &s_ex_l_map_exits[0] },
 };
 
-StandardEntry s_ex_l_map_entrances[4] = {
+CourseObject s_ex_l_map_entrances[4] = {
     { 0x0000, 0x0000, 0x0320, 0x02ee, 0x0000, (s16)0x8000, 0x0000, 0x0578 },
     { 0x0000, 0x1b58, 0x0483, (s16)0xd08a, 0x0000, 0x0000, 0x0000, 0x0434 },
 
@@ -159,7 +159,7 @@ StandardEntry s_ex_l_map_entrances[4] = {
     { 0x0000, 0x0000, 0x044c, 0x0258, 0x0000, (s16)0x8000, 0x0000, 0x0238 },
 };
 
-StandardEntry s_ex_l_map_area0_objects[5] = {
+CourseObject s_ex_l_map_area0_objects[5] = {
     { 0x0048, 0x0000, (s16)0xffee, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x004c, 0x0000, 0x0000, 0x012c, (s16)0xffff, 0x0000, 0x0000, 0x06d9 },
     { 0x00fe, (s16)0xfa88, 0x0000, (s16)0xff9c, 0x0000, 0x0000, 0x0000, 0x1004 },
@@ -167,7 +167,7 @@ StandardEntry s_ex_l_map_area0_objects[5] = {
     { 0x00fe, (s16)0xfa38, 0x0000, (s16)0xff9c, 0x0000, 0x0000, 0x0000, 0x0004 },
 };
 
-PathNode s_ex_l_map_path_nodes[14] = {
+PathPoint s_ex_l_map_path_nodes[14] = {
     { 0x1b58, (s16)0xffec, (s16)0xef34 }, { 0x157c, (s16)0xffec, (s16)0xef34 },
     { 0x1838, (s16)0xffec, (s16)0xf254 }, { 0x1838, (s16)0xffec, (s16)0xf7cc },
     { 0x1b58, (s16)0xffec, (s16)0xf574 }, { 0x2134, (s16)0xffec, (s16)0xf574 },
@@ -177,7 +177,7 @@ PathNode s_ex_l_map_path_nodes[14] = {
     { 0x1d6a, 0x02a8, (s16)0xd634 },      { 0x1d6a, 0x0492, (s16)0xd634 },
 };
 
-SimpleEntry s_ex_l_map_area2_simple_objects[11] = {
+CourseSimpleObject s_ex_l_map_area2_simple_objects[11] = {
     { 0x2226, 0x125c, 0x0000, (s16)0xf31c }, { 0x2226, 0x1324, 0x02bc, (s16)0xecdc },
     { 0xe225, 0x0ed8, 0x02ee, (s16)0xf128 }, { 0xe225, 0x0fa0, 0x02ee, (s16)0xf254 },
     { 0xe225, 0x0ed8, 0x02ee, (s16)0xf380 }, { 0xe225, 0x0dac, 0x02ee, (s16)0xf448 },
@@ -186,7 +186,7 @@ SimpleEntry s_ex_l_map_area2_simple_objects[11] = {
     { 0xe225, 0x0dac, 0x02ee, (s16)0xf060 },
 };
 
-StandardEntry s_ex_l_map_area2_objects[6] = {
+CourseObject s_ex_l_map_area2_objects[6] = {
     { 0x0049, 0x0dac, 0x0000, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0043, 0x08fc, 0x0050, (s16)0xf128, 0x0000, 0x4000, 0x0000, 0xff09 },
     { 0x0043, 0x1324, 0x0050, (s16)0xf2b8, 0x0000, 0x0000, 0x0000, 0xff09 },
@@ -195,7 +195,7 @@ StandardEntry s_ex_l_map_area2_objects[6] = {
     { 0x00fe, 0x0c94, 0x0000, (s16)0xec78, 0x0000, 0x0000, 0x0000, 0x0104 },
 };
 
-ViewEntry s_ex_l_map_views[8] = {
+CourseViewEntry s_ex_l_map_views[8] = {
     { 0x02, 0xff, 0x00fa, 0x0190, 0x04e2, { 0x00, 0x00 }, (s16)0xeaab, 0x0000 },
     { 0x02, 0xff, 0x073a, 0x0258, (s16)0xfffc, { 0x00, 0x00 }, 0x4000, 0x0000 },
     { 0x02, 0xff, 0x1b56, 0x0258, (s16)0xeb0c, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
@@ -206,7 +206,7 @@ ViewEntry s_ex_l_map_views[8] = {
     { 0x02, 0xff, 0x0000, 0x01f4, 0x03e8, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
 };
 
-DoorEntry s_ex_l_map_doors[13] = {
+CourseDoorEntry s_ex_l_map_doors[13] = {
     { 0x1b0d, 0x0000, (s16)0xeb79, 0x0000, 0x3400, 0x0012 },
     { 0x147d, 0x0000, (s16)0xf209, (s16)0xc000, 0x2300, 0x0012 },
     { 0x0d61, 0x0000, (s16)0xf925, 0x0000, 0x1200, 0x0012 },
@@ -222,7 +222,7 @@ DoorEntry s_ex_l_map_doors[13] = {
     { 0x1ba3, 0x0000, (s16)0xf92f, (s16)0x8000, 0x3300, 0x0012 },
 };
 
-StandardEntry s_ex_l_map_area3_objects[11] = {
+CourseObject s_ex_l_map_area3_objects[11] = {
     { 0x0009, 0x1838, (s16)0xffec, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0x3d01 },
     { 0x0009, 0x1b58, (s16)0xffec, (s16)0xf574, 0x0000, 0x4000, 0x0000, 0x3d02 },
     { 0x0009, 0x1e78, (s16)0xffec, (s16)0xf254, 0x0000, (s16)0x8000, 0x0000, 0x3d03 },
@@ -265,7 +265,7 @@ CLPSBlock192 s_ex_l_map_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-ExitEntry s_ex_l_map_exits[26] = {
+CourseExitEntry s_ex_l_map_exits[26] = {
     { 0x1b58, 0x03e8, (s16)0xd0ee, (s16)0xc000, 0x0000, { SUBLEVEL_EX_LUIGI, 0x00, 0x01, 0x11 } },
     { 0x0000, 0x0000, (s16)0xf902, 0x0000, 0x0000, { SUBLEVEL_EX_L_MAP, 0x02, 0xff, 0x10 } },
     { (s16)0xf902, 0x0000, 0x0000, 0x0000, 0x4000, { SUBLEVEL_EX_L_MAP, 0x02, 0xff, 0x10 } },
@@ -294,7 +294,7 @@ ExitEntry s_ex_l_map_exits[26] = {
     { 0x1d4c, (s16)0xf6a0, (s16)0xe0c0, (s16)0xc000, 0x0000, { SUBLEVEL_EX_L_MAP, 0x03, 0xff, 0xe9 } },
 };
 
-StandardEntry s_ex_l_map_area1_objects[31] = {
+CourseObject s_ex_l_map_area1_objects[31] = {
     { 0x0031, 0x12c0, 0x0000, (s16)0xff38, 0x0000, (s16)0xc000, 0x0000, 0x00f3 },
     { 0x00d2, 0x0dac, 0x0000, (s16)0xfb82, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x00d2, 0x0dac, 0x0000, (s16)0xfbe6, 0x0000, 0x0000, 0x0000, 0xffff },
@@ -328,7 +328,7 @@ StandardEntry s_ex_l_map_area1_objects[31] = {
     { 0x0043, 0x0e74, 0x0050, 0x05dc, 0x0000, (s16)0x8000, 0x0000, 0xff09 },
 };
 
-StandardEntry s_ex_l_map_area4_objects[39] = {
+CourseObject s_ex_l_map_area4_objects[39] = {
     { 0x00d2, 0x1b58, 0x0000, (s16)0xe6ce, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x00d2, 0x1b58, 0x0000, (s16)0xe66a, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x00d2, 0x1b58, 0x0000, (s16)0xe606, 0x0000, 0x0000, 0x0000, 0xffff },

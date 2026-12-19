@@ -5,23 +5,23 @@
 #include "engine/model/model_blended.h"
 #include "minigame/minigame_mascot_walker.h"
 
-struct Mascot {
-    Mascot();
-    ~Mascot();
+struct MinigameMascot {
+    MinigameMascot();
+    ~MinigameMascot();
 
     void load();
-    void Update();
-    void Draw();
+    void refresh_frame();
+    void draw_self();
     void update_matrix();
-    void LookAt(int* src);
+    void turn_to_face(int* src);
     void stop_looking();
 
-    ModelFile m_model_file;
-    AnimFile m_wait_anim_file;
+    ModelFileRef m_model_file;
+    AnimationFileRef m_wait_anim_file;
 
     dExtBlendAnmModel_c m_model;
-    Vector3 m_look_target;
-    Vector3 m_pos;
+    FxVec3 m_look_target;
+    FxVec3 m_pos;
     s16 m_rot[3];
     u8 pad_9e[0x4];
     s16 m_head_pitch;
@@ -30,6 +30,6 @@ struct Mascot {
     s32 m_looking;
 };
 
-typedef char MascotSizeMustBe0xac[sizeof(Mascot) == 0xac ? 1 : -1];
+typedef char MascotSizeMustBe0xac[sizeof(MinigameMascot) == 0xac ? 1 : -1];
 
 #endif

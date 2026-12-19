@@ -21,12 +21,12 @@
 #define LZ77_SIZE_SHIFT    8
 #define SPL_FLAG_SELF_DESTRUCT 0x4000
 
-void particle_manager_draw_all(Particle::Manager* manager, Matrix4x3* render_state);
+void particle_manager_draw_all(ParticleFx::Coordinator* manager, Mat4x3* render_state);
 extern "C" {
 void decompress_lz16(const void* src, void* dst);
 }
 
-extern Matrix4x3 g_view_mtx;
+extern Mat4x3 g_view_mtx;
 extern u32 s_particle_pal_vram_low_cursor;
 extern u32 s_particle_pal_vram_high_cursor;
 extern signed char g_current_sublevel;
@@ -55,7 +55,7 @@ dPa_c::dPa_c()
 dPa_c::~dPa_c()
 {
     if (s_particle_heap_base != 0) {
-        m_level.cleanup();
+        m_level.release_all();
         ::operator delete[](s_particle_heap_base);
         s_particle_heap_base = 0;
     }
@@ -72,8 +72,8 @@ extern "C" char* particle_alloc_from_heap(int size)
     return block;
 }
 
-namespace Particle {
-u32 Texture::AllocTexVram(u32 size, bool is_texel4_x4)
+namespace ParticleFx {
+u32 TextureData::alloc_texture_vram(u32 size, bool is_texel4_x4)
 {
     if (is_texel4_x4) {
         u32 address = s_particle_tex4_x4_vram_cursor;
@@ -84,7 +84,7 @@ u32 Texture::AllocTexVram(u32 size, bool is_texel4_x4)
     return dExtSimpleModel_c::get_vram_offset(size);
 }
 
-u32 Texture::AllocPalVram(u32 size, bool from_low_address)
+u32 TextureData::alloc_palette_vram(u32 size, bool from_low_address)
 {
     if (from_low_address) {
         u32 aligned_size = (size + PAL_LOW_ALIGN - 1) & ~(PAL_LOW_ALIGN - 1);
@@ -135,7 +135,7 @@ void dPa_c::initialise()
     s_particle_pal_vram_low_cursor = vram_get_palette_start();
     s_particle_pal_vram_high_cursor = vram_get_palette_end();
 
-    m_manager = (Particle::Manager*)spl_manager_new(
+    m_manager = (ParticleFx::Coordinator*)spl_manager_new(
             particle_alloc_from_heap, count_a, count_b, PARTICLE_POLYID_MIN, PARTICLE_POLYID_MAX
     );
     m_manager->mPolygonAttr = PARTICLE_POLYGON_ATTR;
@@ -152,24 +152,24 @@ void dPa_c::initialise()
     }
 
     spl_manager_load_resources(m_manager, (char*)m_resource_file);
-    spl_manager_upload_textures_ex(m_manager, (u32(*)(u32, u32))Particle::Texture::AllocTexVram);
-    spl_manager_upload_palettes_ex(m_manager, (u32(*)(u32, u32))Particle::Texture::AllocPalVram);
+    spl_manager_upload_textures_ex(m_manager, (u32(*)(u32, u32))ParticleFx::TextureData::alloc_texture_vram);
+    spl_manager_upload_palettes_ex(m_manager, (u32(*)(u32, u32))ParticleFx::TextureData::alloc_palette_vram);
 
     if (m_resource_file != (void*)g_embedded_particle_resource) {
-        Heap* heap = Memory::default_heap_ptr;
-        alloc_size = ((ParticleResourceHeader*)m_resource_file)->resident_size;
-        heap->_Sizeof(m_resource_file);
+        HeapBase* heap = Memory::default_heap_ptr;
+        alloc_size = ((ParticleArchiveHeader*)m_resource_file)->resident_size;
+        heap->do_size_of(m_resource_file);
         heap->reallocate(m_resource_file, alloc_size);
     }
 }
 
-void dPa_c::Update()
+void dPa_c::refresh_frame()
 {
-    m_level.execute();
+    m_level.tick_emitters();
     spl_manager_update(m_manager);
 }
 
-namespace Particle {
+namespace ParticleFx {
 void render_all()
 {
     dPa_c* particle = g_particle_control;
@@ -179,22 +179,22 @@ void render_all()
     particle_manager_draw_all(particle->m_manager, &g_view_mtx);
 }
 
-void* System::new_simple(u32 unique_id, fx32 x, fx32 y, fx32 z)
+void* EffectSystem::new_simple(u32 unique_id, fx32 x, fx32 y, fx32 z)
 {
-    Vector3 pos;
+    FxVec3 pos;
     pos.x = x >> 3;
     pos.y = y >> 3;
     pos.z = z >> 3;
     return g_particle_control->m_manager->add_system(unique_id, pos);
 }
 
-System* System::from_unique_id(u32 unique_id)
+EffectSystem* EffectSystem::from_unique_id(u32 unique_id)
 {
-    dPa_c::level_c::emitter_c* emitter = g_particle_control->m_level.get(unique_id);
+    dPa_c::level_c::LevelEmitter* emitter = g_particle_control->m_level.find_emitter(unique_id);
     return emitter->m_emitter;
 }
 
-int System::New(
+int EffectSystem::New(
         u32 unique_id,
         u32 definition_id,
         fx32 x,
@@ -204,18 +204,18 @@ int System::New(
         dPa_c::level_c::callback_c* callback
 )
 {
-    dPa_c::level_c::emitter_c* found;
+    dPa_c::level_c::LevelEmitter* found;
     dPa_c::level_c* level;
-    dPa_c::level_c::emitter_c* emitter;
-    Vector3 pos;
+    dPa_c::level_c::LevelEmitter* emitter;
+    FxVec3 pos;
     pos.x = x >> 3;
     level = &g_particle_control->m_level;
     pos.y = y >> 3;
     pos.z = (z >> 1) >> 2;
-    found = level->get(unique_id);
+    found = level->find_emitter(unique_id);
     emitter = found;
     if (emitter) {
-        System* system;
+        EffectSystem* system;
         dPa_c::level_c::callback_c* entry_callback;
         emitter->m_status = 1;
         system = emitter->m_emitter;
@@ -229,7 +229,7 @@ int System::New(
         }
         entry_callback = emitter->m_callback;
         if (entry_callback != 0) {
-            entry_callback->SpawnParticles(*system);
+            entry_callback->emit_particles(*system);
         }
         return emitter->m_id;
     }
@@ -237,37 +237,37 @@ int System::New(
 }
 }
 
-namespace Particle {
-u32 System::new_check_water(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
+namespace ParticleFx {
+u32 EffectSystem::new_check_water(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
 {
     return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_check_water_callback);
 }
 
-u32 System::new_check_water_ripple(
+u32 EffectSystem::new_check_water_ripple(
         u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir
 )
 {
     return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_check_water_ripple_callback);
 }
 
-u32 System::new_fit_water(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
+u32 EffectSystem::new_fit_water(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
 {
     return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_fit_water_callback);
 }
 
-u32 System::new_fit_water_raised(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
+u32 EffectSystem::new_fit_water_raised(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
 {
     return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_fit_water_raised_callback);
 }
 
-u32 System::new_check_yogan(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
+u32 EffectSystem::new_check_yogan(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
 {
     return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_check_yogan_callback);
 }
 }
 
-namespace Particle {
-u32 System::new_weather(
+namespace ParticleFx {
+u32 EffectSystem::new_weather(
         u32 unique_id,
         u32 effect_id,
         fx32 x,
@@ -282,14 +282,14 @@ u32 System::new_weather(
     return New(unique_id, effect_id, x, y, z, dir, callback);
 }
 
-u32 System::new_clean_particle(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
+u32 EffectSystem::new_clean_particle(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
 {
     return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_clean_particle_callback);
 }
 
 void running_sliding_dust_at(fx32 x, fx32 y, fx32 z)
 {
-    g_particle_control->m_running_sliding_dust_system_id = System::New(
+    g_particle_control->m_running_sliding_dust_system_id = EffectSystem::New(
             g_particle_control->m_running_sliding_dust_system_id,
             PTCL_RUNNING_DUST,
             x,
@@ -301,10 +301,10 @@ void running_sliding_dust_at(fx32 x, fx32 y, fx32 z)
 }
 }
 
-namespace Particle {
+namespace ParticleFx {
 void mega_running_sliding_dust_at(fx32 x, fx32 y, fx32 z)
 {
-    g_particle_control->m_mega_running_sliding_dust_system_id = System::New(
+    g_particle_control->m_mega_running_sliding_dust_system_id = EffectSystem::New(
             g_particle_control->m_mega_running_sliding_dust_system_id,
             PTCL_MEGA_RUNNING_DUST,
             x,
@@ -316,8 +316,8 @@ void mega_running_sliding_dust_at(fx32 x, fx32 y, fx32 z)
 }
 }
 
-namespace Particle {
-void System::new_big_splash(fx32 x, fx32 y, fx32 z)
+namespace ParticleFx {
+void EffectSystem::new_big_splash(fx32 x, fx32 y, fx32 z)
 {
     g_particle_control->m_big_splash_system_id
             = New(g_particle_control->m_big_splash_system_id,
@@ -330,8 +330,8 @@ void System::new_big_splash(fx32 x, fx32 y, fx32 z)
 }
 }
 
-namespace Particle {
-u32 System::new_splash(fx32 x, fx32 y, fx32 z)
+namespace ParticleFx {
+u32 EffectSystem::new_splash(fx32 x, fx32 y, fx32 z)
 {
     dPa_c* particle = g_particle_control;
     u32 result = New(particle->m_splash_system_id, PTCL_SPLASH, x, y, z, 0, &particle->m_big_splash_callback);
@@ -339,7 +339,7 @@ u32 System::new_splash(fx32 x, fx32 y, fx32 z)
     return result;
 }
 
-u32 System::new_bubble(fx32 x, fx32 y, fx32 z)
+u32 EffectSystem::new_bubble(fx32 x, fx32 y, fx32 z)
 {
     dPa_c* particle = g_particle_control;
     u32 result = New(particle->m_bubble_system_id, PTCL_BUBBLE, x, y, z, 0, &particle->m_bubble_callback);
@@ -348,8 +348,8 @@ u32 System::new_bubble(fx32 x, fx32 y, fx32 z)
 }
 }
 
-namespace Particle {
-u32 System::new_ripple(fx32 x, fx32 y, fx32 z)
+namespace ParticleFx {
+u32 EffectSystem::new_ripple(fx32 x, fx32 y, fx32 z)
 {
     dPa_c* particle = g_particle_control;
     u32 result = New(particle->m_ripple_system_id, PTCL_RIPPLE, x, y, z, 0, &particle->m_ripple_callback);
@@ -358,8 +358,8 @@ u32 System::new_ripple(fx32 x, fx32 y, fx32 z)
 }
 }
 
-namespace Particle {
-u32 System::new_red_flame(fx32 x, fx32 y, fx32 z)
+namespace ParticleFx {
+u32 EffectSystem::new_red_flame(fx32 x, fx32 y, fx32 z)
 {
     dPa_c* particle = g_particle_control;
     u32 result = New(
@@ -369,7 +369,7 @@ u32 System::new_red_flame(fx32 x, fx32 y, fx32 z)
     return result;
 }
 
-u32 System::new_blue_flame(fx32 x, fx32 y, fx32 z)
+u32 EffectSystem::new_blue_flame(fx32 x, fx32 y, fx32 z)
 {
     dPa_c* particle = g_particle_control;
     u32 result = New(
@@ -379,7 +379,7 @@ u32 System::new_blue_flame(fx32 x, fx32 y, fx32 z)
     return result;
 }
 
-void System::new_flamethrower_red_a(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity)
+void EffectSystem::new_flamethrower_red_a(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity)
 {
     g_particle_control->m_flamethrower_red_a_callback.scale = scale;
     g_particle_control->m_flamethrower_red_a_callback.velocity = velocity;
@@ -393,7 +393,7 @@ void System::new_flamethrower_red_a(fx32 x, fx32 y, fx32 z, s16 scale, s16 veloc
                   &g_particle_control->m_flamethrower_red_a_callback);
 }
 
-void System::new_flamethrower_red_b(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity)
+void EffectSystem::new_flamethrower_red_b(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity)
 {
     g_particle_control->m_flamethrower_red_b_callback.scale = scale;
     g_particle_control->m_flamethrower_red_b_callback.velocity = velocity;
@@ -407,7 +407,7 @@ void System::new_flamethrower_red_b(fx32 x, fx32 y, fx32 z, s16 scale, s16 veloc
                   &g_particle_control->m_flamethrower_red_b_callback);
 }
 
-void System::new_flamethrower_blue_a(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity)
+void EffectSystem::new_flamethrower_blue_a(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity)
 {
     g_particle_control->m_flamethrower_blue_a_callback.scale = scale;
     g_particle_control->m_flamethrower_blue_a_callback.velocity = velocity;
@@ -421,7 +421,7 @@ void System::new_flamethrower_blue_a(fx32 x, fx32 y, fx32 z, s16 scale, s16 velo
                   &g_particle_control->m_flamethrower_blue_a_callback);
 }
 
-void System::new_flamethrower_blue_b(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity)
+void EffectSystem::new_flamethrower_blue_b(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity)
 {
     g_particle_control->m_flamethrower_blue_b_callback.scale = scale;
     g_particle_control->m_flamethrower_blue_b_callback.velocity = velocity;
@@ -436,7 +436,7 @@ void System::new_flamethrower_blue_b(fx32 x, fx32 y, fx32 z, s16 scale, s16 velo
 }
 }
 
-namespace Particle {
+namespace ParticleFx {
 void set_self_destruct_flag(u32 definition_id)
 {
     g_particle_control->m_manager->m_definitions[definition_id].data->flags |= SPL_FLAG_SELF_DESTRUCT;

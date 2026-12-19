@@ -7,7 +7,7 @@ struct Desc;
 struct ElemA;
 struct ElemB;
 
-struct RuntimeModel {
+struct LiveModel {
     Desc* f0;
     ElemA* f4;
     ElemB* f8;

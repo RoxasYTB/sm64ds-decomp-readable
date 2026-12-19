@@ -18,8 +18,8 @@ enum DaKpa2BgCAssetId {
 
 struct CLPSBlock;
 
-extern ModelFile da_kpa2_bg_c_model_file;
-extern ClsnFile da_kpa2_bg_c_clsn_file;
+extern ModelFileRef da_kpa2_bg_c_model_file;
+extern CollisionFileRef da_kpa2_bg_c_clsn_file;
 extern CLPSBlock s_kpa2_bg_clps;
 
 int sound_play_if_not_active(int handle, int a, int b, short c);
@@ -43,7 +43,7 @@ void daKpa2Bg_c::update_clsn_matrix()
 
 void daKpa2Bg_c::update_model_matrix()
 {
-    Vector3 pos;
+    FxVec3 pos;
     vec3_asr(&pos, &m_pos, KPA2_BG_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, pos.x, pos.y, pos.z);
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle.x);
@@ -90,7 +90,7 @@ int daKpa2Bg_c::init_resources()
             *(&s_kpa2_bg_clps)
     );
     m_moving_mesh_collider2.set_before_clsn_callback(&dBgW::update_pos_and_angs);
-    m_moving_mesh_collider2.Enable(this);
+    m_moving_mesh_collider2.enable_for(this);
     m_angle_x_speed = 0;
     m_angle_y_speed = 0;
     m_angle_z_speed = 0;
@@ -106,5 +106,5 @@ daKpa2Bg_c* da_kpa2_bg_c_class_init(void)
 extern "C" SpawnInfo<daKpa2Bg_c> g_profile_koopa2_bg
         = { da_kpa2_bg_c_class_init, 0x00a6, 0x0091, 0, 0, 0x01388000, 0x01388000, 0x01388000 };
 
-ModelFile da_kpa2_bg_c_model_file(ASSET_KB2_STAGE_BMD);
-ClsnFile da_kpa2_bg_c_clsn_file(ASSET_KB2_STAGE_KCL);
+ModelFileRef da_kpa2_bg_c_model_file(ASSET_KB2_STAGE_BMD);
+CollisionFileRef da_kpa2_bg_c_clsn_file(ASSET_KB2_STAGE_KCL);

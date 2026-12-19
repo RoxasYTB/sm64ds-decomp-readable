@@ -7,7 +7,7 @@
 
 void settings_update_cursor(void)
 {
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     if (work->item_views[BUTTON_SETTINGS_OK]->item->state->current_state != 0)
         return;
     switch (work->chosen_item_id) {
@@ -30,10 +30,10 @@ void settings_update_cursor(void)
             return;
 
         if ((unsigned int)(val - BUTTON_SOUND_PREVIOUS) <= 1) {
-            Ov007MenuState* menu_state = cursor_get_state();
+            MenuMenuState* menu_state = cursor_get_state();
             menu_state->requested_state = BUTTON_SOUND_MODE;
         } else {
-            Ov007MenuState* menu_state = cursor_get_state();
+            MenuMenuState* menu_state = cursor_get_state();
             menu_state->requested_state = val;
         }
     }

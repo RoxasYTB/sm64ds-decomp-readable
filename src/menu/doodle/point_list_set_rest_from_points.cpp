@@ -2,7 +2,7 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/doodle/doodle.h"
 
-void point_list_set_rest_from_points(Ov007PointList* list, VecFx32* rest)
+void point_list_set_rest_from_points(MenuPointList* list, VecFx32* rest)
 {
     int n;
     int cnt;
@@ -25,7 +25,7 @@ void point_list_set_rest_from_points(Ov007PointList* list, VecFx32* rest)
                 return;
             do {
                 int j = (i < list->count - 1) ? i + 1 : 0;
-                Ov007Link* link = list->links[i];
+                MenuLink* link = list->links[i];
                 VEC_Subtract(&rest[i], &rest[j], &link->dir);
                 link->length = VEC_Mag(&link->dir);
                 i++;

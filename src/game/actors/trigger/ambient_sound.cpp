@@ -81,7 +81,7 @@ int daSetSE_c::behavior()
             return 1;
     }
 
-    m_sound_handle = Sound::play_long(
+    m_sound_handle = Audio::play_long(
             m_sound_handle, NCS_SEQARC_SCENE, s_set_se_sound_ids[param1], m_cam_space_pos, 0
     );
     return 1;

@@ -4,22 +4,22 @@
 #include "engine/math/vector_2d.h"
 
 struct dScMgSmartball_c;
-struct Vector2;
+struct FxVec2;
 
 struct cMgSmartball_object_c {
     virtual void save_snapshot();
-    virtual void Update();
+    virtual void refresh_frame();
     virtual void restore_initial();
 
-    int point_in_triangle(Vector2* p, Vector2* q0, Vector2* q1, Vector2* q2);
-    void set_vel(Vector2* v);
+    int point_in_triangle(FxVec2* p, FxVec2* q0, FxVec2* q1, FxVec2* q2);
+    void set_vel(FxVec2* v);
 
     dScMgSmartball_c* mp_manager;
 
-    Vector2 m_current;
-    Vector2 m_snapshot;
-    Vector2 m_initial;
-    Vector2 m_vel;
+    FxVec2 m_current;
+    FxVec2 m_snapshot;
+    FxVec2 m_initial;
+    FxVec2 m_vel;
 
     s32 m_radius;
 
@@ -27,7 +27,7 @@ struct cMgSmartball_object_c {
 
     u8 m_is_active;
 
-    cMgSmartball_object_c(dScMgSmartball_c* manager, int index, Vector2 pos);
+    cMgSmartball_object_c(dScMgSmartball_c* manager, int index, FxVec2 pos);
     ~cMgSmartball_object_c()
     { }
 };

@@ -20,6 +20,6 @@ struct daECreate_c : dActor_c {
 
 typedef char EnemySpawnerSizeMustBe0xe0[sizeof(daECreate_c) == 0xe0 ? 1 : -1];
 
-typedef daECreate_c EnemySpawner;
+typedef daECreate_c EnemySpawnTrigger;
 
 #endif

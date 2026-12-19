@@ -2,7 +2,7 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-void point_list_destroy(Ov007PointList* point_list)
+void point_list_destroy(MenuPointList* point_list)
 {
     int i;
     if (point_list->flags & POINTLIST_OWNS_POINTS) {

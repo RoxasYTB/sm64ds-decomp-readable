@@ -127,7 +127,7 @@ enum DABtnAssetId {
 #define BTN_SMALL_BODY_TILT 0x90
 #define BTN_APPROACH_DIST 80
 
-namespace Sound {
+namespace Audio {
 void load_and_set_music_layer3(unsigned int);
 void stop_loaded_music_layer3(void);
 }
@@ -135,15 +135,15 @@ void stop_loaded_music_layer3(void);
 struct CLPSBlock;
 
 extern "C" {
-void btn_get_body_center(Vector3* out, daBtn_c* self);
+void btn_get_body_center(FxVec3* out, daBtn_c* self);
 }
 
 int is_star_collected_in_cur_level(int a);
 extern "C" void sound_set_range0(void);
 void sound_set_range3(void);
-void play_bank3_sound_at_position(unsigned int a, const Vector3* p);
+void play_bank3_sound_at_position(unsigned int a, const FxVec3* p);
 extern "C" {
-int AngleDiff(int, int);
+int angle_delta(int, int);
 }
 
 extern "C" {
@@ -163,28 +163,28 @@ extern CLPSBlock s_btn_clps;
 extern const int s_walk_speed_by_kind[2] = { 0x00003000, 0x00002000 };
 extern const int s_fall_speed_by_kind[2] = { 0x00028000, 0x00046000 };
 
-ModelFile g_battan_model_file(ASSET_BATTAN_BMD);
-ModelFile g_battan_king_model_file(ASSET_BATTAN_KING_BMD);
-TexSeqFile g_battan_king_texture_sequence_file(ASSET_BATTAN_KING_BTP);
-AnimFile g_battan_attack01_animation_file(ASSET_BATTAN_ATTACK01_BCA);
-AnimFile g_battan_attack02_animation_file(ASSET_BATTAN_ATTACK02_BCA);
-AnimFile g_battan_recover_animation_file(ASSET_BATTAN_RECOVER_BCA);
-AnimFile g_battan_walk_animation_file(ASSET_BATTAN_WALK_BCA);
-AnimFile g_battan_walkstart_animation_file(ASSET_BATTAN_WALKSTART_BCA);
-AnimFile g_battan_king_attack01_animation_file(ASSET_BATTAN_KING_ATTACK01_BCA);
-AnimFile g_battan_king_attack02_animation_file(ASSET_BATTAN_KING_ATTACK02_BCA);
-AnimFile g_battan_king_recover_animation_file(ASSET_BATTAN_KING_RECOVER_BCA);
-AnimFile g_battan_king_walk_animation_file(ASSET_BATTAN_KING_WALK_BCA);
-AnimFile g_battan_king_walkstart_animation_file(ASSET_BATTAN_KING_WALKSTART_BCA);
-AnimFile g_battan_king_damage_animation_file(ASSET_BATTAN_KING_DAMAGE_BCA);
-ClsnFile g_battan_collision_file(ASSET_BATTAN_KCL);
-ClsnFile g_battan_king_collision_file(ASSET_BATTAN_KING_KCL);
+ModelFileRef g_battan_model_file(ASSET_BATTAN_BMD);
+ModelFileRef g_battan_king_model_file(ASSET_BATTAN_KING_BMD);
+TexPatternFileRef g_battan_king_texture_sequence_file(ASSET_BATTAN_KING_BTP);
+AnimationFileRef g_battan_attack01_animation_file(ASSET_BATTAN_ATTACK01_BCA);
+AnimationFileRef g_battan_attack02_animation_file(ASSET_BATTAN_ATTACK02_BCA);
+AnimationFileRef g_battan_recover_animation_file(ASSET_BATTAN_RECOVER_BCA);
+AnimationFileRef g_battan_walk_animation_file(ASSET_BATTAN_WALK_BCA);
+AnimationFileRef g_battan_walkstart_animation_file(ASSET_BATTAN_WALKSTART_BCA);
+AnimationFileRef g_battan_king_attack01_animation_file(ASSET_BATTAN_KING_ATTACK01_BCA);
+AnimationFileRef g_battan_king_attack02_animation_file(ASSET_BATTAN_KING_ATTACK02_BCA);
+AnimationFileRef g_battan_king_recover_animation_file(ASSET_BATTAN_KING_RECOVER_BCA);
+AnimationFileRef g_battan_king_walk_animation_file(ASSET_BATTAN_KING_WALK_BCA);
+AnimationFileRef g_battan_king_walkstart_animation_file(ASSET_BATTAN_KING_WALKSTART_BCA);
+AnimationFileRef g_battan_king_damage_animation_file(ASSET_BATTAN_KING_DAMAGE_BCA);
+CollisionFileRef g_battan_collision_file(ASSET_BATTAN_KCL);
+CollisionFileRef g_battan_king_collision_file(ASSET_BATTAN_KING_KCL);
 
-extern AnimFile* const s_battan_animation_files[5] = {
+extern AnimationFileRef* const s_battan_animation_files[5] = {
     &g_battan_attack01_animation_file, &g_battan_attack02_animation_file,  &g_battan_recover_animation_file,
     &g_battan_walk_animation_file,     &g_battan_walkstart_animation_file,
 };
-extern AnimFile* const s_battan_king_animation_files[6] = {
+extern AnimationFileRef* const s_battan_king_animation_files[6] = {
     &g_battan_king_attack01_animation_file,  &g_battan_king_attack02_animation_file,
     &g_battan_king_recover_animation_file,   &g_battan_king_walk_animation_file,
     &g_battan_king_walkstart_animation_file, &g_battan_king_damage_animation_file,
@@ -198,7 +198,7 @@ CLPSBlock s_battan_clps_block = {
       CLPS_UNUSED_ENTRY,
       CLPS_UNUSED_ENTRY },
 };
-ClsnFile* s_btn_collision_files[2] = {
+CollisionFileRef* s_btn_collision_files[2] = {
     &g_battan_collision_file,
     &g_battan_king_collision_file,
 };
@@ -226,7 +226,7 @@ daBtn_c::state_func s_btn_states[12] = {
 };
 
 namespace vecret {
-extern "C" Vector3 btn_get_body_center(void* thiz);
+extern "C" FxVec3 btn_get_body_center(void* thiz);
 }
 
 daBtn_c* da_btn_c_class_init_batan()
@@ -324,7 +324,7 @@ int daBtn_c::init_resources()
     m_moving_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
 
     {
-        Vector3 depth_dir;
+        FxVec3 depth_dir;
         depth_dir.x = 0;
         depth_dir.y = 0;
         depth_dir.z = FX32_ONE;
@@ -458,7 +458,7 @@ int daBtn_c::render()
     if (m_should_render == 0)
         return 1;
     if (m_is_king != 0)
-        m_texture_sequence.Update(m_anm_model.data);
+        m_texture_sequence.refresh_frame(m_anm_model.data);
     m_anm_model.render(0);
     return 1;
 }
@@ -484,7 +484,7 @@ int daBtn_c::cleanup_resources()
 
 void daBtn_c::update_waiting()
 {
-    Vector3 pos;
+    FxVec3 pos;
 
     if (m_anm_model.finished() != 0) {
         m_anm_model.set_anim(
@@ -536,7 +536,7 @@ void daBtn_c::update_waiting()
                     pos.y = y;
                     if (m_players[m_nearest_player]->show_message(*this, BTN_MSG_INTRO, &pos, 0, 0) != 0) {
                         m_sub_state++;
-                        Message::prepare_talk();
+                        DialogMessage::prepare_talk();
                         play_bank3_sound_at(NCS_SE_SCT_BTK_VOICE, &m_cam_space_pos);
                     }
                 }
@@ -548,9 +548,9 @@ void daBtn_c::update_waiting()
                 break;
             case INTRO_STEP_WAIT_MSG_CLOSE:
                 if (g_msg_box_open == 0) {
-                    Sound::load_and_set_music_layer3(NCS_BGM_BOSS);
+                    Audio::load_and_set_music_layer3(NCS_BGM_BOSS);
                     sound_set_range3();
-                    Message::end_talk();
+                    DialogMessage::end_talk();
                     m_sub_state++;
                 }
                 break;
@@ -592,7 +592,7 @@ void daBtn_c::update_walking()
     int king;
     u8 idx;
     unsigned int q;
-    AnimFile* walk;
+    AnimationFileRef* walk;
     BCAFile* cur;
     void* want;
     int lim;
@@ -731,10 +731,10 @@ void daBtn_c::update_king_walking()
         s16 t;
         void* anim;
         int five_value;
-        AnimFile* const* tab;
+        AnimationFileRef* const* tab;
         dExtAnmModel_c* ma;
 
-        Sound::stop_loaded_music_layer3();
+        Audio::stop_loaded_music_layer3();
         sound_set_range0();
         m_state = STATE_WAITING;
         m_pos.x = m_spawn_pos.x;
@@ -765,14 +765,14 @@ void daBtn_c::update_king_walking()
 void daBtn_c::play_sfx_from_pound_animation()
 {
     unsigned int frame;
-    Vector3 v[2];
+    FxVec3 v[2];
     s16 t;
     s32 px, pz;
 
     {
         unsigned int q;
         u8 i;
-        AnimFile* e;
+        AnimationFileRef* e;
         BCAFile* cur;
         void* want;
         i = m_is_king;
@@ -825,7 +825,7 @@ void daBtn_c::play_sfx_from_pound_animation()
             v[0].x = px + sn * BTN_LANDING_DUST_DIST;
             v[0].z = pz + cs * BTN_LANDING_DUST_DIST;
         }
-        Particle::System::new_simple(PTCL_LANDING_DUST, v[0].x, v[0].y, v[0].z);
+        ParticleFx::EffectSystem::new_simple(PTCL_LANDING_DUST, v[0].x, v[0].y, v[0].z);
     } else {
         m_step_played = 0;
     }
@@ -875,9 +875,9 @@ void daBtn_c::update_falling_on_face()
 
 void daBtn_c::update_slamming_down()
 {
-    Vector3 v;
-    Vector3 a;
-    Vector3 b;
+    FxVec3 v;
+    FxVec3 a;
+    FxVec3 b;
     if (m_sub_state)
         return;
     if (!m_with_mesh_clsn.is_on_ground())
@@ -897,7 +897,7 @@ void daBtn_c::update_slamming_down()
     v.z = m_pos.z;
     earthquake(v, FX32_CONST(2000));
     m_state = STATE_GETTING_UP;
-    m_moving_mesh_collider.set_stood_on_callback(daBtn_c::StoodOnCallback);
+    m_moving_mesh_collider.set_stood_on_callback(daBtn_c::on_stood_upon);
     if (m_is_king != 0) {
         btn_get_body_center(&a, this);
         spawn_boss_landing_dust(&a, 0);
@@ -908,7 +908,7 @@ void daBtn_c::update_slamming_down()
 }
 
 #pragma long_calls on
-void daBtn_c::StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other)
+void daBtn_c::on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other)
 {
     static_cast<daBtn_c*>(owner)->on_stood_on(other);
 }
@@ -921,8 +921,8 @@ static inline int is_player_actor(dActor_c* actor)
 
 void daBtn_c::on_stood_on(dActor_c* other)
 {
-    Vector3 v1, v2;
-    Vector3 w1, w2;
+    FxVec3 v1, v2;
+    FxVec3 w1, w2;
     if (!is_player_actor(other))
         return;
     m_touched = 1;
@@ -940,7 +940,7 @@ void daBtn_c::on_stood_on(dActor_c* other)
     if (m_is_king == 0) {
         if (dec_if_above0_byte(&m_coins_left) == 0)
             return;
-        const Vector3& p = other->m_pos;
+        const FxVec3& p = other->m_pos;
         v1 = p;
         w1 = v1;
         spawn_coins(w1, 1, FX32_CONST(8), 0);
@@ -951,7 +951,7 @@ void daBtn_c::on_stood_on(dActor_c* other)
         u32 t = m_state;
         if (t - 1 > 1)
             return;
-        const Vector3& p = other->m_pos;
+        const FxVec3& p = other->m_pos;
         v2 = p;
         if (v2.y - m_pos.y < FX32_CONST(700))
             return;
@@ -975,7 +975,7 @@ void daBtn_c::king_on_ground()
             play_bank3_sound_at_position(NCS_SE_SCT_BTK_DOWN, &m_cam_space_pos);
             {
                 s32* p = &m_pounder->m_pos.x;
-                Particle::System::new_simple(PTCL_WHOMP_POUNDED, p[0], p[1], p[2]);
+                ParticleFx::EffectSystem::new_simple(PTCL_WHOMP_POUNDED, p[0], p[1], p[2]);
             }
             if (m_hit_points == 0) {
                 m_anm_model.set_anim(
@@ -1010,10 +1010,10 @@ void daBtn_c::king_on_ground()
     }
 }
 
-void daBtn_c::OnGround()
+void daBtn_c::touch_ground()
 {
-    Vector3 v1;
-    Vector3 w1;
+    FxVec3 v1;
+    FxVec3 w1;
     m_anm_model.advance();
     if (m_sub_state == LIE_STEP_IDLE) {
         if (m_touched != 0) {
@@ -1057,7 +1057,7 @@ void daBtn_c::update_getting_up()
         if (m_is_king != 0)
             king_on_ground();
         else
-            OnGround();
+            touch_ground();
 
         {
             int lim = m_is_king * BTN_KING_EXTRA_LIE_FRAMES + BTN_LIE_FRAMES;
@@ -1184,12 +1184,12 @@ void daBtn_c::update_turning_back()
 
 void daBtn_c::update_defeated()
 {
-    Vector3 pos;
-    Vector3 star_pos;
-    Vector3 v;
-    Vector3 v2;
-    Vector3 dp;
-    Vector3 dp2;
+    FxVec3 pos;
+    FxVec3 star_pos;
+    FxVec3 v;
+    FxVec3 v2;
+    FxVec3 dp;
+    FxVec3 dp2;
 
     if (m_is_king != 0) {
         switch (m_sub_state) {
@@ -1223,13 +1223,13 @@ void daBtn_c::update_defeated()
                 star_pos = m_pos;
                 star_pos.y += FX32_CONST(100);
                 play_bank3_sound_at(NCS_SE_SCT_BTN_PRESS, &m_cam_space_pos);
-                Sound::stop_loaded_music_layer3();
+                Audio::stop_loaded_music_layer3();
                 sound_set_range0();
                 btn_get_body_center(&v, this);
                 v.y += FX32_CONST(80);
                 dp = v;
                 triple_poof_dust_at(dp);
-                Particle::System::new_simple(PTCL_WHOMP_KING_DEFEAT, v.x, v.y, v.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_WHOMP_KING_DEFEAT, v.x, v.y, v.z);
                 m_should_render = 0;
                 untrack_and_spawn_star(m_track_star_id, mStarID, star_pos, BTN_STAR_SPAWN_HOW);
                 if (m_moving_mesh_collider.is_enabled() != 0)
@@ -1243,7 +1243,7 @@ void daBtn_c::update_defeated()
         v2.y += FX32_CONST(40);
         dp2 = v2;
         poof_dust_at(dp2);
-        Particle::System::new_simple(PTCL_WHOMP_DEFEAT, v2.x, v2.y, v2.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_WHOMP_DEFEAT, v2.x, v2.y, v2.z);
         mark_for_destruction();
     }
 }
@@ -1303,7 +1303,7 @@ void daBtn_c::update_knocked_over()
 
 int daBtn_c::is_clsn_out_of_range(int range)
 {
-    Vector3 v;
+    FxVec3 v;
     daPly_c* player;
     int dist;
     int y;
@@ -1316,7 +1316,7 @@ int daBtn_c::is_clsn_out_of_range(int range)
 
     if (m_is_king != 0 && m_state != STATE_WAITING) {
         if (!m_moving_mesh_collider.is_enabled())
-            m_moving_mesh_collider.Enable(this);
+            m_moving_mesh_collider.enable_for(this);
         return 0;
     }
 
@@ -1339,18 +1339,18 @@ int daBtn_c::is_clsn_out_of_range(int range)
     }
 
     if (!m_moving_mesh_collider.is_enabled())
-        m_moving_mesh_collider.Enable(this);
+        m_moving_mesh_collider.enable_for(this);
     return 0;
 }
 
 void daBtn_c::update_model_and_shadow()
 {
-    Vector3 pos;
-    Vector3 asr;
+    FxVec3 pos;
+    FxVec3 asr;
     int shadow_rad;
     int tilt_sin;
     int lean;
-    ModelBone* bone;
+    ModelJoint* bone;
 
     matrix4_x3_from_rotation_xyz_ext(&m_anm_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
 
@@ -1456,7 +1456,7 @@ void daBtn_c::track_nearest_players()
     int dist;
     int i;
     s16 angle;
-    Vector3 v;
+    FxVec3 v;
 
     m_target_angle = m_prev_angle.y;
     min_angle = m_prev_angle.y;
@@ -1464,7 +1464,7 @@ void daBtn_c::track_nearest_players()
     min_dist = BTN_DIST_NONE;
     for (i = 0; i < BTN_NUM_PLAYERS; i++) {
         daPly_c* player = m_players[i];
-        const Vector3* p;
+        const FxVec3* p;
         if (player == 0)
             continue;
         p = &player->m_pos;
@@ -1498,21 +1498,21 @@ void daBtn_c::on_hit_by_mega_char(daPly_c& player)
         return;
     player.inc_mega_kill_count();
     play_bank3_sound_at_position(NCS_SE_SCT_HIT_LARGE, &m_cam_space_pos);
-    Vector3 pos;
+    FxVec3 pos;
     btn_get_body_center(&pos, this);
-    Vector3 dust;
+    FxVec3 dust;
     pos.y = pos.y + FX32_CONST(40);
     dust.x = pos.x;
     dust.y = pos.y;
     dust.z = pos.z;
     poof_dust_at(dust);
-    Particle::System::new_simple(PTCL_WHOMP_DEFEAT, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_WHOMP_DEFEAT, pos.x, pos.y, pos.z);
     mark_for_destruction();
     if (m_moving_mesh_collider.is_enabled() != 0)
         m_moving_mesh_collider.disable();
 }
 
-extern "C" void btn_get_body_center(Vector3* out, daBtn_c* self)
+extern "C" void btn_get_body_center(FxVec3* out, daBtn_c* self)
 {
     out->x = self->m_pos.x;
     out->y = self->m_pos.y;
@@ -1549,7 +1549,7 @@ int daBtn_c::push_nearest_player()
     v[2] = p[2];
     if (v[1] > m_pos.y)
         return 0;
-    dist = ::vec3_horz_dist((const ::Vector3*)v, &m_pos);
+    dist = ::vec3_horz_dist((const ::FxVec3*)v, &m_pos);
     a0 = m_angle.y;
     a1 = m_body_yaw;
     a2 = m_target_angle;
@@ -1597,14 +1597,14 @@ s32 daBtn_c::on_aimed_at_with_egg()
     return FX_CosIdx(idx) * BTN_SMALL_BODY_TILT + FX32_CONST(36);
 }
 
-Vector3 daBtn_c::on_aimed_at_with_egg_return_vec()
+FxVec3 daBtn_c::on_aimed_at_with_egg_return_vec()
 {
     return vecret::btn_get_body_center(this);
 }
 
 int daBtn_c::enable_clsn_near_egg()
 {
-    Vector3 v;
+    FxVec3 v;
 
     if (m_should_render == 0)
         return 0;
@@ -1618,7 +1618,7 @@ int daBtn_c::enable_clsn_near_egg()
         int dist = ::vec3_dist(&v, &closest->m_pos);
         if (dist < (m_clip_radius << 3)) {
             if (!m_moving_mesh_collider.is_enabled())
-                m_moving_mesh_collider.Enable(this);
+                m_moving_mesh_collider.enable_for(this);
             return 1;
         }
     }
@@ -1632,7 +1632,7 @@ inline s32 daBtn_c::get_state() const
 
 void daBtn_c::on_hit_by_egg(dActor_c* other)
 {
-    Vector3 v;
+    FxVec3 v;
     s16 sinv, cosv;
     int ang;
 
@@ -1650,7 +1650,7 @@ void daBtn_c::on_hit_by_egg(dActor_c* other)
 
     ang = ::vec3_horz_angle(&m_pos, &v);
 
-    if (AngleDiff(ang, (s16)(m_angle.y + m_body_yaw)) < DEG(84.375)) {
+    if (angle_delta(ang, (s16)(m_angle.y + m_body_yaw)) < DEG(84.375)) {
         int r1 = m_state;
         if (!(r1 == STATE_WALKING || r1 == STATE_KING_WALKING || r1 == STATE_TURNING_BACK
               || r1 == STATE_WOBBLING)) {
@@ -1673,7 +1673,7 @@ void daBtn_c::on_hit_by_egg(dActor_c* other)
         return;
     }
 
-    if (AngleDiff(ang, (s16)(m_angle.y + m_body_yaw)) <= DEG(95.625))
+    if (angle_delta(ang, (s16)(m_angle.y + m_body_yaw)) <= DEG(95.625))
         return;
 
     {
@@ -1693,7 +1693,7 @@ void daBtn_c::on_hit_by_egg(dActor_c* other)
             m_saved_sub_state = m_sub_state;
         }
         {
-            Vector3 pos;
+            FxVec3 pos;
             int* q = &other->m_pos.x;
             pos.x = q[0];
             pos.y = q[1];

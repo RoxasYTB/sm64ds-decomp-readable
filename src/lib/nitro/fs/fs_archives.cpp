@@ -12,8 +12,8 @@
 extern "C" {
 #define ALIGN_BYTE(n, a) (((u32)(n) + (a) - 1) & ~((a) - 1))
 
-extern u8 arc_list[];
-extern FSDirPos current_dir_pos;
+extern u8 s_archive_list[];
+extern FSDirPos s_current_dir_pos;
 
 int FSi_TranslateCommand(FSFile* p_file, int command);
 void FSi_ReleaseCommand(FSFile* p_file, int ret);
@@ -131,7 +131,7 @@ FSArchive* FS_FindArchive(const char* name, int name_len)
 {
     u32 pack = FSi_GetPackedName(name, name_len);
     OSIntrMode bak_psr = OS_DisableInterrupts();
-    FSArchive* p_arc = *(FSArchive**)arc_list;
+    FSArchive* p_arc = *(FSArchive**)s_archive_list;
     while (p_arc != 0 && p_arc->name.pack != pack) {
         p_arc = p_arc->next;
     }
@@ -290,13 +290,13 @@ int FS_RegisterArchiveName(FSArchive* p_arc, const char* name, int name_len)
     int ret = 0;
     OSIntrMode bak_psr = OS_DisableInterrupts();
     if (!FS_FindArchive(name, name_len)) {
-        FSArchive* p_tail = *(FSArchive**)arc_list;
+        FSArchive* p_tail = *(FSArchive**)s_archive_list;
         if (!p_tail) {
-            *(FSArchive**)arc_list = p_arc;
-            current_dir_pos.arc = p_arc;
-            current_dir_pos.pos = 0;
-            current_dir_pos.index = 0;
-            current_dir_pos.own_id = 0;
+            *(FSArchive**)s_archive_list = p_arc;
+            s_current_dir_pos.arc = p_arc;
+            s_current_dir_pos.pos = 0;
+            s_current_dir_pos.index = 0;
+            s_current_dir_pos.own_id = 0;
         } else {
             while (p_tail->next)
                 p_tail = p_tail->next;
@@ -321,11 +321,11 @@ void FS_ReleaseArchiveName(FSArchive* p_arc)
         p_arc->name.pack = 0;
         p_arc->next = p_arc->prev = 0;
         p_arc->flag &= ~FS_ARCHIVE_FLAG_REGISTER;
-        if (current_dir_pos.arc == p_arc) {
-            current_dir_pos.arc = *(FSArchive**)arc_list;
-            current_dir_pos.pos = 0;
-            current_dir_pos.index = 0;
-            current_dir_pos.own_id = 0;
+        if (s_current_dir_pos.arc == p_arc) {
+            s_current_dir_pos.arc = *(FSArchive**)s_archive_list;
+            s_current_dir_pos.pos = 0;
+            s_current_dir_pos.index = 0;
+            s_current_dir_pos.own_id = 0;
         }
         OS_RestoreInterrupts(bak_psr);
     }
@@ -469,4 +469,4 @@ void FS_SetArchiveProc(FSArchive* p_arc, FS_ARCHIVE_PROC_FUNC proc, u32 flags)
 }
 }
 
-u8 arc_list[0x10];
+u8 s_archive_list[0x10];

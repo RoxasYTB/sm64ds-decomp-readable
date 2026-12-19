@@ -6,11 +6,11 @@
 #define PA_SYSTEM_FLAG_4000     0x4000
 #define PA_FIXED_POLYGON_ID     5
 
-bool dPa_c::level_c::emitter_c::entry(
-        u32 id, u32 name_id, Vector3& position, const Vector316f* direction, callback_c* callback
+bool dPa_c::level_c::LevelEmitter::entry(
+        u32 id, u32 name_id, FxVec3& position, const Vector316f* direction, callback_c* callback
 )
 {
-    Particle::SystemDefinition::Data& data = *g_particle_control->m_manager->m_definitions[name_id].data;
+    ParticleFx::EffectSystemDef::PoolData& data = *g_particle_control->m_manager->m_definitions[name_id].data;
     data.flags &= ~PA_SYSTEM_FLAG_4000;
     m_emitter = g_particle_control->m_manager->add_system(name_id, position);
     if (m_emitter == 0)
@@ -23,13 +23,13 @@ bool dPa_c::level_c::emitter_c::entry(
     m_saved_callback_value = data.callbackValue;
     data.callbackValue = 0;
     if (direction != 0) {
-        Particle::System* created_system = m_emitter;
+        ParticleFx::EffectSystem* created_system = m_emitter;
         created_system->direction.x = direction->x;
         created_system->direction.y = direction->y;
         created_system->direction.z = direction->z;
     }
     if (callback != 0)
-        callback->SpawnParticles(*m_emitter);
+        callback->emit_particles(*m_emitter);
     m_id = id;
     m_name_id = name_id;
     m_status = 1;
@@ -39,9 +39,9 @@ bool dPa_c::level_c::emitter_c::entry(
     return true;
 }
 
-void dPa_c::level_c::emitter_c::cleanup()
+void dPa_c::level_c::LevelEmitter::release_all()
 {
-    Particle::SystemDefinition::Data& data = *g_particle_control->m_manager->m_definitions[m_name_id].data;
+    ParticleFx::EffectSystemDef::PoolData& data = *g_particle_control->m_manager->m_definitions[m_name_id].data;
     data.callbackValue = m_saved_callback_value;
     m_emitter->terminate = 1;
     m_id = 0;
@@ -49,7 +49,7 @@ void dPa_c::level_c::emitter_c::cleanup()
 
 dPa_c::level_c::level_c()
 {
-    emitter_c* emitter = m_emitter;
+    LevelEmitter* emitter = m_emitter;
     int i;
     do {
         emitter->m_id = 0;
@@ -61,14 +61,14 @@ dPa_c::level_c::level_c()
         m_table[i] = 0;
 }
 
-static inline int is_requested(const dPa_c::level_c::emitter_c* emitter)
+static inline int is_requested(const dPa_c::level_c::LevelEmitter* emitter)
 {
     return emitter->m_status == 1;
 }
 
-void dPa_c::level_c::execute()
+void dPa_c::level_c::tick_emitters()
 {
-    emitter_c* emitter = m_emitter;
+    LevelEmitter* emitter = m_emitter;
     int i;
     for (i = 0; i < PA_EMITTERS_PER_LEVEL; i++, emitter++) {
         if (emitter->m_id == 0)
@@ -87,9 +87,9 @@ void dPa_c::level_c::execute()
     }
 }
 
-void dPa_c::level_c::cleanup()
+void dPa_c::level_c::release_all()
 {
-    emitter_c* emitter = m_emitter;
+    LevelEmitter* emitter = m_emitter;
     int i;
     for (i = 0; i < PA_EMITTERS_PER_LEVEL; i++, emitter++) {
         if (emitter->m_id != 0) {
@@ -100,11 +100,11 @@ void dPa_c::level_c::cleanup()
     }
 }
 
-dPa_c::level_c::emitter_c* dPa_c::level_c::get(u32 id)
+dPa_c::level_c::LevelEmitter* dPa_c::level_c::find_emitter(u32 id)
 {
     if (id == 0)
         return 0;
-    emitter_c* emitter = m_table[id & PA_BUCKET_MASK];
+    LevelEmitter* emitter = m_table[id & PA_BUCKET_MASK];
     while (emitter) {
         if (id == emitter->m_id)
             return emitter;
@@ -113,7 +113,7 @@ dPa_c::level_c::emitter_c* dPa_c::level_c::get(u32 id)
     return 0;
 }
 
-u32 dPa_c::level_c::entry(u32 name_id, Vector3& position, const Vector316f* direction, callback_c* callback)
+u32 dPa_c::level_c::entry(u32 name_id, FxVec3& position, const Vector316f* direction, callback_c* callback)
 {
     int i;
     for (i = 0; i < PA_EMITTERS_PER_LEVEL; i++) {
@@ -131,10 +131,10 @@ u32 dPa_c::level_c::entry(u32 name_id, Vector3& position, const Vector316f* dire
     return 0;
 }
 
-void dPa_c::level_c::add_table(emitter_c* emitter)
+void dPa_c::level_c::add_table(LevelEmitter* emitter)
 {
     int index = emitter->m_id & PA_BUCKET_MASK;
-    emitter_c* head = m_table[index];
+    LevelEmitter* head = m_table[index];
     if (head == 0) {
         m_table[index] = emitter;
     } else {
@@ -144,15 +144,15 @@ void dPa_c::level_c::add_table(emitter_c* emitter)
     }
 }
 
-void dPa_c::level_c::cut_table(emitter_c* emitter)
+void dPa_c::level_c::cut_table(LevelEmitter* emitter)
 {
-    emitter_c* pre = emitter->m_pre;
-    emitter_c* next = emitter->m_next;
+    LevelEmitter* pre = emitter->m_pre;
+    LevelEmitter* next = emitter->m_next;
     if (pre == 0)
         m_table[emitter->m_id & PA_BUCKET_MASK] = next;
     else
         pre->m_next = next;
     if (next != 0)
         next->m_pre = pre;
-    emitter->cleanup();
+    emitter->release_all();
 }

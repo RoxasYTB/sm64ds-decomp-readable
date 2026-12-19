@@ -19,8 +19,8 @@ enum DAObjBkRotebarAssetId {
 struct KCLFile;
 struct CLPSBlock;
 
-extern ClsnFile g_bk_rotebar_collision_file;
-extern ModelFile g_bk_rotebar_model_file;
+extern CollisionFileRef g_bk_rotebar_collision_file;
+extern ModelFileRef g_bk_rotebar_model_file;
 extern struct CLPSBlock s_obj_bk_rotebar_clps;
 
 daObjBk_Rotebar_c* da_obj_bk_rotebar_c_class_init()
@@ -49,7 +49,7 @@ s32 daObjBk_Rotebar_c::behavior()
         m_prev_angle.y += DEG(1.40625);
         m_angle.y = m_prev_angle.y;
         m_turn_sound
-                = Sound::play_long(m_turn_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, m_cam_space_pos, 0);
+                = Audio::play_long(m_turn_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, m_cam_space_pos, 0);
         if ((m_prev_angle.y & OBJ_BK_ROTEBAR_HALF_TURN_MASK) == 0)
             m_pause_timer = OBJ_BK_ROTEBAR_BEHAVIOR_PAUSE_TIMER_FRAMES;
     }
@@ -78,5 +78,5 @@ s32 daObjBk_Rotebar_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_bk_rotebar_model_file(ASSET_BK_ROTEBAR_BMD);
-ClsnFile g_bk_rotebar_collision_file(ASSET_BK_ROTEBAR_KCL);
+ModelFileRef g_bk_rotebar_model_file(ASSET_BK_ROTEBAR_BMD);
+CollisionFileRef g_bk_rotebar_collision_file(ASSET_BK_ROTEBAR_KCL);

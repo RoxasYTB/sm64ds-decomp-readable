@@ -33,7 +33,7 @@ typedef struct NNSSndSeqPlayer {
     u16 pad3_;
 } NNSSndSeqPlayer;
 
-typedef char NNSSndSeqPlayer_size_must_be_0x44[sizeof(NNSSndSeqPlayer) == 0x44 ? 1 : -1];
+typedef char NNSSndSeqPlayerSizeMustBe0x44[sizeof(NNSSndSeqPlayer) == 0x44 ? 1 : -1];
 
 typedef struct NNSSndHandle {
     NNSSndSeqPlayer* player;

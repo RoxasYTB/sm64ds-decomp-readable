@@ -10,10 +10,10 @@ extern "C" {
 typedef enum {
     OVERLAYPROC_ARM9,
     OVERLAYPROC_ARM7
-} OVERLAYPROC;
+} OverlayInitProc;
 
-int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC, u32, u32, u32);
-int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC, u32, u32);
+int _ISDbgLib_RegistOverlayInfo(OverlayInitProc, u32, u32, u32);
+int _ISDbgLib_UnregistOverlayInfo(OverlayInitProc, u32, u32);
 
 #ifdef __cplusplus
 }

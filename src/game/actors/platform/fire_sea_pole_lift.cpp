@@ -22,8 +22,8 @@ enum {
     ON_SCREEN_RANGE = 0x400000
 };
 
-extern ClsnFile g_km2_ami_bou_collision_file;
-extern ModelFile g_km2_ami_bou_model_file;
+extern CollisionFileRef g_km2_ami_bou_collision_file;
+extern ModelFileRef g_km2_ami_bou_model_file;
 extern CLPSBlock s_obj_km2_ami_bou_clps;
 
 daObjKm2_Ami_Bou_c* da_obj_km2_ami_bou_c_class_init()
@@ -51,7 +51,7 @@ s32 daObjKm2_Ami_Bou_c::init_resources()
 s32 daObjKm2_Ami_Bou_c::behavior()
 {
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     if (param1 != UNSET_PARAM)
         m_pos.y += FX_MUL(FX_SinIdx((u16)m_height_ang >> 4), RISE_AMP);
     else
@@ -77,5 +77,5 @@ s32 daObjKm2_Ami_Bou_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_km2_ami_bou_model_file(ASSET_KM2_AMI_BOU_BMD);
-ClsnFile g_km2_ami_bou_collision_file(ASSET_KM2_AMI_BOU_KCL);
+ModelFileRef g_km2_ami_bou_model_file(ASSET_KM2_AMI_BOU_BMD);
+CollisionFileRef g_km2_ami_bou_collision_file(ASSET_KM2_AMI_BOU_KCL);

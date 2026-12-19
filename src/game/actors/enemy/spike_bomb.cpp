@@ -43,9 +43,9 @@ typedef void (daKirai_c::*kirai_state)();
 
 void clear_spike_bomb(int idx);
 extern "C" int add_spike_bomb(dActor_c* p);
-void play_bank3_sound_at_position(unsigned int a, const Vector3* b);
+void play_bank3_sound_at_position(unsigned int a, const FxVec3* b);
 
-extern ModelFile g_koopa_bomb_model_file;
+extern ModelFileRef g_koopa_bomb_model_file;
 extern kirai_state s_kirai_states[4];
 
 static inline int is_off_screen(dActor_c* actor)
@@ -89,7 +89,7 @@ void daKirai_c::disarm()
     }
 }
 
-int daKirai_c::is_in_trigger_range(Vector3* pos)
+int daKirai_c::is_in_trigger_range(FxVec3* pos)
 {
     int horz, home_horz;
     if (m_state_index != STATE_ARMED)
@@ -105,13 +105,13 @@ int daKirai_c::is_in_trigger_range(Vector3* pos)
 
 void daKirai_c::explode()
 {
-    Vector3 v;
+    FxVec3 v;
     m_state_index = STATE_SWELLING;
-    Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_A, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_B, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_C, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_D, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_E, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_SPIKE_BOMB_EXPLODE_A, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_SPIKE_BOMB_EXPLODE_B, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_SPIKE_BOMB_EXPLODE_C, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_SPIKE_BOMB_EXPLODE_D, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_SPIKE_BOMB_EXPLODE_E, m_pos.x, m_pos.y, m_pos.z);
     play_bank3_sound_at_position(NCS_SE_SCT_KUPPABOMB, &m_cam_space_pos);
     v.x = m_pos.x;
     v.y = m_pos.y;
@@ -141,7 +141,7 @@ void daKirai_c::rearm()
 
 void daKirai_c::state_spent()
 {
-    Vector3 v;
+    FxVec3 v;
     daPly_c* player;
     daKirai_c* best_actor;
     daKirai_c* actor;
@@ -155,7 +155,7 @@ void daKirai_c::state_spent()
         return;
 
     {
-        Vector3* pp = &player->m_pos;
+        FxVec3* pp = &player->m_pos;
         v.x = pp->x;
         v.y = pp->y;
         v.z = pp->z;
@@ -218,7 +218,7 @@ void daKirai_c::state_swelling()
 void daKirai_c::state_armed()
 {
     dActor_c* a;
-    Vector3 quake_pos, hurt_pos;
+    FxVec3 quake_pos, hurt_pos;
     unsigned int id;
     id = md_cc_ac_pos_c.other_owner;
     if (id == 0)
@@ -228,11 +228,11 @@ void daKirai_c::state_armed()
         return;
     if (!is_player_actor(a))
         return;
-    Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_A, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_B, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_C, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_D, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_SPIKE_BOMB_EXPLODE_E, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_SPIKE_BOMB_EXPLODE_A, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_SPIKE_BOMB_EXPLODE_B, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_SPIKE_BOMB_EXPLODE_C, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_SPIKE_BOMB_EXPLODE_D, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_SPIKE_BOMB_EXPLODE_E, m_pos.x, m_pos.y, m_pos.z);
     play_bank3_sound_at_position(NCS_SE_SCT_KUPPABOMB, &m_cam_space_pos);
     quake_pos.x = m_pos.x;
     quake_pos.y = m_pos.y;
@@ -266,19 +266,19 @@ int daKirai_c::behavior()
     (this->*s_kirai_states[m_state_index])();
     update_model_transform();
     md_cc_ac_pos_c.clear();
-    Vector3 v;
+    FxVec3 v;
     v.x = 0;
     v.y = -FX32_CONST(150);
     v.z = 0;
     md_cc_ac_pos_c.set_pos_relative_to_actor(v);
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     return 1;
 }
 
 int daKirai_c::init_resources()
 {
-    Vector3 v;
-    Vector3 z;
+    FxVec3 v;
+    FxVec3 z;
 
     m_model.set_file(dExtSimpleModel_c::load_file(g_koopa_bomb_model_file), 1, -1);
     v.x = 0;
@@ -306,7 +306,7 @@ int daKirai_c::init_resources()
     return 1;
 }
 
-ModelFile g_koopa_bomb_model_file(ASSET_KOOPA_BOMB_BMD);
+ModelFileRef g_koopa_bomb_model_file(ASSET_KOOPA_BOMB_BMD);
 
 kirai_state s_kirai_states[4] = {
     &daKirai_c::state_armed,

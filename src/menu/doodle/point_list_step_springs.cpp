@@ -1,7 +1,7 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void point_list_step_springs(Ov007PointList* list, int stiffness, int damping)
+void point_list_step_springs(MenuPointList* list, int stiffness, int damping)
 {
     int n;
     int i;

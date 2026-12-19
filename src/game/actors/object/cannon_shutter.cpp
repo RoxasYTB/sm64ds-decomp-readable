@@ -24,8 +24,8 @@ extern unsigned char g_current_star_id;
 
 extern CLPSBlock g_cannon_shutter_clps;
 
-extern ModelFile g_cannon_shutter_model_file;
-extern ClsnFile g_cannon_shutter_collision_file;
+extern ModelFileRef g_cannon_shutter_model_file;
+extern CollisionFileRef g_cannon_shutter_collision_file;
 
 daObjCannonShutter_c* da_obj_cannon_shutter_c_class_init()
 {
@@ -80,8 +80,8 @@ int daObjCannonShutter_c::behavior()
         return 1;
     }
     if (m_opening != 0) {
-        Vector3 slide;
-        Vector3 rotated;
+        FxVec3 slide;
+        FxVec3 rotated;
         slide.x = 0;
         slide.y = 0;
         slide.z = 0;
@@ -142,5 +142,5 @@ void daObjCannonShutter_c::start_opening()
     m_opening = 1;
 }
 
-ModelFile g_cannon_shutter_model_file(ASSET_CANNON_SHUTTER_BMD);
-ClsnFile g_cannon_shutter_collision_file(ASSET_CANNON_SHUTTER_KCL);
+ModelFileRef g_cannon_shutter_model_file(ASSET_CANNON_SHUTTER_BMD);
+CollisionFileRef g_cannon_shutter_collision_file(ASSET_CANNON_SHUTTER_KCL);

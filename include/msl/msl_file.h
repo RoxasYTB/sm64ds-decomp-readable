@@ -72,6 +72,6 @@ struct _FILE {
 };
 typedef struct _FILE FILE;
 
-typedef char FILE_size_must_be_0x4c[sizeof(FILE) == 0x4c ? 1 : -1];
+typedef char FILESizeMustBe0x4c[sizeof(FILE) == 0x4c ? 1 : -1];
 
 #endif

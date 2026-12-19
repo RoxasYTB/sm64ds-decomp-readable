@@ -13,7 +13,7 @@ typedef int BOOL;
 
 #define FS_COMMAND_INVALID 12
 
-extern FSDirPos current_dir_pos;
+extern FSDirPos s_current_dir_pos;
 
 BOOL FSi_SendCommand(FSFile* p_file, int command);
 BOOL FSi_ExecuteSyncCommand(FSFile* p_file);
@@ -43,12 +43,12 @@ static inline u8 MI_ReadByte(const void* address)
     return *(u8*)address;
 }
 
-static BOOL is_init = FALSE;
+static BOOL s_fs_initialized = FALSE;
 
 void FS_Init(u32 default_dma_no)
 {
-    if (!is_init) {
-        is_init = TRUE;
+    if (!s_fs_initialized) {
+        s_fs_initialized = TRUE;
         FSi_InitRom(default_dma_no);
     }
 }
@@ -68,14 +68,14 @@ static BOOL FSi_FindPath(FSFile* p_dir, const char* path, FSFileID* p_file_id, F
 
     if (FSi_IsSlash(MI_ReadByte(path))) {
         pos.own_id = 0;
-        pos.arc = current_dir_pos.arc;
+        pos.arc = s_current_dir_pos.arc;
         pos.pos = 0;
         pos.index = 0;
         ++path;
     } else {
         int i;
 
-        pos = current_dir_pos;
+        pos = s_current_dir_pos;
         for (i = 0; i <= FS_ARCHIVE_NAME_LEN_MAX; ++i) {
             u32 c = MI_ReadByte(path + i);
             if (!c || FSi_IsSlash(c))

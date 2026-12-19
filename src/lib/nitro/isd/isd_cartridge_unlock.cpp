@@ -4,9 +4,9 @@
 #define ISD_CARTRIDGE_LOCK_ID 0x70
 #define ISD_LOCK_FLAG_TOOK    0x20
 
-namespace IRQ {
-void SetFIQState(bool);
-void SetIRQState(bool);
+namespace InterruptState {
+void set_fiq_enabled(bool);
+void set_irq_enabled(bool);
 }
 
 extern "C" void Isd_UnlockCartridge(u32 flags)
@@ -14,6 +14,6 @@ extern "C" void Isd_UnlockCartridge(u32 flags)
     if (flags & ISD_LOCK_FLAG_TOOK) {
         OS_UnLockCartridge(ISD_CARTRIDGE_LOCK_ID);
     }
-    ((void (*)(int))IRQ::SetFIQState)(flags & 2);
-    ((void (*)(int))IRQ::SetIRQState)(flags & 1);
+    ((void (*)(int))InterruptState::set_fiq_enabled)(flags & 2);
+    ((void (*)(int))InterruptState::set_irq_enabled)(flags & 1);
 }

@@ -262,7 +262,7 @@ unsigned int s_alarm_lock;
 unsigned int s_channel_lock;
 NNSFndList s_free_list;
 NNSFndList s_prio_list;
-struct SoundPlayerRecord s_player[32];
+struct SoundPlaybackRecord s_player[32];
 NNSSndSeqPlayer s_seq_player[16];
 #pragma cplusplus on
 extern NNSFndList s_sound_stream_list;
@@ -378,7 +378,7 @@ extern void sound_stream_begin_sleep(struct C* p);
 extern void sound_stream_stop(struct C* o);
 extern void sound_stream_unlock_channels(struct C* o);
 extern void capture_thread_main(void* arg);
-extern void AlarmCallback(void* arg);
+extern void alarm_fired_callback(void* arg);
 extern void NNSi_SndCaptureEndSleep(void);
 extern void NNSi_SndCaptureBeginSleep(void);
 extern void NNSi_SndCaptureStop(void);
@@ -466,7 +466,7 @@ extern int snd_arc_player_start_seq(
         int playerNo,
         unsigned int bank_no,
         int player_prio,
-        Sound::InfoSequenceEntry* info,
+        Audio::SoundSeqInfoEntry* info,
         int seqNo
 );
 extern int NNS_SndArcPlayerStartSeqArcEx(NNSSndHandle* handle, int b, int c, int d, int arg5, int arg6);
@@ -669,7 +669,7 @@ extern "C" int NNS_SndArcPlayerSetup(struct SndHeap* heap)
         struct SndPlayerInfo* info = NNS_SndArcGetPlayerInfo(i);
         if (info == 0)
             continue;
-        Sound::Player::set_playable_seq_count(i, info->seq_max);
+        Audio::SeqPlayer::set_playable_seq_count(i, info->seq_max);
         if (info->heap_size == 0)
             continue;
         if (heap == 0)
@@ -687,7 +687,7 @@ extern "C" int NNS_SndArcPlayerSetup(struct SndHeap* heap)
 
 extern "C" int NNS_SndArcPlayerStartSeq(void* handle, unsigned int seqNo)
 {
-    Sound::InfoSequenceEntry* info = Sound::InfoSequenceEntry::get_with_id(seqNo);
+    Audio::SoundSeqInfoEntry* info = Audio::SoundSeqInfoEntry::get_with_id(seqNo);
     if (!info)
         return 0;
     return snd_arc_player_start_seq(
@@ -751,11 +751,11 @@ extern "C" int snd_arc_player_start_seq(
         int playerNo,
         unsigned int bank_no,
         int player_prio,
-        Sound::InfoSequenceEntry* info,
+        Audio::SoundSeqInfoEntry* info,
         int seqNo
 )
 {
-    Sound::InfoInstrumentBankEntry* bank;
+    Audio::SoundBankInfoEntry* bank;
     struct SndArchiveInfo* wave_arc_info;
     NNSSndSeqPlayer* player;
     struct SndHeap* heap = 0;
@@ -763,7 +763,7 @@ extern "C" int snd_arc_player_start_seq(
     int i;
     void* seq_data;
 
-    bank = Sound::InfoInstrumentBankEntry::get_with_id(bank_no);
+    bank = Audio::SoundBankInfoEntry::get_with_id(bank_no);
     if (bank == 0)
         return 0;
 
@@ -851,12 +851,12 @@ extern "C" int snd_arc_player_start_seq_arc(
         int index
 )
 {
-    Sound::InfoInstrumentBankEntry* bank;
+    Audio::SoundBankInfoEntry* bank;
     NNSSndSeqPlayer* player;
     void* bank_data;
     int i;
 
-    bank = Sound::InfoInstrumentBankEntry::get_with_id(bank_no);
+    bank = Audio::SoundBankInfoEntry::get_with_id(bank_no);
     if (bank == 0)
         return 0;
     player = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, player_prio);
@@ -978,15 +978,15 @@ extern "C" int NNS_SndArcLoadWaveArc(u32 id, struct SndHeap* heap)
 
 extern "C" int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap* heap)
 {
-    Sound::InfoSequenceEntry* seq;
-    Sound::InfoInstrumentBankEntry* bank;
+    Audio::SoundSeqInfoEntry* seq;
+    Audio::SoundBankInfoEntry* bank;
     void* bank_data = 0;
     int i;
 
-    seq = Sound::InfoSequenceEntry::get_with_id(id);
+    seq = Audio::SoundSeqInfoEntry::get_with_id(id);
     if (!seq)
         return 0;
-    bank = Sound::InfoInstrumentBankEntry::get_with_id(seq->bank_id);
+    bank = Audio::SoundBankInfoEntry::get_with_id(seq->bank_id);
     if (!bank)
         return 0;
 
@@ -1021,12 +1021,12 @@ extern "C" int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap* h
 
 extern "C" int NNS_SndArcLoadBankEx(unsigned int id, int flags, struct SndHeap* heap)
 {
-    Sound::InfoInstrumentBankEntry* entry;
+    Audio::SoundBankInfoEntry* entry;
     void* bank_data;
     int i;
 
     bank_data = 0;
-    entry = Sound::InfoInstrumentBankEntry::get_with_id(id);
+    entry = Audio::SoundBankInfoEntry::get_with_id(id);
     if (entry == 0)
         return 0;
 
@@ -1391,7 +1391,7 @@ extern "C" void* NNS_SndArcGetSeqArcParam(int a, int idx)
     return &e->bank_id;
 }
 
-Sound::InfoSequenceEntry* Sound::InfoSequenceEntry::get_with_id(int id)
+Audio::SoundSeqInfoEntry* Audio::SoundSeqInfoEntry::get_with_id(int id)
 {
     NNSSndArc* root = s_current;
     char* sub = (char*)root->info;
@@ -1406,7 +1406,7 @@ Sound::InfoSequenceEntry* Sound::InfoSequenceEntry::get_with_id(int id)
         return 0;
     int v = table->offset[id];
     char* base = (char*)root->info;
-    return (v == 0) ? 0 : (InfoSequenceEntry*)(base + v);
+    return (v == 0) ? 0 : (SoundSeqInfoEntry*)(base + v);
 }
 
 extern "C" struct SndArchiveInfo* NNS_SndArcGetSeqArcInfo(int id)
@@ -1427,7 +1427,7 @@ extern "C" struct SndArchiveInfo* NNS_SndArcGetSeqArcInfo(int id)
     return (v == 0) ? 0 : (struct SndArchiveInfo*)(base + v);
 }
 
-Sound::InfoInstrumentBankEntry* Sound::InfoInstrumentBankEntry::get_with_id(int id)
+Audio::SoundBankInfoEntry* Audio::SoundBankInfoEntry::get_with_id(int id)
 {
     NNSSndArc* root = s_current;
     char* sub = (char*)root->info;
@@ -1442,7 +1442,7 @@ Sound::InfoInstrumentBankEntry* Sound::InfoInstrumentBankEntry::get_with_id(int 
         return 0;
     int v = table->offset[id];
     char* base = (char*)root->info;
-    return (v == 0) ? 0 : (InfoInstrumentBankEntry*)(base + v);
+    return (v == 0) ? 0 : (SoundBankInfoEntry*)(base + v);
 }
 
 extern "C" struct SndArchiveInfo* NNS_SndArcGetWaveArcInfo(int id)
@@ -1706,7 +1706,7 @@ extern "C" int NNSi_SndCaptureStart(
         SND_SetupChannelPcm(3, fmt1, (void*)c, pp8 != 0 ? 1 : 2, 0, qlen, pp10, 0, align, p12);
         SND_SetupCapture(1, fmt2, (void*)c, qlen, pp8, p6, p7);
         if (handle >= 0) {
-            SND_SetupAlarm(handle, total + chunk, total, AlarmCallback, g);
+            SND_SetupAlarm(handle, total + chunk, total, alarm_fired_callback, g);
         }
         if (a == 1) {
             SND_SetOutputSelector(3, 3, 1, 1);
@@ -1803,7 +1803,7 @@ extern "C" void NNSi_SndCaptureEndSleep(void)
     }
 }
 
-extern "C" void AlarmCallback(void* arg)
+extern "C" void alarm_fired_callback(void* arg)
 {
     struct T* strm = (struct T*)arg;
     int quot = strm->f14 / strm->f2c;
@@ -2008,7 +2008,7 @@ extern "C" void NNSi_SndPlayerMain(void)
     } while (next != 0);
 }
 
-void Sound::Player::set_playable_seq_count(int index, int count)
+void Audio::SeqPlayer::set_playable_seq_count(int index, int count)
 {
     s_player[index].m_playable_seq_count = (unsigned short)count;
 }
@@ -2042,7 +2042,7 @@ extern "C" void NNS_SndPlayerStopSeqByPlayerNo(int idx, int fade)
 {
     int i;
     NNSSndSeqPlayer* p = s_seq_player;
-    SoundPlayerRecord* player = &s_player[idx];
+    SoundPlaybackRecord* player = &s_player[idx];
     for (i = 0; i < 16; i++, p++) {
         if (p->status != 0 && p->player == player) {
             NNSi_SndPlayerStopSeq(p, fade);
@@ -2181,7 +2181,7 @@ extern "C" void NNS_SndPlayerSetSeqArcNo(NNSSndHandle* handle, int seqArcNo, int
 
 extern "C" NNSSndSeqPlayer* NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle* handle, int player_idx, int prio)
 {
-    SoundPlayerRecord* record = &s_player[player_idx];
+    SoundPlaybackRecord* record = &s_player[player_idx];
     NNSSndSeqPlayer* player;
     if (handle->player != 0)
         NNS_SndHandleReleaseSeq(handle);
@@ -2245,7 +2245,7 @@ extern "C" void NNSi_SndPlayerPause(NNSSndSeqPlayer* player, int flag)
 
 extern "C" struct SndHeap* NNSi_SndPlayerAllocHeap(int playerNo, NNSSndSeqPlayer* player)
 {
-    SoundPlayerRecord* record = &s_player[playerNo];
+    SoundPlaybackRecord* record = &s_player[playerNo];
     NNSSndPlayerHeap* block = (NNSSndPlayerHeap*)NNS_FndGetNextListObject(&record->m_lists[1], 0);
     if (block == 0)
         return 0;
@@ -2329,7 +2329,7 @@ extern "C" void shutdown_player(NNSSndSeqPlayer* obj)
         handle->player = 0;
         obj->handle = 0;
     }
-    SoundPlayerRecord* player = (SoundPlayerRecord*)obj->player;
+    SoundPlaybackRecord* player = (SoundPlaybackRecord*)obj->player;
     NNS_FndRemoveListObject(&player->m_lists[0], obj);
     obj->player = 0;
     if (obj->heap != 0) {

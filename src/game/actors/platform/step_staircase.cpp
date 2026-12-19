@@ -86,7 +86,7 @@ s32 daObjDorifu_c::behavior()
     for (i = 0; i < OBJ_DORIFU_NUM_PLANK_CLSN; i++) {
         if (i == m_active_plank) {
             if (!m_plank_clsn[i].is_enabled())
-                m_plank_clsn[i].Enable(this);
+                m_plank_clsn[i].enable_for(this);
         } else {
             if (m_plank_clsn[i].is_enabled())
                 m_plank_clsn[i].disable();
@@ -99,7 +99,7 @@ s32 daObjDorifu_c::init_resources(DaObjDorifuResources* resources)
 {
     s32 i;
     s32 j;
-    Matrix4x3* source_mat;
+    Mat4x3* source_mat;
     dExtSimpleModel_c* model_dst;
     dBgW_KcMbg* clsn;
     DaObjDorifuResources* clsn_resource = resources;
@@ -133,7 +133,7 @@ s32 daObjDorifu_c::init_resources(DaObjDorifuResources* resources)
                 *clsn_resource->clps
         );
         if (j == m_active_plank)
-            clsn->Enable(this);
+            clsn->enable_for(this);
         model_dst++;
         clsn_resource++;
         clsn++;

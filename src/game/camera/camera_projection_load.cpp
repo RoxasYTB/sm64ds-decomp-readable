@@ -3,7 +3,7 @@
 #include "menu/gfx3d/menu_camera.h"
 #include "nitro/fx/fx_trigonometry.h"
 
-void camera_load_projection(Ov007Camera* cam)
+void camera_load_projection(MenuCamera* cam)
 {
     int a;
     G3_ViewPort(cam->viewport_min_x, cam->viewport_min_y, cam->viewport_max_x, cam->viewport_max_y);
@@ -17,7 +17,7 @@ void camera_load_projection(Ov007Camera* cam)
             cam->far_z,
             FX32_ONE,
             1,
-            (Matrix4x3*)cam->proj_matrix
+            (Mat4x3*)cam->proj_matrix
     );
 
     G3_StoreMtx(0);

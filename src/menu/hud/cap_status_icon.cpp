@@ -55,7 +55,7 @@ void dCapIcon_c::unlink()
         --g_cap_icon_counts[m_character];
 }
 
-void dCapIcon_c::Link(dActor_c* owner, int character, int icon_kind, unsigned char bank)
+void dCapIcon_c::attach_to(dActor_c* owner, int character, int icon_kind, unsigned char bank)
 {
     m_character = character;
     m_owner = owner;
@@ -107,7 +107,7 @@ void cap_icon_mgr_reset_lists(void)
         g_cap_icon_list_heads[i] = 0;
         g_cap_icon_dispatch_flags[i] = 0;
         g_cap_icon_request_flags[i] = 0;
-        if (SaveData::is_character_unlocked(i))
+        if (SaveImage::is_character_unlocked(i))
             g_cap_icon_request_flags[i] |= CAPREQ_UNLOCKED;
         g_cap_icon_counts[i] = 0;
     }

@@ -1,9 +1,9 @@
 #include "nitro/mi/mi_memory_ops.h"
 #include "nitro/hw/memory_map.h"
 #include "nitro/hw/memory_map_tcm.h"
-extern void init_cp15(void);
+extern void setup_cp15(void);
 extern void MIi_UncompressBackward(void* bottom);
-extern void do_autoload(void);
+extern void run_autoload(void);
 extern void _fp_init(void);
 extern void NitroStartUp(void);
 extern void __call_static_initializers(void);
@@ -14,7 +14,7 @@ extern void SDK_IRQ_STACKSIZE(void);
 asm void _start(void) {
     mov     ip, #HW_REG_BASE
     str     ip, [ip, #0x208]
-    bl      init_cp15
+    bl      setup_cp15
     mov     r0, #0x13
     msr     cpsr_c, r0
     ldr     r0, =SDK_AUTOLOAD_DTCM_START
@@ -34,7 +34,7 @@ asm void _start(void) {
     ldr     r1, =BuildInfo
     ldr     r0, [r1, #0x14]
     bl      MIi_UncompressBackward
-    bl      do_autoload
+    bl      run_autoload
     mov     r0, #0
     ldr     r1, =SDK_AUTOLOAD_DTCM_START
     mov     r2, #0x4000

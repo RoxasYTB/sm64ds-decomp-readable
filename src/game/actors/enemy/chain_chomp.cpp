@@ -72,17 +72,17 @@ static inline int is_actor_id(dActor_c* actor, int id)
 }
 
 extern "C" {
-extern ModelFile g_wanwan_model_file;
-extern ModelFile g_wanwan_chain_model_file;
-extern AnimFile g_wanwan_wait_animation_file;
-extern AnimFile g_wanwan_attack_animation_file;
+extern ModelFileRef g_wanwan_model_file;
+extern ModelFileRef g_wanwan_chain_model_file;
+extern AnimationFileRef g_wanwan_wait_animation_file;
+extern AnimationFileRef g_wanwan_attack_animation_file;
 extern int s_wanwan_contact_offset[];
 extern dCamera_c* g_camera;
 
-int AngleDiff(int a, int b);
+int angle_delta(int a, int b);
 }
 
-namespace cstd {
+namespace CoreLib {
 s16 atan2(s32, s32);
 }
 
@@ -113,7 +113,7 @@ int daWanwan_c::init_resources()
     m_terminal_velocity = -FX32_CONST(60);
 
     {
-        Vector3 v;
+        FxVec3 v;
         v.x = s_wanwan_contact_offset[0];
         v.y = s_wanwan_contact_offset[1];
         v.z = s_wanwan_contact_offset[2];
@@ -132,7 +132,7 @@ int daWanwan_c::init_resources()
             cnt = cnt + 1;
             dst->m_link_pos[0].y = m_pos.y;
             dst->m_link_pos[0].z = m_pos.z;
-            dst = (daWanwan_c*)((char*)dst + sizeof(Vector3));
+            dst = (daWanwan_c*)((char*)dst + sizeof(FxVec3));
         } while (cnt < WANWAN_NUM_LINKS);
     }
 
@@ -185,7 +185,7 @@ int daWanwan_c::behavior()
     }
     update_model_transform();
     {
-        Vector3 v;
+        FxVec3 v;
         v.x = s_wanwan_contact_offset[0];
         v.y = s_wanwan_contact_offset[1];
         v.z = s_wanwan_contact_offset[2];
@@ -193,7 +193,7 @@ int daWanwan_c::behavior()
     }
     md_cc_ac_pos_c.clear();
     if (closest_player()->m_is_vanish == 0)
-        md_cc_ac_pos_c.Update();
+        md_cc_ac_pos_c.refresh_frame();
     return 1;
 }
 
@@ -224,7 +224,7 @@ int daWanwan_c::cleanup_resources()
 
 void daWanwan_c::update_model_transform()
 {
-    Matrix4x3 identity;
+    Mat4x3 identity;
     int i;
     int t;
     dExtSimpleModel_c* m;
@@ -267,7 +267,7 @@ void daWanwan_c::update_model_transform()
                 WANWAN_SHADOW_ALPHA
         );
         m++;
-        e = (daWanwan_c*)((char*)e + sizeof(Vector3));
+        e = (daWanwan_c*)((char*)e + sizeof(FxVec3));
         o = (daWanwan_c*)((char*)o + sizeof(dExtSimpleModel_c));
         sm++;
     }
@@ -276,22 +276,22 @@ void daWanwan_c::update_model_transform()
 void daWanwan_c::update_chain_segments()
 {
     int yoff;
-    Vector3 dvec;
-    Vector3 head;
-    Vector3 rotated;
-    Vector3 saved;
-    Vector3 link_pos;
-    Vector3 sum;
-    Vector3 diff;
-    Vector3 mul;
+    FxVec3 dvec;
+    FxVec3 head;
+    FxVec3 rotated;
+    FxVec3 saved;
+    FxVec3 link_pos;
+    FxVec3 sum;
+    FxVec3 diff;
+    FxVec3 mul;
     int scale;
-    Vector3* seg;
-    Vector3* dst;
+    FxVec3* seg;
+    FxVec3* dst;
     int* bound;
     int state;
     short ang_y;
     short ang_x;
-    Vector3* prev;
+    FxVec3* prev;
     int i;
 
     head.x = 0;
@@ -350,8 +350,8 @@ void daWanwan_c::update_chain_segments()
             dvec.y = t - prev->y;
         }
 
-        ang_y = cstd::atan2(dvec.x, dvec.z);
-        ang_x = (short)(-cstd::atan2(dvec.y, vec3_horz_len(&dvec)));
+        ang_y = CoreLib::atan2(dvec.x, dvec.z);
+        ang_x = (short)(-CoreLib::atan2(dvec.y, vec3_horz_len(&dvec)));
         matrix4_x3_from_rotation_y(&g_scratch_mtx, ang_y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, ang_x);
         MTX_MultVec43(&head, &g_scratch_mtx, &rotated);
@@ -379,18 +379,18 @@ void daWanwan_c::update_chain_segments()
 
 void daWanwan_c::cap_chain_to_pivot()
 {
-    Vector3 dir;
-    Vector3 head;
-    Vector3 rotated;
-    Vector3 sum;
-    Vector3 prevpos;
-    Vector3 diff;
-    Vector3 delta;
-    Vector3 scaled;
-    Vector3 mul;
+    FxVec3 dir;
+    FxVec3 head;
+    FxVec3 rotated;
+    FxVec3 sum;
+    FxVec3 prevpos;
+    FxVec3 diff;
+    FxVec3 delta;
+    FxVec3 scaled;
+    FxVec3 mul;
     short ang_y;
-    Vector3* target;
-    Vector3* cur;
+    FxVec3* target;
+    FxVec3* cur;
     u32 cursor;
     short ang_x;
     int i;
@@ -423,14 +423,14 @@ void daWanwan_c::cap_chain_to_pivot()
     cursor = (u32)&m_link_pos[WANWAN_NUM_LINKS - 1];
     i = WANWAN_NUM_LINKS - 1;
     do {
-        cur = (Vector3*)cursor;
+        cur = (FxVec3*)cursor;
         target = (i == WANWAN_NUM_LINKS - 1) ? &prevpos : cur + 1;
         vec3_sub(&diff, cur, target);
         dir.x = diff.x;
         dir.y = diff.y;
         dir.z = diff.z;
-        ang_y = cstd::atan2(dir.x, dir.z);
-        ang_x = (short)(-cstd::atan2(dir.y, vec3_horz_len(&dir)));
+        ang_y = CoreLib::atan2(dir.x, dir.z);
+        ang_x = (short)(-CoreLib::atan2(dir.y, vec3_horz_len(&dir)));
         matrix4_x3_from_rotation_y(&g_scratch_mtx, ang_y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, ang_x);
         MTX_MultVec43(&head, &g_scratch_mtx, &rotated);
@@ -453,10 +453,10 @@ void daWanwan_c::cap_chain_to_pivot()
 
 void daWanwan_c::pin_chain_to_head()
 {
-    Vector3* p;
+    FxVec3* p;
     int i;
-    Vector3 diff;
-    Vector3 scaled;
+    FxVec3 diff;
+    FxVec3 scaled;
 
     vec3_sub(&diff, &m_pos, &m_link_pos[0]);
     p = &m_link_pos[0];
@@ -508,8 +508,8 @@ void daWanwan_c::handle_cylinder_hit()
             set_state(STATE_GIANT_DAMAGE);
             m_prev_angle.y = other->m_angle.y;
         }
-        if (AngleDiff(ang, m_angle.y) < DEG(90)) {
-            Vector3 v;
+        if (angle_delta(ang, m_angle.y) < DEG(90)) {
+            FxVec3 v;
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
@@ -527,8 +527,8 @@ void daWanwan_c::handle_cylinder_hit()
 
 void daWanwan_c::restrict_to_chain()
 {
-    Vector3 v;
-    Vector3 out;
+    FxVec3 v;
+    FxVec3 out;
     int len;
     int lim;
     vec3_sub(&v, &m_pos, &m_spawn_pos);
@@ -652,7 +652,7 @@ void daWanwan_c::state_walk_main()
         m_horz_speed = FX32_CONST(10);
         m_speed.y = FX32_CONST(20);
         m_unused_angle = 0;
-        if (d < FX32_CONST(1280) && AngleDiff(m_target_ang_y, m_angle.y) < DEG(11.25)
+        if (d < FX32_CONST(1280) && angle_delta(m_target_ang_y, m_angle.y) < DEG(11.25)
             && m_action_timer == 0) {
             set_state(STATE_ATTACK);
         }
@@ -662,7 +662,7 @@ void daWanwan_c::state_walk_main()
 
 void daWanwan_c::state_attack_init()
 {
-    Vector3 tgt;
+    FxVec3 tgt;
     daPly_c* player;
     int a;
     int v;
@@ -725,12 +725,12 @@ void daWanwan_c::state_escape_demo_init()
 void daWanwan_c::state_escape_demo_main()
 {
     daObjWanwanShutter_c* fence;
-    Vector3 partner_pos;
+    FxVec3 partner_pos;
     s16 angle_to_player;
     s16 angle_to_anchor;
     dCamera_c* camera;
 
-    Sound::play_secret_sound(this, &m_secret_sound);
+    Audio::play_secret_sound(this, &m_secret_sound);
     fence = (daObjWanwanShutter_c*)dActor_c::find_with_id(m_fence_unique_id);
     {
         s32* src = &fence->m_pos.x;
@@ -788,7 +788,7 @@ void daWanwan_c::state_escape_demo_main()
                 m_release_speed = CHAIN_MAX;
             }
             {
-                Vector3 target = partner_pos;
+                FxVec3 target = partner_pos;
                 target.x += FX_MUL(FX_SinIdx((u16)fence->m_angle.y >> 4), FX32_CONST(150));
                 target.z += FX_MUL(FX_CosIdx((u16)fence->m_angle.y >> 4), FX32_CONST(150));
                 if (vec3_approach_horz(&m_pos, &target, m_release_speed) != 0) {
@@ -796,7 +796,7 @@ void daWanwan_c::state_escape_demo_main()
                     m_prev_angle.y = (s16)(vec3_horz_angle(&m_pos, &partner_pos) + DEG(180));
                     m_horz_speed = FX32_CONST(40);
                     m_speed.y = FX32_CONST(10);
-                    fence->Break();
+                    fence->smash_apart();
                 }
             }
             break;
@@ -888,10 +888,10 @@ enum DaWanwanCAssetId {
     ASSET_WANWAN_WAIT_BCA = 0x9c04
 };
 
-ModelFile g_wanwan_model_file(ASSET_WANWAN_BMD);
-ModelFile g_wanwan_chain_model_file(ASSET_CHAIN_BMD);
-AnimFile g_wanwan_wait_animation_file(ASSET_WANWAN_WAIT_BCA);
-AnimFile g_wanwan_attack_animation_file(ASSET_WANWAN_ATTACK_BCA);
+ModelFileRef g_wanwan_model_file(ASSET_WANWAN_BMD);
+ModelFileRef g_wanwan_chain_model_file(ASSET_CHAIN_BMD);
+AnimationFileRef g_wanwan_wait_animation_file(ASSET_WANWAN_WAIT_BCA);
+AnimationFileRef g_wanwan_attack_animation_file(ASSET_WANWAN_ATTACK_BCA);
 
 extern "C" WanwanStateRow s_wanwan_states[6] = {
     { s_state_wait_init_pmf, s_state_wait_main_pmf, s_wait_state_name },

@@ -17,7 +17,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
 
     dExtBlendAnmModel_c m_blend_anm_model;
 
-    struct State {
+    struct MachineState {
         int (daKing_Donketu_c::*enter)();
         int (daKing_Donketu_c::*update)();
     };
@@ -25,16 +25,16 @@ struct daKing_Donketu_c : dEnemyBase_c {
     void* m_state;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
 
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
 
     daPly_c* m_talk_player;
 
-    Vector3 m_waypoints_a[8];
-    Vector3 m_waypoints_b[8];
+    FxVec3 m_waypoints_a[8];
+    FxVec3 m_waypoints_b[8];
 
-    Vector3 m_edge_pos;
+    FxVec3 m_edge_pos;
 
     s32 m_state_scratch;
 
@@ -63,9 +63,9 @@ struct daKing_Donketu_c : dEnemyBase_c {
 
     s32 m_state_param;
 
-    Vector3 m_foot_pos[2];
+    FxVec3 m_foot_pos[2];
 
-    Vector3 m_ground_miss_pos;
+    FxVec3 m_ground_miss_pos;
 
     u32 mParticleId0;
     u32 mParticleId1;

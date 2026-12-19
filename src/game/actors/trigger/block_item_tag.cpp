@@ -33,9 +33,9 @@ enum DaObjBlockItemTagCActorId {
     ACTOR_BLK_SLVSTAR_TAG = 324,
 };
 
-extern ModelFile g_one_up_mushroom_model_file;
-extern ModelFile g_scale_up_kinoko_model_file;
-extern ModelFile g_shell_green_model_file;
+extern ModelFileRef g_one_up_mushroom_model_file;
+extern ModelFileRef g_scale_up_kinoko_model_file;
+extern ModelFileRef g_shell_green_model_file;
 
 #define ITEM_TAG_ACTION_ONE_UP 0
 #define ITEM_TAG_ACTION_MEGA_MUSHROOM 1
@@ -59,7 +59,7 @@ static inline int is_actor_id(dActor_c* actor, int id)
 daObjBlockItemTag_c::~daObjBlockItemTag_c()
 { }
 
-void daObjBlockItemTag_c::get_spawn_pos(Vector3& destination, daObjBlockItemTag_c& tag)
+void daObjBlockItemTag_c::get_spawn_pos(FxVec3& destination, daObjBlockItemTag_c& tag)
 {
     u8 index = tag.m_action_index;
     s32 z = tag.m_pos.z;
@@ -73,7 +73,7 @@ void daObjBlockItemTag_c::get_spawn_pos(Vector3& destination, daObjBlockItemTag_
 
 void daObjBlockItemTag_c::spawn_koopa_shell()
 {
-    Vector3 spawn_pos;
+    FxVec3 spawn_pos;
     get_spawn_pos(spawn_pos, *this);
     dActor_c* shell = spawn(ACTOR_SHELL, 0, spawn_pos, 0, m_area_id, -1);
     if (shell)
@@ -82,21 +82,21 @@ void daObjBlockItemTag_c::spawn_koopa_shell()
 
 void daObjBlockItemTag_c::spawn_mega_mushroom()
 {
-    Vector3 spawn_pos;
+    FxVec3 spawn_pos;
     get_spawn_pos(spawn_pos, *this);
     spawn(ACTOR_SCALEUP_KINOKO, 0, spawn_pos, 0, m_area_id, -1);
 }
 
 void daObjBlockItemTag_c::spawn_one_up_mushroom()
 {
-    Vector3 spawn_pos;
+    FxVec3 spawn_pos;
     get_spawn_pos(spawn_pos, *this);
     spawn(ACTOR_ONEUPKINOKO, 0, spawn_pos, 0, m_area_id, -1);
 }
 
 void daObjBlockItemTag_c::spawn_silver_star()
 {
-    Vector3 spawn_pos;
+    FxVec3 spawn_pos;
     dActor_c* star_marker;
     dActor_c* silver_star;
 
@@ -138,7 +138,7 @@ int daObjBlockItemTag_c::behavior()
 {
     if (m_is_attached == 0) {
         dActor_c* block;
-        for (block = dActor_c::Next(0); block != 0; block = dActor_c::Next(block)) {
+        for (block = dActor_c::next_after(0); block != 0; block = dActor_c::next_after(block)) {
             if (is_actor_id(block, ACTOR_DP_BLOCK_L) || is_actor_id(block, ACTOR_BLOCK_L)
                 || is_actor_id(block, ACTOR_BLOCK_LL)) {
                 if (vec3_dist(&m_pos, &block->m_pos) < FX32_CONST(50)) {

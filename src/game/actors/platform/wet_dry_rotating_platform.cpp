@@ -11,10 +11,10 @@ enum DAObjWcObj07AssetId {
 
 extern CLPSBlock s_obj_wc_obj07_clps;
 
-extern ModelFile g_wc_obj07_model_file;
-extern ClsnFile g_wc_obj07_collision_file;
+extern ModelFileRef g_wc_obj07_model_file;
+extern CollisionFileRef g_wc_obj07_collision_file;
 
-ResourceDescriptor s_wc_obj07_resources = {
+ResourceSpec s_wc_obj07_resources = {
     &g_wc_obj07_model_file,
     &g_wc_obj07_collision_file,
     &s_obj_wc_obj07_clps,
@@ -37,8 +37,8 @@ s32 daObjWc_Obj07_c::cleanup_resources()
     return cleanup_resources_from(&s_wc_obj07_resources);
 }
 
-ModelFile g_wc_obj07_model_file(ASSET_WC_OBJ07_BMD);
-ClsnFile g_wc_obj07_collision_file(ASSET_WC_OBJ07_KCL);
+ModelFileRef g_wc_obj07_model_file(ASSET_WC_OBJ07_BMD);
+CollisionFileRef g_wc_obj07_collision_file(ASSET_WC_OBJ07_KCL);
 
 extern "C" SpawnInfo<daObjWc_Obj07_c> g_profile_wc_ukisima = {
     da_obj_wc_obj07_c_class_init, 94, 270, 0x00000002, 0x00000000, 0x00110000, 0x01c20000, 0x00640000

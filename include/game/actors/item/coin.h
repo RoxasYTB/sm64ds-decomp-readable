@@ -23,7 +23,7 @@ struct daCoin_c : dActor_c {
     dCcAc_c md_cc_c;
 
     dBgCh_Actr m_with_mesh_clsn;
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
     s32 m_floor_pos_y;
 
     dActor_c* m_follow_target;
@@ -52,11 +52,11 @@ struct daCoin_c : dActor_c {
 
     void link_to_block();
     int kill_if_collected();
-    void ProbeFloor();
+    void find_floor();
     int check_in_yoshi_mouth();
     daStarBase_c* find_star_marker();
     void bounce_off_wall();
-    void Step();
+    void StepProc();
     void update_model_matrix();
     void collect_blue_coin(daPly_c* player);
     void collect_red_coin(daPly_c* player);
@@ -67,7 +67,7 @@ struct daCoin_c : dActor_c {
     void state_slide_away_from_mario();
     void state_bounce();
     void state_rest();
-    void StateIdle();
+    void run_idle();
     void state_drop();
 };
 

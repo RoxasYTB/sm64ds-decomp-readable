@@ -1,6 +1,6 @@
 #include "engine/math/calc.h"
 
-int AngleDiff(int a, int b)
+int angle_delta(int a, int b)
 {
     short d = (a - b);
     if (d < 0)

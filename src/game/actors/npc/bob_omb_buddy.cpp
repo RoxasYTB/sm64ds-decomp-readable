@@ -83,8 +83,8 @@ enum DaRedBombheiCAssetId {
     ASSET_RED_WAIT_BCA = 0x02ba
 };
 
-ModelFile g_red_bombhei_model_file(ASSET_RED_BOMBHEI_BMD);
-AnimFile g_red_bombhei_wait_anim_file(ASSET_RED_WAIT_BCA);
+ModelFileRef g_red_bombhei_model_file(ASSET_RED_BOMBHEI_BMD);
+AnimationFileRef g_red_bombhei_wait_anim_file(ASSET_RED_WAIT_BCA);
 
 RedBombheiState s_red_bombhei_states[3] = {
     { &daRedBombhei_c::enter_idle, &daRedBombhei_c::update_idle },
@@ -111,7 +111,7 @@ int approach_asymptotic_min_step(int* value, int target, int a, int b, int c);
 }
 int is_star_collected(int level, int star);
 s8 num_red_coins(void);
-void play_bank3_sound_at_position(unsigned int soundID, const Vector3* cam_space_pos);
+void play_bank3_sound_at_position(unsigned int soundID, const FxVec3* cam_space_pos);
 
 static inline int is_player_actor(dActor_c* actor)
 {
@@ -129,7 +129,7 @@ SpawnInfo<daRedBombhei_c> g_profile_red_bombhei = {
 
 s32 daRedBombhei_c::init_resources()
 {
-    Vector3 pos;
+    FxVec3 pos;
 
     BMDFile* model_file = dExtSimpleModel_c::load_file(g_red_bombhei_model_file);
     m_anm_model.set_file(model_file, 1, -1);
@@ -155,7 +155,7 @@ s32 daRedBombhei_c::init_resources()
     if (is_character_specific() != 0) {
         u8 character = closest_player()->m_character;
         if ((character == 0 && param1 == PARAM_MARIO) || (character == 1 && param1 == PARAM_LUIGI)
-            || (character == PLAYER_CHAR_WARIO && param1 == PARAM_WARIO) || SaveData::has_player_lost_cap())
+            || (character == PLAYER_CHAR_WARIO && param1 == PARAM_WARIO) || SaveImage::has_player_lost_cap())
             return 0;
     }
 
@@ -167,12 +167,12 @@ s32 daRedBombhei_c::init_resources()
 
 s32 daRedBombhei_c::behavior()
 {
-    Vector3 player_pos;
+    FxVec3 player_pos;
     daPly_c* player;
     update_state();
     player = closest_player();
     if (player != 0) {
-        Vector3* src = &player->m_pos;
+        FxVec3* src = &player->m_pos;
         player_pos = *src;
         if (vec3_horz_dist(&m_pos, &player_pos) < FX32_CONST(300)) {
             short angle = vec3_horz_angle(&m_pos, &player_pos);
@@ -184,7 +184,7 @@ s32 daRedBombhei_c::behavior()
         play_bank3_sound_at_position(NCS_SE_SCT_RBM_WALK, &m_cam_space_pos);
     update_model_transform();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -220,9 +220,9 @@ void daRedBombhei_c::update_model_transform()
     );
 }
 
-int daRedBombhei_c::step_camera_point(Vector3* cur, Vector3* target)
+int daRedBombhei_c::step_camera_point(FxVec3* cur, FxVec3* target)
 {
-    Vector3 delta;
+    FxVec3 delta;
     int len;
     int remaining;
     int new_len;
@@ -234,7 +234,7 @@ int daRedBombhei_c::step_camera_point(Vector3* cur, Vector3* target)
     remaining = approach_asymptotic_min_step(&new_len, 0, FX32_CONST(0.25), FX32_CONST(256), FX32_CONST(1));
     vec3_mul_scalar_in_place(&delta, FX_Div(new_len, len));
     {
-        Vector3 next;
+        FxVec3 next;
         vec3_add(&next, target, &delta);
         cur->x = next.x;
         cur->y = next.y;
@@ -247,14 +247,14 @@ int daRedBombhei_c::pan_camera_back()
 {
     dCamera_c* cam = g_camera;
     int pos_done;
-    Vector3 lookAt;
-    Vector3 pos;
+    FxVec3 lookAt;
+    FxVec3 pos;
     {
-        const Vector3& l = cam->lookAt;
+        const FxVec3& l = cam->lookAt;
         lookAt = l;
     }
     {
-        const Vector3& p = cam->pos;
+        const FxVec3& p = cam->pos;
         pos = p;
     }
     int look_at_done = step_camera_point(&lookAt, &this->m_saved_cam_look_at);
@@ -278,7 +278,7 @@ int daRedBombhei_c::pan_camera_to_shutter()
     int pos_done, look_at_done;
     dCamera_c* cam;
     dActor_c* shutter;
-    Vector3 lookAt, pos, target_look_at, target_pos, offset, sum, sum2;
+    FxVec3 lookAt, pos, target_look_at, target_pos, offset, sum, sum2;
     unsigned id = this->m_shutter_id;
     cam = g_camera;
     if (id != 0) {
@@ -304,11 +304,11 @@ int daRedBombhei_c::pan_camera_to_shutter()
             vec3_add(&sum2, &shutter->m_pos, &offset);
             target_pos = sum2;
             {
-                const Vector3& l = cam->lookAt;
+                const FxVec3& l = cam->lookAt;
                 lookAt = l;
             }
             {
-                const Vector3& p = cam->pos;
+                const FxVec3& p = cam->pos;
                 pos = p;
             }
             look_at_done = step_camera_point(&lookAt, &target_look_at);
@@ -363,7 +363,7 @@ int daRedBombhei_c::is_character_specific()
 void daRedBombhei_c::show_talk_message(int msgID, u8 msg_flag)
 {
     daPly_c* player = this->m_talk_player;
-    Vector3 pos;
+    FxVec3 pos;
     int x = this->m_pos.x;
     int z = this->m_pos.z;
     int y = this->m_pos.y + FX32_CONST(50);
@@ -420,13 +420,13 @@ void daRedBombhei_c::update_talk()
     int msgID = 0;
     int param = this->param1;
     s16 angle;
-    Vector3 player_pos;
+    FxVec3 player_pos;
     int msg;
     u16 shown_msg;
     if (param != RED_BOMBHEI_NO_MSG_PARAM)
         msgID = (u16)param;
     {
-        Vector3* p = &player->m_pos;
+        FxVec3* p = &player->m_pos;
         int a = p->x;
         player_pos.x = a;
         int b = p->y;
@@ -555,7 +555,7 @@ void daRedBombhei_c::update_cannon_opening()
 {
     daPly_c* player = this->m_talk_player;
     dCamera_c* cam = g_camera;
-    Vector3 player_pos;
+    FxVec3 player_pos;
     s16 angle;
     int* src = &player->m_pos.x;
 
@@ -580,8 +580,8 @@ void daRedBombhei_c::update_cannon_opening()
                     return;
                 }
                 case PLAYER_TALK_HELD: {
-                    Vector3* lookAt = &cam->lookAt;
-                    Vector3* pos = &cam->pos;
+                    FxVec3* lookAt = &cam->lookAt;
+                    FxVec3* pos = &cam->pos;
                     this->m_saved_cam_look_at.x = lookAt->x;
                     this->m_saved_cam_look_at.y = lookAt->y;
                     this->m_saved_cam_look_at.z = lookAt->z;

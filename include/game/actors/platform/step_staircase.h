@@ -9,15 +9,15 @@
 #include "engine/collision/terrain_mesh_moving.h"
 
 struct DaObjDorifuResources {
-    SharedFilePtr* model_file;
-    SharedFilePtr* clsn_file;
+    SharedFileRef* model_file;
+    SharedFileRef* clsn_file;
     CLPSBlock* clps;
 };
 
 struct daObjDorifu_c : dBgActor_c {
     dExtSimpleModel_c m_plank_models[5];
     dBgW_KcMbg m_plank_clsn[5];
-    Matrix4x3 m_platform_mat;
+    Mat4x3 m_platform_mat;
     u8 m_active_plank;
     u8 m_step_timer;
     u8 m_state;

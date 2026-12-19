@@ -45,10 +45,10 @@ enum {
     MANTA_STAR_FLAG = 0x40
 };
 
-extern ModelFile g_manta_model_file;
-extern ModelFile g_w_ring_model_file;
-extern ModelFile g_number_model_file;
-extern AnimFile g_manta_swim_animation_file;
+extern ModelFileRef g_manta_model_file;
+extern ModelFileRef g_w_ring_model_file;
+extern ModelFileRef g_number_model_file;
+extern AnimationFileRef g_manta_swim_animation_file;
 extern unsigned char g_game_mode;
 
 extern MantaState s_swim_state;
@@ -68,7 +68,7 @@ static inline int is_player_actor(dActor_c* actor)
 
 void daManta_c::hurt_touching_player()
 {
-    Vector3 offset;
+    FxVec3 offset;
     offset.x = s_manta_hurt_offset.x;
     offset.y = s_manta_hurt_offset.y;
     offset.z = s_manta_hurt_offset.z;
@@ -80,7 +80,7 @@ void daManta_c::hurt_touching_player()
     if (!is_player_actor(actor))
         return;
     {
-        Vector3 hit;
+        FxVec3 hit;
         hit.x = m_pos.x;
         hit.y = m_pos.y;
         hit.z = m_pos.z;
@@ -91,8 +91,8 @@ void daManta_c::hurt_touching_player()
 int daManta_c::execute_swim()
 {
     dActor_c* spawned;
-    Vector3 num1;
-    Vector3 num2;
+    FxVec3 num1;
+    FxVec3 num2;
 
     m_anm_model.advance();
     hurt_touching_player();
@@ -185,7 +185,7 @@ int daManta_c::change_state(MantaState* state)
 
 void daManta_c::update_model_and_ring_pos()
 {
-    Vector3 scaled;
+    FxVec3 scaled;
     vec3_asr(&scaled, &m_pos, MANTA_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, scaled.x, scaled.y, scaled.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -230,10 +230,10 @@ int daManta_c::behavior()
             (this->*(state->execute))();
     }
     {
-        PathPtr path;
-        Vector3 node;
-        Vector3 diff;
-        Vector3 forward;
+        PathRef path;
+        FxVec3 node;
+        FxVec3 diff;
+        FxVec3 forward;
         int len;
 
         path.from_id(mPathID);
@@ -268,7 +268,7 @@ int daManta_c::behavior()
     update_pos_with_only_speed(&md_cc_ac_pos_c);
     update_model_and_ring_pos();
     md_cc_ac_pos_c.clear();
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     return 1;
 }
 
@@ -290,15 +290,15 @@ int daManta_c::init_resources()
         mPathID = 0;
 
     {
-        PathPtr path;
+        PathRef path;
         path.from_id(mPathID);
-        m_num_nodes = path.NumNodes();
+        m_num_nodes = path.count_points();
     }
 
     m_terminal_velocity = -FX32_CONST(60);
 
     {
-        Vector3 offset;
+        FxVec3 offset;
         offset.x = s_manta_hurt_offset.x;
         offset.y = s_manta_hurt_offset.y;
         offset.z = s_manta_hurt_offset.z;
@@ -308,7 +308,7 @@ int daManta_c::init_resources()
     }
 
     {
-        PathPtr path;
+        PathRef path;
         path.from_id(mPathID);
         m_path_node = 1;
         path.get_node(m_pos, m_path_node);
@@ -336,8 +336,8 @@ daManta_c* da_manta_c_class_init()
     return new daManta_c();
 }
 
-ModelFile g_manta_model_file(MANTA_MODEL_FILE);
-AnimFile g_manta_swim_animation_file(MANTA_SWIM_ANIMATION_FILE);
+ModelFileRef g_manta_model_file(MANTA_MODEL_FILE);
+AnimationFileRef g_manta_swim_animation_file(MANTA_SWIM_ANIMATION_FILE);
 MantaState s_swim_state = {
     &daManta_c::enter_swim,
     &daManta_c::execute_swim,

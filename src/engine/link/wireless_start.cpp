@@ -154,9 +154,9 @@ void start_link(void)
 extern "C" void random_state_seed(int* p, int v);
 #include "engine/math/course_random.h"
 
-inline LevelRng::LevelRng()
+inline CourseRandom::CourseRandom()
 {
     random_state_seed(&value, 1);
 }
 
-LevelRng g_actor_rng;
+CourseRandom g_actor_rng;

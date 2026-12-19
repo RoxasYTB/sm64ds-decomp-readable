@@ -5,9 +5,9 @@
 
 struct cMgSmartball_dokan_c : cMgSmartball_object_c {
     virtual void save_snapshot();
-    virtual void Update();
+    virtual void refresh_frame();
     virtual void restore_initial();
-    cMgSmartball_dokan_c(dScMgSmartball_c* manager, int index, Vector2 pos);
+    cMgSmartball_dokan_c(dScMgSmartball_c* manager, int index, FxVec2 pos);
     ~cMgSmartball_dokan_c()
     { }
 

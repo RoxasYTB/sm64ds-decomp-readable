@@ -9,7 +9,7 @@ dCcAcPos_c::dCcAcPos_c()
 dCcAcPos_c::~dCcAcPos_c()
 { }
 
-Vector3& dCcAcPos_c::get_pos()
+FxVec3& dCcAcPos_c::get_pos()
 {
     return pos;
 }
@@ -26,7 +26,7 @@ dCcAc_c::dCcAc_c()
 dCcAc_c::~dCcAc_c()
 { }
 
-Vector3& dCcAc_c::get_pos()
+FxVec3& dCcAc_c::get_pos()
 {
     return owner->m_pos;
 }
@@ -43,14 +43,14 @@ void dCcAc_c::init(dActor_c* actor, fx32 radius, fx32 height, u32 flags, u32 vul
 }
 
 void dCcAcPos_c::init(
-        dActor_c* actor, const Vector3& offset, fx32 radius, fx32 height, u32 flags, u32 vuln_flags
+        dActor_c* actor, const FxVec3& offset, fx32 radius, fx32 height, u32 flags, u32 vuln_flags
 )
 {
     dCcAc_c::init(actor, radius, height, flags, vuln_flags);
     set_pos_relative_to_actor(offset);
 }
 
-void dCcAcPos_c::set_pos_relative_to_actor(const Vector3& offset)
+void dCcAcPos_c::set_pos_relative_to_actor(const FxVec3& offset)
 {
     dActor_c* actor = owner;
     vec3_rotate_y_and_translate(&pos, &actor->m_pos, actor->m_angle.y, &offset);

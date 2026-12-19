@@ -13,8 +13,8 @@ enum DaSlideBoxCAssetId {
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/matrix_stack.h"
 
-extern "C" ModelFile g_ki_slide_box_model_file;
-extern "C" ClsnFile g_ki_slide_box_collision_file;
+extern "C" ModelFileRef g_ki_slide_box_model_file;
+extern "C" CollisionFileRef g_ki_slide_box_collision_file;
 
 extern struct CLPSBlock s_slide_box_clps;
 
@@ -96,7 +96,7 @@ int daSlide_Box_c::render()
 
 int daSlide_Box_c::behavior()
 {
-    Vector3 normal;
+    FxVec3 normal;
 
     switch (m_state) {
         case STATE_SEEK_SHIP:
@@ -149,7 +149,7 @@ int daSlide_Box_c::behavior()
                 if (vel < 0)
                     vel = -vel;
                 if (vel > SOUND_SPEED) {
-                    m_sound_id = Sound::play_long(m_sound_id, SOUND_PLAYER, ROLL_SOUND, m_cam_space_pos, 0);
+                    m_sound_id = Audio::play_long(m_sound_id, SOUND_PLAYER, ROLL_SOUND, m_cam_space_pos, 0);
                 }
             }
             break;
@@ -186,8 +186,8 @@ daSlide_Box_c* da_slide_box_c_class_init()
     return new daSlide_Box_c();
 }
 
-ModelFile g_ki_slide_box_model_file(ASSET_KI_SLIDE_BOX_BMD);
-ClsnFile g_ki_slide_box_collision_file(ASSET_KI_SLIDE_BOX_KCL);
+ModelFileRef g_ki_slide_box_model_file(ASSET_KI_SLIDE_BOX_BMD);
+CollisionFileRef g_ki_slide_box_collision_file(ASSET_KI_SLIDE_BOX_KCL);
 
 extern "C" {
 u32 s_slide_box_bss_tail[3];

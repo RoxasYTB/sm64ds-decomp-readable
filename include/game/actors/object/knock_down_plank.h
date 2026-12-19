@@ -11,9 +11,9 @@ struct daObjBk_Botaosi_c : dBgActor_c {
     u8 pad_31e[0x2];
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 
-    Vector3 m_front_pos;
+    FxVec3 m_front_pos;
     s32 m_front_floor_y;
     s32 m_original_pos_y;
     s32 m_jump_speed;

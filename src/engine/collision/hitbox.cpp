@@ -35,22 +35,22 @@ void dCc_c::clear()
     hit_flags = 0;
 }
 
-void dCc_c::Update()
+void dCc_c::refresh_frame()
 {
     if (flags & 1)
         return;
-    next = listHead;
-    if (listHead)
-        listHead->prev = this;
-    listHead = this;
+    next = s_list_head;
+    if (s_list_head)
+        s_list_head->prev = this;
+    s_list_head = this;
 }
 
 void dCc_c::unlink()
 {
     if (prev)
         prev->next = next;
-    else if (listHead == this)
-        listHead = next;
+    else if (s_list_head == this)
+        s_list_head = next;
 
     if (next)
         next->prev = prev;
@@ -81,22 +81,22 @@ void dCc_c::process()
 {
     u32 ownerID;
     fx32 vertical_overlap;
-    Vector3* position;
+    FxVec3* position;
     dCc_c* other;
     fx32 horizontal_distance;
     fx32 overlap;
     u32 shared_flags;
-    Vector3 separation;
+    FxVec3 separation;
 
-    if (listHead == 0)
+    if (s_list_head == 0)
         return;
 
     do {
-        position = &listHead->get_pos();
-        ownerID = listHead->get_owner_id();
+        position = &s_list_head->get_pos();
+        ownerID = s_list_head->get_owner_id();
 
-        for (other = listHead->next; other != 0; other = other->next) {
-            shared_flags = (listHead->flags & other->vuln_flags) | (listHead->vuln_flags & other->flags);
+        for (other = s_list_head->next; other != 0; other = other->next) {
+            shared_flags = (s_list_head->flags & other->vuln_flags) | (s_list_head->vuln_flags & other->flags);
             if (shared_flags == 0)
                 continue;
 #ifdef SM64DS_MOD_OPT
@@ -108,19 +108,19 @@ void dCc_c::process()
                 continue;
 #endif
 
-            Vector3& other_position = other->get_pos();
+            FxVec3& other_position = other->get_pos();
             separation.y = other_position.y - position->y;
             if (separation.y < 0)
                 vertical_overlap = other->height + separation.y;
             else
-                vertical_overlap = listHead->height - separation.y;
+                vertical_overlap = s_list_head->height - separation.y;
             if (vertical_overlap <= 0)
                 continue;
 
             separation.x = other_position.x - position->x;
             separation.z = other_position.z - position->z;
 #ifdef SM64DS_MOD_OPT
-            fx32 sum_r = listHead->radius + other->radius;
+            fx32 sum_r = s_list_head->radius + other->radius;
             if (separation.x >= sum_r || separation.x <= -sum_r || separation.z >= sum_r
                 || separation.z <= -sum_r)
                 continue;
@@ -131,22 +131,22 @@ void dCc_c::process()
                 separation.x = FX32_ONE;
             }
 
-            overlap = listHead->radius + other->radius - horizontal_distance;
+            overlap = s_list_head->radius + other->radius - horizontal_distance;
             if (overlap <= 0)
                 continue;
 
-            listHead->hit_flags = other->flags;
-            other->hit_flags = listHead->flags;
+            s_list_head->hit_flags = other->flags;
+            other->hit_flags = s_list_head->flags;
 #ifdef SM64DS_MOD_OPT
-            listHead->other_owner = other_owner_id;
+            s_list_head->other_owner = other_owner_id;
             other->other_owner = ownerID;
 #else
-            listHead->other_owner = other->get_owner_id();
-            other->other_owner = listHead->get_owner_id();
+            s_list_head->other_owner = other->get_owner_id();
+            other->other_owner = s_list_head->get_owner_id();
 #endif
 
             if (shared_flags & DCC_TOUCH) {
-                listHead->hit_flags |= DCC_TOUCHED;
+                s_list_head->hit_flags |= DCC_TOUCHED;
                 overlap -= FX32_CONST(80);
                 other->hit_flags |= DCC_TOUCHED;
                 if (overlap < 0)
@@ -154,7 +154,7 @@ void dCc_c::process()
             }
 
             {
-                u32 flags = listHead->flags;
+                u32 flags = s_list_head->flags;
                 if (flags & DCC_CHAR_MOVEMENT)
                     continue;
                 u32 other_flags = other->flags;
@@ -165,11 +165,11 @@ void dCc_c::process()
                     if (other_flags & DCC_CHAR_PROJECTILE) {
                         if (separation.y < 0) {
                             fx32 half_vertical_overlap = vertical_overlap >> 1;
-                            listHead->pushback.y = half_vertical_overlap;
+                            s_list_head->pushback.y = half_vertical_overlap;
                             other->pushback.y = -half_vertical_overlap;
                         } else {
                             fx32 half_vertical_overlap = vertical_overlap >> 1;
-                            listHead->pushback.y = -half_vertical_overlap;
+                            s_list_head->pushback.y = -half_vertical_overlap;
                             other->pushback.y = half_vertical_overlap;
                         }
                         other->pushback.x = 0;
@@ -179,28 +179,28 @@ void dCc_c::process()
                             other->pushback.y = -vertical_overlap;
                         else
                             other->pushback.y = vertical_overlap;
-                        if (listHead->flags & DCC_CHAR_BODY) {
-                            fx32 radius = listHead->radius;
+                        if (s_list_head->flags & DCC_CHAR_BODY) {
+                            fx32 radius = s_list_head->radius;
                             fx32 adjusted_overlap = overlap - (radius - (((radius << 1) + radius) >> 3));
                             if (adjusted_overlap < 0)
                                 overlap = 0;
                             else
                                 overlap = FX_Div(adjusted_overlap, horizontal_distance);
-                            d_cc_c_start_player_climb(listHead->other_owner, listHead);
+                            d_cc_c_start_player_climb(s_list_head->other_owner, s_list_head);
                         } else
                             overlap = FX_Div(overlap, horizontal_distance);
                         other->pushback.x = FX_MUL(separation.x, overlap);
                         other->pushback.z = FX_MUL(separation.z, overlap);
                     }
-                    listHead->pushback.x = 0;
-                    listHead->pushback.z = 0;
+                    s_list_head->pushback.x = 0;
+                    s_list_head->pushback.z = 0;
                 } else if (other_flags & DCC_CHAR_PROJECTILE) {
                     if (separation.y < 0)
-                        listHead->pushback.y = vertical_overlap;
+                        s_list_head->pushback.y = vertical_overlap;
                     else
-                        listHead->pushback.y = -vertical_overlap;
+                        s_list_head->pushback.y = -vertical_overlap;
                     if (other->flags & DCC_CHAR_BODY) {
-                        fx32 radius = listHead->radius;
+                        fx32 radius = s_list_head->radius;
                         fx32 adjusted_overlap = overlap - (radius - (((radius << 1) + radius) >> 3));
                         if (adjusted_overlap < 0)
                             overlap = 0;
@@ -209,23 +209,23 @@ void dCc_c::process()
                         d_cc_c_start_player_climb(other->other_owner, other);
                     } else
                         overlap = FX_Div(overlap, horizontal_distance);
-                    listHead->pushback.x = -FX_MUL(separation.x, overlap);
-                    listHead->pushback.z = -FX_MUL(separation.z, overlap);
+                    s_list_head->pushback.x = -FX_MUL(separation.x, overlap);
+                    s_list_head->pushback.z = -FX_MUL(separation.z, overlap);
                     other->pushback.x = 0;
                     other->pushback.z = 0;
                 } else if (!(flags & DCC_BIT_28) && !(other_flags & DCC_BIT_28)) {
                     if (separation.y < 0) {
                         fx32 half_vertical_overlap = vertical_overlap >> 1;
-                        listHead->pushback.y = half_vertical_overlap;
+                        s_list_head->pushback.y = half_vertical_overlap;
                         other->pushback.y = -half_vertical_overlap;
                     } else {
                         fx32 half_vertical_overlap = vertical_overlap >> 1;
-                        listHead->pushback.y = -half_vertical_overlap;
+                        s_list_head->pushback.y = -half_vertical_overlap;
                         other->pushback.y = half_vertical_overlap;
                     }
                     fx32 ratio = FX_Div(overlap, horizontal_distance) >> 1;
-                    listHead->pushback.x = -FX_MUL(separation.x, ratio);
-                    listHead->pushback.z = -FX_MUL(separation.z, ratio);
+                    s_list_head->pushback.x = -FX_MUL(separation.x, ratio);
+                    s_list_head->pushback.z = -FX_MUL(separation.z, ratio);
                     other->pushback.x = FX_MUL(separation.x, ratio);
                     other->pushback.z = FX_MUL(separation.z, ratio);
                 }
@@ -233,10 +233,10 @@ void dCc_c::process()
         }
 
         {
-            dCc_c* next_collider = listHead->next;
-            listHead->prev = 0;
-            listHead->next = 0;
-            listHead = next_collider;
+            dCc_c* next_collider = s_list_head->next;
+            s_list_head->prev = 0;
+            s_list_head->next = 0;
+            s_list_head = next_collider;
         }
-    } while (listHead != 0);
+    } while (s_list_head != 0);
 }

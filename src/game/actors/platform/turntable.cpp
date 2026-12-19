@@ -18,7 +18,7 @@ void da_obj_kaitendai_c_emit_destructor(daObjKaitendai_c* p)
     p->~daObjKaitendai_c();
 }
 
-int daObjKaitendai_c::cleanup_resources_from(ResourceDescriptor* descriptor)
+int daObjKaitendai_c::cleanup_resources_from(ResourceSpec* descriptor)
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
@@ -43,7 +43,7 @@ s32 daObjKaitendai_c::behavior()
     return 1;
 }
 
-int daObjKaitendai_c::init_resources_from(ResourceDescriptor* descriptor, s16 angle)
+int daObjKaitendai_c::init_resources_from(ResourceSpec* descriptor, s16 angle)
 {
     s16 y;
 

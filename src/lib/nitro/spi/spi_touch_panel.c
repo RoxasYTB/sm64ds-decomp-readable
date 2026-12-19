@@ -77,7 +77,7 @@ static struct {
     vu16 state;
     vu16 err_flg;
     vu16 command_flg;
-} tpState;
+} s_tp_state;
 
 static inline BOOL TPi_SamplingNow(void)
 {
@@ -148,10 +148,10 @@ static inline void TPi_CopyTpFromSystemWork(TPData* result)
 
 static inline void TPi_ErrorAtPxi(TPRequestCommand command)
 {
-    tpState.err_flg |= (1 << command);
+    s_tp_state.err_flg |= (1 << command);
 
-    if (tpState.callback) {
-        (tpState.callback)(command, TP_RESULT_PXI_BUSY, 0);
+    if (s_tp_state.callback) {
+        (s_tp_state.callback)(command, TP_RESULT_PXI_BUSY, 0);
     }
 }
 
@@ -171,16 +171,16 @@ static void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err)
     }
 
     if (command == SPI_PXI_COMMAND_TP_AUTO_SAMPLING) {
-        tpState.index++;
+        s_tp_state.index++;
 
-        if (tpState.index >= tpState.bufSize) {
-            tpState.index = 0;
+        if (s_tp_state.index >= s_tp_state.bufSize) {
+            s_tp_state.index = 0;
         }
 
-        TPi_CopyTpFromSystemWork(&tpState.samplingBufs[tpState.index]);
+        TPi_CopyTpFromSystemWork(&s_tp_state.samplingBufs[s_tp_state.index]);
 
-        if (tpState.callback) {
-            (tpState.callback)(command, TP_RESULT_SUCCESS, (u8)tpState.index);
+        if (s_tp_state.callback) {
+            (s_tp_state.callback)(command, TP_RESULT_SUCCESS, (u8)s_tp_state.index);
         }
 
         return;
@@ -194,21 +194,21 @@ static void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err)
         case SPI_PXI_RESULT_SUCCESS:
             switch (command) {
                 case SPI_PXI_COMMAND_TP_SAMPLING:
-                    TPi_CopyTpFromSystemWork(&tpState.buf);
-                    tpState.state = TP_STATE_READY;
+                    TPi_CopyTpFromSystemWork(&s_tp_state.buf);
+                    s_tp_state.state = TP_STATE_READY;
                     break;
                 case SPI_PXI_COMMAND_TP_AUTO_ON:
-                    tpState.state = TP_STATE_AUTO_SAMPLING;
+                    s_tp_state.state = TP_STATE_AUTO_SAMPLING;
                     break;
                 case SPI_PXI_COMMAND_TP_AUTO_OFF:
-                    tpState.state = TP_STATE_READY;
+                    s_tp_state.state = TP_STATE_READY;
                     break;
             }
 
-            tpState.command_flg &= ~(1 << command);
+            s_tp_state.command_flg &= ~(1 << command);
 
-            if (tpState.callback) {
-                (tpState.callback)(command, TP_RESULT_SUCCESS, 0);
+            if (s_tp_state.callback) {
+                (s_tp_state.callback)(command, TP_RESULT_SUCCESS, 0);
             }
 
             break;
@@ -221,11 +221,11 @@ static void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err)
         case SPI_PXI_RESULT_ILLEGAL_STATUS:
             result = TP_RESULT_ILLEGAL_STATUS;
         common:
-            tpState.err_flg |= (1 << command);
-            tpState.command_flg &= ~(1 << command);
+            s_tp_state.err_flg |= (1 << command);
+            s_tp_state.command_flg &= ~(1 << command);
 
-            if (tpState.callback) {
-                (tpState.callback)(command, (result & TP_RESULT_DATA_MASK), 0);
+            if (s_tp_state.callback) {
+                (s_tp_state.callback)(command, (result & TP_RESULT_DATA_MASK), 0);
             }
             break;
 
@@ -248,13 +248,13 @@ void TP_Init(void)
 
     PXI_Init();
 
-    tpState.index = 0;
-    tpState.callback = NULL;
-    tpState.samplingBufs = NULL;
-    tpState.state = TP_STATE_READY;
-    tpState.calibrate_flg = FALSE;
-    tpState.command_flg = 0;
-    tpState.err_flg = 0;
+    s_tp_state.index = 0;
+    s_tp_state.callback = NULL;
+    s_tp_state.samplingBufs = NULL;
+    s_tp_state.state = TP_STATE_READY;
+    s_tp_state.calibrate_flg = FALSE;
+    s_tp_state.command_flg = 0;
+    s_tp_state.err_flg = 0;
 
     while (!PXI_IsCallbackReady(PXI_FIFO_TAG_TOUCHPANEL, PXI_PROC_ARM7)) {
     }
@@ -293,7 +293,7 @@ void TP_SetCalibrateParam(const TPCalibrateParam* param)
     OSIntrMode enabled;
 
     if (param == NULL) {
-        tpState.calibrate_flg = FALSE;
+        s_tp_state.calibrate_flg = FALSE;
         return;
     }
 
@@ -301,19 +301,19 @@ void TP_SetCalibrateParam(const TPCalibrateParam* param)
 
     CP_SetDiv32_32(TP_DIV_ONE, param->xDotSize);
 
-    tpState.calibrate.x0 = param->x0;
-    tpState.calibrate.xDotSize = param->xDotSize;
-    tpState.calibrate.x_dot_size_inv = CP_GetDivResult32();
+    s_tp_state.calibrate.x0 = param->x0;
+    s_tp_state.calibrate.xDotSize = param->xDotSize;
+    s_tp_state.calibrate.x_dot_size_inv = CP_GetDivResult32();
 
     CP_SetDiv32_32(TP_DIV_ONE, param->yDotSize);
 
-    tpState.calibrate.y0 = param->y0;
-    tpState.calibrate.yDotSize = param->yDotSize;
-    tpState.calibrate.y_dot_size_inv = CP_GetDivResult32();
+    s_tp_state.calibrate.y0 = param->y0;
+    s_tp_state.calibrate.yDotSize = param->yDotSize;
+    s_tp_state.calibrate.y_dot_size_inv = CP_GetDivResult32();
 
     OS_RestoreInterrupts(enabled);
 
-    tpState.calibrate_flg = TRUE;
+    s_tp_state.calibrate_flg = TRUE;
 }
 
 void TP_RequestSamplingAsync(void)
@@ -328,19 +328,19 @@ void TP_RequestSamplingAsync(void)
         return;
     }
 
-    tpState.command_flg |= TP_REQUEST_COMMAND_FLAG_SAMPLING;
-    tpState.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SAMPLING;
+    s_tp_state.command_flg |= TP_REQUEST_COMMAND_FLAG_SAMPLING;
+    s_tp_state.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SAMPLING;
 
     OS_RestoreInterrupts(enabled);
 }
 
 u32 TP_GetCalibratedResult(TPData* result)
 {
-    if (tpState.err_flg & TP_REQUEST_COMMAND_FLAG_SAMPLING) {
+    if (s_tp_state.err_flg & TP_REQUEST_COMMAND_FLAG_SAMPLING) {
         return 1;
     }
 
-    *result = tpState.buf;
+    *result = s_tp_state.buf;
     TP_GetCalibratedPoint(result, result);
     return 0;
 }
@@ -356,13 +356,13 @@ void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, TPData sampling
     u32 i;
     OSIntrMode enabled;
 
-    tpState.samplingBufs = samplingBufs;
-    tpState.index = 0;
-    tpState.frequence = frequence;
-    tpState.bufSize = bufSize;
+    s_tp_state.samplingBufs = samplingBufs;
+    s_tp_state.index = 0;
+    s_tp_state.frequence = frequence;
+    s_tp_state.bufSize = bufSize;
 
     for (i = 0; i < bufSize; i++) {
-        tpState.samplingBufs[i].touch = TP_TOUCH_OFF;
+        s_tp_state.samplingBufs[i].touch = TP_TOUCH_OFF;
     }
 
     enabled = OS_DisableInterrupts();
@@ -373,8 +373,8 @@ void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, TPData sampling
         return;
     }
 
-    tpState.command_flg |= TP_REQUEST_COMMAND_FLAG_AUTO_ON;
-    tpState.err_flg &= ~TP_REQUEST_COMMAND_FLAG_AUTO_ON;
+    s_tp_state.command_flg |= TP_REQUEST_COMMAND_FLAG_AUTO_ON;
+    s_tp_state.err_flg &= ~TP_REQUEST_COMMAND_FLAG_AUTO_ON;
 
     OS_RestoreInterrupts(enabled);
 }
@@ -391,15 +391,15 @@ void TP_RequestSetStabilityAsync(u8 retry, u16 range)
         return;
     }
 
-    tpState.command_flg |= TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
-    tpState.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
+    s_tp_state.command_flg |= TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
+    s_tp_state.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
 
     OS_RestoreInterrupts(enabled);
 }
 
 u16 TP_GetLatestIndexInAuto(void)
 {
-    return tpState.index;
+    return s_tp_state.index;
 }
 
 #define IN_S16_RANGE(x) ((x) < 0x8000 && (x) >= -0x8000)
@@ -484,12 +484,12 @@ void TP_GetCalibratedPoint(TPData* disp, const TPData* raw)
         MAX_Y = GX_LCD_SIZE_Y - 1
     };
 
-    if (!tpState.calibrate_flg) {
+    if (!s_tp_state.calibrate_flg) {
         *disp = *raw;
         return;
     }
 
-    cal = &tpState.calibrate;
+    cal = &s_tp_state.calibrate;
 
     disp->touch = raw->touch;
     disp->validity = raw->validity;
@@ -523,11 +523,11 @@ void TP_GetCalibratedPoint(TPData* disp, const TPData* raw)
 
 void TP_WaitBusy(TPRequestCommandFlag command_flgs)
 {
-    while (tpState.command_flg & command_flgs) {
+    while (s_tp_state.command_flg & command_flgs) {
     }
 }
 
 u32 TP_CheckError(TPRequestCommandFlag command_flgs)
 {
-    return (tpState.err_flg & command_flgs);
+    return (s_tp_state.err_flg & command_flgs);
 }

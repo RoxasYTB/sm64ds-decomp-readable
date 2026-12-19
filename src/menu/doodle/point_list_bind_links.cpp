@@ -1,7 +1,7 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void point_list_bind_links(Ov007PointList* list)
+void point_list_bind_links(MenuPointList* list)
 {
     int count = list->count;
     int n;

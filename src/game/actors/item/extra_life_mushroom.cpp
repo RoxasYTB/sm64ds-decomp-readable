@@ -108,9 +108,9 @@ void da1up_c::update_trail_effect()
             return;
     }
 
-    Vector3 pos = m_pos;
+    FxVec3 pos = m_pos;
     pos.y += FX32_CONST(30);
-    mParticleID = Particle::System::New(mParticleID, effect_id, pos.x, pos.y, pos.z, 0, 0);
+    mParticleID = ParticleFx::EffectSystem::New(mParticleID, effect_id, pos.x, pos.y, pos.z, 0, 0);
 }
 
 void da1up_c::open_to_yoshi_tongue()
@@ -146,9 +146,9 @@ void da1up_c::steer_toward_player()
 {
     daPly_c* p = closest_player();
     if (p != 0) {
-        Vector3 diff;
-        Vector3 ppos;
-        const Vector3* s = &p->m_pos;
+        FxVec3 diff;
+        FxVec3 ppos;
+        const FxVec3* s = &p->m_pos;
         ppos.x = s->x;
         ppos.y = s->y;
         ppos.z = s->z;
@@ -159,7 +159,7 @@ void da1up_c::steer_toward_player()
             diff.y = ppos.y - m_pos.y + FX32_CONST(120);
         diff.z = ppos.z - m_pos.z;
         int len = vec3_horz_len(&diff);
-        short pitch = cstd::atan2(len, diff.y);
+        short pitch = CoreLib::atan2(len, diff.y);
         short yaw = vec3_horz_angle(&m_pos, &ppos);
         approach_linear(m_prev_angle.y, yaw, DEG(22.5));
         approach_linear(m_prev_angle.x, pitch, DEG(22.5));
@@ -214,8 +214,8 @@ void da1up_c::on_turn_into_egg(daPly_c& player)
     }
     unsigned is_match = (actorID == ACTOR_ONEUPKINOKO);
     if (is_match) {
-        Vector3 vec;
-        Sound::play_bank3(SND3_GIVE_LIFE, m_cam_space_pos);
+        FxVec3 vec;
+        Audio::play_bank3(SND3_GIVE_LIFE, m_cam_space_pos);
         give_lives(1);
         vec.x = m_pos.x;
         vec.y = m_pos.y;
@@ -247,8 +247,8 @@ void da1up_c::collect_on_touch()
     } else {
         unsigned is114 = (h == ACTOR_ONEUPKINOKO);
         if (is114) {
-            struct Vector3 vec;
-            Sound::play_bank3(SND3_GIVE_LIFE, m_cam_space_pos);
+            struct FxVec3 vec;
+            Audio::play_bank3(SND3_GIVE_LIFE, m_cam_space_pos);
             give_lives(1);
             vec.x = m_pos.x;
             vec.y = m_pos.y;
@@ -277,8 +277,8 @@ void da1up_c::update_model_and_shadow()
 {
     int depth;
     int radius;
-    struct Vector3 v2;
-    struct Vector3 v1;
+    struct FxVec3 v2;
+    struct FxVec3 v1;
 
     if ((unsigned)(m_mushroom_type - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
         matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
@@ -343,9 +343,9 @@ void da1up_c::unlock_target_and_remove(int target, daPly_c* player)
         give_coins(p->m_player_no, 1);
         p->heal(ONEUP_HEAL_AMOUNT);
         if (p->m_is_underwater)
-            Sound::play_bank3(SND3_COIN_UNDERWATER, m_cam_space_pos);
+            Audio::play_bank3(SND3_COIN_UNDERWATER, m_cam_space_pos);
         else
-            Sound::play_bank3(SND3_COIN, m_cam_space_pos);
+            Audio::play_bank3(SND3_COIN, m_cam_space_pos);
     }
     kill_and_track_in_death_table();
 }
@@ -355,7 +355,7 @@ void da1up_c::update_fall_then_wait()
     update_physics();
     switch (m_state) {
         case STATE_START:
-            Sound::play_bank3(SND3_UNK_69, m_cam_space_pos);
+            Audio::play_bank3(SND3_UNK_69, m_cam_space_pos);
             m_state += 1;
             break;
         case STATE_MOVE:
@@ -389,7 +389,7 @@ void da1up_c::update_rise_then_pop_out()
 
 void da1up_c::update_spawner()
 {
-    struct Vector3 vec;
+    struct FxVec3 vec;
 
     vec.x = m_spawn_pos.x;
     vec.y = m_spawn_pos.y;
@@ -433,7 +433,7 @@ void da1up_c::update_hidden_chase()
             m_state = STATE_POP_OUT;
             m_shown = 1;
             open_to_yoshi_tongue();
-            Sound::play_bank3(SND3_LAUNCH, m_cam_space_pos);
+            Audio::play_bank3(SND3_LAUNCH, m_cam_space_pos);
             m_flags &= ~ACTOR_FLAG_CLIP_TEST;
             return;
 
@@ -483,7 +483,7 @@ void da1up_c::update_hidden_flee()
             m_state = STATE_POP_OUT;
             m_shown = 1;
             open_to_yoshi_tongue();
-            Sound::play_bank3(SND3_LAUNCH, m_cam_space_pos);
+            Audio::play_bank3(SND3_LAUNCH, m_cam_space_pos);
             m_flags &= ~ACTOR_FLAG_CLIP_TEST;
             return;
         case STATE_MOVE:
@@ -560,7 +560,7 @@ void da1up_c::accelerate_on_ground()
 void da1up_c::update_wait_then_accelerate()
 {
     if (m_state != STATE_START) {
-        Vector3 speed;
+        FxVec3 speed;
         speed.x = m_speed.x;
         speed.y = m_speed.y;
         speed.z = m_speed.z;
@@ -608,7 +608,7 @@ void da1up_c::update_pop_out_flee()
     switch (m_state) {
         case STATE_START:
             if (m_state_timer == 0) {
-                Sound::play_bank3(SND3_LAUNCH, m_cam_space_pos);
+                Audio::play_bank3(SND3_LAUNCH, m_cam_space_pos);
             }
             update_launch_arc();
             if (m_state_timer == ONEUP_LAUNCH_FRAMES) {
@@ -635,7 +635,7 @@ void da1up_c::update_pop_out_drift()
     switch (m_state) {
         case STATE_START:
             if (m_state_timer == 0)
-                Sound::play_bank3(SND3_LAUNCH, m_cam_space_pos);
+                Audio::play_bank3(SND3_LAUNCH, m_cam_space_pos);
             update_launch_arc();
             if (m_state_timer != ONEUP_LAUNCH_FRAMES)
                 break;
@@ -665,8 +665,8 @@ extern PMF s1_up_states[14];
 
 int da1up_c::cleanup_resources()
 {
-    extern ModelFile g_one_up_mushroom_model_file;
-    extern ModelFile g_scale_up_kinoko_model_file;
+    extern ModelFileRef g_one_up_mushroom_model_file;
+    extern ModelFileRef g_scale_up_kinoko_model_file;
 
     int s = m_mushroom_type;
     if (s != MUSHROOM_SPIN_TRIGGER_FOR_5 && s != MUSHROOM_SPIN_TRIGGER_FOR_7) {
@@ -676,7 +676,7 @@ int da1up_c::cleanup_resources()
             g_scale_up_kinoko_model_file.release();
     }
     if ((unsigned int)(m_mushroom_type - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1)
-        Particle::System::new_simple(PTCL_TYPE_11_12_CLEANUP, m_pos.x, m_pos.y + FX32_CONST(40), m_pos.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_TYPE_11_12_CLEANUP, m_pos.x, m_pos.y + FX32_CONST(40), m_pos.z);
     return 1;
 }
 
@@ -718,7 +718,7 @@ int da1up_c::behavior()
         }
     }
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     update_model_and_shadow();
     return 1;
 }
@@ -729,9 +729,9 @@ extern const unsigned char s_clip_test_by_type[16] = { 0, 0, 0, 1, 0, 0, 1, 0, 1
 
 int da1up_c::init_resources()
 {
-    extern ModelFile g_coin_yellow_poly32_model_file;
-    extern ModelFile g_one_up_mushroom_model_file;
-    extern ModelFile g_scale_up_kinoko_model_file;
+    extern ModelFileRef g_coin_yellow_poly32_model_file;
+    extern ModelFileRef g_one_up_mushroom_model_file;
+    extern ModelFileRef g_scale_up_kinoko_model_file;
     extern signed char g_current_sublevel;
     extern unsigned char g_current_star_id;
 

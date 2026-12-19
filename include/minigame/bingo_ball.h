@@ -31,7 +31,7 @@ struct cMgSmartball_slot_c;
 struct cMgSmartball_board_c;
 struct cMgSmartball_wing_c;
 
-struct SmartballSpark {
+struct BingoSpark {
     s32 m_origin[2];
     s32 m_pos[2];
     s32 m_vel[2];
@@ -55,7 +55,7 @@ struct dScMgSmartball_c : dScMgBase_c {
     s32 render();
 
     int sparks_active();
-    void emit_sparks(Vector2* pair, int a3);
+    void emit_sparks(FxVec2* pair, int a3);
     void render_sparks();
     void update_sparks();
     void reset_sparks();
@@ -73,7 +73,7 @@ struct dScMgSmartball_c : dScMgBase_c {
     void update_dust();
     void spawn_dust(int* origin);
     void update_scores();
-    void emit_score(Vector2* src, int v2, int v3, int v5);
+    void emit_score(FxVec2* src, int v2, int v3, int v5);
     void kick_gate(int idx);
     int is_table_at_rest();
     void resolve_ball_pair(int b, int c, u8* d, u8* e);
@@ -108,13 +108,13 @@ struct dScMgSmartball_c : dScMgBase_c {
     s32 m_popup_score[SMARTBALL_NUM_POPUPS];
     s32 m_popup_multiplier[SMARTBALL_NUM_POPUPS];
     s32 m_popup_age[SMARTBALL_NUM_POPUPS];
-    Vector2 m_popup_pos[SMARTBALL_NUM_POPUPS];
+    FxVec2 m_popup_pos[SMARTBALL_NUM_POPUPS];
     s32 m_popup_delay[SMARTBALL_NUM_POPUPS];
 
     u8 m_dust_active[SMARTBALL_NUM_DUST];
     s32 m_dust_age[SMARTBALL_NUM_DUST];
-    Vector2 m_dust_pos[SMARTBALL_NUM_DUST];
-    Vector2 m_dust_vel[SMARTBALL_NUM_DUST];
+    FxVec2 m_dust_pos[SMARTBALL_NUM_DUST];
+    FxVec2 m_dust_vel[SMARTBALL_NUM_DUST];
 
     u16 m_bg1_map[0x400];
     u16 m_bg2_map[0x400];
@@ -136,10 +136,10 @@ struct dScMgSmartball_c : dScMgBase_c {
     s32 m_award_tally[SMARTBALL_NUM_AWARDS];
     s32 m_out_tally;
     s32 m_result_slide_x;
-    SmartballSpark m_sparks[SMARTBALL_NUM_SPARKS];
+    BingoSpark m_sparks[SMARTBALL_NUM_SPARKS];
 };
 
-typedef char SmartballSparkSizeMustBe0x24[sizeof(SmartballSpark) == 0x24 ? 1 : -1];
+typedef char SmartballSparkSizeMustBe0x24[sizeof(BingoSpark) == 0x24 ? 1 : -1];
 typedef char DScMgSmartballCSizeMustBe0x629c[sizeof(dScMgSmartball_c) == 0x629c ? 1 : -1];
 
 #endif

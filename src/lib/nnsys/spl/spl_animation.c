@@ -8,7 +8,7 @@ struct ScaleAnim {
     unsigned char out;
 };
 
-void SPLAnim_Scale(ParticleElement* ptcl, PtclDef* def, int lifeRate)
+void spl_anim_scale(SplElement* ptcl, SplParticleDef* def, int lifeRate)
 {
     struct ScaleAnim* anim = def->scaleAnim;
     unsigned char in = anim->in;
@@ -29,10 +29,10 @@ void SPLAnim_Scale(ParticleElement* ptcl, PtclDef* def, int lifeRate)
     }
 }
 
-void SPLAnim_Color(ParticleElement* ptcl, PtclDef* data, int age)
+void spl_anim_color(SplElement* ptcl, SplParticleDef* data, int age)
 {
-    PtclData* header = data->data;
-    struct SPLColorAnim* ramp = data->colorAnim;
+    SplParticleData* header = data->data;
+    struct SplColorAnim* ramp = data->colorAnim;
     u8 stop1 = ramp->stop1;
     u8 stop2 = ramp->stop2;
     u8 stop3 = ramp->stop3;
@@ -125,7 +125,7 @@ struct AlphaAnim {
     u8 out;
 };
 
-void SPLAnim_Alpha(struct ParticleAlphaView* ptcl, PtclDef* def, int lifeRate)
+void spl_anim_alpha(struct SplAlphaView* ptcl, SplParticleDef* def, int lifeRate)
 {
     struct AlphaAnim* anim = def->alphaAnim;
     int in = anim->in;
@@ -158,9 +158,9 @@ void SPLAnim_Alpha(struct ParticleAlphaView* ptcl, PtclDef* def, int lifeRate)
                   << 5));
 }
 
-void SPLAnim_Texture(ParticleElement* ptcl, PtclDef* def, int lifeRate)
+void spl_anim_texture(SplElement* ptcl, SplParticleDef* def, int lifeRate)
 {
-    struct SPLTexAnim* anim = def->texAnim;
+    struct SplTexAnim* anim = def->texAnim;
     int i;
     for (i = 0; i < anim->param.frameCount; i++) {
         if (lifeRate < anim->param.step * (i + 1)) {
@@ -170,7 +170,7 @@ void SPLAnim_Texture(ParticleElement* ptcl, PtclDef* def, int lifeRate)
     }
 }
 
-void SPLAnim_ChildScale(ParticleElement* ptcl, PtclDef* def, int lifeRate)
+void spl_anim_child_scale(SplElement* ptcl, SplParticleDef* def, int lifeRate)
 {
     int endScale;
     int delta;
@@ -179,7 +179,7 @@ void SPLAnim_ChildScale(ParticleElement* ptcl, PtclDef* def, int lifeRate)
     ptcl->animScale = endScale + delta;
 }
 
-void SPLAnim_ChildAlpha(struct ParticleAlphaView* ptcl, void* def, int lifeRate)
+void spl_anim_child_alpha(struct SplAlphaView* ptcl, void* def, int lifeRate)
 {
     u16* visibility = &ptcl->visibility;
     u16 alpha = ((SPL_LIFE_RATE_MAX - lifeRate) * SPL_ALPHA_MAX) / SPL_LIFE_RATE_MAX;

@@ -15,7 +15,7 @@ enum DaObjFlUkiyukaCActorId {
     ACTOR_FL_UKIYUKA_L = 76,
 };
 
-extern "C" daObjUkiyuka_c::Resources s_fl_ukiyuka_resources[];
+extern "C" daObjUkiyuka_c::ResourceSet s_fl_ukiyuka_resources[];
 extern CLPSBlock s_fl_uki_yuka_clps_block;
 extern CLPSBlock s_fl_shiso_clps_block;
 
@@ -48,12 +48,12 @@ int daObjFl_Ukiyuka_c::init_resources()
     return init_resources_from(&s_fl_ukiyuka_resources[m_variant], BOB_AMPLITUDE);
 }
 
-ModelFile g_fl_uki_yuka_model_file(ASSET_FL_UKI_YUKA_BMD);
-ClsnFile g_fl_uki_yuka_collision_file(ASSET_FL_UKI_YUKA_KCL);
-ModelFile gda_obj_fl_ukiyuka_fl_shiso_model_file(ASSET_FL_SHISO_BMD);
-ClsnFile gda_obj_fl_ukiyuka_fl_shiso_collision_file(ASSET_FL_SHISO_KCL);
+ModelFileRef g_fl_uki_yuka_model_file(ASSET_FL_UKI_YUKA_BMD);
+CollisionFileRef g_fl_uki_yuka_collision_file(ASSET_FL_UKI_YUKA_KCL);
+ModelFileRef gda_obj_fl_ukiyuka_fl_shiso_model_file(ASSET_FL_SHISO_BMD);
+CollisionFileRef gda_obj_fl_ukiyuka_fl_shiso_collision_file(ASSET_FL_SHISO_KCL);
 
-daObjUkiyuka_c::Resources s_fl_ukiyuka_resources[2] = {
+daObjUkiyuka_c::ResourceSet s_fl_ukiyuka_resources[2] = {
     { &g_fl_uki_yuka_model_file, &g_fl_uki_yuka_collision_file, &s_fl_uki_yuka_clps_block },
     { &gda_obj_fl_ukiyuka_fl_shiso_model_file,
       &gda_obj_fl_ukiyuka_fl_shiso_collision_file,

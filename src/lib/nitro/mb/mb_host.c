@@ -49,7 +49,7 @@ static void MBi_calc_sendblock(u8 file_id);
 static u16 MBi_calc_nextsendblock(u16 next_block, u16 next_block_req);
 
 static inline u16 max(u16 a, u16 b);
-static BOOL IsChildAidValid(u16 child_aid);
+static BOOL is_child_aid_valid(u16 child_aid);
 static void MBi_CommCallParentError(u16 aid, u16 errcode);
 
 void MB_CommSetParentStateCallback(MBCommPStateCallback callback)
@@ -64,7 +64,7 @@ void MB_CommSetParentStateCallback(MBCommPStateCallback callback)
 
 int MB_CommGetParentState(u16 child_aid)
 {
-    if (pPwork && IsChildAidValid(child_aid)) {
+    if (pPwork && is_child_aid_valid(child_aid)) {
         return pPwork->p_comm_state[child_aid - 1];
     }
 
@@ -75,7 +75,7 @@ const MBUserInfo* MB_CommGetChildUser(u16 child_aid)
 {
     OSIntrMode enabled = OS_DisableInterrupts();
 
-    if (pPwork && IsChildAidValid(child_aid)) {
+    if (pPwork && is_child_aid_valid(child_aid)) {
         MI_CpuCopy8(&pPwork->childUser[child_aid - 1], &pPwork->childUserBuf, sizeof(MBUserInfo));
         OS_RestoreInterrupts(enabled);
         return &pPwork->childUserBuf;
@@ -96,7 +96,7 @@ u8 MB_CommGetChildrenNumber(void)
 
 BOOL MB_CommIsBootable(u16 child_aid)
 {
-    if (pPwork && IsChildAidValid(child_aid)) {
+    if (pPwork && is_child_aid_valid(child_aid)) {
         if (pPwork->p_comm_state[child_aid - 1] == MB_COMM_PSTATE_SEND_COMPLETE) {
             return TRUE;
         }
@@ -135,7 +135,7 @@ BOOL MB_CommResponseRequest(u16 child_aid, MBCommResponseRequestType ack)
             return FALSE;
     }
 
-    if (pPwork && IsChildAidValid(child_aid)) {
+    if (pPwork && is_child_aid_valid(child_aid)) {
         if (pPwork->p_comm_state[child_aid - 1] == state) {
             pPwork->req2child[child_aid - 1] = req;
             OS_RestoreInterrupts(enabled);
@@ -149,7 +149,7 @@ BOOL MB_CommResponseRequest(u16 child_aid, MBCommResponseRequestType ack)
 
 static void MBi_CommChangeParentState(u16 child, int state, void* arg)
 {
-    if (IsChildAidValid(child)) {
+    if (is_child_aid_valid(child)) {
         pPwork->p_comm_state[child - 1] = state;
     }
 
@@ -173,7 +173,7 @@ void MBi_CommParentCallback(u16 type, void* arg)
             MBi_CommChangeParentState(0, MB_COMM_PSTATE_END, NULL);
             break;
         case MB_CALLBACK_CHILD_CONNECTED: {
-            WmStartParentCallback* sparg = arg;
+            WmParentStartedArg* sparg = arg;
 
             if (sparg->aid == 0)
                 break;
@@ -185,7 +185,7 @@ void MBi_CommParentCallback(u16 type, void* arg)
             MBi_CommChangeParentState(sparg->aid, MB_COMM_PSTATE_CONNECTED, arg);
         } break;
         case MB_CALLBACK_CHILD_DISCONNECTED: {
-            WmStartParentCallback* sparg = arg;
+            WmParentStartedArg* sparg = arg;
 
             if (sparg->aid == 0)
                 break;
@@ -660,7 +660,7 @@ static inline u16 max(u16 a, u16 b)
     return (a > b) ? a : b;
 }
 
-static BOOL IsChildAidValid(u16 child_aid)
+static BOOL is_child_aid_valid(u16 child_aid)
 {
     return (child_aid >= 1 && child_aid <= WM_NUM_MAX_CHILD) ? TRUE : FALSE;
 }

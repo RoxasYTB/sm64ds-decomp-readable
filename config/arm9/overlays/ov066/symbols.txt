@@ -60,7 +60,7 @@ _ZN10daIwante_c8behaviorEv kind:function(arm,size=0x4b0) addr:0x02119838
 _ZN10daIwante_c14init_resourcesEv kind:function(arm,size=0x5f4) addr:0x02119ce8
 _ZN10daIwante_c20on_aimed_at_with_eggEv kind:function(arm,size=0x8) addr:0x0211a2dc
 _ZN10daIwante_c11on_stood_onEP8dActor_c kind:function(arm,size=0x78) addr:0x0211a2e4
-_ZN10daIwante_c15StoodOnCallbackEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x0211a35c
+_ZN10daIwante_c13on_stood_uponEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x0211a35c
 _Z22da_iwante_c_class_initv kind:function(arm,size=0xa8) addr:0x0211a370
 __sinit_eyerok.cpp kind:function(arm,size=0x7a8) addr:0x0211a418
 .p__sinit_eyerok.cpp kind:data(word) addr:0x0211abc0

@@ -16,7 +16,7 @@ void da_obj_kuruma_c_emit_destructor(daObjKuruma_c* p)
     p->~daObjKuruma_c();
 }
 
-int daObjKuruma_c::cleanup_resources_from(Resources* resources)
+int daObjKuruma_c::cleanup_resources_from(ResourceSet* resources)
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
@@ -39,7 +39,7 @@ s32 daObjKuruma_c::behavior()
     return 1;
 }
 
-int daObjKuruma_c::init_resources_from(Resources* resources)
+int daObjKuruma_c::init_resources_from(ResourceSet* resources)
 {
     m_model.set_file(dExtSimpleModel_c::load_file(*resources->model), 1, -1);
     update_model_pos_and_rot_y();

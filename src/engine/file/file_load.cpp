@@ -94,13 +94,13 @@ struct S82* mount_archive_from_path(char* name, char* path, void* heap)
     myFS_OpenFile(&file, path);
     diff = FS_GetLength(&file);
     aligned = (diff + ARCHIVE_ALIGN - 1) & ~(ARCHIVE_ALIGN - 1);
-    ptr = (struct S82*)((mHeap::Heap_t*)heap)->_Allocate(aligned + ARCHIVE_HEAD_SIZE, -ARCHIVE_ALIGN);
+    ptr = (struct S82*)((mHeap::Heap_t*)heap)->do_allocate(aligned + ARCHIVE_HEAD_SIZE, -ARCHIVE_ALIGN);
     p60 = (char*)ptr + ARCHIVE_HEAD_SIZE;
     DC_FlushRange(p60, aligned);
     if (myFS_ReadFile(&file, p60, diff) == diff && NNS_FndMountArchive(ptr, name, p60)) {
         result = ptr;
     } else {
-        ((mHeap::Heap_t*)heap)->_Deallocate(ptr);
+        ((mHeap::Heap_t*)heap)->do_deallocate(ptr);
     }
     FS_CloseFile(&file);
     return result;
@@ -109,12 +109,12 @@ struct S82* mount_archive_from_path(char* name, char* path, void* heap)
 void unmount_archive(struct S82* archive, void* heap)
 {
     NNS_FndUnmountArchive(archive);
-    ((mHeap::Heap_t*)heap)->_Deallocate(archive);
+    ((mHeap::Heap_t*)heap)->do_deallocate(archive);
 }
 
 int load_archive(int idx)
 {
-    ArchiveTableEntry* e = &g_archive_table[idx];
+    ArchiveListEntry* e = &g_archive_table[idx];
     if (e->archive == 0) {
         e->heap = Memory::default_heap_ptr;
         e->archive = mount_archive_from_path(e->name, e->path, e->heap);
@@ -124,7 +124,7 @@ int load_archive(int idx)
 
 void unload_archive(int i)
 {
-    ArchiveTableEntry* p = &g_archive_table[i];
+    ArchiveListEntry* p = &g_archive_table[i];
     struct S82* a = p->archive;
     if (a == 0)
         return;
@@ -165,7 +165,7 @@ void load_text_narcs(void)
 void unload_archives(void)
 {
     unsigned int i;
-    ArchiveTableEntry* p = g_archive_table;
+    ArchiveListEntry* p = g_archive_table;
     for (i = 0; i < ARCHIVE_TABLE_COUNT; i++) {
         if (p->archive != 0) {
             unmount_archive(p->archive, p->heap);
@@ -187,7 +187,7 @@ void unload_auto_mounted_archive(void)
 unsigned char* get_archived_file_data(unsigned int val)
 {
     unsigned int i;
-    ArchiveTableEntry* e;
+    ArchiveListEntry* e;
     if (val < ARCHIVED_FILE_ID_FIRST)
         return 0;
     e = g_archive_table;
@@ -221,7 +221,7 @@ int open_game_file(FSFile* file, unsigned int id)
         result = myFS_OpenFileFast(file, arg);
     } else {
         unsigned int i = 0;
-        ArchiveTableEntry* e = g_archive_table;
+        ArchiveListEntry* e = g_archive_table;
         do {
             if (e->first_file_id <= id && id < e->end_file_id) {
                 if (e->archive == 0) {

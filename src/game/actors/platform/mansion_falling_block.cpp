@@ -9,7 +9,7 @@ enum DAObjThFallBlockAssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern ResourceDescriptor s_th_fall_block_resources;
+extern ResourceSpec s_th_fall_block_resources;
 
 daObjTh_Fall_Block_c* da_obj_th_fall_block_c_class_init()
 {
@@ -26,8 +26,8 @@ s32 daObjTh_Fall_Block_c::cleanup_resources()
     return cleanup_resources_from(&s_th_fall_block_resources);
 }
 
-ModelFile g_th_down_b_model_file(ASSET_TH_DOWN_B_BMD);
-ClsnFile g_th_down_b_collision_file(ASSET_TH_DOWN_B_KCL);
+ModelFileRef g_th_down_b_model_file(ASSET_TH_DOWN_B_BMD);
+CollisionFileRef g_th_down_b_collision_file(ASSET_TH_DOWN_B_KCL);
 CLPSBlock s_th_fall_block_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
@@ -42,7 +42,7 @@ CLPSBlock s_casket_clps_block = {
       CLPS_UNUSED_ENTRY,
       CLPS_UNUSED_ENTRY },
 };
-ResourceDescriptor s_th_fall_block_resources = {
+ResourceSpec s_th_fall_block_resources = {
     &g_th_down_b_model_file,
     &g_th_down_b_collision_file,
     &s_th_fall_block_clps_block,

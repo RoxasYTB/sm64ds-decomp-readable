@@ -38,7 +38,7 @@ struct dExtAnmTexSRT_c;
 #include "engine/math/matrix_2d.h"
 #include "engine/render/graphics_callback.h"
 
-struct StageArea {
+struct StageAreaInfo {
     struct dExtAnmTexSRT_c* m_transformer;
 
     u8 m_showing;
@@ -46,7 +46,7 @@ struct StageArea {
     void* m_block_list;
 };
 
-typedef char StageAreaSizeMustBe0xc[sizeof(struct StageArea) == 0xc ? 1 : -1];
+typedef char StageAreaSizeMustBe0xc[sizeof(struct StageAreaInfo) == 0xc ? 1 : -1];
 
 void load_minimap_change_object(int, fx32, s8);
 
@@ -55,10 +55,10 @@ struct dScStage_c : dScene_c {
 
     dPa_c m_particle;
     dExtSimpleModel_c m_model;
-    StageArea m_areas[8];
+    StageAreaInfo m_areas[8];
     dBgW_Kc m_mesh_collider;
 
-    Fog m_fog[2];
+    DistanceFog m_fog[2];
     dExtSimpleModel_c* m_skybox_model;
 
     virtual ~dScStage_c();
@@ -114,7 +114,7 @@ struct dScStage_c : dScene_c {
 
 class dScStage_c::graphCallback_c : public dGraph_c::callback_c {
 public:
-    Matrix2x2 matrix;
+    Mat2x2 matrix;
     volatile u32 origin_x;
     volatile u32 origin_y;
     volatile u32 target_x;

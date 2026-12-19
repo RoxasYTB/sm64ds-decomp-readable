@@ -4,7 +4,7 @@
 #define HIT_BELOW_START 1
 #define HIT_PAST_END 2
 
-void Ov007AnimPlayer::Update()
+void MenuAnimPlayer::refresh_frame()
 {
     if (anim == -1)
         return;

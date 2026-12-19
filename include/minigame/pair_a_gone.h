@@ -9,7 +9,7 @@ struct dMgMCarlo2CardObj_c {
     ~dMgMCarlo2CardObj_c();
 
     virtual void render();
-    virtual void Update(int event);
+    virtual void refresh_frame(int event);
 
     int hit_test();
     int is_pair_with(dMgMCarlo2CardObj_c* other);
@@ -19,9 +19,9 @@ struct dMgMCarlo2CardObj_c {
 
     dMgMCarlo2CardObj_c* m_prev;
     dMgMCarlo2CardObj_c* m_next;
-    Vector2 m_pos;
-    Vector2 m_target;
-    Vector2 m_step;
+    FxVec2 m_pos;
+    FxVec2 m_target;
+    FxVec2 m_step;
     s32 m_lift;
     s16 m_deal_delay;
     s16 m_slot;
@@ -37,7 +37,7 @@ struct dScMgMCarlo2_c : dScMgSingle3DBase_c {
     virtual ~dScMgMCarlo2_c()
     { }
 
-    Dealer m_dealer;
+    CardDealer m_dealer;
     dMgMCarlo2CardObj_c m_array[0x28];
     s16 m_round_state;
     s16 m_timer;

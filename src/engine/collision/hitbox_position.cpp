@@ -10,7 +10,7 @@ dCcPos_c::dCcPos_c()
 dCcPos_c::~dCcPos_c()
 { }
 
-Vector3& dCcPos_c::get_pos()
+FxVec3& dCcPos_c::get_pos()
 {
     return pos;
 }
@@ -20,7 +20,7 @@ u32 dCcPos_c::get_owner_id()
     return 0;
 }
 
-void dCcPos_c::init(const Vector3& pos, fx32 radius, fx32 height, u32 flags, u32 vuln_flags)
+void dCcPos_c::init(const FxVec3& pos, fx32 radius, fx32 height, u32 flags, u32 vuln_flags)
 {
     this->pos.x = pos.x;
     this->pos.y = pos.y;

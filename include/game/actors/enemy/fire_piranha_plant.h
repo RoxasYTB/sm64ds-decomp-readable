@@ -19,7 +19,7 @@ struct daFPkn_c : dEnemyBase_c {
     s32 m_group_leader_id;
 
     s32 m_marked_member_id;
-    Vector3 m_clsn_offset;
+    FxVec3 m_clsn_offset;
     s32 m_scale;
     s32 m_clsn_radius_factor;
     s32 m_clsn_height_factor;

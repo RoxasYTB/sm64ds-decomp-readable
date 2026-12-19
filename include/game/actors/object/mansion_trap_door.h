@@ -20,7 +20,7 @@ struct daTrsTrap_c : dActor_c {
     dActor_c* m_standing_actor;
 
     u32 m_parent_unique_id;
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     s16 m_ang_vel_x;
     s16 m_ang_vel_y;
     s16 m_ang_vel_z;
@@ -46,7 +46,7 @@ struct daTrsTrap_c : dActor_c {
     s8 m_saved_area_id;
     u8 pad_159[0x3];
     dBgW_KcMbg m_moving_mesh_collider;
-    Matrix4x3 m_clsn_mat;
+    Mat4x3 m_clsn_mat;
 
     virtual ~daTrsTrap_c();
     virtual s32 init_resources();

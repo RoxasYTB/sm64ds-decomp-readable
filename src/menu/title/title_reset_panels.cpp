@@ -6,9 +6,9 @@
 
 void title_reset_panels(void)
 {
-    Ov007Work* work = g_menu_work;
-    Ov007BgLayer* main_panel = work->layer_slots[LAYER_SLOT_MAIN_TEXT]->layer;
-    Ov007BgLayer* sub_panel = work->layer_slots[LAYER_SLOT_MAIN_FOLLOW]->layer;
+    MenuWork* work = g_menu_work;
+    MenuBgLayer* main_panel = work->layer_slots[LAYER_SLOT_MAIN_TEXT]->layer;
+    MenuBgLayer* sub_panel = work->layer_slots[LAYER_SLOT_MAIN_FOLLOW]->layer;
     main_panel->scroll_x = 0;
     main_panel->scroll_y = 0;
     main_panel->fine_scroll_y = 0;

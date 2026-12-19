@@ -31,7 +31,7 @@
 
 int s_frame_ready;
 
-int Ov007MenuHooks::start_menu(Ov007BootArgs* boot_args)
+int MenuMenuHooks::start_menu(MenuBootArgs* boot_args)
 {
     int flags;
 
@@ -80,7 +80,7 @@ int menu_update(u16 x, u16 y, u16 touch, u16 validity, int keys)
     int choice = 0;
 
     s_frame_ready = 0;
-    g_menu_work->pad->Update((u16*)&keys);
+    g_menu_work->pad->refresh_frame((u16*)&keys);
     sample.x = x;
     sample.y = y;
     sample.touch = touch;
@@ -105,7 +105,7 @@ int menu_draw(void)
 
 int menu_shutdown(void)
 {
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     int flags = work->next_figure_index;
     unsigned int strokeBits = (work->strokeStage[0] << MENU_BOOT_STROKE0_SHIFT)
             | (work->strokeStage[1] << MENU_BOOT_STROKE1_SHIFT);

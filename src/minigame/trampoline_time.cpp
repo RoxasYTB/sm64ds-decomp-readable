@@ -84,23 +84,23 @@ enum DSMgTrampolineAssetId {
 #include "nitro/mi/mi_memory_ops.h"
 #include "audio/sound_ids.h"
 extern const s16 FX_SinCosTable_[];
-extern "C" void mg_render_sprite_both(OamAttr* a0, int, int, int, int);
-extern "C" void draw_oam_sprite(OamAttr* attr, int, int, Matrix2x2* mtx);
-extern "C" void render_oam_main_screen(OamAttr* oam, int, int, int, int);
+extern "C" void mg_render_sprite_both(OamEntry* a0, int, int, int, int);
+extern "C" void draw_oam_sprite(OamEntry* attr, int, int, Mat2x2* mtx);
+extern "C" void render_oam_main_screen(OamEntry* oam, int, int, int, int);
 extern "C" void mg_commit_records(void);
 extern "C" s32 get_game_language(void);
 
 extern const int s_trmp_row_screen_y[2] = { -48, 120 };
 
-OamAttr s_trmp_row_marker_oam[1] = { { 0x00f0, 0x81f0, 0x101c, 0xffff } };
-OamAttr* s_trmp_row_marker_sprite = s_trmp_row_marker_oam;
-void trmp_fx_link(TrmpScorePopup* entry);
+OamEntry s_trmp_row_marker_oam[1] = { { 0x00f0, 0x81f0, 0x101c, 0xffff } };
+OamEntry* s_trmp_row_marker_sprite = s_trmp_row_marker_oam;
+void trmp_fx_link(TrampolineScorePopup* entry);
 
-extern TrmpScorePopup* s_trmp_fx_list;
+extern TrampolineScorePopup* s_trmp_fx_list;
 
 extern int s_trmp_fx_count;
 
-extern TrmpScorePopup* s_trmp_fx_pool;
+extern TrampolineScorePopup* s_trmp_fx_pool;
 
 extern int s_trmp_brush_word[];
 
@@ -117,9 +117,9 @@ void set_bg2_offset(int a, int b);
 }
 
 extern unsigned char g_main_screen_layers;
-struct OamAttr;
+struct OamEntry;
 
-struct Matrix2x2;
+struct Mat2x2;
 extern int screen_x_to_pan(int a);
 
 extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
@@ -154,7 +154,7 @@ extern int s_trmp_ncg_by_language[];
 extern "C" void initialise_vram_globals(void);
 
 extern "C" int trmp3_d_mario_init_pool(unsigned char* a0, int a1);
-void trmp_fx_init_pool(TrmpScorePopup* records, int count);
+void trmp_fx_init_pool(TrampolineScorePopup* records, int count);
 void trmp_line_load_textures(void);
 extern "C" void trmp3_d_mario_reset_all(unsigned int n, int spawn_height);
 void trmp_fx_clear_all(void);
@@ -162,116 +162,116 @@ void trmp_fx_clear_all(void);
 extern "C" void play_bank2_at_screen_x(int, int);
 void trmp_fx_update_all(void);
 void trmp_fx_draw_all(void);
-OamAttr s_trmp_door_sign_sprite0[1] = { { 0x40fc, 0x01f8, 0x1078, 0xffff } };
-OamAttr s_trmp_door_sign_sprite1[1] = { { 0x40fc, 0x01f8, 0x107a, 0xffff } };
-OamAttr* s_trmp_door_sign_sprites[] = { s_trmp_door_sign_sprite0, s_trmp_door_sign_sprite1 };
+OamEntry s_trmp_door_sign_sprite0[1] = { { 0x40fc, 0x01f8, 0x1078, 0xffff } };
+OamEntry s_trmp_door_sign_sprite1[1] = { { 0x40fc, 0x01f8, 0x107a, 0xffff } };
+OamEntry* s_trmp_door_sign_sprites[] = { s_trmp_door_sign_sprite0, s_trmp_door_sign_sprite1 };
 
-OamAttr s_trmp_arrow_oam[3] = {
+OamEntry s_trmp_arrow_oam[3] = {
     { 0x00e0, 0x81f0, 0x1014, 0x0000 },
     { 0x4000, 0x81f0, 0x1018, 0x0000 },
     { 0x4010, 0x41f0, 0x1058, 0xffff },
 };
-OamAttr* s_trmp_arrow_sprite = s_trmp_arrow_oam;
+OamEntry* s_trmp_arrow_sprite = s_trmp_arrow_oam;
 extern "C" void trmp3_d_mario_draw_all(void);
 void trmp_line_draw_all(void);
 dScMgTrampoline_c* d_sc_mg_trampoline_c_class_init(void);
 
-OamAttr s_trmp_puff_german_sprite1[3] = {
+OamEntry s_trmp_puff_german_sprite1[3] = {
     { 0x40f8, 0x81d8, 0x0002, 0x0000 },
     { 0x40f8, 0x81f8, 0x0006, 0x0000 },
     { 0x00f8, 0x4018, 0x0040, 0xffff },
 };
-OamAttr s_trmp_puff_german_sprite2[3] = {
+OamEntry s_trmp_puff_german_sprite2[3] = {
     { 0x40f8, 0x81d8, 0x0002, 0x0000 },
     { 0x40f8, 0x81f8, 0x0006, 0x0000 },
     { 0x00f8, 0x4018, 0x0044, 0xffff },
 };
-OamAttr s_trmp_puff_italian_sprite1[3] = {
+OamEntry s_trmp_puff_italian_sprite1[3] = {
     { 0x40f8, 0x81d8, 0x0082, 0x0000 },
     { 0x40f8, 0x81f8, 0x0086, 0x0000 },
     { 0x00f8, 0x4018, 0x0040, 0xffff },
 };
-OamAttr s_trmp_puff_french_sprite1[3] = {
+OamEntry s_trmp_puff_french_sprite1[3] = {
     { 0x40f8, 0x81d8, 0x0002, 0x0000 },
     { 0x40f8, 0x81f8, 0x0006, 0x0000 },
     { 0x00f8, 0x4018, 0x0040, 0xffff },
 };
-OamAttr s_trmp_puff_english_sprite0[3] = {
+OamEntry s_trmp_puff_english_sprite0[3] = {
     { 0x00f8, 0x4018, 0x0000, 0x0000 },
     { 0x40f8, 0x81d8, 0x0002, 0x0000 },
     { 0x40f8, 0x81f8, 0x0006, 0xffff },
 };
-OamAttr s_trmp_puff_french_sprite0[3] = {
+OamEntry s_trmp_puff_french_sprite0[3] = {
     { 0x40f8, 0x81d8, 0x0002, 0x0000 },
     { 0x40f8, 0x81f8, 0x0006, 0x0000 },
     { 0x00f8, 0x4018, 0x0000, 0xffff },
 };
-OamAttr s_trmp_puff_french_sprite2[3] = {
+OamEntry s_trmp_puff_french_sprite2[3] = {
     { 0x40f8, 0x81d8, 0x0002, 0x0000 },
     { 0x40f8, 0x81f8, 0x0006, 0x0000 },
     { 0x00f8, 0x4018, 0x0044, 0xffff },
 };
-OamAttr s_trmp_puff_spanish_sprite2[3] = {
+OamEntry s_trmp_puff_spanish_sprite2[3] = {
     { 0x40f8, 0x81e8, 0x0082, 0x0000 },
     { 0x40f8, 0x8008, 0x0086, 0x0000 },
     { 0x00f8, 0x41d8, 0x0044, 0xffff },
 };
-OamAttr s_trmp_puff_spanish_sprite1[3] = {
+OamEntry s_trmp_puff_spanish_sprite1[3] = {
     { 0x40f8, 0x81e8, 0x0082, 0x0000 },
     { 0x40f8, 0x8008, 0x0086, 0x0000 },
     { 0x00f8, 0x41d8, 0x0040, 0xffff },
 };
-OamAttr s_trmp_puff_english_sprite2[3] = {
+OamEntry s_trmp_puff_english_sprite2[3] = {
     { 0x00f8, 0x4018, 0x0044, 0x0000 },
     { 0x40f8, 0x81d8, 0x0002, 0x0000 },
     { 0x40f8, 0x81f8, 0x0006, 0xffff },
 };
-OamAttr s_trmp_puff_spanish_sprite0[3] = {
+OamEntry s_trmp_puff_spanish_sprite0[3] = {
     { 0x40f8, 0x81e8, 0x0002, 0x0000 },
     { 0x40f8, 0x8008, 0x0006, 0x0000 },
     { 0x00f8, 0x41d8, 0x0000, 0xffff },
 };
-OamAttr s_trmp_puff_german_sprite0[3] = {
+OamEntry s_trmp_puff_german_sprite0[3] = {
     { 0x40f8, 0x81d8, 0x0002, 0x0000 },
     { 0x40f8, 0x81f8, 0x0006, 0x0000 },
     { 0x00f8, 0x4018, 0x0000, 0xffff },
 };
-OamAttr s_trmp_puff_english_sprite1[3] = {
+OamEntry s_trmp_puff_english_sprite1[3] = {
     { 0x40f8, 0x81d8, 0x0002, 0x0000 },
     { 0x40f8, 0x81f8, 0x0006, 0x0000 },
     { 0x00f8, 0x4018, 0x0040, 0xffff },
 };
-OamAttr s_trmp_puff_italian_sprite0[3] = {
+OamEntry s_trmp_puff_italian_sprite0[3] = {
     { 0x40f8, 0x81d8, 0x0002, 0x0000 },
     { 0x40f8, 0x81f8, 0x0006, 0x0000 },
     { 0x00f8, 0x4018, 0x0000, 0xffff },
 };
-OamAttr s_trmp_puff_italian_sprite2[3] = {
+OamEntry s_trmp_puff_italian_sprite2[3] = {
     { 0x40f8, 0x81d8, 0x0082, 0x0000 },
     { 0x40f8, 0x81f8, 0x0086, 0x0000 },
     { 0x00f8, 0x4018, 0x0044, 0xffff },
 };
 
-OamAttr* s_trmp_puff_italian[3]
+OamEntry* s_trmp_puff_italian[3]
         = { s_trmp_puff_italian_sprite0, s_trmp_puff_italian_sprite1, s_trmp_puff_italian_sprite2 };
-OamAttr* s_trmp_puff_german[3]
+OamEntry* s_trmp_puff_german[3]
         = { s_trmp_puff_german_sprite0, s_trmp_puff_german_sprite1, s_trmp_puff_german_sprite2 };
-OamAttr* s_trmp_puff_english[3]
+OamEntry* s_trmp_puff_english[3]
         = { s_trmp_puff_english_sprite0, s_trmp_puff_english_sprite1, s_trmp_puff_english_sprite2 };
-OamAttr* s_trmp_puff_spanish[3]
+OamEntry* s_trmp_puff_spanish[3]
         = { s_trmp_puff_spanish_sprite0, s_trmp_puff_spanish_sprite1, s_trmp_puff_spanish_sprite2 };
-OamAttr* s_trmp_puff_french[3]
+OamEntry* s_trmp_puff_french[3]
         = { s_trmp_puff_french_sprite0, s_trmp_puff_french_sprite1, s_trmp_puff_french_sprite2 };
 
-extern OamAttr* s_mg_text_sprites_english[];
+extern OamEntry* s_mg_text_sprites_english[];
 
-extern OamAttr* s_mg_text_sprites_spanish[];
+extern OamEntry* s_mg_text_sprites_spanish[];
 
-extern OamAttr* s_mg_text_sprites_french[];
+extern OamEntry* s_mg_text_sprites_french[];
 
-extern OamAttr* s_mg_text_sprites_german[];
+extern OamEntry* s_mg_text_sprites_german[];
 
-extern OamAttr* s_mg_text_sprites_italian[];
+extern OamEntry* s_mg_text_sprites_italian[];
 
 BaseSpawnInfo<dScMgTrampoline_c> g_profile_mg_trampoline = {
     d_sc_mg_trampoline_c_class_init,
@@ -281,17 +281,17 @@ BaseSpawnInfo<dScMgTrampoline_c> g_profile_mg_trampoline = {
 
 int s_trmp_ncg_by_language[] = { 0x107, 0x109, 0x104, 0x105, 0x106 };
 
-OamAttr** s_trmp_text_sprites_by_language[] = { s_mg_text_sprites_english,
+OamEntry** s_trmp_text_sprites_by_language[] = { s_mg_text_sprites_english,
                                                 s_mg_text_sprites_spanish,
                                                 s_mg_text_sprites_french,
                                                 s_mg_text_sprites_german,
                                                 s_mg_text_sprites_italian };
 
-OamAttr** s_trmp_puff_x_by_language[] = {
+OamEntry** s_trmp_puff_x_by_language[] = {
     s_trmp_puff_english, s_trmp_puff_spanish, s_trmp_puff_french, s_trmp_puff_german, s_trmp_puff_italian
 };
 
-TrmpScorePopup::TrmpScorePopup()
+TrampolineScorePopup::TrampolineScorePopup()
 { }
 
 dScMgTrampoline_c* d_sc_mg_trampoline_c_class_init(void)
@@ -375,7 +375,7 @@ s32 dScMgTrampoline_c::init_resources()
     if (trmp3_d_mario_init_pool((unsigned char*)m_marios, TRMP_NUM_MARIOS) == 0)
         return 0;
     m_score_popups->trmp_fx_init_pool(TRMP_NUM_SCORE_POPUPS);
-    TrmpLine::load_textures();
+    TrampolineLine::load_textures();
     mg_set_top_screen_y_offset(TRMP_TOP_SCREEN_Y_OFFSET);
     start_round(-1);
     return 1;
@@ -405,7 +405,7 @@ void dScMgTrampoline_c::start_round(int)
     m_scroll_hold_timer = 0;
     trmp3_d_mario_reset_all(m_level, m_scroll_y);
 
-    TrmpLine::clear_all(m_level);
+    TrampolineLine::clear_all(m_level);
     trmp_fx_clear_all();
     puff_clear_all(0, s_trmp_puff_x_by_language[get_game_language()]);
 
@@ -449,14 +449,14 @@ void dScMgTrampoline_c::begin_intro()
     m_touch.x = start_x;
     m_touch.y = start_y;
     m_drag_sound_handle = 0;
-    m_state = &dScMgTrampoline_c::StateIntro;
+    m_state = &dScMgTrampoline_c::run_intro;
 }
 
-void dScMgTrampoline_c::StateIntro()
+void dScMgTrampoline_c::run_intro()
 {
     int counter;
 
-    TrmpLine::update_all();
+    TrampolineLine::update_all();
     m_timer -= 1;
     counter = m_timer;
 
@@ -473,7 +473,7 @@ void dScMgTrampoline_c::StateIntro()
             MIi_CpuClear16(fill, (char*)dst, TRMP_BG3_CHAR_CLEAR_BYTES);
         }
 
-        TrmpLine::create_start_line_t1();
+        TrampolineLine::create_start_line_t1();
         play_bank2_at_screen_x(NCS_SE_MGS_TRPOL2, FX32_CONST(8));
         begin_play();
         return;
@@ -512,8 +512,8 @@ void dScMgTrampoline_c::begin_play()
     m_input_enabled = 1;
     m_door_mark.show(m_door_side);
     m_drag_sound_handle = 0;
-    Sound::play_bank2_2_d(NCS_SE_MGS_GOLDOR);
-    m_state = &dScMgTrampoline_c::StatePlay;
+    Audio::play_bank2_2_d(NCS_SE_MGS_GOLDOR);
+    m_state = &dScMgTrampoline_c::run_play;
 }
 
 void dScMgTrampoline_c::update_scroll()
@@ -528,7 +528,7 @@ void dScMgTrampoline_c::update_scroll()
             m_level = FX32_CONST(2.4409179688);
         if (m_scroll_target_y < DEG(0.44)) {
             m_scroll_hold_timer = TRMP_SCROLL_HOLD_FRAMES;
-            Sound::play_bank2_2_d(NCS_SE_MGS_TGRNDUP);
+            Audio::play_bank2_2_d(NCS_SE_MGS_TGRNDUP);
         }
     }
     if (approach_linear(m_scroll_hold_timer, 0, 1) != 0) {
@@ -547,10 +547,10 @@ void dScMgTrampoline_c::update_scroll()
     }
 }
 
-void dScMgTrampoline_c::StatePlay()
+void dScMgTrampoline_c::run_play()
 {
     int old_combo = s_trmp_combo_count;
-    TrmpLine::update_all();
+    TrampolineLine::update_all();
     trmp3_d_mario_update_all();
     if (s_trmp_combo_count > old_combo) {
         if (s_trmp_combo_count == TRMP_PROMPT_COMBO)
@@ -591,7 +591,7 @@ void dScMgTrampoline_c::StatePlay()
                 set_door_side(1);
                 m_door_mark.show(m_door_side);
             }
-            Sound::play_bank2_2_d(NCS_SE_MGS_GOLDOR);
+            Audio::play_bank2_2_d(NCS_SE_MGS_GOLDOR);
             {
                 unsigned int rnd = random_int_internal(&g_actor_rng.value) & 0x7fffffff;
                 int scaled = (rnd >> 19) * TRMP_DOOR_SWITCH_FRAMES;
@@ -739,7 +739,7 @@ s32 dScMgTrampoline_c::behavior()
     trmp_fx_update_all();
     (this->*m_state)();
     update_touch_input();
-    m_door_mark.Update();
+    m_door_mark.refresh_frame();
     if (saved != s_trmp_combo_count)
         mg_submit_score(s_trmp_combo_count);
     return 1;
@@ -807,7 +807,7 @@ s32 dScMgTrampoline_c::render()
 
     if (m_round_over == 0) {
         trmp3_d_mario_draw_all();
-        TrmpLine::draw_all();
+        TrampolineLine::draw_all();
     }
     return 1;
 }
@@ -874,7 +874,7 @@ int dScMgTrampoline_c::on_graph_callback0()
         } else {
             from = m_touch_start;
             to = m_touch;
-            if (TrmpLine::create(&from.x, &to.x)) {
+            if (TrampolineLine::create(&from.x, &to.x)) {
                 play_bank2_at_screen_x(NCS_SE_MGS_TRPOL2, (m_touch_start.x + m_touch.x) << 11);
             } else {
                 sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
@@ -992,7 +992,7 @@ void dScMgTrampoline_c::paint_square(int cx, int cy, int colour, int size)
     }
 }
 
-void TrmpScorePopup::trmp_fx_init_pool(int count)
+void TrampolineScorePopup::trmp_fx_init_pool(int count)
 {
     s_trmp_fx_pool = this;
     s_trmp_fx_count = count;
@@ -1022,13 +1022,13 @@ void trmp_fx_update_all(void)
 {
     int i;
     for (i = 0; i < s_trmp_fx_count; i++) {
-        s_trmp_fx_pool[i].Update();
+        s_trmp_fx_pool[i].refresh_frame();
     }
 }
 
 void trmp_fx_draw_all(void)
 {
-    TrmpScorePopup* node = s_trmp_fx_list;
+    TrampolineScorePopup* node = s_trmp_fx_list;
     if (node == 0)
         return;
     do {
@@ -1037,9 +1037,9 @@ void trmp_fx_draw_all(void)
     } while (node != 0);
 }
 
-void TrmpScorePopup::trmp_fx_link()
+void TrampolineScorePopup::trmp_fx_link()
 {
-    TrmpScorePopup* node;
+    TrampolineScorePopup* node;
     next = s_trmp_fx_list;
     s_trmp_fx_list = this;
     node = next;
@@ -1051,14 +1051,14 @@ void TrmpScorePopup::trmp_fx_link()
     }
 }
 
-void TrmpScorePopup::trmp_fx_unlink()
+void TrampolineScorePopup::trmp_fx_unlink()
 {
-    TrmpScorePopup* prev = s_trmp_fx_list;
+    TrampolineScorePopup* prev = s_trmp_fx_list;
     if (prev == this) {
         s_trmp_fx_list = next;
         return;
     }
-    TrmpScorePopup* cur = prev->next;
+    TrampolineScorePopup* cur = prev->next;
     while (cur) {
         if (cur == this) {
             prev->next = next;
@@ -1069,7 +1069,7 @@ void TrmpScorePopup::trmp_fx_unlink()
     }
 }
 
-void TrmpScorePopup::spawn(int y, int number)
+void TrampolineScorePopup::spawn(int y, int number)
 {
     x = FX32_CONST(272);
     this->y = y;
@@ -1083,7 +1083,7 @@ void TrmpScorePopup::spawn(int y, int number)
     this->trmp_fx_link();
 }
 
-void TrmpScorePopup::Update()
+void TrampolineScorePopup::refresh_frame()
 {
     if (active == 0) {
         return;
@@ -1094,10 +1094,10 @@ void TrmpScorePopup::Update()
     }
     x += speed.x;
     approach_linear(y, target_y, FX32_CONST(1.5));
-    speed.Scale(FX32_CONST(0.9375));
+    speed.scale_by(FX32_CONST(0.9375));
 }
 
-void TrmpScorePopup::render()
+void TrampolineScorePopup::render()
 {
     if (active == 0)
         return;
@@ -1122,10 +1122,10 @@ void DScMgTrampolineDoorMark::show(int side)
     timer = TRMP_DOOR_BLINK_START;
     shown = 1;
     active = 1;
-    Sound::play_bank2_2_d(NCS_SE_MGS_GOLSIG);
+    Audio::play_bank2_2_d(NCS_SE_MGS_GOLSIG);
 }
 
-void DScMgTrampolineDoorMark::Update()
+void DScMgTrampolineDoorMark::refresh_frame()
 {
     if (active == 0)
         return;
@@ -1154,5 +1154,5 @@ void DScMgTrampolineDoorMark::render(int scroll_y)
     );
 }
 
-TrmpScorePopup::~TrmpScorePopup()
+TrampolineScorePopup::~TrampolineScorePopup()
 { }

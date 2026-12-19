@@ -44,14 +44,14 @@ int daDsnBase_c::wake_near_yoshi_egg()
 {
     dActor_c* egg = closest_with_actor_id(YOSHI_EGG_ACTOR_ID);
     if (egg != 0) {
-        Vector3 aim_pos;
+        FxVec3 aim_pos;
         aim_pos.x = m_pos.x;
         aim_pos.y = m_pos.y;
         aim_pos.z = m_pos.z;
         aim_pos.y = aim_pos.y + on_aimed_at_with_egg();
         if (vec3_dist(&m_pos, &egg->m_pos) < (m_clip_radius << 3)) {
             if (!m_mesh_collider.is_enabled()) {
-                m_mesh_collider.Enable(this);
+                m_mesh_collider.enable_for(this);
                 return 1;
             }
         }
@@ -85,8 +85,8 @@ static inline int is_actor_id(dActor_c* actor, int id)
 
 void daDsnBase_c::state_slam()
 {
-    Vector3 dust_pos;
-    Vector3 quake_pos;
+    FxVec3 dust_pos;
+    FxVec3 quake_pos;
     m_speed.y = m_speed.y - FX32_CONST(4);
     m_pos.y = m_pos.y + m_speed.y;
     if (m_pos.y > m_ground_y)
@@ -102,7 +102,7 @@ void daDsnBase_c::state_slam()
         dust_pos.y = m_pos.y;
         dust_pos.z = m_pos.z;
         dust_pos.y = dust_pos.y + FX32_CONST(60);
-        Particle::System::new_simple(PTCL_GRINDEL_LANDING, dust_pos.x, dust_pos.y, dust_pos.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_GRINDEL_LANDING, dust_pos.x, dust_pos.y, dust_pos.z);
     }
     quake_pos.x = m_pos.x;
     quake_pos.y = m_pos.y;
@@ -139,7 +139,7 @@ void daDsnBase_c::update_drop_shadow()
         shadow_drop = 0;
     }
     int radius = FX_MUL(height_above_ground, DSNBASE_SHADOW_GROW);
-    DsnBaseFileTable* files = m_file_table;
+    ThwompFileTable* files = m_file_table;
     int scale_x = files->shadow_extent_x - radius;
     if (scale_x < FX32_CONST(10.0))
         scale_x = FX32_CONST(10.0);
@@ -170,7 +170,7 @@ void daDsnBase_c::update_drop_shadow()
 
 int daDsnBase_c::cleanup_resources()
 {
-    DsnBaseFileTable* files;
+    ThwompFileTable* files;
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     files = m_file_table;
@@ -185,21 +185,21 @@ int daDsnBase_c::cleanup_resources()
 
 int daDsnBase_c::render()
 {
-    DsnBaseFileTable* files = m_file_table;
+    ThwompFileTable* files = m_file_table;
     if (files->texAnim != 0)
-        m_texture_sequence.Update(m_model.data);
+        m_texture_sequence.refresh_frame(m_model.data);
     m_model.render(0);
     return 1;
 }
 
 s32 daDsnBase_c::init()
 {
-    Vector3 probe_pos;
+    FxVec3 probe_pos;
     BMDFile* bmd;
     KCLFile* kcl;
-    DsnBaseFileTable* files;
+    ThwompFileTable* files;
     CLPSBlock* clps;
-    SharedFilePtr* texAnim;
+    SharedFileRef* texAnim;
 
     files = m_file_table;
     bmd = dExtSimpleModel_c::load_file(*files->model);
@@ -212,7 +212,7 @@ s32 daDsnBase_c::init()
     clps = files->clps;
     m_mesh_collider.set_file(kcl, m_clsn_mat, DSNBASE_KCL_SCALE, m_angle.y, *clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
 
     texAnim = m_file_table->texAnim;
     if (texAnim != 0) {

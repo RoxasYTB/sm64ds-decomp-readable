@@ -81,7 +81,7 @@ extern MbBeacon bsendBuf;
 void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent);
 int MBi_ReadIconInfo(const char* file_pathp, char* iconp, int char_flag);
 void MB_UpdateGameInfoMember(char* self, void* src, unsigned int flags, int s);
-int mystrlen(const u16* str);
+int mb_strlen(const u16* str);
 void MB_AddGameInfo(MBGameInfo* n);
 void MB_InitSendGameInfoStatus(void);
 void MBi_ClearSendStatus(void);
@@ -111,11 +111,11 @@ void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent)
         MI_CpuCopy16(parent, &info->fixed.parent, sizeof(MBUserInfo));
     }
     info->fixed.maxPlayerNum = src->maxPlayerNum;
-    MI_CpuCopy16(src->gameNamep, info->fixed.gameName, (unsigned)(mystrlen(src->gameNamep) << 17) >> 16);
+    MI_CpuCopy16(src->gameNamep, info->fixed.gameName, (unsigned)(mb_strlen(src->gameNamep) << 17) >> 16);
     MI_CpuCopy16(
             src->gameIntroductionp,
             info->fixed.gameIntroduction,
-            (unsigned)(mystrlen(src->gameIntroductionp) << 17) >> 16
+            (unsigned)(mb_strlen(src->gameIntroductionp) << 17) >> 16
     );
     info->volat.nowPlayerNum = 1;
     info->volat.nowPlayerFlag = 1;
@@ -168,7 +168,7 @@ void MB_UpdateGameInfoMember(char* self, void* src, unsigned int flags, int s)
     gameInfo->seqNoVolat += 1;
 }
 
-int mystrlen(const u16* str)
+int mb_strlen(const u16* str)
 {
     int count = 0;
 

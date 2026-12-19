@@ -17,7 +17,7 @@
 extern "C" { }
 int surface_info_get_normal(int p);
 void d_bg_s_ride_call_back(dBgPi* hit, dActor_c* rider);
-void d_bg_s_move_bg_crr_pos(dBgPi* hit, Vector3* pos, Vector316* motion_ang, Vector316* ang);
+void d_bg_s_move_bg_crr_pos(dBgPi* hit, FxVec3* pos, Vector316* motion_ang, Vector316* ang);
 int surface_info_test_flag0_x20(int* p);
 
 dBgCh_Actr::dBgCh_Actr()
@@ -66,8 +66,8 @@ void dBgCh_Actr::snap_to_ground_on_landing()
     if (((daPly_c*)m_actor)->is_in_air())
         return;
     {
-        Vector3 probe;
-        Vector3* actorPos = &m_actor->m_pos;
+        FxVec3 probe;
+        FxVec3* actorPos = &m_actor->m_pos;
         dBgCh_Gnd ground;
         probe.x = actorPos->x;
         probe.y = actorPos->y + m_radius;
@@ -100,10 +100,10 @@ void dBgCh_Actr::update_discrete_no_lava()
 {
     int onGround;
     int y;
-    struct Vector3 sphere;
-    struct Vector3* disp;
-    struct Vector3* pos = &m_actor->m_pos;
-    struct Vector3* prev = &m_actor->m_prev_pos;
+    struct FxVec3 sphere;
+    struct FxVec3* disp;
+    struct FxVec3* pos = &m_actor->m_pos;
+    struct FxVec3* prev = &m_actor->m_prev_pos;
 
     if (is_on_ground() && is_flag800_clear() && should_update_pos()) {
         d_bg_s_move_bg_crr_pos(
@@ -146,9 +146,9 @@ void dBgCh_Actr::update_discrete_no_lava_2()
 {
     int onGround;
     int y;
-    struct Vector3 sphere;
-    struct Vector3* disp;
-    struct Vector3* pos = &m_actor->m_pos;
+    struct FxVec3 sphere;
+    struct FxVec3* disp;
+    struct FxVec3* pos = &m_actor->m_pos;
     dActor_c* actor = m_actor;
 
     onGround = is_on_ground();
@@ -189,8 +189,8 @@ void dBgCh_Actr::update_continuous_except_slot0()
     bool hit_wall;
     int height;
     int onGround;
-    Vector3* pos;
-    Vector3* prev;
+    FxVec3* pos;
+    FxVec3* prev;
     bool floorCommitted;
     dActor_c* a;
 
@@ -207,7 +207,7 @@ void dBgCh_Actr::update_continuous_except_slot0()
     dBgPi floorHit;
     hit_wall = false;
     dBgPi wall_hit;
-    Vector3 line_start, line_end;
+    FxVec3 line_start, line_end;
 
     height = m_height;
     {
@@ -229,8 +229,8 @@ void dBgCh_Actr::update_continuous_except_slot0()
     m_raycast_line.set_obj_and_line(line_start, line_end, m_actor);
     if (m_raycast_line.detect_clsn_except_slot0()) {
         int band;
-        Vector3 clsn_pos = m_raycast_line.get_clsn_pos();
-        Vector3 normal, new_start, new_end;
+        FxVec3 clsn_pos = m_raycast_line.get_clsn_pos();
+        FxVec3 normal, new_start, new_end;
         m_raycast_line.surface.copy_normal_to(normal);
         new_start.x = clsn_pos.x + (normal.x >> 2);
         new_start.y = (normal.y >> 2) + clsn_pos.y;
@@ -248,8 +248,8 @@ void dBgCh_Actr::update_continuous_except_slot0()
         }
         m_raycast_line.set_obj_and_line(new_start, new_end, m_actor);
         if (m_raycast_line.detect_clsn_except_slot0()) {
-            Vector3 clsn_pos2 = m_raycast_line.get_clsn_pos();
-            Vector3 normal2;
+            FxVec3 clsn_pos2 = m_raycast_line.get_clsn_pos();
+            FxVec3 normal2;
             m_raycast_line.surface.copy_normal_to(normal2);
             if (dBgW_Kc::classify_normal_y(normal2.y) == 0) {
                 hit_floor = true;
@@ -270,7 +270,7 @@ void dBgCh_Actr::update_continuous_except_slot0()
     onGround = is_on_ground();
     floorCommitted = false;
     clear_all_ground_flags();
-    Vector3 sphere;
+    FxVec3 sphere;
     sphere.x = pos->x;
     sphere.y = pos->y;
     sphere.z = pos->z;
@@ -296,7 +296,7 @@ void dBgCh_Actr::update_continuous_except_slot0()
         (dBgPi&)m_sphere_clsn = wall_hit;
     }
     if (m_sphere_clsn.detect_clsn_except_slot0()) {
-        Vector3* disp = &m_sphere_clsn.disp;
+        FxVec3* disp = &m_sphere_clsn.disp;
         if ((m_sphere_clsn.flags & SPHCRR_FLOOR) && !floorCommitted)
             commit_floor_hit(onGround);
         if (should_update_pos()) {
@@ -316,8 +316,8 @@ void dBgCh_Actr::update_continuous()
     bool hit_wall;
     int height;
     int onGround;
-    Vector3* pos;
-    Vector3* prev;
+    FxVec3* pos;
+    FxVec3* prev;
     bool floorCommitted;
     dActor_c* a;
 
@@ -334,7 +334,7 @@ void dBgCh_Actr::update_continuous()
     dBgPi floorHit;
     hit_wall = false;
     dBgPi wall_hit;
-    Vector3 line_start, line_end;
+    FxVec3 line_start, line_end;
 
     height = m_height;
     {
@@ -356,8 +356,8 @@ void dBgCh_Actr::update_continuous()
     m_raycast_line.set_obj_and_line(line_start, line_end, m_actor);
     if (m_raycast_line.detect_clsn()) {
         int band;
-        Vector3 clsn_pos = m_raycast_line.get_clsn_pos();
-        Vector3 normal, new_start, new_end;
+        FxVec3 clsn_pos = m_raycast_line.get_clsn_pos();
+        FxVec3 normal, new_start, new_end;
         m_raycast_line.surface.copy_normal_to(normal);
         new_start.x = clsn_pos.x + (normal.x >> 2);
         new_start.y = (normal.y >> 2) + clsn_pos.y;
@@ -375,8 +375,8 @@ void dBgCh_Actr::update_continuous()
         }
         m_raycast_line.set_obj_and_line(new_start, new_end, m_actor);
         if (m_raycast_line.detect_clsn()) {
-            Vector3 clsn_pos2 = m_raycast_line.get_clsn_pos();
-            Vector3 normal2;
+            FxVec3 clsn_pos2 = m_raycast_line.get_clsn_pos();
+            FxVec3 normal2;
             m_raycast_line.surface.copy_normal_to(normal2);
             if (dBgW_Kc::classify_normal_y(normal2.y) == 0) {
                 hit_floor = true;
@@ -397,7 +397,7 @@ void dBgCh_Actr::update_continuous()
     onGround = is_on_ground();
     floorCommitted = false;
     clear_all_ground_flags();
-    Vector3 sphere;
+    FxVec3 sphere;
     sphere.x = pos->x;
     sphere.y = pos->y;
     sphere.z = pos->z;
@@ -423,7 +423,7 @@ void dBgCh_Actr::update_continuous()
         (dBgPi&)m_sphere_clsn = wall_hit;
     }
     if (m_sphere_clsn.detect_clsn()) {
-        Vector3* disp = &m_sphere_clsn.disp;
+        FxVec3* disp = &m_sphere_clsn.disp;
         if ((m_sphere_clsn.flags & SPHCRR_FLOOR) && !floorCommitted)
             commit_floor_hit(onGround);
         if (should_update_pos()) {
@@ -443,8 +443,8 @@ void dBgCh_Actr::update_continuous_no_lava()
     bool hit_wall;
     int height;
     int onGround;
-    Vector3* pos;
-    Vector3* prev;
+    FxVec3* pos;
+    FxVec3* prev;
     bool floorCommitted;
 
     {
@@ -457,7 +457,7 @@ void dBgCh_Actr::update_continuous_no_lava()
     dBgPi floorHit;
     hit_wall = false;
     dBgPi wall_hit;
-    Vector3 line_start, line_end;
+    FxVec3 line_start, line_end;
 
     height = m_height;
     {
@@ -479,8 +479,8 @@ void dBgCh_Actr::update_continuous_no_lava()
     m_raycast_line.set_obj_and_line(line_start, line_end, m_actor);
     if (m_raycast_line.detect_clsn_slot0()) {
         int band;
-        Vector3 clsn_pos = m_raycast_line.get_clsn_pos();
-        Vector3 normal, new_start, new_end;
+        FxVec3 clsn_pos = m_raycast_line.get_clsn_pos();
+        FxVec3 normal, new_start, new_end;
         m_raycast_line.surface.copy_normal_to(normal);
         new_start.x = clsn_pos.x + (normal.x >> 2);
         new_start.y = (normal.y >> 2) + clsn_pos.y;
@@ -495,8 +495,8 @@ void dBgCh_Actr::update_continuous_no_lava()
         }
         m_raycast_line.set_obj_and_line(new_start, new_end, m_actor);
         if (m_raycast_line.detect_clsn_slot0()) {
-            Vector3 clsn_pos2 = m_raycast_line.get_clsn_pos();
-            Vector3 normal2;
+            FxVec3 clsn_pos2 = m_raycast_line.get_clsn_pos();
+            FxVec3 normal2;
             m_raycast_line.surface.copy_normal_to(normal2);
             if (dBgW_Kc::classify_normal_y(normal2.y) == 0) {
                 hit_floor = true;
@@ -517,7 +517,7 @@ void dBgCh_Actr::update_continuous_no_lava()
     onGround = is_on_ground();
     clear_all_ground_flags();
     floorCommitted = false;
-    Vector3 sphere;
+    FxVec3 sphere;
     sphere.x = pos->x;
     sphere.y = pos->y;
     sphere.z = pos->z;
@@ -541,7 +541,7 @@ void dBgCh_Actr::update_continuous_no_lava()
         (dBgPi&)m_sphere_clsn = wall_hit;
     }
     if (m_sphere_clsn.detect_clsn_slot0()) {
-        Vector3* disp = &m_sphere_clsn.disp;
+        FxVec3* disp = &m_sphere_clsn.disp;
         if ((m_sphere_clsn.flags & SPHCRR_FLOOR) && !floorCommitted)
             commit_floor_hit(onGround);
         if (should_update_pos()) {
@@ -563,7 +563,7 @@ void dBgCh_Actr::update_extra_continous()
     bool hit_floor, hit_wall, hit_underside;
     s32 height, was_on_ground;
     bool floorCommitted;
-    Vector3 *pos, *prev;
+    FxVec3 *pos, *prev;
     dActor_c* actor;
 
     actor = m_actor;
@@ -585,27 +585,27 @@ void dBgCh_Actr::update_extra_continous()
 
         height = m_height;
 
-        Vector3 start;
+        FxVec3 start;
         V3D(start, prev, height)
-        Vector3 prev_foot;
+        FxVec3 prev_foot;
         V3C(prev_foot, prev)
         m_raycast_line.set_obj_and_line(prev_foot, start, m_actor);
 
         if (m_raycast_line.detect_clsn_slot0()) {
             start = m_raycast_line.get_clsn_pos();
-            Vector3 normal;
+            FxVec3 normal;
             m_raycast_line.surface.copy_normal_to(normal);
             start.x = start.x + (normal.x >> 2);
             start.y = start.y + (normal.y >> 2);
             start.z = start.z + (normal.z >> 2);
         }
 
-        Vector3 centre;
+        FxVec3 centre;
         V3D(centre, pos, height)
         m_raycast_line.set_obj_and_line(start, centre, m_actor);
 
         if (m_raycast_line.detect_clsn()) {
-            Vector3 hit_normal;
+            FxVec3 hit_normal;
             m_raycast_line.surface.copy_normal_to(hit_normal);
             s32 band = dBgW_Kc::classify_normal_y(hit_normal.y);
             if (band == 1) {
@@ -619,20 +619,20 @@ void dBgCh_Actr::update_extra_continous()
                 m_raycast_line.copy_to(floorHit);
             }
 
-            Vector3 hit_pos = m_raycast_line.get_clsn_pos();
-            Vector3 backed_off;
+            FxVec3 hit_pos = m_raycast_line.get_clsn_pos();
+            FxVec3 backed_off;
             backed_off.x = hit_pos.x + (hit_normal.x >> 2);
             backed_off.y = hit_pos.y + (hit_normal.y >> 2);
             backed_off.z = hit_pos.z + (hit_normal.z >> 2);
-            Vector3 down_end;
+            FxVec3 down_end;
             down_end.x = backed_off.x;
             down_end.y = backed_off.y - height;
             down_end.z = backed_off.z;
             m_raycast_line.set_obj_and_line(backed_off, down_end, m_actor);
 
             if (m_raycast_line.detect_clsn()) {
-                Vector3 floorPos = m_raycast_line.get_clsn_pos();
-                Vector3 floorNormal;
+                FxVec3 floorPos = m_raycast_line.get_clsn_pos();
+                FxVec3 floorNormal;
                 m_raycast_line.surface.copy_normal_to(floorNormal);
                 if (dBgW_Kc::classify_normal_y(floorNormal.y) == 0) {
                     hit_floor = true;
@@ -641,14 +641,14 @@ void dBgCh_Actr::update_extra_continous()
                 floorPos.x = floorPos.x + (floorNormal.x << 2);
                 floorPos.y = floorPos.y + (floorNormal.y << 2);
                 floorPos.z = floorPos.z + (floorNormal.z << 2);
-                Vector3 up_end;
+                FxVec3 up_end;
                 up_end.x = floorPos.x;
                 up_end.y = floorPos.y + (height << 1);
                 up_end.z = floorPos.z;
                 m_raycast_line.set_obj_and_line(floorPos, up_end, m_actor);
 
                 if (m_raycast_line.detect_clsn()) {
-                    Vector3 ceilingPos = m_raycast_line.get_clsn_pos();
+                    FxVec3 ceilingPos = m_raycast_line.get_clsn_pos();
                     pos->x = ceilingPos.x;
                     pos->y = ((ceilingPos.y + floorPos.y) >> 1) - height;
                     pos->z = ceilingPos.z;
@@ -663,15 +663,15 @@ void dBgCh_Actr::update_extra_continous()
                 pos->z = hit_pos.z + (hit_normal.z >> 2);
             }
 
-            Vector3 prev_centre;
+            FxVec3 prev_centre;
             V3D(prev_centre, prev, height)
-            Vector3 new_centre;
+            FxVec3 new_centre;
             V3D(new_centre, pos, height)
             m_raycast_line.set_obj_and_line(prev_centre, new_centre, m_actor);
 
             if (m_raycast_line.detect_clsn()
-                && ((Vector3*)surface_info_get_normal((int)&m_raycast_line.surface))->y >= 0) {
-                Vector3* hit = &m_raycast_line.line_end;
+                && ((FxVec3*)surface_info_get_normal((int)&m_raycast_line.surface))->y >= 0) {
+                FxVec3* hit = &m_raycast_line.line_end;
                 pos->x = hit->x;
                 pos->y = hit->y;
                 pos->z = hit->z;
@@ -682,7 +682,7 @@ void dBgCh_Actr::update_extra_continous()
         clear_all_ground_flags();
         floorCommitted = false;
 
-        Vector3 sphere;
+        FxVec3 sphere;
         sphere.x = pos->x;
         sphere.y = pos->y;
         sphere.z = pos->z;
@@ -717,7 +717,7 @@ void dBgCh_Actr::update_extra_continous()
         }
 
         if (m_sphere_clsn.detect_clsn()) {
-            Vector3* disp = &m_sphere_clsn.disp;
+            FxVec3* disp = &m_sphere_clsn.disp;
             if ((m_sphere_clsn.flags & SPHCRR_FLOOR) && !floorCommitted) {
                 commit_floor_hit(was_on_ground);
                 floorCommitted = true;
@@ -728,14 +728,14 @@ void dBgCh_Actr::update_extra_continous()
             pos->z = pos->z + disp->z;
 
             if (test_flag400()) {
-                Vector3 top;
+                FxVec3 top;
                 V3D(top, pos, (height << 1))
-                Vector3 foot;
+                FxVec3 foot;
                 V3C(foot, pos)
                 m_raycast_line.set_obj_and_line(top, foot, m_actor);
                 if (m_raycast_line.detect_clsn()) {
-                    Vector3* hit = &m_raycast_line.line_end;
-                    Vector3* normal = (Vector3*)surface_info_get_normal((int)&m_raycast_line.surface);
+                    FxVec3* hit = &m_raycast_line.line_end;
+                    FxVec3* normal = (FxVec3*)surface_info_get_normal((int)&m_raycast_line.surface);
                     pos->x = hit->x + (normal->x >> 2);
                     pos->y = hit->y + (normal->y >> 2);
                     pos->z = hit->z + (normal->z >> 2);
@@ -746,15 +746,15 @@ void dBgCh_Actr::update_extra_continous()
             if (!(flags & SPHCRR_FLOOR) && (flags & SPHCRR_WALL)) {
                 dBgPi wall_result(*m_sphere_clsn.get_wall_result());
 
-                if (((Vector3*)surface_info_get_normal((int)&wall_result.surface))->y >= 0) {
-                    Vector3 top;
+                if (((FxVec3*)surface_info_get_normal((int)&wall_result.surface))->y >= 0) {
+                    FxVec3 top;
                     V3D(top, pos, (height << 1))
-                    Vector3 foot;
+                    FxVec3 foot;
                     V3C(foot, pos)
                     m_raycast_line.set_obj_and_line(top, foot, m_actor);
                     if (m_raycast_line.detect_clsn()) {
-                        Vector3* hit = &m_raycast_line.line_end;
-                        Vector3* normal = (Vector3*)surface_info_get_normal((int)&m_raycast_line.surface);
+                        FxVec3* hit = &m_raycast_line.line_end;
+                        FxVec3* normal = (FxVec3*)surface_info_get_normal((int)&m_raycast_line.surface);
                         pos->x = hit->x + (normal->x >> 2);
                         pos->y = hit->y + (normal->y >> 2);
                         pos->z = hit->z + (normal->z >> 2);
@@ -784,28 +784,28 @@ void dBgCh_Actr::update_extra_continous()
                     }
                 } else {
                     s32 twice_height = height << 1;
-                    Vector3 foot;
+                    FxVec3 foot;
                     V3C(foot, pos)
-                    Vector3 top;
+                    FxVec3 top;
                     V3D(top, pos, (height << 1))
                     m_raycast_line.set_obj_and_line(foot, top, m_actor);
                     if (m_raycast_line.detect_clsn()) {
-                        Vector3* hit = &m_raycast_line.line_end;
-                        Vector3* normal = (Vector3*)surface_info_get_normal((int)&m_raycast_line.surface);
+                        FxVec3* hit = &m_raycast_line.line_end;
+                        FxVec3* normal = (FxVec3*)surface_info_get_normal((int)&m_raycast_line.surface);
                         pos->x = hit->x + (normal->x >> 2);
                         pos->y = hit->y + (normal->y >> 2) - twice_height;
                         pos->z = hit->z + (normal->z >> 2);
                     }
                 }
             } else if (m_sphere_clsn.m_push_out_min.y <= -height) {
-                Vector3 prev_centre;
+                FxVec3 prev_centre;
                 V3D(prev_centre, prev, height)
-                Vector3 new_centre;
+                FxVec3 new_centre;
                 V3D(new_centre, pos, height)
                 m_raycast_line.set_obj_and_line(prev_centre, new_centre, m_actor);
                 if (m_raycast_line.detect_clsn_slot0()) {
-                    Vector3* hit = &m_raycast_line.line_end;
-                    Vector3* normal = (Vector3*)surface_info_get_normal((int)&m_raycast_line.surface);
+                    FxVec3* hit = &m_raycast_line.line_end;
+                    FxVec3* normal = (FxVec3*)surface_info_get_normal((int)&m_raycast_line.surface);
                     pos->x = hit->x + (normal->x >> 2);
                     pos->y = hit->y + (normal->y >> 2);
                     pos->z = hit->z + (normal->z >> 2);
@@ -823,14 +823,14 @@ void dBgCh_Actr::reset_sphere_query()
     m_sphere_clsn.reset_query();
 }
 
-void d_bg_ch_actr_set_actor_pos(dBgCh_Actr* self, const Vector3* src)
+void d_bg_ch_actr_set_actor_pos(dBgCh_Actr* self, const FxVec3* src)
 {
     dActor_c* base = self->m_actor;
-    struct Vector3* d1 = &base->m_pos;
+    struct FxVec3* d1 = &base->m_pos;
     d1->x = src->x;
     d1->y = src->y;
     d1->z = src->z;
-    struct Vector3* d2 = &base->m_prev_pos;
+    struct FxVec3* d2 = &base->m_prev_pos;
     d2->x = src->x;
     d2->y = src->y;
     d2->z = src->z;

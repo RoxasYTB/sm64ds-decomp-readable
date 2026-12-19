@@ -16,15 +16,15 @@ struct dScMgJump_c : dScMgD3DBase_c {
     s32 behavior();
     s32 render();
 
-    void State_Idle();
+    void step_idle();
     void state_final();
     void begin_final();
-    void State_Result();
+    void step_result();
     void state_end();
     void begin_end();
-    void State_Play();
+    void step_play();
     void begin_play();
-    void State_Intro();
+    void step_intro();
     void begin_intro();
 
     void (dScMgJump_c::*m_state)();
@@ -34,7 +34,7 @@ struct dScMgJump_c : dScMgD3DBase_c {
     u8 pad_5016[0x6];
     dExtSimpleModel_c m_model;
     dMgJump3DMario_c m_players[3];
-    Heyho m_heyhos[6];
+    HostShyGuy m_heyhos[6];
 };
 
 typedef char DScMgJumpCSizeMustBe0x5834[sizeof(dScMgJump_c) == 0x5834 ? 1 : -1];

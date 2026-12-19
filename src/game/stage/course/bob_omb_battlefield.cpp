@@ -13,110 +13,110 @@ enum {
 
 extern u16 s_bombhei_map_minimap_tiles[1];
 extern u32 s_bombhei_map_star_camera[1];
-extern SimpleEntry s_bombhei_map_area0_star1_simple_objects[1];
-extern SimpleEntry s_bombhei_map_area0_star2_simple_objects[1];
-extern ObjTable s_bombhei_map_area0_obj_table;
-extern ObjTable s_bombhei_map_obj_table;
-extern FogEntry s_bombhei_map_fog[1];
-extern Area s_bombhei_map_areas[1];
-extern SimpleEntry s_bombhei_map_area0_star7_simple_objects[2];
-extern SimpleEntry s_bombhei_map_area0_star5_simple_objects[2];
-extern SimpleEntry s_bombhei_map_area0_star6_simple_objects[2];
-extern struct PathDef s_bombhei_map_paths[4];
-extern SimpleEntry s_bombhei_map_area0_star3_simple_objects[3];
-extern SimpleEntry s_bombhei_map_area0_star4_simple_objects[3];
-extern LevelRec s_bombhei_map_level_info;
-extern TeleportDest s_bombhei_map_teleport_dests[4];
-extern TeleportSourceEntry s_bombhei_map_teleport_sources[4];
-extern ViewEntry s_bombhei_map_views[4];
-extern StandardEntry s_bombhei_map_entrances[4];
-extern ObjSubTable s_bombhei_map_obj_sub_tables[9];
-extern ObjSubTable s_bombhei_map_area0_obj_sub_tables[16];
-extern StandardEntry s_bombhei_map_area0_star3_objects[10];
-extern StandardEntry s_bombhei_map_area0_star5_objects[10];
-extern StandardEntry s_bombhei_map_area0_star7_objects[10];
-extern StandardEntry s_bombhei_map_area0_star2_objects[11];
-extern StandardEntry s_bombhei_map_area0_star6_objects[11];
-extern StandardEntry s_bombhei_map_area0_star1_objects[12];
+extern CourseSimpleObject s_bombhei_map_area0_star1_simple_objects[1];
+extern CourseSimpleObject s_bombhei_map_area0_star2_simple_objects[1];
+extern CourseObjectList s_bombhei_map_area0_obj_table;
+extern CourseObjectList s_bombhei_map_obj_table;
+extern CourseFogEntry s_bombhei_map_fog[1];
+extern CourseArea s_bombhei_map_areas[1];
+extern CourseSimpleObject s_bombhei_map_area0_star7_simple_objects[2];
+extern CourseSimpleObject s_bombhei_map_area0_star5_simple_objects[2];
+extern CourseSimpleObject s_bombhei_map_area0_star6_simple_objects[2];
+extern struct PathInfo s_bombhei_map_paths[4];
+extern CourseSimpleObject s_bombhei_map_area0_star3_simple_objects[3];
+extern CourseSimpleObject s_bombhei_map_area0_star4_simple_objects[3];
+extern CourseRecord s_bombhei_map_level_info;
+extern WarpTarget s_bombhei_map_teleport_dests[4];
+extern WarpSource s_bombhei_map_teleport_sources[4];
+extern CourseViewEntry s_bombhei_map_views[4];
+extern CourseObject s_bombhei_map_entrances[4];
+extern CourseObjectSubList s_bombhei_map_obj_sub_tables[9];
+extern CourseObjectSubList s_bombhei_map_area0_obj_sub_tables[16];
+extern CourseObject s_bombhei_map_area0_star3_objects[10];
+extern CourseObject s_bombhei_map_area0_star5_objects[10];
+extern CourseObject s_bombhei_map_area0_star7_objects[10];
+extern CourseObject s_bombhei_map_area0_star2_objects[11];
+extern CourseObject s_bombhei_map_area0_star6_objects[11];
+extern CourseObject s_bombhei_map_area0_star1_objects[12];
 extern CLPSBlock224 s_bombhei_map_clps;
-extern PathNode s_bombhei_map_path_nodes[49];
-extern StandardEntry s_bombhei_map_area0_star4_objects[19];
-extern SimpleEntry s_bombhei_map_area0_simple_objects[88];
-extern StandardEntry s_bombhei_map_area0_objects[89];
+extern PathPoint s_bombhei_map_path_nodes[49];
+extern CourseObject s_bombhei_map_area0_star4_objects[19];
+extern CourseSimpleObject s_bombhei_map_area0_simple_objects[88];
+extern CourseObject s_bombhei_map_area0_objects[89];
 
 u16 s_bombhei_map_minimap_tiles[1] = { 0x06e4 };
 
 u32 s_bombhei_map_star_camera[1] = { 0x00010114 };
 
-ObjTable s_bombhei_map_obj_table = { 0x0009, { 0x00, 0x00 }, &s_bombhei_map_obj_sub_tables[0] };
+CourseObjectList s_bombhei_map_obj_table = { 0x0009, { 0x00, 0x00 }, &s_bombhei_map_obj_sub_tables[0] };
 
-SimpleEntry s_bombhei_map_area0_star1_simple_objects[1] = { { 0x423f, 0x0bb6, 0x10c4, (s16)0xee0b } };
+CourseSimpleObject s_bombhei_map_area0_star1_simple_objects[1] = { { 0x423f, 0x0bb6, 0x10c4, (s16)0xee0b } };
 
-FogEntry s_bombhei_map_fog[1] = { { 0x0001, { 0x00a0, 0x00a0, 0x00a0 }, 0x2710, 0xc350 } };
+CourseFogEntry s_bombhei_map_fog[1] = { { 0x0001, { 0x00a0, 0x00a0, 0x00a0 }, 0x2710, 0xc350 } };
 
-ObjTable s_bombhei_map_area0_obj_table = { 0x0010, { 0x00, 0x00 }, &s_bombhei_map_area0_obj_sub_tables[0] };
+CourseObjectList s_bombhei_map_area0_obj_table = { 0x0010, { 0x00, 0x00 }, &s_bombhei_map_area0_obj_sub_tables[0] };
 
-SimpleEntry s_bombhei_map_area0_star2_simple_objects[1] = { { 0x443f, 0x0771, 0x10c4, (s16)0xee33 } };
+CourseSimpleObject s_bombhei_map_area0_star2_simple_objects[1] = { { 0x443f, 0x0771, 0x10c4, (s16)0xee33 } };
 
-Area s_bombhei_map_areas[1] = { { &s_bombhei_map_area0_obj_table, 0, 0x0000, { 0x0000, 0x0040, 0x001f } } };
+CourseArea s_bombhei_map_areas[1] = { { &s_bombhei_map_area0_obj_table, 0, 0x0000, { 0x0000, 0x0040, 0x001f } } };
 
-SimpleEntry s_bombhei_map_area0_star7_simple_objects[2]
+CourseSimpleObject s_bombhei_map_area0_star7_simple_objects[2]
         = { { 0xff0e, 0x1ab1, 0x07bf, (s16)0xe6f1 }, { 0xff0e, (s16)0xed13, 0x03e8, (s16)0xfd12 } };
 
-SimpleEntry s_bombhei_map_area0_star6_simple_objects[2]
+CourseSimpleObject s_bombhei_map_area0_star6_simple_objects[2]
         = { { 0xff0e, 0x1ab1, 0x07bf, (s16)0xe6f1 }, { 0xff0e, (s16)0xed13, 0x03e8, (s16)0xfd12 } };
 
-SimpleEntry s_bombhei_map_area0_star5_simple_objects[2]
+CourseSimpleObject s_bombhei_map_area0_star5_simple_objects[2]
         = { { 0xff0e, 0x1ab1, 0x07bf, (s16)0xe6f1 }, { 0xff0e, (s16)0xed13, 0x03e8, (s16)0xfd12 } };
 
-SimpleEntry s_bombhei_map_area0_star3_simple_objects[3] = { { 0x063e, (s16)0xfa3e, 0x03b6, 0x136e },
+CourseSimpleObject s_bombhei_map_area0_star3_simple_objects[3] = { { 0x063e, (s16)0xfa3e, 0x03b6, 0x136e },
                                                             { 0x063e, (s16)0xe7fa, 0x041a, (s16)0xebe2 },
                                                             { 0xc63d, (s16)0xeeec, 0x00fa, 0x1581 } };
 
-SimpleEntry s_bombhei_map_area0_star4_simple_objects[3] = { { 0xff0e, 0x1ab1, 0x07bf, (s16)0xe6f1 },
+CourseSimpleObject s_bombhei_map_area0_star4_simple_objects[3] = { { 0xff0e, 0x1ab1, 0x07bf, (s16)0xe6f1 },
                                                             { 0xff0e, (s16)0xed13, 0x03e8, (s16)0xfd12 },
                                                             { 0x483f, 0x0bb6, 0x10c4, (s16)0xee0b } };
 
-struct PathDef s_bombhei_map_paths[4] = { { 0x0000, 0x0008, 0x00ff, 0x00ff, 0x007f },
+struct PathInfo s_bombhei_map_paths[4] = { { 0x0000, 0x0008, 0x00ff, 0x00ff, 0x007f },
                                           { 0x0008, 0x0005, 0x00ff, 0x00ff, 0x007f },
                                           { 0x000d, 0x001a, 0x00ff, 0x00ff, 0x007f },
                                           { 0x0027, 0x000a, 0x00ff, 0x00ff, 0x00ff } };
 
-LevelRec s_bombhei_map_level_info = { (struct CLPSBlock*)&s_bombhei_map_clps,
-                                      (struct ObjTable*)&s_bombhei_map_obj_table,
+CourseRecord s_bombhei_map_level_info = { (struct CLPSBlock*)&s_bombhei_map_clps,
+                                      (struct CourseObjectList*)&s_bombhei_map_obj_table,
                                       ASSET_BOMBHEI_MAP_ALL_BMD,
                                       ASSET_BOMBHEI_MAP_KCL,
                                       ASSET_BOMBHEI_MAP_ICG_BIN,
                                       ASSET_BOMBHEI_MAP_ICL_BIN,
-                                      (struct Area*)&s_bombhei_map_areas[0],
+                                      (struct CourseArea*)&s_bombhei_map_areas[0],
                                       0x0001,
                                       0x0000,
                                       0x0640,
                                       0x0000001f };
 
-TeleportDest s_bombhei_map_teleport_dests[4] = { { 0x063f, 0x0ea1, (s16)0xeae8, 0x0090 },
+WarpTarget s_bombhei_map_teleport_dests[4] = { { 0x063f, 0x0ea1, (s16)0xeae8, 0x0090 },
                                                  { 0x0207, 0x0a3c, (s16)0xeb2a, 0x0090 },
                                                  { (s16)0xe713, 0x03e8, (s16)0xf28b, 0x00c0 },
                                                  { 0x0752, 0x02ee, 0x17fe, 0x0000 } };
 
-TeleportSourceEntry s_bombhei_map_teleport_sources[4] = { { 0x0229, 0x0a3c, (s16)0xeb6e, 0x0001 },
+WarpSource s_bombhei_map_teleport_sources[4] = { { 0x0229, 0x0a3c, (s16)0xeb6e, 0x0001 },
                                                           { 0x065c, 0x0ea1, (s16)0xeb1d, 0x1001 },
                                                           { (s16)0xe704, 0x03e8, (s16)0xf2a0, 0x3002 },
                                                           { 0x0794, 0x02ee, 0x1820, 0x2002 } };
 
-ViewEntry s_bombhei_map_views[4]
+CourseViewEntry s_bombhei_map_views[4]
         = { { 0x0000, 0x00ff, 0x0b9f, 0x110d, (s16)0xee28, { 0x0000, 0x0000 }, 0x0000, 0x0000 },
             { 0x0003, 0x00ff, 0x0bb8, 0x1060, (s16)0xee08, { 0x0000, 0x0000 }, 0x0000, 0x0000 },
             { 0x0002, 0x00ff, (s16)0xe3ab, 0x0199, 0x1c51, { 0x0000, 0x0000 }, 0x5e93, 0x0000 },
             { 0x0007, 0x00ff, 0x0b9f, 0x016d, (s16)0xee28, { 0x0000, 0x0000 }, 0x0000, 0x0000 } };
 
-StandardEntry s_bombhei_map_entrances[4]
+CourseObject s_bombhei_map_entrances[4]
         = { { 0x0000, (s16)0xe7af, 0x06a4, 0x18d1, 0x0000, 0x6000, 0x0000, 0x0510 },
             { 0x0000, (s16)0xe611, 0x0000, 0x162b, 0x0000, 0x4000, 0x0000, 0x0078 },
             { 0x0000, (s16)0xe6ad, 0x0000, 0x12ff, 0x0000, 0x4000, 0x0000, 0x0078 },
             { 0x0000, (s16)0xe752, 0x0000, 0x17fd, 0x0000, 0x4000, 0x0000, 0x0078 } };
 
-ObjSubTable s_bombhei_map_obj_sub_tables[9] = {
+CourseObjectSubList s_bombhei_map_obj_sub_tables[9] = {
     { LVL_OBJ_PATH_NODE, 49, { 0, 0 }, &s_bombhei_map_path_nodes[0] },
     { LVL_OBJ_PATH, 4, { 0, 0 }, &s_bombhei_map_paths[0] },
     { LVL_OBJ_VIEW, 4, { 0, 0 }, &s_bombhei_map_views[0] },
@@ -128,7 +128,7 @@ ObjSubTable s_bombhei_map_obj_sub_tables[9] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_bombhei_map_star_camera[0] },
 };
 
-ObjSubTable s_bombhei_map_area0_obj_sub_tables[16] = {
+CourseObjectSubList s_bombhei_map_area0_obj_sub_tables[16] = {
     { LVL_OBJ_STANDARD, 89, { 0, 0 }, &s_bombhei_map_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 88, { 0, 0 }, &s_bombhei_map_area0_simple_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 12, { 0, 0 }, &s_bombhei_map_area0_star1_objects[0] },
@@ -147,7 +147,7 @@ ObjSubTable s_bombhei_map_area0_obj_sub_tables[16] = {
     { LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 2, { 0, 0 }, &s_bombhei_map_area0_star7_simple_objects[0] },
 };
 
-StandardEntry s_bombhei_map_area0_star3_objects[10]
+CourseObject s_bombhei_map_area0_star3_objects[10]
         = { { 0x0014, (s16)0xea84, 0x0096, 0x16a8, 0x0001, 0x0000, 0x0000, 0x0b22 },
             { 0x0032, 0x0553, 0x0b21, (s16)0xf6e5, 0x0000, (s16)0xf334, 0x0000, 0x0001 },
             { 0x0014, (s16)0xe8c2, 0x0000, 0x1964, 0x00ff, (s16)0xc000, 0x0000, 0x07d2 },
@@ -159,7 +159,7 @@ StandardEntry s_bombhei_map_area0_star3_objects[10]
             { 0x000f, (s16)0xff38, 0x0000, 0x107c, 0x0000, (s16)0xc000, 0x0000, 0xf0f0 },
             { 0x000f, 0x1451, 0x03cf, 0x0e18, 0x0000, (s16)0xe000, 0x0000, 0xf1f0 } };
 
-StandardEntry s_bombhei_map_area0_star5_objects[10]
+CourseObject s_bombhei_map_area0_star5_objects[10]
         = { { 0x0014, (s16)0xea84, 0x0096, 0x16a8, 0x0001, 0x0000, 0x0000, 0x0b22 },
             { 0x000a, 0x0190, 0x02ee, 0x076c, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x0033, 0x05a9, 0x02ee, 0x0197, 0x0000, (s16)0xe8e4, 0x0000, 0xffff },
@@ -171,7 +171,7 @@ StandardEntry s_bombhei_map_area0_star5_objects[10]
             { 0x000f, (s16)0xff38, 0x0000, 0x107c, 0x0000, (s16)0xc000, 0x0000, 0xf0f0 },
             { 0x000f, 0x1451, 0x03cf, 0x0e18, 0x0000, (s16)0xe000, 0x0000, 0xf1f0 } };
 
-StandardEntry s_bombhei_map_area0_star7_objects[10]
+CourseObject s_bombhei_map_area0_star7_objects[10]
         = { { 0x0014, (s16)0xea84, 0x0096, 0x16a8, 0x0001, 0x0000, 0x0000, 0x0b22 },
             { 0x000a, 0x0190, 0x02ee, 0x076c, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x0033, 0x05a9, 0x02ee, 0x0197, 0x0000, (s16)0xe8e4, 0x0000, 0xffff },
@@ -183,7 +183,7 @@ StandardEntry s_bombhei_map_area0_star7_objects[10]
             { 0x000f, (s16)0xff38, 0x0000, 0x107c, 0x0000, (s16)0xc000, 0x0000, 0xf0f0 },
             { 0x000f, 0x1451, 0x03cf, 0x0e18, 0x0000, (s16)0xe000, 0x0000, 0xf1f0 } };
 
-StandardEntry s_bombhei_map_area0_star6_objects[11]
+CourseObject s_bombhei_map_area0_star6_objects[11]
         = { { 0x0014, (s16)0xea84, 0x0096, 0x16a8, 0x0001, 0x0000, 0x0000, 0x0b22 },
             { 0x000a, 0x0190, 0x02ee, 0x076c, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x0033, 0x05a9, 0x02ee, 0x0197, 0x0000, (s16)0xe8e4, 0x0000, 0xffff },
@@ -196,7 +196,7 @@ StandardEntry s_bombhei_map_area0_star6_objects[11]
             { 0x000f, (s16)0xff38, 0x0000, 0x107c, 0x0000, (s16)0xc000, 0x0000, 0xf0f0 },
             { 0x000f, 0x1451, 0x03cf, 0x0e18, 0x0000, (s16)0xe000, 0x0000, 0xf1f0 } };
 
-StandardEntry s_bombhei_map_area0_star2_objects[11]
+CourseObject s_bombhei_map_area0_star2_objects[11]
         = { { 0x0119, (s16)0xf18c, 0x0000, 0x13ec, 0x0002, 0x0000, 0x0000, 0x34d2 },
             { 0x011a, 0x0bb8, 0x1060, (s16)0xee08, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x000f, 0x1451, 0x03cf, 0x0e19, 0x0000, (s16)0xe000, 0x0000, 0xf2f0 },
@@ -209,7 +209,7 @@ StandardEntry s_bombhei_map_area0_star2_objects[11]
             { 0x00fe, 0x10b0, 0x0d06, (s16)0xe6a4, 0x0000, 0x0000, 0x0000, 0x2011 },
             { 0x000f, (s16)0xff39, 0x0000, 0x107d, 0x0000, (s16)0xc000, 0x0000, 0xf0f0 } };
 
-StandardEntry s_bombhei_map_area0_star1_objects[12]
+CourseObject s_bombhei_map_area0_star1_objects[12]
         = { { 0x0034, (s16)0xf1a7, 0x0b22, (s16)0xf9e0, 0x0000, 0x0000, 0x0000, 0x0000 },
             { 0x0034, 0x0ea0, 0x0b22, 0x0d8e, 0x0000, 0x0000, 0x0000, 0x0000 },
             { 0x0032, 0x0553, 0x0b21, (s16)0xf6e5, 0x0000, (s16)0xf334, 0x0000, 0x0000 },
@@ -256,7 +256,7 @@ CLPSBlock224 s_bombhei_map_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-PathNode s_bombhei_map_path_nodes[49] = { { 0x0582, 0x0e3c, (s16)0xe92b },
+PathPoint s_bombhei_map_path_nodes[49] = { { 0x0582, 0x0e3c, (s16)0xe92b },
                                           { 0x0c58, 0x0da8, (s16)0xe5dd },
                                           { 0x1338, 0x0c22, (s16)0xea27 },
                                           { 0x1346, 0x0b95, (s16)0xf250 },
@@ -306,7 +306,7 @@ PathNode s_bombhei_map_path_nodes[49] = { { 0x0582, 0x0e3c, (s16)0xe92b },
                                           { 0x189c, 0x02e1, 0x015e },
                                           { 0x18ce, 0x035b, 0x06d6 } };
 
-StandardEntry s_bombhei_map_area0_star4_objects[19]
+CourseObject s_bombhei_map_area0_star4_objects[19]
         = { { 0x0017, (s16)0xed13, 0x03e8, (s16)0xfd12, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x0033, 0x05a9, 0x02ee, 0x0197, 0x0000, (s16)0xe8e4, 0x0000, 0xffff },
             { 0x000a, 0x0190, 0x02ee, 0x076c, 0x0000, 0x0000, 0x0000, 0xffff },
@@ -327,7 +327,7 @@ StandardEntry s_bombhei_map_area0_star4_objects[19]
             { 0x0017, (s16)0xef33, 0x03e8, (s16)0xfd7a, 0x0000, 0x2000, 0x0000, 0xffff },
             { 0x000f, 0x0207, 0x0ac9, (s16)0xf5be, 0x0000, (s16)0x8000, 0x0000, 0xf2f0 } };
 
-SimpleEntry s_bombhei_map_area0_simple_objects[88]
+CourseSimpleObject s_bombhei_map_area0_simple_objects[88]
         = { { 0x1e29, (s16)0xe89d, 0x0371, (s16)0xe72d }, { 0x1e29, (s16)0xe9e7, 0x03e7, (s16)0xee3e },
             { 0x1e29, (s16)0xe60b, 0x03f7, (s16)0xed6f }, { 0x1e29, (s16)0xe874, 0x03e8, (s16)0xfe5b },
             { 0x1e29, (s16)0xec78, 0x02ed, 0x07d0 },      { 0x1e29, (s16)0xf060, 0x02ed, 0x05db },
@@ -373,7 +373,7 @@ SimpleEntry s_bombhei_map_area0_simple_objects[88]
             { 0xc226, (s16)0xe6ce, 0x02ed, 0x08fc },      { 0xc226, 0x0f9e, 0x0e6f, 0x0641 },
             { 0x0c3f, (s16)0xe847, 0x0320, 0x0a7b },      { 0x0e3d, 0x05f9, 0x041a, 0x0108 } };
 
-StandardEntry s_bombhei_map_area0_objects[89]
+CourseObject s_bombhei_map_area0_objects[89]
         = { { 0x0007, 0x0659, 0x0032, 0x1194, 0x0000, 0x0000, 0x0000, 0x0002 },
             { 0x0007, 0x0659, 0x0032, 0x1194, 0x0000, 0x0000, 0x0000, 0x0007 },
             { 0x00ad, (s16)0xf736, 0x02bc, 0x03e8, 0x0000, 0x2000, 0x0000, 0x0000 },

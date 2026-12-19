@@ -31,7 +31,7 @@ struct dThIcon_c {
 
     void select();
 
-    void Place(int, s16, s16, s16, s16);
+    void place_at(int, s16, s16, s16, s16);
     virtual void behavior();
     virtual void render();
     void press();

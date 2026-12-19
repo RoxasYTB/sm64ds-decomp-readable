@@ -5,16 +5,16 @@
 
 struct cMgSmartball_wing_c : cMgSmartball_object_c {
     virtual void save_snapshot();
-    virtual void Update();
+    virtual void refresh_frame();
     virtual void restore_initial();
-    cMgSmartball_wing_c(dScMgSmartball_c* manager, int index, Vector2 pos);
+    cMgSmartball_wing_c(dScMgSmartball_c* manager, int index, FxVec2 pos);
     ~cMgSmartball_wing_c()
     { }
 
     int is_settled();
-    void Trigger();
+    void fire_trigger();
     void rebuild_verts();
-    int hit_test(Vector2* pos);
+    int hit_test(FxVec2* pos);
 
     s16 m_angle;
     s32 m_trigger_time;
@@ -27,14 +27,14 @@ struct cMgSmartball_wing_c : cMgSmartball_object_c {
 
     u8 pad_045[3];
 
-    struct CollisionVertex {
+    struct PropellerHitVertex {
         s32 x, y;
     };
-    CollisionVertex m_vertices[8];
+    PropellerHitVertex m_vertices[8];
 };
 
 typedef char CMgSmartballWingCollisionVertexSizeMustBe0x8
-        [sizeof(cMgSmartball_wing_c::CollisionVertex) == 0x8 ? 1 : -1];
+        [sizeof(cMgSmartball_wing_c::PropellerHitVertex) == 0x8 ? 1 : -1];
 typedef char CMgSmartballWingCSizeMustBe0x88[sizeof(cMgSmartball_wing_c) == 0x88 ? 1 : -1];
 
 #endif

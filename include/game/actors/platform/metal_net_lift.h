@@ -10,7 +10,7 @@ struct daObjFl_Amilift_c : dBgActor_c {
     s32 m_bob_offset;
     s16 m_bob_phase;
     u8 pad_32a[2];
-    Vector3 m_home;
+    FxVec3 m_home;
     u16 m_state_frames;
     u8 m_rider_on;
     u8 m_state;
@@ -18,9 +18,9 @@ struct daObjFl_Amilift_c : dBgActor_c {
     u8 pad_33d[3];
     s32 m_node_count;
     s32 m_node_index;
-    Vector3 m_from;
-    Vector3 m_to;
-    PathPtr m_path_ptr;
+    FxVec3 m_from;
+    FxVec3 m_to;
+    PathRef m_path_ptr;
 
     virtual ~daObjFl_Amilift_c();
 
@@ -29,13 +29,13 @@ struct daObjFl_Amilift_c : dBgActor_c {
     virtual s32 behavior();
     virtual s32 render();
 
-    void face_toward(Vector3*, Vector3*);
+    void face_toward(FxVec3*, FxVec3*);
     int move_along_path();
     void state_backward();
     int state_forward();
     void state_wait();
     void on_stood_on(dActor_c*);
-    static void StoodOnCallback(dBgW*, daObjFl_Amilift_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, daObjFl_Amilift_c*, dActor_c*);
 
     enum {
         STATE_WAIT = 0,

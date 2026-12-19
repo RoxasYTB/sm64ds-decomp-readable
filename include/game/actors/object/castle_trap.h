@@ -10,7 +10,7 @@
 
 struct daObjC1_Trap_c : dBgActor_c {
     dExtSimpleModel_c m_door_model;
-    Matrix4x3 m_door_mat;
+    Mat4x3 m_door_mat;
     s32 m_state;
     s32 m_player_dist;
     s16 m_open_speed;
@@ -35,7 +35,7 @@ struct daObjC1_Trap_c : dBgActor_c {
     void update_collision_transform();
     void update_model_transform();
     void on_collision(dActor_c& other);
-    static void StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other);
+    static void on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other);
 };
 
 typedef char TrapSizeMustBe0x3b0[sizeof(daObjC1_Trap_c) == 0x3b0 ? 1 : -1];

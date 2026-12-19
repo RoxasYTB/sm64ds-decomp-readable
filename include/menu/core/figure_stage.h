@@ -45,6 +45,6 @@ void figure_scene_set_screen_blend(int t);
 }
 #endif
 
-Ov007Model* figure_scene_load_model(int figure_index, int stage);
+MenuModel* figure_scene_load_model(int figure_index, int stage);
 
 #endif

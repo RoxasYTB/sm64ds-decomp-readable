@@ -1,7 +1,7 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void grid_bind_links(Ov007Grid* grid)
+void grid_bind_links(MenuGrid* grid)
 {
     int i;
     for (i = 0; i < grid->rows; i++) {

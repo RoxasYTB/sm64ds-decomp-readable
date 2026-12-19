@@ -63,7 +63,7 @@ char s_flower_bg_down_ncl_path[36] = "/MG/d_2d_mg_bg_flower_down_ncl.bin";
 char s_flower_ncg_path[28] = "/MG/d_2d_mg_flower_ncg.bin";
 char s_flower_ncl_path[28] = "/MG/d_2d_mg_flower_ncl.bin";
 extern void mg_set_top_screen_y_offset(int n);
-void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4);
+void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
 int mg_render_sub_sprite_scaled(void* a0, int a1, int a2, int a3, int a4, int a5, u16 a6);
 void free_gfx_slots_by_id(int a);
 void* ov004_load_file_by_path(void* arg);
@@ -77,7 +77,7 @@ extern u8 g_sub_screen_layers;
 dScMgFlower_c::~dScMgFlower_c()
 { }
 
-dScMgFlower_c::Petal::~Petal()
+dScMgFlower_c::GardenPetal::~GardenPetal()
 { }
 
 void dScMgFlower_c::update_petals()
@@ -157,7 +157,7 @@ void dScMgFlower_c::deal_petals()
         if (swap_index != shuffle_index) {
             u16 saved_angle;
 
-            Vector2 saved_position;
+            FxVec2 saved_position;
             saved_angle = m_petals[shuffle_index].angle;
             m_petals[shuffle_index].angle = m_petals[swap_index].angle;
             m_petals[swap_index].angle = saved_angle;
@@ -228,7 +228,7 @@ s32 dScMgFlower_c::render()
     }
 
     camera_init_flower_view(&m_camera);
-    m_face.Draw();
+    m_face.draw_self();
     return 1;
 }
 
@@ -237,9 +237,9 @@ s32 dScMgFlower_c::behavior()
     int release_index;
     int player_slot;
     int newly_counted;
-    Vector2 to_cursor;
-    Vector2 to_cursor2;
-    Vector2 drag;
+    FxVec2 to_cursor;
+    FxVec2 to_cursor2;
+    FxVec2 drag;
 
     if (m_prompt_blink_count == 0) {
         m_prompt_enabled = 1;
@@ -275,7 +275,7 @@ s32 dScMgFlower_c::behavior()
                         m_petals[release_index].counted = 1;
                     }
                     m_petals_left = 0;
-                    Sound::play_bank2_2_d(NCS_SE_MGH_CHIGIRU_ALL);
+                    Audio::play_bank2_2_d(NCS_SE_MGH_CHIGIRU_ALL);
                     free_gfx_slots_by_id(MG_BANNER_NONE);
                 }
             } else if (m_held_petal < 0) {
@@ -291,9 +291,9 @@ s32 dScMgFlower_c::behavior()
                             && m_petals[attached_index].released != 1) {
                             int within_grab_radius;
                             to_cursor.set_diff(&m_petals[attached_index].pos, &m_cursor);
-                            within_grab_radius = to_cursor.Len() < FX32_CONST(24);
+                            within_grab_radius = to_cursor.vec_length() < FX32_CONST(24);
                             if (within_grab_radius != 0) {
-                                Sound::play_bank2_2_d(NCS_SE_MGH_HANA_CHIGIRU);
+                                Audio::play_bank2_2_d(NCS_SE_MGH_HANA_CHIGIRU);
                                 m_petals[attached_index].held = 1;
                                 m_petals[attached_index].drift_x = 0;
                                 m_petals[attached_index].fall_speed = 0;
@@ -312,7 +312,7 @@ s32 dScMgFlower_c::behavior()
                             if (m_petals[freeIndex].active != 0 && m_petals[freeIndex].held != 1) {
                                 int within_grab_radius2;
                                 to_cursor2.set_diff(&m_petals[freeIndex].pos, &m_cursor);
-                                within_grab_radius2 = to_cursor2.Len() < FX32_CONST(24);
+                                within_grab_radius2 = to_cursor2.vec_length() < FX32_CONST(24);
                                 if (within_grab_radius2 != 0) {
                                     m_petals[freeIndex].held = 1;
                                     m_petals[freeIndex].drift_x = 0;
@@ -330,7 +330,7 @@ s32 dScMgFlower_c::behavior()
                 newly_counted = 0;
                 if (g_touch_info[player_slot].held != 0) {
                     drag.set_diff(&m_cursor, &m_prev_cursor);
-                    Vector2* pos = &m_petals[m_held_petal].pos;
+                    FxVec2* pos = &m_petals[m_held_petal].pos;
                     pos->x += drag.x;
                     pos->y += drag.y;
                 } else {
@@ -360,7 +360,7 @@ s32 dScMgFlower_c::behavior()
                                     MG_BANNER_STYLE_AUTO
                             );
                             m_face_sprite = FLOWER_FACE_DISLIKE;
-                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_REL_KIRAI);
+                            Audio::play_bank2_2_d(NCS_SE_MGH_HANA_REL_KIRAI);
                         }
                     } else {
                         m_petal_toggle = 1;
@@ -375,7 +375,7 @@ s32 dScMgFlower_c::behavior()
                                     MG_BANNER_STYLE_AUTO
                             );
                             m_face_sprite = FLOWER_FACE_LIKE;
-                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_REL_SUKI);
+                            Audio::play_bank2_2_d(NCS_SE_MGH_HANA_REL_SUKI);
                         }
                     }
                     m_hint_timer = FLOWER_HINT_FRAMES;
@@ -398,7 +398,7 @@ s32 dScMgFlower_c::behavior()
                     free_gfx_slots_by_id(MG_BANNER_NONE);
                     if (m_hold_timer > FLOWER_LAST_HOLD) {
                         if (m_petals_settled == 1) {
-                            Sound::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI2);
+                            Audio::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI2);
                             m_face_sprite = FLOWER_FACE_SAD;
                             m_result_timer = FLOWER_RESULT_FRAMES;
                         }
@@ -416,7 +416,7 @@ s32 dScMgFlower_c::behavior()
                                         -1,
                                         MG_BANNER_STYLE_AUTO
                                 );
-                                Sound::play_bank2_2_d(NCS_SE_MGH_HANA_SUKI);
+                                Audio::play_bank2_2_d(NCS_SE_MGH_HANA_SUKI);
                                 m_score += FLOWER_STREAK_SCORE;
                                 if (m_score > MG_COUNTER_MAX)
                                     m_score = MG_COUNTER_MAX;
@@ -429,7 +429,7 @@ s32 dScMgFlower_c::behavior()
                                         -1,
                                         MG_BANNER_STYLE_AUTO
                                 );
-                                Sound::play_bank2_2_d(NCS_SE_MGH_HANA_SUKI2);
+                                Audio::play_bank2_2_d(NCS_SE_MGH_HANA_SUKI2);
                                 m_score += 1;
                                 if (m_score > MG_COUNTER_MAX)
                                     m_score = MG_COUNTER_MAX;
@@ -447,7 +447,7 @@ s32 dScMgFlower_c::behavior()
                                         -1,
                                         MG_BANNER_STYLE_AUTO
                                 );
-                                Sound::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI);
+                                Audio::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI);
                             } else {
                                 mg_show_banner(
                                         MG_BANNER_DISLIKE,
@@ -457,7 +457,7 @@ s32 dScMgFlower_c::behavior()
                                         -1,
                                         MG_BANNER_STYLE_AUTO
                                 );
-                                Sound::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI2);
+                                Audio::play_bank2_2_d(NCS_SE_MGH_HANA_KIRAI2);
                             }
                         }
                         m_result_timer = FLOWER_RESULT_FRAMES;
@@ -479,7 +479,7 @@ s32 dScMgFlower_c::behavior()
         default:
             break;
     }
-    m_face.Update();
+    m_face.refresh_frame();
     return 1;
 }
 
@@ -582,5 +582,5 @@ void* d_sc_mg_flower_c_class_init()
     return new dScMgFlower_c;
 }
 
-dScMgFlower_c::Petal::Petal()
+dScMgFlower_c::GardenPetal::GardenPetal()
 { }

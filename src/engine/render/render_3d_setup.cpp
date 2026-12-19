@@ -5,8 +5,8 @@
 #include "nitro/gx/gx_3d_immediate_commands.h"
 #include "engine/math/matrix_stack.h"
 
-extern Matrix4x3 g_view_mtx;
-extern Matrix4x3 g_inv_view_mtx;
+extern Mat4x3 g_view_mtx;
+extern Mat4x3 g_inv_view_mtx;
 void initialise_render_state(void);
 
 #include "nitro/gx/gx_3d_util.h"
@@ -45,7 +45,7 @@ void reset_matrix_stacks(void)
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
 }
 
-void copy_to_view_mat(const Matrix4x3* src)
+void copy_to_view_mat(const Mat4x3* src)
 {
     g_view_mtx = *src;
     MTX_Inverse43(&g_view_mtx, &g_inv_view_mtx);

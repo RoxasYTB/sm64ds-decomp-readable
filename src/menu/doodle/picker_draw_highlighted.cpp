@@ -3,7 +3,7 @@
 #include "menu/doodle/doodle.h"
 
 void picker_draw_highlighted(
-        Ov007Picker* self,
+        MenuPicker* self,
         int half_width,
         int color,
         int alpha,

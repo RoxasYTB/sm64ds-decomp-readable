@@ -50,9 +50,9 @@ extern const unsigned char s_obj_heights[12] = {
     8, 16, 32, 64, 8, 8, 16, 32, 16, 32, 32, 64,
 };
 
-void OamAnimation::init(int* src, int screen, int loops, u8 enabled, u8 affine)
+void SpriteAnimation::init(int* src, int screen, int loops, u8 enabled, u8 affine)
 {
-    this->frames = (const OamAnimFrame*)src[0];
+    this->frames = (const SpriteAnimFrame*)src[0];
     this->frameCount = src[1];
     oam_animation_restart(this);
     this->palette = -1;
@@ -66,7 +66,7 @@ void OamAnimation::init(int* src, int screen, int loops, u8 enabled, u8 affine)
     this->screen = screen;
 }
 
-static inline void set_affine_params(OamAttr* oam, const Matrix2x2* mtx)
+static inline void set_affine_params(OamEntry* oam, const Mat2x2* mtx)
 {
     oam[0].attr3 = mtx->m00 >> 4;
     oam[1].attr3 = mtx->m01 >> 4;
@@ -74,7 +74,7 @@ static inline void set_affine_params(OamAttr* oam, const Matrix2x2* mtx)
     oam[3].attr3 = mtx->m11 >> 4;
 }
 
-int g_oam::load_affine_params(OamAttr* oam, int* count, Matrix2x2* mtx)
+int g_oam::load_affine_params(OamEntry* oam, int* count, Mat2x2* mtx)
 {
     u16 pa = mtx->m00 >> 4;
     u16 pb = mtx->m01 >> 4;
@@ -110,7 +110,7 @@ u8 g_oam::get_obj_width(int shape, int size_bits)
 
 void g_oam::render(
         bool sub,
-        struct OamAttr* attr_,
+        struct OamEntry* attr_,
         int x_off,
         int y_off,
         int palette,
@@ -135,7 +135,7 @@ void g_oam::render(
     s64 tsx;
     s64 tsy;
     s64 tcx;
-    struct Matrix2x2 m;
+    struct Mat2x2 m;
     int y;
     int w;
     GXOamAttr* dst;
@@ -275,7 +275,7 @@ void g_oam::render(
                     m.m10 = -m.m10;
                     m.m11 = -m.m11;
                 }
-                aff = load_affine_params((struct OamAttr*)(dst - *p_count), p_aff, &m);
+                aff = load_affine_params((struct OamEntry*)(dst - *p_count), p_aff, &m);
                 if (aff == -1) {
                     if (attr->attr3 == OAM_ATTR3_LAST)
                         return;
@@ -334,7 +334,7 @@ void g_oam::render(
 #pragma cplusplus on
 #pragma opt_propagation on
 
-OamAttr* g_oam::render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio, int scale0, int rot0)
+OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio, int scale0, int rot0)
 {
     GXOamAttr* obj = (GXOamAttr*)obj_;
     int* counter;
@@ -348,7 +348,7 @@ OamAttr* g_oam::render(bool draw, OamAttr* obj_, int px, int py, int pal, int pr
     GXOamAttr* res;
     int x;
     int y;
-    Matrix2x2 mtx;
+    Mat2x2 mtx;
     scale = scale0;
     rot = rot0;
     if ((!draw) || (g_oam_main_screen_only[0] == 1)) {
@@ -440,7 +440,7 @@ OamAttr* g_oam::render(bool draw, OamAttr* obj_, int px, int py, int pal, int pr
                 mtx.m10 = -mtx.m10;
                 mtx.m11 = -mtx.m11;
             }
-            idx = g_oam::load_affine_params((OamAttr*)(res - *counter), affctr, &mtx);
+            idx = g_oam::load_affine_params((OamEntry*)(res - *counter), affctr, &mtx);
             if (idx == (-1)) {
                 return 0;
             }
@@ -492,10 +492,10 @@ OamAttr* g_oam::render(bool draw, OamAttr* obj_, int px, int py, int pal, int pr
         }
     }
     *counter += 1;
-    return (OamAttr*)res;
+    return (OamEntry*)res;
 }
 
-void g_oam::render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio, Matrix2x2* mtx)
+void g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio, Mat2x2* mtx)
 {
     GXOamAttr* obj = (GXOamAttr*)obj_;
     GXOamAttr* res;
@@ -559,7 +559,7 @@ void g_oam::render(bool draw, OamAttr* obj_, int px, int py, int pal, int prio, 
     {
         u32 flags;
         if (mtx != 0) {
-            idx = load_affine_params((OamAttr*)(res - *counter), affctr, mtx);
+            idx = load_affine_params((OamEntry*)(res - *counter), affctr, mtx);
             if (idx == -1)
                 return;
             if (obj->rsMode == 1)
@@ -648,12 +648,12 @@ void g_oam::load()
     }
 }
 
-void g_oam::render_sub(OamAttr* data, s32 x, s32 y)
+void g_oam::render_sub(OamEntry* data, s32 x, s32 y)
 {
     g_oam::render(1, data, x, y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-void g_oam::render_sub(OamAttr* data, s32 x, s32 y, s32 palette, s32 priority)
+void g_oam::render_sub(OamEntry* data, s32 x, s32 y, s32 palette, s32 priority)
 {
     g_oam::render(1, data, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
 }

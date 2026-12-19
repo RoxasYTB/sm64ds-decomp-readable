@@ -35,9 +35,9 @@ struct daPopoi_c : dEnemyBase_c {
 
     daPly_c* m_caught_player;
 
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
 
-    Vector3 m_saved_pos;
+    FxVec3 m_saved_pos;
     s32 m_unused_word;
 
     s16 m_target_angle_y;

@@ -15,7 +15,7 @@
 
 void title_update_short_opening(void)
 {
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     int ticks = work->states[STATES_STEP]->state_ticks;
     if (ticks == 0) {
         work->callback(MENU_CMD_PLAY_TITLE_MUSIC);

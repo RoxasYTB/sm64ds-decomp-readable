@@ -20,8 +20,8 @@ int g_menu_effect_texture_vram_high;
 int g_menu_effect_texture_vram_low;
 int g_menu_effect_heap_used;
 char* g_menu_effect_heap;
-Particle::Manager* g_menu_effect_manager;
-Particle::System* g_menu_effect_systems[2];
+ParticleFx::Coordinator* g_menu_effect_manager;
+ParticleFx::EffectSystem* g_menu_effect_systems[2];
 
 u32 menu_effect_alloc_texture_vram(u32 size, u32 is_texel4_x4)
 {
@@ -59,10 +59,10 @@ char* menu_effect_alloc(int x)
 void menu_effect_create(void)
 {
     int i;
-    Particle::System* empty;
+    ParticleFx::EffectSystem* empty;
     g_menu_effect_heap = (char*)menu_mem_alloc(g_menu_effect_heap_name, MENU_EFFECT_HEAP_SIZE);
     g_menu_effect_heap_used = 0;
-    g_menu_effect_manager = (Particle::Manager*)spl_manager_new(
+    g_menu_effect_manager = (ParticleFx::Coordinator*)spl_manager_new(
             menu_effect_alloc,
             MENU_EFFECT_SYSTEMS,
             MENU_EFFECT_PARTICLES,
@@ -102,8 +102,8 @@ void menu_effect_destroy(void)
 void menu_effect_spawn(int idx, void* pos)
 {
     if (g_menu_effect_systems[idx] == 0) {
-        Particle::System* system;
-        g_menu_effect_systems[idx] = g_menu_effect_manager->add_system(0, *static_cast<Vector3*>(pos));
+        ParticleFx::EffectSystem* system;
+        g_menu_effect_systems[idx] = g_menu_effect_manager->add_system(0, *static_cast<FxVec3*>(pos));
         system = g_menu_effect_systems[idx];
         system->stop_generate = 1;
     }
@@ -111,7 +111,7 @@ void menu_effect_spawn(int idx, void* pos)
 
 void menu_effect_remove(int c)
 {
-    Particle::System* system = g_menu_effect_systems[c];
+    ParticleFx::EffectSystem* system = g_menu_effect_systems[c];
     if (!system)
         return;
     particle_manager_free_system_particles(g_menu_effect_manager, system);
@@ -131,7 +131,7 @@ void* menu_effect_get_system(int i)
     return g_menu_effect_systems[i];
 }
 
-void menu_effect_update_and_draw(Matrix4x3* view_matrix, int update)
+void menu_effect_update_and_draw(Mat4x3* view_matrix, int update)
 {
     if (update) {
         spl_manager_update(g_menu_effect_manager);

@@ -1,4 +1,4 @@
-unsigned char* ReadSignedVarInt(unsigned char* p, int* out)
+unsigned char* read_sleb128(unsigned char* p, int* out)
 {
     int b0 = (signed char)p[0];
     if ((b0 & 1) == 0) {

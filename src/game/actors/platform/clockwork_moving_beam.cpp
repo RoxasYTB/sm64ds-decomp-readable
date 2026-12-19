@@ -23,8 +23,8 @@ enum DaObjCtMecha09CAssetId {
 #define OBJ_CT_MECHA09_STOP_FRAMES 5
 #define OBJ_CT_MECHA09_DISTANCE_UNSET 0xff
 
-extern ClsnFile g_ct_mecha_obj09_collision_file;
-extern ModelFile g_ct_mecha_obj09_model_file;
+extern CollisionFileRef g_ct_mecha_obj09_collision_file;
+extern ModelFileRef g_ct_mecha_obj09_model_file;
 extern u8 g_level_entry_band;
 s32 s_ttc_elevator_speeds[4] = {
     0x6000,
@@ -119,7 +119,7 @@ int daObjCtMecha09_c::init_resources()
 {
     BMDFile* bmd;
     KCLFile* kcl;
-    Vector3 pos;
+    FxVec3 pos;
 
     bmd = dExtSimpleModel_c::load_file(g_ct_mecha_obj09_model_file);
     m_model.set_file(bmd, 1, -1);
@@ -158,7 +158,7 @@ daObjCtMecha09_c* da_obj_ct_mecha09_c_class_init()
     return new daObjCtMecha09_c();
 }
 
-ModelFile g_ct_mecha_obj09_model_file(ASSET_CT_MECHA_OBJ09_BMD);
-ClsnFile g_ct_mecha_obj09_collision_file(ASSET_CT_MECHA_OBJ09_KCL);
+ModelFileRef g_ct_mecha_obj09_model_file(ASSET_CT_MECHA_OBJ09_BMD);
+CollisionFileRef g_ct_mecha_obj09_collision_file(ASSET_CT_MECHA_OBJ09_KCL);
 
 u8 s_ct_mecha09_bss_tail[0xc];

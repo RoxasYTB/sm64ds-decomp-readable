@@ -6,7 +6,7 @@
 #include "minigame/psyche_out_anim_set.h"
 
 struct DMg3DEspModelC {
-    typedef void (DMg3DEspModelC::*State)();
+    typedef void (DMg3DEspModelC::*MachineState)();
 
     DMg3DEspModelC();
     ~DMg3DEspModelC();
@@ -22,7 +22,7 @@ struct DMg3DEspModelC {
     void start_hit();
     void intro();
     void start_intro();
-    void Wait();
+    void state_waiting();
     void start_wait();
 
     s32 m_unused_pos_x;
@@ -34,7 +34,7 @@ struct DMg3DEspModelC {
     u32 m_particle_sys;
     s32 m_show_sparks;
     s32 m_muted;
-    State m_state;
+    MachineState m_state;
     s16 m_texture_frame;
     u8 m_polygon_id;
     u8 pad_21b;

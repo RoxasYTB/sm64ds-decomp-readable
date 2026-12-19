@@ -49,27 +49,27 @@ enum DaObjSimpleLiftCActorId {
 };
 
 struct SimpleLiftAssets {
-    SharedFilePtr* model_file;
-    SharedFilePtr* clsn_file;
+    SharedFileRef* model_file;
+    SharedFileRef* clsn_file;
     CLPSBlock* clps;
 };
 
 extern SimpleLiftAssets s_simple_lift_assets[7];
 
-extern ModelFile g_km1_deru_model_file;
-extern ClsnFile g_km1_deru_collision_file;
-extern ModelFile g_km3_deru01_model_file;
-extern ClsnFile g_km3_deru01_collision_file;
-extern ModelFile g_km3_deru02_model_file;
-extern ClsnFile g_km3_deru02_collision_file;
-extern ModelFile g_rc_rift01_model_file;
-extern ClsnFile g_rc_rift01_collision_file;
-extern ModelFile g_km2_rift01_model_file;
-extern ClsnFile g_km2_rift01_collision_file;
-extern ModelFile g_km2_rift02_model_file;
-extern ClsnFile g_km2_rift02_collision_file;
-extern ModelFile g_bk_transbar_model_file;
-extern ClsnFile g_bk_transbar_collision_file;
+extern ModelFileRef g_km1_deru_model_file;
+extern CollisionFileRef g_km1_deru_collision_file;
+extern ModelFileRef g_km3_deru01_model_file;
+extern CollisionFileRef g_km3_deru01_collision_file;
+extern ModelFileRef g_km3_deru02_model_file;
+extern CollisionFileRef g_km3_deru02_collision_file;
+extern ModelFileRef g_rc_rift01_model_file;
+extern CollisionFileRef g_rc_rift01_collision_file;
+extern ModelFileRef g_km2_rift01_model_file;
+extern CollisionFileRef g_km2_rift01_collision_file;
+extern ModelFileRef g_km2_rift02_model_file;
+extern CollisionFileRef g_km2_rift02_collision_file;
+extern ModelFileRef g_bk_transbar_model_file;
+extern CollisionFileRef g_bk_transbar_collision_file;
 
 extern CLPSBlock s_km1_deru_clps_block;
 extern CLPSBlock s_km3_deru01_clps_block;
@@ -216,17 +216,17 @@ daObjSimpleLift_c* da_obj_simple_lift_c_class_init_km1_deru()
     return new daObjSimpleLift_c();
 }
 
-ModelFile g_km1_deru_model_file(ASSET_KM1_DERU_BMD);
-ClsnFile g_km1_deru_collision_file(ASSET_KM1_DERU_KCL);
-ModelFile g_km3_deru01_model_file(ASSET_KM3_DERU01_BMD);
-ClsnFile g_km3_deru01_collision_file(ASSET_KM3_DERU01_KCL);
-ModelFile g_km3_deru02_model_file(ASSET_KM3_DERU02_BMD);
-ClsnFile g_km3_deru02_collision_file(ASSET_KM3_DERU02_KCL);
-ModelFile g_rc_rift01_model_file(ASSET_RC_RIFT01_BMD);
-ClsnFile g_rc_rift01_collision_file(ASSET_RC_RIFT01_KCL);
-ModelFile g_km2_rift01_model_file(ASSET_KM2_RIFT01_BMD);
-ClsnFile g_km2_rift01_collision_file(ASSET_KM2_RIFT01_KCL);
-ModelFile g_km2_rift02_model_file(ASSET_KM2_RIFT02_BMD);
-ClsnFile g_km2_rift02_collision_file(ASSET_KM2_RIFT02_KCL);
-ModelFile g_bk_transbar_model_file(ASSET_BK_TRANSBAR_BMD);
-ClsnFile g_bk_transbar_collision_file(ASSET_BK_TRANSBAR_KCL);
+ModelFileRef g_km1_deru_model_file(ASSET_KM1_DERU_BMD);
+CollisionFileRef g_km1_deru_collision_file(ASSET_KM1_DERU_KCL);
+ModelFileRef g_km3_deru01_model_file(ASSET_KM3_DERU01_BMD);
+CollisionFileRef g_km3_deru01_collision_file(ASSET_KM3_DERU01_KCL);
+ModelFileRef g_km3_deru02_model_file(ASSET_KM3_DERU02_BMD);
+CollisionFileRef g_km3_deru02_collision_file(ASSET_KM3_DERU02_KCL);
+ModelFileRef g_rc_rift01_model_file(ASSET_RC_RIFT01_BMD);
+CollisionFileRef g_rc_rift01_collision_file(ASSET_RC_RIFT01_KCL);
+ModelFileRef g_km2_rift01_model_file(ASSET_KM2_RIFT01_BMD);
+CollisionFileRef g_km2_rift01_collision_file(ASSET_KM2_RIFT01_KCL);
+ModelFileRef g_km2_rift02_model_file(ASSET_KM2_RIFT02_BMD);
+CollisionFileRef g_km2_rift02_collision_file(ASSET_KM2_RIFT02_KCL);
+ModelFileRef g_bk_transbar_model_file(ASSET_BK_TRANSBAR_BMD);
+CollisionFileRef g_bk_transbar_collision_file(ASSET_BK_TRANSBAR_KCL);

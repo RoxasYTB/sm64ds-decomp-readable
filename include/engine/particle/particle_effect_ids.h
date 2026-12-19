@@ -1,7 +1,7 @@
 #ifndef PARTICLE_IDS_H
 #define PARTICLE_IDS_H
 
-enum ParticleId {
+enum ParticleEffectId {
     PTCL_ONE_UP_TRAIL = 0x000,
     PTCL_ABUKU_BUBBLE = 0x001,
     PTCL_ABUKU_POP = 0x002,

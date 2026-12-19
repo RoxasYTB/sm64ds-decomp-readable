@@ -59,7 +59,7 @@ extern "C" {
 extern dFdBrightness_c* g_scene_fader;
 
 extern u8 s_boot_job_done;
-extern PadData g_pad_data[];
+extern PadSample g_pad_data[];
 extern int g_frame_step;
 extern u8 g_sub_screen_layers;
 extern u8 g_main_screen_layers;
@@ -167,7 +167,7 @@ s32 dScBoot_c::init_resources()
     clear_debug_font_loaded();
 
     g_scene_color_fader.color = FADE_COLOR_WHITE;
-    Sound::play2_d(NCS_SEQARC_NINTENDO, NCS_SE_SYS_NINTENDO);
+    Audio::play2_d(NCS_SEQARC_NINTENDO, NCS_SE_SYS_NINTENDO);
     s_boot_job_done
             = async_job_start(run_boot_job, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
     return 1;
@@ -190,7 +190,7 @@ s32 dScBoot_c::behavior()
             }
             return 1;
         }
-        Message::load_text();
+        DialogMessage::load_text();
     }
 
     if (g_scene_fader->is_at_start() != 0) {
@@ -242,7 +242,7 @@ s32 dScBoot_c::behavior()
                         load_compressed_file_at(
                                 FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN, (char*)G2S_GetBG1ScrPtr() + 0x800
                         );
-                        Message::display_boot_confirm_text(MSG_ERASE_ALL_CONFIRM);
+                        DialogMessage::display_boot_confirm_text(MSG_ERASE_ALL_CONFIRM);
                         m_selected_button = 1;
                         update_button_palettes();
                         set_sub_bg0_offset(0, 0);
@@ -338,7 +338,7 @@ s32 dScBoot_c::behavior()
             }
 
             case STATE_OPEN_FINAL_CONFIRM:
-                Message::display_boot_confirm_text(MSG_ERASE_ALL_FINAL_CONFIRM);
+                DialogMessage::display_boot_confirm_text(MSG_ERASE_ALL_FINAL_CONFIRM);
                 m_selected_button = 1;
                 update_button_palettes();
                 m_state = STATE_FINAL_CONFIRM;
@@ -352,14 +352,14 @@ s32 dScBoot_c::behavior()
                         GX_BG_CHARBASE_0x18000,
                         GX_BG_EXTPLTT_01
                 );
-                Message::display_save_status_text(MSG_ERASING_ALL);
+                DialogMessage::display_save_status_text(MSG_ERASING_ALL);
                 m_erase_effect_timer = BOOT_ERASE_FRAMES;
                 m_state = STATE_ERASING;
                 break;
 
             case STATE_ERASING:
                 if (m_erase_effect_timer == BOOT_ERASE_FRAMES / 2) {
-                    SaveData::erase_all_save_data();
+                    SaveImage::erase_all_save_data();
                 }
                 if (m_erase_effect_timer != 0) {
                     u8 erase_frames_left;
@@ -367,7 +367,7 @@ s32 dScBoot_c::behavior()
                     m_erase_effect_timer -= frame_step;
                     erase_frames_left = m_erase_effect_timer;
                     if (erase_frames_left == BOOT_ERASE_FRAMES / 2) {
-                        Message::display_save_status_text(MSG_ERASED_ALL);
+                        DialogMessage::display_save_status_text(MSG_ERASED_ALL);
                     } else if (erase_frames_left == 0) {
                         g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
                         g_sub_screen_layers |= DISPLAY_LAYER_BG2;

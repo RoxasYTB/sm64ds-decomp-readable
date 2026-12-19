@@ -4,7 +4,7 @@
 #include "menu/core/menu_input_lock.h"
 #include "menu/item/menu_item.h"
 
-void Ov007ItemView::choose()
+void MenuItemView::choose()
 {
     int id = item->id;
     if (id == BUTTON_SOUND_PREVIOUS || id == BUTTON_SOUND_NEXT) {

@@ -8,7 +8,7 @@
 #define POS_LINK_STIFFNESS 3000
 #define PICKER_POS_LINK_DAMPING 2000
 
-void picker_simulate(Ov007Picker* self, int shift)
+void picker_simulate(MenuPicker* self, int shift)
 {
     int substep_shift;
     int substep;
@@ -44,7 +44,7 @@ void picker_simulate(Ov007Picker* self, int shift)
             group_index = first_group;
             if (self->group_count > 0) {
                 do {
-                    Ov007PointList* point_list = self->point_lists[group_index];
+                    MenuPointList* point_list = self->point_lists[group_index];
                     point_list_step_springs(
                             point_list,
                             self->spring_constants[PICKER_SPRING_LIST_STIFFNESS],
@@ -65,7 +65,7 @@ void picker_simulate(Ov007Picker* self, int shift)
                     point_index = first_point;
                     if (point_list->count > 0) {
                         do {
-                            Ov007Follower* node = point_list->items[point_index];
+                            MenuFollower* node = point_list->items[point_index];
                             link_spring_xy(
                                     self->group_links[group_index][point_index],
                                     self->spring_constants[PICKER_SPRING_POINT_STIFFNESS],

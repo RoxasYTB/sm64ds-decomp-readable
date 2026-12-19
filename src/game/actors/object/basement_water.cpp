@@ -18,8 +18,8 @@ enum DaObjC0WaterCAssetId {
     ASSET_C0_WATER_KCL = 0x05ac
 };
 
-extern ModelFile g_c0_water_model_file;
-extern ClsnFile g_c0_water_collision_file;
+extern ModelFileRef g_c0_water_model_file;
+extern CollisionFileRef g_c0_water_collision_file;
 
 extern BTAFile s_obj_c0_water_tex_anim;
 extern CLPSBlock s_obj_c0_water_clps;
@@ -47,7 +47,7 @@ int daObjC0Water_c::init_resources()
             m_angle.y,
             s_obj_c0_water_clps
     );
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
     m_lowered_y = m_pos.y - FX32_CONST(1200);
     if (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
         m_pos.y = m_lowered_y;
@@ -58,11 +58,11 @@ int daObjC0Water_c::init_resources()
 int daObjC0Water_c::behavior()
 {
     if (m_was_just_drained != 0)
-        Sound::play_secret_sound(this, &m_sound_timer);
+        Audio::play_secret_sound(this, &m_sound_timer);
     if (m_pos.y <= m_lowered_y) {
         m_pos.y = m_lowered_y;
     } else if (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
-        m_sound_id = Sound::play_long(
+        m_sound_id = Audio::play_long(
                 m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, m_cam_space_pos, 0
         );
         m_pos.y -= FX32_CONST(5);
@@ -82,7 +82,7 @@ int daObjC0Water_c::behavior()
 
 int daObjC0Water_c::render()
 {
-    m_texture_transformer.Update(m_model.data);
+    m_texture_transformer.refresh_frame(m_model.data);
     m_model.render(0);
     return 1;
 }
@@ -97,8 +97,8 @@ int daObjC0Water_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_c0_water_model_file(ASSET_C0_WATER_BMD);
-ClsnFile g_c0_water_collision_file(ASSET_C0_WATER_KCL);
+ModelFileRef g_c0_water_model_file(ASSET_C0_WATER_BMD);
+CollisionFileRef g_c0_water_collision_file(ASSET_C0_WATER_KCL);
 
 extern "C" {
 u32 s_c0_water_bss_tail[4];

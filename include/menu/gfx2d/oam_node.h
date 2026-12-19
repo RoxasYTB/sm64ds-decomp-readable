@@ -7,9 +7,9 @@
 #define OAM_PRIORITY_MAX  3
 #define OAM_PRIORITY_NONE 4
 
-struct Ov007CellAnim;
+struct MenuCellAnim;
 
-typedef struct Ov007OamNode {
+typedef struct MenuOamNode {
     int x;
     int y;
     int visible;
@@ -19,7 +19,7 @@ typedef struct Ov007OamNode {
     s8 affine_index;
     char pad_16[2];
 
-    Ov007CellAnim** anims;
+    MenuCellAnim** anims;
     u8 anim_count;
     u8 anim_index;
     char pad_1e[2];
@@ -30,30 +30,30 @@ typedef struct Ov007OamNode {
     short frame;
     short tick;
     int changed;
-    struct Ov007OamNode* owner;
-    struct Ov007OamNode* head;
-    struct Ov007OamNode* next;
-    struct Ov007OamNode* prev;
+    struct MenuOamNode* owner;
+    struct MenuOamNode* head;
+    struct MenuOamNode* next;
+    struct MenuOamNode* prev;
 #ifdef __cplusplus
-    static Ov007OamNode* create(int n);
+    static MenuOamNode* create(int n);
     void destroy();
     void reset();
-    void step_anim(Ov007CellAnim* anim);
+    void step_anim(MenuCellAnim* anim);
 #endif
-} Ov007OamNode;
+} MenuOamNode;
 
-typedef struct Ov007OamList {
-    Ov007OamNode* head;
-    Ov007OamNode* tail;
+typedef struct MenuOamList {
+    MenuOamNode* head;
+    MenuOamNode* tail;
     char pad_08[4];
 #ifdef __cplusplus
-    void append(Ov007OamNode* node);
+    void append(MenuOamNode* node);
     void clear();
-    static Ov007OamList* create(void);
+    static MenuOamList* create(void);
 #endif
-} Ov007OamList;
+} MenuOamList;
 
-typedef char Ov007OamNodeSizeMustBe0x44[sizeof(Ov007OamNode) == 0x44 ? 1 : -1];
-typedef char Ov007OamListSizeMustBe0xc[sizeof(Ov007OamList) == 0xc ? 1 : -1];
+typedef char Ov007OamNodeSizeMustBe0x44[sizeof(MenuOamNode) == 0x44 ? 1 : -1];
+typedef char Ov007OamListSizeMustBe0xc[sizeof(MenuOamList) == 0xc ? 1 : -1];
 
 #endif

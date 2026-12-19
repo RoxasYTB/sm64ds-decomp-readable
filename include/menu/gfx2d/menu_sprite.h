@@ -16,9 +16,9 @@
 #define SPRITE_TILE_EMPTY         0xffff
 #define POLYGON_ALPHA_MASK        0xff
 
-struct Ov007Camera;
+struct MenuCamera;
 
-typedef struct Ov007Sprite {
+typedef struct MenuSprite {
     s32 draw_flags;
     s32 screen_x;
     s32 screen_y;
@@ -59,25 +59,25 @@ typedef struct Ov007Sprite {
     u16* tilemap;
 #ifdef __cplusplus
     void destroy();
-    void Draw();
+    void draw_self();
     void draw_quad(u16 color, int alpha, int polygon_id, int flags, s16* offset);
-    void draw_relative(Ov007Sprite* child, struct Ov007Camera* camera);
+    void draw_relative(MenuSprite* child, struct MenuCamera* camera);
     void load_transform();
-    void place_in_world(Ov007Camera* camera);
-    void size_for_camera(Ov007Camera* camera);
-    void size_relative(Ov007Sprite* sprite, struct Ov007Camera* camera);
+    void place_in_world(MenuCamera* camera);
+    void size_for_camera(MenuCamera* camera);
+    void size_relative(MenuSprite* sprite, struct MenuCamera* camera);
 #endif
-} Ov007Sprite;
+} MenuSprite;
 
-typedef char Ov007SpriteSizeMustBe0x88[sizeof(Ov007Sprite) == 0x88 ? 1 : -1];
+typedef char Ov007SpriteSizeMustBe0x88[sizeof(MenuSprite) == 0x88 ? 1 : -1];
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Ov007Camera;
+struct MenuCamera;
 
-Ov007Sprite* sprite_create(int frameCount);
+MenuSprite* sprite_create(int frameCount);
 
 #ifdef __cplusplus
 }

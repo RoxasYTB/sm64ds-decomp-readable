@@ -5,7 +5,7 @@
 #define ARM_REG_LR 14
 #define ARM_LAST_REG 15
 
-void* ThrowContext::UnwindFrame(void*)
+void* EhThrowContext::UnwindFrame(void*)
 {
     int off = (mFrame.mArgsPushed != 0) ? EH_FRAME_ARG_BYTES : 0;
     int frame_size = mFrame.mFrameSize;

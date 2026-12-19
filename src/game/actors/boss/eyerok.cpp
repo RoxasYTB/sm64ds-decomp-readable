@@ -218,28 +218,28 @@ struct EyerokState {
 };
 struct CLPSBlock;
 
-extern ClsnFile g_iwante_move_r_collision_file;
-extern ClsnFile g_iwante_wait_l_collision_file;
-extern ClsnFile g_iwante_collision_file;
-extern TexSeqFile g_iwante_open_l_texture_sequence_file;
-extern ClsnFile g_iwante_wait_r_collision_file;
-extern TexSeqFile g_iwante_close_l_texture_sequence_file;
-extern AnimFile g_iwante_wait_r_animation_file;
-extern ModelFile g_iwante_rhand_model_file;
-extern AnimFile g_iwante_wait_end_l_animation_file;
-extern AnimFile g_iwante_damage_l_animation_file;
-extern AnimFile g_iwante_wait_l_animation_file;
-extern ModelFile g_iwante_dummy_model_file;
-extern AnimFile g_iwante_wake_up_l_animation_file;
-extern AnimFile g_iwante_wake_up_r_animation_file;
-extern AnimFile g_iwante_damage_r_animation_file;
-extern AnimFile g_iwante_dead_r_animation_file;
-extern AnimFile g_iwante_wait_end_r_animation_file;
-extern TexSeqFile g_iwante_open_r_texture_sequence_file;
-extern AnimFile g_iwante_dead_l_animation_file;
-extern ClsnFile g_iwante_move_l_collision_file;
-extern ModelFile g_iwante_lhand_model_file;
-extern TexSeqFile g_iwante_close_r_texture_sequence_file;
+extern CollisionFileRef g_iwante_move_r_collision_file;
+extern CollisionFileRef g_iwante_wait_l_collision_file;
+extern CollisionFileRef g_iwante_collision_file;
+extern TexPatternFileRef g_iwante_open_l_texture_sequence_file;
+extern CollisionFileRef g_iwante_wait_r_collision_file;
+extern TexPatternFileRef g_iwante_close_l_texture_sequence_file;
+extern AnimationFileRef g_iwante_wait_r_animation_file;
+extern ModelFileRef g_iwante_rhand_model_file;
+extern AnimationFileRef g_iwante_wait_end_l_animation_file;
+extern AnimationFileRef g_iwante_damage_l_animation_file;
+extern AnimationFileRef g_iwante_wait_l_animation_file;
+extern ModelFileRef g_iwante_dummy_model_file;
+extern AnimationFileRef g_iwante_wake_up_l_animation_file;
+extern AnimationFileRef g_iwante_wake_up_r_animation_file;
+extern AnimationFileRef g_iwante_damage_r_animation_file;
+extern AnimationFileRef g_iwante_dead_r_animation_file;
+extern AnimationFileRef g_iwante_wait_end_r_animation_file;
+extern TexPatternFileRef g_iwante_open_r_texture_sequence_file;
+extern AnimationFileRef g_iwante_dead_l_animation_file;
+extern CollisionFileRef g_iwante_move_l_collision_file;
+extern ModelFileRef g_iwante_lhand_model_file;
+extern TexPatternFileRef g_iwante_close_r_texture_sequence_file;
 
 extern unsigned char s_pattern8_hands;
 extern unsigned char s_fight_phase;
@@ -284,12 +284,12 @@ extern CLPSBlock s_iwante_clps3;
 
 extern dCamera_c* g_camera;
 
-extern "C" int AngleDiff(int a, int b);
+extern "C" int angle_delta(int a, int b);
 extern "C" int approach_angle(s16* angle, s16 target, int a, int b, int max);
 extern "C" int camera_ease_out_toward(void* cam, void* out, void* target);
 extern "C" void sound_set_range0(void);
 extern "C" void sound_set_range4(void);
-void play_bank3_sound_at_position(unsigned int a, const Vector3* p);
+void play_bank3_sound_at_position(unsigned int a, const FxVec3* p);
 
 extern "C" void hold_d_a_iwante(void* self, void* kcl, void* mtx, int fix, short s, void* clps);
 
@@ -319,7 +319,7 @@ int daIwante_c::check_attacked()
         if (actor == 0)
             return 0;
 
-        if (AngleDiff(m_angle.y, horz_angle_to_c_player()) >= DEG(90))
+        if (angle_delta(m_angle.y, horz_angle_to_c_player()) >= DEG(90))
             return 0;
 
         hit = 0;
@@ -566,9 +566,9 @@ void daIwante_c::set_lowered_pose()
     }
 
     m_mesh_collider2.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_mesh_collider2.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider2.set_stood_on_callback(&on_stood_upon);
     m_mesh_collider2.set_filter_by_move_dir();
-    m_mesh_collider2.Enable(this);
+    m_mesh_collider2.enable_for(this);
 
     {
         int n = m_blend_anm_model.get_frame_count();
@@ -632,7 +632,7 @@ int daIwante_c::follow_phase()
 int daIwante_c::get_player_depth_band()
 {
     daPly_c* p = closest_player();
-    Vector3 player_pos = p->m_pos;
+    FxVec3 player_pos = p->m_pos;
     int z = player_pos.z;
     if (z < -FX32_CONST(3154))
         return -FX32_CONST(3154);
@@ -646,7 +646,7 @@ int daIwante_c::get_player_depth_band()
 void daIwante_c::pound_ground(int strength)
 {
     g_camera->shake_from_point(&m_pos, strength);
-    Vector3 saved = m_pos;
+    FxVec3 saved = m_pos;
     if (m_part_idx == PART_HAND_1)
         m_pos.x -= FX32_CONST(128);
     else
@@ -711,10 +711,10 @@ int daIwante_c::hand_defeat_execute()
         m_horz_speed = 0;
     }
     if (m_blend_anm_model.finished() != 0) {
-        Particle::System::new_simple(PTCL_EYEROK_DEFEAT_A, m_pos.x, m_pos.y, m_pos.z);
-        Particle::System::new_simple(PTCL_EYEROK_DEFEAT_B, m_pos.x, m_pos.y, m_pos.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_EYEROK_DEFEAT_A, m_pos.x, m_pos.y, m_pos.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_EYEROK_DEFEAT_B, m_pos.x, m_pos.y, m_pos.z);
         {
-            Vector3 v;
+            FxVec3 v;
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
@@ -755,7 +755,7 @@ int daIwante_c::hand_defeat_enter()
 
 int daIwante_c::hand_pattern9_execute()
 {
-    Vector3 in, out;
+    FxVec3 in, out;
     s16 ang;
     int r;
 
@@ -769,7 +769,7 @@ int daIwante_c::hand_pattern9_execute()
             if (m_state_work1 == 0) {
                 daPly_c* p = closest_player();
                 if (p != 0) {
-                    Vector3* pp = &p->m_pos;
+                    FxVec3* pp = &p->m_pos;
                     m_target_pos.x = pp->x;
                     m_target_pos.y = pp->y;
                     m_target_pos.z = pp->z;
@@ -838,9 +838,9 @@ int daIwante_c::hand_pattern9_execute()
                             s_iwante_clps3
                     );
                 m_mesh_collider2.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-                m_mesh_collider2.set_stood_on_callback(&StoodOnCallback);
+                m_mesh_collider2.set_stood_on_callback(&on_stood_upon);
                 m_mesh_collider2.set_filter_by_move_dir();
-                m_mesh_collider2.Enable(this);
+                m_mesh_collider2.enable_for(this);
                 m_sub_state = P9_STEP_RETURN;
             }
             break;
@@ -891,7 +891,7 @@ int daIwante_c::hand_pattern8_execute()
             if (p == 0)
                 break;
             {
-                Vector3* pp = &p->m_pos;
+                FxVec3* pp = &p->m_pos;
                 m_target_pos.x = pp->x;
                 m_target_pos.y = pp->y;
                 m_target_pos.z = pp->z;
@@ -1020,14 +1020,14 @@ int daIwante_c::hand_pattern8_enter()
 
 int daIwante_c::hand_pattern7_execute()
 {
-    Vector3 v;
+    FxVec3 v;
 
     switch (m_sub_state) {
         case P7_STEP_PICK_TARGET:
             if (s_hands_ready == m_part_idx) {
                 daPly_c* p = closest_player();
                 if (p != 0) {
-                    Vector3* pp = &p->m_pos;
+                    FxVec3* pp = &p->m_pos;
                     m_target_pos.x = pp->x;
                     m_target_pos.y = pp->y;
                     m_target_pos.z = pp->z;
@@ -1074,7 +1074,7 @@ int daIwante_c::hand_pattern7_execute()
                 if (get_player_depth_band() == 0) {
                     daPly_c* p = closest_player();
                     if (p != 0) {
-                        Vector3* pp = &p->m_pos;
+                        FxVec3* pp = &p->m_pos;
                         v.x = pp->x;
                         v.y = pp->y;
                         v.z = pp->z;
@@ -1152,9 +1152,9 @@ int daIwante_c::hand_pattern7_execute()
                             s_iwante_clps3
                     );
                 m_mesh_collider2.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-                m_mesh_collider2.set_stood_on_callback(&StoodOnCallback);
+                m_mesh_collider2.set_stood_on_callback(&on_stood_upon);
                 m_mesh_collider2.set_filter_by_move_dir();
-                m_mesh_collider2.Enable(this);
+                m_mesh_collider2.enable_for(this);
                 s_completion_count += 1;
                 m_sub_state = P7_STEP_WAIT_PHASE_END;
             }
@@ -1195,14 +1195,14 @@ int daIwante_c::hand_pattern7_enter()
 
 int daIwante_c::hand_pattern6_execute()
 {
-    Vector3 v;
+    FxVec3 v;
 
     switch (m_sub_state) {
         case P6_STEP_PICK_TARGET:
             if (s_hands_ready == m_part_idx) {
                 daPly_c* p = closest_player();
                 if (p != 0) {
-                    Vector3* pp = &p->m_pos;
+                    FxVec3* pp = &p->m_pos;
                     m_target_pos.x = pp->x;
                     m_target_pos.y = pp->y;
                     m_target_pos.z = pp->z;
@@ -1239,7 +1239,7 @@ int daIwante_c::hand_pattern6_execute()
                 if (get_player_depth_band() == 0) {
                     daPly_c* p = closest_player();
                     if (p != 0) {
-                        Vector3* pp = &p->m_pos;
+                        FxVec3* pp = &p->m_pos;
                         v.x = pp->x;
                         v.y = pp->y;
                         v.z = pp->z;
@@ -1317,9 +1317,9 @@ int daIwante_c::hand_pattern6_execute()
                             s_iwante_clps3
                     );
                 m_mesh_collider2.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-                m_mesh_collider2.set_stood_on_callback(&StoodOnCallback);
+                m_mesh_collider2.set_stood_on_callback(&on_stood_upon);
                 m_mesh_collider2.set_filter_by_move_dir();
-                m_mesh_collider2.Enable(this);
+                m_mesh_collider2.enable_for(this);
                 s_completion_count += 1;
                 m_sub_state = P6_STEP_WAIT_PHASE_END;
             }
@@ -1452,9 +1452,9 @@ int daIwante_c::hand_pattern5_execute()
             }
 
             m_mesh_collider2.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-            m_mesh_collider2.set_stood_on_callback(&StoodOnCallback);
+            m_mesh_collider2.set_stood_on_callback(&on_stood_upon);
             m_mesh_collider2.set_filter_by_move_dir();
-            m_mesh_collider2.Enable(this);
+            m_mesh_collider2.enable_for(this);
 
             s_completion_count += 1;
             m_sub_state = P5_STEP_WAIT_PHASE_END;
@@ -1574,7 +1574,7 @@ int daIwante_c::hand_rise_execute()
 
     if (m_vert_accel == 0 && vec3_horz_dist(&m_pos, &m_rest_pos) <= FX32_CONST(20)
         && m_blend_anm_model.finished()) {
-        m_mesh_collider2.Enable(this);
+        m_mesh_collider2.enable_for(this);
         s_hands_ready |= m_part_idx;
         set_state(&s_hand_waiting_state);
     }
@@ -1871,7 +1871,7 @@ int daIwante_c::body_decision_enter()
 
 int daIwante_c::body_talk_execute()
 {
-    struct Vector3 v1, v2, in, out, star;
+    struct FxVec3 v1, v2, in, out, star;
     dCamera_c* cam;
     int msgid;
 
@@ -1926,11 +1926,11 @@ int daIwante_c::body_talk_execute()
             msgid = MSG_BEFORE_FIGHT;
             if (s_hands_alive == 0) {
                 msgid = MSG_AFTER_FIGHT;
-                Sound::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
+                Audio::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
             }
 
             m_talk_player->m_state_flags |= PLAYER_SF_RELEASE_NO_CONTROL;
-            Message::prepare_talk();
+            DialogMessage::prepare_talk();
             if (m_talk_player->show_message(*this, msgid, &out, 0, 0) == 1) {
                 m_state_work1 = 1;
                 play_bank3_sound_at_position(SE_TALK_STARTED, &m_cam_space_pos);
@@ -1940,14 +1940,14 @@ int daIwante_c::body_talk_execute()
         if (m_talk_player != 0) {
             if (m_talk_player->get_talk_state() < 0) {
                 cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-                Message::end_talk();
+                DialogMessage::end_talk();
                 if (s_hands_alive == HANDS_BOTH) {
-                    Sound::load_and_set_music_layer3(NCS_BGM_BOSS);
+                    Audio::load_and_set_music_layer3(NCS_BGM_BOSS);
                     sound_set_range4();
                     set_state(&s_body_decision_state);
                 } else {
-                    Sound::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
-                    Sound::stop_loaded_music_layer3();
+                    Audio::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
+                    Audio::stop_loaded_music_layer3();
                     sound_set_range0();
                     star.x = 0;
                     star.y = -FX32_CONST(1500);
@@ -1977,8 +1977,8 @@ int daIwante_c::body_dormant_execute()
 {
     daPly_c* p = closest_player();
     if (p != 0) {
-        const Vector3* pos = &p->m_pos;
-        Vector3 player_pos = *pos;
+        const FxVec3* pos = &p->m_pos;
+        FxVec3 player_pos = *pos;
         if (player_pos.y < -FX32_CONST(768)) {
             if (!is_off_screen(this) && player_pos.z < -FX32_CONST(3440))
                 s_completion_count += 1;
@@ -2016,7 +2016,7 @@ void daIwante_c::update_collision_matrix()
 
 void daIwante_c::update_model_matrices()
 {
-    Vector3 v;
+    FxVec3 v;
     vec3_asr(&v, &m_pos, IWANTE_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -2091,14 +2091,14 @@ int daIwante_c::render()
     }
     if (s_fight_phase == PHASE_DORMANT)
         return 1;
-    m_texture_sequence.dExtAnmTexPat_c::Update(m_blend_anm_model.data);
+    m_texture_sequence.dExtAnmTexPat_c::refresh_frame(m_blend_anm_model.data);
     m_blend_anm_model.render(0);
     return 1;
 }
 
-static inline u32 new_dust(u32 handle, u32 id, const Vector3& pos)
+static inline u32 new_dust(u32 handle, u32 id, const FxVec3& pos)
 {
-    return Particle::System::New(handle, id, pos.x, pos.y, pos.z, 0, 0);
+    return ParticleFx::EffectSystem::New(handle, id, pos.x, pos.y, pos.z, 0, 0);
 }
 
 int daIwante_c::behavior()
@@ -2113,8 +2113,8 @@ int daIwante_c::behavior()
         if ((m_dust_counter & 1) == 0) {
             int rnd = random_int_internal(&g_actor_rng.value);
             int idx = m_dust_counter >> 1;
-            Vector3 vin;
-            Vector3 vout;
+            FxVec3 vin;
+            FxVec3 vout;
             m_dust_pos[idx].x = m_pos.x;
             m_dust_pos[idx].y = m_pos.y;
             m_dust_pos[idx].z = m_pos.z;
@@ -2191,13 +2191,13 @@ int daIwante_c::behavior()
         md_cc_ac_pos_c.pos.x = m_pos.x;
         md_cc_ac_pos_c.pos.y = m_pos.y;
         md_cc_ac_pos_c.pos.z = m_pos.z;
-        Vector3 vrel(s_hand_hit_volume_offset[0], s_hand_hit_volume_offset[1], s_hand_hit_volume_offset[2]);
+        FxVec3 vrel(s_hand_hit_volume_offset[0], s_hand_hit_volume_offset[1], s_hand_hit_volume_offset[2]);
         md_cc_ac_pos_c.set_pos_relative_to_actor(vrel);
         update_model_matrices();
         if (m_mesh_collider2.is_enabled() != 0)
             update_collision_matrix();
         md_cc_ac_pos_c.clear();
-        md_cc_ac_pos_c.dCc_c::Update();
+        md_cc_ac_pos_c.dCc_c::refresh_frame();
         m_blend_anm_model.advance();
         m_texture_sequence.advance();
     }
@@ -2206,8 +2206,8 @@ int daIwante_c::behavior()
 
 int daIwante_c::init_resources()
 {
-    Vector3 v;
-    Vector3 w;
+    FxVec3 v;
+    FxVec3 w;
 
     m_part_idx = param1 & IWANTE_PART_IDX_PARAM_MASK;
     if (m_part_idx == IWANTE_PART_IDX_UNSET)
@@ -2318,8 +2318,8 @@ int daIwante_c::init_resources()
                 s_iwante_clps4
         );
         m_mesh_collider2.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-        m_mesh_collider2.set_stood_on_callback(&StoodOnCallback);
-        m_mesh_collider2.Enable(this);
+        m_mesh_collider2.set_stood_on_callback(&on_stood_upon);
+        m_mesh_collider2.enable_for(this);
         m_timer2 = IWANTE_INIT_RESOURCES_TIMER2_FRAMES;
         set_state(&s_body_dormant_state);
     } else {
@@ -2349,7 +2349,7 @@ int daIwante_c::init_resources()
             m_rest_pos.x += FX32_CONST(799);
         }
         m_mesh_collider2.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-        m_mesh_collider2.set_stood_on_callback(&StoodOnCallback);
+        m_mesh_collider2.set_stood_on_callback(&on_stood_upon);
         m_mesh_collider2.set_filter_by_move_dir();
         m_rest_pos.z -= FX32_CONST(50);
         m_hit_points = IWANTE_HAND_HIT_POINTS;
@@ -2375,13 +2375,13 @@ void daIwante_c::on_stood_on(dActor_c* other)
     daPly_c* player = closest_player();
     if (player == 0)
         return;
-    Vector3 player_pos = player->m_pos;
+    FxVec3 player_pos = player->m_pos;
     if (player_pos.z < -FX32_CONST(3193))
         s_completion_count++;
 }
 
 #pragma long_calls on
-void daIwante_c::StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other)
+void daIwante_c::on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other)
 {
     static_cast<daIwante_c*>(owner)->on_stood_on(other);
 }
@@ -2431,28 +2431,28 @@ extern eyerok_pmf s_hand_pattern6_execute_pmf;
 extern eyerok_pmf s_body_pattern5_enter_pmf;
 extern eyerok_pmf s_body_talk_enter_pmf;
 
-ModelFile g_iwante_lhand_model_file(ASSET_IWANTE_LHAND_BMD);
-ModelFile g_iwante_rhand_model_file(ASSET_IWANTE_RHAND_BMD);
-ModelFile g_iwante_dummy_model_file(ASSET_IWANTE_DUMMY_BMD);
-AnimFile g_iwante_damage_l_animation_file(ASSET_IWANTE_DAMAGE_L_BCA);
-AnimFile g_iwante_damage_r_animation_file(ASSET_IWANTE_DAMAGE_R_BCA);
-AnimFile g_iwante_dead_l_animation_file(ASSET_IWANTE_DEAD_L_BCA);
-AnimFile g_iwante_dead_r_animation_file(ASSET_IWANTE_DEAD_R_BCA);
-AnimFile g_iwante_wait_end_l_animation_file(ASSET_IWANTE_WAIT_END_L_BCA);
-AnimFile g_iwante_wait_end_r_animation_file(ASSET_IWANTE_WAIT_END_R_BCA);
-AnimFile g_iwante_wait_l_animation_file(ASSET_IWANTE_WAIT_L_BCA);
-AnimFile g_iwante_wait_r_animation_file(ASSET_IWANTE_WAIT_R_BCA);
-AnimFile g_iwante_wake_up_l_animation_file(ASSET_IWANTE_WAKE_UP_L_BCA);
-AnimFile g_iwante_wake_up_r_animation_file(ASSET_IWANTE_WAKE_UP_R_BCA);
-TexSeqFile g_iwante_close_l_texture_sequence_file(ASSET_IWANTE_CLOSE_L_BTP);
-TexSeqFile g_iwante_close_r_texture_sequence_file(ASSET_IWANTE_CLOSE_R_BTP);
-TexSeqFile g_iwante_open_l_texture_sequence_file(ASSET_IWANTE_OPEN_L_BTP);
-TexSeqFile g_iwante_open_r_texture_sequence_file(ASSET_IWANTE_OPEN_R_BTP);
-ClsnFile g_iwante_collision_file(ASSET_IWANTE_KCL);
-ClsnFile g_iwante_move_l_collision_file(ASSET_IWANTE_MOVE_L_KCL);
-ClsnFile g_iwante_move_r_collision_file(ASSET_IWANTE_MOVE_R_KCL);
-ClsnFile g_iwante_wait_l_collision_file(ASSET_IWANTE_WAIT_L_KCL);
-ClsnFile g_iwante_wait_r_collision_file(ASSET_IWANTE_WAIT_R_KCL);
+ModelFileRef g_iwante_lhand_model_file(ASSET_IWANTE_LHAND_BMD);
+ModelFileRef g_iwante_rhand_model_file(ASSET_IWANTE_RHAND_BMD);
+ModelFileRef g_iwante_dummy_model_file(ASSET_IWANTE_DUMMY_BMD);
+AnimationFileRef g_iwante_damage_l_animation_file(ASSET_IWANTE_DAMAGE_L_BCA);
+AnimationFileRef g_iwante_damage_r_animation_file(ASSET_IWANTE_DAMAGE_R_BCA);
+AnimationFileRef g_iwante_dead_l_animation_file(ASSET_IWANTE_DEAD_L_BCA);
+AnimationFileRef g_iwante_dead_r_animation_file(ASSET_IWANTE_DEAD_R_BCA);
+AnimationFileRef g_iwante_wait_end_l_animation_file(ASSET_IWANTE_WAIT_END_L_BCA);
+AnimationFileRef g_iwante_wait_end_r_animation_file(ASSET_IWANTE_WAIT_END_R_BCA);
+AnimationFileRef g_iwante_wait_l_animation_file(ASSET_IWANTE_WAIT_L_BCA);
+AnimationFileRef g_iwante_wait_r_animation_file(ASSET_IWANTE_WAIT_R_BCA);
+AnimationFileRef g_iwante_wake_up_l_animation_file(ASSET_IWANTE_WAKE_UP_L_BCA);
+AnimationFileRef g_iwante_wake_up_r_animation_file(ASSET_IWANTE_WAKE_UP_R_BCA);
+TexPatternFileRef g_iwante_close_l_texture_sequence_file(ASSET_IWANTE_CLOSE_L_BTP);
+TexPatternFileRef g_iwante_close_r_texture_sequence_file(ASSET_IWANTE_CLOSE_R_BTP);
+TexPatternFileRef g_iwante_open_l_texture_sequence_file(ASSET_IWANTE_OPEN_L_BTP);
+TexPatternFileRef g_iwante_open_r_texture_sequence_file(ASSET_IWANTE_OPEN_R_BTP);
+CollisionFileRef g_iwante_collision_file(ASSET_IWANTE_KCL);
+CollisionFileRef g_iwante_move_l_collision_file(ASSET_IWANTE_MOVE_L_KCL);
+CollisionFileRef g_iwante_move_r_collision_file(ASSET_IWANTE_MOVE_R_KCL);
+CollisionFileRef g_iwante_wait_l_collision_file(ASSET_IWANTE_WAIT_L_KCL);
+CollisionFileRef g_iwante_wait_r_collision_file(ASSET_IWANTE_WAIT_R_KCL);
 
 EyerokState s_body_dormant_state = { s_body_dormant_enter_pmf, s_body_dormant_execute_pmf };
 EyerokState s_body_talk_state = { s_body_talk_enter_pmf, s_body_talk_execute_pmf };

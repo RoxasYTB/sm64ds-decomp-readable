@@ -24,7 +24,7 @@ struct daObjSeesaw_c : dBgActor_c {
     int spring_angle(short*, short*, int, short, short, short);
     void update_model_matrix();
     void on_stood_on(dActor_c*);
-    static void StoodOnCallback(void*, daObjSeesaw_c*, dActor_c*);
+    static void on_stood_upon(void*, daObjSeesaw_c*, dActor_c*);
 };
 
 typedef char DaObjSeesawCSizeMustBe0x328[sizeof(daObjSeesaw_c) == 0x328 ? 1 : -1];

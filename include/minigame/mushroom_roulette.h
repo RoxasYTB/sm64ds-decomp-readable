@@ -6,16 +6,16 @@
 #include "engine/model/model_simple.h"
 #include "engine/math/vector_2d.h"
 
-struct RouletteRacer {
-    RouletteRacer();
-    ~RouletteRacer();
+struct RouletteRunner {
+    RouletteRunner();
+    ~RouletteRunner();
 
-    Vector2 pos;
+    FxVec2 pos;
     s32 grab_x;
     s32 grab_y;
-    Vector2 step;
-    Vector2 target;
-    Vector2 home;
+    FxVec2 step;
+    FxVec2 target;
+    FxVec2 home;
     s32 priority;
     s16 tile;
     s16 payout;
@@ -24,12 +24,12 @@ struct RouletteRacer {
     u8 pad33;
 };
 
-typedef char RouletteRacerSizeMustBe0x34[sizeof(RouletteRacer) == 0x34 ? 1 : -1];
+typedef char RouletteRacerSizeMustBe0x34[sizeof(RouletteRunner) == 0x34 ? 1 : -1];
 
-struct RouletteBoard;
-typedef void (RouletteBoard::*roulette_board_state)();
+struct RouletteWheel;
+typedef void (RouletteWheel::*roulette_board_state)();
 
-struct RouletteBoard {
+struct RouletteWheel {
     roulette_board_state m_state;
     BMDFile* m_wheel_file;
     BMDFile* m_ball_file;
@@ -54,7 +54,7 @@ struct RouletteBoard {
     void state_slow();
 };
 
-typedef char RouletteBoardSizeMustBe0xd4[sizeof(RouletteBoard) == 0xd4 ? 1 : -1];
+typedef char RouletteBoardSizeMustBe0xd4[sizeof(RouletteWheel) == 0xd4 ? 1 : -1];
 
 struct dScMgRoulette_c : dScMgSingle3DBase_c {
     virtual ~dScMgRoulette_c()
@@ -67,10 +67,10 @@ struct dScMgRoulette_c : dScMgSingle3DBase_c {
     virtual void start_round(int arg);
     virtual int can_end_state(int mode);
 
-    Dealer m_dealer;
-    RouletteRacer m_racers[5];
+    CardDealer m_dealer;
+    RouletteRunner m_racers[5];
     u8 m_meter[4][0x18];
-    RouletteBoard m_board;
+    RouletteWheel m_board;
     s32 m_unused_scale;
     s16 m_camera_preset;
 

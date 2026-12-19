@@ -12,9 +12,9 @@
 
 void menu_update_screens(void)
 {
-    Ov007Work* work = g_menu_work;
-    Ov007MenuState* screen = work->states[STATES_SCREEN];
-    Ov007MenuState* step = work->states[STATES_STEP];
+    MenuWork* work = g_menu_work;
+    MenuMenuState* screen = work->states[STATES_SCREEN];
+    MenuMenuState* step = work->states[STATES_STEP];
     int i;
 
     for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
@@ -82,12 +82,12 @@ void menu_update_screens(void)
 
     g_menu_work->chosen_item_id = -1;
     for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
-        g_menu_work->item_views[i]->Update();
+        g_menu_work->item_views[i]->refresh_frame();
     }
     for (i = 0; i < MENU_ITEM_NODE_COUNT; i++) {
-        g_menu_work->item_nodes[i]->Update();
+        g_menu_work->item_nodes[i]->refresh_frame();
     }
     for (i = 0; i < MENU_LAYER_SLOT_COUNT; i++) {
-        g_menu_work->layer_slots[i]->Update();
+        g_menu_work->layer_slots[i]->refresh_frame();
     }
 }

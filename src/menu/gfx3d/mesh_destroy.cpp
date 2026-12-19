@@ -3,7 +3,7 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/doodle/doodle.h"
 
-void mesh_destroy(Ov007Mesh* mesh)
+void mesh_destroy(MenuMesh* mesh)
 {
     menu_mem_free(mesh->verts);
     menu_mem_free(mesh->face_normals);
@@ -12,7 +12,7 @@ void mesh_destroy(Ov007Mesh* mesh)
     menu_mem_free(mesh->tex_offset_t);
 
     int i = 0;
-    Ov007Grid* grid = mesh->grid;
+    MenuGrid* grid = mesh->grid;
     if ((grid->rows - 1) * (grid->columns - 1) > 0) {
         do {
             link_free(mesh->cell_links[i]);

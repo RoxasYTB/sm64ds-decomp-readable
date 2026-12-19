@@ -60,8 +60,8 @@ enum DATrsTrapAssetId {
 
 #pragma defer_codegen off
 
-extern SharedFilePtr* const s_trap_model_files[4];
-extern SharedFilePtr* const s_trap_collision_files[4];
+extern SharedFileRef* const s_trap_model_files[4];
+extern SharedFileRef* const s_trap_collision_files[4];
 CLPSBlock s_th_trap_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
@@ -119,7 +119,7 @@ daTrsTrap_c::~daTrsTrap_c()
 
 void daTrsTrap_c::update_model_transform()
 {
-    Vector3 v;
+    FxVec3 v;
     vec3_asr(&v, &m_pos, TRAP_POS_TO_MATRIX_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -154,7 +154,7 @@ void daTrsTrap_c::update_merry_go_round()
     *t = (*t + m_ang_vel_y);
     update_occupied_flag();
     m_sound_handle
-            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_TURNTABLE, m_cam_space_pos, 0);
+            = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_TURNTABLE, m_cam_space_pos, 0);
 }
 
 void daTrsTrap_c::update_occupied_flag()
@@ -172,7 +172,7 @@ void daTrsTrap_c::update_occupied_flag()
 
 void daTrsTrap_c::update_bookshelf()
 {
-    Vector3 pp;
+    FxVec3 pp;
     dActor_c* p;
 
     m_area_id = ~0;
@@ -222,20 +222,20 @@ void daTrsTrap_c::update_bookshelf()
             }
             if (t < BOOKSHELF_CHIME_DELAY_FRAMES)
                 return;
-            Sound::play_secret_sound(this, &m_sound_timer);
+            Audio::play_secret_sound(this, &m_sound_timer);
         }
             return;
         case BOOKSHELF_STATE_SLIDE:
             m_pos.x += FX32_CONST(5);
-            m_sound_handle = Sound::play_long(
+            m_sound_handle = Audio::play_long(
                     m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, m_cam_space_pos, 0
             );
-            Sound::play_secret_sound(this, &m_sound_timer);
+            Audio::play_secret_sound(this, &m_sound_timer);
             if (m_state_timer > BOOKSHELF_SLIDE_FRAMES)
                 m_state = BOOKSHELF_STATE_WAIT_CHIME_END;
             return;
         case BOOKSHELF_STATE_WAIT_CHIME_END:
-            if (Sound::play_secret_sound(this, &m_sound_timer) == 0)
+            if (Audio::play_secret_sound(this, &m_sound_timer) == 0)
                 return;
             mark_for_destruction();
             return;
@@ -308,7 +308,7 @@ void daTrsTrap_c::update_staircase()
             m_pos.y += FX32_CONST(STAIRS_RISE_PER_FRAME);
             m_rise_progress += STAIRS_RISE_PER_FRAME;
             m_sound_handle
-                    = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, m_cam_space_pos, 0);
+                    = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, m_cam_space_pos, 0);
             if (m_rise_progress <= limit)
                 return;
             m_rise_progress = limit;
@@ -317,13 +317,13 @@ void daTrsTrap_c::update_staircase()
             return;
         case STAIRS_STATE_SETTLE:
             if (m_state_timer == 0)
-                Sound::play_bank3(NCS_SE_SCT_WOODHIT, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_WOODHIT, m_cam_space_pos);
             if (settle_staircase(m_state_timer) != 0)
                 m_state++;
             return;
         case STAIRS_STATE_CHIME:
             if (m_step_index == STAIRS_TOP_STEP) {
-                if (Sound::play_secret_sound(this, &m_sound_timer) != 0)
+                if (Audio::play_secret_sound(this, &m_sound_timer) != 0)
                     m_state++;
             } else {
                 m_state++;
@@ -376,7 +376,7 @@ int daTrsTrap_c::init_resources()
     s32 dx;
     int i;
     int bit;
-    Vector3 pos;
+    FxVec3 pos;
     void* sp;
 
     param = param1;
@@ -452,10 +452,10 @@ int daTrsTrap_c::init_resources()
 
     m_moving_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
     m_moving_mesh_collider.set_stood_on_callback(&daTrsTrap_c::on_mesh_clsn_touch);
-    m_moving_mesh_collider.Enable(this);
+    m_moving_mesh_collider.enable_for(this);
 
     if (m_index == TRAP_BOOKSHELF) {
-        Vector3 base;
+        FxVec3 base;
         Vector316 v16;
         int j, even, odd, actorId, neg1;
         base.x = m_home_pos.x;
@@ -487,34 +487,34 @@ int daTrsTrap_c::init_resources()
     return 1;
 }
 
-extern ModelFile g_th_kaidan_model_file;
-extern ModelFile g_th_trap_model_file;
-extern ModelFile g_th_hondana_model_file;
-extern ModelFile g_th_mery_go_model_file;
-extern ClsnFile g_th_kaidan_collision_file;
-extern ClsnFile g_th_trap_collision_file;
-extern ClsnFile g_th_hondana_collision_file;
-extern ClsnFile g_th_mery_go_collision_file;
-extern SharedFilePtr* const s_trap_model_files[4] = {
+extern ModelFileRef g_th_kaidan_model_file;
+extern ModelFileRef g_th_trap_model_file;
+extern ModelFileRef g_th_hondana_model_file;
+extern ModelFileRef g_th_mery_go_model_file;
+extern CollisionFileRef g_th_kaidan_collision_file;
+extern CollisionFileRef g_th_trap_collision_file;
+extern CollisionFileRef g_th_hondana_collision_file;
+extern CollisionFileRef g_th_mery_go_collision_file;
+extern SharedFileRef* const s_trap_model_files[4] = {
     &g_th_kaidan_model_file,
     &g_th_trap_model_file,
     &g_th_hondana_model_file,
     &g_th_mery_go_model_file,
 };
-extern SharedFilePtr* const s_trap_collision_files[4] = {
+extern SharedFileRef* const s_trap_collision_files[4] = {
     &g_th_kaidan_collision_file,
     &g_th_trap_collision_file,
     &g_th_hondana_collision_file,
     &g_th_mery_go_collision_file,
 };
-ModelFile g_th_hondana_model_file(ASSET_TH_HONDANA_BMD);
-ModelFile g_th_kaidan_model_file(ASSET_TH_KAIDAN_BMD);
-ModelFile g_th_mery_go_model_file(ASSET_TH_MERY_GO_BMD);
-ModelFile g_th_trap_model_file(ASSET_TH_TRAP_BMD);
-ClsnFile g_th_hondana_collision_file(ASSET_TH_HONDANA_KCL);
-ClsnFile g_th_kaidan_collision_file(ASSET_TH_KAIDAN_KCL);
-ClsnFile g_th_mery_go_collision_file(ASSET_TH_MERY_GO_KCL);
-ClsnFile g_th_trap_collision_file(ASSET_TH_TRAP_KCL);
+ModelFileRef g_th_hondana_model_file(ASSET_TH_HONDANA_BMD);
+ModelFileRef g_th_kaidan_model_file(ASSET_TH_KAIDAN_BMD);
+ModelFileRef g_th_mery_go_model_file(ASSET_TH_MERY_GO_BMD);
+ModelFileRef g_th_trap_model_file(ASSET_TH_TRAP_BMD);
+CollisionFileRef g_th_hondana_collision_file(ASSET_TH_HONDANA_KCL);
+CollisionFileRef g_th_kaidan_collision_file(ASSET_TH_KAIDAN_KCL);
+CollisionFileRef g_th_mery_go_collision_file(ASSET_TH_MERY_GO_KCL);
+CollisionFileRef g_th_trap_collision_file(ASSET_TH_TRAP_KCL);
 
 PMF s_trs_trap_states[] = {
     &daTrsTrap_c::update_staircase,

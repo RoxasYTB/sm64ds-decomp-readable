@@ -7,7 +7,7 @@ enum DAObjKm1KurumaAssetId {
 #include "game/actor/spawn_params.h"
 #include "engine/file/shared_file_ref.h"
 
-extern daObjKuruma_c::Resources s_km1_kuruma_resources;
+extern daObjKuruma_c::ResourceSet s_km1_kuruma_resources;
 
 extern struct CLPSBlock s_obj_km1_kuruma_clps;
 
@@ -29,10 +29,10 @@ s32 daObjKm1_Kuruma_c::cleanup_resources()
     return cleanup_resources_from(&s_km1_kuruma_resources);
 }
 
-ModelFile g_km1_kuruma_model_file(ASSET_KM1_KURUMA_BMD);
-ClsnFile g_km1_kuruma_collision_file(ASSET_KM1_KURUMA_KCL);
+ModelFileRef g_km1_kuruma_model_file(ASSET_KM1_KURUMA_BMD);
+CollisionFileRef g_km1_kuruma_collision_file(ASSET_KM1_KURUMA_KCL);
 
-daObjKuruma_c::Resources s_km1_kuruma_resources = {
+daObjKuruma_c::ResourceSet s_km1_kuruma_resources = {
     &g_km1_kuruma_model_file,
     &g_km1_kuruma_collision_file,
     &s_obj_km1_kuruma_clps,

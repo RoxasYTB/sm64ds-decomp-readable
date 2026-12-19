@@ -1,11 +1,11 @@
 #include "menu/doodle/picker.h"
 #include "nitro/fx/fx_vector.h"
 
-void picker_move_grab(Ov007Picker* picker, VecFx32* src)
+void picker_move_grab(MenuPicker* picker, VecFx32* src)
 {
     int i;
     int j;
-    Ov007Follower* follower;
+    MenuFollower* follower;
     VecFx32* vec;
     int mode;
     VecFx32* dst;

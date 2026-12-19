@@ -2,9 +2,9 @@
 #include "menu/core/menu_memory.h"
 #include "menu/core/menu.h"
 
-Ov007Pad* Ov007Pad::create(void)
+MenuPad* MenuPad::create(void)
 {
-    Ov007Pad* pad = (Ov007Pad*)menu_mem_alloc(g_pad_heap_name, sizeof(Ov007Pad));
+    MenuPad* pad = (MenuPad*)menu_mem_alloc(g_pad_heap_name, sizeof(MenuPad));
     pad->clear();
     return pad;
 }
@@ -16,7 +16,7 @@ void pad_free(void* block)
 }
 #pragma long_calls off
 
-void Ov007Pad::clear()
+void MenuPad::clear()
 {
     int i;
     prev_keys = 0;

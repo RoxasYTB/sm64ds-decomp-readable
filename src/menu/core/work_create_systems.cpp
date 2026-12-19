@@ -15,20 +15,20 @@ void work_create_systems(void)
     unsigned char owner_info[OWNER_INFO_BYTES];
     int language;
 
-    g_menu_work->states[STATES_SCREEN] = Ov007MenuState::create(0);
-    g_menu_work->states[STATES_STEP] = Ov007MenuState::create(-1);
-    g_menu_work->states[STATES_BUTTONS] = Ov007MenuState::create(1);
+    g_menu_work->states[STATES_SCREEN] = MenuMenuState::create(0);
+    g_menu_work->states[STATES_STEP] = MenuMenuState::create(-1);
+    g_menu_work->states[STATES_BUTTONS] = MenuMenuState::create(1);
     g_menu_work->cameras[0] = camera_create();
     g_menu_work->cameras[1] = camera_create();
     g_menu_work->lights[0] = light_create(GX_LIGHTID_0);
     g_menu_work->lights[1] = light_create(GX_LIGHTID_1);
     g_menu_work->touch = touch_create();
 
-    g_menu_work->pad = Ov007Pad::create();
+    g_menu_work->pad = MenuPad::create();
     g_menu_work->tweens[0] = tween_create(&g_menu_work->tween_out[0]);
     g_menu_work->tweens[1] = tween_create(&g_menu_work->tween_out[1]);
 
-    g_menu_work->settings = (Ov007Settings*)menu_mem_alloc(0, sizeof(Ov007Settings));
+    g_menu_work->settings = (MenuSettings*)menu_mem_alloc(0, sizeof(MenuSettings));
 
     OS_GetOwnerInfo(owner_info);
     language = owner_info[0];

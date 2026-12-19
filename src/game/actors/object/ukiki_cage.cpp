@@ -22,8 +22,8 @@ enum DAObjHmBsktActorId {
 
 struct KCLFile;
 
-extern ClsnFile g_hm_basket_collision_file;
-extern ModelFile g_hm_basket_model_file;
+extern CollisionFileRef g_hm_basket_collision_file;
+extern ModelFileRef g_hm_basket_model_file;
 extern CLPSBlock s_obj_hm_bskt_clps;
 
 daObjHmBskt_c* da_obj_hm_bskt_c_class_init()
@@ -50,7 +50,7 @@ s32 daObjHmBskt_c::init_resources()
     KCLFile* clsn_file = dBgW_Kc::load_file(g_hm_basket_collision_file);
     m_mesh_collider.set_file(clsn_file, m_clsn_mat, OBJ_HM_BSKT_CLSN_SCALE, m_angle.y, s_obj_hm_bskt_clps);
 
-    Vector3 star_pos;
+    FxVec3 star_pos;
     star_pos.x = m_pos.x;
     star_pos.y = m_pos.y;
     star_pos.z = m_pos.z;
@@ -77,7 +77,7 @@ s32 daObjHmBskt_c::behavior()
         update_pos(0);
         check_landing(&m_with_mesh_clsn);
 
-        Vector3 pos = m_pos;
+        FxVec3 pos = m_pos;
         pos.y += FX32_CONST(60);
         dActor_c* star = m_star_actor;
         star->m_pos.x = pos.x;
@@ -115,7 +115,7 @@ void daObjHmBskt_c::check_landing(dBgCh_Actr* clsn)
     int px = m_pos.x;
     int pz = m_pos.z;
     int py = m_pos.y + FX32_CONST(150);
-    Vector3 p(px, py, pz);
+    FxVec3 p(px, py, pz);
     dActor_c::spawn(
             ACTOR_STAR,
             (unsigned char)(param1 & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_RELEASED,
@@ -124,10 +124,10 @@ void daObjHmBskt_c::check_landing(dBgCh_Actr* clsn)
             m_area_id,
             -1
     );
-    Particle::System::new_simple(PTCL_BLOCK_BREAK_A, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_BLOCK_BREAK_B, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BLOCK_BREAK_A, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BLOCK_BREAK_B, m_pos.x, m_pos.y, m_pos.z);
     mark_for_destruction();
 }
 
-ModelFile g_hm_basket_model_file(ASSET_HM_BASKET_BMD);
-ClsnFile g_hm_basket_collision_file(ASSET_HM_BASKET_KCL);
+ModelFileRef g_hm_basket_model_file(ASSET_HM_BASKET_BMD);
+CollisionFileRef g_hm_basket_collision_file(ASSET_HM_BASKET_KCL);

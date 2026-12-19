@@ -8,12 +8,12 @@
 
 #define FX_SQRT2 0x16a1
 
-Ov007Mesh* mesh_create(int columns, int rows, int width, Ov007MeshParams* params)
+MenuMesh* mesh_create(int columns, int rows, int width, MenuMeshParams* params)
 {
     int cell_width, cell_height, diagonal, half_width, half_height, cell_rows, cell_columns, j, i;
-    Ov007Mesh* mesh;
+    MenuMesh* mesh;
 
-    mesh = (Ov007Mesh*)menu_mem_alloc(0, sizeof(Ov007Mesh));
+    mesh = (MenuMesh*)menu_mem_alloc(0, sizeof(MenuMesh));
     cell_columns = columns - 1;
     cell_width = FX_DivS32(width, cell_columns);
     diagonal = FX_MUL(width, FX_SQRT2);
@@ -33,7 +33,7 @@ Ov007Mesh* mesh_create(int columns, int rows, int width, Ov007MeshParams* params
     mesh->tex_offset_t = (int*)menu_mem_alloc(0, columns * sizeof(int));
     mesh->cell_width = cell_width;
     mesh->cell_height = cell_height;
-    mesh->cell_links = (Ov007Link**)menu_mem_alloc(0, cell_columns * sizeof(Ov007Link) * cell_rows);
+    mesh->cell_links = (MenuLink**)menu_mem_alloc(0, cell_columns * sizeof(MenuLink) * cell_rows);
     mesh->grid = grid_create(SPRING_MODE_Z, columns, rows, params->point_mass);
 
     for (i = 0; i < rows; i++) {
@@ -67,18 +67,18 @@ Ov007Mesh* mesh_create(int columns, int rows, int width, Ov007MeshParams* params
                         int i2p1 = i + 1;
                         int sum = j + columns;
                         if (i2mod == 0) {
-                            Ov007Grid* g = mesh->grid;
-                            Ov007Link** links = mesh->cell_links;
-                            Ov007Link* link = links[sum];
-                            Ov007Follower* ea = g->row_lists[i]->items[j + 1];
-                            Ov007Follower* eb = g->row_lists[i2p1]->items[j];
+                            MenuGrid* g = mesh->grid;
+                            MenuLink** links = mesh->cell_links;
+                            MenuLink* link = links[sum];
+                            MenuFollower* ea = g->row_lists[i]->items[j + 1];
+                            MenuFollower* eb = g->row_lists[i2p1]->items[j];
                             link_connect(link, ea, eb);
                         } else {
-                            Ov007Grid* g = mesh->grid;
-                            Ov007Link** links = mesh->cell_links;
-                            Ov007Link* link = links[sum];
-                            Ov007Follower* ea = g->row_lists[i]->items[j];
-                            Ov007Follower* eb = g->row_lists[i2p1]->items[j + 1];
+                            MenuGrid* g = mesh->grid;
+                            MenuLink** links = mesh->cell_links;
+                            MenuLink* link = links[sum];
+                            MenuFollower* ea = g->row_lists[i]->items[j];
+                            MenuFollower* eb = g->row_lists[i2p1]->items[j + 1];
                             link_connect(link, ea, eb);
                         }
                         j++;

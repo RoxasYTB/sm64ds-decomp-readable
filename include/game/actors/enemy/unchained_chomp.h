@@ -50,9 +50,9 @@ struct daWanwan2_c : dEnemyBase_c {
     s32 m_chain_end_actor_id;
     s32 m_unused_word;
 
-    Vector3 m_link_pos[6];
-    Vector3 m_link_vel[6];
-    Vector3s m_unused_link_angles[6];
+    FxVec3 m_link_pos[6];
+    FxVec3 m_link_vel[6];
+    ShortVec3 m_unused_link_angles[6];
 
     s32 m_link_min_y[6];
 

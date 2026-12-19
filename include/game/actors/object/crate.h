@@ -18,17 +18,17 @@ typedef struct daPly_c daPly_c;
 struct daObjBlockS_c : dBgActor_c {
     dBgCh_Actr m_with_mesh_clsn;
 
-    Vector3 m_floor_normal;
-    Vector3 m_home_pos;
+    FxVec3 m_floor_normal;
+    FxVec3 m_home_pos;
 
-    Vector3 m_carry_offset;
+    FxVec3 m_carry_offset;
     s16 m_home_angle_x;
     s16 m_home_angle_y;
     s16 m_home_angle_z;
     u8 pad_506[0x2];
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
     s32 m_state;
     dCcAcPos_c md_cc_ac_pos_c1;
     dCcAcPos_c md_cc_ac_pos_c2;
@@ -90,7 +90,7 @@ struct daObjBlockS_c : dBgActor_c {
     void update_mesh_collider();
     void update_model_matrix();
 
-    enum State {
+    enum MachineState {
         STATE_IDLE = 0,
         STATE_CARRIED = 1,
         STATE_THROWN = 2,

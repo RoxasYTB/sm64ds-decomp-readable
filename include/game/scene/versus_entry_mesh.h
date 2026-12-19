@@ -7,41 +7,41 @@
 
 struct BMDFile;
 
-typedef struct EntryMeshVertex {
+typedef struct VsEntryMeshVertex {
     VecFx32 pos;
     s32 dist;
 
     u32 normal;
     u32 tex_coord;
-} EntryMeshVertex;
+} VsEntryMeshVertex;
 
-typedef struct EntryMeshMaterial {
+typedef struct VsEntryMeshMaterial {
     u32 texAddr;
     u32 pltAddr;
     u32 dif_amb;
     u32 spe_emi;
     u32 param;
-} EntryMeshMaterial;
+} VsEntryMeshMaterial;
 
-struct EntryMesh;
-typedef void (EntryMesh::*entry_mesh_handler)();
+struct VsEntryMesh;
+typedef void (VsEntryMesh::*entry_mesh_handler)();
 
-struct EntryMesh {
+struct VsEntryMesh {
     VecFx32 m_pos;
     s16 m_angle_x;
     s16 m_angle_y;
     s16 m_angle_z;
     u8 pad_12[2];
 
-    Matrix4x3 m_mtx;
+    Mat4x3 m_mtx;
 
-    Matrix4x3 m_inv_mtx;
+    Mat4x3 m_inv_mtx;
 
     VecFx32 m_ripple_center;
-    EntryMeshVertex* m_vertices;
+    VsEntryMeshVertex* m_vertices;
 
     entry_mesh_handler* m_state;
-    EntryMeshMaterial m_material;
+    VsEntryMeshMaterial m_material;
     u8 pad_9c[4];
 
     s16 m_ripple_phase;
@@ -54,7 +54,7 @@ struct EntryMesh {
     void send_material();
     void calc_matrix();
     int load_texture(BMDFile*);
-    void touch_at(Vector3*);
+    void touch_at(FxVec3*);
     void calc_normals();
     void pin_border();
     int ripple_height(int);
@@ -68,14 +68,14 @@ struct EntryMesh {
     int destroy();
     int render();
     int behavior();
-    int init(const Vector3*, int);
+    int init(const FxVec3*, int);
 };
 
-typedef char EntryMeshVertexSizeMustBe0x18[sizeof(EntryMeshVertex) == 0x18 ? 1 : -1];
-typedef char EntryMeshMaterialSizeMustBe0x14[sizeof(EntryMeshMaterial) == 0x14 ? 1 : -1];
-typedef char EntryMeshSizeMustBe0xa8[sizeof(EntryMesh) == 0xa8 ? 1 : -1];
-typedef char EntryMeshMMtxMustBeAt0x14[(int)&((EntryMesh*)0)->m_mtx == 0x14 ? 1 : -1];
-typedef char EntryMeshMVerticesMustBeAt0x80[(int)&((EntryMesh*)0)->m_vertices == 0x80 ? 1 : -1];
-typedef char EntryMeshMRippleTimerMustBeAt0xa2[(int)&((EntryMesh*)0)->m_ripple_timer == 0xa2 ? 1 : -1];
+typedef char EntryMeshVertexSizeMustBe0x18[sizeof(VsEntryMeshVertex) == 0x18 ? 1 : -1];
+typedef char EntryMeshMaterialSizeMustBe0x14[sizeof(VsEntryMeshMaterial) == 0x14 ? 1 : -1];
+typedef char EntryMeshSizeMustBe0xa8[sizeof(VsEntryMesh) == 0xa8 ? 1 : -1];
+typedef char EntryMeshMMtxMustBeAt0x14[(int)&((VsEntryMesh*)0)->m_mtx == 0x14 ? 1 : -1];
+typedef char EntryMeshMVerticesMustBeAt0x80[(int)&((VsEntryMesh*)0)->m_vertices == 0x80 ? 1 : -1];
+typedef char EntryMeshMRippleTimerMustBeAt0xa2[(int)&((VsEntryMesh*)0)->m_ripple_timer == 0xa2 ? 1 : -1];
 
 #endif

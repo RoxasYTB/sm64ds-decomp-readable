@@ -2,10 +2,10 @@
 #include "menu/gfx3d/menu_camera.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void Ov007Picker::update_clamp_bounds()
+void MenuPicker::update_clamp_bounds()
 {
     int depth;
-    Ov007Camera* picker_camera = camera;
+    MenuCamera* picker_camera = camera;
     depth = -picker_camera->distance;
     camera_unproject(
             picker_camera,

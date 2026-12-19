@@ -24,16 +24,16 @@ extern CLPSBlock s_obj_rc_dorifu_clps0;
 
 extern CLPSBlock s_obj_rc_dorifu_clps4;
 
-extern ModelFile g_rc_dorifu0_model_file;
-extern ClsnFile g_rc_dorifu0_collision_file;
-extern ModelFile g_rc_dorifu1_model_file;
-extern ClsnFile g_rc_dorifu1_collision_file;
-extern ModelFile g_rc_dorifu2_model_file;
-extern ClsnFile g_rc_dorifu2_collision_file;
-extern ModelFile g_rc_dorifu3_model_file;
-extern ClsnFile g_rc_dorifu3_collision_file;
-extern ModelFile g_rc_dorifu4_model_file;
-extern ClsnFile g_rc_dorifu4_collision_file;
+extern ModelFileRef g_rc_dorifu0_model_file;
+extern CollisionFileRef g_rc_dorifu0_collision_file;
+extern ModelFileRef g_rc_dorifu1_model_file;
+extern CollisionFileRef g_rc_dorifu1_collision_file;
+extern ModelFileRef g_rc_dorifu2_model_file;
+extern CollisionFileRef g_rc_dorifu2_collision_file;
+extern ModelFileRef g_rc_dorifu3_model_file;
+extern CollisionFileRef g_rc_dorifu3_collision_file;
+extern ModelFileRef g_rc_dorifu4_model_file;
+extern CollisionFileRef g_rc_dorifu4_collision_file;
 
 daObjRc_Dorifu_c* da_obj_rc_dorifu_c_class_init()
 {
@@ -60,13 +60,13 @@ s32 daObjRc_Dorifu_c::cleanup_resources()
     return daObjDorifu_c::cleanup_resources(s_rc_dorifu_resources);
 }
 
-ModelFile g_rc_dorifu0_model_file(ASSET_RC_DORIFU0_BMD);
-ModelFile g_rc_dorifu1_model_file(ASSET_RC_DORIFU1_BMD);
-ModelFile g_rc_dorifu2_model_file(ASSET_RC_DORIFU2_BMD);
-ModelFile g_rc_dorifu3_model_file(ASSET_RC_DORIFU3_BMD);
-ModelFile g_rc_dorifu4_model_file(ASSET_RC_DORIFU4_BMD);
-ClsnFile g_rc_dorifu0_collision_file(ASSET_RC_DORIFU0_KCL);
-ClsnFile g_rc_dorifu1_collision_file(ASSET_RC_DORIFU1_KCL);
-ClsnFile g_rc_dorifu2_collision_file(ASSET_RC_DORIFU2_KCL);
-ClsnFile g_rc_dorifu3_collision_file(ASSET_RC_DORIFU3_KCL);
-ClsnFile g_rc_dorifu4_collision_file(ASSET_RC_DORIFU4_KCL);
+ModelFileRef g_rc_dorifu0_model_file(ASSET_RC_DORIFU0_BMD);
+ModelFileRef g_rc_dorifu1_model_file(ASSET_RC_DORIFU1_BMD);
+ModelFileRef g_rc_dorifu2_model_file(ASSET_RC_DORIFU2_BMD);
+ModelFileRef g_rc_dorifu3_model_file(ASSET_RC_DORIFU3_BMD);
+ModelFileRef g_rc_dorifu4_model_file(ASSET_RC_DORIFU4_BMD);
+CollisionFileRef g_rc_dorifu0_collision_file(ASSET_RC_DORIFU0_KCL);
+CollisionFileRef g_rc_dorifu1_collision_file(ASSET_RC_DORIFU1_KCL);
+CollisionFileRef g_rc_dorifu2_collision_file(ASSET_RC_DORIFU2_KCL);
+CollisionFileRef g_rc_dorifu3_collision_file(ASSET_RC_DORIFU3_KCL);
+CollisionFileRef g_rc_dorifu4_collision_file(ASSET_RC_DORIFU4_KCL);

@@ -13,7 +13,7 @@ _Z53da_obj_rotate_updown_lift_c_class_init_hs_updown_liftv kind:function(arm,siz
 _Z50da_obj_rotate_updown_lift_c_class_init_updown_liftv kind:function(arm,size=0x38) addr:0x02131bdc
 _ZN13daLinelift2_cD1Ev kind:function(arm,size=0x44) addr:0x02131c14
 _ZN13daLinelift2_cD0Ev kind:function(arm,size=0x58) addr:0x02131c58
-_ZN13daLinelift2_c19set_velocity_towardEPK7Vector3S2_ kind:function(arm,size=0x108) addr:0x02131cb0
+_ZN13daLinelift2_c19set_velocity_towardEPK6FxVec3S2_ kind:function(arm,size=0x108) addr:0x02131cb0
 _ZN13daLinelift2_c15step_along_pathEv kind:function(arm,size=0x138) addr:0x02131db8
 _ZN13daLinelift2_c12state_returnEv kind:function(arm,size=0xac) addr:0x02131ef0
 _ZN13daLinelift2_c13state_forwardEv kind:function(arm,size=0x64) addr:0x02131f9c
@@ -23,7 +23,7 @@ _ZN13daLinelift2_c6renderEv kind:function(arm,size=0x28) addr:0x021320e0
 _ZN13daLinelift2_c8behaviorEv kind:function(arm,size=0x104) addr:0x02132108
 _ZN13daLinelift2_c14init_resourcesEv kind:function(arm,size=0x154) addr:0x0213220c
 _ZN13daLinelift2_c11on_stood_onEP8dActor_c kind:function(arm,size=0x20) addr:0x02132360
-_ZN13daLinelift2_c15StoodOnCallbackEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x02132380
+_ZN13daLinelift2_c13on_stood_uponEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x02132380
 _Z36da_linelift2_c_class_init_km2_susumuv kind:function(arm,size=0x38) addr:0x02132394
 _Z34da_linelift2_c_class_init_km3_liftv kind:function(arm,size=0x38) addr:0x021323cc
 _ZN17daObjSimpleLift_cD1Ev kind:function(arm,size=0x44) addr:0x02132404

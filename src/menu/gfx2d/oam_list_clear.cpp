@@ -2,9 +2,9 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx2d/gfx2d.h"
 
-Ov007OamList* Ov007OamList::create(void)
+MenuOamList* MenuOamList::create(void)
 {
-    Ov007OamList* list = (Ov007OamList*)menu_mem_alloc(0, sizeof(Ov007OamList));
+    MenuOamList* list = (MenuOamList*)menu_mem_alloc(0, sizeof(MenuOamList));
     list->clear();
     return list;
 }
@@ -16,7 +16,7 @@ void oam_list_free(void* block)
 }
 #pragma long_calls off
 
-void Ov007OamList::clear()
+void MenuOamList::clear()
 {
     tail = 0;
     head = tail;

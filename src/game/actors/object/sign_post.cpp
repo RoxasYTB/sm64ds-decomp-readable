@@ -62,14 +62,14 @@ enum Bool {
 struct BMDFile;
 struct KCLFile;
 struct dActor_c;
-struct Vector3;
-union Matrix4x3;
+struct FxVec3;
+union Mat4x3;
 
 struct CLPSBlock;
 struct Vector316;
 
-extern "C" ModelFile sign_post_model_file;
-extern "C" ClsnFile sign_post_clsn_file;
+extern "C" ModelFileRef sign_post_model_file;
+extern "C" CollisionFileRef sign_post_clsn_file;
 
 enum {
     ACTOR_PLAYER = 191,
@@ -86,7 +86,7 @@ extern u8 g_show_touch_screen_arrows;
 extern unsigned int g_next_actor_update_mask;
 extern CLPSBlock g_tatefuda_clps;
 }
-extern void play_bank3_sound_at_position(unsigned int a, const Vector3* b);
+extern void play_bank3_sound_at_position(unsigned int a, const FxVec3* b);
 
 daObjTatefuda_c* da_obj_tatefuda_c_class_init(void)
 {
@@ -103,7 +103,7 @@ int daObjTatefuda_c::init_resources()
     int pz = m_pos.z;
     int px = m_pos.x;
     int py2 = py + FX32_CONST(100);
-    Vector3 v(px, py2, pz);
+    FxVec3 v(px, py2, pz);
     dBgCh_Gnd rg;
     rg.set_obj_and_pos(v, 0);
     if (rg.detect_clsn() != 0)
@@ -142,8 +142,8 @@ int daObjTatefuda_c::init_resources()
 
 int daObjTatefuda_c::behavior()
 {
-    struct Vector3 v;
-    struct Vector3 vec, vec2;
+    struct FxVec3 v;
+    struct FxVec3 vec, vec2;
 
     {
         enum Bool b = (enum Bool)((m_flags & ACTOR_UPDATE_MASK_STAR_CUTSCENE) != 0);
@@ -203,8 +203,8 @@ int daObjTatefuda_c::behavior()
         v.y = y;
         v.z = z;
         if (dec_if_above0_byte(&m_break_timer) != 0) {
-            m_particle_handle1 = Particle::System::New(m_particle_handle1, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
-            m_particle_handle2 = Particle::System::new_clean_particle(
+            m_particle_handle1 = ParticleFx::EffectSystem::New(m_particle_handle1, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
+            m_particle_handle2 = ParticleFx::EffectSystem::new_clean_particle(
                     m_particle_handle2, PTCL_DEATH_B, v.x, v.y, v.z, 0
             );
         } else {
@@ -236,7 +236,7 @@ int daObjTatefuda_c::behavior()
         is_clsn_in_range(0, 0);
     update_state();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     {
         int s = m_state;
         if (s == STATE_THROWN) {
@@ -341,10 +341,10 @@ void daObjTatefuda_c::init_thrown()
     }
 }
 
-void daObjTatefuda_c::Thrown()
+void daObjTatefuda_c::on_thrown()
 {
     int b;
-    struct Vector3 vec;
+    struct FxVec3 vec;
     daPly_c* found;
     unsigned id;
 
@@ -394,7 +394,7 @@ void daObjTatefuda_c::init_dropped()
 {
     daPly_c* other;
     int* py;
-    Vector3* src;
+    FxVec3* src;
     m_horz_speed = 0;
     m_speed.y = 0;
     other = m_holding_player;
@@ -408,7 +408,7 @@ void daObjTatefuda_c::init_dropped()
     m_holding_player = 0;
 }
 
-void daObjTatefuda_c::Dropped()
+void daObjTatefuda_c::on_dropped()
 {
     approach_linear(m_angle.x, DEG(90), DEG(22.5));
     update_pos(0);
@@ -438,11 +438,11 @@ void daObjTatefuda_c::init_talk()
     m_talk_step = 0;
 }
 
-void daObjTatefuda_c::Talk()
+void daObjTatefuda_c::on_talk()
 {
-    struct Vector3 msg_pos;
-    struct Vector3 tgt;
-    struct Vector3 pl_pos;
+    struct FxVec3 msg_pos;
+    struct FxVec3 tgt;
+    struct FxVec3 pl_pos;
     daPly_c* player;
     u16 msgId;
     u8* talk_step;
@@ -586,7 +586,7 @@ int daObjTatefuda_c::try_start_talk()
     if (other == 0 || !is_player_actor(other))
         return 0;
     int ang = vec3_horz_angle(&m_pos, &other->m_pos);
-    if (AngleDiff(ang, m_angle.y) > DEG(90))
+    if (angle_delta(ang, m_angle.y) > DEG(90))
         return 0;
     m_talking_player = other;
     if (other->start_talk(*this, false) == 0)
@@ -616,7 +616,7 @@ void daObjTatefuda_c::check_grab_or_break()
         int ang = vec3_horz_angle(&m_pos, &other->m_pos);
         if (other->param1 != PLAYER_CHAR_WARIO)
             return;
-        if (AngleDiff(ang, m_angle.y) <= DEG(90))
+        if (angle_delta(ang, m_angle.y) <= DEG(90))
             return;
     }
     if ((md_cc_ac_c.hit_flags & DCC_GRAB) == 0)
@@ -629,20 +629,20 @@ void daObjTatefuda_c::check_grab_or_break()
 
 void daObjTatefuda_c::kill()
 {
-    Vector3 pos;
-    Vector3 dust_pos;
+    FxVec3 pos;
+    FxVec3 dust_pos;
     fx32 x = m_pos.x;
     fx32 y = m_pos.y + FX32_CONST(40);
     fx32 z = m_pos.z;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Particle::System::new_simple(OBJ_TATEFUDA_PTCL_POUND, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(OBJ_TATEFUDA_PTCL_POUND, pos.x, pos.y, pos.z);
     dust_pos.x = pos.x;
     dust_pos.y = pos.y;
     dust_pos.z = pos.z;
     disappear_poof_dust_at(dust_pos);
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     reset();
 }
 
@@ -660,7 +660,7 @@ void daObjTatefuda_c::on_ground_pounded(dActor_c& other)
         return;
     if (m_pound_cooldown != 0)
         return;
-    Sound::play_bank3(NCS_SE_SCT_PILE_HIT, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_PILE_HIT, m_cam_space_pos);
     if (other.param1 == PLAYER_CHAR_WARIO || ((daPly_c&)other).m_is_mega != 0) {
         m_pos.y -= (m_pounds_left * OBJ_TATEFUDA_SINK_PER_POUND) << 12;
         m_pounds_left = 0;
@@ -691,10 +691,10 @@ void daObjTatefuda_c::on_attacked1(dActor_c& other)
 
 void daObjTatefuda_c::attach_to_holder()
 {
-    Vector3 v;
-    Vector3 lo;
+    FxVec3 v;
+    FxVec3 lo;
     dExtAnmModel_c* body = (dExtAnmModel_c*)m_holding_player->get_body_model();
-    Matrix4x3* bones = body->data.transforms;
+    Mat4x3* bones = body->data.transforms;
     int r4 = 0;
 
     if (m_holding_player->is_front_sliding())
@@ -741,7 +741,7 @@ void daObjTatefuda_c::attach_to_holder()
 
 void daObjTatefuda_c::rebuild_model_matrix()
 {
-    struct Vector3 v;
+    struct FxVec3 v;
     vec3_asr(&v, &m_pos, OBJ_TATEFUDA_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, FX32_CONST(8.75), 0);
@@ -790,14 +790,14 @@ void daObjTatefuda_c::reset()
     md_cc_ac_c.clear();
 }
 
-ModelFile sign_post_model_file(ASSET_OBJ_TATEFUDA_BMD);
-ClsnFile sign_post_clsn_file(ASSET_OBJ_TATEFUDA_KCL);
+ModelFileRef sign_post_model_file(ASSET_OBJ_TATEFUDA_BMD);
+CollisionFileRef sign_post_clsn_file(ASSET_OBJ_TATEFUDA_KCL);
 Entry s_tatefuda_states[5] = {
     { &daObjTatefuda_c::init_idle, &daObjTatefuda_c::idle },
-    { &daObjTatefuda_c::init_talk, &daObjTatefuda_c::Talk },
+    { &daObjTatefuda_c::init_talk, &daObjTatefuda_c::on_talk },
     { &daObjTatefuda_c::init_carried, &daObjTatefuda_c::carried },
-    { &daObjTatefuda_c::init_thrown, &daObjTatefuda_c::Thrown },
-    { &daObjTatefuda_c::init_dropped, &daObjTatefuda_c::Dropped },
+    { &daObjTatefuda_c::init_thrown, &daObjTatefuda_c::on_thrown },
+    { &daObjTatefuda_c::init_dropped, &daObjTatefuda_c::on_dropped },
 };
 
 const short s_tatefuda_held_pose_angles_x[2] = { (short)0x8000, (short)0xc000 };

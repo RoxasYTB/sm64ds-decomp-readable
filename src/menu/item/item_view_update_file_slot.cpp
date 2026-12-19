@@ -10,15 +10,15 @@
 #define FILE_SLIDE_STEP 0xa0
 #define FILE_SLIDE_ARRIVED 2
 
-void Ov007ItemView::update_file_slot()
+void MenuItemView::update_file_slot()
 {
-    Ov007Item* item;
-    Ov007Work* work;
+    MenuItem* item;
+    MenuWork* work;
     int slot;
     int x;
     int step;
     int y;
-    Ov007Tween* tween;
+    MenuTween* tween;
     int t;
 
     item = this->item;

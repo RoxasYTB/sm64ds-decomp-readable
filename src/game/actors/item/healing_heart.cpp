@@ -27,8 +27,8 @@ enum DaObjHeartCActorId {
     ACTOR_PLAYER = 191,
 };
 
-extern ModelFile g_obj_heart_model_file;
-extern AnimFile g_obj_heart_wait_animation_file;
+extern ModelFileRef g_obj_heart_model_file;
+extern AnimationFileRef g_obj_heart_wait_animation_file;
 
 extern "C" int approach_asymptotic_min_step(int* ptr, int target, int rate, int limit, int step);
 
@@ -82,7 +82,7 @@ s32 daObjHeart_c::behavior()
                         amount = (scaled / OBJ_HEART_SPEED_PER_STEP + 1) << 8;
                     }
                     ((daPly_c*)other)->heal(amount);
-                    Sound::play_bank3(NCS_SE_SCT_HEART_TOUCH, m_cam_space_pos);
+                    Audio::play_bank3(NCS_SE_SCT_HEART_TOUCH, m_cam_space_pos);
                 }
             }
             m_heal_timer = OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES;
@@ -97,7 +97,7 @@ s32 daObjHeart_c::behavior()
     m_anm_model.speed = m_anim_speed;
     m_anm_model.advance();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -122,5 +122,5 @@ extern "C" SpawnInfo<daObjHeart_c> g_profile_heart = {
     da_obj_heart_c_class_init, 0x0129, 0x00aa, 0x00000003, 0x00060000, 0x00060000, 0x01000000, 0x01000000,
 };
 
-ModelFile g_obj_heart_model_file(ASSET_OBJ_HEART_BMD);
-AnimFile g_obj_heart_wait_animation_file(ASSET_OBJ_HEART_WAIT_BCA);
+ModelFileRef g_obj_heart_model_file(ASSET_OBJ_HEART_BMD);
+AnimationFileRef g_obj_heart_wait_animation_file(ASSET_OBJ_HEART_WAIT_BCA);

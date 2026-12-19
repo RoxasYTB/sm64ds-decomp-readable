@@ -7,9 +7,9 @@
 #include "engine/math/matrix_types.h"
 
 struct dExtShadowModel_c : dExtModel_c {
-    ModelComponents* data;
-    Matrix4x3* mat;
-    Vector3 scale;
+    ModelParts* data;
+    Mat4x3* mat;
+    FxVec3 scale;
     u8 opacity;
     u8 pad_1d;
     u8 pad_1e;
@@ -22,7 +22,7 @@ struct dExtShadowModel_c : dExtModel_c {
     virtual ~dExtShadowModel_c();
     virtual int do_set_file(char* file, int a, int b);
 
-    void init_model(Matrix4x3* m, fx32 sx, fx32 sy, fx32 sz, u8 opacity);
+    void init_model(Mat4x3* m, fx32 sx, fx32 sy, fx32 sz, u8 opacity);
 
     int init_cylinder();
 

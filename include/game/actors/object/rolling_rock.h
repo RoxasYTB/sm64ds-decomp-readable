@@ -15,7 +15,7 @@
 struct daGrock_c : dEnemyBase_c {
     dExtSimpleModel_c m_model;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
     dCcAcPos_c md_cc_ac_pos_c;
     dBgCh_Actr m_with_mesh_clsn;
 

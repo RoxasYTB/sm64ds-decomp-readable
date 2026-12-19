@@ -22,6 +22,6 @@ struct daESwitch_c : dActor_c {
 
 typedef char EnemySwitchTagSizeMustBe0x110[sizeof(daESwitch_c) == 0x110 ? 1 : -1];
 
-typedef daESwitch_c EnemySwitchTag;
+typedef daESwitch_c EnemySwitchTrigger;
 
 #endif

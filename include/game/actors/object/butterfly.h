@@ -21,7 +21,7 @@ struct daBtfly_c : dActor_c {
 
     dCcAcPos_c md_cc_ac_pos_c;
 
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     s32 m_scale;
 
     s32 m_state;

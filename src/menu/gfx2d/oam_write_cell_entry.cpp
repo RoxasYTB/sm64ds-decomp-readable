@@ -15,7 +15,7 @@ static inline int has_oam_flip(int mode, int axis)
 
 void oam_write_cell_entry(
         GXOamAttr* dst,
-        const Ov007CellEntry* src,
+        const MenuCellEntry* src,
         int xoff,
         int yoff,
         unsigned char prio,

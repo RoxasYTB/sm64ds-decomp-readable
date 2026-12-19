@@ -3,7 +3,7 @@
 
 #include "base_types.h"
 
-typedef struct Ov007BgLayer {
+typedef struct MenuBgLayer {
     int bg;
     int priority;
     int visible;
@@ -18,16 +18,16 @@ typedef struct Ov007BgLayer {
     int fine_scroll_y;
     int scroll_x;
     int scroll_y;
-    struct Ov007BgLayer* next;
-    struct Ov007BgLayer* prev;
+    struct MenuBgLayer* next;
+    struct MenuBgLayer* prev;
 #ifdef __cplusplus
     void reset();
     void scroll(int x, int y, u16 tile);
     void upload(int engines);
 #endif
-} Ov007BgLayer;
+} MenuBgLayer;
 
-typedef char Ov007BgLayerSizeMustBe0x38[sizeof(Ov007BgLayer) == 0x38 ? 1 : -1];
+typedef char Ov007BgLayerSizeMustBe0x38[sizeof(MenuBgLayer) == 0x38 ? 1 : -1];
 
 #define OV007_BG0 0
 #define OV007_BG1 1
@@ -39,17 +39,17 @@ typedef char Ov007BgLayerSizeMustBe0x38[sizeof(Ov007BgLayer) == 0x38 ? 1 : -1];
 #define BG_ENGINE_MAIN 1
 #define BG_ENGINE_SUB  2
 
-typedef struct Ov007BgList {
+typedef struct MenuBgList {
     int engines;
     int mask;
-    Ov007BgLayer* head;
-    Ov007BgLayer* tail;
+    MenuBgLayer* head;
+    MenuBgLayer* tail;
 #ifdef __cplusplus
-    void append(Ov007BgLayer* layer);
+    void append(MenuBgLayer* layer);
     void apply();
     void clear();
-    static Ov007BgList* create(int engines, int mask);
+    static MenuBgList* create(int engines, int mask);
 #endif
-} Ov007BgList;
+} MenuBgList;
 
 #endif

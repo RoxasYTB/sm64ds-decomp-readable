@@ -101,7 +101,7 @@ int dScMgSingle3DBase_c::before_behavior()
     if (dScMgBase_c::before_behavior() == 0)
         return 0;
     if (g_global_timer & 1)
-        m_particle.Update();
+        m_particle.refresh_frame();
     return 1;
 }
 
@@ -109,7 +109,7 @@ int dScMgSingle3DBase_c::before_render()
 {
     if (!dScMgBase_c::before_render())
         return 0;
-    Particle::render_all();
+    ParticleFx::render_all();
     return 1;
 }
 

@@ -45,7 +45,7 @@ struct OamTmp {
 extern "C" {
 extern u32 g_title_cursor;
 extern dFdBrightness_c* g_scene_fader;
-extern PadData g_pad_data[];
+extern PadSample g_pad_data[];
 extern u8 g_game_mode;
 
 extern dFdColor_c g_scene_color_fader;
@@ -224,14 +224,14 @@ s32 dScTitle_c::init_resources()
     G2_SetBG0Offset(0, 0);
     g_debug_settings[DEBUG_SETTING_TITLE_CLEARED_A] = 0;
     g_debug_settings[DEBUG_SETTING_TITLE_CLEARED_B] = 0;
-    Sound::load_initial_group(TITLE_SOUND_GROUP);
-    Sound::load_and_set_music_layer1(NCS_BGM_SELECT);
+    Audio::load_initial_group(TITLE_SOUND_GROUP);
+    Audio::load_and_set_music_layer1(NCS_BGM_SELECT);
     return 1;
 }
 
 s32 dScTitle_c::cleanup_resources()
 {
-    Sound::unset_player_voice_group();
+    Audio::unset_player_voice_group();
     return 1;
 }
 
@@ -246,10 +246,10 @@ s32 dScTitle_c::behavior()
         t = s_title_level_entries[i].level_id;
         if (t == TITLE_ENTRY_MINIGAME || is_touch_started()) {
             dScene_c::start_scene_fade(PROFILE_MINIGAME, 0, FADE_COLOR_BLACK);
-            Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+            Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
         } else if (t == TITLE_ENTRY_VS) {
             dScene_c::start_scene_fade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_BLACK);
-            Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+            Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
         } else {
             g_game_mode = GAME_MODE_ADVENTURE;
             load_level_no_return(t, s_title_level_entries[i].entrance_id, 1, 0);

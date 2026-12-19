@@ -13,29 +13,29 @@ enum {
 
 extern const u16 s_vs_island_area0_tex_anim_rotations[2];
 extern const fx32 s_vs_island_area0_tex_anim_scales[1];
-extern const BTAMaterialRecord s_vs_island_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_vs_island_area0_tex_anim_materials[1];
 extern const fx32 s_vs_island_area0_tex_anim_translations[181];
 extern s16 s_vs_island_minimap_scales[1];
 extern u16 s_vs_island_minimap_tiles[1];
 extern u32 s_vs_island_star_camera[1];
-extern struct PathDef s_vs_island_paths[1];
-extern ObjTable s_vs_island_area0_obj_table;
-extern ObjTable s_vs_island_obj_table;
+extern struct PathInfo s_vs_island_paths[1];
+extern CourseObjectList s_vs_island_area0_obj_table;
+extern CourseObjectList s_vs_island_obj_table;
 extern char s_vs_island_area0_tex_anim_material_name[10];
-extern Area s_vs_island_areas[1];
+extern CourseArea s_vs_island_areas[1];
 extern BTAFile s_vs_island_area0_tex_anim;
-extern PathNode s_vs_island_path_nodes[4];
-extern LevelRec s_vs_island_level_info;
-extern ObjSubTable s_vs_island_area0_obj_sub_tables[5];
-extern ObjSubTable s_vs_island_obj_sub_tables[7];
-extern ViewEntry s_vs_island_views[4];
-extern StandardEntry s_vs_island_entrances[4];
-extern StandardEntry s_vs_island_area0_objects[5];
+extern PathPoint s_vs_island_path_nodes[4];
+extern CourseRecord s_vs_island_level_info;
+extern CourseObjectSubList s_vs_island_area0_obj_sub_tables[5];
+extern CourseObjectSubList s_vs_island_obj_sub_tables[7];
+extern CourseViewEntry s_vs_island_views[4];
+extern CourseObject s_vs_island_entrances[4];
+extern CourseObject s_vs_island_area0_objects[5];
 extern CLPSBlock96 s_vs_island_clps;
-extern StandardEntry s_vs_island_area0_star2_objects[7];
-extern SimpleEntry s_vs_island_area0_star1_simple_objects[15];
-extern SimpleEntry s_vs_island_area0_star2_simple_objects[18];
-extern StandardEntry s_vs_island_area0_star1_objects[10];
+extern CourseObject s_vs_island_area0_star2_objects[7];
+extern CourseSimpleObject s_vs_island_area0_star1_simple_objects[15];
+extern CourseSimpleObject s_vs_island_area0_star2_simple_objects[18];
+extern CourseObject s_vs_island_area0_star1_objects[10];
 
 u16 s_vs_island_minimap_tiles[1] = { 0x8c01 };
 
@@ -50,20 +50,20 @@ const u16 s_vs_island_area0_tex_anim_rotations[2] = {
     0x0000,
 };
 
-struct PathDef s_vs_island_paths[1] = { { 0x0000, 0x04, 0xff, 0xff, 0xff } };
+struct PathInfo s_vs_island_paths[1] = { { 0x0000, 0x04, 0xff, 0xff, 0xff } };
 
-ObjTable s_vs_island_area0_obj_table = { 0x0005, { 0x00, 0x00 }, &s_vs_island_area0_obj_sub_tables[0] };
+CourseObjectList s_vs_island_area0_obj_table = { 0x0005, { 0x00, 0x00 }, &s_vs_island_area0_obj_sub_tables[0] };
 
-ObjTable s_vs_island_obj_table = { 0x0007, { 0x00, 0x00 }, &s_vs_island_obj_sub_tables[0] };
+CourseObjectList s_vs_island_obj_table = { 0x0007, { 0x00, 0x00 }, &s_vs_island_obj_sub_tables[0] };
 
 char s_vs_island_area0_tex_anim_material_name[] = "water_mat";
 
-Area s_vs_island_areas[1] = { { (struct ObjTable*)&s_vs_island_area0_obj_table,
+CourseArea s_vs_island_areas[1] = { { (struct CourseObjectList*)&s_vs_island_area0_obj_table,
                                 &s_vs_island_area0_tex_anim,
                                 0x00,
                                 { 0x00, 0x40, 0x1f } } };
 
-PathNode s_vs_island_path_nodes[4] = {
+PathPoint s_vs_island_path_nodes[4] = {
     { 0x0556, 0x012c, (s16)0xf558 },
     { (s16)0xfae2, 0x0640, (s16)0xf37f },
     { (s16)0xf612, 0x012c, 0x01be },
@@ -77,9 +77,9 @@ BTAFile s_vs_island_area0_tex_anim = { 0x00b5,
                                        (fx32*)&s_vs_island_area0_tex_anim_translations[0],
                                        0x0001,
                                        0,
-                                       (BTAMaterialRecord*)&s_vs_island_area0_tex_anim_materials[0] };
+                                       (BtaMaterialRecord*)&s_vs_island_area0_tex_anim_materials[0] };
 
-const BTAMaterialRecord s_vs_island_area0_tex_anim_materials[1]
+const BtaMaterialRecord s_vs_island_area0_tex_anim_materials[1]
         = { { 0xffff,
               0x0000,
               (char*)&s_vs_island_area0_tex_anim_material_name[0],
@@ -89,19 +89,19 @@ const BTAMaterialRecord s_vs_island_area0_tex_anim_materials[1]
               { 0x00b5, 0x0000 },
               { 0x00b5, 0x0000 } } };
 
-LevelRec s_vs_island_level_info = { (struct CLPSBlock*)&s_vs_island_clps,
-                                    (struct ObjTable*)&s_vs_island_obj_table,
+CourseRecord s_vs_island_level_info = { (struct CLPSBlock*)&s_vs_island_clps,
+                                    (struct CourseObjectList*)&s_vs_island_obj_table,
                                     FILE_VS_ISLAND_ALL_BMD,
                                     FILE_VS_ISLAND_KCL,
                                     FILE_VS_ISLAND_ICG_BIN,
                                     FILE_VS_ISLAND_ICL_BIN,
-                                    (struct Area*)&s_vs_island_areas[0],
+                                    (struct CourseArea*)&s_vs_island_areas[0],
                                     0x01,
                                     0x00,
                                     0x0640,
                                     0x0000001f };
 
-ObjSubTable s_vs_island_area0_obj_sub_tables[5] = {
+CourseObjectSubList s_vs_island_area0_obj_sub_tables[5] = {
     { LVL_OBJ_STANDARD, 5, { 0, 0 }, &s_vs_island_area0_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 10, { 0, 0 }, &s_vs_island_area0_star1_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 15, { 0, 0 }, &s_vs_island_area0_star1_simple_objects[0] },
@@ -109,7 +109,7 @@ ObjSubTable s_vs_island_area0_obj_sub_tables[5] = {
     { LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 18, { 0, 0 }, &s_vs_island_area0_star2_simple_objects[0] },
 };
 
-ObjSubTable s_vs_island_obj_sub_tables[7] = {
+CourseObjectSubList s_vs_island_obj_sub_tables[7] = {
     { LVL_OBJ_PATH_NODE, 4, { 0, 0 }, &s_vs_island_path_nodes[0] },
     { LVL_OBJ_PATH, 1, { 0, 0 }, &s_vs_island_paths[0] },
     { LVL_OBJ_VIEW, 4, { 0, 0 }, &s_vs_island_views[0] },
@@ -119,21 +119,21 @@ ObjSubTable s_vs_island_obj_sub_tables[7] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_vs_island_star_camera[0] },
 };
 
-ViewEntry s_vs_island_views[4] = {
+CourseViewEntry s_vs_island_views[4] = {
     { 0x02, 0xff, 0x0ed8, 0x0190, 0x0514, { 0x00, 0x00 }, (s16)0xa000, 0x0000 },
     { 0x02, 0xff, 0x0fa0, 0x0190, 0x0190, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
     { 0x02, 0xff, 0x0fa0, 0x0190, (s16)0xff9c, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
     { 0x02, 0xff, 0x0e74, 0x0190, (s16)0xfce0, { 0x00, 0x00 }, (s16)0xd8e4, 0x0000 },
 };
 
-StandardEntry s_vs_island_entrances[4] = {
+CourseObject s_vs_island_entrances[4] = {
     { 0x0000, 0x0c80, 0x0064, 0x0320, 0x0000, (s16)0xa38f, 0x0000, 0x0000 },
     { 0x0000, 0x0ce4, 0x0064, 0x01a4, 0x0000, (s16)0xc000, 0x0000, 0x0008 },
     { 0x0000, 0x0ce4, 0x0052, (s16)0xffce, 0x0000, (s16)0xc000, 0x0000, 0x0010 },
     { 0x0000, 0x0c80, 0x0046, (s16)0xfe0c, 0x0000, (s16)0xd556, 0x0000, 0x0018 },
 };
 
-StandardEntry s_vs_island_area0_objects[5] = {
+CourseObject s_vs_island_area0_objects[5] = {
     { 0x00f3, (s16)0xfcc5, 0x045a, (s16)0xf787, 0x0000, 0x0000, 0x0000, 0x0154 },
     { 0x00f3, (s16)0xf664, 0x019a, (s16)0xf4f2, 0x0000, 0x0000, 0x0000, 0x0149 },
     { 0x00f3, 0x00f0, 0x0064, 0x0d5c, 0x0000, 0x0000, 0x0000, 0x0145 },
@@ -158,7 +158,7 @@ CLPSBlock96 s_vs_island_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_vs_island_area0_star2_objects[7] = {
+CourseObject s_vs_island_area0_star2_objects[7] = {
     { 0x00fe, (s16)0xff9c, 0x034d, (s16)0xf894, 0x0000, 0x2000, 0x0000, 0x1204 },
     { 0x00fe, (s16)0xfc7c, 0x0246, (s16)0xfaec, 0x0000, (s16)0xa000, 0x0000, 0x1104 },
     { 0x00fe, 0x0155, 0x0164, (s16)0xfbae, 0x0000, (s16)0xc000, 0x0000, 0x1004 },
@@ -168,7 +168,7 @@ StandardEntry s_vs_island_area0_star2_objects[7] = {
     { 0x0020, 0x050f, 0x0226, (s16)0xf25b, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-SimpleEntry s_vs_island_area0_star1_simple_objects[15] = {
+CourseSimpleObject s_vs_island_area0_star1_simple_objects[15] = {
     { 0x1e3e, (s16)0xfcae, 0x0064, (s16)0xf704 }, { 0xc23d, 0x0dd5, 0x015e, 0x00c9 },
     { 0x1e3e, (s16)0xf574, 0x0190, 0x0834 },      { 0x1e3e, (s16)0xf664, 0x0546, (s16)0xf4f2 },
     { 0x1e3e, (s16)0xfd8e, 0x04b0, (s16)0xf860 }, { 0xe225, 0x0e2d, 0x0073, 0x0019 },
@@ -179,7 +179,7 @@ SimpleEntry s_vs_island_area0_star1_simple_objects[15] = {
     { 0xe225, 0x0d0e, 0x0073, 0x00d5 },
 };
 
-SimpleEntry s_vs_island_area0_star2_simple_objects[18] = {
+CourseSimpleObject s_vs_island_area0_star2_simple_objects[18] = {
     { 0x623d, 0x02c1, 0x015e, 0x0cf1 },           { 0x643d, (s16)0xf574, 0x01c1, 0x0834 },
     { 0x663d, (s16)0xf510, 0x028a, (s16)0xf574 }, { 0x603d, 0x0000, 0x0253, (s16)0xfd44 },
     { 0x683d, (s16)0xfda8, 0x0554, (s16)0xf894 }, { 0x223f, 0x02c1, 0x015e, 0x0cf1 },
@@ -191,7 +191,7 @@ SimpleEntry s_vs_island_area0_star2_simple_objects[18] = {
     { 0xe225, (s16)0xf4dd, 0x0120, 0x079c },      { 0xe225, 0x0e6a, 0x0068, (s16)0xfee6 },
 };
 
-StandardEntry s_vs_island_area0_star1_objects[10] = {
+CourseObject s_vs_island_area0_star1_objects[10] = {
     { 0x000f, (s16)0xff9c, 0x034d, (s16)0xf830, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000f, (s16)0xf4ac, 0x019a, (s16)0xf5d8, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x004c, 0x0ce4, 0x0064, 0x01f4, (s16)0xffff, (s16)0xeaab, 0x0000, 0x074a },

@@ -19,10 +19,10 @@ struct daKuriKing_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_models[3];
 
-    Matrix4x3 m_shadow_matrices[3];
+    Mat4x3 m_shadow_matrices[3];
 
-    Matrix4x3 m_body_matrix;
-    Vector3 m_cyl_clsn_pos[3];
+    Mat4x3 m_body_matrix;
+    FxVec3 m_cyl_clsn_pos[3];
     dExtAnmMaterial_c m_material_changer;
     dExtAnmTexPat_c m_texture_sequence;
     dExtAnmTexSRT_c m_texture_transformer;
@@ -113,7 +113,7 @@ struct daKuriKing_c : dEnemyBase_c {
     int render_vanish();
     int behavior_vanish();
     int init_vanish_resources();
-    Vector3 goomba_spawn_pos(int n_);
+    FxVec3 goomba_spawn_pos(int n_);
 };
 
 typedef char DaKuriKingCSizeMustBe0x610[sizeof(daKuriKing_c) == 0x610 ? 1 : -1];

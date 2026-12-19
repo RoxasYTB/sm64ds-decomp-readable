@@ -17,7 +17,7 @@
 #define EYBM_LIFE_FRAMES 150
 #define EYBM_SHADOW_ALPHA 0xf
 
-extern Vector3 s_ey_bm_collider_offset;
+extern FxVec3 s_ey_bm_collider_offset;
 
 static inline int is_being_eaten(dActor_c* actor)
 {
@@ -70,8 +70,8 @@ int daEyBm_c::init_resources()
 
 int daEyBm_c::behavior()
 {
-    Vector3 offset;
-    Vector3 velocity;
+    FxVec3 offset;
+    FxVec3 velocity;
     if (is_in_yoshi_mouth(this))
         return 1;
 
@@ -95,7 +95,7 @@ int daEyBm_c::behavior()
         hurt_player();
         update_shadow();
         md_cc_ac_pos_c.clear();
-        md_cc_ac_pos_c.Update();
+        md_cc_ac_pos_c.refresh_frame();
         if (dec_if_above0_short(&m_life_timer) == 0)
             spawn_destroy_effect();
     } else {
@@ -106,10 +106,10 @@ int daEyBm_c::behavior()
 
 int daEyBm_c::render()
 {
-    m_particle1 = Particle::System::new_clean_particle(
+    m_particle1 = ParticleFx::EffectSystem::new_clean_particle(
             m_particle1, PTCL_MR_I_BEAM_A, m_pos.x, m_pos.y, m_pos.z, 0
     );
-    m_particle2 = Particle::System::new_clean_particle(
+    m_particle2 = ParticleFx::EffectSystem::new_clean_particle(
             m_particle2, PTCL_MR_I_BEAM_B, m_pos.x, m_pos.y, m_pos.z, 0
     );
     return 1;
@@ -155,7 +155,7 @@ void daEyBm_c::hurt_player()
     if (player->m_is_vanish)
         return;
 
-    Vector3 position;
+    FxVec3 position;
     position.x = m_pos.x;
     position.y = m_pos.y;
     position.z = m_pos.z;
@@ -172,7 +172,7 @@ void daEyBm_c::update_collision(dBgCh_Actr& collision)
 
 void daEyBm_c::spawn_destroy_effect()
 {
-    m_particle1 = Particle::System::New(0, PTCL_MR_I_BEAM_BURST, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+    m_particle1 = ParticleFx::EffectSystem::New(0, PTCL_MR_I_BEAM_BURST, m_pos.x, m_pos.y, m_pos.z, 0, 0);
     mark_for_destruction();
 }
 
@@ -181,4 +181,4 @@ int daEyBm_c::on_yoshi_try_eat()
     return YOSHI_EAT_SWALLOW;
 }
 
-Vector3 s_ey_bm_collider_offset(0, -0x19000, 0);
+FxVec3 s_ey_bm_collider_offset(0, -0x19000, 0);

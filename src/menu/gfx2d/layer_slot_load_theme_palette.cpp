@@ -11,9 +11,9 @@
 
 void layer_slot_load_theme_palette(void)
 {
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     short st = work->palette_state->current_state;
-    Ov007Display* display = work->display;
+    MenuDisplay* display = work->display;
     int n = THEME_A_OBJ_ROW;
     switch (st) {
         case TOON_PALETTE_THEME_A:

@@ -26,15 +26,15 @@ struct Vec3;
 
 typedef void (daLinelift2_c::*state_func)();
 
-extern ClsnFile g_km3_rift_collision_file;
-extern ClsnFile g_km2_susumu_collision_file;
-extern ModelFile g_km3_rift_model_file;
-extern ModelFile g_km2_susumu_model_file;
-extern SharedFilePtr* const g_linelift2_collision_files[2] = {
+extern CollisionFileRef g_km3_rift_collision_file;
+extern CollisionFileRef g_km2_susumu_collision_file;
+extern ModelFileRef g_km3_rift_model_file;
+extern ModelFileRef g_km2_susumu_model_file;
+extern SharedFileRef* const g_linelift2_collision_files[2] = {
     &g_km3_rift_collision_file,
     &g_km2_susumu_collision_file,
 };
-extern SharedFilePtr* const g_linelift2_model_files[2] = {
+extern SharedFileRef* const g_linelift2_model_files[2] = {
     &g_km3_rift_model_file,
     &g_km2_susumu_model_file,
 };
@@ -66,7 +66,7 @@ daLinelift2_c* da_linelift2_c_class_init_km2_susumu()
 }
 
 #pragma long_calls on
-void daLinelift2_c::StoodOnCallback(dBgW* collider, dActor_c* lift, dActor_c* rider)
+void daLinelift2_c::on_stood_upon(dBgW* collider, dActor_c* lift, dActor_c* rider)
 {
     ((daLinelift2_c*)lift)->on_stood_on(rider);
 }
@@ -94,10 +94,10 @@ int daLinelift2_c::init_resources()
 
     update_clsn_pos_and_rot();
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
 
     m_path_ptr.from_id(param1 & LINELIFT2_PATH_ID_PARAM_MASK);
-    m_node_count = m_path_ptr.NumNodes();
+    m_node_count = m_path_ptr.count_points();
     m_node_index = 0;
     m_base_pos.x = m_pos.x;
     m_base_pos.y = m_pos.y;
@@ -161,7 +161,7 @@ void daLinelift2_c::state_wait()
             return;
         m_state = STATE_FORWARD;
         m_horz_speed = RIDE_SPEED;
-        Vector3 target, base;
+        FxVec3 target, base;
         target.x = m_target_pos.x;
         target.y = m_target_pos.y;
         target.z = m_target_pos.z;
@@ -236,7 +236,7 @@ int daLinelift2_c::step_along_path()
         }
         m_path_ptr.get_node(m_target_pos, m_node_index);
         {
-            Vector3 target, base;
+            FxVec3 target, base;
             target.x = m_target_pos.x;
             target.y = m_target_pos.y;
             target.z = m_target_pos.z;
@@ -251,22 +251,22 @@ int daLinelift2_c::step_along_path()
     return 0;
 }
 
-void daLinelift2_c::set_velocity_toward(const Vector3* to, const Vector3* from)
+void daLinelift2_c::set_velocity_toward(const FxVec3* to, const FxVec3* from)
 {
-    Vector3 d;
+    FxVec3 d;
     vec3_sub(&d, to, from);
-    m_prev_angle.y = cstd::atan2(d.x, d.z);
-    m_prev_angle.x = cstd::atan2(d.y, vec3_horz_len(&d));
+    m_prev_angle.y = CoreLib::atan2(d.x, d.z);
+    m_prev_angle.x = CoreLib::atan2(d.y, vec3_horz_len(&d));
     s32 horz = FX_MUL(m_horz_speed, FX_CosIdx((u16)m_prev_angle.x >> 4));
     m_speed.x = FX_MUL(horz, FX_SinIdx((u16)m_prev_angle.y >> 4));
     m_speed.y = FX_MUL(m_horz_speed, FX_SinIdx((u16)m_prev_angle.x >> 4));
     m_speed.z = FX_MUL(horz, FX_CosIdx((u16)m_prev_angle.y >> 4));
 }
 
-ModelFile g_km3_rift_model_file(ASSET_KM3_RIFT_BMD);
-ModelFile g_km2_susumu_model_file(ASSET_KM2_SUSUMU_BMD);
-ClsnFile g_km3_rift_collision_file(ASSET_KM3_RIFT_KCL);
-ClsnFile g_km2_susumu_collision_file(ASSET_KM2_SUSUMU_KCL);
+ModelFileRef g_km3_rift_model_file(ASSET_KM3_RIFT_BMD);
+ModelFileRef g_km2_susumu_model_file(ASSET_KM2_SUSUMU_BMD);
+CollisionFileRef g_km3_rift_collision_file(ASSET_KM3_RIFT_KCL);
+CollisionFileRef g_km2_susumu_collision_file(ASSET_KM2_SUSUMU_KCL);
 
 state_func g_linelift2_state_funcs[3] = {
     &daLinelift2_c::state_wait,

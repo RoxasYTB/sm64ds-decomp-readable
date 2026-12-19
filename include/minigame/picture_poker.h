@@ -8,7 +8,7 @@ struct dMgCardObj_c {
     ~dMgCardObj_c();
 
     virtual void render();
-    virtual void Update();
+    virtual void refresh_frame();
     virtual s32 get_offscreen_y();
 
     void deal_in(const s32* src);
@@ -16,10 +16,10 @@ struct dMgCardObj_c {
     void set_home(s32 n);
     void fly_off();
 
-    Vector2 m_pos;
-    Vector2 m_target;
-    Vector2 m_step;
-    Vector2 m_home;
+    FxVec2 m_pos;
+    FxVec2 m_target;
+    FxVec2 m_step;
+    FxVec2 m_home;
     s32 m_lift;
     s16 m_fly_delay;
     u8 m_value;
@@ -33,7 +33,7 @@ struct dMgDilarCardObj_c : dMgCardObj_c {
     ~dMgDilarCardObj_c();
 
     virtual void render();
-    virtual void Update();
+    virtual void refresh_frame();
     virtual s32 get_offscreen_y();
 };
 
@@ -68,7 +68,7 @@ struct dScMgCard_c : dScMgSingle3DBase_c {
     static int draw_card_value();
     static void fill_weights(int v);
 
-    Dealer m_dealer;
+    CardDealer m_dealer;
     dMgCardObj_c m_array1[5];
     dMgDilarCardObj_c m_array2[5];
     s16 m_state;

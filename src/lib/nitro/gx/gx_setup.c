@@ -30,8 +30,8 @@
 
 extern int GXi_DmaId;
 
-u16 sIsDispOn = 1;
-extern u16 sDispMode;
+u16 s_disp_on = 1;
+extern u16 s_disp_mode;
 
 void GX_InitGXState(void);
 
@@ -91,16 +91,16 @@ int GX_VBlankIntr(int enable)
 void GX_DispOff(void)
 {
     u32 cnt = REG_DISPCNT;
-    sIsDispOn = 0;
-    sDispMode = (u16)((cnt & DISPCNT_MODE_MASK) >> DISPCNT_MODE_SHIFT);
+    s_disp_on = 0;
+    s_disp_mode = (u16)((cnt & DISPCNT_MODE_MASK) >> DISPCNT_MODE_SHIFT);
     REG_DISPCNT = cnt & ~DISPCNT_MODE_MASK;
 }
 
 void GX_DispOn(void)
 {
-    sIsDispOn = 1;
-    if (sDispMode != 0)
-        REG_DISPCNT = (REG_DISPCNT & ~DISPCNT_MODE_MASK) | ((u32)sDispMode << DISPCNT_MODE_SHIFT);
+    s_disp_on = 1;
+    if (s_disp_mode != 0)
+        REG_DISPCNT = (REG_DISPCNT & ~DISPCNT_MODE_MASK) | ((u32)s_disp_mode << DISPCNT_MODE_SHIFT);
     else
         REG_DISPCNT |= DISPMODE_GRAPHICS << DISPCNT_MODE_SHIFT;
 }
@@ -108,13 +108,13 @@ void GX_DispOn(void)
 void GX_SetGraphicsMode(int disp_mode, int bg_mode, int bg0_as3_d)
 {
     u32 cnt = REG_DISPCNT;
-    sDispMode = (u16)disp_mode;
-    if (sIsDispOn == 0)
+    s_disp_mode = (u16)disp_mode;
+    if (s_disp_on == 0)
         disp_mode = 0;
     cnt &= ~(DISPCNT_BGMODE_MASK | DISPCNT_BG0_3D | DISPCNT_MODE_MASK | DISPCNT_VRAM_MASK);
     REG_DISPCNT = cnt | (disp_mode << DISPCNT_MODE_SHIFT) | bg_mode | (bg0_as3_d << DISPCNT_BG0_3D_SHIFT);
-    if (sDispMode == 0)
-        sIsDispOn = 0;
+    if (s_disp_mode == 0)
+        s_disp_on = 0;
 }
 
 void GXS_SetGraphicsMode(int bg_mode)

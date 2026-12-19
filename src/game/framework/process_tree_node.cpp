@@ -36,7 +36,7 @@ FLiNdBaC::~FLiNdBaC()
 
 namespace ProcessTree {
 struct Thing {
-    fBase_c::SceneNode* head;
+    fBase_c::SceneTreeNode* head;
     fBase_c::process_function callback;
 
     Thing(fBase_c::process_function& p)
@@ -57,10 +57,10 @@ extern fBase_c::process_function g_create_process_function, g_execute_process_fu
 #define LIFECYCLE_CONTINUE 2
 
 ProcessTree::Thing FManagerC::m_connect_manage(g_connect_process_function);
-ProcessList FManagerC::m_create_manage(g_create_process_function);
-ProcessList FManagerC::m_execute_manage(g_execute_process_function);
-ProcessList FManagerC::m_draw_manage(g_draw_process_function);
-ProcessList FManagerC::m_delete_manage(g_delete_process_function);
+ProcessChain FManagerC::m_create_manage(g_create_process_function);
+ProcessChain FManagerC::m_execute_manage(g_execute_process_function);
+ProcessChain FManagerC::m_draw_manage(g_draw_process_function);
+ProcessChain FManagerC::m_delete_manage(g_delete_process_function);
 
 void FManagerC::main_loop()
 {
@@ -77,24 +77,24 @@ void FManagerC::main_loop()
     m_now_loop_proc = NONE;
 }
 
-const char* ProcessList::get_loop_proc_name(int i)
+const char* ProcessChain::get_loop_proc_name(int i)
 {
     return s_loop_proc_names[i];
 }
 
 struct TreeNd {
-    fBase_c::SceneNode* get_tree_next();
+    fBase_c::SceneTreeNode* get_tree_next();
 };
 
 namespace ProcessTree {
 int Thing::run_callbacks()
 {
-    fBase_c::SceneNode* node;
+    fBase_c::SceneTreeNode* node;
     if (callback == 0)
         return 1;
     node = head;
     while (node) {
-        fBase_c::SceneNode* next = ((TreeNd*)node)->get_tree_next();
+        fBase_c::SceneTreeNode* next = ((TreeNd*)node)->get_tree_next();
         (node->owner->*callback)();
         node = next;
     }

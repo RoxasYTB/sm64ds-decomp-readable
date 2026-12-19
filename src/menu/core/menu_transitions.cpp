@@ -11,7 +11,7 @@
 #define TRANSITION_MOSAIC_V_MASK  0xf0
 #define TRANSITION_MOSAIC_V_SHIFT 4
 
-void Ov007Transition::apply_mosaic(int t)
+void MenuTransition::apply_mosaic(int t)
 {
     unsigned char from = fx.mosaic.from;
     unsigned char to = fx.mosaic.to;
@@ -58,7 +58,7 @@ void Ov007Transition::apply_mosaic(int t)
         REG_DB_MOSAIC_BG = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
 }
 
-void Ov007Transition::apply_alpha(int t)
+void MenuTransition::apply_alpha(int t)
 {
     unsigned char c1 = fx.alpha.eva_to;
     unsigned char c0 = fx.alpha.eva_from;
@@ -88,7 +88,7 @@ void Ov007Transition::apply_alpha(int t)
     }
 }
 
-void Ov007Transition::apply_brightness(int t)
+void MenuTransition::apply_brightness(int t)
 {
     int brightness = fx.brightness.to;
     int from = fx.brightness.from;
@@ -108,9 +108,9 @@ void Ov007Transition::apply_brightness(int t)
         G2S_ChangeBlendBrightness(brightness);
 }
 
-Ov007Transition* Ov007Transition::create(void)
+MenuTransition* MenuTransition::create(void)
 {
-    Ov007Transition* tr = (Ov007Transition*)menu_mem_alloc(0, sizeof(Ov007Transition));
+    MenuTransition* tr = (MenuTransition*)menu_mem_alloc(0, sizeof(MenuTransition));
     tr->clear();
     return tr;
 }
@@ -120,7 +120,7 @@ void transition_destroy(void* p)
     menu_mem_free(p);
 }
 
-void Ov007Transition::clear()
+void MenuTransition::clear()
 {
     screens = 0;
     effect = TRANSITION_EFFECT_NONE;
@@ -137,7 +137,7 @@ void Ov007Transition::clear()
     planes = fx.brightness.from;
 }
 
-void Ov007Transition::finish()
+void MenuTransition::finish()
 {
     state = TRANSITION_IDLE;
     t = FX32_CONST(1.0);
@@ -170,12 +170,12 @@ void Ov007Transition::finish()
     }
 }
 
-void Ov007Transition::stop()
+void MenuTransition::stop()
 {
     finish();
 }
 
-void Ov007Transition::Begin()
+void MenuTransition::Begin()
 {
     state = TRANSITION_RUNNING;
     t = 0;
@@ -257,7 +257,7 @@ void Ov007Transition::Begin()
     }
 }
 
-void Ov007Transition::start_forward(int v)
+void MenuTransition::start_forward(int v)
 {
     reversed = 0;
     screens = v;
@@ -265,7 +265,7 @@ void Ov007Transition::start_forward(int v)
     Begin();
 }
 
-void Ov007Transition::start_backward(int v)
+void MenuTransition::start_backward(int v)
 {
     reversed = 1;
     screens = v;
@@ -273,7 +273,7 @@ void Ov007Transition::start_backward(int v)
     Begin();
 }
 
-void Ov007Transition::Update()
+void MenuTransition::refresh_frame()
 {
     int eased = 0;
     void (*on_end)(void);

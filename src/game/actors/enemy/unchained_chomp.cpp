@@ -20,7 +20,7 @@
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 
-namespace cstd {
+namespace CoreLib {
 s16 atan2(s32, s32);
 }
 
@@ -73,19 +73,19 @@ struct ChompPmfSelf {
     ChompState* state;
 };
 
-extern ModelFile g_wanwan2_model_file;
-extern ModelFile g_wanwan2_chain_model_file;
-extern AnimFile g_wanwan2_wait_animation_file;
-extern AnimFile g_wanwan2_attack_animation_file;
+extern ModelFileRef g_wanwan2_model_file;
+extern ModelFileRef g_wanwan2_chain_model_file;
+extern AnimationFileRef g_wanwan2_wait_animation_file;
+extern AnimationFileRef g_wanwan2_attack_animation_file;
 
 struct Vector316;
 struct dCc_c;
 
-void play_bank3_sound_at_position(unsigned int, const Vector3*);
+void play_bank3_sound_at_position(unsigned int, const FxVec3*);
 void load_silver_star_and_number();
 void unload_silver_star_and_number();
 
-extern ModelFile g_star_box_model_file;
+extern ModelFileRef g_star_box_model_file;
 extern ChompState s_wanwan2_walk_state;
 int wanwan2_execute_walk(daWanwan2_c*);
 int wanwan2_enter_walk(daWanwan2_c*);
@@ -99,8 +99,8 @@ daWanwan2_c::~daWanwan2_c()
 
 int daWanwan2_c::probe_floor_below()
 {
-    Vector3 va;
-    Vector3 vb;
+    FxVec3 va;
+    FxVec3 vb;
     int ya, yb;
     dBgCh_Lin line1;
     dBgCh_Lin line2;
@@ -134,7 +134,7 @@ enum Bool {
 
 void daWanwan2_c::check_chomp_contact()
 {
-    Vector3 v;
+    FxVec3 v;
     daPly_c* other;
 
     int flags;
@@ -184,7 +184,7 @@ void daWanwan2_c::check_chomp_contact()
     if (other->m_is_vanish != 0)
         return;
     {
-        Vector3 pos;
+        FxVec3 pos;
         pos.x = this->m_pos.x;
         pos.y = this->m_pos.y;
         pos.z = this->m_pos.z;
@@ -271,8 +271,8 @@ void daWanwan2_c::update_chain_end_actor()
 
 void daWanwan2_c::update_chain()
 {
-    Vector3 in, out, cur, delta, added, v48, v54, v60;
-    Vector3 *pos, *vel, *src;
+    FxVec3 in, out, cur, delta, added, v48, v54, v60;
+    FxVec3 *pos, *vel, *src;
     int* heights;
     int loop;
     int ang_off;
@@ -333,9 +333,9 @@ void daWanwan2_c::update_chain()
         if (val <= *heights)
             val = *heights;
         delta.y = val - src->y;
-        ang = cstd::atan2(delta.x, delta.z);
+        ang = CoreLib::atan2(delta.x, delta.z);
         hlen = vec3_horz_len(&delta);
-        angz = -cstd::atan2(delta.y, hlen);
+        angz = -CoreLib::atan2(delta.y, hlen);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, ang);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, angz);
         MTX_MultVec43(&in, &g_scratch_mtx, &out);
@@ -390,7 +390,7 @@ int daWanwan2_c::set_state(ChompState* p)
 
 void daWanwan2_c::update_body_and_link_matrices()
 {
-    Matrix4x3 identity;
+    Mat4x3 identity;
     int i;
     dExtSimpleModel_c* mdst;
     matrix4_x3_from_rotation_xyz_ext(&m_anm_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
@@ -452,7 +452,7 @@ int daWanwan2_c::behavior()
             m_terminal_velocity = 0;
         }
         md_cc_ac_pos_c.clear();
-        md_cc_ac_pos_c.Update();
+        md_cc_ac_pos_c.refresh_frame();
         return 1;
     }
 
@@ -481,7 +481,7 @@ int daWanwan2_c::behavior()
         short spd = (short)q16;
         closest_player();
 
-        Vector3 v(0, WANWAN2_COIN_LAUNCH_SPEED_Y, 0);
+        FxVec3 v(0, WANWAN2_COIN_LAUNCH_SPEED_Y, 0);
 
         dActor_c* sp = dActor_c::spawn(
                 da_wanwan2_actor_coin, WANWAN2_COIN_SPAWN_BEHAVIOR, m_pos, (const Vector316*)0, m_area_id, -1
@@ -503,9 +503,9 @@ int daWanwan2_c::behavior()
     }
 
     {
-        Vector3 node;
-        Vector3 diff;
-        PathPtr path;
+        FxVec3 node;
+        FxVec3 diff;
+        PathRef path;
         path.from_id(mPathID);
         path.get_node(node, m_path_node_index);
 
@@ -533,7 +533,7 @@ int daWanwan2_c::behavior()
 
         daPly_c* p = closest_player();
         if (p != 0 && p->m_is_vanish == 0) {
-            md_cc_ac_pos_c.Update();
+            md_cc_ac_pos_c.refresh_frame();
         }
         return 1;
     }
@@ -561,16 +561,16 @@ int daWanwan2_c::init_resources()
         mPathID = 0;
 
     {
-        PathPtr path;
+        PathRef path;
         path.from_id(mPathID);
-        m_num_path_nodes = path.NumNodes();
+        m_num_path_nodes = path.count_points();
     }
 
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
 
     {
-        Vector3 offset;
+        FxVec3 offset;
         offset.x = s_contact_body_offset[0];
         offset.y = s_contact_body_offset[1];
         offset.z = s_contact_body_offset[2];
@@ -606,7 +606,7 @@ int daWanwan2_c::init_resources()
     m_coin_timer = WANWAN2_COIN_INTERVAL_FRAMES;
 
     {
-        PathPtr path;
+        PathRef path;
         path.from_id(mPathID);
         m_path_node_index = 1;
         path.get_node(m_pos, m_path_node_index);
@@ -642,10 +642,10 @@ enum DaWanwan2CAssetId {
     ASSET_WANWAN_WAIT_BCA = 0x9c04
 };
 
-ModelFile g_wanwan2_model_file(ASSET_WANWAN_BMD);
-ModelFile g_wanwan2_chain_model_file(ASSET_CHAIN_BMD);
-AnimFile g_wanwan2_wait_animation_file(ASSET_WANWAN_WAIT_BCA);
-AnimFile g_wanwan2_attack_animation_file(ASSET_WANWAN_ATTACK_BCA);
+ModelFileRef g_wanwan2_model_file(ASSET_WANWAN_BMD);
+ModelFileRef g_wanwan2_chain_model_file(ASSET_CHAIN_BMD);
+AnimationFileRef g_wanwan2_wait_animation_file(ASSET_WANWAN_WAIT_BCA);
+AnimationFileRef g_wanwan2_attack_animation_file(ASSET_WANWAN_ATTACK_BCA);
 ChompState s_wanwan2_walk_state = {
     *(chomp_pmf*)&s_walk_enter_pmf,
     *(chomp_pmf*)&s_walk_execute_pmf,

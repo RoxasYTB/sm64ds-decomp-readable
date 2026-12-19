@@ -143,23 +143,23 @@ extern unsigned char s_star_select_character_order[];
 extern unsigned short s_star_select_decimal_divisors[];
 
 extern int g_frame_step;
-extern PadData g_pad_data[];
+extern PadSample g_pad_data[];
 void oam_render10_d_s_star_sel_methods(int, void*, int, int, int, int, int, int, int, int);
 extern s8 g_next_sublevel;
 extern s32 g_global_timer;
 extern u8 g_player_characters[];
 extern signed char g_num_lives;
-extern OamAttr g_star_sel_plate_mark_selected;
-extern OamAttr g_star_sel_plate_mark_unselected;
-extern OamAttr* g_star_sel_plate_numbers[];
-extern OamAttr* g_star_sel_char_sprites[];
-extern OamAttr g_star_sel_bottom_bar_main_course[];
-extern OamAttr g_star_sel_bottom_bar_secret_course[];
+extern OamEntry g_star_sel_plate_mark_selected;
+extern OamEntry g_star_sel_plate_mark_unselected;
+extern OamEntry* g_star_sel_plate_numbers[];
+extern OamEntry* g_star_sel_char_sprites[];
+extern OamEntry g_star_sel_bottom_bar_main_course[];
+extern OamEntry g_star_sel_bottom_bar_secret_course[];
 }
-extern unsigned char NumStars(void);
+extern unsigned char count_stars(void);
 int is_star_collected_in_level(s8 level_id, s32 star_id);
 
-void copy_to_view_mat(const Matrix4x3*);
+void copy_to_view_mat(const Mat4x3*);
 
 dScStarSel_c::~dScStarSel_c()
 { }
@@ -180,7 +180,7 @@ int dScStarSel_c::get_character_slot(unsigned int chr)
         int slot = 0;
         int other;
         for (other = 0; other < STAR_SEL_NUM_STRIP_CHARS; other++) {
-            if (SaveData::is_character_unlocked(other) != 0) {
+            if (SaveImage::is_character_unlocked(other) != 0) {
                 if (other == chr) {
                     return slot;
                 }
@@ -201,7 +201,7 @@ int dScStarSel_c::get_cursor_character()
         int slot = 0;
         int chr = 0;
         for (; chr < STAR_SEL_NUM_STRIP_CHARS; chr++) {
-            if (SaveData::is_character_unlocked(chr) != 0) {
+            if (SaveImage::is_character_unlocked(chr) != 0) {
                 if (slot == m_char_cursor) {
                     return chr;
                 }
@@ -216,7 +216,7 @@ void dScStarSel_c::render_coin_score()
 {
     int x = STAR_SEL_COIN_NUMBER_RIGHT_X;
     int lvl = sublevel_to_level(g_next_sublevel);
-    int coin = SaveData::get_coin_record(lvl);
+    int coin = SaveImage::get_coin_record(lvl);
     calculate_digits(coin);
     int i;
     for (i = STAR_SEL_NUM_DIGITS - 1; i >= 0; i--) {
@@ -241,7 +241,7 @@ void dScStarSel_c::render_star_count()
         y = STAR_SEL_COUNTER_Y;
         x = STAR_SEL_STAR_NUMBER_RIGHT_X;
     }
-    calculate_digits(NumStars());
+    calculate_digits(count_stars());
     {
         int i = STAR_SEL_NUM_DIGITS - 1;
         do {
@@ -331,7 +331,7 @@ void dScStarSel_c::update_character_select()
             return;
         }
         for (i = 0; i < STAR_SEL_NUM_STRIP_CHARS; i++) {
-            if (SaveData::is_character_unlocked(i) != 0) {
+            if (SaveImage::is_character_unlocked(i) != 0) {
                 int ri = g_active_player_slot;
                 if (((unsigned short)((g_touch_info[g_active_player_slot].x - m_char_x[i])
                                       + STAR_SEL_CHAR_TOUCH_HALF_WIDTH))
@@ -416,7 +416,7 @@ s32 dScStarSel_c::render()
     s32 idx;
     dExtSimpleModel_c* plate;
     s32 press_y;
-    Matrix4x3 mtx;
+    Mat4x3 mtx;
 
     render_life_count();
     render_star_count();
@@ -627,7 +627,7 @@ s32 dScStarSel_c::render()
                     if (m_picked_char == i && m_pick_press_timer != 0) {
                         press_y = STAR_SEL_PRESS_DEPTH;
                     }
-                    if (SaveData::is_character_unlocked(i) != 0) {
+                    if (SaveImage::is_character_unlocked(i) != 0) {
                         if (m_anim_mode == STAR_SEL_ANIM_CHARACTER) {
                             if (i == get_cursor_character()) {
                                 if (m_anim_flip == 0) {
@@ -798,7 +798,7 @@ s32 dScStarSel_c::behavior()
                 num = m_plate_count;
                 i = 0;
                 if (num > 0) {
-                    TouchInfo* touch = &g_touch_info[idx];
+                    TouchSample* touch = &g_touch_info[idx];
                     tx = touch->x;
                     do {
                         if ((u8)(tx - m_plate_x[i] + 8) < 16 && g_touch_info[idx].y < 40
@@ -854,7 +854,7 @@ s32 dScStarSel_c::behavior()
             }
             if (m_selected_plate != cur) {
                 m_selected_plate = cur;
-                Message::display_star_name_for_star_select((s16)cur);
+                DialogMessage::display_star_name_for_star_select((s16)cur);
                 m_plate_press_timer = g_frame_step * STAR_SEL_PRESS_FRAMES;
             }
             if (m_anim_mode == STAR_SEL_ANIM_NONE) {
@@ -974,7 +974,7 @@ s32 dScStarSel_c::behavior()
 s32 dScStarSel_c::cleanup_resources()
 {
     clean_common_model_data_arr();
-    Sound::unset_player_voice_group();
+    Audio::unset_player_voice_group();
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     return 1;
 }
@@ -1049,13 +1049,13 @@ s32 dScStarSel_c::init_resources()
     load_text_narcs();
     load_archive(ARCHIVE_AR0);
     enable3_d_engines();
-    Sound::load_initial_group(STAR_SEL_SOUND_GROUP);
+    Audio::load_initial_group(STAR_SEL_SOUND_GROUP);
     if (g_next_sublevel == SUBLEVEL_KOOPA1_BOSS || g_next_sublevel == SUBLEVEL_KOOPA2_BOSS
         || g_next_sublevel == SUBLEVEL_KOOPA3_BOSS) {
-        Sound::load_and_set_music_layer1(NCS_BGM_KUPPAMSG);
+        Audio::load_and_set_music_layer1(NCS_BGM_KUPPAMSG);
         sound_play_bank3_2_d(NCS_SE_SCT_KPP_MESSAGE_MUTE);
     } else {
-        Sound::load_and_set_music_layer1(NCS_BGM_START);
+        Audio::load_and_set_music_layer1(NCS_BGM_START);
     }
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     ::initialise3_d_graphics(0);
@@ -1280,9 +1280,9 @@ s32 dScStarSel_c::init_resources()
     }
 
     if (sublevel_to_level(g_next_sublevel) <= COURSE_EX_WARIO) {
-        Message::display_course_name_for_star_select((s16)sublevel_to_level(g_next_sublevel));
+        DialogMessage::display_course_name_for_star_select((s16)sublevel_to_level(g_next_sublevel));
         if (sublevel_to_level(g_next_sublevel) <= COURSE_RAINBOW_CRUISE) {
-            Message::display_star_name_for_star_select(m_selected_plate);
+            DialogMessage::display_star_name_for_star_select(m_selected_plate);
         }
         set_bg3_offset(0, -STAR_SEL_BG_SCROLL_Y);
     } else {
@@ -1292,7 +1292,7 @@ s32 dScStarSel_c::init_resources()
     chr = 0;
     m_strip_mode = 0;
     do {
-        if (SaveData::is_character_unlocked(chr) != 0) {
+        if (SaveImage::is_character_unlocked(chr) != 0) {
             m_strip_mode++;
         }
         chr += 1;
@@ -1318,7 +1318,7 @@ s32 dScStarSel_c::init_resources()
             if (row > 0) {
                 y_step = &s_star_select_char_y_step[step_idx];
                 do {
-                    if (SaveData::is_character_unlocked(next_chr) != 0) {
+                    if (SaveImage::is_character_unlocked(next_chr) != 0) {
                         m_char_x[next_chr] = char_x;
                         m_char_y[next_chr] = char_y;
                         m_char_sprite[next_chr] = char_sprite;

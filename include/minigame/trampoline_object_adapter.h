@@ -8,13 +8,13 @@ struct dMgTrmpObjAdapter_c {
     ~dMgTrmpObjAdapter_c()
     { }
 
-    virtual Vector3* get_pos() = 0;
-    virtual Vector3* get_prev_pos() = 0;
-    virtual Vector3* get_velocity() = 0;
+    virtual FxVec3* get_pos() = 0;
+    virtual FxVec3* get_prev_pos() = 0;
+    virtual FxVec3* get_velocity() = 0;
     virtual int is_active() = 0;
     virtual void clear();
 
-    Vector3 m_contact_normal;
+    FxVec3 m_contact_normal;
     s32 m_contact_offset;
     s32 m_contact_half_width;
     u16 m_contact;

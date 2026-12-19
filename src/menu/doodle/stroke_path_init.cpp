@@ -1,7 +1,7 @@
 #include "menu/doodle/stroke_path.h"
 #include "menu/doodle/doodle.h"
 
-void stroke_path_init(Ov007StrokePath* path)
+void stroke_path_init(MenuStrokePath* path)
 {
     path->representation = 0;
     path->flags = 0;

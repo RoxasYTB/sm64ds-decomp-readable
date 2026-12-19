@@ -1,7 +1,7 @@
 #include "menu/doodle/stroke_path.h"
 #include "menu/doodle/doodle.h"
 
-void stroke_path_update_segments(Ov007StrokePath* path)
+void stroke_path_update_segments(MenuStrokePath* path)
 {
     int i;
     switch (path->representation) {

@@ -3,20 +3,20 @@
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/vector2_s16.h"
 
-Short2 g_short2_zero(0, 0);
-Short2 g_short2_one(1, 1);
+ShortVec2 g_short2_zero(0, 0);
+ShortVec2 g_short2_one(1, 1);
 
-void Short2::set_diff(const short* a, const short* b)
+void ShortVec2::set_diff(const short* a, const short* b)
 {
     int ax = a[0], bx = b[0], ay = a[1], by = b[1];
     x = ax - bx;
     y = ay - by;
 }
 
-int approach_linear(Vector3& dst, const Vector3& target, int step)
+int approach_linear(FxVec3& dst, const FxVec3& target, int step)
 {
-    Vector3 diff;
-    Vector3 scaled;
+    FxVec3 diff;
+    FxVec3 scaled;
     if (step != 0) {
         vec3_sub(&diff, &dst, &target);
         int len = VEC_Mag(&diff);
@@ -32,10 +32,10 @@ int approach_linear(Vector3& dst, const Vector3& target, int step)
     return 0;
 }
 
-int vec3_approach_horz(Vector3* out, Vector3* a, int max_step)
+int vec3_approach_horz(FxVec3* out, FxVec3* a, int max_step)
 {
-    Vector3 diff;
-    Vector3 scaled;
+    FxVec3 diff;
+    FxVec3 scaled;
     int len;
     vec3_sub(&diff, out, a);
     diff.y = 0;

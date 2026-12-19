@@ -11,7 +11,7 @@
 #include "engine/collision/hitbox_actor_position.h"
 
 struct daHanachan_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         void (daHanachan_c::*m_init)();
         void (daHanachan_c::*m_main)();
         const char* m_name;
@@ -20,9 +20,9 @@ struct daHanachan_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_models[5];
     dExtAnmMaterial_c m_material_changers[5];
     dExtAnmTexPat_c m_texture_sequences[5];
-    Vector3 m_segment_pos[5];
-    Vector3 m_segment_scale[5];
-    Vector3s m_segment_rot[5];
+    FxVec3 m_segment_pos[5];
+    FxVec3 m_segment_scale[5];
+    ShortVec3 m_segment_rot[5];
     u8 pad_462[0x2];
     s32 m_segment_spacing[5];
     dCcAcPos_c md_cc_cs1[5];
@@ -34,7 +34,7 @@ struct daHanachan_c : dEnemyBase_c {
 
     s32 m_state;
     daPly_c* m_player;
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     s16 m_target_angle_y;
     u8 m_state_timer;
     u8 m_health;

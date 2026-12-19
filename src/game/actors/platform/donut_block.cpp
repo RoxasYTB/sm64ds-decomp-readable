@@ -17,8 +17,8 @@ enum DaObjRcTikuwaCActorId {
     ACTOR_PLAYER = 191,
 };
 
-extern ModelFile g_rc_tikuwa_model_file;
-extern ClsnFile g_rc_tikuwa_collision_file;
+extern ModelFileRef g_rc_tikuwa_model_file;
+extern CollisionFileRef g_rc_tikuwa_collision_file;
 
 extern CLPSBlock s_obj_rc_tikuwa_clps;
 
@@ -106,7 +106,7 @@ s32 daObjRc_Tikuwa_c::init_resources()
     KCLFile* kcl = dBgW_Kc::load_file(g_rc_tikuwa_collision_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_rc_tikuwa_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
-    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback((::on_stood_upon)&on_stood_upon);
     m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);
     m_terminal_velocity = -FX32_CONST(30);
     m_vert_accel = TIKUWA_GRAVITY;
@@ -123,7 +123,7 @@ void daObjRc_Tikuwa_c::on_stood_on(dActor_c* other)
         m_had_clsn = 1;
 }
 
-void daObjRc_Tikuwa_c::StoodOnCallback(void* collider, daObjRc_Tikuwa_c* self, dActor_c* other)
+void daObjRc_Tikuwa_c::on_stood_upon(void* collider, daObjRc_Tikuwa_c* self, dActor_c* other)
 {
     self->on_stood_on(other);
 }
@@ -133,8 +133,8 @@ daObjRc_Tikuwa_c* da_obj_rc_tikuwa_c_class_init()
     return new daObjRc_Tikuwa_c;
 }
 
-ModelFile g_rc_tikuwa_model_file(ASSET_RC_TIKUWA_BMD);
-ClsnFile g_rc_tikuwa_collision_file(ASSET_RC_TIKUWA_KCL);
+ModelFileRef g_rc_tikuwa_model_file(ASSET_RC_TIKUWA_BMD);
+CollisionFileRef g_rc_tikuwa_collision_file(ASSET_RC_TIKUWA_KCL);
 
 extern "C" SpawnInfo<daObjRc_Tikuwa_c> g_profile_rc_tikuwa = {
     da_obj_rc_tikuwa_c_class_init, 126, 256, 0x02000006, 0x0004b000, 0x001f4000, 0x01f40000, 0x00320000

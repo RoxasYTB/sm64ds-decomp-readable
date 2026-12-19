@@ -4,15 +4,15 @@
 #include "minigame/minigame_presenter.h"
 #include "engine/math/vector_2d.h"
 
-struct OamAttr;
+struct OamEntry;
 
-struct CupFx {
-    CupFx();
-    ~CupFx();
+struct CupShuffleFx {
+    CupShuffleFx();
+    ~CupShuffleFx();
 
     void move(int dx, int dy);
-    void Draw();
-    void Update();
+    void draw_self();
+    void refresh_frame();
     void init(int kind, int x, int y, s8 cup);
 
     s32 x;
@@ -28,7 +28,7 @@ struct CupFx {
     s8 cup;
 };
 
-typedef char CupFxSizeMustBe0x18[sizeof(CupFx) == 0x18 ? 1 : -1];
+typedef char CupFxSizeMustBe0x18[sizeof(CupShuffleFx) == 0x18 ? 1 : -1];
 
 struct dScMgCup_c : dScMgSingle3DBase_c {
     dScMgCup_c();
@@ -39,9 +39,9 @@ struct dScMgCup_c : dScMgSingle3DBase_c {
     void state_shuffle();
     void state_wait_for_input();
     void state_select();
-    void StateResult();
+    void run_result();
     void state_finish();
-    void StateIdle();
+    void run_idle();
     s32 init_resources();
     virtual void start_round(int arg);
     virtual void on_new_record();
@@ -49,15 +49,15 @@ struct dScMgCup_c : dScMgSingle3DBase_c {
     s32 render();
 
     void play_anim_sound(int anim, int frame, int cup);
-    void draw_oam_list(OamAttr* list, int x, int y, int scale, int content);
+    void draw_oam_list(OamEntry* list, int x, int y, int scale, int content);
     void update_anim(int cup);
     void setup_swap();
 
-    Presenter m_model;
+    MinigamePresenter m_model;
     u8 pad_50e4[4];
-    CupFx m_fx[0x20];
-    Vector2 m_cup[3];
-    Vector2 m_mid;
+    CupShuffleFx m_fx[0x20];
+    FxVec2 m_cup[3];
+    FxVec2 m_mid;
     s32 m_half_x;
     s32 m_cup_scale[3];
     s32 m_state;

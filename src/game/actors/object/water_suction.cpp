@@ -7,12 +7,12 @@ extern daWater_Suikomi_c::state_fn s_suikomi_init_state0_pmf;
 extern daWater_Suikomi_c::state_fn s_suikomi_state0_pmf;
 
 struct SuikomiStateTable {
-    daWater_Suikomi_c::State state;
+    daWater_Suikomi_c::MachineState state;
     u8 tail_fill[0x18];
 };
 extern SuikomiStateTable s_suikomi_state;
 
-extern Vector3 s_suikomi_collider_offset;
+extern FxVec3 s_suikomi_collider_offset;
 #define WATER_SUIKOMI_UNUSED_PARAM_MASK 0xff
 
 #pragma defer_codegen off
@@ -41,10 +41,10 @@ int daWater_Suikomi_c::init_state0()
     return 1;
 }
 
-int daWater_Suikomi_c::set_state(State* state)
+int daWater_Suikomi_c::set_state(MachineState* state)
 {
     m_state = state;
-    State* s = m_state;
+    MachineState* s = m_state;
     if (s->m_init == 0)
         return 1;
     return (this->*(s->m_init))();
@@ -69,7 +69,7 @@ int daWater_Suikomi_c::render()
 int daWater_Suikomi_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
-    State* s = m_state;
+    MachineState* s = m_state;
     if (s->m_main != 0) {
         (this->*(s->m_main))();
     }
@@ -79,13 +79,13 @@ int daWater_Suikomi_c::behavior()
     m_angle.z = m_prev_angle.z;
     empty_suikomi_step();
     md_cc_ac_pos_c.clear();
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     return 1;
 }
 
 int daWater_Suikomi_c::init_resources()
 {
-    Vector3 vec;
+    FxVec3 vec;
     m_unused_param = param1 & WATER_SUIKOMI_UNUSED_PARAM_MASK;
     vec = s_suikomi_collider_offset;
     md_cc_ac_pos_c.init(
@@ -111,7 +111,7 @@ SuikomiStateTable s_suikomi_state = {
 };
 
 #pragma cplusplus off
-Vector3 s_suikomi_collider_offset;
+FxVec3 s_suikomi_collider_offset;
 #pragma cplusplus on
 
 extern "C" SpawnInfo<daWater_Suikomi_c> g_profile_water_suikomi = {

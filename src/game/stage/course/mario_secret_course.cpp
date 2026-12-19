@@ -13,40 +13,40 @@ enum {
 
 extern const u16 s_ex_m_map_area0_tex_anim_rotations[1];
 extern const fx32 s_ex_m_map_area0_tex_anim_scales[1];
-extern const BTAMaterialRecord s_ex_m_map_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_ex_m_map_area0_tex_anim_materials[1];
 extern const fx32 s_ex_m_map_area0_tex_anim_translations[182];
 extern u16 s_ex_m_map_minimap_tiles[1];
-extern FogEntry s_ex_m_map_fog[1];
-extern ObjTable s_ex_m_map_obj_table;
-extern ObjTable s_ex_m_map_area0_obj_table;
+extern CourseFogEntry s_ex_m_map_fog[1];
+extern CourseObjectList s_ex_m_map_obj_table;
+extern CourseObjectList s_ex_m_map_area0_obj_table;
 extern char s_ex_m_map_area0_tex_anim_material_name[8];
-extern Area s_ex_m_map_areas[1];
-extern ExitEntry s_ex_m_map_exits[1];
-extern ObjSubTable s_ex_m_map_area0_obj_sub_tables[2];
+extern CourseArea s_ex_m_map_areas[1];
+extern CourseExitEntry s_ex_m_map_exits[1];
+extern CourseObjectSubList s_ex_m_map_area0_obj_sub_tables[2];
 extern BTAFile s_ex_m_map_area0_tex_anim;
-extern LevelRec s_ex_m_map_level_info;
-extern StandardEntry s_ex_m_map_entrances[2];
-extern struct PathDef s_ex_m_map_paths[8];
-extern ObjSubTable s_ex_m_map_obj_sub_tables[7];
-extern ViewEntry s_ex_m_map_views[4];
-extern PathNode s_ex_m_map_path_nodes[16];
-extern SimpleEntry s_ex_m_map_area0_simple_objects[16];
+extern CourseRecord s_ex_m_map_level_info;
+extern CourseObject s_ex_m_map_entrances[2];
+extern struct PathInfo s_ex_m_map_paths[8];
+extern CourseObjectSubList s_ex_m_map_obj_sub_tables[7];
+extern CourseViewEntry s_ex_m_map_views[4];
+extern PathPoint s_ex_m_map_path_nodes[16];
+extern CourseSimpleObject s_ex_m_map_area0_simple_objects[16];
 extern CLPSBlock192 s_ex_m_map_clps;
-extern StandardEntry s_ex_m_map_area0_objects[89];
+extern CourseObject s_ex_m_map_area0_objects[89];
 
 u16 s_ex_m_map_minimap_tiles[1] = { 0x0732 };
 const u16 s_ex_m_map_area0_tex_anim_rotations[1] = { 0x0000 };
 const fx32 s_ex_m_map_area0_tex_anim_scales[1] = { 0x00001000 };
 char s_ex_m_map_area0_tex_anim_material_name[8] = "gas_mat";
-FogEntry s_ex_m_map_fog[1] = { { 0x01, { 0xaf, 0xaf, 0xaf }, 0x9470, 0xc350 } };
-ObjTable s_ex_m_map_obj_table = { 0x0007, { 0x00, 0x00 }, &s_ex_m_map_obj_sub_tables[0] };
-ObjTable s_ex_m_map_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_m_map_area0_obj_sub_tables[0] };
-Area s_ex_m_map_areas[1] = {
-    { (struct ObjTable*)&s_ex_m_map_area0_obj_table, &s_ex_m_map_area0_tex_anim, 0x00, { 0x00, 0x10, 0x27 } }
+CourseFogEntry s_ex_m_map_fog[1] = { { 0x01, { 0xaf, 0xaf, 0xaf }, 0x9470, 0xc350 } };
+CourseObjectList s_ex_m_map_obj_table = { 0x0007, { 0x00, 0x00 }, &s_ex_m_map_obj_sub_tables[0] };
+CourseObjectList s_ex_m_map_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_ex_m_map_area0_obj_sub_tables[0] };
+CourseArea s_ex_m_map_areas[1] = {
+    { (struct CourseObjectList*)&s_ex_m_map_area0_obj_table, &s_ex_m_map_area0_tex_anim, 0x00, { 0x00, 0x10, 0x27 } }
 };
-ExitEntry s_ex_m_map_exits[1]
+CourseExitEntry s_ex_m_map_exits[1]
         = { { 0x0f6e, 0x1acd, (s16)0xebe2, (s16)0xc000, 0x0000, { SUBLEVEL_EX_MARIO, 0x00, 0x01, 0x55 } } };
-ObjSubTable s_ex_m_map_area0_obj_sub_tables[2] = {
+CourseObjectSubList s_ex_m_map_area0_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 89, { 0, 0 }, &s_ex_m_map_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 16, { 0, 0 }, &s_ex_m_map_area0_simple_objects[0] },
 };
@@ -57,8 +57,8 @@ BTAFile s_ex_m_map_area0_tex_anim = { 0x00b5,
                                       (fx32*)&s_ex_m_map_area0_tex_anim_translations[0],
                                       0x0001,
                                       0,
-                                      (BTAMaterialRecord*)&s_ex_m_map_area0_tex_anim_materials[0] };
-const BTAMaterialRecord s_ex_m_map_area0_tex_anim_materials[1]
+                                      (BtaMaterialRecord*)&s_ex_m_map_area0_tex_anim_materials[0] };
+const BtaMaterialRecord s_ex_m_map_area0_tex_anim_materials[1]
         = { { 0xffff,
               0x0000,
               (char*)&s_ex_m_map_area0_tex_anim_material_name[0],
@@ -67,28 +67,28 @@ const BTAMaterialRecord s_ex_m_map_area0_tex_anim_materials[1]
               { 0x0001, 0x0000 },
               { 0x0001, 0x0000 },
               { 0x00b5, 0x0001 } } };
-LevelRec s_ex_m_map_level_info = { (struct CLPSBlock*)&s_ex_m_map_clps,
-                                   (struct ObjTable*)&s_ex_m_map_obj_table,
+CourseRecord s_ex_m_map_level_info = { (struct CLPSBlock*)&s_ex_m_map_clps,
+                                   (struct CourseObjectList*)&s_ex_m_map_obj_table,
                                    ASSET_EX_M_MAP_ALL_BMD,
                                    ASSET_EX_M_MAP_KCL,
                                    ASSET_EX_M_MAP_ICG_BIN,
                                    ASSET_EX_M_MAP_ICL_BIN,
-                                   (struct Area*)&s_ex_m_map_areas[0],
+                                   (struct CourseArea*)&s_ex_m_map_areas[0],
                                    0x01,
                                    0x00,
                                    0x0640,
                                    0x0000009f };
-StandardEntry s_ex_m_map_entrances[2] = {
+CourseObject s_ex_m_map_entrances[2] = {
     { 0x0000, (s16)0xf128, 0x1a2c, 0x1d4c, 0x0000, (s16)0x8000, 0x0000, 0x0500 },
     { 0x0000, 0x0f6e, 0x1c52, (s16)0xeab6, 0x0000, (s16)0xc000, 0x0000, 0x0418 },
 };
-struct PathDef s_ex_m_map_paths[8] = {
+struct PathInfo s_ex_m_map_paths[8] = {
     { 0x0000, 0x02, 0xff, 0xff, 0x7f }, { 0x0002, 0x02, 0xff, 0xff, 0x7f },
     { 0x0004, 0x02, 0xff, 0xff, 0x7f }, { 0x0006, 0x02, 0xff, 0xff, 0x7f },
     { 0x0008, 0x02, 0xff, 0xff, 0x7f }, { 0x000a, 0x02, 0xff, 0xff, 0x7f },
     { 0x000c, 0x02, 0xff, 0xff, 0x7f }, { 0x000e, 0x02, 0xff, 0xff, 0x7f },
 };
-ObjSubTable s_ex_m_map_obj_sub_tables[7] = {
+CourseObjectSubList s_ex_m_map_obj_sub_tables[7] = {
     { LVL_OBJ_PATH_NODE, 16, { 0, 0 }, &s_ex_m_map_path_nodes[0] },
     { LVL_OBJ_PATH, 8, { 0, 0 }, &s_ex_m_map_paths[0] },
     { LVL_OBJ_VIEW, 4, { 0, 0 }, &s_ex_m_map_views[0] },
@@ -97,13 +97,13 @@ ObjSubTable s_ex_m_map_obj_sub_tables[7] = {
     { LVL_OBJ_FOG, 1, { 0, 0 }, &s_ex_m_map_fog[0] },
     { LVL_OBJ_EXIT, 1, { 0, 0 }, &s_ex_m_map_exits[0] },
 };
-ViewEntry s_ex_m_map_views[4] = {
+CourseViewEntry s_ex_m_map_views[4] = {
     { 0x02, 0xff, (s16)0xf128, 0x1674, 0x203a, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
     { 0x02, 0xff, 0x0032, 0x13cd, 0x17d4, { 0x00, 0x00 }, 0x4000, 0x0000 },
     { 0x07, 0xff, 0x05c6, 0x14ab, (s16)0xded0, { 0x00, 0x00 }, 0x0000, 0x0000 },
     { 0x02, 0xff, 0x0af0, 0x1e78, (s16)0xecaa, { 0x00, 0x00 }, 0x5555, 0x0000 },
 };
-PathNode s_ex_m_map_path_nodes[16] = {
+PathPoint s_ex_m_map_path_nodes[16] = {
     { (s16)0xf830, 0x0fa0, 0x0000 },      { (s16)0xfb50, 0x0fa0, 0x0000 },
     { (s16)0xf830, 0x0fa0, 0x0258 },      { (s16)0xfb50, 0x0fa0, 0x0258 },
     { (s16)0xf830, 0x0fa0, (s16)0xfb50 }, { (s16)0xfb50, 0x0fa0, (s16)0xfb50 },
@@ -113,7 +113,7 @@ PathNode s_ex_m_map_path_nodes[16] = {
     { (s16)0xec78, 0x0fa0, (s16)0xf1f0 }, { (s16)0xe962, 0x0fa0, (s16)0xf1f0 },
     { (s16)0xe962, 0x0fa0, (s16)0xf380 }, { (s16)0xe64c, 0x0fa0, (s16)0xf380 },
 };
-SimpleEntry s_ex_m_map_area0_simple_objects[16] = {
+CourseSimpleObject s_ex_m_map_area0_simple_objects[16] = {
     { 0x2226, (s16)0xe34a, 0x1004, (s16)0xf380 }, { 0x2226, 0x0898, 0x1388, 0x0a8c },
     { 0x2226, (s16)0xf380, 0x1068, (s16)0xf9f2 }, { 0x2226, 0x0320, 0x157c, (s16)0xe6ce },
     { 0x2226, 0x0af0, 0x1c52, 0x0a28 },           { 0x2226, 0x0190, 0x1162, (s16)0xfce0 },
@@ -176,7 +176,7 @@ const fx32 s_ex_m_map_area0_tex_anim_translations[182] = {
     0x00000ed8, 0x00000eef, 0x00000f06, 0x00000f1c, 0x00000f33, 0x00000f4a, 0x00000f61, 0x00000f77,
     0x00000f8e, 0x00000fa5, 0x00000fbc, 0x00000fd2, 0x00000fe9, 0x00001000,
 };
-StandardEntry s_ex_m_map_area0_objects[89] = {
+CourseObject s_ex_m_map_area0_objects[89] = {
     { 0x000f, (s16)0xf92a, 0x0fa0, (s16)0xf7fe, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000f, (s16)0xf830, 0x0fa0, 0x012c, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000f, (s16)0xee6c, 0x0fa0, (s16)0xf448, 0x0000, 0x0000, 0x0000, 0xffff },

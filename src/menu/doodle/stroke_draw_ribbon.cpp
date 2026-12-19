@@ -21,7 +21,7 @@ void stroke_draw_ribbon(int count, VecFx32* points, int half_width, int last_fra
     VecFx32* prev;
     int remaining_fraction;
     VecFx32 end_point;
-    Matrix3x3 mtx;
+    Mat3x3 mtx;
     VecFx32* pos;
 
     width = (s16)half_width;

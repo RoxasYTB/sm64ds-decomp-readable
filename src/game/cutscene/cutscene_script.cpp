@@ -91,7 +91,7 @@ extern dFdBrightness_c* g_scene_fader;
 extern u8 g_main_screen_layers;
 extern u8 g_msg_script_close_request;
 extern s8 g_next_sublevel;
-extern PadData g_pad_data[];
+extern PadSample g_pad_data[];
 extern dCamera_c* g_camera;
 extern int g_waterfall_sounds_disabled[];
 
@@ -106,194 +106,194 @@ u8 s_cutscene_dance_default[] = {
     KS_CAMERA, KS_S16(0), KS_S16(9999), 0x14,       0x58, 0x02, 0x4c, 0x00, 0x10, 0x10, 0x00, 0x00, 0x00,
     13,        KS_CAMERA, KS_S16(30),   KS_S16(30), 0x18, 0x00, 0x02, 0x28, 0x00, 0x00, 0x80, 0
 };
-CutsceneSplinePoint s_ending_mario_to_peach_focus_points[] = {
+CameraSplinePoint s_ending_mario_to_peach_focus_points[] = {
     { 0, 50, -37, 1020, 668 }, { 1, 20, -36, 1012, 670 }, { 2, 20, -24, 1006, 785 },
     { 3, 20, 28, 1002, 776 },  { 4, 24, 45, 1013, 738 },  { -1, 0, 56, 1071, 754 },
 };
-CutsceneSpline s_ending_mario_to_peach_focus = { 6, s_ending_mario_to_peach_focus_points };
-CutsceneSplinePoint s_thi_wiggler_credits_spline_focus_points[] = {
+CameraSpline s_ending_mario_to_peach_focus = { 6, s_ending_mario_to_peach_focus_points };
+CameraSplinePoint s_thi_wiggler_credits_spline_focus_points[] = {
     { 1, 50, -1053, 2512, -928 }, { 2, 50, -1234, 2377, -114 }, { 0, 50, -758, 2147, 1054 },
     { 0, 0, -758, 2147, 1054 },   { 0, 0, -758, 2147, 1054 },   { -1, 0, -758, 2147, 1054 },
 };
-CutsceneSpline s_thi_wiggler_credits_spline_focus = { 6, s_thi_wiggler_credits_spline_focus_points };
-CutsceneSplinePoint s_ending_mario_to_peach_pos_points[] = {
+CameraSpline s_thi_wiggler_credits_spline_focus = { 6, s_thi_wiggler_credits_spline_focus_points };
+CameraSplinePoint s_ending_mario_to_peach_pos_points[] = {
     { 0, 0, -130, 1111, 185 }, { 1, 0, -131, 1052, 180 }, { 2, 0, -271, 1008, 349 },
     { 3, 0, -439, 1043, 602 }, { 4, 0, -433, 1040, 880 }, { -1, 0, -465, 1062, 811 },
 };
-CutsceneSpline s_ending_mario_to_peach_pos = { 6, s_ending_mario_to_peach_pos_points };
-CutsceneSplinePoint s_thi_wiggler_credits_spline_positions_points[] = {
+CameraSpline s_ending_mario_to_peach_pos = { 6, s_ending_mario_to_peach_pos_points };
+CameraSplinePoint s_thi_wiggler_credits_spline_positions_points[] = {
     { 1, 0, -1411, 2474, -1276 }, { 2, 0, -1606, 2479, -434 }, { 0, 0, -1170, 2122, 1337 },
     { 0, 0, -1170, 2122, 1337 },  { 0, 0, -1170, 2122, 1337 }, { -1, 0, -1170, 2122, 1337 },
 };
-CutsceneSpline s_thi_wiggler_credits_spline_positions = { 6, s_thi_wiggler_credits_spline_positions_points };
-CutsceneSplinePoint s_ccm_outside_credits_spline_focus_points[] = {
+CameraSpline s_thi_wiggler_credits_spline_positions = { 6, s_thi_wiggler_credits_spline_positions_points };
+CameraSplinePoint s_ccm_outside_credits_spline_focus_points[] = {
     { 1, 50, 1003, -1480, 5170 },  { 2, 50, -2050, -1600, 4248 }, { 3, 50, -3957, -1401, 3426 },
     { 0, 50, -4730, -1215, 1795 }, { 0, 0, -4730, -1215, 1795 },  { 0, 0, -4730, -1215, 1795 },
     { -1, 0, -4730, -1215, 1795 },
 };
-CutsceneSpline s_ccm_outside_credits_spline_focus = { 7, s_ccm_outside_credits_spline_focus_points };
-CutsceneSplinePoint s_bbh_credits_spline_positions_points[] = {
+CameraSpline s_ccm_outside_credits_spline_focus = { 7, s_ccm_outside_credits_spline_focus_points };
+CameraSplinePoint s_bbh_credits_spline_positions_points[] = {
     { 1, 0, 1088, 341, 2447 },   { 2, 0, 1338, 610, 2808 },  { 3, 0, 2267, 1612, 2966 },
     { 0, 0, 2296, 1913, 2990 },  { 0, 0, 2296, 1913, 2990 }, { 0, 0, 2296, 1913, 2990 },
     { -1, 0, 2296, 1913, 2990 },
 };
-CutsceneSpline s_bbh_credits_spline_positions = { 7, s_bbh_credits_spline_positions_points };
-CutsceneSplinePoint s_ccm_outside_credits_spline_positions_points[] = {
+CameraSpline s_bbh_credits_spline_positions = { 7, s_bbh_credits_spline_positions_points };
+CameraSplinePoint s_ccm_outside_credits_spline_positions_points[] = {
     { 1, 0, 1452, -1390, 5307 },   { 2, 0, -1588, -1537, 4406 }, { 3, 0, -3852, -1448, 3913 },
     { 0, 0, -5199, -1366, 1886 },  { 0, 0, -5199, -1366, 1886 }, { 0, 0, -5199, -1366, 1886 },
     { -1, 0, -5199, -1366, 1886 },
 };
-CutsceneSpline s_ccm_outside_credits_spline_positions = { 7, s_ccm_outside_credits_spline_positions_points };
-CutsceneSplinePoint s_sl_credits_spline_focus_points[] = {
+CameraSpline s_ccm_outside_credits_spline_positions = { 7, s_ccm_outside_credits_spline_positions_points };
+CameraSplinePoint s_sl_credits_spline_focus_points[] = {
     { 0, 50, 875, 6411, 5763 }, { 0, 50, 1659, 4951, 3313 }, { 0, 50, 2630, 3565, 1215 },
     { 0, 50, 2417, 4056, 639 }, { 0, 0, 2417, 4056, 639 },   { 0, 0, 2417, 4056, 639 },
     { -1, 0, 2417, 4056, 639 },
 };
-CutsceneSpline s_sl_credits_spline_focus = { 7, s_sl_credits_spline_focus_points };
-CutsceneSplinePoint s_sl_credits_spline_positions_points[] = {
+CameraSpline s_sl_credits_spline_focus = { 7, s_sl_credits_spline_focus_points };
+CameraSplinePoint s_sl_credits_spline_positions_points[] = {
     { 0, 0, 939, 6654, 6196 },  { 0, 0, 1873, 5160, 3714 }, { 0, 0, 3120, 3564, 1314 },
     { 0, 0, 2881, 4231, 573 },  { 0, 0, 2881, 4231, 573 },  { 0, 0, 2881, 4231, 573 },
     { -1, 0, 2881, 4231, 573 },
 };
-CutsceneSpline s_sl_credits_spline_positions = { 7, s_sl_credits_spline_positions_points };
-CutsceneSplinePoint s_wdw_credits_spline_focus_points[] = {
+CameraSpline s_sl_credits_spline_positions = { 7, s_sl_credits_spline_positions_points };
+CameraSplinePoint s_wdw_credits_spline_focus_points[] = {
     { 0, 50, 3637, 2460, 3294 },  { 0, 50, 1984, 2067, 918 },  { 0, 50, 1941, 2255, -261 },
     { 0, 50, 1779, 2587, -1158 }, { 0, 0, 1779, 2587, -1158 }, { 0, 0, 1779, 2587, -1158 },
     { -1, 0, 1779, 2587, -1158 },
 };
-CutsceneSpline s_wdw_credits_spline_focus = { 7, s_wdw_credits_spline_focus_points };
-CutsceneSplinePoint s_wdw_credits_spline_positions_points[] = {
+CameraSpline s_wdw_credits_spline_focus = { 7, s_wdw_credits_spline_focus_points };
+CameraSplinePoint s_wdw_credits_spline_positions_points[] = {
     { 0, 0, 3927, 2573, 3685 },  { 0, 0, 2389, 2054, 1210 }, { 0, 0, 2309, 2069, 22 },
     { 0, 0, 2122, 2271, -979 },  { 0, 0, 2122, 2271, -979 }, { 0, 0, 2122, 2271, -979 },
     { -1, 0, 2122, 2271, -979 },
 };
-CutsceneSpline s_wdw_credits_spline_positions = { 7, s_wdw_credits_spline_positions_points };
-CutsceneSplinePoint s_ttc_credits_spline_focus_points[] = {
+CameraSpline s_wdw_credits_spline_positions = { 7, s_wdw_credits_spline_positions_points };
+CameraSplinePoint s_ttc_credits_spline_focus_points[] = {
     { 1, 50, -1554, 742, -1063 }, { 2, 50, -1245, 571, -1102 }, { 3, 50, -1220, 603, -1151 },
     { 0, 50, -1412, 520, -1053 }, { 0, 0, -1412, 520, -1053 },  { 0, 0, -1412, 520, -1053 },
     { -1, 0, -1412, 520, -1053 },
 };
-CutsceneSpline s_ttc_credits_spline_focus = { 7, s_ttc_credits_spline_focus_points };
-CutsceneSplinePoint s_ttc_credits_spline_positions_points[] = {
+CameraSpline s_ttc_credits_spline_focus = { 7, s_ttc_credits_spline_focus_points };
+CameraSplinePoint s_ttc_credits_spline_positions_points[] = {
     { 1, 0, -1724, 277, -994 },   { 2, 0, -1720, 456, -995 },  { 3, 0, -1655, 810, -1014 },
     { 0, 0, -1753, 883, -1009 },  { 0, 0, -1753, 883, -1009 }, { 0, 0, -1753, 883, -1009 },
     { -1, 0, -1753, 883, -1009 },
 };
-CutsceneSpline s_ttc_credits_spline_positions = { 7, s_ttc_credits_spline_positions_points };
-CutsceneSplinePoint s_rr_credits_spline_focus_points[] = {
+CameraSpline s_ttc_credits_spline_positions = { 7, s_ttc_credits_spline_positions_points };
+CameraSplinePoint s_rr_credits_spline_focus_points[] = {
     { 0, 50, -1376, 3885, -81 },  { 0, 50, -146, 3343, -734 }, { 0, 50, 1570, 3446, -1415 },
     { 0, 50, 2794, 3627, -3218 }, { 0, 0, 2794, 3627, -3218 }, { 0, 0, 2794, 3627, -3218 },
     { -1, 0, 2794, 3627, -3218 },
 };
-CutsceneSpline s_rr_credits_spline_focus = { 7, s_rr_credits_spline_focus_points };
-CutsceneSplinePoint s_rr_credits_spline_positions_points[] = {
+CameraSpline s_rr_credits_spline_focus = { 7, s_rr_credits_spline_focus_points };
+CameraSplinePoint s_rr_credits_spline_positions_points[] = {
     { 0, 0, -1818, 4036, 97 },    { 0, 0, -575, 3460, -505 },  { 0, 0, 1191, 3611, -1134 },
     { 0, 0, 2701, 3777, -3686 },  { 0, 0, 2701, 3777, -3686 }, { 0, 0, 2701, 3777, -3686 },
     { -1, 0, 2701, 3777, -3686 },
 };
-CutsceneSpline s_rr_credits_spline_positions = { 7, s_rr_credits_spline_positions_points };
-CutsceneSplinePoint s_ending_look_at_sky_focus_points[] = {
+CameraSpline s_rr_credits_spline_positions = { 7, s_rr_credits_spline_positions_points };
+CameraSplinePoint s_ending_look_at_sky_focus_points[] = {
     { 0, 50, 484, 1468, 1112 }, { 0, 73, 479, 1472, 1108 }, { 0, 50, 351, 1817, 1082 },
     { 0, 51, 351, 1922, 1402 }, { 0, 0, 636, 2027, 1585 },  { 0, 0, 636, 2027, 1585 },
     { -1, 0, 636, 2027, 1585 },
 };
-CutsceneSpline s_ending_look_at_sky_focus = { 7, s_ending_look_at_sky_focus_points };
-CutsceneSplinePoint s_bbh_credits_spline_focus_points[] = {
+CameraSpline s_ending_look_at_sky_focus = { 7, s_ending_look_at_sky_focus_points };
+CameraSplinePoint s_bbh_credits_spline_focus_points[] = {
     { 1, 50, 1160, 263, 1958 },  { 2, 50, 1034, 472, 2436 }, { 3, 50, 1915, 1833, 2688 },
     { 0, 50, 2134, 2316, 2742 }, { 0, 0, 2134, 2316, 2742 }, { 0, 0, 2134, 2316, 2742 },
     { -1, 0, 2134, 2316, 2742 },
 };
-CutsceneSpline s_bbh_credits_spline_focus = { 7, s_bbh_credits_spline_focus_points };
-CutsceneSplinePoint s_ddd_sub_credits_spline_focus_points[] = {
+CameraSpline s_bbh_credits_spline_focus = { 7, s_bbh_credits_spline_focus_points };
+CameraSplinePoint s_ddd_sub_credits_spline_focus_points[] = {
     { 0, 50, 8350, 3429, 4798 }, { 0, 50, 8165, 2084, 4557 }, { 0, 50, 8612, 1995, 3068 },
     { 0, 50, 9117, 1906, 1012 }, { 0, 50, 8032, 2131, 174 },  { 0, 0, 8032, 2131, 174 },
     { 0, 0, 8032, 2131, 174 },   { -1, 0, 8032, 2131, 174 },
 };
-CutsceneSpline s_ddd_sub_credits_spline_focus = { 8, s_ddd_sub_credits_spline_focus_points };
-CutsceneSplinePoint s_jrb_credits_spline_positions_points[] = {
+CameraSpline s_ddd_sub_credits_spline_focus = { 8, s_ddd_sub_credits_spline_focus_points };
+CameraSplinePoint s_jrb_credits_spline_positions_points[] = {
     { 0, 0, 5538, -4272, 2376 }, { 0, 0, 5997, -3303, 2261 },  { 0, 0, 6345, -3255, 2179 },
     { 0, 0, 6345, -3255, 2179 }, { 0, 0, 6143, -3259, 2198 },  { 0, 0, 6143, -3259, 2198 },
     { 0, 0, 6143, -3259, 2198 }, { -1, 0, 6143, -3259, 2198 },
 };
-CutsceneSpline s_jrb_credits_spline_positions = { 8, s_jrb_credits_spline_positions_points };
-CutsceneSplinePoint s_ccm_slide_credits_spline_focus_points[] = {
+CameraSpline s_jrb_credits_spline_positions = { 8, s_jrb_credits_spline_positions_points };
+CameraSplinePoint s_ccm_slide_credits_spline_focus_points[] = {
     { 0, 50, -5911, 6758, -5908 }, { 1, 50, -5911, 6758, -5908 }, { 2, 50, -5652, 6814, -5968 },
     { 3, 50, -5277, 6801, -6043 }, { 0, 50, -5179, 6804, -6060 }, { 0, 0, -5179, 6804, -6060 },
     { 0, 0, -5179, 6804, -6060 },  { -1, 0, -5179, 6804, -6060 },
 };
-CutsceneSpline s_ccm_slide_credits_spline_focus = { 8, s_ccm_slide_credits_spline_focus_points };
-CutsceneSplinePoint s_ddd_sub_credits_spline_positions_points[] = {
+CameraSpline s_ccm_slide_credits_spline_focus = { 8, s_ccm_slide_credits_spline_focus_points };
+CameraSplinePoint s_ddd_sub_credits_spline_positions_points[] = {
     { 0, 0, 8494, 3417, 5277 }, { 0, 0, 8386, 2428, 4845 }, { 0, 0, 8845, 2059, 3506 },
     { 0, 0, 9519, 1894, 1309 }, { 0, 0, 8482, 2020, 362 },  { 0, 0, 8482, 2020, 362 },
     { 0, 0, 8482, 2020, 362 },  { -1, 0, 8482, 2020, 362 },
 };
-CutsceneSpline s_ddd_sub_credits_spline_positions = { 8, s_ddd_sub_credits_spline_positions_points };
-CutsceneSplinePoint s_ccm_slide_credits_spline_positions_points[] = {
+CameraSpline s_ddd_sub_credits_spline_positions = { 8, s_ddd_sub_credits_spline_positions_points };
+CameraSplinePoint s_ccm_slide_credits_spline_positions_points[] = {
     { 0, 0, -6324, 6745, -5626 }, { 1, 0, -6324, 6745, -5626 },  { 2, 0, -6108, 6762, -5770 },
     { 3, 0, -5771, 6787, -5962 }, { 0, 0, -5672, 6790, -5979 },  { 0, 0, -5672, 6790, -5979 },
     { 0, 0, -5672, 6790, -5979 }, { -1, 0, -5672, 6790, -5979 },
 };
-CutsceneSpline s_ccm_slide_credits_spline_positions = { 8, s_ccm_slide_credits_spline_positions_points };
-CutsceneSplinePoint s_jrb_credits_spline_focus_points[] = {
+CameraSpline s_ccm_slide_credits_spline_positions = { 8, s_ccm_slide_credits_spline_positions_points };
+CameraSplinePoint s_jrb_credits_spline_focus_points[] = {
     { 0, 50, 5261, -4683, 2443 }, { 0, 50, 5726, -3675, 2456 }, { 0, 50, 6268, -2817, 2409 },
     { 0, 50, 6596, -2866, 2369 }, { 0, 50, 7176, -3053, 2043 }, { 0, 0, 7176, -3053, 2043 },
     { 0, 0, 7176, -3053, 2043 },  { -1, 0, 7176, -3053, 2043 },
 };
-CutsceneSpline s_jrb_credits_spline_focus = { 8, s_jrb_credits_spline_focus_points };
-CutsceneSplinePoint s_bo_b_credits_spline_focus_points[] = {
+CameraSpline s_jrb_credits_spline_focus = { 8, s_jrb_credits_spline_focus_points };
+CameraSplinePoint s_bo_b_credits_spline_focus_points[] = {
     { 0, 30, 5817, 3306, 4507 }, { 0, 40, 4025, 3378, 1593 },  { 0, 50, 1088, 2652, -2205 },
     { 0, 60, 205, 3959, -3517 }, { 0, 60, 1231, 4400, -5649 }, { 0, 0, 1231, 4400, -5649 },
     { 0, 0, 1231, 4400, -5649 }, { -1, 0, 1231, 4400, -5649 },
 };
-CutsceneSpline s_bo_b_credits_spline_focus = { 8, s_bo_b_credits_spline_focus_points };
-CutsceneSplinePoint s_sa_credits_spline_focus_points[] = {
+CameraSpline s_bo_b_credits_spline_focus = { 8, s_bo_b_credits_spline_focus_points };
+CameraSplinePoint s_sa_credits_spline_focus_points[] = {
     { 0, 50, -175, -594, -142 }, { 1, 50, -175, -594, -142 }, { 2, 50, -195, -956, -92 },
     { 3, 50, -572, -956, -150 }, { 0, 50, -307, -956, -537 }, { 0, 0, -307, -956, -537 },
     { 0, 0, -307, -956, -537 },  { -1, 0, -307, -956, -537 },
 };
-CutsceneSpline s_sa_credits_spline_focus = { 8, s_sa_credits_spline_focus_points };
-CutsceneSplinePoint s_sa_credits_spline_positions_points[] = {
+CameraSpline s_sa_credits_spline_focus = { 8, s_sa_credits_spline_focus_points };
+CameraSplinePoint s_sa_credits_spline_positions_points[] = {
     { 0, 0, -295, -396, -585 }, { 1, 0, -295, -396, -585 }, { 2, 0, -292, -856, -573 },
     { 3, 0, -312, -856, -541 }, { 0, 0, 175, -856, -654 },  { 0, 0, 175, -856, -654 },
     { 0, 0, 175, -856, -654 },  { -1, 0, 175, -856, -654 },
 };
-CutsceneSpline s_sa_credits_spline_positions = { 8, s_sa_credits_spline_positions_points };
-CutsceneSplinePoint s_cot_mc_credits_spline_focus_points[] = {
+CameraSpline s_sa_credits_spline_positions = { 8, s_sa_credits_spline_positions_points };
+CameraSplinePoint s_cot_mc_credits_spline_focus_points[] = {
     { 0, 50, -176, 483, 2092 },  { 0, 50, -122, 392, 1019 }, { 0, 50, -268, 450, -792 },
     { 0, 50, -172, 399, -2046 }, { 0, 50, -51, 355, -3420 }, { 0, 0, -51, 355, -3420 },
     { 0, 0, -51, 355, -3420 },   { -1, 0, -51, 355, -3420 },
 };
-CutsceneSpline s_cot_mc_credits_spline_focus = { 8, s_cot_mc_credits_spline_focus_points };
-CutsceneSplinePoint s_bo_b_credits_spline_positions_points[] = {
+CameraSpline s_cot_mc_credits_spline_focus = { 8, s_cot_mc_credits_spline_focus_points };
+CameraSplinePoint s_bo_b_credits_spline_positions_points[] = {
     { 1, 0, 5984, 3255, 4975 },  { 2, 0, 4423, 3315, 1888 },  { 3, 0, 776, 2740, -1825 },
     { 4, 0, -146, 3894, -3167 }, { 0, 0, 741, 4387, -5474 },  { 0, 0, 741, 4387, -5474 },
     { 0, 0, 741, 4387, -5474 },  { -1, 0, 741, 4387, -5474 },
 };
-CutsceneSpline s_bo_b_credits_spline_positions = { 8, s_bo_b_credits_spline_positions_points };
-CutsceneSplinePoint s_ending_look_up_at_castle_points[] = {
+CameraSpline s_bo_b_credits_spline_positions = { 8, s_bo_b_credits_spline_positions_points };
+CameraSplinePoint s_ending_look_up_at_castle_points[] = {
     { 0, 10, 49, 1050, 623 },   { 1, 10, 49, 1050, 623 },   { 2, 10, 49, 1050, 623 },
     { 3, 50, 49, 1050, 623 },   { 4, 50, -35, 1253, 677 },  { 5, 50, -112, 1345, 655 },
     { 6, 50, -183, 1394, 659 }, { -1, 0, -183, 1394, 659 },
 };
-CutsceneSpline s_ending_look_up_at_castle = { 8, s_ending_look_up_at_castle_points };
-CutsceneSplinePoint s_wf_credits_spline_focus_points[] = {
+CameraSpline s_ending_look_up_at_castle = { 8, s_ending_look_up_at_castle_points };
+CameraSplinePoint s_wf_credits_spline_focus_points[] = {
     { 1, 30, -249, 1484, 2153 },  { 2, 40, -200, 2470, 4082 },  { 3, 40, 4200, 3916, 370 },
     { 4, 40, 1523, 4976, -1072 }, { 0, 40, 1523, 4976, -1072 }, { 0, 0, 1523, 4976, -1072 },
     { 0, 0, 1523, 4976, -1072 },  { -1, 0, 1523, 4976, -1072 },
 };
-CutsceneSpline s_wf_credits_spline_focus = { 8, s_wf_credits_spline_focus_points };
-CutsceneSplinePoint s_cot_mc_credits_spline_positions_points[] = {
+CameraSpline s_wf_credits_spline_focus = { 8, s_wf_credits_spline_focus_points };
+CameraSplinePoint s_cot_mc_credits_spline_positions_points[] = {
     { 0, 0, -296, 495, 1607 },  { 0, 0, -430, 541, 654 },   { 0, 0, -466, 601, -359 },
     { 0, 0, -217, 433, -1549 }, { 0, 0, -95, 366, -2922 },  { 0, 0, -95, 366, -2922 },
     { 0, 0, -95, 366, -2922 },  { -1, 0, -95, 366, -2922 },
 };
-CutsceneSpline s_cot_mc_credits_spline_positions = { 8, s_cot_mc_credits_spline_positions_points };
-CutsceneSplinePoint s_wf_credits_spline_positions_points[] = {
+CameraSpline s_cot_mc_credits_spline_positions = { 8, s_cot_mc_credits_spline_positions_points };
+CameraSplinePoint s_wf_credits_spline_positions_points[] = {
     { 0, 0, -301, 1399, 2643 },  { 0, 0, -182, 2374, 4572 },   { 0, 0, 4696, 3864, 413 },
     { 0, 0, 1738, 4891, -1516 }, { 0, 0, 1783, 4891, -1516 },  { 0, 0, 1783, 4891, -1516 },
     { 0, 0, 1783, 4891, -1516 }, { -1, 0, 1783, 4891, -1516 },
 };
-CutsceneSpline s_wf_credits_spline_positions = { 8, s_wf_credits_spline_positions_points };
+CameraSpline s_wf_credits_spline_positions = { 8, s_wf_credits_spline_positions_points };
 u8 s_cutscene_dance_closeup[] = {
     7,         KS_CAMERA, KS_S16(0),  KS_S16(0),  0x19, 14,        KS_CAMERA,  KS_S16(0),    KS_S16(9999),
     0x12,      0x00,      0x00,       0x7d,       0x00, 0x00,      0x00,       0x33,         7,
@@ -303,110 +303,110 @@ u8 s_cutscene_dance_closeup[] = {
     13,        KS_CAMERA, KS_S16(30), KS_S16(30), 0x18, 0x00,      0x03,       0x30,         0x00,
     0x00,      0x80,      0
 };
-CutsceneSplinePoint s_volcano_credits_spline_focus_points[] = {
+CameraSplinePoint s_volcano_credits_spline_focus_points[] = {
     { 0, 50, -1500, 757, 1251 }, { 0, 50, -1401, 439, 431 },  { 0, 50, -749, 270, -532 },
     { 0, 50, -396, 270, -1363 }, { 0, 50, -321, 143, -2151 }, { 0, 50, 1002, 460, -694 },
     { 0, 0, 1002, 460, -694 },   { 0, 0, 1002, 460, -694 },   { -1, 0, 1002, 460, -694 },
 };
-CutsceneSpline s_volcano_credits_spline_focus = { 9, s_volcano_credits_spline_focus_points };
-CutsceneSplinePoint s_volcano_credits_spline_positions_points[] = {
+CameraSpline s_volcano_credits_spline_focus = { 9, s_volcano_credits_spline_focus_points };
+CameraSplinePoint s_volcano_credits_spline_positions_points[] = {
     { 0, 0, -1445, 1094, 1617 }, { 0, 0, -1509, 649, 871 },  { 0, 0, -1133, 420, -248 },
     { 0, 0, -778, 359, -1052 },  { 0, 0, -565, 260, -1730 }, { 0, 0, 1274, 473, -275 },
     { 0, 0, 1274, 473, -275 },   { 0, 0, 1274, 473, -275 },  { -1, 0, 1274, 473, -275 },
 };
-CutsceneSpline s_volcano_credits_spline_positions = { 9, s_volcano_credits_spline_positions_points };
-CutsceneSplinePoint s_ssl_credits_spline_focus_points[] = {
+CameraSpline s_volcano_credits_spline_positions = { 9, s_volcano_credits_spline_positions_points };
+CameraSplinePoint s_ssl_credits_spline_focus_points[] = {
     { 0, 50, -4083, 4277, -4745 }, { 0, 50, -2975, 2574, -4759 }, { 0, 50, -2343, 736, -6088 },
     { 0, 50, -535, 572, -6755 },   { 0, 50, 1311, 597, -6427 },   { 0, 50, 2448, 612, -5884 },
     { 0, 0, 2448, 612, -5884 },    { 0, 0, 2448, 612, -5884 },    { -1, 0, 2448, 612, -5884 },
 };
-CutsceneSpline s_ssl_credits_spline_focus = { 9, s_ssl_credits_spline_focus_points };
-CutsceneSplinePoint s_ssl_credits_spline_positions_points[] = {
+CameraSpline s_ssl_credits_spline_focus = { 9, s_ssl_credits_spline_focus_points };
+CameraSplinePoint s_ssl_credits_spline_positions_points[] = {
     { 0, 0, -4262, 4658, -5015 }, { 0, 0, -3274, 2963, -4661 }, { 0, 0, -2568, 812, -6528 },
     { 0, 0, -414, 660, -7232 },   { 0, 0, 1466, 660, -6898 },   { 0, 0, 2724, 660, -6298 },
     { 0, 0, 2724, 660, -6298 },   { 0, 0, 2724, 660, -6298 },   { -1, 0, 2724, 660, -6298 },
 };
-CutsceneSpline s_ssl_credits_spline_positions = { 9, s_ssl_credits_spline_positions_points };
-CutsceneSplinePoint s_ttm_credits_spline_focus_points[] = {
+CameraSpline s_ssl_credits_spline_positions = { 9, s_ssl_credits_spline_positions_points };
+CameraSplinePoint s_ttm_credits_spline_focus_points[] = {
     { 1, 50, 751, 2434, 318 },    { 2, 50, 768, 2382, 603 },    { 3, 60, 3115, 2086, 1969 },
     { 4, 30, 6370, -3108, 4727 }, { 5, 50, 4172, -3385, 4001 }, { 0, 50, 4172, -3385, 4001 },
     { 0, 0, 4172, -3385, 4001 },  { 0, 0, 4172, -3385, 4001 },  { -1, 0, 4172, -3385, 4001 },
 };
-CutsceneSpline s_ttm_credits_spline_focus = { 9, s_ttm_credits_spline_focus_points };
-CutsceneSplinePoint s_ttm_credits_spline_positions_points[] = {
+CameraSpline s_ttm_credits_spline_focus = { 9, s_ttm_credits_spline_focus_points };
+CameraSplinePoint s_ttm_credits_spline_positions_points[] = {
     { 0, 0, 386, 2535, 644 },    { 0, 0, 1105, 2576, 918 },   { 0, 0, 3565, 2261, 2098 },
     { 0, 0, 6715, -2791, 4554 }, { 0, 0, 3917, -3130, 3656 }, { 0, 0, 3917, -3130, 3656 },
     { 0, 0, 3917, -3130, 3656 }, { 0, 0, 3917, -3130, 3656 }, { -1, 0, 3917, -3130, 3656 },
 };
-CutsceneSpline s_ttm_credits_spline_positions = { 9, s_ttm_credits_spline_positions_points };
-CutsceneSplinePoint g_end_waving_focus_points[] = {
+CameraSpline s_ttm_credits_spline_positions = { 9, s_ttm_credits_spline_positions_points };
+CameraSplinePoint g_end_waving_focus_points[] = {
     { 0, 50, 18, 1013, 585 },    { 0, 101, 17, 1037, 588 },   { 0, 100, 16, 1061, 592 },
     { 0, 101, -54, 1053, 2243 }, { 0, 100, -84, 1575, 4740 }, { 0, 50, -156, 1718, 7086 },
     { 0, 0, -156, 1718, 7086 },  { 0, 0, -156, 1718, 7086 },  { 0, 0, -156, 1718, 7086 },
 };
-CutsceneSpline g_end_waving_focus = { 9, g_end_waving_focus_points };
-CutsceneSplinePoint g_end_waving_pos_points[] = {
+CameraSpline g_end_waving_focus = { 9, g_end_waving_focus_points };
+CameraSplinePoint g_end_waving_pos_points[] = {
     { 0, 0, -5, 975, 1083 },    { 0, 0, -5, 975, 1083 },    { 0, 0, -5, 975, 1083 },
     { 0, 0, -76, 1067, 2742 },  { 0, 0, -105, 1576, 5240 }, { 0, 0, -177, 1709, 7586 },
     { 0, 0, -177, 1709, 7586 }, { 0, 0, -177, 1709, 7586 }, { 0, 0, -177, 1709, 7586 },
 };
-CutsceneSpline g_end_waving_pos = { 9, g_end_waving_pos_points };
-CutsceneSplinePoint s_hmc_credits_spline_focus_points[] = {
+CameraSpline g_end_waving_pos = { 9, g_end_waving_pos_points };
+CameraSplinePoint s_hmc_credits_spline_focus_points[] = {
     { 1, 80, -5952, 1884, -6376 }, { 1, 70, -5952, 1884, -6376 }, { 1, 70, -5952, 1884, -6376 },
     { 2, 58, -5891, 1711, -5283 }, { 3, 30, -5835, 1804, -1279 }, { 4, 31, -5546, 794, -777 },
     { 0, 31, -5548, -85, -572 },   { 0, 0, -5548, -85, -572 },    { 0, 0, -5548, -85, -572 },
     { -1, 0, -5548, -85, -572 },
 };
-CutsceneSpline s_hmc_credits_spline_focus = { 10, s_hmc_credits_spline_focus_points };
-CutsceneSplinePoint s_hmc_credits_spline_positions_points[] = {
+CameraSpline s_hmc_credits_spline_focus = { 10, s_hmc_credits_spline_focus_points };
+CameraSplinePoint s_hmc_credits_spline_positions_points[] = {
     { 1, 0, -5952, 1807, -5882 }, { 1, 0, -5952, 1807, -5882 }, { 1, 0, -5952, 1807, -5882 },
     { 2, 0, -5623, 1749, -4863 }, { 3, 0, -5719, 1681, -1671 }, { 4, 0, -5546, 1267, -936 },
     { 0, 0, -5547, 391, -721 },   { 0, 0, -5547, 391, -721 },   { 0, 0, -5547, 391, -721 },
     { -1, 0, -5547, 391, -721 },
 };
-CutsceneSpline s_hmc_credits_spline_positions = { 10, s_hmc_credits_spline_positions_points };
-CutsceneSplinePoint s_ddd_credits_spline_focus_points[] = {
+CameraSpline s_hmc_credits_spline_positions = { 10, s_hmc_credits_spline_positions_points };
+CameraSplinePoint s_ddd_credits_spline_focus_points[] = {
     { 0, 50, -5438, -3437, 871 },  { 0, 50, -6020, -3161, 1346 }, { 0, 50, -6486, -3086, 1567 },
     { 0, 50, -7300, -2802, 1683 }, { 0, 50, -8515, -1198, 782 },  { 0, 50, -8969, 77, -187 },
     { 0, 50, -8827, 582, -758 },   { 0, 0, -8827, 582, -758 },    { 0, 0, -8827, 582, -758 },
     { -1, 0, -8827, 582, -758 },
 };
-CutsceneSpline s_ddd_credits_spline_focus = { 10, s_ddd_credits_spline_focus_points };
-CutsceneSplinePoint s_ddd_credits_spline_positions_points[] = {
+CameraSpline s_ddd_credits_spline_focus = { 10, s_ddd_credits_spline_focus_points };
+CameraSplinePoint s_ddd_credits_spline_positions_points[] = {
     { 0, 0, -5036, -3687, 615 },  { 0, 0, -5625, -3536, 1212 }, { 0, 0, -6055, -3438, 1552 },
     { 0, 0, -6980, -3257, 1832 }, { 0, 0, -8257, -1678, 979 },  { 0, 0, -8899, -348, 186 },
     { 0, 0, -8843, 162, -374 },   { 0, 0, -8843, 162, -374 },   { 0, 0, -8843, 162, -374 },
     { -1, 0, -8843, 162, -374 },
 };
-CutsceneSpline s_ddd_credits_spline_positions = { 10, s_ddd_credits_spline_positions_points };
-CutsceneSplinePoint s_thi_huge_credits_spline_focus_points[] = {
+CameraSpline s_ddd_credits_spline_positions = { 10, s_ddd_credits_spline_positions_points };
+CameraSplinePoint s_thi_huge_credits_spline_focus_points[] = {
     { 1, 70, 7022, -965, -5356 }, { 2, 40, 7799, -915, 2405 },  { 3, 60, 1878, -1137, 10568 },
     { 4, 50, -1931, -308, 2394 }, { 5, 50, -2066, -386, 2521 }, { 6, 50, -2875, 182, 3045 },
     { 0, 50, -2875, 182, 3045 },  { 0, 0, -2875, 182, 3045 },   { 0, 0, -2875, 182, 3045 },
     { -1, 0, -2875, 182, 3045 },
 };
-CutsceneSpline s_thi_huge_credits_spline_focus = { 10, s_thi_huge_credits_spline_focus_points };
-CutsceneSplinePoint s_thi_huge_credits_spline_positions_points[] = {
+CameraSpline s_thi_huge_credits_spline_focus = { 10, s_thi_huge_credits_spline_focus_points };
+CameraSplinePoint s_thi_huge_credits_spline_positions_points[] = {
     { 0, 0, 6990, -1000, -4858 }, { 0, 0, 7886, -1055, 2878 }, { 0, 0, 1952, -1481, 10920 },
     { 0, 0, -1684, -219, 2819 },  { 0, 0, -2427, -131, 2755 }, { 0, 0, -3246, 416, 3286 },
     { 0, 0, -3246, 416, 3286 },   { 0, 0, -3246, 416, 3286 },  { 0, 0, -3246, 416, 3286 },
     { -1, 0, -3246, 416, 3286 },
 };
-CutsceneSpline s_thi_huge_credits_spline_positions = { 10, s_thi_huge_credits_spline_positions_points };
-CutsceneSplinePoint s_ending_fly_to_window_focus_points[] = {
+CameraSpline s_thi_huge_credits_spline_positions = { 10, s_thi_huge_credits_spline_positions_points };
+CameraSplinePoint s_ending_fly_to_window_focus_points[] = {
     { 0, 50, -33, 889, 1993 },  { 1, 35, -33, 889, 1993 },  { 2, 31, -17, 1070, 1807 },
     { 3, 25, -65, 1182, 1728 }, { 4, 20, -64, 1559, 1458 }, { 5, 25, -68, 2029, 1323 },
     { 6, 25, -9, 2204, 1327 },  { 7, 25, -8, 2529, 1228 },  { 8, 0, -8, 2529, 1228 },
     { 9, 0, -8, 2529, 1228 },   { -1, 0, -8, 2529, 1228 },
 };
-CutsceneSpline s_ending_fly_to_window_focus = { 11, s_ending_fly_to_window_focus_points };
-CutsceneSplinePoint s_ending_fly_to_window_pos_points[] = {
+CameraSpline s_ending_fly_to_window_focus = { 11, s_ending_fly_to_window_focus_points };
+CameraSplinePoint s_ending_fly_to_window_pos_points[] = {
     { 0, 0, -89, 876, 2640 },  { 1, 0, -86, 876, 2610 },   { 2, 0, -66, 945, 2393 },
     { 3, 0, -80, 976, 2272 },  { 4, 0, -66, 1306, 1964 },  { 5, 0, -70, 1869, 1851 },
     { 6, 0, -10, 2093, 1854 }, { 7, 0, -10, 2530, 1752 },  { 8, 0, -10, 2530, 1737 },
     { 9, 0, -10, 2530, 1727 }, { -1, 0, -10, 2530, 1727 },
 };
-CutsceneSpline s_ending_fly_to_window_pos = { 11, s_ending_fly_to_window_pos_points };
+CameraSpline s_ending_fly_to_window_pos = { 11, s_ending_fly_to_window_pos_points };
 u8 s_cutscene_dance_fly_away[]
         = { 7,          KS_CAMERA,    KS_S16(0),    KS_S16(0),  0x11,         14,
             KS_CAMERA,  KS_S16(0),    KS_S16(9999), 0x12,       0x00,         0x00,
@@ -456,15 +456,15 @@ u8 s_cutscene_key_dance[]
 u8* s_dance_cutscene_table[6]
         = { s_cutscene_dance_closeup, s_cutscene_dance_fly_away, s_cutscene_dance_default,
             s_cutscene_dance_rotate,  s_cutscene_dance_default,  s_cutscene_key_dance };
-CutsceneSplinePoint s_ending_peach_descent_cam_pos_points[] = {
+CameraSplinePoint s_ending_peach_descent_cam_pos_points[] = {
     { 0, 50, 1, 120, 850 },    { 1, 50, 1, 120, 850 },   { 2, 40, 118, 121, 801 },  { 3, 40, 147, 74, 694 },
     { 4, 40, 162, 95, 584 },   { 5, 40, 25, 111, 445 },  { 6, 40, -188, 154, 561 }, { 7, 40, -203, 181, 758 },
     { 8, 40, 7, 191, 943 },    { 9, 40, 262, 273, 674 }, { 0, 40, -4, 272, 373 },   { 1, 35, -331, 206, 713 },
     { 2, 30, -65, 219, 1123 }, { 3, 26, 6, 216, 1431 },  { 4, 25, -8, 157, 2040 },  { 5, 26, -4, 106, 2200 },
     { 6, 26, -6, 72, 2574 },   { 7, 0, -6, 72, 2574 },   { 8, 0, -6, 72, 2574 },    { -1, 0, -6, 72, 2574 },
 };
-CutsceneSpline s_ending_peach_descent_cam_pos = { 20, s_ending_peach_descent_cam_pos_points };
-CutsceneSplinePoint s_intro_start_to_pipe_focus_points[] = {
+CameraSpline s_ending_peach_descent_cam_pos = { 20, s_ending_peach_descent_cam_pos_points };
+CameraSplinePoint s_intro_start_to_pipe_focus_points[] = {
     { 0, 50, -3081, 30060, -2335 }, { 0, 50, -3081, 30060, -2335 }, { 1, 50, -3081, 8840, -2335 },
     { 1, 100, -3081, 8840, -2335 }, { 2, 50, -1848, 5660, -2010 },  { 3, 50, -1450, 4697, -1211 },
     { 4, 50, -1644, 3593, 126 },    { 5, 36, 198, 2449, 1216 },     { 6, 50, 189, 712, 4933 },
@@ -474,8 +474,8 @@ CutsceneSplinePoint s_intro_start_to_pipe_focus_points[] = {
     { 6, 20, -2578, 457, 6215 },    { 7, 50, -1576, 451, 6437 },    { 7, 0, -1376, 451, 6437 },
     { 7, 0, -1376, 451, 6437 },     { -1, 0, -1376, 451, 6437 },
 };
-CutsceneSpline s_intro_start_to_pipe_focus = { 23, s_intro_start_to_pipe_focus_points };
-CutsceneSplinePoint s_intro_start_to_pipe_position_points[] = {
+CameraSpline s_intro_start_to_pipe_focus = { 23, s_intro_start_to_pipe_focus_points };
+CameraSplinePoint s_intro_start_to_pipe_position_points[] = {
     { 0, 0, -3450, 9022, -2450 }, { 0, 0, -3450, 9022, -2450 }, { 1, 0, -3450, 8176, -2450 },
     { 1, 0, -3450, 8176, -2450 }, { 2, 0, -2285, 5426, -1949 }, { 3, 0, -1917, 4598, -1063 },
     { 4, 0, -2018, 3626, 397 },   { 5, 0, 272, 2411, 1709 },    { 6, 0, 229, 492, 5381 },
@@ -485,9 +485,9 @@ CutsceneSplinePoint s_intro_start_to_pipe_position_points[] = {
     { 6, 0, -2564, 396, 5719 },   { 0, 0, -1776, 396, 6100 },   { 0, 0, -1776, 396, 6100 },
     { 0, 0, -1776, 396, 6100 },   { -1, 0, -1776, 396, 6100 },
 };
-CutsceneSpline s_intro_start_to_pipe_position = { 23, s_intro_start_to_pipe_position_points };
+CameraSpline s_intro_start_to_pipe_position = { 23, s_intro_start_to_pipe_position_points };
 
-CutsceneSplinePoint s_intro_pipe_to_roof_focus_points[] = {
+CameraSplinePoint s_intro_pipe_to_roof_focus_points[] = {
     { 0, 20, -1248, 450, 6596 }, { 1, 60, -1258, 485, 6606 }, { 2, 60, -1379, 344, 6769 },
     { 3, 10, -1337, 364, 6814 }, { 3, 10, -1337, 364, 6814 }, { 3, 10, -1337, 364, 6814 },
     { 3, 10, -1337, 364, 6814 }, { 4, 8, -1321, 366, 6510 },  { 4, 20, -1321, 366, 6510 },
@@ -501,8 +501,8 @@ CutsceneSplinePoint s_intro_pipe_to_roof_focus_points[] = {
     { 0, 50, -1322, 571, 6172 }, { 0, 0, -1322, 571, 6172 },  { 0, 0, -1322, 571, 6172 },
     { 0, 0, -1322, 571, 6172 },  { -1, 0, -1322, 571, 6172 },
 };
-CutsceneSpline s_intro_pipe_to_roof_focus = { 35, s_intro_pipe_to_roof_focus_points };
-CutsceneSplinePoint s_intro_pipe_to_roof_position_points[] = {
+CameraSpline s_intro_pipe_to_roof_focus = { 35, s_intro_pipe_to_roof_focus_points };
+CameraSplinePoint s_intro_pipe_to_roof_position_points[] = {
     { 0, 0, -785, 625, 6527 },   { 1, 0, -785, 625, 6527 },    { 2, 0, -1286, 644, 6376 },
     { 3, 0, -1286, 623, 6387 },  { 3, 0, -1286, 623, 6387 },   { 3, 0, -1286, 623, 6387 },
     { 3, 0, -1286, 623, 6387 },  { 4, 0, -1303, 376, 6193 },   { 4, 0, -1303, 376, 6192 },
@@ -516,9 +516,9 @@ CutsceneSplinePoint s_intro_pipe_to_roof_position_points[] = {
     { 8, 0, -846, 3572, -1596 }, { 9, 0, -846, 3572, -1596 },  { 0, 0, -846, 3572, -1596 },
     { 0, 0, -846, 3572, -1596 }, { -1, 0, -846, 3572, -1596 },
 };
-CutsceneSpline s_intro_pipe_to_roof_position = { 35, s_intro_pipe_to_roof_position_points };
+CameraSpline s_intro_pipe_to_roof_position = { 35, s_intro_pipe_to_roof_position_points };
 
-CutsceneSplinePoint g_intro_lakitu_start_to_pipe_offset_from_camera_points[] = {
+CameraSplinePoint g_intro_lakitu_start_to_pipe_offset_from_camera_points[] = {
     { 0, 0, -46, 87, -15 },  { 1, 0, -38, 91, -11 },   { 2, 0, -31, 93, -13 },  { 3, 0, -50, 84, -16 },
     { 4, 0, -52, 83, -17 },  { 5, 0, -10, 99, 3 },     { 6, 0, -54, 83, -10 },  { 7, 0, -31, 85, -40 },
     { 8, 0, -34, 91, 19 },   { 9, 0, -9, 95, 28 },     { 10, 0, 17, 72, 66 },   { 11, 0, 88, -7, 45 },
@@ -529,9 +529,9 @@ CutsceneSplinePoint g_intro_lakitu_start_to_pipe_offset_from_camera_points[] = {
     { 28, 0, -97, -11, 19 }, { 29, 0, -91, -11, 38 },  { 30, 0, -76, -11, 63 }, { 31, 0, -13, 33, 93 },
     { 32, 0, 51, -11, 84 },  { 33, 0, 51, -11, 84 },   { -1, 0, 51, -11, 84 },
 };
-CutsceneSpline g_intro_lakitu_start_to_pipe_offset_from_camera
+CameraSpline g_intro_lakitu_start_to_pipe_offset_from_camera
         = { 35, g_intro_lakitu_start_to_pipe_offset_from_camera_points };
-CutsceneSplinePoint g_intro_lakitu_start_to_pipe_focus_points[] = {
+CameraSplinePoint g_intro_lakitu_start_to_pipe_focus_points[] = {
     { 0, 32, 58, -250, 346 },    { 1, 50, -159, -382, 224 },  { 2, 37, 0, -277, 237 },
     { 3, 15, 1, -44, 245 },      { 4, 35, 0, -89, 228 },      { 5, 15, 28, 3, 259 },
     { 6, 25, -38, -201, 371 },   { 7, 20, -642, 118, 652 },   { 8, 25, 103, -90, 861 },
@@ -545,7 +545,7 @@ CutsceneSplinePoint g_intro_lakitu_start_to_pipe_focus_points[] = {
     { 30, 7, 0, 96, 1400 },      { 31, 8, -59, 269, 1450 },   { 32, 15, 57, 1705, 1500 },
     { 0, 15, -227, 511, 1550 },  { -1, 15, -227, 511, 1550 },
 };
-CutsceneSpline g_intro_lakitu_start_to_pipe_focus = { 35, g_intro_lakitu_start_to_pipe_focus_points };
+CameraSpline g_intro_lakitu_start_to_pipe_focus = { 35, g_intro_lakitu_start_to_pipe_focus_points };
 
 u8 s_cutscene_intro_peach_mario_appears[] = { 15,
                                               KS_CAMERA,
@@ -4385,7 +4385,7 @@ static inline int is_touch_just_begun(u32 slot)
     return g_touch_info[slot].held != 0 && g_touch_info[slot].edge != 0;
 }
 
-int KuppaScript::run_demo_command(u8* command, int first, int last)
+int CutsceneScript::run_demo_command(u8* command, int first, int last)
 {
     dActor_c* demo = find_demo_actor(command[KS_CMD_TYPE]);
     if (demo == 0) {
@@ -4396,13 +4396,13 @@ int KuppaScript::run_demo_command(u8* command, int first, int last)
     ((daDemo_c*)demo)->run_command(command, first, last);
 }
 
-dActor_c* KuppaScript::spawn_demo_actor(u32 param1)
+dActor_c* CutsceneScript::spawn_demo_actor(u32 param1)
 {
     u32* slot = g_demo_actor_i_ds;
     int i;
     for (i = 0; i < KS_NUM_DEMO_ACTORS; i++, slot++) {
         if (*slot == 0) {
-            dActor_c* demo = dActor_c::spawn(KS_ACTOR_ID_DEMO, param1, *(const Vector3*)0, 0, -1, -1);
+            dActor_c* demo = dActor_c::spawn(KS_ACTOR_ID_DEMO, param1, *(const FxVec3*)0, 0, -1, -1);
             if (demo)
                 *slot = demo->unique_id;
             return demo;
@@ -4411,7 +4411,7 @@ dActor_c* KuppaScript::spawn_demo_actor(u32 param1)
     return 0;
 }
 
-dActor_c* KuppaScript::find_demo_actor(u32 param1)
+dActor_c* CutsceneScript::find_demo_actor(u32 param1)
 {
     u32* id = g_demo_actor_i_ds;
     int i;
@@ -4423,7 +4423,7 @@ dActor_c* KuppaScript::find_demo_actor(u32 param1)
     return 0;
 }
 
-int KuppaScript::run_player_command(u8* command, int first, int last)
+int CutsceneScript::run_player_command(u8* command, int first, int last)
 {
     dActor_c* player = find_script_player(command[KS_CMD_TYPE]);
     if (player == 0) {
@@ -4434,7 +4434,7 @@ int KuppaScript::run_player_command(u8* command, int first, int last)
     return ((daPly_c*)player)->run_command(command, first, last);
 }
 
-dActor_c* KuppaScript::spawn_script_player(u32 character)
+dActor_c* CutsceneScript::spawn_script_player(u32 character)
 {
     int flags;
     dActor_c* player;
@@ -4442,14 +4442,14 @@ dActor_c* KuppaScript::spawn_script_player(u32 character)
         return 0;
     flags = 0x11;
     if (is_castle_fall_cutscene_running()) {
-        if (SaveData::is_character_unlocked(character) == 0)
+        if (SaveImage::is_character_unlocked(character) == 0)
             return 0;
         flags = 0;
     }
     player = dActor_c::spawn(
             KS_ACTOR_ID_PLAYER,
             character | (character << 3) | (g_kuppa_script_num_players << 6) | (flags << 8),
-            *(const Vector3*)0,
+            *(const FxVec3*)0,
             0,
             -1,
             -1
@@ -4461,7 +4461,7 @@ dActor_c* KuppaScript::spawn_script_player(u32 character)
     return player;
 }
 
-dActor_c* KuppaScript::find_script_player(u32 character)
+dActor_c* CutsceneScript::find_script_player(u32 character)
 {
     dActor_c* player = g_players[g_local_player_id];
     if (character == player->param1)
@@ -4489,7 +4489,7 @@ u16 read_unaligned_ushort(u8* p)
     return (p[0] | (p[1] << 8));
 }
 
-void KuppaScript::End()
+void CutsceneScript::wrap_up()
 {
     u32* id;
     int i;
@@ -4497,7 +4497,7 @@ void KuppaScript::End()
     if (script == 0)
         return;
     if (script == s_cutscene_intro_peach_letter) {
-        Sound::unset_player_voice_group();
+        Audio::unset_player_voice_group();
     } else if (script == s_cutscene_end_waving) {
         restore_sound_player_limits();
         set_sound_mode(get_sound_mode());
@@ -4531,7 +4531,7 @@ void KuppaScript::End()
         g_game_mode = GAME_MODE_ADVENTURE;
 }
 
-void KuppaScript::process()
+void CutsceneScript::process()
 {
     u8* s = g_running_kuppa_script;
     u8* next;
@@ -4553,25 +4553,25 @@ void KuppaScript::process()
                     u32 i = g_active_player_slot;
                     if (g_pad_data[i].pressed != 0 || is_touch_just_begun(i)) {
                         dScene_c::start_scene_fade(1, 0, 0);
-                        Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+                        Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
                     }
                 }
                 finished_value = 0;
             } else if (command == KS_JUMP) {
                 next = (u8*)read_unaligned_int(s + KS_CMD_ARG);
             } else if (command == KS_MUSIC) {
-                Sound::load_and_set_music_layer1(read_unaligned_int(s + KS_CMD_ARG));
+                Audio::load_and_set_music_layer1(read_unaligned_int(s + KS_CMD_ARG));
             } else if (command == KS_SOUND) {
-                Sound::play2_d(NCS_SEQARC_VOICE, read_unaligned_int(s + KS_CMD_ARG));
+                Audio::play2_d(NCS_SEQARC_VOICE, read_unaligned_int(s + KS_CMD_ARG));
             } else if (command == KS_SOUND_2) {
                 sound_play_bank2_2_d(read_unaligned_int(s + KS_CMD_ARG));
             } else if (command == KS_MESSAGE) {
                 if (first == frame) {
                     first = read_unaligned_short(s + KS_CMD_ARG);
-                    if (first == KS_MSG_WITH_FRIENDS && SaveData::is_character_unlocked(KS_CHAR_LUIGI) == 0
-                        && SaveData::is_character_unlocked(KS_CHAR_WARIO) == 0)
+                    if (first == KS_MSG_WITH_FRIENDS && SaveImage::is_character_unlocked(KS_CHAR_LUIGI) == 0
+                        && SaveImage::is_character_unlocked(KS_CHAR_WARIO) == 0)
                         first = KS_MSG_NO_FRIENDS;
-                    Message::open_message(first);
+                    DialogMessage::open_message(first);
                 } else if (last == frame) {
                     g_msg_script_close_request = 1;
                 }
@@ -4579,7 +4579,7 @@ void KuppaScript::process()
                 load_level_no_return((s8)s[KS_CMD_ARG], s[KS_CMD_ENTRANCE], (s8)s[KS_CMD_BYTE_8], 0);
                 g_saved_kuppa_script = (u8*)read_unaligned_int(s + KS_CMD_NEXT_SCRIPT);
                 if (!is_castle_fall_cutscene_running())
-                    Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+                    Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
                 dScene_c::set_and_stop_color_fader();
                 g_transition_fader = 0;
             } else if (command == KS_WHITE_FADE_FORWARD) {
@@ -4618,9 +4618,9 @@ void KuppaScript::process()
             } else if (command == KS_CAMERA) {
                 run_camera_command(g_camera, s, first, last);
             } else if (command <= KS_PLAYER_LAST) {
-                KuppaScript::run_player_command(s, first, last);
+                CutsceneScript::run_player_command(s, first, last);
             } else if (command >= KS_DEMO_FIRST) {
-                KuppaScript::run_demo_command(s, first, last);
+                CutsceneScript::run_demo_command(s, first, last);
             }
             if (last >= 0)
                 finished_value = 0;
@@ -4633,7 +4633,7 @@ void KuppaScript::process()
         return;
     }
     if (finished_value != 0 && g_next_sublevel < 0) {
-        KuppaScript::End();
+        CutsceneScript::wrap_up();
         return;
     }
     g_kuppa_script_frame++;
@@ -4641,30 +4641,30 @@ void KuppaScript::process()
         g_kuppa_script_frame--;
 }
 
-int KuppaScript::is_dance_rotate_cutscene_running()
+int CutsceneScript::is_dance_rotate_cutscene_running()
 {
     return g_running_kuppa_script == s_cutscene_dance_rotate;
 }
 
-void KuppaScript::start_dance_cutscene(s32 setting)
+void CutsceneScript::start_dance_cutscene(s32 setting)
 {
     if (setting < 0)
         setting = get_star_camera_setting(g_last_collected_star_id);
-    KuppaScript::run(s_dance_cutscene_table[setting]);
+    CutsceneScript::run(s_dance_cutscene_table[setting]);
 }
 
-void KuppaScript::start_ending_cutscene()
+void CutsceneScript::start_ending_cutscene()
 {
-    KuppaScript::run(s_cutscene_grand_star);
+    CutsceneScript::run(s_cutscene_grand_star);
 }
 
-void KuppaScript::start_intro_cutscene()
+void CutsceneScript::start_intro_cutscene()
 {
-    Sound::load_initial_group(KS_SOUND_GROUP_INTRO);
-    KuppaScript::run(s_cutscene_intro_peach_letter);
+    Audio::load_initial_group(KS_SOUND_GROUP_INTRO);
+    CutsceneScript::run(s_cutscene_intro_peach_letter);
 }
 
-int KuppaScript::run(u8* script)
+int CutsceneScript::run(u8* script)
 {
     if (g_running_kuppa_script != 0)
         return 0;
@@ -4673,18 +4673,18 @@ int KuppaScript::run(u8* script)
     g_running_kuppa_script = script;
     if (!is_castle_fall_cutscene_running())
         g_next_actor_update_mask |= ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
-    KuppaScript::process();
+    CutsceneScript::process();
     return 1;
 }
 
-int KuppaScript::continue_if_necessary()
+int CutsceneScript::continue_if_necessary()
 {
     u8* saved = g_saved_kuppa_script;
     if (saved == 0)
         return 0;
     if (saved == s_cutscene_ending_mario_fall) {
         g_game_mode = GAME_MODE_CASTLE_FALL;
-        Sound::load_initial_group(KS_SOUND_GROUP_CASTLE_FALL);
+        Audio::load_initial_group(KS_SOUND_GROUP_CASTLE_FALL);
         g_save_block.file.flags1 &= ~KS_CASTLE_FALL_FLAGS1_CLEAR;
         collect_star_in_level(SUBLEVEL_BATTAN_KING_MAP, 1);
         collect_star_in_level(SUBLEVEL_KAIZOKU_IRIE, 1);
@@ -4692,12 +4692,12 @@ int KuppaScript::continue_if_necessary()
         disable_sound_players_for_credits();
     }
     g_running_kuppa_script = 0;
-    KuppaScript::run(g_saved_kuppa_script);
+    CutsceneScript::run(g_saved_kuppa_script);
     g_saved_kuppa_script = 0;
     return 1;
 }
 
-void KuppaScript::reset()
+void CutsceneScript::reset()
 {
     int i;
 

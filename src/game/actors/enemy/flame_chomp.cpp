@@ -72,11 +72,11 @@ u32 DaKrpaFrameController::next_frame()
     return this->frames[this->cursor];
 }
 
-extern ModelFile g_keronpa_model_file;
+extern ModelFileRef g_keronpa_model_file;
 
 int daKrpa_c::init_resources()
 {
-    Vector3 offset;
+    FxVec3 offset;
     BMDFile* bmd = dExtSimpleModel_c::load_file(g_keronpa_model_file);
     int ground_distance;
     m_anm_model.set_file(bmd, 1, 1);
@@ -270,7 +270,7 @@ int daKrpa_c::execute_idle()
     this->track_closest_player();
     this->handle_player_hit();
     this->md_cc_ac_pos_c.clear();
-    this->md_cc_ac_pos_c.Update();
+    this->md_cc_ac_pos_c.refresh_frame();
     return 1;
 }
 int daKrpa_c::enter_spit()
@@ -283,7 +283,7 @@ int daKrpa_c::enter_spit()
 int daKrpa_c::execute_spit()
 {
     if (this->m_frame_controller.cursor == KRPA_SPIT_FIRE_FRAME) {
-        Vector3 fire_pos;
+        FxVec3 fire_pos;
         int cosv = FX_CosIdx((u16)this->m_angle.y >> 4);
         int sinv = FX_SinIdx((u16)this->m_angle.y >> 4);
         int off_z = FX_MUL(cosv, FX32_CONST(80));
@@ -307,7 +307,7 @@ int daKrpa_c::execute_spit()
     this->track_closest_player();
     this->handle_player_hit();
     this->md_cc_ac_pos_c.clear();
-    this->md_cc_ac_pos_c.Update();
+    this->md_cc_ac_pos_c.refresh_frame();
     return 1;
 }
 int daKrpa_c::enter_eaten()
@@ -331,7 +331,7 @@ int daKrpa_c::execute_eaten()
 }
 int daKrpa_c::enter_knocked_away()
 {
-    Sound::play_bank0(NCS_SE_PT_HIT_S, this->m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_HIT_S, this->m_cam_space_pos);
     this->m_flags &= ~MFLAG_CLIP_BEHAVIOR;
     this->m_vert_accel = -FX32_CONST(2);
     this->m_terminal_velocity = -FX32_CONST(60);
@@ -342,8 +342,8 @@ int daKrpa_c::enter_knocked_away()
     this->m_scale.z = FX32_ONE;
     this->m_state_timer = KRPA_ENTER_KNOCKED_AWAY_STATE_TIMER_FRAMES;
     this->m_anm_model.set_anim(&s_krpa_idle_animation, ANIM_LOOP, FX32_ONE, 0);
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, this->m_pos.x, this->m_pos.y, this->m_pos.z);
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, this->m_pos.x, this->m_pos.y, this->m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_A, this->m_pos.x, this->m_pos.y, this->m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_B, this->m_pos.x, this->m_pos.y, this->m_pos.z);
     this->m_state_index = STATE_KNOCKED_AWAY;
     return 1;
 }
@@ -436,7 +436,7 @@ int daKrpa_c::on_yoshi_try_eat()
     return YOSHI_EAT_FIRE;
 }
 
-ModelFile g_keronpa_model_file(ASSET_KERONPA_BMD);
+ModelFileRef g_keronpa_model_file(ASSET_KERONPA_BMD);
 DaKrpaState s_krpa_states[4] = {
     { (da_krpa_state_method)&daKrpa_c::enter_idle, (da_krpa_state_method)&daKrpa_c::execute_idle },
     { (da_krpa_state_method)&daKrpa_c::enter_spit, (da_krpa_state_method)&daKrpa_c::execute_spit },

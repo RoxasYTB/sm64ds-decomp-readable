@@ -32,7 +32,7 @@ struct dBgCh_Actr : dBgCh {
     dBgCh_SphCrr m_sphere_clsn;
     Vector316* m_ang_ptr;
     dBgCh_Lin m_raycast_line;
-    Vector3 m_ground_normal;
+    FxVec3 m_ground_normal;
 
     fx32 m_max_normal_y;
 

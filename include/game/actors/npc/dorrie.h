@@ -11,35 +11,35 @@
 
 struct daDossyCap_c;
 
-struct DorriePlatform {
-    Matrix4x3 m_clsn_next_mat;
+struct DorrieBackPlatform {
+    Mat4x3 m_clsn_next_mat;
     dBgW_KcMbg m_clsn;
 
-    Vector3s m_rot;
+    ShortVec3 m_rot;
 
-    DorriePlatform();
-    ~DorriePlatform();
+    DorrieBackPlatform();
+    ~DorrieBackPlatform();
 };
 
-typedef char DorriePlatformSizeMustBe0x200[sizeof(DorriePlatform) == 0x200 ? 1 : -1];
+typedef char DorriePlatformSizeMustBe0x200[sizeof(DorrieBackPlatform) == 0x200 ? 1 : -1];
 
 struct daDossy_c : dActor_c {
     daDossyCap_c* m_cap;
-    Vector3 m_cap_pos;
+    FxVec3 m_cap_pos;
     s16 m_head_rot_x;
 
     u16 m_ride_cooldown;
     u8 m_has_cap;
     u8 pad_0e9[0x3];
     dExtAnmModel_c m_anm_model;
-    DorriePlatform m_platforms[7];
+    DorrieBackPlatform m_platforms[7];
     dBgCh_Actr m_with_mesh_clsn;
     dCcAc_c m_cyl_clsn1;
     dCcAcPos_c m_cyl_clsn2;
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     dActor_c* m_clsn_player;
     dActor_c* m_rider;
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
     s32 m_dist_to_center;
     s16 m_ang_to_center;
     s16 m_ang_vel_y;

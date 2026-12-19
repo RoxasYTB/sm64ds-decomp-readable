@@ -10,7 +10,7 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daBasabasa_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         int (daBasabasa_c::*enter)();
         int (daBasabasa_c::*execute)();
     };
@@ -20,9 +20,9 @@ struct daBasabasa_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model1;
     dExtAnmModel_c m_anm_model2;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_matrix;
-    State* m_current_state;
-    Vector3 m_home_pos;
+    Mat4x3 m_shadow_matrix;
+    MachineState* m_current_state;
+    FxVec3 m_home_pos;
     s32 m_perch_timer;
     s16 m_target_angle_y;
     u8 pad_436[0x6];
@@ -43,7 +43,7 @@ struct daBasabasa_c : dEnemyBase_c {
     void check_touch();
     void update_model_transform();
 
-    int set_state(State* state);
+    int set_state(MachineState* state);
     int enter_return();
     int execute_return();
     int enter_chase();

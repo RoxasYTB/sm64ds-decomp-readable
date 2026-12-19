@@ -5,7 +5,7 @@
 
 #include "game/actor/terrain_actor.h"
 
-struct ResourceDescriptor;
+struct ResourceSpec;
 
 struct daObjGuragura_c : dBgActor_c {
     s32 m_tilt[4];
@@ -23,11 +23,11 @@ struct daObjGuragura_c : dBgActor_c {
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;
 
-    s32 init_resources_from(ResourceDescriptor* descriptor);
-    s32 cleanup_resources_from(ResourceDescriptor* descriptor);
+    s32 init_resources_from(ResourceSpec* descriptor);
+    s32 cleanup_resources_from(ResourceSpec* descriptor);
     void update_model_matrix();
     void tilt_toward(unsigned char* rider);
-    static void StoodOnCallback(void* collider, daObjGuragura_c* self, unsigned char* rider);
+    static void on_stood_upon(void* collider, daObjGuragura_c* self, unsigned char* rider);
 };
 
 typedef char DaObjGuraguraCSizeMustBe0x350[sizeof(daObjGuragura_c) == 0x350 ? 1 : -1];

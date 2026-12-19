@@ -6,7 +6,7 @@ enum DAObjBkBillboardAssetId {
 #include "engine/file/shared_file_ref.h"
 #include "engine/math/matrix_stack.h"
 
-extern ModelFile g_bk_billbord_model_file;
+extern ModelFileRef g_bk_billbord_model_file;
 
 daObjBkBillboard_c* da_obj_bk_billboard_c_class_init()
 {
@@ -41,4 +41,4 @@ void daObjBkBillboard_c::update_model_matrix()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_bk_billbord_model_file(ASSET_BK_BILLBORD_BMD);
+ModelFileRef g_bk_billbord_model_file(ASSET_BK_BILLBORD_BMD);

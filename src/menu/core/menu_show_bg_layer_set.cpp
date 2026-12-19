@@ -5,8 +5,8 @@
 
 void menu_show_bg_layer_set(int sel)
 {
-    Ov007BgLayer** layers = g_menu_work->display->bg_layers;
-    Ov007BgLayer* bg_layer;
+    MenuBgLayer** layers = g_menu_work->display->bg_layers;
+    MenuBgLayer* bg_layer;
     switch (sel) {
         case 0:
             bg_layer = layers[0];

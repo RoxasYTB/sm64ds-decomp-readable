@@ -12,25 +12,25 @@ enum {
 
 extern const u16 s_obj_ks_water_tex_anim_rotations[1];
 extern const fx32 s_obj_ks_water_tex_anim_scales[1];
-extern const BTAMaterialRecord s_obj_ks_water_tex_anim_materials[1];
+extern const BtaMaterialRecord s_obj_ks_water_tex_anim_materials[1];
 extern const fx32 s_obj_ks_water_tex_anim_translations[300];
 extern u16 s_kaizoku_ship_minimap_tiles[1];
 extern u32 s_kaizoku_ship_star_camera[1];
-extern ObjTable s_kaizoku_ship_obj_table;
-extern ObjTable s_kaizoku_ship_area0_obj_table;
+extern CourseObjectList s_kaizoku_ship_obj_table;
+extern CourseObjectList s_kaizoku_ship_area0_obj_table;
 extern char s_obj_ks_water_tex_anim_material_name[];
-extern Area s_kaizoku_ship_areas[1];
-extern ViewEntry s_kaizoku_ship_views[1];
-extern FogEntry s_kaizoku_ship_fog[2];
-extern ObjSubTable s_kaizoku_ship_area0_obj_sub_tables[2];
+extern CourseArea s_kaizoku_ship_areas[1];
+extern CourseViewEntry s_kaizoku_ship_views[1];
+extern CourseFogEntry s_kaizoku_ship_fog[2];
+extern CourseObjectSubList s_kaizoku_ship_area0_obj_sub_tables[2];
 extern BTAFile s_obj_ks_water_tex_anim;
-extern LevelRec s_kaizoku_ship_level_info;
+extern CourseRecord s_kaizoku_ship_level_info;
 extern CLPSBlock s_obj_ks_water_clps;
 extern CLPSBlock s_kaizoku_ship_clps;
-extern ObjSubTable s_kaizoku_ship_obj_sub_tables[5];
-extern StandardEntry s_kaizoku_ship_area0_objects[3];
-extern StandardEntry s_kaizoku_ship_entrances[4];
-extern SimpleEntry s_kaizoku_ship_area0_simple_objects[9];
+extern CourseObjectSubList s_kaizoku_ship_obj_sub_tables[5];
+extern CourseObject s_kaizoku_ship_area0_objects[3];
+extern CourseObject s_kaizoku_ship_entrances[4];
+extern CourseSimpleObject s_kaizoku_ship_area0_simple_objects[9];
 
 u32 s_kaizoku_ship_star_camera[1] = { 0x00000004 };
 
@@ -40,25 +40,25 @@ const fx32 s_obj_ks_water_tex_anim_scales[1] = { 0x00001000 };
 
 u16 s_kaizoku_ship_minimap_tiles[1] = { 0x0765 };
 
-ObjTable s_kaizoku_ship_obj_table = { 0x0005, { 0x00, 0x00 }, &s_kaizoku_ship_obj_sub_tables[0] };
+CourseObjectList s_kaizoku_ship_obj_table = { 0x0005, { 0x00, 0x00 }, &s_kaizoku_ship_obj_sub_tables[0] };
 
-ObjTable s_kaizoku_ship_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_kaizoku_ship_area0_obj_sub_tables[0] };
+CourseObjectList s_kaizoku_ship_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_kaizoku_ship_area0_obj_sub_tables[0] };
 
-Area s_kaizoku_ship_areas[1] = {
+CourseArea s_kaizoku_ship_areas[1] = {
     { &s_kaizoku_ship_area0_obj_table, 0, 0x00, { 0x00, 0x2b, 0x0c } },
 };
 
 char s_obj_ks_water_tex_anim_material_name[] = "water_mat";
 
-ViewEntry s_kaizoku_ship_views[1]
+CourseViewEntry s_kaizoku_ship_views[1]
         = { { 0x02, 0xff, 0x0384, 0x03b6, (s16)0xfc18, { 0x00, 0x00 }, (s16)0x8000, 0x0000 } };
 
-FogEntry s_kaizoku_ship_fog[2] = {
+CourseFogEntry s_kaizoku_ship_fog[2] = {
     { 0x01, { 0x57, 0x87, 0xba }, 0x2af8, 0xb3b0 },
     { 0x01, { 0x00, 0x70, 0xc0 }, 0x0000, 0x9470 },
 };
 
-ObjSubTable s_kaizoku_ship_area0_obj_sub_tables[2] = {
+CourseObjectSubList s_kaizoku_ship_area0_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 3, { 0, 0 }, &s_kaizoku_ship_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 9, { 0, 0 }, &s_kaizoku_ship_area0_simple_objects[0] },
 };
@@ -71,10 +71,10 @@ BTAFile s_obj_ks_water_tex_anim = {
     (fx32*)&s_obj_ks_water_tex_anim_translations[0],
     0x0001,
     0,
-    (BTAMaterialRecord*)&s_obj_ks_water_tex_anim_materials[0],
+    (BtaMaterialRecord*)&s_obj_ks_water_tex_anim_materials[0],
 };
 
-LevelRec s_kaizoku_ship_level_info = {
+CourseRecord s_kaizoku_ship_level_info = {
     (struct CLPSBlock*)&s_kaizoku_ship_clps,
     &s_kaizoku_ship_obj_table,
     ASSET_KAIZOKU_SHIP_ALL_BMD,
@@ -104,7 +104,7 @@ CLPSBlock s_obj_ks_water_clps = {
     { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-ObjSubTable s_kaizoku_ship_obj_sub_tables[5] = {
+CourseObjectSubList s_kaizoku_ship_obj_sub_tables[5] = {
     { LVL_OBJ_VIEW, 1, { 0, 0 }, &s_kaizoku_ship_views[0] },
     { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_kaizoku_ship_minimap_tiles[0] },
     { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_kaizoku_ship_entrances[0] },
@@ -112,20 +112,20 @@ ObjSubTable s_kaizoku_ship_obj_sub_tables[5] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_kaizoku_ship_star_camera[0] },
 };
 
-StandardEntry s_kaizoku_ship_area0_objects[3] = {
+CourseObject s_kaizoku_ship_area0_objects[3] = {
     { 0x001f, 0x0000, 0x05c6, 0x0b54, 0x0000, 0x0000, 0x0000, 0x0101 },
     { 0x0124, 0x0000, (s16)0xfea9, (s16)0xf862, 0x0000, 0x0000, 0x0000, 0xff01 },
     { 0x00b9, 0x0000, 0x0809, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-StandardEntry s_kaizoku_ship_entrances[4] = {
+CourseObject s_kaizoku_ship_entrances[4] = {
     { 0x0000, 0x0384, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080 },
     { 0x0000, 0x028a, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080 },
     { 0x0000, 0x047e, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080 },
     { 0x0000, 0x0546, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080 },
 };
 
-SimpleEntry s_kaizoku_ship_area0_simple_objects[9] = {
+CourseSimpleObject s_kaizoku_ship_area0_simple_objects[9] = {
     { 0x423f, 0x0000, 0x05c6, 0x0b54 },           { 0xe225, 0x012c, (s16)0xfeac, (s16)0xf574 },
     { 0xe225, (s16)0xff06, (s16)0xffba, 0x02bc }, { 0xe225, 0x0226, (s16)0xfeac, (s16)0xf5d8 },
     { 0xe225, 0x02ee, 0x039d, 0x0a5a },           { 0xe225, 0x0320, (s16)0xfeac, (s16)0xf63c },
@@ -133,7 +133,7 @@ SimpleEntry s_kaizoku_ship_area0_simple_objects[9] = {
     { 0xe225, (s16)0xff06, 0x02a8, 0x076c },
 };
 
-const BTAMaterialRecord s_obj_ks_water_tex_anim_materials[1] = {
+const BtaMaterialRecord s_obj_ks_water_tex_anim_materials[1] = {
     { 0xffff,
       0x0000,
       (char*)&s_obj_ks_water_tex_anim_material_name[0],

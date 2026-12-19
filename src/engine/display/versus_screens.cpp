@@ -37,8 +37,8 @@ void session_seat_local_players(int n);
 
 extern u8 s_language_obj_graphics_en[], s_language_obj_graphics_fr[], s_language_obj_graphics_de[],
         s_language_obj_graphics_it[], s_language_obj_graphics_es[];
-struct OamAttr;
-extern struct OamAttr s_language_obj_sprites_en[], s_language_obj_sprites_fr[], s_language_obj_sprites_de[],
+struct OamEntry;
+extern struct OamEntry s_language_obj_sprites_en[], s_language_obj_sprites_fr[], s_language_obj_sprites_de[],
         s_language_obj_sprites_it[], s_language_obj_sprites_es[];
 
 enum MultiplayerScreensFile {
@@ -60,7 +60,7 @@ void* g_language_obj_graphics[5] = {
     s_language_obj_graphics_en, s_language_obj_graphics_fr, s_language_obj_graphics_de,
     s_language_obj_graphics_it, s_language_obj_graphics_es,
 };
-struct OamAttr* g_language_obj_sprites[5] = {
+struct OamEntry* g_language_obj_sprites[5] = {
     s_language_obj_sprites_en, s_language_obj_sprites_fr, s_language_obj_sprites_de,
     s_language_obj_sprites_it, s_language_obj_sprites_es,
 };

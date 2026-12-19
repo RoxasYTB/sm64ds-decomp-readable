@@ -23,8 +23,8 @@ enum DaObjKiItaCAssetId {
     ASSET_KI_ITA_KCL = 0x0642
 };
 
-ModelFile g_ki_ita_model_file(ASSET_KI_ITA_BMD);
-ClsnFile g_ki_ita_collision_file(ASSET_KI_ITA_KCL);
+ModelFileRef g_ki_ita_model_file(ASSET_KI_ITA_BMD);
+CollisionFileRef g_ki_ita_collision_file(ASSET_KI_ITA_KCL);
 
 extern struct CLPSBlock s_obj_ki_ita_clps;
 DaObjFloatBoardCResources s_ki_ita_resources = {

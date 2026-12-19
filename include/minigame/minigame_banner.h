@@ -4,11 +4,11 @@
 #include "base_types.h"
 #include "nitro/gx/gx_shared.h"
 
-struct MgBanner;
-typedef void (MgBanner::*elem_fn)();
+struct MinigameBanner;
+typedef void (MinigameBanner::*elem_fn)();
 typedef char ElemFnSizeMustBe0x8[sizeof(elem_fn) == 0x8 ? 1 : -1];
 typedef char GXOamAttrSizeMustBe0x8[sizeof(GXOamAttr) == 0x8 ? 1 : -1];
-struct MgBanner {
+struct MinigameBanner {
     elem_fn m_behavior;
     elem_fn m_render;
     s16 m_x, m_y;
@@ -25,8 +25,8 @@ struct MgBanner {
     u16 m_arrived;
     GXOamAttr m_oam[0x20];
 
-    MgBanner();
-    ~MgBanner()
+    MinigameBanner();
+    ~MinigameBanner()
     { }
 
     void draw_level_number();
@@ -63,6 +63,6 @@ struct MgBanner {
     void update_slide_from_top();
     void setup_slide_from_top();
 };
-typedef char MgBannerSizeMustBe0x134[sizeof(MgBanner) == 0x134 ? 1 : -1];
+typedef char MgBannerSizeMustBe0x134[sizeof(MinigameBanner) == 0x134 ? 1 : -1];
 
 #endif

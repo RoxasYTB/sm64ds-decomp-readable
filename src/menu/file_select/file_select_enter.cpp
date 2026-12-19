@@ -11,8 +11,8 @@
 
 void file_select_enter(void)
 {
-    Ov007BgLayer** layers;
-    Ov007BgLayer* layer;
+    MenuBgLayer** layers;
+    MenuBgLayer* layer;
     g_menu_work->callback(MENU_CMD_PLAY_FILE_SELECT_MUSIC);
     figure_scene_destroy();
     menu_effect_remove_all();

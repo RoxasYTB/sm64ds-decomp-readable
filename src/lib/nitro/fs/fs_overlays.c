@@ -25,14 +25,14 @@ typedef struct MWiDestructorChain {
 #define FS_OVERLAY_FLAG_AUTH   0x0002
 #define FS_OVERLAY_DIGEST_SIZE 20
 
-const u8 fsi_def_digest_key[0x40] = {
+const u8 s_fs_default_digest_key[0x40] = {
     0x21, 0x06, 0xc0, 0xde, 0xba, 0x98, 0xce, 0x3f, 0xa6, 0x92, 0xe3, 0x9d, 0x46, 0xf2, 0xed, 0x01,
     0x76, 0xe3, 0xcc, 0x08, 0x56, 0x23, 0x63, 0xfa, 0xca, 0xd4, 0xec, 0xdf, 0x9a, 0x62, 0x78, 0x34,
     0x8f, 0x6d, 0x63, 0x3c, 0xfe, 0x22, 0xca, 0x92, 0x20, 0x88, 0x97, 0x23, 0xd2, 0xcf, 0xae, 0xc2,
     0x32, 0x67, 0x8d, 0xfe, 0xca, 0x83, 0x64, 0x98, 0xac, 0xfd, 0x3e, 0x37, 0x87, 0x46, 0x58, 0x24,
 };
-const void* fsi_digest_key_ptr = fsi_def_digest_key;
-int fsi_digest_key_len = 0x40;
+const void* s_fs_digest_key_ptr = s_fs_default_digest_key;
+int s_fs_digest_key_len = 0x40;
 
 extern u8 SDK_OVERLAYTABLE_DIGEST[];
 extern u8 SDK_OVERLAY_DIGEST[];
@@ -56,7 +56,7 @@ void FS_ClearOverlayImage(FSOverlayInfo* p_ovi)
 FSFileID FS_GetOverlayFileID(const FSOverlayInfo* p_ovi)
 {
     FSFileID ret;
-    ret.arc = &fsi_arc_rom;
+    ret.arc = &g_fs_rom_archive;
     ret.file_id = p_ovi->header.file_id;
     return ret;
 }
@@ -101,7 +101,7 @@ BOOL FSi_LoadOverlayInfoCore(
 
 BOOL FS_LoadOverlayInfo(FSOverlayInfo* p_ovi, MIProcessor target, FSOverlayID id)
 {
-    CARDRomRegion* const pr = (target == MI_PROCESSOR_ARM9) ? &fsi_ovt9 : &fsi_ovt7;
+    CARDRomRegion* const pr = (target == MI_PROCESSOR_ARM9) ? &g_fs_overlay_table9 : &g_fs_overlay_table7;
 
     if (pr->offset) {
         const u32 pos = (u32)id * sizeof(FSOverlayInfoHeader);
@@ -120,7 +120,7 @@ BOOL FS_LoadOverlayInfo(FSOverlayInfo* p_ovi, MIProcessor target, FSOverlayID id
                 p_ovi,
                 target,
                 id,
-                &fsi_arc_rom,
+                &g_fs_rom_archive,
                 p_ovt9->offset,
                 p_ovt9->length,
                 p_ovt7->offset,
@@ -136,8 +136,8 @@ int FSi_CompareDigest(const u8* spec_digest, void* src, int len)
     u8 digest_key[FS_DIGEST_KEY_SIZE];
 
     MI_CpuFill8(digest, 0, sizeof(digest));
-    MI_CpuCopy8(fsi_digest_key_ptr, digest_key, (u32)fsi_digest_key_len);
-    DGT_Hash2CalcHmac(digest, src, len, digest_key, fsi_digest_key_len);
+    MI_CpuCopy8(s_fs_digest_key_ptr, digest_key, (u32)s_fs_digest_key_len);
+    DGT_Hash2CalcHmac(digest, src, len, digest_key, s_fs_digest_key_len);
 
     for (i = 0; i < sizeof(digest); i += sizeof(u32)) {
         if (*(const u32*)(digest + i) != *(const u32*)(spec_digest + i))
@@ -264,7 +264,7 @@ BOOL FS_UnloadOverlay(MIProcessor target, FSOverlayID id)
 
 void FS_AttachOverlayTable(MIProcessor target, const void* ptr, u32 len)
 {
-    CARDRomRegion* const pr = (target == MI_PROCESSOR_ARM9) ? &fsi_ovt9 : &fsi_ovt7;
+    CARDRomRegion* const pr = (target == MI_PROCESSOR_ARM9) ? &g_fs_overlay_table9 : &g_fs_overlay_table7;
 
     if ((ptr != NULL) && (target == MI_PROCESSOR_ARM9)) {
         int bak_ovt_mode = DGT_SetOverlayTableMode(TRUE);

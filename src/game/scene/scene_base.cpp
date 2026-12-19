@@ -18,7 +18,7 @@ void disable_all_banks();
 }
 
 extern "C" {
-extern Matrix2x2 s_identity_matrix2_x2;
+extern Mat2x2 s_identity_matrix2_x2;
 
 extern void initialise3_d_graphics(int arg);
 
@@ -57,7 +57,7 @@ dFdBrightness_c g_soft_reset_brightness_fader;
 
 void dScene_c::reset_hardware_registers()
 {
-    Matrix2x2 m = s_identity_matrix2_x2;
+    Mat2x2 m = s_identity_matrix2_x2;
 
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     GX_SetPower(GX_POWER_ALL);

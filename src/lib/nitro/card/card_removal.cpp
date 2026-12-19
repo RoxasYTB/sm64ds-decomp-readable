@@ -7,8 +7,8 @@
 
 #define FALSE 0
 
-namespace IRQ {
-void GameCardIREQMCHandler(void);
+namespace InterruptState {
+void on_card_ireq_mc(void);
 }
 
 extern "C" {
@@ -20,7 +20,7 @@ extern "C" {
 void CARD_InitPulledOutCallback(void)
 {
     OSIntrMode saved = OS_DisableInterrupts();
-    OS_SetIrqFunction(OS_IE_CARD_IREQ, IRQ::GameCardIREQMCHandler);
+    OS_SetIrqFunction(OS_IE_CARD_IREQ, InterruptState::on_card_ireq_mc);
     OS_EnableIrqMask(OS_IE_CARD_IREQ);
     OS_RestoreInterrupts(saved);
 }
@@ -39,8 +39,8 @@ void CARD_TerminateForPulledOut(void)
 }
 }
 
-namespace IRQ {
-void GameCardIREQMCHandler()
+namespace InterruptState {
+void on_card_ireq_mc()
 {
     CARDPulledOutCallback callback = CARD_UserCallback;
     int result = 1;

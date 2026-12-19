@@ -3,7 +3,7 @@
 
 #include "base_types.h"
 
-enum MgSharedState {
+enum MinigameSharedState {
     MG_STATE_ROUND_CLEAR = 0,
     MG_STATE_NEXT_ROUND = 1,
     MG_STATE_ROUND_BANNER5 = 2,

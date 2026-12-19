@@ -26,7 +26,7 @@
 #define FEATHER_SHADOW_ALPHA 0xf
 #define FEATHER_SHADOW_SHRINK 0x180
 
-extern ModelFile g_feather_model_file;
+extern ModelFileRef g_feather_model_file;
 extern unsigned char g_game_mode;
 extern dCamera_c* g_camera;
 
@@ -90,7 +90,7 @@ int daFeather_c::behavior()
         }
     }
 
-    m_particle = Particle::System::New(m_particle, PTCL_FEATHER, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+    m_particle = ParticleFx::EffectSystem::New(m_particle, PTCL_FEATHER, m_pos.x, m_pos.y, m_pos.z, 0, 0);
 
     update_pos(0);
     d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
@@ -99,7 +99,7 @@ int daFeather_c::behavior()
         approach_linear2(m_sway_angle, 0, FEATHER_SWAY_STEP);
         approach_linear(m_horz_speed, 0, FEATHER_GROUND_BRAKE);
         if (dec_if_above0_byte(&m_life_timer) == 0) {
-            Particle::System::new_simple(PTCL_ITEM_VANISH, m_pos.x, m_pos.y, m_pos.z);
+            ParticleFx::EffectSystem::new_simple(PTCL_ITEM_VANISH, m_pos.x, m_pos.y, m_pos.z);
             mark_for_destruction();
         }
     } else {
@@ -124,7 +124,7 @@ int daFeather_c::behavior()
         if (a != 0) {
             if (is_player_actor(a)) {
                 ((daPly_c*)a)->init_wing_feathers(true);
-                Particle::System::new_simple(PTCL_ITEM_VANISH, m_pos.x, m_pos.y, m_pos.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_ITEM_VANISH, m_pos.x, m_pos.y, m_pos.z);
                 mark_for_destruction();
                 return 1;
             }
@@ -132,7 +132,7 @@ int daFeather_c::behavior()
     }
 
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     update_model_and_shadow();
     return 1;
 }
@@ -154,8 +154,8 @@ int daFeather_c::cleanup_resources()
 
 void daFeather_c::update_model_and_shadow()
 {
-    Vector3 pos;
-    Vector3 v;
+    FxVec3 pos;
+    FxVec3 v;
     int b;
 
     vec3_asr(&v, &m_pos, FEATHER_POS_SHIFT);

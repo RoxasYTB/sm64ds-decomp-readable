@@ -90,7 +90,7 @@ extern const u16 s_enemy_coin_actor_ids[];
 void dEnemyBase_c::spawn_coin()
 {
     int i;
-    Vector3 v;
+    FxVec3 v;
     if (m_coin_type != 0) {
         int tz = m_pos.z;
         int ty = m_pos.y + FX32_CONST(120);
@@ -169,7 +169,7 @@ void dEnemyBase_c::set_low_knockback(dActor_c* arg)
         m_horz_speed = FX32_CONST(20);
     }
     m_flags &= ~1;
-    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
 }
 
 void dEnemyBase_c::start_punch_death(dActor_c* a, dBgCh_Actr*)
@@ -199,7 +199,7 @@ void dEnemyBase_c::start_kick_death(dActor_c* a, dBgCh_Actr*)
 {
     m_prev_angle.y = a->m_angle.y;
     set_high_knockback(a);
-    Sound::play_bank0(NCS_SE_PT_HIT_H, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_HIT_H, m_cam_space_pos);
 }
 
 void dEnemyBase_c::start_fire_death(dActor_c* a, dBgCh_Actr*)
@@ -234,7 +234,7 @@ void dEnemyBase_c::start_short_knockback_death(dActor_c* a, dBgCh_Actr*)
     m_horz_speed /= 6;
     m_death_timer = ENEMY_SHORT_KNOCKBACK_DEATH_FRAMES;
     m_flags &= ~1;
-    Sound::play_bank0(NCS_SE_PT_HIT_H, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_HIT_H, m_cam_space_pos);
 }
 
 typedef int (dEnemyBase_c::*death_pmf)(dBgCh_Actr&);
@@ -288,7 +288,7 @@ int dEnemyBase_c::finish_stomp_death(int x)
 
 int dEnemyBase_c::update_fire_death(dBgCh_Actr& clsn)
 {
-    Vector3 v;
+    FxVec3 v;
     int n = m_scale.y;
     if (n == 0) {
         int z = m_pos.z;
@@ -311,9 +311,9 @@ int dEnemyBase_c::update_fire_death(dBgCh_Actr& clsn)
         m_death_state = ENEMY_DEATH_NONE;
         return 1;
     }
-    m_death_particle_id0 = Particle::System::New(m_death_particle_id0, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
+    m_death_particle_id0 = ParticleFx::EffectSystem::New(m_death_particle_id0, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
     m_death_particle_id1
-            = Particle::System::new_clean_particle(m_death_particle_id1, PTCL_DEATH_B, v.x, v.y, v.z, 0);
+            = ParticleFx::EffectSystem::new_clean_particle(m_death_particle_id1, PTCL_DEATH_B, v.x, v.y, v.z, 0);
     return 0;
 }
 
@@ -332,8 +332,8 @@ int dEnemyBase_c::is_going_off_cliff(
         dBgCh_Actr& clsn, fx32 down, s16 max_slope, bool detect_water, bool allow_obj_floor, fx32 up
 )
 {
-    Vector3 start;
-    Vector3 end;
+    FxVec3 start;
+    FxVec3 end;
     m_cliff_state = 0;
     if (clsn.is_on_ground() != 0) {
         dBgCh_Lin line;
@@ -359,7 +359,7 @@ int dEnemyBase_c::is_going_off_cliff(
                     return 1;
                 }
             }
-            Vector3 normal;
+            FxVec3 normal;
             line.surface.copy_normal_to(normal);
             if (normal.y < FX_CosIdx((u16)max_slope >> 4))
                 m_cliff_state = 2;
@@ -404,7 +404,7 @@ int dEnemyBase_c::update_yoshi_eat(dBgCh_Actr& clsn)
         if (m_eating_player == 0) {
             m_flags &= ~YOSHI_HOLDING;
         } else {
-            Vector3* o = &m_eating_player->m_pos;
+            FxVec3* o = &m_eating_player->m_pos;
             m_pos.x = o->x;
             m_pos.y = o->y;
             m_pos.z = o->z;
@@ -425,7 +425,7 @@ int dEnemyBase_c::update_yoshi_eat(dBgCh_Actr& clsn)
             m_spit_out_timer = ENEMY_SPIT_OUT_FRAMES;
             m_flags &= ~YOSHI_SPAT_OUT;
             if (m_eating_player != 0) {
-                Vector3* o2 = &m_eating_player->m_pos;
+                FxVec3* o2 = &m_eating_player->m_pos;
                 m_pos.x = o2->x;
                 m_pos.y = o2->y;
                 m_pos.z = o2->z;
@@ -512,13 +512,13 @@ extern "C" { }
 void dEnemyBase_c::spawn_mega_char_particles(dActor_c& other, char* p)
 {
     s16 dirvec[3];
-    Vector3 v;
-    Vector3 dst, src;
+    FxVec3 v;
+    FxVec3 dst, src;
 
     dst.x = m_pos.x;
     dst.y = m_pos.y;
     {
-        Vector3* pv = &other.m_pos;
+        FxVec3* pv = &other.m_pos;
         dst.z = m_pos.z;
         src.x = pv->x;
         src.y = pv->y;
@@ -530,7 +530,7 @@ void dEnemyBase_c::spawn_mega_char_particles(dActor_c& other, char* p)
     dirvec[2] = FX_CosIdx((u16)m_angle.y >> 4);
 
     if (p != 0) {
-        Vector3 delta;
+        FxVec3 delta;
         s32 w = ((dCc_c*)p)->radius;
         s32 a_x, a_y;
         s32 i_x, i_y;
@@ -542,8 +542,8 @@ void dEnemyBase_c::spawn_mega_char_particles(dActor_c& other, char* p)
         v.y = delta.y;
         v.z = delta.z;
 
-        a_x = cstd::atan2(v.x, v.z);
-        a_y = cstd::atan2(v.y, vec3_horz_len(&v));
+        a_x = CoreLib::atan2(v.x, v.z);
+        a_y = CoreLib::atan2(v.y, vec3_horz_len(&v));
 
         i_x = (u16)a_x >> 4;
         i_y = (u16)a_y >> 4;
@@ -555,7 +555,7 @@ void dEnemyBase_c::spawn_mega_char_particles(dActor_c& other, char* p)
 
         dst.y += ((dCc_c*)p)->height >> 1;
     } else {
-        Vector3 delta;
+        FxVec3 delta;
         vec3_sub(&delta, &src, &dst);
         dst.x = delta.x;
         dst.y = delta.y;
@@ -564,10 +564,10 @@ void dEnemyBase_c::spawn_mega_char_particles(dActor_c& other, char* p)
         dst.y += FX32_CONST(70);
     }
 
-    Particle::System::New(0, PTCL_KNOCK_AWAY_A, dst.x, dst.y, dst.z, 0, 0);
-    Particle::System::New(0, PTCL_KNOCK_AWAY_B, dst.x, dst.y, dst.z, 0, 0);
-    Particle::System::New(0, PTCL_ATTACK_HIT_A, dst.x, dst.y, dst.z, (const Vector316f*)(dirvec), 0);
-    Particle::System::New(0, PTCL_ATTACK_HIT_B, dst.x, dst.y, dst.z, 0, 0);
+    ParticleFx::EffectSystem::New(0, PTCL_KNOCK_AWAY_A, dst.x, dst.y, dst.z, 0, 0);
+    ParticleFx::EffectSystem::New(0, PTCL_KNOCK_AWAY_B, dst.x, dst.y, dst.z, 0, 0);
+    ParticleFx::EffectSystem::New(0, PTCL_ATTACK_HIT_A, dst.x, dst.y, dst.z, (const Vector316f*)(dirvec), 0);
+    ParticleFx::EffectSystem::New(0, PTCL_ATTACK_HIT_B, dst.x, dst.y, dst.z, 0, 0);
 }
 
 void dEnemyBase_c::kill_by_invincible_char(const Vector316& spin, daPly_c& player, fx32)
@@ -583,17 +583,17 @@ void dEnemyBase_c::kill_by_invincible_char(const Vector316& spin, daPly_c& playe
     m_death_state = ENEMY_DEATH_INVINCIBLE_CHAR;
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(50);
-    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
-    Vector3 pos = m_pos;
+    Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+    FxVec3 pos = m_pos;
     pos.y += on_aimed_at_with_egg();
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, pos.x, pos.y, pos.z);
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_A, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_B, pos.x, pos.y, pos.z);
     player.inc_mega_kill_count();
 }
 
 int dEnemyBase_c::update_kill_by_invincible_char(dBgCh_Actr& clsn, dExtAnmModel_c& anim, unsigned int flags)
 {
-    Vector3 v;
+    FxVec3 v;
 
     if (m_death_state != ENEMY_DEATH_INVINCIBLE_CHAR)
         return 0;

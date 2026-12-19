@@ -394,7 +394,7 @@ enum StageFileId {
     FILE_D_2D_UPR_PLAY_MODE_SELECT_S_NCG_BIN = 0xb00f,
 };
 
-struct OamAttr;
+struct OamEntry;
 
 dScStage_c::graphCallback_c s_stage_graph_callback;
 dClipper g_clipper;
@@ -439,16 +439,16 @@ extern u8 g_msg_box_open;
 extern u8 g_main_screen_layers;
 
 extern u8 g_sub_screen_layers;
-extern Timer g_race_timer;
+extern CourseTimer g_race_timer;
 extern int g_session_state;
 extern int g_global_timer;
 extern u8 g_vs_exiting_course;
 extern u8 g_meter_counter_slide_state;
 extern u8 g_zoom_button_active_timer;
-extern OamAttr* g_controller_mode_texts_es[];
-extern OamAttr* g_controller_mode_texts_it[];
-extern OamAttr* g_controller_mode_texts_de[];
-extern OamAttr* g_controller_mode_texts_fr[];
+extern OamEntry* g_controller_mode_texts_es[];
+extern OamEntry* g_controller_mode_texts_it[];
+extern OamEntry* g_controller_mode_texts_de[];
+extern OamEntry* g_controller_mode_texts_fr[];
 }
 
 struct MinimapDesc {
@@ -493,7 +493,7 @@ extern u16 s_vs_wipe_file_ids[7];
 extern u16 s_skybox_file_ids[];
 extern struct LevelReturnEntry s_level_return_table[];
 extern s16 s_d_pad_angles[];
-extern SharedFilePtr* const s_stage_common_model_files[NUM_STAGE_COMMON_MODEL_FILES];
+extern SharedFileRef* const s_stage_common_model_files[NUM_STAGE_COMMON_MODEL_FILES];
 extern const unsigned char s_stage_sound_groups[];
 extern u8 s_stage_sound_banks[];
 extern s8 s_stage_music_ids[];
@@ -628,7 +628,7 @@ extern s8 g_num_red_coins_of_player1;
 
 s8 g_num_stage_stars[4];
 extern s8 g_num_stage_stars_of_player1;
-static StageArea* s_stage_areas;
+static StageAreaInfo* s_stage_areas;
 
 dCamera_c* g_camera;
 struct FogObjEntry {
@@ -644,7 +644,7 @@ static char* s_fog_objs;
 
 static int s_level_model_data;
 static dFdWipe_c* s_wipes;
-static LVLOverlay::StandardEntry* s_entrance_objs;
+static LVLOverlay::CourseObject* s_entrance_objs;
 s32 g_water_height;
 static void* s_teleport_dest_objs;
 u16* g_minimap_tile_objs;
@@ -674,9 +674,9 @@ dActor_c* g_spike_bombs[8];
 
 int g_map_cap_icon_owners[9];
 
-dActor_c* STAR_MARKERS[12];
+dActor_c* g_star_markers[12];
 
-ControllerInput g_controller_inputs[4];
+PadInputState g_controller_inputs[4];
 
 static u32 s_actor_death_table[3][16];
 extern dFdBrightness_c* g_scene_fader;
@@ -714,7 +714,7 @@ static inline int is_touch_just_begun(int slot)
 }
 
 extern u8 g_vs_msg_state;
-extern PadData g_pad_data[];
+extern PadSample g_pad_data[];
 extern u16 g_pad_data_pressed[];
 extern u16 g_vs_timer_tick_timer;
 }
@@ -779,11 +779,11 @@ void unload_level_overlays(int level_id);
 void load_level_overlays(int level);
 void load_or_unload_object_overlays(void (*fn)(int), int level_id);
 
-namespace Particle {
+namespace ParticleFx {
 void render_all();
 }
 
-namespace Sound {
+namespace Audio {
 void reset_player_voice_group();
 void load_group_and_set_bank(int group, int bank);
 void set_music(u32 player, u32 music);
@@ -893,7 +893,7 @@ void dScStage_c::ve_init()
     G2_SetBG2ControlText(
             GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000, GX_BG_CHARBASE_0x10000
     );
-    Message::display_vs_exit_text(MSG_VS_EXIT);
+    DialogMessage::display_vs_exit_text(MSG_VS_EXIT);
     s_menu_button_tile_offsets[0] = BG_TILE_OFFSET(VS_EXIT_RETRY_Y);
     s_menu_button_tile_offsets[1] = BG_TILE_OFFSET(VS_EXIT_QUIT_Y);
     s_num_menu_buttons = VS_EXIT_NUM_BUTTONS;
@@ -1210,7 +1210,7 @@ void dScStage_c::lc_update()
                     GX_BG_CHARBASE_0x00000,
                     GX_BG_EXTPLTT_01
             );
-            Message::display_level_clear_text(MSG_LEVEL_CLEAR, sublevel_to_level(g_last_course_sublevel));
+            DialogMessage::display_level_clear_text(MSG_LEVEL_CLEAR, sublevel_to_level(g_last_course_sublevel));
             s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
             s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
             s_menu_button_tile_offsets[LC_BUTTON_NO_SAVE]
@@ -1227,7 +1227,7 @@ void dScStage_c::lc_update()
             if (g_num_coins[0] != 0)
                 return;
             if (g_new_star_collected != 0) {
-                Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+                Audio::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
                 s_stop_music_during_fade = 1;
             }
             s_menu_wait_timer = LC_COINS_DONE_WAIT_FRAMES;
@@ -1238,11 +1238,11 @@ void dScStage_c::lc_update()
                 s_level_clear_coin_count += 1;
                 if (s_level_clear_coin_count % COINS_PER_LIFE == 0) {
                     give_lives(1);
-                    Sound::play_bank3_2_d(NCS_SE_SCT_1UP);
+                    Audio::play_bank3_2_d(NCS_SE_SCT_1UP);
                 }
                 if (g_num_coins[0] == s_level_clear_coin_count) {
                     if (g_new_star_collected != 0) {
-                        Sound::play_sub(
+                        Audio::play_sub(
                                 NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0
                         );
                         s_stop_music_during_fade = 1;
@@ -1250,9 +1250,9 @@ void dScStage_c::lc_update()
                     s_menu_wait_timer = LC_COINS_DONE_WAIT_FRAMES;
                     if (level < COURSE_KOOPA1) {
                         u8 coins = s_level_clear_coin_count;
-                        if (SaveData::get_coin_record(level) >= coins)
+                        if (SaveImage::get_coin_record(level) >= coins)
                             return;
-                        SaveData::set_coin_record_if_higher(level, coins);
+                        SaveImage::set_coin_record_if_higher(level, coins);
                         s_level_clear_new_record = 1;
                         sound_play_bank2_2_d(NCS_SE_SYS_HIGH_SCORE);
                         return;
@@ -1262,7 +1262,7 @@ void dScStage_c::lc_update()
                     if (level >= COURSE_PEACH_SLIDER)
                         return;
                     sound_play_bank2_2_d(NCS_SE_SYS_HIGH_SCORE);
-                    Sound::play_sub(
+                    Audio::play_sub(
                             NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0
                     );
                     s_stop_music_during_fade = 1;
@@ -1272,7 +1272,7 @@ void dScStage_c::lc_update()
                 return;
             }
             if (s_level_clear_coin_count == 0 && level >= COURSE_KOOPA1 && level < COURSE_PEACH_SLIDER) {
-                Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+                Audio::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
                 s_stop_music_during_fade = 1;
             }
             s_menu_wait_timer = LC_MENU_WAIT_FRAMES;
@@ -1387,16 +1387,16 @@ void dScStage_c::lc_update()
             );
             g_level_clear_step = LC_STEP_SAVING;
             g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
-            Message::display_save_status_text(MSG_SAVING);
+            DialogMessage::display_save_status_text(MSG_SAVING);
             s_save_menu_timer = SAVE_STATUS_FRAMES;
             return;
         case LC_STEP_SAVING:
             if (s_save_menu_timer == 0)
                 return;
             if (s_save_menu_timer == SAVE_STATUS_FRAMES) {
-                SaveData::save_current_file();
+                SaveImage::save_current_file();
             } else if (s_save_menu_timer == SAVE_STATUS_FRAMES / 2) {
-                Message::display_save_status_text(MSG_SAVED);
+                DialogMessage::display_save_status_text(MSG_SAVED);
             }
             s_save_menu_timer = s_save_menu_timer - g_frame_step;
             if (s_save_menu_timer == 0)
@@ -1404,7 +1404,7 @@ void dScStage_c::lc_update()
             return;
         case LC_STEP_CLOSE:
             if (s_stop_music_during_fade != 0) {
-                Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
+                Audio::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
                 s_stop_music_during_fade = 0;
             }
             g_main_screen_layers &= ~(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
@@ -1415,7 +1415,7 @@ void dScStage_c::lc_update()
             } else {
                 dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
                 g_meter_counter_slide_state = COUNTER_SLIDE_IDLE;
-                Sound::stop_loaded_music_layer1(MUSIC_QUIT_FADE_FRAMES);
+                Audio::stop_loaded_music_layer1(MUSIC_QUIT_FADE_FRAMES);
                 {
                     int t = g_next_actor_update_mask | ACTOR_UPDATE_MASK_STAGE_ENDING;
                     g_next_actor_update_mask = t;
@@ -1436,7 +1436,7 @@ void dScStage_c::lc_update()
 
 void dScStage_c::check_camera_input()
 {
-    ControllerInput* cam = g_controller_inputs;
+    PadInputState* cam = g_controller_inputs;
     if ((u8)(g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) == 0
         && g_msg_box_open == 0) {
         int i = 0;
@@ -1536,7 +1536,7 @@ void dScStage_c::check_camera_input()
 void dScStage_c::render_number(unsigned char num, int x, int y, bool b, int p5)
 {
     int leading = 0;
-    Matrix2x2* mtx = 0;
+    Mat2x2* mtx = 0;
     int i;
 
     for (i = 0; i < RENDER_NUMBER_MAX_DIGITS; i++) {
@@ -1665,7 +1665,7 @@ void dScStage_c::ps_render()
             if (missing == 0 && star_count != NUM_STARS_PER_COURSE) {
                 g_oam::render(false, &g_oam::g_small_star_empty, x, STAR_ROW_Y, -1, -1, 0);
             }
-            unsigned char coin_record = SaveData::get_coin_record(s_pause_displayed_course);
+            unsigned char coin_record = SaveImage::get_coin_record(s_pause_displayed_course);
             g_oam::render(false, &g_oam::COIN, 112, 112, -1, -1, 0);
             g_oam::render(false, &g_oam::g_times, 128, 120, -1, -1, 0);
             render_number(coin_record, 136, 112, 1, 8);
@@ -1683,7 +1683,7 @@ void dScStage_c::ps_render()
             g_oam::render(false, &g_oam::g_mm_small_star, 88, 140, -1, -1, 0);
             g_oam::render(false, &g_oam::g_times, 104, 140, -1, -1, 0);
             render_number(r4v, 112, 132, 1, 1);
-            unsigned char r4v2 = SaveData::get_coin_record(s_pause_displayed_course);
+            unsigned char r4v2 = SaveImage::get_coin_record(s_pause_displayed_course);
             g_oam::render(false, &g_oam::COIN, 136, 132, -1, -1, 0);
             g_oam::render(false, &g_oam::g_times, 152, 140, -1, -1, 0);
             render_number(r4v2, 160, 132, 1, 1);
@@ -1984,9 +1984,9 @@ void dScStage_c::ps_cleanup()
     g_main_screen_layers &= ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
     g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
     if (s_stop_music_during_fade == 0)
-        Sound::unpause_music();
+        Audio::unpause_music();
     else
-        Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+        Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
     s_pause_input_lockout = PAUSE_INPUT_LOCKOUT_FRAMES;
     G2_BlendNone();
     G2S_BlendNone();
@@ -2096,7 +2096,7 @@ void dScStage_c::ps_update()
                 }
                 s_course_arrows_hidden = 0;
             }
-            Message::Display(s_course_name_message_ids[s_pause_displayed_course]);
+            DialogMessage::show_text_box(s_course_name_message_ids[s_pause_displayed_course]);
             s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
             s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
             s_menu_button_tile_offsets[PAUSE_BUTTON_OPTIONS]
@@ -2263,7 +2263,7 @@ void dScStage_c::ps_update()
             }
             if (changed == 0)
                 return;
-            Message::display_text(s_course_name_message_ids[s_pause_displayed_course]);
+            DialogMessage::display_text(s_course_name_message_ids[s_pause_displayed_course]);
             return;
         }
         case PAUSE_STATE_COURSE_INIT: {
@@ -2282,7 +2282,7 @@ void dScStage_c::ps_update()
             );
             s_next_pause_state = PAUSE_STATE_COURSE;
             s_pause_displayed_course = sublevel_to_level(g_current_sublevel);
-            Message::display_pause_text(MSG_PAUSE_COURSE, s_pause_displayed_course);
+            DialogMessage::display_pause_text(MSG_PAUSE_COURSE, s_pause_displayed_course);
             s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 0);
             s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 1);
             s_menu_button_tile_offsets[PAUSE_BUTTON_OPTIONS]
@@ -2405,7 +2405,7 @@ void dScStage_c::ps_update()
                     GX_BG_CHARBASE_0x10000
             );
             s_next_pause_state = PAUSE_STATE_VS;
-            Message::display_pause_text_vs(0);
+            DialogMessage::display_pause_text_vs(0);
             s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
             s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
             s_menu_button_tile_offsets[VS_PAUSE_BUTTON_QUIT]
@@ -2566,7 +2566,7 @@ void dScStage_c::ps_update()
                 s_selected_menu_button = cur;
             }
             dScStage_c::update_menu_buttons(0);
-            Message::display_controller_mode_text(MSG_CONTROLLER_MODE);
+            DialogMessage::display_controller_mode_text(MSG_CONTROLLER_MODE);
             REG_BG2CNT = (((s_selected_controller_mode + CONTROLS_BG2_MAP_BASE) << 8)
                           | (REG_BG2CNT & CONTROLS_BG2CNT_KEEP_MASK))
                     | CONTROLS_BG2CNT_CHAR_BASE;
@@ -2792,7 +2792,7 @@ void dScStage_c::ps_update()
             s_selected_backlight_button = g_backlight_enabled ^ 1;
             s_selected_hidden_setting = g_options_hidden_setting;
             s_pressed_pause_arrow = 0;
-            Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
+            DialogMessage::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
             s_num_menu_buttons = OPTIONS_NUM_ROWS;
             s_selected_menu_button = 0;
             dScStage_c::ps_update_options_menu();
@@ -2857,7 +2857,7 @@ void dScStage_c::ps_update()
                     s_pressed_pause_arrow = OPTIONS_ARROW_LEFT;
                     s_pause_arrow_press_timer = g_frame_step * PAUSE_ARROW_PRESS_FRAMES;
                     s_selected_menu_button = OPTIONS_ROW_SOUND;
-                    Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
+                    DialogMessage::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
                     s_sound_box_flash_timer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
                     dScStage_c::ps_update_options_menu();
                     set_sound_mode(s_selected_sound_mode);
@@ -2898,7 +2898,7 @@ void dScStage_c::ps_update()
                     sound_play_bank2_2_d(NCS_SE_SYS_OPTION_SOUNDMODE);
                     s_sound_box_flash_timer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
                     dScStage_c::ps_update_options_menu();
-                    Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
+                    DialogMessage::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
                     {
                         u8 s3 = g_active_player_slot;
                         u8 x3 = g_touch_info[s3].x;
@@ -3086,7 +3086,7 @@ void dScStage_c::ps_update()
                     GX_BG_CHARBASE_0x00000,
                     GX_BG_EXTPLTT_01
             );
-            Message::display_save_menu_text(MSG_QUIT_MENU);
+            DialogMessage::display_save_menu_text(MSG_QUIT_MENU);
             s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
             s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
             s_menu_button_tile_offsets[QUIT_BUTTON_DONT_SAVE]
@@ -3174,7 +3174,7 @@ void dScStage_c::ps_update()
                     GX_BG_EXTPLTT_01
             );
             s_next_pause_state = PAUSE_STATE_SAVING;
-            Message::display_save_status_text(MSG_SAVING);
+            DialogMessage::display_save_status_text(MSG_SAVING);
             g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
             s_save_menu_timer = SAVE_STATUS_FRAMES;
             return;
@@ -3183,9 +3183,9 @@ void dScStage_c::ps_update()
             if (s_save_menu_timer == 0)
                 return;
             if (s_save_menu_timer == SAVE_STATUS_FRAMES)
-                SaveData::save_current_file();
+                SaveImage::save_current_file();
             if (s_save_menu_timer == SAVE_STATUS_FRAMES / 2)
-                Message::display_save_status_text(MSG_SAVED);
+                DialogMessage::display_save_status_text(MSG_SAVED);
             s_save_menu_timer = s_save_menu_timer - g_frame_step;
             if (s_save_menu_timer != 0)
                 return;
@@ -3198,7 +3198,7 @@ void dScStage_c::ps_update()
             dScStage_c::ps_cleanup();
             g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
             g_actor_update_mask = g_next_actor_update_mask;
-            Sound::stop_loaded_music_layer1(MUSIC_QUIT_FADE_FRAMES);
+            Audio::stop_loaded_music_layer1(MUSIC_QUIT_FADE_FRAMES);
             return;
         }
         case PAUSE_STATE_DONT_SAVE_INIT: {
@@ -3210,7 +3210,7 @@ void dScStage_c::ps_update()
                     GX_BG_EXTPLTT_01
             );
             s_next_pause_state = PAUSE_STATE_DONT_SAVE;
-            Message::display_dont_save_text(MSG_DONT_SAVE);
+            DialogMessage::display_dont_save_text(MSG_DONT_SAVE);
             s_selected_menu_button = DONT_SAVE_BUTTON_BACK;
             dScStage_c::ps_update_save_menu(1);
             return;
@@ -3370,7 +3370,7 @@ void dScStage_c::ps_init()
         }
     }
 
-    Sound::pause_music();
+    Audio::pause_music();
     G2_SetBlendBrightness(main_blend_targets | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
     G2S_SetBlendBrightness(sub_blend_targets | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
 }
@@ -3439,7 +3439,7 @@ int dScStage_c::graphCallback_c::graph_callback2()
 
 int dScStage_c::graphCallback_c::graph_callback1()
 {
-    Particle::render_all();
+    ParticleFx::render_all();
     return 1;
 }
 
@@ -3972,7 +3972,7 @@ extern "C" int add_spike_bomb(dActor_c* p)
 
 void set_star_marker(int i, dActor_c* actor, int marker_type)
 {
-    STAR_MARKERS[i] = actor;
+    g_star_markers[i] = actor;
     g_star_marker_types[i] = marker_type;
 }
 
@@ -4143,7 +4143,7 @@ struct MinimapChangeNode {
 void load_minimap_change_object(int idx, fx32 val, s8 h)
 {
     struct MinimapChangeNode* nn = (MinimapChangeNode*)::operator new(sizeof(MinimapChangeNode));
-    StageArea* e = &s_stage_areas[idx];
+    StageAreaInfo* e = &s_stage_areas[idx];
     struct MinimapChangeNode* cur = (MinimapChangeNode*)e->m_block_list;
     struct MinimapChangeNode* prev = cur;
     if (cur != 0) {
@@ -4297,7 +4297,7 @@ void prepare_vs_mode(void)
     g_game_mode = GAME_MODE_VS;
     set_player_globals();
     dScene_c::start_scene_fade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
-    SaveData::set_default_values(&g_save_block.file);
+    SaveImage::set_default_values(&g_save_block.file);
 }
 
 extern "C" void continue_after_game_over(void)
@@ -4345,7 +4345,7 @@ void set_minimap_scale_objs(short* table, int count)
 int get_minimap_id(dActor_c* actor, int arg)
 {
     int idx = actor->m_area_id;
-    StageArea* areas;
+    StageAreaInfo* areas;
     int val;
     struct MinimapChangeNode* node;
     if (idx < 0)
@@ -4412,7 +4412,7 @@ void set_view_objs(void* table, int count)
     g_num_view_objs = count;
 }
 
-void LVLOverlay::StandardEntry::set_entrance_objs(int count)
+void LVLOverlay::CourseObject::set_entrance_objs(int count)
 {
     s_entrance_objs = this;
     s_num_entrance_objs = count;
@@ -4448,9 +4448,9 @@ struct LocalModelComponents {
 
 void dScStage_c::render_model_transparent()
 {
-    ModelComponents* components = &m_model.data;
+    ModelParts* components = &m_model.data;
     BMDBone* bone = components->model_file->bones;
-    StageArea* area = m_areas;
+    StageAreaInfo* area = m_areas;
     int area_index;
     for (area_index = 0; area_index < s_level_info->count; area_index++, area++, bone++) {
         if (area->m_showing != 0) {
@@ -4471,9 +4471,9 @@ void dScStage_c::render_model_transparent()
 
 void dScStage_c::render_model()
 {
-    ModelComponents* components = &m_model.data;
+    ModelParts* components = &m_model.data;
     BMDBone* bone = components->model_file->bones;
-    StageArea* area = m_areas;
+    StageAreaInfo* area = m_areas;
     int area_index;
 
     for (area_index = 0; area_index < s_level_info->count; area_index++) {
@@ -4496,7 +4496,7 @@ void dScStage_c::render_model()
                 }
             }
             if (area->m_transformer != 0)
-                area->m_transformer->Update(m_model.data);
+                area->m_transformer->refresh_frame(m_model.data);
         } else {
             u16 material_index;
             for (material_index = 0; material_index < bone->num_materials; material_index++) {
@@ -4585,7 +4585,7 @@ extern "C" int copy_tex_pal_from_level_model(void* p)
 void dScStage_c::load_texture_transformers()
 {
     struct LevelTexAnim* entry = s_level_info->entries;
-    StageArea* area = m_areas;
+    StageAreaInfo* area = m_areas;
     BMDFile* model_file = m_model.data.model_file;
     int area_index;
     for (area_index = 0; area_index < s_level_info->count; area_index++) {
@@ -4606,7 +4606,7 @@ void dScStage_c::load_model()
     unsigned int material_count;
     BMDMaterial* material;
     unsigned int material_index;
-    ModelComponents* components;
+    ModelParts* components;
 
     components = &m_model.data;
     model_file = components->model_file;
@@ -4626,7 +4626,7 @@ void dScStage_c::load_model()
 
 void dScStage_c::render_fog()
 {
-    Fog* fog = 0;
+    DistanceFog* fog = 0;
     if (g_current_sublevel == SUBLEVEL_CASTLE_2F)
         fog = daMugenBGM_c::get_active_fog();
     if (fog == 0) {
@@ -4661,7 +4661,7 @@ void dScStage_c::load_fog()
     }
     {
         FogObjEntry* fog_record = (FogObjEntry*)s_fog_objs;
-        Fog* fog = m_fog;
+        DistanceFog* fog = m_fog;
         int fog_index;
         for (fog_index = 0; fog_index < s_num_fog_objs; fog_index++) {
             if (fog_record->enabled != 1) {
@@ -4697,21 +4697,21 @@ void cap_icon_mgr_update(void);
 int dScStage_c::render()
 {
     if (((g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) & 0xff) == 0) {
-        StageArea* area = m_areas;
+        StageAreaInfo* area = m_areas;
         int area_index;
         for (area_index = 0; area_index < s_level_info->count; area_index++, area++) {
             if (area->m_showing != 0 && area->m_transformer != 0)
                 area->m_transformer->advance();
         }
-        m_particle.Update();
+        m_particle.refresh_frame();
     }
     stage_render_hook_stub();
     render_fog();
     {
         dExtSimpleModel_c* skybox = m_skybox_model;
         if (skybox != 0) {
-            Matrix4x3* transform_value = &skybox->mat4x3;
-            Vector3* camera_position = &g_camera->pos;
+            Mat4x3* transform_value = &skybox->mat4x3;
+            FxVec3* camera_position = &g_camera->pos;
             transform_value->t.x = camera_position->x >> 3;
             transform_value->t.y = camera_position->y >> 3;
             transform_value->t.z = camera_position->z >> 3;
@@ -4743,7 +4743,7 @@ int dScStage_c::render()
             daPly_c* player = g_players[player_index];
             if (player != 0) {
                 u8 has_wings = player->m_has_wings;
-                Vector3* position = &player->m_pos;
+                FxVec3* position = &player->m_pos;
                 position_xor ^= (u8)(position->z ^ (position->x ^ position->y));
                 wing_bits |= (u8)((has_wings & 1) << player_index);
             }
@@ -4796,7 +4796,7 @@ int dScStage_c::behavior()
         s_pause_input_lockout -= 1;
     if (g_game_paused == GAME_PAUSE_CLOSING && s_menu_wait_timer == 0)
         ps_cleanup();
-    KuppaScript::process();
+    CutsceneScript::process();
     if (g_scene_fader->is_at_start() == 0) {
         dExtShadowModel_c::clean_all();
         return 1;
@@ -4807,7 +4807,7 @@ int dScStage_c::behavior()
         } else {
             u8 c9c = g_vs_msg_box_open;
             if (c9c != 0) {
-                Message::update_open_message_vs();
+                DialogMessage::update_open_message_vs();
                 if (g_vs_msg_state >= (unsigned)MSG_STATE_WAIT_PAGE)
                     run_link_error_loop();
                 return 1;
@@ -4819,7 +4819,7 @@ int dScStage_c::behavior()
                         sound_play_bank2_2_d(NCS_SE_BTL_CONNECT_ERROR);
                         pause_music_immediately();
                         session_leave();
-                        Message::open_message_vs(MSG_VS_CONNECTION_ERROR);
+                        DialogMessage::open_message_vs(MSG_VS_CONNECTION_ERROR);
                     }
                     return 1;
                 }
@@ -4848,7 +4848,7 @@ int dScStage_c::behavior()
                                     sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
                                 } else {
                                     sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_0);
-                                    Sound::load_and_set_music_layer1(NCS_BGM_VSATHRETIC);
+                                    Audio::load_and_set_music_layer1(NCS_BGM_VSATHRETIC);
                                 }
                             }
                         }
@@ -4868,7 +4868,7 @@ int dScStage_c::behavior()
                     g_session_active = 1;
                     g_transition_fader = 0;
                 }
-                Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+                Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
             }
         }
     }
@@ -4887,7 +4887,7 @@ int dScStage_c::behavior()
             && (is_level_tiny_huge_island_outside(g_current_sublevel) == 0
                 || is_level_tiny_huge_island_outside(g_next_sublevel) == 0)) {
             if (!is_castle_fall_cutscene_running())
-                Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+                Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
         }
     } else if (g_level_clear_screen_active != 0) {
         lc_update();
@@ -4944,7 +4944,7 @@ void dScStage_c::check_input()
         if (is_castle_fall_cutscene_running() || !(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)
             || (g_msg_box_open == 0 && is_kuppa_script_running())) {
             {
-                ControllerInput* control = g_controller_inputs;
+                PadInputState* control = g_controller_inputs;
                 int player_index;
                 for (player_index = 0; player_index < NUM_PLAYERS_MAX; player_index++) {
                     control->touching = 0;
@@ -4962,7 +4962,7 @@ void dScStage_c::check_input()
             return;
         }
     }
-    ControllerInput* control = g_controller_inputs;
+    PadInputState* control = g_controller_inputs;
     int player_index = 0;
     int player_count = g_num_players;
     int touch_x;
@@ -5021,7 +5021,7 @@ void dScStage_c::check_input()
                 {
                     s64 distance_squared = (s64)delta_x * delta_x;
                     distance_squared += (s64)delta_y * delta_y;
-                    distance = cstd::sqrt(distance_squared);
+                    distance = CoreLib::sqrt(distance_squared);
                 }
                 if (control->mode == CONTROLLER_MODE_DUAL_HAND)
                     max_distance = TOUCH_STICK_RADIUS_DUAL_HAND;
@@ -5040,7 +5040,7 @@ void dScStage_c::check_input()
                 control->mag = (distance << 12) / max_distance;
                 control->nx = (delta_x << 12) / max_distance;
                 control->ny = (delta_y << 12) / max_distance;
-                control->ang = cstd::atan2(delta_x, delta_y);
+                control->ang = CoreLib::atan2(delta_x, delta_y);
             }
         } else {
             int touch_ended;
@@ -5093,7 +5093,7 @@ void dScStage_c::check_input()
     } while (player_index < g_num_players);
 }
 
-void Fog::init(unsigned short color, fx32 nearv, fx32 farv)
+void DistanceFog::init(unsigned short color, fx32 nearv, fx32 farv)
 {
     int dist;
     int step;
@@ -5124,7 +5124,7 @@ void Fog::init(unsigned short color, fx32 nearv, fx32 farv)
 
 void set_touch_screen_delay(void)
 {
-    ControllerInput* p = g_controller_inputs;
+    PadInputState* p = g_controller_inputs;
     int i;
     for (i = 0; i < g_num_players; i++) {
         p->delay = TOUCH_DELAY_FRAMES;
@@ -5134,7 +5134,7 @@ void set_touch_screen_delay(void)
 
 void reset_input(void)
 {
-    ControllerInput* p = g_controller_inputs;
+    PadInputState* p = g_controller_inputs;
     int i;
     for (i = 0; i < g_num_players; i++) {
         u8 mode;
@@ -5142,7 +5142,7 @@ void reset_input(void)
             mode = p->mode;
         else
             mode = get_controller_mode(i);
-        MI_CpuClear8(p, sizeof(ControllerInput));
+        MI_CpuClear8(p, sizeof(PadInputState));
         p->mode = mode;
         p->delay = TOUCH_DELAY_FRAMES;
         p++;
@@ -5168,9 +5168,9 @@ int dScStage_c::cleanup_resources()
 
     {
         if (!is_castle_fall_cutscene_running())
-            Sound::reset_player_voice_group();
+            Audio::reset_player_voice_group();
     }
-    KuppaScript::End();
+    CutsceneScript::wrap_up();
     g_graph_callback = 0;
 
     {
@@ -5180,7 +5180,7 @@ int dScStage_c::cleanup_resources()
     }
 
     {
-        StageArea* area = m_areas;
+        StageAreaInfo* area = m_areas;
         int area_index;
         for (area_index = 0; area_index < s_level_info->count; area_index++, area++) {
             dExtAnmTexSRT_c* transformer = area->m_transformer;
@@ -5218,7 +5218,7 @@ int dScStage_c::cleanup_resources()
     }
     g_camera = 0;
     g_game_paused = GAME_PAUSE_NONE;
-    Message::reset_all_globals();
+    DialogMessage::reset_all_globals();
 
     {
         u8 mode = g_game_mode;
@@ -5231,8 +5231,8 @@ int dScStage_c::cleanup_resources()
         if (mode == CONTROLLER_MODE_TOUCH)
             reset_sequence_counts = 1;
         if (reset_sequence_counts) {
-            Sound::Player::set_playable_seq_count(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_DEFAULT);
-            Sound::Player::set_playable_seq_count(NCS_PLAYER_SE_PLAYER_LEV, 1);
+            Audio::SeqPlayer::set_playable_seq_count(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_DEFAULT);
+            Audio::SeqPlayer::set_playable_seq_count(NCS_PLAYER_SE_PLAYER_LEV, 1);
         }
     }
     return 1;
@@ -5263,9 +5263,9 @@ int dScStage_c::init_resources()
 {
     if (m_waiting_for_load == 0) {
         if (IsVsMode()) {
-            Sound::Player::set_playable_seq_count(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_VS);
+            Audio::SeqPlayer::set_playable_seq_count(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_VS);
             int sequence_count = PLAYER_SEQS_VS;
-            Sound::Player::set_playable_seq_count(sequence_count, sequence_count);
+            Audio::SeqPlayer::set_playable_seq_count(sequence_count, sequence_count);
         }
         dScene_c::initialise3_d_graphics();
         enable3_d_engines();
@@ -5354,7 +5354,7 @@ int dScStage_c::init_resources()
         load_text_narcs();
         load_archive(ARCHIVE_AR0);
         if (g_current_sublevel == SUBLEVEL_MAIN_CASTLE) {
-            mHeap::Heap_t* previous_heap = GAME_HEAP_PTR->set_default();
+            mHeap::Heap_t* previous_heap = g_game_heap->set_default();
             load_archive(ARCHIVE_AR1);
             previous_heap->set_default();
         }
@@ -5390,7 +5390,7 @@ int dScStage_c::init_resources()
         g_graph_callback = &s_stage_graph_callback;
         g_next_actor_update_mask = 0;
         clear_active_mesh_colliders();
-        KuppaScript::reset();
+        CutsceneScript::reset();
 
         if (IsVsMode()) {
             g_vs_countdown_number = VS_COUNTDOWN_START;
@@ -5404,7 +5404,7 @@ int dScStage_c::init_resources()
         {
             int i;
             for (i = 0; i < MAX_STAR_MARKERS; i++) {
-                STAR_MARKERS[i] = 0;
+                g_star_markers[i] = 0;
             }
         }
         {
@@ -5449,7 +5449,7 @@ int dScStage_c::init_resources()
                 sound_group = get_sound_group_id(sublevel, g_current_star_id);
                 bank = s_stage_sound_banks[idx];
             }
-            Sound::load_group_and_set_bank(sound_group, bank);
+            Audio::load_group_and_set_bank(sound_group, bank);
         }
 
         G2_SetBG0Priority(STAGE_BG0_PRIORITY);
@@ -5494,12 +5494,12 @@ int dScStage_c::init_resources()
                         || !is_level_tiny_huge_island_outside(previous_sublevel)) {
                         if (g_current_sublevel != SUBLEVEL_CASTLE_1F
                             || (g_save_block.file.flags2 & SAVE_FLAG2_CASTLE_MUSIC)) {
-                            Sound::load_and_set_music_layer1(
+                            Audio::load_and_set_music_layer1(
                                     s_stage_music_ids[g_current_sublevel * STAGE_SOUND_ENTRIES_PER_LEVEL]
                             );
                             u8 local_player = g_local_player_id;
                             if (g_players[local_player]->m_has_wings != 0) {
-                                Sound::set_music(local_player, NCS_BGM_MUTEKI);
+                                Audio::set_music(local_player, NCS_BGM_MUTEKI);
                             }
                         }
                     }
@@ -5532,7 +5532,7 @@ int dScStage_c::init_resources()
         if (!is_castle_fall_cutscene_running()) {
             GXS_SetVisiblePlane(g_sub_screen_layers);
         }
-        dCc_c::listHead = 0;
+        dCc_c::s_list_head = 0;
         dExtShadowModel_c::clean_all();
         g_next_sublevel = -1;
 
@@ -5901,19 +5901,19 @@ extern const u8 s_character_exit_wipes[308] = {
     0x01, 0x9d, 0x01, 0x9e, 0x01, 0x9f, 0x01, 0xa0, 0x01, 0xa1, 0x01, 0xa2, 0x01, 0xa3, 0x01, 0xa4, 0x01,
     0xb3, 0x01,
 };
-extern ModelFile g_coin_yellow_poly4_model_file;
-extern ModelFile g_coin_yellow_poly32_model_file;
-extern ModelFile g_coin_red_poly4_model_file;
-extern ModelFile g_coin_red_poly32_model_file;
-extern ModelFile g_mario_cap_model_file;
-extern ModelFile g_luigi_cap_model_file;
-extern ModelFile g_wario_cap_model_file;
-extern ModelFile g_yoshi_egg_model_file;
-extern ModelFile g_yoshi_cube_egg_model_file;
-extern ModelFile g_power_star_model_file;
-extern ModelFile g_transparent_star_model_file;
-extern ModelFile g_number_model_file;
-extern SharedFilePtr* const s_stage_common_model_files[12] = {
+extern ModelFileRef g_coin_yellow_poly4_model_file;
+extern ModelFileRef g_coin_yellow_poly32_model_file;
+extern ModelFileRef g_coin_red_poly4_model_file;
+extern ModelFileRef g_coin_red_poly32_model_file;
+extern ModelFileRef g_mario_cap_model_file;
+extern ModelFileRef g_luigi_cap_model_file;
+extern ModelFileRef g_wario_cap_model_file;
+extern ModelFileRef g_yoshi_egg_model_file;
+extern ModelFileRef g_yoshi_cube_egg_model_file;
+extern ModelFileRef g_power_star_model_file;
+extern ModelFileRef g_transparent_star_model_file;
+extern ModelFileRef g_number_model_file;
+extern SharedFileRef* const s_stage_common_model_files[12] = {
     &g_coin_yellow_poly4_model_file, &g_coin_yellow_poly32_model_file, &g_coin_red_poly4_model_file,
     &g_coin_red_poly32_model_file,   &g_mario_cap_model_file,          &g_luigi_cap_model_file,
     &g_wario_cap_model_file,         &g_yoshi_egg_model_file,          &g_yoshi_cube_egg_model_file,

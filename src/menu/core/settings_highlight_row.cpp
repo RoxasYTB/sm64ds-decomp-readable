@@ -20,9 +20,9 @@
 
 void settings_highlight_row(int mode)
 {
-    Ov007Work* work = g_menu_work;
-    Ov007BgLayer* bg_layer = work->layer_slots[LAYER_SLOT_MAIN_FOLLOW]->layer;
-    Ov007Item* item = work->item_nodes[ITEM_NODE_SETTINGS_CURSOR]->item;
+    MenuWork* work = g_menu_work;
+    MenuBgLayer* bg_layer = work->layer_slots[LAYER_SLOT_MAIN_FOLLOW]->layer;
+    MenuItem* item = work->item_nodes[ITEM_NODE_SETTINGS_CURSOR]->item;
     int palette;
 
     palette = s_settings_row_palettes[mode == SETTINGS_ROW_SOUND];
@@ -49,21 +49,21 @@ void settings_highlight_row(int mode)
     bg_layer->scroll(0, 0, 0);
     switch (mode) {
         case SETTINGS_ROW_SOUND: {
-            Ov007ItemLayout* item_layout = item->layout;
+            MenuItemLayout* item_layout = item->layout;
             item->pos_x = item_layout->home_x << 12;
             item->pos_y = CURSOR_Y_SOUND << FX32_SHIFT;
             break;
         }
 
         case SETTINGS_ROW_BACKLIGHT: {
-            Ov007ItemLayout* item_layout = item->layout;
+            MenuItemLayout* item_layout = item->layout;
             item->pos_x = item_layout->home_x << 12;
             item->pos_y = CURSOR_Y_BACKLIGHT << FX32_SHIFT;
             break;
         }
 
         case SETTINGS_ROW_OK: {
-            Ov007ItemView* item_view = g_menu_work->item_views[BUTTON_SETTINGS_OK];
+            MenuItemView* item_view = g_menu_work->item_views[BUTTON_SETTINGS_OK];
             unsigned int cursor_gap = item_view->sprite->width;
             cursor_gap = cursor_gap >> 1;
             cursor_gap = cursor_gap + CURSOR_GAP_PX;

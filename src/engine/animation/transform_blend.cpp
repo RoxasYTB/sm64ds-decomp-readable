@@ -3,13 +3,13 @@
 #include "nitro/fx/fx_vector.h"
 #include "engine/math/matrix_types.h"
 
-extern "C" void matrix4_x3_blend(const Matrix4x3* m0, const Matrix4x3* m1, Matrix4x3* dst, int t)
+extern "C" void matrix4_x3_blend(const Mat4x3* m0, const Mat4x3* m1, Mat4x3* dst, int t)
 {
-    Vector3 va;
-    Vector3 vb;
-    Vector3 vx;
-    Vector3 vy;
-    Vector3 vz;
+    FxVec3 va;
+    FxVec3 vb;
+    FxVec3 vx;
+    FxVec3 vy;
+    FxVec3 vz;
     int la;
     int lb;
     int len;

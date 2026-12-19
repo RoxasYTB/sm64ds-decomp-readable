@@ -53,7 +53,7 @@ int __count_trailing_zerol(int w0, ...)
     return MSL_WORD_BITS;
 }
 
-int __must_round(const Decimal* d, int digits)
+int __must_round(const DecimalDigits* d, int digits)
 {
     const u8* p = d->sig.text + digits;
     u8 e = *p;
@@ -72,7 +72,7 @@ int __must_round(const Decimal* d, int digits)
     return (d->sig.text[digits - 1] & 1) ? 1 : -1;
 }
 
-void __dorounddecup(Decimal* d, int len)
+void __dorounddecup(DecimalDigits* d, int len)
 {
     unsigned char* base = d->sig.text;
     unsigned char* p = base + len - 1;
@@ -91,7 +91,7 @@ void __dorounddecup(Decimal* d, int len)
     }
 }
 
-void __rounddec(Decimal* value, int length)
+void __rounddec(DecimalDigits* value, int length)
 {
     int r;
     if (length <= 0)
@@ -105,7 +105,7 @@ void __rounddec(Decimal* value, int length)
     __dorounddecup(value, length);
 }
 
-void __ull2dec(Decimal* result, unsigned long long v)
+void __ull2dec(DecimalDigits* result, unsigned long long v)
 {
     result->sign = 0;
     result->sig.length = 0;
@@ -130,7 +130,7 @@ void __ull2dec(Decimal* result, unsigned long long v)
     result->exp = (result->sig.length - 1);
 }
 
-void __timesdec(Decimal* result, const Decimal* x, const Decimal* y)
+void __timesdec(DecimalDigits* result, const DecimalDigits* x, const DecimalDigits* y)
 {
     unsigned int accumulator = 0;
     unsigned char mantissa[2 * MSL_SIG_DIGITS_MAX];
@@ -199,7 +199,7 @@ void __timesdec(Decimal* result, const Decimal* x, const Decimal* y)
     }
 }
 
-void __str2dec(Decimal* result, const char* digits, short exp)
+void __str2dec(DecimalDigits* result, const char* digits, short exp)
 {
     int i;
     char c;
@@ -229,10 +229,10 @@ docall:
     __dorounddecup(result, result->sig.length);
 }
 
-void __two_exp(Decimal* out, int n)
+void __two_exp(DecimalDigits* out, int n)
 {
-    Decimal half;
-    Decimal copy;
+    DecimalDigits half;
+    DecimalDigits copy;
 
     switch (n) {
         case -64:
@@ -313,14 +313,14 @@ void __two_exp(Decimal* out, int n)
     }
 }
 
-void __num2dec_internal(Decimal* d, double x)
+void __num2dec_internal(DecimalDigits* d, double x)
 {
     int e;
     double t1;
     double t2;
     double mm;
-    Decimal dec;
-    Decimal big;
+    DecimalDigits dec;
+    DecimalDigits big;
     double v = x;
     unsigned char neg = (((int*)&x)[1] & MSL_DOUBLE_SIGN_BIT) != 0;
     int cls;
@@ -402,7 +402,7 @@ void __num2dec_internal(Decimal* d, double x)
 void __num2dec(void* a0, double x, void* d)
 {
     int n;
-    Decimal* c = (Decimal*)d;
+    DecimalDigits* c = (DecimalDigits*)d;
     int i;
     n = ((decform*)a0)->digits;
     __num2dec_internal(c, x);

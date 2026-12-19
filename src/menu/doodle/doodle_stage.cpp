@@ -196,7 +196,7 @@
 typedef struct Ov007PickerSprites {
     s32 slide_progress;
 
-    Ov007Sprite* sprites[4];
+    MenuSprite* sprites[4];
 } Ov007PickerSprites;
 
 typedef struct Vec3Words {
@@ -256,7 +256,7 @@ int picker_scene_update_replay(int param)
 
 void picker_scene_set_deform(int mode, int percent, int range)
 {
-    Ov007Picker* p;
+    MenuPicker* p;
 
     switch (mode) {
         case 0:
@@ -296,7 +296,7 @@ void picker_scene_set_deform(int mode, int percent, int range)
     }
 }
 
-static inline int pressed(Ov007Pad* pad, u16 h, int m1, int m2)
+static inline int pressed(MenuPad* pad, u16 h, int m1, int m2)
 {
     int ok, n3, n2, n5;
     n3 = 0;
@@ -324,9 +324,9 @@ static inline int pressed(Ov007Pad* pad, u16 h, int m1, int m2)
 void picker_scene_handle_edit_keys(void)
 {
     int t1;
-    Ov007Picker* s;
-    Ov007Pad* pad;
-    Matrix2x2 mat;
+    MenuPicker* s;
+    MenuPad* pad;
+    Mat2x2 mat;
     u16 h;
 
     s = s_picker_scene->picker;
@@ -484,8 +484,8 @@ void picker_scene_handle_edit_keys(void)
 
 void picker_scene_handle_drawing_keys(void)
 {
-    Ov007Picker* r5 = s_picker_scene->picker;
-    Ov007Pad* r4 = g_menu_work->pad;
+    MenuPicker* r5 = s_picker_scene->picker;
+    MenuPad* r4 = g_menu_work->pad;
     unsigned short r2 = r4->keys;
     int r3 = 0;
 
@@ -495,7 +495,7 @@ void picker_scene_handle_drawing_keys(void)
     if (r3 != 0 || ((r2 & PAD_KEY_UP) && !(r4->prev_keys & PAD_KEY_UP))) {
         int r1;
         int ip;
-        Ov007Tween* r3p = s_picker_scene->tweens[0];
+        MenuTween* r3p = s_picker_scene->tweens[0];
         r1 = r3p->to;
         switch (r1) {
             case 0:
@@ -526,7 +526,7 @@ void picker_scene_handle_drawing_keys(void)
                || ((r2 & PAD_KEY_DOWN) && !(r4->prev_keys & PAD_KEY_DOWN))) {
         int r1;
         int ip;
-        Ov007Tween* r3p = s_picker_scene->tweens[0];
+        MenuTween* r3p = s_picker_scene->tweens[0];
         r1 = r3p->to;
         switch (r1) {
             case 0:
@@ -557,7 +557,7 @@ void picker_scene_handle_drawing_keys(void)
 
     {
         int r3b = 0;
-        Ov007Pad* r2p = g_menu_work->pad;
+        MenuPad* r2p = g_menu_work->pad;
         unsigned short r1 = r2p->keys;
         if ((r1 & PAD_BUTTON_R) && !(r2p->prev_keys & PAD_BUTTON_R)) {
             r3b = 1;
@@ -574,7 +574,7 @@ void picker_scene_handle_drawing_keys(void)
     }
 
     {
-        Ov007Touch* touch = g_menu_work->touch;
+        MenuTouch* touch = g_menu_work->touch;
         if (touch->cur.touch != 0 || touch->released_frames < 1U)
             return;
     }
@@ -583,7 +583,7 @@ void picker_scene_handle_drawing_keys(void)
         return;
 
     {
-        Ov007PickerScene* b = s_picker_scene;
+        MenuPickerScene* b = s_picker_scene;
         short st = b->states[PICKER_MACHINE_DISPLAY]->current_state;
         if (st == DISPLAY_UNDO || st == DISPLAY_REDO || b->awaiting_tap != 0)
             return;
@@ -611,7 +611,7 @@ void picker_scene_handle_drawing_keys(void)
     }
 
     {
-        Ov007PickerScene* b = *(Ov007PickerScene**)&s_picker_scene;
+        MenuPickerScene* b = *(MenuPickerScene**)&s_picker_scene;
         int n = r5->group_count;
         if (n >= b->strokeCount)
             return;
@@ -624,9 +624,9 @@ void picker_scene_handle_drawing_keys(void)
 
 void picker_scene_update_scale_anim(void)
 {
-    Ov007PickerScene* mgr;
-    Ov007MenuState* obj;
-    Ov007Picker* r6;
+    MenuPickerScene* mgr;
+    MenuMenuState* obj;
+    MenuPicker* r6;
     int r5;
     u16 period;
     int phase;
@@ -746,12 +746,12 @@ void picker_scene_update_scale_anim(void)
 
 void picker_scene_update_move_anim(void)
 {
-    Ov007Picker* a;
+    MenuPicker* a;
     s16 state;
     int dx;
     int dy;
     int s;
-    Ov007MenuState* menu;
+    MenuMenuState* menu;
     int counter;
 
     a = s_picker_scene->picker;
@@ -832,13 +832,13 @@ void picker_scene_update_picker(void)
 
 int picker_scene_update_intro(int t)
 {
-    Ov007Picker* s;
+    MenuPicker* s;
     int done = 0;
     int state;
     VecFx32 local;
 
     {
-        Ov007PickerScene* m = s_picker_scene;
+        MenuPickerScene* m = s_picker_scene;
         s = m->picker;
         m->spring_set = PICKER_SPRINGS_DEFAULT;
     }
@@ -904,7 +904,7 @@ int picker_scene_update_intro(int t)
                 s_picker_scene->spring_set = PICKER_SPRINGS_DEFAULT;
             }
             {
-                Ov007Camera* o = g_menu_work->cameras[0];
+                MenuCamera* o = g_menu_work->cameras[0];
                 camera_unproject(o, FX32_CONST(232), FX32_CONST(168), -o->distance, &local);
             }
             picker_scene_update_picker();
@@ -1023,10 +1023,10 @@ void picker_scene_start_drawing(void)
 
 int picker_scene_update_drawing(void)
 {
-    Ov007PickerScene* mgr = s_picker_scene;
+    MenuPickerScene* mgr = s_picker_scene;
     int r6 = 0;
     int r5;
-    Ov007Touch* r4 = g_menu_work->touch;
+    MenuTouch* r4 = g_menu_work->touch;
 
     if (mgr->awaiting_tap != 0 && r4->cur.touch != 0 && r4->prev.touch == 0 && r4->released_frames >= 1
         && input_lock_is_set(0) == 0) {
@@ -1035,24 +1035,24 @@ int picker_scene_update_drawing(void)
         s_picker_scene->strokeCount = 0;
     }
     {
-        Ov007PickerScene* m = s_picker_scene;
-        Ov007StrokePath* o = m->picker->path;
+        MenuPickerScene* m = s_picker_scene;
+        MenuStrokePath* o = m->picker->path;
         if (o->point_count == 0)
             m->strokeTime = 0;
         else
             m->strokeTime += FX32_ONE;
     }
     if (input_lock_is_set(0) == 0) {
-        Ov007PickerScene* r3 = s_picker_scene;
+        MenuPickerScene* r3 = s_picker_scene;
         int st = r3->states[PICKER_MACHINE_DISPLAY]->current_state;
         if (st != DISPLAY_UNDO && st != DISPLAY_REDO && r3->awaiting_tap == 0) {
             if (r4->cur.touch != 0) {
                 unsigned int cnt;
-                Ov007StrokePath* o;
+                MenuStrokePath* o;
                 int flag;
                 int x;
                 int y;
-                o = ((Ov007PickerScene*)r3)->picker->path;
+                o = ((MenuPickerScene*)r3)->picker->path;
                 r5 = 0;
                 flag = 0;
                 cnt = o->point_count;
@@ -1072,11 +1072,11 @@ int picker_scene_update_drawing(void)
                 }
                 if (flag == 0) {
                     r5 = picker_append_point(
-                            ((Ov007PickerScene*)r3)->picker, x, y, ((Ov007PickerScene*)r3)->strokeTime >> 12
+                            ((MenuPickerScene*)r3)->picker, x, y, ((MenuPickerScene*)r3)->strokeTime >> 12
                     );
                     menu_sound_update_speed_loop(r4->delta_x, r4->delta_y);
                 } else {
-                    Ov007Touch* obj = g_menu_work->touch;
+                    MenuTouch* obj = g_menu_work->touch;
                     ((u32*)obj)[PICKER_TOUCH_FLAGS_WORD] = obj->flags | PICKER_TOUCH_FORCE_UP;
                 }
                 if (r5 == PICKER_APPEND_FULL) {
@@ -1084,15 +1084,15 @@ int picker_scene_update_drawing(void)
                     s_picker_scene->strokeTime = 0;
                     r6 = 1;
                 } else if (r5 == PICKER_APPEND_CLIPPED) {
-                    Ov007Touch* obj = g_menu_work->touch;
+                    MenuTouch* obj = g_menu_work->touch;
                     obj->countdown = 0;
                 }
             } else if (r4->cur.touch == 0) {
-                Ov007Touch* obj = g_menu_work->touch;
+                MenuTouch* obj = g_menu_work->touch;
                 if (obj->released_frames == 1) {
-                    int res = picker_commit_stroke(((Ov007PickerScene*)r3)->picker);
+                    int res = picker_commit_stroke(((MenuPickerScene*)r3)->picker);
                     if (res != 0) {
-                        Ov007PickerScene* s;
+                        MenuPickerScene* s;
                         if (res == PICKER_COMMIT_FULL)
                             r6 = 1;
                         s = s_picker_scene;
@@ -1112,13 +1112,13 @@ int picker_scene_update_drawing(void)
 int picker_scene_fade_to_edit(void)
 {
     Ov007PickerSprites* base = s_picker_sprites;
-    Ov007Sprite* p1 = base->sprites[0];
-    Ov007Sprite* p2 = base->sprites[1];
+    MenuSprite* p1 = base->sprites[0];
+    MenuSprite* p2 = base->sprites[1];
     s32* addr4 = &p2->alpha;
     s32* addr1 = &p1->alpha;
 
     if (*addr1 < FX32_CONST(31)) {
-        Ov007PickerScene* c = s_picker_scene;
+        MenuPickerScene* c = s_picker_scene;
         if (c->states[PICKER_MACHINE_DISPLAY]->current_state == DISPLAY_SHOW) {
             *addr1 = FX32_CONST(PICKER_ALPHA_MAX);
         }
@@ -1152,14 +1152,14 @@ void picker_scene_begin_edit(void)
 
 void picker_scene_update_edit(void)
 {
-    Ov007Picker* r5 = s_picker_scene->picker;
-    Ov007Touch* r4 = g_menu_work->touch;
+    MenuPicker* r5 = s_picker_scene->picker;
+    MenuTouch* r4 = g_menu_work->touch;
     VecFx32 v;
 
     picker_scene_handle_edit_keys();
 
     if (r4->cur.touch != 0 && r4->held_frames >= 1 && input_lock_is_set(0) == 0) {
-        Ov007Camera* camera;
+        MenuCamera* camera;
         s_picker_scene->spring_set = PICKER_SPRINGS_DEFAULT;
         camera = g_menu_work->cameras[0];
         camera_unproject(camera, r4->cur.x << 12, r4->cur.y << 12, -camera->distance, &v);
@@ -1188,7 +1188,7 @@ void picker_scene_update_edit(void)
             picker_scene_set_deform(PICKER_DEFORM_RESET, 0, 0);
         } else if (s_picker_scene->picker->hit_group != -1) {
             int f;
-            Ov007Picker* picker;
+            MenuPicker* picker;
             if ((int)t <= GRAB_TAP_FRAMES)
                 f = 0;
             else if ((int)t >= GRAB_BLEND_FULL_FRAMES)
@@ -1220,14 +1220,14 @@ void picker_scene_create(int mode, int drawing_index)
 {
     int centerY, size, sprite_mode, start_alpha;
     int i;
-    Ov007Sprite* sprite;
-    Ov007Sprite* item_sprite;
-    Ov007Sprite* bar;
+    MenuSprite* sprite;
+    MenuSprite* item_sprite;
+    MenuSprite* bar;
 
     if (s_picker_scene != 0)
         return;
 
-    s_picker_scene = (Ov007PickerScene*)menu_mem_alloc(0, sizeof(Ov007PickerScene));
+    s_picker_scene = (MenuPickerScene*)menu_mem_alloc(0, sizeof(MenuPickerScene));
     s_picker_sprites = (Ov007PickerSprites*)menu_mem_alloc(0, sizeof(Ov007PickerSprites));
 
     s_picker_scene->picker = picker_create(
@@ -1239,10 +1239,10 @@ void picker_scene_create(int mode, int drawing_index)
             (const int*)g_picker_spring_sets
     );
 
-    s_picker_scene->states[PICKER_MACHINE_MAIN] = (Ov007MenuState*)Ov007MenuState::create(0);
-    s_picker_scene->states[PICKER_MACHINE_DISPLAY] = (Ov007MenuState*)Ov007MenuState::create(-1);
-    s_picker_scene->states[PICKER_MACHINE_SCALE_ANIM] = (Ov007MenuState*)Ov007MenuState::create(0);
-    s_picker_scene->states[PICKER_MACHINE_MOVE_ANIM] = (Ov007MenuState*)Ov007MenuState::create(0);
+    s_picker_scene->states[PICKER_MACHINE_MAIN] = (MenuMenuState*)MenuMenuState::create(0);
+    s_picker_scene->states[PICKER_MACHINE_DISPLAY] = (MenuMenuState*)MenuMenuState::create(-1);
+    s_picker_scene->states[PICKER_MACHINE_SCALE_ANIM] = (MenuMenuState*)MenuMenuState::create(0);
+    s_picker_scene->states[PICKER_MACHINE_MOVE_ANIM] = (MenuMenuState*)MenuMenuState::create(0);
 
     s_picker_scene->spring_set = PICKER_SPRINGS_DEFAULT;
     s_picker_scene->intro_variant = 0;
@@ -1362,7 +1362,7 @@ void picker_scene_destroy(void)
 
 void picker_scene_update(void)
 {
-    Ov007MenuState* p;
+    MenuMenuState* p;
     short st;
     int ticks;
 
@@ -1405,7 +1405,7 @@ void picker_scene_update(void)
 void picker_scene_update_display(void)
 {
     int r7;
-    Ov007Picker* r6;
+    MenuPicker* r6;
     int r5;
     int r4;
     short st;
@@ -1432,7 +1432,7 @@ void picker_scene_update_display(void)
         case DISPLAY_REPLAY:
         case DISPLAY_REPLAY_AGAIN:
             if ((s_picker_scene->states[PICKER_MACHINE_DISPLAY]->state_ticks) == 0) {
-                Ov007Picker* a0 = s_picker_scene->picker;
+                MenuPicker* a0 = s_picker_scene->picker;
                 a0->limit_group = 0;
                 a0->limit_index = 0;
                 s_picker_scene->strokeTime = 0;
@@ -1523,9 +1523,9 @@ void picker_scene_update_display(void)
             }
             s_picker_scene->states[PICKER_MACHINE_DISPLAY]->requested_state = DISPLAY_SHOW;
             {
-                Ov007Touch* o = g_menu_work->touch;
+                MenuTouch* o = g_menu_work->touch;
 
-                o->flags = ((const Ov007Touch*)o)->flags | 1;
+                o->flags = ((const MenuTouch*)o)->flags | 1;
             }
             return;
         }
@@ -1539,21 +1539,21 @@ void picker_scene_update_display(void)
     }
 }
 
-void picker_scene_draw_sprites(Ov007Camera* camera)
+void picker_scene_draw_sprites(MenuCamera* camera)
 {
     int v;
     int mode;
     int d;
-    Ov007Sprite* b;
+    MenuSprite* b;
     int other;
     int scale;
-    Ov007Sprite* p_c;
-    Ov007Sprite* p_10;
-    Ov007ItemView* p5;
+    MenuSprite* p_c;
+    MenuSprite* p_10;
+    MenuItemView* p5;
     int f8;
-    Ov007Picker* inner;
-    Ov007Item* node;
-    Ov007MenuState* ps;
+    MenuPicker* inner;
+    MenuItem* node;
+    MenuMenuState* ps;
     int flag;
     int f14;
     int sh;
@@ -1576,16 +1576,16 @@ void picker_scene_draw_sprites(Ov007Camera* camera)
         }
         s_picker_sprites->sprites[1]->place_in_world(g_menu_work->cameras[1]);
     }
-    s_picker_sprites->sprites[0]->Draw();
-    s_picker_sprites->sprites[1]->Draw();
+    s_picker_sprites->sprites[0]->draw_self();
+    s_picker_sprites->sprites[1]->draw_self();
 
     {
-        Ov007PickerScene* c;
-        Ov007Work* g;
+        MenuPickerScene* c;
+        MenuWork* g;
         f8 = (int)s_picker_sprites;
 
-        c = *((Ov007PickerScene* volatile*)&s_picker_scene);
-        g = *((Ov007Work* volatile*)&g_menu_work);
+        c = *((MenuPickerScene* volatile*)&s_picker_scene);
+        g = *((MenuWork* volatile*)&g_menu_work);
         flag = c->awaiting_tap;
         p5 = g->item_views[PICKER_POINT_ITEM];
         inner = c->picker;
@@ -1617,13 +1617,13 @@ void picker_scene_draw_sprites(Ov007Camera* camera)
     p_10->screen_y = p5->item->pos_y;
     p_c->place_in_world(camera);
     p_10->place_in_world(camera);
-    p_c->Draw();
-    p_10->Draw();
+    p_c->draw_self();
+    p_10->draw_self();
 }
 
 int picker_scene_is_idle(void)
 {
-    Ov007PickerScene* p = s_picker_scene;
+    MenuPickerScene* p = s_picker_scene;
     return p->idle_frames >= PICKER_IDLE_FRAMES;
 }
 
@@ -1632,22 +1632,22 @@ int picker_scene_is_awaiting_tap(void)
     return s_picker_scene->awaiting_tap;
 }
 
-Ov007MenuState* picker_scene_get_main_state(void)
+MenuMenuState* picker_scene_get_main_state(void)
 {
     return s_picker_scene->states[PICKER_MACHINE_MAIN];
 }
 
-Ov007MenuState* picker_scene_get_display_state(void)
+MenuMenuState* picker_scene_get_display_state(void)
 {
     return s_picker_scene->states[PICKER_MACHINE_DISPLAY];
 }
 
-Ov007MenuState* picker_scene_get_scale_anim_state(void)
+MenuMenuState* picker_scene_get_scale_anim_state(void)
 {
     return s_picker_scene->states[PICKER_MACHINE_SCALE_ANIM];
 }
 
-Ov007MenuState* picker_scene_get_move_anim_state(void)
+MenuMenuState* picker_scene_get_move_anim_state(void)
 {
     return s_picker_scene->states[PICKER_MACHINE_MOVE_ANIM];
 }
@@ -1655,7 +1655,7 @@ Ov007MenuState* picker_scene_get_move_anim_state(void)
 extern const u16 g_picker_scale_anim_periods[6] = {
     1, 160, 200, 60, 180, 1,
 };
-extern const Ov007PickerParams g_picker_params = { FX32_ONE, 0x64, 0x4, 0x40, 0xffffffff, 0x0, 0x8, 0x333 };
+extern const MenuPickerParams g_picker_params = { FX32_ONE, 0x64, 0x4, 0x40, 0xffffffff, 0x0, 0x8, 0x333 };
 extern const unsigned char g_picker_spring_sets[168] = {
     0xe8, 0x3, 0x0, 0x0, 0x2c, 0x1, 0x0, 0x0, 0x8,  0x0, 0x0, 0x0, 0x4,  0x0, 0x0, 0x0, 0xe8, 0x3, 0x0, 0x0,
     0x32, 0x0, 0x0, 0x0, 0x64, 0x0, 0x0, 0x0, 0xa,  0x0, 0x0, 0x0, 0x5,  0x0, 0x0, 0x0, 0x1,  0x0, 0x0, 0x0,

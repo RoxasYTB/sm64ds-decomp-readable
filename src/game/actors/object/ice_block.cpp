@@ -26,12 +26,12 @@ enum DAObjIceBlockAssetId {
 struct KCLFile;
 struct CLPSBlock;
 
-extern ClsnFile g_ice_block_ll_collision_file;
-extern ModelFile g_ice_block_ll_model_file;
+extern CollisionFileRef g_ice_block_ll_collision_file;
+extern ModelFileRef g_ice_block_ll_model_file;
 extern CLPSBlock g_ice_block_clps;
 
 extern "C" { }
-void play_bank3_sound_at_position(u32 soundID, const Vector3* pos);
+void play_bank3_sound_at_position(u32 soundID, const FxVec3* pos);
 
 enum {
     kStarActorID = 0xb2,
@@ -79,28 +79,28 @@ s32 daObjIceBlock_c::behavior()
                 ((daStar_c*)star)->m_in_ice_block = 0;
             mark_for_destruction();
         } else {
-            Vector3 pos;
+            FxVec3 pos;
             pos.x = m_pos.x;
             pos.y = m_pos.y;
             pos.z = m_pos.z;
             pos.y += FX_MUL(m_scale, SHARD_HEIGHT);
 
-            m_particle_handle1 = Particle::System::New(
+            m_particle_handle1 = ParticleFx::EffectSystem::New(
                     m_particle_handle1, OBJ_ICE_BLOCK_PTCL_A, pos.x, pos.y, pos.z, 0, 0
             );
-            m_particle_handle2 = Particle::System::New(
+            m_particle_handle2 = ParticleFx::EffectSystem::New(
                     m_particle_handle2, OBJ_ICE_BLOCK_PTCL_B, pos.x, pos.y, pos.z, 0, 0
             );
 
             u32 handle = m_particle_handle1;
             if (handle != 0) {
-                Particle::System* sys = Particle::System::from_unique_id(handle);
+                ParticleFx::EffectSystem* sys = ParticleFx::EffectSystem::from_unique_id(handle);
                 if (sys != 0)
                     sys->emitRadius = m_scale * OBJ_ICE_BLOCK_EMIT_RADIUS;
             }
             handle = m_particle_handle2;
             if (handle != 0) {
-                Particle::System* sys = Particle::System::from_unique_id(handle);
+                ParticleFx::EffectSystem* sys = ParticleFx::EffectSystem::from_unique_id(handle);
                 if (sys != 0)
                     sys->emitRadius = m_scale * OBJ_ICE_BLOCK_EMIT_RADIUS;
             }
@@ -119,13 +119,13 @@ s32 daObjIceBlock_c::behavior()
     }
 
     m_collider.clear();
-    m_collider.Update();
+    m_collider.refresh_frame();
     return 1;
 }
 
 s32 daObjIceBlock_c::render()
 {
-    Vector3 scale;
+    FxVec3 scale;
     scale.x = m_scale;
     scale.y = m_scale;
     scale.z = m_scale;
@@ -144,18 +144,18 @@ s32 daObjIceBlock_c::cleanup_resources()
 
 void daObjIceBlock_c::kill()
 {
-    Vector3 pos;
-    Vector3 dust_pos;
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    FxVec3 pos;
+    FxVec3 dust_pos;
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     int x = m_pos.x;
     int y = m_pos.y + SHARD_HEIGHT;
     int z = m_pos.z;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Particle::System::new_simple(PTCL_ICE_BREAK_A, pos.x, pos.y, pos.z);
-    Particle::System::new_simple(PTCL_ICE_BREAK_B, pos.x, pos.y, pos.z);
-    Particle::System::new_simple(PTCL_ICE_BREAK_C, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_ICE_BREAK_A, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_ICE_BREAK_B, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_ICE_BREAK_C, pos.x, pos.y, pos.z);
     dust_pos.x = pos.x;
     dust_pos.y = pos.y;
     dust_pos.z = pos.z;
@@ -178,8 +178,8 @@ void daObjIceBlock_c::release_star()
     if (star->actorID != kStarActorID)
         return;
 
-    Vector3 pos;
-    Vector3* star_pos = &star->m_pos;
+    FxVec3 pos;
+    FxVec3* star_pos = &star->m_pos;
     u32 param1 = star->param1;
     pos.x = star_pos->x;
     pos.y = star_pos->y;
@@ -195,7 +195,7 @@ void daObjIceBlock_c::release_star()
     m_flags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
 }
 
-ModelFile g_ice_block_ll_model_file(ASSET_ICE_BLOCK_LL_BMD);
-ClsnFile g_ice_block_ll_collision_file(ASSET_ICE_BLOCK_LL_KCL);
+ModelFileRef g_ice_block_ll_model_file(ASSET_ICE_BLOCK_LL_BMD);
+CollisionFileRef g_ice_block_ll_collision_file(ASSET_ICE_BLOCK_LL_KCL);
 
 u32 s_ice_block_bss_tail[2];

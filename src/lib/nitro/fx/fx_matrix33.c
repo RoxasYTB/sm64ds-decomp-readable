@@ -62,7 +62,7 @@ void MTX_MultVec33(const VecFx32* vec, const MtxFx33* m, VecFx32* dst)
     dst->z = (fx32)(((fx64)x * m->m[0][2] + (fx64)y * m->m[1][2] + (fx64)z * m->m[2][2]) >> FX32_SHIFT);
 }
 
-asm void MTX_Identity33_(Matrix3x3 *m)
+asm void MTX_Identity33_(Mat3x3 *m)
 {
     mov r2, #0x1000
     str r2, [r0, #0x20]
@@ -94,7 +94,7 @@ asm void MTX_Copy33To44_(void *src, void *dst) {
 }
 
 #pragma thumb on
-asm void MTX_RotX33_(Matrix3x3 *m, s32 s, s32 c) {
+asm void MTX_RotX33_(Mat3x3 *m, s32 s, s32 c) {
     mov r3, #1
     lsl r3, r3, #12
     str r3, [r0, #0]
@@ -111,7 +111,7 @@ asm void MTX_RotX33_(Matrix3x3 *m, s32 s, s32 c) {
     bx lr
 }
 
-asm void MTX_RotY33_(Matrix3x3 *m, int s, int c) {
+asm void MTX_RotY33_(Mat3x3 *m, int s, int c) {
     str r2, [r0, #0]
     str r2, [r0, #0x20]
     mov r3, #0
@@ -128,7 +128,7 @@ asm void MTX_RotY33_(Matrix3x3 *m, int s, int c) {
     bx lr
 }
 
-asm void MTX_RotZ33_(Matrix3x3 *m, int s, int c) {
+asm void MTX_RotZ33_(Mat3x3 *m, int s, int c) {
     stmia r0!, {r2}
     mov r3, #0
     stmia r0!, {r1, r3}

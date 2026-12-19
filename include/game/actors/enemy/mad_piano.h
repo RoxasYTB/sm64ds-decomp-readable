@@ -13,7 +13,7 @@ struct daPiano_c : dBgActor_c {
     dExtShadowModel_c m_shadow_model2;
     dExtShadowModel_c m_shadow_model3;
 
-    Matrix4x3 m_shadow_mats[3];
+    Mat4x3 m_shadow_mats[3];
 
     dCcAcPos_c m_cylinder_clsn[2];
     dBgCh_Actr m_with_mesh_clsn;
@@ -22,7 +22,7 @@ struct daPiano_c : dBgActor_c {
     s32 m_min_pos_y;
 
     dActor_c* m_target;
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
 
     u8 m_attack_timer;
     u8 pad_6e1[3];

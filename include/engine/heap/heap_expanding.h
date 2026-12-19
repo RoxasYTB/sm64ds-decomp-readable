@@ -29,6 +29,6 @@ struct ExpHeap_t : Heap_t {
 };
 }
 
-typedef mHeap::ExpHeap_t ExpandingHeap;
+typedef mHeap::ExpHeap_t ExpandableHeap;
 
 #endif

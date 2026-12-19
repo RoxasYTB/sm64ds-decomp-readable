@@ -13,26 +13,26 @@ enum {
 
 extern const u16 s_fire_mt_area0_tex_anim_rotations[2];
 extern const fx32 s_fire_mt_area0_tex_anim_scales[1];
-extern const BTAMaterialRecord s_fire_mt_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_fire_mt_area0_tex_anim_materials[1];
 extern const fx32 s_fire_mt_area0_tex_anim_translations[201];
 extern u16 s_fire_mt_minimap_tiles[2];
 extern u32 s_fire_mt_star_camera[1];
-extern ObjTable s_fire_mt_area0_obj_table;
+extern CourseObjectList s_fire_mt_area0_obj_table;
 extern char s_fire_mt_area0_tex_anim_material_name[8];
-extern ObjTable s_fire_mt_obj_table;
-extern TeleportDest s_fire_mt_fog[1];
-extern Area s_fire_mt_areas[1];
-extern struct PathDef s_fire_mt_paths[2];
-extern ObjSubTable s_fire_mt_area0_obj_sub_tables[2];
+extern CourseObjectList s_fire_mt_obj_table;
+extern WarpTarget s_fire_mt_fog[1];
+extern CourseArea s_fire_mt_areas[1];
+extern struct PathInfo s_fire_mt_paths[2];
+extern CourseObjectSubList s_fire_mt_area0_obj_sub_tables[2];
 extern BTAFile s_fire_mt_area0_tex_anim;
-extern LevelRec s_fire_mt_level_info;
-extern ViewEntry s_fire_mt_views[2];
-extern ObjSubTable s_fire_mt_obj_sub_tables[7];
-extern StandardEntry s_fire_mt_entrances[4];
+extern CourseRecord s_fire_mt_level_info;
+extern CourseViewEntry s_fire_mt_views[2];
+extern CourseObjectSubList s_fire_mt_obj_sub_tables[7];
+extern CourseObject s_fire_mt_entrances[4];
 extern CLPSBlock96 s_fire_mt_clps;
-extern PathNode s_fire_mt_path_nodes[25];
-extern SimpleEntry s_fire_mt_area0_simple_objects[28];
-extern StandardEntry s_fire_mt_area0_objects[25];
+extern PathPoint s_fire_mt_path_nodes[25];
+extern CourseSimpleObject s_fire_mt_area0_simple_objects[28];
+extern CourseObject s_fire_mt_area0_objects[25];
 
 CLPSBlock96 s_fire_mt_clps = {
     CLPS_TAG,
@@ -83,7 +83,7 @@ const fx32 s_fire_mt_area0_tex_anim_translations[201]
 
 u16 s_fire_mt_minimap_tiles[2] = { 0x0746, 0x0747 };
 
-ObjSubTable s_fire_mt_obj_sub_tables[7] = {
+CourseObjectSubList s_fire_mt_obj_sub_tables[7] = {
     { LVL_OBJ_PATH_NODE, 25, { 0, 0 }, (void*)&s_fire_mt_path_nodes },
     { LVL_OBJ_PATH, 2, { 0, 0 }, (void*)&s_fire_mt_paths },
     { LVL_OBJ_VIEW, 2, { 0, 0 }, (void*)&s_fire_mt_views },
@@ -93,42 +93,42 @@ ObjSubTable s_fire_mt_obj_sub_tables[7] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, (void*)&s_fire_mt_star_camera },
 };
 
-LevelRec s_fire_mt_level_info = { (struct CLPSBlock*)&s_fire_mt_clps,
-                                  (struct ObjTable*)&s_fire_mt_obj_table,
+CourseRecord s_fire_mt_level_info = { (struct CLPSBlock*)&s_fire_mt_clps,
+                                  (struct CourseObjectList*)&s_fire_mt_obj_table,
                                   ASSET_FIRE_MT_ALL_BMD,
                                   ASSET_FIRE_MT_KCL,
                                   ASSET_FIRE_MT_ICG_BIN,
                                   ASSET_FIRE_MT_ICL_BIN,
-                                  (struct Area*)&s_fire_mt_areas,
+                                  (struct CourseArea*)&s_fire_mt_areas,
                                   0x01,
                                   0x00,
                                   0x0258,
                                   0x0000000f };
 
-ViewEntry s_fire_mt_views[2] = {
+CourseViewEntry s_fire_mt_views[2] = {
     { 0x01, 0xff, 0x0000, 0x1388, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 },
     { 0x02, 0xff, (s16)0xfbb4, 0x01f4, 0x0000, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
 };
 
-TeleportDest s_fire_mt_fog[1] = {
+WarpTarget s_fire_mt_fog[1] = {
     { (s16)0x8001, 0x0000, 0x1d4c, 0x4e20 },
 };
 
-StandardEntry s_fire_mt_entrances[4] = {
+CourseObject s_fire_mt_entrances[4] = {
     { 0x0000, (s16)0xfc7c, 0x0708, (s16)0xfc18, 0x0000, 0x5555, 0x0000, 0x0208 },
     { 0x0000, (s16)0xfb82, 0x0064, (s16)0xfc7c, 0x0000, 0x5555, 0x0000, 0x0008 },
     { 0x0000, (s16)0xfc18, 0x0064, (s16)0xfd12, 0x0000, 0x5555, 0x0000, 0x0008 },
     { 0x0000, (s16)0xfd12, 0x0064, (s16)0xfd12, 0x0000, 0x5555, 0x0000, 0x0008 },
 };
 
-ObjSubTable s_fire_mt_area0_obj_sub_tables[2] = {
+CourseObjectSubList s_fire_mt_area0_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 25, { 0, 0 }, (void*)&s_fire_mt_area0_objects },
     { LVL_OBJ_SIMPLE, 28, { 0, 0 }, (void*)&s_fire_mt_area0_simple_objects },
 };
 
-ObjTable s_fire_mt_area0_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_fire_mt_area0_obj_sub_tables };
+CourseObjectList s_fire_mt_area0_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_fire_mt_area0_obj_sub_tables };
 
-ObjTable s_fire_mt_obj_table = { 0x0007, { 0x00, 0x00 }, (void*)&s_fire_mt_obj_sub_tables };
+CourseObjectList s_fire_mt_obj_table = { 0x0007, { 0x00, 0x00 }, (void*)&s_fire_mt_obj_sub_tables };
 
 const u16 s_fire_mt_area0_tex_anim_rotations[2] = { 0x0000, 0x0000 };
 
@@ -139,16 +139,16 @@ BTAFile s_fire_mt_area0_tex_anim = { 0x00c8,
                                      (fx32*)&s_fire_mt_area0_tex_anim_translations,
                                      0x0001,
                                      0x0000,
-                                     (BTAMaterialRecord*)&s_fire_mt_area0_tex_anim_materials };
+                                     (BtaMaterialRecord*)&s_fire_mt_area0_tex_anim_materials };
 
 u32 s_fire_mt_star_camera[1] = { 0x03030304 };
 
-Area s_fire_mt_areas[1] = { { (struct ObjTable*)&s_fire_mt_area0_obj_table,
+CourseArea s_fire_mt_areas[1] = { { (struct CourseObjectList*)&s_fire_mt_area0_obj_table,
                               (void*)&s_fire_mt_area0_tex_anim,
                               0,
                               { 0x00, 0x20, 0x1c } } };
 
-PathNode s_fire_mt_path_nodes[25] = {
+PathPoint s_fire_mt_path_nodes[25] = {
     { (s16)0xfe2b, 0x005b, 0x0592 },      { (s16)0xff37, 0x00a9, 0x04ac },
     { 0x0054, 0x0100, 0x0468 },           { 0x0178, 0x0185, 0x04d5 },
     { 0x01d6, 0x01b6, 0x05a8 },           { 0x0182, 0x01e3, 0x0696 },
@@ -166,7 +166,7 @@ PathNode s_fire_mt_path_nodes[25] = {
 
 char s_fire_mt_area0_tex_anim_material_name[] = "yogan01";
 
-SimpleEntry s_fire_mt_area0_simple_objects[28] = {
+CourseSimpleObject s_fire_mt_area0_simple_objects[28] = {
     { 0xe225, (s16)0xfa88, 0x0063, 0x0640 },      { 0xe225, 0x0064, 0x004f, (s16)0xfa88 },
     { 0xe225, 0x028a, 0x004f, (s16)0xfa56 },      { 0xe225, 0x041a, 0x004f, (s16)0xf9c0 },
     { 0xe225, 0x0866, 0x00a6, (s16)0xf92a },      { 0xe225, 0x09c4, 0x00aa, (s16)0xfb82 },
@@ -183,7 +183,7 @@ SimpleEntry s_fire_mt_area0_simple_objects[28] = {
     { 0xea3d, 0x09af, 0x01f4, (s16)0xfc9b },      { 0xec3d, 0x0708, 0x01f4, 0x0578 },
 };
 
-const BTAMaterialRecord s_fire_mt_area0_tex_anim_materials[1]
+const BtaMaterialRecord s_fire_mt_area0_tex_anim_materials[1]
         = { { 0xffff,
               0x0000,
               (char*)&s_fire_mt_area0_tex_anim_material_name,
@@ -193,7 +193,7 @@ const BTAMaterialRecord s_fire_mt_area0_tex_anim_materials[1]
               { 0x0001, 0x0000 },
               { 0x00c8, 0x0001 } } };
 
-StandardEntry s_fire_mt_area0_objects[25] = {
+CourseObject s_fire_mt_area0_objects[25] = {
     { 0x0031, 0x041d, 0x0e5f, (s16)0xf6c2, 0x0000, 0x0000, 0x0000, 0x0017 },
     { 0x0031, 0x041d, 0x0e5f, (s16)0xf6c2, 0x0000, 0x0000, 0x0000, 0x00f8 },
     { 0x008e, (s16)0xfe2b, 0x0497, 0x0b34, 0x0000, 0x0000, 0x0000, 0xffff },
@@ -221,7 +221,7 @@ StandardEntry s_fire_mt_area0_objects[25] = {
     { 0x0031, 0x0145, 0x0834, 0x02a3, 0x0000, 0x0000, 0x0000, 0x00f3 },
 };
 
-struct PathDef s_fire_mt_paths[2] = {
+struct PathInfo s_fire_mt_paths[2] = {
     { 0x0000, 0x0e, 0xff, 0xff, 0x7f },
     { 0x000e, 0x0b, 0xff, 0xff, 0x7f },
 };

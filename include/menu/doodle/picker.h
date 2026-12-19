@@ -5,7 +5,7 @@
 #include "menu/doodle/stroke_path.h"
 #include "menu/doodle/spring.h"
 
-struct Ov007Camera;
+struct MenuCamera;
 
 #define PICKER_MAIN_INTRO        1
 #define PICKER_MAIN_DRAW         2
@@ -50,7 +50,7 @@ struct Ov007Camera;
 #define MOVE_ANIM_CIRCLE_BACK    4
 #define MOVE_ANIM_SCATTER        6
 
-typedef struct Ov007PickerParams {
+typedef struct MenuPickerParams {
     int point_mass;
     int damping;
     int min_len;
@@ -61,11 +61,11 @@ typedef struct Ov007PickerParams {
     int merge_angle;
 
     int close_factor;
-} Ov007PickerParams;
+} MenuPickerParams;
 
-typedef char Ov007PickerParamsSizeMustBe0x20[sizeof(Ov007PickerParams) == 0x20 ? 1 : -1];
+typedef char Ov007PickerParamsSizeMustBe0x20[sizeof(MenuPickerParams) == 0x20 ? 1 : -1];
 
-typedef struct Ov007Picker {
+typedef struct MenuPicker {
     int word00;
     int mode;
 
@@ -76,20 +76,20 @@ typedef struct Ov007Picker {
     int total_points;
 
     const int* spring_constants;
-    const Ov007PickerParams* params;
-    Ov007StrokePath* path;
+    const MenuPickerParams* params;
+    MenuStrokePath* path;
 
     VecFx32* path_points;
 
     VecFx32** group_points;
     VecFx32** group_point_copies;
     int word30;
-    Ov007Link*** group_links;
-    Ov007StrokePath** groups;
-    Ov007PointList** point_lists;
+    MenuLink*** group_links;
+    MenuStrokePath** groups;
+    MenuPointList** point_lists;
 
-    Ov007Link** head_links;
-    Ov007Link** tail_links;
+    MenuLink** head_links;
+    MenuLink** tail_links;
     u16* head_link_groups;
     u16* tail_link_groups;
     u16* head_link_points;
@@ -97,17 +97,17 @@ typedef struct Ov007Picker {
     int hit_group;
     int hit_index;
     VecFx32 hit_offset;
-    Ov007Follower* pos_point;
+    MenuFollower* pos_point;
     VecFx32 pos;
 
     VecFx32 rest_pos;
 
     VecFx32 pos_offset;
-    Ov007Follower* anchor_point;
+    MenuFollower* anchor_point;
 
     VecFx32 anchor_pos;
-    Ov007Link* link;
-    struct Ov007Camera* camera;
+    MenuLink* link;
+    struct MenuCamera* camera;
 
     int limit_group;
     int limit_index;
@@ -119,34 +119,34 @@ typedef struct Ov007Picker {
     int advance_draw_limit(int x);
     void update_clamp_bounds();
 #endif
-} Ov007Picker;
+} MenuPicker;
 
-typedef char Ov007PickerSizeMustBe0xd0[sizeof(Ov007Picker) == 0xd0 ? 1 : -1];
-typedef char Ov007PickerCameraMustBeAt0xa8[(int)&((Ov007Picker*)0)->camera == 0xa8 ? 1 : -1];
+typedef char Ov007PickerSizeMustBe0xd0[sizeof(MenuPicker) == 0xd0 ? 1 : -1];
+typedef char Ov007PickerCameraMustBeAt0xa8[(int)&((MenuPicker*)0)->camera == 0xa8 ? 1 : -1];
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Ov007Camera;
+struct MenuCamera;
 
-void picker_draw_to_limit(Ov007Picker* picker, int half, int a2, int a3);
-int picker_pull_toward(Ov007Picker* picker, VecFx32* target, int pull, int snap_radius, int reach, int scale);
-void picker_move_grab(Ov007Picker* picker, VecFx32* src);
-void picker_measure_blended_links(Ov007Picker* picker, int idx, int t);
-void picker_measure_group_links(Ov007Picker* picker, int idx, int flag);
-void picker_measure_all_links(Ov007Picker* picker, int flag);
-void picker_measure_rest_links(Ov007Picker* picker, int idx, int flag);
-void picker_measure_all_rest_links(Ov007Picker* picker, int flag);
-int picker_commit_stroke(Ov007Picker* picker);
-int picker_append_point(Ov007Picker* picker, int x, int y, int progress);
-void picker_destroy(Ov007Picker* picker);
-void picker_clear(Ov007Picker* picker, int flag);
-void picker_commit_stroke_at(Ov007Picker* picker, int idx);
-void picker_free_group(Ov007Picker* picker, int idx);
-void picker_build_group(Ov007Picker* picker, int idx);
+void picker_draw_to_limit(MenuPicker* picker, int half, int a2, int a3);
+int picker_pull_toward(MenuPicker* picker, VecFx32* target, int pull, int snap_radius, int reach, int scale);
+void picker_move_grab(MenuPicker* picker, VecFx32* src);
+void picker_measure_blended_links(MenuPicker* picker, int idx, int t);
+void picker_measure_group_links(MenuPicker* picker, int idx, int flag);
+void picker_measure_all_links(MenuPicker* picker, int flag);
+void picker_measure_rest_links(MenuPicker* picker, int idx, int flag);
+void picker_measure_all_rest_links(MenuPicker* picker, int flag);
+int picker_commit_stroke(MenuPicker* picker);
+int picker_append_point(MenuPicker* picker, int x, int y, int progress);
+void picker_destroy(MenuPicker* picker);
+void picker_clear(MenuPicker* picker, int flag);
+void picker_commit_stroke_at(MenuPicker* picker, int idx);
+void picker_free_group(MenuPicker* picker, int idx);
+void picker_build_group(MenuPicker* picker, int idx);
 void picker_load_drawing(
-        Ov007Picker* picker,
+        MenuPicker* picker,
         int count,
         const int* point_counts,
         const void* x_coords,
@@ -154,12 +154,12 @@ void picker_load_drawing(
         const int* const* progress_thresholds,
         int mode
 );
-Ov007Picker* picker_create(
+MenuPicker* picker_create(
         int max_groups,
         int max_points,
         int path_capacity,
-        struct Ov007Camera* camera,
-        const Ov007PickerParams* params,
+        struct MenuCamera* camera,
+        const MenuPickerParams* params,
         const int* spring_constants
 );
 

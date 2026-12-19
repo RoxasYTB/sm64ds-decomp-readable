@@ -3,45 +3,45 @@
 
 #include "base_types.h"
 
-union Matrix4x3;
-struct SPLBehavior;
+union Mat4x3;
+struct SplBehavior;
 
-namespace Particle {
-struct System;
+namespace ParticleFx {
+struct EffectSystem;
 
-struct SystemDefinition {
-    struct Data {
+struct EffectSystemDef {
+    struct PoolData {
         u32 flags;
         u32 callbackParam;
         u8 pad_008[0x20];
         u16 callbackValue;
     };
 
-    Data* data;
+    PoolData* data;
     void* optional_a;
     void* optional_b;
     void* optional_c;
     void* optional_d;
     void* child;
-    SPLBehavior* behaviors;
+    SplBehavior* behaviors;
     u16 num_behaviors;
     u8 pad_01e[2];
 };
 
-struct Manager {
-    struct SystemList {
-        System* head;
+struct Coordinator {
+    struct EffectSystemList {
+        EffectSystem* head;
         s32 count;
     };
 
-    struct FreeList {
+    struct ParticleFreeList {
         void* head;
         s32 count;
     };
 
-    struct TextureEntry {
-        struct Resource {
-            struct Params {
+    struct TextureSlot {
+        struct ResourceSlot {
+            struct ResourceParams {
                 u32 format : 4;
                 u32 width_log : 4;
                 u32 height_log : 4;
@@ -49,7 +49,7 @@ struct Manager {
             };
 
             u8 pad_000[4];
-            Params params;
+            ResourceParams params;
             u32 texel_size;
             u32 palette_offset;
             u32 palette_size;
@@ -57,20 +57,20 @@ struct Manager {
             u32 size;
         };
 
-        Resource* resource;
+        ResourceSlot* resource;
         u32 texel_address;
         u32 palette_address;
-        Resource::Params params;
+        ResourceSlot::ResourceParams params;
         u16 width;
         u16 height;
     };
 
     char* (*allocator)(int);
-    SystemList m_active_systems;
-    SystemList m_free_systems;
-    FreeList m_free_particles;
-    SystemDefinition* m_definitions;
-    TextureEntry* mTextures;
+    EffectSystemList m_active_systems;
+    EffectSystemList m_free_systems;
+    ParticleFreeList m_free_particles;
+    EffectSystemDef* m_definitions;
+    TextureSlot* mTextures;
     u16 m_num_definitions;
     u16 m_num_textures;
     u16 m_num_systems;
@@ -80,20 +80,20 @@ struct Manager {
     u16 m_max_polygon_id;
 
     u32 mPolygonAttr;
-    System* mCurrentSystem;
-    Matrix4x3* mDrawMatrix;
+    EffectSystem* mCurrentSystem;
+    Mat4x3* mDrawMatrix;
 
-    System* add_system(int definition_id, Vector3& position);
+    EffectSystem* add_system(int definition_id, FxVec3& position);
 };
 
 void set_self_destruct_flag(u32 definition_id);
 
-typedef char SystemDefinitionSizeMustBe0x20[sizeof(SystemDefinition) == 0x20 ? 1 : -1];
-typedef char TextureEntrySizeMustBe0x14[sizeof(Manager::TextureEntry) == 0x14 ? 1 : -1];
-typedef char ManagerSizeMustBe0x3c[sizeof(Manager) == 0x3c ? 1 : -1];
+typedef char SystemDefinitionSizeMustBe0x20[sizeof(EffectSystemDef) == 0x20 ? 1 : -1];
+typedef char TextureEntrySizeMustBe0x14[sizeof(Coordinator::TextureSlot) == 0x14 ? 1 : -1];
+typedef char ManagerSizeMustBe0x3c[sizeof(Coordinator) == 0x3c ? 1 : -1];
 }
 
-void particle_manager_draw_all(Particle::Manager* manager, Matrix4x3* matrix);
-void particle_manager_free_system_particles(Particle::Manager* manager, Particle::System* system);
+void particle_manager_draw_all(ParticleFx::Coordinator* manager, Mat4x3* matrix);
+void particle_manager_free_system_particles(ParticleFx::Coordinator* manager, ParticleFx::EffectSystem* system);
 
 #endif

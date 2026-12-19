@@ -16,11 +16,11 @@ struct dMg3DHeyhoObjAdapter_c {
     virtual void* get_velocity() = 0;
     virtual int is_launched() = 0;
 
-    Vector3 m_anchor;
+    FxVec3 m_anchor;
     u16 m_command;
     u8 pad_012[2];
-    Vector3 m_pos;
-    Vector3 m_vel;
+    FxVec3 m_pos;
+    FxVec3 m_vel;
     u8 pad_02c[2];
     s16 m_angle_y;
     u8 pad_030[2];
@@ -44,8 +44,8 @@ struct dMgJump3DMario_c : dMg3DHeyhoObjAdapter_c {
     virtual int is_launched();
 
     void update_model_matrix();
-    void Draw();
-    void Update();
+    void draw_self();
+    void refresh_frame();
     void state_damp();
     void enter_damp();
     void state_hold();
@@ -61,7 +61,7 @@ struct dMgJump3DMario_c : dMg3DHeyhoObjAdapter_c {
     void enter_bounce();
     void state_wind_up();
     void start_wind_up(int timer);
-    void StateIdle();
+    void run_idle();
     void hide_and_idle();
     void state_respawn();
     void enter_respawn();

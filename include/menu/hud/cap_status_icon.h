@@ -35,12 +35,12 @@ struct dCapIcon_c {
     virtual ~dCapIcon_c();
     void unlink();
 
-    void Link(dActor_c* owner, int character, int icon_kind, unsigned char bank);
+    void attach_to(dActor_c* owner, int character, int icon_kind, unsigned char bank);
 };
 
-typedef dCapIcon_c CapIcon;
+typedef dCapIcon_c CapStatusIcon;
 typedef char DCapIconCSizeMustBe0x1c[sizeof(dCapIcon_c) == 0x1c ? 1 : -1];
 
-typedef char CapIconSizeMustBe0x1c[sizeof(CapIcon) == 0x1c ? 1 : -1];
+typedef char CapIconSizeMustBe0x1c[sizeof(CapStatusIcon) == 0x1c ? 1 : -1];
 
 #endif

@@ -25,10 +25,10 @@ enum DaObjPileCActorId {
     ACTOR_KINOKO_TAG = 320,
 };
 
-void play_bank3_sound_at_position(unsigned int a, const Vector3* b);
+void play_bank3_sound_at_position(unsigned int a, const FxVec3* b);
 
-extern ModelFile g_pile_model_file;
-extern ClsnFile g_pile_collision_file;
+extern ModelFileRef g_pile_model_file;
+extern CollisionFileRef g_pile_collision_file;
 
 #pragma defer_codegen off
 
@@ -61,11 +61,11 @@ void daObjPile_c::sink(int flag)
     if (m_steps_left != 0)
         return;
 
-    Vector3 pos = m_pos;
+    FxVec3 pos = m_pos;
     pos.y += FX32_CONST(380);
     if (m_busy == 0) {
         if (get_bit_in_death_table() == 0) {
-            Vector3 coin_pos = pos;
+            FxVec3 coin_pos = pos;
             spawn_coins(coin_pos, OBJ_PILE_COIN_COUNT, FX32_CONST(5), 0);
         }
     }
@@ -97,7 +97,7 @@ void daObjPile_c::on_ground_pounded(dActor_c& other)
         return;
     if (m_attack_cooldown)
         return;
-    Sound::play_bank3(NCS_SE_SCT_PILE_HIT, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_PILE_HIT, m_cam_space_pos);
     int f = 0;
     if (other.param1 == PLAYER_CHAR_WARIO || ((daPly_c&)other).m_is_mega != 0)
         f = 1;
@@ -142,12 +142,12 @@ s32 daObjPile_c::behavior()
                 if (a < 0)
                     a = -a;
                 if (a > OBJ_PILE_CIRCLE_TOTAL && m_busy == 0 && get_bit_in_death_table() == 0) {
-                    Vector3 v;
+                    FxVec3 v;
                     v.x = m_pos.x;
                     v.y = m_pos.y;
                     v.z = m_pos.z;
                     v.y += FX32_CONST(200);
-                    spawn_coins(Vector3(v.x, v.y, v.z), OBJ_PILE_COIN_COUNT, FX32_CONST(5), 0);
+                    spawn_coins(FxVec3(v.x, v.y, v.z), OBJ_PILE_COIN_COUNT, FX32_CONST(5), 0);
                     track_in_death_table();
                 }
             }
@@ -176,5 +176,5 @@ daObjPile_c* da_obj_pile_c_class_init()
     return new daObjPile_c();
 }
 
-ModelFile g_pile_model_file(ASSET_PILE_BMD);
-ClsnFile g_pile_collision_file(ASSET_PILE_KCL);
+ModelFileRef g_pile_model_file(ASSET_PILE_BMD);
+CollisionFileRef g_pile_collision_file(ASSET_PILE_KCL);

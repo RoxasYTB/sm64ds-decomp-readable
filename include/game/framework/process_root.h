@@ -21,26 +21,26 @@
 #include "game/framework/process_tree_node.h"
 
 #include "engine/heap/memory_api.h"
-extern "C" mHeap::Heap_t* GAME_HEAP_PTR;
+extern "C" mHeap::Heap_t* g_game_heap;
 
 struct fBase_c {
-    struct SceneNode {
-        SceneNode* parent;
-        SceneNode* child;
-        SceneNode* prev;
-        SceneNode* next;
+    struct SceneTreeNode {
+        SceneTreeNode* parent;
+        SceneTreeNode* child;
+        SceneTreeNode* prev;
+        SceneTreeNode* next;
         fBase_c* owner;
 
-        SceneNode();
+        SceneTreeNode();
         void reset();
     };
 
-    struct Manager {
-        SceneNode scene_node;
+    struct Coordinator {
+        SceneTreeNode scene_node;
         FLiNdBaPrC behavior_node;
         FLiNdBaPrC render_node;
 
-        Manager(fBase_c* owner_)
+        Coordinator(fBase_c* owner_)
         {
             scene_node.owner = owner_;
             {
@@ -87,7 +87,7 @@ struct fBase_c {
     u8 m_group_type;
 
     u8 pause_flags;
-    Manager manager;
+    Coordinator manager;
 
     void* lifecycle_state;
     void* heap;
@@ -143,7 +143,7 @@ struct fBase_c {
 
     void operator delete(void* ptr)
     {
-        Memory::deallocate(ptr, GAME_HEAP_PTR);
+        Memory::deallocate(ptr, g_game_heap);
     }
 };
 

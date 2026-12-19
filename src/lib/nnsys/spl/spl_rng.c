@@ -7,7 +7,7 @@
 
 extern u32 gSPLRandomState;
 
-void SPLRandom_VecFx32(VecFx32* out)
+void spl_random_vec_fx32(VecFx32* out)
 {
     s32 x = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = x;
@@ -21,7 +21,7 @@ void SPLRandom_VecFx32(VecFx32* out)
     VEC_Normalize(out, out);
 }
 
-void SPLRandom_VecFx32_XY(VecFx32* out)
+void spl_random_vec_fx32_xy(VecFx32* out)
 {
     s32 x = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = x;

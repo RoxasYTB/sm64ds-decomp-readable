@@ -23,8 +23,8 @@ s32 daObjLava_c::init_resources()
 
 s32 daObjLava_c::behavior()
 {
-    Vector3* pos = &closest_player()->m_pos;
-    m_effect_handle = Particle::System::new_check_yogan(
+    FxVec3* pos = &closest_player()->m_pos;
+    m_effect_handle = ParticleFx::EffectSystem::new_check_yogan(
             m_effect_handle, LAVA_BUBBLE_EFFECT, pos->x, pos->y, pos->z, 0
     );
     return 1;

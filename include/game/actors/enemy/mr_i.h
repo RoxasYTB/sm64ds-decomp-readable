@@ -9,7 +9,7 @@
 
 struct daEykn_c : dActor_c {
 #ifdef __cplusplus
-    struct State;
+    struct MachineState;
 #endif
 
     dExtAnmModel_c m_anm_model;
@@ -19,8 +19,8 @@ struct daEykn_c : dActor_c {
     dExtShadowModel_c m_shadow_model;
 
     dCcAcPos_c md_cc_ac_pos_c;
-    Matrix4x3 m_shadow_mat;
-    const State* m_state;
+    Mat4x3 m_shadow_mat;
+    const MachineState* m_state;
     s32 mStateID;
     daPly_c* m_target;
 
@@ -66,7 +66,7 @@ struct daEykn_c : dActor_c {
     void set_state(int state);
 
     typedef int (daEykn_c::*state_func)();
-    struct State {
+    struct MachineState {
         state_func m_init_slot;
         state_func exec;
     };

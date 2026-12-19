@@ -17,9 +17,9 @@ enum DaDsnCAssetId {
 #define DSN_HOLD_SLAM 5
 #define DSN_TRIGGER_WAIT 0x5a
 
-extern ModelFile g_dosune_model_file;
-extern ClsnFile g_dosune_collision_file;
-extern TexSeqFile g_dosune_texture_sequence_file;
+extern ModelFileRef g_dosune_model_file;
+extern CollisionFileRef g_dosune_collision_file;
+extern TexPatternFileRef g_dosune_texture_sequence_file;
 
 CLPSBlock s_dosune_clps_block = {
     CLPS_TAG,
@@ -29,7 +29,7 @@ CLPSBlock s_dosune_clps_block = {
       { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH },
       CLPS_UNUSED_ENTRY },
 };
-DsnBaseFileTable s_dosune_file_table = {
+ThwompFileTable s_dosune_file_table = {
     &g_dosune_model_file,
     &g_dosune_collision_file,
     &s_dosune_clps_block,
@@ -38,7 +38,7 @@ DsnBaseFileTable s_dosune_file_table = {
     0xe6000,
 };
 
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 daDsn_c* da_dsn_c_class_init()
 {
@@ -123,13 +123,13 @@ int daDsn_c::behavior()
 void daDsn_c::on_hit_by_mega_char(daPly_c& player)
 {
     player.inc_mega_kill_count();
-    Vector3 poof_pos;
+    FxVec3 poof_pos;
     poof_pos.x = m_pos.x;
     poof_pos.y = m_pos.y;
     poof_pos.z = m_pos.z;
     poof_pos.y += on_aimed_at_with_egg();
-    Particle::System::new_simple(PTCL_STONE_BLOCK_BREAK, poof_pos.x, poof_pos.y, poof_pos.z);
-    Vector3 poof_pos_copy;
+    ParticleFx::EffectSystem::new_simple(PTCL_STONE_BLOCK_BREAK, poof_pos.x, poof_pos.y, poof_pos.z);
+    FxVec3 poof_pos_copy;
     poof_pos_copy.x = poof_pos.x;
     poof_pos_copy.y = poof_pos.y;
     poof_pos_copy.z = poof_pos.z;
@@ -143,6 +143,6 @@ int daDsn_c::on_aimed_at_with_egg()
     return FX32_CONST(206);
 }
 
-ModelFile g_dosune_model_file(ASSET_DOSUNE_BMD);
-ClsnFile g_dosune_collision_file(ASSET_DOSUNE_KCL);
-TexSeqFile g_dosune_texture_sequence_file(ASSET_DOSUNE_BTP);
+ModelFileRef g_dosune_model_file(ASSET_DOSUNE_BMD);
+CollisionFileRef g_dosune_collision_file(ASSET_DOSUNE_KCL);
+TexPatternFileRef g_dosune_texture_sequence_file(ASSET_DOSUNE_BTP);

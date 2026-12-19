@@ -4,7 +4,7 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-void picker_destroy(Ov007Picker* picker)
+void picker_destroy(MenuPicker* picker)
 {
     picker_clear(picker, 1);
     menu_mem_free(picker->group_points);

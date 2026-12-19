@@ -4,7 +4,7 @@
 #include "nitro/fx/fx_trigonometry.h"
 #include "menu/doodle/doodle.h"
 
-void stroke_path_update_segment(Ov007StrokePath* path, int n)
+void stroke_path_update_segment(MenuStrokePath* path, int n)
 {
     int ang, dy, dx;
     if (n > 0) {

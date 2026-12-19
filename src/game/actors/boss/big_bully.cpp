@@ -32,7 +32,7 @@ enum DaBDonketuCAssetId {
 #define BDONKETU_TURN_STEP 0x700
 #define BDONKETU_RUN_FRAMES 0x23
 
-extern BullyResourceConfig s_b_donketu_file_table;
+extern BullyResourceSet s_b_donketu_file_table;
 
 daBDonketu_c* da_b_donketu_c_class_init()
 {
@@ -53,8 +53,8 @@ int daBDonketu_c::init_resources()
         m_num_bullies_killed = 0;
 
         dBgCh_Gnd ground;
-        Vector3 spawn_pos;
-        Vector3 probe;
+        FxVec3 spawn_pos;
+        FxVec3 probe;
         int i;
         int ang;
 
@@ -102,7 +102,7 @@ int daBDonketu_c::behavior()
     u8 killed = m_num_bullies_killed;
     if (killed >= BDONKETU_BOSS_PHASE) {
         if (m_secret_sound_counter != 0) {
-            if (Sound::play_secret_sound(this, &m_secret_sound_counter) != 0)
+            if (Audio::play_secret_sound(this, &m_secret_sound_counter) != 0)
                 m_secret_sound_counter = 0;
         }
         return behavior_common();
@@ -110,7 +110,7 @@ int daBDonketu_c::behavior()
     if (killed == BDONKETU_NUM_BULLIES) {
         int speed;
         int limit;
-        if (Sound::play_secret_sound(this, &m_secret_sound_counter) != 0)
+        if (Audio::play_secret_sound(this, &m_secret_sound_counter) != 0)
             m_secret_sound_counter = 0;
         speed = m_speed.y + m_vert_accel;
         limit = m_terminal_velocity;
@@ -141,7 +141,7 @@ void daBDonketu_c::update_death_state()
     if (result == 0)
         return;
     triple_poof_dust();
-    Vector3 pos;
+    FxVec3 pos;
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
@@ -169,8 +169,8 @@ void daBDonketu_c::update_run_state()
     }
 }
 
-ModelFile g_boss_donketu_model_file(ASSET_BOSS_DONKETU_BMD);
-AnimFile gda_b_donketu_donketu_dead_animation_file(ASSET_DONKETU_DEAD_BCA);
-AnimFile gda_b_donketu_donketu_hit_animation_file(ASSET_DONKETU_HIT_BCA);
-AnimFile gda_b_donketu_donketu_turn_animation_file(ASSET_DONKETU_TURN_BCA);
-AnimFile gda_b_donketu_donketu_walk_animation_file(ASSET_DONKETU_WALK_BCA);
+ModelFileRef g_boss_donketu_model_file(ASSET_BOSS_DONKETU_BMD);
+AnimationFileRef gda_b_donketu_donketu_dead_animation_file(ASSET_DONKETU_DEAD_BCA);
+AnimationFileRef gda_b_donketu_donketu_hit_animation_file(ASSET_DONKETU_HIT_BCA);
+AnimationFileRef gda_b_donketu_donketu_turn_animation_file(ASSET_DONKETU_TURN_BCA);
+AnimationFileRef gda_b_donketu_donketu_walk_animation_file(ASSET_DONKETU_WALK_BCA);

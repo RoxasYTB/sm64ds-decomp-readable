@@ -34,8 +34,8 @@ enum DaObjCtKaitendaiCActorId {
 struct CLPSBlock;
 
 struct KaitendaiResources {
-    SharedFilePtr* model;
-    SharedFilePtr* collision;
+    SharedFileRef* model;
+    SharedFileRef* collision;
     CLPSBlock* clps;
 };
 
@@ -60,7 +60,7 @@ daObjCtKaitendai_c* da_obj_ct_kaitendai_c_class_init_ct_mecha07()
 
 int daObjCtKaitendai_c::init_resources()
 {
-    Vector3 pos;
+    FxVec3 pos;
 
     if (actorID != ACTOR_CT_MECHA06) {
         if (actorID == ACTOR_CT_MECHA07)
@@ -162,7 +162,7 @@ void daObjCtKaitendai_c::update_shadow()
     );
 }
 
-ModelFile g_ct_mecha_obj06_model_file(ASSET_CT_MECHA_OBJ06_BMD);
-ModelFile g_ct_mecha_obj07_model_file(ASSET_CT_MECHA_OBJ07_BMD);
-ClsnFile g_ct_mecha_obj06_collision_file(ASSET_CT_MECHA_OBJ06_KCL);
-ClsnFile g_ct_mecha_obj07_collision_file(ASSET_CT_MECHA_OBJ07_KCL);
+ModelFileRef g_ct_mecha_obj06_model_file(ASSET_CT_MECHA_OBJ06_BMD);
+ModelFileRef g_ct_mecha_obj07_model_file(ASSET_CT_MECHA_OBJ07_BMD);
+CollisionFileRef g_ct_mecha_obj06_collision_file(ASSET_CT_MECHA_OBJ06_KCL);
+CollisionFileRef g_ct_mecha_obj07_collision_file(ASSET_CT_MECHA_OBJ07_KCL);

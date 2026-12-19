@@ -14,7 +14,7 @@
 
 #ifdef __cplusplus
 
-struct SharedFilePtr;
+struct SharedFileRef;
 
 struct KCLTri {
     s32 length;
@@ -34,7 +34,7 @@ struct KCLFile {
     char* octree;
 
     s32 prism_thickness;
-    Vector3 origin;
+    FxVec3 origin;
 
     u32 x_mask;
     u32 y_mask;
@@ -49,7 +49,7 @@ struct dBgW_Kc : dBgW {
     KCLFile* kcl_file;
     CLPSBlockRef clps;
 
-    Vector3 up_axis;
+    FxVec3 up_axis;
 
     bool shallow_only;
     bool depth_by_dir;
@@ -65,9 +65,9 @@ struct dBgW_Kc : dBgW {
 
     virtual ~dBgW_Kc();
     virtual void virtual08();
-    virtual void get_surface_info(s16 tri_id, SurfaceInfo& res);
-    virtual void get_normal(s16 tri_id, Vector3& res);
-    virtual void get_triangle_origin(s16 tri_id, Vector3& res);
+    virtual void get_surface_info(s16 tri_id, SurfaceProps& res);
+    virtual void get_normal(s16 tri_id, FxVec3& res);
+    virtual void get_triangle_origin(s16 tri_id, FxVec3& res);
     virtual int detect_clsn(dBgCh_Gnd& ray);
     virtual int detect_clsn(dBgCh_Lin& ray);
     virtual int detect_clsn(dBgCh_SphCrr& sphere);
@@ -86,9 +86,9 @@ struct dBgW_Kc : dBgW {
     void clear_shallow_only();
     void set_depth_by_dir();
     void clear_depth_by_dir();
-    void set_depth_dir(const Vector3*);
+    void set_depth_dir(const FxVec3*);
 
-    static KCLFile* load_file(SharedFilePtr& ptr);
+    static KCLFile* load_file(SharedFileRef& ptr);
     static void update_file_offsets(KCLFile& file);
     static bool is_near_zero_divisor(int);
     static bool is_wall_normal(fx32);

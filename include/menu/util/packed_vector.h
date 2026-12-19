@@ -1,7 +1,7 @@
 #ifndef VECTOR3BITS_H
 #define VECTOR3BITS_H
 
-struct Vector3Bits {
+struct PackedVec3 {
     int w[3];
 };
 

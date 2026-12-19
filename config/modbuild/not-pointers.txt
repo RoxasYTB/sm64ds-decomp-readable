@@ -4,9 +4,9 @@
 ARM9  0x02004ae8 BuildInfo's bss end, rewritten by dsd rom build from the ELF
 ARM9  0x0207c834 texture bytes (the false reloc to 0x02083620 was removed)
 ARM9  0x0207c888 texture bytes (the same texture)
-ARM9  0x02089654 KuppaScript bytecode operand
-ARM9  0x02089ba4 KuppaScript bytecode operand
-ARM9  0x02089f4c KuppaScript bytecode operand
+ARM9  0x02089654 CutsceneScript bytecode operand
+ARM9  0x02089ba4 CutsceneScript bytecode operand
+ARM9  0x02089f4c CutsceneScript bytecode operand
 OV007 0x020f9a04 packed s16 pairs in a data table
 OV007 0x020f9a90 packed s16 pairs in a data table
 OV009 0x021135cc path nodes: s16 coordinates

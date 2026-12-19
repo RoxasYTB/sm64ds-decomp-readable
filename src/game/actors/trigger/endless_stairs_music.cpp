@@ -22,13 +22,13 @@
 
 extern signed char s_endless_stairs_fog_area_id;
 extern signed char g_current_area_id;
-extern Fog* s_endless_stairs_fog;
+extern DistanceFog* s_endless_stairs_fog;
 extern u8 g_local_player_id;
 extern daPly_c* g_players[];
-extern Vector3 g_zero_vector3;
+extern FxVec3 g_zero_vector3;
 extern dCamera_c* g_camera;
 
-u8 NumStars(void);
+u8 count_stars(void);
 daMugenBGM_c* da_mugen_bgm_c_class_init(void)
 {
     return new daMugenBGM_c;
@@ -40,13 +40,13 @@ extern "C" SpawnInfo<daMugenBGM_c> g_profile_mugen_bgm = {
 
 int daMugenBGM_c::init_resources()
 {
-    Fog* p;
+    DistanceFog* p;
 
     const daMugenBGM_c* ro = this;
     param1 = ro->param1 & MUGEN_BGM_PARAM1_MASK;
     if (param1 != 1) {
         s_endless_stairs_fog_angle = m_angle.y;
-        p = new Fog;
+        p = new DistanceFog;
         s_endless_stairs_fog = p;
         if (p != 0) {
             p->init(0, FX32_CONST(0.4375), FX32_CONST(0.8125));
@@ -64,8 +64,8 @@ int daMugenBGM_c::behavior()
     int flag;
     int depth;
     int color;
-    Vector3 diff;
-    Vector3 rotated;
+    FxVec3 diff;
+    FxVec3 rotated;
 
     vec3_sub(&diff, &g_players[g_local_player_id]->m_pos, &m_pos);
     vec3_rotate_y_and_translate(&rotated, &g_zero_vector3, m_angle.y, &diff);
@@ -89,7 +89,7 @@ int daMugenBGM_c::behavior()
     color = depth;
     flag = 0;
 
-    if (NumStars() < MUGEN_BGM_STARS_TO_ESCAPE || g_save_block.file.m_character != PLAYER_CHAR_MARIO) {
+    if (count_stars() < MUGEN_BGM_STARS_TO_ESCAPE || g_save_block.file.m_character != PLAYER_CHAR_MARIO) {
         int x = rotated.x;
         color = GX_RGB(0, 8, 3);
         if (x < 0)
@@ -100,7 +100,7 @@ int daMugenBGM_c::behavior()
                 int d;
                 vol = 0;
                 flag = SOUND_VOLUME_MAX;
-                d = AngleDiff(m_angle.y, g_camera->m_angle_y) - DEG(45);
+                d = angle_delta(m_angle.y, g_camera->m_angle_y) - DEG(45);
                 if (d < 0)
                     d = 0;
                 else if (d > FX32_CONST(4))
@@ -113,7 +113,7 @@ int daMugenBGM_c::behavior()
     }
 
     {
-        Fog* fog = s_endless_stairs_fog;
+        DistanceFog* fog = s_endless_stairs_fog;
         if (fog != 0)
             fog->init(0, (u16)depth, color);
     }
@@ -124,7 +124,7 @@ int daMugenBGM_c::behavior()
         m_horz_speed = 1;
     }
 
-    if (Sound::play_sub(NCS_BGM_MUGEN, vol, flag, MUGEN_BGM_FADE_RATE, 0) != 0) {
+    if (Audio::play_sub(NCS_BGM_MUGEN, vol, flag, MUGEN_BGM_FADE_RATE, 0) != 0) {
         if (flag == 0)
             m_horz_speed = 0;
     }
@@ -144,7 +144,7 @@ int daMugenBGM_c::cleanup_resources()
     return 1;
 }
 
-Fog* daMugenBGM_c::get_active_fog()
+DistanceFog* daMugenBGM_c::get_active_fog()
 {
     if (s_endless_stairs_fog_area_id == g_current_area_id)
         return s_endless_stairs_fog;

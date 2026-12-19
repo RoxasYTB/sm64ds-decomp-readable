@@ -25,17 +25,17 @@ extern const u32 s_sound_ranges[16] = {
     90, 550, 200, 1500, 200, 750, 150, 400, 40, 400, 90, 1000, 50, 400, 200, 1500,
 };
 extern void* g_sound2_snd_arc;
-extern SoundSlot g_seq_player9_slots[];
-extern SoundSlot g_seq_player_unused_slots[];
-extern SoundSlot g_seq_player2_slots[];
-extern SoundSlot g_seq_player_unused_slot;
+extern Sound3dSlot g_seq_player9_slots[];
+extern Sound3dSlot g_seq_player_unused_slots[];
+extern Sound3dSlot g_seq_player2_slots[];
+extern Sound3dSlot g_seq_player_unused_slot;
 
 extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle* handle, int v);
 extern "C" void NNS_SndHandleReleaseSeq(NNSSndHandle* handle);
 extern "C" void NNS_SndHandleInit(NNSSndHandle* handle);
 extern "C" void* NNS_SndArcGetSeqArcParam(int kind, int id);
 
-extern "C" int sound_distance_to(const Vector3* v)
+extern "C" int sound_distance_to(const FxVec3* v)
 {
     int tx = v->x >> 12;
     int ty = (v->y >> 12) * 2;
@@ -95,7 +95,7 @@ extern "C" void set_sound_range4(void)
     set_sound_range(4);
 }
 
-namespace Sound {
+namespace Audio {
 void set_sound_range5()
 {
     set_sound_range(SOUND_RANGE_CLASS_5);
@@ -107,7 +107,7 @@ extern "C" void set_sound_range6(void)
     set_sound_range(6);
 }
 
-namespace Sound {
+namespace Audio {
 void set_sound_range7()
 {
     set_sound_range(SOUND_RANGE_CLASS_7);
@@ -122,22 +122,22 @@ void set_sound_range0()
 extern "C" void set_player_limits_for_surround(void)
 {
     g_seq_player9_slot_count = SOUND_SCENE_SLOTS_PLAYABLE;
-    Sound::Player::set_playable_seq_count(NCS_PLAYER_SE_SCENE_TRG, SOUND_SCENE_SLOTS_PLAYABLE);
+    Audio::SeqPlayer::set_playable_seq_count(NCS_PLAYER_SE_SCENE_TRG, SOUND_SCENE_SLOTS_PLAYABLE);
 }
 
 extern "C" void set_player_limits_for_echo(void)
 {
     g_seq_player9_slot_count = SOUND_SCENE_SLOTS_PLAYABLE;
-    Sound::Player::set_playable_seq_count(NCS_PLAYER_SE_SCENE_TRG, SOUND_SCENE_SLOTS_PLAYABLE);
+    Audio::SeqPlayer::set_playable_seq_count(NCS_PLAYER_SE_SCENE_TRG, SOUND_SCENE_SLOTS_PLAYABLE);
 }
 
 extern "C" void set_player_limits_for_no_effect(void)
 {
     g_seq_player9_slot_count = SOUND_SCENE_SLOTS_PLAYABLE;
-    Sound::Player::set_playable_seq_count(NCS_PLAYER_SE_SCENE_TRG, SOUND_SCENE_SLOTS_PLAYABLE);
+    Audio::SeqPlayer::set_playable_seq_count(NCS_PLAYER_SE_SCENE_TRG, SOUND_SCENE_SLOTS_PLAYABLE);
 }
 
-extern "C" void sound_set_volume_pan_from_pos(NNSSndHandle* handle, const Vector3* p)
+extern "C" void sound_set_volume_pan_from_pos(NNSSndHandle* handle, const FxVec3* p)
 {
     int pan = p->x >> 12;
     int far_range = g_sound_far_range;
@@ -164,7 +164,7 @@ extern "C" void sound_set_volume_pan_from_pos(NNSSndHandle* handle, const Vector
     NNS_SndPlayerSetTrackPan(handle, g_pan_track_mask, pan);
 }
 
-extern "C" void sound_set_volume_pan_from_pos_scaled(NNSSndHandle* handle, const Vector3* p, int q)
+extern "C" void sound_set_volume_pan_from_pos_scaled(NNSSndHandle* handle, const FxVec3* p, int q)
 {
     int t;
     int a;
@@ -207,7 +207,7 @@ extern "C" void sound_set_volume_pan_from_pos_scaled(NNSSndHandle* handle, const
     NNS_SndPlayerSetTrackPan(handle, g_pan_track_mask, a);
 }
 
-extern "C" void sound_set_volume_pan_pitch_from_pos(NNSSndHandle* handle, const Vector3* p, int q)
+extern "C" void sound_set_volume_pan_pitch_from_pos(NNSSndHandle* handle, const FxVec3* p, int q)
 {
     int a = p->x >> 12;
     int b = q >> 12;
@@ -245,7 +245,7 @@ extern "C" void sound_set_volume_pan_pitch_from_pos(NNSSndHandle* handle, const 
     NNS_SndPlayerStopSeq(handle, 0);
 }
 
-extern "C" int sound_is_in_range(const Vector3* pos, int kind, int id)
+extern "C" int sound_is_in_range(const FxVec3* pos, int kind, int id)
 {
     u32 lim = g_sound_far_range;
     u32 dist;
@@ -285,7 +285,7 @@ extern "C" int sound_select_id_for_pitch(int a, int b)
     return a;
 }
 
-extern "C" void sound_slot_set_volume_pan_from_pos(SoundSlot* slot, const Vector3* p)
+extern "C" void sound_slot_set_volume_pan_from_pos(Sound3dSlot* slot, const FxVec3* p)
 {
     int num = g_sound_far_range;
     int den = g_sound_near_range;
@@ -337,7 +337,7 @@ extern "C" void sound_slot_set_volume_pan_from_pos(SoundSlot* slot, const Vector
     NNS_SndPlayerSetTrackPan(&slot->handle, g_pan_track_mask, half);
 }
 
-extern "C" SoundSlot* sound_pick_voice_slot(const Vector3* v, int kind, int id)
+extern "C" Sound3dSlot* sound_pick_voice_slot(const FxVec3* v, int kind, int id)
 {
     u32 lim;
     void* elem;
@@ -351,7 +351,7 @@ extern "C" SoundSlot* sound_pick_voice_slot(const Vector3* v, int kind, int id)
     int best_idx_value;
     int pick;
     int count;
-    SoundSlot* table;
+    Sound3dSlot* table;
 
     lim = g_sound_far_range;
     best_idx_value = -1;
@@ -428,7 +428,7 @@ extern "C" SoundSlot* sound_pick_voice_slot(const Vector3* v, int kind, int id)
     return 0;
 }
 
-extern "C" void sound_set_volume_pan_long_range(NNSSndHandle* handle, const Vector3* pos)
+extern "C" void sound_set_volume_pan_long_range(NNSSndHandle* handle, const FxVec3* pos)
 {
     int pan = pos->x >> 12;
     unsigned int dist;
@@ -468,7 +468,7 @@ extern "C" void sound_set_volume_pan_long_range(NNSSndHandle* handle, const Vect
     }
 }
 
-extern "C" void sound_set_volume_pan_short_range(NNSSndHandle* handle, const Vector3* pos)
+extern "C" void sound_set_volume_pan_short_range(NNSSndHandle* handle, const FxVec3* pos)
 {
     int pan = pos->x >> 12;
     unsigned int dist;

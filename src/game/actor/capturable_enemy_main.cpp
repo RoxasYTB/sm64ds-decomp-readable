@@ -15,7 +15,7 @@
 #define CAP_ACTOR_ID          0x10d
 
 extern "C" {
-extern SharedFilePtr* g_cap_model_files[];
+extern SharedFileRef* g_cap_model_files[];
 
 extern unsigned char g_game_mode;
 extern unsigned char g_match_player_count;
@@ -80,7 +80,7 @@ int dCapEnemy_c::add_cap(unsigned int param)
     }
 
     m_flags &= ~1;
-    m_cap_icon.Link(this, m_cap_id, m_had_bank1_cap, m_cap_bank != 0);
+    m_cap_icon.attach_to(this, m_cap_id, m_had_bank1_cap, m_cap_bank != 0);
 
     int result = is_cap_character_in_play();
     if (result != 0) {
@@ -91,7 +91,7 @@ int dCapEnemy_c::add_cap(unsigned int param)
     return result;
 }
 
-void dCapEnemy_c::update_cap_pos(const Vector3& pos, const Vector316& rot)
+void dCapEnemy_c::update_cap_pos(const FxVec3& pos, const Vector316& rot)
 {
     struct CapFlags {
         unsigned char bank : 1;
@@ -109,7 +109,7 @@ void dCapEnemy_c::update_cap_pos(const Vector3& pos, const Vector316& rot)
     if (m_cap_id >= CAP_ID_NONE)
         return;
 
-    Vector3 sum, asr;
+    FxVec3 sum, asr;
     vec3_add(&sum, &m_pos, &pos);
     vec3_asr(&asr, &sum, CAP_POS_TO_MODEL_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, asr.x, asr.y, asr.z);
@@ -117,21 +117,21 @@ void dCapEnemy_c::update_cap_pos(const Vector3& pos, const Vector316& rot)
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-void dCapEnemy_c::render_cap_model(const Vector3* v)
+void dCapEnemy_c::render_cap_model(const FxVec3* v)
 {
     if (m_cap_id >= CAP_ID_NONE)
         return;
     m_model.render(v);
 }
 
-struct dActor_c* dCapEnemy_c::release_cap(const Vector3& v)
+struct dActor_c* dCapEnemy_c::release_cap(const FxVec3& v)
 {
     struct dActor_c* ret = 0;
 
     if ((m_cap_id & CAP_ID_MASK) < CAP_ID_NONE) {
         unlink_cap_icon();
         if (m_cap_id < CAP_ID_NONE) {
-            Vector3 out;
+            FxVec3 out;
             vec3_add(&out, &m_pos, &v);
             ret = dActor_c::spawn(
                     CAP_ACTOR_ID, CAP_SPAWN_PARAM_BASE | (m_cap_id << 8), out, &m_angle, m_area_id, -1
@@ -148,9 +148,9 @@ struct dActor_c* dCapEnemy_c::release_cap(const Vector3& v)
     return ret;
 }
 
-int dCapEnemy_c::get_cap_eaten_off_it(const Vector3& v)
+int dCapEnemy_c::get_cap_eaten_off_it(const FxVec3& v)
 {
-    Vector3 local = v;
+    FxVec3 local = v;
     dActor_c* p;
     p = release_cap(local);
     if (p != 0 && p != this) {
@@ -162,7 +162,7 @@ int dCapEnemy_c::get_cap_eaten_off_it(const Vector3& v)
         m_eating_player = 0;
         if (m_cap_bank == 0) {
             idx = m_cap_id & CAP_ID_MASK;
-            m_cap_icon.Link(this, idx, 0, 0);
+            m_cap_icon.attach_to(this, idx, 0, 0);
         }
         return 1;
     }

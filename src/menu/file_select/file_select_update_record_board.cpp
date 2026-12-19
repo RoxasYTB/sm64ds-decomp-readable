@@ -19,11 +19,11 @@
 
 void file_select_update_record_board(void)
 {
-    Ov007MenuState* step = g_menu_work->states[STATES_STEP];
+    MenuMenuState* step = g_menu_work->states[STATES_STEP];
     unsigned char* file_used = g_menu_work->settings->boot_args->file_used;
     int ticks = step->state_ticks;
-    Ov007Tween* tween0 = g_menu_work->tweens[0];
-    Ov007Tween* tween1 = g_menu_work->tweens[1];
+    MenuTween* tween0 = g_menu_work->tweens[0];
+    MenuTween* tween1 = g_menu_work->tweens[1];
     int arrived0 = tween_update(tween0);
     int arrived1 = tween_update(tween1);
     int scroll_layers = (arrived0 == 0);

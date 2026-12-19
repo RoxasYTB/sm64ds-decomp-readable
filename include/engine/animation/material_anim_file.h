@@ -3,18 +3,18 @@
 
 #include "base_types.h"
 
-typedef struct BMAKey {
+typedef struct BmaKey {
     u8 pad_00;
     u8 per_frame;
     u16 first_key;
-} BMAKey;
+} BmaKey;
 
-typedef struct BMAMaterialRecord {
+typedef struct BmaMaterialRecord {
     u16 material_id;
     u16 pad_02;
     char* name;
-    BMAKey keys[13];
-} BMAMaterialRecord;
+    BmaKey keys[13];
+} BmaMaterialRecord;
 
 typedef struct BMAFile {
     u16 num_frames;
@@ -22,19 +22,19 @@ typedef struct BMAFile {
     u8* key_values;
     u16 num_material_records;
     u16 pad_0a;
-    BMAMaterialRecord* material_records;
+    BmaMaterialRecord* material_records;
 } BMAFile;
 
-typedef char BMAMaterialRecordSizeMustBe0x3c[sizeof(BMAMaterialRecord) == 0x3c ? 1 : -1];
+typedef char BMAMaterialRecordSizeMustBe0x3c[sizeof(BmaMaterialRecord) == 0x3c ? 1 : -1];
 
-struct ModelComponents;
+struct ModelParts;
 struct BMDFile;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void bma_apply_frame(struct ModelComponents* model, BMAFile* file, unsigned short frame);
+void bma_apply_frame(struct ModelParts* model, BMAFile* file, unsigned short frame);
 void bma_bind_to_model(struct BMDFile* model, BMAFile* file);
 
 #ifdef __cplusplus

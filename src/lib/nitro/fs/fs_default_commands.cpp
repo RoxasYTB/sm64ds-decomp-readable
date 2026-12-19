@@ -494,7 +494,7 @@ int FSi_CloseFileCommand(FSFile* p_file)
     return FS_RESULT_SUCCESS;
 }
 
-extern int (*const fsi_default_command[9])(FSFile* p_file) = {
+extern int (*const g_fs_default_commands[9])(FSFile* p_file) = {
     (int (*)(FSFile*))FSi_ReadFileCommand,
     (int (*)(FSFile*))FSi_WriteFileCommand,
     FSi_SeekDirCommand,

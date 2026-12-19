@@ -34,11 +34,11 @@ extern int g_mirror_luigi_request;
 extern int g_mirror_luigi_fade;
 extern DaLuigiState s_mirror_state;
 
-extern ModelFile g_luigi_model_file;
-extern ModelFile g_luigi_head_cap_model_file;
-extern AnimFile g_l_wait_animation_file;
-extern TexSeqFile g_l_tx_bodytrans_tex_seq_file;
-extern TexSeqFile g_l_tx_headtrans_tex_seq_file;
+extern ModelFileRef g_luigi_model_file;
+extern ModelFileRef g_luigi_head_cap_model_file;
+extern AnimationFileRef g_l_wait_animation_file;
+extern TexPatternFileRef g_l_tx_bodytrans_tex_seq_file;
+extern TexPatternFileRef g_l_tx_headtrans_tex_seq_file;
 
 extern unsigned char g_local_player_id;
 extern daPly_c* g_players[];
@@ -47,7 +47,7 @@ extern dCamera_c* g_camera;
 extern "C" {
 unsigned int sound_play_bank3_2_d(unsigned int soundID);
 
-void MTX_Scale43_Veneer(Matrix4x3* m, int sx, int sy, int sz);
+void MTX_Scale43_Veneer(Mat4x3* m, int sx, int sy, int sz);
 void MTX_Concat33(const int* a, const int* b, int* dst);
 }
 
@@ -58,7 +58,7 @@ daLuigi_c* da_luigi_c_class_init()
 
 int daLuigi_c::init_resources()
 {
-    Vector3 t;
+    FxVec3 t;
 
     m_anm_model.set_file(dExtSimpleModel_c::load_file(g_luigi_model_file), 1, -1);
     m_anm_model.clear_material_flags(MAT_CLEAR);
@@ -124,12 +124,12 @@ int daLuigi_c::render()
 {
     daPly_c* player;
     dExtSimpleModel_c* body;
-    ModelComponents* comps;
+    ModelParts* comps;
     BMDFile* file;
-    Matrix4x3* mat;
+    Mat4x3* mat;
     unsigned int bone;
-    Mtx43* dst;
-    Mtx43* src;
+    MtxFx43Raw* dst;
+    MtxFx43Raw* src;
 
     if (g_mirror_luigi_fade == 0)
         return 1;
@@ -139,10 +139,10 @@ int daLuigi_c::render()
 
     comps = &m_anm_model.data;
     file = comps->model_file;
-    dst = (Mtx43*)comps->transforms;
-    src = (Mtx43*)body->data.transforms;
+    dst = (MtxFx43Raw*)comps->transforms;
+    src = (MtxFx43Raw*)body->data.transforms;
     for (bone = 0; bone < file->num_bones; bone++) {
-        *(Mtx43*)((long long)(int)dst) = *src;
+        *(MtxFx43Raw*)((long long)(int)dst) = *src;
         src++;
         dst++;
     }
@@ -159,9 +159,9 @@ int daLuigi_c::render()
 
     m_anm_model.dExtSimpleModel_c::render(0);
     m_model.data.transforms[0] = m_anm_model.data.transforms[15];
-    m_texture_sequences[0].Update(m_anm_model.data);
+    m_texture_sequences[0].refresh_frame(m_anm_model.data);
     m_texture_sequences[0].curr_frame = player->m_is_vanish << 12;
-    m_texture_sequences[1].Update(m_model.data);
+    m_texture_sequences[1].refresh_frame(m_model.data);
     m_texture_sequences[1].curr_frame = player->m_is_vanish << 12;
     m_model.render(0);
     return 1;

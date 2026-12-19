@@ -37,7 +37,7 @@
 #define IBL_SPAWN_DELAY_SHORT 63
 #define IBL_SPAWN_DELAY 127
 
-inline void* Particle::System::new_simple(u32 id, const Vector3& pos)
+inline void* ParticleFx::EffectSystem::new_simple(u32 id, const FxVec3& pos)
 {
     return new_simple(id, pos.x, pos.y, pos.z);
 }
@@ -67,7 +67,7 @@ enum {
     da_ibl_ptcl_break = 0xf
 };
 
-void play_bank3_sound_at_position(unsigned int a, const Vector3* p);
+void play_bank3_sound_at_position(unsigned int a, const FxVec3* p);
 
 extern signed char g_current_sublevel;
 extern int g_level_min_y;
@@ -78,7 +78,7 @@ enum DaIblCAssetId {
     ASSET_IRON_BALL_BMD = 0x9c00
 };
 
-ModelFile g_iron_ball_model_file(ASSET_IRON_BALL_BMD);
+ModelFileRef g_iron_ball_model_file(ASSET_IRON_BALL_BMD);
 
 ibl_kind_handler g_ibl_kind_handlers[5] = {
     &daIbl_c::spawner_behavior,  &daIbl_c::free_roll_behavior, &daIbl_c::path_behavior,
@@ -130,17 +130,17 @@ void daIbl_c::check_contact()
     }
     if ((fl & da_ibl_hit_attack) != 0) {
         if (a->param1 == PLAYER_CHAR_WARIO) {
-            Particle::System::new_simple(da_ibl_ptcl_break, m_pos.x, m_pos.y, m_pos.z);
+            ParticleFx::EffectSystem::new_simple(da_ibl_ptcl_break, m_pos.x, m_pos.y, m_pos.z);
             poof_dust();
             mark_for_destruction();
             play_bank3_sound_at_position(da_ibl_snd_break, &m_cam_space_pos);
             return;
         }
-        Sound::play_bank0(da_ibl_snd_hit_not_broken, m_cam_space_pos);
+        Audio::play_bank0(da_ibl_snd_hit_not_broken, m_cam_space_pos);
         return;
     }
     {
-        Vector3 v;
+        FxVec3 v;
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
@@ -157,7 +157,7 @@ void daIbl_c::update_wall_and_floor()
         m_with_mesh_clsn.update_discrete_no_lava2_veneer();
     if (m_with_mesh_clsn.is_on_wall() != 0) {
         m_with_mesh_clsn.get_wall_result()->surface.copy_normal_to(m_wall_normal);
-        short a = cstd::atan2(m_wall_normal.x, m_wall_normal.z);
+        short a = CoreLib::atan2(m_wall_normal.x, m_wall_normal.z);
         if (get_subtraction(m_prev_angle.y, a) > DEG(90))
             m_hit_wall = 1;
     }
@@ -216,7 +216,7 @@ int daIbl_c::advance_path()
     int sA, s_b, s8, s7, s6, ssl;
     int dot;
 
-    m_heading_to_node = cstd::atan2(C6, Csl);
+    m_heading_to_node = CoreLib::atan2(C6, Csl);
 
     if (A != 0) {
         if (A < 0)
@@ -295,7 +295,7 @@ void daIbl_c::path_behavior()
     if (r != 0) {
         if (r != IBL_KILL_RESULT_BREAK)
             return;
-        Particle::System::new_simple(da_ibl_ptcl_break, m_pos.x, m_pos.y, m_pos.z);
+        ParticleFx::EffectSystem::new_simple(da_ibl_ptcl_break, m_pos.x, m_pos.y, m_pos.z);
         play_bank3_sound_at_position(da_ibl_snd_break, &m_cam_space_pos);
         return;
     }
@@ -330,7 +330,7 @@ void daIbl_c::path_behavior()
                     m_speed.y = (int)(-vy + ((u32)-vy >> 31)) >> 1;
                 m_roll_sound_handle = 0;
             } else {
-                m_roll_sound_handle = Sound::play_long(
+                m_roll_sound_handle = Audio::play_long(
                         m_roll_sound_handle, NCS_SEQARC_SCENE, da_ibl_snd_roll, m_cam_space_pos, 0
                 );
             }
@@ -349,7 +349,7 @@ void daIbl_c::path_behavior()
     update_pos(0);
     update_model_matrix();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
 }
 
 void daIbl_c::roll_off_behavior()
@@ -362,7 +362,7 @@ void daIbl_c::roll_off_behavior()
         if (r != IBL_KILL_RESULT_BREAK)
             return;
 
-        Particle::System::new_simple(da_ibl_ptcl_break, m_pos.x, m_pos.y, m_pos.z);
+        ParticleFx::EffectSystem::new_simple(da_ibl_ptcl_break, m_pos.x, m_pos.y, m_pos.z);
         play_bank3_sound_at_position(da_ibl_snd_break, &m_cam_space_pos);
         return;
     }
@@ -371,7 +371,7 @@ void daIbl_c::roll_off_behavior()
     update_wall_and_floor();
 
     if (m_pos.y < m_kill_y || m_hit_wall != 0) {
-        Particle::System::new_simple(da_ibl_ptcl_break, m_pos);
+        ParticleFx::EffectSystem::new_simple(da_ibl_ptcl_break, m_pos);
         play_bank3_sound_at_position(da_ibl_snd_break, &m_cam_space_pos);
         triple_poof_dust();
         mark_for_destruction();
@@ -383,7 +383,7 @@ void daIbl_c::roll_off_behavior()
         m_speed.z += m_floor_normal.z * IBL_SLOPE_PUSH;
         m_horz_speed = vec3_horz_len(&m_speed);
 
-        m_prev_angle.y = cstd::atan2(m_speed.x, m_speed.z);
+        m_prev_angle.y = CoreLib::atan2(m_speed.x, m_speed.z);
 
         if (m_with_mesh_clsn.just_hit_ground()) {
             play_bank3_sound_at_position(da_ibl_snd_land, &m_cam_space_pos);
@@ -392,7 +392,7 @@ void daIbl_c::roll_off_behavior()
             if (m_speed.y < -FX32_CONST(8))
                 m_speed.y = m_speed.y * -3 / 2;
         } else {
-            m_roll_sound_handle = Sound::play_long(
+            m_roll_sound_handle = Audio::play_long(
                     m_roll_sound_handle, NCS_SEQARC_SCENE, da_ibl_snd_roll, m_cam_space_pos, 0
             );
         }
@@ -412,7 +412,7 @@ void daIbl_c::roll_off_behavior()
     update_pos_with_only_speed(0);
     update_model_matrix();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
 }
 
 void daIbl_c::free_roll_behavior()
@@ -423,7 +423,7 @@ void daIbl_c::free_roll_behavior()
     if (r != 0) {
         if (r != IBL_KILL_RESULT_BREAK)
             return;
-        Particle::System::new_simple(da_ibl_ptcl_break, m_pos.x, m_pos.y, m_pos.z);
+        ParticleFx::EffectSystem::new_simple(da_ibl_ptcl_break, m_pos.x, m_pos.y, m_pos.z);
         play_bank3_sound_at_position(da_ibl_snd_break, &m_cam_space_pos);
         return;
     }
@@ -446,7 +446,7 @@ void daIbl_c::free_roll_behavior()
         m_horz_speed = vec3_horz_len(&m_speed);
         if (m_floor_normal.y == FX32_ONE && m_horz_speed > FX32_CONST(28)) {
             m_horz_speed = FX32_CONST(28);
-            m_prev_angle.y = cstd::atan2(m_speed.x, m_speed.z);
+            m_prev_angle.y = CoreLib::atan2(m_speed.x, m_speed.z);
             update_pos_with_horz_speed_and_ang();
         }
 
@@ -454,7 +454,7 @@ void daIbl_c::free_roll_behavior()
             play_bank3_sound_at_position(da_ibl_snd_land, &m_cam_space_pos);
             landing_dust(1);
         } else {
-            m_roll_sound_handle = Sound::play_long(
+            m_roll_sound_handle = Audio::play_long(
                     m_roll_sound_handle, NCS_SEQARC_SCENE, da_ibl_snd_roll, m_cam_space_pos, 0
             );
         }
@@ -470,12 +470,12 @@ void daIbl_c::free_roll_behavior()
     update_pos_with_only_speed(0);
     update_model_matrix();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
 }
 
 void daIbl_c::spawner_behavior()
 {
-    Vector3 pos;
+    FxVec3 pos;
     daPly_c* pl;
     u32 r1;
 
@@ -585,7 +585,7 @@ int daIbl_c::init_resources()
 
     if (kind == da_ibl_kind_path_slope || kind == da_ibl_kind_path_ramp) {
         m_path_ptr.from_id(param1 & IBL_PARAM_MASK);
-        m_num_path_nodes = m_path_ptr.NumNodes();
+        m_num_path_nodes = m_path_ptr.count_points();
         m_path_node_index = 0;
         m_prev_node_pos.x = m_pos.x;
         m_prev_node_pos.y = m_pos.y;

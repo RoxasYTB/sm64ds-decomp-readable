@@ -9,9 +9,9 @@ extern "C" {
 void read_file_by_path(const char* path, void* dst, int size);
 char s_build_time_path[12] = "/BUILDTIME";
 
-PathDef* PATH_DEFS;
-Vector316* PATH_NODES;
-int NUM_PATHS;
+PathInfo* g_path_infos;
+Vector316* g_path_points;
+int g_path_count;
 char g_build_time_string[0x20];
 int g_global_timer;
 int g_unused_global_timer;
@@ -23,37 +23,37 @@ void load_build_time_string(void)
     g_build_time_string[BUILD_TIME_LEN] = 0;
 }
 
-PathPtr::PathPtr()
+PathRef::PathRef()
     : def(0)
     , unused_word(0)
 { }
 
-void PathPtr::set_def(PathDef* d)
+void PathRef::set_def(PathInfo* d)
 {
     def = d;
 }
 
-unsigned int PathPtr::NumNodes() const
+unsigned int PathRef::count_points() const
 {
     return def->numNodes;
 }
 
-unsigned int PathPtr::get_unk004() const
+unsigned int PathRef::get_unk004() const
 {
     return def->param;
 }
 
-unsigned int PathPtr::get_pull_factor() const
+unsigned int PathRef::get_pull_factor() const
 {
     return def->flags & PATH_FLAGS_PULL_MASK;
 }
 
-unsigned int PathPtr::Loops() const
+unsigned int PathRef::is_looping() const
 {
     return def->flags & PATH_FLAGS_LOOP;
 }
 
-void PathPtr::get_node(Vector3& node, unsigned int idx) const
+void PathRef::get_node(FxVec3& node, unsigned int idx) const
 {
     Vector316* path = get_node_table() + def->first_node;
     node.x = path[idx].x << 12;
@@ -61,23 +61,23 @@ void PathPtr::get_node(Vector3& node, unsigned int idx) const
     node.z = path[idx].z << 12;
 }
 
-void PathPtr::set_node_table(void* nodes)
+void PathRef::set_node_table(void* nodes)
 {
-    PATH_NODES = (Vector316*)nodes;
+    g_path_points = (Vector316*)nodes;
 }
 
-Vector316* PathPtr::get_node_table()
+Vector316* PathRef::get_node_table()
 {
-    return PATH_NODES;
+    return g_path_points;
 }
 
-void PathPtr::set_path_table(PathDef* defs, int num_paths)
+void PathRef::set_path_table(PathInfo* defs, int num_paths)
 {
-    PATH_DEFS = defs;
-    NUM_PATHS = num_paths;
+    g_path_infos = defs;
+    g_path_count = num_paths;
 }
 
-void PathPtr::from_id(unsigned int id)
+void PathRef::from_id(unsigned int id)
 {
-    set_def(PATH_DEFS + id);
+    set_def(g_path_infos + id);
 }

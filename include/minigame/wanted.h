@@ -61,14 +61,14 @@ struct dScMgLuigi_c : dScMgBase_c {
     virtual s32 render();
     virtual void start_round(int arg);
 
-    enum SceneState {
+    enum SceneMode {
         STATE_SETUP = 0,
         STATE_PLACE,
         STATE_PLAY,
         STATE_CATCH
     };
 
-    enum PictureState {
+    enum WantedPictureState {
         PICTURE_RESTART = 0,
         PICTURE_STOP,
         PICTURE_DRIFT_FIXED,
@@ -81,19 +81,19 @@ struct dScMgLuigi_c : dScMgBase_c {
         PICTURE_FLASH
     };
 
-    enum CurtainState {
+    enum CurtainMode {
         CURTAIN_START = 0,
         CURTAIN_UPDATE,
         CURTAIN_SLOW
     };
 
-    enum CurtainPhase {
+    enum CurtainStep {
         CURTAIN_BOUNCE = 0,
         CURTAIN_HOLD,
         CURTAIN_FAST
     };
 
-    enum IrisState {
+    enum IrisMode {
         IRIS_HOLD = 0,
         IRIS_GROW,
         IRIS_STOP
@@ -144,7 +144,7 @@ struct dScMgLuigi_c : dScMgBase_c {
     void choose_board();
     void reset_board();
     void state_catch();
-    void StatePlay();
+    void run_play();
     void state_place();
     void state_setup();
 

@@ -1,7 +1,7 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-void picker_clear(Ov007Picker* picker, int flag)
+void picker_clear(MenuPicker* picker, int flag)
 {
     if (flag != 0) {
         int i;

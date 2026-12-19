@@ -14,7 +14,7 @@
 #include "menu/message/language_ids.h"
 #include "nitro/pad/pad_key_masks.h"
 
-struct OamAttr;
+struct OamEntry;
 
 extern "C" {
 u8 g_vs_msg_box_left;
@@ -72,10 +72,10 @@ extern u8 g_sub_screen_layers;
 extern u8 g_main_screen_layers;
 extern u16 g_pad_data_pressed[];
 extern s32 g_global_timer;
-extern struct OamAttr g_message_wait_marker_tinted;
-extern struct OamAttr g_message_wait_marker;
-extern struct OamAttr g_message_choice_cursor;
-extern struct OamAttr g_message_choice_cursor_blink;
+extern struct OamEntry g_message_wait_marker_tinted;
+extern struct OamEntry g_message_wait_marker;
+extern struct OamEntry g_message_choice_cursor;
+extern struct OamEntry g_message_choice_cursor_blink;
 extern int s_vs_messages_french[296];
 extern int s_vs_messages_english[328];
 extern int s_vs_messages_italian[344];
@@ -132,9 +132,9 @@ u8 g_vs_player_name_glyphs[12] = {
 };
 u8 s_vs_digit_glyphs[12] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0 };
 void (*g_msg_gen_text_funcs_vs[3])(void) = {
-    (void (*)(void))&Message::add_number_vs,
-    (void (*)(void))&Message::add_choice_vs,
-    (void (*)(void))&Message::add_char_pair_vs,
+    (void (*)(void))&DialogMessage::add_number_vs,
+    (void (*)(void))&DialogMessage::add_choice_vs,
+    (void (*)(void))&DialogMessage::add_char_pair_vs,
 };
 u32 s_vs_glyph_row_low_masks[8] = {
     0x00000000, 0x0000000f, 0x000000ff, 0x00000fff, 0x0000ffff, 0x000fffff, 0x00ffffff, 0x0fffffff,
@@ -152,9 +152,9 @@ extern void* load_file(int handle);
 #include "engine/render/sprite_oam.h"
 #include "nitro/mi/mi_memory_ops.h"
 
-extern ControllerInput g_controller_inputs[];
+extern PadInputState g_controller_inputs[];
 }
-extern u8 NumStars(void);
+extern u8 count_stars(void);
 extern int num_rabbits_caught(void);
 void message_draw_line_bg2_vs(void);
 
@@ -190,7 +190,7 @@ s32 get_language_index_vs(void)
     }
 }
 
-void Message::load_player_name_vs(int arg)
+void DialogMessage::load_player_name_vs(int arg)
 {
     MBUserInfo* p;
     int i;
@@ -232,7 +232,7 @@ void Message::load_player_name_vs(int arg)
     } while (i < n);
 }
 
-void Message::add_choice_vs()
+void DialogMessage::add_choice_vs()
 {
     struct S {
         u8 b[8];
@@ -268,7 +268,7 @@ void Message::add_choice_vs()
     }
 }
 
-void Message::add_number_vs(void)
+void DialogMessage::add_number_vs(void)
 {
     u8* g;
     int mode;
@@ -289,7 +289,7 @@ void Message::add_number_vs(void)
             cnt = g[6];
             switch (sub) {
                 case 0:
-                    num = (u8)(cnt - NumStars());
+                    num = (u8)(cnt - count_stars());
                     break;
                 case 1:
                     num = (u8)num_rabbits_caught();
@@ -298,7 +298,7 @@ void Message::add_number_vs(void)
             for (i = 0; i < MSG_NUMBER_DIGITS; i++) {
                 q = num / s_vs_decimal_place_values[i];
                 if (q != 0 || seen != 0 || i == MSG_NUMBER_DIGITS - 1) {
-                    Message::add_char_vs(s_vs_digit_glyphs[q]);
+                    DialogMessage::add_char_vs(s_vs_digit_glyphs[q]);
                     seen = 1;
                 }
                 num = (u8)(num % s_vs_decimal_place_values[i]);
@@ -310,7 +310,7 @@ void Message::add_number_vs(void)
             if ((int)g_vs_player_name_length > 0) {
                 u8* pp = g_vs_player_name_glyphs;
                 do {
-                    Message::add_char_vs(*pp);
+                    DialogMessage::add_char_vs(*pp);
                     n2++;
                     pp++;
                 } while (n2 < g_vs_player_name_length);
@@ -319,7 +319,7 @@ void Message::add_number_vs(void)
     }
 }
 
-void Message::add_char_pair_vs()
+void DialogMessage::add_char_pair_vs()
 {
     struct MsgTextChar* state = (struct MsgTextChar*)g_vs_msg_text_cursor;
     u16 idx = state->index_lo | (state->index_hi << 8);
@@ -327,7 +327,7 @@ void Message::add_char_pair_vs()
     add_char_vs((u8)(s_vs_star_glyph_pairs[idx] + 1));
 }
 
-void Message::scroll_text_vs(void)
+void DialogMessage::scroll_text_vs(void)
 {
     int cnt;
     int i;
@@ -336,10 +336,10 @@ void Message::scroll_text_vs(void)
 
     base = (u32*)((int)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET);
 
-    for (i = 0; i < (cnt = ((MessageEntry*)g_vs_current_msg_entry)->line_count * 2); i++) {
+    for (i = 0; i < (cnt = ((TextEntry*)g_vs_current_msg_entry)->line_count * 2); i++) {
         for (j = 0; j < g_vs_msg_line_tiles; j++) {
             MI_CpuCopy32(base + MSG_SCROLL_ROWS, base, MSG_SCROLL_ROWS * sizeof(u32));
-            if (i == ((MessageEntry*)g_vs_current_msg_entry)->line_count * 2 - 1) {
+            if (i == ((TextEntry*)g_vs_current_msg_entry)->line_count * 2 - 1) {
                 base[MSG_SCROLL_ROWS + 0] = 0;
                 base[MSG_SCROLL_ROWS + 1] = 0;
                 base[MSG_SCROLL_ROWS + 2] = 0;
@@ -408,7 +408,7 @@ void Message::scroll_text_vs(void)
     g_vs_msg_scroll_step += MSG_SCROLL_ROWS - 1;
 }
 
-void Message::blit_glyph_vs(int screen, int c, u32 x, void* buf)
+void DialogMessage::blit_glyph_vs(int screen, int c, u32 x, void* buf)
 {
     u32* chr;
     int pitch;
@@ -485,7 +485,7 @@ void Message::blit_glyph_vs(int screen, int c, u32 x, void* buf)
     }
 }
 
-void Message::draw_glyph_run_vs(int sl)
+void DialogMessage::draw_glyph_run_vs(int sl)
 {
     int base;
     int acc;
@@ -538,7 +538,7 @@ void Message::draw_glyph_run_vs(int sl)
     }
 }
 
-void Message::draw_line_vs(int n)
+void DialogMessage::draw_line_vs(int n)
 {
     u32* dst;
     int i;
@@ -583,7 +583,7 @@ void Message::draw_line_vs(int n)
     g_vs_msg_drawn_lines++;
 }
 
-void Message::add_char_vs(u8 c)
+void DialogMessage::add_char_vs(u8 c)
 {
     int i;
     int* ip;
@@ -629,7 +629,7 @@ void Message::add_char_vs(u8 c)
     }
 }
 
-void Message::measure_line_vs(void* arg)
+void DialogMessage::measure_line_vs(void* arg)
 {
     int i;
     u8* base;
@@ -674,7 +674,7 @@ void Message::measure_line_vs(void* arg)
     }
 }
 
-void Message::layout_line_vs()
+void DialogMessage::layout_line_vs()
 {
     int flag;
     u8* p;
@@ -709,7 +709,7 @@ void Message::layout_line_vs()
                     if (g_vs_msg_page_scrolls != 0) {
                         u8* s = (u8*)g_vs_current_msg_entry;
                         u8 cc = g_vs_msg_line_index;
-                        if (cc < ((MessageEntry*)s)->line_count) {
+                        if (cc < ((TextEntry*)s)->line_count) {
                             g_vs_msg_line_index = cc + 1;
                             g_vs_msg_scroll_step = 0;
                             g_vs_msg_state = MSG_STATE_SCROLL;
@@ -759,11 +759,11 @@ void Message::layout_line_vs()
                 if (g_vs_msg_page_scrolls != 0) {
                     u8* s = (u8*)g_vs_current_msg_entry;
                     u8 cc = g_vs_msg_line_index;
-                    if (cc != ((MessageEntry*)s)->line_count) {
+                    if (cc != ((TextEntry*)s)->line_count) {
                         g_vs_msg_line_index = cc + 1;
                         g_vs_msg_state = MSG_STATE_SCROLL;
                         g_vs_msg_scroll_step = 0;
-                        if (g_vs_msg_line_index != ((MessageEntry*)s)->line_count)
+                        if (g_vs_msg_line_index != ((TextEntry*)s)->line_count)
                             g_vs_msg_text_cursor = p + 1;
                     } else {
                         g_vs_msg_state = MSG_STATE_WAIT_PAGE;
@@ -772,9 +772,9 @@ void Message::layout_line_vs()
                 } else {
                     u8* s = (u8*)g_vs_current_msg_entry;
                     u8 cc = g_vs_msg_line_index;
-                    if (cc != ((MessageEntry*)s)->line_count) {
+                    if (cc != ((TextEntry*)s)->line_count) {
                         g_vs_msg_line_index = cc + 1;
-                        if (g_vs_msg_line_index != ((MessageEntry*)s)->line_count)
+                        if (g_vs_msg_line_index != ((TextEntry*)s)->line_count)
                             g_vs_msg_text_cursor = p + 1;
                         g_vs_msg_state = MSG_STATE_DRAW_LINE;
                     } else {
@@ -791,7 +791,7 @@ void Message::layout_line_vs()
     }
 }
 
-int Message::update_window_vs(void)
+int DialogMessage::update_window_vs(void)
 {
     if (g_vs_msg_closing == 0) {
         if (g_vs_msg_box_win_left > g_vs_msg_box_left && g_vs_msg_box_win_top > g_vs_msg_box_top) {
@@ -895,7 +895,7 @@ int Message::update_window_vs(void)
     return 0;
 }
 
-void Message::update_vs(void)
+void DialogMessage::update_vs(void)
 {
     switch (g_vs_msg_state) {
         case MSG_STATE_IDLE:
@@ -903,7 +903,7 @@ void Message::update_vs(void)
             break;
         case MSG_STATE_LAYOUT: {
             g_vs_msg_line_indent = 0;
-            Message::layout_line_vs();
+            DialogMessage::layout_line_vs();
             return;
         }
         case MSG_STATE_DRAW_LINE: {
@@ -920,7 +920,7 @@ void Message::update_vs(void)
             }
             g_vs_msg_state = MSG_STATE_LAYOUT;
             g_vs_msg_line_indent = 0;
-            Message::layout_line_vs();
+            DialogMessage::layout_line_vs();
             return;
         }
         case MSG_STATE_CHOICE_ROW: {
@@ -1093,18 +1093,18 @@ void Message::update_vs(void)
     }
 }
 
-void Message::set_text_globals_vs()
+void DialogMessage::set_text_globals_vs()
 {
     int bank_base = g_vs_message_bank_base;
     int info_section = bank_base + MSG_BANK_INFO_OFFSET;
     g_vs_message_bank_header = bank_base;
     g_vs_message_info_section = (int*)info_section;
-    int data_section = info_section + ((MessageInfoSection*)info_section)->section_size;
+    int data_section = info_section + ((TextInfoSection*)info_section)->section_size;
     g_vs_message_data_section = data_section;
     g_vs_message_entries = bank_base + MSG_BANK_ENTRIES_OFFSET;
 }
 
-void Message::update_open_message_vs(void)
+void DialogMessage::update_open_message_vs(void)
 {
     if (g_vs_msg_box_open == 0)
         return;
@@ -1113,7 +1113,7 @@ void Message::update_open_message_vs(void)
     update_vs();
 }
 
-void Message::display_winner_text_vs(int a)
+void DialogMessage::display_winner_text_vs(int a)
 {
     volatile int li;
     volatile unsigned short ls;
@@ -1136,9 +1136,9 @@ void Message::display_winner_text_vs(int a)
     g_vs_msg_draw_on_sub_bg0 = 1;
     g_vs_msg_line_tiles = 0;
     g_vs_current_msg_entry = (int)((char*)g_vs_message_entries + idx * 8);
-    g_vs_msg_text_cursor = (u8*)(v + (sizeof(MessageBankHeader) + sizeof(MessageDataSection))
-                                 + ((MessageInfoSection*)g_vs_message_info_section)->section_size
-                                 + ((MessageEntry*)((char*)g_vs_message_entries + idx * 8))->text_offset);
+    g_vs_msg_text_cursor = (u8*)(v + (sizeof(TextBankHeader) + sizeof(TextDataSection))
+                                 + ((TextInfoSection*)g_vs_message_info_section)->section_size
+                                 + ((TextEntry*)((char*)g_vs_message_entries + idx * 8))->text_offset);
 
     p = (int)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
@@ -1178,7 +1178,7 @@ void Message::display_winner_text_vs(int a)
     g_vs_msg_line_width = 0;
     old94 = g_vs_msg_draw_on_sub_bg0;
     g_vs_msg_draw_on_sub_bg0 = 0;
-    Message::layout_line_vs();
+    DialogMessage::layout_line_vs();
 
     g_vs_msg_line_width = g_vs_msg_line_width + g_vs_msg_line_indent;
     draw_line_vs((u8)((g_vs_msg_line_width + MSG_TILE_PX_MASK) >> 3));
@@ -1188,7 +1188,7 @@ void Message::display_winner_text_vs(int a)
     g_vs_msg_bg2_next_tile = (((g_vs_msg_line_width + MSG_TILE_PX_MASK) >> 3) << 1);
 }
 
-void Message::display_player_name_vs(int a0, int a1, int a2)
+void DialogMessage::display_player_name_vs(int a0, int a1, int a2)
 {
     volatile int li;
     short* scr;
@@ -1245,7 +1245,7 @@ void Message::display_player_name_vs(int a0, int a1, int a2)
     }
 }
 
-void Message::clear_text_layer_vs(int sub)
+void DialogMessage::clear_text_layer_vs(int sub)
 {
     g_vs_msg_box_open = 0;
     reset_globals_vs();
@@ -1272,7 +1272,7 @@ void Message::clear_text_layer_vs(int sub)
 #define VS_NAME_STRIP_COLUMNS 12
 #define VS_NAME_STRIP_TILES   (VS_NAME_STRIP_COLUMNS * 2)
 #define g_vs_msg_line_tiles (*(u8 *)&g_vs_msg_line_tiles)
-void Message::draw_player_name_vs(int arg0, int arg1, int arg2)
+void DialogMessage::draw_player_name_vs(int arg0, int arg1, int arg2)
 {
     volatile unsigned short sv0;
     volatile unsigned short sv2;
@@ -1317,7 +1317,7 @@ void Message::draw_player_name_vs(int arg0, int arg1, int arg2)
         if (n > 0) {
             p = g_vs_player_name_glyphs;
             do {
-                Message::add_char_vs(*p);
+                DialogMessage::add_char_vs(*p);
                 i++;
                 p++;
             } while (i < g_vs_player_name_length);
@@ -1362,7 +1362,7 @@ void Message::draw_player_name_vs(int arg0, int arg1, int arg2)
         if (n > 0) {
             p = g_vs_player_name_glyphs;
             do {
-                Message::add_char_vs(*p);
+                DialogMessage::add_char_vs(*p);
                 i++;
                 p++;
             } while (i < g_vs_player_name_length);
@@ -1396,7 +1396,7 @@ void Message::draw_player_name_vs(int arg0, int arg1, int arg2)
 }
 #undef g_vs_msg_line_tiles
 
-void Message::display_recruit_text_vs(void)
+void DialogMessage::display_recruit_text_vs(void)
 {
     volatile unsigned short v;
     volatile int z;
@@ -1420,7 +1420,7 @@ void Message::display_recruit_text_vs(void)
     draw_player_name_vs(0, 0, 0);
 }
 
-void Message::display_message_vs(int a, int b, short c, int d)
+void DialogMessage::display_message_vs(int a, int b, short c, int d)
 {
     int p, s;
     volatile int li0, li1;
@@ -1454,7 +1454,7 @@ void Message::display_message_vs(int a, int b, short c, int d)
     draw_centered_lines_vs(a, b);
 }
 
-void Message::display_vs_exit_text(unsigned short n)
+void DialogMessage::display_vs_exit_text(unsigned short n)
 {
     volatile int li;
     volatile unsigned short ls;
@@ -1476,7 +1476,7 @@ void Message::display_vs_exit_text(unsigned short n)
     message_draw_centered_line_vs(MSG_MAP_POS(14, 0), MSG_MAP_COLUMNS);
 }
 
-void Message::display_centered_message_vs(int msgID)
+void DialogMessage::display_centered_message_vs(int msgID)
 {
     g_vs_current_msg_id = msgID;
     g_vs_msg_box_open = 0;
@@ -1486,7 +1486,7 @@ void Message::display_centered_message_vs(int msgID)
     draw_centered_lines_vs(MSG_MAP_POS(6, 15), 104);
 }
 
-void Message::display_options_menu_text_vs(s16 arg)
+void DialogMessage::display_options_menu_text_vs(s16 arg)
 {
     volatile int li;
     volatile unsigned short ls;
@@ -1508,7 +1508,7 @@ void Message::display_options_menu_text_vs(s16 arg)
     message_draw_centered_line_vs(MSG_MAP_POS(20, 0), MSG_MAP_COLUMNS);
 }
 
-void Message::display_control_settings_text_vs(int param0)
+void DialogMessage::display_control_settings_text_vs(int param0)
 {
     volatile int li;
     volatile unsigned short sv;
@@ -1599,7 +1599,7 @@ void Message::display_control_settings_text_vs(int param0)
     message_draw_centered_line_vs(MSG_MAP_POS(20, 0), MSG_MAP_COLUMNS);
 }
 
-void Message::draw_centered_lines_vs(int p0, int p1)
+void DialogMessage::draw_centered_lines_vs(int p0, int p1)
 {
     int i;
     int idx = g_vs_current_msg_id;
@@ -1608,9 +1608,9 @@ void Message::draw_centered_lines_vs(int p0, int p1)
 
     g_vs_current_msg_entry = (int)(base + idx * 8);
     g_vs_msg_text_cursor
-            = (u8*)(g_vs_message_bank_base + (sizeof(MessageBankHeader) + sizeof(MessageDataSection))
-                    + ((MessageInfoSection*)g_vs_message_info_section)->section_size
-                    + ((MessageEntry*)(base + idx * 8))->text_offset);
+            = (u8*)(g_vs_message_bank_base + (sizeof(TextBankHeader) + sizeof(TextDataSection))
+                    + ((TextInfoSection*)g_vs_message_info_section)->section_size
+                    + ((TextEntry*)(base + idx * 8))->text_offset);
     g_vs_msg_state = MSG_STATE_IDLE;
 
     do {
@@ -1640,7 +1640,7 @@ void Message::draw_centered_lines_vs(int p0, int p1)
                     } while (i < n);
                 }
             }
-            Message::layout_line_vs();
+            DialogMessage::layout_line_vs();
             draw_line_vs(n);
             g_vs_msg_drawn_lines = 1;
             g_vs_msg_line_tiles = g_vs_msg_line_tiles + n;
@@ -1669,7 +1669,7 @@ void Message::draw_centered_lines_vs(int p0, int p1)
                     } while (i < n);
                 }
             }
-            Message::layout_line_vs();
+            DialogMessage::layout_line_vs();
             draw_line_vs(n);
             g_vs_msg_drawn_lines = 1;
             g_vs_msg_line_tiles = g_vs_msg_line_tiles + n;
@@ -1687,10 +1687,10 @@ void message_draw_line_bg2_vs(void)
     char* base = (char*)g_vs_message_entries;
     g_vs_current_msg_entry = (int)(base + idx * 8);
     g_vs_msg_text_cursor
-            = (u8*)(g_vs_message_bank_base + (sizeof(MessageBankHeader) + sizeof(MessageDataSection))
-                    + ((MessageInfoSection*)g_vs_message_info_section)->section_size
-                    + ((MessageEntry*)(base + idx * 8))->text_offset);
-    Message::measure_line_vs((void*)1);
+            = (u8*)(g_vs_message_bank_base + (sizeof(TextBankHeader) + sizeof(TextDataSection))
+                    + ((TextInfoSection*)g_vs_message_info_section)->section_size
+                    + ((TextEntry*)(base + idx * 8))->text_offset);
+    DialogMessage::measure_line_vs((void*)1);
     g_vs_msg_line_indent = 0;
     n = (MSG_PX_TO_TILES(g_vs_msg_line_width)) << 6;
     {
@@ -1698,7 +1698,7 @@ void message_draw_line_bg2_vs(void)
         li = 0;
         MI_CpuFill32((void*)p, li, n);
     }
-    Message::draw_glyph_run_vs(1);
+    DialogMessage::draw_glyph_run_vs(1);
     g_vs_msg_bg2_next_tile = g_vs_msg_bg2_next_tile + (u8)((MSG_PX_TO_TILES(g_vs_msg_line_width)) << 1);
 }
 
@@ -1711,10 +1711,10 @@ extern "C" void message_draw_centered_line_vs(int map_pos, int width)
     char* base = (char*)g_vs_message_entries;
     g_vs_current_msg_entry = (int)(base + idx * 8);
     g_vs_msg_text_cursor
-            = (u8*)(g_vs_message_bank_base + (sizeof(MessageBankHeader) + sizeof(MessageDataSection))
-                    + ((MessageInfoSection*)g_vs_message_info_section)->section_size
-                    + ((MessageEntry*)(base + idx * 8))->text_offset);
-    Message::measure_line_vs((void*)1);
+            = (u8*)(g_vs_message_bank_base + (sizeof(TextBankHeader) + sizeof(TextDataSection))
+                    + ((TextInfoSection*)g_vs_message_info_section)->section_size
+                    + ((TextEntry*)(base + idx * 8))->text_offset);
+    DialogMessage::measure_line_vs((void*)1);
     oldc = g_vs_msg_line_width;
     g_vs_msg_line_indent = (((width << 3) - oldc) & 0xf) >> 1;
     g_vs_msg_line_width = oldc + g_vs_msg_line_indent;
@@ -1733,11 +1733,11 @@ extern "C" void message_draw_centered_line_vs(int map_pos, int width)
         (&scr[i])[MSG_MAP_COLUMNS]
                 = g_vs_msg_line_tiles + MSG_GLYPH_FIRST_TILE + MSG_PX_TO_TILES(g_vs_msg_line_width) + i;
     }
-    Message::draw_glyph_run_vs(0);
+    DialogMessage::draw_glyph_run_vs(0);
     g_vs_msg_line_tiles = g_vs_msg_line_tiles + (u8)((MSG_PX_TO_TILES(g_vs_msg_line_width)) << 1);
 }
 
-void Message::display_pause_text_vs(unsigned short n)
+void DialogMessage::display_pause_text_vs(unsigned short n)
 {
     volatile int li;
     volatile unsigned short ls;
@@ -1758,7 +1758,7 @@ void Message::display_pause_text_vs(unsigned short n)
     message_draw_centered_line_vs(MSG_MAP_POS(16, 0), MSG_MAP_COLUMNS);
 }
 
-void Message::display_dont_save_text_vs(unsigned short n)
+void DialogMessage::display_dont_save_text_vs(unsigned short n)
 {
     volatile int li;
     volatile unsigned short ls;
@@ -1782,7 +1782,7 @@ void Message::display_dont_save_text_vs(unsigned short n)
     message_draw_centered_line_vs(MSG_MAP_POS(20, 17), 10);
 }
 
-void Message::reset_globals_vs(void)
+void DialogMessage::reset_globals_vs(void)
 {
     g_vs_msg_drawn_lines = 0;
     g_vs_msg_line_index = 0;
@@ -1798,7 +1798,7 @@ void Message::reset_globals_vs(void)
     g_vs_msg_line_indent = 0;
 }
 
-void Message::open_message_vs(int msgID)
+void DialogMessage::open_message_vs(int msgID)
 {
     u16* scr;
     s32 i;
@@ -1808,7 +1808,7 @@ void Message::open_message_vs(int msgID)
     volatile s32 li;
     volatile u16 ls;
 
-    if (((MessageInfoSection*)g_vs_message_info_section)->message_count <= (u16)msgID) {
+    if (((TextInfoSection*)g_vs_message_info_section)->message_count <= (u16)msgID) {
         return;
     }
 
@@ -1821,14 +1821,14 @@ void Message::open_message_vs(int msgID)
     g_vs_msg_box_style = 0;
     g_vs_current_msg_entry = (int)((char*)g_vs_message_entries + g_vs_current_msg_id * 8);
     g_vs_msg_text_cursor
-            = (u8*)(g_vs_message_bank_base + (sizeof(MessageBankHeader) + sizeof(MessageDataSection))
-                    + ((MessageInfoSection*)g_vs_message_info_section)->section_size
-                    + ((MessageEntry*)((char*)g_vs_message_entries + g_vs_current_msg_id * 8))->text_offset);
-    g_vs_msg_line_tiles = ((((MessageEntry*)g_vs_current_msg_entry)->width + MSG_TILE_PX_MASK) / MSG_TILE_PX);
+            = (u8*)(g_vs_message_bank_base + (sizeof(TextBankHeader) + sizeof(TextDataSection))
+                    + ((TextInfoSection*)g_vs_message_info_section)->section_size
+                    + ((TextEntry*)((char*)g_vs_message_entries + g_vs_current_msg_id * 8))->text_offset);
+    g_vs_msg_line_tiles = ((((TextEntry*)g_vs_current_msg_entry)->width + MSG_TILE_PX_MASK) / MSG_TILE_PX);
     g_vs_msg_box_center_x = MSG_SCREEN_CENTER_X;
     g_vs_msg_box_left = (((MSG_MAP_COLUMNS - (g_vs_msg_line_tiles + MSG_BOX_BORDER_TILES)) / 2) * 8);
     g_vs_msg_box_center_y = 0x63;
-    g_vs_msg_box_top = (0x64 - (((((MessageEntry*)g_vs_current_msg_entry)->line_count * 2 + 1) * 8) / 2));
+    g_vs_msg_box_top = (0x64 - (((((TextEntry*)g_vs_current_msg_entry)->line_count * 2 + 1) * 8) / 2));
     g_vs_msg_box_win_left = MSG_SCREEN_CENTER_X;
     g_vs_msg_box_win_top = 0x63;
     g_vs_msg_open_anim_step = 0;
@@ -1852,7 +1852,7 @@ void Message::open_message_vs(int msgID)
 
     i = 0;
     cols = g_vs_msg_line_tiles;
-    if ((cols * (((MessageEntry*)g_vs_current_msg_entry)->line_count) * 2) > 0) {
+    if ((cols * (((TextEntry*)g_vs_current_msg_entry)->line_count) * 2) > 0) {
         last = cols - 1;
         do {
             s32 rem = i % cols;
@@ -1861,7 +1861,7 @@ void Message::open_message_vs(int msgID)
                 scr += MSG_MAP_COLUMNS;
             }
             i++;
-        } while (i < (cols * (((MessageEntry*)g_vs_current_msg_entry)->line_count) * 2));
+        } while (i < (cols * (((TextEntry*)g_vs_current_msg_entry)->line_count) * 2));
     }
 
     t = g_vs_msg_state;
@@ -1911,13 +1911,13 @@ void load_font3_d(void)
     deallocate(r4);
     deallocate(r5);
 
-    Message::load_text_vs();
+    DialogMessage::load_text_vs();
 
     g_vs_msg_box_open = 0;
     g_vs_current_msg_id = -1;
 }
 
-void Message::load_text_vs()
+void DialogMessage::load_text_vs()
 {
     if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
         g_vs_message_bank_base = (int)&s_vs_messages_spanish;
@@ -1930,5 +1930,5 @@ void Message::load_text_vs()
     } else {
         g_vs_message_bank_base = (int)&s_vs_messages_english;
     }
-    Message::set_text_globals_vs();
+    DialogMessage::set_text_globals_vs();
 }

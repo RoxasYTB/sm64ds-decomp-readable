@@ -12,9 +12,9 @@ struct dExtBlendAnmModel_c : dExtAnmModel_c {
     virtual ~dExtBlendAnmModel_c();
     virtual int do_set_file(char* file, int a, int b);
     virtual void update_verts();
-    virtual void virtual10(Matrix4x3& mat);
+    virtual void virtual10(Mat4x3& mat);
     virtual void render(const VecFx32* scale);
-    virtual void virtual18(u32 mat, const Vector3* scale);
+    virtual void virtual18(u32 mat, const FxVec3* scale);
 
     dExtBlendAnmModel_c();
     void advance();

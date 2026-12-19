@@ -16,7 +16,7 @@ struct daObjDpBrock_c : dBgActor_c {
     u8 m_state;
     u8 pad_373[0x1];
 
-    Matrix4x3 m_clsn_mat2;
+    Mat4x3 m_clsn_mat2;
 
     virtual ~daObjDpBrock_c()
     { }

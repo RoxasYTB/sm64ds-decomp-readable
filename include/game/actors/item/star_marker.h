@@ -14,8 +14,8 @@ struct daStarBase_c : dActor_c {
     dExtSimpleModel_c m_model;
 
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mtx;
-    Vector3 m_spawn_pos;
+    Mat4x3 m_shadow_mtx;
+    FxVec3 m_spawn_pos;
 
     s32 m_ground_y;
 
@@ -31,7 +31,7 @@ struct daStarBase_c : dActor_c {
     u8 mStarID;
     u8 m_linked_star_state;
 
-    struct FlagBits {
+    struct MarkerFlagBits {
         u8 hold : 1;
         u8 visible : 1;
         u8 spawned : 1;
@@ -40,7 +40,7 @@ struct daStarBase_c : dActor_c {
     };
     union {
         u8 m_flags;
-        FlagBits m_bits;
+        MarkerFlagBits m_bits;
     };
     virtual ~daStarBase_c()
     { }

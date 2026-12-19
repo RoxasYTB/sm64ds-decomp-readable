@@ -1,7 +1,7 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void follower_clear(Ov007Follower* follower)
+void follower_clear(MenuFollower* follower)
 {
     follower->force.z = 0;
     follower->force.y = follower->force.z;

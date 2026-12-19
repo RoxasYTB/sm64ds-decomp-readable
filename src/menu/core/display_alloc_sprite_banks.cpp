@@ -2,8 +2,8 @@
 #include "menu/core/menu_memory.h"
 #include "menu/core/menu.h"
 
-void Ov007Display::alloc_sprite_banks(int n)
+void MenuDisplay::alloc_sprite_banks(int n)
 {
     sprite_bank_count = n;
-    sprite_banks = (Ov007SpriteBank**)menu_mem_alloc_clear(0, n * sizeof(Ov007SpriteBank*));
+    sprite_banks = (MenuSpriteBank**)menu_mem_alloc_clear(0, n * sizeof(MenuSpriteBank*));
 }

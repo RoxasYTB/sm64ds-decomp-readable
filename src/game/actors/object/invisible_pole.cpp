@@ -39,7 +39,7 @@ s32 daBar_c::init_resources()
 s32 daBar_c::behavior()
 {
     m_clsn.clear();
-    m_clsn.Update();
+    m_clsn.refresh_frame();
     return 1;
 }
 

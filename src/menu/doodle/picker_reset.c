@@ -1,7 +1,7 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-void picker_reset(Ov007Picker* picker)
+void picker_reset(MenuPicker* picker)
 {
     VecFx32 zero;
     VecFx32* tp;

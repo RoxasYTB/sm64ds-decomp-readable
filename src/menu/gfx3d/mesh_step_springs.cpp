@@ -2,7 +2,7 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/doodle/doodle.h"
 
-void mesh_step_springs(Ov007Mesh* mesh, int shift)
+void mesh_step_springs(MenuMesh* mesh, int shift)
 {
     int i;
     int n;

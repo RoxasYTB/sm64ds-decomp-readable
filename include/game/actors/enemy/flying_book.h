@@ -15,7 +15,7 @@ struct daBook_c : dEnemyBase_c {
     dExtSimpleModel_c m_model;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
     dCcAcPos_c md_cc_ac_pos_c;
     dBgCh_Actr m_with_mesh_clsn;
 
@@ -29,7 +29,7 @@ struct daBook_c : dEnemyBase_c {
     s32 m_home_pos_x;
     s32 m_home_pos_y;
     s32 m_home_pos_z;
-    Vector3 m_clsn_offset;
+    FxVec3 m_clsn_offset;
 
     s16 m_aim_pitch;
     s16 m_aim_yaw;
@@ -66,12 +66,12 @@ struct daBook_c : dEnemyBase_c {
     void die();
     void update_model_matrix();
 
-    enum Kind {
+    enum Variety {
         KIND_FLYING_BOOK = 0,
         KIND_SWITCH_BOOK = 1
     };
 
-    enum State {
+    enum MachineState {
         STATE_WAIT = 0,
         STATE_TILT_BACK = 1,
         STATE_WIND_UP = 2,

@@ -48,16 +48,16 @@ enum {
 };
 
 typedef daPgDfdr_c::state_func DfdrStateFunc;
-typedef daPgDfdr_c::State DfdrStateTable;
+typedef daPgDfdr_c::MachineState DfdrStateTable;
 
-extern ClsnFile g_penguin_collision_file;
-extern ModelFile g_penguin_model_file;
-extern TexSeqFile g_pg_dfdr_penguin_wait1_texture_sequence_file;
-extern AnimFile g_pg_dfdr_penguin_wait1_animation_file;
-extern AnimFile g_penguin_walk2_animation_file;
-extern AnimFile g_penguin_back_animation_file;
+extern CollisionFileRef g_penguin_collision_file;
+extern ModelFileRef g_penguin_model_file;
+extern TexPatternFileRef g_pg_dfdr_penguin_wait1_texture_sequence_file;
+extern AnimationFileRef g_pg_dfdr_penguin_wait1_animation_file;
+extern AnimationFileRef g_penguin_walk2_animation_file;
+extern AnimationFileRef g_penguin_back_animation_file;
 
-extern SharedFilePtr* const s_pg_dfdr_animation_files[3] = {
+extern SharedFileRef* const s_pg_dfdr_animation_files[3] = {
     &g_pg_dfdr_penguin_wait1_animation_file,
     &g_penguin_walk2_animation_file,
     &g_penguin_back_animation_file,
@@ -80,13 +80,13 @@ s32 daPgDfdr_c::init_resources()
 {
     int i;
     void* file;
-    Vector3 pos;
+    FxVec3 pos;
 
     file = dExtSimpleModel_c::load_file(g_penguin_model_file);
     m_anm_model.set_file((BMDFile*)file, 1, -1);
 
     for (i = 0; i < PG_DFDR_NUM_ANIMATION_FILES; i++) {
-        SharedFilePtr* anim = s_pg_dfdr_animation_files[i];
+        SharedFileRef* anim = s_pg_dfdr_animation_files[i];
         dExtFrameCtrl_c::load_file(*anim);
     }
 
@@ -143,14 +143,14 @@ s32 daPgDfdr_c::behavior()
     m_anm_model.advance();
     m_texture_sequence.advance();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     update_model_matrix();
     return 1;
 }
 
 s32 daPgDfdr_c::render()
 {
-    m_texture_sequence.Update(m_anm_model.data);
+    m_texture_sequence.refresh_frame(m_anm_model.data);
     m_anm_model.render(0);
     return 1;
 }
@@ -276,12 +276,12 @@ void daPgDfdr_c::update_model_matrix()
     m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
-ModelFile g_penguin_model_file(ASSET_PENGUIN_BMD);
-AnimFile g_pg_dfdr_penguin_wait1_animation_file(ASSET_PENGUIN_WAIT1_BCA);
-AnimFile g_penguin_walk2_animation_file(ASSET_PENGUIN_WALK2_BCA);
-AnimFile g_penguin_back_animation_file(ASSET_PENGUIN_BACK_BCA);
-TexSeqFile g_pg_dfdr_penguin_wait1_texture_sequence_file(ASSET_PENGUIN_WAIT1_BTP);
-ClsnFile g_penguin_collision_file(ASSET_PENGUIN_KCL);
+ModelFileRef g_penguin_model_file(ASSET_PENGUIN_BMD);
+AnimationFileRef g_pg_dfdr_penguin_wait1_animation_file(ASSET_PENGUIN_WAIT1_BCA);
+AnimationFileRef g_penguin_walk2_animation_file(ASSET_PENGUIN_WALK2_BCA);
+AnimationFileRef g_penguin_back_animation_file(ASSET_PENGUIN_BACK_BCA);
+TexPatternFileRef g_pg_dfdr_penguin_wait1_texture_sequence_file(ASSET_PENGUIN_WAIT1_BTP);
+CollisionFileRef g_penguin_collision_file(ASSET_PENGUIN_KCL);
 DfdrStateTable s_pg_dfdr_states[2] = { (DfdrStateFunc)&daPgDfdr_c::init_state_turn,
                                        (DfdrStateFunc)&daPgDfdr_c::state_turn,
                                        (DfdrStateFunc)&daPgDfdr_c::init_state_walk,

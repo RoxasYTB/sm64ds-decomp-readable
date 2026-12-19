@@ -61,10 +61,10 @@ int WBTi_StartQueuedCommand(WBTWork*, void*, int);
 }
 #endif
 
-typedef char WBTCommand_size_must_be_0x9c[sizeof(WBTCommand) == 0x9c ? 1 : -1];
-typedef char WBTBlockInfoList_size_must_be_0x34[sizeof(WBTBlockInfoList) == 0x34 ? 1 : -1];
-typedef char WBTPeerRecord_size_must_be_0x68[sizeof(WBTPeerRecord) == 0x68 ? 1 : -1];
-typedef char WBTWork_peer_must_be_at_0x1d4[(int)&((WBTWork*)0)->peer == 0x1d4 ? 1 : -1];
+typedef char WBTCommandSizeMustBe0x9c[sizeof(WBTCommand) == 0x9c ? 1 : -1];
+typedef char WBTBlockInfoListSizeMustBe0x34[sizeof(WBTBlockInfoList) == 0x34 ? 1 : -1];
+typedef char WBTPeerRecordSizeMustBe0x68[sizeof(WBTPeerRecord) == 0x68 ? 1 : -1];
+typedef char WBTWorkPeerMustBeAt0x1d4[(int)&((WBTWork*)0)->peer == 0x1d4 ? 1 : -1];
 
 #define WBT_MAX_PEERS           16
 #define WBT_TARGET_BMP_PEERS    0xfffe

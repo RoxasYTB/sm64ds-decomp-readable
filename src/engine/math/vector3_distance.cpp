@@ -14,6 +14,6 @@ fx32 vec3_dist(const VecFx32* a, const VecFx32* b)
     sq += (long long)ay * ay;
     ay = az - bz;
     sq += (long long)ay * ay;
-    return cstd::sqrt((u64)sq);
+    return CoreLib::sqrt((u64)sq);
 }
 }

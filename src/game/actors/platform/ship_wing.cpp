@@ -20,7 +20,7 @@ enum DAObjRcHaneAssetId {
 #define OBJ_RC_HANE_PITCH_SWING 0x800
 #define OBJ_RC_HANE_SOUND_FRAMES 64
 
-extern ModelFile g_rc_hane_model_file;
+extern ModelFileRef g_rc_hane_model_file;
 
 daObjRc_Hane_c* da_obj_rc_hane_c_class_init()
 {
@@ -62,7 +62,7 @@ s32 daObjRc_Hane_c::behavior()
 
     if (m_play_sound != 0) {
         if (mFrame == OBJ_RC_HANE_SOUND_FRAMES) {
-            Sound::play_bank3(NCS_SE_SCT_SHIP_ROW, m_cam_space_pos);
+            Audio::play_bank3(NCS_SE_SCT_SHIP_ROW, m_cam_space_pos);
             mFrame = 0;
         }
     }
@@ -79,7 +79,7 @@ s32 daObjRc_Hane_c::render()
 
 void daObjRc_Hane_c::update_model_transform()
 {
-    Vector3 v;
+    FxVec3 v;
 
     vec3_asr(&v, &m_pos, OBJ_RC_HANE_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
@@ -97,7 +97,7 @@ s32 daObjRc_Hane_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_rc_hane_model_file(ASSET_RC_HANE_BMD);
+ModelFileRef g_rc_hane_model_file(ASSET_RC_HANE_BMD);
 
 extern "C" SpawnInfo<daObjRc_Hane_c> g_profile_rc_hane = {
     da_obj_rc_hane_c_class_init, 125, 255, 0x00000002, 0x00000000, 0x001f4000, 0x01f40000, 0x01f40000

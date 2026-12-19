@@ -19,8 +19,8 @@ enum DAObjKsWaterActorId {
 struct BMDFile;
 struct KCLFile;
 
-extern ClsnFile g_ks_mizu_collision_file;
-extern ModelFile g_ks_mizu_model_file;
+extern CollisionFileRef g_ks_mizu_collision_file;
+extern ModelFileRef g_ks_mizu_model_file;
 
 extern BTAFile s_obj_ks_water_tex_anim;
 extern CLPSBlock s_obj_ks_water_clps;
@@ -44,7 +44,7 @@ int daObjKsWater_c::init_resources()
             m_angle.y,
             s_obj_ks_water_clps
     );
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
     m_original_pos_y = m_pos.y;
     return 1;
 }
@@ -72,7 +72,7 @@ int daObjKsWater_c::behavior()
         if (d < 0)
             d = -d;
         if (d < FX32_CONST(2350)) {
-            m_sound_id = Sound::play_long(
+            m_sound_id = Audio::play_long(
                     m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, m_cam_space_pos, 0
             );
             m_pos.y -= FX32_CONST(5);
@@ -87,7 +87,7 @@ int daObjKsWater_c::behavior()
 
 int daObjKsWater_c::render()
 {
-    m_texture_transformer.Update(m_model.data);
+    m_texture_transformer.refresh_frame(m_model.data);
     m_model.render(0);
     return 1;
 }
@@ -102,5 +102,5 @@ int daObjKsWater_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_ks_mizu_model_file(ASSET_KS_MIZU_BMD);
-ClsnFile g_ks_mizu_collision_file(ASSET_KS_MIZU_KCL);
+ModelFileRef g_ks_mizu_model_file(ASSET_KS_MIZU_BMD);
+CollisionFileRef g_ks_mizu_collision_file(ASSET_KS_MIZU_KCL);

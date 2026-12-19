@@ -1,6 +1,6 @@
 extern void AutoloadCallback(void* argv[]);
 extern char BuildInfo[];
-asm void do_autoload(void) {
+asm void run_autoload(void) {
     ldr     r0, =BuildInfo
     ldr     r1, [r0]
     ldr     r2, [r0, #4]

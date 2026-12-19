@@ -14,9 +14,9 @@ struct daRedBombhei_c : dActor_c {
     dExtShadowModel_c m_shadow_model;
     daPly_c* m_talk_player;
     u32 m_shutter_id;
-    Matrix4x3 m_shadow_mat;
-    Vector3 m_saved_cam_look_at;
-    Vector3 m_saved_cam_pos;
+    Mat4x3 m_shadow_mat;
+    FxVec3 m_saved_cam_look_at;
+    FxVec3 m_saved_cam_pos;
     s32 m_state;
     u8 m_cutscene_step;
     u8 pad_1e9;
@@ -48,7 +48,7 @@ struct daRedBombhei_c : dActor_c {
     int is_cannon_role();
     int pan_camera_to_shutter();
     int pan_camera_back();
-    int step_camera_point(Vector3* cur, Vector3* target);
+    int step_camera_point(FxVec3* cur, FxVec3* target);
     void update_model_transform();
 };
 

@@ -1,7 +1,7 @@
 #ifndef FATALSPIN_H
 #define FATALSPIN_H
 
-struct FatalSpin {
+struct FatalHaltLoop {
     static void spin_on_crash_screen();
 };
 

@@ -48,8 +48,8 @@ enum DaObjBlockLCActorId {
 };
 
 struct BigBrickBlockAssets {
-    SharedFilePtr* model_file;
-    SharedFilePtr* clsn_file;
+    SharedFileRef* model_file;
+    SharedFileRef* clsn_file;
     CLPSBlock* clps;
 };
 
@@ -154,10 +154,10 @@ void daObjBlockL_c::on_ground_pounded(dActor_c& other)
 
 void daObjBlockL_c::kill()
 {
-    Vector3 star_pos;
-    Vector3 pos;
-    Vector3 coin_pos;
-    Vector3 dust_pos;
+    FxVec3 star_pos;
+    FxVec3 pos;
+    FxVec3 coin_pos;
+    FxVec3 dust_pos;
 
     int is11 = (actorID == ACTOR_BLOCK_LL);
     if (is11 && mStarID != 0) {
@@ -200,14 +200,14 @@ void daObjBlockL_c::kill()
     if (is_actor_id(this, ACTOR_BK_FUTA)) {
         kind = OBJ_BLOCK_L_BREAK_PTCL_FUTA;
     }
-    Particle::System::new_simple(kind, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(kind, pos.x, pos.y, pos.z);
 
     dust_pos.x = pos.x;
     dust_pos.y = pos.y;
     dust_pos.z = pos.z;
     poof_dust_at(dust_pos);
 
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
 
     notify_linked_actor();
 
@@ -395,9 +395,9 @@ daObjBlockL_c* da_obj_block_l_c_class_init_block_l()
     return new daObjBlockL_c();
 }
 
-extern "C" ModelFile g_broken_block_l_model_file(1108);
-extern "C" ClsnFile g_broken_block_l_collision_file(1109);
-extern "C" ModelFile g_broken_block_ll_model_file(1110);
-extern "C" ClsnFile g_broken_block_ll_collision_file(1111);
-extern "C" ModelFile g_bk_futa_model_file(1425);
-extern "C" ClsnFile g_bk_futa_collision_file(1426);
+extern "C" ModelFileRef g_broken_block_l_model_file(1108);
+extern "C" CollisionFileRef g_broken_block_l_collision_file(1109);
+extern "C" ModelFileRef g_broken_block_ll_model_file(1110);
+extern "C" CollisionFileRef g_broken_block_ll_collision_file(1111);
+extern "C" ModelFileRef g_bk_futa_model_file(1425);
+extern "C" CollisionFileRef g_bk_futa_collision_file(1426);

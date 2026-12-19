@@ -121,36 +121,36 @@ extern "C" void mg_show_banner(int, int, int, int, int, short);
 extern "C" void mg_set_shared_state(s32);
 extern "C" void free_gfx_slots_by_id(int);
 extern "C" void mg_set_top_screen_y_offset(int);
-extern "C" void mg_render_sub_sprite_mtx(OamAttr* a, int, int, Matrix2x2* m);
+extern "C" void mg_render_sub_sprite_mtx(OamEntry* a, int, int, Mat2x2* m);
 extern "C" int mg_render_sub_sprite_scaled(void*, int, int, int, int, int, unsigned short);
 extern "C" void mg_submit_score(int);
 void mg_set_next_banner(int);
 
 struct BMDFile;
 struct BTPFile;
-struct ModelComponents;
+struct ModelParts;
 
-extern ModelFileA g_esp_card_model_file;
+extern ModelFileRefA g_esp_card_model_file;
 
-extern AnimFile g_esp_card_start_anim_file;
+extern AnimationFileRef g_esp_card_start_anim_file;
 
-extern TexSeqFile g_esp_card_tex_seq_file;
+extern TexPatternFileRef g_esp_card_tex_seq_file;
 
-extern AnimFile g_esp_hamon_anim_file;
+extern AnimationFileRef g_esp_hamon_anim_file;
 
-extern ModelFileA g_irie_back_model_file;
+extern ModelFileRefA g_irie_back_model_file;
 
-extern AnimFile g_esp_card_wait_anim_file;
+extern AnimationFileRef g_esp_card_wait_anim_file;
 
-extern AnimFile g_esp_card_open_wait_anim_file;
+extern AnimationFileRef g_esp_card_open_wait_anim_file;
 
-extern AnimFile g_esp_card_open_anim_file;
+extern AnimationFileRef g_esp_card_open_anim_file;
 
-extern ModelFileA g_esp_hamon_model_file;
+extern ModelFileRefA g_esp_hamon_model_file;
 
-extern ModelFileA g_esp_irie_model_file;
+extern ModelFileRefA g_esp_irie_model_file;
 
-int set_model_file_of(SharedFilePtr* r0, dExtModel_c* r1, int r2);
+int set_model_file_of(SharedFileRef* r0, dExtModel_c* r1, int r2);
 extern "C" {
 void mg_set_next_banner(int);
 }
@@ -170,7 +170,7 @@ extern "C" {
 extern fx32 s_esp3_d_texture_anim_key_scales[];
 extern u16 s_esp3_d_texture_anim_key_rotations[];
 extern fx32 s_esp3_d_texture_anim_key_translations[];
-extern BTAMaterialRecord s_esp3_d_texture_anim_material_records[];
+extern BtaMaterialRecord s_esp3_d_texture_anim_material_records[];
 }
 BTAFile s_esp3_d_texture_anim = { 120,
                                   0,
@@ -189,10 +189,10 @@ extern int s_mg_clear_banner_x;
 
 extern int s_mg_clear_banner_y;
 
-Matrix4x3 s_esp3_d_model_home_matrix
+Mat4x3 s_esp3_d_model_home_matrix
         = { 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x8c000, 0x8c000, 0x40000 };
 
-Matrix4x3 s_esp3_d_identity_mtx = { 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0 };
+Mat4x3 s_esp3_d_identity_mtx = { 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0 };
 
 dScMg3DEsp_c::~dScMg3DEsp_c()
 { }
@@ -204,7 +204,7 @@ void DMg3DEspAnimSetC::render()
     for (i = 0; i < ESP3D_NUM_ROWS; i++) {
         if (m_active[i] != 0) {
             m_models[i].mat4x3 = g_scratch_mtx;
-            m_material_changers[i].Update(m_models[i].data);
+            m_material_changers[i].refresh_frame(m_models[i].data);
             m_models[i].render(0);
         }
     }
@@ -304,7 +304,7 @@ void DMg3DEspModelC::render()
     m_anm_model.data.set_material_alpha(m_polygon_id, 0);
 
     m_texture_sequence.curr_frame = (unsigned)((m_texture_frame) << 0x11) >> 4;
-    m_texture_sequence.Update(m_anm_model.data);
+    m_texture_sequence.refresh_frame(m_anm_model.data);
 
     reset_transform();
 
@@ -326,7 +326,7 @@ void DMg3DEspModelC::behavior()
     if (m_show_sparks == 0)
         return;
 
-    m_particle_sys = Particle::System::New(
+    m_particle_sys = ParticleFx::EffectSystem::New(
             m_particle_sys, PTCL_MG3_D_ESP_SPARKS, FX32_CONST(1164), FX32_CONST(320), FX32_CONST(512), 0, 0
     );
 }
@@ -344,14 +344,14 @@ void DMg3DEspModelC::Hit()
         return;
     if (m_muted != 0)
         return;
-    Sound::play_bank2_2_d(NCS_SE_MGM_ESP_FLOAT);
+    Audio::play_bank2_2_d(NCS_SE_MGM_ESP_FLOAT);
 }
 
 void DMg3DEspModelC::start_hit()
 {
     m_anm_model.set_anim((BCAFile*)g_esp_card_open_anim_file.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     if (m_muted == 0)
-        Sound::play_bank2_2_d(NCS_SE_MGM_ESP_ROLL);
+        Audio::play_bank2_2_d(NCS_SE_MGM_ESP_ROLL);
     m_state = &DMg3DEspModelC::Hit;
 }
 
@@ -359,7 +359,7 @@ void DMg3DEspModelC::intro()
 {
     if (m_anm_model.finished()) {
         if (m_muted == 0)
-            Sound::play_bank2_2_d(NCS_SE_MGM_ESP_FLOAT);
+            Audio::play_bank2_2_d(NCS_SE_MGM_ESP_FLOAT);
         start_wait();
         return;
     }
@@ -378,11 +378,11 @@ void DMg3DEspModelC::start_intro()
     m_anim_set.set_speed(FX32_CONST(1.0));
     m_anim_set.set_repeats(ESP3D_INTRO_BLINK_REPEATS);
     if (m_muted == 0)
-        Sound::play_bank2_2_d(NCS_SE_MGM_ESP_UP);
+        Audio::play_bank2_2_d(NCS_SE_MGM_ESP_UP);
     m_state = &DMg3DEspModelC::intro;
 }
 
-void DMg3DEspModelC::Wait()
+void DMg3DEspModelC::state_waiting()
 {
     if (m_muted)
         return;
@@ -390,13 +390,13 @@ void DMg3DEspModelC::Wait()
         if (!m_anm_model.will_hit_frame(ESP3D_WAIT_SOUND_FRAME))
             return;
     }
-    Sound::play_bank2_2_d(NCS_SE_MGM_ESP_FLOAT);
+    Audio::play_bank2_2_d(NCS_SE_MGM_ESP_FLOAT);
 }
 
 void DMg3DEspModelC::start_wait()
 {
     m_anm_model.set_anim((BCAFile*)g_esp_card_wait_anim_file.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0);
-    m_state = &DMg3DEspModelC::Wait;
+    m_state = &DMg3DEspModelC::state_waiting;
 }
 
 void DMg3DEspModelC::idle()
@@ -506,15 +506,15 @@ void dScMg3DEsp_c::update_flash()
     (this->*s3_d_esp_flash_table[idx])();
 }
 
-OamAttr s_esp3_d_anim_set_slots_sprite0[1] = { { 0x00fc, 0x01fc, 0x010c, 0xffff } };
-OamAttr s_esp3_d_anim_set_slots_sprite1[1] = { { 0x00fb, 0x01fc, 0x00ec, 0xffff } };
-OamAttr s_esp3_d_anim_set_slots_sprite2[1] = { { 0x00fc, 0x01fc, 0x00cc, 0xffff } };
-OamAttr s_esp3_d_anim_set_slots_sprite3[1] = { { 0x00f8, 0x41f8, 0x008c, 0xffff } };
-OamAttr s_esp3_d_anim_set_slots_sprite4[1] = { { 0x00f8, 0x41f8, 0x0006, 0xffff } };
-OamAttr s_esp3_d_anim_set_slots_sprite5[1] = { { 0x00f8, 0x41f8, 0x0004, 0xffff } };
-OamAttr s_esp3_d_anim_set_slots_sprite6[1] = { { 0x00f8, 0x41f8, 0x0002, 0xffff } };
-OamAttr s_esp3_d_anim_set_slots_sprite7[1] = { { 0x00f8, 0x41f8, 0x0000, 0xffff } };
-OamAttr* s_esp3_d_anim_set_slots_sprites[] = {
+OamEntry s_esp3_d_anim_set_slots_sprite0[1] = { { 0x00fc, 0x01fc, 0x010c, 0xffff } };
+OamEntry s_esp3_d_anim_set_slots_sprite1[1] = { { 0x00fb, 0x01fc, 0x00ec, 0xffff } };
+OamEntry s_esp3_d_anim_set_slots_sprite2[1] = { { 0x00fc, 0x01fc, 0x00cc, 0xffff } };
+OamEntry s_esp3_d_anim_set_slots_sprite3[1] = { { 0x00f8, 0x41f8, 0x008c, 0xffff } };
+OamEntry s_esp3_d_anim_set_slots_sprite4[1] = { { 0x00f8, 0x41f8, 0x0006, 0xffff } };
+OamEntry s_esp3_d_anim_set_slots_sprite5[1] = { { 0x00f8, 0x41f8, 0x0004, 0xffff } };
+OamEntry s_esp3_d_anim_set_slots_sprite6[1] = { { 0x00f8, 0x41f8, 0x0002, 0xffff } };
+OamEntry s_esp3_d_anim_set_slots_sprite7[1] = { { 0x00f8, 0x41f8, 0x0000, 0xffff } };
+OamEntry* s_esp3_d_anim_set_slots_sprites[] = {
     s_esp3_d_anim_set_slots_sprite0, s_esp3_d_anim_set_slots_sprite1, s_esp3_d_anim_set_slots_sprite2,
     s_esp3_d_anim_set_slots_sprite3, s_esp3_d_anim_set_slots_sprite4, s_esp3_d_anim_set_slots_sprite5,
     s_esp3_d_anim_set_slots_sprite6, s_esp3_d_anim_set_slots_sprite7,
@@ -527,7 +527,7 @@ void dScMg3DEsp_c::render_slots()
         if (m_slots[i].m_visible) {
             int x = m_slots[i].m_x >> 12;
             int y = m_slots[i].m_y >> 12;
-            OamAttr* sprite = s_esp3_d_anim_set_slots_sprites[m_slots[i].mFrame];
+            OamEntry* sprite = s_esp3_d_anim_set_slots_sprites[m_slots[i].mFrame];
             mg_render_sub_sprite_mtx(sprite, x, y, 0);
         }
     }
@@ -689,8 +689,8 @@ void dScMg3DEsp_c::reset_slots()
     }
 }
 
-OamAttr s_esp3_d_anim_set_rows_sprite0[1] = { { 0x00e0, 0xc1e0, 0x1040, 0xffff } };
-OamAttr* s_esp3_d_anim_set_rows_sprites = s_esp3_d_anim_set_rows_sprite0;
+OamEntry s_esp3_d_anim_set_rows_sprite0[1] = { { 0x00e0, 0xc1e0, 0x1040, 0xffff } };
+OamEntry* s_esp3_d_anim_set_rows_sprites = s_esp3_d_anim_set_rows_sprite0;
 
 void dScMg3DEsp_c::render_rows()
 {
@@ -940,10 +940,10 @@ void dScMg3DEsp_c::card_touch(int idx)
 
     int dy = ESP3D_CENTER_Y - (m_cards[idx].m_y >> 12);
     int dx = ESP3D_CENTER_X - (m_cards[idx].m_x >> 12);
-    m_cards[idx].m_angle = cstd::atan2(dy, dx);
+    m_cards[idx].m_angle = CoreLib::atan2(dy, dx);
 
     spawn_rows(idx);
-    Sound::play_bank2_2_d(NCS_SE_MGM_ESP_TOUCH);
+    Audio::play_bank2_2_d(NCS_SE_MGM_ESP_TOUCH);
 }
 
 void dScMg3DEsp_c::card_exit(int i)
@@ -1082,7 +1082,7 @@ void dScMg3DEsp_c::await()
     }
 }
 
-void dScMg3DEsp_c::Fade()
+void dScMg3DEsp_c::fade_out()
 {
     m_fade_tick += 1;
     if (m_fade_tick >= ESP3D_FADE_TICKS) {
@@ -1152,7 +1152,7 @@ void dScMg3DEsp_c::results()
                     if (g->m_hud_score > g->m_best_hud_score)
                         g->m_best_hud_score = g->m_hud_score;
                 }
-                Sound::play_bank2_2_d(s_esp3_d_result_sfx[idx]);
+                Audio::play_bank2_2_d(s_esp3_d_result_sfx[idx]);
             } else {
                 sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
             }
@@ -1219,7 +1219,7 @@ void dScMg3DEsp_c::Play()
     update_flash();
 }
 
-void dScMg3DEsp_c::Wait()
+void dScMg3DEsp_c::state_waiting()
 {
     if (m_timer != 0) {
         m_timer -= 1;
@@ -1277,7 +1277,7 @@ s32 dScMg3DEsp_c::render()
     m_camera.m_pos.z = FX32_CONST(64);
     m_camera.m_fov_angle = DEG(16.875);
     camera_update_matrices(&m_camera);
-    m_texture_transformer.Update(m_model1.data);
+    m_texture_transformer.refresh_frame(m_model1.data);
     m_model1.render(0);
     m_esp_model.render();
     m_model2.render(0);
@@ -1295,7 +1295,7 @@ s32 dScMg3DEsp_c::behavior()
 
 s32 dScMg3DEsp_c::init_resources()
 {
-    Matrix4x3 identity;
+    Mat4x3 identity;
     void* f;
     void* r5v;
     void* r4v;
@@ -1389,25 +1389,25 @@ dScMg3DEsp_c* d_sc_mg3_d_esp_c_class_init(void)
     return new dScMg3DEsp_c;
 }
 
-ModelFileA g_esp_irie_model_file(ASSET_ESP_IRIE_BMD);
-ModelFileA g_irie_back_model_file(ASSET_IRIE_BACK_BMD);
-ModelFileA g_esp_card_model_file(ASSET_ESP_CARD_BMD);
-ModelFileA g_esp_hamon_model_file(ASSET_ESP_HAMON_BMD);
-AnimFile g_esp_card_start_anim_file(ASSET_ESP_CARD_START_BCA);
-AnimFile g_esp_card_wait_anim_file(ASSET_ESP_CARD_WAIT_BCA);
-AnimFile g_esp_card_open_anim_file(ASSET_ESP_CARD_OPEN_BCA);
-AnimFile g_esp_card_open_wait_anim_file(ASSET_ESP_CARD_OPEN_WAIT_BCA);
-AnimFile g_esp_hamon_anim_file(ASSET_ESP_HAMON_BCA);
-TexSeqFile g_esp_card_tex_seq_file(ASSET_ESP_CARD_BTP);
+ModelFileRefA g_esp_irie_model_file(ASSET_ESP_IRIE_BMD);
+ModelFileRefA g_irie_back_model_file(ASSET_IRIE_BACK_BMD);
+ModelFileRefA g_esp_card_model_file(ASSET_ESP_CARD_BMD);
+ModelFileRefA g_esp_hamon_model_file(ASSET_ESP_HAMON_BMD);
+AnimationFileRef g_esp_card_start_anim_file(ASSET_ESP_CARD_START_BCA);
+AnimationFileRef g_esp_card_wait_anim_file(ASSET_ESP_CARD_WAIT_BCA);
+AnimationFileRef g_esp_card_open_anim_file(ASSET_ESP_CARD_OPEN_BCA);
+AnimationFileRef g_esp_card_open_wait_anim_file(ASSET_ESP_CARD_OPEN_WAIT_BCA);
+AnimationFileRef g_esp_hamon_anim_file(ASSET_ESP_HAMON_BCA);
+TexPatternFileRef g_esp_card_tex_seq_file(ASSET_ESP_CARD_BTP);
 
 d_sc_mg3_d_esp_c_state s3_d_esp_round_table[3] = {
-    &dScMg3DEsp_c::Wait,
+    &dScMg3DEsp_c::state_waiting,
     &dScMg3DEsp_c::Play,
     &dScMg3DEsp_c::results,
 };
 d_sc_mg3_d_esp_c_state s3_d_esp_phase_table[4] = {
     &dScMg3DEsp_c::deal,
-    &dScMg3DEsp_c::Fade,
+    &dScMg3DEsp_c::fade_out,
     &dScMg3DEsp_c::await,
     &dScMg3DEsp_c::resolve,
 };

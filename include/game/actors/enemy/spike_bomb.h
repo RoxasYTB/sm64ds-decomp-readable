@@ -13,7 +13,7 @@ struct daKirai_c : dActor_c {
     dCcAcPos_c md_cc_ac_pos_c;
     u8 pad_164[0xc];
     s32 m_state_index;
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
 
     s32 m_home_horz_dist;
     s32 m_home_y_offset;
@@ -32,7 +32,7 @@ struct daKirai_c : dActor_c {
     int render();
 
     void disarm();
-    int is_in_trigger_range(Vector3* pos);
+    int is_in_trigger_range(FxVec3* pos);
     void explode();
     void update_model_transform();
     void rearm();

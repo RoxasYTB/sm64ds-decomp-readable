@@ -15,14 +15,14 @@ struct daWanwan_c : dEnemyBase_c {
     dExtSimpleModel_c m_link_models[7];
     dExtShadowModel_c m_link_shadows[7];
 
-    Vector3 m_link_pos[7];
+    FxVec3 m_link_pos[7];
 
-    Vector3 m_link_delta[7];
+    FxVec3 m_link_delta[7];
     u8 pad_5cc[4];
     s32 m_link_floor_y[6];
     u8 pad_5e8[4];
 
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
     s32 m_chain_extension;
     u16 m_action_timer;
     u16 m_secret_sound;

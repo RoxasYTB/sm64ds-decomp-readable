@@ -8,12 +8,12 @@ enum DAObjKm3KaitendaiAssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern ModelFile g_km3_kaitendai_model_file;
-extern ClsnFile g_km3_kaitendai_collision_file;
+extern ModelFileRef g_km3_kaitendai_model_file;
+extern CollisionFileRef g_km3_kaitendai_collision_file;
 
 extern CLPSBlock g_km3_kaitendai_clps;
 
-ResourceDescriptor s_km3_kaitendai_resources
+ResourceSpec s_km3_kaitendai_resources
         = { &g_km3_kaitendai_model_file, &g_km3_kaitendai_collision_file, &g_km3_kaitendai_clps };
 
 #include "game/actors/platform/sky_rotating_platform.h"
@@ -44,5 +44,5 @@ s32 daObjKm3_Kaitendai_c::cleanup_resources()
     return cleanup_resources_from(&s_km3_kaitendai_resources);
 }
 
-ModelFile g_km3_kaitendai_model_file(ASSET_KM3_KAITENDAI_BMD);
-ClsnFile g_km3_kaitendai_collision_file(ASSET_KM3_KAITENDAI_KCL);
+ModelFileRef g_km3_kaitendai_model_file(ASSET_KM3_KAITENDAI_BMD);
+CollisionFileRef g_km3_kaitendai_collision_file(ASSET_KM3_KAITENDAI_KCL);

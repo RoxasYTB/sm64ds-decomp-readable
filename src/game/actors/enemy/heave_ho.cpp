@@ -57,10 +57,10 @@ struct PopoiTurnAwayRec {
     }
 };
 
-extern ModelFile g_popoi_model_file;
-extern AnimFile g_popoi_attack_animation_file;
-extern AnimFile g_popoi_move1_animation_file;
-extern AnimFile g_popoi_move2_animation_file;
+extern ModelFileRef g_popoi_model_file;
+extern AnimationFileRef g_popoi_attack_animation_file;
+extern AnimationFileRef g_popoi_move1_animation_file;
+extern AnimationFileRef g_popoi_move2_animation_file;
 extern DaPopoiStateRecord s_popoi_wander_state;
 extern DaPopoiStateRecord s_popoi_pause_state;
 extern DaPopoiStateRecord s_popoi_chase_state;
@@ -70,9 +70,9 @@ extern DaPopoiStateRecord s_grab_state;
 extern "C" {
 extern int g_water_height;
 extern signed char g_current_sublevel;
-extern Vector3 s_popoi_sensor_offset;
+extern FxVec3 s_popoi_sensor_offset;
 }
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 static inline int is_player_actor(dActor_c* actor)
 {
@@ -91,7 +91,7 @@ int* da_popoi_c_class_init(void)
 
 int daPopoi_c::init_resources()
 {
-    Vector3 v;
+    FxVec3 v;
     m_anm_model.set_file(dExtSimpleModel_c::load_file(g_popoi_model_file), 1, -1);
     dExtFrameCtrl_c::load_file(g_popoi_attack_animation_file);
     dExtFrameCtrl_c::load_file(g_popoi_move1_animation_file);
@@ -120,7 +120,7 @@ int daPopoi_c::init_resources()
 int daPopoi_c::behavior()
 {
     int going_off_cliff;
-    Vector3 floorNormal;
+    FxVec3 floorNormal;
     int slope;
     DaPopoiStateRecord* state;
 
@@ -167,9 +167,9 @@ int daPopoi_c::behavior()
         try_grab_player();
     }
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     md_cc_ac_pos_c.clear();
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
 
     m_anm_model.advance();
     return 1;
@@ -230,11 +230,11 @@ int daPopoi_c::update_wander_state()
 {
     int dist;
     daPly_c* player;
-    struct Vector3 pp;
+    struct FxVec3 pp;
 
     dist = vec3_dist(&m_pos, &m_home_pos);
     m_sound_handle
-            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, da_popoi_snd_move_loop, m_cam_space_pos, 0);
+            = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, da_popoi_snd_move_loop, m_cam_space_pos, 0);
 
     if (is_blocked_ahead() != 0) {
         change_state(&s_popoi_turn_away_state.state);
@@ -268,7 +268,7 @@ int daPopoi_c::update_wander_state()
 
     player = closest_player();
     if (player != 0) {
-        struct Vector3* src = &player->m_pos;
+        struct FxVec3* src = &player->m_pos;
         pp.x = src->x;
         pp.y = src->y;
         pp.z = src->z;
@@ -310,7 +310,7 @@ int daPopoi_c::enter_turn_away_state()
 int daPopoi_c::update_turn_away_state()
 {
     approach_linear(m_prev_angle.y, m_target_angle_y, POPOI_TURN_AWAY_RATE);
-    int diff = AngleDiff(m_prev_angle.y, m_target_angle_y);
+    int diff = angle_delta(m_prev_angle.y, m_target_angle_y);
     if (diff < POPOI_TURN_AWAY_DONE_ANGLE) {
         m_cooldown = POPOI_UPDATE_TURN_AWAY_STATE_COOLDOWN_FRAMES;
         change_state(&s_popoi_wander_state);
@@ -333,8 +333,8 @@ int daPopoi_c::enter_chase_state()
 
 int daPopoi_c::update_chase_state()
 {
-    struct Vector3 pv;
-    struct Vector3* pp;
+    struct FxVec3 pv;
+    struct FxVec3* pp;
     int dist;
     daPly_c* p;
     unsigned short spd;
@@ -365,7 +365,7 @@ int daPopoi_c::update_chase_state()
     approach_linear(m_turn_rate, DEG(8.4375), DEG(1.40625));
 
     m_sound_handle
-            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, da_popoi_snd_move_loop, m_cam_space_pos, 0);
+            = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, da_popoi_snd_move_loop, m_cam_space_pos, 0);
 
     spd = m_state_timer;
     if (spd < POPOI_RETURN_TIMER_FRAMES) {
@@ -388,7 +388,7 @@ int daPopoi_c::enter_grab_state()
 
 int daPopoi_c::update_grab_state()
 {
-    Vector3 v;
+    FxVec3 v;
     daPly_c* a;
     if (m_caught_player != 0) {
         v.x = s_popoi_sensor_offset.x;
@@ -430,7 +430,7 @@ int daPopoi_c::update_grab_state()
 
 void daPopoi_c::try_grab_player()
 {
-    Vector3 v;
+    FxVec3 v;
     daPly_c* a;
     v.x = s_popoi_sensor_offset.x;
     v.y = s_popoi_sensor_offset.y;
@@ -464,10 +464,10 @@ int daPopoi_c::is_blocked_ahead()
     if (g_current_sublevel == SUBLEVEL_VS_CROSS) {
         dBgCh_Lin ray1;
         dBgCh_Lin ray2;
-        Vector3 start;
-        Vector3 end;
-        Vector3 dir;
-        Vector3 out;
+        FxVec3 start;
+        FxVec3 end;
+        FxVec3 dir;
+        FxVec3 out;
 
         start.x = 0;
         start.y = 0;
@@ -548,10 +548,10 @@ int daPopoi_c::is_blocked_ahead()
     return 0;
 }
 
-ModelFile g_popoi_model_file(ASSET_POPOI_BMD);
-AnimFile g_popoi_attack_animation_file(ASSET_POPOI_ATTACK_BCA);
-AnimFile g_popoi_move1_animation_file(ASSET_POPOI_MOVE1_BCA);
-AnimFile g_popoi_move2_animation_file(ASSET_POPOI_MOVE2_BCA);
+ModelFileRef g_popoi_model_file(ASSET_POPOI_BMD);
+AnimationFileRef g_popoi_attack_animation_file(ASSET_POPOI_ATTACK_BCA);
+AnimationFileRef g_popoi_move1_animation_file(ASSET_POPOI_MOVE1_BCA);
+AnimationFileRef g_popoi_move2_animation_file(ASSET_POPOI_MOVE2_BCA);
 
 DaPopoiStateRecord s_popoi_wander_state = {
     &daPopoi_c::enter_wander_state,

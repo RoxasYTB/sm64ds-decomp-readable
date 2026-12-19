@@ -62,9 +62,9 @@ void set_bit(unsigned int bit);
 extern "C" {
 extern u32 g_next_actor_update_mask;
 extern signed char g_current_sublevel;
-extern ModelFile g_star_box_model_file;
-extern daObjSwitch_c::Resources g_switch_resources[];
-extern daObjSwitch_c::StateEntry s_switch_states[];
+extern ModelFileRef g_star_box_model_file;
+extern daObjSwitch_c::ResourceSet g_switch_resources[];
+extern daObjSwitch_c::StateStep s_switch_states[];
 
 #define SWITCH_TYPE_PERMANENT 0
 #define SWITCH_TYPE_HOLD 1
@@ -77,12 +77,12 @@ enum DaObjSwitchCState {
     SWITCH_STATE_UNPRESSED = 3,
     SWITCH_STATE_EXPIRED = 4,
 };
-extern ModelFile g_obj_box_switch_model_file;
-extern ClsnFile g_obj_box_switch_collision_file;
-extern ModelFile g_obj_star_switch_model_file;
-extern ClsnFile g_obj_star_switch_collision_file;
+extern ModelFileRef g_obj_box_switch_model_file;
+extern CollisionFileRef g_obj_box_switch_collision_file;
+extern ModelFileRef g_obj_star_switch_model_file;
+extern CollisionFileRef g_obj_star_switch_collision_file;
 extern void
-hold_d_a_obj_switch(void* self, void* file, const Matrix4x3* matrix, int scale, s16 angle, void* clps);
+hold_d_a_obj_switch(void* self, void* file, const Mat4x3* matrix, int scale, s16 angle, void* clps);
 int play_bank2_if_not_active(int handle, int sound, short arg);
 }
 unsigned char is_area_showing(int area);
@@ -111,7 +111,7 @@ daObjSwitch_c* da_obj_switch_c_class_init_star_switch(void)
 
 #pragma push
 #pragma long_calls on
-void daObjSwitch_c::StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other)
+void daObjSwitch_c::on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other)
 {
     static_cast<daObjSwitch_c*>(owner)->on_stood_on(other);
 }
@@ -174,7 +174,7 @@ int daObjSwitch_c::init_resources()
             (KCLFile*)(f), m_clsn_mat, OBJ_SWITCH_CLSN_SCALE, m_angle.y, *g_switch_resources[idx].clps
     );
 
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
 
     {
         u16 h = m_time_limit;
@@ -247,11 +247,11 @@ int daObjSwitch_c::behavior()
             if (v != OBJ_SWITCH_MUSIC_DUCKED) {
                 if (v == OBJ_SWITCH_MUSIC_NORMAL) {
                     if ((g_next_actor_update_mask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) == 0) {
-                        m_music_fade_done = Sound::change_music_volume(v, OBJ_SWITCH_MUSIC_RESTORE_RATE);
+                        m_music_fade_done = Audio::change_music_volume(v, OBJ_SWITCH_MUSIC_RESTORE_RATE);
                     }
                 }
             } else {
-                m_music_fade_done = Sound::change_music_volume(v, OBJ_SWITCH_MUSIC_DUCK_RATE);
+                m_music_fade_done = Audio::change_music_volume(v, OBJ_SWITCH_MUSIC_DUCK_RATE);
             }
         }
     }
@@ -344,7 +344,7 @@ void daObjSwitch_c::state_pressed_main()
     scale_over_time(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_ONE, FX32_CONST(0.2));
     if (m_timer != OBJ_SWITCH_STATE_PRESSED_MAIN_TIMER_FRAMES_LIMIT)
         return;
-    Sound::play_bank3(NCS_SE_SCT_RAFTSWITCH, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_RAFTSWITCH, m_cam_space_pos);
     if (is_star_switch(this)) {
         dActor_c* p = m_target_actor;
         if (p != 0) {
@@ -405,7 +405,7 @@ void daObjSwitch_c::state_unpressed_main()
     scale_over_time(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_CONST(0.2), FX32_ONE);
     if (m_timer != OBJ_SWITCH_STATE_UNPRESSED_MAIN_TIMER_FRAMES_LIMIT)
         return;
-    Sound::play_bank3(NCS_SE_SCT_RAFTSWITCH, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_RAFTSWITCH, m_cam_space_pos);
     if (is_star_switch(this)) {
         dActor_c* p = m_target_actor;
         if (p != 0 && static_cast<daStar_c*>(p)->m_player == 0) {
@@ -473,12 +473,12 @@ int daObjSwitch_c::find_target_star()
     return 0;
 }
 
-ModelFile g_obj_box_switch_model_file(ASSET_OBJ_BOX_SWITCH_BMD);
-ClsnFile g_obj_box_switch_collision_file(ASSET_OBJ_BOX_SWITCH_KCL);
-ModelFile g_obj_star_switch_model_file(ASSET_OBJ_STAR_SWITCH_BMD);
-ClsnFile g_obj_star_switch_collision_file(ASSET_OBJ_STAR_SWITCH_KCL);
+ModelFileRef g_obj_box_switch_model_file(ASSET_OBJ_BOX_SWITCH_BMD);
+CollisionFileRef g_obj_box_switch_collision_file(ASSET_OBJ_BOX_SWITCH_KCL);
+ModelFileRef g_obj_star_switch_model_file(ASSET_OBJ_STAR_SWITCH_BMD);
+CollisionFileRef g_obj_star_switch_collision_file(ASSET_OBJ_STAR_SWITCH_KCL);
 
-daObjSwitch_c::StateEntry s_switch_states[5] = {
+daObjSwitch_c::StateStep s_switch_states[5] = {
     { &daObjSwitch_c::state_idle_init, &daObjSwitch_c::state_idle_main },
     { &daObjSwitch_c::reset_timers, &daObjSwitch_c::state_pressed_main },
     { &daObjSwitch_c::state_ticking_init, &daObjSwitch_c::state_ticking_main },

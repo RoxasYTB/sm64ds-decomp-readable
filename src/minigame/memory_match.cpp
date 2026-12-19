@@ -71,7 +71,7 @@ enum DSMgMemoryAssetId {
 #include "minigame/minigame_limits.h"
 #include "minigame/minigame_banner_ids.h"
 
-namespace cstd {
+namespace CoreLib {
 s16 atan2(s32, s32);
 }
 
@@ -95,9 +95,9 @@ extern d_sc_mg_memory_c_card_state s_memory_card_table[];
 extern "C" d_sc_mg_memory_c_player_state s_memory_player_table[];
 
 extern "C" {
-extern void hud_render_sprite(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
 extern u16 s_memory_card_frame_sprites[];
-extern OamAttr* s_memory_card_sprites[];
+extern OamEntry* s_memory_card_sprites[];
 extern unsigned short s_memory_flip_frame_times[];
 extern void mg_save_record_pair(int a, int b);
 extern u16* s_memory_card_positions_per_difficulty[];
@@ -185,7 +185,7 @@ void dScMgMemory_c::player_move(int player)
     dx = target_x - (m_players[player].x >> 12);
     dy = -MEMORY_PLAYER_REST_Y - (m_players[player].y >> 12);
 
-    m_players[player].angle = cstd::atan2(dy, dx);
+    m_players[player].angle = CoreLib::atan2(dy, dx);
 
     m_players[player].speed += FX32_CONST(0.125);
 
@@ -304,14 +304,14 @@ void dScMgMemory_c::judge_pair()
         m_cards[second].active = 0;
         m_cards[second].visible = 0;
         sound_play_bank2_2_d(NCS_SE_SYS_CORRECT_CHIME);
-        Sound::play_bank2_2_d(NCS_SE_MGM_L_PAIR);
+        Audio::play_bank2_2_d(NCS_SE_MGM_L_PAIR);
         m_pairs_found++;
         m_selected_count = 0;
     } else {
         sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
         m_misses++;
         mg_coins_start_lose_one_more();
-        Sound::play_bank2_2_d(NCS_SE_MGM_L_NOPAIR);
+        Audio::play_bank2_2_d(NCS_SE_MGM_L_NOPAIR);
         if (m_misses < m_max_misses) {
             *first_state = CARD_FLIPPING_DOWN;
             *second_state = CARD_FLIPPING_DOWN;
@@ -495,7 +495,7 @@ void dScMgMemory_c::card_move(int card)
     target_y = positions[position_index + 1];
     dy = target_y - (m_cards[card].y >> 12);
 
-    m_cards[card].angle = (u16)cstd::atan2(dy, dx);
+    m_cards[card].angle = (u16)CoreLib::atan2(dy, dx);
 
     {
         fx16 c = FX_CosIdx((u16)m_cards[card].angle >> 4);
@@ -609,9 +609,9 @@ void dScMgMemory_c::result_turn_cards()
         }
     }
     if (flipped <= MEMORY_PAIR_SIZE)
-        Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL1);
+        Audio::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL1);
     else
-        Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL2);
+        Audio::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL2);
     m_substate = RESULT_FINISH;
     show_cursor();
     m_card_timer = MEMORY_FLIP_ALL_FRAMES;
@@ -902,7 +902,7 @@ void dScMgMemory_c::state_exit()
         m_card_timer -= 1;
 }
 
-void dScMgMemory_c::StateResult()
+void dScMgMemory_c::run_result()
 {
     (this->*s_memory_result_table[m_substate])();
 }
@@ -914,7 +914,7 @@ void dScMgMemory_c::state_judge()
     check_finished();
 }
 
-void dScMgMemory_c::StatePlay()
+void dScMgMemory_c::run_play()
 {
     (this->*s_memory_round_table[m_substate])();
     update_cards();
@@ -986,7 +986,7 @@ s32 dScMgMemory_c::render()
     draw_message();
     draw_cursor();
     draw_cards();
-    m_dealer.Draw();
+    m_dealer.draw_self();
     return 1;
 }
 
@@ -994,7 +994,7 @@ s32 dScMgMemory_c::behavior()
 {
     (this->*s_memory_state_table[m_state])();
     mg_coins_update();
-    m_dealer.Update();
+    m_dealer.refresh_frame();
     return 1;
 }
 
@@ -1034,17 +1034,17 @@ dScMgMemory_c* d_sc_mg_memory_c_class_init()
     return new dScMgMemory_c;
 }
 
-extern "C" OamAttr* s_mg_card_sprites[];
+extern "C" OamEntry* s_mg_card_sprites[];
 
-OamAttr* s_memory_card_sprites[15] = {
+OamEntry* s_memory_card_sprites[15] = {
     s_mg_card_sprites[0],  s_mg_card_sprites[1],  s_mg_card_sprites[2],  s_mg_card_sprites[11],
     s_mg_card_sprites[12], s_mg_card_sprites[13], s_mg_card_sprites[14], s_mg_card_sprites[3],
     s_mg_card_sprites[4],  s_mg_card_sprites[5],  s_mg_card_sprites[6],  s_mg_card_sprites[9],
     s_mg_card_sprites[10], s_mg_card_sprites[7],  s_mg_card_sprites[8],
 };
 d_sc_mg_memory_c_state s_memory_state_table[5] = {
-    &dScMgMemory_c::state_setup, &dScMgMemory_c::StatePlay,  &dScMgMemory_c::state_judge,
-    &dScMgMemory_c::StateResult, &dScMgMemory_c::state_exit,
+    &dScMgMemory_c::state_setup, &dScMgMemory_c::run_play,  &dScMgMemory_c::state_judge,
+    &dScMgMemory_c::run_result, &dScMgMemory_c::state_exit,
 };
 d_sc_mg_memory_c_state s_memory_round_table[6] = {
     &dScMgMemory_c::round_start,     &dScMgMemory_c::round_deal_easy, &dScMgMemory_c::round_deal_normal,

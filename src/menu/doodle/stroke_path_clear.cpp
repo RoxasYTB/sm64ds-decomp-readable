@@ -4,7 +4,7 @@
 #include "nitro/mi/mi_memory_ops.h"
 #include "menu/doodle/doodle.h"
 
-void stroke_path_clear(Ov007StrokePath* strokePath)
+void stroke_path_clear(MenuStrokePath* strokePath)
 {
     strokePath->point_count = 0;
     switch (strokePath->representation) {

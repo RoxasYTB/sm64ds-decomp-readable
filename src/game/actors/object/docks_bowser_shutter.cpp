@@ -12,8 +12,8 @@ enum DaObjWlKoopaShutterCAssetId {
 #define OBJ_WL_KOOPA_SHUTTER_CLSN_SCALE 0x199
 #define OBJ_WL_KOOPA_SHUTTER_SAVE_FLAGS 0x204
 
-extern ModelFile bowser_shutter_model_file;
-extern ClsnFile bowser_shutter_clsn_file;
+extern ModelFileRef bowser_shutter_model_file;
+extern CollisionFileRef bowser_shutter_clsn_file;
 
 extern CLPSBlock s_obj_wl_koopa_shutter_clps;
 
@@ -57,7 +57,7 @@ s32 daObjWlKoopaShutter_c::init_resources()
     }
     if (g_save_block.file.flags1 & OBJ_WL_KOOPA_SHUTTER_SAVE_FLAGS)
         return 0;
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
     return 1;
 }
 
@@ -66,8 +66,8 @@ daObjWlKoopaShutter_c* da_obj_wl_koopa_shutter_c_class_init()
     return new daObjWlKoopaShutter_c();
 }
 
-ModelFile bowser_shutter_model_file(ASSET_WL_KUPA_SHUTTER_BMD);
-ClsnFile bowser_shutter_clsn_file(ASSET_WL_KUPA_SHUTTER_KCL);
+ModelFileRef bowser_shutter_model_file(ASSET_WL_KUPA_SHUTTER_BMD);
+CollisionFileRef bowser_shutter_clsn_file(ASSET_WL_KUPA_SHUTTER_KCL);
 
 extern "C" SpawnInfo<daObjWlKoopaShutter_c> g_profile_wl_koopa_shutter = {
     da_obj_wl_koopa_shutter_c_class_init, 91, 252, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000

@@ -31,7 +31,7 @@ struct dBgPi : dBgPc {
     int is_hit_by(int uid, struct dActor_c* owner, struct dBgW* collider) const;
     int is_valid() const;
     int has_collider() const;
-    void record_hit(int tri_id, SurfaceInfo* src);
+    void record_hit(int tri_id, SurfaceProps* src);
     void set_collider(int idx, int uid, struct dActor_c* owner, struct dBgW* collider);
     void reset();
 };

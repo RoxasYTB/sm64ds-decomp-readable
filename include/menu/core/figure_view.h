@@ -21,8 +21,8 @@ extern struct BCAFile* g_figure_star_anim_files[2][2];
 }
 #endif
 
-Ov007Figure* figure_create(int index, int figure_index);
-Ov007Figure* figure_get_shown(void);
+MenuFigure* figure_create(int index, int figure_index);
+MenuFigure* figure_get_shown(void);
 int particle_sprites_update(void);
 void particle_sprites_copy_affine(void);
 void particle_sprites_create(void);
@@ -31,6 +31,6 @@ void particle_sprites_init_affine(void);
 void particle_sprites_project_particle(
         void* pos, unsigned short* out_x, unsigned short* out_y, int* out_scale
 );
-void particle_sprites_track_particles(void* system, Ov007SpriteGroup* grp);
+void particle_sprites_track_particles(void* system, MenuSpriteGroup* grp);
 
 #endif

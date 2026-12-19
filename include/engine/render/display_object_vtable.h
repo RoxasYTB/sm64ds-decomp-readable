@@ -1,6 +1,6 @@
 #ifndef DISP_OBJ_VTBL_H
 #define DISP_OBJ_VTBL_H
-struct DispObj {
+struct DisplayObject {
     virtual void f0();
     virtual void f1();
 };

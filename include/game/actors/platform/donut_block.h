@@ -11,7 +11,7 @@
 struct daObjRc_Tikuwa_c : dBgActor_c {
     u8 pad_31e[0x2];
     dBgCh_Actr m_with_mesh_clsn;
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     u8 m_had_clsn;
     u8 m_clsn_timer;
     u8 m_state;
@@ -25,7 +25,7 @@ struct daObjRc_Tikuwa_c : dBgActor_c {
     virtual void on_pending_destroy();
 
     void on_stood_on(dActor_c*);
-    static void StoodOnCallback(void*, daObjRc_Tikuwa_c*, dActor_c*);
+    static void on_stood_upon(void*, daObjRc_Tikuwa_c*, dActor_c*);
 };
 
 typedef char DaObjRcTikuwaCSizeMustBe0x4ec[sizeof(daObjRc_Tikuwa_c) == 0x4ec ? 1 : -1];

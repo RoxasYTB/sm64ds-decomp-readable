@@ -2,7 +2,7 @@
 #define FOG_H
 #include "base_types.h"
 
-struct Fog {
+struct DistanceFog {
     u8 m_density[0x20];
     u8 m_enabled;
     u8 m_shift;
@@ -14,7 +14,7 @@ struct Fog {
 #endif
 };
 
-typedef char FogSizeMustBe0x28[sizeof(struct Fog) == 0x28 ? 1 : -1];
-typedef struct Fog Fog;
+typedef char FogSizeMustBe0x28[sizeof(struct DistanceFog) == 0x28 ? 1 : -1];
+typedef struct DistanceFog DistanceFog;
 
 #endif

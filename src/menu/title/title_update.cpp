@@ -5,7 +5,7 @@
 
 void title_update(void)
 {
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     switch (work->states[STATES_STEP]->current_state) {
         case TITLE_IDLE:
             title_update_idle();

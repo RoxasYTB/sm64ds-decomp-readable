@@ -65,7 +65,7 @@ typedef struct CARDiCommon {
     u8 backup_cache_page_buf[0x100];
 } CARDiCommon;
 
-extern CARDiCommon cardi_common;
+extern CARDiCommon g_card_common;
 
 void CARDi_SetTask(CARDiTask);
 void CARDi_InitCommon(void);

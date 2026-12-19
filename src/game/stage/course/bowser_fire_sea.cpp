@@ -13,19 +13,19 @@ enum {
 
 extern const u16 s_koopa2_map_area0_tex_anim_rotations[2];
 extern const fx32 s_koopa2_map_area0_tex_anim_scales[1];
-extern const BTAMaterialRecord s_koopa2_map_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_koopa2_map_area0_tex_anim_materials[1];
 extern const fx32 s_koopa2_map_area0_tex_anim_translations[201];
-extern struct PathDef s_koopa2_map_paths[1];
+extern struct PathInfo s_koopa2_map_paths[1];
 extern u16 s_koopa2_map_minimap_scales[4];
-extern ObjTable s_koopa2_map_area0_obj_table;
+extern CourseObjectList s_koopa2_map_area0_obj_table;
 extern u16 s_koopa2_map_minimap_tiles[4];
-extern ObjTable s_koopa2_map_obj_table;
+extern CourseObjectList s_koopa2_map_obj_table;
 extern char s_koopa2_map_area0_tex_anim_material_name[8];
-extern Area s_koopa2_map_areas[1];
-extern ExitEntry s_koopa2_map_exits[1];
-extern ObjSubTable s_koopa2_map_area0_obj_sub_tables[2];
+extern CourseArea s_koopa2_map_areas[1];
+extern CourseExitEntry s_koopa2_map_exits[1];
+extern CourseObjectSubList s_koopa2_map_area0_obj_sub_tables[2];
 extern BTAFile s_koopa2_map_area0_tex_anim;
-extern LevelRec s_koopa2_map_level_info;
+extern CourseRecord s_koopa2_map_level_info;
 extern CLPSBlock s_obj_km2_gura_clps;
 extern CLPSBlock s_obj_km2_ami_bou_clps;
 extern CLPSBlock s_km2_rift01_clps_block;
@@ -36,13 +36,13 @@ extern CLPSBlock s_obj_km2_nobiru_clps;
 extern CLPSBlock s_obj_km2_agaru_clps;
 extern CLPSBlock s_obj_km2_fall_block_clps;
 extern CLPSBlock s_km2_susumu_clps_block;
-extern ViewEntry s_koopa2_map_views[3];
-extern ObjSubTable s_koopa2_map_obj_sub_tables[7];
-extern PathNode s_koopa2_map_path_nodes[10];
-extern StandardEntry s_koopa2_map_entrances[5];
+extern CourseViewEntry s_koopa2_map_views[3];
+extern CourseObjectSubList s_koopa2_map_obj_sub_tables[7];
+extern PathPoint s_koopa2_map_path_nodes[10];
+extern CourseObject s_koopa2_map_entrances[5];
 extern CLPSBlock96 s_koopa2_map_clps;
-extern SimpleEntry s_koopa2_map_area0_simple_objects[56];
-extern StandardEntry s_koopa2_map_area0_objects[55];
+extern CourseSimpleObject s_koopa2_map_area0_simple_objects[56];
+extern CourseObject s_koopa2_map_area0_objects[55];
 
 const fx32 s_koopa2_map_area0_tex_anim_scales[1] = {
     0x00001000,
@@ -50,7 +50,7 @@ const fx32 s_koopa2_map_area0_tex_anim_scales[1] = {
 
 const u16 s_koopa2_map_area0_tex_anim_rotations[2] = { 0x0000, 0x0000 };
 
-const BTAMaterialRecord s_koopa2_map_area0_tex_anim_materials[1]
+const BtaMaterialRecord s_koopa2_map_area0_tex_anim_materials[1]
         = { { 0xffff,
               0x0000,
               (char*)&s_koopa2_map_area0_tex_anim_material_name[0],
@@ -91,28 +91,28 @@ const fx32 s_koopa2_map_area0_tex_anim_translations[201] = {
 
 u16 s_koopa2_map_minimap_tiles[4] = { 0x077b, 0x077c, 0x077d, 0x077e };
 
-struct PathDef s_koopa2_map_paths[1] = {
+struct PathInfo s_koopa2_map_paths[1] = {
     { 0x0000, 0x0a, 0xff, 0xff, 0x7f },
 };
 
-ObjTable s_koopa2_map_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_koopa2_map_area0_obj_sub_tables[0] };
+CourseObjectList s_koopa2_map_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_koopa2_map_area0_obj_sub_tables[0] };
 
 char s_koopa2_map_area0_tex_anim_material_name[8] = "yogan00";
 
-ObjTable s_koopa2_map_obj_table = { 0x0007, { 0x00, 0x00 }, &s_koopa2_map_obj_sub_tables[0] };
+CourseObjectList s_koopa2_map_obj_table = { 0x0007, { 0x00, 0x00 }, &s_koopa2_map_obj_sub_tables[0] };
 
 u16 s_koopa2_map_minimap_scales[4] = { 0x07d0, 0x07d0, 0x07d0, 0x07d0 };
 
-Area s_koopa2_map_areas[1] = {
+CourseArea s_koopa2_map_areas[1] = {
     { &s_koopa2_map_area0_obj_table, &s_koopa2_map_area0_tex_anim, 0x00, { 0x00, 0xe6, 0x14 } },
 };
 
-ObjSubTable s_koopa2_map_area0_obj_sub_tables[2] = {
+CourseObjectSubList s_koopa2_map_area0_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 55, { 0, 0 }, &s_koopa2_map_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 56, { 0, 0 }, &s_koopa2_map_area0_simple_objects[0] },
 };
 
-ExitEntry s_koopa2_map_exits[1] = {
+CourseExitEntry s_koopa2_map_exits[1] = {
     { 0x19af, 0x0f0a, 0x00f5, (s16)0xc000, 0x0000, { SUBLEVEL_KOOPA2_BOSS, 0x00, 0x04, 0x22 } },
 };
 
@@ -123,9 +123,9 @@ BTAFile s_koopa2_map_area0_tex_anim = { 0x00c8,
                                         (fx32*)&s_koopa2_map_area0_tex_anim_translations[0],
                                         0x0001,
                                         0,
-                                        (BTAMaterialRecord*)&s_koopa2_map_area0_tex_anim_materials[0] };
+                                        (BtaMaterialRecord*)&s_koopa2_map_area0_tex_anim_materials[0] };
 
-LevelRec s_koopa2_map_level_info = { (struct CLPSBlock*)&s_koopa2_map_clps,
+CourseRecord s_koopa2_map_level_info = { (struct CLPSBlock*)&s_koopa2_map_clps,
                                      &s_koopa2_map_obj_table,
                                      ASSET_KOOPA2_MAP_ALL_BMD,
                                      ASSET_KOOPA2_MAP_KCL,
@@ -223,13 +223,13 @@ CLPSBlock s_km2_susumu_clps_block = {
       CLPS_UNUSED_ENTRY },
 };
 
-ViewEntry s_koopa2_map_views[3] = {
+CourseViewEntry s_koopa2_map_views[3] = {
     { 0x02, 0xff, (s16)0xe1ec, (s16)0xf830, 0x02bc, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
     { 0x07, 0xff, 0x0000, (s16)0xf074, (s16)0xe318, { 0x00, 0x00 }, 0x0000, 0x0000 },
     { 0x02, 0xff, 0x1518, 0x12c0, 0x0384, { 0x00, 0x00 }, 0x6000, 0x0000 },
 };
 
-ObjSubTable s_koopa2_map_obj_sub_tables[7] = {
+CourseObjectSubList s_koopa2_map_obj_sub_tables[7] = {
     { LVL_OBJ_PATH_NODE, 10, { 0, 0 }, &s_koopa2_map_path_nodes[0] },
     { LVL_OBJ_PATH, 1, { 0, 0 }, &s_koopa2_map_paths[0] },
     { LVL_OBJ_VIEW, 3, { 0, 0 }, &s_koopa2_map_views[0] },
@@ -239,7 +239,7 @@ ObjSubTable s_koopa2_map_obj_sub_tables[7] = {
     { LVL_OBJ_EXIT, 1, { 0, 0 }, &s_koopa2_map_exits[0] },
 };
 
-PathNode s_koopa2_map_path_nodes[10] = {
+PathPoint s_koopa2_map_path_nodes[10] = {
     { (s16)0xea20, (s16)0xf448, 0x0000 }, { (s16)0xed40, (s16)0xf448, 0x0000 },
     { (s16)0xedd6, (s16)0xf3e4, 0x0000 }, { (s16)0xf15a, (s16)0xf3e4, 0x0000 },
     { (s16)0xf1f0, (s16)0xf448, 0x0000 }, { (s16)0xf3e4, (s16)0xf448, 0x0000 },
@@ -247,7 +247,7 @@ PathNode s_koopa2_map_path_nodes[10] = {
     { (s16)0xf9c0, (s16)0xf448, 0x0000 }, { (s16)0xfda8, (s16)0xf448, 0x0000 },
 };
 
-StandardEntry s_koopa2_map_entrances[5] = {
+CourseObject s_koopa2_map_entrances[5] = {
     { 0x0000, (s16)0xe250, (s16)0xf894, 0x0000, 0x0000, 0x4000, 0x0000, 0x0200 },
     { 0x0000, (s16)0xe250, (s16)0xf574, (s16)0xfe70, 0x0000, 0x4000, 0x0000, 0x0000 },
     { 0x0000, (s16)0xe250, (s16)0xf574, 0x00c8, 0x0000, 0x4000, 0x0000, 0x0000 },
@@ -272,7 +272,7 @@ CLPSBlock96 s_koopa2_map_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-SimpleEntry s_koopa2_map_area0_simple_objects[56] = {
+CourseSimpleObject s_koopa2_map_area0_simple_objects[56] = {
     { 0xe225, (s16)0xf510, (s16)0xf529, (s16)0xfd5d },
     { 0xe225, (s16)0xf894, (s16)0xf529, (s16)0xfd5d },
     { 0xe225, 0x044c, (s16)0xf4c5, 0x0064 },
@@ -331,7 +331,7 @@ SimpleEntry s_koopa2_map_area0_simple_objects[56] = {
     { 0xc43f, (s16)0xebb0, 0x0ed8, 0x0258 },
 };
 
-StandardEntry s_koopa2_map_area0_objects[55] = {
+CourseObject s_koopa2_map_area0_objects[55] = {
     { 0x00d4, 0x0af0, (s16)0xfb1e, 0x012c, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x00d6, 0x1931, (s16)0xf448, 0x0104, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x00d6, 0x0708, 0x0dac, 0x005d, 0x0000, 0x0000, 0x0000, 0xff01 },

@@ -10,11 +10,11 @@
 
 char sFsRomArchiveName[] = "rom";
 
-u32 fsi_default_dma_no;
-s32 fsi_card_lock_id;
-CARDRomRegion fsi_ovt9;
-CARDRomRegion fsi_ovt7;
-FSArchive fsi_arc_rom;
+u32 g_fs_default_dma_no;
+s32 g_fs_card_lock_id;
+CARDRomRegion g_fs_overlay_table9;
+CARDRomRegion g_fs_overlay_table7;
+FSArchive g_fs_rom_archive;
 
 void CARD_Init(void);
 
@@ -37,7 +37,7 @@ void FSi_OnRomReadDone(void* p_arc)
 
 int FSi_ReadRomCallback(FSArchive* p_arc, void* dst, u32 src, u32 len)
 {
-    CARD_ReadRomAsync(fsi_default_dma_no, (const void*)src, dst, len, FSi_OnRomReadDone, p_arc);
+    CARD_ReadRomAsync(g_fs_default_dma_no, (const void*)src, dst, len, FSi_OnRomReadDone, p_arc);
     return FS_RESULT_PROC_ASYNC;
 }
 
@@ -50,10 +50,10 @@ int FSi_RomArchiveProc(FSFile* p_arc, int cmd)
 {
     switch (cmd) {
         case FS_COMMAND_ACTIVATE:
-            CARD_LockRom((u16)fsi_card_lock_id);
+            CARD_LockRom((u16)g_fs_card_lock_id);
             return FS_RESULT_SUCCESS;
         case FS_COMMAND_IDLE:
-            CARD_UnlockRom((u16)fsi_card_lock_id);
+            CARD_UnlockRom((u16)g_fs_card_lock_id);
             return FS_RESULT_SUCCESS;
         case FS_COMMAND_WRITEFILE:
             return FS_RESULT_UNSUPPORTED;
@@ -64,12 +64,12 @@ int FSi_RomArchiveProc(FSFile* p_arc, int cmd)
 
 void FSi_InitRom(u32 default_dma_no)
 {
-    fsi_default_dma_no = default_dma_no;
-    fsi_card_lock_id = OS_GetLockID();
-    fsi_ovt9.offset = 0;
-    fsi_ovt9.length = 0;
-    fsi_ovt7.offset = 0;
-    fsi_ovt7.length = 0;
+    g_fs_default_dma_no = default_dma_no;
+    g_fs_card_lock_id = OS_GetLockID();
+    g_fs_overlay_table9.offset = 0;
+    g_fs_overlay_table9.length = 0;
+    g_fs_overlay_table7.offset = 0;
+    g_fs_overlay_table7.length = 0;
 
     CARD_Init();
 
@@ -77,20 +77,20 @@ void FSi_InitRom(u32 default_dma_no)
         const CARDRomRegion* const fnt = CARD_GetRomRegionFNT();
         const CARDRomRegion* const fat = CARD_GetRomRegionFAT();
 
-        FS_InitArchive(&fsi_arc_rom);
-        FS_RegisterArchiveName(&fsi_arc_rom, sFsRomArchiveName, FS_ROM_NAME_LEN);
+        FS_InitArchive(&g_fs_rom_archive);
+        FS_RegisterArchiveName(&g_fs_rom_archive, sFsRomArchiveName, FS_ROM_NAME_LEN);
 
         if (fnt->offset == CARD_ROM_REGION_UNSET || fnt->offset == 0 || fat->offset == CARD_ROM_REGION_UNSET
             || fat->offset == 0) {
             return;
         }
         FS_SetArchiveProc(
-                &fsi_arc_rom,
+                &g_fs_rom_archive,
                 FSi_RomArchiveProc,
                 FS_ARCHIVE_PROC_WRITEFILE | FS_ARCHIVE_PROC_ACTIVATE | FS_ARCHIVE_PROC_IDLE
         );
         FS_LoadArchive(
-                &fsi_arc_rom,
+                &g_fs_rom_archive,
                 0,
                 fat->offset,
                 fat->length,
@@ -104,5 +104,5 @@ void FSi_InitRom(u32 default_dma_no)
 
 u32 FS_TryLoadTable(void* p_mem, u32 size)
 {
-    return FS_LoadArchiveTables(&fsi_arc_rom, p_mem, size);
+    return FS_LoadArchiveTables(&g_fs_rom_archive, p_mem, size);
 }

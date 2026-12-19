@@ -3,8 +3,8 @@
 
 #include "base_types.h"
 
-struct Ov007MenuState;
-struct Ov007BgLayer;
+struct MenuMenuState;
+struct MenuBgLayer;
 
 #define LAYER_SLOT_MAIN_FOLLOW   1
 #define LAYER_SLOT_TITLE_SHAKE   2
@@ -17,17 +17,17 @@ struct Ov007BgLayer;
 #define LAYER_FILL_ROWS          24
 #define LAYER_FILL_TILE          0x300
 
-typedef struct Ov007LayerSlot {
-    struct Ov007MenuState* state;
-    struct Ov007BgLayer* layer;
+typedef struct MenuLayerSlot {
+    struct MenuMenuState* state;
+    struct MenuBgLayer* layer;
     u8 kind;
 #ifdef __cplusplus
-    static Ov007LayerSlot* create(int type, Ov007BgLayer* layer);
+    static MenuLayerSlot* create(int type, MenuBgLayer* layer);
     void destroy();
-    void Update();
+    void refresh_frame();
 #endif
-} Ov007LayerSlot;
+} MenuLayerSlot;
 
-typedef char Ov007LayerSlotSizeMustBe0xc[sizeof(Ov007LayerSlot) == 0xc ? 1 : -1];
+typedef char Ov007LayerSlotSizeMustBe0xc[sizeof(MenuLayerSlot) == 0xc ? 1 : -1];
 
 #endif

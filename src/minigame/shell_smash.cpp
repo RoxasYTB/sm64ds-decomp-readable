@@ -140,19 +140,19 @@ extern void mg_submit_score(int self);
 extern int mg_is_new_record(void);
 extern int mg_get_top_record(void);
 extern void* ov004_load_file_by_path(const char* p);
-extern void mg_render_sub_sprite_mtx(OamAttr* a, int b, int c, Matrix2x2* matrix);
+extern void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, Mat2x2* matrix);
 extern void mg_set_top_screen_y_offset(int a);
 extern void mg_set_shared_state(s32 state);
 extern void mg_draw_top_left_counter(int self);
 extern void mg_draw_top_right_counter(int a, int b);
 extern void mg_draw_number(int a, int b, int c, int d, int e, int f, int g);
 extern void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
-extern void mg_render_sprite_both(OamAttr* a, int b, int c, int d, int e);
+extern void mg_render_sprite_both(OamEntry* a, int b, int c, int d, int e);
 extern void play_bank2_at_screen_x(int id, int v);
-struct OamAttr;
-struct Matrix2x2;
-extern void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
-extern void render_oam_both_screens(void* a0, int a1, int a2, int a3, int a4, Matrix2x2* a5);
+struct OamEntry;
+struct Mat2x2;
+extern void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
+extern void render_oam_both_screens(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
 extern int get_game_language(void);
 extern void set_bg2_offset(int a, int b);
 extern void set_bg0_offset(int a, int b);
@@ -172,9 +172,9 @@ extern const int s_curling2_seed_stone_x[6] = { 98, 128, 158, 113, 143, 128 };
 extern const int s_curling2_seed_stone_y[6] = { 124, 124, 124, 96, 96, 68 };
 extern const int s_curling2_scroll_x[8] = { 128, 128, 128, 0, 0, 256, 128, 256 };
 extern const int s_curling2_scroll_y[8] = { 96, 96, 0, 96, 56, 56, 0, 96 };
-extern OamAttr* s_curling_bit_sprites[];
-extern OamAttr** s_curling2_counter_sprites[];
-extern OamAttr s_curling2_cursor_sprites[];
+extern OamEntry* s_curling_bit_sprites[];
+extern OamEntry** s_curling2_counter_sprites[];
+extern OamEntry s_curling2_cursor_sprites[];
 extern char s_curling2_bg_jokyu_ncg_path;
 
 extern PMF0 s_curling2_drag_table[];
@@ -186,18 +186,18 @@ extern PMF s_curling2_step_x_table[];
 extern PMF0 s_curling2_behavior_table[];
 }
 
-OamAttr s_curling2_stone_sprite = { 0x00f0, 0x81f0, 0x2000, 0x0000 };
-OamAttr s_curling2_target_stone_sprite = { 0x00f0, 0x81f0, 0x4000, 0x0000 };
-OamAttr s_curling2_stones_sprites = { 0x04f0, 0x81f0, 0x3404, 0x0000 };
+OamEntry s_curling2_stone_sprite = { 0x00f0, 0x81f0, 0x2000, 0x0000 };
+OamEntry s_curling2_target_stone_sprite = { 0x00f0, 0x81f0, 0x4000, 0x0000 };
+OamEntry s_curling2_stones_sprites = { 0x04f0, 0x81f0, 0x3404, 0x0000 };
 extern int screen_x_to_pan(int a);
 extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, s16 h);
 extern void play_bank2_with_track_params(int a0, int a1, int a2, int a3, int s0);
 
-namespace cstd {
+namespace CoreLib {
 s16 atan2(s32, s32);
 s32 sqrt(u64 value);
 }
-namespace Sound {
+namespace Audio {
 void play_bank2_2_d(unsigned int id);
 }
 
@@ -639,7 +639,7 @@ void dScMgCurling2_c::age_marks()
         if (m_mark[i].countdown != 0)
             continue;
         m_mark[i].drawn = 1;
-        Sound::play_bank2_2_d(NCS_SE_MGS_TOUCH2);
+        Audio::play_bank2_2_d(NCS_SE_MGS_TOUCH2);
     }
 }
 
@@ -691,7 +691,7 @@ void dScMgCurling2_c::drag_update()
         dx = (m_drag_x - oldx) >> 12;
         dy = (m_drag_y - oldy) >> 12;
         dy2 = dy * dy;
-        if (cstd::sqrt((dx * dx + dy2)) <= 1) {
+        if (CoreLib::sqrt((dx * dx + dy2)) <= 1) {
             m_drag_x = oldx;
             m_drag_y = oldy;
             return;
@@ -720,7 +720,7 @@ void dScMgCurling2_c::drag_update()
         }
         old_ang = m_throw_angle;
         dx >>= 1;
-        m_throw_angle = cstd::atan2(dy, dx);
+        m_throw_angle = CoreLib::atan2(dy, dx);
         {
             u16 a = m_throw_angle;
 
@@ -731,7 +731,7 @@ void dScMgCurling2_c::drag_update()
             }
         }
         m_throw_angle = (m_throw_angle + old_ang) >> 1;
-        mag = cstd::sqrt((dx * dx + dy2)) * CURLING2_SWING_SPEED_GAIN;
+        mag = CoreLib::sqrt((dx * dx + dy2)) * CURLING2_SWING_SPEED_GAIN;
         mag = (mag << 12) >> 4;
         if (mag >= CURLING2_MAX_SWING_SPEED)
             mag = CURLING2_MAX_SWING_SPEED;
@@ -813,7 +813,7 @@ void dScMgCurling2_c::draw_stones()
     int i;
 
     for (i = 0; i < STONE_NUM; i++) {
-        OamAttr* tex;
+        OamEntry* tex;
         if (m_stone[i].active == 0)
             continue;
         if (m_stone[i].visible == 0)
@@ -847,8 +847,8 @@ void dScMgCurling2_c::separate_stones(int stone_index)
             continue;
         dx = (m_stone[hit_index].x - m_stone[stone_index].x) >> 12;
         dy = (m_stone[hit_index].y - m_stone[stone_index].y) >> 12;
-        distance = cstd::sqrt((dx * dx + dy * dy));
-        contact_angle = cstd::atan2(dy, dx);
+        distance = CoreLib::sqrt((dx * dx + dy * dy));
+        contact_angle = CoreLib::atan2(dy, dx);
         if (distance > CURLING2_STONE_DIAMETER)
             continue;
         {
@@ -875,8 +875,8 @@ void dScMgCurling2_c::separate_stones(int stone_index)
                     continue;
                 dx2 = (m_stone[next_index].x - m_stone[hit_index].x) >> 12;
                 dy2 = (m_stone[next_index].y - m_stone[hit_index].y) >> 12;
-                next_distance = cstd::sqrt((dx2 * dx2 + dy2 * dy2));
-                next_contact_angle = cstd::atan2(dy2, dx2);
+                next_distance = CoreLib::sqrt((dx2 * dx2 + dy2 * dy2));
+                next_contact_angle = CoreLib::atan2(dy2, dx2);
                 if (next_distance > CURLING2_STONE_DIAMETER)
                     continue;
                 {
@@ -921,7 +921,7 @@ void dScMgCurling2_c::resolve_stone_collision(int stone_index)
         dy = m_stone[hit_index].y;
         dx = m_stone[hit_index].x - m_stone[stone_index].x;
         dy -= m_stone[stone_index].y;
-        if ((cstd::sqrt(((long long)dx * dx + (long long)dy * dy)) >> 12) >= CURLING2_STONE_DIAMETER)
+        if ((CoreLib::sqrt(((long long)dx * dx + (long long)dy * dy)) >> 12) >= CURLING2_STONE_DIAMETER)
             continue;
         {
             int hit_velocity_x;
@@ -948,7 +948,7 @@ void dScMgCurling2_c::resolve_stone_collision(int stone_index)
             p_hit_x = &m_stone[hit_index].x;
             p_x = &m_stone[stone_index].x;
             p_hit_y = &m_stone[hit_index].y;
-            contact_angle = cstd::atan2(dy, dx);
+            contact_angle = CoreLib::atan2(dy, dx);
             u16& hit_angle = m_stone[hit_index].angle;
             relative_angle = m_stone[stone_index].angle - contact_angle;
             relative_angle_index = (relative_angle >> 4) * 2;
@@ -973,8 +973,8 @@ void dScMgCurling2_c::resolve_stone_collision(int stone_index)
             hit_velocity_x = FX_MUL(contact_cos, moving_normal) - FX_MUL(contact_sin, hit_tangent);
             hit_velocity_y = (int)((wide_contact_sin * moving_normal + FX32_CONST(0.5)) >> 12)
                     + FX_MUL(contact_cos, hit_tangent);
-            m_stone[stone_index].angle = cstd::atan2(dx, dy);
-            m_stone[stone_index].speed = cstd ::sqrt(((long long)dy * dy + (long long)dx * dx));
+            m_stone[stone_index].angle = CoreLib::atan2(dx, dy);
+            m_stone[stone_index].speed = CoreLib ::sqrt(((long long)dy * dy + (long long)dx * dx));
             m_stone[stone_index].x = m_stone[hit_index].x - FX_MUL(contact_cos, FX32_CONST(27));
             m_stone[stone_index].y = m_stone[hit_index].y
                     - (int)((wide_contact_sin * FX32_CONST(27) + FX32_CONST(0.5)) >> 12);
@@ -993,8 +993,8 @@ void dScMgCurling2_c::resolve_stone_collision(int stone_index)
                 m_stone[stone_index].y = -FX32_CONST(212);
                 *p_hit_y = m_stone[stone_index].y + FX32_CONST(24);
             }
-            hit_angle = cstd::atan2(hit_velocity_y, hit_velocity_x);
-            m_stone[hit_index].speed = cstd::sqrt(
+            hit_angle = CoreLib::atan2(hit_velocity_y, hit_velocity_x);
+            m_stone[hit_index].speed = CoreLib::sqrt(
                     ((long long)hit_velocity_x * hit_velocity_x + (long long)hit_velocity_y * hit_velocity_y)
             );
             m_stone[stone_index].state = CURLING2_STONE_SLIDE;
@@ -1057,7 +1057,7 @@ void dScMgCurling2_c::stone_rest(int i)
     resolve_stone_collision(i);
 }
 
-void dScMgCurling2_c::StoneSlide(int stone_index)
+void dScMgCurling2_c::slide_stone(int stone_index)
 {
     int zi;
     int x;
@@ -1213,7 +1213,7 @@ void dScMgCurling2_c::next_stone()
         if (thrown == 0) {
             seed_stones();
         } else {
-            Sound::play_bank2_2_d(NCS_SE_MGS_RESET_BAR);
+            Audio::play_bank2_2_d(NCS_SE_MGS_RESET_BAR);
         }
         thrown += 1;
         m_drag_x = FX32_CONST(128);
@@ -1290,7 +1290,7 @@ void dScMgCurling2_c::next_throw()
         m_state = CURLING2_END_ROUND;
         m_state_timer = CURLING2_STATE_DELAY;
         game_over = 1;
-        Sound::play_bank2_2_d(NCS_SE_MGS_END_WHIST);
+        Audio::play_bank2_2_d(NCS_SE_MGS_END_WHIST);
     }
     for (i = 0; i < CURLING2_NUM_THROWS; i++) {
         m_mark[i].x = 0;
@@ -1576,7 +1576,7 @@ PMF0 s_curling2_behavior_table[5] = {
 };
 PMF1 s_curling2_stone_table[4] = {
     &dScMgCurling2_c::stone_wait,
-    &dScMgCurling2_c::StoneSlide,
+    &dScMgCurling2_c::slide_stone,
     &dScMgCurling2_c::stone_rest,
     &dScMgCurling2_c::stone_steer,
 };

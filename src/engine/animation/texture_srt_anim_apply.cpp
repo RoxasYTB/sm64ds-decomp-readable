@@ -16,11 +16,11 @@ struct MaterialState {
     char pad_1c[0x30 - 0x1c];
 };
 
-void bta_apply_frame(struct ModelComponents* model, BTAFile* file, int frame)
+void bta_apply_frame(struct ModelParts* model, BTAFile* file, int frame)
 {
     int i;
     for (i = 0; i < file->num_material_records; i++) {
-        BTAMaterialRecord* rec = &file->material_records[i];
+        BtaMaterialRecord* rec = &file->material_records[i];
         struct MaterialState* mat;
         if (rec->material_id == BTA_NO_MATERIAL)
             OS_Terminate();

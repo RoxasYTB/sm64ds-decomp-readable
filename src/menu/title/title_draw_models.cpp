@@ -8,9 +8,9 @@
 
 void title_draw_models(void)
 {
-    Ov007Work* work = g_menu_work;
-    Ov007Model* model = work->model;
-    Ov007Figure** figures = &work->figure;
+    MenuWork* work = g_menu_work;
+    MenuModel* model = work->model;
+    MenuFigure** figures = &work->figure;
     model_update(model, &work->cameras[0]->view_matrix);
     figures[0]->pose_figure(g_menu_work->model, &g_menu_work->cameras[0]->view_matrix);
     figures[1]->pose_figure(g_menu_work->model, &g_menu_work->cameras[0]->view_matrix);

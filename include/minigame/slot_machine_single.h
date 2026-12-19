@@ -2,24 +2,24 @@
 #define DSCMGSLOT1_C_H
 #include "minigame/minigame_scene_base.h"
 
-struct SlotBlink {
+struct ReelBlink {
     s16 m_x;
     s16 m_y;
     s32 m_timer;
     u8 m_visible;
 
-    void Start(s16, s16);
-    void Draw();
-    void Tick();
+    void kick_off(s16, s16);
+    void draw_self();
+    void tick_reel();
     void clear();
 };
 
-struct SlotLamp {
+struct ReelLamp {
     s32 m_timer;
     u8 m_on;
 
-    void Start();
-    void Tick();
+    void kick_off();
+    void tick_reel();
     void clear();
 };
 
@@ -34,7 +34,7 @@ struct dScMgSlot1_c : dScMgBase_c {
         void arm_payout(int);
         void on_touch();
         void reset();
-        void Place();
+        void place_at();
     };
 
     dScMgSlot1_c();
@@ -50,9 +50,9 @@ struct dScMgSlot1_c : dScMgBase_c {
     void init_hud();
 
     betIcon_c m_bet_icon;
-    SlotBlink m_match_blink;
-    SlotBlink m_wild_blink;
-    SlotLamp m_payout_lamp;
+    ReelBlink m_match_blink;
+    ReelBlink m_wild_blink;
+    ReelLamp m_payout_lamp;
     u32 m_reel_scroll[3];
     s32 m_spin_sound_handle;
     s32 m_state;

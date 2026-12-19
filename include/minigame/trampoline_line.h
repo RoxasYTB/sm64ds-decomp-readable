@@ -8,16 +8,16 @@ struct Vec2S {
 };
 typedef char Vec2SSizeMustBe0x4[sizeof(Vec2S) == 0x4 ? 1 : -1];
 
-struct TrmpLine {
-    typedef void (TrmpLine::*state_fn)();
+struct TrampolineLine {
+    typedef void (TrampolineLine::*state_fn)();
 
-    TrmpLine();
-    ~TrmpLine();
+    TrampolineLine();
+    ~TrampolineLine();
 
-    void point_distance(Vector3* reference_point, const Vector3* offset_vector);
+    void point_distance(FxVec3* reference_point, const FxVec3* offset_vector);
     void compute_normals();
-    void Draw();
-    void Update();
+    void draw_self();
+    void refresh_frame();
     void state_fade();
     void set_state_fade();
     void state_settle();
@@ -35,13 +35,13 @@ struct TrmpLine {
     static void create_start_line_t2();
     static void create_start_line_t1();
 
-    void (TrmpLine::*m_state)();
-    Vector3 m_center;
-    Vector3 m_normal;
-    Vector3 m_axis;
-    Vector3 m_scale;
-    Vector3 m_contact_point;
-    Vector3 m_contact_motion;
+    void (TrampolineLine::*m_state)();
+    FxVec3 m_center;
+    FxVec3 m_normal;
+    FxVec3 m_axis;
+    FxVec3 m_scale;
+    FxVec3 m_contact_point;
+    FxVec3 m_contact_motion;
     s16 m_start[2];
     s16 m_end[2];
     s32 m_half_width;
@@ -62,6 +62,6 @@ struct TrmpLine {
     u8 pad_32a[0x2];
 };
 
-typedef char TrmpLineSizeMustBe0x32c[sizeof(TrmpLine) == 0x32c ? 1 : -1];
+typedef char TrmpLineSizeMustBe0x32c[sizeof(TrampolineLine) == 0x32c ? 1 : -1];
 
 #endif

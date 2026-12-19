@@ -7,7 +7,7 @@
 
 struct BCAFile;
 
-struct ModelBone {
+struct ModelJoint {
     u8 pad_00[0xc];
     s32 scale_x;
     s32 scale_y;
@@ -26,22 +26,22 @@ struct ModelBone {
     u8 pad_32[0x2];
 };
 
-typedef char ModelBoneSizeMustBe0x34[sizeof(struct ModelBone) == 0x34 ? 1 : -1];
+typedef char ModelBoneSizeMustBe0x34[sizeof(struct ModelJoint) == 0x34 ? 1 : -1];
 
 #ifdef __cplusplus
 
-struct ModelComponents {
+struct ModelParts {
     BMDFile* model_file;
     BMDMaterial* materials;
-    ModelBone* bones;
-    Matrix4x3* transforms;
-    Matrix4x3* blend_transforms;
+    ModelJoint* bones;
+    Mat4x3* transforms;
+    Mat4x3* blend_transforms;
 
     void update_verts_using_bones();
     void update_bones(BCAFile* file, int frame);
-    void render(Matrix4x3* mat, const VecFx32* scale);
+    void render(Mat4x3* mat, const VecFx32* scale);
 
-    void draw_billboard_display_list(int, Matrix4x3*, const VecFx32*);
+    void draw_billboard_display_list(int, Mat4x3*, const VecFx32*);
     void draw_display_list(int, const VecFx32*);
     void bind_material(int);
     void compose_bone_tree(BMDBone*);
@@ -80,19 +80,19 @@ struct dExtModel_c {
     void apply_opacity(u32 opacity, u32);
 };
 
-typedef char ModelComponentsSizeMustBe0x14[sizeof(ModelComponents) == 0x14 ? 1 : -1];
+typedef char ModelComponentsSizeMustBe0x14[sizeof(ModelParts) == 0x14 ? 1 : -1];
 typedef char DExtModelCSizeMustBe0x8[sizeof(dExtModel_c) == 0x8 ? 1 : -1];
 
-void model_components_update_weighted_matrices(ModelComponents* self);
+void model_components_update_weighted_matrices(ModelParts* self);
 
 #else
 
-struct ModelComponents {
+struct ModelParts {
     struct BMDFile* model_file;
     struct BMDMaterial* materials;
-    struct ModelBone* bones;
-    union Matrix4x3* transforms;
-    union Matrix4x3* blend_transforms;
+    struct ModelJoint* bones;
+    union Mat4x3* transforms;
+    union Mat4x3* blend_transforms;
 };
 
 struct dExtModel_c {

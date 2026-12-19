@@ -27,9 +27,9 @@ void title_update_dialog(void)
             if (message_window_is_shown() == 0)
                 return;
             {
-                Ov007Pad* pad = g_menu_work->pad;
+                MenuPad* pad = g_menu_work->pad;
                 if ((pad->keys & ~pad->prev_keys) == 0) {
-                    Ov007Touch* touch = g_menu_work->touch;
+                    MenuTouch* touch = g_menu_work->touch;
                     if (touch->cur.touch == 0)
                         return;
                     if (touch->prev.touch != 0)
@@ -39,7 +39,7 @@ void title_update_dialog(void)
                 }
             }
             {
-                Ov007Settings* settings = g_menu_work->settings;
+                MenuSettings* settings = g_menu_work->settings;
                 int files_failed = (settings->files_failed == 1);
                 int minigames_failed = (settings->minigames_failed == 1);
                 menu_sound_play(MENU_SOUND_COPY_CANCEL);

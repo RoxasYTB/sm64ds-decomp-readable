@@ -7,8 +7,8 @@ enum DAObjWcObj06AssetId {
 #include "engine/collision/terrain_query_ray.h"
 #include "engine/file/shared_file_ref.h"
 
-extern ModelFile g_wc_obj06_model_file;
-extern ClsnFile g_wc_obj06_collision_file;
+extern ModelFileRef g_wc_obj06_model_file;
+extern CollisionFileRef g_wc_obj06_collision_file;
 
 extern CLPSBlock s_obj_wc_obj06_clps;
 
@@ -29,7 +29,7 @@ daObjWcObj06_c* da_obj_wc_obj06_c_class_init()
 
 int daObjWcObj06_c::init_resources()
 {
-    Vector3 start, end;
+    FxVec3 start, end;
     int water_y;
     int x, y, z;
 
@@ -52,7 +52,7 @@ int daObjWcObj06_c::init_resources()
             if (line.detect_clsn() == 0) {
                 m_pos.y = water_y;
             } else {
-                Vector3 hit = line.get_clsn_pos();
+                FxVec3 hit = line.get_clsn_pos();
                 m_pos.y = hit.y;
             }
         }
@@ -64,5 +64,5 @@ int daObjWcObj06_c::init_resources()
     return 0;
 }
 
-ModelFile g_wc_obj06_model_file(ASSET_WC_OBJ06_BMD);
-ClsnFile g_wc_obj06_collision_file(ASSET_WC_OBJ06_KCL);
+ModelFileRef g_wc_obj06_model_file(ASSET_WC_OBJ06_BMD);
+CollisionFileRef g_wc_obj06_collision_file(ASSET_WC_OBJ06_KCL);

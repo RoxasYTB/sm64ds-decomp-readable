@@ -148,7 +148,7 @@ extern "C" int bmd_get_transform_buffer_size(void* p)
     int a = s->num_bones;
     int b = s->num_weighted_matrices;
     int c = s->num_materials;
-    int t = (int)&((Matrix4x3*)0)[a + b];
+    int t = (int)&((Mat4x3*)0)[a + b];
     t += c * 0x30;
     t += a * 0x34;
     return t;
@@ -203,7 +203,7 @@ typedef struct Desc {
     int f30;
 } Desc;
 
-void RuntimeModel::build_from_bmd(Desc* h, ElemA* arr)
+void LiveModel::build_from_bmd(Desc* h, ElemA* arr)
 {
     u32 i;
     ElemA* p;
@@ -283,7 +283,7 @@ void RuntimeModel::build_from_bmd(Desc* h, ElemA* arr)
 extern "C" int bmd_get_blend_buffer_size(void* p)
 {
     BMDFile* s = (BMDFile*)p;
-    return (int)&((Matrix4x3*)0)[s->num_bones];
+    return (int)&((Mat4x3*)0)[s->num_bones];
 }
 
 void model_set_blend_buffer(int* p, int v)
@@ -291,14 +291,14 @@ void model_set_blend_buffer(int* p, int v)
     p[4] = v;
 }
 
-void ModelComponents::set_material_polygon_mode(int mode, int index)
+void ModelParts::set_material_polygon_mode(int mode, int index)
 {
     BMDMaterial* e = &materials[index];
     e->flags &= ~MAT_POLYMODE_MASK;
     e->flags |= mode << 4;
 }
 
-void ModelComponents::set_polygon_mode(int mode)
+void ModelParts::set_polygon_mode(int mode)
 {
     int i;
     int count = model_file->num_materials;
@@ -306,14 +306,14 @@ void ModelComponents::set_polygon_mode(int mode)
         set_material_polygon_mode(mode, i);
 }
 
-void ModelComponents::set_material_alpha(unsigned int value, int index)
+void ModelParts::set_material_alpha(unsigned int value, int index)
 {
     BMDMaterial* e = &materials[index];
     e->flags &= ~MAT_ALPHA_MASK;
     e->flags |= value << 16;
 }
 
-void ModelComponents::set_alpha(unsigned int alpha)
+void ModelParts::set_alpha(unsigned int alpha)
 {
     int i;
     int count = model_file->num_materials;
@@ -321,7 +321,7 @@ void ModelComponents::set_alpha(unsigned int alpha)
         set_material_alpha(alpha, i);
 }
 
-void ModelComponents::set_shadow_mask(int alpha)
+void ModelParts::set_shadow_mask(int alpha)
 {
     int i;
     int n = model_file->num_materials;
@@ -335,7 +335,7 @@ void ModelComponents::set_shadow_mask(int alpha)
     }
 }
 
-void ModelComponents::set_shadow_draw(int alpha, int polygonID)
+void ModelParts::set_shadow_draw(int alpha, int polygonID)
 {
     int i;
     int n = model_file->num_materials;
@@ -350,14 +350,14 @@ void ModelComponents::set_shadow_draw(int alpha, int polygonID)
     }
 }
 
-void ModelComponents::set_material_polygon_id(int id, int index)
+void ModelParts::set_material_polygon_id(int id, int index)
 {
     BMDMaterial* e = &materials[index];
     e->flags &= ~MAT_POLYID_MASK;
     e->flags |= id << 24;
 }
 
-void ModelComponents::set_polygon_id(int id)
+void ModelParts::set_polygon_id(int id)
 {
     int i;
     int count = model_file->num_materials;
@@ -365,14 +365,14 @@ void ModelComponents::set_polygon_id(int id)
         set_material_polygon_id(id, i);
 }
 
-void ModelComponents::set_material_diffuse(unsigned int color, int index)
+void ModelParts::set_material_diffuse(unsigned int color, int index)
 {
     BMDMaterial* e = &materials[index];
     e->diffuse_ambient &= ~MAT_DIFFUSE_MASK;
     e->diffuse_ambient |= color;
 }
 
-void ModelComponents::set_diffuse(unsigned int color)
+void ModelParts::set_diffuse(unsigned int color)
 {
     int i;
     int count = model_file->num_materials;
@@ -380,14 +380,14 @@ void ModelComponents::set_diffuse(unsigned int color)
         set_material_diffuse(color, i);
 }
 
-void ModelComponents::set_material_ambient(unsigned int color, int index)
+void ModelParts::set_material_ambient(unsigned int color, int index)
 {
     BMDMaterial* e = &materials[index];
     e->diffuse_ambient &= MAT_LOW_HALF_MASK;
     e->diffuse_ambient |= color << 16;
 }
 
-void ModelComponents::set_ambient(unsigned int color)
+void ModelParts::set_ambient(unsigned int color)
 {
     int i;
     int count = model_file->num_materials;
@@ -395,14 +395,14 @@ void ModelComponents::set_ambient(unsigned int color)
         set_material_ambient(color, i);
 }
 
-void ModelComponents::set_material_emission(unsigned int color, int index)
+void ModelParts::set_material_emission(unsigned int color, int index)
 {
     BMDMaterial* e = &materials[index];
     e->specular_emission &= MAT_LOW_HALF_MASK;
     e->specular_emission |= color << 16;
 }
 
-void ModelComponents::set_emission(unsigned int color)
+void ModelParts::set_emission(unsigned int color)
 {
     int i;
     int count = model_file->num_materials;
@@ -410,19 +410,19 @@ void ModelComponents::set_emission(unsigned int color)
         set_material_emission(color, i);
 }
 
-void ModelComponents::set_material_tex_coord_gen(unsigned int value, int index)
+void ModelParts::set_material_tex_coord_gen(unsigned int value, int index)
 {
-    struct Element {
+    struct ElementData {
         char pad[MAT_FLAGS_OFFSET];
         unsigned int flags;
         char pad2[MAT_RECORD_SIZE - MAT_FLAGS_OFFSET - sizeof(unsigned int)];
     };
     struct Obj {
         void* pad0;
-        struct Element* arr;
+        struct ElementData* arr;
     };
     struct Obj* obj = (struct Obj*)this;
-    struct Element* e = &obj->arr[index];
+    struct ElementData* e = &obj->arr[index];
     unsigned int* flags = &e->flags;
     *flags &= ~MAT_TEXGEN_MASK;
     *flags |= value << MAT_TEXGEN_SHIFT;
@@ -430,7 +430,7 @@ void ModelComponents::set_material_tex_coord_gen(unsigned int value, int index)
 
 extern "C" void model_components_set_bone_animation(int obj, int i, BCAFile* a, short b)
 {
-    ModelBone* e = &((ModelComponents*)obj)->bones[i];
+    ModelJoint* e = &((ModelParts*)obj)->bones[i];
     e->anim = a;
     e->anim_frame = b;
 }

@@ -14,8 +14,8 @@ struct dScMgJump2_c : dScMgD3DBase_c {
 
     void (dScMgJump2_c::*m_state)();
     dMgJump3DMario_c m_players[3];
-    Heyho m_heyhos[6];
-    Jump2Popup m_popups[0x10];
+    HostShyGuy m_heyhos[6];
+    BounceScorePopup m_popups[0x10];
     dExtSimpleModel_c m_model;
     s32 m_texture_offset_t;
     s32 m_texture_scroll_rate;
@@ -24,13 +24,13 @@ struct dScMgJump2_c : dScMgD3DBase_c {
     s16 m_state_timer;
     u16 pad_5a76;
 
-    void State_Idle();
-    void State_Result();
+    void step_idle();
+    void step_result();
     void state_end();
     void begin_end();
-    void State_Play();
+    void step_play();
     void begin_play();
-    void State_Intro();
+    void step_intro();
     void begin_intro();
 
     s32 init_resources();

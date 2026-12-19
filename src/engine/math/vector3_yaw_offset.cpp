@@ -1,6 +1,6 @@
 #include "nitro/fx/fx_trigonometry.h"
 #include "engine/math/vector3.h"
-void vec3_rotate_y_and_translate(Vector3* out, const Vector3* trans, short angle, const Vector3* v)
+void vec3_rotate_y_and_translate(FxVec3* out, const FxVec3* trans, short angle, const FxVec3* v)
 {
     fx16 s = FX_SinIdx((u16)angle >> 4);
     fx16 c = FX_CosIdx((u16)angle >> 4);

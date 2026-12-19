@@ -4,7 +4,7 @@
 
 #define PALETTE_BUF_COLORS 32
 
-void palette_buf_blend(int fraction, Ov007PaletteBuf* from, Ov007PaletteBuf* to, Ov007PaletteBuf* out)
+void palette_buf_blend(int fraction, MenuPaletteBuf* from, MenuPaletteBuf* to, MenuPaletteBuf* out)
 {
     int i = 0;
     u16* from_colors = from->colors;

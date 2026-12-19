@@ -8,33 +8,33 @@
 
 struct WalkPath;
 
-struct MascotWalker {
-    typedef void (MascotWalker::*state_fn)();
+struct MinigameMascotWalker {
+    typedef void (MinigameMascotWalker::*state_fn)();
 
-    MascotWalker();
-    ~MascotWalker();
+    MinigameMascotWalker();
+    ~MinigameMascotWalker();
 
     void load();
-    void Update();
-    void Draw();
+    void refresh_frame();
+    void draw_self();
     void update_matrix();
     void start_next_path();
     void state_walk();
     void start_pause();
     void state_pause();
 
-    ModelFile m_model_file;
-    AnimFile m_pause_anim_file;
-    AnimFile m_walk_anim_file;
+    ModelFileRef m_model_file;
+    AnimationFileRef m_pause_anim_file;
+    AnimationFileRef m_walk_anim_file;
 
     dExtBlendAnmModel_c m_model;
     dExtShadowModel_c m_shadow;
     WalkPath* m_path;
-    void (MascotWalker::*m_state)();
+    void (MinigameMascotWalker::*m_state)();
 
-    Vector3 m_scale;
-    Vector3 m_pos;
-    Vector3 m_dir;
+    FxVec3 m_scale;
+    FxVec3 m_pos;
+    FxVec3 m_dir;
     s32 m_path_point;
     s32 m_path_index;
     s16 m_angle_x;
@@ -48,6 +48,6 @@ struct MascotWalker {
     s32 m_paused;
 };
 
-typedef char MascotWalkerSizeMustBe0xf8[sizeof(MascotWalker) == 0xf8 ? 1 : -1];
+typedef char MascotWalkerSizeMustBe0xf8[sizeof(MinigameMascotWalker) == 0xf8 ? 1 : -1];
 
 #endif

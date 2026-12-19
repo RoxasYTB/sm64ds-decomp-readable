@@ -12,61 +12,61 @@ enum {
 };
 
 extern u32 s_castle2_f_star_camera[1];
-extern ObjTable s_castle2_f_area1_obj_table;
-extern ObjSubTable s_castle2_f_area2_obj_sub_tables[1];
-extern ObjTable s_castle2_f_area4_obj_table;
-extern ObjSubTable s_castle2_f_area5_obj_sub_tables[1];
-extern ObjTable s_castle2_f_obj_table;
-extern SimpleEntry s_castle2_f_area6_simple_objects[1];
-extern ObjSubTable s_castle2_f_area6_obj_sub_tables[1];
-extern ObjTable s_castle2_f_area2_obj_table;
-extern SimpleEntry s_castle2_f_area5_simple_objects[1];
-extern ObjTable s_castle2_f_area3_obj_table;
-extern ObjTable s_castle2_f_area5_obj_table;
-extern ObjTable s_castle2_f_area6_obj_table;
-extern ObjSubTable s_castle2_f_area3_obj_sub_tables[1];
+extern CourseObjectList s_castle2_f_area1_obj_table;
+extern CourseObjectSubList s_castle2_f_area2_obj_sub_tables[1];
+extern CourseObjectList s_castle2_f_area4_obj_table;
+extern CourseObjectSubList s_castle2_f_area5_obj_sub_tables[1];
+extern CourseObjectList s_castle2_f_obj_table;
+extern CourseSimpleObject s_castle2_f_area6_simple_objects[1];
+extern CourseObjectSubList s_castle2_f_area6_obj_sub_tables[1];
+extern CourseObjectList s_castle2_f_area2_obj_table;
+extern CourseSimpleObject s_castle2_f_area5_simple_objects[1];
+extern CourseObjectList s_castle2_f_area3_obj_table;
+extern CourseObjectList s_castle2_f_area5_obj_table;
+extern CourseObjectList s_castle2_f_area6_obj_table;
+extern CourseObjectSubList s_castle2_f_area3_obj_sub_tables[1];
 extern u16 s_castle2_f_minimap_tiles[6];
 extern s16 s_castle2_f_minimap_scales[6];
-extern ObjSubTable s_castle2_f_area1_obj_sub_tables[2];
-extern SimpleEntry s_castle2_f_area4_simple_objects[2];
-extern ObjSubTable s_castle2_f_area4_obj_sub_tables[2];
-extern SimpleEntry s_castle2_f_area1_simple_objects[2];
-extern LevelRec s_castle2_f_level_info;
-extern struct PathDef s_castle2_f_paths[8];
-extern StandardEntry s_castle2_f_area2_objects[4];
-extern ObjSubTable s_castle2_f_obj_sub_tables[9];
-extern Area s_castle2_f_areas[7];
-extern DoorEntry s_castle2_f_doors[8];
-extern StandardEntry s_castle2_f_area4_objects[7];
-extern ExitEntry s_castle2_f_exits[12];
-extern StandardEntry s_castle2_f_area1_objects[11];
+extern CourseObjectSubList s_castle2_f_area1_obj_sub_tables[2];
+extern CourseSimpleObject s_castle2_f_area4_simple_objects[2];
+extern CourseObjectSubList s_castle2_f_area4_obj_sub_tables[2];
+extern CourseSimpleObject s_castle2_f_area1_simple_objects[2];
+extern CourseRecord s_castle2_f_level_info;
+extern struct PathInfo s_castle2_f_paths[8];
+extern CourseObject s_castle2_f_area2_objects[4];
+extern CourseObjectSubList s_castle2_f_obj_sub_tables[9];
+extern CourseArea s_castle2_f_areas[7];
+extern CourseDoorEntry s_castle2_f_doors[8];
+extern CourseObject s_castle2_f_area4_objects[7];
+extern CourseExitEntry s_castle2_f_exits[12];
+extern CourseObject s_castle2_f_area1_objects[11];
 extern CLPSBlock192 s_castle2_f_clps;
-extern ViewEntry s_castle2_f_views[15];
-extern StandardEntry s_castle2_f_entrances[15];
-extern StandardEntry s_castle2_f_area3_objects[16];
-extern PathNode s_castle2_f_path_nodes[76];
+extern CourseViewEntry s_castle2_f_views[15];
+extern CourseObject s_castle2_f_entrances[15];
+extern CourseObject s_castle2_f_area3_objects[16];
+extern PathPoint s_castle2_f_path_nodes[76];
 
-Area s_castle2_f_areas[7]
-        = { { (struct ObjTable*)0, (void*)0, 0, { 0x01, 0xef, 0x06 } },
-            { (struct ObjTable*)&s_castle2_f_area1_obj_table, (void*)0, 1, { 0x03, 0x9f, 0x0b } },
-            { (struct ObjTable*)&s_castle2_f_area2_obj_table, (void*)0, 2, { 0x02, 0x8f, 0x0c } },
-            { (struct ObjTable*)&s_castle2_f_area3_obj_table, (void*)0, 3, { 0x02, 0xe3, 0x08 } },
-            { (struct ObjTable*)&s_castle2_f_area4_obj_table, (void*)0, 4, { 0x03, 0x30, 0x11 } },
-            { (struct ObjTable*)&s_castle2_f_area5_obj_table, (void*)0, 5, { 0x01, 0x44, 0x16 } },
-            { (struct ObjTable*)&s_castle2_f_area6_obj_table, (void*)0, 3, { 0x02, 0xe3, 0x08 } } };
+CourseArea s_castle2_f_areas[7]
+        = { { (struct CourseObjectList*)0, (void*)0, 0, { 0x01, 0xef, 0x06 } },
+            { (struct CourseObjectList*)&s_castle2_f_area1_obj_table, (void*)0, 1, { 0x03, 0x9f, 0x0b } },
+            { (struct CourseObjectList*)&s_castle2_f_area2_obj_table, (void*)0, 2, { 0x02, 0x8f, 0x0c } },
+            { (struct CourseObjectList*)&s_castle2_f_area3_obj_table, (void*)0, 3, { 0x02, 0xe3, 0x08 } },
+            { (struct CourseObjectList*)&s_castle2_f_area4_obj_table, (void*)0, 4, { 0x03, 0x30, 0x11 } },
+            { (struct CourseObjectList*)&s_castle2_f_area5_obj_table, (void*)0, 5, { 0x01, 0x44, 0x16 } },
+            { (struct CourseObjectList*)&s_castle2_f_area6_obj_table, (void*)0, 3, { 0x02, 0xe3, 0x08 } } };
 
 u32 s_castle2_f_star_camera[1] = { 0x00000004 };
 
-SimpleEntry s_castle2_f_area1_simple_objects[2] = {
+CourseSimpleObject s_castle2_f_area1_simple_objects[2] = {
     { 0x463f, (s16)0xfb3f, 0x04c9, (s16)0xfad5 },
     { 0xe63c, (s16)0xfcc8, 0x05d8, (s16)0xfd81 },
 };
 
-ObjSubTable s_castle2_f_area3_obj_sub_tables[1] = {
+CourseObjectSubList s_castle2_f_area3_obj_sub_tables[1] = {
     { LVL_OBJ_STANDARD, 16, { 0, 0 }, (void*)&s_castle2_f_area3_objects },
 };
 
-ExitEntry s_castle2_f_exits[12] = {
+CourseExitEntry s_castle2_f_exits[12] = {
     { (s16)0xedb5, 0x05c3, (s16)0xe3d1, 0x0000, 0x0000, { SUBLEVEL_TIBI_DEKA_D, 0x00, 0x07, 0xff } },
     { (s16)0xfd7c, 0x04fb, (s16)0xefd5, 0x0000, 0x0000, { SUBLEVEL_WATER_CITY, 0x00, 0x04, 0x55 } },
     { (s16)0xfd6d, 0x0514, (s16)0xfeec, 0x0000, (s16)0x8000, { SUBLEVEL_HIGH_MT, 0x00, 0x05, 0x22 } },
@@ -81,13 +81,13 @@ ExitEntry s_castle2_f_exits[12] = {
     { (s16)0xfc7c, 0x01f4, (s16)0xfc4a, 0x0000, (s16)0x8000, { SUBLEVEL_CASTLE_1F, 0x10, 0xff, 0x20 } },
 };
 
-LevelRec s_castle2_f_level_info = { (struct CLPSBlock*)&s_castle2_f_clps,
-                                    (struct ObjTable*)&s_castle2_f_obj_table,
+CourseRecord s_castle2_f_level_info = { (struct CLPSBlock*)&s_castle2_f_clps,
+                                    (struct CourseObjectList*)&s_castle2_f_obj_table,
                                     ASSET_CASTLE_2F_ALL_BMD,
                                     ASSET_CASTLE_2F_KCL,
                                     ASSET_CASTLE_2F_ICG_BIN,
                                     ASSET_CASTLE_2F_ICL_BIN,
-                                    (struct Area*)&s_castle2_f_areas,
+                                    (struct CourseArea*)&s_castle2_f_areas,
                                     0x07,
                                     0x00,
                                     0x0640,
@@ -122,7 +122,7 @@ CLPSBlock192 s_castle2_f_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_castle2_f_area3_objects[16] = {
+CourseObject s_castle2_f_area3_objects[16] = {
     { 0x002a, 0x0d7f, 0x055f, (s16)0xef57, 0x0000, 0x0000, 0x0000, 0x0866 },
     { 0x002a, 0x06a4, 0x0627, (s16)0xf759, 0x0000, 0x4000, 0x0000, 0x4122 },
     { 0x002a, 0x0a8c, 0x05c8, (s16)0xfc3b, 0x0000, 0x4000, 0x0000, 0x4c33 },
@@ -141,9 +141,9 @@ StandardEntry s_castle2_f_area3_objects[16] = {
     { 0x00ed, 0x0e10, 0x055f, (s16)0xf128, 0x0000, 0x0000, 0x0000, 0x0207 },
 };
 
-ObjTable s_castle2_f_area2_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_castle2_f_area2_obj_sub_tables };
+CourseObjectList s_castle2_f_area2_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_castle2_f_area2_obj_sub_tables };
 
-ObjSubTable s_castle2_f_obj_sub_tables[9] = {
+CourseObjectSubList s_castle2_f_obj_sub_tables[9] = {
     { LVL_OBJ_PATH_NODE, 76, { 0, 0 }, (void*)&s_castle2_f_path_nodes },
     { LVL_OBJ_PATH, 8, { 0, 0 }, (void*)&s_castle2_f_paths },
     { LVL_OBJ_VIEW, 15, { 0, 0 }, (void*)&s_castle2_f_views },
@@ -155,14 +155,14 @@ ObjSubTable s_castle2_f_obj_sub_tables[9] = {
     { LVL_OBJ_EXIT, 12, { 0, 0 }, (void*)&s_castle2_f_exits },
 };
 
-ObjTable s_castle2_f_area3_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_castle2_f_area3_obj_sub_tables };
+CourseObjectList s_castle2_f_area3_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_castle2_f_area3_obj_sub_tables };
 
-SimpleEntry s_castle2_f_area4_simple_objects[2] = {
+CourseSimpleObject s_castle2_f_area4_simple_objects[2] = {
     { 0x483f, (s16)0xfbaf, 0x08ca, 0x0a29 },
     { 0xe83c, (s16)0xfa58, 0x0a11, 0x07a1 },
 };
 
-PathNode s_castle2_f_path_nodes[76] = {
+PathPoint s_castle2_f_path_nodes[76] = {
     { (s16)0xe570, 0x04fb, (s16)0xf63c }, { (s16)0xe570, 0x04fb, (s16)0xf894 },
     { (s16)0xe7c8, 0x04fb, (s16)0xf894 }, { (s16)0xea20, 0x04fb, (s16)0xf63c },
     { (s16)0xecdc, 0x052d, (s16)0xf7cc }, { (s16)0xeda4, 0x04fb, (s16)0xfb50 },
@@ -203,28 +203,28 @@ PathNode s_castle2_f_path_nodes[76] = {
     { 0x0a28, 0x055f, (s16)0xf768 },      { 0x0e74, 0x055f, (s16)0xf574 },
 };
 
-SimpleEntry s_castle2_f_area5_simple_objects[1] = {
+CourseSimpleObject s_castle2_f_area5_simple_objects[1] = {
     { 0xff44, (s16)0xff39, 0x0c1c, (s16)0xfa16 },
 };
 
-StandardEntry s_castle2_f_area2_objects[4] = {
+CourseObject s_castle2_f_area2_objects[4] = {
     { 0x002a, (s16)0xedb5, 0x05c3, (s16)0xe3d1, 0x0000, 0x0000, 0x0000, 0x0cff },
     { 0x002a, (s16)0xedb5, 0x0523, (s16)0xfbd7, 0x0000, (s16)0x8000, 0x0000, 0x0c33 },
     { 0x002a, (s16)0xe462, 0x0564, (s16)0xf759, 0x0000, 0x4000, 0x0000, 0x4c77 },
     { 0x00ed, (s16)0xe570, 0x04fb, (s16)0xf894, 0x0000, 0x4000, 0x0000, 0x2400 },
 };
 
-ObjSubTable s_castle2_f_area6_obj_sub_tables[1] = {
+CourseObjectSubList s_castle2_f_area6_obj_sub_tables[1] = {
     { LVL_OBJ_SIMPLE, 1, { 0, 0 }, (void*)&s_castle2_f_area6_simple_objects },
 };
 
-ObjTable s_castle2_f_area1_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_castle2_f_area1_obj_sub_tables };
+CourseObjectList s_castle2_f_area1_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_castle2_f_area1_obj_sub_tables };
 
-ObjSubTable s_castle2_f_area5_obj_sub_tables[1] = {
+CourseObjectSubList s_castle2_f_area5_obj_sub_tables[1] = {
     { LVL_OBJ_SIMPLE, 1, { 0, 0 }, (void*)&s_castle2_f_area5_simple_objects },
 };
 
-StandardEntry s_castle2_f_area4_objects[7] = {
+CourseObject s_castle2_f_area4_objects[7] = {
     { 0x00a9, (s16)0xff38, 0x09f6, 0x0bb8, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x00a8, (s16)0xff38, 0x0b22, 0x0bf4, 0x0000, (s16)0x8000, 0x0000, 0xffff },
     { 0x00a7, (s16)0xff38, 0x0b22, 0x0bf4, 0x0000, (s16)0x8000, 0x0000, 0xffff },
@@ -234,20 +234,20 @@ StandardEntry s_castle2_f_area4_objects[7] = {
     { 0x00ed, (s16)0xff38, 0x0898, 0x0384, 0x0000, 0x0000, 0x0000, 0x2506 },
 };
 
-ObjSubTable s_castle2_f_area2_obj_sub_tables[1] = {
+CourseObjectSubList s_castle2_f_area2_obj_sub_tables[1] = {
     { LVL_OBJ_STANDARD, 4, { 0, 0 }, (void*)&s_castle2_f_area2_objects },
 };
 
-ObjSubTable s_castle2_f_area1_obj_sub_tables[2] = {
+CourseObjectSubList s_castle2_f_area1_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 11, { 0, 0 }, (void*)&s_castle2_f_area1_objects },
     { LVL_OBJ_SIMPLE, 2, { 0, 0 }, (void*)&s_castle2_f_area1_simple_objects },
 };
 
-SimpleEntry s_castle2_f_area6_simple_objects[1] = {
+CourseSimpleObject s_castle2_f_area6_simple_objects[1] = {
     { 0x0a3d, 0x1db6, 0x05c3, (s16)0xf768 },
 };
 
-ViewEntry s_castle2_f_views[15] = {
+CourseViewEntry s_castle2_f_views[15] = {
     { 0x02, 0xff, (s16)0xfc18, 0x02bc, (s16)0xfb82, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
     { 0x02, 0xff, (s16)0xfc18, 0x05dc, (s16)0xf380, { 0x00, 0x00 }, 0x7555, 0x0000 },
     { 0x02, 0xff, 0x0064, 0x0578, (s16)0xfd12, { 0x00, 0x00 }, (s16)0xcaab, 0x0000 },
@@ -265,18 +265,18 @@ ViewEntry s_castle2_f_views[15] = {
     { 0x04, 0xff, 0x2269, 0x05e0, (s16)0xf923, { 0x00, 0x00 }, (s16)0xb8e4, 0x0000 },
 };
 
-ObjTable s_castle2_f_obj_table = { 0x0009, { 0x00, 0x00 }, (void*)&s_castle2_f_obj_sub_tables };
+CourseObjectList s_castle2_f_obj_table = { 0x0009, { 0x00, 0x00 }, (void*)&s_castle2_f_obj_sub_tables };
 
-ObjSubTable s_castle2_f_area4_obj_sub_tables[2] = {
+CourseObjectSubList s_castle2_f_area4_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 7, { 0, 0 }, (void*)&s_castle2_f_area4_objects },
     { LVL_OBJ_SIMPLE, 2, { 0, 0 }, (void*)&s_castle2_f_area4_simple_objects },
 };
 
 u16 s_castle2_f_minimap_tiles[6] = { 0x06f4, 0x06f5, 0x06f6, 0x06f7, 0x06f8, 0x06f9 };
 
-ObjTable s_castle2_f_area5_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_castle2_f_area5_obj_sub_tables };
+CourseObjectList s_castle2_f_area5_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_castle2_f_area5_obj_sub_tables };
 
-StandardEntry s_castle2_f_area1_objects[11] = {
+CourseObject s_castle2_f_area1_objects[11] = {
     { 0x002a, (s16)0xfd7c, 0x04fb, (s16)0xefd5, 0x0000, 0x0000, 0x0000, 0x0955 },
     { 0x002a, (s16)0xfd6d, 0x0514, (s16)0xfeec, 0x0000, (s16)0x8000, 0x0000, 0x0a22 },
     { 0x002a, (s16)0xfa1d, 0x0561, (s16)0xfe18, 0x0000, 0x6aaa, 0x0000, 0x4133 },
@@ -290,7 +290,7 @@ StandardEntry s_castle2_f_area1_objects[11] = {
     { 0x002a, (s16)0xf6ba, 0x052d, (s16)0xfab2, 0x0000, 0x5555, 0x0000, 0x4223 },
 };
 
-StandardEntry s_castle2_f_entrances[15] = {
+CourseObject s_castle2_f_entrances[15] = {
     { 0x0000, (s16)0xfbe6, 0x01f4, (s16)0xfa56, 0x0000, (s16)0x8000, 0x0000, 0x0700 },
     { 0x0000, (s16)0xfc7c, 0x04b0, (s16)0xf18c, 0x0000, 0x0000, 0x0000, 0x0009 },
     { 0x0000, (s16)0xfda8, 0x04b0, (s16)0xf18c, 0x0000, 0x0000, 0x0000, 0x0009 },
@@ -309,9 +309,9 @@ StandardEntry s_castle2_f_entrances[15] = {
     { 0x0000, 0x05b7, 0x0497, (s16)0xf759, 0x0000, (s16)0xc000, 0x0000, 0x0769 },
 };
 
-ObjTable s_castle2_f_area6_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_castle2_f_area6_obj_sub_tables };
+CourseObjectList s_castle2_f_area6_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_castle2_f_area6_obj_sub_tables };
 
-DoorEntry s_castle2_f_doors[8] = {
+CourseDoorEntry s_castle2_f_doors[8] = {
     { (s16)0xfcae, 0x01f4, (s16)0xfbe6, (s16)0x8000, 0x0000, 0x0007 },
     { (s16)0xfb82, 0x01f4, (s16)0xfbe6, 0x0000, 0x0000, 0x0007 },
     { (s16)0xfbe6, 0x0497, (s16)0xf4de, 0x0000, 0x0100, 0x000f },
@@ -322,13 +322,13 @@ DoorEntry s_castle2_f_doors[8] = {
     { 0x1aae, 0x0497, (s16)0xf7a4, 0x4000, 0x6300, 0x0001 },
 };
 
-struct PathDef s_castle2_f_paths[8] = {
+struct PathInfo s_castle2_f_paths[8] = {
     { 0x0000, 0x10, 0xff, 0xff, 0xff }, { 0x0010, 0x02, 0xff, 0xa5, 0x7f },
     { 0x0012, 0x02, 0xff, 0xfe, 0x80 }, { 0x0014, 0x0f, 0xff, 0xff, 0xff },
     { 0x0023, 0x07, 0xff, 0xff, 0xff }, { 0x002a, 0x0b, 0xff, 0xff, 0xff },
     { 0x0035, 0x0d, 0xff, 0xff, 0xff }, { 0x0042, 0x0a, 0xff, 0xff, 0xff },
 };
 
-ObjTable s_castle2_f_area4_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_castle2_f_area4_obj_sub_tables };
+CourseObjectList s_castle2_f_area4_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_castle2_f_area4_obj_sub_tables };
 
 s16 s_castle2_f_minimap_scales[6] = { 0x0898, 0x0898, 0x0898, 0x0898, 0x0898, 0x0898 };

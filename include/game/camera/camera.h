@@ -6,25 +6,25 @@ struct dActor_c;
 struct CamMode;
 struct CamViewObj;
 struct dBgCh;
-struct CutsceneSpline;
+struct CameraSpline;
 
 struct dCamera_c : dView_c {
-    struct State;
+    struct MachineState;
 
-    Vector3 lookAt;
-    Vector3 pos;
+    FxVec3 lookAt;
+    FxVec3 pos;
 
-    Vector3 m_target_pos;
-    Vector3 m_look_at_offset;
+    FxVec3 m_target_pos;
+    FxVec3 m_look_at_offset;
 
-    Vector3 saved_look_at;
-    Vector3 saved_pos;
+    FxVec3 saved_look_at;
+    FxVec3 saved_pos;
 
-    Vector3 m_prev_look_at;
-    Vector3 m_prev_pos;
+    FxVec3 m_prev_look_at;
+    FxVec3 m_prev_pos;
 
-    Vector3 m_wall_pos;
-    Vector3 m_wall_normal;
+    FxVec3 m_wall_pos;
+    FxVec3 m_wall_normal;
 
     s32 m_aspect;
     s32 m_near;
@@ -40,15 +40,15 @@ struct dCamera_c : dView_c {
 
     dActor_c* m_focus_actor;
 
-    Vector3* m_look_target;
-    Vector3 m_look_target_pos;
+    FxVec3* m_look_target;
+    FxVec3 m_look_target_pos;
 
     s32 m_focus_dist;
     s32 m_focus_blend;
 
     s32 m_shake_y;
 
-    struct State* m_state;
+    struct MachineState* m_state;
 
     struct CamMode* m_mode;
 
@@ -57,8 +57,8 @@ struct dCamera_c : dView_c {
     void* m_view_obj;
     void* m_fixed_view_pos;
 
-    CutsceneSpline* m_look_at_path;
-    CutsceneSpline* m_pos_path;
+    CameraSpline* m_look_at_path;
+    CameraSpline* m_pos_path;
 
     u32 m_flags;
 
@@ -126,14 +126,14 @@ struct dCamera_c : dView_c {
     virtual s32 render();
     virtual void on_pending_destroy();
 
-    int change_state(State* state);
+    int change_state(MachineState* state);
     void go_behind_player(u32 player_id);
     int is_underwater() const;
     void save_camera_state_before_talk();
     void look_at_exit(dActor_c& actor);
     void set_flag_3();
-    void set_look_at(const Vector3& look_at_);
-    void set_pos(const Vector3& pos_);
+    void set_look_at(const FxVec3& look_at_);
+    void set_pos(const FxVec3& pos_);
 
     void set_default_state(int);
     void set_camera_zoom_state(int);
@@ -151,7 +151,7 @@ struct dCamera_c : dView_c {
     void set_no_control_state(unsigned char);
     void set_enter_cannon_state(unsigned char);
     void set_inside_cannon_state(unsigned char);
-    void set_look_target_state(unsigned char, Vector3*);
+    void set_look_target_state(unsigned char, FxVec3*);
     void set_focus_player_state(unsigned char);
     void set_grab_bowser_tail_state(unsigned char);
 
@@ -160,7 +160,7 @@ struct dCamera_c : dView_c {
     void update_target_pos();
     int keep_pos_out_of_walls();
     int approach_dist(int);
-    int approach_look_at_and_angles(Vector3*, int, int);
+    int approach_look_at_and_angles(FxVec3*, int, int);
     void update_angles();
     int is_target_near_star_marker();
     unsigned int scale_height_by_fov(int);
@@ -213,15 +213,15 @@ struct dCamera_c : dView_c {
     int water_surface_state_init();
     s32 update_default_camera();
     int default_state_init();
-    void calc_pause_view(Vector3*, Vector3*, short*);
+    void calc_pause_view(FxVec3*, FxVec3*, short*);
     void update_parallel_tracking_camera(CamViewObj*, int);
     void update_spiral_stairs_camera(CamViewObj*, int);
     void update_fixed_camera(CamViewObj*, int);
     void update_radial_camera(CamViewObj*, int);
     void mode8_directions_camera(CamViewObj*);
-    int update_follow_look_at(Vector3*, int, char*, int);
-    int choose_mode_for_area_type(int, void*, Vector3*, void**, int*);
-    int choose_area_mode(Vector3*, int*, int*, int*);
+    int update_follow_look_at(FxVec3*, int, char*, int);
+    int choose_mode_for_area_type(int, void*, FxVec3*, void**, int*);
+    int choose_area_mode(FxVec3*, int*, int*, int*);
     void apply_rise_slope_flags(s32*, s32*);
     int update_state();
     int enter_state();
@@ -234,9 +234,9 @@ struct dCamera_c : dView_c {
     int zoom_out(unsigned int);
     void snap_to_player();
     void start_dance_cutscene(unsigned int, int);
-    void warp(const Vector3*);
+    void warp(const FxVec3*);
     void start_roll_shake();
-    void shake_from_point(const Vector3*, int);
+    void shake_from_point(const FxVec3*, int);
     void set_fov_angle(short);
     void set_fov_shake(int, int, int);
     void grab_bowser_tail_state_main();

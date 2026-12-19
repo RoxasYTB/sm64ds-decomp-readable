@@ -7,9 +7,9 @@ void dExtAnmTexPat_c::update_file_offsets(BTPFile& file)
     int base = (int)&file;
     int i = 0;
     if (file.tex_records)
-        file.tex_records = REBASE(BTPNameRecord, file.tex_records);
+        file.tex_records = REBASE(BtpNameRecord, file.tex_records);
     {
-        BTPNameRecord* p = file.tex_records;
+        BtpNameRecord* p = file.tex_records;
         while (i < file.num_tex_records) {
             if (p->name)
                 p->name = REBASE(char, p->name);
@@ -18,9 +18,9 @@ void dExtAnmTexPat_c::update_file_offsets(BTPFile& file)
         }
     }
     if (file.pal_records)
-        file.pal_records = REBASE(BTPNameRecord, file.pal_records);
+        file.pal_records = REBASE(BtpNameRecord, file.pal_records);
     {
-        BTPNameRecord* q = file.pal_records;
+        BtpNameRecord* q = file.pal_records;
         int j = 0;
         while (j < file.num_pal_records) {
             if (q->name)
@@ -36,9 +36,9 @@ void dExtAnmTexPat_c::update_file_offsets(BTPFile& file)
     if (file.key_pal_indices)
         file.key_pal_indices = REBASE(u16, file.key_pal_indices);
     if (file.seq_records)
-        file.seq_records = REBASE(BTPSeqRecord, file.seq_records);
+        file.seq_records = REBASE(BtpSeqRecord, file.seq_records);
     {
-        BTPSeqRecord* r = file.seq_records;
+        BtpSeqRecord* r = file.seq_records;
         int k = 0;
         while (k < file.num_seq_records) {
             if (r->name)

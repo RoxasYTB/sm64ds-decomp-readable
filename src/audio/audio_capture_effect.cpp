@@ -32,7 +32,7 @@ u16 s_track_fade_tracks[NUM_MUSIC_TRACK_FADES];
 int s_track_fade_steps[NUM_MUSIC_TRACK_FADES];
 int s_track_fade_targets[NUM_MUSIC_TRACK_FADES];
 int s_track_fade_volumes[NUM_MUSIC_TRACK_FADES];
-CaptureEffect g_capture_effect;
+AudioCaptureEffect g_capture_effect;
 
 extern "C" void capture_effect_start(void* buffer, int size, int mode)
 {
@@ -67,7 +67,7 @@ void capture_effect_set_kind(int kind)
 }
 
 extern "C" void
-capture_effect_callback(s16* left, s16* right, unsigned int len, int format, CaptureEffect* ctx)
+capture_effect_callback(s16* left, s16* right, unsigned int len, int format, AudioCaptureEffect* ctx)
 {
     if (ctx->fn)
         ctx->fn(left, right, len, format, ctx->arg);
@@ -83,7 +83,7 @@ capture_effect_callback(s16* left, s16* right, unsigned int len, int format, Cap
     }
 }
 
-extern "C" void capture_effect_apply_surround(s16* left, s16* right, unsigned int len, CaptureEffect* ctx)
+extern "C" void capture_effect_apply_surround(s16* left, s16* right, unsigned int len, AudioCaptureEffect* ctx)
 {
     s16 carry[2];
     int n = len >> 1;
@@ -143,7 +143,7 @@ extern "C" void capture_effect_apply_surround(s16* left, s16* right, unsigned in
     DC_FlushRange(right, len);
 }
 
-extern "C" void capture_effect_apply_echo(s16* p0, s16* p1, u32 len, CaptureEffect* st)
+extern "C" void capture_effect_apply_echo(s16* p0, s16* p1, u32 len, AudioCaptureEffect* st)
 {
     int n = len >> 1;
     int j;

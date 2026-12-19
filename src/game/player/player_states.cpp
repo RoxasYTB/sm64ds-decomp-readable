@@ -54,12 +54,12 @@
 #define CURRENT_FLOW_NUM_SPEEDS 4
 
 #define MTX_C_DECL extern "C"
-MTX_C_DECL void MTX_Concat43(const Matrix4x3*, const Matrix4x3*, Matrix4x3*);
-MTX_C_DECL void MTX_MultVec43(VecFx32*, Matrix4x3*, VecFx32*);
-MTX_C_DECL void matrix4_x3_from_translation(Matrix4x3*, int, int, int);
-MTX_C_DECL void matrix4_x3_apply_in_place_to_rotation_x(Matrix4x3*, short);
-MTX_C_DECL void matrix4_x3_apply_in_place_to_rotation_y(Matrix4x3*, short);
-MTX_C_DECL void matrix4_x3_apply_in_place_to_rotation_z(Matrix4x3*, short);
+MTX_C_DECL void MTX_Concat43(const Mat4x3*, const Mat4x3*, Mat4x3*);
+MTX_C_DECL void MTX_MultVec43(VecFx32*, Mat4x3*, VecFx32*);
+MTX_C_DECL void matrix4_x3_from_translation(Mat4x3*, int, int, int);
+MTX_C_DECL void matrix4_x3_apply_in_place_to_rotation_x(Mat4x3*, short);
+MTX_C_DECL void matrix4_x3_apply_in_place_to_rotation_y(Mat4x3*, short);
+MTX_C_DECL void matrix4_x3_apply_in_place_to_rotation_z(Mat4x3*, short);
 #undef MTX_C_DECL
 
 extern "C" {
@@ -67,13 +67,13 @@ int _ffix(int, int);
 void update_mega_water_surface_effect(daPly_c*);
 int try_grabbed_by_wario(daPly_c*, daPly_c*, int);
 void play_land_voice(daPly_c*);
-void player_render_mirror_reflection(dExtSimpleModel_c*, Vector3*, unsigned int);
+void player_render_mirror_reflection(dExtSimpleModel_c*, FxVec3*, unsigned int);
 void play_yoshi_wake_up_effect(daPly_c*);
 }
 
 extern "C" {
-extern ControllerInput g_controller_inputs[];
-extern PadData g_pad_data[];
+extern PadInputState g_controller_inputs[];
+extern PadSample g_pad_data[];
 extern dFdColor_c g_scene_color_fader;
 extern int g_sub_sound_id;
 extern signed char g_next_sublevel;
@@ -83,7 +83,7 @@ extern u8 g_player_characters[];
 extern int g_level_max_y;
 extern short g_player_health[];
 extern int g_sub_volume;
-extern Timer g_race_timer;
+extern CourseTimer g_race_timer;
 extern unsigned char g_msg_box_open;
 extern u8 g_return_entrance_id;
 extern u8 g_level_clear_screen_active;
@@ -94,7 +94,7 @@ extern u8 g_carried_yoshi_egg_params;
 extern u8 g_current_entrance_id;
 extern unsigned char g_camera_zoom_unused_flag;
 extern unsigned char g_new_star_collected;
-extern ControllerInput g_controller_inputs[];
+extern PadInputState g_controller_inputs[];
 extern u8 g_controller_inputs_cnt[];
 extern u8 g_session_slot_present[];
 extern s32 g_session_state;
@@ -142,312 +142,312 @@ extern const unsigned short s_player_vs_player_knockback[18]
             0x4000, 0x0,    0x4000, 0xccc,  0xccc,  0xccc, 0x0,   0x4000, 0xa66 };
 extern const int s_scale_anim_targets[12]
         = { 0x800, 0xd00, 0x880, 0xf00, 0x900, 0x1000, 0x400, 0xc00, 0x600, 0xe00, 0x800, 0x1000 };
-extern TexSeqFile g_tx_ed_kiss_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_wait_tex_seq_file;
-extern TexSeqFile g_w_tx_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_wait_tex_seq_file;
-extern TexSeqFile g_tx_ed_kiss_to_pose_tex_seq_file;
-extern TexSeqFile g_l_tx_ed_amazed_tex_seq_file;
-extern TexSeqFile g_w_tx_ed_amazed_tex_seq_file;
-extern TexSeqFile g_tx_firejmp_tex_seq_file;
-extern TexSeqFile g_l_tx_firejmp_tex_seq_file;
-extern TexSeqFile g_w_tx_firejmp_tex_seq_file;
-extern TexSeqFile g_y_tx_firejmp_tex_seq_file;
-extern TexSeqFile g_tx_gas_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_gas_wait_tex_seq_file;
-extern TexSeqFile g_w_tx_gas_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_gas_wait_tex_seq_file;
-extern TexSeqFile g_tx_lie_end_tex_seq_file;
-extern TexSeqFile g_l_tx_lie_end_tex_seq_file;
-extern TexSeqFile g_w_tx_lie_end_tex_seq_file;
-extern TexSeqFile g_y_tx_lie_end_tex_seq_file;
-extern TexSeqFile g_tx_lie_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_lie_wait_tex_seq_file;
-extern TexSeqFile g_w_tx_lie_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_lie_wait_tex_seq_file;
-extern TexSeqFile g_tx_sleep_to_lie_tex_seq_file;
-extern TexSeqFile g_l_tx_sleep_to_lie_tex_seq_file;
-extern TexSeqFile g_w_tx_sleep_to_lie_tex_seq_file;
-extern TexSeqFile g_y_tx_sleep_to_lie_tex_seq_file;
-extern TexSeqFile g_tx_sleep_end_tex_seq_file;
-extern TexSeqFile g_l_tx_sleep_end_tex_seq_file;
-extern TexSeqFile g_w_tx_sleep_end_tex_seq_file;
-extern TexSeqFile g_y_tx_sleep_end_tex_seq_file;
-extern TexSeqFile g_tx_sleep_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_sleep_wait_tex_seq_file;
-extern TexSeqFile g_w_tx_sleep_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_sleep_wait_tex_seq_file;
-extern TexSeqFile g_tx_sleep_start_tex_seq_file;
-extern TexSeqFile g_l_tx_sleep_start_tex_seq_file;
-extern TexSeqFile g_w_tx_sleep_start_tex_seq_file;
-extern TexSeqFile g_y_tx_sleep_start_tex_seq_file;
-extern TexSeqFile g_tx_damage_start_tex_seq_file;
-extern TexSeqFile g_l_tx_damage_start_tex_seq_file;
-extern TexSeqFile g_w_tx_damage_start_tex_seq_file;
-extern TexSeqFile g_y_tx_damage_start_tex_seq_file;
-extern TexSeqFile g_tx_damage_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_damage_wait_tex_seq_file;
-extern TexSeqFile g_w_tx_damage_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_damage_wait_tex_seq_file;
-extern TexSeqFile g_tx_return_down_tex_seq_file;
-extern TexSeqFile g_l_tx_return_down_tex_seq_file;
-extern TexSeqFile g_w_tx_return_down_tex_seq_file;
-extern TexSeqFile g_y_tx_return_down_tex_seq_file;
-extern TexSeqFile g_tx_sdown_tex_seq_file;
-extern TexSeqFile g_l_tx_sdown_tex_seq_file;
-extern TexSeqFile g_w_tx_sdown_tex_seq_file;
-extern TexSeqFile g_y_tx_sdown_tex_seq_file;
-extern TexSeqFile g_tx_bkdwn_tex_seq_file;
-extern TexSeqFile g_l_tx_bkdwn_tex_seq_file;
-extern TexSeqFile g_w_tx_bkdwn_tex_seq_file;
-extern TexSeqFile g_y_tx_bkdwn_tex_seq_file;
-extern TexSeqFile g_tx_jfdwn_tex_seq_file;
-extern TexSeqFile g_l_tx_jfdwn_tex_seq_file;
-extern TexSeqFile g_w_tx_jfdwn_tex_seq_file;
-extern TexSeqFile g_y_tx_jfdwn_tex_seq_file;
-extern TexSeqFile g_tx_fjpend_tex_seq_file;
-extern TexSeqFile g_l_tx_fjpend_tex_seq_file;
-extern TexSeqFile g_w_tx_fjpend_tex_seq_file;
-extern TexSeqFile g_y_tx_fjpend_tex_seq_file;
-extern TexSeqFile g_tx_wait_tex_seq_file;
-extern AnimFile g_carry_pose_animation_file;
-extern AnimFile g_w_carry_pose_animation_file;
-extern AnimFile g_carry_walk_animation_file;
-extern AnimFile g_carry_wait_animation_file;
-extern AnimFile g_w_carry_wait_animation_file;
-extern AnimFile g_ride_animation_file;
-extern AnimFile g_ride_start_animation_file;
-extern AnimFile g_brake_animation_file;
-extern AnimFile g_brend_animation_file;
-extern AnimFile g_attack1_animation_file;
-extern AnimFile g_attack2_animation_file;
-extern AnimFile g_attack3_animation_file;
-extern AnimFile g_hipsr_animation_file;
-extern AnimFile g_hipat_animation_file;
-extern AnimFile g_hiped_animation_file;
-extern AnimFile g_lost_animation_file;
-extern AnimFile g_run_animation_file;
-extern AnimFile g_l_run_animation_file;
-extern AnimFile g_w_run_animation_file;
-extern AnimFile g_y_run_animation_file;
-extern AnimFile g_sldct_animation_file;
-extern AnimFile g_slip_animation_file;
-extern AnimFile g_sliped_animation_file;
-extern AnimFile g_slpbk_animation_file;
-extern AnimFile g_slpla_animation_file;
-extern AnimFile g_trned_animation_file;
-extern AnimFile g_turn_animation_file;
-extern AnimFile g_wait_animation_file;
-extern AnimFile g_l_wait_animation_file;
-extern AnimFile g_w_wait_animation_file;
-extern AnimFile g_y_wait_animation_file;
-extern AnimFile g_walk_animation_file;
-extern AnimFile g_l_walk_animation_file;
-extern AnimFile g_w_walk_animation_file;
-extern AnimFile g_y_walk_animation_file;
-extern AnimFile g_fly_pose_animation_file;
-extern AnimFile g_jump_to_fly_animation_file;
-extern AnimFile g_roll_jump_animation_file;
-extern AnimFile g_roll_jump_end_animation_file;
-extern AnimFile g_tjmp1_animation_file;
-extern AnimFile g_tjmp2_animation_file;
-extern AnimFile g2_jmp1_animation_file;
-extern AnimFile g2_jmp2_animation_file;
-extern AnimFile g2_jmped_animation_file;
-extern AnimFile g_jmped_animation_file;
-extern AnimFile g_jump_animation_file;
-extern AnimFile g_land_animation_file;
-extern AnimFile g_laend_animation_file;
-extern AnimFile g_roll_animation_file;
-extern AnimFile g_monkey_wait_l_animation_file;
-extern AnimFile g_monkey_wait_r_animation_file;
-extern AnimFile g_monkey_l_to_r_animation_file;
-extern AnimFile g_monkey_r_to_l_animation_file;
-extern AnimFile g_monkey_start_animation_file;
-extern AnimFile g_wall_walk_l_animation_file;
-extern AnimFile g_wall_walk_r_animation_file;
-extern AnimFile g_wall_wait_animation_file;
-extern AnimFile g_spin_jump_animation_file;
-extern AnimFile g_spin_jump_end_animation_file;
-extern AnimFile g_soft_step_animation_file;
-extern AnimFile g_crawl_end_animation_file;
-extern AnimFile g_crawl_animation_file;
-extern AnimFile g_crawl_start_animation_file;
-extern AnimFile g_push_animation_file;
-extern AnimFile g_sliding_kick_end_animation_file;
-extern AnimFile g_sliding_kick_animation_file;
-extern AnimFile g_roll_kick_animation_file;
-extern AnimFile g_sfbdn_animation_file;
-extern AnimFile g_sffdn_animation_file;
-extern AnimFile g_puton_cap_animation_file;
-extern AnimFile g_y_eat_animation_file;
-extern AnimFile g_w_gswing_start_animation_file;
-extern AnimFile g_y_eat_out_animation_file;
-extern AnimFile g_w_gswing_pose_animation_file;
-extern AnimFile g_y_eat_fail_animation_file;
-extern AnimFile g_w_gswing_throw_animation_file;
-extern AnimFile g_y_eat_success_animation_file;
-extern AnimFile g_w_gswing_end_animation_file;
-extern AnimFile g_y_lay_egg_animation_file;
-extern AnimFile g_struggle_animation_file;
-extern AnimFile g_shoot_to_fly_animation_file;
-extern AnimFile g_shoot_animation_file;
-extern AnimFile g_sdrop_leg_animation_file;
-extern AnimFile g_sdrop_leg_wait_animation_file;
-extern AnimFile g_sdrop_leg_end_animation_file;
-extern AnimFile g_sdrop_hip_end_animation_file;
-extern AnimFile g_sdrop_hip_animation_file;
-extern AnimFile g_sdrop_hip_wait_animation_file;
-extern AnimFile g_sdrop_head_end_animation_file;
-extern AnimFile g_sdrop_head_wait_animation_file;
-extern AnimFile g_sdrop_head_animation_file;
-extern AnimFile g_sdrop_wait_animation_file;
-extern AnimFile g_sdrop_walk_animation_file;
-extern AnimFile g_p_koopa_throw_animation_file;
-extern AnimFile g_p_koopa_h_wait_animation_file;
-extern AnimFile g_p_koopa_hold_animation_file;
-extern AnimFile g_fall_sand_animation_file;
-extern AnimFile g_swim_die_animation_file;
-extern AnimFile g_drown_die_animation_file;
-extern AnimFile g_return_star_animation_file;
-extern AnimFile g_n_carry_start_animation_file;
-extern AnimFile g_n_carry_wait_animation_file;
-extern AnimFile g_n_carry_walk_animation_file;
-extern AnimFile g_n_carry_pose_animation_file;
-extern AnimFile g_n_carry_put_animation_file;
-extern AnimFile g_n_carry_lost_animation_file;
-extern AnimFile g_door_push_animation_file;
-extern AnimFile g_door_pull_animation_file;
-extern AnimFile g_h_carry_start_animation_file;
-extern AnimFile g_h_carry_walk_animation_file;
-extern AnimFile g_h_carry_wait_animation_file;
-extern AnimFile g_h_carry_throw_animation_file;
-extern AnimFile g_star_open_animation_file;
-extern AnimFile g_key_open_animation_file;
-extern AnimFile g_key_get_animation_file;
-extern AnimFile g_w_key_get_animation_file;
-extern AnimFile g_cold_wait_start_animation_file;
-extern AnimFile g_cold_wait_animation_file;
-extern AnimFile g_cold_wait_end_animation_file;
-extern AnimFile g_puton_t_cap_animation_file;
-extern AnimFile g_first_change_animation_file;
-extern AnimFile g_l_first_change_animation_file;
-extern AnimFile g_w_first_change_animation_file;
-extern AnimFile g_scale_up_animation_file;
-extern AnimFile g_su_jump_end_animation_file;
-extern AnimFile g_su_jump_animation_file;
-extern AnimFile g_su_walk_end_animation_file;
-extern AnimFile g_su_walk_animation_file;
-extern AnimFile g_su_walk_start_animation_file;
-extern AnimFile g_su_wait_animation_file;
-extern AnimFile g_su_hiped_animation_file;
-extern AnimFile g_su_hipat_animation_file;
-extern AnimFile g_su_hipsr_animation_file;
-extern AnimFile g_su_run_animation_file;
-extern AnimFile g_return_nocap_animation_file;
-extern AnimFile g_swim_animation_file;
-extern AnimFile g_swim_in_animation_file;
-extern AnimFile g_swim_wait_animation_file;
-extern AnimFile g_paddle1_animation_file;
-extern AnimFile g_paddle2_animation_file;
-extern AnimFile g_paddle_end_animation_file;
-extern AnimFile g_swim_star_get_animation_file;
-extern AnimFile g_swim_damage_animation_file;
-extern AnimFile g_swim_attack_animation_file;
-extern AnimFile g_swim_carry_animation_file;
-extern AnimFile g_paddle_carry_animation_file;
-extern AnimFile g_swim_throw_animation_file;
-extern AnimFile g_op_go_animation_file;
-extern AnimFile g_l_op_nod_animation_file;
-extern AnimFile g_w_op_nod_animation_file;
-extern AnimFile g_y_op_lie_to_sit_animation_file;
-extern AnimFile g_op_wait_animation_file;
-extern AnimFile g_y_op_sit_to_stand_animation_file;
-extern AnimFile g_y_op_sit_wait_animation_file;
-extern AnimFile g_l_op_turn_animation_file;
-extern AnimFile g_w_op_turn_animation_file;
-extern AnimFile g_y_op_stand_wait_animation_file;
-extern AnimFile g_l_op_look_wario_animation_file;
-extern AnimFile g_w_op_look_luigi_animation_file;
-extern AnimFile g_w_op_point_animation_file;
-extern AnimFile g_ed_wait_animation_file;
-extern AnimFile g_l_ed_wait_animation_file;
-extern AnimFile g_w_ed_wait_animation_file;
-extern AnimFile g_y_ed_wait_animation_file;
-extern AnimFile g_ed_kiss_wait_animation_file;
-extern AnimFile g_ed_kiss_to_pose_animation_file;
-extern AnimFile g_l_ed_amazed_animation_file;
-extern AnimFile g_w_ed_amazed_wair_animation_file;
-extern AnimFile g_y_ed_shy_wait_animation_file;
-extern AnimFile g_e_down_animation_file;
-extern AnimFile g_shf_die_animation_file;
-extern AnimFile g_s_die_animation_file;
-extern AnimFile g_gas_wait_animation_file;
-extern AnimFile g_gas_die_animation_file;
-extern AnimFile g_fall_die_animation_file;
-extern AnimFile g_lie_end_animation_file;
-extern AnimFile g_l_lie_end_animation_file;
-extern AnimFile g_w_lie_end_animation_file;
-extern AnimFile g_y_lie_end_animation_file;
-extern AnimFile g_lie_wait_animation_file;
-extern AnimFile g_l_lie_wait_animation_file;
-extern AnimFile g_w_lie_wait_animation_file;
-extern AnimFile g_y_lie_wait_animation_file;
-extern AnimFile g_sleep_to_lie_animation_file;
-extern AnimFile g_l_sleep_to_lie_animation_file;
-extern AnimFile g_w_sleep_to_lie_animation_file;
-extern AnimFile g_y_sleep_to_lie_animation_file;
-extern AnimFile g_sleep_end_animation_file;
-extern AnimFile g_l_sleep_end_animation_file;
-extern AnimFile g_w_sleep_end_animation_file;
-extern AnimFile g_y_sleep_end_animation_file;
-extern AnimFile g_sleep_wait_animation_file;
-extern AnimFile g_l_sleep_wait_animation_file;
-extern AnimFile g_w_sleep_wait_animation_file;
-extern AnimFile g_y_sleep_wait_animation_file;
-extern AnimFile g_sleep_start_animation_file;
-extern AnimFile g_l_sleep_start_animation_file;
-extern AnimFile g_w_sleep_start_animation_file;
-extern AnimFile g_y_sleep_start_animation_file;
-extern AnimFile g_damage_start_animation_file;
-extern AnimFile g_damage_wait_animation_file;
-extern AnimFile g_return_down_animation_file;
-extern AnimFile g_e_shock_animation_file;
-extern AnimFile g_sdown_animation_file;
-extern AnimFile g_bkdwn_animation_file;
-extern AnimFile g_shfdn_animation_file;
-extern AnimFile g_jfdwn_animation_file;
-extern AnimFile g_firejmp_animation_file;
-extern AnimFile g_fjpend_animation_file;
-extern AnimFile g_carry_lost_animation_file;
-extern AnimFile g_w_carry_lost_animation_file;
-extern AnimFile g_star_get_animation_file;
-extern AnimFile g_broad_jump_animation_file;
-extern AnimFile g_broad_jump_end_animation_file;
-extern AnimFile g_handstand_jump_animation_file;
-extern AnimFile g_handstand_wait_animation_file;
-extern AnimFile g_handstand_start_animation_file;
-extern AnimFile g_handstand_end_animation_file;
-extern AnimFile g_hang_jump_up_animation_file;
-extern AnimFile g_hang_wait_animation_file;
-extern AnimFile g_hang_start_animation_file;
-extern AnimFile g_hang_up_animation_file;
-extern AnimFile g_tree_climb_animation_file;
-extern AnimFile g_tree_pose_animation_file;
-extern AnimFile g_tree_wait_animation_file;
-extern AnimFile g_tree_start_animation_file;
-extern AnimFile g_wjmp_animation_file;
-extern AnimFile g_wsld_animation_file;
-extern AnimFile g_back_jump_animation_file;
-extern AnimFile g_back_jump_end_animation_file;
-extern AnimFile g_squat_wait_animation_file;
-extern AnimFile g_squat_start_animation_file;
-extern AnimFile g_squat_end_animation_file;
-extern AnimFile g_carry_start_animation_file;
-extern AnimFile g_w_carry_start_animation_file;
-extern AnimFile g_carry_throw_animation_file;
-extern AnimFile g_w_carry_throw_animation_file;
-extern SharedFilePtr* const g_player_tex_seq_files[100] = {
+extern TexPatternFileRef g_tx_ed_kiss_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_wait_tex_seq_file;
+extern TexPatternFileRef g_w_tx_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_wait_tex_seq_file;
+extern TexPatternFileRef g_tx_ed_kiss_to_pose_tex_seq_file;
+extern TexPatternFileRef g_l_tx_ed_amazed_tex_seq_file;
+extern TexPatternFileRef g_w_tx_ed_amazed_tex_seq_file;
+extern TexPatternFileRef g_tx_firejmp_tex_seq_file;
+extern TexPatternFileRef g_l_tx_firejmp_tex_seq_file;
+extern TexPatternFileRef g_w_tx_firejmp_tex_seq_file;
+extern TexPatternFileRef g_y_tx_firejmp_tex_seq_file;
+extern TexPatternFileRef g_tx_gas_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_gas_wait_tex_seq_file;
+extern TexPatternFileRef g_w_tx_gas_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_gas_wait_tex_seq_file;
+extern TexPatternFileRef g_tx_lie_end_tex_seq_file;
+extern TexPatternFileRef g_l_tx_lie_end_tex_seq_file;
+extern TexPatternFileRef g_w_tx_lie_end_tex_seq_file;
+extern TexPatternFileRef g_y_tx_lie_end_tex_seq_file;
+extern TexPatternFileRef g_tx_lie_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_lie_wait_tex_seq_file;
+extern TexPatternFileRef g_w_tx_lie_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_lie_wait_tex_seq_file;
+extern TexPatternFileRef g_tx_sleep_to_lie_tex_seq_file;
+extern TexPatternFileRef g_l_tx_sleep_to_lie_tex_seq_file;
+extern TexPatternFileRef g_w_tx_sleep_to_lie_tex_seq_file;
+extern TexPatternFileRef g_y_tx_sleep_to_lie_tex_seq_file;
+extern TexPatternFileRef g_tx_sleep_end_tex_seq_file;
+extern TexPatternFileRef g_l_tx_sleep_end_tex_seq_file;
+extern TexPatternFileRef g_w_tx_sleep_end_tex_seq_file;
+extern TexPatternFileRef g_y_tx_sleep_end_tex_seq_file;
+extern TexPatternFileRef g_tx_sleep_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_sleep_wait_tex_seq_file;
+extern TexPatternFileRef g_w_tx_sleep_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_sleep_wait_tex_seq_file;
+extern TexPatternFileRef g_tx_sleep_start_tex_seq_file;
+extern TexPatternFileRef g_l_tx_sleep_start_tex_seq_file;
+extern TexPatternFileRef g_w_tx_sleep_start_tex_seq_file;
+extern TexPatternFileRef g_y_tx_sleep_start_tex_seq_file;
+extern TexPatternFileRef g_tx_damage_start_tex_seq_file;
+extern TexPatternFileRef g_l_tx_damage_start_tex_seq_file;
+extern TexPatternFileRef g_w_tx_damage_start_tex_seq_file;
+extern TexPatternFileRef g_y_tx_damage_start_tex_seq_file;
+extern TexPatternFileRef g_tx_damage_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_damage_wait_tex_seq_file;
+extern TexPatternFileRef g_w_tx_damage_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_damage_wait_tex_seq_file;
+extern TexPatternFileRef g_tx_return_down_tex_seq_file;
+extern TexPatternFileRef g_l_tx_return_down_tex_seq_file;
+extern TexPatternFileRef g_w_tx_return_down_tex_seq_file;
+extern TexPatternFileRef g_y_tx_return_down_tex_seq_file;
+extern TexPatternFileRef g_tx_sdown_tex_seq_file;
+extern TexPatternFileRef g_l_tx_sdown_tex_seq_file;
+extern TexPatternFileRef g_w_tx_sdown_tex_seq_file;
+extern TexPatternFileRef g_y_tx_sdown_tex_seq_file;
+extern TexPatternFileRef g_tx_bkdwn_tex_seq_file;
+extern TexPatternFileRef g_l_tx_bkdwn_tex_seq_file;
+extern TexPatternFileRef g_w_tx_bkdwn_tex_seq_file;
+extern TexPatternFileRef g_y_tx_bkdwn_tex_seq_file;
+extern TexPatternFileRef g_tx_jfdwn_tex_seq_file;
+extern TexPatternFileRef g_l_tx_jfdwn_tex_seq_file;
+extern TexPatternFileRef g_w_tx_jfdwn_tex_seq_file;
+extern TexPatternFileRef g_y_tx_jfdwn_tex_seq_file;
+extern TexPatternFileRef g_tx_fjpend_tex_seq_file;
+extern TexPatternFileRef g_l_tx_fjpend_tex_seq_file;
+extern TexPatternFileRef g_w_tx_fjpend_tex_seq_file;
+extern TexPatternFileRef g_y_tx_fjpend_tex_seq_file;
+extern TexPatternFileRef g_tx_wait_tex_seq_file;
+extern AnimationFileRef g_carry_pose_animation_file;
+extern AnimationFileRef g_w_carry_pose_animation_file;
+extern AnimationFileRef g_carry_walk_animation_file;
+extern AnimationFileRef g_carry_wait_animation_file;
+extern AnimationFileRef g_w_carry_wait_animation_file;
+extern AnimationFileRef g_ride_animation_file;
+extern AnimationFileRef g_ride_start_animation_file;
+extern AnimationFileRef g_brake_animation_file;
+extern AnimationFileRef g_brend_animation_file;
+extern AnimationFileRef g_attack1_animation_file;
+extern AnimationFileRef g_attack2_animation_file;
+extern AnimationFileRef g_attack3_animation_file;
+extern AnimationFileRef g_hipsr_animation_file;
+extern AnimationFileRef g_hipat_animation_file;
+extern AnimationFileRef g_hiped_animation_file;
+extern AnimationFileRef g_lost_animation_file;
+extern AnimationFileRef g_run_animation_file;
+extern AnimationFileRef g_l_run_animation_file;
+extern AnimationFileRef g_w_run_animation_file;
+extern AnimationFileRef g_y_run_animation_file;
+extern AnimationFileRef g_sldct_animation_file;
+extern AnimationFileRef g_slip_animation_file;
+extern AnimationFileRef g_sliped_animation_file;
+extern AnimationFileRef g_slpbk_animation_file;
+extern AnimationFileRef g_slpla_animation_file;
+extern AnimationFileRef g_trned_animation_file;
+extern AnimationFileRef g_turn_animation_file;
+extern AnimationFileRef g_wait_animation_file;
+extern AnimationFileRef g_l_wait_animation_file;
+extern AnimationFileRef g_w_wait_animation_file;
+extern AnimationFileRef g_y_wait_animation_file;
+extern AnimationFileRef g_walk_animation_file;
+extern AnimationFileRef g_l_walk_animation_file;
+extern AnimationFileRef g_w_walk_animation_file;
+extern AnimationFileRef g_y_walk_animation_file;
+extern AnimationFileRef g_fly_pose_animation_file;
+extern AnimationFileRef g_jump_to_fly_animation_file;
+extern AnimationFileRef g_roll_jump_animation_file;
+extern AnimationFileRef g_roll_jump_end_animation_file;
+extern AnimationFileRef g_tjmp1_animation_file;
+extern AnimationFileRef g_tjmp2_animation_file;
+extern AnimationFileRef g2_jmp1_animation_file;
+extern AnimationFileRef g2_jmp2_animation_file;
+extern AnimationFileRef g2_jmped_animation_file;
+extern AnimationFileRef g_jmped_animation_file;
+extern AnimationFileRef g_jump_animation_file;
+extern AnimationFileRef g_land_animation_file;
+extern AnimationFileRef g_laend_animation_file;
+extern AnimationFileRef g_roll_animation_file;
+extern AnimationFileRef g_monkey_wait_l_animation_file;
+extern AnimationFileRef g_monkey_wait_r_animation_file;
+extern AnimationFileRef g_monkey_l_to_r_animation_file;
+extern AnimationFileRef g_monkey_r_to_l_animation_file;
+extern AnimationFileRef g_monkey_start_animation_file;
+extern AnimationFileRef g_wall_walk_l_animation_file;
+extern AnimationFileRef g_wall_walk_r_animation_file;
+extern AnimationFileRef g_wall_wait_animation_file;
+extern AnimationFileRef g_spin_jump_animation_file;
+extern AnimationFileRef g_spin_jump_end_animation_file;
+extern AnimationFileRef g_soft_step_animation_file;
+extern AnimationFileRef g_crawl_end_animation_file;
+extern AnimationFileRef g_crawl_animation_file;
+extern AnimationFileRef g_crawl_start_animation_file;
+extern AnimationFileRef g_push_animation_file;
+extern AnimationFileRef g_sliding_kick_end_animation_file;
+extern AnimationFileRef g_sliding_kick_animation_file;
+extern AnimationFileRef g_roll_kick_animation_file;
+extern AnimationFileRef g_sfbdn_animation_file;
+extern AnimationFileRef g_sffdn_animation_file;
+extern AnimationFileRef g_puton_cap_animation_file;
+extern AnimationFileRef g_y_eat_animation_file;
+extern AnimationFileRef g_w_gswing_start_animation_file;
+extern AnimationFileRef g_y_eat_out_animation_file;
+extern AnimationFileRef g_w_gswing_pose_animation_file;
+extern AnimationFileRef g_y_eat_fail_animation_file;
+extern AnimationFileRef g_w_gswing_throw_animation_file;
+extern AnimationFileRef g_y_eat_success_animation_file;
+extern AnimationFileRef g_w_gswing_end_animation_file;
+extern AnimationFileRef g_y_lay_egg_animation_file;
+extern AnimationFileRef g_struggle_animation_file;
+extern AnimationFileRef g_shoot_to_fly_animation_file;
+extern AnimationFileRef g_shoot_animation_file;
+extern AnimationFileRef g_sdrop_leg_animation_file;
+extern AnimationFileRef g_sdrop_leg_wait_animation_file;
+extern AnimationFileRef g_sdrop_leg_end_animation_file;
+extern AnimationFileRef g_sdrop_hip_end_animation_file;
+extern AnimationFileRef g_sdrop_hip_animation_file;
+extern AnimationFileRef g_sdrop_hip_wait_animation_file;
+extern AnimationFileRef g_sdrop_head_end_animation_file;
+extern AnimationFileRef g_sdrop_head_wait_animation_file;
+extern AnimationFileRef g_sdrop_head_animation_file;
+extern AnimationFileRef g_sdrop_wait_animation_file;
+extern AnimationFileRef g_sdrop_walk_animation_file;
+extern AnimationFileRef g_p_koopa_throw_animation_file;
+extern AnimationFileRef g_p_koopa_h_wait_animation_file;
+extern AnimationFileRef g_p_koopa_hold_animation_file;
+extern AnimationFileRef g_fall_sand_animation_file;
+extern AnimationFileRef g_swim_die_animation_file;
+extern AnimationFileRef g_drown_die_animation_file;
+extern AnimationFileRef g_return_star_animation_file;
+extern AnimationFileRef g_n_carry_start_animation_file;
+extern AnimationFileRef g_n_carry_wait_animation_file;
+extern AnimationFileRef g_n_carry_walk_animation_file;
+extern AnimationFileRef g_n_carry_pose_animation_file;
+extern AnimationFileRef g_n_carry_put_animation_file;
+extern AnimationFileRef g_n_carry_lost_animation_file;
+extern AnimationFileRef g_door_push_animation_file;
+extern AnimationFileRef g_door_pull_animation_file;
+extern AnimationFileRef g_h_carry_start_animation_file;
+extern AnimationFileRef g_h_carry_walk_animation_file;
+extern AnimationFileRef g_h_carry_wait_animation_file;
+extern AnimationFileRef g_h_carry_throw_animation_file;
+extern AnimationFileRef g_star_open_animation_file;
+extern AnimationFileRef g_key_open_animation_file;
+extern AnimationFileRef g_key_get_animation_file;
+extern AnimationFileRef g_w_key_get_animation_file;
+extern AnimationFileRef g_cold_wait_start_animation_file;
+extern AnimationFileRef g_cold_wait_animation_file;
+extern AnimationFileRef g_cold_wait_end_animation_file;
+extern AnimationFileRef g_puton_t_cap_animation_file;
+extern AnimationFileRef g_first_change_animation_file;
+extern AnimationFileRef g_l_first_change_animation_file;
+extern AnimationFileRef g_w_first_change_animation_file;
+extern AnimationFileRef g_scale_up_animation_file;
+extern AnimationFileRef g_su_jump_end_animation_file;
+extern AnimationFileRef g_su_jump_animation_file;
+extern AnimationFileRef g_su_walk_end_animation_file;
+extern AnimationFileRef g_su_walk_animation_file;
+extern AnimationFileRef g_su_walk_start_animation_file;
+extern AnimationFileRef g_su_wait_animation_file;
+extern AnimationFileRef g_su_hiped_animation_file;
+extern AnimationFileRef g_su_hipat_animation_file;
+extern AnimationFileRef g_su_hipsr_animation_file;
+extern AnimationFileRef g_su_run_animation_file;
+extern AnimationFileRef g_return_nocap_animation_file;
+extern AnimationFileRef g_swim_animation_file;
+extern AnimationFileRef g_swim_in_animation_file;
+extern AnimationFileRef g_swim_wait_animation_file;
+extern AnimationFileRef g_paddle1_animation_file;
+extern AnimationFileRef g_paddle2_animation_file;
+extern AnimationFileRef g_paddle_end_animation_file;
+extern AnimationFileRef g_swim_star_get_animation_file;
+extern AnimationFileRef g_swim_damage_animation_file;
+extern AnimationFileRef g_swim_attack_animation_file;
+extern AnimationFileRef g_swim_carry_animation_file;
+extern AnimationFileRef g_paddle_carry_animation_file;
+extern AnimationFileRef g_swim_throw_animation_file;
+extern AnimationFileRef g_op_go_animation_file;
+extern AnimationFileRef g_l_op_nod_animation_file;
+extern AnimationFileRef g_w_op_nod_animation_file;
+extern AnimationFileRef g_y_op_lie_to_sit_animation_file;
+extern AnimationFileRef g_op_wait_animation_file;
+extern AnimationFileRef g_y_op_sit_to_stand_animation_file;
+extern AnimationFileRef g_y_op_sit_wait_animation_file;
+extern AnimationFileRef g_l_op_turn_animation_file;
+extern AnimationFileRef g_w_op_turn_animation_file;
+extern AnimationFileRef g_y_op_stand_wait_animation_file;
+extern AnimationFileRef g_l_op_look_wario_animation_file;
+extern AnimationFileRef g_w_op_look_luigi_animation_file;
+extern AnimationFileRef g_w_op_point_animation_file;
+extern AnimationFileRef g_ed_wait_animation_file;
+extern AnimationFileRef g_l_ed_wait_animation_file;
+extern AnimationFileRef g_w_ed_wait_animation_file;
+extern AnimationFileRef g_y_ed_wait_animation_file;
+extern AnimationFileRef g_ed_kiss_wait_animation_file;
+extern AnimationFileRef g_ed_kiss_to_pose_animation_file;
+extern AnimationFileRef g_l_ed_amazed_animation_file;
+extern AnimationFileRef g_w_ed_amazed_wair_animation_file;
+extern AnimationFileRef g_y_ed_shy_wait_animation_file;
+extern AnimationFileRef g_e_down_animation_file;
+extern AnimationFileRef g_shf_die_animation_file;
+extern AnimationFileRef g_s_die_animation_file;
+extern AnimationFileRef g_gas_wait_animation_file;
+extern AnimationFileRef g_gas_die_animation_file;
+extern AnimationFileRef g_fall_die_animation_file;
+extern AnimationFileRef g_lie_end_animation_file;
+extern AnimationFileRef g_l_lie_end_animation_file;
+extern AnimationFileRef g_w_lie_end_animation_file;
+extern AnimationFileRef g_y_lie_end_animation_file;
+extern AnimationFileRef g_lie_wait_animation_file;
+extern AnimationFileRef g_l_lie_wait_animation_file;
+extern AnimationFileRef g_w_lie_wait_animation_file;
+extern AnimationFileRef g_y_lie_wait_animation_file;
+extern AnimationFileRef g_sleep_to_lie_animation_file;
+extern AnimationFileRef g_l_sleep_to_lie_animation_file;
+extern AnimationFileRef g_w_sleep_to_lie_animation_file;
+extern AnimationFileRef g_y_sleep_to_lie_animation_file;
+extern AnimationFileRef g_sleep_end_animation_file;
+extern AnimationFileRef g_l_sleep_end_animation_file;
+extern AnimationFileRef g_w_sleep_end_animation_file;
+extern AnimationFileRef g_y_sleep_end_animation_file;
+extern AnimationFileRef g_sleep_wait_animation_file;
+extern AnimationFileRef g_l_sleep_wait_animation_file;
+extern AnimationFileRef g_w_sleep_wait_animation_file;
+extern AnimationFileRef g_y_sleep_wait_animation_file;
+extern AnimationFileRef g_sleep_start_animation_file;
+extern AnimationFileRef g_l_sleep_start_animation_file;
+extern AnimationFileRef g_w_sleep_start_animation_file;
+extern AnimationFileRef g_y_sleep_start_animation_file;
+extern AnimationFileRef g_damage_start_animation_file;
+extern AnimationFileRef g_damage_wait_animation_file;
+extern AnimationFileRef g_return_down_animation_file;
+extern AnimationFileRef g_e_shock_animation_file;
+extern AnimationFileRef g_sdown_animation_file;
+extern AnimationFileRef g_bkdwn_animation_file;
+extern AnimationFileRef g_shfdn_animation_file;
+extern AnimationFileRef g_jfdwn_animation_file;
+extern AnimationFileRef g_firejmp_animation_file;
+extern AnimationFileRef g_fjpend_animation_file;
+extern AnimationFileRef g_carry_lost_animation_file;
+extern AnimationFileRef g_w_carry_lost_animation_file;
+extern AnimationFileRef g_star_get_animation_file;
+extern AnimationFileRef g_broad_jump_animation_file;
+extern AnimationFileRef g_broad_jump_end_animation_file;
+extern AnimationFileRef g_handstand_jump_animation_file;
+extern AnimationFileRef g_handstand_wait_animation_file;
+extern AnimationFileRef g_handstand_start_animation_file;
+extern AnimationFileRef g_handstand_end_animation_file;
+extern AnimationFileRef g_hang_jump_up_animation_file;
+extern AnimationFileRef g_hang_wait_animation_file;
+extern AnimationFileRef g_hang_start_animation_file;
+extern AnimationFileRef g_hang_up_animation_file;
+extern AnimationFileRef g_tree_climb_animation_file;
+extern AnimationFileRef g_tree_pose_animation_file;
+extern AnimationFileRef g_tree_wait_animation_file;
+extern AnimationFileRef g_tree_start_animation_file;
+extern AnimationFileRef g_wjmp_animation_file;
+extern AnimationFileRef g_wsld_animation_file;
+extern AnimationFileRef g_back_jump_animation_file;
+extern AnimationFileRef g_back_jump_end_animation_file;
+extern AnimationFileRef g_squat_wait_animation_file;
+extern AnimationFileRef g_squat_start_animation_file;
+extern AnimationFileRef g_squat_end_animation_file;
+extern AnimationFileRef g_carry_start_animation_file;
+extern AnimationFileRef g_w_carry_start_animation_file;
+extern AnimationFileRef g_carry_throw_animation_file;
+extern AnimationFileRef g_w_carry_throw_animation_file;
+extern SharedFileRef* const g_player_tex_seq_files[100] = {
     &g_tx_ed_kiss_wait_tex_seq_file,   &g_l_tx_wait_tex_seq_file,          &g_w_tx_wait_tex_seq_file,
     &g_y_tx_wait_tex_seq_file,         &g_tx_ed_kiss_to_pose_tex_seq_file, &g_l_tx_ed_amazed_tex_seq_file,
     &g_w_tx_ed_amazed_tex_seq_file,    &g_y_tx_wait_tex_seq_file,          &g_tx_firejmp_tex_seq_file,
@@ -483,7 +483,7 @@ extern SharedFilePtr* const g_player_tex_seq_files[100] = {
     &g_tx_wait_tex_seq_file,           &g_l_tx_wait_tex_seq_file,          &g_w_tx_wait_tex_seq_file,
     &g_y_tx_wait_tex_seq_file
 };
-extern AnimFile* const g_player_anim_files_part2[540] = { &g_carry_pose_animation_file,
+extern AnimationFileRef* const g_player_anim_files_part2[540] = { &g_carry_pose_animation_file,
                                                           &g_carry_pose_animation_file,
                                                           &g_w_carry_pose_animation_file,
                                                           &g_carry_pose_animation_file,
@@ -1109,11 +1109,11 @@ static inline int is_being_eaten(dActor_c* actor)
 
 VecFx32 s_endless_stairs_offset = { 0, -0xcd000, 0x19a000 };
 extern "C" {
-extern ModelFile g_luigi_cap_model_file;
-extern ModelFile g_number_model_file;
-extern ModelFile g_wario_cap_model_file;
-extern ModelFile g_abuku_model_file;
-extern ModelFile g_mario_cap_model_file;
+extern ModelFileRef g_luigi_cap_model_file;
+extern ModelFileRef g_number_model_file;
+extern ModelFileRef g_wario_cap_model_file;
+extern ModelFileRef g_abuku_model_file;
+extern ModelFileRef g_mario_cap_model_file;
 extern int s_body_clsn_offset[];
 extern int g_mirror_luigi_fade_dither;
 extern int g_mirror_luigi_fade;
@@ -1398,8 +1398,8 @@ extern int slope_is_steep(unsigned int sel, int r1);
 #define QUICKSAND_RUN_TIMER_FRAMES             30
 #define WATER_RUN_TIMER_FAST_FRAMES            60
 #define WATER_RUN_TIMER_SLOW_FRAMES            30
-#define SPLINE_NUM_CONTROL_POINTS              4
-#define SPLINE_SPEED_DIVISOR                   1000
+#define spl_ine_num_control_points              4
+#define spl_ine_speed_divisor                   1000
 #define JUMBO_STAR_DUST_FRAME_A                0x6d
 #define JUMBO_STAR_DUST_FRAME_B                0x8d
 #define JUMBO_STAR_VOICE_FRAME_A               0x77
@@ -1745,7 +1745,7 @@ extern const unsigned int s_sign_anims[4] = {
     PLAYER_ANIM_SQUAT_START,
     PLAYER_ANIM_CRAWL_START,
 };
-extern SharedFilePtr* const g_player_anim_files[196] = { &g_ed_kiss_wait_animation_file,
+extern SharedFileRef* const g_player_anim_files[196] = { &g_ed_kiss_wait_animation_file,
                                                          &g_ed_kiss_wait_animation_file,
                                                          &g_ed_kiss_wait_animation_file,
                                                          &g_ed_kiss_wait_animation_file,
@@ -1942,85 +1942,85 @@ extern SharedFilePtr* const g_player_anim_files[196] = { &g_ed_kiss_wait_animati
                                                          &g_w_carry_throw_animation_file,
                                                          &g_carry_throw_animation_file };
 extern unsigned int s_script_commands_ready;
-extern TexSeqFile g_tx_sdown_tex_seq_file;
-extern TexSeqFile g_tx_lie_wait_tex_seq_file;
-extern TexSeqFile g_tx_sleep_start_tex_seq_file;
-extern TexSeqFile g_tx_sleep_wait_tex_seq_file;
-extern TexSeqFile g_tx_jfdwn_tex_seq_file;
-extern TexSeqFile g_y_tx_sleep_to_lie_tex_seq_file;
-extern TexSeqFile g_tx_ed_kiss_to_pose_tex_seq_file;
-extern TexSeqFile g_tx_firejmp_tex_seq_file;
-extern TexSeqFile g_l_tx_return_down_tex_seq_file;
-extern TexSeqFile g_y_tx_sdown_tex_seq_file;
-extern TexSeqFile g_y_tx_bkdwn_tex_seq_file;
-extern TexSeqFile g_w_tx_return_down_tex_seq_file;
-extern TexSeqFile g_w_tx_sleep_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_firejmp_tex_seq_file;
-extern TexSeqFile g_y_tx_jfdwn_tex_seq_file;
-extern TexSeqFile g_y_tx_sleep_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_wait_tex_seq_file;
-extern TexSeqFile g_tx_damage_wait_tex_seq_file;
-extern TexSeqFile g_tx_ed_kiss_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_lie_end_tex_seq_file;
-extern TexSeqFile g_tx_fjpend_tex_seq_file;
-extern TexSeqFile g_tx_return_down_tex_seq_file;
-extern AnimFile g_wing_flutter_animation_file;
-extern TexSeqFile g_tx_sleep_end_tex_seq_file;
-extern TexSeqFile g_tx_sleep_to_lie_tex_seq_file;
-extern AnimFile g_w_carry_pose_animation_file;
-extern TexSeqFile g_tx_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_bkdwn_tex_seq_file;
-extern TexSeqFile g_l_tx_damage_wait_tex_seq_file;
-extern AnimFile g_n_carry_pose_animation_file;
-extern TexSeqFile g_l_tx_sleep_end_tex_seq_file;
-extern TexSeqFile g_w_tx_sleep_to_lie_tex_seq_file;
-extern TexSeqFile g_w_tx_jfdwn_tex_seq_file;
-extern TexSeqFile g_w_tx_damage_wait_tex_seq_file;
-extern TexSeqFile g_w_tx_firejmp_tex_seq_file;
-extern TexSeqFile g_w_tx_fjpend_tex_seq_file;
-extern TexSeqFile g_w_tx_lie_wait_tex_seq_file;
-extern TexSeqFile g_w_tx_sleep_end_tex_seq_file;
-extern AnimFile g_y_head_eat_fail_animation_file;
-extern TexSeqFile g_y_tx_damage_start_tex_seq_file;
-extern ModelFile g_b_mario_all_model_file;
-extern TexSeqFile g_y_tx_gas_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_return_down_tex_seq_file;
-extern TexSeqFile g_y_tx_sleep_end_tex_seq_file;
-extern TexSeqFile g_tx_bkdwn_tex_seq_file;
-extern ModelFile g_wario_metal_model_file;
-extern TexSeqFile g_tx_damage_start_tex_seq_file;
-extern AnimFile g_carry_pose_animation_file;
-extern ModelFile g_wing_model_file;
-extern TexSeqFile g_tx_gas_wait_tex_seq_file;
-extern TexSeqFile g_tx_lie_end_tex_seq_file;
-extern TexSeqFile g_l_tx_firejmp_tex_seq_file;
-extern TexSeqFile g_l_tx_bodytrans_tex_seq_file;
-extern TexSeqFile g_l_tx_damage_start_tex_seq_file;
-extern TexSeqFile g_l_tx_lie_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_ed_amazed_tex_seq_file;
-extern TexSeqFile g_l_tx_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_fjpend_tex_seq_file;
-extern TexSeqFile g_l_tx_sdown_tex_seq_file;
-extern TexSeqFile g_w_tx_damage_start_tex_seq_file;
-extern TexSeqFile g_l_tx_gas_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_sleep_to_lie_tex_seq_file;
-extern TexSeqFile g_l_tx_jfdwn_tex_seq_file;
-extern TexSeqFile g_w_tx_bkdwn_tex_seq_file;
-extern TexSeqFile g_w_tx_ed_amazed_tex_seq_file;
-extern TexSeqFile g_w_tx_gas_wait_tex_seq_file;
-extern TexSeqFile g_w_tx_lie_end_tex_seq_file;
-extern TexSeqFile g_w_tx_sdown_tex_seq_file;
-extern TexSeqFile g_w_tx_sleep_start_tex_seq_file;
-extern AnimFile g_y_head_eat_success_animation_file;
-extern TexSeqFile g_w_tx_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_damage_wait_tex_seq_file;
-extern TexSeqFile g_l_tx_headtrans_tex_seq_file;
-extern TexSeqFile g_y_tx_lie_end_tex_seq_file;
-extern TexSeqFile g_y_tx_lie_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_sleep_start_tex_seq_file;
-extern TexSeqFile g_l_tx_sleep_start_tex_seq_file;
-extern TexSeqFile g_l_tx_sleep_wait_tex_seq_file;
-extern TexSeqFile g_y_tx_fjpend_tex_seq_file;
+extern TexPatternFileRef g_tx_sdown_tex_seq_file;
+extern TexPatternFileRef g_tx_lie_wait_tex_seq_file;
+extern TexPatternFileRef g_tx_sleep_start_tex_seq_file;
+extern TexPatternFileRef g_tx_sleep_wait_tex_seq_file;
+extern TexPatternFileRef g_tx_jfdwn_tex_seq_file;
+extern TexPatternFileRef g_y_tx_sleep_to_lie_tex_seq_file;
+extern TexPatternFileRef g_tx_ed_kiss_to_pose_tex_seq_file;
+extern TexPatternFileRef g_tx_firejmp_tex_seq_file;
+extern TexPatternFileRef g_l_tx_return_down_tex_seq_file;
+extern TexPatternFileRef g_y_tx_sdown_tex_seq_file;
+extern TexPatternFileRef g_y_tx_bkdwn_tex_seq_file;
+extern TexPatternFileRef g_w_tx_return_down_tex_seq_file;
+extern TexPatternFileRef g_w_tx_sleep_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_firejmp_tex_seq_file;
+extern TexPatternFileRef g_y_tx_jfdwn_tex_seq_file;
+extern TexPatternFileRef g_y_tx_sleep_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_wait_tex_seq_file;
+extern TexPatternFileRef g_tx_damage_wait_tex_seq_file;
+extern TexPatternFileRef g_tx_ed_kiss_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_lie_end_tex_seq_file;
+extern TexPatternFileRef g_tx_fjpend_tex_seq_file;
+extern TexPatternFileRef g_tx_return_down_tex_seq_file;
+extern AnimationFileRef g_wing_flutter_animation_file;
+extern TexPatternFileRef g_tx_sleep_end_tex_seq_file;
+extern TexPatternFileRef g_tx_sleep_to_lie_tex_seq_file;
+extern AnimationFileRef g_w_carry_pose_animation_file;
+extern TexPatternFileRef g_tx_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_bkdwn_tex_seq_file;
+extern TexPatternFileRef g_l_tx_damage_wait_tex_seq_file;
+extern AnimationFileRef g_n_carry_pose_animation_file;
+extern TexPatternFileRef g_l_tx_sleep_end_tex_seq_file;
+extern TexPatternFileRef g_w_tx_sleep_to_lie_tex_seq_file;
+extern TexPatternFileRef g_w_tx_jfdwn_tex_seq_file;
+extern TexPatternFileRef g_w_tx_damage_wait_tex_seq_file;
+extern TexPatternFileRef g_w_tx_firejmp_tex_seq_file;
+extern TexPatternFileRef g_w_tx_fjpend_tex_seq_file;
+extern TexPatternFileRef g_w_tx_lie_wait_tex_seq_file;
+extern TexPatternFileRef g_w_tx_sleep_end_tex_seq_file;
+extern AnimationFileRef g_y_head_eat_fail_animation_file;
+extern TexPatternFileRef g_y_tx_damage_start_tex_seq_file;
+extern ModelFileRef g_b_mario_all_model_file;
+extern TexPatternFileRef g_y_tx_gas_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_return_down_tex_seq_file;
+extern TexPatternFileRef g_y_tx_sleep_end_tex_seq_file;
+extern TexPatternFileRef g_tx_bkdwn_tex_seq_file;
+extern ModelFileRef g_wario_metal_model_file;
+extern TexPatternFileRef g_tx_damage_start_tex_seq_file;
+extern AnimationFileRef g_carry_pose_animation_file;
+extern ModelFileRef g_wing_model_file;
+extern TexPatternFileRef g_tx_gas_wait_tex_seq_file;
+extern TexPatternFileRef g_tx_lie_end_tex_seq_file;
+extern TexPatternFileRef g_l_tx_firejmp_tex_seq_file;
+extern TexPatternFileRef g_l_tx_bodytrans_tex_seq_file;
+extern TexPatternFileRef g_l_tx_damage_start_tex_seq_file;
+extern TexPatternFileRef g_l_tx_lie_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_ed_amazed_tex_seq_file;
+extern TexPatternFileRef g_l_tx_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_fjpend_tex_seq_file;
+extern TexPatternFileRef g_l_tx_sdown_tex_seq_file;
+extern TexPatternFileRef g_w_tx_damage_start_tex_seq_file;
+extern TexPatternFileRef g_l_tx_gas_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_sleep_to_lie_tex_seq_file;
+extern TexPatternFileRef g_l_tx_jfdwn_tex_seq_file;
+extern TexPatternFileRef g_w_tx_bkdwn_tex_seq_file;
+extern TexPatternFileRef g_w_tx_ed_amazed_tex_seq_file;
+extern TexPatternFileRef g_w_tx_gas_wait_tex_seq_file;
+extern TexPatternFileRef g_w_tx_lie_end_tex_seq_file;
+extern TexPatternFileRef g_w_tx_sdown_tex_seq_file;
+extern TexPatternFileRef g_w_tx_sleep_start_tex_seq_file;
+extern AnimationFileRef g_y_head_eat_success_animation_file;
+extern TexPatternFileRef g_w_tx_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_damage_wait_tex_seq_file;
+extern TexPatternFileRef g_l_tx_headtrans_tex_seq_file;
+extern TexPatternFileRef g_y_tx_lie_end_tex_seq_file;
+extern TexPatternFileRef g_y_tx_lie_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_sleep_start_tex_seq_file;
+extern TexPatternFileRef g_l_tx_sleep_start_tex_seq_file;
+extern TexPatternFileRef g_l_tx_sleep_wait_tex_seq_file;
+extern TexPatternFileRef g_y_tx_fjpend_tex_seq_file;
 }
 
 extern int slope_get_slide_loss_factor(int sel);
@@ -2037,11 +2037,11 @@ extern u8 g_show_touch_screen_arrows;
 }
 
 extern void load_level(int level_id, u32 entrance_id, int star_id, u32 arg3, s8 return_state);
-extern u8 NumStars(void);
+extern u8 count_stars(void);
 
 extern int slope_get_slide_accel(int sel);
 extern "C" {
-extern int AngleDiff(int a, int b);
+extern int angle_delta(int a, int b);
 extern struct S18A g_controller_inputs_ny[];
 extern void set_fire_breath_attack_clsn(daPly_c* player);
 extern void player_rotate_toon_table(void* unused);
@@ -2052,7 +2052,7 @@ extern unsigned char g_vs_countdown_number;
 extern int g_water_height;
 }
 
-extern void d_bg_ch_actr_set_actor_pos(dBgCh_Actr*, const Vector3*);
+extern void d_bg_ch_actr_set_actor_pos(dBgCh_Actr*, const FxVec3*);
 extern "C" {
 extern u8 g_meter_shown_health;
 extern unsigned char g_show_race_timer;
@@ -2062,11 +2062,11 @@ extern daPly_c* g_players[];
 }
 
 extern int
-play_char_voice_long(unsigned int p0, unsigned int p1, unsigned int p2, const Vector3* p3, short p4);
+play_char_voice_long(unsigned int p0, unsigned int p1, unsigned int p2, const FxVec3* p3, short p4);
 extern "C" {
-extern ModelFile g_big1_up_number_model_file;
-extern void matrix4_x3_apply_in_place_to_translation(union Matrix4x3* m_f, fx32 x, fx32 y, fx32 z);
-extern void matrix4_x3_apply_in_place_to_rotation_xyz_ext(Matrix4x3* m, int x, int y, int z);
+extern ModelFileRef g_big1_up_number_model_file;
+extern void matrix4_x3_apply_in_place_to_translation(union Mat4x3* m_f, fx32 x, fx32 y, fx32 z);
+extern void matrix4_x3_apply_in_place_to_rotation_xyz_ext(Mat4x3* m, int x, int y, int z);
 extern s8 g_return_sublevel;
 }
 
@@ -2076,8 +2076,8 @@ extern int sound_load_group_above_voices(void* x);
 class dFdColor_c;
 extern dFdColor_c g_scene_color_fader;
 
-namespace Sound {
-void play_bank0(unsigned int, const Vector3&);
+namespace Audio {
+void play_bank0(unsigned int, const FxVec3&);
 }
 
 struct CameraRaw;
@@ -2086,7 +2086,7 @@ struct Entry18 {
     s16 val;
     char _pad[0x16];
 };
-extern EndingFlyPoint g_jumbo_star_keyframes[];
+extern EndingFlightPoint g_jumbo_star_keyframes[];
 struct ObjTeleport {
     s16 x, y, z;
     u16 param;
@@ -2112,82 +2112,82 @@ struct S18B2 {
 typedef int (daPly_c::*script_command)(unsigned char*, int, int);
 
 extern "C" {
-extern daPly_c::State st_ledge_hang;
-extern daPly_c::State st_ledge_grab;
-extern daPly_c::State st_ceiling_grate;
-extern daPly_c::State st_yoshi_power;
-extern daPly_c::State st_swallow;
-extern daPly_c::State st_in_yoshi_mouth;
-extern daPly_c::State st_small_launch_up;
-extern daPly_c::State st_hurt;
-extern daPly_c::State st_hurt_water;
-extern daPly_c::State st_electrocute;
-extern daPly_c::State st_burn_fire;
-extern daPly_c::State st_burn_lava;
-extern daPly_c::State st_dead_hit;
-extern daPly_c::State st_dead_pit;
-extern daPly_c::State st_walk;
-extern daPly_c::State st_grabbed;
-extern daPly_c::State st_turn_around;
-extern daPly_c::State st_jump;
-extern daPly_c::State st_fall;
-extern daPly_c::State st_thrown;
-extern daPly_c::State st_side_flip;
-extern daPly_c::State st_slide_kick_recover;
-extern daPly_c::State st_fly;
-extern daPly_c::State st_no_control;
-extern daPly_c::State st_debug_fly;
-extern daPly_c::State st_wind_carry;
-extern daPly_c::State st_balloon;
-extern daPly_c::State st_teleport;
-extern daPly_c::State st_tornado_spin;
-extern daPly_c::State st_cannon;
-extern daPly_c::State st_squish;
-extern daPly_c::State st_shell;
-extern daPly_c::State st_stomach_slide;
-extern daPly_c::State st_butt_slide;
-extern daPly_c::State st_dizzy_stars;
-extern daPly_c::State st_hold_light;
-extern daPly_c::State st_bonk;
-extern daPly_c::State st_hold_heavy;
-extern daPly_c::State st_wall_slide;
-extern daPly_c::State st_bowser_earthquake;
-extern daPly_c::State st_wall_jump;
-extern daPly_c::State st_slope_jump;
-extern daPly_c::State st_stuck_in_ground;
-extern daPly_c::State st_land;
-extern daPly_c::State st_on_wall;
-extern daPly_c::State st_spin;
-extern daPly_c::State st_talk;
-extern daPly_c::State st_crazed_crate;
-extern daPly_c::State st_wait_quicksand;
-extern daPly_c::State st_level_enter;
-extern daPly_c::State st_jump_quicksand;
-extern daPly_c::State st_crouch;
-extern daPly_c::State st_respawn;
-extern daPly_c::State st_crawl;
-extern daPly_c::State st_back_flip;
-extern daPly_c::State st_opening_wake_up;
-extern daPly_c::State st_long_jump;
-extern daPly_c::State st_punch_kick;
-extern daPly_c::State st_ending_fly;
-extern daPly_c::State st_ground_pound;
-extern daPly_c::State st_dive;
-extern daPly_c::State st_throw;
-extern daPly_c::State st_grab_bowser_tail;
-extern daPly_c::State st_swing_player;
-extern daPly_c::State st_sweep_kick;
-extern daPly_c::State st_slide_kick;
-extern daPly_c::State st_camera_zoom;
-extern daPly_c::State st_null;
-extern daPly_c::State st_swim;
-extern daPly_c::State st_water_jump;
-extern daPly_c::State st_metal_water_ground;
-extern daPly_c::State st_metal_water_water;
-extern daPly_c::State st_climb;
-extern daPly_c::State st_headstand;
-extern daPly_c::State st_climb_jump;
-extern daPly_c::State st_headstand_jump;
+extern daPly_c::MachineState st_ledge_hang;
+extern daPly_c::MachineState st_ledge_grab;
+extern daPly_c::MachineState st_ceiling_grate;
+extern daPly_c::MachineState st_yoshi_power;
+extern daPly_c::MachineState st_swallow;
+extern daPly_c::MachineState st_in_yoshi_mouth;
+extern daPly_c::MachineState st_small_launch_up;
+extern daPly_c::MachineState st_hurt;
+extern daPly_c::MachineState st_hurt_water;
+extern daPly_c::MachineState st_electrocute;
+extern daPly_c::MachineState st_burn_fire;
+extern daPly_c::MachineState st_burn_lava;
+extern daPly_c::MachineState st_dead_hit;
+extern daPly_c::MachineState st_dead_pit;
+extern daPly_c::MachineState st_walk;
+extern daPly_c::MachineState st_grabbed;
+extern daPly_c::MachineState st_turn_around;
+extern daPly_c::MachineState st_jump;
+extern daPly_c::MachineState st_fall;
+extern daPly_c::MachineState st_thrown;
+extern daPly_c::MachineState st_side_flip;
+extern daPly_c::MachineState st_slide_kick_recover;
+extern daPly_c::MachineState st_fly;
+extern daPly_c::MachineState st_no_control;
+extern daPly_c::MachineState st_debug_fly;
+extern daPly_c::MachineState st_wind_carry;
+extern daPly_c::MachineState st_balloon;
+extern daPly_c::MachineState st_teleport;
+extern daPly_c::MachineState st_tornado_spin;
+extern daPly_c::MachineState st_cannon;
+extern daPly_c::MachineState st_squish;
+extern daPly_c::MachineState st_shell;
+extern daPly_c::MachineState st_stomach_slide;
+extern daPly_c::MachineState st_butt_slide;
+extern daPly_c::MachineState st_dizzy_stars;
+extern daPly_c::MachineState st_hold_light;
+extern daPly_c::MachineState st_bonk;
+extern daPly_c::MachineState st_hold_heavy;
+extern daPly_c::MachineState st_wall_slide;
+extern daPly_c::MachineState st_bowser_earthquake;
+extern daPly_c::MachineState st_wall_jump;
+extern daPly_c::MachineState st_slope_jump;
+extern daPly_c::MachineState st_stuck_in_ground;
+extern daPly_c::MachineState st_land;
+extern daPly_c::MachineState st_on_wall;
+extern daPly_c::MachineState st_spin;
+extern daPly_c::MachineState st_talk;
+extern daPly_c::MachineState st_crazed_crate;
+extern daPly_c::MachineState st_wait_quicksand;
+extern daPly_c::MachineState st_level_enter;
+extern daPly_c::MachineState st_jump_quicksand;
+extern daPly_c::MachineState st_crouch;
+extern daPly_c::MachineState st_respawn;
+extern daPly_c::MachineState st_crawl;
+extern daPly_c::MachineState st_back_flip;
+extern daPly_c::MachineState st_opening_wake_up;
+extern daPly_c::MachineState st_long_jump;
+extern daPly_c::MachineState st_punch_kick;
+extern daPly_c::MachineState st_ending_fly;
+extern daPly_c::MachineState st_ground_pound;
+extern daPly_c::MachineState st_dive;
+extern daPly_c::MachineState st_throw;
+extern daPly_c::MachineState st_grab_bowser_tail;
+extern daPly_c::MachineState st_swing_player;
+extern daPly_c::MachineState st_sweep_kick;
+extern daPly_c::MachineState st_slide_kick;
+extern daPly_c::MachineState st_camera_zoom;
+extern daPly_c::MachineState st_null;
+extern daPly_c::MachineState st_swim;
+extern daPly_c::MachineState st_water_jump;
+extern daPly_c::MachineState st_metal_water_ground;
+extern daPly_c::MachineState st_metal_water_water;
+extern daPly_c::MachineState st_climb;
+extern daPly_c::MachineState st_headstand;
+extern daPly_c::MachineState st_climb_jump;
+extern daPly_c::MachineState st_headstand_jump;
 extern script_command pmf_player_set_actor_flags_command;
 extern script_command pmf_player_set_walk_speed;
 extern script_command pmf_player_play_bank3_sound;
@@ -2223,7 +2223,7 @@ int daPly_c::turn_to_angle(unsigned char* params, int beginFrame, int end_frame)
 
     if (beginFrame == g_kuppa_script_frame) {
         int dt = end_frame - beginFrame;
-        this->m_angle_y_speed = (short)AngleDiff(this->m_angle.y, read_unaligned_short(params)) / dt;
+        this->m_angle_y_speed = (short)angle_delta(this->m_angle.y, read_unaligned_short(params)) / dt;
         this->m_state_work = (u8)dt;
         this->m_anim_script_id = ANIM_SCRIPT_NONE;
         this->m_anim_script_step = 0;
@@ -2250,8 +2250,8 @@ struct P2 {
     void* w[2];
 };
 extern "C" {
-extern AnimFile g_y_head_eat_fail_animation_file;
-extern AnimFile g_y_head_eat_success_animation_file;
+extern AnimationFileRef g_y_head_eat_fail_animation_file;
+extern AnimationFileRef g_y_head_eat_success_animation_file;
 }
 
 struct P2 s_tongue_end_head_anims
@@ -2262,11 +2262,11 @@ anim_script_step s_anim_script_ed_wait[1] = { { PLAYER_ANIM_ED_WAIT, PLAYER_ANIM
 
 struct P2 s_tongue_end_anims = { { (void*)PLAYER_ANIM_Y_EAT_FAIL, (void*)PLAYER_ANIM_Y_EAT_SUCCESS } };
 
-struct ColorRamp {
+struct blend_color_ramp {
     unsigned short base[32];
     unsigned short blended[32];
 
-    ColorRamp();
+    blend_color_ramp();
 };
 
 extern "C" void player_start_collect(daPly_c*);
@@ -2294,18 +2294,18 @@ void player_update_luigi_scuttle(daPly_c*);
 PlayerFreePmf pmf_player_update_luigi_scuttle = { player_update_luigi_scuttle };
 anim_script_step s_anim_script_ed_wave[] = { { PLAYER_ANIM_ED_WAVE, PLAYER_ANIM_FLAG_LOOP } };
 
-extern ModelFile g_mario_model_file;
-extern ModelFile g_luigi_model_file;
-extern ModelFile g_wario_model_file;
-extern ModelFile g_yoshi_model_file;
-extern ModelFile g_mario_head_cap_model_file;
-extern ModelFile g_luigi_head_cap_model_file;
-extern ModelFile g_wario_head_cap_model_file;
-extern ModelFile g_yoshi_head_model_file;
-extern ModelFile g_mario_head_nocap_model_file;
-extern ModelFile g_luigi_head_nocap_model_file;
-extern ModelFile g_wario_head_nocap_model_file;
-extern ModelFile g_yoshi_head_fill_model_file;
+extern ModelFileRef g_mario_model_file;
+extern ModelFileRef g_luigi_model_file;
+extern ModelFileRef g_wario_model_file;
+extern ModelFileRef g_yoshi_model_file;
+extern ModelFileRef g_mario_head_cap_model_file;
+extern ModelFileRef g_luigi_head_cap_model_file;
+extern ModelFileRef g_wario_head_cap_model_file;
+extern ModelFileRef g_yoshi_head_model_file;
+extern ModelFileRef g_mario_head_nocap_model_file;
+extern ModelFileRef g_luigi_head_nocap_model_file;
+extern ModelFileRef g_wario_head_nocap_model_file;
+extern ModelFileRef g_yoshi_head_fill_model_file;
 
 int s_jump_combo_speeds[3] = { 0x2a000, 0x34000, 0x45000 };
 int s_jump_combo_anims[3] = { PLAYER_ANIM_JUMP, PLAYER_ANIM_2JMP1, PLAYER_ANIM_ROLL_JUMP };
@@ -2352,19 +2352,19 @@ anim_script_step s_anim_script_ed_kiss_to_pose[2] = {
     { PLAYER_ANIM_ED_KISS_TO_POSE, PLAYER_ANIM_FLAG_ONCE },
     { 0, 0 },
 };
-SharedFilePtr* s_body_model_files[4] = {
+SharedFileRef* s_body_model_files[4] = {
     &g_mario_model_file,
     &g_luigi_model_file,
     &g_wario_model_file,
     &g_yoshi_model_file,
 };
-SharedFilePtr* s_head_cap_model_files[4] = {
+SharedFileRef* s_head_cap_model_files[4] = {
     &g_mario_head_cap_model_file,
     &g_luigi_head_cap_model_file,
     &g_wario_head_cap_model_file,
     &g_yoshi_head_model_file,
 };
-SharedFilePtr* s_head_no_cap_model_files[4] = {
+SharedFileRef* s_head_no_cap_model_files[4] = {
     &g_mario_head_nocap_model_file,
     &g_luigi_head_nocap_model_file,
     &g_wario_head_nocap_model_file,
@@ -2452,10 +2452,10 @@ void daPly_c::update_anim_script()
             id = this->get_body_model_id(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
             anim = &static_cast<dExtFrameCtrl_c&>(*this->m_models.m_body_models[id]);
             if (anim->will_hit_frame(ANIM_ED_KISS_THROW_FRAME)) {
-                Vector3 ptcl_pos(this->m_pos.x, this->m_pos.y + FX32_CONST(80), this->m_pos.z);
-                Particle::System::new_simple(PTCL_ED_KISS_THROW, ptcl_pos.x, ptcl_pos.y, ptcl_pos.z);
+                FxVec3 ptcl_pos(this->m_pos.x, this->m_pos.y + FX32_CONST(80), this->m_pos.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_ED_KISS_THROW, ptcl_pos.x, ptcl_pos.y, ptcl_pos.z);
 
-                Sound::play_char_voice(this->m_character, NCS_SE_VO_KP_THROW_1, this->m_cam_space_pos);
+                Audio::play_char_voice(this->m_character, NCS_SE_VO_KP_THROW_1, this->m_cam_space_pos);
             }
         }
     }
@@ -2472,8 +2472,8 @@ void daPly_c::update_anim_script()
         }
         if (cur.w[0] == PLAYER_ANIM_ED_PUTUP_WAIT) {
         particle:
-            Vector3 ptcl_pos(this->m_pos.x, this->m_pos.y + FX32_CONST(75), this->m_pos.z);
-            this->m_particle1 = Particle::System::New(
+            FxVec3 ptcl_pos(this->m_pos.x, this->m_pos.y + FX32_CONST(75), this->m_pos.z);
+            this->m_particle1 = ParticleFx::EffectSystem::New(
                     this->m_particle1, PTCL_ED_PUTUP_WAIT, ptcl_pos.x, ptcl_pos.y, ptcl_pos.z, 0, 0
             );
         }
@@ -2536,18 +2536,18 @@ void daPly_c::change_anim_script(unsigned int state2_value)
             flag = MARIO_CAP_KIND_ED_KISS_TO_POSE;
             break;
         case ANIM_SCRIPT_ED_WAIT:
-            if (!this->is_state(daPly_c::ST_WAIT)) {
-                this->change_state(daPly_c::ST_WAIT);
+            if (!this->is_state(daPly_c::s_state_wait)) {
+                this->change_state(daPly_c::s_state_wait);
             }
             break;
         case ANIM_SCRIPT_ED_FLY_START:
             this->m_root_motion_mode = ROOT_MOTION_HORZ_LATCH;
             break;
         case ANIM_SCRIPT_OP_GO:
-            Sound::play_bank0(NCS_SE_PT_OP_LETSGO_M, m_cam_space_pos);
+            Audio::play_bank0(NCS_SE_PT_OP_LETSGO_M, m_cam_space_pos);
             break;
         case ANIM_SCRIPT_OP_POINT:
-            Sound::play_bank0(NCS_SE_PT_OP_CASTLE_W, m_cam_space_pos);
+            Audio::play_bank0(NCS_SE_PT_OP_CASTLE_W, m_cam_space_pos);
             break;
         default:
             break;
@@ -2581,7 +2581,7 @@ int daPly_c::set_anim_script(unsigned char* params, int beginFrame, int end_fram
 
 int daPly_c::knock_away(unsigned char* params, int beginFrame, int end_frame)
 {
-    Vector3 out1, off1, out2, off2, v;
+    FxVec3 out1, off1, out2, off2, v;
     this->m_angle.y = read_unaligned_short(params);
     off1.x = 0;
     off1.y = 0;
@@ -2600,8 +2600,8 @@ int daPly_c::knock_away(unsigned char* params, int beginFrame, int end_frame)
         off2.y = FX32_CONST(100);
         off2.z = FX32_CONST(50);
         vec3_rotate_y_and_translate(&out2, &m_pos, this->m_angle.y, &off2);
-        Particle::System::new_simple(PTCL_KNOCK_AWAY_A, out2.x, out2.y, out2.z);
-        Particle::System::new_simple(PTCL_KNOCK_AWAY_B, out2.x, out2.y, out2.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_A, out2.x, out2.y, out2.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_B, out2.x, out2.y, out2.z);
     }
     return 1;
 }
@@ -2620,7 +2620,7 @@ int daPly_c::give_wings_command(unsigned char* params, int beginFrame, int end_f
 
 int daPly_c::press_buttons(unsigned char* params, int beginFrame, int end_frame)
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
 
     u16 val = read_unaligned_ushort(params);
     if (beginFrame == g_kuppa_script_frame) {
@@ -2634,7 +2634,7 @@ int daPly_c::press_buttons(unsigned char* params, int beginFrame, int end_frame)
 
 int daPly_c::play_bank3_sound(unsigned char* params, int beginFrame, int end_frame)
 {
-    extern void play_bank3_sound_at_position(unsigned int, const Vector3*);
+    extern void play_bank3_sound_at_position(unsigned int, const FxVec3*);
     unsigned int v = read_unaligned_int(params);
     play_bank3_sound_at_position(v, &m_cam_space_pos);
     return 1;
@@ -2643,14 +2643,14 @@ int daPly_c::play_bank3_sound(unsigned char* params, int beginFrame, int end_fra
 int daPly_c::play_bank0_sound(unsigned char* params, int beginFrame, int end_frame)
 {
     unsigned int v = read_unaligned_int(params);
-    Sound::play_bank0(v, m_cam_space_pos);
+    Audio::play_bank0(v, m_cam_space_pos);
     return 1;
 }
 
 int daPly_c::play_voice(unsigned char* params, int beginFrame, int end_frame)
 {
     unsigned int v = read_unaligned_int(params);
-    Sound::play_char_voice(m_character, v, m_cam_space_pos);
+    Audio::play_char_voice(m_character, v, m_cam_space_pos);
     return 1;
 }
 
@@ -2672,7 +2672,7 @@ int daPly_c::walk_to_pos(unsigned char* data, int beginFrame, int end_frame)
     extern char g_controller_inputs_mag[];
     extern char g_controller_inputs_touching[];
     extern char g_controller_inputs_held[];
-    Vector3 v;
+    FxVec3 v;
     int y, z;
     int idx;
 
@@ -2740,8 +2740,8 @@ int daPly_c::run_command(unsigned char* cmd, int beginFrame, int end_frame)
 }
 
 extern "C" {
-extern daPly_c::State st_swim;
-extern daPly_c::State st_metal_water_ground;
+extern daPly_c::MachineState st_swim;
+extern daPly_c::MachineState st_metal_water_ground;
 }
 
 int daPly_c::can_pause()
@@ -2764,11 +2764,11 @@ void daPly_c::end_state_music(u32 music)
 {
     u32 other = m_powerup_music;
     if (other == 0) {
-        Sound::end_music(m_player_no);
+        Audio::end_music(m_player_no);
         m_playing_music = 0;
     } else if (m_playing_music == music && other != music) {
-        Sound::end_music(m_player_no);
-        Sound::set_music(m_player_no, m_powerup_music);
+        Audio::end_music(m_player_no);
+        Audio::set_music(m_player_no, m_powerup_music);
         m_playing_music = m_powerup_music;
     }
     m_state_music = 0;
@@ -2782,22 +2782,22 @@ void daPly_c::start_state_music(u32 music)
         return;
     }
     if ((other | m_state_music) != 0) {
-        Sound::end_music(m_player_no);
+        Audio::end_music(m_player_no);
     }
     m_state_music = music;
     m_playing_music = music;
-    Sound::set_music(m_player_no, music);
+    Audio::set_music(m_player_no, music);
 }
 
 void daPly_c::end_powerup_music(u32 music)
 {
     u32 other = m_state_music;
     if (other == 0) {
-        Sound::end_music(m_player_no);
+        Audio::end_music(m_player_no);
         m_playing_music = 0;
     } else if (m_playing_music == music && other != music) {
-        Sound::end_music(m_player_no);
-        Sound::set_music(m_player_no, m_state_music);
+        Audio::end_music(m_player_no);
+        Audio::set_music(m_player_no, m_state_music);
         m_playing_music = m_state_music;
     }
     m_powerup_music = 0;
@@ -2811,11 +2811,11 @@ void daPly_c::start_powerup_music(u32 music)
         return;
     }
     if ((m_powerup_music | other) != 0) {
-        Sound::end_music(m_player_no);
+        Audio::end_music(m_player_no);
     }
     m_powerup_music = music;
     m_playing_music = music;
-    Sound::set_music(m_player_no, music);
+    Audio::set_music(m_player_no, music);
 }
 
 void daPly_c::end_all_powerups()
@@ -2835,7 +2835,7 @@ int daPly_c::has_no_cap()
     if (g_current_sublevel == SUBLEVEL_HABATAKE)
         return 0;
     if (!is_castle_fall_cutscene_running() && !this->is_state(st_ending_fly) && !IsVsMode()
-        && SaveData::has_player_lost_cap())
+        && SaveImage::has_player_lost_cap())
         return 1;
     if (param1 == PLAYER_CHAR_YOSHI)
         return 0;
@@ -2883,7 +2883,7 @@ void daPly_c::clear_held_obj_queue()
 
 void daPly_c::inc_mega_kill_count()
 {
-    Vector3 v;
+    FxVec3 v;
     daObj1UpLogo_c* logo;
     int y;
     if ((m_is_mega) == 0) {
@@ -2892,7 +2892,7 @@ void daPly_c::inc_mega_kill_count()
     ++m_mega_kill_count;
     if (m_mega_kill_count >= MEGA_KILLS_FOR_1UP) {
         m_mega_kill_count = MEGA_KILLS_FOR_1UP;
-        Sound::play_bank3(NCS_SE_SCT_1UP, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_1UP, m_cam_space_pos);
         give_lives(1);
     }
     v.x = m_pos.x;
@@ -2932,8 +2932,8 @@ void daPly_c::end_metal()
     m_is_metal = 0;
     unsigned int v = this->param1;
     int id = this->get_body_model_id(v & PLAYER_PARAM_CHAR_MASK, 0);
-    SharedFilePtr* t = g_player_anim_files[m_char_file_base + v];
-    m_models.m_body_models[id]->Copy(*m_models.m_body_models[PLY_BODY_MODEL_METAL], (char*)t->file_ptr, 0);
+    SharedFileRef* t = g_player_anim_files[m_char_file_base + v];
+    m_models.m_body_models[id]->copy_state_from(*m_models.m_body_models[PLY_BODY_MODEL_METAL], (char*)t->file_ptr, 0);
     end_powerup_music(NCS_BGM_METAL);
 }
 
@@ -2958,7 +2958,7 @@ void daPly_c::init_metal_wario()
 
     v = param1;
     id = this->get_body_model_id(v & PLAYER_PARAM_CHAR_MASK, 0);
-    m_models.m_body_models[id]->Copy(
+    m_models.m_body_models[id]->copy_state_from(
             *m_models.m_body_models[v], (char*)g_player_anim_files[m_char_file_base + v]->file_ptr, 0
     );
 
@@ -2971,8 +2971,8 @@ void daPly_c::end_vanish()
 {
     if (m_is_vanish == 0)
         return;
-    m_models.m_tex_seq_player[0].Update(m_models.m_body_models[1]->data);
-    m_models.m_tex_seq_player[1].Update(m_models.m_head_models[1]->data);
+    m_models.m_tex_seq_player[0].refresh_frame(m_models.m_body_models[1]->data);
+    m_models.m_tex_seq_player[1].refresh_frame(m_models.m_head_models[1]->data);
     m_models.m_tex_seq_player[0].curr_frame = 0;
     m_models.m_tex_seq_player[1].curr_frame = 0;
     m_is_vanish = 0;
@@ -3074,7 +3074,7 @@ void daPly_c::set_real_character(unsigned int chr_)
 
     m1 = this->get_body_model_id(chr, 0);
     m2 = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    m_models.m_body_models[m1]->Copy(
+    m_models.m_body_models[m1]->copy_state_from(
             *m_models.m_body_models[m2], (char*)g_player_anim_files[m_char_file_base + chr]->file_ptr, 0
     );
     m1 = this->get_body_model_id(chr, 0);
@@ -3103,7 +3103,7 @@ void daPly_c::turn_off_toon_shading(unsigned int j)
 
 void daPly_c::update_character_change()
 {
-    extern ColorRamp s_cap_toon_ramp;
+    extern blend_color_ramp s_cap_toon_ramp;
     void* body_model;
     void* head_model;
     int flicker_period;
@@ -3184,7 +3184,7 @@ void daPly_c::update_character_change()
                 dExtFrameCtrl_c::load_file(*g_player_anim_files[m_char_file_base + m_hat_character]);
                 {
                     u32 mm1 = this->get_body_model_id(m_hat_character, 0);
-                    m_models.m_body_models[mm1]->Copy(
+                    m_models.m_body_models[mm1]->copy_state_from(
                             *m_models.m_body_models[this->get_body_model_id(m_prev_character, 0)],
                             (char*)g_player_anim_files[m_char_file_base + m_hat_character]->file_ptr,
                             0
@@ -3255,7 +3255,7 @@ void daPly_c::update_character_change()
                     b = m_hat_character;
                 }
                 idx_a = this->get_body_model_id(a, 0);
-                m_models.m_body_models[idx_a]->Copy(
+                m_models.m_body_models[idx_a]->copy_state_from(
                         *m_models.m_body_models[this->get_body_model_id(b, 0)],
                         (char*)g_player_anim_files[m_char_file_base + a]->file_ptr,
                         0
@@ -3267,7 +3267,7 @@ void daPly_c::update_character_change()
                 m_cap_flags++;
                 m_cap_timer = s_character_change_times[timer_row + CAP_TIME(CAP_PHASE_FADE)];
                 if (m_hat_character != m_character && this->is_state(st_level_enter) == 0) {
-                    Sound::play_char_voice(m_character, NCS_SE_VO_AFTER_CHG, m_cam_space_pos);
+                    Audio::play_char_voice(m_character, NCS_SE_VO_AFTER_CHG, m_cam_space_pos);
                 }
             }
             break;
@@ -3339,7 +3339,7 @@ int daPly_c::count_mash_inputs()
         count++;
     if (g_pad_data[idx].pressed & PAD_PLUS_KEY_MASK)
         count++;
-    if (AngleDiff(m_prev_desired_angle_y, m_desired_angle_y) >= DEG(90))
+    if (angle_delta(m_prev_desired_angle_y, m_desired_angle_y) >= DEG(90))
         count += 8;
     return count;
 }
@@ -3447,7 +3447,7 @@ void daPly_c::advance_anims()
 int daPly_c::is_anim(unsigned int a)
 {
     int ip = param1;
-    SharedFilePtr* p = g_player_anim_files[ip + a * 4];
+    SharedFileRef* p = g_player_anim_files[ip + a * 4];
     BCAFile* v = (BCAFile*)p->file_ptr;
     unsigned int id = this->get_body_model_id(ip & PLAYER_PARAM_CHAR_MASK, 0);
     dExtAnmModel_c* model = m_models.m_body_models[id];
@@ -3459,7 +3459,7 @@ int daPly_c::is_anim(unsigned int a)
 void daPly_c::set_anim(u32 animId, int flags, fx32 speed, u16 start_frame)
 {
     u32 cap_char;
-    SharedFilePtr* cap_file;
+    SharedFileRef* cap_file;
     s32 tex_idx;
     int character;
     u32 file_base;
@@ -3528,7 +3528,7 @@ void daPly_c::update_yoshi_trail()
     short s, cs;
     int ang;
     int r6, flags;
-    Vector3 v;
+    FxVec3 v;
     if (param1 != PLAYER_CHAR_YOSHI)
         return;
     dst = (int*)m_trail_pos;
@@ -3637,9 +3637,9 @@ void daPly_c::update_pos_with_surface_forces(dCc_c* clsn)
 int daPly_c::loop_endless_stairs()
 {
     extern dCamera_c* g_camera;
-    Vector3 pos;
-    Vector3 off;
-    if (NumStars() < ENDLESS_STAIRS_STAR_COUNT || param1 != PLAYER_CHAR_MARIO) {
+    FxVec3 pos;
+    FxVec3 off;
+    if (count_stars() < ENDLESS_STAIRS_STAR_COUNT || param1 != PLAYER_CHAR_MARIO) {
         VEC_Add(&m_pos, &s_endless_stairs_offset, &m_pos);
         off.x = s_endless_stairs_offset.x;
         off.y = s_endless_stairs_offset.y;
@@ -3706,8 +3706,8 @@ void daPly_c::spawn_mega_footstep()
 {
     int flag;
     int id;
-    Vector3 out;
-    Vector3 src;
+    FxVec3 out;
+    FxVec3 src;
     int target;
     int new_id;
     int state;
@@ -3738,15 +3738,15 @@ void daPly_c::spawn_mega_footstep()
     vec3_rotate_y_and_translate(&out, &m_pos, this->m_angle.y, &src);
 
     if (m_is_in_shallow_water != 0 || m_is_underwater != 0) {
-        Particle::System::new_simple(PTCL_HEAVY_STEP_WATER, out.x, out.y, out.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_HEAVY_STEP_WATER, out.x, out.y, out.z);
     } else {
-        Particle::System::new_simple(PTCL_HEAVY_STEP, out.x, out.y, out.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_HEAVY_STEP, out.x, out.y, out.z);
     }
 
-    Sound::play_bank0(NCS_SE_PT_BIG_WALK, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_BIG_WALK, m_cam_space_pos);
 
     if (m_is_in_shallow_water != 0 && m_is_underwater == 0) {
-        new_id = Particle::System::new_check_water_ripple(
+        new_id = ParticleFx::EffectSystem::new_check_water_ripple(
                 m_particle1, PTCL_HEAVY_STEP_RIPPLE, this->m_pos.x, g_water_height, this->m_pos.z, 0
         );
         m_particle1 = new_id;
@@ -3769,17 +3769,17 @@ void daPly_c::spawn_mega_footstep()
         return;
 
     src.y = 0;
-    Particle::System::new_simple(target, out.x, out.y, out.z);
+    ParticleFx::EffectSystem::new_simple(target, out.x, out.y, out.z);
 }
 
 void daPly_c::spawn_current_flow_particle(Vector316f v)
 {
-    Vector3 pos(
+    FxVec3 pos(
             m_pos.x - v.x * CURRENT_FLOW_PARTICLE_BACK_OFFSET,
             m_pos.y - v.y * CURRENT_FLOW_PARTICLE_BACK_OFFSET,
             m_pos.z - v.z * CURRENT_FLOW_PARTICLE_BACK_OFFSET
     );
-    m_particle1 = Particle::System::New(m_particle1, PTCL_CURRENT_FLOW, pos.x, pos.y, pos.z, &v, 0);
+    m_particle1 = ParticleFx::EffectSystem::New(m_particle1, PTCL_CURRENT_FLOW, pos.x, pos.y, pos.z, &v, 0);
 }
 
 void daPly_c::spawn_ground_dust()
@@ -3789,9 +3789,9 @@ void daPly_c::spawn_ground_dust()
     if (g_sub_sound_id == NCS_BGM_MUGEN)
         return;
     if (m_is_mega)
-        Particle::mega_running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
+        ParticleFx::mega_running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
     else
-        Particle::running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
+        ParticleFx::running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
 }
 
 void daPly_c::play_slide_sound_and_dust()
@@ -3806,9 +3806,9 @@ void daPly_c::play_slide_sound_and_dust()
         return;
 
     if (m_is_mega != 0)
-        Particle::mega_running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
+        ParticleFx::mega_running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
     else
-        Particle::running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
+        ParticleFx::running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
 
     m_looping_sound_handle = sound_keep_looping_at_scaled(
             m_looping_sound_handle,
@@ -3822,7 +3822,7 @@ void daPly_c::play_slide_sound_and_dust()
 
 void daPly_c::spawn_mega_landing_puff()
 {
-    Vector3 v;
+    FxVec3 v;
     if (g_sub_sound_id == NCS_BGM_MUGEN)
         return;
     if (m_is_mega == 0) {
@@ -3834,10 +3834,10 @@ void daPly_c::spawn_mega_landing_puff()
     v.z = this->m_pos.z;
     if (m_is_in_shallow_water != 0) {
         v.y += FX32_CONST(25);
-        Particle::System::new_simple(PTCL_MEGA_GROUND_PUFF_WATER, v.x, v.y, v.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROUND_PUFF_WATER, v.x, v.y, v.z);
     } else {
         v.y += FX32_CONST(35);
-        Particle::System::new_simple(PTCL_MEGA_GROUND_PUFF, v.x, v.y, v.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROUND_PUFF, v.x, v.y, v.z);
     }
 }
 
@@ -3857,12 +3857,12 @@ int daPly_c::apply_current_flow()
     if (m_surface_type != SURFACE_TYPE_CURRENT)
         return 0;
     if (m_floor_path_id != CLPS_NO_PATH) {
-        PathPtr path;
+        PathRef path;
         Vector316f dir;
-        Vector3 nodes[2];
-        Vector3 vel;
+        FxVec3 nodes[2];
+        FxVec3 vel;
         path.from_id(m_floor_path_id);
-        n = path.NumNodes();
+        n = path.count_points();
         for (i = 0; i < n; i++) {
             path.get_node(nodes[i], i);
         }
@@ -3875,13 +3875,13 @@ int daPly_c::apply_current_flow()
         dir.x = FX_MUL(COS(vert), SIN(horz));
         dir.z = FX_MUL(COS(vert), COS(horz));
         spawn_current_flow_particle(dir);
-        m_surface_sound_handle = Sound::play_long(
+        m_surface_sound_handle = Audio::play_long(
                 m_surface_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_BLOWUP_WIND, m_cam_space_pos, 0
         );
         if (m_is_metal != 0 || m_is_no_control != 0 || is_flying() != 0)
             return 0;
         if (m_is_airborne == 0) {
-            if (this->is_state(st_walk) || this->is_state(daPly_c::ST_WAIT) || this->is_state(st_punch_kick)
+            if (this->is_state(st_walk) || this->is_state(daPly_c::s_state_wait) || this->is_state(st_punch_kick)
                 || this->is_state(st_turn_around) || this->is_state(st_crawl) || this->is_state(st_crouch)
                 || this->is_state(st_hold_light) || this->is_state(st_camera_zoom)) {
                 if (m_horz_speed <= 0) {
@@ -3900,7 +3900,7 @@ int daPly_c::apply_current_flow()
             vel.x += FX_MUL(dir.x, FX32_CONST(2.5));
             vel.z = FX_MUL(m_horz_speed, COS(m_prev_angle.y));
             vel.z += FX_MUL(dir.z, FX32_CONST(2.5));
-            m_prev_angle.y = cstd::atan2(vel.x, vel.z);
+            m_prev_angle.y = CoreLib::atan2(vel.x, vel.z);
             m_horz_speed = vec3_horz_len(&vel);
         }
         return 1;
@@ -3941,7 +3941,7 @@ int daPly_c::update_quicksand()
     }
 
     inc = FX32_CONST(0.25);
-    if (this->is_state(daPly_c::ST_WAIT) || this->is_state(st_wait_quicksand)) {
+    if (this->is_state(daPly_c::s_state_wait) || this->is_state(st_wait_quicksand)) {
         inc = FX32_CONST(0.5);
     }
 
@@ -4001,11 +4001,11 @@ int daPly_c::apply_floor_path_push(int p1)
         int numNodes;
         int i;
         int a_h, a_v;
-        Vector3 nodes[3];
-        PathPtr path;
+        FxVec3 nodes[3];
+        PathRef path;
 
         path.from_id(m_floor_path_id);
-        numNodes = path.NumNodes();
+        numNodes = path.count_points();
 
         for (i = 0; i < numNodes; i++) {
             path.get_node(nodes[i], i);
@@ -4037,7 +4037,7 @@ int daPly_c::apply_floor_path_push(int p1)
 #undef AT
 
 extern "C" {
-extern daPly_c::State st_crawl;
+extern daPly_c::MachineState st_crawl;
 }
 
 int daPly_c::get_floor_class()
@@ -4061,7 +4061,7 @@ void daPly_c::begin_sliding(u32 arg)
 
     butt_slide = 0;
     if (arg == SLIDE_BY_FACING) {
-        if (AngleDiff(this->m_floor_angle, this->m_angle.y) < DEG(90))
+        if (angle_delta(this->m_floor_angle, this->m_angle.y) < DEG(90))
             butt_slide = 1;
     } else {
         if (arg & 1)
@@ -4092,7 +4092,7 @@ int daPly_c::should_begin_sliding()
 
 int daPly_c::is_facing_downhill()
 {
-    return AngleDiff(m_floor_angle, this->m_angle.y) <= DEG(90);
+    return angle_delta(m_floor_angle, this->m_angle.y) <= DEG(90);
 }
 
 int daPly_c::apply_slope_accel()
@@ -4106,7 +4106,7 @@ int daPly_c::apply_slope_accel()
     int ret;
 
     horz_len = vec3_horz_len(&m_floor_normal);
-    ang_diff = AngleDiff(m_floor_angle, this->m_prev_angle.y);
+    ang_diff = angle_delta(m_floor_angle, this->m_prev_angle.y);
 
     if (m_walk_timer != 0) {
         if (m_floor_class == FLOOR_CLASS_NORMAL)
@@ -4187,11 +4187,11 @@ int daPly_c::snap_to_slide_ground()
 
 int daPly_c::update_sliding(int arg)
 {
-    extern ControllerInput g_controller_inputs[];
-    Vector3 slide;
-    Vector3 ray_start;
-    Vector3 ray_end;
-    Vector3 vel;
+    extern PadInputState g_controller_inputs[];
+    FxVec3 slide;
+    FxVec3 ray_start;
+    FxVec3 ray_end;
+    FxVec3 vel;
     int a;
     int t;
     int b;
@@ -4259,7 +4259,7 @@ int daPly_c::update_sliding(int arg)
     if ((this->m_clsn_flags & PLAYER_CLSN_WALL) != 0
         && (u16)(this->m_state_flags & PLAYER_SF_ON_SLIPPERY_FLOOR) == 0
         && this->m_horz_speed <= FX32_CONST(16)) {
-        int r6b = cstd::atan2(slide.x, slide.z);
+        int r6b = CoreLib::atan2(slide.x, slide.z);
         dBgCh_Lin ray;
         {
             int tz, ty, tx;
@@ -4295,7 +4295,7 @@ int daPly_c::update_sliding(int arg)
         int fz = FX_MUL(s2, t);
         vel.x = fx;
         vel.z = fz;
-        ang = cstd::atan2(fx, fz);
+        ang = CoreLib::atan2(fx, fz);
     }
     this->m_horz_speed = vec3_horz_len(&vel);
     if (this->m_horz_speed > FX32_CONST(100))
@@ -4303,7 +4303,7 @@ int daPly_c::update_sliding(int arg)
     this->m_prev_angle.y = (s16)(ang + this->m_angle_y_speed);
     {
         s16 cur = this->m_prev_angle.y;
-        if (AngleDiff(cur, this->m_angle.y) >= DEG(90))
+        if (angle_delta(cur, this->m_angle.y) >= DEG(90))
             cur = (s16)(this->m_prev_angle.y + DEG(180));
         approach_angle(&this->m_angle.y, cur, 8, DEG(90), 0x10);
     }
@@ -4377,9 +4377,9 @@ int daPly_c::check_water_entry(int y)
     if (flag != (this->m_is_in_shallow_water != 0)) {
         if (this->m_is_airborne != 0) {
             if (this->m_is_mega == 0) {
-                Particle::System::new_splash(this->m_pos.x, y, this->m_pos.z);
+                ParticleFx::EffectSystem::new_splash(this->m_pos.x, y, this->m_pos.z);
             } else {
-                this->m_particle1 = Particle::System::new_check_water_ripple(
+                this->m_particle1 = ParticleFx::EffectSystem::new_check_water_ripple(
                         this->m_particle1, PTCL_MEGA_SPLASH, this->m_pos.x, g_water_height, this->m_pos.z, 0
                 );
             }
@@ -4461,7 +4461,7 @@ int daPly_c::check_ground_events()
                 }
             }
             {
-                Vector3 pos(m_pos.x, m_pos.y + FX32_CONST(130), m_pos.z);
+                FxVec3 pos(m_pos.x, m_pos.y + FX32_CONST(130), m_pos.z);
                 spawn(da_ply_actor_star, 0x42, pos, 0, this->m_area_id, -1);
             }
             break;
@@ -4527,7 +4527,7 @@ void daPly_c::update_ground_sub_sound()
     }
     if (m_ground_sub_sound_active == 0)
         return;
-    if (Sound::play_sub(NCS_BGM_MERRY, a1, a2, fx, 0) == 0)
+    if (Audio::play_sub(NCS_BGM_MERRY, a1, a2, fx, 0) == 0)
         return;
     if (m_ground_sound_type == GROUND_SOUND_SUBMUSIC_A)
         return;
@@ -4548,7 +4548,7 @@ void daPly_c::update_toxic_damage()
             if (m_is_airborne != 0)
                 return;
             if (this->get_health() <= LOW_HEALTH_ALARM_MAX)
-                m_surface_sound_handle = Sound::play_long(
+                m_surface_sound_handle = Audio::play_long(
                         m_surface_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_SYS_ALARM_LV, m_cam_space_pos, 0
                 );
             if (m_damage_tick_timer != 0) {
@@ -4556,14 +4556,14 @@ void daPly_c::update_toxic_damage()
                 return;
             }
             {
-                Vector3 v;
+                FxVec3 v;
                 v.x = this->m_pos.x;
                 v.y = this->m_pos.y;
                 v.z = this->m_pos.z;
                 if (!this->hurt(v, 0, 0, 1, 0, 0))
                     return;
             }
-            Sound::play_char_voice(m_character, NCS_SE_VO_DAMAGE_S, m_cam_space_pos);
+            Audio::play_char_voice(m_character, NCS_SE_VO_DAMAGE_S, m_cam_space_pos);
             if (take_damage(PLAYER_HEALTH_UNIT, 0) != 0 && this->get_health() == 0)
                 die(PLAYER_DEATH_TOXIC_GAS);
             m_damage_tick_timer = TOXIC_DAMAGE_INTERVAL_FRAMES;
@@ -4576,7 +4576,7 @@ void daPly_c::update_toxic_damage()
 void daPly_c::probe_surfaces()
 {
     dBgCh_Gnd rg;
-    Vector3 pos;
+    FxVec3 pos;
     int saved_y;
 
     saved_y = PLY_NO_FLOOR_Y;
@@ -4640,7 +4640,7 @@ void daPly_c::probe_surfaces()
 
 void daPly_c::set_floor_surface_info(const dBgPi& hit)
 {
-    Vector3 v;
+    FxVec3 v;
     m_floor_path_id = hit.surface.clps.get_path_id();
     m_surface_type = hit.surface.clps.get_surface_type();
     m_floor_camera_behavior = hit.surface.clps.get_camera_behavior();
@@ -4653,13 +4653,13 @@ void daPly_c::set_floor_surface_info(const dBgPi& hit)
     m_floor_normal.x = v.x;
     m_floor_normal.y = v.y;
     m_floor_normal.z = v.z;
-    m_floor_angle = cstd::atan2(m_floor_normal.x, m_floor_normal.z);
+    m_floor_angle = CoreLib::atan2(m_floor_normal.x, m_floor_normal.z);
 }
 
 int daPly_c::get_slope_angle(int angle)
 {
-    Vector3 v1;
-    Vector3 v2;
+    FxVec3 v1;
+    FxVec3 v2;
     int idx = (unsigned short)(short)(m_prev_angle.y + angle);
     int y1 = m_pos.y;
     int y2 = y1;
@@ -4692,7 +4692,7 @@ int daPly_c::get_slope_angle(int angle)
     if (rg.detect_clsn())
         y2 = rg.clsn_y;
     {
-        int r = cstd::atan2(y1 - y2, DEG(225));
+        int r = CoreLib::atan2(y1 - y2, DEG(225));
         return r;
     }
 }
@@ -4709,7 +4709,7 @@ void daPly_c::tilt_to_floor(int p1)
         int sinv = FX_SinCosTable_[idx * 2 + 1];
         int nx = m_floor_normal.x;
         int nz = m_floor_normal.z;
-        Vector3 v;
+        FxVec3 v;
         v.x = nx;
         v.y = sinv;
         v.z = nz;
@@ -4733,9 +4733,9 @@ int daPly_c::is_wall_ahead(int dist, int height)
     int k = angle >> 4;
     int cs = FX_SinCosTable_[k * 2];
     int sn = FX_SinCosTable_[k * 2 + 1];
-    Vector3 v1(this->m_pos.x, this->m_pos.y + (height << 12), this->m_pos.z);
-    Vector3 v2(dist * cs + this->m_pos.x, this->m_pos.y + (height << 12), dist * sn + this->m_pos.z);
-    Vector3 nrm;
+    FxVec3 v1(this->m_pos.x, this->m_pos.y + (height << 12), this->m_pos.z);
+    FxVec3 v2(dist * cs + this->m_pos.x, this->m_pos.y + (height << 12), dist * sn + this->m_pos.z);
+    FxVec3 nrm;
     line.set_obj_and_line(v1, v2, this);
     if (!line.detect_clsn()) {
         return 0;
@@ -4749,7 +4749,7 @@ int daPly_c::is_wall_ahead(int dist, int height)
 
 int daPly_c::try_enter_on_wall(int ang)
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     int d;
     int a = ang;
 
@@ -4767,7 +4767,7 @@ int daPly_c::try_enter_on_wall(int ang)
         return 0;
 
     a = (int)(a + DEG(180));
-    d = AngleDiff(this->m_desired_angle_y, (s16)a);
+    d = angle_delta(this->m_desired_angle_y, (s16)a);
     if (d < DEG(90)) {
         if (d < DEG(30)) {
             if (this->is_state(st_on_wall)) {
@@ -4804,7 +4804,7 @@ int daPly_c::try_enter_wall_slide(int arg)
         || this->m_is_underwater)
         return 0;
 
-    if (AngleDiff(arg, this->m_prev_angle.y) < DEG(135))
+    if (angle_delta(arg, this->m_prev_angle.y) < DEG(135))
         return 0;
 
     if (this->is_state(st_water_jump) || m_is_taking_damage || this->m_is_no_control)
@@ -4850,11 +4850,11 @@ int player_reflect_off_wall(daPly_c* p, int x)
 void daPly_c::start_wall_bonk(int dmg)
 {
     typedef int Fx12;
-    Vector3 out;
-    Vector3 offset;
+    FxVec3 out;
+    FxVec3 offset;
     Vector316 vec;
 
-    Sound::play_bank0(NCS_SE_PT_WALL_HIT, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_WALL_HIT, m_cam_space_pos);
     m_angle.y = m_prev_angle.y;
     m_angle.z = 0;
     m_angle.x = m_angle.z;
@@ -4879,7 +4879,7 @@ void daPly_c::start_wall_bonk(int dmg)
         vec.x = FX_SinCosTable_[idx * 2];
         vec.z = FX_SinCosTable_[idx * 2 + 1];
         vec.y = 0;
-        Particle::System::New(0, PTCL_WALL_BONK, out.x, out.y, out.z, (const Vector316f*)(&vec), 0);
+        ParticleFx::EffectSystem::New(0, PTCL_WALL_BONK, out.x, out.y, out.z, (const Vector316f*)(&vec), 0);
     }
     take_damage(0, 1);
 }
@@ -4898,7 +4898,7 @@ int daPly_c::try_wall_bonk(int arg)
             return 0;
 
         if (this->is_being_shot_out_of_cannon())
-            ((BgChEvt*)&m_mesh_clsn)->notify_wall_hit_by_cannon_blasted_char(this);
+            ((TerrainContactEvent*)&m_mesh_clsn)->notify_wall_hit_by_cannon_blasted_char(this);
     } else {
         return 0;
     }
@@ -4916,8 +4916,8 @@ int daPly_c::check_wall_hit()
         return 0;
     if (m_climb_clsn || m_is_taking_damage)
         return 0;
-    ang = cstd::atan2(this->m_wall_normal.x, this->m_wall_normal.z);
-    if (AngleDiff(ang, this->m_prev_angle.y) < DEG(135))
+    ang = CoreLib::atan2(this->m_wall_normal.x, this->m_wall_normal.z);
+    if (angle_delta(ang, this->m_prev_angle.y) < DEG(135))
         return 0;
     if (this->try_wall_bonk(ang))
         return 1;
@@ -4928,13 +4928,13 @@ int daPly_c::check_wall_hit()
     return this->try_enter_on_wall(ang);
 }
 
-int daPly_c::snap_to_floor_along_line(Vector3* p1, Vector3* p2)
+int daPly_c::snap_to_floor_along_line(FxVec3* p1, FxVec3* p2)
 {
     dBgCh_Lin line;
     line.set_obj_and_line(*p1, *p2, this);
     if (line.detect_clsn()) {
         if (line.surface.clps.get_floor_class() == FLOOR_CLASS_GRIPPY_A) {
-            ::Vector3 clsn_pos = line.get_clsn_pos();
+            ::FxVec3 clsn_pos = line.get_clsn_pos();
             m_pos.x = clsn_pos.x;
             m_pos.y = clsn_pos.y;
             m_pos.z = clsn_pos.z;
@@ -4945,10 +4945,10 @@ int daPly_c::snap_to_floor_along_line(Vector3* p1, Vector3* p2)
     return 0;
 }
 
-int daPly_c::SnapToFloor()
+int daPly_c::snap_to_ground()
 {
-    Vector3 half_step;
-    Vector3 pos;
+    FxVec3 half_step;
+    FxVec3 pos;
     u8 f70f;
     s32 p60;
     s32 d;
@@ -5021,8 +5021,8 @@ int daPly_c::SnapToFloor()
 void daPly_c::update_mesh_collision(int arg1)
 {
     int ret;
-    Vector3 v;
-    Vector3 wn;
+    FxVec3 v;
+    FxVec3 wn;
     dBgPi* fr;
 
     d_bg_ch_actr_latch_ground_normal(&m_mesh_clsn);
@@ -5064,7 +5064,7 @@ void daPly_c::update_mesh_collision(int arg1)
     d_bg_ch_actr_update_extra_continous_veneer(&m_mesh_clsn);
 
     if (m_is_mega)
-        ((BgChEvt*)&m_mesh_clsn)->notify_hit_by_mega_char(this);
+        ((TerrainContactEvent*)&m_mesh_clsn)->notify_hit_by_mega_char(this);
 
     if (m_speed.y > FX32_CONST(30))
         m_mesh_clsn.clear_ground_flag();
@@ -5170,7 +5170,7 @@ void daPly_c::arm_quicksand_run_timer()
 
 void daPly_c::arm_water_run_timer()
 {
-    Vector3 v;
+    FxVec3 v;
 
     if (param1 != PLAYER_CHAR_LUIGI)
         return;
@@ -5275,7 +5275,7 @@ void daPly_c::update_ground_collision()
     m_slide_type = 0;
     if (m_floor_class == FLOOR_CLASS_VERY_SLIPPERY_B)
         m_slide_type = 1;
-    if (SnapToFloor() == 0) {
+    if (snap_to_ground() == 0) {
         d_bg_ch_actr_set_max_normal_y(&m_mesh_clsn, FX32_CONST(1));
         update_mesh_collision(0);
     } else {
@@ -5286,7 +5286,7 @@ void daPly_c::update_ground_collision()
     check_ground_events();
     check_fell_out_of_world();
     try_enter_squish_state();
-    ((BgChEvt*)&m_mesh_clsn)->check_hazard_surfaces(this);
+    ((TerrainContactEvent*)&m_mesh_clsn)->check_hazard_surfaces(this);
     arm_water_run_timer();
     arm_quicksand_run_timer();
 }
@@ -5296,7 +5296,7 @@ void daPly_c::check_warp_request()
     unsigned char w = is_player_warping(m_player_no);
     if (w == 0)
         return;
-    if (!this->is_state(daPly_c::ST_WAIT)) {
+    if (!this->is_state(daPly_c::s_state_wait)) {
         clear_player_warp(m_player_no);
         return;
     }
@@ -5306,12 +5306,12 @@ void daPly_c::check_warp_request()
 }
 
 extern "C" {
-extern daPly_c::State st_teleport;
+extern daPly_c::MachineState st_teleport;
 }
 
 int daPly_c::can_warp()
 {
-    if (this->is_state(ST_WAIT) || this->is_state(st_teleport))
+    if (this->is_state(s_state_wait) || this->is_state(st_teleport))
         return 1;
     return 0;
 }
@@ -5329,14 +5329,14 @@ void daPly_c::play_landing_sound_once()
         return;
     this->m_land_sound_played = 1;
     if (this->m_is_metal) {
-        Sound::play_bank0(NCS_SE_PT_METAL_LAND, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_METAL_LAND, m_cam_space_pos);
         return;
     }
     if (this->m_is_mega) {
-        Sound::play_bank0(NCS_SE_PT_BIG_LAND, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_BIG_LAND, m_cam_space_pos);
         return;
     }
-    Sound::play_bank0(this->m_ground_sound_type + NCS_SE_PT_LAND_NOCODE, m_cam_space_pos);
+    Audio::play_bank0(this->m_ground_sound_type + NCS_SE_PT_LAND_NOCODE, m_cam_space_pos);
 }
 
 #define CURVE_BEGIN_1 1
@@ -5347,10 +5347,10 @@ void daPly_c::play_landing_sound_once()
 
 int daPly_c::anim_spline_poll(int* out)
 {
-    fx32 weights[SPLINE_NUM_CONTROL_POINTS];
+    fx32 weights[spl_ine_num_control_points];
     int i;
     int ret;
-    EndingFlyPoint* row;
+    EndingFlightPoint* row;
 
     ret = 0;
     out[0] = 0;
@@ -5359,13 +5359,13 @@ int daPly_c::anim_spline_poll(int* out)
     spline_get_weights(weights);
 
     row = &g_jumbo_star_keyframes[m_spline_keyframe];
-    for (i = 0; i < SPLINE_NUM_CONTROL_POINTS; i++) {
+    for (i = 0; i < spl_ine_num_control_points; i++) {
         out[0] += weights[i] * row[i].x;
         out[1] += weights[i] * row[i].y;
         out[2] += weights[i] * row[i].z;
     }
 
-    m_spline_keyframe_fraction += (row[0].speed << 12) / SPLINE_SPEED_DIVISOR;
+    m_spline_keyframe_fraction += (row[0].speed << 12) / spl_ine_speed_divisor;
     if (m_spline_keyframe_fraction >= FX32_CONST(1)) {
         m_spline_keyframe++;
         m_spline_keyframe_fraction -= FX32_CONST(1);
@@ -5453,24 +5453,24 @@ void daPly_c::spline_get_weights(fx32* out)
     }
 }
 
-void daPly_c::spawn_jumbo_star_fly_particles(const Vector3* offset)
+void daPly_c::spawn_jumbo_star_fly_particles(const FxVec3* offset)
 {
     unsigned int id = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    Matrix4x3* bone = &m_models.m_body_models[id]->data.transforms[PLY_BONE_SPINE];
+    Mat4x3* bone = &m_models.m_body_models[id]->data.transforms[PLY_BONE_SPINE];
     unsigned int id2 = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    Vector3 v;
-    Vector3 s;
+    FxVec3 v;
+    FxVec3 s;
     MTX_MultVec43(&bone->t, &m_models.m_body_models[id2]->mat4x3, &v);
     vec3_mul_scalar(&s, &v, FX32_CONST(8));
     v = s;
     vec3_rotate_y_and_translate(&v, &v, this->m_angle.y, offset);
-    m_particle1 = Particle::System::New(m_particle1, PTCL_JUMBO_STAR_FLY_A, v.x, v.y, v.z, 0, 0);
-    m_particle2 = Particle::System::New(m_particle2, PTCL_JUMBO_STAR_FLY_B, v.x, v.y, v.z, 0, 0);
+    m_particle1 = ParticleFx::EffectSystem::New(m_particle1, PTCL_JUMBO_STAR_FLY_A, v.x, v.y, v.z, 0, 0);
+    m_particle2 = ParticleFx::EffectSystem::New(m_particle2, PTCL_JUMBO_STAR_FLY_B, v.x, v.y, v.z, 0, 0);
 }
 
 void daPly_c::jumbo_star_cutscene_flying()
 {
-    Vector3 start_offset, spline_pos, delta, particle_offset;
+    FxVec3 start_offset, spline_pos, delta, particle_offset;
     int hlen;
     int ang;
     unsigned char* p;
@@ -5503,7 +5503,7 @@ void daPly_c::jumbo_star_cutscene_flying()
             delta.y = spline_pos.y - this->m_pos.y;
             delta.z = spline_pos.z - this->m_pos.z;
             hlen = vec3_horz_len(&delta);
-            ang = cstd::atan2(delta.x, delta.z);
+            ang = CoreLib::atan2(delta.x, delta.z);
             this->m_pos.x = spline_pos.x;
             this->m_pos.y = spline_pos.y;
             this->m_pos.z = spline_pos.z;
@@ -5512,7 +5512,7 @@ void daPly_c::jumbo_star_cutscene_flying()
                 this->m_angle.y = 0x7fff;
                 return;
             }
-            this->m_angle.x = -cstd::atan2(delta.y, hlen);
+            this->m_angle.x = -CoreLib::atan2(delta.y, hlen);
             approach_linear2(this->m_angle.z, DEG(45), 0x10);
             this->m_angle.y = ang;
             break;
@@ -5532,12 +5532,12 @@ int daPly_c::jumbo_star_cutscene_taking_off()
         m_attach_offset_y = 0;
         id = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (m_models.m_body_models[id]->will_hit_frame(0x5a)) {
-            Particle::running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
-            Sound::play_char_voice(m_character, NCS_SE_VO_JUMP_S0, m_cam_space_pos);
+            ParticleFx::running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
+            Audio::play_char_voice(m_character, NCS_SE_VO_JUMP_S0, m_cam_space_pos);
             m_state_work += 1;
         }
     } else {
-        Vector3 start_offset, particle_offset;
+        FxVec3 start_offset, particle_offset;
         start_offset.x = 0;
         start_offset.y = 0;
         start_offset.z = 0;
@@ -5549,14 +5549,14 @@ int daPly_c::jumbo_star_cutscene_taking_off()
                 = *m_models.m_body_models[get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         r5 = (unsigned int)(anim.curr_frame << 4) >> 0x10;
         if (r5 == JUMBO_STAR_DUST_FRAME_A || r5 == JUMBO_STAR_DUST_FRAME_B) {
-            Particle::running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
+            ParticleFx::running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
         }
         switch (r5) {
             case JUMBO_STAR_VOICE_FRAME_A:
-                Sound::play_char_voice(m_character, NCS_SE_VO_JUMP_M0, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_JUMP_M0, m_cam_space_pos);
                 break;
             case JUMBO_STAR_VOICE_FRAME_B:
-                Sound::play_char_voice(m_character, NCS_SE_VO_JUMP_B0, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_JUMP_B0, m_cam_space_pos);
                 break;
         }
         m_attach_offset_y -= FX32_CONST(33);
@@ -5589,7 +5589,7 @@ void daPly_c::jumbo_star_cutscene_falling()
         }
     } else {
         if (this->finished_anim()) {
-            KuppaScript::start_ending_cutscene();
+            CutsceneScript::start_ending_cutscene();
             advance_cutscene_step();
             this->set_anim(PLAYER_ANIM_ED_FLY_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             m_root_motion_mode = ROOT_MOTION_WITH_Y_LATCH;
@@ -5730,7 +5730,7 @@ int daPly_c::st_respawn_main()
                 if (m_player_no == g_local_player_id) {
                     release_transition_fader_if_idle();
                 }
-                this->change_state(daPly_c::ST_WAIT);
+                this->change_state(daPly_c::s_state_wait);
             }
             break;
     }
@@ -5804,7 +5804,7 @@ int daPly_c::update_event()
                 m_event_wait--;
                 break;
             }
-            Message::open_message(s_event_messages[mEventId - 1]);
+            DialogMessage::open_message(s_event_messages[mEventId - 1]);
             if (mEventId == PLAYER_EVENT_FIRST_CAP) {
                 m_attached_actor = spawn_sound_obj(FIRST_CAP_SOUND_OBJ_TYPE);
             }
@@ -5887,8 +5887,8 @@ void daPly_c::start_event(unsigned int idx)
 
 int daPly_c::try_start_level_entry_event()
 {
-    extern void play_bank3_sound_at_position(unsigned int id, const Vector3* v);
-    Vector3 pos;
+    extern void play_bank3_sound_at_position(unsigned int id, const FxVec3* v);
+    FxVec3 pos;
     int state;
     int r4val;
 
@@ -5897,7 +5897,7 @@ int daPly_c::try_start_level_entry_event()
         && ((g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 || is_castle_fall_cutscene_running()))
         return 0;
 
-    if (SaveData::count_stars_collected_in_level(sublevel_to_level(g_current_sublevel)) != 0) {
+    if (SaveImage::count_stars_collected_in_level(sublevel_to_level(g_current_sublevel)) != 0) {
         return 0;
     }
 
@@ -5907,7 +5907,7 @@ int daPly_c::try_start_level_entry_event()
         case SUBLEVEL_CASTLE_1F:
             if ((g_save_block.file.flags2 & FILE_FLAGS2_CASTLE_1F_INTRO_DONE) == 0) {
                 g_save_block.file.flags2 |= FILE_FLAGS2_CASTLE_1F_INTRO_DONE;
-                static Vector3 s_level_intro_off(0, FX32_CONST(150), FX32_CONST(100));
+                static FxVec3 s_level_intro_off(0, FX32_CONST(150), FX32_CONST(100));
                 vec3_rotate_y_and_translate(&pos, &m_pos, this->m_angle.y, &s_level_intro_off);
                 this->show_message(
                         *this, LEVEL_ENTRY_EVENT_MESSAGE, &pos, TALK_AFTER_FADE_MUSIC, TALK_CAMERA_FLAG_3
@@ -5971,7 +5971,7 @@ int daPly_c::st_talk_cleanup()
     g_next_actor_update_mask &= ~ACTOR_UPDATE_MASK_TALK;
     g_camera->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     if (m_play_music_after_talk) {
-        Sound::load_and_set_music_layer1(NCS_BGM_SHIRO);
+        Audio::load_and_set_music_layer1(NCS_BGM_SHIRO);
         m_play_music_after_talk = 0;
     }
     return 1;
@@ -5979,7 +5979,7 @@ int daPly_c::st_talk_cleanup()
 
 int daPly_c::turn_toward_state_target()
 {
-    Vector3 vec;
+    FxVec3 vec;
     int r, a;
     fx32 y;
     vec.x = this->m_pos.x;
@@ -6009,7 +6009,7 @@ int daPly_c::st_talk_main()
     extern int g_next_actor_update_mask;
     extern dCamera_c* g_camera;
     if (m_restore_music_volume != 0) {
-        if (Sound::change_music_volume(SOUND_VOLUME_MAX, 0x7222) != 0)
+        if (Audio::change_music_volume(SOUND_VOLUME_MAX, 0x7222) != 0)
             m_restore_music_volume = 0;
     }
 
@@ -6034,9 +6034,9 @@ int daPly_c::st_talk_main()
             }
             m_state_step = PLAYER_TALK_STEP_READ;
             if (m_state_work == 0)
-                Message::open_object_message(m_attach_offset_y);
+                DialogMessage::open_object_message(m_attach_offset_y);
             else
-                Message::open_message((short)m_attach_offset_y);
+                DialogMessage::open_message((short)m_attach_offset_y);
             {
                 dCamera_c* cam = g_camera;
                 switch ((m_state_arg >> TALK_ARG_CAMERA_SHIFT) & TALK_ARG_FIELD_MASK) {
@@ -6124,7 +6124,7 @@ int daPly_c::st_talk_init()
 }
 
 int daPly_c::show_message2(
-        fBase_c& actor_, unsigned int msg, const Vector3* pos, unsigned char d, unsigned char e
+        fBase_c& actor_, unsigned int msg, const FxVec3* pos, unsigned char d, unsigned char e
 )
 {
     extern dCamera_c* g_camera;
@@ -6137,7 +6137,7 @@ int daPly_c::show_message2(
             return 0;
     } else {
         r7 = 0;
-        if (is_state(st_walk) || is_state(st_hold_light) || is_state(st_on_wall) || is_state(daPly_c::ST_WAIT)
+        if (is_state(st_walk) || is_state(st_hold_light) || is_state(st_on_wall) || is_state(daPly_c::s_state_wait)
             || is_state(st_land) || is_state(st_crouch) || is_state(st_crawl)) {
             r7 = 1;
         }
@@ -6161,7 +6161,7 @@ int daPly_c::show_message2(
     m_state_arg = d & TALK_ARG_FIELD_MASK;
     *(&m_state_arg) |= (e & TALK_ARG_FIELD_MASK) << TALK_ARG_CAMERA_SHIFT;
 
-    static Vector3 s_talk_off(0, FX32_CONST(100), FX32_CONST(100));
+    static FxVec3 s_talk_off(0, FX32_CONST(100), FX32_CONST(100));
 
     vec3_rotate_y_and_translate(&m_state_target, &m_pos, m_angle.y, &s_talk_off);
 
@@ -6180,7 +6180,7 @@ int daPly_c::show_message2(
     return 1;
 }
 
-int daPly_c::show_message(fBase_c& a_, unsigned int b, const Vector3* v, unsigned char d_, unsigned char e_)
+int daPly_c::show_message(fBase_c& a_, unsigned int b, const FxVec3* v, unsigned char d_, unsigned char e_)
 {
     if (this->show_message2(a_, b, v, d_, e_)) {
         m_state_work = 1;
@@ -6190,7 +6190,7 @@ int daPly_c::show_message(fBase_c& a_, unsigned int b, const Vector3* v, unsigne
 }
 
 extern "C" {
-extern daPly_c::State st_talk;
+extern daPly_c::MachineState st_talk;
 }
 
 int daPly_c::has_finished_talking()
@@ -6203,7 +6203,7 @@ int daPly_c::has_finished_talking()
 }
 
 extern "C" {
-extern daPly_c::State st_talk;
+extern daPly_c::MachineState st_talk;
 }
 
 int daPly_c::release_from_talk(unsigned short x)
@@ -6226,7 +6226,7 @@ int daPly_c::start_talk(fBase_c& actor_, bool b_)
         return 0;
     }
 
-    if (!(is_state(st_walk) || is_state(daPly_c::ST_WAIT) || is_state(st_crouch) || is_state(st_crawl)
+    if (!(is_state(st_walk) || is_state(daPly_c::s_state_wait) || is_state(st_crouch) || is_state(st_crawl)
           || is_state(st_hold_light) || is_state(st_land) || is_state(st_ground_pound)
           || is_state(st_on_wall)))
         return 0;
@@ -6234,7 +6234,7 @@ int daPly_c::start_talk(fBase_c& actor_, bool b_)
     if (b_ == 0) {
         if (((g_controller_inputs[g_active_player_slot].pressed) & (PLAYER_INPUT_ATTACK | PLAYER_INPUT_JUMP))
             && ((is_state(st_walk) && m_horz_speed < FX32_CONST(8)) || is_state(st_on_wall)
-                || is_state(daPly_c::ST_WAIT))) {
+                || is_state(daPly_c::s_state_wait))) {
             m_state_step = PLAYER_TALK_STEP_TURN;
             change_state(st_talk);
             m_talk_actor = actor;
@@ -6254,7 +6254,7 @@ int daPly_c::start_talk(fBase_c& actor_, bool b_)
     return PLAYER_TALK_STATE_TURNING;
 }
 
-int daPly_c::set_talk_look_target(Vector3* st)
+int daPly_c::set_talk_look_target(FxVec3* st)
 {
     if (!this->is_state(st_talk))
         return 0;
@@ -6271,7 +6271,7 @@ int daPly_c::try_unused_cancel()
 }
 
 extern "C" {
-extern daPly_c::State st_talk;
+extern daPly_c::MachineState st_talk;
 }
 
 int daPly_c::get_talk_state()
@@ -6290,7 +6290,7 @@ int daPly_c::get_talk_state()
 
 int daPly_c::st_stuck_in_ground_main()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     switch (m_state_work) {
         case STUCK_WORK_STRUGGLE:
             if (this->finished_anim()) {
@@ -6314,7 +6314,7 @@ int daPly_c::st_stuck_in_ground_main()
                     = m_models.m_body_models[this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             if (anim->will_hit_frame(s_stuck_in_ground_pop_out_frames[m_state_step])) {
                 spawn_stuck_in_ground_particles();
-                Sound::play_bank0(NCS_SE_PT_OUT_OF_GROUND, m_cam_space_pos);
+                Audio::play_bank0(NCS_SE_PT_OUT_OF_GROUND, m_cam_space_pos);
             }
         }
             if (this->finished_anim()) {
@@ -6330,23 +6330,23 @@ int daPly_c::st_stuck_in_ground_main()
 
 void daPly_c::spawn_stuck_in_ground_particles()
 {
-    Vector3 v;
+    FxVec3 v;
     v.x = this->m_pos.x;
     v.y = this->m_pos.y;
     v.z = this->m_pos.z;
     v.y = this->m_pos.y + FX32_CONST(20);
     unsigned char b = m_state_arg;
     if (b == 0) {
-        Particle::System::new_simple(PTCL_STUCK_IN_GROUND_DUST_A, v.x, v.y, v.z);
-        Particle::System::new_simple(PTCL_STUCK_IN_GROUND_DUST_B, v.x, v.y, v.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_STUCK_IN_GROUND_DUST_A, v.x, v.y, v.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_STUCK_IN_GROUND_DUST_B, v.x, v.y, v.z);
         return;
     }
     if (b == 1) {
-        Particle::System::new_simple(PTCL_STUCK_IN_GROUND_DUST_C, v.x, v.y, v.z);
-        Particle::System::new_simple(PTCL_STUCK_IN_GROUND_DUST_D, v.x, v.y, v.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_STUCK_IN_GROUND_DUST_C, v.x, v.y, v.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_STUCK_IN_GROUND_DUST_D, v.x, v.y, v.z);
         return;
     }
-    Particle::System::new_simple(PTCL_STUCK_IN_GROUND, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_STUCK_IN_GROUND, v.x, v.y, v.z);
 }
 
 int daPly_c::st_stuck_in_ground_init()
@@ -6355,7 +6355,7 @@ int daPly_c::st_stuck_in_ground_init()
     release_held_actor();
     unsigned char idx = m_state_step;
     this->set_anim(s_stuck_in_ground_start_anims[idx], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-    Sound::play_bank0(m_ground_sound_type + NCS_SE_PT_SINK_NOCODE, m_cam_space_pos);
+    Audio::play_bank0(m_ground_sound_type + NCS_SE_PT_SINK_NOCODE, m_cam_space_pos);
     spawn_stuck_in_ground_particles();
     m_speed.y = 0;
     m_horz_speed = 0;
@@ -6451,7 +6451,7 @@ int daPly_c::st_dead_pit_main()
             break;
         case PLAYER_DEATH_QUICKSAND: {
             apply_floor_path_push(0);
-            u32 snd = Sound::play_long(m_looping_sound_handle, 0, NCS_SE_PL_SANDSINK, m_cam_space_pos, 0);
+            u32 snd = Audio::play_long(m_looping_sound_handle, 0, NCS_SE_PL_SANDSINK, m_cam_space_pos, 0);
             int* p = &m_sink_depth;
             m_looping_sound_handle = snd;
             *p += FX32_CONST(5);
@@ -6463,7 +6463,7 @@ int daPly_c::st_dead_pit_main()
                     *p += FX32_CONST(2);
                     if (m_state_arg == 0) {
                         if (m_sink_depth >= 0x64) {
-                            Sound::play_char_voice(m_character, NCS_SE_VO_ARIJIGOKU, m_cam_space_pos);
+                            Audio::play_char_voice(m_character, NCS_SE_VO_ARIJIGOKU, m_cam_space_pos);
                             m_state_arg = 1;
                         }
                     }
@@ -6472,7 +6472,7 @@ int daPly_c::st_dead_pit_main()
             break;
         }
         case PLAYER_DEATH_EATEN: {
-            Vector3 src;
+            FxVec3 src;
             src.x = 0;
             src.y = -FX32_CONST(30);
             src.z = FX32_CONST(100);
@@ -6552,7 +6552,7 @@ int daPly_c::st_dead_pit_init()
                 m_horz_speed >>= 1;
                 m_is_airborne = 1;
                 m_land_sound_played = 0;
-                Sound::play_char_voice(m_character, NCS_SE_VO_DOWN, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_DOWN, m_cam_space_pos);
                 break;
             case PLAYER_DEATH_QUICKSAND:
                 this->set_anim(PLAYER_ANIM_FALL_SAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, t);
@@ -6565,13 +6565,13 @@ int daPly_c::st_dead_pit_init()
                 m_state_timer = DEATH_SHOCK_FRAMES;
                 m_speed.y = 0;
                 m_horz_speed = 0;
-                Sound::play_char_voice(m_character, NCS_SE_VO_DOWN, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_DOWN, m_cam_space_pos);
                 break;
             case PLAYER_DEATH_TOXIC_GAS:
                 this->set_anim(PLAYER_ANIM_GAS_DIE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, t);
                 m_speed.y = 0;
                 m_horz_speed = 0;
-                Sound::play_char_voice(m_character, NCS_SE_VO_DOWN, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_DOWN, m_cam_space_pos);
                 break;
             case PLAYER_DEATH_EATEN:
                 m_state_timer = DEATH_EATEN_FRAMES;
@@ -6585,7 +6585,7 @@ int daPly_c::st_dead_pit_init()
                 m_terminal_velocity = -FX32_CONST(1.5);
                 m_speed.y = 0;
                 m_horz_speed = 0;
-                Sound::play_char_voice(m_character, NCS_SE_VO_DROWN, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_DROWN, m_cam_space_pos);
                 break;
             case PLAYER_DEATH_DROWNED:
                 this->set_anim(PLAYER_ANIM_SWIM_DIE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, t);
@@ -6593,7 +6593,7 @@ int daPly_c::st_dead_pit_init()
                 m_terminal_velocity = -FX32_CONST(1.5);
                 break;
             case PLAYER_DEATH_WHIRLPOOL:
-                Sound::play_char_voice(m_character, NCS_SE_VO_UZUSHIO, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_UZUSHIO, m_cam_space_pos);
                 break;
         }
     }
@@ -6625,8 +6625,8 @@ int daPly_c::check_death_barrier()
 }
 
 extern "C" {
-extern daPly_c::State st_dead_pit;
-extern daPly_c::State st_in_yoshi_mouth;
+extern daPly_c::MachineState st_dead_pit;
+extern daPly_c::MachineState st_in_yoshi_mouth;
 }
 
 void daPly_c::check_fell_out_of_world()
@@ -6646,7 +6646,7 @@ void daPly_c::check_fell_out_of_world()
 }
 
 extern "C" {
-extern daPly_c::State st_dead_pit;
+extern daPly_c::MachineState st_dead_pit;
 }
 
 int daPly_c::die(int kind)
@@ -6674,8 +6674,8 @@ int daPly_c::st_dead_hit_main()
             t = m_state_step & HURT_SOURCE_MASK;
             if (t == 0 || t == HURT_SOURCE_EFFECT)
                 drop_star();
-            Sound::play_bank0(m_ground_sound_type + NCS_SE_PT_BOUND_NOCODE, m_cam_space_pos);
-            Sound::play_char_voice(m_character, NCS_SE_VO_FALL_BUT, m_cam_space_pos);
+            Audio::play_bank0(m_ground_sound_type + NCS_SE_PT_BOUND_NOCODE, m_cam_space_pos);
+            Audio::play_char_voice(m_character, NCS_SE_VO_FALL_BUT, m_cam_space_pos);
             m_state_arg = 1;
         }
         approach_linear(m_horz_speed, 0, FX32_CONST(1.5));
@@ -6696,7 +6696,7 @@ int daPly_c::st_dead_hit_main()
             if (m_horz_speed != 0)
                 break;
             this->set_anim(s_dead_hit_die_anims[m_state_step & 1], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-            Sound::play_char_voice(m_character, NCS_SE_VO_DOWN, m_cam_space_pos);
+            Audio::play_char_voice(m_character, NCS_SE_VO_DOWN, m_cam_space_pos);
             m_state_work = DEAD_HIT_WORK_DIE;
             break;
         case DEAD_HIT_WORK_DIE:
@@ -6735,11 +6735,11 @@ int daPly_c::cast_vertical_line(int p1, int p2, int* outptr)
 
     dBgCh_Lin rc;
 
-    Vector3 a(this->m_pos.x, p1, this->m_pos.z);
-    Vector3 b(this->m_pos.x, p2, this->m_pos.z);
+    FxVec3 a(this->m_pos.x, p1, this->m_pos.z);
+    FxVec3 b(this->m_pos.x, p2, this->m_pos.z);
     rc.set_obj_and_line(a, b, this);
     if (rc.detect_clsn() != 0) {
-        Vector3 pos = rc.get_clsn_pos();
+        FxVec3 pos = rc.get_clsn_pos();
         *outptr = pos.y;
         if (rc.get_clsn_id() != -1) {
             dActor_c* found = dActor_c::find_with_id(rc.get_clsn_id());
@@ -6761,7 +6761,7 @@ int daPly_c::try_enter_squish_state()
 {
     int out_a;
     int out_b;
-    Vector3 v;
+    FxVec3 v;
     dActor_c* saved;
     int a;
     int b;
@@ -6838,8 +6838,8 @@ int daPly_c::try_enter_squish_state()
 
 int daPly_c::get_ceiling_height(int y)
 {
-    Vector3 v1;
-    Vector3 v2;
+    FxVec3 v1;
+    FxVec3 v2;
     dBgCh_Lin line;
     int z1 = this->m_pos.z;
     int x1 = this->m_pos.x;
@@ -6854,7 +6854,7 @@ int daPly_c::get_ceiling_height(int y)
     int r5 = SQUISH_SCAN_NONE_ABOVE;
     line.set_obj_and_line(v1, v2, this);
     if (line.detect_clsn()) {
-        ::Vector3 clsn_pos = line.get_clsn_pos();
+        ::FxVec3 clsn_pos = line.get_clsn_pos();
         int d = (clsn_pos.y - this->m_pos.y) / 0x1000;
         if (d > SQUISH_SCAN_MAX)
             d = SQUISH_SCAN_MAX;
@@ -6868,7 +6868,7 @@ int daPly_c::get_ceiling_height(int y)
 int daPly_c::try_snap_to_ground()
 {
     dBgCh_Gnd rg;
-    Vector3 v;
+    FxVec3 v;
     int y;
     v.x = this->m_pos.x;
     y = this->m_pos.y;
@@ -6921,7 +6921,7 @@ int daPly_c::st_squish_main()
                         break;
                     if (m_state_phase != 2)
                         break;
-                    Sound::play_char_voice(m_character, NCS_SE_VO_DAMAGE_H, m_cam_space_pos);
+                    Audio::play_char_voice(m_character, NCS_SE_VO_DAMAGE_H, m_cam_space_pos);
                     m_scale.y = FX32_CONST(0.0625);
                     m_state_step = SQUISH_STEP_FLAT;
                     m_state_arg = 1;
@@ -7050,7 +7050,7 @@ int daPly_c::crush_from_above(unsigned int arg_)
             flag = 0;
     }
 
-    Sound::play_char_voice(m_character, NCS_SE_VO_DAMAGE_H, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_DAMAGE_H, m_cam_space_pos);
     this->change_state(st_squish);
     m_scale.y = FX32_CONST(0.0625);
     m_state_step = SQUISH_STEP_CRUSHED;
@@ -7061,7 +7061,7 @@ int daPly_c::crush_from_above(unsigned int arg_)
 }
 
 extern "C" {
-extern daPly_c::State st_teleport;
+extern daPly_c::MachineState st_teleport;
 }
 
 int daPly_c::try_enter_teleport_state()
@@ -7100,8 +7100,8 @@ int daPly_c::st_teleport_main()
                 d_bg_ch_actr_set_actor_pos(&m_mesh_clsn, &m_pos);
                 m_opacity = 0;
                 g_camera->snap_to_player();
-                Sound::play_char_voice(m_character, NCS_SE_VO_PRESSED, m_cam_space_pos);
-                Sound::play_bank0(NCS_SE_PT_WARP, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_PRESSED, m_cam_space_pos);
+                Audio::play_bank0(NCS_SE_PT_WARP, m_cam_space_pos);
                 m_state_step = TELEPORT_STEP_FADE_IN;
             }
             break;
@@ -7120,7 +7120,7 @@ int daPly_c::st_teleport_main()
                 int hit = 0;
                 m_opacity = PLAYER_OPACITY_MAX;
                 if (g_water_height >= m_pos.y + FX32_CONST(100)) {
-                    Vector3 v;
+                    FxVec3 v;
                     dBgCh_Gnd rc;
                     {
                         int vz = m_pos.z;
@@ -7156,7 +7156,7 @@ int daPly_c::st_teleport_init()
     m_state_step = TELEPORT_STEP_FADE_OUT;
     m_horz_speed = 0;
     this->set_anim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-    Sound::play_bank0(NCS_SE_PT_WARP, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_WARP, m_cam_space_pos);
     return 1;
 }
 
@@ -7167,7 +7167,7 @@ int daPly_c::show_star_count_message()
 
     if (g_new_star_collected != 0) {
         idx = -1;
-        switch (NumStars()) {
+        switch (count_stars()) {
             case 1:
                 idx = 0;
                 break;
@@ -7241,7 +7241,7 @@ void daPly_c::update_level_enter_show_key()
 
     id = this->get_body_model_id(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (m_models.m_body_models[id]->will_hit_frame(ANIM_RETURN_VOICE_FRAME))
-        Sound::play_char_voice(m_character, NCS_SE_VO_RETURN, m_cam_space_pos);
+        Audio::play_char_voice(m_character, NCS_SE_VO_RETURN, m_cam_space_pos);
 
     id = this->get_body_model_id(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (m_models.m_body_models[id]->will_hit_frame(ANIM_RETURN_CLEAR_SCREEN_FRAME))
@@ -7292,7 +7292,7 @@ void daPly_c::launch_level_enter()
 }
 
 extern "C" {
-extern daPly_c::State st_fly;
+extern daPly_c::MachineState st_fly;
 }
 
 void daPly_c::update_level_enter_fly_in()
@@ -7332,7 +7332,7 @@ extern "C" {
 void player_level_enter_find_water(daPly_c* player)
 {
     dBgCh_Gnd rg;
-    Vector3 v;
+    FxVec3 v;
     int z = player->m_pos.z;
     int d = g_level_max_y;
     int x = player->m_pos.x;
@@ -7367,21 +7367,21 @@ void daPly_c::update_level_enter_landing()
     if (this->is_anim(PLAYER_ANIM_RETURN_DOWN)) {
         id = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (m_models.m_body_models[id]->will_hit_frame(ANIM_RETURN_DOWN_MAMMAMIA_FRAME)) {
-            Sound::play_char_voice(m_character, NCS_SE_VO_MAMMAMIA, m_cam_space_pos);
+            Audio::play_char_voice(m_character, NCS_SE_VO_MAMMAMIA, m_cam_space_pos);
         }
     }
 
     if (this->is_anim(PLAYER_ANIM_RETURN_STAR)) {
         id = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (m_models.m_body_models[id]->will_hit_frame(ANIM_RETURN_STAR_VOICE_FRAME)) {
-            Sound::play_char_voice(m_character, NCS_SE_VO_RETURN, m_cam_space_pos);
+            Audio::play_char_voice(m_character, NCS_SE_VO_RETURN, m_cam_space_pos);
         }
     }
 
     if (this->is_anim(PLAYER_ANIM_RETURN_NOCAP)) {
         id = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (m_models.m_body_models[id]->will_hit_frame(ANIM_RETURN_NOCAP_VOICE_FRAME)) {
-            Sound::play_char_voice(m_character, NCS_SE_VO_RET_NOCAP, m_cam_space_pos);
+            Audio::play_char_voice(m_character, NCS_SE_VO_RET_NOCAP, m_cam_space_pos);
         }
     }
 
@@ -7424,12 +7424,12 @@ void daPly_c::update_level_enter_landing()
 
 void daPly_c::update_level_enter_fall()
 {
-    extern void play_bank3_sound_at_position(unsigned int id, const Vector3*);
+    extern void play_bank3_sound_at_position(unsigned int id, const FxVec3*);
     extern u8 g_prev_return_state;
     if (this->is_anim(PLAYER_ANIM_ROLL)) {
         int model = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (m_models.m_body_models[model]->will_hit_frame(0)) {
-            Sound::play_bank0(NCS_SE_PT_ROLL, m_cam_space_pos);
+            Audio::play_bank0(NCS_SE_PT_ROLL, m_cam_space_pos);
         }
     }
 
@@ -7475,7 +7475,7 @@ void daPly_c::update_level_enter_fall()
                 break;
         }
         if (g_prev_return_state == PREV_RETURN_DEATH) {
-            Sound::play_char_voice(m_character, NCS_SE_VO_OUT, m_cam_space_pos);
+            Audio::play_char_voice(m_character, NCS_SE_VO_OUT, m_cam_space_pos);
         }
     } else {
         u8 t = m_state_step;
@@ -7493,7 +7493,7 @@ int daPly_c::st_level_enter_init()
     extern u8 g_prev_return_state;
 
     u32 anim = s_level_enter_anims[m_state_step];
-    if (SaveData::has_player_lost_cap() != 0) {
+    if (SaveImage::has_player_lost_cap() != 0) {
         if (anim == PLAYER_ANIM_RETURN_STAR)
             anim = PLAYER_ANIM_RETURN_NOCAP;
     }
@@ -7520,7 +7520,7 @@ int daPly_c::st_level_enter_init()
 
     switch (m_state_step) {
         case LEVEL_ENTER_STAND: {
-            Vector3 pos;
+            FxVec3 pos;
             int hit;
             int y = m_pos.y;
             int z = m_pos.z;
@@ -7760,7 +7760,7 @@ void daPly_c::start_no_control_camera()
     this->m_vert_accel = this->m_speed.y;
     m_skip_ground_update = 1;
     m_is_body_clsn_enabled = 0;
-    Sound::play_char_voice(m_character, NCS_SE_VO_JOY, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_JOY, m_cam_space_pos);
     if (m_state_phase != 0)
         return;
     sound_play_bank2_2_d(NCS_SE_SYS_GET_STAR);
@@ -7775,7 +7775,7 @@ int daPly_c::st_no_control_cleanup()
     m_scale.y = v;
     m_scale.z = v;
     if (m_no_ctrl_kind == PLAYER_NOCTRL_WHITE_DOOR_STAR)
-        KuppaScript::End();
+        CutsceneScript::wrap_up();
     return 1;
 }
 
@@ -7784,7 +7784,7 @@ int daPly_c::st_no_control_main()
     u8 mode = m_no_ctrl_kind;
     if (mode == PLAYER_NOCTRL_STAR_EXIT || mode == PLAYER_NOCTRL_STAR_STAY
         || (mode == PLAYER_NOCTRL_WHITE_DOOR_STAR && m_state_step != PLAYER_NOCTRL_STEP_DOOR_REWARD)) {
-        if (KuppaScript::is_dance_rotate_cutscene_running() == 0) {
+        if (CutsceneScript::is_dance_rotate_cutscene_running() == 0) {
             m_angle.y = get_angle_to_camera(m_player_no);
             m_prev_angle.y = m_angle.y;
         }
@@ -7895,7 +7895,7 @@ int daPly_c::st_no_control_main()
 
 unsigned char daPly_c::update_head_track_target()
 {
-    Vector3 v;
+    FxVec3 v;
     short ang;
     v.x = this->m_pos.x;
     v.y = this->m_pos.y;
@@ -7939,7 +7939,7 @@ int daPly_c::update_first_change()
                 ((dActor_c*)o)->m_flags &= ~ACTOR_UPDATE_MASK_TALK;
             }
             g_next_actor_update_mask |= ACTOR_UPDATE_MASK_TALK;
-            Message::open_message(s_first_change_messages[this->param1]);
+            DialogMessage::open_message(s_first_change_messages[this->param1]);
             m_state_arg = 1;
             return 1;
         }
@@ -7964,7 +7964,7 @@ int daPly_c::update_first_change()
 int daPly_c::update_door_reward()
 {
     if (m_state_arg == 0) {
-        Sound::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
+        Audio::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
         if (m_state_timer == 0) {
             this->m_horz_speed = FX_MUL(this->m_horz_speed, FX32_CONST(0.9609));
             if (m_is_airborne == 0) {
@@ -7980,9 +7980,9 @@ int daPly_c::update_door_reward()
             m_is_airborne = 1;
             m_land_sound_played = 0;
         }
-        Vector3 v = m_pos;
+        FxVec3 v = m_pos;
         v.y = m_pos.y + FX32_CONST(60);
-        m_particle1 = Particle::System::New(m_particle1, PTCL_DOOR_REWARD_ROLL, v.x, v.y, v.z, 0, 0);
+        m_particle1 = ParticleFx::EffectSystem::New(m_particle1, PTCL_DOOR_REWARD_ROLL, v.x, v.y, v.z, 0, 0);
     } else if (this->finished_anim() != 0) {
         if (m_no_ctrl_kind == PLAYER_NOCTRL_CHARACTER_INTRO) {
             m_state_step = PLAYER_NOCTRL_STEP_FIRST_CHANGE;
@@ -7999,13 +7999,13 @@ int daPly_c::update_door_reward()
             }
             switch (this->param1) {
                 case PLAYER_CHAR_MARIO:
-                    Sound::play_bank0(NCS_SE_PT_DEBUT_MARIO, m_cam_space_pos);
+                    Audio::play_bank0(NCS_SE_PT_DEBUT_MARIO, m_cam_space_pos);
                     break;
                 case PLAYER_CHAR_LUIGI:
-                    Sound::play_bank0(NCS_SE_PT_DEBUT_LUIGI, m_cam_space_pos);
+                    Audio::play_bank0(NCS_SE_PT_DEBUT_LUIGI, m_cam_space_pos);
                     break;
                 case PLAYER_CHAR_WARIO:
-                    Sound::play_bank0(NCS_SE_PT_DEBUT_WARIO, m_cam_space_pos);
+                    Audio::play_bank0(NCS_SE_PT_DEBUT_WARIO, m_cam_space_pos);
                     break;
             }
         } else {
@@ -8026,7 +8026,7 @@ int daPly_c::update_door_reward()
 
 int daPly_c::update_unlock_key_door()
 {
-    extern void play_bank3_sound_at_position(unsigned int a, const Vector3*);
+    extern void play_bank3_sound_at_position(unsigned int a, const FxVec3*);
     int id;
 
     id = this->get_body_model_id(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
@@ -8056,7 +8056,7 @@ int daPly_c::update_walk_into_star_door()
     if (VEC_Distance(&m_pos, &m_state_target) < FX32_CONST(10)) {
         if (m_state_arg == 0) {
             m_state_arg = 1;
-            static Vector3 s_anchor_off(0, 0, FX32_CONST(300));
+            static FxVec3 s_anchor_off(0, 0, FX32_CONST(300));
             vec3_rotate_y_and_translate(&m_state_target, &m_state_anchor, m_angle_x_speed, &s_anchor_off);
         } else {
             finish_door_sequence();
@@ -8076,8 +8076,8 @@ int daPly_c::update_wait_before_walk()
 
 int daPly_c::update_unlock_star_door()
 {
-    Vector3 v;
-    Sound::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
+    FxVec3 v;
+    Audio::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
     {
         int id = get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, false);
         dExtAnmModel_c* model = m_models.m_body_models[id];
@@ -8086,7 +8086,7 @@ int daPly_c::update_unlock_star_door()
             sound_play_bank2_2_d(NCS_SE_SYS_STARDOOR_UNLOCK);
     }
     if (finished_anim() != 0) {
-        static Vector3 s_door_msg_off(0, FX32_CONST(150), FX32_CONST(100));
+        static FxVec3 s_door_msg_off(0, FX32_CONST(150), FX32_CONST(100));
         vec3_rotate_y_and_translate(&v, &m_pos, this->m_angle.y, &s_door_msg_off);
         m_restore_music_volume = 1;
         {
@@ -8119,7 +8119,7 @@ int daPly_c::update_enter_door()
 
 int daPly_c::update_mega_grow()
 {
-    Vector3 v;
+    FxVec3 v;
     int val;
     int id;
 
@@ -8137,11 +8137,11 @@ int daPly_c::update_mega_grow()
 
     id = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     if (m_models.m_body_models[id]->will_hit_frame(ANIM_MEGA_GROW_PARTICLE_A_FRAME)) {
-        Particle::System::new_simple(PTCL_MEGA_GROW_A, v.x, v.y, v.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROW_A, v.x, v.y, v.z);
     } else {
         id = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (m_models.m_body_models[id]->will_hit_frame(ANIM_MEGA_GROW_PARTICLE_B_FRAME)) {
-            Particle::System::new_simple(PTCL_MEGA_GROW_B, v.x, v.y, v.z);
+            ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROW_B, v.x, v.y, v.z);
         }
     }
 
@@ -8203,7 +8203,7 @@ int daPly_c::update_boo_cage_shrink()
             this->m_state_step = PLAYER_NOCTRL_STEP_BOO_CAGE_FALL;
             this->m_vert_accel = -FX32_CONST(4);
             m_angle.x = DEG(90);
-            Sound::play_bank0(NCS_SE_PT_KAGO, m_cam_space_pos);
+            Audio::play_bank0(NCS_SE_PT_KAGO, m_cam_space_pos);
         }
     }
     return 0;
@@ -8232,7 +8232,7 @@ int daPly_c::update_boo_cage_rise()
     if (this->is_anim(PLAYER_ANIM_ROLL) != 0) {
         mid = this->get_body_model_id((param1)&PLAYER_PARAM_CHAR_MASK, 0);
         if (m_models.m_body_models[mid]->will_hit_frame(0) != 0) {
-            Sound::play_bank0(NCS_SE_PT_ROLL, m_cam_space_pos);
+            Audio::play_bank0(NCS_SE_PT_ROLL, m_cam_space_pos);
         }
     }
     return 0;
@@ -8274,7 +8274,7 @@ int daPly_c::wait_no_control_message()
 int daPly_c::open_no_control_message()
 {
     if (m_state_timer == 0) {
-        Message::open_message((short)m_attach_offset_y);
+        DialogMessage::open_message((short)m_attach_offset_y);
         m_state_step = PLAYER_NOCTRL_STEP_WAIT_MESSAGE;
     }
     return 0;
@@ -8326,7 +8326,7 @@ int daPly_c::update_collect_end()
         if (m_state_step == PLAYER_NOCTRL_STEP_CHANGE_CAP) {
             if (!IsVsMode()) {
                 if ((g_save_block.file.flags2 & FILE_FLAGS2_FIRST_CAP_EVENT_DONE) == 0
-                    && SaveData::is_character_unlocked(PLAYER_CHAR_MARIO) == 0
+                    && SaveImage::is_character_unlocked(PLAYER_CHAR_MARIO) == 0
                     && m_hat_character == PLAYER_CHAR_MARIO && m_prev_character == PLAYER_CHAR_YOSHI) {
                     m_state_step = PLAYER_NOCTRL_STEP_FIRST_CAP_EVENT;
                     m_state_phase = 0;
@@ -8474,7 +8474,7 @@ void daPly_c::start_white_door_reward()
     this->m_horz_speed = 0;
     this->m_speed.y = 0;
     m_state_arg = 0;
-    Sound::play_char_voice(m_character, NCS_SE_VO_JUMP_B0, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_JUMP_B0, m_cam_space_pos);
 }
 
 void daPly_c::start_character_intro()
@@ -8502,7 +8502,7 @@ void daPly_c::start_put_on_cap()
     }
     this->m_horz_speed = 0;
     this->m_speed.y = 0;
-    Sound::play_char_voice(this->m_character, NCS_SE_VO_GET_CAP, this->m_cam_space_pos);
+    Audio::play_char_voice(this->m_character, NCS_SE_VO_GET_CAP, this->m_cam_space_pos);
 }
 
 void daPly_c::start_unlock_star_door()
@@ -8516,7 +8516,7 @@ void daPly_c::start_unlock_star_door()
 
 void daPly_c::start_mega_grow()
 {
-    Vector3 v;
+    FxVec3 v;
 
     m_state_step = PLAYER_NOCTRL_STEP_MEGA_GROW;
     this->set_anim(PLAYER_ANIM_SCALE_UP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
@@ -8528,10 +8528,10 @@ void daPly_c::start_mega_grow()
     v.y = this->m_pos.y;
     v.z = this->m_pos.z;
     v.y = this->m_pos.y + FX32_CONST(40);
-    Particle::System::new_simple(PTCL_MEGA_GROW_START_A, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROW_START_A, v.x, v.y, v.z);
 
     v.y = this->m_pos.y + FX_MUL(this->m_scale.y, FX32_CONST(80));
-    Particle::System::new_simple(PTCL_MEGA_GROW_START_B, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROW_START_B, v.x, v.y, v.z);
 }
 
 void daPly_c::start_unlock_key_door()
@@ -8569,7 +8569,7 @@ void daPly_c::start_boo_cage_jump()
     this->m_is_body_clsn_enabled = 0;
     if (this->m_is_airborne) {
         this->set_anim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-        Sound::play_bank0(NCS_SE_PT_ROLL, this->m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_ROLL, this->m_cam_space_pos);
     } else {
         this->set_anim(PLAYER_ANIM_2JMP1, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         this->play_jump_sound(0);
@@ -8820,9 +8820,9 @@ int daPly_c::is_falling_out_of_level()
     return 0;
 }
 
-int daPly_c::jump_into_boo_cage(Vector3& v_)
+int daPly_c::jump_into_boo_cage(FxVec3& v_)
 {
-    Vector3* v = &v_;
+    FxVec3* v = &v_;
     if (m_is_airborne) {
         if (m_speed.y < 0)
             return 0;
@@ -8836,7 +8836,7 @@ int daPly_c::jump_into_boo_cage(Vector3& v_)
 
 int daPly_c::try_talk_to_door(unsigned char a)
 {
-    if (this->is_state(st_walk) || this->is_state(ST_WAIT) || this->is_state(st_on_wall)) {
+    if (this->is_state(st_walk) || this->is_state(s_state_wait) || this->is_state(st_on_wall)) {
         m_state_arg = a;
         this->set_no_control_state(PLAYER_NOCTRL_UNLOCK_STAR_DOOR, -1, 0);
         return 1;
@@ -8851,7 +8851,7 @@ int daPly_c::is_opening_door_with_star()
 
 int daPly_c::try_talk_to_key_door()
 {
-    if (this->is_state(st_walk) || this->is_state(ST_WAIT) || this->is_state(st_on_wall)) {
+    if (this->is_state(st_walk) || this->is_state(s_state_wait) || this->is_state(st_on_wall)) {
         this->set_no_control_state(PLAYER_NOCTRL_UNLOCK_KEY_DOOR, -1, 0);
         return 1;
     }
@@ -8863,14 +8863,14 @@ int daPly_c::is_unlocking_key_door()
     return this->is_in_no_control_kind(PLAYER_NOCTRL_UNLOCK_KEY_DOOR);
 }
 
-int daPly_c::try_enter_star_door(Vector3& pos_, short kind)
+int daPly_c::try_enter_star_door(FxVec3& pos_, short kind)
 {
-    if (is_state(st_walk) || is_state(daPly_c::ST_WAIT) || is_state(st_on_wall)) {
+    if (is_state(st_walk) || is_state(daPly_c::s_state_wait) || is_state(st_on_wall)) {
         if (this->set_no_control_state(PLAYER_NOCTRL_ENTER_STAR_DOOR, -1, 0)) {
             m_state_anchor = pos_;
             m_angle_x_speed = kind;
             m_state_arg = 0;
-            static Vector3 s_star_door_off(0, 0, FX32_CONST(100));
+            static FxVec3 s_star_door_off(0, 0, FX32_CONST(100));
             vec3_rotate_y_and_translate(&m_state_target, &m_state_anchor, m_angle_x_speed, &s_star_door_off);
             m_angle.y = vec3_horz_angle(&pos_, &m_pos) + DEG(180);
             return 1;
@@ -8885,7 +8885,7 @@ int daPly_c::can_enter_door(unsigned char door)
         if (!(m_state_step == PLAYER_NOCTRL_STEP_WAIT_FOR_BIG_DOOR && m_is_opening_big_door != 0))
             return 0;
     }
-    if (is_state(st_walk) || is_state(daPly_c::ST_WAIT) || is_state(st_no_control) || is_state(st_on_wall)) {
+    if (is_state(st_walk) || is_state(daPly_c::s_state_wait) || is_state(st_no_control) || is_state(st_on_wall)) {
         if (m_obj_in_mouth != 0) {
             if (m_obj_in_mouth->on_yoshi_try_eat() == YOSHI_EAT_HOLD
                 || m_obj_in_mouth->on_yoshi_try_eat() == YOSHI_EAT_PLAYER) {
@@ -8902,7 +8902,7 @@ int daPly_c::can_enter_door(unsigned char door)
 
 void daPly_c::play_mamma_mia_sound()
 {
-    Sound::play_char_voice(m_character, NCS_SE_VO_MAMMAMIA, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_MAMMAMIA, m_cam_space_pos);
 }
 
 int daPly_c::try_exit_white_door_with_star()
@@ -8925,8 +8925,8 @@ int daPly_c::try_start_character_intro()
 
 int daPly_c::st_debug_fly_main()
 {
-    extern ControllerInput g_controller_inputs[];
-    extern PadData g_pad_data[];
+    extern PadInputState g_controller_inputs[];
+    extern PadSample g_pad_data[];
     u32 idx;
     u16 flags;
 
@@ -8965,8 +8965,8 @@ int daPly_c::st_debug_fly_init()
 }
 
 extern "C" {
-extern daPly_c::State st_camera_zoom;
-extern daPly_c::State st_null;
+extern daPly_c::MachineState st_camera_zoom;
+extern daPly_c::MachineState st_null;
 }
 
 int daPly_c::get_camera_zoom_state()
@@ -9008,7 +9008,7 @@ void daPly_c::update_camera_mode()
             case CAMERA_VIEW_ZOOM:
                 if (m_is_mega == 0) {
                     if (!IsVsMode()) {
-                        if (is_state(st_walk) || is_state(st_on_wall) || is_state(daPly_c::ST_WAIT)) {
+                        if (is_state(st_walk) || is_state(st_on_wall) || is_state(daPly_c::s_state_wait)) {
                             m_state_flags |= PLAYER_SF_CAMERA_ZOOM;
                             break;
                         }
@@ -9035,7 +9035,7 @@ void daPly_c::update_camera_mode()
 
     if (is_state(st_walk))
         return;
-    if (is_state(daPly_c::ST_WAIT))
+    if (is_state(daPly_c::s_state_wait))
         return;
     if (is_state(st_on_wall))
         return;
@@ -9083,7 +9083,7 @@ int daPly_c::try_enter_ending_from_zoom()
 {
     short ang;
     short angle;
-    if (m_surface_type == SURFACE_TYPE_LIGHT_BEAM && NumStars() >= LIGHT_BEAM_MIN_STARS) {
+    if (m_surface_type == SURFACE_TYPE_LIGHT_BEAM && count_stars() >= LIGHT_BEAM_MIN_STARS) {
         ang = m_head_rot[2];
         angle = get_angle_to_camera(m_player_no);
         if (ang <= DEG(39.375) && angle >= -DEG(22.5) && angle <= DEG(22.5)) {
@@ -9184,7 +9184,7 @@ int daPly_c::start_climb(dCc_c* clsn)
             return 0;
 
         {
-            Vector3& pos = clsn->get_pos();
+            FxVec3& pos = clsn->get_pos();
             if (m_pos.y - pos.y < -FX32_CONST(100))
                 m_pos.y = pos.y - FX32_CONST(100);
         }
@@ -9198,8 +9198,8 @@ int daPly_c::start_climb(dCc_c* clsn)
 
 int daPly_c::st_headstand_main()
 {
-    extern ControllerInput g_controller_inputs[];
-    Vector3& r = m_climb_clsn->get_pos();
+    extern PadInputState g_controller_inputs[];
+    FxVec3& r = m_climb_clsn->get_pos();
     m_pos.x = r.x;
     m_pos.z = r.z;
     m_pos.y = r.y + m_climb_clsn->height;
@@ -9263,9 +9263,9 @@ int daPly_c::play_climb_step_sound()
         if (f != 0)
             return f;
         if (m_climb_clsn->flags & DCC_TREE)
-            Sound::play_bank0(NCS_SE_PT_TREE_UP, m_cam_space_pos);
+            Audio::play_bank0(NCS_SE_PT_TREE_UP, m_cam_space_pos);
         else
-            Sound::play_bank0(NCS_SE_PT_POLE_UP, m_cam_space_pos);
+            Audio::play_bank0(NCS_SE_PT_POLE_UP, m_cam_space_pos);
         m_state_arg = 1;
         return 1;
     }
@@ -9295,7 +9295,7 @@ void daPly_c::spawn_climb_slide_particle()
         return;
     if ((r1->height >> 2) > m_attach_offset_y)
         return;
-    Vector3 v(m_pos.x, m_pos.y + FX32_CONST(50), m_pos.z);
+    FxVec3 v(m_pos.x, m_pos.y + FX32_CONST(50), m_pos.z);
     unsigned int id;
     switch (g_current_sublevel) {
         case SUBLEVEL_SNOW_LAND:
@@ -9311,7 +9311,7 @@ void daPly_c::spawn_climb_slide_particle()
             id = PTCL_CLIMB_TREE;
             break;
     }
-    m_particle1 = Particle::System::New(m_particle1, id, v.x, v.y, v.z, 0, 0);
+    m_particle1 = ParticleFx::EffectSystem::New(m_particle1, id, v.x, v.y, v.z, 0, 0);
 }
 
 int daPly_c::st_climb_cleanup()
@@ -9327,14 +9327,14 @@ int daPly_c::st_climb_cleanup()
 int daPly_c::st_climb_main()
 {
     extern dCamera_c* g_camera;
-    extern ControllerInput g_controller_inputs[];
-    Vector3 pos;
-    Vector3 off;
+    extern PadInputState g_controller_inputs[];
+    FxVec3 pos;
+    FxVec3 off;
 
     m_peak_y = m_pos.y;
 
     {
-        Vector3& p = m_climb_clsn->get_pos();
+        FxVec3& p = m_climb_clsn->get_pos();
         pos.x = p.x;
         pos.y = p.y;
         pos.z = p.z;
@@ -9541,7 +9541,7 @@ int daPly_c::st_climb_init()
         m_state_step = PLAYER_CLIMB_STEP_GRAB;
     }
 
-    Vector3& res = m_climb_clsn->get_pos();
+    FxVec3& res = m_climb_clsn->get_pos();
 
     m_pos.x = res.x;
     m_pos.z = res.z;
@@ -9550,7 +9550,7 @@ int daPly_c::st_climb_init()
     m_horz_speed = 0;
     m_speed.y = 0;
 
-    Sound::play_char_voice(m_character, NCS_SE_VO_HOLD_TREE, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_HOLD_TREE, m_cam_space_pos);
 
     m_state_work = 0;
     m_walk_timer = CLIMB_WALK_TIMER_FRAMES;
@@ -9656,7 +9656,7 @@ void daPly_c::update_climb_turn(unsigned short)
 }
 
 extern "C" {
-extern daPly_c::State st_shell;
+extern daPly_c::MachineState st_shell;
 }
 
 int daPly_c::is_on_shell()
@@ -9706,7 +9706,7 @@ int daPly_c::st_shell_cleanup()
 
 int daPly_c::st_shell_main()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     int flag = 0;
     dBgPi* res;
 
@@ -9717,7 +9717,7 @@ int daPly_c::st_shell_main()
             dActor_c* a = dActor_c::find_with_id(res->get_clsn_id());
             if (a) {
                 if (is_actor_id(a, da_ply_actor_hatena_block) || is_actor_id(a, da_ply_actor_item_block)) {
-                    ((BgChEvt*)&m_mesh_clsn)->notify_ceiling_hit_from_underneath(this);
+                    ((TerrainContactEvent*)&m_mesh_clsn)->notify_ceiling_hit_from_underneath(this);
                     flag = 0;
                 }
             }
@@ -9725,8 +9725,8 @@ int daPly_c::st_shell_main()
     }
 
     if (m_mesh_clsn.is_on_wall()) {
-        int ang = cstd::atan2(m_wall_normal.x, m_wall_normal.z);
-        if (AngleDiff(ang, m_prev_angle.y) > DEG(135)) {
+        int ang = CoreLib::atan2(m_wall_normal.x, m_wall_normal.z);
+        if (angle_delta(ang, m_prev_angle.y) > DEG(135)) {
             if (m_mesh_clsn.get_wall_result()->surface.clps.get_floor_class() != FLOOR_CLASS_GRIPPY_A) {
                 flag = 1;
             }
@@ -9925,7 +9925,7 @@ int daPly_c::st_metal_water_water_main()
         return 1;
     }
     if (f != 0)
-        ((BgChEvt*)&m_mesh_clsn)->notify_ceiling_hit_from_underneath(this);
+        ((TerrainContactEvent*)&m_mesh_clsn)->notify_ceiling_hit_from_underneath(this);
 
     if (m_state_work == 0) {
         v = 0;
@@ -9947,14 +9947,14 @@ int daPly_c::st_metal_water_water_main()
             m_terminal_velocity = -FX32_CONST(75);
         }
         if (m_is_airborne == 0) {
-            Sound::play_bank0(NCS_SE_PT_METAL_LAND_W, m_cam_space_pos);
-            Vector3 pos = m_pos;
+            Audio::play_bank0(NCS_SE_PT_METAL_LAND_W, m_cam_space_pos);
+            FxVec3 pos = m_pos;
             if (m_is_mega != 0) {
                 pos.y += FX32_CONST(25);
-                Particle::System::new_simple(PTCL_MEGA_GROUND_PUFF_WATER, pos.x, pos.y, pos.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROUND_PUFF_WATER, pos.x, pos.y, pos.z);
             } else {
                 pos.y += FX32_CONST(50);
-                Particle::System::new_simple(PTCL_METAL_LAND_PUFF, pos.x, pos.y, pos.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_METAL_LAND_PUFF, pos.x, pos.y, pos.z);
             }
             if (g_controller_inputs_mag[g_active_player_slot].a != 0) {
                 this->change_state(st_metal_water_ground);
@@ -9989,14 +9989,14 @@ int daPly_c::st_metal_water_water_init()
     } else {
         this->set_anim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     }
-    Sound::play_bank0(NCS_SE_PT_METAL_JUMP_W, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_METAL_JUMP_W, m_cam_space_pos);
     m_state_work = 0;
     return 1;
 }
 
 int daPly_c::st_metal_water_ground_main()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     if (update_swim_health())
         return 1;
     int u703 = m_is_mega;
@@ -10084,7 +10084,7 @@ int daPly_c::st_metal_water_ground_init()
             m_held_obj = 0;
         }
     }
-    Sound::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
     m_vert_accel = -FX32_CONST(1.5);
     m_terminal_velocity = -FX32_CONST(20);
     if (m_horz_speed >= FX32_CONST(20))
@@ -10143,7 +10143,7 @@ void daPly_c::start_swim_attack()
 {
     set_punch_attack_clsn();
     m_attack_clsn.clear();
-    m_attack_clsn.Update();
+    m_attack_clsn.refresh_frame();
     m_state_timer = SWIM_ATTACK_START_FRAMES;
     m_state_step = PLAYER_SWIM_STEP_ATTACK_START;
 }
@@ -10161,12 +10161,12 @@ void daPly_c::start_paddle_stroke1()
     m_state_step = PLAYER_SWIM_STEP_STROKE1;
     m_state_timer = SWIM_STROKE1_FRAMES;
     m_state_work &= 0xfe;
-    Sound::play_bank0(NCS_SE_PT_SWIM_HAND, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_SWIM_HAND, m_cam_space_pos);
 }
 
 void daPly_c::update_swim_tilt()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     unsigned char fl;
     if (m_state_step >= PLAYER_SWIM_STEP_STROKE1) {
         fl = m_clsn_flags;
@@ -10240,7 +10240,7 @@ void daPly_c::update_swim_pitch()
 
 void daPly_c::update_swim_turn()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     typedef short s16;
     int ip = s_character_swim_turn_speeds[param1];
     int a = FX_MUL(ip, 0x320);
@@ -10288,14 +10288,14 @@ void daPly_c::update_swim_turn()
 int daPly_c::st_swim_main()
 {
     extern int* surface_info_get_normal(int);
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     extern char g_debug_settings[];
     int t4;
-    Vector3 pos;
+    FxVec3 pos;
     int* fr;
     int ang;
-    Vector3 out;
-    Vector3 vec;
+    FxVec3 out;
+    FxVec3 vec;
     short yaw;
     int speed_step;
     unsigned short a4;
@@ -10328,7 +10328,7 @@ int daPly_c::st_swim_main()
     if (m_jump_combo_timer != 0) {
         pos = m_pos;
         pos.y += FX32_CONST(50);
-        m_particle3 = Particle::System::new_check_water(m_particle3, PTCL_SWIM_TRAIL, pos.x, pos.y, pos.z, 0);
+        m_particle3 = ParticleFx::EffectSystem::new_check_water(m_particle3, PTCL_SWIM_TRAIL, pos.x, pos.y, pos.z, 0);
     }
 
     if (m_prev_vert_speed == 0 && m_mesh_clsn.is_on_ground() != 0) {
@@ -10337,7 +10337,7 @@ int daPly_c::st_swim_main()
         if (ang < DEG(10.02) && ang > DEG(5.625) && m_pos.y >= m_water_surface_y - FX32_CONST(200)) {
             int at;
             m_pos.y = m_pre_clsn_pos.y - FX32_CONST(8);
-            at = cstd::atan2(fr[0], fr[2]);
+            at = CoreLib::atan2(fr[0], fr[2]);
             vec.x = 0;
             vec.y = 0;
             at = at + DEG(180);
@@ -10439,7 +10439,7 @@ int daPly_c::st_swim_main()
                             0
                     )
                     != 0) {
-                    Sound::play_bank0(NCS_SE_PT_SWIM_FOOT, m_cam_space_pos);
+                    Audio::play_bank0(NCS_SE_PT_SWIM_FOOT, m_cam_space_pos);
                 }
             } else {
                 start_paddle_stroke2();
@@ -10490,7 +10490,7 @@ int daPly_c::st_swim_main()
                 t5 = ((unsigned int)anim.curr_frame << 4) >> 0x10;
             }
             if (t5 >= SWIM_ATTACK_CLSN_FIRST_FRAME && t5 <= SWIM_ATTACK_CLSN_LAST_FRAME) {
-                m_attack_clsn.Update();
+                m_attack_clsn.refresh_frame();
             }
             break;
         case PLAYER_SWIM_STEP_GRAB:
@@ -10518,7 +10518,7 @@ int daPly_c::st_swim_main()
             }
             if (m_models.m_body_models[this->get_body_model_id((unsigned char)param1, 0)]->will_hit_frame(0)
                 != 0) {
-                Sound::play_bank0(NCS_SE_PT_SWIM_FOOT, m_cam_space_pos);
+                Audio::play_bank0(NCS_SE_PT_SWIM_FOOT, m_cam_space_pos);
             }
             break;
         case PLAYER_SWIM_STEP_THROW:
@@ -10550,7 +10550,7 @@ int daPly_c::try_enter_water_jump_state()
     typedef unsigned char u8;
     typedef unsigned short u16;
     extern struct S18B g_controller_inputs_pressed[];
-    Vector3 a1, a2, b1, b2, nrm;
+    FxVec3 a1, a2, b1, b2, nrm;
     int ok;
 
     if (!(g_controller_inputs_pressed[g_active_player_slot].f0 & PLAYER_INPUT_JUMP))
@@ -10596,7 +10596,7 @@ int daPly_c::try_enter_water_jump_state()
         if (rl2.detect_clsn()) {
             rl2.surface.copy_normal_to(nrm);
             if (nrm.y == 0) {
-                if (AngleDiff(cstd::atan2(nrm.x, nrm.z), m_angle.y) >= DEG(112.5))
+                if (angle_delta(CoreLib::atan2(nrm.x, nrm.z), m_angle.y) >= DEG(112.5))
                     ok = 1;
             }
         }
@@ -10614,7 +10614,7 @@ int daPly_c::st_swim_init()
 {
     extern dCamera_c* g_camera;
     release_held_actor();
-    Sound::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
     this->set_anim(PLAYER_ANIM_SWIM_IN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     m_state_step = PLAYER_SWIM_STEP_ENTER;
     m_vert_accel = 0;
@@ -10631,7 +10631,7 @@ int daPly_c::st_swim_init()
     return 1;
 }
 
-inline u32 Particle::System::new_bubble(const Vector3& pos)
+inline u32 ParticleFx::EffectSystem::new_bubble(const FxVec3& pos)
 {
     return new_bubble(pos.x, pos.y, pos.z);
 }
@@ -10639,7 +10639,7 @@ inline u32 Particle::System::new_bubble(const Vector3& pos)
 int daPly_c::update_swim_water_surface()
 {
     int y, threshold;
-    Vector3 pos;
+    FxVec3 pos;
 
     threshold = g_water_height - FX32_CONST(80);
     y = m_pos.y;
@@ -10661,7 +10661,7 @@ int daPly_c::update_swim_water_surface()
     if (is_head_underwater() == 0) {
         if (m_state_arg == 0) {
             m_state_arg |= 1;
-            Sound::play_bank0(NCS_SE_PT_FACE_UP, m_cam_space_pos);
+            Audio::play_bank0(NCS_SE_PT_FACE_UP, m_cam_space_pos);
             m_particle1 = 0;
         }
         spawn_water_surface_effect(m_prev_vert_speed);
@@ -10673,7 +10673,7 @@ int daPly_c::update_swim_water_surface()
     {
         u32 idx = get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         dExtAnmModel_c* m1 = m_models.m_body_models[idx];
-        Matrix4x3* base;
+        Mat4x3* base;
         u32 idx2;
         dExtAnmModel_c* m2;
         base = &m1->data.transforms[PLY_BONE_HEAD];
@@ -10684,9 +10684,9 @@ int daPly_c::update_swim_water_surface()
     vec3_lsl_in_place(&pos, 3);
 
     if (pos.y < g_water_height - FX32_CONST(30)) {
-        Particle::System::new_bubble(pos);
+        ParticleFx::EffectSystem::new_bubble(pos);
         if (m_state_wait_timer == 0) {
-            Sound::play_bank3(NCS_SE_SCT_BIGBUBBLE, m_cam_space_pos);
+            Audio::play_bank3(NCS_SE_SCT_BIGBUBBLE, m_cam_space_pos);
             m_state_wait_timer = BUBBLE_SOUND_COOLDOWN_FRAMES;
         }
     }
@@ -10695,7 +10695,7 @@ int daPly_c::update_swim_water_surface()
 
 void daPly_c::clamp_swim_height()
 {
-    Vector3 v1, v2;
+    FxVec3 v1, v2;
 
     if (!is_state(st_swim))
         return;
@@ -10716,7 +10716,7 @@ void daPly_c::clamp_swim_height()
     v2.y += FX32_CONST(150);
     rl.set_obj_and_line(v1, v2, this);
     if (rl.detect_clsn()) {
-        ::Vector3 cp = rl.get_clsn_pos();
+        ::FxVec3 cp = rl.get_clsn_pos();
         if (m_pos.y >= cp.y - FX32_CONST(130)) {
             m_pos.y -= FX32_CONST(4);
             if (m_pos.y < cp.y - FX32_CONST(130))
@@ -10727,25 +10727,25 @@ void daPly_c::clamp_swim_height()
 
 void daPly_c::spawn_water_surface_effect(int moving)
 {
-    Vector3 pos(m_pos.x, g_water_height + FX32_CONST(3), m_pos.z);
+    FxVec3 pos(m_pos.x, g_water_height + FX32_CONST(3), m_pos.z);
 
     if (m_is_mega != 0) {
         if (moving != 0) {
-            m_water_move_particle = Particle::System::new_fit_water(
+            m_water_move_particle = ParticleFx::EffectSystem::new_fit_water(
                     m_water_move_particle, PTCL_MEGA_WATER_SURFACE_MOVE, pos.x, pos.y, pos.z, 0
             );
         } else {
-            m_water_still_particle = Particle::System::new_fit_water(
+            m_water_still_particle = ParticleFx::EffectSystem::new_fit_water(
                     m_water_still_particle, PTCL_MEGA_WATER_SURFACE_STILL, pos.x, pos.y, pos.z, 0
             );
         }
     } else {
         if (moving != 0) {
-            m_water_move_particle = Particle::System::new_fit_water(
+            m_water_move_particle = ParticleFx::EffectSystem::new_fit_water(
                     m_water_move_particle, PTCL_WATER_SURFACE_MOVE, pos.x, pos.y, pos.z, 0
             );
         } else {
-            m_water_still_particle = Particle::System::new_fit_water(
+            m_water_still_particle = ParticleFx::EffectSystem::new_fit_water(
                     m_water_still_particle, PTCL_WATER_SURFACE_STILL, pos.x, pos.y, pos.z, 0
             );
         }
@@ -10754,32 +10754,32 @@ void daPly_c::spawn_water_surface_effect(int moving)
 
 void daPly_c::spawn_water_splash()
 {
-    Vector3 v = m_pos;
+    FxVec3 v = m_pos;
     int effect_id;
 
     v.y = g_water_height + FX32_CONST(75);
     effect_id = PTCL_WATER_ENTRY_RAISED;
     if (m_is_mega)
         effect_id = PTCL_MEGA_WATER_ENTRY_RAISED;
-    Particle::System::new_fit_water_raised(0, effect_id, v.x, v.y, v.z, 0);
+    ParticleFx::EffectSystem::new_fit_water_raised(0, effect_id, v.x, v.y, v.z, 0);
 
     v.y = g_water_height + FX32_CONST(3);
     effect_id = PTCL_WATER_ENTRY_SURFACE;
     if (m_is_mega)
         effect_id = PTCL_MEGA_WATER_ENTRY_SURFACE;
-    Particle::System::new_fit_water(0, effect_id, v.x, v.y, v.z, 0);
+    ParticleFx::EffectSystem::new_fit_water(0, effect_id, v.x, v.y, v.z, 0);
 
     if (m_is_mega)
-        m_particle1 = Particle::System::new_check_water_ripple(
+        m_particle1 = ParticleFx::EffectSystem::new_check_water_ripple(
                 m_particle1, PTCL_MEGA_SPLASH, m_pos.x, g_water_height, m_pos.z, 0
         );
     else
-        Particle::System::new_big_splash(m_pos.x, g_water_height, m_pos.z);
+        ParticleFx::EffectSystem::new_big_splash(m_pos.x, g_water_height, m_pos.z);
 
     if (m_is_mega)
-        Sound::play_bank0(NCS_SE_PT_BIG_DIVE, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_BIG_DIVE, m_cam_space_pos);
     else
-        Sound::play_bank0(NCS_SE_PT_DIVE_WATER, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_DIVE_WATER, m_cam_space_pos);
 }
 
 int daPly_c::get_water_idle_vert_speed()
@@ -10841,7 +10841,7 @@ int daPly_c::update_swim_health()
         drain_period = AIR_DRAIN_PERIOD_SNOW_WATER_FRAMES;
 
     if (get_health() <= LOW_HEALTH_ALARM_MAX) {
-        m_surface_sound_handle = Sound::play_long(
+        m_surface_sound_handle = Audio::play_long(
                 m_surface_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_SYS_ALARM_LV, m_cam_space_pos, 0
         );
     }
@@ -10870,7 +10870,7 @@ fx32 daPly_c::scale_swim_speed(fx32 a)
 
 int daPly_c::is_water_below_surface()
 {
-    Vector3 v;
+    FxVec3 v;
     int y = m_pos.y;
     int g = g_water_height;
     if (g < y - FX32_CONST(100))
@@ -10916,7 +10916,7 @@ int daPly_c::is_water_below_surface()
 
 int daPly_c::check_ceiling_hit()
 {
-    Vector3 v1, v2;
+    FxVec3 v1, v2;
     int lim;
 
     dBgCh_Lin line;
@@ -10947,7 +10947,7 @@ int daPly_c::check_ceiling_hit()
         line.start_ignoring_vanish_surfaces();
     line.set_obj_and_line(v1, v2, this);
     if (line.detect_clsn()) {
-        ::Vector3 cp = line.get_clsn_pos();
+        ::FxVec3 cp = line.get_clsn_pos();
         if (line.surface.clps.get_surface_type() == SURFACE_TYPE_HANG_CEILING) {
             if (!is_holding_object(this)) {
                 change_state(st_ceiling_grate);
@@ -10975,8 +10975,8 @@ int daPly_c::check_ceiling_hit()
 int daPly_c::get_ceiling_grate_y()
 {
     extern dCamera_c* g_camera;
-    Vector3 v1;
-    Vector3 v2;
+    FxVec3 v1;
+    FxVec3 v2;
     dBgCh_Lin line;
     v1.x = m_pos.x;
     int y1 = m_pos.y;
@@ -10991,7 +10991,7 @@ int daPly_c::get_ceiling_grate_y()
     line.set_obj_and_line(v1, v2, this);
     if (line.detect_clsn()) {
         if (line.surface.clps.get_surface_type() == SURFACE_TYPE_HANG_CEILING) {
-            ::Vector3 clsn_pos = line.get_clsn_pos();
+            ::FxVec3 clsn_pos = line.get_clsn_pos();
             dCamera_c* cam = g_camera;
             int t = line.surface.clps.get_camera_behavior();
             cam->set_rise_slope_flag(m_player_no, t);
@@ -11004,7 +11004,7 @@ int daPly_c::get_ceiling_grate_y()
 
 void daPly_c::update_ceiling_grate_move()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     if (g_controller_inputs[g_active_player_slot].mag == 0)
         return;
     approach_linear(m_horz_speed, scale_by_stick_mag(FX32_CONST(8), FX32_CONST(2)), FX32_ONE);
@@ -11021,7 +11021,7 @@ void daPly_c::stop_moving()
 
 int daPly_c::st_ceiling_grate_main()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     int r4;
     int spd;
 
@@ -11084,7 +11084,7 @@ int daPly_c::st_ceiling_grate_main()
                 anim.speed = spd;
             }
             if (this->finished_anim() != 0) {
-                Sound::play_bank0(NCS_SE_PT_UNTEI, m_cam_space_pos);
+                Audio::play_bank0(NCS_SE_PT_UNTEI, m_cam_space_pos);
                 if (g_controller_inputs[g_active_player_slot].mag != 0) {
                     m_state_work ^= 1;
                     this->set_anim(
@@ -11121,7 +11121,7 @@ int daPly_c::is_hanging_from_ceiling()
 
 int daPly_c::st_on_wall_main()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     u16 f = m_state_flags;
     u16 b0 = f & PLAYER_SF_ON_SLIPPERY_FLOOR;
     if (b0 != 0) {
@@ -11148,8 +11148,8 @@ int daPly_c::st_on_wall_main()
             this->change_state(st_walk);
             return 1;
         }
-        int a = cstd::atan2(m_wall_normal.x, m_wall_normal.z) + DEG(180);
-        int d = AngleDiff((s16)a, m_desired_angle_y);
+        int a = CoreLib::atan2(m_wall_normal.x, m_wall_normal.z) + DEG(180);
+        int d = angle_delta((s16)a, m_desired_angle_y);
         if (d >= DEG(90)) {
             this->change_state(st_walk);
             return 1;
@@ -11164,11 +11164,11 @@ int daPly_c::st_on_wall_main()
         approach_linear(m_angle.y, (s16)a, DEG(11.25));
         m_prev_angle.y = a;
         m_horz_speed = scale_by_stick_mag(FX32_CONST(10), FX32_CONST(2));
-        ((BgChEvt*)&m_mesh_clsn)->notify_wall_pushed(this);
+        ((TerrainContactEvent*)&m_mesh_clsn)->notify_wall_pushed(this);
     } else {
         if (g_controller_inputs[g_active_player_slot].mag != 0) {
-            int ang = cstd::atan2(m_wall_normal.x, m_wall_normal.z);
-            int d = AngleDiff((s16)(ang + DEG(180)), m_desired_angle_y);
+            int ang = CoreLib::atan2(m_wall_normal.x, m_wall_normal.z);
+            int d = angle_delta((s16)(ang + DEG(180)), m_desired_angle_y);
             if (d >= DEG(90)) {
                 this->change_state(st_walk);
                 return 1;
@@ -11217,8 +11217,8 @@ int daPly_c::st_on_wall_init()
 int daPly_c::has_ledge_wall()
 {
     dBgCh_Lin line;
-    Vector3 v1;
-    Vector3 v2;
+    FxVec3 v1;
+    FxVec3 v2;
     {
         int ang = m_angle.y;
         int j = 2 * (((unsigned short)(short)(ang + DEG(180))) >> 4);
@@ -11246,7 +11246,7 @@ int daPly_c::has_ledge_wall()
 
 int daPly_c::check_ledge_hang_fall()
 {
-    Vector3 pts[3];
+    FxVec3 pts[3];
     int idx = (unsigned short)(short)(m_angle.y + DEG(180)) >> 4;
     int r6 = FX_SinCosTable_[idx * 2];
     int r5 = FX_SinCosTable_[idx * 2 + 1];
@@ -11294,7 +11294,7 @@ int daPly_c::check_ledge_hang_fall()
     return 0;
 }
 
-int daPly_c::line_hits_actor_collider(Vector3* a, Vector3* b)
+int daPly_c::line_hits_actor_collider(FxVec3* a, FxVec3* b)
 {
     dBgCh_Lin line;
     dBgPi result;
@@ -11320,7 +11320,7 @@ int daPly_c::line_hits_actor_collider(Vector3* a, Vector3* b)
 
 int daPly_c::is_ledge_unstable()
 {
-    Vector3 pts[8];
+    FxVec3 pts[8];
     dBgPi* fr;
     void* other;
     int idx, dx, dz;
@@ -11330,7 +11330,7 @@ int daPly_c::is_ledge_unstable()
             if (fr->get_clsn_id() != -1) {
                 other = dActor_c::find_with_id(fr->get_clsn_id());
                 if (other != 0) {
-                    if (AngleDiff(m_angle.y, ((dActor_c*)other)->m_angle.y) >= DEG(90))
+                    if (angle_delta(m_angle.y, ((dActor_c*)other)->m_angle.y) >= DEG(90))
                         return 1;
                 }
             }
@@ -11415,9 +11415,9 @@ int daPly_c::is_ledge_unstable()
 
 int daPly_c::find_ledge(int y, int flag)
 {
-    Vector3 normal;
-    Vector3 pos1;
-    Vector3 line_start;
+    FxVec3 normal;
+    FxVec3 pos1;
+    FxVec3 line_start;
     dBgCh_Gnd rg;
     int ang;
     int gy;
@@ -11492,9 +11492,9 @@ int daPly_c::find_ledge(int y, int flag)
     if (normal.y >= FX32_CONST(0.1736)) {
         return 0;
     }
-    res = cstd::atan2(normal.x, normal.z);
+    res = CoreLib::atan2(normal.x, normal.z);
     {
-        int diff = AngleDiff(res, m_angle.y);
+        int diff = angle_delta(res, m_angle.y);
         if (flag != 0) {
             if (diff < 0)
                 diff = -diff;
@@ -11509,7 +11509,7 @@ int daPly_c::find_ledge(int y, int flag)
             }
         }
     }
-    ::Vector3 clsn_pos = rl.get_clsn_pos();
+    ::FxVec3 clsn_pos = rl.get_clsn_pos();
     line_start.y += FX32_CONST(100);
     pos1.y += FX32_CONST(100);
     rl.set_obj_and_line(line_start, pos1, this);
@@ -11517,7 +11517,7 @@ int daPly_c::find_ledge(int y, int flag)
         return 0;
     }
     line_start.y = m_pos.y;
-    Vector3 line2;
+    FxVec3 line2;
     line2.x = m_pos.x;
     line2.y = m_pos.y;
     line2.z = m_pos.z;
@@ -11591,7 +11591,7 @@ int daPly_c::st_ledge_grab_main()
         int id = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         dExtAnmModel_c* anim = m_models.m_body_models[id];
         if (anim->will_hit_frame(ANIM_HANG_JUMP_UP_LAND_SOUND_FRAME))
-            Sound::play_bank0(m_ground_sound_type + NCS_SE_PT_LAND_NOCODE, m_cam_space_pos);
+            Audio::play_bank0(m_ground_sound_type + NCS_SE_PT_LAND_NOCODE, m_cam_space_pos);
     }
     advance_anims();
     return 1;
@@ -11601,10 +11601,10 @@ int daPly_c::st_ledge_grab_init()
 {
     if (m_state_step) {
         this->set_anim(PLAYER_ANIM_HANG_JUMP_UP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-        Sound::play_char_voice(m_character, NCS_SE_VO_CLIMB_S, m_cam_space_pos);
+        Audio::play_char_voice(m_character, NCS_SE_VO_CLIMB_S, m_cam_space_pos);
     } else {
         this->set_anim(PLAYER_ANIM_HANG_UP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-        Sound::play_char_voice(m_character, NCS_SE_VO_CLIMB, m_cam_space_pos);
+        Audio::play_char_voice(m_character, NCS_SE_VO_CLIMB, m_cam_space_pos);
     }
     return 1;
 }
@@ -11641,7 +11641,7 @@ void daPly_c::drop_from_ledge()
 
 int daPly_c::st_ledge_hang_main()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
 
     int v = m_ground_y;
     if (v != (int)PLY_NO_FLOOR_Y) {
@@ -11682,7 +11682,7 @@ int daPly_c::st_ledge_hang_main()
             }
             {
                 if (m_state_timer == 0 && g_controller_inputs[g_active_player_slot].mag != 0) {
-                    if (AngleDiff(m_desired_angle_y, m_angle.y) >= DEG(90)) {
+                    if (angle_delta(m_desired_angle_y, m_angle.y) >= DEG(90)) {
                         drop_from_ledge();
                     } else if (!has_ledge_wall()) {
                         m_state_step = 0;
@@ -11710,10 +11710,10 @@ int daPly_c::st_ledge_hang_init()
     m_speed.y = 0;
     m_horz_speed = 0;
     m_is_airborne = 0;
-    Sound::play_char_voice(m_character, NCS_SE_VO_HOLD_GRD, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_HOLD_GRD, m_cam_space_pos);
     {
         VecFx32 z3 = { 0, 0, 0 };
-        Vector3 off;
+        FxVec3 off;
         z3.y = -FX32_CONST(100);
         off.x = z3.x;
         off.y = z3.y;
@@ -11741,9 +11741,9 @@ int daPly_c::st_wall_slide_main()
         this->change_state(st_walk);
     } else {
         if ((m_is_mega) != 0) {
-            Particle::mega_running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+            ParticleFx::mega_running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
         } else {
-            Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+            ParticleFx::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
         }
         m_looping_sound_handle = sound_keep_looping_at_scaled(
                 m_looping_sound_handle,
@@ -11780,7 +11780,7 @@ int daPly_c::st_wall_slide_init()
 
 int daPly_c::st_crawl_main()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
 
     int a = 0;
     int b = 0;
@@ -11802,7 +11802,7 @@ int daPly_c::st_crawl_main()
                 if (anim->will_hit_frame(PLY_CRAWL_STEP_FRAME_A)
                     || m_models.m_body_models[this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                                ->will_hit_frame(PLY_CRAWL_STEP_FRAME_B)) {
-                    Sound::play_bank0(m_ground_sound_type + NCS_SE_PT_CRAWL_NOCODE, m_cam_space_pos);
+                    Audio::play_bank0(m_ground_sound_type + NCS_SE_PT_CRAWL_NOCODE, m_cam_space_pos);
                 }
                 int shifted = m_horz_speed >> 2;
                 dExtFrameCtrl_c& anim3
@@ -11847,8 +11847,8 @@ int daPly_c::st_crawl_init()
 int daPly_c::has_low_ceiling()
 {
     dBgCh_Lin ray;
-    Vector3 from;
-    Vector3 to;
+    FxVec3 from;
+    FxVec3 to;
     int y;
     from.x = m_pos.x;
     from.y = m_pos.y;
@@ -11906,7 +11906,7 @@ int daPly_c::try_crouch_attack()
 
 int daPly_c::st_crouch_main()
 {
-    extern ControllerInput g_controller_inputs[];
+    extern PadInputState g_controller_inputs[];
     play_slide_sound_and_dust();
 
     if (m_is_airborne != 0) {
@@ -11974,7 +11974,7 @@ int daPly_c::st_crouch_init()
     extern unsigned char g_controller_inputs_held[];
 
     if (m_dash_boost_timer) {
-        Sound::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
+        Audio::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
     }
     m_state_timer = CROUCH_ENTER_TIMER_FRAMES;
     if (g_controller_inputs[g_active_player_slot].held & PLAYER_INPUT_JUMP) {
@@ -12086,7 +12086,7 @@ int daPly_c::st_hold_heavy_init()
 {
     m_state_work = 0;
     this->set_anim(s_hold_heavy_anims[m_state_work], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-    Sound::play_char_voice(m_character, NCS_SE_VO_GRASP, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_GRASP, m_cam_space_pos);
     return 1;
 }
 
@@ -12246,7 +12246,7 @@ int daPly_c::st_hold_light_init()
             }
         }
         this->set_anim(anim, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-        Sound::play_char_voice(m_character, NCS_SE_VO_GRASP, m_cam_space_pos);
+        Audio::play_char_voice(m_character, NCS_SE_VO_GRASP, m_cam_space_pos);
     }
     m_state_work = 0;
     m_angle_y_speed = 0;
@@ -12302,7 +12302,7 @@ void daPly_c::update_carry_walk_anim(u32 param)
     }
 
     if (m_is_in_shallow_water != 0) {
-        u32 new_id = Particle::System::new_check_water_ripple(
+        u32 new_id = ParticleFx::EffectSystem::new_check_water_ripple(
                 m_particle1, PTCL_SHALLOW_WATER_LAND, m_pos.x, g_water_height, m_pos.z, 0
         );
         m_particle1 = new_id;
@@ -12326,14 +12326,14 @@ void daPly_c::update_carry_walk_anim(u32 param)
     if (target == -1)
         return;
 
-    Particle::System::new_simple(target, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(target, m_pos.x, m_pos.y, m_pos.z);
 }
 
 int daPly_c::st_wait_quicksand_main()
 {
     int v = m_sink_depth;
     if (v < FX32_CONST(30)) {
-        this->change_state(ST_WAIT);
+        this->change_state(s_state_wait);
         return 1;
     }
     if (v >= FX32_CONST(70)) {
@@ -12364,7 +12364,7 @@ int daPly_c::has_sleep_bubble()
 
 void daPly_c::fall_asleep()
 {
-    change_state(daPly_c::ST_WAIT);
+    change_state(daPly_c::s_state_wait);
     set_anim(PLAYER_ANIM_LIE_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     m_state_step = PLAYER_WAIT_STEP_LYING;
     m_sleep_bubble_scale.x = 0;
@@ -12437,7 +12437,7 @@ int daPly_c::st_wait_main()
                 if (!(g_controller_inputs[g_active_player_slot].held & PLAYER_INPUT_DASH)
                     && m_models.m_body_models[this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                                ->will_hit_frame(0)) {
-                    Sound::play_char_voice(m_character, NCS_SE_VO_TIRED, m_cam_space_pos);
+                    Audio::play_char_voice(m_character, NCS_SE_VO_TIRED, m_cam_space_pos);
                 }
             }
             case PLAYER_WAIT_STEP_STAND: {
@@ -12513,7 +12513,7 @@ int daPly_c::st_wait_main()
                             int id_a = this->get_body_model_id(x1 & PLAYER_PARAM_CHAR_MASK, 0);
                             dExtAnmModel_c* anim_a = m_models.m_body_models[id_a];
                             if (anim_a->will_hit_frame(ANIM_MARIO_YAWN_VOICE_FRAME)) {
-                                Sound::play_char_voice(m_character, NCS_SE_VO_AKUBI, m_cam_space_pos);
+                                Audio::play_char_voice(m_character, NCS_SE_VO_AKUBI, m_cam_space_pos);
                             } else if (m_models.m_body_models
                                                [this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                                                        ->will_hit_frame(ANIM_MARIO_TAPWAIST_FRAME_A)
@@ -12521,7 +12521,7 @@ int daPly_c::st_wait_main()
                                                                          param1 & PLAYER_PARAM_CHAR_MASK, 0
                                                                  )]
                                                   ->will_hit_frame(ANIM_MARIO_TAPWAIST_FRAME_B)) {
-                                Sound::play_bank0(NCS_SE_PT_MARIO_TAPWAIST, m_cam_space_pos);
+                                Audio::play_bank0(NCS_SE_PT_MARIO_TAPWAIST, m_cam_space_pos);
                             }
                             break;
                         }
@@ -12529,12 +12529,12 @@ int daPly_c::st_wait_main()
                             int id_d = this->get_body_model_id(x1 & PLAYER_PARAM_CHAR_MASK, 0);
                             dExtAnmModel_c* anim_d = m_models.m_body_models[id_d];
                             if (anim_d->will_hit_frame(ANIM_LUIGI_YAWN_VOICE_FRAME)) {
-                                Sound::play_char_voice(m_character, NCS_SE_VO_AKUBI, m_cam_space_pos);
+                                Audio::play_char_voice(m_character, NCS_SE_VO_AKUBI, m_cam_space_pos);
                             } else {
                                 int id_e = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
                                 dExtAnmModel_c* anim_e = m_models.m_body_models[id_e];
                                 if (anim_e->will_hit_frame(ANIM_LUIGI_HANDRUB_FRAME)) {
-                                    Sound::play_bank0(NCS_SE_PT_HANDRUB, m_cam_space_pos);
+                                    Audio::play_bank0(NCS_SE_PT_HANDRUB, m_cam_space_pos);
                                 }
                             }
                             break;
@@ -12543,7 +12543,7 @@ int daPly_c::st_wait_main()
                             int id_f = this->get_body_model_id(x1 & PLAYER_PARAM_CHAR_MASK, 0);
                             dExtAnmModel_c* anim_f = m_models.m_body_models[id_f];
                             if (anim_f->will_hit_frame(ANIM_WARIO_NECK_FRAME)) {
-                                Sound::play_bank0(NCS_SE_PT_WARIO_NECK, m_cam_space_pos);
+                                Audio::play_bank0(NCS_SE_PT_WARIO_NECK, m_cam_space_pos);
                             } else if (m_models.m_body_models
                                                [this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                                                        ->will_hit_frame(ANIM_WARIO_SHOULDER_FRAME_A)
@@ -12551,7 +12551,7 @@ int daPly_c::st_wait_main()
                                                                          param1 & PLAYER_PARAM_CHAR_MASK, 0
                                                                  )]
                                                   ->will_hit_frame(ANIM_WARIO_SHOULDER_FRAME_B)) {
-                                Sound::play_bank0(NCS_SE_PT_WARIO_SHOULDER, m_cam_space_pos);
+                                Audio::play_bank0(NCS_SE_PT_WARIO_SHOULDER, m_cam_space_pos);
                             }
                             break;
                         }
@@ -12559,7 +12559,7 @@ int daPly_c::st_wait_main()
                             int id_i = this->get_body_model_id(x1 & PLAYER_PARAM_CHAR_MASK, 0);
                             dExtAnmModel_c* anim_i = m_models.m_body_models[id_i];
                             if (anim_i->will_hit_frame(ANIM_YOSHI_BOUND_FRAME)) {
-                                Sound::play_bank0(NCS_SE_PT_BOUND_NOCODE, m_cam_space_pos);
+                                Audio::play_bank0(NCS_SE_PT_BOUND_NOCODE, m_cam_space_pos);
                             }
                             break;
                         }
@@ -12567,7 +12567,7 @@ int daPly_c::st_wait_main()
                 }
                 if (check_wait_cancels(0)) {
                     r4->m_flags &= ~ACTOR_FLAG_DROPPED;
-                    Sound::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
+                    Audio::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
                 }
                 break;
             }
@@ -12576,14 +12576,14 @@ int daPly_c::st_wait_main()
                 if (m_mute_sleep_voice == 0
                     && m_models.m_body_models[this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                                ->will_hit_frame(1)) {
-                    Sound::play_char_voice(m_character, NCS_SE_VO_SLEEP0, m_cam_space_pos);
+                    Audio::play_char_voice(m_character, NCS_SE_VO_SLEEP0, m_cam_space_pos);
                 }
                 if (!IsVsMode()
                     && ((g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0
                         || is_castle_fall_cutscene_running()))
                     break;
                 if (m_state_timer == 0) {
-                    Sound::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
+                    Audio::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
                     this->set_anim(PLAYER_ANIM_SLEEP_TO_LIE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                     m_state_step = PLAYER_WAIT_STEP_LIE_DOWN;
                     m_sleep_stage = 1;
@@ -12591,7 +12591,7 @@ int daPly_c::st_wait_main()
                 if (g_controller_inputs[g_active_player_slot].pressed & PLAYER_INPUT_JUMP) {
                     this->change_state(st_jump);
                     r4->m_flags &= ~ACTOR_FLAG_DROPPED;
-                    Sound::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
+                    Audio::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
                     return 1;
                 }
                 if (check_wake_up_input() == 1
@@ -12634,7 +12634,7 @@ int daPly_c::st_wait_main()
                     if (m_mute_sleep_voice == 0
                         && m_models.m_body_models[this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)]
                                    ->will_hit_frame(SLEEP_VOICE_FRAME)) {
-                        Sound::play_char_voice(m_character, NCS_SE_VO_SLEEP1, m_cam_space_pos);
+                        Audio::play_char_voice(m_character, NCS_SE_VO_SLEEP1, m_cam_space_pos);
                     }
                 }
                 {
@@ -12703,7 +12703,7 @@ int daPly_c::check_wake_up_input()
         | (((unsigned short)g_controller_inputs_pressed[idx].v)
            & (PLAYER_INPUT_ATTACK | PLAYER_INPUT_JUMP | PLAYER_INPUT_CROUCH | PLAYER_INPUT_DASH))) {
         p->m_flags &= ~ACTOR_FLAG_DROPPED;
-        Sound::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
+        Audio::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
         return 1;
     }
     if (m_is_airborne == 0)
@@ -12715,20 +12715,20 @@ int daPly_c::check_wake_up_input()
 
 void daPly_c::play_yoshi_wake_up_effect()
 {
-    Vector3 v;
-    Vector3 off;
+    FxVec3 v;
+    FxVec3 off;
     if (this->m_is_in_shallow_water != 0)
         return;
     if (this->param1 != PLAYER_CHAR_YOSHI)
         return;
-    Sound::play_bank0(NCS_SE_PT_YOSSY_BUBBLE, this->m_cam_space_pos);
-    Sound::play_char_voice(this->m_character, NCS_SE_VO_SLEEP_STOP, this->m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_YOSSY_BUBBLE, this->m_cam_space_pos);
+    Audio::play_char_voice(this->m_character, NCS_SE_VO_SLEEP_STOP, this->m_cam_space_pos);
     off.x = 0;
     off.y = FX32_CONST(30);
     off.z = FX32_CONST(100);
     vec3_rotate_y_and_translate(&v, &this->m_pos, this->m_angle.y, &off);
-    Particle::System::new_simple(PTCL_PIRANHA_WAKE_A, v.x, v.y, v.z);
-    Particle::System::new_simple(PTCL_PIRANHA_WAKE_B, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_PIRANHA_WAKE_A, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_PIRANHA_WAKE_B, v.x, v.y, v.z);
 }
 
 void daPly_c::update_sleep_bubble()
@@ -12797,7 +12797,7 @@ int daPly_c::update_wait_anim()
             m_dash_boost_timer = DASH_BOOST_TIMER_FRAMES;
             r5 = FX32_CONST(3);
             if (m_is_in_shallow_water == 0) {
-                Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+                ParticleFx::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
             }
         }
 
@@ -12885,7 +12885,7 @@ int daPly_c::st_wait_init()
     return 1;
 }
 
-void daPly_c::TurnAround()
+void daPly_c::reverse_heading()
 {
     m_horz_speed = -m_horz_speed;
     m_angle.y = m_angle.y + DEG(180);
@@ -12925,7 +12925,7 @@ int daPly_c::st_turn_around_main()
         if (!this->is_anim(PLAYER_ANIM_TRNED))
             this->set_anim(PLAYER_ANIM_TRNED, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         if (this->finished_anim()) {
-            TurnAround();
+            reverse_heading();
             this->change_state(st_walk);
         }
     } else {
@@ -13004,7 +13004,7 @@ int daPly_c::check_ground_cancels(int arg)
 int daPly_c::st_walk_main()
 {
     if ((u16)(m_state_flags & PLAYER_SF_HELD_BY_MESSAGE)) {
-        this->change_state(daPly_c::ST_WAIT);
+        this->change_state(daPly_c::s_state_wait);
         return 1;
     }
     if (try_unused_cancel())
@@ -13057,13 +13057,13 @@ int daPly_c::st_walk_main()
                    || (u16)(m_state_flags & (PLAYER_SF_CAMERA_ZOOM | PLAYER_SF_TELEPORT_REQUEST)) != 0)) {
         if (m_is_mega != 0) {
             if (this->finished_anim() && this->is_anim(PLAYER_ANIM_SU_WALK_END)) {
-                this->change_state(daPly_c::ST_WAIT);
+                this->change_state(daPly_c::s_state_wait);
                 m_state_work = 1;
                 try_enter_camera_zoom_state();
             }
         } else if (this->finished_anim()
                    || !m_models.m_body_models[this->get_body_model_id((u8)param1, 0)]->get_flags()) {
-            this->change_state(daPly_c::ST_WAIT);
+            this->change_state(daPly_c::s_state_wait);
             m_state_work = 1;
             try_enter_camera_zoom_state();
         }
@@ -13199,7 +13199,7 @@ int daPly_c::update_walking_speed()
             acc = FX32_CONST(1);
         }
         target_yaw = m_desired_angle_y;
-        yaw_diff = AngleDiff(m_prev_angle.y, target_yaw);
+        yaw_diff = angle_delta(m_prev_angle.y, target_yaw);
         if (yaw_diff < 0) {
             yaw_diff = -yaw_diff;
         }
@@ -13224,7 +13224,7 @@ int daPly_c::update_walking_speed()
             turn_divisor = TURN_DIVISOR_MIN;
             if ((*((g_controller_inputs_touching + slot))) == 0) {
                 if ((*((s16*)(((char*)g_controller_inputs_mag) + slot))) >= FX32_CONST(0.625)) {
-                    if (AngleDiff(m_prev_angle.y, target_yaw) >= DEG(22.5)) {
+                    if (angle_delta(m_prev_angle.y, target_yaw) >= DEG(22.5)) {
                         if (m_turn_ramp < TURN_RAMP_MAX) {
                             m_turn_ramp++;
                             turn_divisor = (s16)(TURN_DIVISOR_MAX - (m_turn_ramp >> 1));
@@ -13309,7 +13309,7 @@ int daPly_c::st_walk_init()
 {
     extern short g_controller_inputs_mag;
     extern unsigned char g_controller_inputs_touching;
-    extern LevelRng s_player_rng;
+    extern CourseRandom s_player_rng;
     if (this->get_health() == 0) {
         m_state_step = 1;
         this->change_state(st_dead_hit);
@@ -13359,7 +13359,7 @@ int daPly_c::st_walk_init()
     m_grabbed_by_actor = 0;
     m_state_step = 0;
     m_eating_player = 0;
-    if (was_state(&daPly_c::ST_WAIT) != 0) {
+    if (was_state(&daPly_c::s_state_wait) != 0) {
         m_walk_timer = WALK_START_TIMER_FRAMES;
         if (g_controller_inputs[g_active_player_slot].mag != 0) {
             m_prev_angle.y = m_desired_angle_y;
@@ -13369,7 +13369,7 @@ int daPly_c::st_walk_init()
             unsigned int rnd = random_int_internal(&s_player_rng.value);
             int idx = (rnd >> 6) & (NUM_DASH_VOICES - 1);
             int voice_id = s_dash_voices[idx];
-            Sound::play_char_voice(m_character, voice_id, m_cam_space_pos);
+            Audio::play_char_voice(m_character, voice_id, m_cam_space_pos);
         }
     }
 
@@ -13415,9 +13415,9 @@ void daPly_c::update_run_dust()
             if (g_controller_inputs[g_active_player_slot].touching != 0
                 || (g_controller_inputs[g_active_player_slot].held & PLAYER_INPUT_DASH)) {
                 if (m_is_mega != 0)
-                    Particle::mega_running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+                    ParticleFx::mega_running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
                 else
-                    Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+                    ParticleFx::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
             }
         }
     }
@@ -13428,9 +13428,9 @@ void daPly_c::update_run_dust()
     if (m_state_arg != 0) {
         if (m_state_wait_timer != 0) {
             if (m_is_mega != 0)
-                Particle::mega_running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+                ParticleFx::mega_running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
             else
-                Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+                ParticleFx::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
         }
         if (m_horz_speed < scale_by_char_factor(FX32_CONST(28)))
             m_state_arg = 0;
@@ -13520,7 +13520,7 @@ void daPly_c::update_walk_anim()
             set_anim(PLAYER_ANIM_SOFT_STEP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, body_anim_frame(this));
         } else if (this->m_floor_class == FLOOR_CLASS_VERY_SLIPPERY_A
                    && g_controller_inputs[g_active_player_slot].mag == 0) {
-            Particle::running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
+            ParticleFx::running_sliding_dust_at(this->m_pos.x, this->m_pos.y, this->m_pos.z);
             set_anim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         } else if (this->m_is_walk_pace != 0) {
             u16 s5 = body_anim_frame(this);
@@ -13550,17 +13550,17 @@ void daPly_c::play_landing_effects()
 {
     int id;
     if (m_is_in_shallow_water) {
-        m_particle1 = Particle::System::new_check_water_ripple(
+        m_particle1 = ParticleFx::EffectSystem::new_check_water_ripple(
                 m_particle1, PTCL_SHALLOW_WATER_LAND, m_pos.x, g_water_height, m_pos.z, 0
         );
     }
     if (m_sink_depth > FX32_CONST(50)) {
-        Sound::play_bank0(NCS_SE_PT_DEEPSANDWALK, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_DEEPSANDWALK, m_cam_space_pos);
     } else if (m_state_step >= WALK_SLOW_SOUND_FRAMES) {
         if (m_is_metal == 0) {
-            Sound::play_bank0(m_ground_sound_type + NCS_SE_PT_SLOWWALK_NOCODE, m_cam_space_pos);
+            Audio::play_bank0(m_ground_sound_type + NCS_SE_PT_SLOWWALK_NOCODE, m_cam_space_pos);
         } else {
-            Sound::play_bank0(NCS_SE_PT_METAL_SLOWWALK, m_cam_space_pos);
+            Audio::play_bank0(NCS_SE_PT_METAL_SLOWWALK, m_cam_space_pos);
         }
     } else {
         if (m_is_metal == 0) {
@@ -13589,7 +13589,7 @@ void daPly_c::play_landing_effects()
         id = PTCL_MEGA_FOOTSTEP_SNOW;
     if (id == -1)
         return;
-    Particle::System::new_simple(id, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(id, m_pos.x, m_pos.y, m_pos.z);
 }
 
 int daPly_c::update_ground_speed(int target_speed, int accel)
@@ -13622,8 +13622,8 @@ int daPly_c::st_bonk_main()
             }
 
             if (m_state_arg == 0) {
-                Sound::play_bank0(m_ground_sound_type + NCS_SE_PT_BOUND_NOCODE, m_cam_space_pos);
-                Sound::play_char_voice(m_character, NCS_SE_VO_FALL_BUT, m_cam_space_pos);
+                Audio::play_bank0(m_ground_sound_type + NCS_SE_PT_BOUND_NOCODE, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_FALL_BUT, m_cam_space_pos);
                 m_state_arg = 1;
             }
 
@@ -13670,7 +13670,7 @@ int daPly_c::st_bonk_init()
 }
 
 extern "C" {
-extern daPly_c::State st_bonk;
+extern daPly_c::MachineState st_bonk;
 }
 
 void daPly_c::blow_away(short v)
@@ -13696,17 +13696,17 @@ int daPly_c::st_burn_lava_main()
         s8 lv = g_current_sublevel;
         if (lv != SUBLEVEL_SNOW_LAND && lv != SUBLEVEL_EX_WARIO && m_speed.y >= 0) {
             Vector316f dir;
-            Vector3 pos(m_pos.x, m_pos.y, m_pos.z - FX32_CONST(30));
+            FxVec3 pos(m_pos.x, m_pos.y, m_pos.z - FX32_CONST(30));
 
             dir.x = FX_SinCosTable_[((u16)m_angle.y >> 4) * 2];
             dir.y = 0;
             dir.z = FX_SinCosTable_[((u16)m_angle.y >> 4) * 2 + 1];
             m_particle1
-                    = Particle::System::New(m_particle1, PTCL_PLAYER_BURN_A, pos.x, pos.y, pos.z, &dir, 0);
+                    = ParticleFx::EffectSystem::New(m_particle1, PTCL_PLAYER_BURN_A, pos.x, pos.y, pos.z, &dir, 0);
             m_particle2
-                    = Particle::System::New(m_particle2, PTCL_PLAYER_BURN_B, pos.x, pos.y, pos.z, &dir, 0);
+                    = ParticleFx::EffectSystem::New(m_particle2, PTCL_PLAYER_BURN_B, pos.x, pos.y, pos.z, &dir, 0);
             m_looping_sound_handle
-                    = Sound::play_long(m_looping_sound_handle, 0, NCS_SE_PL_SMOKE, m_cam_space_pos, 0);
+                    = Audio::play_long(m_looping_sound_handle, 0, NCS_SE_PL_SMOKE, m_cam_space_pos, 0);
         }
     }
 
@@ -13758,7 +13758,7 @@ int daPly_c::st_burn_lava_init()
         m_state_arg = 0;
     }
     take_damage(3 * PLAYER_HEALTH_UNIT, 1);
-    Sound::play_char_voice(m_character, NCS_SE_VO_FIRE, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_FIRE, m_cam_space_pos);
     return 1;
 }
 
@@ -13775,7 +13775,7 @@ int daPly_c::st_burn_fire_main()
 {
     extern u16 g_controller_inputs_pressed[];
     extern s16 g_controller_inputs_mag[];
-    extern void play_bank3_sound_at_position(unsigned int id, const Vector3* v);
+    extern void play_bank3_sound_at_position(unsigned int id, const FxVec3* v);
     int speed = 0;
 
     if (m_state_work >= BURN_WORK_END || m_is_metal != 0) {
@@ -13803,16 +13803,16 @@ int daPly_c::st_burn_fire_main()
 
     {
         Vector316f dir;
-        Vector3 pos(m_pos.x, m_pos.y + FX32_CONST(50), m_pos.z - FX32_CONST(30));
+        FxVec3 pos(m_pos.x, m_pos.y + FX32_CONST(50), m_pos.z - FX32_CONST(30));
 
         dir.x = FX_SinCosTable_[((u16)m_angle.y >> 4) * 2];
         dir.y = 0;
         dir.z = FX_SinCosTable_[((u16)m_angle.y >> 4) * 2 + 1];
 
-        m_particle1 = Particle::System::New(m_particle1, PTCL_PLAYER_BURN_A, pos.x, pos.y, pos.z, &dir, 0);
-        m_particle2 = Particle::System::New(m_particle2, PTCL_PLAYER_BURN_B, pos.x, pos.y, pos.z, &dir, 0);
+        m_particle1 = ParticleFx::EffectSystem::New(m_particle1, PTCL_PLAYER_BURN_A, pos.x, pos.y, pos.z, &dir, 0);
+        m_particle2 = ParticleFx::EffectSystem::New(m_particle2, PTCL_PLAYER_BURN_B, pos.x, pos.y, pos.z, &dir, 0);
         m_looping_sound_handle
-                = Sound::play_long(m_looping_sound_handle, 0, NCS_SE_PL_SMOKE, m_cam_space_pos, 0);
+                = Audio::play_long(m_looping_sound_handle, 0, NCS_SE_PL_SMOKE, m_cam_space_pos, 0);
     }
 
     switch (m_state_step) {
@@ -13884,7 +13884,7 @@ int daPly_c::st_burn_fire_init()
     }
     m_horz_speed = 0;
     m_state_work = 0;
-    Sound::play_char_voice(m_character, NCS_SE_VO_FIRE, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_FIRE, m_cam_space_pos);
     return 1;
 }
 
@@ -13900,15 +13900,15 @@ int daPly_c::burn()
 
 int daPly_c::st_electrocute_main()
 {
-    Vector3 pos;
+    FxVec3 pos;
 
-    m_looping_sound_handle = Sound::play_long(m_looping_sound_handle, 0, NCS_SE_PL_SPARK, m_cam_space_pos, 0);
+    m_looping_sound_handle = Audio::play_long(m_looping_sound_handle, 0, NCS_SE_PL_SPARK, m_cam_space_pos, 0);
 
     pos = m_pos;
     pos.y += FX32_CONST(50);
-    m_particle1 = Particle::System::New(m_particle1, PTCL_ELECTROCUTE_A, pos.x, pos.y, pos.z, 0, 0);
-    m_particle2 = Particle::System::New(m_particle2, PTCL_ELECTROCUTE_B, pos.x, pos.y, pos.z, 0, 0);
-    m_particle3 = Particle::System::New(m_particle3, PTCL_ELECTROCUTE_C, pos.x, pos.y, pos.z, 0, 0);
+    m_particle1 = ParticleFx::EffectSystem::New(m_particle1, PTCL_ELECTROCUTE_A, pos.x, pos.y, pos.z, 0, 0);
+    m_particle2 = ParticleFx::EffectSystem::New(m_particle2, PTCL_ELECTROCUTE_B, pos.x, pos.y, pos.z, 0, 0);
+    m_particle3 = ParticleFx::EffectSystem::New(m_particle3, PTCL_ELECTROCUTE_C, pos.x, pos.y, pos.z, 0, 0);
 
     if (m_state_timer == 0) {
         u8 flags = m_state_work;
@@ -13946,7 +13946,7 @@ int daPly_c::st_electrocute_init()
     m_speed.y = 0;
     m_vert_accel = 0;
     this->set_anim(PLAYER_ANIM_E_SHOCK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-    Sound::play_char_voice(m_character, NCS_SE_VO_DAMAGE_H, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_DAMAGE_H, m_cam_space_pos);
     return 1;
 }
 
@@ -13970,7 +13970,7 @@ int daPly_c::shock(unsigned int j)
 int daPly_c::turn_into_yoshi_egg()
 {
     typedef long long s64;
-    Vector3 pos;
+    FxVec3 pos;
     void* spawned;
     short* rp;
     int* pp;
@@ -14031,11 +14031,11 @@ int daPly_c::try_resume_mouthful()
 int daPly_c::be_spit_out()
 {
     daPly_c* player = (daPly_c*)this;
-    Vector3 v1;
-    Vector3 v2;
+    FxVec3 v1;
+    FxVec3 v2;
     daPly_c* d0;
     short* m;
-    Vector3* p;
+    FxVec3* p;
     int y1;
     int shifted;
 
@@ -14111,7 +14111,7 @@ int daPly_c::eaten_by_yoshi(daPly_c* yoshi)
 
 int daPly_c::get_egg_wobble(unsigned char* a, unsigned char* b)
 {
-    extern LevelRng s_player_rng;
+    extern CourseRandom s_player_rng;
 
     if (this->is_state(st_in_yoshi_mouth) && this->m_state_step == PLAYER_MOUTH_STEP_IN_EGG
         && this->m_state_work != 0) {
@@ -14132,7 +14132,7 @@ int daPly_c::is_hidden_in_yoshi_mouth()
 }
 
 extern "C" {
-extern daPly_c::State st_in_yoshi_mouth;
+extern daPly_c::MachineState st_in_yoshi_mouth;
 }
 
 int daPly_c::is_inside_egg()
@@ -14183,9 +14183,9 @@ int daPly_c::st_in_yoshi_mouth_main()
                     t = 0;
             }
             if (t <= 1 && m_state_phase >= 0x1e) {
-                Vector3 res;
-                Vector3 addv;
-                Vector3 hv;
+                FxVec3 res;
+                FxVec3 addv;
+                FxVec3 hv;
                 addv.x = 0;
                 addv.y = FX32_CONST(100);
                 addv.z = FX32_CONST(100);
@@ -14256,7 +14256,7 @@ int daPly_c::add_to_held_obj_queue(dActor_c* val)
 void daPly_c::spawn_egg()
 {
     Vector316 rot;
-    Vector3 pos;
+    FxVec3 pos;
 
     pos = m_pos;
     pos.x -= FX_MUL(FX_SinIdx((u16)m_angle.y >> 4), FX32_CONST(20));
@@ -14293,7 +14293,7 @@ int daPly_c::st_swallow_main()
                 p360->m_angle.y = m_angle.y;
                 p360->m_angle.z = m_angle.z;
                 ((daPly_c*)(void*)m_obj_in_mouth)->turn_into_yoshi_egg();
-                Sound::play_char_voice(0, NCS_SE_PT_YOSSY_EGG, m_cam_space_pos);
+                Audio::play_char_voice(0, NCS_SE_PT_YOSSY_EGG, m_cam_space_pos);
             } else {
                 p360->on_turn_into_egg(*this);
                 void* q = m_obj_in_mouth;
@@ -14306,7 +14306,7 @@ int daPly_c::st_swallow_main()
                     }
                     m_egg_params |= (flag + 1);
                     spawn_egg();
-                    Sound::play_char_voice(0, NCS_SE_PT_YOSSY_EGG, m_cam_space_pos);
+                    Audio::play_char_voice(0, NCS_SE_PT_YOSSY_EGG, m_cam_space_pos);
                 }
             }
         }
@@ -14378,7 +14378,7 @@ int daPly_c::release_mouthful()
     }
 
     if (!is_state(st_walk)) {
-        if (!is_state(daPly_c::ST_WAIT)) {
+        if (!is_state(daPly_c::s_state_wait)) {
             if (!is_state(st_swim))
                 return 0;
         }
@@ -14459,9 +14459,9 @@ int daPly_c::check_tongue_hit()
                             if (try_swallow_player((daPly_c*)other) != 0)
                                 return 1;
                         } else {
-                            Vector3 out;
+                            FxVec3 out;
                             Vector316 pos16;
-                            Vector3 rot_src;
+                            FxVec3 rot_src;
                             s16 angle;
                             int idx;
 
@@ -14478,10 +14478,10 @@ int daPly_c::check_tongue_hit()
 
                             vec3_rotate_y_and_translate(&out, &other->m_pos, angle, &rot_src);
 
-                            Particle::System::New(
+                            ParticleFx::EffectSystem::New(
                                     0, PTCL_TONGUE_HIT_A, out.x, out.y, out.z, (const Vector316f*)(&pos16), 0
                             );
-                            Particle::System::New(
+                            ParticleFx::EffectSystem::New(
                                     0, PTCL_TONGUE_HIT_B, out.x, out.y, out.z, (const Vector316f*)(&pos16), 0
                             );
                         }
@@ -14497,7 +14497,7 @@ int daPly_c::check_tongue_hit()
                 }
                 if ((this->m_attack_clsn.hit_flags & DCC_CHAR_MOVEMENT) == 0) {
                     end_tongue(TONGUE_END_REWIND);
-                    Sound::play_char_voice(0, NCS_SE_PT_YOSSY_PACHIN, m_cam_space_pos);
+                    Audio::play_char_voice(0, NCS_SE_PT_YOSSY_PACHIN, m_cam_space_pos);
                     return 1;
                 }
             }
@@ -14505,13 +14505,13 @@ int daPly_c::check_tongue_hit()
     }
     set_tongue_attack_clsn();
     m_attack_clsn.clear();
-    m_attack_clsn.Update();
+    m_attack_clsn.refresh_frame();
     return 0;
 }
 
 int daPly_c::try_swallow_player(daPly_c* other)
 {
-    Vector3 v;
+    FxVec3 v;
     int b;
     int y;
     dActor_c* sp;
@@ -14551,8 +14551,8 @@ int daPly_c::try_swallow_player(daPly_c* other)
 int daPly_c::tongue_wall_probe()
 {
     Vector316f dir;
-    Vector3 p1;
-    Vector3 p2;
+    FxVec3 p1;
+    FxVec3 p2;
     dBgCh_Lin rl;
     dActor_c* actor;
     s16 ang;
@@ -14561,7 +14561,7 @@ int daPly_c::tongue_wall_probe()
     {
         u8 b = m_use_alt_body_model;
         int model;
-        Matrix4x3* m1 = m_models.m_head_models[(b << 2) + PLAYER_CHAR_YOSHI]->data.transforms;
+        Mat4x3* m1 = m_models.m_head_models[(b << 2) + PLAYER_CHAR_YOSHI]->data.transforms;
         model = get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         MTX_MultVec43(&m1->t, &m_models.m_body_models[model]->mat4x3, &p1);
         vec3_mul_scalar_in_place(&p1, FX32_CONST(8));
@@ -14569,14 +14569,14 @@ int daPly_c::tongue_wall_probe()
 
     {
         u8 b2 = m_use_alt_body_model;
-        Matrix4x3* m2i = &m_models.m_head_models[(b2 << 2) + PLAYER_CHAR_YOSHI]->data.transforms[3];
+        Mat4x3* m2i = &m_models.m_head_models[(b2 << 2) + PLAYER_CHAR_YOSHI]->data.transforms[3];
         int model2 = get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         void *a0, *a1, *a2;
         a1 = m_models.m_body_models[model2];
         a0 = &m2i->t;
         a1 = &((dExtAnmModel_c*)a1)->mat4x3;
         a2 = &p2;
-        MTX_MultVec43((Vector3*)a0, (Matrix4x3*)a1, (Vector3*)a2);
+        MTX_MultVec43((FxVec3*)a0, (Mat4x3*)a1, (FxVec3*)a2);
         vec3_mul_scalar_in_place(&p2, FX32_CONST(8));
     }
 
@@ -14592,17 +14592,17 @@ int daPly_c::tongue_wall_probe()
         return 0;
     }
 
-    ::Vector3 clsn_pos = rl.get_clsn_pos();
+    ::FxVec3 clsn_pos = rl.get_clsn_pos();
     m_tongue_hit_dist = VEC_Distance(&p1, &clsn_pos);
-    Vector3 normal;
+    FxVec3 normal;
     rl.surface.copy_normal_to(normal);
-    ang = cstd::atan2(normal.x, normal.z);
+    ang = CoreLib::atan2(normal.x, normal.z);
     idx = (u16)ang >> 4;
     dir.x = FX_SinCosTable_[idx * 2];
     dir.y = 0;
     dir.z = FX_SinCosTable_[idx * 2 + 1];
-    Particle::System::New(0, PTCL_TONGUE_HIT_A, clsn_pos.x, clsn_pos.y, clsn_pos.z, &dir, 0);
-    Particle::System::New(0, PTCL_TONGUE_HIT_B, clsn_pos.x, clsn_pos.y, clsn_pos.z, &dir, 0);
+    ParticleFx::EffectSystem::New(0, PTCL_TONGUE_HIT_A, clsn_pos.x, clsn_pos.y, clsn_pos.z, &dir, 0);
+    ParticleFx::EffectSystem::New(0, PTCL_TONGUE_HIT_B, clsn_pos.x, clsn_pos.y, clsn_pos.z, &dir, 0);
 
     return 1;
 }
@@ -14623,7 +14623,7 @@ dActor_c* daPly_c::find_eat_target()
     dActor_c* a;
     dActor_c* best = 0;
     int best_ang = FIND_EAT_TARGET_ANGLE;
-    a = Next(best);
+    a = next_after(best);
     if (a) {
         int thresh = best_ang;
         do {
@@ -14642,7 +14642,7 @@ dActor_c* daPly_c::find_eat_target()
                     }
                 }
             }
-            a = Next(a);
+            a = next_after(a);
         } while (a);
     }
     if (best) {
@@ -14691,7 +14691,7 @@ void daPly_c::end_tongue(int anim_idx)
         set_anim((int)slot[0].w[anim_idx], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
 
         if (m_use_alt_body_model == 0) {
-            SharedFilePtr* file = (SharedFilePtr*)slot[1].w[anim_idx];
+            SharedFileRef* file = (SharedFileRef*)slot[1].w[anim_idx];
             ((dExtAnmModel_c*)m_models.m_head_models[3])
                     ->set_anim((BCAFile*)file->file_ptr, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         }
@@ -14745,7 +14745,7 @@ void player_turn_mouthful_into_egg(daPly_c& player)
 {
     dActor_c* mouth_actor = player.m_obj_in_mouth;
     if (mouth_actor->on_yoshi_try_eat() == YOSHI_EAT_HURTS) {
-        Vector3 pos;
+        FxVec3 pos;
         pos.x = player.m_pos.x;
         pos.y = player.m_pos.y;
         pos.z = player.m_pos.z;
@@ -14759,7 +14759,7 @@ void player_turn_mouthful_into_egg(daPly_c& player)
         player.change_state(st_walk);
     }
     player.clear_mouth_object();
-    Sound::play_char_voice(0, NCS_SE_PT_YOSSY_GOKUN, player.m_cam_space_pos);
+    Audio::play_char_voice(0, NCS_SE_PT_YOSSY_GOKUN, player.m_cam_space_pos);
 }
 }
 
@@ -14767,8 +14767,8 @@ int daPly_c::st_yoshi_power_main()
 {
     extern int g_y_head_eat_out_animation_file[];
     Vector316f dir;
-    Vector3 joint_pos;
-    Vector3 pos;
+    FxVec3 joint_pos;
+    FxVec3 pos;
     dActor_c* obj0;
     dActor_c* dp;
 
@@ -14803,7 +14803,7 @@ int daPly_c::st_yoshi_power_main()
             m_head_rot_mode = flag;
             if (m_obj_in_mouth != 0) {
                 int b = m_use_alt_body_model;
-                Matrix4x3* t4 = &m_models.m_head_models[(b << 2) + PLAYER_CHAR_YOSHI]->data.transforms[3];
+                Mat4x3* t4 = &m_models.m_head_models[(b << 2) + PLAYER_CHAR_YOSHI]->data.transforms[3];
                 if (m_obj_in_mouth != 0) {
                     if (!(m_obj_in_mouth->m_flags & MFLAG_YOSHI_MOUTH_A))
                         flag = 0;
@@ -14819,7 +14819,7 @@ int daPly_c::st_yoshi_power_main()
                 }
                 int id2 = this->get_body_model_id(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
                 if (m_models.m_body_models[id2]->will_hit_frame(YOSHI_EAT_OBJ_TO_BODY_FRAME) != 0) {
-                    Vector3* src = &m_pos;
+                    FxVec3* src = &m_pos;
                     dp = m_obj_in_mouth;
                     dp->m_pos.x = src->x;
                     dp->m_pos.y = src->y;
@@ -14951,7 +14951,7 @@ int daPly_c::st_yoshi_power_main()
                     }
                 }
                 m_obj_in_mouth = 0;
-                Sound::play_char_voice(0, NCS_SE_PT_YOSSY_HAKU, m_cam_space_pos);
+                Audio::play_char_voice(0, NCS_SE_PT_YOSSY_HAKU, m_cam_space_pos);
             }
             if (this->finished_anim() != 0) {
                 this->change_state(st_walk);
@@ -14976,15 +14976,15 @@ int daPly_c::st_yoshi_power_main()
                     dir.x = FX_SinCosTable_[((u16)m_angle.y >> 4) * 2];
                     dir.y = 0;
                     dir.z = FX_SinCosTable_[((u16)m_angle.y >> 4) * 2 + 1];
-                    m_particle1 = Particle::System::New(
+                    m_particle1 = ParticleFx::EffectSystem::New(
                             m_particle1, PTCL_YOSHI_FIRE_A, pos.x, pos.y, pos.z, &dir, 0
                     );
-                    m_particle2 = Particle::System::New(
+                    m_particle2 = ParticleFx::EffectSystem::New(
                             m_particle2, PTCL_YOSHI_FIRE_B, pos.x, pos.y, pos.z, &dir, 0
                     );
                     (this)->set_fire_breath_attack_clsn();
                     m_attack_clsn.clear();
-                    m_attack_clsn.Update();
+                    m_attack_clsn.refresh_frame();
                     if (m_state_timer == 1 && m_fire_breaths == 0) {
                         m_use_alt_body_model = 0;
                         dExtFrameCtrl_c& anim9 = *m_models.m_body_models[get_body_model_id(
@@ -15017,7 +15017,7 @@ int daPly_c::st_yoshi_power_main()
             int id10 = this->get_body_model_id(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
             if (m_models.m_body_models[id10]->will_hit_frame(YOSHI_EGG_THROW_FRAME) != 0) {
                 this->throw_held_obj();
-                Sound::play_char_voice(0, NCS_SE_PT_YOSSY_THROW_EGG, m_cam_space_pos);
+                Audio::play_char_voice(0, NCS_SE_PT_YOSSY_THROW_EGG, m_cam_space_pos);
                 break;
             }
             if (this->finished_anim() != 0) {
@@ -15055,7 +15055,7 @@ int daPly_c::st_yoshi_power_init()
             m_state_step = PLAYER_YOSHI_STEP_BREATHE_FIRE;
             m_state_timer = FIRE_BREATH_FRAMES;
             m_fire_breaths -= 1;
-            Sound::play_char_voice(0, NCS_SE_PT_YOSSY_FIRE, m_cam_space_pos);
+            Audio::play_char_voice(0, NCS_SE_PT_YOSSY_FIRE, m_cam_space_pos);
         } else if (m_obj_in_mouth == 0) {
             this->set_anim(PLAYER_ANIM_Y_EAT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             if (m_use_alt_body_model != 0) {
@@ -15065,7 +15065,7 @@ int daPly_c::st_yoshi_power_init()
             m_state_arg = 0;
             m_attack_clsn.clear();
             find_eat_target();
-            Sound::play_char_voice(0, NCS_SE_PT_YOSSY_PERON, m_cam_space_pos);
+            Audio::play_char_voice(0, NCS_SE_PT_YOSSY_PERON, m_cam_space_pos);
         } else {
             this->set_anim(PLAYER_ANIM_Y_EAT_OUT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             m_state_step = PLAYER_YOSHI_STEP_SPIT;
@@ -15132,7 +15132,7 @@ void daPly_c::try_become_fire_yoshi()
 }
 
 extern "C" {
-extern daPly_c::State st_swallow;
+extern daPly_c::MachineState st_swallow;
 }
 
 void daPly_c::init_fire_yoshi()
@@ -15219,7 +15219,7 @@ int daPly_c::take_player_attack(daPly_c* other, unsigned int flags)
             m_land_sound_played = 0;
         }
         {
-            Vector3 out, tr, v, cp;
+            FxVec3 out, tr, v, cp;
             int* p = &other->m_pos.x;
             v.x = p[0];
             v.y = p[1];
@@ -15274,7 +15274,7 @@ int daPly_c::is_open_to_attack_from(dActor_c* o)
         int k = (unsigned short)(v >> 12);
         if (k < s_punch_kick_guard_frames[j] || k > s_punch_kick_guard_frames[j + 1])
             return 1;
-        if (AngleDiff(vec3_horz_angle(&m_pos, &o->m_pos), m_angle.y) < DEG(90))
+        if (angle_delta(vec3_horz_angle(&m_pos, &o->m_pos), m_angle.y) < DEG(90))
             return 0;
     }
     return 1;
@@ -15296,7 +15296,7 @@ int daPly_c::update_player_contact()
     daPly_c* other;
     u32 flags;
     u32 f2;
-    Vector3 p;
+    FxVec3 p;
     s32 x;
     s32 y;
     s32 z;
@@ -15332,9 +15332,9 @@ int daPly_c::update_player_contact()
                 p.x = x;
                 p.y = y;
                 p.z = z;
-                Particle::System::new_simple(PTCL_LANDING_DUST, p.x, p.y, p.z);
-                Sound::play_bank0(NCS_SE_PT_PRESSED_PLAYER, m_cam_space_pos);
-                Sound::play_char_voice(m_character, NCS_SE_VO_PRESSED, m_cam_space_pos);
+                ParticleFx::EffectSystem::new_simple(PTCL_LANDING_DUST, p.x, p.y, p.z);
+                Audio::play_bank0(NCS_SE_PT_PRESSED_PLAYER, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_PRESSED, m_cam_space_pos);
             }
         }
     }
@@ -15365,9 +15365,9 @@ void daPly_c::handle_attack_hit()
         }
     }
     {
-        Vector3 out;
-        Vector3 tr;
-        Vector3 cp;
+        FxVec3 out;
+        FxVec3 tr;
+        FxVec3 cp;
         tr.x = 0;
         tr.y = FX32_CONST(80);
         tr.z = FX32_CONST(100);
@@ -15379,12 +15379,12 @@ void daPly_c::handle_attack_hit()
 
 int daPly_c::clash_attacks(daPly_c* enemy, daPly_c* v1)
 {
-    Vector3 p;
-    Vector3 sum;
-    Vector3 asr;
+    FxVec3 p;
+    FxVec3 sum;
+    FxVec3 asr;
     if (is_player_actor(v1)) {
         s16 ang = vec3_horz_angle(&(enemy)->m_pos, &(v1)->m_pos);
-        if (AngleDiff(ang, (enemy)->m_angle.y) >= DEG(90))
+        if (angle_delta(ang, (enemy)->m_angle.y) >= DEG(90))
             return 0;
         (enemy)->m_horz_speed = FX32_CONST(10);
         (v1)->m_horz_speed = FX32_CONST(10);
@@ -15400,8 +15400,8 @@ int daPly_c::clash_attacks(daPly_c* enemy, daPly_c* v1)
         p.y = asr.y;
         p.z = asr.z;
         p.y += FX32_CONST(80);
-        Particle::System::new_simple(PTCL_ATTACK_CLASH_A, p.x, p.y, p.z);
-        Particle::System::new_simple(PTCL_ATTACK_CLASH_B, p.x, p.y, p.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_ATTACK_CLASH_A, p.x, p.y, p.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_ATTACK_CLASH_B, p.x, p.y, p.z);
         enemy->m_attack_clashed = 1;
         v1->m_attack_clashed = 1;
         return 1;
@@ -15449,7 +15449,7 @@ void daPly_c::update_punch_kick_attack(int which)
 
     m_attack_clsn.clear();
     if (flag == 1)
-        m_attack_clsn.Update();
+        m_attack_clsn.refresh_frame();
 
     model = m_models.m_body_models[get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
     if (!model->will_hit_frame(s_punch_kick_hit_frames[i2]))
@@ -15458,11 +15458,11 @@ void daPly_c::update_punch_kick_attack(int which)
     switch (which) {
         case 0:
         case 1:
-            ((BgChEvt*)&m_mesh_clsn)->notify_front_attacked2(this);
+            ((TerrainContactEvent*)&m_mesh_clsn)->notify_front_attacked2(this);
             break;
         case PUNCH_KICK_ATTACK_KICK:
         case PUNCH_KICK_ATTACK_SWEEP_KICK:
-            ((BgChEvt*)&m_mesh_clsn)->notify_front_kicked(this);
+            ((TerrainContactEvent*)&m_mesh_clsn)->notify_front_kicked(this);
             break;
     }
 
@@ -15473,14 +15473,14 @@ void daPly_c::update_punch_kick_attack(int which)
     }
 
     m_state_flags &= ~PLAYER_SF_HIT_LEVEL_OBJECT;
-    Sound::play_bank0(NCS_SE_PT_ENEMY_HIT, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_ENEMY_HIT, m_cam_space_pos);
 
     {
         u16 ang = m_angle.y;
         dBgCh_Lin ray;
-        Vector3 v1;
-        Vector3 v2;
-        Vector3 normal;
+        FxVec3 v1;
+        FxVec3 v2;
+        FxVec3 normal;
         int idx;
 
         idx = ang >> 4;
@@ -15499,14 +15499,14 @@ void daPly_c::update_punch_kick_attack(int which)
             if (normal.y == 0) {
                 m_horz_speed = FX32_CONST(10);
                 m_prev_angle.y = m_angle.y + DEG(180);
-                ::Vector3 clsn_pos = ray.get_clsn_pos();
+                ::FxVec3 clsn_pos = ray.get_clsn_pos();
                 spawn_attack_hit_effect(&clsn_pos);
             }
         }
     }
 }
 
-void daPly_c::spawn_attack_hit_effect(Vector3* pos)
+void daPly_c::spawn_attack_hit_effect(FxVec3* pos)
 {
     struct Callback;
     Vector316 vec;
@@ -15516,20 +15516,20 @@ void daPly_c::spawn_attack_hit_effect(Vector3* pos)
     vec.z = FX_SinCosTable_[(((unsigned short)(short)(m_angle.y + DEG(180)) >> 4) * 2) + 1];
 
     if (param1 != PLAYER_CHAR_WARIO) {
-        Particle::System::New(0, PTCL_ATTACK_HIT_A, pos->x, pos->y, pos->z, (const Vector316f*)(&vec), 0);
-        Particle::System::New(0, PTCL_ATTACK_HIT_B, pos->x, pos->y, pos->z, 0, 0);
+        ParticleFx::EffectSystem::New(0, PTCL_ATTACK_HIT_A, pos->x, pos->y, pos->z, (const Vector316f*)(&vec), 0);
+        ParticleFx::EffectSystem::New(0, PTCL_ATTACK_HIT_B, pos->x, pos->y, pos->z, 0, 0);
     } else {
-        Particle::System::New(
+        ParticleFx::EffectSystem::New(
                 0, PTCL_WARIO_ATTACK_HIT_A, pos->x, pos->y, pos->z, (const Vector316f*)(&vec), 0
         );
-        Particle::System::New(
+        ParticleFx::EffectSystem::New(
                 0, PTCL_WARIO_ATTACK_HIT_B, pos->x, pos->y, pos->z, (const Vector316f*)(&vec), 0
         );
-        Particle::System::New(0, PTCL_WARIO_ATTACK_HIT_C, pos->x, pos->y, pos->z, 0, 0);
+        ParticleFx::EffectSystem::New(0, PTCL_WARIO_ATTACK_HIT_C, pos->x, pos->y, pos->z, 0, 0);
     }
 }
 
-int daPly_c::hurt(const Vector3& a, u32 b, fx32 dmg, u8 scale_by_char, u8 arg5, u8 spawnParticles)
+int daPly_c::hurt(const FxVec3& a, u32 b, fx32 dmg, u8 scale_by_char, u8 arg5, u8 spawnParticles)
 {
     s16 ang;
     dActor_c* eaten;
@@ -15547,7 +15547,7 @@ int daPly_c::hurt(const Vector3& a, u32 b, fx32 dmg, u8 scale_by_char, u8 arg5, 
 
     has_cap = this->has_no_cap();
     if (has_cap == 0 && this->m_character != this->param1 && this->m_is_metal == 0 && b != 0) {
-        Sound::play_char_voice(this->m_character, NCS_SE_VO_DAMAGE_CHG, this->m_cam_space_pos);
+        Audio::play_char_voice(this->m_character, NCS_SE_VO_DAMAGE_CHG, this->m_cam_space_pos);
     } else {
         int t = 0;
         if ((int)b > 1)
@@ -15594,7 +15594,7 @@ int daPly_c::hurt(const Vector3& a, u32 b, fx32 dmg, u8 scale_by_char, u8 arg5, 
     }
 
     ang = vec3_horz_angle(&this->m_pos, &a);
-    if (AngleDiff(this->m_angle.y, ang) > DEG(90)) {
+    if (angle_delta(this->m_angle.y, ang) > DEG(90)) {
         this->m_state_step += 1;
     }
     this->m_prev_angle.y = ang + DEG(180);
@@ -15622,13 +15622,13 @@ int daPly_c::hurt(const Vector3& a, u32 b, fx32 dmg, u8 scale_by_char, u8 arg5, 
     if (this->m_is_underwater == 0) {
         if (this->m_hurt_damage != 0) {
             if (spawnParticles != 0) {
-                Vector3 v(this->m_pos.x, this->m_pos.y + FX32_CONST(80), this->m_pos.z);
+                FxVec3 v(this->m_pos.x, this->m_pos.y + FX32_CONST(80), this->m_pos.z);
                 if (this->m_hurt_damage == 1) {
-                    Particle::System::new_simple(PTCL_PLAYER_HURT_ONE_A, v.x, v.y, v.z);
-                    Particle::System::new_simple(PTCL_PLAYER_HURT_ONE_B, v.x, v.y, v.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_PLAYER_HURT_ONE_A, v.x, v.y, v.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_PLAYER_HURT_ONE_B, v.x, v.y, v.z);
                 } else {
-                    Particle::System::new_simple(PTCL_PLAYER_HURT_A, v.x, v.y, v.z);
-                    Particle::System::new_simple(PTCL_PLAYER_HURT_B, v.x, v.y, v.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_PLAYER_HURT_A, v.x, v.y, v.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_PLAYER_HURT_B, v.x, v.y, v.z);
                 }
             }
         }
@@ -15648,7 +15648,7 @@ int daPly_c::hurt(const Vector3& a, u32 b, fx32 dmg, u8 scale_by_char, u8 arg5, 
 
 void daPly_c::play_hurt_voice(int a)
 {
-    Sound::play_char_voice(m_character, s_hurt_voices[a & 1], m_cam_space_pos);
+    Audio::play_char_voice(m_character, s_hurt_voices[a & 1], m_cam_space_pos);
 }
 
 int daPly_c::take_damage(int damage, int do_pre)
@@ -15657,7 +15657,7 @@ int daPly_c::take_damage(int damage, int do_pre)
     if (do_pre != 0)
         drop_held_obj();
 
-    if (SaveData::has_player_lost_cap()) {
+    if (SaveImage::has_player_lost_cap()) {
         if (m_has_wings == 0)
             damage = damage + (damage >> 1);
     }
@@ -15681,7 +15681,7 @@ int daPly_c::bounce_off_player()
 {
     if (this->is_state(st_ground_pound))
         return 0;
-    Sound::play_char_voice(this->m_character, NCS_SE_VO_STEP, this->m_cam_space_pos);
+    Audio::play_char_voice(this->m_character, NCS_SE_VO_STEP, this->m_cam_space_pos);
     if (this->is_state(st_burn_lava)) {
         this->m_speed.y = FX32_CONST(64);
         return 1;
@@ -15693,7 +15693,7 @@ int daPly_c::bounce_off_player()
     return 1;
 }
 
-void daPly_c::Bounce(fx32 f)
+void daPly_c::bounce_off(fx32 f)
 {
     if (this->is_state(st_ground_pound))
         return;
@@ -15701,13 +15701,13 @@ void daPly_c::Bounce(fx32 f)
         return;
     this->change_state(st_jump);
     this->m_speed.y = f;
-    Sound::play_char_voice(this->m_character, NCS_SE_VO_STEP, this->m_cam_space_pos);
-    Sound::play_bank0(NCS_SE_PT_STEP_HIT, this->m_cam_space_pos);
+    Audio::play_char_voice(this->m_character, NCS_SE_VO_STEP, this->m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_STEP_HIT, this->m_cam_space_pos);
 }
 
 int daPly_c::blow_off_cap()
 {
-    Vector3 pos;
+    FxVec3 pos;
     dActor_c* spawned;
     u32 chr;
     int xv, yv, sum, zv;
@@ -15759,7 +15759,7 @@ int daPly_c::drop_star()
 {
     void give_vs_stars(int idx, int delta);
     extern s8 g_num_stage_stars;
-    Vector3 pos;
+    FxVec3 pos;
     dActor_c* sndobj;
     dActor_c* spawned;
     int ang, xx, zz;
@@ -15832,8 +15832,8 @@ int daPly_c::st_hurt_main()
             update_hurt_knockback();
             m_state_timer = 0;
             if ((m_state_step & HURT_KIND_MASK) >= HURT_KIND_BIG) {
-                Sound::play_bank0((u32)m_ground_sound_type + NCS_SE_PT_BOUND_NOCODE, m_cam_space_pos);
-                Sound::play_char_voice(m_character, NCS_SE_VO_FALL_BUT, m_cam_space_pos);
+                Audio::play_bank0((u32)m_ground_sound_type + NCS_SE_PT_BOUND_NOCODE, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_FALL_BUT, m_cam_space_pos);
             }
             if (m_hurt_damage != 0) {
                 u32 masked = m_state_step & HURT_SOURCE_MASK;
@@ -15910,14 +15910,14 @@ void daPly_c::update_dizzy_stars()
     }
     {
         unsigned int id = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        Matrix4x3* bone = &m_models.m_body_models[id]->data.transforms[PLY_BONE_HEAD];
+        Mat4x3* bone = &m_models.m_body_models[id]->data.transforms[PLY_BONE_HEAD];
         unsigned int id2 = this->get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        Vector3 v;
-        Vector3 s;
+        FxVec3 v;
+        FxVec3 s;
         MTX_MultVec43(&bone->t, &m_models.m_body_models[id2]->mat4x3, &v);
         vec3_mul_scalar(&s, &v, FX32_CONST(8));
         s.y += FX32_CONST(80);
-        m_particle1 = (s32)Particle::System::New(m_particle1, PTCL_DIZZY_STARS, s.x, s.y, s.z, 0, 0);
+        m_particle1 = (s32)ParticleFx::EffectSystem::New(m_particle1, PTCL_DIZZY_STARS, s.x, s.y, s.z, 0, 0);
     }
     m_flags |= ACTOR_FLAG_GRABBABLE;
 }
@@ -16006,7 +16006,7 @@ int daPly_c::st_hurt_init()
 }
 
 extern "C" {
-extern daPly_c::State st_hurt;
+extern daPly_c::MachineState st_hurt;
 }
 
 int daPly_c::get_hurt_state()
@@ -16098,7 +16098,7 @@ int daPly_c::try_start_swing_player()
             m_state_timer = 0;
             return 0;
         }
-        if (AngleDiff(m_angle.y, m_angle_y_speed) >= DEG(90)) {
+        if (angle_delta(m_angle.y, m_angle_y_speed) >= DEG(90)) {
             m_state_work += 1;
             m_angle_y_speed += DEG(90);
         }
@@ -16107,7 +16107,7 @@ int daPly_c::try_start_swing_player()
             m_state_timer = 0;
             return 0;
         }
-        if (AngleDiff(m_angle.y, m_angle_y_speed) >= DEG(90)) {
+        if (angle_delta(m_angle.y, m_angle_y_speed) >= DEG(90)) {
             m_state_work -= 1;
             m_angle_y_speed -= DEG(90);
         }
@@ -16145,8 +16145,8 @@ int daPly_c::st_swing_player_main()
             this->m_angle.y += this->m_angle_y_speed;
             break;
         case SWING_STEP_PULL: {
-            Vector3 offset;
-            Vector3 v;
+            FxVec3 offset;
+            FxVec3 v;
             if ((g_controller_inputs[g_active_player_slot].pressed & PLAYER_INPUT_ATTACK) != 0) {
                 dActor_c* p = m_held_obj;
                 if (p != 0) {
@@ -16194,8 +16194,8 @@ int daPly_c::st_swing_player_main()
                     v.y = this->m_pos.y + FX32_CONST(60);
                     if (this->m_angle_y_speed > 0)
                         id = PTCL_SWING_SPIN_POS;
-                    m_particle1 = Particle::System::New(m_particle1, id, *&v.x, *&v.y, *&v.z, 0, 0);
-                    m_looping_sound_handle = Sound::play_long(
+                    m_particle1 = ParticleFx::EffectSystem::New(m_particle1, id, *&v.x, *&v.y, *&v.z, 0, 0);
+                    m_looping_sound_handle = Audio::play_long(
                             m_looping_sound_handle, 0, NCS_SE_PT_WARIO_SWING_LV, m_cam_space_pos, 0
                     );
                 }
@@ -16211,14 +16211,14 @@ int daPly_c::st_swing_player_main()
                 this->m_angle.y += this->m_angle_y_speed;
                 if ((this->m_angle_y_speed <= -DEG(1.40625) && before < this->m_angle.y)
                     || (this->m_angle_y_speed >= DEG(1.40625) && before > this->m_angle.y))
-                    Sound::play_bank0(NCS_SE_PT_WARIO_SWING, m_cam_space_pos);
+                    Audio::play_bank0(NCS_SE_PT_WARIO_SWING, m_cam_space_pos);
             }
             offset.x = 0;
             offset.y = FX32_CONST(50);
             offset.z = FX32_CONST(100);
             set_attack_clsn(&offset, FX32_CONST(50), FX32_CONST(50), DCC_KICK, 0);
             m_attack_clsn.clear();
-            m_attack_clsn.Update();
+            m_attack_clsn.refresh_frame();
             break;
         }
         case SWING_STEP_SUCCESS:
@@ -16257,7 +16257,7 @@ int daPly_c::st_grab_bowser_tail_cleanup()
 
 int daPly_c::st_grab_bowser_tail_main()
 {
-    extern void play_bank3_sound_at_position(unsigned int id, const Vector3* v);
+    extern void play_bank3_sound_at_position(unsigned int id, const FxVec3* v);
     extern u16 g_controller_inputs_pressed[];
     extern s16 g_controller_inputs_mag[];
     extern char g_debug_settings[];
@@ -16274,9 +16274,9 @@ int daPly_c::st_grab_bowser_tail_main()
                 if (x < 0)
                     x = -x;
                 if (x > BOWSER_TAIL_FAST_SPIN_SPEED)
-                    Sound::play_char_voice(m_character, NCS_SE_VO_KP_THROW_0, m_cam_space_pos);
+                    Audio::play_char_voice(m_character, NCS_SE_VO_KP_THROW_0, m_cam_space_pos);
                 else
-                    Sound::play_char_voice(m_character, NCS_SE_VO_KP_THROW_1, m_cam_space_pos);
+                    Audio::play_char_voice(m_character, NCS_SE_VO_KP_THROW_1, m_cam_space_pos);
                 m_state_step = PLAYER_KOOPA_STEP_THROW;
                 this->set_anim(PLAYER_ANIM_P_KOOPA_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 throw_held_obj();
@@ -16338,7 +16338,7 @@ int daPly_c::st_grab_bowser_tail_main()
             break;
         case PLAYER_KOOPA_STEP_THROW:
             if (this->finished_anim())
-                this->change_state(daPly_c::ST_WAIT);
+                this->change_state(daPly_c::s_state_wait);
             break;
     }
 
@@ -16580,7 +16580,7 @@ int daPly_c::st_throw_init()
         } else {
             this->set_anim(PLAYER_ANIM_CARRY_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         }
-        Sound::play_char_voice(m_character, NCS_SE_VO_THROW, m_cam_space_pos);
+        Audio::play_char_voice(m_character, NCS_SE_VO_THROW, m_cam_space_pos);
     } else {
         this->set_anim(PLAYER_ANIM_N_CARRY_PUT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     }
@@ -16609,7 +16609,7 @@ int daPly_c::st_thrown_main()
                 update_sliding(FX32_CONST(8));
                 if (m_state_arg == 0) {
                     m_state_arg = 1;
-                    Sound::play_char_voice(m_character, NCS_SE_VO_DAMAGE_S, m_cam_space_pos);
+                    Audio::play_char_voice(m_character, NCS_SE_VO_DAMAGE_S, m_cam_space_pos);
                 }
                 int r5 = check_fall_damage();
                 if (r5 != FALL_CHECK_BIG_LANDING && m_is_in_shallow_water == 0) {
@@ -16631,7 +16631,7 @@ int daPly_c::st_thrown_main()
             m_angle.y = m_prev_angle.y;
             m_horz_speed = FX_MUL(m_horz_speed, FX32_CONST(0.98));
             if (m_is_airborne != 0) {
-                int a = cstd::atan2(m_horz_speed, m_speed.y);
+                int a = CoreLib::atan2(m_horz_speed, m_speed.y);
                 s16 b = a - DEG(90);
                 if (b > 0x3000)
                     b = 0x3000;
@@ -16664,7 +16664,7 @@ int daPly_c::st_thrown_init()
 {
     if (is_flag_set(this, ACTOR_FLAG_THROWN))
         m_state_timer = THROWN_TIMER_FRAMES;
-    Sound::play_char_voice(m_character, NCS_SE_VO_FALL, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_FALL, m_cam_space_pos);
     this->set_anim(PLAYER_ANIM_JFDWN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0x12);
     m_state_step = 0;
     m_state_work = 0;
@@ -16737,7 +16737,7 @@ int daPly_c::st_grabbed_init()
     md_cc_ac_pos_c.flags |= DCC_CHAR_MOVEMENT;
     m_is_body_clsn_enabled = 0;
     m_skip_ground_update = 1;
-    Sound::play_char_voice(m_character, NCS_SE_VO_DAMAGE_S, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_DAMAGE_S, m_cam_space_pos);
     this->set_anim(PLAYER_ANIM_STRUGGLE, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     m_hide_shadow = 1;
     m_state_step = 0;
@@ -16754,8 +16754,8 @@ void daPly_c::be_thrown(int a, int b, short c)
     node = p->m_grabbed_by_actor;
     if (node != 0) {
         if (is_player_actor((dActor_c*)node)) {
-            Vector3* src = &((dActor_c*)node)->m_pos;
-            Vector3 v;
+            FxVec3* src = &((dActor_c*)node)->m_pos;
+            FxVec3 v;
             int ty;
             v.x = src->x;
             ty = src->y;
@@ -16790,7 +16790,7 @@ int daPly_c::knock_back(int a1, int a2, int a3)
 {
     if (this->is_vulnerable() == 0)
         return 0;
-    Sound::play_char_voice(this->m_character, NCS_SE_VO_FALL, this->m_cam_space_pos);
+    Audio::play_char_voice(this->m_character, NCS_SE_VO_FALL, this->m_cam_space_pos);
     this->m_prev_angle.y = a3;
     this->m_angle.y = a3 + DEG(180);
     this->m_horz_speed = a1;
@@ -16803,7 +16803,7 @@ int daPly_c::knock_back(int a1, int a2, int a3)
     return 1;
 }
 
-void daPly_c::UpdateScaleAnim()
+void daPly_c::refresh_scale_anim()
 {
     int s;
     u8 i;
@@ -16873,12 +16873,12 @@ void daPly_c::start_scale_anim(unsigned char kind)
 
 void daPly_c::set_tongue_attack_clsn()
 {
-    Vector3 backup;
-    Vector3 joint_pos;
-    Vector3 dir;
-    Vector3 scaled;
+    FxVec3 backup;
+    FxVec3 joint_pos;
+    FxVec3 dir;
+    FxVec3 scaled;
     int model;
-    Matrix4x3* m;
+    Mat4x3* m;
     int b;
     backup = m_pos;
     b = this->m_use_alt_body_model;
@@ -16900,7 +16900,7 @@ void daPly_c::set_tongue_attack_clsn()
 
 void daPly_c::set_stomach_slide_attack_clsn()
 {
-    Vector3 v;
+    FxVec3 v;
     int r2, r3;
     unsigned int a5;
     if (IsVsMode()) {
@@ -16936,7 +16936,7 @@ void daPly_c::set_stomach_slide_attack_clsn()
 
 void daPly_c::set_slide_kick_attack_clsn()
 {
-    Vector3 v;
+    FxVec3 v;
     int r2, r3;
     if (IsVsMode()) {
         v.z = FX32_CONST(160);
@@ -16968,7 +16968,7 @@ void daPly_c::set_slide_kick_attack_clsn()
 
 void daPly_c::set_sweep_kick_attack_clsn()
 {
-    Vector3 v;
+    FxVec3 v;
     int r2, r3;
     if (IsVsMode()) {
         v.z = FX32_CONST(160);
@@ -17000,7 +17000,7 @@ void daPly_c::set_sweep_kick_attack_clsn()
 
 void daPly_c::set_ground_pound_attack_clsn()
 {
-    Vector3 v;
+    FxVec3 v;
     if (IsVsMode()) {
         int r2 = FX32_CONST(130);
         v.x = 0;
@@ -17024,7 +17024,7 @@ void daPly_c::set_ground_pound_attack_clsn()
 
 void daPly_c::set_kick_attack_clsn()
 {
-    Vector3 v;
+    FxVec3 v;
     int r2, r3;
     if (IsVsMode()) {
         v.z = FX32_CONST(140);
@@ -17055,7 +17055,7 @@ void daPly_c::set_kick_attack_clsn()
 
 void daPly_c::set_second_punch_attack_clsn()
 {
-    Vector3 v;
+    FxVec3 v;
     int r2, r3;
     if (IsVsMode()) {
         v.z = FX32_CONST(120);
@@ -17086,7 +17086,7 @@ void daPly_c::set_second_punch_attack_clsn()
 
 void daPly_c::set_first_punch_attack_clsn()
 {
-    Vector3 v;
+    FxVec3 v;
     int r2, r3;
     if (IsVsMode()) {
         v.x = 0;
@@ -17116,7 +17116,7 @@ void daPly_c::set_first_punch_attack_clsn()
 
 void daPly_c::set_punch_attack_clsn()
 {
-    Vector3 v;
+    FxVec3 v;
     int r2, r3;
     if (m_is_mega == 0) {
         v.x = 0;
@@ -17136,7 +17136,7 @@ void daPly_c::set_punch_attack_clsn()
 
 void daPly_c::set_fire_breath_attack_clsn()
 {
-    Vector3 v;
+    FxVec3 v;
     int r2, r3;
     if (this->m_is_mega == 0) {
         if (this->m_state_timer & 1) {
@@ -17169,7 +17169,7 @@ void daPly_c::set_fire_breath_attack_clsn()
     this->set_attack_clsn(&v, r2, r3, DCC_FIRE, 0);
 }
 
-void daPly_c::set_attack_clsn(const Vector3* pos, fx32 reach, fx32 height, u32 flags, u32 a6)
+void daPly_c::set_attack_clsn(const FxVec3* pos, fx32 reach, fx32 height, u32 flags, u32 a6)
 {
     int mega_flag = m_is_mega ? DCC_MEGA_CHARACTER : 0;
     m_attack_clsn.init(this, *pos, reach, height, flags | DCC_CHAR_MOVEMENT | mega_flag, a6);
@@ -17232,7 +17232,7 @@ int daPly_c::st_slide_kick_main()
             if ((u16)(w >> 12) >= 4) {
                 set_slide_kick_attack_clsn();
                 m_attack_clsn.clear();
-                m_attack_clsn.Update();
+                m_attack_clsn.refresh_frame();
             }
         }
     }
@@ -17244,10 +17244,10 @@ int daPly_c::st_slide_kick_main()
 
 int daPly_c::st_slide_kick_init()
 {
-    extern LevelRng s_player_rng;
-    Sound::play_bank0(NCS_SE_PT_SIDE_JUMP_ROLL, m_cam_space_pos);
+    extern CourseRandom s_player_rng;
+    Audio::play_bank0(NCS_SE_PT_SIDE_JUMP_ROLL, m_cam_space_pos);
     unsigned int r = random_int_internal(&s_player_rng.value);
-    Sound::play_char_voice(m_character, s_slide_kick_voices[(r >> 4) & 1], m_cam_space_pos);
+    Audio::play_char_voice(m_character, s_slide_kick_voices[(r >> 4) & 1], m_cam_space_pos);
     this->set_anim(PLAYER_ANIM_SLIDING_KICK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     int* yv = &m_horz_speed;
     m_speed.y = FX32_CONST(20);
@@ -17280,7 +17280,7 @@ int daPly_c::st_sweep_kick_init()
     this->set_anim(PLAYER_ANIM_ROLL_KICK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     m_horz_speed = 0;
     m_attack_clashed = 0;
-    Sound::play_char_voice(m_character, NCS_SE_VO_KICK, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_KICK, m_cam_space_pos);
     return 1;
 }
 
@@ -17315,7 +17315,7 @@ void daPly_c::update_slide_steering()
 
     {
         short cur = m_prev_angle.y;
-        int ad = AngleDiff(cur, m_angle.y);
+        int ad = angle_delta(cur, m_angle.y);
         short target = cur;
         if (ad >= DEG(90))
             target = (short)(m_prev_angle.y + DEG(180));
@@ -17394,7 +17394,7 @@ int daPly_c::st_butt_slide_main()
             if (m_is_airborne == 0) {
                 if (m_land_sound_played == 0) {
                     m_land_sound_played = 1;
-                    Sound::play_bank0(m_ground_sound_type + NCS_SE_PT_BOUND_NOCODE, m_cam_space_pos);
+                    Audio::play_bank0(m_ground_sound_type + NCS_SE_PT_BOUND_NOCODE, m_cam_space_pos);
                 }
                 if (m_state_work == 0 && m_floor_normal.y >= SLIDE_BOUNCE_MIN_NORMAL_Y) {
                     m_speed.y = -m_prev_vert_speed / 2;
@@ -17459,7 +17459,7 @@ void daPly_c::tilt_body_butt_slide()
         spine_rot_z = (s16)FX_MUL(-stick_y, DEG(30));
     }
 
-    if (AngleDiff(m_angle.y, m_prev_angle.y) >= DEG(90)) {
+    if (angle_delta(m_angle.y, m_prev_angle.y) >= DEG(90)) {
         spine_rot_y = (s16)(-spine_rot_y);
         spine_rot_z = (s16)(-spine_rot_z);
     }
@@ -17550,13 +17550,13 @@ int daPly_c::st_stomach_slide_main()
             }
             set_stomach_slide_attack_clsn();
             m_attack_clsn.clear();
-            m_attack_clsn.Update();
+            m_attack_clsn.refresh_frame();
             break;
 
         case 1:
             set_stomach_slide_attack_clsn();
             m_attack_clsn.clear();
-            m_attack_clsn.Update();
+            m_attack_clsn.refresh_frame();
             if (m_is_airborne == 0) {
                 m_state_phase = 0;
                 m_speed.y = 0;
@@ -17612,7 +17612,7 @@ int daPly_c::st_stomach_slide_main()
     }
 
     if (m_is_airborne != 0) {
-        s16 v = cstd::atan2(m_horz_speed >> 8, m_speed.y >> 8) - DEG(90);
+        s16 v = CoreLib::atan2(m_horz_speed >> 8, m_speed.y >> 8) - DEG(90);
         if (v < 0)
             v = 0;
         if (v >= 0x2aaa)
@@ -17642,10 +17642,10 @@ int daPly_c::st_stomach_slide_init()
 
 int daPly_c::st_dive_init()
 {
-    extern LevelRng s_player_rng;
-    Sound::play_bank0(NCS_SE_PT_SIDE_JUMP_ROLL, m_cam_space_pos);
+    extern CourseRandom s_player_rng;
+    Audio::play_bank0(NCS_SE_PT_SIDE_JUMP_ROLL, m_cam_space_pos);
     unsigned int r = random_int_internal(&s_player_rng.value);
-    Sound::play_char_voice(m_character, s_dive_voices[(r >> 4) & 1], m_cam_space_pos);
+    Audio::play_char_voice(m_character, s_dive_voices[(r >> 4) & 1], m_cam_space_pos);
     this->set_anim(PLAYER_ANIM_SLDCT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     m_state_step = 0;
     int* yv = &m_horz_speed;
@@ -17664,7 +17664,7 @@ int daPly_c::st_dive_init()
 }
 
 extern "C" {
-extern daPly_c::State st_dive;
+extern daPly_c::MachineState st_dive;
 }
 
 int daPly_c::is_diving()
@@ -17689,8 +17689,8 @@ int daPly_c::deflect_slide_off_wall()
     if (!(m_clsn_flags & PLAYER_CLSN_WALL))
         return 0;
 
-    atan = cstd::atan2(m_wall_normal.x, m_wall_normal.z);
-    if (AngleDiff(atan, m_prev_angle.y) < DEG(135))
+    atan = CoreLib::atan2(m_wall_normal.x, m_wall_normal.z);
+    if (angle_delta(atan, m_prev_angle.y) < DEG(135))
         return 0;
 
     if (floor_is_slippery() != 0) {
@@ -17775,7 +17775,7 @@ int daPly_c::st_punch_kick_main()
 void daPly_c::start_punch_kick_step()
 {
     extern u16 g_controller_inputs_held[];
-    extern LevelRng s_player_rng;
+    extern CourseRandom s_player_rng;
     int model;
     u32 r;
     int idx;
@@ -17806,15 +17806,15 @@ void daPly_c::start_punch_kick_step()
         r = random_int_internal(&s_player_rng.value);
         idx = (idx + (r >> 4)) & 1;
     }
-    Sound::play_char_voice(m_character, s_punch_kick_voices[idx], m_cam_space_pos);
+    Audio::play_char_voice(m_character, s_punch_kick_voices[idx], m_cam_space_pos);
     if ((m_is_mega) != 0) {
-        Sound::play_bank0(NCS_SE_PT_BIG_PUNCHKICK, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_BIG_PUNCHKICK, m_cam_space_pos);
         return;
     }
     if ((m_punch_kick_step) != PUNCH_KICK_STEP_KICK) {
-        Sound::play_bank0(NCS_SE_PT_PUNCH_SWING, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_PUNCH_SWING, m_cam_space_pos);
     } else {
-        Sound::play_bank0(NCS_SE_PT_KICK_SWING, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_KICK_SWING, m_cam_space_pos);
     }
 }
 
@@ -17829,7 +17829,7 @@ int daPly_c::st_punch_kick_init()
     if (m_is_mega == 0) {
         set_punch_attack_clsn();
         m_attack_clsn.clear();
-        m_attack_clsn.Update();
+        m_attack_clsn.refresh_frame();
     } else {
         m_attack_clsn.clear();
     }
@@ -17869,7 +17869,7 @@ void daPly_c::fall_off_climb()
 void daPly_c::knock_off_climbing_players()
 {
     int i;
-    Vector3 v;
+    FxVec3 v;
     if (!IsVsMode())
         return;
     for (i = 0; i < g_num_players; i++) {
@@ -17918,13 +17918,13 @@ int daPly_c::st_ground_pound_main()
                     anim = PLAYER_ANIM_SU_HIPED;
                 this->set_anim(anim, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 m_speed.y = -FX32_CONST(50);
-                Sound::play_char_voice(m_character, NCS_SE_VO_HIP_ATK, m_cam_space_pos);
+                Audio::play_char_voice(m_character, NCS_SE_VO_HIP_ATK, m_cam_space_pos);
                 m_peak_y = m_pos.y;
             }
         }
     } else if (timer == 0) {
         u16 st;
-        ((BgChEvt*)&m_mesh_clsn)->notify_floor_ground_pounded(this);
+        ((TerrainContactEvent*)&m_mesh_clsn)->notify_floor_ground_pounded(this);
         st = m_state_timer;
         if (st != 0) {
             if (st == 1) {
@@ -17946,12 +17946,12 @@ int daPly_c::st_ground_pound_main()
                     return 1;
                 knock_off_climbing_players();
                 if (m_is_mega != 0) {
-                    Sound::play_bank0(NCS_SE_PT_BIG_HIPATTACK, m_cam_space_pos);
+                    Audio::play_bank0(NCS_SE_PT_BIG_HIPATTACK, m_cam_space_pos);
                 } else {
-                    Sound::play_bank0((u32)m_ground_sound_type + NCS_SE_PT_HIPATTACK_NOCODE, m_cam_space_pos);
+                    Audio::play_bank0((u32)m_ground_sound_type + NCS_SE_PT_HIPATTACK_NOCODE, m_cam_space_pos);
                 }
                 {
-                    Vector3 v;
+                    FxVec3 v;
                     int x = m_pos.x;
                     v.x = x;
                     v.y = m_pos.y;
@@ -17960,40 +17960,40 @@ int daPly_c::st_ground_pound_main()
                     if (m_is_mega != 0) {
                         int yy = m_pos.y + FX32_CONST(20);
                         v.y = yy;
-                        Particle::System::new_simple(PTCL_MEGA_GROUND_POUND_A, x, yy, z);
-                        Particle::System::new_simple(PTCL_MEGA_GROUND_POUND_B, v.x, v.y, v.z);
+                        ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROUND_POUND_A, x, yy, z);
+                        ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROUND_POUND_B, v.x, v.y, v.z);
                         if (m_is_in_shallow_water == 0) {
-                            Particle::System::new_simple(PTCL_MEGA_GROUND_POUND_DRY_A, v.x, v.y, v.z);
+                            ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROUND_POUND_DRY_A, v.x, v.y, v.z);
                             int y2 = m_pos.y + FX32_CONST(60);
                             int xx = v.x;
                             int zz = v.z;
                             v.y = y2;
-                            Particle::System::new_simple(PTCL_MEGA_GROUND_POUND_DRY_B, xx, y2, zz);
+                            ParticleFx::EffectSystem::new_simple(PTCL_MEGA_GROUND_POUND_DRY_B, xx, y2, zz);
                         }
                     } else if (param1 != PLAYER_CHAR_WARIO) {
                         int yy = m_pos.y + FX32_CONST(10);
                         v.y = yy;
-                        Particle::System::new_simple(PTCL_GROUND_POUND, x, yy, z);
+                        ParticleFx::EffectSystem::new_simple(PTCL_GROUND_POUND, x, yy, z);
                         if (m_is_in_shallow_water == 0) {
                             int y2 = m_pos.y + FX32_CONST(60);
                             int xx = v.x;
                             int zz = v.z;
                             v.y = y2;
-                            Particle::System::new_simple(PTCL_GROUND_POUND_DRY_A, xx, y2, zz);
-                            Particle::System::new_simple(PTCL_GROUND_POUND_DRY_B, v.x, v.y, v.z);
+                            ParticleFx::EffectSystem::new_simple(PTCL_GROUND_POUND_DRY_A, xx, y2, zz);
+                            ParticleFx::EffectSystem::new_simple(PTCL_GROUND_POUND_DRY_B, v.x, v.y, v.z);
                         }
                     } else {
                         int yy = m_pos.y + FX32_CONST(10);
                         v.y = yy;
-                        Particle::System::new_simple(PTCL_WARIO_GROUND_POUND_A, x, yy, z);
-                        Particle::System::new_simple(PTCL_WARIO_GROUND_POUND_B, v.x, v.y, v.z);
+                        ParticleFx::EffectSystem::new_simple(PTCL_WARIO_GROUND_POUND_A, x, yy, z);
+                        ParticleFx::EffectSystem::new_simple(PTCL_WARIO_GROUND_POUND_B, v.x, v.y, v.z);
                         if (m_is_in_shallow_water == 0) {
                             int y2 = m_pos.y + FX32_CONST(50);
                             int xx = v.x;
                             int zz = v.z;
                             v.y = y2;
-                            Particle::System::new_simple(PTCL_WARIO_GROUND_POUND_DRY_A, xx, y2, zz);
-                            Particle::System::new_simple(PTCL_WARIO_GROUND_POUND_DRY_B, v.x, v.y, v.z);
+                            ParticleFx::EffectSystem::new_simple(PTCL_WARIO_GROUND_POUND_DRY_A, xx, y2, zz);
+                            ParticleFx::EffectSystem::new_simple(PTCL_WARIO_GROUND_POUND_DRY_B, v.x, v.y, v.z);
                         }
                     }
                 }
@@ -18002,7 +18002,7 @@ int daPly_c::st_ground_pound_main()
             } else {
                 set_ground_pound_attack_clsn();
                 m_attack_clsn.clear();
-                m_attack_clsn.Update();
+                m_attack_clsn.refresh_frame();
             }
         }
     } else {
@@ -18029,7 +18029,7 @@ int daPly_c::st_ground_pound_init()
         anim = PLAYER_ANIM_SU_HIPSR;
     this->set_anim(anim, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     m_state_step = GROUND_POUND_STEP_START;
-    Sound::play_bank0(NCS_SE_PT_ROLL, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_ROLL, m_cam_space_pos);
     md_cc_ac_pos_c.flags |= DCC_GROUND_POUND;
     return 1;
 }
@@ -18062,8 +18062,8 @@ int daPly_c::begin_attack()
 
 int daPly_c::st_tornado_spin_main()
 {
-    Vector3 pos;
-    Vector3 clsn_pos;
+    FxVec3 pos;
+    FxVec3 clsn_pos;
     int dx = m_pos.x - m_attached_actor->m_pos.x;
     int dz = m_pos.z - m_attached_actor->m_pos.z;
     int sx = FX_MUL(dx, FX32_CONST(0.95));
@@ -18131,7 +18131,7 @@ int daPly_c::st_tornado_spin_init()
     m_land_sound_played = 0;
     g_camera->set_carried_state(m_player_no);
     m_attach_offset_y = m_pos.y - m_attached_actor->m_pos.y;
-    Sound::play_char_voice(m_character, NCS_SE_VO_TATSUMAKI, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_TATSUMAKI, m_cam_space_pos);
     return 1;
 }
 
@@ -18172,7 +18172,7 @@ void daPly_c::play_balloon_bounce_sound()
 {
     if (m_state_arg)
         return;
-    Sound::play_bank0(NCS_SE_PT_BALOON_BOUND, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_BALOON_BOUND, m_cam_space_pos);
     m_state_arg = BALLOON_BOUNCE_SOUND_FRAMES;
 }
 
@@ -18215,13 +18215,13 @@ s32 daPly_c::st_balloon_main()
             if (m_speed.y > FX32_CONST(12))
                 m_speed.y = FX32_CONST(12);
         }
-        Sound::play_bank0(NCS_SE_PT_BALOON_JUMP, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_BALOON_JUMP, m_cam_space_pos);
         m_state_timer = BALLOON_JUMP_TIMER_FRAMES;
     }
 
     if (m_clsn_flags & PLAYER_CLSN_WALL) {
-        s16 ang = cstd::atan2(m_wall_normal.x, m_wall_normal.z);
-        s16 diff = AngleDiff(ang, m_prev_angle.y);
+        s16 ang = CoreLib::atan2(m_wall_normal.x, m_wall_normal.z);
+        s16 diff = angle_delta(ang, m_prev_angle.y);
         if (diff > DEG(90)) {
             this->play_balloon_bounce_sound();
             m_prev_angle.y = (s16)((ang * 2 + DEG(180)) - m_prev_angle.y);
@@ -18305,19 +18305,19 @@ void daPly_c::end_balloon()
     m_is_balloon = 0;
     m_opacity = PLAYER_OPACITY_MAX;
     end_powerup_music(NCS_BGM_BALLOON);
-    Vector3 v;
+    FxVec3 v;
     v.x = m_pos.x;
     v.y = m_pos.y;
     v.z = m_pos.z;
     v.y = m_pos.y + FX32_CONST(80);
-    Particle::System::new_simple(PTCL_BALLOON_POWER_A, v.x, v.y, v.z);
-    Particle::System::new_simple(PTCL_BALLOON_POWER_B, v.x, v.y, v.z);
-    Sound::play_bank0(NCS_SE_PT_BALOON_RET, m_cam_space_pos);
+    ParticleFx::EffectSystem::new_simple(PTCL_BALLOON_POWER_A, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BALLOON_POWER_B, v.x, v.y, v.z);
+    Audio::play_bank0(NCS_SE_PT_BALOON_RET, m_cam_space_pos);
 }
 
 void daPly_c::init_balloon_mario()
 {
-    Vector3 v;
+    FxVec3 v;
 
     if (m_is_balloon != 0)
         return;
@@ -18333,10 +18333,10 @@ void daPly_c::init_balloon_mario()
     v.y = m_pos.y;
     v.z = m_pos.z;
     v.y = m_pos.y + FX32_CONST(80);
-    Particle::System::new_simple(PTCL_BALLOON_POWER_A, v.x, v.y, v.z);
-    Particle::System::new_simple(PTCL_BALLOON_POWER_B, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BALLOON_POWER_A, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BALLOON_POWER_B, v.x, v.y, v.z);
 
-    Sound::play_bank0(NCS_SE_PT_BALOON_CHG, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_BALOON_CHG, m_cam_space_pos);
 }
 
 int daPly_c::st_wind_carry_main()
@@ -18402,10 +18402,10 @@ int daPly_c::try_enter_wind_carry()
         v.x = v.z;
         spawn_current_flow_particle(v);
     }
-    m_surface_sound_handle = Sound::play_long(
+    m_surface_sound_handle = Audio::play_long(
             m_surface_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_BLOWUP_WIND, m_cam_space_pos, 0
     );
-    if (is_state(st_wind_carry) || is_state(st_cannon) || is_state(daPly_c::ST_OWL) || m_is_metal || m_is_mega
+    if (is_state(st_wind_carry) || is_state(st_cannon) || is_state(daPly_c::s_state_owl) || m_is_metal || m_is_mega
         || m_is_no_control || m_is_airborne == 0)
         return 0;
     if (is_flying() != 0 || m_is_balloon != 0) {
@@ -18451,7 +18451,7 @@ int daPly_c::st_cannon_cleanup()
 
 int daPly_c::st_cannon_main()
 {
-    extern void play_bank3_sound_at_position(unsigned int id, const Vector3* v);
+    extern void play_bank3_sound_at_position(unsigned int id, const FxVec3* v);
     extern u16 g_controller_inputs_pressed[];
     extern dCamera_c* g_camera;
     switch (m_state_step) {
@@ -18478,8 +18478,8 @@ int daPly_c::st_cannon_main()
             md_cc_ac_pos_c.flags |= DCC_GROUND_POUND;
             p->set_fly_state(m_player_no);
             play_bank3_sound_at_position(NCS_SE_SCT_THO_LAUNCH, &m_cam_space_pos);
-            Sound::play_bank0(NCS_SE_PT_GO_UP, m_cam_space_pos);
-            Sound::play_char_voice(m_character, NCS_SE_VO_JUMP_T0, m_cam_space_pos);
+            Audio::play_bank0(NCS_SE_PT_GO_UP, m_cam_space_pos);
+            Audio::play_char_voice(m_character, NCS_SE_VO_JUMP_T0, m_cam_space_pos);
             clear_no_control();
             m_is_control_disabled = 0;
             break;
@@ -18509,9 +18509,9 @@ int daPly_c::st_cannon_main()
             if (m_horz_speed < FX32_CONST(10))
                 m_horz_speed = FX32_CONST(10);
             if (m_speed.y >= 0)
-                Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+                ParticleFx::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
             if (m_state_work == 0)
-                m_angle.x = cstd::atan2(m_horz_speed >> 8, m_speed.y >> 8) - DEG(90);
+                m_angle.x = CoreLib::atan2(m_horz_speed >> 8, m_speed.y >> 8) - DEG(90);
             advance_anims();
         case CANNON_STEP_TO_FLY:
             if (this->finished_anim()) {
@@ -18544,7 +18544,7 @@ int daPly_c::st_cannon_init()
 }
 
 extern "C" {
-extern daPly_c::State st_cannon;
+extern daPly_c::MachineState st_cannon;
 }
 
 int daPly_c::is_inside_of_cannon()
@@ -18557,7 +18557,7 @@ int daPly_c::is_inside_of_cannon()
 }
 
 extern "C" {
-extern daPly_c::State st_cannon;
+extern daPly_c::MachineState st_cannon;
 }
 
 int daPly_c::is_being_shot_out_of_cannon()
@@ -18649,7 +18649,7 @@ int daPly_c::st_owl_main()
             if (m_state_step == OWL_STEP_CARRIED) {
                 if (m_attach_offset_y - FX32_CONST(3800) > m_pos.y) {
                     m_owl_far_camera = 1;
-                    Message::open_message(OWL_MESSAGE_ID);
+                    DialogMessage::open_message(OWL_MESSAGE_ID);
                     g_camera->set_look_target_state(m_player_no, 0);
                     m_vert_accel = 0;
                     disable_interaction();
@@ -18706,7 +18706,7 @@ int daPly_c::st_owl_init()
 
 int daPly_c::release_owl()
 {
-    if (this->is_state(daPly_c::ST_OWL) == 0)
+    if (this->is_state(daPly_c::s_state_owl) == 0)
         return 0;
     this->st_owl_cleanup();
     this->change_state(st_fall);
@@ -18715,12 +18715,12 @@ int daPly_c::release_owl()
 
 int daPly_c::get_owl_grip_state()
 {
-    if (!this->is_state(daPly_c::ST_OWL) || this->m_held_obj == 0)
+    if (!this->is_state(daPly_c::s_state_owl) || this->m_held_obj == 0)
         return -1;
     return this->m_state_step != 0;
 }
 
-int daPly_c::grab_owl(dActor_c* obj, Vector3* pos)
+int daPly_c::grab_owl(dActor_c* obj, FxVec3* pos)
 {
     extern u16 g_controller_inputs_held[];
     if (this->m_is_mega != 0 || this->m_is_balloon != 0)
@@ -18729,7 +18729,7 @@ int daPly_c::grab_owl(dActor_c* obj, Vector3* pos)
         return 0;
     if (this->m_held_obj != 0)
         return 0;
-    this->change_state(daPly_c::ST_OWL);
+    this->change_state(daPly_c::s_state_owl);
     this->m_held_obj = obj;
     this->m_attach_offset_y = pos->y;
     this->m_angle_y_speed = vec3_horz_angle(&this->m_pos, pos);
@@ -18745,7 +18745,7 @@ void daPly_c::update_fly_motion()
     int sq = b * b;
     int a = va >> 8;
     sq += a * a;
-    this->m_prev_vert_speed = cstd::sqrt((u64)sq) << 8;
+    this->m_prev_vert_speed = CoreLib::sqrt((u64)sq) << 8;
 
     {
         s16 tval = g_controller_inputs[g_active_player_slot].ny;
@@ -18931,7 +18931,7 @@ int daPly_c::st_fly_main()
     }
 
     Vector316f dir;
-    Vector3 joint_pos;
+    FxVec3 joint_pos;
     {
         s16 n = FX_SinCosTable_[((u16)m_prev_angle.x >> 4) * 2 + 1];
         s32 r0 = (s16)-n;
@@ -18943,18 +18943,18 @@ int daPly_c::st_fly_main()
     }
 
     if (m_prev_vert_speed >= FX32_CONST(40)) {
-        m_particle1 = Particle::System::New(m_particle1, PTCL_FLY_BODY, m_pos.x, m_pos.y, m_pos.z, &dir, 0);
+        m_particle1 = ParticleFx::EffectSystem::New(m_particle1, PTCL_FLY_BODY, m_pos.x, m_pos.y, m_pos.z, &dir, 0);
     }
 
     if (m_prev_vert_speed >= FX32_CONST(48)) {
         if (m_prev_angle.x > DEG(11.25)) {
             if (m_state_arg == 0) {
-                Sound::play_bank0(NCS_SE_PT_GO_UP, m_cam_space_pos);
+                Audio::play_bank0(NCS_SE_PT_GO_UP, m_cam_space_pos);
                 play_jump_sound(JUMP_COMBO_TRIPLE);
                 m_state_arg++;
             }
             {
-                Matrix4x3* bone = &m_models.m_body_models[this->get_body_model_id(
+                Mat4x3* bone = &m_models.m_body_models[this->get_body_model_id(
                                                                   this->param1 & PLAYER_PARAM_CHAR_MASK, 0
                                                           )]
                                            ->data.transforms[PLY_BONE_FLY_TRAIL_A];
@@ -18963,7 +18963,7 @@ int daPly_c::st_fly_main()
                 )];
                 MTX_MultVec43(&bone->t, &m2->mat4x3, &joint_pos);
                 vec3_mul_scalar_in_place(&joint_pos, FX32_CONST(8));
-                m_particle2 = Particle::System::New(
+                m_particle2 = ParticleFx::EffectSystem::New(
                         m_particle2,
                         PTCL_FLY_JOINT,
                         joint_pos.x,
@@ -18974,7 +18974,7 @@ int daPly_c::st_fly_main()
                 );
             }
             {
-                Matrix4x3* bone = &m_models.m_body_models[this->get_body_model_id(
+                Mat4x3* bone = &m_models.m_body_models[this->get_body_model_id(
                                                                   this->param1 & PLAYER_PARAM_CHAR_MASK, 0
                                                           )]
                                            ->data.transforms[PLY_BONE_FLY_TRAIL_B];
@@ -18983,7 +18983,7 @@ int daPly_c::st_fly_main()
                 )];
                 MTX_MultVec43(&bone->t, &m2->mat4x3, &joint_pos);
                 vec3_mul_scalar_in_place(&joint_pos, FX32_CONST(8));
-                m_particle3 = Particle::System::New(
+                m_particle3 = ParticleFx::EffectSystem::New(
                         m_particle3,
                         PTCL_FLY_JOINT,
                         joint_pos.x,
@@ -19139,8 +19139,8 @@ int daPly_c::st_land_main()
                     m_angle.y = (s16)(m_angle.y + DEG(180));
                 }
                 if ((g_controller_inputs[g_active_player_slot].mag != 0)
-                    && AngleDiff(m_angle.y, m_prev_angle.y) >= DEG(90)) {
-                    if (AngleDiff(m_desired_angle_y, m_angle.y) >= DEG(90)) {
+                    && angle_delta(m_angle.y, m_prev_angle.y) >= DEG(90)) {
+                    if (angle_delta(m_desired_angle_y, m_angle.y) >= DEG(90)) {
                         m_angle.y = m_prev_angle.y;
                     } else {
                         m_horz_speed = 0 - m_horz_speed;
@@ -19166,7 +19166,7 @@ int daPly_c::st_land_main()
 int daPly_c::st_land_init()
 {
     extern char g_controller_inputs_mag[];
-    daPly_c::State* r4;
+    daPly_c::MachineState* r4;
 
     this->play_landing_sound_once();
     r4 = m_prev_state;
@@ -19320,8 +19320,8 @@ int daPly_c::st_crazed_crate_main()
     update_air_movement(FX32_CONST(1), FX32_CONST(1.5));
 
     if (m_clsn_flags & PLAYER_CLSN_WALL) {
-        int atan = cstd::atan2(m_wall_normal.x, this->m_wall_normal.z);
-        int diff = AngleDiff(atan, this->m_angle.y);
+        int atan = CoreLib::atan2(m_wall_normal.x, this->m_wall_normal.z);
+        int diff = angle_delta(atan, this->m_angle.y);
         if (diff >= DEG(135)) {
             m_angle.y = (s16)(2 * atan - m_angle.y) + DEG(180);
             m_prev_angle.y = m_angle.y;
@@ -19341,7 +19341,7 @@ int daPly_c::st_crazed_crate_main()
                 if (m_obj_in_mouth != 0) {
                     ((fBase_c*)m_obj_in_mouth)->mark_for_destruction();
                 }
-                Vector3 pos;
+                FxVec3 pos;
                 pos.x = m_pos.x;
                 pos.y = m_pos.y;
                 pos.z = m_pos.z;
@@ -19357,7 +19357,7 @@ int daPly_c::st_crazed_crate_main()
 
     int v98 = m_horz_speed;
     int va8 = m_speed.y;
-    int atan2 = cstd::atan2(v98 >> 8, va8 >> 8);
+    int atan2 = CoreLib::atan2(v98 >> 8, va8 >> 8);
     m_angle.x = (s16)(atan2 - DEG(90));
 
     return 1;
@@ -19397,8 +19397,8 @@ void daPly_c::spin_bounce(fx32 f)
     if (this->get_health() == 0)
         return;
     this->m_speed.y = f;
-    Sound::play_char_voice(this->m_character, NCS_SE_VO_POIN, this->m_cam_space_pos);
-    Sound::play_bank0(NCS_SE_PT_STEP_HIT, this->m_cam_space_pos);
+    Audio::play_char_voice(this->m_character, NCS_SE_VO_POIN, this->m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_STEP_HIT, this->m_cam_space_pos);
     this->m_state_phase = 1;
     this->change_state(st_spin);
 }
@@ -19493,11 +19493,11 @@ int daPly_c::st_long_jump_init()
         m_horz_speed = FX32_CONST(60);
     }
     if (m_is_metal == 0) {
-        Sound::play_bank0((u32)m_ground_sound_type + NCS_SE_PT_JUMP_NOCODE, m_cam_space_pos);
+        Audio::play_bank0((u32)m_ground_sound_type + NCS_SE_PT_JUMP_NOCODE, m_cam_space_pos);
     } else {
-        Sound::play_bank0(NCS_SE_PT_METAL_JUMP, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_METAL_JUMP, m_cam_space_pos);
     }
-    Sound::play_char_voice(m_character, NCS_SE_VO_JUMP_B0, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_JUMP_B0, m_cam_space_pos);
     return 1;
 }
 
@@ -19505,7 +19505,7 @@ int daPly_c::st_side_flip_main()
 {
     extern u16 g_controller_inputs_pressed[];
     extern u16 g_controller_inputs_held[];
-    ((BgChEvt*)&m_mesh_clsn)->notify_ceiling_hit_from_underneath(this);
+    ((TerrainContactEvent*)&m_mesh_clsn)->notify_ceiling_hit_from_underneath(this);
 
     if (is_state(st_water_jump)) {
         if (m_speed.y < 0) {
@@ -19556,7 +19556,7 @@ int daPly_c::st_side_flip_main()
                     = *m_models.m_body_models[get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             u32 w = anim.curr_frame;
             if ((u16)(w >> 12) == 0x10) {
-                Sound::play_bank0(NCS_SE_PT_ROLL_SWING, m_cam_space_pos);
+                Audio::play_bank0(NCS_SE_PT_ROLL_SWING, m_cam_space_pos);
             }
         }
     }
@@ -19576,7 +19576,7 @@ int daPly_c::st_water_jump_init()
     this->set_anim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     m_speed.y = FX32_CONST(42);
     m_horz_speed = FX32_CONST(18);
-    Sound::play_bank0(NCS_SE_PT_JUMP_FROM_WATER, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_JUMP_FROM_WATER, m_cam_space_pos);
     play_jump_sound(0);
     return 1;
 }
@@ -19592,7 +19592,7 @@ int daPly_c::st_headstand_jump_init()
     this->set_anim(PLAYER_ANIM_HANDSTAND_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     m_speed.y = FX32_CONST(62);
     m_horz_speed = FX32_CONST(24);
-    Sound::play_char_voice(m_character, NCS_SE_VO_JUMP_T0, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_JUMP_T0, m_cam_space_pos);
     return 1;
 }
 
@@ -19600,7 +19600,7 @@ int daPly_c::st_wall_jump_main()
 {
     extern unsigned short g_controller_inputs_pressed[];
     extern void (daPly_c::* s_character_air_handlers[])();
-    ((BgChEvt*)&m_mesh_clsn)->notify_ceiling_hit_from_underneath(this);
+    ((TerrainContactEvent*)&m_mesh_clsn)->notify_ceiling_hit_from_underneath(this);
     update_air_movement(FX32_CONST(1.5), FX32_CONST(0.5));
     if (m_is_airborne == 0) {
         this->change_state(st_land);
@@ -19637,7 +19637,7 @@ int daPly_c::st_wall_jump_init()
     m_prev_angle.y = m_angle.y;
     m_state_work = 1;
     m_state_step = 0;
-    Sound::play_char_voice(m_character, NCS_SE_VO_JUMP_T0, m_cam_space_pos);
+    Audio::play_char_voice(m_character, NCS_SE_VO_JUMP_T0, m_cam_space_pos);
     return 1;
 }
 
@@ -19678,7 +19678,7 @@ int daPly_c::st_slide_kick_recover_init()
     m_speed.y = FX32_CONST(32);
     this->set_anim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     play_jump_sound(0);
-    Sound::play_bank0(NCS_SE_PT_ROLL_SWING, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_ROLL_SWING, m_cam_space_pos);
     return 1;
 }
 
@@ -19866,7 +19866,7 @@ int daPly_c::st_jump_main()
 {
     extern u16 g_controller_inputs_pressed[];
     extern void (daPly_c::* s_character_air_handlers[])();
-    ((BgChEvt*)&m_mesh_clsn)->notify_ceiling_hit_from_underneath(this);
+    ((TerrainContactEvent*)&m_mesh_clsn)->notify_ceiling_hit_from_underneath(this);
     update_air_movement(FX32_CONST(0.8125), FX32_CONST(0.5));
 
     if (m_is_airborne == 0) {
@@ -19900,7 +19900,7 @@ int daPly_c::st_jump_main()
                 u32 w = anim.curr_frame;
                 u16 t = (u16)(w >> 12);
                 if (t == 4 || t == 0x18 || t == 0x2c) {
-                    Sound::play_bank0(NCS_SE_PT_ROLL_SWING, m_cam_space_pos);
+                    Audio::play_bank0(NCS_SE_PT_ROLL_SWING, m_cam_space_pos);
                 }
             }
         } else {
@@ -19979,7 +19979,7 @@ int daPly_c::st_jump_init()
 
     m_horz_speed = FX_MUL(m_horz_speed, 0xccc);
 
-    if (AngleDiff(m_prev_angle.y, m_angle.y) >= DEG(90)) {
+    if (angle_delta(m_prev_angle.y, m_angle.y) >= DEG(90)) {
         m_horz_speed >>= 2;
     }
 
@@ -19992,7 +19992,7 @@ int daPly_c::st_jump_init()
 
 void daPly_c::play_land_voice()
 {
-    Sound::play_char_voice(this->m_character, NCS_SE_VO_LAND_H, this->m_cam_space_pos);
+    Audio::play_char_voice(this->m_character, NCS_SE_VO_LAND_H, this->m_cam_space_pos);
 }
 
 extern "C" {
@@ -20004,14 +20004,14 @@ inline int inline_fn(int* state)
 
 void daPly_c::play_jump_sound(int jump_stage)
 {
-    extern LevelRng s_player_rng;
+    extern CourseRandom s_player_rng;
     if ((m_is_metal) == 0) {
-        Sound::play_bank0((m_ground_sound_type) + NCS_SE_PT_JUMP_NOCODE, m_cam_space_pos);
+        Audio::play_bank0((m_ground_sound_type) + NCS_SE_PT_JUMP_NOCODE, m_cam_space_pos);
     } else {
-        Sound::play_bank0(NCS_SE_PT_METAL_JUMP, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_METAL_JUMP, m_cam_space_pos);
     }
     int voice = (jump_stage * 2) + (inline_fn(&s_player_rng.value) & 1);
-    Sound::play_char_voice(m_character, s_jump_voices[voice], m_cam_space_pos);
+    Audio::play_char_voice(m_character, s_jump_voices[voice], m_cam_space_pos);
 }
 
 int daPly_c::check_air_cancels()
@@ -20086,15 +20086,15 @@ void daPly_c::update_air_movement(int accel, int decel)
 
     if (g_controller_inputs[g_active_player_slot].mag != 0) {
         if (m_clsn_flags & PLAYER_CLSN_WALL) {
-            int t = cstd::atan2(m_wall_normal.x, m_wall_normal.z);
-            if (AngleDiff((s16)(t + DEG(180)), m_prev_angle.y) < DEG(45)) {
+            int t = CoreLib::atan2(m_wall_normal.x, m_wall_normal.z);
+            if (angle_delta((s16)(t + DEG(180)), m_prev_angle.y) < DEG(45)) {
                 if (m_horz_speed >= FX32_CONST(3))
                     m_horz_speed = FX32_CONST(3);
             }
         }
         if (is_state(st_long_jump)) {
             target_speed = scale_by_char_factor(FX32_CONST(60));
-            s16 yaw_diff = AngleDiff(m_desired_angle_y, m_angle.y);
+            s16 yaw_diff = angle_delta(m_desired_angle_y, m_angle.y);
             yaw_diff = yaw_diff + DEG(90);
             s16 cosine = FX_SinCosTable_[((u16)yaw_diff >> 4) * 2];
             target_speed = FX_MUL(target_speed, cosine);
@@ -20110,7 +20110,7 @@ void daPly_c::update_air_movement(int accel, int decel)
 
         s16 target_yaw = m_desired_angle_y;
         if (m_horz_speed != 0) {
-            if (AngleDiff(m_prev_angle.y, target_yaw) > DEG(135)) {
+            if (angle_delta(m_prev_angle.y, target_yaw) > DEG(135)) {
                 target_yaw = target_yaw + DEG(180);
                 target_speed = -target_speed;
             }
@@ -20125,7 +20125,7 @@ void daPly_c::update_air_movement(int accel, int decel)
 
     approach_linear(m_horz_speed, target_speed, accel);
 
-    if (AngleDiff(m_prev_angle.y, m_angle.y) < DEG(90))
+    if (angle_delta(m_prev_angle.y, m_angle.y) < DEG(90))
         return;
 
     if (m_horz_speed >= FX32_CONST(16))
@@ -20219,7 +20219,7 @@ int daPly_c::check_fall_damage()
 
         g_camera->shake_from_point(&m_pos, FX32_CONST(2000));
         m_is_fall_screaming = 0;
-        Sound::play_char_voice(m_character, NCS_SE_VO_DAMAGE_H, m_cam_space_pos);
+        Audio::play_char_voice(m_character, NCS_SE_VO_DAMAGE_H, m_cam_space_pos);
     } else if (fall_height > FX32_CONST(1150)) {
         if (floor_is_slippery() == 0) {
             if (take_damage(PLAYER_FALL_DAMAGE_MEDIUM * PLAYER_HEALTH_UNIT, 1) != 0) {
@@ -20239,7 +20239,7 @@ int daPly_c::check_fall_damage()
             m_speed.y = 0;
             g_camera->shake_from_point(&m_pos, FX32_CONST(2000));
             m_is_fall_screaming = 0;
-            Sound::play_char_voice(m_character, NCS_SE_VO_DAMAGE_H, m_cam_space_pos);
+            Audio::play_char_voice(m_character, NCS_SE_VO_DAMAGE_H, m_cam_space_pos);
         }
     }
 
@@ -20314,19 +20314,19 @@ int daPly_c::was_state(void* s)
     return m_prev_state == s;
 }
 
-bool daPly_c::is_state(daPly_c::State& state)
+bool daPly_c::is_state(daPly_c::MachineState& state)
 {
     return m_state == &state;
 }
 
-int daPly_c::change_state(daPly_c::State& state)
+int daPly_c::change_state(daPly_c::MachineState& state)
 {
     extern dCamera_c* g_camera;
-    daPly_c::State* new_state = &state;
+    daPly_c::MachineState* new_state = &state;
     m_requested_state = new_state;
 
     {
-        daPly_c::State* cur;
+        daPly_c::MachineState* cur;
         int ok;
 
         cur = m_state;
@@ -20403,7 +20403,7 @@ int daPly_c::change_state(daPly_c::State& state)
     }
 
     {
-        daPly_c::State* s = m_state;
+        daPly_c::MachineState* s = m_state;
         if (s->m_init == 0)
             return 1;
         return (this->*(s->m_init))();
@@ -20414,9 +20414,9 @@ int daPly_c::cleanup_resources()
 {
     void unload_silver_star_and_number(void);
     void unload_key_models(int n);
-    extern AnimFile g_y_head_eat_out_animation_file;
-    extern AnimFile g_b_mario_start_animation_file;
-    extern AnimFile g_y_head_eat_animation_file;
+    extern AnimationFileRef g_y_head_eat_out_animation_file;
+    extern AnimationFileRef g_b_mario_start_animation_file;
+    extern AnimationFileRef g_y_head_eat_animation_file;
     int i;
 
     end_mega();
@@ -20597,7 +20597,7 @@ int daPly_c::render()
         virtual void m14(void* a);
         virtual void m18(void* a, void* b);
     };
-    extern Matrix4x3 g_scratch_mtx;
+    extern Mat4x3 g_scratch_mtx;
     if (IsVsMode()) {
         if (g_session_slot_present[m_player_no] == 0)
             return 1;
@@ -20633,7 +20633,7 @@ int daPly_c::render()
             }
             body_mdl->dExtSimpleModel_c::render(&m_scale);
             if (param1 == PLAYER_CHAR_LUIGI) {
-                m_models.m_tex_seq_player[0].Update(m_models.m_body_models[1]->data);
+                m_models.m_tex_seq_player[0].refresh_frame(m_models.m_body_models[1]->data);
                 m_models.m_tex_seq_player[0].curr_frame = m_player_tex_frame << 12;
             }
             player_render_mirror_reflection(body_mdl, &m_scale, m_opacity);
@@ -20674,17 +20674,17 @@ int daPly_c::render()
                 if (i == PLAYER_MODEL_INDEX_YOSHI) {
                     m_models.m_head_models[i]->dExtSimpleModel_c::render(&m_scale);
                 } else {
-                    Matrix4x3* dst = m_models.m_head_models[i]->data.transforms;
-                    Matrix4x3* src = &body_mdl->data.transforms[PLY_BONE_HEAD];
+                    Mat4x3* dst = m_models.m_head_models[i]->data.transforms;
+                    Mat4x3* src = &body_mdl->data.transforms[PLY_BONE_HEAD];
                     *dst = *src;
                     ((VObj*)(char*)m_models.m_head_models[i])->m14(&m_scale);
                 }
                 if (param1 == PLAYER_CHAR_LUIGI) {
-                    m_models.m_tex_seq_player[1].Update(m_models.m_head_models[1]->data);
+                    m_models.m_tex_seq_player[1].refresh_frame(m_models.m_head_models[1]->data);
                     m_models.m_tex_seq_player[1].curr_frame = m_player_tex_frame << 12;
                 }
                 if (is_changing_cap() == 0) {
-                    m_models.m_tex_seq_body[m_body_model_id].Update(m_models.m_head_models[i]->data);
+                    m_models.m_tex_seq_body[m_body_model_id].refresh_frame(m_models.m_head_models[i]->data);
                 }
                 player_render_mirror_reflection(
                         (dExtSimpleModel_c*)(char*)m_models.m_head_models[i], &m_scale, m_opacity
@@ -20698,11 +20698,11 @@ int daPly_c::render()
     return 1;
 }
 
-extern "C" void player_render_mirror_reflection(dExtSimpleModel_c* obj, Vector3* vec, unsigned int opacity)
+extern "C" void player_render_mirror_reflection(dExtSimpleModel_c* obj, FxVec3* vec, unsigned int opacity)
 {
-    extern Matrix4x3 g_scratch_mtx;
+    extern Mat4x3 g_scratch_mtx;
     void MTX_Scale43_Veneer(void* m, int sx, int sy, int sz);
-    void MTX_Concat33(const Matrix4x3* a, const Matrix4x3* b, Matrix4x3* ab);
+    void MTX_Concat33(const Mat4x3* a, const Mat4x3* b, Mat4x3* ab);
     int ip = (g_current_sublevel == SUBLEVEL_EX_LUIGI);
 
     if (!ip) {
@@ -20722,8 +20722,8 @@ extern "C" void player_render_mirror_reflection(dExtSimpleModel_c* obj, Vector3*
             return;
     }
 
-    Matrix4x3 saved;
-    Matrix4x3* src = &obj->mat4x3;
+    Mat4x3 saved;
+    Mat4x3* src = &obj->mat4x3;
     saved = *src;
 
     int r0;
@@ -20751,10 +20751,10 @@ extern "C" void player_render_mirror_reflection(dExtSimpleModel_c* obj, Vector3*
 
 int daPly_c::update_grabbed_pose()
 {
-    extern Matrix4x3 g_scratch_mtx;
-    Vector3s angs;
-    Vector3 v;
-    Vector3 tgt;
+    extern Mat4x3 g_scratch_mtx;
+    ShortVec3 angs;
+    FxVec3 v;
+    FxVec3 tgt;
     daPly_c* p;
     unsigned int n;
     char* m;
@@ -20860,7 +20860,7 @@ void daPly_c::get_shadow_size(int* p1, int* p2)
 
 void daPly_c::update_player_matrices()
 {
-    extern union Matrix4x3 g_scratch_mtx;
+    extern union Mat4x3 g_scratch_mtx;
     int depth, radius;
 
     if (update_grabbed_pose() == 0) {
@@ -20871,8 +20871,8 @@ void daPly_c::update_player_matrices()
         m_shadow_matrix = g_scratch_mtx;
 
         {
-            Vector3 out;
-            Vector3 src;
+            FxVec3 out;
+            FxVec3 src;
             int offset_z = m_model_offset_z;
             src.y = m_model_offset_y - m_sink_depth;
             src.z = offset_z;
@@ -20935,7 +20935,7 @@ void daPly_c::update_player_matrices()
 
 void daPly_c::update_bone_matrices()
 {
-    extern Matrix4x3 g_scratch_mtx;
+    extern Mat4x3 g_scratch_mtx;
     unsigned int mid;
     dExtAnm2Model_c* comp;
     int idx;
@@ -21040,7 +21040,7 @@ void daPly_c::prepare_draw()
                 u32 id;
                 dExtAnm2Model_c* dst;
                 dExtAnm2Model_c* src;
-                SharedFilePtr* pool_entry;
+                SharedFileRef* pool_entry;
                 char* p;
 
                 m_is_metal = 0;
@@ -21050,7 +21050,7 @@ void daPly_c::prepare_draw()
                 src = m_models.m_body_models[PLY_BODY_MODEL_METAL];
                 pool_entry = g_player_anim_files[m_char_file_base + v];
                 p = (char*)pool_entry->file_ptr;
-                dst->Copy(*src, p, 0);
+                dst->copy_state_from(*src, p, 0);
             }
         }
     }
@@ -21101,8 +21101,8 @@ int daPly_c::behavior()
     s32 size;
     s32 mul;
     s32 fall_flag;
-    Vector3 v0;
-    Vector3 v1;
+    FxVec3 v0;
+    FxVec3 v1;
 
     if (IsVsMode() && g_session_slot_present[m_player_no] == 0)
         return 1;
@@ -21199,7 +21199,7 @@ int daPly_c::behavior()
     try_become_fire_yoshi();
 
     {
-        daPly_c::State* st = m_state;
+        daPly_c::MachineState* st = m_state;
         if (st->m_main != 0)
             (this->*(st->m_main))();
     }
@@ -21220,13 +21220,13 @@ int daPly_c::behavior()
         m_peak_y = m_pos.y;
 
     if (m_is_airborne == 0 && m_is_fall_screaming != 0) {
-        Sound::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
+        Audio::play_char_voice(m_character, NCS_SE_VO_STOP, m_cam_space_pos);
         m_is_fall_screaming = 0;
     }
     if (m_is_airborne != 0 && m_is_fall_screaming == 0 && is_state(st_spin) == 0
         && (m_peak_y - m_pos.y) > FX32_CONST(1150)) {
         m_is_fall_screaming = 1;
-        Sound::play_char_voice(m_character, NCS_SE_VO_FALL, m_cam_space_pos);
+        Audio::play_char_voice(m_character, NCS_SE_VO_FALL, m_cam_space_pos);
     }
 
     if (m_is_in_shallow_water != 0 && m_is_underwater == 0 && m_is_airborne == 0)
@@ -21248,7 +21248,7 @@ int daPly_c::behavior()
         p[0] = z;
         p[1] = z;
         {
-            daPly_c::State* st = &st_ledge_hang;
+            daPly_c::MachineState* st = &st_ledge_hang;
             p[2] = z;
             if (is_state(*st) != 0) {
                 if (m_is_mega != 0) {
@@ -21276,10 +21276,10 @@ int daPly_c::behavior()
         g_debug_settings.flag26c = 0;
         this->change_state(st_fall);
         m_state_step = 0;
-        this->change_state(*reinterpret_cast<daPly_c::State*>(&st_ledge_hang));
+        this->change_state(*reinterpret_cast<daPly_c::MachineState*>(&st_ledge_hang));
     }
 
-    UpdateScaleAnim();
+    refresh_scale_anim();
     update_player_contact();
 
     {
@@ -21294,7 +21294,7 @@ int daPly_c::behavior()
 
     md_cc_ac_pos_c.clear();
     if (m_is_body_clsn_enabled != 0)
-        md_cc_ac_pos_c.Update();
+        md_cc_ac_pos_c.refresh_frame();
 
     if (g_session_state == SESSION_NONE)
         g_active_player_slot = 0;
@@ -21307,7 +21307,7 @@ int daPly_c::behavior()
         s32 r2 = m_tongue_hit_dist;
         if (r2 != 0) {
             u8 ch = m_use_alt_body_model;
-            Matrix4x3* t4 = &m_models.m_head_models[(ch << 2) + 3]->data.transforms[3];
+            Mat4x3* t4 = &m_models.m_head_models[(ch << 2) + 3]->data.transforms[3];
             if (r2 < 0)
                 r2 = -r2;
             t4->t.z = r2 >> 3;
@@ -21334,7 +21334,7 @@ s32 daPly_c::init_resources()
     int start_with_far_camera(void);
     extern s8 g_star_select_picked_character;
     extern u8 g_prev_return_state;
-    Vector3 pos;
+    FxVec3 pos;
     unsigned int a, b;
     u8 n8;
     u8 sub;
@@ -21413,7 +21413,7 @@ s32 daPly_c::init_resources()
     }
     g_carried_yoshi_egg_params = 0;
     if (g_prev_return_state == 1) {
-        if (SaveData::has_player_lost_cap() != 0)
+        if (SaveImage::has_player_lost_cap() != 0)
             set_cap_held_by_toad();
     }
     start_level_entry(n8);
@@ -21440,9 +21440,9 @@ s32 daPly_c::init_resources()
 void daPly_c::load_models_and_anims()
 {
     extern s8 g_num_stage_stars[];
-    extern AnimFile g_y_head_eat_out_animation_file;
-    extern AnimFile g_y_head_eat_animation_file;
-    extern AnimFile g_b_mario_start_animation_file;
+    extern AnimationFileRef g_y_head_eat_out_animation_file;
+    extern AnimationFileRef g_y_head_eat_animation_file;
+    extern AnimationFileRef g_b_mario_start_animation_file;
     s32 i;
     s32 j;
     s32 bodyId;
@@ -21452,7 +21452,7 @@ void daPly_c::load_models_and_anims()
     s32 k;
     s32 outer;
     dExtAnmTexPat_c* texseq;
-    SharedFilePtr* entry;
+    SharedFileRef* entry;
 
     dExtFrameCtrl_c::load_file(g_carry_pose_animation_file);
     dExtFrameCtrl_c::load_file(g_w_carry_pose_animation_file);
@@ -21721,7 +21721,7 @@ void daPly_c::load_character_voices()
 
 void daPly_c::init_body_clsn()
 {
-    Vector3 v;
+    FxVec3 v;
     v.x = s_body_clsn_offset[0];
     v.y = s_body_clsn_offset[1];
     v.z = s_body_clsn_offset[2];
@@ -21739,15 +21739,15 @@ void daPly_c::init_body_clsn()
 
 void daPly_c::update_bone_rotations()
 {
-    ModelBone* md;
+    ModelJoint* md;
     BMDFile* mp;
     BMDBone* r4p;
     int id;
-    Vector3 d;
+    FxVec3 d;
 
     id = get_body_model_id(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     {
-        ModelComponents* p = &m_models.m_body_models[id]->data;
+        ModelParts* p = &m_models.m_body_models[id]->data;
         md = p->bones;
         mp = p->model_file;
     }
@@ -21912,17 +21912,17 @@ int color_interp(int unused, int from, int to, int t)
 extern "C" {
 void player_blend_toon_table(void* ramp, int blend)
 {
-    unsigned short* src = ((ColorRamp*)ramp)->base;
+    unsigned short* src = ((blend_color_ramp*)ramp)->base;
     unsigned short* target = s_rainbow_toon_table;
-    unsigned short* dst = ((ColorRamp*)ramp)->blended;
+    unsigned short* dst = ((blend_color_ramp*)ramp)->blended;
     int i;
     for (i = 0; i < 32; i++) {
         *dst++ = color_interp((int)ramp, *src++, *target++, blend);
     }
-    G3X_SetToonTable(((ColorRamp*)ramp)->blended);
+    G3X_SetToonTable(((blend_color_ramp*)ramp)->blended);
 }
 
-ColorRamp::ColorRamp()
+blend_color_ramp::blend_color_ramp()
 {
     unsigned short* dst = base;
     unsigned short* copy = blended;
@@ -22389,509 +22389,509 @@ enum PlayerAssetId {
 
 extern "C" void random_state_seed(int* p, int v);
 
-inline LevelRng::LevelRng(int seed)
+inline CourseRandom::CourseRandom(int seed)
 {
     random_state_seed(&value, seed);
 }
 
-LevelRng s_player_rng(1234);
-ModelFile g_b_mario_all_model_file(ASSET_B_MARIO_ALL_BMD);
-ModelFile g_b_mario_body_model_file(ASSET_B_MARIO_BODY_BMD);
-ModelFile g_b_mario_head_cap_model_file(ASSET_B_MARIO_HEAD_CAP_BMD);
-ModelFile g_luigi_head_cap_model_file(ASSET_LUIGI_HEAD_CAP_BMD);
-ModelFile g_luigi_head_nocap_model_file(ASSET_LUIGI_HEAD_NOCAP_BMD);
-ModelFile g_luigi_model_file(ASSET_LUIGI_MODEL_BMD);
-ModelFile g_mario_head_cap_model_file(ASSET_MARIO_HEAD_CAP_BMD);
-ModelFile g_mario_head_nocap_model_file(ASSET_MARIO_HEAD_NOCAP_BMD);
-ModelFile g_mario_model_file(ASSET_MARIO_MODEL_BMD);
-ModelFile g_wario_head_cap_model_file(ASSET_WARIO_HEAD_CAP_BMD);
-ModelFile g_wario_head_nocap_model_file(ASSET_WARIO_HEAD_NOCAP_BMD);
-ModelFile g_wario_metal_model_file(ASSET_WARIO_METAL_MODEL_BMD);
-ModelFile g_wario_model_file(ASSET_WARIO_MODEL_BMD);
-ModelFile g_wing_model_file(ASSET_WING_MODEL_BMD);
-ModelFile g_yoshi_cube_egg_model_file(ASSET_YOSHI_CUBE_EGG_BMD);
-ModelFile g_yoshi_egg_model_file(ASSET_YOSHI_EGG_BMD);
-ModelFile g_yoshi_head_model_file(ASSET_YOSHI_HEAD_BMD);
-ModelFile g_yoshi_head_fill_model_file(ASSET_YOSHI_HEAD_FILL_BMD);
-ModelFile g_yoshi_model_file(ASSET_YOSHI_MODEL_BMD);
-AnimFile g2_jmp1_animation_file(ASSET_2JMP1_BCA);
-AnimFile g2_jmp2_animation_file(ASSET_2JMP2_BCA);
-AnimFile g2_jmped_animation_file(ASSET_2JMPED_BCA);
-AnimFile g_l_ed_amazed_animation_file(ASSET_L_ED_AMAZED_BCA);
-AnimFile g_l_ed_cap_off_animation_file(ASSET_L_ED_CAP_OFF_BCA);
-AnimFile g_l_ed_cap_off_wait_animation_file(ASSET_L_ED_CAP_OFF_WAIT_BCA);
-AnimFile g_l_ed_look_m_wait_animation_file(ASSET_L_ED_LOOK_M_WAIT_BCA);
-AnimFile g_l_ed_look_mario_animation_file(ASSET_L_ED_LOOK_MARIO_BCA);
-AnimFile g_l_ed_lookup_wait_animation_file(ASSET_L_ED_LOOKUP_WAIT_BCA);
-AnimFile g_l_ed_wait_animation_file(ASSET_L_ED_WAIT_BCA);
-AnimFile g_l_entry_wait_animation_file(ASSET_L_ENTRY_WAIT_BCA);
-AnimFile g_l_entry_wait_end_animation_file(ASSET_L_ENTRY_WAIT_END_BCA);
-AnimFile g_l_first_change_animation_file(ASSET_L_FIRST_CHANGE_BCA);
-AnimFile g_l_lie_end_animation_file(ASSET_L_LIE_END_BCA);
-AnimFile g_l_lie_wait_animation_file(ASSET_L_LIE_WAIT_BCA);
-AnimFile g_l_op_look_wario_animation_file(ASSET_L_OP_LOOK_WARIO_BCA);
-AnimFile g_l_op_nod_animation_file(ASSET_L_OP_NOD_BCA);
-AnimFile g_l_op_turn_animation_file(ASSET_L_OP_TURN_BCA);
-AnimFile g_l_run_animation_file(ASSET_L_RUN_BCA);
-AnimFile g_l_sleep_end_animation_file(ASSET_L_SLEEP_END_BCA);
-AnimFile g_l_sleep_start_animation_file(ASSET_L_SLEEP_START_BCA);
-AnimFile g_l_sleep_to_lie_animation_file(ASSET_L_SLEEP_TO_LIE_BCA);
-AnimFile g_l_sleep_wait_animation_file(ASSET_L_SLEEP_WAIT_BCA);
-AnimFile g_l_wait_animation_file(ASSET_L_WAIT_BCA);
-AnimFile g_l_walk_animation_file(ASSET_L_WALK_BCA);
-AnimFile g_m_entry_wait_animation_file(ASSET_M_ENTRY_WAIT_BCA);
-AnimFile g_m_entry_wait_end_animation_file(ASSET_M_ENTRY_WAIT_END_BCA);
-AnimFile g_w_carry_lost_animation_file(ASSET_W_CARRY_LOST_BCA);
-AnimFile g_w_carry_pose_animation_file(ASSET_W_CARRY_POSE_BCA);
-AnimFile g_w_carry_start_animation_file(ASSET_W_CARRY_START_BCA);
-AnimFile g_w_carry_throw_animation_file(ASSET_W_CARRY_THROW_BCA);
-AnimFile g_w_carry_wait_animation_file(ASSET_W_CARRY_WAIT_BCA);
-AnimFile g_w_ed_amazed_wair_animation_file(ASSET_W_ED_AMAZED_WAIR_BCA);
-AnimFile g_w_ed_cap_off_animation_file(ASSET_W_ED_CAP_OFF_BCA);
-AnimFile g_w_ed_cap_off_wait_animation_file(ASSET_W_ED_CAP_OFF_WAIT_BCA);
-AnimFile g_w_ed_lookup_wait_animation_file(ASSET_W_ED_LOOKUP_WAIT_BCA);
-AnimFile g_w_ed_wait_animation_file(ASSET_W_ED_WAIT_BCA);
-AnimFile g_w_ed_wave_animation_file(ASSET_W_ED_WAVE_BCA);
-AnimFile g_w_entry_wait_animation_file(ASSET_W_ENTRY_WAIT_BCA);
-AnimFile g_w_entry_wait_end_animation_file(ASSET_W_ENTRY_WAIT_END_BCA);
-AnimFile g_w_first_change_animation_file(ASSET_W_FIRST_CHANGE_BCA);
-AnimFile g_w_gswing_end_animation_file(ASSET_W_GSWING_END_BCA);
-AnimFile g_w_gswing_pose_animation_file(ASSET_W_GSWING_POSE_BCA);
-AnimFile g_w_gswing_start_animation_file(ASSET_W_GSWING_START_BCA);
-AnimFile g_w_gswing_throw_animation_file(ASSET_W_GSWING_THROW_BCA);
-AnimFile g_w_key_get_animation_file(ASSET_W_KEY_GET_BCA);
-AnimFile g_w_lie_end_animation_file(ASSET_W_LIE_END_BCA);
-AnimFile g_w_lie_wait_animation_file(ASSET_W_LIE_WAIT_BCA);
-AnimFile g_w_op_look_luigi_animation_file(ASSET_W_OP_LOOK_LUIGI_BCA);
-AnimFile g_w_op_nod_animation_file(ASSET_W_OP_NOD_BCA);
-AnimFile g_w_op_point_animation_file(ASSET_W_OP_POINT_BCA);
-AnimFile g_w_op_turn_animation_file(ASSET_W_OP_TURN_BCA);
-AnimFile g_w_run_animation_file(ASSET_W_RUN_BCA);
-AnimFile g_w_sleep_end_animation_file(ASSET_W_SLEEP_END_BCA);
-AnimFile g_w_sleep_start_animation_file(ASSET_W_SLEEP_START_BCA);
-AnimFile g_w_sleep_to_lie_animation_file(ASSET_W_SLEEP_TO_LIE_BCA);
-AnimFile g_w_sleep_wait_animation_file(ASSET_W_SLEEP_WAIT_BCA);
-AnimFile g_w_wait_animation_file(ASSET_W_WAIT_BCA);
-AnimFile g_w_walk_animation_file(ASSET_W_WALK_BCA);
-AnimFile g_y_eat_animation_file(ASSET_Y_EAT_BCA);
-AnimFile g_y_eat_fail_animation_file(ASSET_Y_EAT_FAIL_BCA);
-AnimFile g_y_eat_out_animation_file(ASSET_Y_EAT_OUT_BCA);
-AnimFile g_y_eat_success_animation_file(ASSET_Y_EAT_SUCCESS_BCA);
-AnimFile g_y_ed_look_cam_animation_file(ASSET_Y_ED_LOOK_CAM_BCA);
-AnimFile g_y_ed_lookup_wait_animation_file(ASSET_Y_ED_LOOKUP_WAIT_BCA);
-AnimFile g_y_ed_shy_to_wait_animation_file(ASSET_Y_ED_SHY_TO_WAIT_BCA);
-AnimFile g_y_ed_shy_wait_animation_file(ASSET_Y_ED_SHY_WAIT_BCA);
-AnimFile g_y_ed_turn_animation_file(ASSET_Y_ED_TURN_BCA);
-AnimFile g_y_ed_wait_animation_file(ASSET_Y_ED_WAIT_BCA);
-AnimFile g_y_egg_run_animation_file(ASSET_Y_EGG_RUN_BCA);
-AnimFile g_y_egg_wait_animation_file(ASSET_Y_EGG_WAIT_BCA);
-AnimFile g_y_entry_wait_animation_file(ASSET_Y_ENTRY_WAIT_BCA);
-AnimFile g_y_entry_wait_end_animation_file(ASSET_Y_ENTRY_WAIT_END_BCA);
-AnimFile g_y_head_eat_animation_file(ASSET_Y_HEAD_EAT_BCA);
-AnimFile g_y_head_eat_fail_animation_file(ASSET_Y_HEAD_EAT_FAIL_BCA);
-AnimFile g_y_head_eat_out_animation_file(ASSET_Y_HEAD_EAT_OUT_BCA);
-AnimFile g_y_head_eat_success_animation_file(ASSET_Y_HEAD_EAT_SUCCESS_BCA);
-AnimFile g_y_lay_egg_animation_file(ASSET_Y_LAY_EGG_BCA);
-AnimFile g_y_lie_end_animation_file(ASSET_Y_LIE_END_BCA);
-AnimFile g_y_lie_wait_animation_file(ASSET_Y_LIE_WAIT_BCA);
-AnimFile g_y_op_lie_to_sit_animation_file(ASSET_Y_OP_LIE_TO_SIT_BCA);
-AnimFile g_y_op_sit_to_stand_animation_file(ASSET_Y_OP_SIT_TO_STAND_BCA);
-AnimFile g_y_op_sit_wait_animation_file(ASSET_Y_OP_SIT_WAIT_BCA);
-AnimFile g_y_op_stand_wait_animation_file(ASSET_Y_OP_STAND_WAIT_BCA);
-AnimFile g_y_run_animation_file(ASSET_Y_RUN_BCA);
-AnimFile g_y_sleep_end_animation_file(ASSET_Y_SLEEP_END_BCA);
-AnimFile g_y_sleep_start_animation_file(ASSET_Y_SLEEP_START_BCA);
-AnimFile g_y_sleep_to_lie_animation_file(ASSET_Y_SLEEP_TO_LIE_BCA);
-AnimFile g_y_sleep_wait_animation_file(ASSET_Y_SLEEP_WAIT_BCA);
-AnimFile g_y_vs_hand_up_animation_file(ASSET_Y_VS_HAND_UP_BCA);
-AnimFile g_y_vs_handup_wait_animation_file(ASSET_Y_VS_HANDUP_WAIT_BCA);
-AnimFile g_y_vs_lose_a_animation_file(ASSET_Y_VS_LOSE_A_BCA);
-AnimFile g_y_vs_lose_b_animation_file(ASSET_Y_VS_LOSE_B_BCA);
-AnimFile g_y_vs_lose_c_animation_file(ASSET_Y_VS_LOSE_C_BCA);
-AnimFile g_y_vs_wait1_p_animation_file(ASSET_Y_VS_WAIT_1P_BCA);
-AnimFile g_y_vs_wait1_p_end_animation_file(ASSET_Y_VS_WAIT_1P_END_BCA);
-AnimFile g_y_vs_wait2_p_animation_file(ASSET_Y_VS_WAIT_2P_BCA);
-AnimFile g_y_vs_wait2_p_end_animation_file(ASSET_Y_VS_WAIT_2P_END_BCA);
-AnimFile g_y_vs_wait3_p_animation_file(ASSET_Y_VS_WAIT_3P_BCA);
-AnimFile g_y_vs_wait3_p_end_animation_file(ASSET_Y_VS_WAIT_3P_END_BCA);
-AnimFile g_y_vs_wait4_p_animation_file(ASSET_Y_VS_WAIT_4P_BCA);
-AnimFile g_y_vs_wait4_p_end_animation_file(ASSET_Y_VS_WAIT_4P_END_BCA);
-AnimFile g_y_vs_win_wait_animation_file(ASSET_Y_VS_WIN_WAIT_BCA);
-AnimFile g_y_wait_animation_file(ASSET_Y_WAIT_BCA);
-AnimFile g_y_walk_animation_file(ASSET_Y_WALK_BCA);
-AnimFile g_attack1_animation_file(ASSET_ATTACK_1_BCA);
-AnimFile g_attack2_animation_file(ASSET_ATTACK_2_BCA);
-AnimFile g_attack3_animation_file(ASSET_ATTACK_3_BCA);
-AnimFile g_b_mario_start_animation_file(ASSET_B_MARIO_START_BCA);
-AnimFile g_back_jump_animation_file(ASSET_BACK_JUMP_BCA);
-AnimFile g_back_jump_end_animation_file(ASSET_BACK_JUMP_END_BCA);
-AnimFile g_bkdwn_animation_file(ASSET_BKDWN_BCA);
-AnimFile g_brake_animation_file(ASSET_BRAKE_BCA);
-AnimFile g_brend_animation_file(ASSET_BREND_BCA);
-AnimFile g_broad_jump_animation_file(ASSET_BROAD_JUMP_BCA);
-AnimFile g_broad_jump_end_animation_file(ASSET_BROAD_JUMP_END_BCA);
-AnimFile g_carry_lost_animation_file(ASSET_CARRY_LOST_BCA);
-AnimFile g_carry_pose_animation_file(ASSET_CARRY_POSE_BCA);
-AnimFile g_carry_start_animation_file(ASSET_CARRY_START_BCA);
-AnimFile g_carry_throw_animation_file(ASSET_CARRY_THROW_BCA);
-AnimFile g_carry_wait_animation_file(ASSET_CARRY_WAIT_BCA);
-AnimFile g_carry_walk_animation_file(ASSET_CARRY_WALK_BCA);
-AnimFile g_cold_wait_animation_file(ASSET_COLD_WAIT_BCA);
-AnimFile g_cold_wait_end_animation_file(ASSET_COLD_WAIT_END_BCA);
-AnimFile g_cold_wait_start_animation_file(ASSET_COLD_WAIT_START_BCA);
-AnimFile g_crawl_animation_file(ASSET_CRAWL_BCA);
-AnimFile g_crawl_end_animation_file(ASSET_CRAWL_END_BCA);
-AnimFile g_crawl_start_animation_file(ASSET_CRAWL_START_BCA);
-AnimFile g_damage_start_animation_file(ASSET_DAMAGE_START_BCA);
-AnimFile g_damage_wait_animation_file(ASSET_DAMAGE_WAIT_BCA);
-AnimFile g_door_pull_animation_file(ASSET_DOOR_PULL_BCA);
-AnimFile g_door_push_animation_file(ASSET_DOOR_PUSH_BCA);
-AnimFile g_drown_die_animation_file(ASSET_DROWN_DIE_BCA);
-AnimFile g_e_down_animation_file(ASSET_E_DOWN_BCA);
-AnimFile g_e_shock_animation_file(ASSET_E_SHOCK_BCA);
-AnimFile g_ed_cap_off_animation_file(ASSET_ED_CAP_OFF_BCA);
-AnimFile g_ed_cap_off_wait_animation_file(ASSET_ED_CAP_OFF_WAIT_BCA);
-AnimFile g_ed_fly_animation_file(ASSET_ED_FLY_BCA);
-AnimFile g_ed_fly_start_animation_file(ASSET_ED_FLY_START_BCA);
-AnimFile g_ed_kiss_to_pose_animation_file(ASSET_ED_KISS_TO_POSE_BCA);
-AnimFile g_ed_kiss_wait_animation_file(ASSET_ED_KISS_WAIT_BCA);
-AnimFile g_ed_look_left_animation_file(ASSET_ED_LOOK_LEFT_BCA);
-AnimFile g_ed_look_left_end_animation_file(ASSET_ED_LOOK_LEFT_END_BCA);
-AnimFile g_ed_look_left_wait_animation_file(ASSET_ED_LOOK_LEFT_WAIT_BCA);
-AnimFile g_ed_nod_animation_file(ASSET_ED_NOD_BCA);
-AnimFile g_ed_putup_wait_animation_file(ASSET_ED_PUTUP_WAIT_BCA);
-AnimFile g_ed_wait_animation_file(ASSET_ED_WAIT_BCA);
-AnimFile g_ed_wave_animation_file(ASSET_ED_WAVE_BCA);
-AnimFile g_entry_reply_animation_file(ASSET_ENTRY_REPLY_BCA);
-AnimFile g_entry_reply_end_animation_file(ASSET_ENTRY_REPLY_END_BCA);
-AnimFile g_fall_die_animation_file(ASSET_FALL_DIE_BCA);
-AnimFile g_fall_sand_animation_file(ASSET_FALL_SAND_BCA);
-AnimFile g_firejmp_animation_file(ASSET_FIREJMP_BCA);
-AnimFile g_first_change_animation_file(ASSET_FIRST_CHANGE_BCA);
-AnimFile g_fjpend_animation_file(ASSET_FJPEND_BCA);
-AnimFile g_fly_pose_animation_file(ASSET_FLY_POSE_BCA);
-AnimFile g_gas_die_animation_file(ASSET_GAS_DIE_BCA);
-AnimFile g_gas_wait_animation_file(ASSET_GAS_WAIT_BCA);
-AnimFile g_h_carry_start_animation_file(ASSET_H_CARRY_START_BCA);
-AnimFile g_h_carry_throw_animation_file(ASSET_H_CARRY_THROW_BCA);
-AnimFile g_h_carry_wait_animation_file(ASSET_H_CARRY_WAIT_BCA);
-AnimFile g_h_carry_walk_animation_file(ASSET_H_CARRY_WALK_BCA);
-AnimFile g_handstand_end_animation_file(ASSET_HANDSTAND_END_BCA);
-AnimFile g_handstand_jump_animation_file(ASSET_HANDSTAND_JUMP_BCA);
-AnimFile g_handstand_start_animation_file(ASSET_HANDSTAND_START_BCA);
-AnimFile g_handstand_wait_animation_file(ASSET_HANDSTAND_WAIT_BCA);
-AnimFile g_hang_jump_up_animation_file(ASSET_HANG_JUMP_UP_BCA);
-AnimFile g_hang_start_animation_file(ASSET_HANG_START_BCA);
-AnimFile g_hang_up_animation_file(ASSET_HANG_UP_BCA);
-AnimFile g_hang_wait_animation_file(ASSET_HANG_WAIT_BCA);
-AnimFile g_hipat_animation_file(ASSET_HIPAT_BCA);
-AnimFile g_hiped_animation_file(ASSET_HIPED_BCA);
-AnimFile g_hipsr_animation_file(ASSET_HIPSR_BCA);
-AnimFile g_jfdwn_animation_file(ASSET_JFDWN_BCA);
-AnimFile g_jmped_animation_file(ASSET_JMPED_BCA);
-AnimFile g_jump_animation_file(ASSET_JUMP_BCA);
-AnimFile g_jump_to_fly_animation_file(ASSET_JUMP_TO_FLY_BCA);
-AnimFile g_key_get_animation_file(ASSET_KEY_GET_BCA);
-AnimFile g_key_open_animation_file(ASSET_KEY_OPEN_BCA);
-AnimFile g_laend_animation_file(ASSET_LAEND_BCA);
-AnimFile g_land_animation_file(ASSET_LAND_BCA);
-AnimFile g_lie_end_animation_file(ASSET_LIE_END_BCA);
-AnimFile g_lie_wait_animation_file(ASSET_LIE_WAIT_BCA);
-AnimFile g_lose_animation_file(ASSET_LOSE_BCA);
-AnimFile g_lost_animation_file(ASSET_LOST_BCA);
-AnimFile g_monkey_l_to_r_animation_file(ASSET_MONKEY_L_TO_R_BCA);
-AnimFile g_monkey_r_to_l_animation_file(ASSET_MONKEY_R_TO_L_BCA);
-AnimFile g_monkey_start_animation_file(ASSET_MONKEY_START_BCA);
-AnimFile g_monkey_wait_l_animation_file(ASSET_MONKEY_WAIT_L_BCA);
-AnimFile g_monkey_wait_r_animation_file(ASSET_MONKEY_WAIT_R_BCA);
-AnimFile g_n_carry_lost_animation_file(ASSET_N_CARRY_LOST_BCA);
-AnimFile g_n_carry_pose_animation_file(ASSET_N_CARRY_POSE_BCA);
-AnimFile g_n_carry_put_animation_file(ASSET_N_CARRY_PUT_BCA);
-AnimFile g_n_carry_start_animation_file(ASSET_N_CARRY_START_BCA);
-AnimFile g_n_carry_wait_animation_file(ASSET_N_CARRY_WAIT_BCA);
-AnimFile g_n_carry_walk_animation_file(ASSET_N_CARRY_WALK_BCA);
-AnimFile g_op_go_animation_file(ASSET_OP_GO_BCA);
-AnimFile g_op_wait_animation_file(ASSET_OP_WAIT_BCA);
-AnimFile g_p_koopa_h_wait_animation_file(ASSET_P_KOOPA_H_WAIT_BCA);
-AnimFile g_p_koopa_hold_animation_file(ASSET_P_KOOPA_HOLD_BCA);
-AnimFile g_p_koopa_throw_animation_file(ASSET_P_KOOPA_THROW_BCA);
-AnimFile g_paddle1_animation_file(ASSET_PADDLE_1_BCA);
-AnimFile g_paddle2_animation_file(ASSET_PADDLE_2_BCA);
-AnimFile g_paddle_carry_animation_file(ASSET_PADDLE_CARRY_BCA);
-AnimFile g_paddle_end_animation_file(ASSET_PADDLE_END_BCA);
-AnimFile g_push_animation_file(ASSET_PUSH_BCA);
-AnimFile g_puton_cap_animation_file(ASSET_PUTON_CAP_BCA);
-AnimFile g_puton_t_cap_animation_file(ASSET_PUTON_T_CAP_BCA);
-AnimFile g_return_down_animation_file(ASSET_RETURN_DOWN_BCA);
-AnimFile g_return_nocap_animation_file(ASSET_RETURN_NOCAP_BCA);
-AnimFile g_return_star_animation_file(ASSET_RETURN_STAR_BCA);
-AnimFile g_ride_animation_file(ASSET_RIDE_BCA);
-AnimFile g_ride_start_animation_file(ASSET_RIDE_START_BCA);
-AnimFile g_roll_animation_file(ASSET_ROLL_BCA);
-AnimFile g_roll_jump_animation_file(ASSET_ROLL_JUMP_BCA);
-AnimFile g_roll_jump_end_animation_file(ASSET_ROLL_JUMP_END_BCA);
-AnimFile g_roll_kick_animation_file(ASSET_ROLL_KICK_BCA);
-AnimFile g_run_animation_file(ASSET_RUN_BCA);
-AnimFile g_s_die_animation_file(ASSET_S_DIE_BCA);
-AnimFile g_scale_up_animation_file(ASSET_SCALE_UP_BCA);
-AnimFile g_sdown_animation_file(ASSET_SDOWN_BCA);
-AnimFile g_sdrop_head_animation_file(ASSET_SDROP_HEAD_BCA);
-AnimFile g_sdrop_head_end_animation_file(ASSET_SDROP_HEAD_END_BCA);
-AnimFile g_sdrop_head_wait_animation_file(ASSET_SDROP_HEAD_WAIT_BCA);
-AnimFile g_sdrop_hip_animation_file(ASSET_SDROP_HIP_BCA);
-AnimFile g_sdrop_hip_end_animation_file(ASSET_SDROP_HIP_END_BCA);
-AnimFile g_sdrop_hip_wait_animation_file(ASSET_SDROP_HIP_WAIT_BCA);
-AnimFile g_sdrop_leg_animation_file(ASSET_SDROP_LEG_BCA);
-AnimFile g_sdrop_leg_end_animation_file(ASSET_SDROP_LEG_END_BCA);
-AnimFile g_sdrop_leg_wait_animation_file(ASSET_SDROP_LEG_WAIT_BCA);
-AnimFile g_sdrop_wait_animation_file(ASSET_SDROP_WAIT_BCA);
-AnimFile g_sdrop_walk_animation_file(ASSET_SDROP_WALK_BCA);
-AnimFile g_sfbdn_animation_file(ASSET_SFBDN_BCA);
-AnimFile g_sffdn_animation_file(ASSET_SFFDN_BCA);
-AnimFile g_shf_die_animation_file(ASSET_SHF_DIE_BCA);
-AnimFile g_shfdn_animation_file(ASSET_SHFDN_BCA);
-AnimFile g_shoot_animation_file(ASSET_SHOOT_BCA);
-AnimFile g_shoot_to_fly_animation_file(ASSET_SHOOT_TO_FLY_BCA);
-AnimFile g_sldct_animation_file(ASSET_SLDCT_BCA);
-AnimFile g_sleep_end_animation_file(ASSET_SLEEP_END_BCA);
-AnimFile g_sleep_start_animation_file(ASSET_SLEEP_START_BCA);
-AnimFile g_sleep_to_lie_animation_file(ASSET_SLEEP_TO_LIE_BCA);
-AnimFile g_sleep_wait_animation_file(ASSET_SLEEP_WAIT_BCA);
-AnimFile g_sliding_kick_animation_file(ASSET_SLIDING_KICK_BCA);
-AnimFile g_sliding_kick_end_animation_file(ASSET_SLIDING_KICK_END_BCA);
-AnimFile g_slip_animation_file(ASSET_SLIP_BCA);
-AnimFile g_sliped_animation_file(ASSET_SLIPED_BCA);
-AnimFile g_slpbk_animation_file(ASSET_SLPBK_BCA);
-AnimFile g_slpla_animation_file(ASSET_SLPLA_BCA);
-AnimFile g_soft_step_animation_file(ASSET_SOFT_STEP_BCA);
-AnimFile g_spin_jump_animation_file(ASSET_SPIN_JUMP_BCA);
-AnimFile g_spin_jump_end_animation_file(ASSET_SPIN_JUMP_END_BCA);
-AnimFile g_squat_end_animation_file(ASSET_SQUAT_END_BCA);
-AnimFile g_squat_start_animation_file(ASSET_SQUAT_START_BCA);
-AnimFile g_squat_wait_animation_file(ASSET_SQUAT_WAIT_BCA);
-AnimFile g_star_get_animation_file(ASSET_STAR_GET_BCA);
-AnimFile g_star_open_animation_file(ASSET_STAR_OPEN_BCA);
-AnimFile g_struggle_animation_file(ASSET_STRUGGLE_BCA);
-AnimFile g_su_hipat_animation_file(ASSET_SU_HIPAT_BCA);
-AnimFile g_su_hiped_animation_file(ASSET_SU_HIPED_BCA);
-AnimFile g_su_hipsr_animation_file(ASSET_SU_HIPSR_BCA);
-AnimFile g_su_jump_animation_file(ASSET_SU_JUMP_BCA);
-AnimFile g_su_jump_end_animation_file(ASSET_SU_JUMP_END_BCA);
-AnimFile g_su_run_animation_file(ASSET_SU_RUN_BCA);
-AnimFile g_su_wait_animation_file(ASSET_SU_WAIT_BCA);
-AnimFile g_su_walk_animation_file(ASSET_SU_WALK_BCA);
-AnimFile g_su_walk_end_animation_file(ASSET_SU_WALK_END_BCA);
-AnimFile g_su_walk_start_animation_file(ASSET_SU_WALK_START_BCA);
-AnimFile g_swim_animation_file(ASSET_SWIM_BCA);
-AnimFile g_swim_attack_animation_file(ASSET_SWIM_ATTACK_BCA);
-AnimFile g_swim_carry_animation_file(ASSET_SWIM_CARRY_BCA);
-AnimFile g_swim_damage_animation_file(ASSET_SWIM_DAMAGE_BCA);
-AnimFile g_swim_die_animation_file(ASSET_SWIM_DIE_BCA);
-AnimFile g_swim_in_animation_file(ASSET_SWIM_IN_BCA);
-AnimFile g_swim_star_get_animation_file(ASSET_SWIM_STAR_GET_BCA);
-AnimFile g_swim_throw_animation_file(ASSET_SWIM_THROW_BCA);
-AnimFile g_swim_wait_animation_file(ASSET_SWIM_WAIT_BCA);
-AnimFile g_tjmp1_animation_file(ASSET_TJMP1_BCA);
-AnimFile g_tjmp2_animation_file(ASSET_TJMP2_BCA);
-AnimFile g_tree_climb_animation_file(ASSET_TREE_CLIMB_BCA);
-AnimFile g_tree_pose_animation_file(ASSET_TREE_POSE_BCA);
-AnimFile g_tree_start_animation_file(ASSET_TREE_START_BCA);
-AnimFile g_tree_wait_animation_file(ASSET_TREE_WAIT_BCA);
-AnimFile g_trned_animation_file(ASSET_TRNED_BCA);
-AnimFile g_turn_animation_file(ASSET_TURN_BCA);
-AnimFile g_wait_animation_file(ASSET_WAIT_BCA);
-AnimFile g_walk_animation_file(ASSET_WALK_BCA);
-AnimFile g_wall_wait_animation_file(ASSET_WALL_WAIT_BCA);
-AnimFile g_wall_walk_l_animation_file(ASSET_WALL_WALK_L_BCA);
-AnimFile g_wall_walk_r_animation_file(ASSET_WALL_WALK_R_BCA);
-AnimFile g_win_animation_file(ASSET_WIN_BCA);
-AnimFile g_wing_flutter_animation_file(ASSET_WING_FLUTTER_BCA);
-AnimFile g_wjmp_animation_file(ASSET_WJMP_BCA);
-AnimFile g_wsld_animation_file(ASSET_WSLD_BCA);
-TexSeqFile g_l_tx_bkdwn_tex_seq_file(ASSET_L_TX_BKDWN_BTP);
-TexSeqFile g_l_tx_bodytrans_tex_seq_file(ASSET_L_TX_BODYTRANS_BTP);
-TexSeqFile g_l_tx_damage_start_tex_seq_file(ASSET_L_TX_DAMAGE_START_BTP);
-TexSeqFile g_l_tx_damage_wait_tex_seq_file(ASSET_L_TX_DAMAGE_WAIT_BTP);
-TexSeqFile g_l_tx_ed_amazed_tex_seq_file(ASSET_L_TX_ED_AMAZED_BTP);
-TexSeqFile g_l_tx_firejmp_tex_seq_file(ASSET_L_TX_FIREJMP_BTP);
-TexSeqFile g_l_tx_fjpend_tex_seq_file(ASSET_L_TX_FJPEND_BTP);
-TexSeqFile g_l_tx_gas_wait_tex_seq_file(ASSET_L_TX_GAS_WAIT_BTP);
-TexSeqFile g_l_tx_headtrans_tex_seq_file(ASSET_L_TX_HEADTRANS_BTP);
-TexSeqFile g_l_tx_jfdwn_tex_seq_file(ASSET_L_TX_JFDWN_BTP);
-TexSeqFile g_l_tx_lie_end_tex_seq_file(ASSET_L_TX_LIE_END_BTP);
-TexSeqFile g_l_tx_lie_wait_tex_seq_file(ASSET_L_TX_LIE_WAIT_BTP);
-TexSeqFile g_l_tx_return_down_tex_seq_file(ASSET_L_TX_RETURN_DOWN_BTP);
-TexSeqFile g_l_tx_sdown_tex_seq_file(ASSET_L_TX_SDOWN_BTP);
-TexSeqFile g_l_tx_sleep_end_tex_seq_file(ASSET_L_TX_SLEEP_END_BTP);
-TexSeqFile g_l_tx_sleep_start_tex_seq_file(ASSET_L_TX_SLEEP_START_BTP);
-TexSeqFile g_l_tx_sleep_to_lie_tex_seq_file(ASSET_L_TX_SLEEP_TO_LIE_BTP);
-TexSeqFile g_l_tx_sleep_wait_tex_seq_file(ASSET_L_TX_SLEEP_WAIT_BTP);
-TexSeqFile g_l_tx_wait_tex_seq_file(ASSET_L_TX_WAIT_BTP);
-TexSeqFile g_w_tx_bkdwn_tex_seq_file(ASSET_W_TX_BKDWN_BTP);
-TexSeqFile g_w_tx_damage_start_tex_seq_file(ASSET_W_TX_DAMAGE_START_BTP);
-TexSeqFile g_w_tx_damage_wait_tex_seq_file(ASSET_W_TX_DAMAGE_WAIT_BTP);
-TexSeqFile g_w_tx_ed_amazed_tex_seq_file(ASSET_W_TX_ED_AMAZED_BTP);
-TexSeqFile g_w_tx_firejmp_tex_seq_file(ASSET_W_TX_FIREJMP_BTP);
-TexSeqFile g_w_tx_fjpend_tex_seq_file(ASSET_W_TX_FJPEND_BTP);
-TexSeqFile g_w_tx_gas_wait_tex_seq_file(ASSET_W_TX_GAS_WAIT_BTP);
-TexSeqFile g_w_tx_jfdwn_tex_seq_file(ASSET_W_TX_JFDWN_BTP);
-TexSeqFile g_w_tx_lie_end_tex_seq_file(ASSET_W_TX_LIE_END_BTP);
-TexSeqFile g_w_tx_lie_wait_tex_seq_file(ASSET_W_TX_LIE_WAIT_BTP);
-TexSeqFile g_w_tx_return_down_tex_seq_file(ASSET_W_TX_RETURN_DOWN_BTP);
-TexSeqFile g_w_tx_sdown_tex_seq_file(ASSET_W_TX_SDOWN_BTP);
-TexSeqFile g_w_tx_sleep_end_tex_seq_file(ASSET_W_TX_SLEEP_END_BTP);
-TexSeqFile g_w_tx_sleep_start_tex_seq_file(ASSET_W_TX_SLEEP_START_BTP);
-TexSeqFile g_w_tx_sleep_to_lie_tex_seq_file(ASSET_W_TX_SLEEP_TO_LIE_BTP);
-TexSeqFile g_w_tx_sleep_wait_tex_seq_file(ASSET_W_TX_SLEEP_WAIT_BTP);
-TexSeqFile g_w_tx_wait_tex_seq_file(ASSET_W_TX_WAIT_BTP);
-TexSeqFile g_y_tx_bkdwn_tex_seq_file(ASSET_Y_TX_BKDWN_BTP);
-TexSeqFile g_y_tx_damage_start_tex_seq_file(ASSET_Y_TX_DAMAGE_START_BTP);
-TexSeqFile g_y_tx_damage_wait_tex_seq_file(ASSET_Y_TX_DAMAGE_WAIT_BTP);
-TexSeqFile g_y_tx_firejmp_tex_seq_file(ASSET_Y_TX_FIREJMP_BTP);
-TexSeqFile g_y_tx_fjpend_tex_seq_file(ASSET_Y_TX_FJPEND_BTP);
-TexSeqFile g_y_tx_gas_wait_tex_seq_file(ASSET_Y_TX_GAS_WAIT_BTP);
-TexSeqFile g_y_tx_jfdwn_tex_seq_file(ASSET_Y_TX_JFDWN_BTP);
-TexSeqFile g_y_tx_lie_end_tex_seq_file(ASSET_Y_TX_LIE_END_BTP);
-TexSeqFile g_y_tx_lie_wait_tex_seq_file(ASSET_Y_TX_LIE_WAIT_BTP);
-TexSeqFile g_y_tx_return_down_tex_seq_file(ASSET_Y_TX_RETURN_DOWN_BTP);
-TexSeqFile g_y_tx_sdown_tex_seq_file(ASSET_Y_TX_SDOWN_BTP);
-TexSeqFile g_y_tx_sleep_end_tex_seq_file(ASSET_Y_TX_SLEEP_END_BTP);
-TexSeqFile g_y_tx_sleep_start_tex_seq_file(ASSET_Y_TX_SLEEP_START_BTP);
-TexSeqFile g_y_tx_sleep_to_lie_tex_seq_file(ASSET_Y_TX_SLEEP_TO_LIE_BTP);
-TexSeqFile g_y_tx_sleep_wait_tex_seq_file(ASSET_Y_TX_SLEEP_WAIT_BTP);
-TexSeqFile g_y_tx_wait_tex_seq_file(ASSET_Y_TX_WAIT_BTP);
-TexSeqFile g_tx_bkdwn_tex_seq_file(ASSET_TX_BKDWN_BTP);
-TexSeqFile g_tx_damage_start_tex_seq_file(ASSET_TX_DAMAGE_START_BTP);
-TexSeqFile g_tx_damage_wait_tex_seq_file(ASSET_TX_DAMAGE_WAIT_BTP);
-TexSeqFile g_tx_ed_kiss_to_pose_tex_seq_file(ASSET_TX_ED_KISS_TO_POSE_BTP);
-TexSeqFile g_tx_ed_kiss_wait_tex_seq_file(ASSET_TX_ED_KISS_WAIT_BTP);
-TexSeqFile g_tx_firejmp_tex_seq_file(ASSET_TX_FIREJMP_BTP);
-TexSeqFile g_tx_fjpend_tex_seq_file(ASSET_TX_FJPEND_BTP);
-TexSeqFile g_tx_gas_wait_tex_seq_file(ASSET_TX_GAS_WAIT_BTP);
-TexSeqFile g_tx_jfdwn_tex_seq_file(ASSET_TX_JFDWN_BTP);
-TexSeqFile g_tx_lie_end_tex_seq_file(ASSET_TX_LIE_END_BTP);
-TexSeqFile g_tx_lie_wait_tex_seq_file(ASSET_TX_LIE_WAIT_BTP);
-TexSeqFile g_tx_return_down_tex_seq_file(ASSET_TX_RETURN_DOWN_BTP);
-TexSeqFile g_tx_sdown_tex_seq_file(ASSET_TX_SDOWN_BTP);
-TexSeqFile g_tx_sleep_end_tex_seq_file(ASSET_TX_SLEEP_END_BTP);
-TexSeqFile g_tx_sleep_start_tex_seq_file(ASSET_TX_SLEEP_START_BTP);
-TexSeqFile g_tx_sleep_to_lie_tex_seq_file(ASSET_TX_SLEEP_TO_LIE_BTP);
-TexSeqFile g_tx_sleep_wait_tex_seq_file(ASSET_TX_SLEEP_WAIT_BTP);
-TexSeqFile g_tx_wait_tex_seq_file(ASSET_TX_WAIT_BTP);
+CourseRandom s_player_rng(1234);
+ModelFileRef g_b_mario_all_model_file(ASSET_B_MARIO_ALL_BMD);
+ModelFileRef g_b_mario_body_model_file(ASSET_B_MARIO_BODY_BMD);
+ModelFileRef g_b_mario_head_cap_model_file(ASSET_B_MARIO_HEAD_CAP_BMD);
+ModelFileRef g_luigi_head_cap_model_file(ASSET_LUIGI_HEAD_CAP_BMD);
+ModelFileRef g_luigi_head_nocap_model_file(ASSET_LUIGI_HEAD_NOCAP_BMD);
+ModelFileRef g_luigi_model_file(ASSET_LUIGI_MODEL_BMD);
+ModelFileRef g_mario_head_cap_model_file(ASSET_MARIO_HEAD_CAP_BMD);
+ModelFileRef g_mario_head_nocap_model_file(ASSET_MARIO_HEAD_NOCAP_BMD);
+ModelFileRef g_mario_model_file(ASSET_MARIO_MODEL_BMD);
+ModelFileRef g_wario_head_cap_model_file(ASSET_WARIO_HEAD_CAP_BMD);
+ModelFileRef g_wario_head_nocap_model_file(ASSET_WARIO_HEAD_NOCAP_BMD);
+ModelFileRef g_wario_metal_model_file(ASSET_WARIO_METAL_MODEL_BMD);
+ModelFileRef g_wario_model_file(ASSET_WARIO_MODEL_BMD);
+ModelFileRef g_wing_model_file(ASSET_WING_MODEL_BMD);
+ModelFileRef g_yoshi_cube_egg_model_file(ASSET_YOSHI_CUBE_EGG_BMD);
+ModelFileRef g_yoshi_egg_model_file(ASSET_YOSHI_EGG_BMD);
+ModelFileRef g_yoshi_head_model_file(ASSET_YOSHI_HEAD_BMD);
+ModelFileRef g_yoshi_head_fill_model_file(ASSET_YOSHI_HEAD_FILL_BMD);
+ModelFileRef g_yoshi_model_file(ASSET_YOSHI_MODEL_BMD);
+AnimationFileRef g2_jmp1_animation_file(ASSET_2JMP1_BCA);
+AnimationFileRef g2_jmp2_animation_file(ASSET_2JMP2_BCA);
+AnimationFileRef g2_jmped_animation_file(ASSET_2JMPED_BCA);
+AnimationFileRef g_l_ed_amazed_animation_file(ASSET_L_ED_AMAZED_BCA);
+AnimationFileRef g_l_ed_cap_off_animation_file(ASSET_L_ED_CAP_OFF_BCA);
+AnimationFileRef g_l_ed_cap_off_wait_animation_file(ASSET_L_ED_CAP_OFF_WAIT_BCA);
+AnimationFileRef g_l_ed_look_m_wait_animation_file(ASSET_L_ED_LOOK_M_WAIT_BCA);
+AnimationFileRef g_l_ed_look_mario_animation_file(ASSET_L_ED_LOOK_MARIO_BCA);
+AnimationFileRef g_l_ed_lookup_wait_animation_file(ASSET_L_ED_LOOKUP_WAIT_BCA);
+AnimationFileRef g_l_ed_wait_animation_file(ASSET_L_ED_WAIT_BCA);
+AnimationFileRef g_l_entry_wait_animation_file(ASSET_L_ENTRY_WAIT_BCA);
+AnimationFileRef g_l_entry_wait_end_animation_file(ASSET_L_ENTRY_WAIT_END_BCA);
+AnimationFileRef g_l_first_change_animation_file(ASSET_L_FIRST_CHANGE_BCA);
+AnimationFileRef g_l_lie_end_animation_file(ASSET_L_LIE_END_BCA);
+AnimationFileRef g_l_lie_wait_animation_file(ASSET_L_LIE_WAIT_BCA);
+AnimationFileRef g_l_op_look_wario_animation_file(ASSET_L_OP_LOOK_WARIO_BCA);
+AnimationFileRef g_l_op_nod_animation_file(ASSET_L_OP_NOD_BCA);
+AnimationFileRef g_l_op_turn_animation_file(ASSET_L_OP_TURN_BCA);
+AnimationFileRef g_l_run_animation_file(ASSET_L_RUN_BCA);
+AnimationFileRef g_l_sleep_end_animation_file(ASSET_L_SLEEP_END_BCA);
+AnimationFileRef g_l_sleep_start_animation_file(ASSET_L_SLEEP_START_BCA);
+AnimationFileRef g_l_sleep_to_lie_animation_file(ASSET_L_SLEEP_TO_LIE_BCA);
+AnimationFileRef g_l_sleep_wait_animation_file(ASSET_L_SLEEP_WAIT_BCA);
+AnimationFileRef g_l_wait_animation_file(ASSET_L_WAIT_BCA);
+AnimationFileRef g_l_walk_animation_file(ASSET_L_WALK_BCA);
+AnimationFileRef g_m_entry_wait_animation_file(ASSET_M_ENTRY_WAIT_BCA);
+AnimationFileRef g_m_entry_wait_end_animation_file(ASSET_M_ENTRY_WAIT_END_BCA);
+AnimationFileRef g_w_carry_lost_animation_file(ASSET_W_CARRY_LOST_BCA);
+AnimationFileRef g_w_carry_pose_animation_file(ASSET_W_CARRY_POSE_BCA);
+AnimationFileRef g_w_carry_start_animation_file(ASSET_W_CARRY_START_BCA);
+AnimationFileRef g_w_carry_throw_animation_file(ASSET_W_CARRY_THROW_BCA);
+AnimationFileRef g_w_carry_wait_animation_file(ASSET_W_CARRY_WAIT_BCA);
+AnimationFileRef g_w_ed_amazed_wair_animation_file(ASSET_W_ED_AMAZED_WAIR_BCA);
+AnimationFileRef g_w_ed_cap_off_animation_file(ASSET_W_ED_CAP_OFF_BCA);
+AnimationFileRef g_w_ed_cap_off_wait_animation_file(ASSET_W_ED_CAP_OFF_WAIT_BCA);
+AnimationFileRef g_w_ed_lookup_wait_animation_file(ASSET_W_ED_LOOKUP_WAIT_BCA);
+AnimationFileRef g_w_ed_wait_animation_file(ASSET_W_ED_WAIT_BCA);
+AnimationFileRef g_w_ed_wave_animation_file(ASSET_W_ED_WAVE_BCA);
+AnimationFileRef g_w_entry_wait_animation_file(ASSET_W_ENTRY_WAIT_BCA);
+AnimationFileRef g_w_entry_wait_end_animation_file(ASSET_W_ENTRY_WAIT_END_BCA);
+AnimationFileRef g_w_first_change_animation_file(ASSET_W_FIRST_CHANGE_BCA);
+AnimationFileRef g_w_gswing_end_animation_file(ASSET_W_GSWING_END_BCA);
+AnimationFileRef g_w_gswing_pose_animation_file(ASSET_W_GSWING_POSE_BCA);
+AnimationFileRef g_w_gswing_start_animation_file(ASSET_W_GSWING_START_BCA);
+AnimationFileRef g_w_gswing_throw_animation_file(ASSET_W_GSWING_THROW_BCA);
+AnimationFileRef g_w_key_get_animation_file(ASSET_W_KEY_GET_BCA);
+AnimationFileRef g_w_lie_end_animation_file(ASSET_W_LIE_END_BCA);
+AnimationFileRef g_w_lie_wait_animation_file(ASSET_W_LIE_WAIT_BCA);
+AnimationFileRef g_w_op_look_luigi_animation_file(ASSET_W_OP_LOOK_LUIGI_BCA);
+AnimationFileRef g_w_op_nod_animation_file(ASSET_W_OP_NOD_BCA);
+AnimationFileRef g_w_op_point_animation_file(ASSET_W_OP_POINT_BCA);
+AnimationFileRef g_w_op_turn_animation_file(ASSET_W_OP_TURN_BCA);
+AnimationFileRef g_w_run_animation_file(ASSET_W_RUN_BCA);
+AnimationFileRef g_w_sleep_end_animation_file(ASSET_W_SLEEP_END_BCA);
+AnimationFileRef g_w_sleep_start_animation_file(ASSET_W_SLEEP_START_BCA);
+AnimationFileRef g_w_sleep_to_lie_animation_file(ASSET_W_SLEEP_TO_LIE_BCA);
+AnimationFileRef g_w_sleep_wait_animation_file(ASSET_W_SLEEP_WAIT_BCA);
+AnimationFileRef g_w_wait_animation_file(ASSET_W_WAIT_BCA);
+AnimationFileRef g_w_walk_animation_file(ASSET_W_WALK_BCA);
+AnimationFileRef g_y_eat_animation_file(ASSET_Y_EAT_BCA);
+AnimationFileRef g_y_eat_fail_animation_file(ASSET_Y_EAT_FAIL_BCA);
+AnimationFileRef g_y_eat_out_animation_file(ASSET_Y_EAT_OUT_BCA);
+AnimationFileRef g_y_eat_success_animation_file(ASSET_Y_EAT_SUCCESS_BCA);
+AnimationFileRef g_y_ed_look_cam_animation_file(ASSET_Y_ED_LOOK_CAM_BCA);
+AnimationFileRef g_y_ed_lookup_wait_animation_file(ASSET_Y_ED_LOOKUP_WAIT_BCA);
+AnimationFileRef g_y_ed_shy_to_wait_animation_file(ASSET_Y_ED_SHY_TO_WAIT_BCA);
+AnimationFileRef g_y_ed_shy_wait_animation_file(ASSET_Y_ED_SHY_WAIT_BCA);
+AnimationFileRef g_y_ed_turn_animation_file(ASSET_Y_ED_TURN_BCA);
+AnimationFileRef g_y_ed_wait_animation_file(ASSET_Y_ED_WAIT_BCA);
+AnimationFileRef g_y_egg_run_animation_file(ASSET_Y_EGG_RUN_BCA);
+AnimationFileRef g_y_egg_wait_animation_file(ASSET_Y_EGG_WAIT_BCA);
+AnimationFileRef g_y_entry_wait_animation_file(ASSET_Y_ENTRY_WAIT_BCA);
+AnimationFileRef g_y_entry_wait_end_animation_file(ASSET_Y_ENTRY_WAIT_END_BCA);
+AnimationFileRef g_y_head_eat_animation_file(ASSET_Y_HEAD_EAT_BCA);
+AnimationFileRef g_y_head_eat_fail_animation_file(ASSET_Y_HEAD_EAT_FAIL_BCA);
+AnimationFileRef g_y_head_eat_out_animation_file(ASSET_Y_HEAD_EAT_OUT_BCA);
+AnimationFileRef g_y_head_eat_success_animation_file(ASSET_Y_HEAD_EAT_SUCCESS_BCA);
+AnimationFileRef g_y_lay_egg_animation_file(ASSET_Y_LAY_EGG_BCA);
+AnimationFileRef g_y_lie_end_animation_file(ASSET_Y_LIE_END_BCA);
+AnimationFileRef g_y_lie_wait_animation_file(ASSET_Y_LIE_WAIT_BCA);
+AnimationFileRef g_y_op_lie_to_sit_animation_file(ASSET_Y_OP_LIE_TO_SIT_BCA);
+AnimationFileRef g_y_op_sit_to_stand_animation_file(ASSET_Y_OP_SIT_TO_STAND_BCA);
+AnimationFileRef g_y_op_sit_wait_animation_file(ASSET_Y_OP_SIT_WAIT_BCA);
+AnimationFileRef g_y_op_stand_wait_animation_file(ASSET_Y_OP_STAND_WAIT_BCA);
+AnimationFileRef g_y_run_animation_file(ASSET_Y_RUN_BCA);
+AnimationFileRef g_y_sleep_end_animation_file(ASSET_Y_SLEEP_END_BCA);
+AnimationFileRef g_y_sleep_start_animation_file(ASSET_Y_SLEEP_START_BCA);
+AnimationFileRef g_y_sleep_to_lie_animation_file(ASSET_Y_SLEEP_TO_LIE_BCA);
+AnimationFileRef g_y_sleep_wait_animation_file(ASSET_Y_SLEEP_WAIT_BCA);
+AnimationFileRef g_y_vs_hand_up_animation_file(ASSET_Y_VS_HAND_UP_BCA);
+AnimationFileRef g_y_vs_handup_wait_animation_file(ASSET_Y_VS_HANDUP_WAIT_BCA);
+AnimationFileRef g_y_vs_lose_a_animation_file(ASSET_Y_VS_LOSE_A_BCA);
+AnimationFileRef g_y_vs_lose_b_animation_file(ASSET_Y_VS_LOSE_B_BCA);
+AnimationFileRef g_y_vs_lose_c_animation_file(ASSET_Y_VS_LOSE_C_BCA);
+AnimationFileRef g_y_vs_wait1_p_animation_file(ASSET_Y_VS_WAIT_1P_BCA);
+AnimationFileRef g_y_vs_wait1_p_end_animation_file(ASSET_Y_VS_WAIT_1P_END_BCA);
+AnimationFileRef g_y_vs_wait2_p_animation_file(ASSET_Y_VS_WAIT_2P_BCA);
+AnimationFileRef g_y_vs_wait2_p_end_animation_file(ASSET_Y_VS_WAIT_2P_END_BCA);
+AnimationFileRef g_y_vs_wait3_p_animation_file(ASSET_Y_VS_WAIT_3P_BCA);
+AnimationFileRef g_y_vs_wait3_p_end_animation_file(ASSET_Y_VS_WAIT_3P_END_BCA);
+AnimationFileRef g_y_vs_wait4_p_animation_file(ASSET_Y_VS_WAIT_4P_BCA);
+AnimationFileRef g_y_vs_wait4_p_end_animation_file(ASSET_Y_VS_WAIT_4P_END_BCA);
+AnimationFileRef g_y_vs_win_wait_animation_file(ASSET_Y_VS_WIN_WAIT_BCA);
+AnimationFileRef g_y_wait_animation_file(ASSET_Y_WAIT_BCA);
+AnimationFileRef g_y_walk_animation_file(ASSET_Y_WALK_BCA);
+AnimationFileRef g_attack1_animation_file(ASSET_ATTACK_1_BCA);
+AnimationFileRef g_attack2_animation_file(ASSET_ATTACK_2_BCA);
+AnimationFileRef g_attack3_animation_file(ASSET_ATTACK_3_BCA);
+AnimationFileRef g_b_mario_start_animation_file(ASSET_B_MARIO_START_BCA);
+AnimationFileRef g_back_jump_animation_file(ASSET_BACK_JUMP_BCA);
+AnimationFileRef g_back_jump_end_animation_file(ASSET_BACK_JUMP_END_BCA);
+AnimationFileRef g_bkdwn_animation_file(ASSET_BKDWN_BCA);
+AnimationFileRef g_brake_animation_file(ASSET_BRAKE_BCA);
+AnimationFileRef g_brend_animation_file(ASSET_BREND_BCA);
+AnimationFileRef g_broad_jump_animation_file(ASSET_BROAD_JUMP_BCA);
+AnimationFileRef g_broad_jump_end_animation_file(ASSET_BROAD_JUMP_END_BCA);
+AnimationFileRef g_carry_lost_animation_file(ASSET_CARRY_LOST_BCA);
+AnimationFileRef g_carry_pose_animation_file(ASSET_CARRY_POSE_BCA);
+AnimationFileRef g_carry_start_animation_file(ASSET_CARRY_START_BCA);
+AnimationFileRef g_carry_throw_animation_file(ASSET_CARRY_THROW_BCA);
+AnimationFileRef g_carry_wait_animation_file(ASSET_CARRY_WAIT_BCA);
+AnimationFileRef g_carry_walk_animation_file(ASSET_CARRY_WALK_BCA);
+AnimationFileRef g_cold_wait_animation_file(ASSET_COLD_WAIT_BCA);
+AnimationFileRef g_cold_wait_end_animation_file(ASSET_COLD_WAIT_END_BCA);
+AnimationFileRef g_cold_wait_start_animation_file(ASSET_COLD_WAIT_START_BCA);
+AnimationFileRef g_crawl_animation_file(ASSET_CRAWL_BCA);
+AnimationFileRef g_crawl_end_animation_file(ASSET_CRAWL_END_BCA);
+AnimationFileRef g_crawl_start_animation_file(ASSET_CRAWL_START_BCA);
+AnimationFileRef g_damage_start_animation_file(ASSET_DAMAGE_START_BCA);
+AnimationFileRef g_damage_wait_animation_file(ASSET_DAMAGE_WAIT_BCA);
+AnimationFileRef g_door_pull_animation_file(ASSET_DOOR_PULL_BCA);
+AnimationFileRef g_door_push_animation_file(ASSET_DOOR_PUSH_BCA);
+AnimationFileRef g_drown_die_animation_file(ASSET_DROWN_DIE_BCA);
+AnimationFileRef g_e_down_animation_file(ASSET_E_DOWN_BCA);
+AnimationFileRef g_e_shock_animation_file(ASSET_E_SHOCK_BCA);
+AnimationFileRef g_ed_cap_off_animation_file(ASSET_ED_CAP_OFF_BCA);
+AnimationFileRef g_ed_cap_off_wait_animation_file(ASSET_ED_CAP_OFF_WAIT_BCA);
+AnimationFileRef g_ed_fly_animation_file(ASSET_ED_FLY_BCA);
+AnimationFileRef g_ed_fly_start_animation_file(ASSET_ED_FLY_START_BCA);
+AnimationFileRef g_ed_kiss_to_pose_animation_file(ASSET_ED_KISS_TO_POSE_BCA);
+AnimationFileRef g_ed_kiss_wait_animation_file(ASSET_ED_KISS_WAIT_BCA);
+AnimationFileRef g_ed_look_left_animation_file(ASSET_ED_LOOK_LEFT_BCA);
+AnimationFileRef g_ed_look_left_end_animation_file(ASSET_ED_LOOK_LEFT_END_BCA);
+AnimationFileRef g_ed_look_left_wait_animation_file(ASSET_ED_LOOK_LEFT_WAIT_BCA);
+AnimationFileRef g_ed_nod_animation_file(ASSET_ED_NOD_BCA);
+AnimationFileRef g_ed_putup_wait_animation_file(ASSET_ED_PUTUP_WAIT_BCA);
+AnimationFileRef g_ed_wait_animation_file(ASSET_ED_WAIT_BCA);
+AnimationFileRef g_ed_wave_animation_file(ASSET_ED_WAVE_BCA);
+AnimationFileRef g_entry_reply_animation_file(ASSET_ENTRY_REPLY_BCA);
+AnimationFileRef g_entry_reply_end_animation_file(ASSET_ENTRY_REPLY_END_BCA);
+AnimationFileRef g_fall_die_animation_file(ASSET_FALL_DIE_BCA);
+AnimationFileRef g_fall_sand_animation_file(ASSET_FALL_SAND_BCA);
+AnimationFileRef g_firejmp_animation_file(ASSET_FIREJMP_BCA);
+AnimationFileRef g_first_change_animation_file(ASSET_FIRST_CHANGE_BCA);
+AnimationFileRef g_fjpend_animation_file(ASSET_FJPEND_BCA);
+AnimationFileRef g_fly_pose_animation_file(ASSET_FLY_POSE_BCA);
+AnimationFileRef g_gas_die_animation_file(ASSET_GAS_DIE_BCA);
+AnimationFileRef g_gas_wait_animation_file(ASSET_GAS_WAIT_BCA);
+AnimationFileRef g_h_carry_start_animation_file(ASSET_H_CARRY_START_BCA);
+AnimationFileRef g_h_carry_throw_animation_file(ASSET_H_CARRY_THROW_BCA);
+AnimationFileRef g_h_carry_wait_animation_file(ASSET_H_CARRY_WAIT_BCA);
+AnimationFileRef g_h_carry_walk_animation_file(ASSET_H_CARRY_WALK_BCA);
+AnimationFileRef g_handstand_end_animation_file(ASSET_HANDSTAND_END_BCA);
+AnimationFileRef g_handstand_jump_animation_file(ASSET_HANDSTAND_JUMP_BCA);
+AnimationFileRef g_handstand_start_animation_file(ASSET_HANDSTAND_START_BCA);
+AnimationFileRef g_handstand_wait_animation_file(ASSET_HANDSTAND_WAIT_BCA);
+AnimationFileRef g_hang_jump_up_animation_file(ASSET_HANG_JUMP_UP_BCA);
+AnimationFileRef g_hang_start_animation_file(ASSET_HANG_START_BCA);
+AnimationFileRef g_hang_up_animation_file(ASSET_HANG_UP_BCA);
+AnimationFileRef g_hang_wait_animation_file(ASSET_HANG_WAIT_BCA);
+AnimationFileRef g_hipat_animation_file(ASSET_HIPAT_BCA);
+AnimationFileRef g_hiped_animation_file(ASSET_HIPED_BCA);
+AnimationFileRef g_hipsr_animation_file(ASSET_HIPSR_BCA);
+AnimationFileRef g_jfdwn_animation_file(ASSET_JFDWN_BCA);
+AnimationFileRef g_jmped_animation_file(ASSET_JMPED_BCA);
+AnimationFileRef g_jump_animation_file(ASSET_JUMP_BCA);
+AnimationFileRef g_jump_to_fly_animation_file(ASSET_JUMP_TO_FLY_BCA);
+AnimationFileRef g_key_get_animation_file(ASSET_KEY_GET_BCA);
+AnimationFileRef g_key_open_animation_file(ASSET_KEY_OPEN_BCA);
+AnimationFileRef g_laend_animation_file(ASSET_LAEND_BCA);
+AnimationFileRef g_land_animation_file(ASSET_LAND_BCA);
+AnimationFileRef g_lie_end_animation_file(ASSET_LIE_END_BCA);
+AnimationFileRef g_lie_wait_animation_file(ASSET_LIE_WAIT_BCA);
+AnimationFileRef g_lose_animation_file(ASSET_LOSE_BCA);
+AnimationFileRef g_lost_animation_file(ASSET_LOST_BCA);
+AnimationFileRef g_monkey_l_to_r_animation_file(ASSET_MONKEY_L_TO_R_BCA);
+AnimationFileRef g_monkey_r_to_l_animation_file(ASSET_MONKEY_R_TO_L_BCA);
+AnimationFileRef g_monkey_start_animation_file(ASSET_MONKEY_START_BCA);
+AnimationFileRef g_monkey_wait_l_animation_file(ASSET_MONKEY_WAIT_L_BCA);
+AnimationFileRef g_monkey_wait_r_animation_file(ASSET_MONKEY_WAIT_R_BCA);
+AnimationFileRef g_n_carry_lost_animation_file(ASSET_N_CARRY_LOST_BCA);
+AnimationFileRef g_n_carry_pose_animation_file(ASSET_N_CARRY_POSE_BCA);
+AnimationFileRef g_n_carry_put_animation_file(ASSET_N_CARRY_PUT_BCA);
+AnimationFileRef g_n_carry_start_animation_file(ASSET_N_CARRY_START_BCA);
+AnimationFileRef g_n_carry_wait_animation_file(ASSET_N_CARRY_WAIT_BCA);
+AnimationFileRef g_n_carry_walk_animation_file(ASSET_N_CARRY_WALK_BCA);
+AnimationFileRef g_op_go_animation_file(ASSET_OP_GO_BCA);
+AnimationFileRef g_op_wait_animation_file(ASSET_OP_WAIT_BCA);
+AnimationFileRef g_p_koopa_h_wait_animation_file(ASSET_P_KOOPA_H_WAIT_BCA);
+AnimationFileRef g_p_koopa_hold_animation_file(ASSET_P_KOOPA_HOLD_BCA);
+AnimationFileRef g_p_koopa_throw_animation_file(ASSET_P_KOOPA_THROW_BCA);
+AnimationFileRef g_paddle1_animation_file(ASSET_PADDLE_1_BCA);
+AnimationFileRef g_paddle2_animation_file(ASSET_PADDLE_2_BCA);
+AnimationFileRef g_paddle_carry_animation_file(ASSET_PADDLE_CARRY_BCA);
+AnimationFileRef g_paddle_end_animation_file(ASSET_PADDLE_END_BCA);
+AnimationFileRef g_push_animation_file(ASSET_PUSH_BCA);
+AnimationFileRef g_puton_cap_animation_file(ASSET_PUTON_CAP_BCA);
+AnimationFileRef g_puton_t_cap_animation_file(ASSET_PUTON_T_CAP_BCA);
+AnimationFileRef g_return_down_animation_file(ASSET_RETURN_DOWN_BCA);
+AnimationFileRef g_return_nocap_animation_file(ASSET_RETURN_NOCAP_BCA);
+AnimationFileRef g_return_star_animation_file(ASSET_RETURN_STAR_BCA);
+AnimationFileRef g_ride_animation_file(ASSET_RIDE_BCA);
+AnimationFileRef g_ride_start_animation_file(ASSET_RIDE_START_BCA);
+AnimationFileRef g_roll_animation_file(ASSET_ROLL_BCA);
+AnimationFileRef g_roll_jump_animation_file(ASSET_ROLL_JUMP_BCA);
+AnimationFileRef g_roll_jump_end_animation_file(ASSET_ROLL_JUMP_END_BCA);
+AnimationFileRef g_roll_kick_animation_file(ASSET_ROLL_KICK_BCA);
+AnimationFileRef g_run_animation_file(ASSET_RUN_BCA);
+AnimationFileRef g_s_die_animation_file(ASSET_S_DIE_BCA);
+AnimationFileRef g_scale_up_animation_file(ASSET_SCALE_UP_BCA);
+AnimationFileRef g_sdown_animation_file(ASSET_SDOWN_BCA);
+AnimationFileRef g_sdrop_head_animation_file(ASSET_SDROP_HEAD_BCA);
+AnimationFileRef g_sdrop_head_end_animation_file(ASSET_SDROP_HEAD_END_BCA);
+AnimationFileRef g_sdrop_head_wait_animation_file(ASSET_SDROP_HEAD_WAIT_BCA);
+AnimationFileRef g_sdrop_hip_animation_file(ASSET_SDROP_HIP_BCA);
+AnimationFileRef g_sdrop_hip_end_animation_file(ASSET_SDROP_HIP_END_BCA);
+AnimationFileRef g_sdrop_hip_wait_animation_file(ASSET_SDROP_HIP_WAIT_BCA);
+AnimationFileRef g_sdrop_leg_animation_file(ASSET_SDROP_LEG_BCA);
+AnimationFileRef g_sdrop_leg_end_animation_file(ASSET_SDROP_LEG_END_BCA);
+AnimationFileRef g_sdrop_leg_wait_animation_file(ASSET_SDROP_LEG_WAIT_BCA);
+AnimationFileRef g_sdrop_wait_animation_file(ASSET_SDROP_WAIT_BCA);
+AnimationFileRef g_sdrop_walk_animation_file(ASSET_SDROP_WALK_BCA);
+AnimationFileRef g_sfbdn_animation_file(ASSET_SFBDN_BCA);
+AnimationFileRef g_sffdn_animation_file(ASSET_SFFDN_BCA);
+AnimationFileRef g_shf_die_animation_file(ASSET_SHF_DIE_BCA);
+AnimationFileRef g_shfdn_animation_file(ASSET_SHFDN_BCA);
+AnimationFileRef g_shoot_animation_file(ASSET_SHOOT_BCA);
+AnimationFileRef g_shoot_to_fly_animation_file(ASSET_SHOOT_TO_FLY_BCA);
+AnimationFileRef g_sldct_animation_file(ASSET_SLDCT_BCA);
+AnimationFileRef g_sleep_end_animation_file(ASSET_SLEEP_END_BCA);
+AnimationFileRef g_sleep_start_animation_file(ASSET_SLEEP_START_BCA);
+AnimationFileRef g_sleep_to_lie_animation_file(ASSET_SLEEP_TO_LIE_BCA);
+AnimationFileRef g_sleep_wait_animation_file(ASSET_SLEEP_WAIT_BCA);
+AnimationFileRef g_sliding_kick_animation_file(ASSET_SLIDING_KICK_BCA);
+AnimationFileRef g_sliding_kick_end_animation_file(ASSET_SLIDING_KICK_END_BCA);
+AnimationFileRef g_slip_animation_file(ASSET_SLIP_BCA);
+AnimationFileRef g_sliped_animation_file(ASSET_SLIPED_BCA);
+AnimationFileRef g_slpbk_animation_file(ASSET_SLPBK_BCA);
+AnimationFileRef g_slpla_animation_file(ASSET_SLPLA_BCA);
+AnimationFileRef g_soft_step_animation_file(ASSET_SOFT_STEP_BCA);
+AnimationFileRef g_spin_jump_animation_file(ASSET_SPIN_JUMP_BCA);
+AnimationFileRef g_spin_jump_end_animation_file(ASSET_SPIN_JUMP_END_BCA);
+AnimationFileRef g_squat_end_animation_file(ASSET_SQUAT_END_BCA);
+AnimationFileRef g_squat_start_animation_file(ASSET_SQUAT_START_BCA);
+AnimationFileRef g_squat_wait_animation_file(ASSET_SQUAT_WAIT_BCA);
+AnimationFileRef g_star_get_animation_file(ASSET_STAR_GET_BCA);
+AnimationFileRef g_star_open_animation_file(ASSET_STAR_OPEN_BCA);
+AnimationFileRef g_struggle_animation_file(ASSET_STRUGGLE_BCA);
+AnimationFileRef g_su_hipat_animation_file(ASSET_SU_HIPAT_BCA);
+AnimationFileRef g_su_hiped_animation_file(ASSET_SU_HIPED_BCA);
+AnimationFileRef g_su_hipsr_animation_file(ASSET_SU_HIPSR_BCA);
+AnimationFileRef g_su_jump_animation_file(ASSET_SU_JUMP_BCA);
+AnimationFileRef g_su_jump_end_animation_file(ASSET_SU_JUMP_END_BCA);
+AnimationFileRef g_su_run_animation_file(ASSET_SU_RUN_BCA);
+AnimationFileRef g_su_wait_animation_file(ASSET_SU_WAIT_BCA);
+AnimationFileRef g_su_walk_animation_file(ASSET_SU_WALK_BCA);
+AnimationFileRef g_su_walk_end_animation_file(ASSET_SU_WALK_END_BCA);
+AnimationFileRef g_su_walk_start_animation_file(ASSET_SU_WALK_START_BCA);
+AnimationFileRef g_swim_animation_file(ASSET_SWIM_BCA);
+AnimationFileRef g_swim_attack_animation_file(ASSET_SWIM_ATTACK_BCA);
+AnimationFileRef g_swim_carry_animation_file(ASSET_SWIM_CARRY_BCA);
+AnimationFileRef g_swim_damage_animation_file(ASSET_SWIM_DAMAGE_BCA);
+AnimationFileRef g_swim_die_animation_file(ASSET_SWIM_DIE_BCA);
+AnimationFileRef g_swim_in_animation_file(ASSET_SWIM_IN_BCA);
+AnimationFileRef g_swim_star_get_animation_file(ASSET_SWIM_STAR_GET_BCA);
+AnimationFileRef g_swim_throw_animation_file(ASSET_SWIM_THROW_BCA);
+AnimationFileRef g_swim_wait_animation_file(ASSET_SWIM_WAIT_BCA);
+AnimationFileRef g_tjmp1_animation_file(ASSET_TJMP1_BCA);
+AnimationFileRef g_tjmp2_animation_file(ASSET_TJMP2_BCA);
+AnimationFileRef g_tree_climb_animation_file(ASSET_TREE_CLIMB_BCA);
+AnimationFileRef g_tree_pose_animation_file(ASSET_TREE_POSE_BCA);
+AnimationFileRef g_tree_start_animation_file(ASSET_TREE_START_BCA);
+AnimationFileRef g_tree_wait_animation_file(ASSET_TREE_WAIT_BCA);
+AnimationFileRef g_trned_animation_file(ASSET_TRNED_BCA);
+AnimationFileRef g_turn_animation_file(ASSET_TURN_BCA);
+AnimationFileRef g_wait_animation_file(ASSET_WAIT_BCA);
+AnimationFileRef g_walk_animation_file(ASSET_WALK_BCA);
+AnimationFileRef g_wall_wait_animation_file(ASSET_WALL_WAIT_BCA);
+AnimationFileRef g_wall_walk_l_animation_file(ASSET_WALL_WALK_L_BCA);
+AnimationFileRef g_wall_walk_r_animation_file(ASSET_WALL_WALK_R_BCA);
+AnimationFileRef g_win_animation_file(ASSET_WIN_BCA);
+AnimationFileRef g_wing_flutter_animation_file(ASSET_WING_FLUTTER_BCA);
+AnimationFileRef g_wjmp_animation_file(ASSET_WJMP_BCA);
+AnimationFileRef g_wsld_animation_file(ASSET_WSLD_BCA);
+TexPatternFileRef g_l_tx_bkdwn_tex_seq_file(ASSET_L_TX_BKDWN_BTP);
+TexPatternFileRef g_l_tx_bodytrans_tex_seq_file(ASSET_L_TX_BODYTRANS_BTP);
+TexPatternFileRef g_l_tx_damage_start_tex_seq_file(ASSET_L_TX_DAMAGE_START_BTP);
+TexPatternFileRef g_l_tx_damage_wait_tex_seq_file(ASSET_L_TX_DAMAGE_WAIT_BTP);
+TexPatternFileRef g_l_tx_ed_amazed_tex_seq_file(ASSET_L_TX_ED_AMAZED_BTP);
+TexPatternFileRef g_l_tx_firejmp_tex_seq_file(ASSET_L_TX_FIREJMP_BTP);
+TexPatternFileRef g_l_tx_fjpend_tex_seq_file(ASSET_L_TX_FJPEND_BTP);
+TexPatternFileRef g_l_tx_gas_wait_tex_seq_file(ASSET_L_TX_GAS_WAIT_BTP);
+TexPatternFileRef g_l_tx_headtrans_tex_seq_file(ASSET_L_TX_HEADTRANS_BTP);
+TexPatternFileRef g_l_tx_jfdwn_tex_seq_file(ASSET_L_TX_JFDWN_BTP);
+TexPatternFileRef g_l_tx_lie_end_tex_seq_file(ASSET_L_TX_LIE_END_BTP);
+TexPatternFileRef g_l_tx_lie_wait_tex_seq_file(ASSET_L_TX_LIE_WAIT_BTP);
+TexPatternFileRef g_l_tx_return_down_tex_seq_file(ASSET_L_TX_RETURN_DOWN_BTP);
+TexPatternFileRef g_l_tx_sdown_tex_seq_file(ASSET_L_TX_SDOWN_BTP);
+TexPatternFileRef g_l_tx_sleep_end_tex_seq_file(ASSET_L_TX_SLEEP_END_BTP);
+TexPatternFileRef g_l_tx_sleep_start_tex_seq_file(ASSET_L_TX_SLEEP_START_BTP);
+TexPatternFileRef g_l_tx_sleep_to_lie_tex_seq_file(ASSET_L_TX_SLEEP_TO_LIE_BTP);
+TexPatternFileRef g_l_tx_sleep_wait_tex_seq_file(ASSET_L_TX_SLEEP_WAIT_BTP);
+TexPatternFileRef g_l_tx_wait_tex_seq_file(ASSET_L_TX_WAIT_BTP);
+TexPatternFileRef g_w_tx_bkdwn_tex_seq_file(ASSET_W_TX_BKDWN_BTP);
+TexPatternFileRef g_w_tx_damage_start_tex_seq_file(ASSET_W_TX_DAMAGE_START_BTP);
+TexPatternFileRef g_w_tx_damage_wait_tex_seq_file(ASSET_W_TX_DAMAGE_WAIT_BTP);
+TexPatternFileRef g_w_tx_ed_amazed_tex_seq_file(ASSET_W_TX_ED_AMAZED_BTP);
+TexPatternFileRef g_w_tx_firejmp_tex_seq_file(ASSET_W_TX_FIREJMP_BTP);
+TexPatternFileRef g_w_tx_fjpend_tex_seq_file(ASSET_W_TX_FJPEND_BTP);
+TexPatternFileRef g_w_tx_gas_wait_tex_seq_file(ASSET_W_TX_GAS_WAIT_BTP);
+TexPatternFileRef g_w_tx_jfdwn_tex_seq_file(ASSET_W_TX_JFDWN_BTP);
+TexPatternFileRef g_w_tx_lie_end_tex_seq_file(ASSET_W_TX_LIE_END_BTP);
+TexPatternFileRef g_w_tx_lie_wait_tex_seq_file(ASSET_W_TX_LIE_WAIT_BTP);
+TexPatternFileRef g_w_tx_return_down_tex_seq_file(ASSET_W_TX_RETURN_DOWN_BTP);
+TexPatternFileRef g_w_tx_sdown_tex_seq_file(ASSET_W_TX_SDOWN_BTP);
+TexPatternFileRef g_w_tx_sleep_end_tex_seq_file(ASSET_W_TX_SLEEP_END_BTP);
+TexPatternFileRef g_w_tx_sleep_start_tex_seq_file(ASSET_W_TX_SLEEP_START_BTP);
+TexPatternFileRef g_w_tx_sleep_to_lie_tex_seq_file(ASSET_W_TX_SLEEP_TO_LIE_BTP);
+TexPatternFileRef g_w_tx_sleep_wait_tex_seq_file(ASSET_W_TX_SLEEP_WAIT_BTP);
+TexPatternFileRef g_w_tx_wait_tex_seq_file(ASSET_W_TX_WAIT_BTP);
+TexPatternFileRef g_y_tx_bkdwn_tex_seq_file(ASSET_Y_TX_BKDWN_BTP);
+TexPatternFileRef g_y_tx_damage_start_tex_seq_file(ASSET_Y_TX_DAMAGE_START_BTP);
+TexPatternFileRef g_y_tx_damage_wait_tex_seq_file(ASSET_Y_TX_DAMAGE_WAIT_BTP);
+TexPatternFileRef g_y_tx_firejmp_tex_seq_file(ASSET_Y_TX_FIREJMP_BTP);
+TexPatternFileRef g_y_tx_fjpend_tex_seq_file(ASSET_Y_TX_FJPEND_BTP);
+TexPatternFileRef g_y_tx_gas_wait_tex_seq_file(ASSET_Y_TX_GAS_WAIT_BTP);
+TexPatternFileRef g_y_tx_jfdwn_tex_seq_file(ASSET_Y_TX_JFDWN_BTP);
+TexPatternFileRef g_y_tx_lie_end_tex_seq_file(ASSET_Y_TX_LIE_END_BTP);
+TexPatternFileRef g_y_tx_lie_wait_tex_seq_file(ASSET_Y_TX_LIE_WAIT_BTP);
+TexPatternFileRef g_y_tx_return_down_tex_seq_file(ASSET_Y_TX_RETURN_DOWN_BTP);
+TexPatternFileRef g_y_tx_sdown_tex_seq_file(ASSET_Y_TX_SDOWN_BTP);
+TexPatternFileRef g_y_tx_sleep_end_tex_seq_file(ASSET_Y_TX_SLEEP_END_BTP);
+TexPatternFileRef g_y_tx_sleep_start_tex_seq_file(ASSET_Y_TX_SLEEP_START_BTP);
+TexPatternFileRef g_y_tx_sleep_to_lie_tex_seq_file(ASSET_Y_TX_SLEEP_TO_LIE_BTP);
+TexPatternFileRef g_y_tx_sleep_wait_tex_seq_file(ASSET_Y_TX_SLEEP_WAIT_BTP);
+TexPatternFileRef g_y_tx_wait_tex_seq_file(ASSET_Y_TX_WAIT_BTP);
+TexPatternFileRef g_tx_bkdwn_tex_seq_file(ASSET_TX_BKDWN_BTP);
+TexPatternFileRef g_tx_damage_start_tex_seq_file(ASSET_TX_DAMAGE_START_BTP);
+TexPatternFileRef g_tx_damage_wait_tex_seq_file(ASSET_TX_DAMAGE_WAIT_BTP);
+TexPatternFileRef g_tx_ed_kiss_to_pose_tex_seq_file(ASSET_TX_ED_KISS_TO_POSE_BTP);
+TexPatternFileRef g_tx_ed_kiss_wait_tex_seq_file(ASSET_TX_ED_KISS_WAIT_BTP);
+TexPatternFileRef g_tx_firejmp_tex_seq_file(ASSET_TX_FIREJMP_BTP);
+TexPatternFileRef g_tx_fjpend_tex_seq_file(ASSET_TX_FJPEND_BTP);
+TexPatternFileRef g_tx_gas_wait_tex_seq_file(ASSET_TX_GAS_WAIT_BTP);
+TexPatternFileRef g_tx_jfdwn_tex_seq_file(ASSET_TX_JFDWN_BTP);
+TexPatternFileRef g_tx_lie_end_tex_seq_file(ASSET_TX_LIE_END_BTP);
+TexPatternFileRef g_tx_lie_wait_tex_seq_file(ASSET_TX_LIE_WAIT_BTP);
+TexPatternFileRef g_tx_return_down_tex_seq_file(ASSET_TX_RETURN_DOWN_BTP);
+TexPatternFileRef g_tx_sdown_tex_seq_file(ASSET_TX_SDOWN_BTP);
+TexPatternFileRef g_tx_sleep_end_tex_seq_file(ASSET_TX_SLEEP_END_BTP);
+TexPatternFileRef g_tx_sleep_start_tex_seq_file(ASSET_TX_SLEEP_START_BTP);
+TexPatternFileRef g_tx_sleep_to_lie_tex_seq_file(ASSET_TX_SLEEP_TO_LIE_BTP);
+TexPatternFileRef g_tx_sleep_wait_tex_seq_file(ASSET_TX_SLEEP_WAIT_BTP);
+TexPatternFileRef g_tx_wait_tex_seq_file(ASSET_TX_WAIT_BTP);
 
-daPly_c::State st_walk = { &daPly_c::st_walk_init, &daPly_c::st_walk_main, 0 };
-daPly_c::State daPly_c::ST_WAIT
+daPly_c::MachineState st_walk = { &daPly_c::st_walk_init, &daPly_c::st_walk_main, 0 };
+daPly_c::MachineState daPly_c::s_state_wait
         = { &daPly_c::st_wait_init, &daPly_c::st_wait_main, &daPly_c::st_wait_cleanup };
-daPly_c::State st_turn_around = { &daPly_c::st_turn_around_init, &daPly_c::st_turn_around_main, 0 };
-daPly_c::State st_jump = { &daPly_c::st_jump_init, &daPly_c::st_jump_main, 0 };
-daPly_c::State st_fall = { &daPly_c::st_fall_init, &daPly_c::st_fall_main, 0 };
-daPly_c::State st_side_flip = { &daPly_c::st_side_flip_init, &daPly_c::st_side_flip_main, 0 };
-daPly_c::State st_slide_kick_recover
+daPly_c::MachineState st_turn_around = { &daPly_c::st_turn_around_init, &daPly_c::st_turn_around_main, 0 };
+daPly_c::MachineState st_jump = { &daPly_c::st_jump_init, &daPly_c::st_jump_main, 0 };
+daPly_c::MachineState st_fall = { &daPly_c::st_fall_init, &daPly_c::st_fall_main, 0 };
+daPly_c::MachineState st_side_flip = { &daPly_c::st_side_flip_init, &daPly_c::st_side_flip_main, 0 };
+daPly_c::MachineState st_slide_kick_recover
         = { &daPly_c::st_slide_kick_recover_init, &daPly_c::st_side_flip_main, 0 };
-daPly_c::State st_fly = { &daPly_c::st_fly_init, &daPly_c::st_fly_main, 0 };
-daPly_c::State daPly_c::ST_OWL = { &daPly_c::st_owl_init, &daPly_c::st_owl_main, &daPly_c::st_owl_cleanup };
-daPly_c::State st_wind_carry = { &daPly_c::st_wind_carry_init, &daPly_c::st_wind_carry_main, 0 };
-daPly_c::State st_balloon
+daPly_c::MachineState st_fly = { &daPly_c::st_fly_init, &daPly_c::st_fly_main, 0 };
+daPly_c::MachineState daPly_c::s_state_owl = { &daPly_c::st_owl_init, &daPly_c::st_owl_main, &daPly_c::st_owl_cleanup };
+daPly_c::MachineState st_wind_carry = { &daPly_c::st_wind_carry_init, &daPly_c::st_wind_carry_main, 0 };
+daPly_c::MachineState st_balloon
         = { &daPly_c::st_balloon_init, &daPly_c::st_balloon_main, &daPly_c::st_balloon_cleanup };
-daPly_c::State st_tornado_spin = { &daPly_c::st_tornado_spin_init, &daPly_c::st_tornado_spin_main, 0 };
-daPly_c::State st_cannon
+daPly_c::MachineState st_tornado_spin = { &daPly_c::st_tornado_spin_init, &daPly_c::st_tornado_spin_main, 0 };
+daPly_c::MachineState st_cannon
         = { &daPly_c::st_cannon_init, &daPly_c::st_cannon_main, &daPly_c::st_cannon_cleanup };
-daPly_c::State st_shell = { &daPly_c::st_shell_init, &daPly_c::st_shell_main, &daPly_c::st_shell_cleanup };
-daPly_c::State st_stomach_slide = { &daPly_c::st_stomach_slide_init, &daPly_c::st_stomach_slide_main, 0 };
-daPly_c::State st_butt_slide = { &daPly_c::st_butt_slide_init, &daPly_c::st_butt_slide_main, 0 };
-daPly_c::State st_hold_light
+daPly_c::MachineState st_shell = { &daPly_c::st_shell_init, &daPly_c::st_shell_main, &daPly_c::st_shell_cleanup };
+daPly_c::MachineState st_stomach_slide = { &daPly_c::st_stomach_slide_init, &daPly_c::st_stomach_slide_main, 0 };
+daPly_c::MachineState st_butt_slide = { &daPly_c::st_butt_slide_init, &daPly_c::st_butt_slide_main, 0 };
+daPly_c::MachineState st_hold_light
         = { &daPly_c::st_hold_light_init, &daPly_c::st_hold_light_main, &daPly_c::st_hold_light_cleanup };
-daPly_c::State st_hold_heavy = { &daPly_c::st_hold_heavy_init, &daPly_c::st_hold_heavy_main, 0 };
-daPly_c::State st_wall_slide = { &daPly_c::st_wall_slide_init, &daPly_c::st_wall_slide_main, 0 };
-daPly_c::State st_wall_jump = { &daPly_c::st_wall_jump_init, &daPly_c::st_wall_jump_main, 0 };
-daPly_c::State st_slope_jump = { &daPly_c::st_slope_jump_init, &daPly_c::st_slope_jump_main, 0 };
-daPly_c::State st_land = { &daPly_c::st_land_init, &daPly_c::st_land_main, 0 };
-daPly_c::State st_on_wall = { &daPly_c::st_on_wall_init, &daPly_c::st_on_wall_main, 0 };
-daPly_c::State st_spin = { &daPly_c::st_spin_init, &daPly_c::st_spin_main, &daPly_c::st_spin_cleanup };
-daPly_c::State st_crazed_crate = { &daPly_c::st_crazed_crate_init,
+daPly_c::MachineState st_hold_heavy = { &daPly_c::st_hold_heavy_init, &daPly_c::st_hold_heavy_main, 0 };
+daPly_c::MachineState st_wall_slide = { &daPly_c::st_wall_slide_init, &daPly_c::st_wall_slide_main, 0 };
+daPly_c::MachineState st_wall_jump = { &daPly_c::st_wall_jump_init, &daPly_c::st_wall_jump_main, 0 };
+daPly_c::MachineState st_slope_jump = { &daPly_c::st_slope_jump_init, &daPly_c::st_slope_jump_main, 0 };
+daPly_c::MachineState st_land = { &daPly_c::st_land_init, &daPly_c::st_land_main, 0 };
+daPly_c::MachineState st_on_wall = { &daPly_c::st_on_wall_init, &daPly_c::st_on_wall_main, 0 };
+daPly_c::MachineState st_spin = { &daPly_c::st_spin_init, &daPly_c::st_spin_main, &daPly_c::st_spin_cleanup };
+daPly_c::MachineState st_crazed_crate = { &daPly_c::st_crazed_crate_init,
                                    &daPly_c::st_crazed_crate_main,
                                    &daPly_c::st_crazed_crate_cleanup };
-daPly_c::State st_wait_quicksand = { &daPly_c::st_wait_quicksand_init, &daPly_c::st_wait_quicksand_main, 0 };
-daPly_c::State st_jump_quicksand = { &daPly_c::st_jump_quicksand_init, &daPly_c::st_jump_quicksand_main, 0 };
-daPly_c::State st_crouch = { &daPly_c::st_crouch_init, &daPly_c::st_crouch_main, 0 };
-daPly_c::State st_crawl = { &daPly_c::st_crawl_init, &daPly_c::st_crawl_main, 0 };
-daPly_c::State st_back_flip = { &daPly_c::st_back_flip_init, &daPly_c::st_side_flip_main, 0 };
-daPly_c::State st_long_jump = { &daPly_c::st_long_jump_init, &daPly_c::st_long_jump_main, 0 };
-daPly_c::State st_punch_kick = { &daPly_c::st_punch_kick_init, &daPly_c::st_punch_kick_main, 0 };
-daPly_c::State st_ground_pound = { &daPly_c::st_ground_pound_init,
+daPly_c::MachineState st_wait_quicksand = { &daPly_c::st_wait_quicksand_init, &daPly_c::st_wait_quicksand_main, 0 };
+daPly_c::MachineState st_jump_quicksand = { &daPly_c::st_jump_quicksand_init, &daPly_c::st_jump_quicksand_main, 0 };
+daPly_c::MachineState st_crouch = { &daPly_c::st_crouch_init, &daPly_c::st_crouch_main, 0 };
+daPly_c::MachineState st_crawl = { &daPly_c::st_crawl_init, &daPly_c::st_crawl_main, 0 };
+daPly_c::MachineState st_back_flip = { &daPly_c::st_back_flip_init, &daPly_c::st_side_flip_main, 0 };
+daPly_c::MachineState st_long_jump = { &daPly_c::st_long_jump_init, &daPly_c::st_long_jump_main, 0 };
+daPly_c::MachineState st_punch_kick = { &daPly_c::st_punch_kick_init, &daPly_c::st_punch_kick_main, 0 };
+daPly_c::MachineState st_ground_pound = { &daPly_c::st_ground_pound_init,
                                    &daPly_c::st_ground_pound_main,
                                    &daPly_c::st_ground_pound_cleanup };
-daPly_c::State st_dive = { &daPly_c::st_dive_init, &daPly_c::st_stomach_slide_main, 0 };
-daPly_c::State st_throw = { &daPly_c::st_throw_init, &daPly_c::st_throw_main, 0 };
-daPly_c::State st_grab_bowser_tail = { &daPly_c::st_grab_bowser_tail_init,
+daPly_c::MachineState st_dive = { &daPly_c::st_dive_init, &daPly_c::st_stomach_slide_main, 0 };
+daPly_c::MachineState st_throw = { &daPly_c::st_throw_init, &daPly_c::st_throw_main, 0 };
+daPly_c::MachineState st_grab_bowser_tail = { &daPly_c::st_grab_bowser_tail_init,
                                        &daPly_c::st_grab_bowser_tail_main,
                                        &daPly_c::st_grab_bowser_tail_cleanup };
-daPly_c::State st_swing_player = { &daPly_c::st_swing_player_init,
+daPly_c::MachineState st_swing_player = { &daPly_c::st_swing_player_init,
                                    &daPly_c::st_swing_player_main,
                                    &daPly_c::st_swing_player_cleanup };
-daPly_c::State st_sweep_kick = { &daPly_c::st_sweep_kick_init, &daPly_c::st_sweep_kick_main, 0 };
-daPly_c::State st_slide_kick = { &daPly_c::st_slide_kick_init, &daPly_c::st_slide_kick_main, 0 };
-daPly_c::State st_camera_zoom
+daPly_c::MachineState st_sweep_kick = { &daPly_c::st_sweep_kick_init, &daPly_c::st_sweep_kick_main, 0 };
+daPly_c::MachineState st_slide_kick = { &daPly_c::st_slide_kick_init, &daPly_c::st_slide_kick_main, 0 };
+daPly_c::MachineState st_camera_zoom
         = { &daPly_c::st_camera_zoom_init, &daPly_c::st_camera_zoom_main, &daPly_c::st_camera_zoom_cleanup };
-daPly_c::State st_null = { &daPly_c::st_null_init, &daPly_c::st_null_main, &daPly_c::st_null_cleanup };
-daPly_c::State st_swim = { &daPly_c::st_swim_init, &daPly_c::st_swim_main, &daPly_c::st_swim_cleanup };
-daPly_c::State st_water_jump = { &daPly_c::st_water_jump_init, &daPly_c::st_side_flip_main, 0 };
-daPly_c::State st_metal_water_ground = { &daPly_c::st_metal_water_ground_init,
+daPly_c::MachineState st_null = { &daPly_c::st_null_init, &daPly_c::st_null_main, &daPly_c::st_null_cleanup };
+daPly_c::MachineState st_swim = { &daPly_c::st_swim_init, &daPly_c::st_swim_main, &daPly_c::st_swim_cleanup };
+daPly_c::MachineState st_water_jump = { &daPly_c::st_water_jump_init, &daPly_c::st_side_flip_main, 0 };
+daPly_c::MachineState st_metal_water_ground = { &daPly_c::st_metal_water_ground_init,
                                          &daPly_c::st_metal_water_ground_main,
                                          &daPly_c::st_swim_cleanup };
-daPly_c::State st_metal_water_water = { &daPly_c::st_metal_water_water_init,
+daPly_c::MachineState st_metal_water_water = { &daPly_c::st_metal_water_water_init,
                                         &daPly_c::st_metal_water_water_main,
                                         &daPly_c::st_swim_cleanup };
-daPly_c::State st_climb = { &daPly_c::st_climb_init, &daPly_c::st_climb_main, &daPly_c::st_climb_cleanup };
-daPly_c::State st_headstand
+daPly_c::MachineState st_climb = { &daPly_c::st_climb_init, &daPly_c::st_climb_main, &daPly_c::st_climb_cleanup };
+daPly_c::MachineState st_headstand
         = { &daPly_c::st_headstand_init, &daPly_c::st_headstand_main, &daPly_c::st_climb_cleanup };
-daPly_c::State st_climb_jump = { &daPly_c::st_wall_jump_init, &daPly_c::st_wall_jump_main, 0 };
-daPly_c::State st_headstand_jump = { &daPly_c::st_headstand_jump_init, &daPly_c::st_side_flip_main, 0 };
-daPly_c::State st_ledge_hang
+daPly_c::MachineState st_climb_jump = { &daPly_c::st_wall_jump_init, &daPly_c::st_wall_jump_main, 0 };
+daPly_c::MachineState st_headstand_jump = { &daPly_c::st_headstand_jump_init, &daPly_c::st_side_flip_main, 0 };
+daPly_c::MachineState st_ledge_hang
         = { &daPly_c::st_ledge_hang_init, &daPly_c::st_ledge_hang_main, &daPly_c::st_ledge_hang_cleanup };
-daPly_c::State st_ledge_grab = { &daPly_c::st_ledge_grab_init, &daPly_c::st_ledge_grab_main, 0 };
-daPly_c::State st_ceiling_grate = { &daPly_c::st_ceiling_grate_init, &daPly_c::st_ceiling_grate_main, 0 };
-daPly_c::State st_yoshi_power
+daPly_c::MachineState st_ledge_grab = { &daPly_c::st_ledge_grab_init, &daPly_c::st_ledge_grab_main, 0 };
+daPly_c::MachineState st_ceiling_grate = { &daPly_c::st_ceiling_grate_init, &daPly_c::st_ceiling_grate_main, 0 };
+daPly_c::MachineState st_yoshi_power
         = { &daPly_c::st_yoshi_power_init, &daPly_c::st_yoshi_power_main, &daPly_c::st_yoshi_power_cleanup };
-daPly_c::State st_swallow = { &daPly_c::st_swallow_init, &daPly_c::st_swallow_main, 0 };
-daPly_c::State st_in_yoshi_mouth = { &daPly_c::st_in_yoshi_mouth_init,
+daPly_c::MachineState st_swallow = { &daPly_c::st_swallow_init, &daPly_c::st_swallow_main, 0 };
+daPly_c::MachineState st_in_yoshi_mouth = { &daPly_c::st_in_yoshi_mouth_init,
                                      &daPly_c::st_in_yoshi_mouth_main,
                                      &daPly_c::st_in_yoshi_mouth_cleanup };
-daPly_c::State st_small_launch_up
+daPly_c::MachineState st_small_launch_up
         = { &daPly_c::st_small_launch_up_init, &daPly_c::st_small_launch_up_main, 0 };
-daPly_c::State st_hurt = { &daPly_c::st_hurt_init, &daPly_c::st_hurt_main, &daPly_c::st_hurt_cleanup };
-daPly_c::State st_hurt_water = { &daPly_c::st_hurt_water_init, &daPly_c::st_hurt_water_main, 0 };
-daPly_c::State st_electrocute = { &daPly_c::st_electrocute_init, &daPly_c::st_electrocute_main, 0 };
-daPly_c::State st_burn_fire = { &daPly_c::st_burn_fire_init, &daPly_c::st_burn_fire_main, 0 };
-daPly_c::State st_burn_lava = { &daPly_c::st_burn_lava_init, &daPly_c::st_burn_lava_main, 0 };
-daPly_c::State st_dead_hit = { &daPly_c::st_dead_hit_init, &daPly_c::st_dead_hit_main, 0 };
-daPly_c::State st_dead_pit = { &daPly_c::st_dead_pit_init, &daPly_c::st_dead_pit_main, 0 };
-daPly_c::State st_grabbed
+daPly_c::MachineState st_hurt = { &daPly_c::st_hurt_init, &daPly_c::st_hurt_main, &daPly_c::st_hurt_cleanup };
+daPly_c::MachineState st_hurt_water = { &daPly_c::st_hurt_water_init, &daPly_c::st_hurt_water_main, 0 };
+daPly_c::MachineState st_electrocute = { &daPly_c::st_electrocute_init, &daPly_c::st_electrocute_main, 0 };
+daPly_c::MachineState st_burn_fire = { &daPly_c::st_burn_fire_init, &daPly_c::st_burn_fire_main, 0 };
+daPly_c::MachineState st_burn_lava = { &daPly_c::st_burn_lava_init, &daPly_c::st_burn_lava_main, 0 };
+daPly_c::MachineState st_dead_hit = { &daPly_c::st_dead_hit_init, &daPly_c::st_dead_hit_main, 0 };
+daPly_c::MachineState st_dead_pit = { &daPly_c::st_dead_pit_init, &daPly_c::st_dead_pit_main, 0 };
+daPly_c::MachineState st_grabbed
         = { &daPly_c::st_grabbed_init, &daPly_c::st_grabbed_main, &daPly_c::st_grabbed_cleanup };
-daPly_c::State st_thrown
+daPly_c::MachineState st_thrown
         = { &daPly_c::st_thrown_init, &daPly_c::st_thrown_main, &daPly_c::st_thrown_cleanup };
-daPly_c::State st_no_control
+daPly_c::MachineState st_no_control
         = { &daPly_c::st_no_control_init, &daPly_c::st_no_control_main, &daPly_c::st_no_control_cleanup };
-daPly_c::State st_debug_fly = { &daPly_c::st_debug_fly_init, &daPly_c::st_debug_fly_main, 0 };
-daPly_c::State st_teleport = { &daPly_c::st_teleport_init, &daPly_c::st_teleport_main, 0 };
-daPly_c::State st_squish
+daPly_c::MachineState st_debug_fly = { &daPly_c::st_debug_fly_init, &daPly_c::st_debug_fly_main, 0 };
+daPly_c::MachineState st_teleport = { &daPly_c::st_teleport_init, &daPly_c::st_teleport_main, 0 };
+daPly_c::MachineState st_squish
         = { &daPly_c::st_squish_init, &daPly_c::st_squish_main, &daPly_c::st_squish_cleanup };
-daPly_c::State st_dizzy_stars
+daPly_c::MachineState st_dizzy_stars
         = { &daPly_c::st_dizzy_stars_init, &daPly_c::st_dizzy_stars_main, &daPly_c::st_dizzy_stars_cleanup };
-daPly_c::State st_bonk = { &daPly_c::st_bonk_init, &daPly_c::st_bonk_main, 0 };
-daPly_c::State st_bowser_earthquake
+daPly_c::MachineState st_bonk = { &daPly_c::st_bonk_init, &daPly_c::st_bonk_main, 0 };
+daPly_c::MachineState st_bowser_earthquake
         = { &daPly_c::st_bowser_earthquake_init, &daPly_c::st_bowser_earthquake_main, 0 };
-daPly_c::State st_stuck_in_ground
+daPly_c::MachineState st_stuck_in_ground
         = { &daPly_c::st_stuck_in_ground_init, &daPly_c::st_stuck_in_ground_main, 0 };
-daPly_c::State st_talk = { &daPly_c::st_talk_init, &daPly_c::st_talk_main, &daPly_c::st_talk_cleanup };
-daPly_c::State st_level_enter
+daPly_c::MachineState st_talk = { &daPly_c::st_talk_init, &daPly_c::st_talk_main, &daPly_c::st_talk_cleanup };
+daPly_c::MachineState st_level_enter
         = { &daPly_c::st_level_enter_init, &daPly_c::st_level_enter_main, &daPly_c::st_level_enter_cleanup };
-daPly_c::State st_respawn = { &daPly_c::st_respawn_init, &daPly_c::st_respawn_main, 0 };
-daPly_c::State st_opening_wake_up
+daPly_c::MachineState st_respawn = { &daPly_c::st_respawn_init, &daPly_c::st_respawn_main, 0 };
+daPly_c::MachineState st_opening_wake_up
         = { &daPly_c::st_opening_wake_up_init, &daPly_c::st_opening_wake_up_main, 0 };
-daPly_c::State st_ending_fly = { &daPly_c::st_ending_fly_init, &daPly_c::st_ending_fly_main, 0 };
+daPly_c::MachineState st_ending_fly = { &daPly_c::st_ending_fly_init, &daPly_c::st_ending_fly_main, 0 };
 
-ColorRamp s_cap_toon_ramp;
+blend_color_ramp s_cap_toon_ramp;
 
 void (daPly_c::* s_character_air_handlers[4])() = {
     pmf_player_update_jump_gravity.pmf,
@@ -22933,7 +22933,7 @@ daPly_c* da_ply_c_class_init()
     return new daPly_c;
 }
 
-EndingFlyPoint g_jumbo_star_keyframes[27] = {
+EndingFlightPoint g_jumbo_star_keyframes[27] = {
     { 20, 0, 713, -2970 },      { 30, 0, 680, -3500 },      { 40, 1000, 700, -4000 },
     { 50, 2500, 750, -3500 },   { 50, 3500, 800, -2000 },   { 50, 4000, 850, 0 },
     { 50, 3500, 900, 2000 },    { 50, 2000, 950, 3500 },    { 50, 0, 1000, 4000 },

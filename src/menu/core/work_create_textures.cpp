@@ -8,6 +8,6 @@ void work_create_textures(void)
     int i;
     BMDFile* menu_textures = (BMDFile*)file_cache_get(FILE_SLOT_MENU_TEXTURES);
     for (i = 0; i < MENU_TEXTURE_COUNT; i++) {
-        g_menu_work->textures[i] = Ov007Texture::create_from_bmd(menu_textures, i);
+        g_menu_work->textures[i] = MenuTexture::create_from_bmd(menu_textures, i);
     }
 }

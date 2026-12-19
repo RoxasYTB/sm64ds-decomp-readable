@@ -8,7 +8,7 @@
 #include "game/actor/game_actor.h"
 
 struct daChScene_c : dActor_c {
-    Matrix4x3 m_inv_mat;
+    Mat4x3 m_inv_mat;
 
     virtual ~daChScene_c()
     { }

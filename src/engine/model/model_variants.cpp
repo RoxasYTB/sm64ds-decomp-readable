@@ -18,7 +18,7 @@
 struct Model;
 struct MatAnimData;
 
-extern Matrix4x3 g_view_mtx;
+extern Mat4x3 g_view_mtx;
 extern "C" int bmd_get_transform_buffer_size(void* file);
 #include "engine/model/model_draw_state.h"
 
@@ -26,7 +26,7 @@ extern "C" int bmd_get_transform_buffer_size(void* file);
 #define EXTMODEL_MATFLAG_HIDDEN 0x80000000
 #define EXTMODEL_POLYID_MASK    0xff
 
-ModelComponents* get_common_model_components(BMDFile* file);
+ModelParts* get_common_model_components(BMDFile* file);
 extern "C" {
 void* load_file(int ov0_id);
 }
@@ -48,7 +48,7 @@ extern BMDFile g_shadow_cube_model;
 extern BMDFile g_shadow_cylinder_model;
 struct CommonModelData {
     BMDFile* file;
-    ModelComponents* components;
+    ModelParts* components;
     void* buffer;
 };
 
@@ -74,8 +74,8 @@ u32 trim_model_file(void* ptr)
 {
     if (!ptr)
         return 0;
-    Heap* heap = Memory::default_heap_ptr;
-    heap->_Sizeof(ptr);
+    HeapBase* heap = Memory::default_heap_ptr;
+    heap->do_size_of(ptr);
     u32 newSize = model_file_get_kept_size(static_cast<const BMDFile*>(ptr));
     return heap->reallocate(ptr, newSize);
 }
@@ -125,14 +125,14 @@ void* dExtSimpleModel_c::add_to_common_model_data_arr(BMDFile& file)
     return p;
 }
 
-ModelComponents* get_common_model_components(BMDFile* file)
+ModelParts* get_common_model_components(BMDFile* file)
 {
     CommonModelData* e;
     void* b;
 
     e = (CommonModelData*)dExtSimpleModel_c::add_to_common_model_data_arr(*file);
     if (e->components == 0) {
-        e->components = (ModelComponents*)::operator new(sizeof(ModelComponents));
+        e->components = (ModelParts*)::operator new(sizeof(ModelParts));
         if (e->components == 0)
             return 0;
         e->buffer = ::operator new[](bmd_get_transform_buffer_size(file));
@@ -142,7 +142,7 @@ ModelComponents* get_common_model_components(BMDFile* file)
             e->components = 0;
             return 0;
         }
-        ((RuntimeModel*)e->components)->build_from_bmd((Desc*)file, (ElemA*)b);
+        ((LiveModel*)e->components)->build_from_bmd((Desc*)file, (ElemA*)b);
     }
     return e->components;
 }
@@ -193,7 +193,7 @@ int dExtSimpleModel_c::do_set_file(char* file_, int a, int b)
     buffer = transforms_buf;
     if (buffer == 0)
         return 0;
-    ((RuntimeModel*)&data)->build_from_bmd((Desc*)file, (ElemA*)buffer);
+    ((LiveModel*)&data)->build_from_bmd((Desc*)file, (ElemA*)buffer);
     data.update_verts_using_bones();
     if (a != 0)
         set_material_flags(EXTMODEL_MATFLAG_FOG);
@@ -203,7 +203,7 @@ int dExtSimpleModel_c::do_set_file(char* file_, int a, int b)
     return 1;
 }
 
-void dExtSimpleModel_c::virtual10(Matrix4x3& mat)
+void dExtSimpleModel_c::virtual10(Mat4x3& mat)
 {
     *data.transforms = mat;
     data.compose_bone_tree(data.model_file->bones);
@@ -211,7 +211,7 @@ void dExtSimpleModel_c::virtual10(Matrix4x3& mat)
 
 void dExtSimpleModel_c::render(const VecFx32* scale)
 {
-    Matrix4x3 model_view;
+    Mat4x3 model_view;
     MTX_Concat43(&mat4x3, &g_view_mtx, &model_view);
     data.render(&model_view, scale);
 }
@@ -311,7 +311,7 @@ void dExtAnmModel_c::update_verts()
     data.update_verts_using_bones();
 }
 
-void dExtAnmModel_c::virtual10(Matrix4x3& mat)
+void dExtAnmModel_c::virtual10(Mat4x3& mat)
 {
     s32 frame = curr_frame;
     data.update_bones(file, (u32)(frame << 4) >> 16);
@@ -324,9 +324,9 @@ void dExtAnmModel_c::render(const VecFx32* scale)
     dExtSimpleModel_c::render(scale);
 }
 
-void dExtAnmModel_c::virtual18(u32 mat, const Vector3* scale)
+void dExtAnmModel_c::virtual18(u32 mat, const FxVec3* scale)
 {
-    virtual10(*(Matrix4x3*)mat);
+    virtual10(*(Mat4x3*)mat);
     dExtSimpleModel_c::render(scale);
 }
 
@@ -347,9 +347,9 @@ void dExtAnmModel_c::set_anim(BCAFile* anim_file, int flags, fx32 speed, u16 sta
     }
 }
 
-void dExtAnmModel_c::Copy(const dExtAnmModel_c& src, char* new_file)
+void dExtAnmModel_c::copy_state_from(const dExtAnmModel_c& src, char* new_file)
 {
-    dExtFrameCtrl_c::Copy(src);
+    dExtFrameCtrl_c::copy_state_from(src);
     if (new_file != 0)
         file = (BCAFile*)new_file;
     else
@@ -397,7 +397,7 @@ void dExtBlendAnmModel_c::update_verts()
     }
 }
 
-void dExtBlendAnmModel_c::virtual10(Matrix4x3& mat)
+void dExtBlendAnmModel_c::virtual10(Mat4x3& mat)
 {
     s32 frame = curr_frame;
     data.update_bones(file, (u32)(frame << 4) >> 16);
@@ -414,9 +414,9 @@ void dExtBlendAnmModel_c::render(const VecFx32* scale)
     dExtSimpleModel_c::render(scale);
 }
 
-void dExtBlendAnmModel_c::virtual18(u32 mat, const Vector3* scale)
+void dExtBlendAnmModel_c::virtual18(u32 mat, const FxVec3* scale)
 {
-    virtual10(*(Matrix4x3*)mat);
+    virtual10(*(Mat4x3*)mat);
     dExtSimpleModel_c::render(scale);
 }
 
@@ -476,10 +476,10 @@ void dExtAnm2Model_c::release_bone_to_main_anim(int bone)
     model_components_set_bone_animation((int)&data, bone, 0, 0);
 }
 
-void dExtAnm2Model_c::Copy(const dExtAnm2Model_c& src, char* new_file, BCAFile* new_other_file)
+void dExtAnm2Model_c::copy_state_from(const dExtAnm2Model_c& src, char* new_file, BCAFile* new_other_file)
 {
-    dExtAnmModel_c::Copy(src, new_file);
-    other_anim.Copy(src);
+    dExtAnmModel_c::copy_state_from(src, new_file);
+    other_anim.copy_state_from(src);
     if (new_other_file)
         other_file = new_other_file;
     else
@@ -511,7 +511,7 @@ int dExtCommonModel_c::do_set_file(char* file, int a, int b)
 
 void dExtCommonModel_c::render(const VecFx32* scale)
 {
-    Matrix4x3 model_view;
+    Mat4x3 model_view;
     MTX_Concat43(&mat4x3, &g_view_mtx, &model_view);
     data->render(&model_view, scale);
 }
@@ -583,7 +583,7 @@ int dExtShadowModel_c::init_cylinder()
     return set_file(&g_shadow_cylinder_model, 1, -1);
 }
 
-void dExtShadowModel_c::init_model(Matrix4x3* m, fx32 sx, fx32 sy, fx32 sz, u8 opacity)
+void dExtShadowModel_c::init_model(Mat4x3* m, fx32 sx, fx32 sy, fx32 sz, u8 opacity)
 {
     mat = m;
     scale.x = sx;
@@ -618,7 +618,7 @@ void dExtShadowModel_c::render_all()
     dExtShadowModel_c* node = s_shadow_model_list;
     if (node) {
         do {
-            ModelComponents* model = node->data;
+            ModelParts* model = node->data;
             MTX_Scale43_Veneer(&g_scratch_mtx, node->scale.x, node->scale.y, node->scale.z);
             MTX_Concat43(&g_scratch_mtx, node->mat, &g_scratch_mtx);
             g_scratch_mtx.t.y += FX32_CONST(2);
@@ -726,7 +726,7 @@ bool dExtFrameCtrl_c::will_hit_frame(int frame) const
     return false;
 }
 
-void dExtFrameCtrl_c::Copy(const dExtFrameCtrl_c& anim)
+void dExtFrameCtrl_c::copy_state_from(const dExtFrameCtrl_c& anim)
 {
     num_frames_and_flags = anim.num_frames_and_flags;
     curr_frame = anim.curr_frame;
@@ -752,7 +752,7 @@ void dExtAnmTexPat_c::set_file(BTPFile& anim_file, int flags, fx32 speed, u16 st
     }
 }
 
-void dExtAnmTexPat_c::Update(ModelComponents& model)
+void dExtAnmTexPat_c::refresh_frame(ModelParts& model)
 {
     btp_apply_frame(&model, file, (u16)((u32)curr_frame >> 12));
 }
@@ -781,7 +781,7 @@ void dExtAnmTexSRT_c::set_file(BTAFile& anim_file, int flags, fx32 speed, u16 st
     }
 }
 
-void dExtAnmTexSRT_c::Update(ModelComponents& model)
+void dExtAnmTexSRT_c::refresh_frame(ModelParts& model)
 {
     bta_apply_frame(&model, file, (u16)((u32)curr_frame >> 12));
 }
@@ -810,7 +810,7 @@ void dExtAnmMaterial_c::set_file(BMAFile& anim_file, int flags, fx32 speed, u16 
     }
 }
 
-void dExtAnmMaterial_c::Update(ModelComponents& model)
+void dExtAnmMaterial_c::refresh_frame(ModelParts& model)
 {
     bma_apply_frame(&model, file, (u16)((u32)curr_frame >> 12));
 }

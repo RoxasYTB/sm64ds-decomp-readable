@@ -2,15 +2,15 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-Ov007Grid* grid_create(int spring_mode, int columns, int rows, int point_mass)
+MenuGrid* grid_create(int spring_mode, int columns, int rows, int point_mass)
 {
     int i;
     int j;
-    Ov007Grid* grid;
-    grid = (Ov007Grid*)menu_mem_alloc(0, sizeof(Ov007Grid));
+    MenuGrid* grid;
+    grid = (MenuGrid*)menu_mem_alloc(0, sizeof(MenuGrid));
     grid_clear(grid);
-    grid->row_lists = (Ov007PointList**)menu_mem_alloc(0, rows * 4);
-    grid->column_lists = (Ov007PointList**)menu_mem_alloc(0, columns * 4);
+    grid->row_lists = (MenuPointList**)menu_mem_alloc(0, rows * 4);
+    grid->column_lists = (MenuPointList**)menu_mem_alloc(0, columns * 4);
     grid->columns = columns;
     grid->rows = rows;
     for (j = 0; j < rows; j++) {

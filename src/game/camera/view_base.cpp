@@ -1,6 +1,6 @@
 #include "game/camera/view_base.h"
 
-void copy_to_view_mat(const Matrix4x3* mat);
+void copy_to_view_mat(const Mat4x3* mat);
 
 int g_running_kuppa_script;
 u8* g_saved_kuppa_script;

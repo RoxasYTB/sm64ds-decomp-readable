@@ -45,7 +45,7 @@ void init_save_card(int type, unsigned char* magic)
     }
 }
 
-int SaveData::save_data_to_cart(char* data, u32 size, u32 fileID)
+int SaveImage::save_data_to_cart(char* data, u32 size, u32 fileID)
 {
     int lockID;
     u16 sum = 0;
@@ -132,7 +132,7 @@ int SaveData::save_data_to_cart(char* data, u32 size, u32 fileID)
     return 0;
 }
 
-int SaveData::read_data_from_cart(char* buf, u32 len, u32 slot)
+int SaveImage::read_data_from_cart(char* buf, u32 len, u32 slot)
 {
     u16 sum;
     int lock;

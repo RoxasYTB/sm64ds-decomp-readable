@@ -1,5 +1,5 @@
 #include "engine/math/vector3.h"
-void vec3_sub(Vector3* out, const Vector3* a, const Vector3* b)
+void vec3_sub(FxVec3* out, const FxVec3* a, const FxVec3* b)
 {
     int ax = a->x, bx = b->x;
     int az = a->z, bz = b->z;

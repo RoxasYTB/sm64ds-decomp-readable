@@ -12,7 +12,7 @@
 struct dPathLiftActor_c : dBgActor_c {
     u8 pad_31e[0x2];
     dExtSimpleModel_c m_models[3];
-    Vector3 m_initial_pos;
+    FxVec3 m_initial_pos;
     Vector316 m_initial_angle;
     Vector316 m_prev_path_angle;
     u16 m_wait_timer;
@@ -21,7 +21,7 @@ struct dPathLiftActor_c : dBgActor_c {
 
     u8 m_respawn_after_fall;
     u8 pad_42d[0x3];
-    PathPtr m_path;
+    PathRef m_path;
     s32 m_curr_path_node;
     s32 m_path_direction;
     s32 m_path_speed;

@@ -38,10 +38,10 @@ enum {
     SPRAY_EFFECT = 0x139
 };
 
-extern "C" ModelFile g_water_tatumaki_model_file;
-extern "C" AnimFile g_water_tatumaki_animation_file;
-extern daWater_Tatumaki_c::State s_spin_state;
-extern daWater_Tatumaki_c::State s_drag_state;
+extern "C" ModelFileRef g_water_tatumaki_model_file;
+extern "C" AnimationFileRef g_water_tatumaki_animation_file;
+extern daWater_Tatumaki_c::MachineState s_spin_state;
+extern daWater_Tatumaki_c::MachineState s_drag_state;
 extern BTAFile s_whirlpool_bta;
 
 extern "C" {
@@ -53,9 +53,9 @@ daWater_Tatumaki_c::~daWater_Tatumaki_c()
 
 int daWater_Tatumaki_c::state_drag()
 {
-    Vector3 target;
-    Vector3 offset;
-    Vector3 player_pos;
+    FxVec3 target;
+    FxVec3 offset;
+    FxVec3 player_pos;
     daPly_c* player;
 
     target.x = 0;
@@ -90,7 +90,7 @@ int daWater_Tatumaki_c::state_drag()
             player->m_angle.z = 0;
         }
         {
-            const Vector3& p = player->m_pos;
+            const FxVec3& p = player->m_pos;
             player_pos = p;
             if (this->m_center.y > player_pos.y) {
                 if (this->m_player_killed == 0) {
@@ -107,8 +107,8 @@ int daWater_Tatumaki_c::init_state_drag()
 {
     daPly_c* player = this->closest_player();
     if (player) {
-        const Vector3* player_pos = &player->m_pos;
-        Vector3 pos;
+        const FxVec3* player_pos = &player->m_pos;
+        FxVec3 pos;
         pos.x = player_pos->x;
         pos.y = player_pos->y;
         pos.z = player_pos->z;
@@ -129,9 +129,9 @@ int daWater_Tatumaki_c::state_spin()
 {
     daPly_c* player = this->closest_player();
     if (player != 0) {
-        Vector3 pos;
+        FxVec3 pos;
         {
-            const Vector3* player_pos = &player->m_pos;
+            const FxVec3* player_pos = &player->m_pos;
             pos = *player_pos;
         }
 
@@ -149,8 +149,8 @@ int daWater_Tatumaki_c::state_spin()
         if (player->m_is_metal == 0) {
             int dist = vec3_dist(&this->m_center, &pos);
             if (dist < DRAW_REACH) {
-                Vector3 pull;
-                Vector3 out;
+                FxVec3 pull;
+                FxVec3 out;
                 int speed;
                 speed = DRAW_REACH;
                 speed -= dist;
@@ -169,7 +169,7 @@ int daWater_Tatumaki_c::state_spin()
                 MTX_MultVec43(&pull, &g_scratch_mtx, &out);
 
                 {
-                    const Vector3* player_pos = &player->m_pos;
+                    const FxVec3* player_pos = &player->m_pos;
                     pull = *player_pos;
                 }
                 pull.x += out.x;
@@ -189,10 +189,10 @@ int daWater_Tatumaki_c::init_state_spin()
     return 1;
 }
 
-int daWater_Tatumaki_c::set_state(const State* state)
+int daWater_Tatumaki_c::set_state(const MachineState* state)
 {
     m_state = state;
-    const State* s = m_state;
+    const MachineState* s = m_state;
     if (s->enter == 0)
         return 1;
     return (this->*s->enter)();
@@ -200,7 +200,7 @@ int daWater_Tatumaki_c::set_state(const State* state)
 
 void daWater_Tatumaki_c::update_model_matrix()
 {
-    Vector3 pos;
+    FxVec3 pos;
     vec3_asr(&pos, &m_pos, WATER_TATUMAKI_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, pos.x, pos.y, pos.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -219,7 +219,7 @@ void daWater_Tatumaki_c::on_pending_destroy()
 
 int daWater_Tatumaki_c::render()
 {
-    m_texture_transformer.Update(m_anm_model.data);
+    m_texture_transformer.refresh_frame(m_anm_model.data);
     m_anm_model.render(0);
     return 1;
 }
@@ -232,9 +232,9 @@ int daWater_Tatumaki_c::behavior()
     }
     update_pos(0);
 
-    Vector3 pos = m_pos;
+    FxVec3 pos = m_pos;
     pos.y += SPRAY_LIFT;
-    mParticleID = Particle::System::New(mParticleID, SPRAY_EFFECT, pos.x, pos.y, pos.z, 0, 0);
+    mParticleID = ParticleFx::EffectSystem::New(mParticleID, SPRAY_EFFECT, pos.x, pos.y, pos.z, 0, 0);
 
     m_angle.x = m_prev_angle.x;
     m_angle.y = m_prev_angle.y;
@@ -276,14 +276,14 @@ daWater_Tatumaki_c* da_water_tatumaki_c_class_init()
     return new daWater_Tatumaki_c();
 }
 
-ModelFile g_water_tatumaki_model_file(ASSET_WATER_TATUMAKI_BMD);
-AnimFile g_water_tatumaki_animation_file(ASSET_WATER_TATUMAKI_BCA);
+ModelFileRef g_water_tatumaki_model_file(ASSET_WATER_TATUMAKI_BMD);
+AnimationFileRef g_water_tatumaki_animation_file(ASSET_WATER_TATUMAKI_BCA);
 
-daWater_Tatumaki_c::State s_spin_state = {
+daWater_Tatumaki_c::MachineState s_spin_state = {
     &daWater_Tatumaki_c::init_state_spin,
     &daWater_Tatumaki_c::state_spin,
 };
-daWater_Tatumaki_c::State s_drag_state = {
+daWater_Tatumaki_c::MachineState s_drag_state = {
     &daWater_Tatumaki_c::init_state_drag,
     &daWater_Tatumaki_c::state_drag,
 };

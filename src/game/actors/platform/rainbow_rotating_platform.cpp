@@ -14,7 +14,7 @@ extern CLPSBlock s_obj_rc_kaitendai_clps;
 s16 s_rc_kaitendai_spin_step[2] = { 0x138 };
 s16 s_rc_kaitendai_reverse_spin_step[2] = { -0x270 };
 
-extern ResourceDescriptor s_rc_kaitendai_resources;
+extern ResourceSpec s_rc_kaitendai_resources;
 
 daObjRc_Kaitendai_c* da_obj_rc_kaitendai_c_class_init()
 {
@@ -34,10 +34,10 @@ s32 daObjRc_Kaitendai_c::cleanup_resources()
     return cleanup_resources_from(&s_rc_kaitendai_resources);
 }
 
-ModelFile g_rc_kaiten_model_file(ASSET_RC_KAITEN_BMD);
-ClsnFile g_rc_kaiten_collision_file(ASSET_RC_KAITEN_KCL);
+ModelFileRef g_rc_kaiten_model_file(ASSET_RC_KAITEN_BMD);
+CollisionFileRef g_rc_kaiten_collision_file(ASSET_RC_KAITEN_KCL);
 
-ResourceDescriptor s_rc_kaitendai_resources = {
+ResourceSpec s_rc_kaitendai_resources = {
     &g_rc_kaiten_model_file,
     &g_rc_kaiten_collision_file,
     &s_obj_rc_kaitendai_clps,

@@ -56,10 +56,10 @@ static inline int is_off_screen(dActor_c* actor)
     return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-extern ModelFile g_hatena_switch_model_file;
-extern AnimFile g_hatena_switch_animation_file;
-extern ClsnFile g_hatena_switch_start_collision_file;
-extern ClsnFile g_hatena_switch_end_collision_file;
+extern ModelFileRef g_hatena_switch_model_file;
+extern AnimationFileRef g_hatena_switch_animation_file;
+extern CollisionFileRef g_hatena_switch_start_collision_file;
+extern CollisionFileRef g_hatena_switch_end_collision_file;
 extern CLPSBlock g_hatena_switch_static_clps;
 extern CLPSBlock g_hatena_switch_moving_clps;
 extern u8 g_msg_choice_result;
@@ -130,7 +130,7 @@ s32 daObjHatenaSwitch_c::behavior()
 {
     if (m_sound_delay != 0) {
         if (dec_if_above0_short(&m_sound_delay) == 0)
-            Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, OBJ_HATENA_SWITCH_BGM_RATE, false);
+            Audio::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, OBJ_HATENA_SWITCH_BGM_RATE, false);
     }
 
     if (m_talking != 0) {
@@ -138,12 +138,12 @@ s32 daObjHatenaSwitch_c::behavior()
         if (player != 0) {
             switch (player->get_talk_state()) {
                 case PLAYER_TALK_STARTING:
-                    Sound::play_sub(
+                    Audio::play_sub(
                             NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), false
                     );
                     m_sound_delay = OBJ_HATENA_SWITCH_BEHAVIOR_SOUND_DELAY_FRAMES;
                     if (m_anm_model.finished() != 0) {
-                        Message::prepare_talk();
+                        DialogMessage::prepare_talk();
                         player->show_message(
                                 *this,
                                 OBJ_HATENA_SWITCH_MSG_BEHAVIOR,
@@ -157,16 +157,16 @@ s32 daObjHatenaSwitch_c::behavior()
                     break;
                 default:
                     if (g_msg_choice_result == 1) {
-                        Message::display_saving(MSG_SAVING);
+                        DialogMessage::display_saving(MSG_SAVING);
                     } else if (g_msg_choice_result == OBJ_HATENA_SWITCH_CHOICE_SKIP) {
                         if (player->has_finished_talking() != 0) {
-                            Message::end_talk();
+                            DialogMessage::end_talk();
                             m_talking_player = 0;
                             m_talking = 0;
                         }
                     } else if (g_msg_box_open == 0) {
                         if (player->has_finished_talking() != 0) {
-                            Message::end_talk();
+                            DialogMessage::end_talk();
                             m_talking_player = 0;
                             m_talking = 0;
                         }
@@ -191,18 +191,18 @@ s32 daObjHatenaSwitch_c::behavior()
                 m_active_mesh_collider = &m_moving_mesh_collider;
                 g_save_block.file.flags1 |= FILE_FLAGS1_QUESTION_SWITCH_PRESSED;
                 {
-                    Vector3 position(m_pos.x, m_pos.y + FX32_CONST(100), m_pos.z);
-                    Particle::System::new_simple(
+                    FxVec3 position(m_pos.x, m_pos.y + FX32_CONST(100), m_pos.z);
+                    ParticleFx::EffectSystem::new_simple(
                             PTCL_HATENA_SWITCH_PRESS_A, position.x, position.y, position.z
                     );
-                    Particle::System::new_simple(
+                    ParticleFx::EffectSystem::new_simple(
                             PTCL_HATENA_SWITCH_PRESS_B, position.x, position.y, position.z
                     );
-                    Particle::System::new_simple(
+                    ParticleFx::EffectSystem::new_simple(
                             PTCL_HATENA_SWITCH_PRESS_C, position.x, position.y, position.z
                     );
                 }
-                Particle::System::new_simple(PTCL_HATENA_SWITCH_PRESS_D, m_pos.x, m_pos.y, m_pos.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_HATENA_SWITCH_PRESS_D, m_pos.x, m_pos.y, m_pos.z);
                 m_talking = 1;
             }
         } else if (pressed == 0) {
@@ -219,7 +219,7 @@ s32 daObjHatenaSwitch_c::behavior()
         } else if (m_anm_model.finished() == 0) {
             m_anm_model.advance();
             if (m_anm_model.finished() != 0)
-                Sound::play_bank3(NCS_SE_SCT_BIGSWITCH, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_BIGSWITCH, m_cam_space_pos);
         }
         update_model_transform();
         update_clsn_transform();
@@ -250,7 +250,7 @@ s32 daObjHatenaSwitch_c::cleanup_resources()
 
 void daObjHatenaSwitch_c::update_model_transform()
 {
-    Vector3 shifted;
+    FxVec3 shifted;
     vec3_asr(&shifted, &m_pos, OBJ_HATENA_SWITCH_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, shifted.x, shifted.y, shifted.z);
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
@@ -276,7 +276,7 @@ s32 daObjHatenaSwitch_c::update_clsn_state()
     }
 
     if (!m_active_mesh_collider->is_enabled())
-        m_active_mesh_collider->Enable(this);
+        m_active_mesh_collider->enable_for(this);
     return 0;
 }
 
@@ -285,7 +285,7 @@ void daObjHatenaSwitch_c::on_ground_pounded(dActor_c& other)
     m_press_timer = 0;
 }
 
-ModelFile g_hatena_switch_model_file(ASSET_HATENA_SWITCH_BMD);
-AnimFile g_hatena_switch_animation_file(ASSET_HATENA_SWITCH_BCA);
-ClsnFile g_hatena_switch_start_collision_file(ASSET_HATENA_SWITCH_START_KCL);
-ClsnFile g_hatena_switch_end_collision_file(ASSET_HATENA_SWITCH_END_KCL);
+ModelFileRef g_hatena_switch_model_file(ASSET_HATENA_SWITCH_BMD);
+AnimationFileRef g_hatena_switch_animation_file(ASSET_HATENA_SWITCH_BCA);
+CollisionFileRef g_hatena_switch_start_collision_file(ASSET_HATENA_SWITCH_START_KCL);
+CollisionFileRef g_hatena_switch_end_collision_file(ASSET_HATENA_SWITCH_END_KCL);

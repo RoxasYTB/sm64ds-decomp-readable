@@ -2,9 +2,9 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx2d/gfx2d.h"
 
-Ov007BgLayer* bg_layer_create(void* screen, int bg, int priority, u16 width, u16 height)
+MenuBgLayer* bg_layer_create(void* screen, int bg, int priority, u16 width, u16 height)
 {
-    Ov007BgLayer* layer = (Ov007BgLayer*)menu_mem_alloc(0, sizeof(Ov007BgLayer));
+    MenuBgLayer* layer = (MenuBgLayer*)menu_mem_alloc(0, sizeof(MenuBgLayer));
     layer->reset();
     layer->screen = screen;
     layer->width = width;
@@ -21,7 +21,7 @@ void bg_layer_free(void* block)
 }
 #pragma long_calls off
 
-void Ov007BgLayer::reset()
+void MenuBgLayer::reset()
 {
     fine_scroll_x = fine_scroll_y = 0;
     scroll_x = scroll_y = 0;

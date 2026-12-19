@@ -14,8 +14,8 @@ enum DAObjEmmLogAssetId {
 #define OBJ_EMM_LOG_BOB_PHASE_STEP DEG(2.8125)
 
 struct DaObjEmmLogCResources {
-    SharedFilePtr* model;
-    SharedFilePtr* collision;
+    SharedFileRef* model;
+    SharedFileRef* collision;
     CLPSBlock* clps;
 };
 
@@ -82,8 +82,8 @@ s32 daObjEmmLog_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_emm_log_model_file(ASSET_EMM_LOG_BMD);
-ClsnFile g_emm_log_collision_file(ASSET_EMM_LOG_KCL);
+ModelFileRef g_emm_log_model_file(ASSET_EMM_LOG_BMD);
+CollisionFileRef g_emm_log_collision_file(ASSET_EMM_LOG_KCL);
 
 extern CLPSBlock s_emm_log_clps_block;
 

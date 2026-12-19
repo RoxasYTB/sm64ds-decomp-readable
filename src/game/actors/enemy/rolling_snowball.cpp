@@ -13,10 +13,10 @@
 
 #define SNOWBALL_POS_SHIFT 3
 
-extern ModelFile g_snow_ball_model_file;
+extern ModelFileRef g_snow_ball_model_file;
 extern DaSnowballStateRec s_snowball_state;
 
-void play_bank3_sound_at_position(unsigned int a0, const Vector3* a1);
+void play_bank3_sound_at_position(unsigned int a0, const FxVec3* a1);
 
 daSnowball_c::~daSnowball_c()
 { }
@@ -60,7 +60,7 @@ void daSnowball_c::handle_contact()
         return;
     flags = md_cc_ac_c.hit_flags;
     if ((flags & snowball_hit_bit_0x_10) || (flags & snowball_hit_bit_0x_40000)) {
-        Particle::System::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
         mark_for_destruction();
         return;
     }
@@ -71,18 +71,18 @@ void daSnowball_c::handle_contact()
             if (player->m_is_vanish != 0)
                 return;
             if (player->m_is_metal == 1) {
-                Particle::System::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
                 mark_for_destruction();
                 return;
             }
             {
-                Vector3 pos;
+                FxVec3 pos;
                 pos.x = m_pos.x;
                 pos.y = m_pos.y;
                 pos.z = m_pos.z;
                 player->hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
                 play_bank3_sound_at_position(SND3_SNOWBALL_BURST, &m_cam_space_pos);
-                Particle::System::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
                 mark_for_destruction();
                 return;
             }
@@ -101,7 +101,7 @@ int daSnowball_c::state0()
     }
     if (this->m_state_timer == 0 || m_with_mesh_clsn.is_on_ground() != 0) {
         play_bank3_sound_at_position(SND3_SNOWBALL_BURST, &this->m_cam_space_pos);
-        Particle::System::new_simple(PTCL_SNOWBALL_BURST, this->m_pos.x, this->m_pos.y, this->m_pos.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_SNOWBALL_BURST, this->m_pos.x, this->m_pos.y, this->m_pos.z);
         mark_for_destruction();
     }
     if (this->m_speed.x != 0 || this->m_speed.z != 0) {
@@ -128,7 +128,7 @@ int daSnowball_c::set_state(DaSnowballStateRec* p)
 
 void daSnowball_c::update_model_matrix()
 {
-    Vector3 v;
+    FxVec3 v;
     vec3_asr(&v, &m_pos, SNOWBALL_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -170,7 +170,7 @@ int daSnowball_c::behavior()
     md_cc_ac_c.clear();
     daPly_c* player = closest_player();
     if (player != 0 && player->m_is_vanish == 0)
-        md_cc_ac_c.Update();
+        md_cc_ac_c.refresh_frame();
     return 1;
 }
 

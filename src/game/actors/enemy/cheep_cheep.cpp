@@ -34,8 +34,8 @@ struct PukuBodyOffset {
     fx32 x, y, z;
 };
 
-extern ModelFile g_pukupuku_model_file;
-extern AnimFile g_pukupuku_swim_animation_file;
+extern ModelFileRef g_pukupuku_model_file;
+extern AnimationFileRef g_pukupuku_swim_animation_file;
 extern PukuStateRow s_pukupuku_swim_state;
 extern PukuStateRow s_pukupuku_pause_state;
 
@@ -49,7 +49,7 @@ int* da_pukupuku_c_class_init(void)
 int daPukupuku_c::init_resources()
 {
     struct BMDFile* bmd;
-    struct Vector3 v;
+    struct FxVec3 v;
 
     bmd = (struct BMDFile*)dExtSimpleModel_c::load_file(g_pukupuku_model_file);
     m_anm_model.set_file(bmd, 1, -1);
@@ -81,7 +81,7 @@ int daPukupuku_c::behavior()
         md_cc_ac_pos_c.clear();
         if (m_eaten_by_yoshi != 0) {
             if (m_spit_out_timer == 0) {
-                md_cc_ac_pos_c.Update();
+                md_cc_ac_pos_c.refresh_frame();
             }
         }
         update_model_matrix();
@@ -104,7 +104,7 @@ int daPukupuku_c::behavior()
     {
         daPly_c* p = closest_player();
         if (p != 0 && p->m_is_vanish == 0) {
-            md_cc_ac_pos_c.Update();
+            md_cc_ac_pos_c.refresh_frame();
         }
     }
     return 1;
@@ -135,7 +135,7 @@ int daPukupuku_c::cleanup_resources()
 
 void daPukupuku_c::update_model_matrix()
 {
-    Vector3 v;
+    FxVec3 v;
     vec3_asr(&v, &m_pos, PUKUPUKU_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -197,7 +197,7 @@ static inline int is_player_actor(dActor_c* actor)
 
 void daPukupuku_c::check_player_hit()
 {
-    Vector3 v;
+    FxVec3 v;
     v.x = s_pukupuku_collider_offset.x;
     v.y = s_pukupuku_collider_offset.y;
     v.z = s_pukupuku_collider_offset.z;
@@ -213,7 +213,7 @@ void daPukupuku_c::check_player_hit()
             if (a->m_is_vanish != 0)
                 return;
             {
-                Vector3 hv;
+                FxVec3 hv;
                 hv.x = m_pos.x;
                 hv.y = m_pos.y;
                 hv.z = m_pos.z;
@@ -228,8 +228,8 @@ enum DaPukupukuCAssetId {
     ASSET_PUKUPUKU_SWIM_BCA = 0x0419
 };
 
-ModelFile g_pukupuku_model_file(ASSET_PUKUPUKU_BMD);
-AnimFile g_pukupuku_swim_animation_file(ASSET_PUKUPUKU_SWIM_BCA);
+ModelFileRef g_pukupuku_model_file(ASSET_PUKUPUKU_BMD);
+AnimationFileRef g_pukupuku_swim_animation_file(ASSET_PUKUPUKU_SWIM_BCA);
 PukuStateRow s_pukupuku_swim_state = { &daPukupuku_c::init_state_swim, &daPukupuku_c::state_swim };
 PukuStateRow s_pukupuku_pause_state = { &daPukupuku_c::init_state_pause, &daPukupuku_c::state_pause };
 

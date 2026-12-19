@@ -36,9 +36,9 @@ void Isd_BeginBusAccess(struct CardBusState* s)
     REG_EXMEMCNT = (v & ISD_EXMEMCNT_KEEP) | ISD_EXMEMCNT_SLOW;
     if (Isd_IsDebuggerFlagSet(1) != 0) {
         s->ready = 1;
-        s->busMirror = ((struct DebuggerBlock*)HW_ISD_RESERVED)->busMirror;
+        s->busMirror = ((struct DebuggerArea*)HW_ISD_RESERVED)->busMirror;
         *(volatile unsigned short*)HW_ISD_BUS_CONTROL = ISD_BUS_CONTROL_ON;
-        ((struct DebuggerBlock*)HW_ISD_RESERVED)->busMirror = ISD_BUS_CONTROL_ON;
+        ((struct DebuggerArea*)HW_ISD_RESERVED)->busMirror = ISD_BUS_CONTROL_ON;
     }
 }
 }
@@ -49,7 +49,7 @@ void Isd_EndBusAccess(struct CardBusState* s)
     volatile unsigned short scratch;
 
     if (Isd_IsDebuggerFlagSet(1) != 0 && s->ready != 0) {
-        ((struct DebuggerBlock*)HW_ISD_RESERVED)->busMirror = s->busMirror;
+        ((struct DebuggerArea*)HW_ISD_RESERVED)->busMirror = s->busMirror;
         *(volatile unsigned short*)HW_ISD_BUS_CONTROL = s->busMirror;
         scratch = *(volatile unsigned short*)HW_ISD_BUS_SETTLE;
         scratch = *(volatile unsigned short*)HW_ISD_BUS_SETTLE;
@@ -59,7 +59,7 @@ void Isd_EndBusAccess(struct CardBusState* s)
 }
 }
 
-namespace cstd {
+namespace CoreLib {
 void __builtin_trap();
 
 void __assert(const char* file, int line, const char* exp, int stop_value)

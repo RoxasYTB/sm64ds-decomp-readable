@@ -3,9 +3,9 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-Ov007StrokePath* stroke_path_create(int representation, int capacity, int flags)
+MenuStrokePath* stroke_path_create(int representation, int capacity, int flags)
 {
-    Ov007StrokePath* path = (Ov007StrokePath*)menu_mem_alloc(0, sizeof(Ov007StrokePath));
+    MenuStrokePath* path = (MenuStrokePath*)menu_mem_alloc(0, sizeof(MenuStrokePath));
     stroke_path_init(path);
     path->representation = representation;
     path->flags = flags;

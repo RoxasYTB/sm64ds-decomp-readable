@@ -48,7 +48,7 @@ s32 daWarpkun_c::behavior()
     }
 
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 

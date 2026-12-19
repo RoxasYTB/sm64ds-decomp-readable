@@ -6,12 +6,12 @@
 
 #ifdef __cplusplus
 
-struct SharedFilePtr;
+struct SharedFileRef;
 struct CLPSBlock;
 
 struct DaObjFloatBoardCResources {
-    SharedFilePtr* model;
-    SharedFilePtr* collision;
+    SharedFileRef* model;
+    SharedFileRef* collision;
     CLPSBlock* clps;
 };
 
@@ -42,7 +42,7 @@ struct daObjFloatBoard_c : dBgActor_c {
 
     int init_resources_from(DaObjFloatBoardCResources* resources);
     void on_stood_on(dActor_c* rider);
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
 
     virtual int init_resources() = 0;
 };

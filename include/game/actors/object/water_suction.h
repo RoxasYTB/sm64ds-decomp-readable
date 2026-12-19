@@ -10,14 +10,14 @@
 struct daWater_Suikomi_c : dEnemyBase_c {
     typedef int (daWater_Suikomi_c::*state_fn)();
 
-    struct State {
+    struct MachineState {
         state_fn m_init;
         state_fn m_main;
     };
 
     dCcAcPos_c md_cc_ac_pos_c;
     dBgCh_Actr m_with_mesh_clsn;
-    State* m_state;
+    MachineState* m_state;
     u8 pad_310[0x4];
     s32 m_unused_param;
 
@@ -32,7 +32,7 @@ struct daWater_Suikomi_c : dEnemyBase_c {
     void check_contact();
     int state0();
     int init_state0();
-    int set_state(State*);
+    int set_state(MachineState*);
     void empty_suikomi_step();
 };
 

@@ -21,13 +21,13 @@ enum DaObjYajirusiCActorId {
 };
 
 struct ArrowSignAssets {
-    SharedFilePtr* model_file;
-    SharedFilePtr* clsn_file;
+    SharedFileRef* model_file;
+    SharedFileRef* clsn_file;
     CLPSBlock* clps;
 };
 
 extern "C" void matrix4_x3_from_rotation_y(void* mtx, int angle);
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 extern "C" ArrowSignAssets s_yajirusi_assets[];
 extern CLPSBlock g_yajirusi_l_clps;
@@ -119,20 +119,20 @@ void daObjYajirusi_c::on_attacked1(dActor_c& other)
 
 void daObjYajirusi_c::kill()
 {
-    Vector3 pos;
-    Vector3 dust_pos;
+    FxVec3 pos;
+    FxVec3 dust_pos;
     fx32 x = m_pos.x;
     fx32 y = m_pos.y + FX32_CONST(40);
     fx32 z = m_pos.z;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Particle::System::new_simple(OBJ_YAJIRUSI_PTCL_BREAK, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(OBJ_YAJIRUSI_PTCL_BREAK, pos.x, pos.y, pos.z);
     dust_pos.x = pos.x;
     dust_pos.y = pos.y;
     dust_pos.z = pos.z;
     disappear_poof_dust_at(dust_pos);
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     mark_for_destruction();
 }
 
@@ -151,10 +151,10 @@ enum DaObjYajirusiCAssetId {
     ASSET_YAJIRUSI_R_KCL = 0x049a
 };
 
-ModelFile g_yajirusi_l_model_file(ASSET_YAJIRUSI_L_BMD);
-ModelFile g_yajirusi_r_model_file(ASSET_YAJIRUSI_R_BMD);
-ClsnFile g_yajirusi_l_collision_file(ASSET_YAJIRUSI_L_KCL);
-ClsnFile g_yajirusi_r_collision_file(ASSET_YAJIRUSI_R_KCL);
+ModelFileRef g_yajirusi_l_model_file(ASSET_YAJIRUSI_L_BMD);
+ModelFileRef g_yajirusi_r_model_file(ASSET_YAJIRUSI_R_BMD);
+CollisionFileRef g_yajirusi_l_collision_file(ASSET_YAJIRUSI_L_KCL);
+CollisionFileRef g_yajirusi_r_collision_file(ASSET_YAJIRUSI_R_KCL);
 ArrowSignAssets s_yajirusi_assets[2] = {
     { &g_yajirusi_l_model_file, &g_yajirusi_l_collision_file, &g_yajirusi_l_clps },
     { &g_yajirusi_r_model_file, &g_yajirusi_r_collision_file, &g_yajirusi_r_clps },

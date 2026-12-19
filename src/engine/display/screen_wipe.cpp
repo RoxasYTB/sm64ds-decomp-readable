@@ -456,7 +456,7 @@ void dWipe_c::build_circle_table()
     for (i = 0; i < WIPE_SCREEN_LINES / 2; i++) {
         if (start <= i) {
             int a = i - WIPE_SCREEN_LINES / 2 + radius;
-            int s = cstd::sqrt((a * (diameter - a)));
+            int s = CoreLib::sqrt((a * (diameter - a)));
             int lo = WIPE_HALF_WIDTH - s;
             int hi = s + WIPE_HALF_WIDTH;
             if (lo < 0)

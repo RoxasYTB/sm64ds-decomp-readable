@@ -117,11 +117,11 @@ enum Ov007MessageWindowState {
 };
 
 u32* g_glyph_sheet;
-Ov007Sprite* g_message_window_frame;
+MenuSprite* g_message_window_frame;
 s32 g_menu_text_column;
 s32 g_menu_text_line;
-Ov007Sprite* g_message_window_fill;
-struct Ov007Camera* g_message_window_camera;
+MenuSprite* g_message_window_fill;
+struct MenuCamera* g_message_window_camera;
 s32 g_menu_text_language;
 u32* g_menu_text_planes[3];
 u16 g_message_window_frame_tiles[650];
@@ -337,7 +337,7 @@ void message_window_layout_frame(void)
     int row;
 
     {
-        Ov007Sprite* frame = g_message_window_frame;
+        MenuSprite* frame = g_message_window_frame;
         w = frame->width >> 3;
         h = frame->height >> 3;
     }
@@ -413,7 +413,7 @@ void message_window_create(int camera, int texture, int language)
         g_message_window_frame->tilemap = g_message_window_frame_tiles;
         *g_message_window_frame->frames = (void*)texture;
     }
-    g_message_window_camera = (struct Ov007Camera*)camera;
+    g_message_window_camera = (struct MenuCamera*)camera;
     g_message_window.kind = 0;
     g_message_window.state = OV007_WINDOW_CLOSED;
     g_message_window.timer = 0;
@@ -501,7 +501,7 @@ void* menu_text_get_source_screen(void)
     return g_menu_text_source_screen;
 }
 
-void menu_text_draw_record_board(int slot, Ov007Settings* settings, int alt)
+void menu_text_draw_record_board(int slot, MenuSettings* settings, int alt)
 {
     volatile int zero;
     int board_line;
@@ -636,7 +636,7 @@ void menu_text_scroll_record_board(int n)
     }
 }
 
-void Ov007BootArgs::draw_sound_and_backlight_text()
+void MenuBootArgs::draw_sound_and_backlight_text()
 {
     int r;
     bg_screen_fill_tile_sequence(g_menu_text_source_screen, MENU_TEXT_SCREEN_ROWS, MENU_TEXT_PALETTE);
@@ -835,8 +835,8 @@ int message_window_get_kind(void)
 
 void message_window_draw(void)
 {
-    g_message_window_fill->Draw();
-    g_message_window_frame->Draw();
+    g_message_window_fill->draw_self();
+    g_message_window_frame->draw_self();
 }
 
 int message_window_is_open(void)

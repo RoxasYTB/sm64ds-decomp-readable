@@ -45,7 +45,7 @@ enum {
 #define MFLAG_OFF_SCREEN 0x8
 
 extern "C" {
-int AngleDiff(int a, int b);
+int angle_delta(int a, int b);
 }
 
 extern signed char g_current_sublevel;
@@ -77,11 +77,11 @@ void daObjFallBlock_c::link_group()
     dActor_c* r = dActor_c::find_with_actor_id(actorID, 0);
     while (r) {
         if (r != this) {
-            Vector3* b = &r->m_pos;
-            Vector3* a = &m_pos;
+            FxVec3* b = &r->m_pos;
+            FxVec3* a = &m_pos;
             int ang = vec3_horz_angle(a, b);
             if (vec3_dist(a, b) < FX32_CONST(150)) {
-                if (AngleDiff(ang, m_angle.y) < DEG(90))
+                if (angle_delta(ang, m_angle.y) < DEG(90))
                     m_next_in_group = (daObjFallBlock_c*)r;
                 else
                     m_prev_in_group = (daObjFallBlock_c*)r;
@@ -130,8 +130,8 @@ void daObjFallBlock_c::reset_motion()
 
 void daObjFallBlock_c::kill()
 {
-    Vector3 pos;
-    Vector3 dust_pos;
+    FxVec3 pos;
+    FxVec3 dust_pos;
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
@@ -140,12 +140,12 @@ void daObjFallBlock_c::kill()
     if (is_actor_id(this, ACTOR_KM2_KUZURE)) {
         id = OBJ_FALL_BLOCK_PTCL_KM2;
     }
-    Particle::System::new_simple(id, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(id, pos.x, pos.y, pos.z);
     dust_pos.x = pos.x;
     dust_pos.y = pos.y;
     dust_pos.z = pos.z;
     poof_dust_at(dust_pos);
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     m_state_timer = OBJ_FALL_BLOCK_KILL_STATE_TIMER_FRAMES;
     m_pos.x = m_rest_pos.x;
     m_pos.y = m_rest_pos.y;
@@ -171,7 +171,7 @@ void daObjFallBlock_c::on_hit_by_mega_char(daPly_c& player)
     m_state_timer = OBJ_FALL_BLOCK_ON_HIT_BY_MEGA_CHAR_STATE_TIMER_FRAMES;
 }
 
-s32 daObjFallBlock_c::cleanup_resources_from(ResourceDescriptor* files)
+s32 daObjFallBlock_c::cleanup_resources_from(ResourceSpec* files)
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
@@ -257,7 +257,7 @@ s32 daObjFallBlock_c::behavior()
         case STATE_SHAKE:
             if (dec_if_above0_short(&m_state_timer) == 0) {
                 m_state++;
-                Sound::play_bank3(NCS_SE_SCT_BRIDGEFALL, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_BRIDGEFALL, m_cam_space_pos);
                 m_state_timer = OBJ_FALL_BLOCK_FALL_FRAMES;
             } else {
                 sinv = FX_SinIdx((u16)m_bob_phase >> 4);
@@ -329,9 +329,9 @@ s32 daObjFallBlock_c::behavior()
     return 1;
 }
 
-s32 daObjFallBlock_c::init_resources_from(ResourceDescriptor* fp)
+s32 daObjFallBlock_c::init_resources_from(ResourceSpec* fp)
 {
-    Vector3 v;
+    FxVec3 v;
     int on;
     int y;
 
@@ -341,7 +341,7 @@ s32 daObjFallBlock_c::init_resources_from(ResourceDescriptor* fp)
     m_mesh_collider.set_file(
             dBgW_Kc::load_file(*fp->collision), m_clsn_mat, OBJ_FALL_BLOCK_CLSN_SCALE, m_angle.y, *fp->clps
     );
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
     v.x = m_pos.x;
     y = m_pos.y;
     v.y = y;
@@ -376,7 +376,7 @@ void daObjFallBlock_c::request_shake(dActor_c* other)
 }
 
 #pragma long_calls on
-void daObjFallBlock_c::StoodOnCallback(dBgW* collider, dActor_c* block, dActor_c* other)
+void daObjFallBlock_c::on_stood_upon(dBgW* collider, dActor_c* block, dActor_c* other)
 {
     static_cast<daObjFallBlock_c*>(block)->request_shake(other);
 }

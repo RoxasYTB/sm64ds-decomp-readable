@@ -12,27 +12,27 @@ enum {
 
 extern const fx32 s_ex_wario_area0_tex_anim_translations[1];
 extern const fx32 s_ex_wario_area0_tex_anim_scales[1];
-extern const BTAMaterialRecord s_ex_wario_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_ex_wario_area0_tex_anim_materials[1];
 extern const u16 s_ex_wario_area0_tex_anim_rotations[362];
 extern u16 s_ex_wario_minimap_tiles[1];
 extern s16 s_ex_wario_minimap_scales[1];
 extern u32 s_ex_wario_star_camera[1];
-extern ObjTable s_ex_wario_area0_obj_table;
-extern ObjTable s_ex_wario_obj_table;
+extern CourseObjectList s_ex_wario_area0_obj_table;
+extern CourseObjectList s_ex_wario_obj_table;
 extern u8 s_ex_wario_fog[8];
-extern ObjSubTable s_ex_wario_area0_obj_sub_tables[1];
-extern Area s_ex_wario_areas[1];
-extern ViewEntry s_ex_wario_views[1];
+extern CourseObjectSubList s_ex_wario_area0_obj_sub_tables[1];
+extern CourseArea s_ex_wario_areas[1];
+extern CourseViewEntry s_ex_wario_views[1];
 extern char s_ex_wario_area0_tex_anim_material_name[14];
-extern StandardEntry s_ex_wario_entrances[1];
+extern CourseObject s_ex_wario_entrances[1];
 extern BTAFile s_ex_wario_area0_tex_anim;
-extern LevelRec s_ex_wario_level_info;
+extern CourseRecord s_ex_wario_level_info;
 extern CLPSBlock s_ewb_ice_a_clps_block;
 extern CLPSBlock s_ewb_ice_b_clps_block;
 extern CLPSBlock s_ex_wario_clps;
 extern CLPSBlock s_ewb_ice_c_clps_block;
-extern ObjSubTable s_ex_wario_obj_sub_tables[6];
-extern StandardEntry s_ex_wario_area0_objects[18];
+extern CourseObjectSubList s_ex_wario_obj_sub_tables[6];
+extern CourseObject s_ex_wario_area0_objects[18];
 
 u16 s_ex_wario_minimap_tiles[1] = { 0x0737 };
 
@@ -44,9 +44,9 @@ const fx32 s_ex_wario_area0_tex_anim_translations[1] = { 0x00000000 };
 
 const fx32 s_ex_wario_area0_tex_anim_scales[1] = { 0x00001000 };
 
-ObjTable s_ex_wario_obj_table = { 0x0006, { 0x00, 0x00 }, &s_ex_wario_obj_sub_tables[0] };
+CourseObjectList s_ex_wario_obj_table = { 0x0006, { 0x00, 0x00 }, &s_ex_wario_obj_sub_tables[0] };
 
-ObjSubTable s_ex_wario_area0_obj_sub_tables[1] = {
+CourseObjectSubList s_ex_wario_area0_obj_sub_tables[1] = {
     { LVL_OBJ_STANDARD, 18, { 0, 0 }, &s_ex_wario_area0_objects[0] },
 };
 
@@ -54,17 +54,17 @@ u8 s_ex_wario_fog[8] = {
     0x01, 0xdd, 0xff, 0xff, 0x10, 0x27, 0xd8, 0xd6,
 };
 
-ObjTable s_ex_wario_area0_obj_table = { 0x0001, { 0x00, 0x00 }, &s_ex_wario_area0_obj_sub_tables[0] };
+CourseObjectList s_ex_wario_area0_obj_table = { 0x0001, { 0x00, 0x00 }, &s_ex_wario_area0_obj_sub_tables[0] };
 
-Area s_ex_wario_areas[1] = {
-    { (struct ObjTable*)&s_ex_wario_area0_obj_table, &s_ex_wario_area0_tex_anim, 0x00, { 0x00, 0x40, 0x06 } }
+CourseArea s_ex_wario_areas[1] = {
+    { (struct CourseObjectList*)&s_ex_wario_area0_obj_table, &s_ex_wario_area0_tex_anim, 0x00, { 0x00, 0x40, 0x06 } }
 };
 
-ViewEntry s_ex_wario_views[1] = { { 0x07, 0xff, 0x0000, 0x0000, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 } };
+CourseViewEntry s_ex_wario_views[1] = { { 0x07, 0xff, 0x0000, 0x0000, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 } };
 
 char s_ex_wario_area0_tex_anim_material_name[] = "mat_zz_nagare";
 
-StandardEntry s_ex_wario_entrances[1]
+CourseObject s_ex_wario_entrances[1]
         = { { 0x0000, 0x0000, 0x0a8c, (s16)0xfbe6, 0x0000, 0x0000, 0x0000, 0x0578 } };
 
 BTAFile s_ex_wario_area0_tex_anim = { 0x0169,
@@ -74,9 +74,9 @@ BTAFile s_ex_wario_area0_tex_anim = { 0x0169,
                                       (fx32*)&s_ex_wario_area0_tex_anim_translations[0],
                                       0x0001,
                                       0,
-                                      (BTAMaterialRecord*)&s_ex_wario_area0_tex_anim_materials[0] };
+                                      (BtaMaterialRecord*)&s_ex_wario_area0_tex_anim_materials[0] };
 
-const BTAMaterialRecord s_ex_wario_area0_tex_anim_materials[1]
+const BtaMaterialRecord s_ex_wario_area0_tex_anim_materials[1]
         = { { 0xffff,
               0x0000,
               (char*)&s_ex_wario_area0_tex_anim_material_name[0],
@@ -86,13 +86,13 @@ const BTAMaterialRecord s_ex_wario_area0_tex_anim_materials[1]
               { 0x0001, 0x0000 },
               { 0x0001, 0x0000 } } };
 
-LevelRec s_ex_wario_level_info = { (struct CLPSBlock*)&s_ex_wario_clps,
-                                   (struct ObjTable*)&s_ex_wario_obj_table,
+CourseRecord s_ex_wario_level_info = { (struct CLPSBlock*)&s_ex_wario_clps,
+                                   (struct CourseObjectList*)&s_ex_wario_obj_table,
                                    ASSET_EX_WARIO_ALL_BMD,
                                    ASSET_EX_WARIO_KCL,
                                    ASSET_EX_WARIO_ICG_BIN,
                                    ASSET_EX_WARIO_ICL_BIN,
-                                   (struct Area*)&s_ex_wario_areas[0],
+                                   (struct CourseArea*)&s_ex_wario_areas[0],
                                    0x01,
                                    0x00,
                                    0x0708,
@@ -128,7 +128,7 @@ CLPSBlock s_ewb_ice_c_clps_block = {
     { { CLPS_W0(0, 4, 7, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-ObjSubTable s_ex_wario_obj_sub_tables[6] = {
+CourseObjectSubList s_ex_wario_obj_sub_tables[6] = {
     { LVL_OBJ_VIEW, 1, { 0, 0 }, &s_ex_wario_views[0] },
     { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_ex_wario_minimap_tiles[0] },
     { LVL_OBJ_ENTRANCE, 1, { 0, 0 }, &s_ex_wario_entrances[0] },
@@ -137,7 +137,7 @@ ObjSubTable s_ex_wario_obj_sub_tables[6] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_ex_wario_star_camera[0] },
 };
 
-StandardEntry s_ex_wario_area0_objects[18] = {
+CourseObject s_ex_wario_area0_objects[18] = {
     { 0x0123, 0x0000, 0x03e8, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0001, 0x0000, 0x02ee, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0002, 0x0000, 0x02ee, 0x0796, 0x0000, 0x0000, 0x0000, 0xffff },

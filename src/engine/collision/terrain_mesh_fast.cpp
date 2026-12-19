@@ -25,7 +25,7 @@
 extern "C" { }
 s16 d_bg_w_kc_get_tri_index(dBgW_Kc* self, KCLTri* tri);
 void clps_get_entry(void* block, int idx, void** out);
-void surface_info_set(SurfaceInfo* info, CLPS clps, Vector3* normal);
+void surface_info_set(SurfaceProps* info, CLPS clps, FxVec3* normal);
 
 #ifdef SM64DS_MOD_OPT
 static inline bool kc_is_near_zero_divisor(int value)
@@ -135,10 +135,10 @@ extern dBgPc g_kc_scratch_pc;
     else if (v < (lo))                                                             \
         (lo) = v;
 
-void dBgW_Kc::get_surface_info(s16 tri_id, SurfaceInfo& res)
+void dBgW_Kc::get_surface_info(s16 tri_id, SurfaceProps& res)
 {
     CLPS* entry;
-    Vector3 normal;
+    FxVec3 normal;
     KCLTri* tri = &kcl_file->tris[tri_id];
 
     get_normal(tri_id, normal);
@@ -146,7 +146,7 @@ void dBgW_Kc::get_surface_info(s16 tri_id, SurfaceInfo& res)
     surface_info_set(&res, *entry, &normal);
 }
 
-void dBgW_Kc::get_normal(s16 tri_id, Vector3& res)
+void dBgW_Kc::get_normal(s16 tri_id, FxVec3& res)
 {
     s16* normal = kcl_file->normals[kcl_file->tris[tri_id].normal_idx];
 
@@ -155,7 +155,7 @@ void dBgW_Kc::get_normal(s16 tri_id, Vector3& res)
     res.z = normal[2] << 2;
 }
 
-void dBgW_Kc::get_triangle_origin(s16 tri_id, Vector3& res)
+void dBgW_Kc::get_triangle_origin(s16 tri_id, FxVec3& res)
 {
     s32* vertex = kcl_file->positions[kcl_file->tris[tri_id].pos_idx];
 
@@ -167,7 +167,7 @@ void dBgW_Kc::get_triangle_origin(s16 tri_id, Vector3& res)
 int dBgW_Kc::detect_clsn(dBgCh_Gnd& ray)
 {
     KCLFile* file = kcl_file;
-    Vector3* pos = &ray.pos;
+    FxVec3* pos = &ray.pos;
     s32 x, z, y;
     KCLTri* found;
     s32 best_y;
@@ -368,7 +368,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     s32 dot1;
     s32 dot2;
     s32 dot3;
-    Vector3s cr;
+    ShortVec3 cr;
     VecFx32 nrm;
     s16* en1;
     s16* en2;
@@ -384,15 +384,15 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     s32 den12;
     s32 den23;
     s32 den31;
-    const Vector3* c;
+    const FxVec3* c;
     s32 rsc;
     s32 raw_x;
     s32 raw_y;
     s32 raw_z;
-    Vector3 sn;
-    Vector3 tp;
-    Vector3 vb;
-    Vector3 vc;
+    FxVec3 sn;
+    FxVec3 tp;
+    FxVec3 vb;
+    FxVec3 vc;
 
     c = &sphere.centre;
     f = kcl_file;
@@ -401,7 +401,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
         raw_y = c->y >> 6;
         raw_z = c->z >> 6;
         s32 rad6 = sphere.radius >> 6;
-        const Vector3* origin = &f->origin;
+        const FxVec3* origin = &f->origin;
 
         s32 d_x = raw_x - origin->x;
         lo_x = (d_x - (rad6 + KC_SEARCH_MARGIN)) >> 6;
@@ -793,15 +793,15 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
     u16* prev_leaf;
     s32 best_dist;
     u32 y, x, z;
-    Vector3 s;
-    Vector3 e, min, max, best;
-    Vector3 d0, d1, delta, scaled, rel;
-    Vector3 hit;
+    FxVec3 s;
+    FxVec3 e, min, max, best;
+    FxVec3 d0, d1, delta, scaled, rel;
+    FxVec3 hit;
 
-    const Vector3* line_start = &ray.start;
-    const Vector3* line_end = &ray.line_end;
+    const FxVec3* line_start = &ray.start;
+    const FxVec3* line_end = &ray.line_end;
     KCLFile* f;
-    const Vector3* origin;
+    const FxVec3* origin;
 
     s.x = line_start->x >> 6;
     s.y = line_start->y >> 6;
@@ -977,7 +977,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
 
                         {
                             dBgPc pc;
-                            Vector3 normal;
+                            FxVec3 normal;
                             tri_idx = d_bg_w_kc_get_tri_index(this, prism);
                             get_surface_info(tri_idx, pc.surface);
                             pc.surface.copy_normal_to(normal);
@@ -1007,7 +1007,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
 
     ray.clsn_dist = best_dist << 6;
     {
-        Vector3 pos;
+        FxVec3 pos;
         pos.x = best.x << 6;
         pos.y = best.y << 6;
         pos.z = best.z << 6;
@@ -1052,7 +1052,7 @@ void dBgW_Kc::clear_depth_by_dir()
     depth_by_dir = false;
 }
 
-void dBgW_Kc::set_depth_dir(const Vector3* v)
+void dBgW_Kc::set_depth_dir(const FxVec3* v)
 {
     depth_dir.x = v->x;
     depth_dir.y = v->y;

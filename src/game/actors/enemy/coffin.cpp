@@ -44,8 +44,8 @@ enum DaObjCasketCState {
     CASKET_STATE_WAIT = 0,
     CASKET_STATE_STAND_UP = 1,
 };
-extern ModelFile g_casket_model_file;
-extern ClsnFile g_casket_collision_file;
+extern ModelFileRef g_casket_model_file;
+extern CollisionFileRef g_casket_collision_file;
 extern CLPSBlock s_casket_clps_block;
 
 daObjCasket_c* da_obj_casket_c_class_init()
@@ -59,8 +59,8 @@ int daObjCasket_c::init_resources()
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
 
-    Vector3 local_offset;
-    Vector3 world_offset;
+    FxVec3 local_offset;
+    FxVec3 world_offset;
     local_offset.x = 0;
     local_offset.y = 0;
     local_offset.z = FX32_CONST(200);
@@ -69,7 +69,7 @@ int daObjCasket_c::init_resources()
     world_offset.z = 0;
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
     MTX_MultVec43(&local_offset, &g_scratch_mtx, &world_offset);
-    Vector3 new_pos;
+    FxVec3 new_pos;
     vec3_add(&new_pos, &m_pos, &world_offset);
     m_pos.x = new_pos.x;
     m_pos.y = new_pos.y;
@@ -140,11 +140,11 @@ void daObjCasket_c::st_wait_init()
 
 void daObjCasket_c::st_wait_main()
 {
-    Vector3 land_local, land_world;
-    Vector3 player_pos;
-    Vector3 reach_local, reach_world;
-    Vector3 quake_pos;
-    Vector3 dust_pos;
+    FxVec3 land_local, land_world;
+    FxVec3 player_pos;
+    FxVec3 reach_local, reach_world;
+    FxVec3 quake_pos;
+    FxVec3 dust_pos;
 
     if (m_angle.x != 0) {
         approach_linear(m_angle_step, -OBJ_CASKET_FALL_ANG_SPEED, OBJ_CASKET_ANG_ACCEL);
@@ -168,9 +168,9 @@ void daObjCasket_c::st_wait_main()
         dust_pos.y = land_world.y;
         dust_pos.z = land_world.z;
         landing_dust_at(dust_pos, true);
-        Sound::play_bank3(NCS_SE_SCT_COFFIN_FALL, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_COFFIN_FALL, m_cam_space_pos);
     } else {
-        Vector3* player_pos_ptr;
+        FxVec3* player_pos_ptr;
         daPly_c* closest = closest_player();
         if (closest == 0)
             return;
@@ -199,7 +199,7 @@ void daObjCasket_c::st_stand_up_init()
 {
     m_angle_step = 0;
     m_state_timer = OBJ_CASKET_ST_STAND_UP_INIT_STATE_TIMER_FRAMES;
-    Sound::play_bank3(NCS_SE_SCT_COFFIN_UP, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_COFFIN_UP, m_cam_space_pos);
 }
 
 void daObjCasket_c::st_stand_up_main()
@@ -218,7 +218,7 @@ void daObjCasket_c::st_stand_up_main()
     if (m_state_timer > OBJ_CASKET_ST_STAND_UP_MAIN_STATE_TIMER_FRAMES_LIMIT)
         return;
     if (m_behavior_timer % 4 == 0)
-        Sound::play_bank3(NCS_SE_SCT_COFFIN_DOWN, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_COFFIN_DOWN, m_cam_space_pos);
     m_angle.z = (m_behavior_timer & 1) * (OBJ_CASKET_SHAKE * 2) - OBJ_CASKET_SHAKE;
 }
 
@@ -230,8 +230,8 @@ void daObjCasket_c::update_model_transform()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_casket_model_file(ASSET_CASKET_BMD);
-ClsnFile g_casket_collision_file(ASSET_CASKET_KCL);
+ModelFileRef g_casket_model_file(ASSET_CASKET_BMD);
+CollisionFileRef g_casket_collision_file(ASSET_CASKET_KCL);
 
 char s_casket_wait_name[8] = "WAIT";
 char s_casket_stand_up_name[8] = "STANDUP";

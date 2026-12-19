@@ -3,7 +3,7 @@
 #include "minigame/minigame_scene_base.h"
 
 struct dScMgTeresa_c : dScMgBase_c {
-    struct SmallBoo {
+    struct HiddenSmallBoo {
         s32 m_x;
         s32 m_y;
         s32 m_speed;
@@ -29,7 +29,7 @@ struct dScMgTeresa_c : dScMgBase_c {
         u8 pad_22[0x2];
     };
 
-    struct Exclaim {
+    struct BooExclaim {
         s32 x;
         s32 y;
         u8 timer;
@@ -38,7 +38,7 @@ struct dScMgTeresa_c : dScMgBase_c {
         u8 pad0b;
     };
 
-    struct VanishPuff {
+    struct BooVanishPuff {
         s32 x;
         s32 y;
         u16 timer;
@@ -49,7 +49,7 @@ struct dScMgTeresa_c : dScMgBase_c {
         u8 pad0f;
     };
 
-    struct FoundNumber {
+    struct BooFoundNumber {
         s32 x;
         s32 y;
         s32 vy;
@@ -60,7 +60,7 @@ struct dScMgTeresa_c : dScMgBase_c {
         u8 state;
     };
 
-    struct Reveal {
+    struct BooReveal {
         s32 x;
         s32 y;
         s32 vx;
@@ -79,7 +79,7 @@ struct dScMgTeresa_c : dScMgBase_c {
         u8 pad1f;
     };
 
-    struct Marker {
+    struct SeekMarker {
         s32 x;
         s32 y;
         u8 active;
@@ -87,7 +87,7 @@ struct dScMgTeresa_c : dScMgBase_c {
         u8 pad0a[0x2];
     };
 
-    struct BigBoo {
+    struct HiddenBigBoo {
         s32 x;
         s32 y;
         s32 x_vel;
@@ -186,18 +186,18 @@ struct dScMgTeresa_c : dScMgBase_c {
     void scene_state_init();
 
     static const int BOO_NUM = 16;
-    SmallBoo m_boos[BOO_NUM];
+    HiddenSmallBoo m_boos[BOO_NUM];
     static const int EXCLAIM_NUM = 16;
-    Exclaim m_exclaims[EXCLAIM_NUM];
+    BooExclaim m_exclaims[EXCLAIM_NUM];
     static const int VANISH_PUFF_NUM = 16;
-    VanishPuff m_vanish_puffs[VANISH_PUFF_NUM];
+    BooVanishPuff m_vanish_puffs[VANISH_PUFF_NUM];
     static const int FOUND_NUMBER_NUM = 16;
-    FoundNumber m_found_numbers[FOUND_NUMBER_NUM];
+    BooFoundNumber m_found_numbers[FOUND_NUMBER_NUM];
 
-    Reveal m_reveal[1];
-    Marker m_marker;
+    BooReveal m_reveal[1];
+    SeekMarker m_marker;
 
-    BigBoo m_big_boo[1];
+    HiddenBigBoo m_big_boo[1];
     s32 m_scene_state;
     s32 m_rub_x;
     s32 m_rub_y;
@@ -236,13 +236,13 @@ struct dScMgTeresa_c : dScMgBase_c {
     u8 m_rub_locked;
 };
 
-typedef char DScMgTeresaCRevealSizeMustBe0x20[sizeof(dScMgTeresa_c::Reveal) == 0x20 ? 1 : -1];
-typedef char DScMgTeresaCBigBooSizeMustBe0x1c[sizeof(dScMgTeresa_c::BigBoo) == 0x1c ? 1 : -1];
-typedef char DScMgTeresaCMarkerSizeMustBe0xc[sizeof(dScMgTeresa_c::Marker) == 0xc ? 1 : -1];
-typedef char DScMgTeresaCExclaimSizeMustBe0xc[sizeof(dScMgTeresa_c::Exclaim) == 0xc ? 1 : -1];
-typedef char DScMgTeresaCVanishPuffSizeMustBe0x10[sizeof(dScMgTeresa_c::VanishPuff) == 0x10 ? 1 : -1];
-typedef char DScMgTeresaCFoundNumberSizeMustBe0x14[sizeof(dScMgTeresa_c::FoundNumber) == 0x14 ? 1 : -1];
-typedef char DScMgTeresaCSmallBooSizeMustBe0x24[sizeof(dScMgTeresa_c::SmallBoo) == 0x24 ? 1 : -1];
+typedef char DScMgTeresaCRevealSizeMustBe0x20[sizeof(dScMgTeresa_c::BooReveal) == 0x20 ? 1 : -1];
+typedef char DScMgTeresaCBigBooSizeMustBe0x1c[sizeof(dScMgTeresa_c::HiddenBigBoo) == 0x1c ? 1 : -1];
+typedef char DScMgTeresaCMarkerSizeMustBe0xc[sizeof(dScMgTeresa_c::SeekMarker) == 0xc ? 1 : -1];
+typedef char DScMgTeresaCExclaimSizeMustBe0xc[sizeof(dScMgTeresa_c::BooExclaim) == 0xc ? 1 : -1];
+typedef char DScMgTeresaCVanishPuffSizeMustBe0x10[sizeof(dScMgTeresa_c::BooVanishPuff) == 0x10 ? 1 : -1];
+typedef char DScMgTeresaCFoundNumberSizeMustBe0x14[sizeof(dScMgTeresa_c::BooFoundNumber) == 0x14 ? 1 : -1];
+typedef char DScMgTeresaCSmallBooSizeMustBe0x24[sizeof(dScMgTeresa_c::HiddenSmallBoo) == 0x24 ? 1 : -1];
 typedef char DScMgTeresaCSizeMustBe0x4c28[sizeof(struct dScMgTeresa_c) == 0x4c28 ? 1 : -1];
 
 #endif

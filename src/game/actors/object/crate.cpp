@@ -70,8 +70,8 @@ enum {
 
 extern u32 g_next_actor_update_mask;
 extern CLPSBlock g_block_s_clps;
-extern ResourceDescriptor s_block_s_resources;
-namespace Particle {
+extern ResourceSpec s_block_s_resources;
+namespace ParticleFx {
 void running_sliding_dust_at(s32, s32, s32);
 }
 int surface_info_test_flag0_x20(int* p);
@@ -93,8 +93,8 @@ struct BlockSStateEntry {
 };
 extern BlockSStateEntry s_block_s_states[];
 
-extern ModelFile g_broken_block_s_model_file;
-extern ClsnFile g_broken_block_s_collision_file;
+extern ModelFileRef g_broken_block_s_model_file;
+extern CollisionFileRef g_broken_block_s_collision_file;
 
 struct BlockSW4 {
     u32 w[4];
@@ -189,7 +189,7 @@ void daObjBlockS_c::update_bouncing()
     d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
     approach_linear(m_horz_speed, 0, OBJ_BLOCK_S_SLIDE_DECEL);
     if (m_with_mesh_clsn.is_on_ground() != 0) {
-        Sound::play_bank3(NCS_SE_SCT_BOX_BOUND, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_BOX_BOUND, m_cam_space_pos);
         dec_if_above0_byte(&m_bounce_count);
         m_speed.y = m_bounce_count * FX32_CONST(10);
         m_horz_speed = m_bounce_count * FX32_CONST(5);
@@ -204,7 +204,7 @@ void daObjBlockS_c::update_bouncing()
         kill();
     }
     md_cc_ac_pos_c1.clear();
-    md_cc_ac_pos_c1.Update();
+    md_cc_ac_pos_c1.refresh_frame();
     update_model_matrix();
     if (m_with_mesh_clsn.is_on_ground() == 0) {
         update_drop_shadow();
@@ -242,7 +242,7 @@ void daObjBlockS_c::update_spit_out()
         kill();
     }
     md_cc_ac_pos_c1.clear();
-    md_cc_ac_pos_c1.Update();
+    md_cc_ac_pos_c1.refresh_frame();
     update_model_matrix();
     if (!m_with_mesh_clsn.is_on_ground()) {
         update_drop_shadow();
@@ -300,7 +300,7 @@ void daObjBlockS_c::update_thrown()
         kill();
     }
     md_cc_ac_pos_c1.clear();
-    md_cc_ac_pos_c1.Update();
+    md_cc_ac_pos_c1.refresh_frame();
     update_model_matrix();
     if (!m_with_mesh_clsn.is_on_ground()) {
         update_drop_shadow();
@@ -408,9 +408,9 @@ void daObjBlockS_c::update_idle()
         kill();
     }
     md_cc_ac_pos_c1.clear();
-    md_cc_ac_pos_c1.Update();
+    md_cc_ac_pos_c1.refresh_frame();
     md_cc_ac_pos_c2.clear();
-    md_cc_ac_pos_c2.Update();
+    md_cc_ac_pos_c2.refresh_frame();
     update_model_matrix();
     if (!m_with_mesh_clsn.is_on_ground()) {
         update_drop_shadow();
@@ -474,7 +474,7 @@ int daObjBlockS_c::is_touching_crusher()
 
 void daObjBlockS_c::reset_to_home()
 {
-    struct Vector3 zero, a1, a2;
+    struct FxVec3 zero, a1, a2;
 
     m_clsn_y_offset_target = 0;
     m_clsn_y_offset = 0;
@@ -492,9 +492,9 @@ void daObjBlockS_c::reset_to_home()
     m_speed.y = 0;
     m_speed.z = 0;
 
-    ((struct Vector3*)(((long long)(int)&zero)))->x = 0;
-    ((struct Vector3*)(((long long)(int)&zero)))->y = 0;
-    ((struct Vector3*)(((long long)(int)&zero)))->z = 0;
+    ((struct FxVec3*)(((long long)(int)&zero)))->x = 0;
+    ((struct FxVec3*)(((long long)(int)&zero)))->y = 0;
+    ((struct FxVec3*)(((long long)(int)&zero)))->z = 0;
 
     a1.x = zero.x;
     a1.y = zero.y;
@@ -513,7 +513,7 @@ void daObjBlockS_c::reset_to_home()
 
 void daObjBlockS_c::spawn_break_coins()
 {
-    Vector3 v;
+    FxVec3 v;
     if (m_coins_paid == 1)
         return;
     v.x = m_pos.x;
@@ -599,7 +599,7 @@ void daObjBlockS_c::handle_hits()
         return;
 
     {
-        struct Vector3 v;
+        struct FxVec3 v;
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
@@ -609,8 +609,8 @@ void daObjBlockS_c::handle_hits()
 
 void daObjBlockS_c::kill()
 {
-    Vector3 vec;
-    Vector3 vec2;
+    FxVec3 vec;
+    FxVec3 vec2;
     int x, y, z;
     spawn_break_coins();
     x = m_pos.x;
@@ -619,12 +619,12 @@ void daObjBlockS_c::kill()
     vec.x = x;
     vec.y = y;
     vec.z = z;
-    Particle::System::new_simple(OBJ_BLOCK_S_BREAK_PTCL, vec.x, vec.y, vec.z);
+    ParticleFx::EffectSystem::new_simple(OBJ_BLOCK_S_BREAK_PTCL, vec.x, vec.y, vec.z);
     vec2.x = vec.x;
     vec2.y = vec.y;
     vec2.z = vec.z;
     disappear_poof_dust_at(vec2);
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     set_state(STATE_BROKEN);
 }
 
@@ -644,7 +644,7 @@ void daObjBlockS_c::handle_wall_hit()
             }
         }
     }
-    if (((BgChEvt*)&m_with_mesh_clsn)->notify_wall_attacked1(this) != 0) {
+    if (((TerrainContactEvent*)&m_with_mesh_clsn)->notify_wall_attacked1(this) != 0) {
         m_wall_cooldown = OBJ_BLOCK_S_HANDLE_WALL_HIT_WALL_COOLDOWN_FRAMES;
         return;
     }
@@ -654,7 +654,7 @@ void daObjBlockS_c::handle_wall_hit()
         kill();
         return;
     }
-    Vector3 v;
+    FxVec3 v;
     m_with_mesh_clsn.get_wall_result()->surface.copy_normal_to(v);
     m_prev_angle.y = reflect_angle(v.x, v.z, m_prev_angle.y);
 }
@@ -667,9 +667,9 @@ int daObjBlockS_c::update_floor_contact()
     int new_ang;
     int hl;
     int i94, iang;
-    Vector3 a1;
-    Vector3 a2;
-    Vector3 sum;
+    FxVec3 a1;
+    FxVec3 a2;
+    FxVec3 sum;
 
     if (m_with_mesh_clsn.is_on_ground() == 0)
         return 0;
@@ -707,7 +707,7 @@ int daObjBlockS_c::update_floor_contact()
 
     fr->surface.copy_normal_to(m_floor_normal);
     n = fr->surface.clps.get_floor_class();
-    ang = cstd::atan2(m_floor_normal.x, m_floor_normal.z);
+    ang = CoreLib::atan2(m_floor_normal.x, m_floor_normal.z);
     hl = slope_get_slide_accel(n);
     slope_get_slide_loss_factor(n);
 
@@ -723,12 +723,12 @@ int daObjBlockS_c::update_floor_contact()
     }
     vec3_mul_scalar_in_place(&a2, vec3_horz_len(&m_floor_normal));
     vec3_add(&sum, &a1, &a2);
-    new_ang = cstd::atan2(sum.x, sum.z);
+    new_ang = CoreLib::atan2(sum.x, sum.z);
     m_horz_speed = vec3_horz_len(&sum);
     if (m_horz_speed > FX32_CONST(100))
         m_horz_speed = FX32_CONST(100);
     m_prev_angle.y = new_ang;
-    AngleDiff(m_prev_angle.y, m_angle.y);
+    angle_delta(m_prev_angle.y, m_angle.y);
 
     {
         s32 m0 = FX_MUL(m_floor_normal.x, m_speed.x);
@@ -751,7 +751,7 @@ int daObjBlockS_c::update_floor_contact()
                 if (sd < 0)
                     sd = -sd;
                 if (m_speed.y > FX32_CONST(10))
-                    Sound::play_bank3(NCS_SE_SCT_BOX_BOUND, m_cam_space_pos);
+                    Audio::play_bank3(NCS_SE_SCT_BOX_BOUND, m_cam_space_pos);
                 if (m_speed.y > sd)
                     m_speed.y = sd;
             }
@@ -760,8 +760,8 @@ int daObjBlockS_c::update_floor_contact()
 
     if (approach_linear(m_horz_speed, 0, FX32_CONST(0.5)) == 0 && m_clsn_y_offset_target != 0xa0
         && m_horz_speed > FX32_CONST(10)) {
-        Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
-        m_slide_sound_handle = Sound::play_long(
+        ParticleFx::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+        m_slide_sound_handle = Audio::play_long(
                 m_slide_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, m_cam_space_pos, 0
         );
     }
@@ -777,7 +777,7 @@ int daObjBlockS_c::update_floor_contact()
 
 void daObjBlockS_c::update_drop_shadow()
 {
-    struct Vector3 v;
+    struct FxVec3 v;
     int r5;
     int r4;
 
@@ -808,7 +808,7 @@ void daObjBlockS_c::update_drop_shadow()
 
 void daObjBlockS_c::update_mesh_collider()
 {
-    Vector3 pos = m_pos;
+    FxVec3 pos = m_pos;
     pos.y -= m_clsn_y_offset;
     m_clsn_mat = m_model.mat4x3;
     m_clsn_mat.t.x = pos.x;
@@ -858,7 +858,7 @@ void daObjBlockS_c::update_model_matrix()
                     OBJ_BLOCK_S_CARRY_MIN_STEP
             );
             {
-                Matrix4x3* carry = update_carry(*m_holding_player, m_carry_offset);
+                Mat4x3* carry = update_carry(*m_holding_player, m_carry_offset);
                 m_model.mat4x3 = *carry;
             }
             m_flags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
@@ -866,7 +866,7 @@ void daObjBlockS_c::update_model_matrix()
         }
     }
     {
-        Vector3 pos = m_pos;
+        FxVec3 pos = m_pos;
         pos.y -= m_clsn_y_offset;
         matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
         m_model.mat4x3.t.x = pos.x >> 3;
@@ -883,7 +883,7 @@ void daObjBlockS_c::update_model_matrix()
 
 int daObjBlockS_c::cleanup_resources()
 {
-    ResourceDescriptor* res;
+    ResourceSpec* res;
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     res = 0;
@@ -910,10 +910,10 @@ int daObjBlockS_c::render()
 
 int daObjBlockS_c::behavior()
 {
-    struct Vector3 v;
-    struct Vector3 vec;
-    struct Vector3 t;
-    struct Vector3 vec2;
+    struct FxVec3 v;
+    struct FxVec3 vec;
+    struct FxVec3 t;
+    struct FxVec3 vec2;
     int b1, b2;
     int x, y, z;
 
@@ -936,8 +936,8 @@ int daObjBlockS_c::behavior()
         v.y = y;
         v.z = z;
         if (dec_if_above0_byte(&m_break_timer)) {
-            m_particle_handle1 = Particle::System::New(m_particle_handle1, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
-            m_particle_handle2 = Particle::System::new_clean_particle(
+            m_particle_handle1 = ParticleFx::EffectSystem::New(m_particle_handle1, PTCL_DEATH_A, v.x, v.y, v.z, 0, 0);
+            m_particle_handle2 = ParticleFx::EffectSystem::new_clean_particle(
                     m_particle_handle2, PTCL_DEATH_B, v.x, v.y, v.z, 0
             );
         } else {
@@ -973,7 +973,7 @@ int daObjBlockS_c::behavior()
 
 int daObjBlockS_c::init_resources()
 {
-    ResourceDescriptor* res = 0;
+    ResourceSpec* res = 0;
     if (actorID == ACTOR_BLOCK_S)
         res = &s_block_s_resources;
     if (res == 0)
@@ -1039,10 +1039,10 @@ daObjBlockS_c* da_obj_block_s_c_class_init()
     return new daObjBlockS_c();
 }
 
-ModelFile g_broken_block_s_model_file(ASSET_BROKEN_BLOCK_S_BMD);
-ClsnFile g_broken_block_s_collision_file(ASSET_BROKEN_BLOCK_S_KCL);
+ModelFileRef g_broken_block_s_model_file(ASSET_BROKEN_BLOCK_S_BMD);
+CollisionFileRef g_broken_block_s_collision_file(ASSET_BROKEN_BLOCK_S_KCL);
 
-ResourceDescriptor s_block_s_resources = {
+ResourceSpec s_block_s_resources = {
     &g_broken_block_s_model_file,
     &g_broken_block_s_collision_file,
     &g_block_s_clps,

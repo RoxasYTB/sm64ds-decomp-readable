@@ -67,12 +67,12 @@ typedef struct {
     PMF enter, m_run;
 } scuttlebug_state_row;
 
-extern "C" int AngleDiff(int a, int b);
+extern "C" int angle_delta(int a, int b);
 
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
-ModelFile g_spider_model_file(ASSET_SPIDER_BMD);
-AnimFile g_spider_walk_animation_file(ASSET_SPIDER_WALK_BCA);
+ModelFileRef g_spider_model_file(ASSET_SPIDER_BMD);
+AnimationFileRef g_spider_walk_animation_file(ASSET_SPIDER_WALK_BCA);
 
 PMF s_spd_states[18] = {
     &daSpd_c::st_wait_init,   &daSpd_c::st_wait_main,         &daSpd_c::st_drop_init,
@@ -241,9 +241,9 @@ int daSpd_c::st_drop_main()
     update_pos(&md_cc_ac_c);
     d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
     if (m_with_mesh_clsn.just_hit_ground()) {
-        Vector3 v = m_pos;
+        FxVec3 v = m_pos;
         v.y += FX32_CONST(40);
-        Particle::System::new_simple(PTCL_LANDING_DUST, v.x, v.y, v.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_LANDING_DUST, v.x, v.y, v.z);
         m_speed.y = m_speed.y * -SPD_DROP_BOUNCE_PERCENT / SPD_PERCENT;
     } else if (m_with_mesh_clsn.is_on_ground()) {
         m_speed.y = 0;
@@ -256,7 +256,7 @@ int daSpd_c::st_drop_main()
     }
     check_interactions();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -289,7 +289,7 @@ int daSpd_c::st_walk_main()
     update_clsn_stop_at_ledge(&m_with_mesh_clsn);
     check_interactions();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -322,7 +322,7 @@ int daSpd_c::st_leap_main()
     update_clsn_stop_at_ledge(&m_with_mesh_clsn);
     check_interactions();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     if (m_with_mesh_clsn.is_on_ground() != 0) {
         unsigned int t = (unsigned int)(m_anm_model.curr_frame << 4) >> 0x10;
         if ((t <= SPD_STEP_WINDOW) || (t >= SPD_LEAP_FOOT_B && t <= SPD_LEAP_FOOT_B + SPD_STEP_WINDOW)
@@ -358,7 +358,7 @@ int daSpd_c::st_recoil_main()
     update_clsn_stop_at_ledge(&m_with_mesh_clsn);
     check_interactions();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -386,7 +386,7 @@ int daSpd_c::st_return_main()
     update_clsn_stop_at_ledge(&m_with_mesh_clsn);
     check_interactions();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     unsigned short v = (unsigned short)(m_anm_model.curr_frame >> 0xc);
     if (v == 0 || v == SPD_FOOT_FRAME_B || v == SPD_FOOT_FRAME_C || v == SPD_FOOT_FRAME_D)
         play_bank3_sound_at(NCS_SE_SCT_KMO_WALK, &m_cam_space_pos);
@@ -439,7 +439,7 @@ int daSpd_c::st_spit_init()
     m_pos.x += FX_MUL(FX_SinIdx((u16)m_angle.y >> 4), FX32_CONST(90));
     m_pos.y += FX32_CONST(80);
     m_pos.z += FX_MUL(FX_CosIdx((u16)m_angle.y >> 4), FX32_CONST(90));
-    Vector3 v(m_eating_player->m_pos.x, m_eating_player->m_pos.y + FX32_CONST(80), m_eating_player->m_pos.z);
+    FxVec3 v(m_eating_player->m_pos.x, m_eating_player->m_pos.y + FX32_CONST(80), m_eating_player->m_pos.z);
     detect_raycast_clsn(v, m_pos, 1);
     m_eating_player = 0;
     m_with_mesh_clsn.set_lim_mov_flag();
@@ -470,13 +470,13 @@ int daSpd_c::st_spit_main()
     update_pos(&md_cc_ac_c);
     check_interactions();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
 int daSpd_c::st_knocked_away_init()
 {
-    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
     m_horz_speed = FX32_CONST(10);
     m_speed.y = FX32_CONST(40);
@@ -484,9 +484,9 @@ int daSpd_c::st_knocked_away_init()
     m_anm_model.set_anim((BCAFile*)g_spider_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_CONST(4);
     int y_offset1 = on_aimed_at_with_egg();
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y + y_offset1, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y + y_offset1, m_pos.z);
     int y_offset2 = on_aimed_at_with_egg();
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, m_pos.x, m_pos.y + y_offset2, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_B, m_pos.x, m_pos.y + y_offset2, m_pos.z);
     m_state = STATE_KNOCKED_AWAY;
     return 1;
 }
@@ -534,7 +534,7 @@ void daSpd_c::update_model_and_shadow()
 
 void daSpd_c::kill_with_coins()
 {
-    Vector3 v;
+    FxVec3 v;
     v.x = m_pos.x;
     v.y = m_pos.y;
     v.z = m_pos.z;
@@ -555,7 +555,7 @@ void daSpd_c::check_interactions()
     int b;
 
     if (find_egg(md_cc_ac_c) != 0) {
-        Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
         kill_with_coins();
         return;
     }
@@ -581,7 +581,7 @@ void daSpd_c::check_interactions()
 
     if ((md_cc_ac_c.hit_flags & SPD_HIT_MASK) || hitPlayer->is_on_shell() != 0
         || hitPlayer->m_is_metal != 0) {
-        Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
         kill_with_coins();
         return;
     }
@@ -595,7 +595,7 @@ void daSpd_c::check_interactions()
     }
 
     if (jumped_on_by_player(md_cc_ac_c, *hitPlayer) != 0) {
-        hitPlayer->Bounce(FX32_CONST(40));
+        hitPlayer->bounce_off(FX32_CONST(40));
         kill_with_coins();
         return;
     }
@@ -604,7 +604,7 @@ void daSpd_c::check_interactions()
         return;
 
     {
-        Vector3 v;
+        FxVec3 v;
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
@@ -618,7 +618,7 @@ void daSpd_c::update_clsn_stop_at_ledge(dBgCh_Actr* w)
     d_bg_ch_actr_update_discrete_no_lava_veneer(w);
     if (w->is_on_ground()) {
         dBgCh_Gnd rc;
-        Vector3 pos(m_pos.x, m_pos.y + FX32_CONST(30), m_pos.z);
+        FxVec3 pos(m_pos.x, m_pos.y + FX32_CONST(30), m_pos.z);
         rc.set_obj_and_pos(pos, this);
         if (!rc.detect_clsn() || rc.clsn_y < m_pos.y - FX32_CONST(50)) {
             m_horz_speed = 0;
@@ -626,7 +626,7 @@ void daSpd_c::update_clsn_stop_at_ledge(dBgCh_Actr* w)
             m_pos.y = m_prev_pos.y;
             m_pos.z = m_prev_pos.z;
         } else {
-            Vector3 normal;
+            FxVec3 normal;
             w->get_floor_result()->surface.copy_normal_to(normal);
             if (normal.y != 0) {
                 m_speed.y
@@ -636,7 +636,7 @@ void daSpd_c::update_clsn_stop_at_ledge(dBgCh_Actr* w)
         }
     }
     if (w->is_on_wall()) {
-        Vector3 wall_normal;
+        FxVec3 wall_normal;
         w->get_wall_result()->surface.copy_normal_to(wall_normal);
     }
 }
@@ -655,7 +655,7 @@ void daSpd_c::try_leap_at_player()
     if (d > FX32_CONST(1500))
         return;
     ang = vec3_horz_angle(&m_pos, &p->m_pos);
-    if (AngleDiff(ang, m_angle.y) > DEG(1.65))
+    if (angle_delta(ang, m_angle.y) > DEG(1.65))
         return;
     m_leap_dist = d;
     m_leap_angle = ang;

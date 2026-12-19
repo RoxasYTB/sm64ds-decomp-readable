@@ -2,7 +2,7 @@
 #include "engine/math/calc.h"
 #include "menu/doodle/doodle.h"
 
-void link_connect(Ov007Link* link, Ov007Follower* from, Ov007Follower* to)
+void link_connect(MenuLink* link, MenuFollower* from, MenuFollower* to)
 {
     link->from = from;
     link->to = to;

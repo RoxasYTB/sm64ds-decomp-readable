@@ -9,17 +9,17 @@ dBgCh_Gnd::dBgCh_Gnd()
 dBgCh_Gnd::~dBgCh_Gnd()
 { }
 
-void dBgCh_Gnd::set_clsn_pos(const Vector3& pos)
+void dBgCh_Gnd::set_clsn_pos(const FxVec3& pos)
 {
     this->pos = pos;
 }
 
-void dBgCh_Gnd::get_clsn_pos(Vector3& res)
+void dBgCh_Gnd::get_clsn_pos(FxVec3& res)
 {
     res = pos;
 }
 
-void dBgCh_Gnd::set_obj_and_pos(const Vector3& pos, dActor_c* actor)
+void dBgCh_Gnd::set_obj_and_pos(const FxVec3& pos, dActor_c* actor)
 {
     set_clsn_pos(pos);
     set_actor(actor);

@@ -33,11 +33,11 @@ enum DaObjSmLiftCActorId {
 extern CLPSBlock s_obj_sm_lift_clps;
 
 extern "C" {
-int AngleDiff(int, int);
+int angle_delta(int, int);
 }
 
-extern ModelFile g_sm_lift_model_file;
-extern ClsnFile g_sm_lift_collision_file;
+extern ModelFileRef g_sm_lift_model_file;
+extern CollisionFileRef g_sm_lift_collision_file;
 
 #pragma defer_codegen off
 
@@ -53,7 +53,7 @@ void daObjSm_Lift_c::on_hit_by_mega_char(daPly_c& player)
 
 void daObjSm_Lift_c::update_model_transform()
 {
-    Vector3 t;
+    FxVec3 t;
     vec3_asr(&t, &m_pos, OBJ_SM_LIFT_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, t.x, t.y, t.z);
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
@@ -80,7 +80,7 @@ s32 daObjSm_Lift_c::render()
 
 int daObjSm_Lift_c::behavior()
 {
-    Vector3 node_a, node_b, diff, scaled;
+    FxVec3 node_a, node_b, diff, scaled;
     s16 target;
     dActor_c* other;
 
@@ -92,11 +92,11 @@ int daObjSm_Lift_c::behavior()
 
     other = m_touching_player;
     if (other != 0) {
-        Vector3* other_pos = &other->m_pos;
+        FxVec3* other_pos = &other->m_pos;
         int dist = vec3_horz_dist(&m_pos, other_pos);
         target = (s16)(FX_MUL(dist,
                               FX_CosIdx(
-                                      (u16)(s16)AngleDiff(vec3_horz_angle(&m_pos, other_pos), m_angle.y) >> 4
+                                      (u16)(s16)angle_delta(vec3_horz_angle(&m_pos, other_pos), m_angle.y) >> 4
                               ))
                        / 256);
     } else {
@@ -115,9 +115,9 @@ int daObjSm_Lift_c::behavior()
         int reached;
 
         m_sound_id
-                = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_LIFTROLLER, m_cam_space_pos, 0);
+                = Audio::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_LIFTROLLER, m_cam_space_pos, 0);
 
-        PathPtr path;
+        PathRef path;
         path.from_id(mPathId);
 
         {
@@ -158,7 +158,7 @@ int daObjSm_Lift_c::behavior()
         if (reached) {
             m_node_index += m_node_step;
             if (m_node_index < 0) {
-                if (path.Loops() != 0) {
+                if (path.is_looping() != 0) {
                     m_node_index = m_node_count - 1;
                 } else {
                     m_pause_timer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
@@ -168,7 +168,7 @@ int daObjSm_Lift_c::behavior()
                 }
             }
             if (m_node_index >= m_node_count) {
-                if (path.Loops() != 0) {
+                if (path.is_looping() != 0) {
                     m_node_index = 0;
                 } else {
                     m_pause_timer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
@@ -203,15 +203,15 @@ s32 daObjSm_Lift_c::init_resources()
     KCLFile* kf = dBgW_Kc::load_file(g_sm_lift_collision_file);
     m_mesh_collider.set_file(kf, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *(CLPSBlock*)&s_obj_sm_lift_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
     m_pause_timer = OBJ_SM_LIFT_INIT_RESOURCES_PAUSE_TIMER_FRAMES;
     m_base_pos.x = m_pos.x;
     m_base_pos.y = m_pos.y;
     m_base_pos.z = m_pos.z;
     m_angle.y -= DEG(90);
-    PathPtr p;
+    PathRef p;
     p.from_id(mPathId);
-    m_node_count = p.NumNodes();
+    m_node_count = p.count_points();
     m_node_step = 1;
     m_node_index += m_node_step;
     m_touching_player = 0;
@@ -225,7 +225,7 @@ void daObjSm_Lift_c::handle_player_contact(dActor_c* other)
         m_touching_player = other;
 }
 
-void daObjSm_Lift_c::StoodOnCallback(dBgW* collider, dActor_c* self, dActor_c* other)
+void daObjSm_Lift_c::on_stood_upon(dBgW* collider, dActor_c* self, dActor_c* other)
 {
     static_cast<daObjSm_Lift_c*>(self)->handle_player_contact(other);
 }
@@ -235,5 +235,5 @@ daObjSm_Lift_c* da_obj_sm_lift_c_class_init(void)
     return new daObjSm_Lift_c;
 }
 
-ModelFile g_sm_lift_model_file(ASSET_SM_LIFT_BMD);
-ClsnFile g_sm_lift_collision_file(ASSET_SM_LIFT_KCL);
+ModelFileRef g_sm_lift_model_file(ASSET_SM_LIFT_BMD);
+CollisionFileRef g_sm_lift_collision_file(ASSET_SM_LIFT_KCL);

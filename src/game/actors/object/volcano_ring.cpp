@@ -26,14 +26,14 @@ enum DaObjFlRingCActorId {
 };
 
 struct DaObjFlRingCFiles {
-    SharedFilePtr* m_model_file;
-    SharedFilePtr* m_clsn_file;
+    SharedFileRef* m_model_file;
+    SharedFileRef* m_clsn_file;
     CLPSBlock* m_clps;
 };
 
 extern DaObjFlRingCFiles s_fl_ring_files;
-extern ModelFile g_fl_ring_model_file;
-extern ClsnFile g_fl_ring_collision_file;
+extern ModelFileRef g_fl_ring_model_file;
+extern CollisionFileRef g_fl_ring_collision_file;
 
 extern "C" { }
 
@@ -49,7 +49,7 @@ daObjFl_Ring_c* da_obj_fl_ring_c_class_init(void)
 
 #pragma push
 #pragma long_calls on
-void daObjFl_Ring_c::StoodOnCallback(dBgW* collider, daObjFl_Ring_c* self, dActor_c* other)
+void daObjFl_Ring_c::on_stood_upon(dBgW* collider, daObjFl_Ring_c* self, dActor_c* other)
 {
     self->on_stood_on(other);
 }
@@ -71,7 +71,7 @@ s32 daObjFl_Ring_c::init_resources()
     m_mesh_collider.set_file(k, m_clsn_mat, OBJ_FL_RING_CLSN_SCALE, m_angle.y, *s_fl_ring_files.m_clps);
 
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
-    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback((::on_stood_upon)on_stood_upon);
 
     m_prev_angle.z = -DEG(1.40625);
     if (m_angle.z != 0)
@@ -99,7 +99,7 @@ s32 daObjFl_Ring_c::behavior()
                 break;
             m_cooldown = OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES;
             m_state = 1;
-            Sound::play_bank3(NCS_SE_SCT_VOLCANO, m_cam_space_pos);
+            Audio::play_bank3(NCS_SE_SCT_VOLCANO, m_cam_space_pos);
             break;
 
         case 1:
@@ -129,7 +129,7 @@ s32 daObjFl_Ring_c::behavior()
                 v[2] = m_pos.z;
                 v[1] = m_pos.y + FX32_CONST(500);
                 s = (daObj_volcanoCannon_c*)dActor_c::spawn(
-                        ACTOR_OBJ_VOLCANO_CANNON, 0, *(Vector3*)v, 0, m_area_id, -1
+                        ACTOR_OBJ_VOLCANO_CANNON, 0, *(FxVec3*)v, 0, m_area_id, -1
                 );
                 s->m_spawner = this;
                 s->m_kill_pos_y = m_pos.y;
@@ -168,8 +168,8 @@ s32 daObjFl_Ring_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_fl_ring_model_file(ASSET_FL_RING_BMD);
-ClsnFile g_fl_ring_collision_file(ASSET_FL_RING_KCL);
+ModelFileRef g_fl_ring_model_file(ASSET_FL_RING_BMD);
+CollisionFileRef g_fl_ring_collision_file(ASSET_FL_RING_KCL);
 
 extern "C" SpawnInfo<daObjFl_Ring_c> g_profile_fl_ring = {
     da_obj_fl_ring_c_class_init, 71, 279, 0x00000002, 0x00000000, 0x00780000, 0x02000000, 0x00000000

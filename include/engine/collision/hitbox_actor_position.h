@@ -5,16 +5,16 @@
 #include "engine/collision/hitbox_actor.h"
 
 struct dCcAcPos_c : dCcAc_c {
-    Vector3 pos;
+    FxVec3 pos;
 
     virtual ~dCcAcPos_c();
-    virtual Vector3& get_pos();
+    virtual FxVec3& get_pos();
     virtual u32 get_owner_id();
 
     dCcAcPos_c();
 
-    void init(dActor_c* actor, const Vector3& offset, fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
-    void set_pos_relative_to_actor(const Vector3& offset);
+    void init(dActor_c* actor, const FxVec3& offset, fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
+    void set_pos_relative_to_actor(const FxVec3& offset);
 };
 
 typedef char DCcAcPosCSizeMustBe0x40[sizeof(dCcAcPos_c) == 0x40 ? 1 : -1];

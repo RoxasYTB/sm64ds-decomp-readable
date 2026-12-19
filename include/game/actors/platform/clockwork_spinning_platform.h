@@ -11,7 +11,7 @@ struct daObjCtMecha11_c : dBgActor_c {
     u16 m_rand_frames;
     s32 m_floor_pos_y;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 
     virtual ~daObjCtMecha11_c();
 

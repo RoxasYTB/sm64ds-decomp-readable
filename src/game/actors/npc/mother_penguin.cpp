@@ -68,17 +68,17 @@ enum {
     HIT_TOUCH = 0x8000000
 };
 
-typedef daPgMthr_c::State PgMthrState;
+typedef daPgMthr_c::MachineState PgMthrState;
 extern "C" {
-extern int AngleDiff(int a, int b);
-extern AnimFile g_penguin_walk_animation_file;
-extern TexSeqFile g_penguin_angry_texture_sequence_file;
-extern TexSeqFile g_penguin_wait1_texture_sequence_file;
-extern AnimFile g_penguin_wait1_animation_file;
+extern int angle_delta(int a, int b);
+extern AnimationFileRef g_penguin_walk_animation_file;
+extern TexPatternFileRef g_penguin_angry_texture_sequence_file;
+extern TexPatternFileRef g_penguin_wait1_texture_sequence_file;
+extern AnimationFileRef g_penguin_wait1_animation_file;
 extern PgMthrState s_pg_mthr_states[3];
-extern ModelFile g_pg_mthr_penguin_model_file;
-extern SharedFilePtr* s_pg_mthr_tex_pat_files[2];
-extern SharedFilePtr* s_pg_mthr_anim_files[2];
+extern ModelFileRef g_pg_mthr_penguin_model_file;
+extern SharedFileRef* s_pg_mthr_tex_pat_files[2];
+extern SharedFileRef* s_pg_mthr_anim_files[2];
 }
 
 daPgMthr_c* da_pg_mthr_c_class_init()
@@ -93,7 +93,7 @@ int daPgMthr_c::init_resources()
     for (int i = 0; i < PG_MTHR_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::load_file(*s_pg_mthr_anim_files[i]);
     for (int i = 0; i < PG_MTHR_NUM_TEX_PAT_FILES; i++) {
-        SharedFilePtr* t = s_pg_mthr_tex_pat_files[i];
+        SharedFileRef* t = s_pg_mthr_tex_pat_files[i];
         dExtAnmTexPat_c::load_file(*t);
         dExtAnmTexPat_c::prepare(*(BMDFile*)g_pg_mthr_penguin_model_file.file_ptr, *(BTPFile*)t->file_ptr);
     }
@@ -113,7 +113,7 @@ int daPgMthr_c::init_resources()
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
     m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
-    Vector3 pos;
+    FxVec3 pos;
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
@@ -136,7 +136,7 @@ int daPgMthr_c::behavior()
     m_anm_model.dExtFrameCtrl_c::advance();
     m_texture_sequence.advance();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     m_anm_model.update_verts();
     update_model_and_shadow();
     return 1;
@@ -144,7 +144,7 @@ int daPgMthr_c::behavior()
 
 int daPgMthr_c::render()
 {
-    m_texture_sequence.Update(m_anm_model.data);
+    m_texture_sequence.refresh_frame(m_anm_model.data);
     m_anm_model.dExtSimpleModel_c::render(0);
     return 1;
 }
@@ -250,7 +250,7 @@ int daPgMthr_c::state_talk_update()
                         &g_scratch_mtx, 0, FX32_CONST(768), -FX32_CONST(1152)
                 );
                 {
-                    Vector3 mouth;
+                    FxVec3 mouth;
                     mouth.x = g_scratch_mtx.t.x;
                     mouth.y = g_scratch_mtx.t.y;
                     mouth.z = g_scratch_mtx.t.z;
@@ -335,7 +335,7 @@ void daPgMthr_c::update_model_and_shadow()
             m_shadow_model, m_anm_model.mat4x3, FX32_CONST(320), FX32_CONST(80), PG_MTHR_SHADOW_ALPHA
     );
     if (m_look_ang_x != 0 || m_look_ang_y != 0) {
-        Matrix4x3* bone = &m_anm_model.data.transforms[LOOK_BONE];
+        Mat4x3* bone = &m_anm_model.data.transforms[LOOK_BONE];
         g_scratch_mtx = *bone;
         matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_look_ang_y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_look_ang_x);
@@ -347,7 +347,7 @@ void daPgMthr_c::update_floor_and_walls(dBgCh_Actr* w)
 {
     d_bg_ch_actr_update_discrete_no_lava_veneer(w);
     if (w->is_on_ground() != 0) {
-        Vector3 n;
+        FxVec3 n;
         dBgPi* floor = w->get_floor_result();
         floor->surface.copy_normal_to(n);
         if (n.y != 0) {
@@ -357,7 +357,7 @@ void daPgMthr_c::update_floor_and_walls(dBgCh_Actr* w)
     }
     if (w->is_on_wall() != 0) {
         dBgPi wall(*w->get_wall_result());
-        Vector3 wn;
+        FxVec3 wn;
         wall.surface.copy_normal_to(wn);
     }
 }
@@ -398,9 +398,9 @@ void daPgMthr_c::turn_head_toward(char* b)
     fx32 dist;
     s16 horz_angle;
     s16 delta, vert;
-    Vector3 look_target;
-    Vector3 node_pos;
-    Matrix4x3* bone;
+    FxVec3 look_target;
+    FxVec3 node_pos;
+    Mat4x3* bone;
     fx32 tx, ty, tz;
 
     if (b == 0)
@@ -410,7 +410,7 @@ void daPgMthr_c::turn_head_toward(char* b)
     dist = vec3_horz_dist(&m_pos, &who->m_pos);
     horz_angle = vec3_horz_angle(&m_pos, &who->m_pos);
 
-    if (dist < LOOK_RANGE && AngleDiff(horz_angle, m_angle.y) < DEG(28.125)) {
+    if (dist < LOOK_RANGE && angle_delta(horz_angle, m_angle.y) < DEG(28.125)) {
         tz = who->m_pos.z;
         ty = who->m_pos.y + FX32_CONST(1600);
         tx = who->m_pos.x;
@@ -472,11 +472,11 @@ daPly_c* daPgMthr_c::find_new_toucher()
     return new_toucher;
 }
 
-ModelFile g_pg_mthr_penguin_model_file(ASSET_PENGUIN_BMD);
-AnimFile g_penguin_wait1_animation_file(ASSET_PENGUIN_WAIT1_BCA);
-AnimFile g_penguin_walk_animation_file(ASSET_PENGUIN_WALK_BCA);
-TexSeqFile g_penguin_angry_texture_sequence_file(ASSET_PENGUIN_ANGRY_BTP);
-TexSeqFile g_penguin_wait1_texture_sequence_file(ASSET_PENGUIN_WAIT1_BTP);
+ModelFileRef g_pg_mthr_penguin_model_file(ASSET_PENGUIN_BMD);
+AnimationFileRef g_penguin_wait1_animation_file(ASSET_PENGUIN_WAIT1_BCA);
+AnimationFileRef g_penguin_walk_animation_file(ASSET_PENGUIN_WALK_BCA);
+TexPatternFileRef g_penguin_angry_texture_sequence_file(ASSET_PENGUIN_ANGRY_BTP);
+TexPatternFileRef g_penguin_wait1_texture_sequence_file(ASSET_PENGUIN_WAIT1_BTP);
 
 PgMthrState s_pg_mthr_states[3] = {
     { &daPgMthr_c::state_stand_enter, &daPgMthr_c::state_stand_update },

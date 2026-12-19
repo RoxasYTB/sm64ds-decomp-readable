@@ -3,7 +3,7 @@
 #include "menu/doodle/doodle.h"
 
 int stroke_path_accepts_point(
-        Ov007StrokePath* path, const VecFx32* point, const VecFx32* last, int min_len, int max_len
+        MenuStrokePath* path, const VecFx32* point, const VecFx32* last, int min_len, int max_len
 )
 {
     fx32 dist;

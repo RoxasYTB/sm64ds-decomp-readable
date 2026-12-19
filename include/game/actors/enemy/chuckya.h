@@ -18,9 +18,9 @@ struct daHolhei_c : dEnemyBase_c {
     HolheiState* m_state;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mtx;
-    Vector3 m_home_pos;
-    Vector3 m_chase_pos;
+    Mat4x3 m_shadow_mtx;
+    FxVec3 m_home_pos;
+    FxVec3 m_chase_pos;
 
     s32 m_prev_pos_x;
     s32 m_prev_pos_y;
@@ -38,9 +38,9 @@ struct daHolhei_c : dEnemyBase_c {
 
     daPly_c* m_held;
 
-    Matrix4x3 m_hold_mtx;
+    Mat4x3 m_hold_mtx;
 
-    Vector3 m_carry_offs;
+    FxVec3 m_carry_offs;
 
     virtual ~daHolhei_c()
     { }

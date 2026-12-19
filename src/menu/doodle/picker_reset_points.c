@@ -3,14 +3,14 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/doodle/doodle.h"
 
-void picker_reset_points(Ov007Picker* picker)
+void picker_reset_points(MenuPicker* picker)
 {
     int i;
     for (i = 0; i < picker->group_count; i++) {
         int j;
         for (j = 0; j < picker->groups[i]->point_count; j++) {
-            Ov007Camera* camera = picker->camera;
-            Ov007StrokePath* group = picker->groups[i];
+            MenuCamera* camera = picker->camera;
+            MenuStrokePath* group = picker->groups[i];
             camera_unproject(
                     camera,
                     group->x_coords[j],

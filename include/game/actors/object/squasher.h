@@ -9,7 +9,7 @@ struct daObjFm_Battan_c : dBgActor_c {
     u16 m_state_timer;
     u8 m_state;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 
     virtual ~daObjFm_Battan_c()
     { }

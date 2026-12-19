@@ -8,8 +8,8 @@ enum DAMcFlagAssetId {
 #include "engine/math/matrix_stack.h"
 #include "game/actor/spawn_params.h"
 
-extern ModelFile g_mc_flag_model_file;
-extern AnimFile g_mc_flag_wait_animation_file;
+extern ModelFileRef g_mc_flag_model_file;
+extern AnimationFileRef g_mc_flag_wait_animation_file;
 
 daMcFlag_c* da_mc_flag_c_class_init()
 {
@@ -46,8 +46,8 @@ s32 daMcFlag_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_mc_flag_model_file(ASSET_MC_FLAG_BMD);
-AnimFile g_mc_flag_wait_animation_file(ASSET_MC_FLAG_WAIT_BCA);
+ModelFileRef g_mc_flag_model_file(ASSET_MC_FLAG_BMD);
+AnimationFileRef g_mc_flag_wait_animation_file(ASSET_MC_FLAG_WAIT_BCA);
 
 extern "C" {
 u32 s_mc_flag_bss_tail[2];

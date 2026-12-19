@@ -6,7 +6,7 @@ void bta_bind_to_model(struct BMDFile* model, BTAFile* file)
 {
     int i;
     for (i = 0; i < file->num_material_records; i++) {
-        BTAMaterialRecord* rec = &file->material_records[i];
+        BtaMaterialRecord* rec = &file->material_records[i];
         rec->material_id = bmd_find_material(model, rec->name);
     }
 }

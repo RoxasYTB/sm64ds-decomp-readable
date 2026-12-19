@@ -34,7 +34,7 @@ struct daKrpa_c : dActor_c {
     dExtShadowModel_c m_shadow_model;
     dCcAcPos_c md_cc_ac_pos_c;
     dBgCh_Actr m_with_mesh_clsn;
-    Matrix4x3 m_matrix;
+    Mat4x3 m_matrix;
     DaKrpaFrameController m_frame_controller;
     DaKrpaState* m_state_methods;
     s32 m_state_index;

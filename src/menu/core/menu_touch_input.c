@@ -4,14 +4,14 @@
 #include "menu/core/menu_memory.h"
 #include "menu/core/menu_touch_input.h"
 
-Ov007Touch* touch_create(void)
+MenuTouch* touch_create(void)
 {
-    Ov007Touch* t = (Ov007Touch*)menu_mem_alloc(g_touch_heap_name, sizeof(Ov007Touch));
+    MenuTouch* t = (MenuTouch*)menu_mem_alloc(g_touch_heap_name, sizeof(MenuTouch));
     touch_reset(t);
     return t;
 }
 
-void touch_reset(Ov007Touch* t)
+void touch_reset(MenuTouch* t)
 {
     t->held_frames = 0;
     t->released_frames = 0;
@@ -31,7 +31,7 @@ void touch_destroy(void* p)
     menu_mem_free(p);
 }
 
-void touch_update(Ov007Touch* a, TPData* b)
+void touch_update(MenuTouch* a, TPData* b)
 {
     a->prev = a->cur;
     a->cur = a->raw;
@@ -50,7 +50,7 @@ void touch_update(Ov007Touch* a, TPData* b)
 
     if (a->flags & 1) {
         if (a->cur.touch == 0)
-            a->flags = ((const Ov007Touch*)a)->flags & ~1;
+            a->flags = ((const MenuTouch*)a)->flags & ~1;
         else
             a->cur.touch = 0;
     }

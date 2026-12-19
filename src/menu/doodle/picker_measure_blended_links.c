@@ -5,7 +5,7 @@
 #include "menu/doodle/picker.h"
 #include "nitro/fx/fx_vector.h"
 
-void picker_measure_blended_links(Ov007Picker* self, int group_index, int weight)
+void picker_measure_blended_links(MenuPicker* self, int group_index, int weight)
 {
     int i;
     int inverse_weight;
@@ -47,7 +47,7 @@ void picker_measure_blended_links(Ov007Picker* self, int group_index, int weight
         point.z = self->group_point_copies[group_index][i].z;
 
         if (i > 0) {
-            Ov007Link* link = self->point_lists[group_index]->links[i - 1];
+            MenuLink* link = self->point_lists[group_index]->links[i - 1];
             VEC_Subtract(&previous, &point, &link->dir);
             link->length = VEC_Mag(&link->dir);
         }

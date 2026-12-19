@@ -7,12 +7,12 @@
 #define CONTROLLER_MODE_TOUCH     1
 #define CONTROLLER_MODE_DUAL_HAND 2
 
-typedef struct PadData {
+typedef struct PadSample {
     u16 held;
     u16 pressed;
-} PadData;
+} PadSample;
 
-typedef struct ControllerInput {
+typedef struct PadInputState {
     s16 dx;
     s16 dy;
     u16 held;
@@ -29,9 +29,9 @@ typedef struct ControllerInput {
     u8 pad_15;
     u8 mode;
     u8 pad_17;
-} ControllerInput;
+} PadInputState;
 
-typedef char ControllerInputSizeMustBe0x18[sizeof(ControllerInput) == 0x18 ? 1 : -1];
+typedef char ControllerInputSizeMustBe0x18[sizeof(PadInputState) == 0x18 ? 1 : -1];
 
 #define PLAYER_INPUT_ATTACK      0x0001
 #define PLAYER_INPUT_JUMP        0x0002

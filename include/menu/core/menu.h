@@ -38,7 +38,7 @@ extern const unsigned char* g_yoshi_drawing2_stroke_xs[32];
 extern const unsigned char* g_yoshi_drawing2_stroke_ys[32];
 extern const unsigned char* g_yoshi_drawing3_stroke_xs[32];
 extern const unsigned char* g_yoshi_drawing3_stroke_ys[32];
-extern Ov007PickerScene* s_picker_scene;
+extern MenuPickerScene* s_picker_scene;
 extern VecFx32 g_scene_light0_sources[];
 extern VecFx32 g_title_light1_source;
 extern char g_toon_palettes[];
@@ -53,7 +53,7 @@ extern u8 s_settings_row_palettes[];
 void display_upload(void);
 void work_create(void);
 void menu_state_free(void* state);
-void menu_state_update(Ov007MenuState* state);
+void menu_state_update(MenuMenuState* state);
 void menu_choose(int choice);
 void menu_fade_toon_palette(short palette, int frames);
 void menu_init_vram_allocators(int phase);
@@ -87,6 +87,6 @@ void menu_init3_d_engine(void);
 void menu_load_sub_obj_chars(int idx);
 void menu_stamp_data_magic(void);
 void menu_update_screens(void);
-void display_draw_oam(Ov007Display* d);
+void display_draw_oam(MenuDisplay* d);
 
 #endif

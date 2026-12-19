@@ -6,21 +6,21 @@
 #include "game/actor/terrain_actor.h"
 #include "engine/model/model_shadow.h"
 
-struct VariantWords {
+struct PlatformVariant {
     s32 v[3];
 };
 
 struct daObjRotateUpdownLift_c : dBgActor_c {
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
     s32 m_sound_handle;
     s32 m_ground_y;
     s16 m_spawn_angle_x;
     s16 m_spawn_angle_y;
     s16 m_spawn_angle_z;
     u8 pad_386[0x2];
-    Vector3 m_base_pos;
+    FxVec3 m_base_pos;
     u8 m_waypoint_index;
     u8 m_variant;
     u8 pad_396[0x2];

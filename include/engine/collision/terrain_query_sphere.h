@@ -17,10 +17,10 @@ struct dActor_c;
 struct Vector316;
 
 struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
-    Vector3 disp;
+    FxVec3 disp;
 
-    Vector3 m_push_out_min;
-    Vector3 m_push_out_max;
+    FxVec3 m_push_out_min;
+    FxVec3 m_push_out_max;
 
     u8 flags;
     u8 pad_071[0x3];
@@ -31,7 +31,7 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
     s32 m_wall_reject_half_extent;
     u8 pad_0f0[0xc];
 
-    Vector3 m_floor_normal;
+    FxVec3 m_floor_normal;
 
     s32 m_max_normal_y;
     Vector316* m_motion_ang_ptr;
@@ -41,7 +41,7 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
     dBgCh_SphCrr();
 
     void set_floor_result(const dBgPi& result);
-    void set_obj_and_sphere(const Vector3& pos, fx32 radius, dActor_c* actor);
+    void set_obj_and_sphere(const FxVec3& pos, fx32 radius, dActor_c* actor);
     int detect_clsn();
 
     dBgPi* get_floor_result();
@@ -52,16 +52,16 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
 
     void reset_displacement();
     void expand_push_out_bounds(s32 min_x, s32 min_y, s32 min_z, s32 max_x, s32 max_y, s32 max_z);
-    void get_push_out_bounds(Vector3* out_min, Vector3* out_max);
+    void get_push_out_bounds(FxVec3* out_min, FxVec3* out_max);
     void update_displacement();
 
     void set_floor_normal(const s32* normal);
     void set_floor_collider(int i, int clsn_id, dActor_c* owner, dBgW* collider);
-    void record_floor_hit(int tri_id, SurfaceInfo* src);
+    void record_floor_hit(int tri_id, SurfaceProps* src);
     void set_wall_collider(int i, int clsn_id, dActor_c* owner, dBgW* collider);
-    void record_wall_hit(int tri_id, SurfaceInfo* src);
+    void record_wall_hit(int tri_id, SurfaceProps* src);
     void set_under_collider(int i, int clsn_id, dActor_c* owner, dBgW* collider);
-    void record_under_hit(int tri_id, SurfaceInfo* src);
+    void record_under_hit(int tri_id, SurfaceProps* src);
 
     void set_query_flags(u8 flags_);
     void reset_query();

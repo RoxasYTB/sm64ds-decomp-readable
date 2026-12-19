@@ -4,14 +4,14 @@
 #include "menu/core/menu.h"
 #include "menu/core/menu_transitions.h"
 
-void Ov007Display::destroy()
+void MenuDisplay::destroy()
 {
-    Ov007Transition** transitions;
-    Ov007CharRecord** characters;
-    Ov007Palette** palettes;
-    Ov007SpriteBank** sprite_banks;
-    Ov007OamNode** oam_nodes;
-    Ov007BgLayer** bg_layers;
+    MenuTransition** transitions;
+    MenuCharRecord** characters;
+    MenuPalette** palettes;
+    MenuSpriteBank** sprite_banks;
+    MenuOamNode** oam_nodes;
+    MenuBgLayer** bg_layers;
     int i;
 
     menu_mem_free(oam_main);

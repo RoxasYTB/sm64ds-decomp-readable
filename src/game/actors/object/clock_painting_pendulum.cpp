@@ -13,7 +13,7 @@ enum DAObjClockHurikoAssetId {
 #define OBJ_CLOCK_HURIKO_TICK_SPEED 0x10
 
 extern signed char g_next_sublevel;
-extern ModelFile g_c2_huriko_model_file;
+extern ModelFileRef g_c2_huriko_model_file;
 
 daObjClockHuriko_c* da_obj_clock_huriko_c_class_init()
 {
@@ -40,7 +40,7 @@ s32 daObjClockHuriko_c::behavior()
         m_angle.z += m_ang_speed;
         s16 speed = m_ang_speed;
         if (speed == OBJ_CLOCK_HURIKO_TICK_SPEED || speed == -OBJ_CLOCK_HURIKO_TICK_SPEED) {
-            Sound::play_bank3(NCS_SE_SCT_FURIKO_S, m_cam_space_pos);
+            Audio::play_bank3(NCS_SE_SCT_FURIKO_S, m_cam_space_pos);
         }
     }
     update_model_transform();
@@ -68,7 +68,7 @@ s32 daObjClockHuriko_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_c2_huriko_model_file(ASSET_C2_HURIKO_BMD);
+ModelFileRef g_c2_huriko_model_file(ASSET_C2_HURIKO_BMD);
 
 extern "C" SpawnInfo<daObjClockHuriko_c> g_profile_clock_huriko = {
     da_obj_clock_huriko_c_class_init, 294, 164, 0x00000006, 0x00064000, 0x000fa000, 0x00c80000, 0x00640000

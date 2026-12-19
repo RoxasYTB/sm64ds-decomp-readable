@@ -12,7 +12,7 @@
 
 struct daBrq_c : dActor_c {
     typedef s32 (daBrq_c::*state_fn)();
-    struct State {
+    struct MachineState {
         state_fn enter;
         state_fn update;
     };
@@ -25,10 +25,10 @@ struct daBrq_c : dActor_c {
     dCcAcPos_c md_cc_ac_pos_c;
     dBgCh_Actr m_with_mesh_clsn;
 
-    Matrix4x3 m_mat4_x3;
-    Vector3 m_orbit_center;
-    Vector3 m_cylinder_offset;
-    State* m_state_handlers;
+    Mat4x3 m_mat4_x3;
+    FxVec3 m_orbit_center;
+    FxVec3 m_cylinder_offset;
+    MachineState* m_state_handlers;
     s32 m_state;
     s32 m_turn_speed;
     u32 m_sound_handle;
@@ -59,7 +59,7 @@ struct daBrq_c : dActor_c {
     void update_model_transform();
 };
 
-typedef char DaBrqCStateSizeMustBe0x10[sizeof(daBrq_c::State) == 0x10 ? 1 : -1];
+typedef char DaBrqCStateSizeMustBe0x10[sizeof(daBrq_c::MachineState) == 0x10 ? 1 : -1];
 typedef char DaBrqCSizeMustBe0x434[sizeof(daBrq_c) == 0x434 ? 1 : -1];
 
 #endif

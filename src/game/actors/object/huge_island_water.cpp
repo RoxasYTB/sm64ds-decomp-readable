@@ -18,8 +18,8 @@ enum DAObjTdWaterAssetId {
 
 struct KCLFile;
 
-extern ModelFile g_td_obj_water_model_file;
-extern ClsnFile g_td_obj_water_collision_file;
+extern ModelFileRef g_td_obj_water_model_file;
+extern CollisionFileRef g_td_obj_water_collision_file;
 
 extern BTAFile s_obj_td_water_tex_anim;
 extern CLPSBlock s_obj_td_water_clps;
@@ -43,7 +43,7 @@ s32 daObjTdWater_c::init_resources()
 
     KCLFile* kcl = dBgW_Kc::load_file(g_td_obj_water_collision_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_td_water_clps);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
 
     return Event::get_bit(OBJ_TD_WATER_DRAIN_EVENT_BIT) == 0;
 }
@@ -60,7 +60,7 @@ s32 daObjTdWater_c::behavior()
 
 s32 daObjTdWater_c::render()
 {
-    m_texture_transformer.Update(m_model.data);
+    m_texture_transformer.refresh_frame(m_model.data);
     m_model.render(0);
     return 1;
 }
@@ -75,8 +75,8 @@ s32 daObjTdWater_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_td_obj_water_model_file(ASSET_TD_OBJ_WATER_BMD);
-ClsnFile g_td_obj_water_collision_file(ASSET_TD_OBJ_WATER_KCL);
+ModelFileRef g_td_obj_water_model_file(ASSET_TD_OBJ_WATER_BMD);
+CollisionFileRef g_td_obj_water_collision_file(ASSET_TD_OBJ_WATER_KCL);
 
 extern "C" {
 u32 s_td_water_bss_tail[1];

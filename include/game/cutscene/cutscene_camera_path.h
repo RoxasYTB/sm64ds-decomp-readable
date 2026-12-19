@@ -3,9 +3,9 @@
 
 #include "base_types.h"
 
-struct Vector3;
+struct FxVec3;
 
-struct CutsceneSplinePoint {
+struct CameraSplinePoint {
     s8 index;
     u8 speed;
     s16 x;
@@ -13,11 +13,11 @@ struct CutsceneSplinePoint {
     s16 z;
 };
 
-struct CutsceneSpline {
+struct CameraSpline {
     u8 num_points;
-    CutsceneSplinePoint* points;
+    CameraSplinePoint* points;
 };
 
-int move_point_along_spline(Vector3*, s16*, s32*, CutsceneSpline*);
+int move_point_along_spline(FxVec3*, s16*, s32*, CameraSpline*);
 
 #endif

@@ -18,11 +18,11 @@ dBgW_KcMbg::dBgW_KcMbg()
 dBgW_KcMbg::~dBgW_KcMbg()
 { }
 
-void dBgW_KcMbg::set_file(KCLFile* file, const Matrix4x3& mtx, fx32 scale, s16 ang_y, CLPSBlock& clps)
+void dBgW_KcMbg::set_file(KCLFile* file, const Mat4x3& mtx, fx32 scale, s16 ang_y, CLPSBlock& clps)
 {
     struct Scratch {
-        Mtx43 rotation;
-        Mtx43 scaled;
+        MtxFx43Raw rotation;
+        MtxFx43Raw scaled;
         VecFx32 up;
     } scratch;
     dBgW_Kc::set_file(file, clps);
@@ -37,21 +37,21 @@ void dBgW_KcMbg::set_file(KCLFile* file, const Matrix4x3& mtx, fx32 scale, s16 a
     pos.y = mtx.t.y;
     pos.z = mtx.t.z;
     velocity.x = velocity.y = velocity.z = 0;
-    scratch.rotation = *(Mtx43*)&mat;
+    scratch.rotation = *(MtxFx43Raw*)&mat;
     scratch.rotation.r[3].x = 0;
     scratch.rotation.r[3].y = 0;
     scratch.rotation.r[3].z = 0;
-    *(Mtx43*)&inv_rot_mat = scratch.rotation;
+    *(MtxFx43Raw*)&inv_rot_mat = scratch.rotation;
     MTX_Inverse43(&inv_rot_mat, &inv_rot_mat);
     inv_scale = FX_Inv(scale);
     g_scratch_mtx = mtx;
     matrix4_x3_apply_in_place_to_scale(&g_scratch_mtx, this->scale, this->scale, this->scale);
-    scratch.scaled = *(Mtx43*)&g_scratch_mtx;
+    scratch.scaled = *(MtxFx43Raw*)&g_scratch_mtx;
     new_scaled_mat = g_scratch_mtx;
-    *(Mtx43*)&inv_scaled_mat = scratch.scaled;
+    *(MtxFx43Raw*)&inv_scaled_mat = scratch.scaled;
     MTX_Inverse43(&inv_scaled_mat, &inv_scaled_mat);
     prev_inv_scaled_mat = inv_scaled_mat;
-    *(Mtx43*)&scaled_mat = scratch.scaled;
+    *(MtxFx43Raw*)&scaled_mat = scratch.scaled;
     scratch.up.x = 0;
     scratch.up.y = FX32_ONE;
     scratch.up.z = 0;
@@ -62,7 +62,7 @@ void dBgW_KcMbg::set_file(KCLFile* file, const Matrix4x3& mtx, fx32 scale, s16 a
 void dBgW_KcMbg::virtual08()
 { }
 
-void dBgW_KcMbg::transform(const Matrix4x3& mtx, s16 angle)
+void dBgW_KcMbg::transform(const Mat4x3& mtx, s16 angle)
 {
     inv_mat = mat;
     MTX_Inverse43(&inv_mat, &inv_mat);
@@ -80,7 +80,7 @@ void dBgW_KcMbg::transform(const Matrix4x3& mtx, s16 angle)
     pos.y = mtx.t.y;
     pos.z = mtx.t.z;
 
-    Matrix4x3 rotation = mat;
+    Mat4x3 rotation = mat;
     rotation.t.x = 0;
     rotation.t.y = 0;
     rotation.t.z = 0;
@@ -96,7 +96,7 @@ void dBgW_KcMbg::transform(const Matrix4x3& mtx, s16 angle)
     inv_scaled_mat = new_scaled_mat;
     MTX_Inverse43(&inv_scaled_mat, &inv_scaled_mat);
 
-    Vector3 up;
+    FxVec3 up;
     up.x = 0;
     up.y = FX32_ONE;
     up.z = 0;
@@ -105,13 +105,13 @@ void dBgW_KcMbg::transform(const Matrix4x3& mtx, s16 angle)
     if (!filter_by_move_dir)
         return;
 
-    Vector3 move_dir;
+    FxVec3 move_dir;
     get_velocity(move_dir);
     move_dir.y = 0;
     if (VEC_Mag(&move_dir) != 0) {
         set_depth_by_dir();
         VEC_Normalize(&move_dir, &move_dir);
-        Vector3 local_dir;
+        FxVec3 local_dir;
         world_to_local_direction(move_dir, local_dir);
         set_depth_dir(&local_dir);
         set_depth_dir_min_dot(FX32_CONST(0.9));
@@ -121,48 +121,48 @@ void dBgW_KcMbg::transform(const Matrix4x3& mtx, s16 angle)
     }
 }
 
-void dBgW_KcMbg::get_normal(s16 tri_id, Vector3& res)
+void dBgW_KcMbg::get_normal(s16 tri_id, FxVec3& res)
 {
     KCLFile* mesh = kcl_file;
     u16 normal_index = mesh->tris[tri_id].normal_idx;
     s16* packed_normal = mesh->normals[normal_index];
-    Vector3 normal;
+    FxVec3 normal;
     normal.x = packed_normal[0] << 2;
     normal.y = packed_normal[1] << 2;
     normal.z = packed_normal[2] << 2;
     local_to_world_direction(normal, res);
 }
 
-void dBgW_KcMbg::get_triangle_origin(s16 tri_id, Vector3& res)
+void dBgW_KcMbg::get_triangle_origin(s16 tri_id, FxVec3& res)
 {
     KCLFile* mesh = kcl_file;
     u16 position_index = mesh->tris[tri_id].pos_idx;
     s32* packed_position = mesh->positions[position_index];
-    Vector3 local_origin;
+    FxVec3 local_origin;
     local_origin.x = packed_position[0] << 6;
     local_origin.y = packed_position[1] << 6;
     local_origin.z = packed_position[2] << 6;
     local_to_world_position(local_origin, res);
 }
 
-void dBgW_KcMbg::world_to_local_position(const Vector3& position, Vector3& result)
+void dBgW_KcMbg::world_to_local_position(const FxVec3& position, FxVec3& result)
 {
     MTX_MultVec43(&position, &inv_scaled_mat, &result);
 }
 
-void dBgW_KcMbg::local_to_world_position(const Vector3& position, Vector3& result)
+void dBgW_KcMbg::local_to_world_position(const FxVec3& position, FxVec3& result)
 {
     MTX_MultVec43(&position, &new_scaled_mat, &result);
 }
 
-void dBgW_KcMbg::world_to_local_direction(const VecFx32& direction, Vector3& result)
+void dBgW_KcMbg::world_to_local_direction(const VecFx32& direction, FxVec3& result)
 {
     MTX_MultVec43(&direction, &inv_rot_mat, &result);
 }
 
-void dBgW_KcMbg::local_to_world_direction(const Vector3& direction, Vector3& result)
+void dBgW_KcMbg::local_to_world_direction(const FxVec3& direction, FxVec3& result)
 {
-    Matrix4x3 rotation;
+    Mat4x3 rotation;
     rotation = mat;
     rotation.t.x = 0;
     rotation.t.y = 0;
@@ -172,11 +172,11 @@ void dBgW_KcMbg::local_to_world_direction(const Vector3& direction, Vector3& res
 
 int dBgW_KcMbg::detect_clsn(dBgCh_Gnd& ray)
 {
-    Vector3 local_start;
-    Vector3 probe_pos;
-    Vector3 local_end;
-    Vector3 line_end;
-    Vector3 world_pos;
+    FxVec3 local_start;
+    FxVec3 probe_pos;
+    FxVec3 local_end;
+    FxVec3 line_end;
+    FxVec3 world_pos;
 
     ray.get_clsn_pos(probe_pos);
     line_end = probe_pos;
@@ -206,9 +206,9 @@ int dBgW_KcMbg::detect_clsn(dBgCh_Gnd& ray)
 
 int dBgW_KcMbg::detect_clsn(dBgCh_SphCrr& sphere)
 {
-    Vector3 local_centre;
-    Vector3 local_min, local_max;
-    Vector3 scaled_min, scaled_max;
+    FxVec3 local_centre;
+    FxVec3 local_min, local_max;
+    FxVec3 scaled_min, scaled_max;
     dBgCh_SphCrr local_sphere;
     int hit;
 
@@ -256,9 +256,9 @@ int dBgW_KcMbg::detect_clsn(dBgCh_SphCrr& sphere)
 
 int dBgW_KcMbg::detect_clsn(dBgCh_Lin& ray)
 {
-    Vector3 start;
-    Vector3 end;
-    Vector3 world_pos;
+    FxVec3 start;
+    FxVec3 end;
+    FxVec3 world_pos;
 
     world_to_local_position(ray.start, start);
     world_to_local_position(ray.line_end, end);
@@ -281,9 +281,9 @@ int dBgW_KcMbg::detect_clsn(dBgCh_Lin& ray)
     return hit;
 }
 
-int dBgW_KcMbg::transform_pos(const Vector3& local_centre, Vector3& res)
+int dBgW_KcMbg::transform_pos(const FxVec3& local_centre, FxVec3& res)
 {
-    Vector3 local_pos;
+    FxVec3 local_pos;
     MTX_MultVec43(&local_centre, &inv_mat, &local_pos);
     MTX_MultVec43(&local_pos, &mat, &res);
     return 1;
@@ -294,7 +294,7 @@ s16 dBgW_KcMbg::get_angular_vel_y()
     return ang_vel_y;
 }
 
-void dBgW_KcMbg::get_velocity(Vector3& res)
+void dBgW_KcMbg::get_velocity(FxVec3& res)
 {
     res.x = velocity.x;
     res.y = velocity.y;

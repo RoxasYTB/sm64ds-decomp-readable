@@ -12,7 +12,7 @@ struct daObjAbuku_c : dActor_c {
     s16 m_life_timer;
     s32 m_particle;
 
-    void Pop();
+    void pop_bubble();
     int is_near_water_surface();
 
     virtual s32 init_resources();

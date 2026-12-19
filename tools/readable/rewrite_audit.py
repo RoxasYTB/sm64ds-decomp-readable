@@ -41,6 +41,20 @@ RUNTIME = re.compile(
     r"^(_|__|mem|str|sprintf|vsnprintf|snprintf|printf|abs|labs|sqrt|sin|cos|atan|atan2|fabs|"
     r"frexp|ldexp|copysign|floor|ceil|fmod|exp|log|pow|qsort|bsearch|rand|srand|malloc|free|"
     r"strtol|atoi|isdigit|isspace|toupper|tolower|scalbn|modf|nan|abort|exit|tan|asin|acos)")
+SDK_TYPE = re.compile(
+    r"^(OS|OSi|GX|GXS|FS|FSi|WM|WMi|MB|MBi|WBT|WFS|WFSi|PM|PMi|TP|TPi|PXI|CARD|CARDi|CTRDG|CTRDGi|CP|MI|MIi|"
+    r"NVRAM|SND|SNDi|NNS|NNSi|RTC|SPI|DGT|MATH)[A-Z]|^(Vec|Mtx)Fx\d")
+BASIC_TYPES = set("u8 u16 u32 u64 s8 s16 s32 s64 vu8 vu16 vu32 vu64 vs8 vs16 vs32 vs64 f32 f64 fx16 fx32 fx64 fx64c "
+                  "size_t intptr_t uintptr_t ptrdiff_t wchar_t va_list FILE BOOL decform".split())
+STANDARD = set("fflush raise wcstombs wctomb sqrt atan2 terminate abort exit".split())
+TOOLCHAIN = {
+    "BuildInfo": "dsd rom looks it up by name",
+    "AutoloadCallback": "dsd rom looks it up by name",
+    "NitroMain": "the SDK crt0 calls it",
+    "NitroStartUp": "the SDK crt0 calls it",
+    "NitroStaticInit": "the SDK crt0 calls it",
+}
+OPERATORS = re.compile(r"^_Z(nw|na|dl|da)[jmPv]")
 TRIVIAL = re.compile(r"^[{}();,\s]*$|^(else|break;|return;|continue;|default:|do|#endif|#else|"
                      r"public:|private:|protected:|\}\s*while.*|\};?|#pragma once)$")
 
@@ -148,7 +162,9 @@ def ident_parts(name):
         return [name.split("$")[0]]
     parts, i, s = [], 0, name
     while i < len(s):
-        if s[i].isdigit():
+        if s[i].isdigit() and s[i - 1] in "CD" and s[i] in "0123" and s[i + 1:i + 2] in ("E", "I"):
+            i += 1
+        elif s[i].isdigit():
             j = i
             while j < len(s) and s[j].isdigit():
                 j += 1
@@ -161,14 +177,23 @@ def ident_parts(name):
 
 
 def classify_name(name, romwords):
+    name = re.sub(r"^_ZTh[nv]-?\d+_(?:-?\d+_)?", "_Z", name)
+    if name in TOOLCHAIN or name in STANDARD or name in BASIC_TYPES or name.startswith("SDK_") or OPERATORS.match(name):
+        return "sdk"
+    if not name.startswith("_Z") and SDK_TYPE.match(name):
+        return "sdk"
     if re.match(r"^(@\d+|\.L_?\w+|\w*\$\d+)$", name):
         return "sdk"
     if not name.startswith("_Z") and (SDK_PREFIX.match(name) or RUNTIME.match(name)):
         return "sdk"
     parts = [p for p in ident_parts(name) if not re.fullmatch(r"[A-Z]?\d*|E?v?|Ev", p)]
-    if parts and all(SDK_PREFIX.match(p) or RUNTIME.match(p) and p.startswith("__") for p in parts):
+    if parts and all(p in TOOLCHAIN for p in parts):
         return "sdk"
-    if parts and all(p in romwords or SDK_PREFIX.match(p) for p in parts):
+    if parts and all(SDK_PREFIX.match(p) or SDK_TYPE.match(p) or p in STANDARD or p == "std"
+                     or RUNTIME.match(p) and p.startswith("__") for p in parts):
+        return "sdk"
+    if parts and all(p in romwords or SDK_PREFIX.match(p) or SDK_TYPE.match(p) or p in STANDARD or p == "std"
+                     or RUNTIME.match(p) and p.startswith("__") for p in parts):
         return "rom"
     return "free"
 
@@ -179,13 +204,30 @@ TYPE_DECL = re.compile(r"^\s*(?:typedef\s+)?(?:struct|class|union|enum(?:\s+clas
 
 
 def type_names(root, files):
+    """Names declared as types. `} name;` closes a typedef only when `typedef` opened the block;
+    otherwise it declares a member or a variable of an unnamed struct, which is no type."""
     out = set()
     for rel in files:
         if rel.endswith((".h", ".hpp")) or rel.startswith(("include/", "lib/")) and rel.endswith(".h"):
+            stack, stmt = [], ""
             for line in read(root, rel).split("\n"):
                 m = TYPE_DECL.match(line)
-                if m:
+                closing = re.match(r"^\s*\}\s*([A-Za-z_]\w*)\s*;", line)
+                if m and not (closing and not (stack and stack[-1])):
                     out.add(next(g for g in m.groups() if g))
+                for ch in re.sub(r'"(?:\\.|[^"\\])*"|//.*', "", line):
+                    if ch == "{":
+                        stack.append(bool(re.search(r"\btypedef\b", stmt)))
+                        stmt = ""
+                    elif ch == "}":
+                        if stack:
+                            stack.pop()
+                        stmt = ""
+                    elif ch == ";":
+                        stmt = ""
+                    else:
+                        stmt += ch
+                stmt += " "
     return out
 
 

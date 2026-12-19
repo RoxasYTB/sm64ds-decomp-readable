@@ -29,6 +29,6 @@ struct SolidHeap_t : Heap_t {
 };
 }
 
-typedef mHeap::SolidHeap_t SolidHeap;
+typedef mHeap::SolidHeap_t FixedHeap;
 
 #endif

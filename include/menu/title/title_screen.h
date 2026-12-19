@@ -20,7 +20,7 @@ void title_get_zoom_target(VecFx32* out, fx32* distance);
 void title_hold_anims(void);
 void title_on_faded_in(void);
 void title_on_leave_faded(void);
-void title_opening_figure_hook(Ov007Figure* figure);
+void title_opening_figure_hook(MenuFigure* figure);
 void title_reset_panels(void);
 void title_start_model_anim(int anim, int start_frame, int fade_frames);
 void title_update(void);

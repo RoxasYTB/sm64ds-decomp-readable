@@ -18,10 +18,10 @@ void work_create_palettes(void)
         g_menu_work->strokeStage[i] = 0;
     }
 
-    g_menu_work->palette_state = (Ov007MenuState*)Ov007MenuState::create(0);
+    g_menu_work->palette_state = (MenuMenuState*)MenuMenuState::create(0);
 
     for (i = 0; i < MENU_PALETTE_BUF_COUNT; i++) {
-        g_menu_work->palette_bufs[i] = Ov007PaletteBuf::create(0);
+        g_menu_work->palette_bufs[i] = MenuPaletteBuf::create(0);
     }
 
     g_menu_work->palette_bufs[0]->source = g_menu_work->palette_bufs[2]->colors;

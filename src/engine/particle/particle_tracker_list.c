@@ -38,7 +38,7 @@ void ParticleTrack_Clear(char* self)
     rec->particle = 0;
 }
 
-typedef struct ParticleElement ParticleElement;
+typedef struct SplElement SplElement;
 typedef struct TrackingRecord TrackingRecord;
 
 struct TrackingRecord {
@@ -48,10 +48,10 @@ struct TrackingRecord {
 
     unsigned char flags;
     unsigned char pad_07;
-    ParticleElement* particle;
+    SplElement* particle;
 };
 
-typedef char ParticleElementSizeMustBe0x44[sizeof(ParticleElement) == 0x44 ? 1 : -1];
+typedef char ParticleElementSizeMustBe0x44[sizeof(SplElement) == 0x44 ? 1 : -1];
 typedef char TrackingRecordSizeMustBe0xc[sizeof(TrackingRecord) == 0xc ? 1 : -1];
 
 extern void particle_track_default_projection(int* src, short* o1, short* o2, int* o3);
@@ -61,7 +61,7 @@ void Particle_UpdateTracking(void* sys, TrackingRecord* buf, int count, unsigned
     int sp[4];
     int i;
     int j;
-    ParticleElement* walk;
+    SplElement* walk;
     TrackingRecord* slot;
     TrackingRecord* p;
     int empty;
@@ -73,13 +73,13 @@ void Particle_UpdateTracking(void* sys, TrackingRecord* buf, int count, unsigned
     else
         fn = (void (*)(int*, short*, short*, int*))cb;
 
-    walk = ((ParticleSystem*)sys)->particles.head;
+    walk = ((SplSystem*)sys)->particles.head;
     while (walk != 0) {
         slot = 0;
         empty = -1;
 
         for (i = 0; i < count; i++) {
-            ParticleElement* n = buf[i].particle;
+            SplElement* n = buf[i].particle;
 
             if (n != 0) {
                 if (walk == n) {

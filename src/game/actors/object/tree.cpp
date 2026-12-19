@@ -13,7 +13,7 @@
 #define TREE_OPACITY_MASK 0xff
 
 struct TreeNode {
-    Vector3 pos;
+    FxVec3 pos;
     dCcPos_c clsn;
     TreeNode* next;
 };
@@ -39,7 +39,7 @@ enum {
 TreeNode* s_tree_list_by_variant[NUM_VARIANTS];
 u16 s_tree_model_file_ids[] = { 0x4a2, 0x4a3, 0x4a5, 0x4a4, 0x9c10 };
 extern dClipper g_clipper;
-extern Matrix4x3 g_view_mtx;
+extern Mat4x3 g_view_mtx;
 extern dCamera_c* g_camera;
 
 daTree_c* da_tree_c_class_init()
@@ -87,7 +87,7 @@ int daTree_c::behavior()
         TreeNode* node = *slot;
         while (node != 0) {
             node->clsn.clear();
-            node->clsn.Update();
+            node->clsn.refresh_frame();
             node = node->next;
         }
         slot++;
@@ -104,12 +104,12 @@ int daTree_c::render()
 
     for (i = 0; i < NUM_VARIANTS; i++) {
         TreeNode* node;
-        Matrix4x3* mat = &model->mat4x3;
+        Mat4x3* mat = &model->mat4x3;
 
         matrix4_x3_from_rotation_y(mat, cam->m_angle_y);
         node = *slot;
         while (node != 0) {
-            Vector3 out;
+            FxVec3 out;
             int dist = g_clipper.transform_and_clip(g_view_mtx, node->pos, CANOPY_LIFT, out);
             if (dist > CLIP_NEAR && dist < CLIP_FAR) {
                 int opacity = OPACITY_FULL;

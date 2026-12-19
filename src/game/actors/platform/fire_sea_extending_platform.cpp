@@ -12,8 +12,8 @@ enum DaObjKm2NobiruCAssetId {
 #define OBJ_KM2_NOBIRU_EDGE_TOLERANCE_SHIFT 4
 #pragma defer_codegen off
 
-extern ClsnFile pole_lift_clsn_file;
-extern ModelFile pole_lift_model_file;
+extern CollisionFileRef pole_lift_clsn_file;
+extern ModelFileRef pole_lift_model_file;
 extern CLPSBlock s_obj_km2_nobiru_clps;
 
 daObjKm2_Nobiru_c::~daObjKm2_Nobiru_c()
@@ -48,7 +48,7 @@ void daObjKm2_Nobiru_c::on_pending_destroy()
 
 int daObjKm2_Nobiru_c::render()
 {
-    Vector3 scale;
+    FxVec3 scale;
     scale.x = FX32_ONE;
 
     scale.y = m_collider.get_scale_y();
@@ -87,7 +87,7 @@ int daObjKm2_Nobiru_c::init_resources()
     );
     m_collider.set_edge_tolerance_shift(OBJ_KM2_NOBIRU_EDGE_TOLERANCE_SHIFT);
     m_collider.tolerant_wall_edges = true;
-    m_collider.Enable(this);
+    m_collider.enable_for(this);
     m_growing = 1;
     return 1;
 }
@@ -97,5 +97,5 @@ daObjKm2_Nobiru_c* da_obj_km2_nobiru_c_class_init()
     return new daObjKm2_Nobiru_c();
 }
 
-ModelFile pole_lift_model_file(ASSET_KM2_NOBIRU_BMD);
-ClsnFile pole_lift_clsn_file(ASSET_KM2_NOBIRU_KCL);
+ModelFileRef pole_lift_model_file(ASSET_KM2_NOBIRU_BMD);
+CollisionFileRef pole_lift_clsn_file(ASSET_KM2_NOBIRU_KCL);

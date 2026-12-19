@@ -10,13 +10,13 @@ extern "C" { }
 
 int dCamera_c::look_target_state_main()
 {
-    Vector3 eye;
-    Vector3 aim;
-    Vector3* target;
+    FxVec3 eye;
+    FxVec3 aim;
+    FxVec3* target;
     s32 horz_angle;
     s32 eye_dist;
     {
-        Vector3* p = &this->m_target_player->m_pos;
+        FxVec3* p = &this->m_target_player->m_pos;
         eye.x = p->x;
         eye.y = p->y;
         eye.z = p->z;
@@ -33,9 +33,9 @@ int dCamera_c::look_target_state_main()
         }
         horz_angle = this->m_target_player->m_angle.y;
     } else {
-        Vector3 diff;
-        Vector3 sum;
-        Vector3 new_aim;
+        FxVec3 diff;
+        FxVec3 sum;
+        FxVec3 new_aim;
         s32 dist;
         s32 scale;
         s16 fall;
@@ -56,7 +56,7 @@ int dCamera_c::look_target_state_main()
         }
         fall = DEG(45);
         {
-            Vector3* player_pos = &this->m_target_player->m_pos;
+            FxVec3* player_pos = &this->m_target_player->m_pos;
             s32 fall_dist = vec3_dist(this->m_look_target, player_pos);
             s32 t = fall_dist - FX32_CONST(512);
             if (t > 0) {

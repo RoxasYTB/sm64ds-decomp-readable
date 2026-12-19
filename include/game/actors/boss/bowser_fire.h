@@ -12,7 +12,7 @@ struct daKpaFire_c : dEnemyBase_c {
     s32 m_kpa_unique_id;
     dCcAc_c md_cc_ac_c;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
     s32 m_variant;
     s32 m_fire_scale;
     s32 m_ground_y;

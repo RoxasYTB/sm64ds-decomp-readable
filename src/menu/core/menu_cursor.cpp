@@ -46,8 +46,8 @@
 #define CURSOR_NUDGE_PIXELS        6
 
 typedef struct Ov007Cursor {
-    Ov007MenuState* state;
-    Ov007Sprite* sprite;
+    MenuMenuState* state;
+    MenuSprite* sprite;
 
     int mode;
 
@@ -68,7 +68,7 @@ int g_cursor_confirm_toggle;
 
 void cursor_touch_item(TPData* sample)
 {
-    Ov007Item* item = g_menu_work->item_views[s_cursor->state->current_state]->item;
+    MenuItem* item = g_menu_work->item_views[s_cursor->state->current_state]->item;
     int x = item->pos_x;
     int y = item->pos_y;
     sample->x = x >> 0xc;
@@ -103,7 +103,7 @@ void cursor_get_mode_offset(int mode, s16* dx, s16* dy)
     }
 }
 
-void cursor_set_sprite_mode(Ov007Sprite* sprite, int idx)
+void cursor_set_sprite_mode(MenuSprite* sprite, int idx)
 {
     sprite->frames[0] = g_menu_work->textures[g_cursor_mode_textures[idx]];
     sprite->tex_s = g_cursor_mode_tex_coords[idx * 2];
@@ -170,7 +170,7 @@ int cursor_next_state(void)
     int cur;
     int play_sound = 1;
     int dir;
-    Ov007MenuState* p;
+    MenuMenuState* p;
     int next;
 
     p = s_cursor->state;
@@ -408,7 +408,7 @@ int cursor_next_state(void)
 
 void cursor_update_state(void)
 {
-    Ov007MenuState* p0 = s_cursor->state;
+    MenuMenuState* p0 = s_cursor->state;
 
     if (p0->state_ticks == 0) {
         if (p0->previous_state == CURSOR_PARKED) {
@@ -423,7 +423,7 @@ void cursor_update_state(void)
 
         switch (state1_value) {
             case SCREEN_TITLE: {
-                Ov007MenuState* s2 = g_menu_work->states[STATES_STEP];
+                MenuMenuState* s2 = g_menu_work->states[STATES_STEP];
                 int state2_value = s2->current_state;
                 switch (state2_value) {
                     case TITLE_IDLE:
@@ -435,7 +435,7 @@ void cursor_update_state(void)
                     case TITLE_SETTINGS:
                         if (s2->state_ticks <= 1) {
                             {
-                                Ov007Pad* o = g_menu_work->pad;
+                                MenuPad* o = g_menu_work->pad;
                                 o->input_lock = pad_get_input_lock(o) | 1;
                             }
                             g_menu_work->pad->clear_frame_counts();
@@ -452,19 +452,19 @@ void cursor_update_state(void)
                 break;
             }
             case SCREEN_FILE_SELECT: {
-                Ov007MenuState* s2 = g_menu_work->states[STATES_STEP];
+                MenuMenuState* s2 = g_menu_work->states[STATES_STEP];
                 if (s2->state_ticks == 0) {
                     int state3_value = s2->current_state;
                     switch (state3_value) {
                         case FILE_ACTION_BUTTONS: {
-                            Ov007MenuState* p = s_cursor->state;
+                            MenuMenuState* p = s_cursor->state;
                             int cur = p->current_state;
                             if ((u16)(s16)(cur - BUTTON_RECORDS) <= BUTTON_ERASE - BUTTON_RECORDS)
                                 p->requested_state = BUTTON_FILE_MENU;
                             break;
                         }
                         case FILE_SLOTS: {
-                            Ov007MenuState* p = s_cursor->state;
+                            MenuMenuState* p = s_cursor->state;
                             if (p->current_state == BUTTON_FILE_MENU)
                                 p->requested_state = BUTTON_RECORDS;
                             break;
@@ -472,7 +472,7 @@ void cursor_update_state(void)
                         case FILE_RECORDS_PICK:
                         case FILE_COPY_PICK:
                         case FILE_ERASE_PICK: {
-                            Ov007MenuState* p = s_cursor->state;
+                            MenuMenuState* p = s_cursor->state;
                             int cur = p->current_state;
                             if ((u16)(s16)(cur - BUTTON_RECORDS) <= BUTTON_ERASE - BUTTON_RECORDS)
                                 p->requested_state = BUTTON_FILE_A;
@@ -490,7 +490,7 @@ void cursor_update_state(void)
                 {
                     int a;
                     int b;
-                    Ov007MenuState* p;
+                    MenuMenuState* p;
                     int cur;
                     s_cursor->state->requested_state = cursor_next_state();
                     p = s_cursor->state;
@@ -523,7 +523,7 @@ void cursor_update_state(void)
     }
 
     {
-        Ov007MenuState* p = s_cursor->state;
+        MenuMenuState* p = s_cursor->state;
         int cur = p->current_state;
         if ((u16)(s16)(cur - BUTTON_FILE_A) <= BUTTON_FILE_C - BUTTON_FILE_A)
             s_cursor->return_state = cur;
@@ -532,7 +532,7 @@ void cursor_update_state(void)
 
 void cursor_update_parked(void)
 {
-    Ov007Work* g = g_menu_work;
+    MenuWork* g = g_menu_work;
     int state1_value = g->states[STATES_SCREEN]->current_state;
 
     switch (state1_value) {
@@ -543,12 +543,12 @@ void cursor_update_parked(void)
                     int accept = 0;
                     int pressed = 0;
                     if (input_lock_is_set(0) == 0) {
-                        Ov007Pad* p = g_menu_work->pad;
+                        MenuPad* p = g_menu_work->pad;
                         if (p->keys & ~p->prev_keys)
                             pressed = 1;
                     }
                     if (pressed) {
-                        Ov007Pad* p2 = g_menu_work->pad;
+                        MenuPad* p2 = g_menu_work->pad;
                         if ((p2->keys & PAD_BUTTON_B) == 0)
                             accept = 1;
                     }
@@ -569,12 +569,12 @@ void cursor_update_parked(void)
             int pressed = 0;
             int st;
             if (input_lock_is_set(0) == 0) {
-                Ov007Pad* p = g_menu_work->pad;
+                MenuPad* p = g_menu_work->pad;
                 if (p->keys & ~p->prev_keys)
                     pressed = 1;
             }
             if (pressed) {
-                Ov007Pad* p2 = g_menu_work->pad;
+                MenuPad* p2 = g_menu_work->pad;
                 if ((p2->keys & PAD_BUTTON_B) == 0)
                     accept = 1;
             }
@@ -594,11 +594,11 @@ void cursor_update_parked(void)
 
 void cursor_create(void)
 {
-    Ov007Sprite* sprite;
+    MenuSprite* sprite;
     if (s_cursor != 0)
         return;
     s_cursor = (Ov007Cursor*)menu_mem_alloc(0, sizeof(Ov007Cursor));
-    s_cursor->state = (Ov007MenuState*)Ov007MenuState::create(CURSOR_PARKED);
+    s_cursor->state = (MenuMenuState*)MenuMenuState::create(CURSOR_PARKED);
     s_cursor->sprite = sprite_create(1);
     s_cursor->mode = 1;
     s_cursor->dir_pressed = -1;
@@ -659,7 +659,7 @@ void cursor_update(TPData* sample)
 
     accept = 0;
     if (input_lock_is_set(0) == 0) {
-        Ov007Pad* p = g_menu_work->pad;
+        MenuPad* p = g_menu_work->pad;
         int flag = 1;
         if (p->held_frames[MENU_PAD_A] != 1) {
             if (p->held_frames[MENU_PAD_START] != 1)
@@ -709,7 +709,7 @@ void cursor_draw(void)
     cursor_get_mode_offset(s_cursor->mode, &dx, &dy);
 
     {
-        Ov007Sprite* q = g_menu_work->item_views[s_cursor->state->current_state]->sprite;
+        MenuSprite* q = g_menu_work->item_views[s_cursor->state->current_state]->sprite;
         x = dx + (q->screen_x >> 12);
         y = dy + (q->screen_y >> 12);
     }
@@ -722,10 +722,10 @@ void cursor_draw(void)
     s_cursor->sprite->screen_x = ease_x + (x << 12);
     s_cursor->sprite->screen_y = ease_y + (y << 12);
     s_cursor->sprite->place_in_world(g_menu_work->cameras[1]);
-    s_cursor->sprite->Draw();
+    s_cursor->sprite->draw_self();
 }
 
-Ov007MenuState* cursor_get_state(void)
+MenuMenuState* cursor_get_state(void)
 {
     return s_cursor->state;
 }

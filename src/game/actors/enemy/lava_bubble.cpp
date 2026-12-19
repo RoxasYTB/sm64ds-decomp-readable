@@ -15,8 +15,8 @@
 #define BBL_FOUNTAIN_WAIT 180
 #define BBL_JUMP_TIME 135
 
-extern daBbl_c::State s_fountain_state;
-extern daBbl_c::State s_jump_state;
+extern daBbl_c::MachineState s_fountain_state;
+extern daBbl_c::MachineState s_jump_state;
 
 daBbl_c* da_bbl_c_class_init()
 {
@@ -112,7 +112,7 @@ int daBbl_c::behavior()
         update_wm_clsn(m_with_mesh_clsn, 0);
 
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -129,11 +129,11 @@ int daBbl_c::cleanup_resources()
     return 1;
 }
 
-int daBbl_c::set_state(State* state)
+int daBbl_c::set_state(MachineState* state)
 {
     m_state = state;
 
-    State* entered = m_state;
+    MachineState* entered = m_state;
     if (entered->m_enter == 0)
         return 1;
     return (this->*(entered->m_enter))();
@@ -150,7 +150,7 @@ int daBbl_c::execute_fountain()
 {
     if (m_state_timer == 0) {
         m_state_timer = BBL_FOUNTAIN_WAIT;
-        Vector3 spawn_pos(m_pos.x, m_pos.y + FX32_CONST(120), m_pos.z);
+        FxVec3 spawn_pos(m_pos.x, m_pos.y + FX32_CONST(120), m_pos.z);
         dActor_c::spawn(ACTOR_BUBBLE, 0, spawn_pos, &m_prev_angle, m_area_id, -1);
     }
     return 1;
@@ -175,10 +175,10 @@ int daBbl_c::execute_jump()
             m_speed.y = m_speed.y * -7 / 10;
         }
     }
-    m_fire_particle = Particle::System::New(
+    m_fire_particle = ParticleFx::EffectSystem::New(
             m_fire_particle, PTCL_LAVA_BUBBLE_FLAME, m_pos.x, m_pos.y + FX32_CONST(55), m_pos.z, 0, 0
     );
-    m_smoke_particle = Particle::System::New(
+    m_smoke_particle = ParticleFx::EffectSystem::New(
             m_smoke_particle, PTCL_LAVA_BUBBLE_SMOKE, m_pos.x, m_pos.y + FX32_CONST(55), m_pos.z, 0, 0
     );
     if (m_state_timer == 0)
@@ -186,11 +186,11 @@ int daBbl_c::execute_jump()
     return 1;
 }
 
-daBbl_c::State s_fountain_state = {
+daBbl_c::MachineState s_fountain_state = {
     &daBbl_c::enter_fountain,
     &daBbl_c::execute_fountain,
 };
-daBbl_c::State s_jump_state = {
+daBbl_c::MachineState s_jump_state = {
     &daBbl_c::enter_jump,
     &daBbl_c::execute_jump,
 };

@@ -6,7 +6,7 @@ struct CLPSBlock;
 
 #include "engine/file/resource_spec.h"
 
-extern "C" ResourceDescriptor s_fl_fall_block_resources;
+extern "C" ResourceSpec s_fl_fall_block_resources;
 extern CLPSBlock s_fl_fall_block_clps_block;
 
 daObjFl_Fall_Block_c* da_obj_fl_fall_block_c_class_init()
@@ -29,9 +29,9 @@ enum DaObjFlFallBlockCAssetId {
     ASSET_FL_KUZURE_KCL = 0x05fa
 };
 
-ModelFile g_fl_kuzure_model_file(ASSET_FL_KUZURE_BMD);
-ClsnFile g_fl_kuzure_collision_file(ASSET_FL_KUZURE_KCL);
-ResourceDescriptor s_fl_fall_block_resources = {
+ModelFileRef g_fl_kuzure_model_file(ASSET_FL_KUZURE_BMD);
+CollisionFileRef g_fl_kuzure_collision_file(ASSET_FL_KUZURE_KCL);
+ResourceSpec s_fl_fall_block_resources = {
     &g_fl_kuzure_model_file,
     &g_fl_kuzure_collision_file,
     &s_fl_fall_block_clps_block,

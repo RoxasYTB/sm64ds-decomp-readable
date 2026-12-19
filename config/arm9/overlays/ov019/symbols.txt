@@ -1,7 +1,7 @@
 _ZN10daPgRcer_cD1Ev kind:function(arm,size=0x50) addr:0x021111a0
 _ZN10daPgRcer_cD0Ev kind:function(arm,size=0x64) addr:0x021111f0
 _ZN10daPgRcer_c16get_target_speedEi kind:function(arm,size=0x28) addr:0x02111254
-_ZN10daPgRcer_c17is_near_path_nodeEP7Vector3j kind:function(arm,size=0x3c) addr:0x0211127c
+_ZN10daPgRcer_c17is_near_path_nodeEP6FxVec3j kind:function(arm,size=0x3c) addr:0x0211127c
 _ZN10daPgRcer_c16check_fall_cheatEv kind:function(arm,size=0x64) addr:0x021112b8
 _ZN10daPgRcer_c11follow_pathEv kind:function(arm,size=0x94) addr:0x0211131c
 _ZN10daPgRcer_c17advance_path_nodeEv kind:function(arm,size=0x5c) addr:0x021113b0

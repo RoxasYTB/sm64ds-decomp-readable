@@ -13,25 +13,25 @@ enum {
 
 extern const u16 s_battan_king_map_area0_tex_anim_rotations[1];
 extern u16 s_battan_king_map_minimap_tiles[1];
-extern LevelRec s_battan_king_map_level_info;
+extern CourseRecord s_battan_king_map_level_info;
 extern const fx32 s_battan_king_map_area0_tex_anim_translations[91];
 extern const fx32 s_battan_king_map_area0_tex_anim_scales[1];
 extern u32 s_battan_king_map_star_camera[1];
-extern ObjTable s_battan_king_map_area0_obj_table;
-extern ObjTable s_battan_king_map_obj_table;
-extern Area s_battan_king_map_areas[1];
+extern CourseObjectList s_battan_king_map_area0_obj_table;
+extern CourseObjectList s_battan_king_map_obj_table;
+extern CourseArea s_battan_king_map_areas[1];
 extern char s_battan_king_map_area0_tex_anim_material_name[];
-extern SimpleEntry s_battan_king_map_area0_star3_simple_objects[2];
-extern SimpleEntry s_battan_king_map_area0_star5_simple_objects[2];
-extern TeleportSourceEntry s_battan_king_map_teleport_sources[2];
-extern SimpleEntry s_battan_king_map_area0_star7_simple_objects[2];
-extern SimpleEntry s_battan_king_map_area0_star4_simple_objects[2];
-extern SimpleEntry s_battan_king_map_area0_star2_simple_objects[2];
-extern TeleportDest s_battan_king_map_teleport_dests[2];
-extern SimpleEntry s_battan_king_map_area0_star1_simple_objects[2];
-extern SimpleEntry s_battan_king_map_area0_star6_simple_objects[2];
+extern CourseSimpleObject s_battan_king_map_area0_star3_simple_objects[2];
+extern CourseSimpleObject s_battan_king_map_area0_star5_simple_objects[2];
+extern WarpSource s_battan_king_map_teleport_sources[2];
+extern CourseSimpleObject s_battan_king_map_area0_star7_simple_objects[2];
+extern CourseSimpleObject s_battan_king_map_area0_star4_simple_objects[2];
+extern CourseSimpleObject s_battan_king_map_area0_star2_simple_objects[2];
+extern WarpTarget s_battan_king_map_teleport_dests[2];
+extern CourseSimpleObject s_battan_king_map_area0_star1_simple_objects[2];
+extern CourseSimpleObject s_battan_king_map_area0_star6_simple_objects[2];
 extern BTAFile s_battan_king_map_area0_tex_anim;
-extern const BTAMaterialRecord s_battan_king_map_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_battan_king_map_area0_tex_anim_materials[1];
 extern CLPSBlock s_btn_clps;
 extern CLPSBlock s_obj_bk_botaosi_clps;
 extern CLPSBlock s_obj_bk_dossunbar_clps0;
@@ -39,38 +39,38 @@ extern CLPSBlock s_bk_futa_clps_block;
 extern CLPSBlock s_obj_bk_ukisima_clps;
 extern CLPSBlock s_obj_bk_dossunbar_clps1;
 extern CLPSBlock s_obj_bk_rotebar_clps;
-extern StandardEntry s_battan_king_map_area0_star1_objects[2];
-extern StandardEntry s_battan_king_map_area0_star2_objects[2];
+extern CourseObject s_battan_king_map_area0_star1_objects[2];
+extern CourseObject s_battan_king_map_area0_star2_objects[2];
 extern CLPSBlock s_obj_bk_fall_block_clps;
 extern CLPSBlock s_bk_kabe00_clps_block;
 extern CLPSBlock s_bk_tower_clps_block;
 extern CLPSBlock s_bk_kabe01_clps_block;
 extern CLPSBlock s_bk_transbar_clps_block;
 extern CLPSBlock s_obj_bk_lift_clps;
-extern StandardEntry s_battan_king_map_area0_star5_objects[3];
-extern StandardEntry s_battan_king_map_area0_star6_objects[3];
-extern StandardEntry s_battan_king_map_area0_star7_objects[3];
-extern StandardEntry s_battan_king_map_area0_star3_objects[3];
-extern ObjSubTable s_battan_king_map_obj_sub_tables[6];
-extern StandardEntry s_battan_king_map_entrances[4];
-extern StandardEntry s_battan_king_map_area0_star4_objects[4];
-extern ViewEntry s_battan_king_map_views[7];
-extern ObjSubTable s_battan_king_map_area0_obj_sub_tables[16];
+extern CourseObject s_battan_king_map_area0_star5_objects[3];
+extern CourseObject s_battan_king_map_area0_star6_objects[3];
+extern CourseObject s_battan_king_map_area0_star7_objects[3];
+extern CourseObject s_battan_king_map_area0_star3_objects[3];
+extern CourseObjectSubList s_battan_king_map_obj_sub_tables[6];
+extern CourseObject s_battan_king_map_entrances[4];
+extern CourseObject s_battan_king_map_area0_star4_objects[4];
+extern CourseViewEntry s_battan_king_map_views[7];
+extern CourseObjectSubList s_battan_king_map_area0_obj_sub_tables[16];
 extern CLPSBlock320 s_battan_king_map_clps;
-extern SimpleEntry s_battan_king_map_area0_simple_objects[86];
-extern StandardEntry s_battan_king_map_area0_objects[92];
+extern CourseSimpleObject s_battan_king_map_area0_simple_objects[86];
+extern CourseObject s_battan_king_map_area0_objects[92];
 
 const u16 s_battan_king_map_area0_tex_anim_rotations[1] = { 0x0000 };
 
 u16 s_battan_king_map_minimap_tiles[1] = { 0x06df };
 
-LevelRec s_battan_king_map_level_info = { (struct CLPSBlock*)&s_battan_king_map_clps,
-                                          (struct ObjTable*)&s_battan_king_map_obj_table,
+CourseRecord s_battan_king_map_level_info = { (struct CLPSBlock*)&s_battan_king_map_clps,
+                                          (struct CourseObjectList*)&s_battan_king_map_obj_table,
                                           ASSET_BATTAN_KING_MAP_ALL_BMD,
                                           ASSET_BATTAN_KING_MAP_KCL,
                                           ASSET_BATTAN_KING_MAP_ICG_BIN,
                                           ASSET_BATTAN_KING_MAP_ICL_BIN,
-                                          (struct Area*)&s_battan_king_map_areas,
+                                          (struct CourseArea*)&s_battan_king_map_areas,
                                           0x01,
                                           0x00,
                                           0x047e,
@@ -94,13 +94,13 @@ const fx32 s_battan_king_map_area0_tex_anim_scales[1] = { 0x00001000 };
 
 u32 s_battan_king_map_star_camera[1] = { 0x01011114 };
 
-ObjTable s_battan_king_map_area0_obj_table
+CourseObjectList s_battan_king_map_area0_obj_table
         = { 0x0010, { 0x00, 0x00 }, (void*)&s_battan_king_map_area0_obj_sub_tables };
 
-ObjTable s_battan_king_map_obj_table = { 0x0006, { 0x00, 0x00 }, (void*)&s_battan_king_map_obj_sub_tables };
+CourseObjectList s_battan_king_map_obj_table = { 0x0006, { 0x00, 0x00 }, (void*)&s_battan_king_map_obj_sub_tables };
 
-Area s_battan_king_map_areas[1] = {
-    { (struct ObjTable*)&s_battan_king_map_area0_obj_table,
+CourseArea s_battan_king_map_areas[1] = {
+    { (struct CourseObjectList*)&s_battan_king_map_area0_obj_table,
       (void*)&s_battan_king_map_area0_tex_anim,
       0x00,
       { 0x00, 0x10, 0x27 } },
@@ -108,47 +108,47 @@ Area s_battan_king_map_areas[1] = {
 
 char s_battan_king_map_area0_tex_anim_material_name[] = "water_mat";
 
-SimpleEntry s_battan_king_map_area0_star3_simple_objects[2] = {
+CourseSimpleObject s_battan_king_map_area0_star3_simple_objects[2] = {
     { 0xe10e, 0x0c08, 0x041a, (s16)0xf150 },
     { 0xe30e, 0x0f69, 0x0064, (s16)0xecd7 },
 };
 
-SimpleEntry s_battan_king_map_area0_star5_simple_objects[2] = {
+CourseSimpleObject s_battan_king_map_area0_star5_simple_objects[2] = {
     { 0xe10e, 0x0c08, 0x041a, (s16)0xf150 },
     { 0xe30e, 0x0f69, 0x0064, (s16)0xecd7 },
 };
 
-TeleportSourceEntry s_battan_king_map_teleport_sources[2] = {
+WarpSource s_battan_king_map_teleport_sources[2] = {
     { 0x09c4, 0x041a, (s16)0xf0c4, 0x0011 },
     { (s16)0xf4ac, 0x09c4, (s16)0xfc7c, 0x1011 },
 };
 
-SimpleEntry s_battan_king_map_area0_star7_simple_objects[2] = {
+CourseSimpleObject s_battan_king_map_area0_star7_simple_objects[2] = {
     { 0xe10e, 0x0c08, 0x041a, (s16)0xf150 },
     { 0xe30e, 0x0f69, 0x0064, (s16)0xecd7 },
 };
 
-SimpleEntry s_battan_king_map_area0_star4_simple_objects[2] = {
+CourseSimpleObject s_battan_king_map_area0_star4_simple_objects[2] = {
     { 0xe10e, 0x0c08, 0x041a, (s16)0xf150 },
     { 0xe30e, 0x0f69, 0x0064, (s16)0xecd7 },
 };
 
-SimpleEntry s_battan_king_map_area0_star2_simple_objects[2] = {
+CourseSimpleObject s_battan_king_map_area0_star2_simple_objects[2] = {
     { 0xe10d, 0x0c08, 0x041a, (s16)0xf150 },
     { 0xe30d, 0x0f69, 0x0064, (s16)0xecd7 },
 };
 
-TeleportDest s_battan_king_map_teleport_dests[2] = {
+WarpTarget s_battan_king_map_teleport_dests[2] = {
     { (s16)0xf4ac, 0x09c4, (s16)0xfc7c, 0x0000 },
     { 0x09c4, 0x041a, (s16)0xf0c4, 0x0040 },
 };
 
-SimpleEntry s_battan_king_map_area0_star1_simple_objects[2] = {
+CourseSimpleObject s_battan_king_map_area0_star1_simple_objects[2] = {
     { 0xe10d, 0x0c08, 0x041a, (s16)0xf150 },
     { 0xe30d, 0x0f69, 0x0064, (s16)0xecd7 },
 };
 
-SimpleEntry s_battan_king_map_area0_star6_simple_objects[2] = {
+CourseSimpleObject s_battan_king_map_area0_star6_simple_objects[2] = {
     { 0xe10e, 0x0c08, 0x041a, (s16)0xf150 },
     { 0xe30e, 0x0f69, 0x0064, (s16)0xecd7 },
 };
@@ -161,9 +161,9 @@ BTAFile s_battan_king_map_area0_tex_anim
             (fx32*)&s_battan_king_map_area0_tex_anim_translations,
             0x0001,
             0,
-            (BTAMaterialRecord*)&s_battan_king_map_area0_tex_anim_materials };
+            (BtaMaterialRecord*)&s_battan_king_map_area0_tex_anim_materials };
 
-const BTAMaterialRecord s_battan_king_map_area0_tex_anim_materials[1] = {
+const BtaMaterialRecord s_battan_king_map_area0_tex_anim_materials[1] = {
     { 0xffff,
       0x0000,
       (char*)&s_battan_king_map_area0_tex_anim_material_name,
@@ -233,12 +233,12 @@ CLPSBlock s_obj_bk_rotebar_clps = {
     { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_battan_king_map_area0_star1_objects[2] = {
+CourseObject s_battan_king_map_area0_star1_objects[2] = {
     { 0x00fe, 0x07e4, 0x09c4, 0x0ab4, 0x0000, 0x638e, 0x0000, 0x2004 },
     { 0x0014, 0x131a, 0x00fa, 0x0ed8, 0x00ff, (s16)0xc000, 0x0000, 0x0b26 },
 };
 
-StandardEntry s_battan_king_map_area0_star2_objects[2] = {
+CourseObject s_battan_king_map_area0_star2_objects[2] = {
     { 0x00fe, 0x07e4, 0x09c4, 0x0ab4, 0x0000, 0x638e, 0x0000, 0x2004 },
     { 0x0014, 0x131a, 0x00fa, 0x0ed8, 0x00ff, (s16)0xc000, 0x0000, 0x0b26 },
 };
@@ -285,31 +285,31 @@ CLPSBlock s_obj_bk_lift_clps = {
     { { CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_battan_king_map_area0_star5_objects[3] = {
+CourseObject s_battan_king_map_area0_star5_objects[3] = {
     { 0x00ef, 0x09c4, 0x01c2, 0x1194, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0014, (s16)0xf956, 0x03e8, 0x0da8, 0x0001, 0x0000, 0x0000, 0x0b22 },
     { 0x000f, 0x1068, 0x0064, (s16)0xfaec, 0x0000, 0x0000, 0x0000, 0xf1f0 },
 };
 
-StandardEntry s_battan_king_map_area0_star6_objects[3] = {
+CourseObject s_battan_king_map_area0_star6_objects[3] = {
     { 0x00ef, 0x09c4, 0x01c2, 0x1194, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0014, (s16)0xf952, 0x03e8, 0x0da4, 0x0001, 0x0000, 0x0000, 0x0b22 },
     { 0x000f, 0x1068, 0x0064, (s16)0xfaec, 0x0000, 0x0000, 0x0000, 0xf1f0 },
 };
 
-StandardEntry s_battan_king_map_area0_star7_objects[3] = {
+CourseObject s_battan_king_map_area0_star7_objects[3] = {
     { 0x00ef, 0x09c4, 0x01c2, 0x1194, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0014, (s16)0xf952, 0x03e8, 0x0da4, 0x0001, 0x0000, 0x0000, 0x0b22 },
     { 0x000f, 0x1068, 0x0064, (s16)0xfaec, 0x0000, 0x0000, 0x0000, 0xf1f0 },
 };
 
-StandardEntry s_battan_king_map_area0_star3_objects[3] = {
+CourseObject s_battan_king_map_area0_star3_objects[3] = {
     { 0x000f, 0x1068, 0x0064, (s16)0xfaec, 0x0000, 0x0000, 0x0000, 0xf1f0 },
     { 0x0014, (s16)0xf95c, 0x03e8, 0x0dac, 0x0001, 0x0000, 0x0000, 0x0b22 },
     { 0x00ef, 0x09c4, 0x01c2, 0x1194, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-ObjSubTable s_battan_king_map_obj_sub_tables[6] = {
+CourseObjectSubList s_battan_king_map_obj_sub_tables[6] = {
     { LVL_OBJ_VIEW, 7, { 0, 0 }, (void*)&s_battan_king_map_views },
     { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, (void*)&s_battan_king_map_minimap_tiles },
     { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, (void*)&s_battan_king_map_entrances },
@@ -318,21 +318,21 @@ ObjSubTable s_battan_king_map_obj_sub_tables[6] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, (void*)&s_battan_king_map_star_camera },
 };
 
-StandardEntry s_battan_king_map_entrances[4] = {
+CourseObject s_battan_king_map_entrances[4] = {
     { 0x0000, 0x0c1c, 0x079e, 0x1130, 0x0000, 0x4000, 0x0000, 0x0508 },
     { 0x0000, 0x0c1c, 0x079e, 0x11f8, 0x0000, 0x4000, 0x0000, 0x0508 },
     { 0x0000, 0x0c1c, 0x079e, 0x12c0, 0x0000, 0x4000, 0x0000, 0x0508 },
     { 0x0000, 0x0c1c, 0x079e, 0x1388, 0x0000, 0x4000, 0x0000, 0x0508 },
 };
 
-StandardEntry s_battan_king_map_area0_star4_objects[4] = {
+CourseObject s_battan_king_map_area0_star4_objects[4] = {
     { 0x00ef, 0x09c4, 0x01c2, 0x1194, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0014, (s16)0xf95a, 0x03e8, 0x0da8, 0x0001, 0x0000, 0x0000, 0x0b22 },
     { 0x000f, 0x1068, 0x0064, (s16)0xfaec, 0x0000, 0x0000, 0x0000, 0xf1f0 },
     { 0x0014, 0x0a5a, 0x00fa, 0x10fe, 0x0003, 0x4000, 0x0000, 0xffff },
 };
 
-ViewEntry s_battan_king_map_views[7] = {
+CourseViewEntry s_battan_king_map_views[7] = {
     { 0x00, 0x00, 0x0000, 0x1165, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 },
     { 0x02, 0xff, 0x0f9f, 0x0380, 0x125f, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
     { 0x02, 0xff, 0x1065, 0x0b4e, (s16)0xff0f, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
@@ -342,7 +342,7 @@ ViewEntry s_battan_king_map_views[7] = {
     { 0x00, 0xff, 0x0000, 0x1165, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 },
 };
 
-ObjSubTable s_battan_king_map_area0_obj_sub_tables[16] = {
+CourseObjectSubList s_battan_king_map_area0_obj_sub_tables[16] = {
     { LVL_OBJ_STANDARD, 92, { 0, 0 }, (void*)&s_battan_king_map_area0_objects },
     { LVL_OBJ_SIMPLE, 86, { 0, 0 }, (void*)&s_battan_king_map_area0_simple_objects },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, { 0, 0 }, (void*)&s_battan_king_map_area0_star1_objects },
@@ -406,7 +406,7 @@ CLPSBlock320 s_battan_king_map_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-SimpleEntry s_battan_king_map_area0_simple_objects[86] = {
+CourseSimpleObject s_battan_king_map_area0_simple_objects[86] = {
     { 0xea37, 0x1130, 0x00fa, 0x12cd },           { 0xea37, 0x118d, 0x00fa, 0x005f },
     { 0x063d, (s16)0xf66d, 0x055a, (s16)0xfd51 }, { 0x0a3d, 0x116c, 0x1068, (s16)0xff6a },
     { 0x0225, 0x118d, 0x00fa, (s16)0xff34 },      { 0x0225, 0x1061, 0x00fa, 0x005f },
@@ -452,7 +452,7 @@ SimpleEntry s_battan_king_map_area0_simple_objects[86] = {
     { 0x423f, 0x0000, 0x0dde, 0x0190 },           { 0x043d, 0x01d1, 0x152c, 0x0028 },
 };
 
-StandardEntry s_battan_king_map_area0_objects[92] = {
+CourseObject s_battan_king_map_area0_objects[92] = {
     { 0x00d1, 0x0ea6, 0x041a, (s16)0xfd12, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x00d1, 0x0ea6, 0x041a, (s16)0xf92a, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x00d1, 0x0ea6, 0x041a, (s16)0xf542, 0x0000, 0x0000, 0x0000, 0xffff },

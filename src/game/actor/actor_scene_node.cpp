@@ -11,14 +11,14 @@ struct TreeNd {
     TreeNd* get_tree_next_not_child();
 };
 
-typedef char SceneNodeSizeMustBe0x14[sizeof(fBase_c::SceneNode) == 0x14 ? 1 : -1];
+typedef char SceneNodeSizeMustBe0x14[sizeof(fBase_c::SceneTreeNode) == 0x14 ? 1 : -1];
 
-fBase_c::SceneNode::SceneNode()
+fBase_c::SceneTreeNode::SceneTreeNode()
 {
     reset();
 }
 
-void fBase_c::SceneNode::reset()
+void fBase_c::SceneTreeNode::reset()
 {
     parent = 0;
     child = 0;

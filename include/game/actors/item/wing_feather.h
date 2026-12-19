@@ -14,7 +14,7 @@ struct daFeather_c : dActor_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
     u8 pad_36c[0xc];
 
     s32 m_drift_speed;

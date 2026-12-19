@@ -4,7 +4,7 @@
 
 int oam_node_draw(
         GXOamAttr* oam,
-        Ov007OamNode* node,
+        MenuOamNode* node,
         int x,
         int y,
         int shown_in,
@@ -34,10 +34,10 @@ int oam_node_draw(
 
     if (shown) {
         if (node->anim_count) {
-            Ov007CellAnim* anim = node->anims[node->anim_index];
+            MenuCellAnim* anim = node->anims[node->anim_index];
             if (anim) {
                 int i;
-                Ov007Cell* cell = anim->frames[node->frame];
+                MenuCell* cell = anim->frames[node->frame];
                 for (i = 0; i < cell->count; i++) {
                     oam_write_cell_entry(
                             &oam[slot],

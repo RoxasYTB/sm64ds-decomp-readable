@@ -2,7 +2,7 @@
 #include "menu/gfx3d/menu_model.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void model_render(Ov007Model* model)
+void model_render(MenuModel* model)
 {
     if (model->visible == 0)
         return;

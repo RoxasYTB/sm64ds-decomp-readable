@@ -36,9 +36,9 @@
 #define MB_BSSID_BROADCAST       0xffff
 #define MB_WORK_ALIGN            32
 
-extern u16 sDmaNo;
-extern WmWork* sWmWork;
-extern WMScanParam sScanParam;
+extern u16 s_dma_no;
+extern WmContext* s_wm_work;
+extern WMScanParam s_scan_param;
 
 extern u16 sDefaultGameName[];
 int sMinParentSendSize = 6;
@@ -47,7 +47,7 @@ u16 sDefaultGameName[] = { 'm', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0 };
 
 #define MATH_ROUNDUP(x, base) (((x) + ((base) - 1)) & ~((base) - 1))
 
-#define SCAN_PARAM (&sScanParam)
+#define SCAN_PARAM (&s_scan_param)
 
 typedef struct {
     u16 w[0x40];
@@ -61,7 +61,7 @@ void MBi_CheckWmErrcode(int apiid, int errcode);
 int MBi_CommEnd(void);
 void MBi_SetMaxScanTime(u16 time);
 
-int changeScanChannel(WMScanParam* param)
+int change_scan_channel(WMScanParam* param)
 {
     int allowed = WM_GetAllowedChannel();
     u16 channel, i;
@@ -87,13 +87,13 @@ int MBi_IsSendEnabled(void)
     int idle_value = 0;
     int running = 0;
 
-    if (sWmWork->mpStarted == 1 && sWmWork->mpSending == 0) {
+    if (s_wm_work->mpStarted == 1 && s_wm_work->mpSending == 0) {
         running = 1;
     }
-    if (running && sWmWork->resetting == 0) {
+    if (running && s_wm_work->resetting == 0) {
         idle_value = 1;
     }
-    if (idle_value && sWmWork->childBitmap != 0) {
+    if (idle_value && s_wm_work->childBitmap != 0) {
         ready = 1;
     }
     return ready;
@@ -106,7 +106,7 @@ void MBi_ParentCallback(void* arg)
     switch (cb->apiid) {
         case WM_APIID_INITIALIZE:
             if (cb->errcode == WM_ERRCODE_SUCCESS) {
-                MBi_CheckWmErrcode(WM_APIID_READ_STATUS, WM_ReadStatus(&sWmWork->status));
+                MBi_CheckWmErrcode(WM_APIID_READ_STATUS, WM_ReadStatus(&s_wm_work->status));
                 MBi_CheckWmErrcode(WM_APIID_INDICATION, WM_SetIndCallback(MBi_ParentCallback));
                 MBi_CheckWmErrcode(
                         WM_APIID_SET_LIFETIME,
@@ -114,21 +114,21 @@ void MBi_ParentCallback(void* arg)
                 );
                 return;
             }
-            sWmWork->userCallback(MB_CALLBACK_ERROR, arg);
+            s_wm_work->userCallback(MB_CALLBACK_ERROR, arg);
             return;
 
         case WM_APIID_SET_LIFETIME:
             if (cb->errcode == WM_ERRCODE_SUCCESS) {
                 MBi_CheckWmErrcode(
-                        WM_APIID_SET_P_PARAM, WM_SetParentParameter(MBi_ParentCallback, &sWmWork->parentParam)
+                        WM_APIID_SET_P_PARAM, WM_SetParentParameter(MBi_ParentCallback, &s_wm_work->parentParam)
                 );
                 return;
             }
-            sWmWork->userCallback(MB_CALLBACK_ERROR, arg);
+            s_wm_work->userCallback(MB_CALLBACK_ERROR, arg);
             return;
 
         case WM_APIID_SET_P_PARAM:
-            sWmWork->userCallback(MB_CALLBACK_INIT_COMPLETE, arg);
+            s_wm_work->userCallback(MB_CALLBACK_INIT_COMPLETE, arg);
             MBi_CheckWmErrcode(WM_APIID_SET_BEACON_IND, WM_SetBeaconIndication(MBi_ParentCallback, 1));
             return;
 
@@ -137,34 +137,34 @@ void MBi_ParentCallback(void* arg)
                 MBi_CheckWmErrcode(WM_APIID_START_PARENT, WM_StartParent(MBi_ParentCallback));
                 return;
             }
-            sWmWork->userCallback(MB_CALLBACK_ERROR, arg);
+            s_wm_work->userCallback(MB_CALLBACK_ERROR, arg);
             return;
 
         case WM_APIID_START_PARENT:
             if (cb->errcode == WM_ERRCODE_SUCCESS) {
-                switch (((WmStartParentCallback*)arg)->state) {
+                switch (((WmParentStartedArg*)arg)->state) {
                     case WM_STATECODE_PARENT_START:
                         return;
                     case WM_STATECODE_CONNECTED:
-                        MBi_CheckWmErrcode(WM_APIID_READ_STATUS, WM_ReadStatus(&sWmWork->status));
-                        sWmWork->childBitmap = sWmWork->status.child_bitmap;
-                        sWmWork->userCallback(0, arg);
-                        if (sWmWork->status.mp_flag == 0) {
+                        MBi_CheckWmErrcode(WM_APIID_READ_STATUS, WM_ReadStatus(&s_wm_work->status));
+                        s_wm_work->childBitmap = s_wm_work->status.child_bitmap;
+                        s_wm_work->userCallback(0, arg);
+                        if (s_wm_work->status.mp_flag == 0) {
                             MB_CommPWork* mb = pPwork;
                             if (mb->common.start_mp_busy == 0) {
                                 int mp_freq = 1;
                                 mb->common.start_mp_busy = 1;
-                                if (sWmWork->mpContinuous != 0) {
+                                if (s_wm_work->mpContinuous != 0) {
                                     mp_freq = 0;
                                 }
                                 MBi_CheckWmErrcode(
                                         WM_APIID_START_MP,
                                         WM_StartMPEx(
                                                 MBi_ParentCallback,
-                                                (u16*)sWmWork->recvBuf,
-                                                sWmWork->recvBufSize,
-                                                (u16*)sWmWork->sendBuf,
-                                                sWmWork->sendBufSize,
+                                                (u16*)s_wm_work->recvBuf,
+                                                s_wm_work->recvBufSize,
+                                                (u16*)s_wm_work->sendBuf,
+                                                s_wm_work->sendBufSize,
                                                 mp_freq,
                                                 0,
                                                 0,
@@ -179,55 +179,55 @@ void MBi_ParentCallback(void* arg)
                         if (MBi_IsSendEnabled() == 0) {
                             return;
                         }
-                        sWmWork->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
+                        s_wm_work->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
                         return;
                     case WM_STATECODE_DISCONNECTED:
-                        MBi_CheckWmErrcode(WM_APIID_READ_STATUS, WM_ReadStatus(&sWmWork->status));
-                        sWmWork->childBitmap = sWmWork->status.child_bitmap;
-                        sWmWork->userCallback(1, arg);
+                        MBi_CheckWmErrcode(WM_APIID_READ_STATUS, WM_ReadStatus(&s_wm_work->status));
+                        s_wm_work->childBitmap = s_wm_work->status.child_bitmap;
+                        s_wm_work->userCallback(1, arg);
                         return;
                     case WM_STATECODE_BEACON_SENT:
-                        sWmWork->userCallback(MB_CALLBACK_BEACON_SENT, arg);
+                        s_wm_work->userCallback(MB_CALLBACK_BEACON_SENT, arg);
                         return;
                     default:
-                        sWmWork->userCallback(MB_CALLBACK_ERROR, arg);
+                        s_wm_work->userCallback(MB_CALLBACK_ERROR, arg);
                         return;
                 }
             } else {
-                sWmWork->userCallback(MB_CALLBACK_ERROR, arg);
+                s_wm_work->userCallback(MB_CALLBACK_ERROR, arg);
                 return;
             }
 
         case WM_APIID_START_MP:
-            mbc->start_mp_busy = 0;
+            s_mb_context->start_mp_busy = 0;
             switch (((WMStartMPCallback*)arg)->state) {
                 case WM_STATECODE_MP_START:
-                    sWmWork->mpStarted = 1;
-                    sWmWork->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
+                    s_wm_work->mpStarted = 1;
+                    s_wm_work->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
                     return;
                 case WM_STATECODE_MPEND_IND:
-                    sWmWork->userCallback(MB_CALLBACK_MP_PARENT_RECV, ((WMStartMPCallback*)arg)->recvBuf);
+                    s_wm_work->userCallback(MB_CALLBACK_MP_PARENT_RECV, ((WMStartMPCallback*)arg)->recvBuf);
                     return;
                 default:
-                    sWmWork->userCallback(MB_CALLBACK_ERROR, arg);
+                    s_wm_work->userCallback(MB_CALLBACK_ERROR, arg);
                     return;
             }
 
         case WM_APIID_SET_MP_DATA:
-            sWmWork->mpSending = 0;
+            s_wm_work->mpSending = 0;
             {
                 u16 err = cb->errcode;
                 if (err == WM_ERRCODE_SUCCESS) {
-                    sWmWork->userCallback(MB_CALLBACK_MP_PARENT_SENT, arg);
-                    sWmWork->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
+                    s_wm_work->userCallback(MB_CALLBACK_MP_PARENT_SENT, arg);
+                    s_wm_work->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
                     return;
                 }
                 if (err == WM_ERRCODE_SEND_QUEUE_FULL) {
-                    sWmWork->userCallback(MB_CALLBACK_MP_PARENT_QUEUE_FULL, arg);
+                    s_wm_work->userCallback(MB_CALLBACK_MP_PARENT_QUEUE_FULL, arg);
                     return;
                 }
-                sWmWork->userCallback(MB_CALLBACK_MP_PARENT_SEND_FAILED, arg);
-                sWmWork->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
+                s_wm_work->userCallback(MB_CALLBACK_MP_PARENT_SEND_FAILED, arg);
+                s_wm_work->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
                 return;
             }
 
@@ -236,55 +236,55 @@ void MBi_ParentCallback(void* arg)
                 MBi_CheckWmErrcode(WM_APIID_END, WM_End(MBi_ParentCallback));
                 return;
             }
-            sWmWork->resetting = 0;
-            sWmWork->userCallback(MB_CALLBACK_ERROR, arg);
+            s_wm_work->resetting = 0;
+            s_wm_work->userCallback(MB_CALLBACK_ERROR, arg);
             return;
 
         case WM_APIID_END:
             if (cb->errcode == WM_ERRCODE_SUCCESS) {
-                sWmWork->initialized = 0;
-                mbc->isMbInitialized = 0;
-                sWmWork->userCallback(MB_CALLBACK_END_COMPLETE, arg);
+                s_wm_work->initialized = 0;
+                s_mb_context->isMbInitialized = 0;
+                s_wm_work->userCallback(MB_CALLBACK_END_COMPLETE, arg);
                 return;
             }
-            sWmWork->resetting = 0;
-            sWmWork->userCallback(MB_CALLBACK_ERROR, arg);
+            s_wm_work->resetting = 0;
+            s_wm_work->userCallback(MB_CALLBACK_ERROR, arg);
             return;
 
         case WM_APIID_DISCONNECT:
             if (cb->errcode != WM_ERRCODE_SUCCESS) {
                 return;
             }
-            MBi_CheckWmErrcode(WM_APIID_READ_STATUS, WM_ReadStatus(&sWmWork->status));
-            sWmWork->childBitmap = sWmWork->status.child_bitmap;
+            MBi_CheckWmErrcode(WM_APIID_READ_STATUS, WM_ReadStatus(&s_wm_work->status));
+            s_wm_work->childBitmap = s_wm_work->status.child_bitmap;
             return;
 
         case WM_APIID_START_KS:
             if (MBi_IsSendEnabled() == 0) {
                 return;
             }
-            sWmWork->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
+            s_wm_work->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
             return;
 
         case WM_APIID_INDICATION:
             switch (((WMIndCallback*)arg)->state) {
                 case WM_STATECODE_BEACON_RECV:
-                    sWmWork->userCallback(MB_CALLBACK_BEACON_RECV, arg);
+                    s_wm_work->userCallback(MB_CALLBACK_BEACON_RECV, arg);
                     return;
                 case WM_STATECODE_DISASSOCIATE:
-                    sWmWork->userCallback(MB_CALLBACK_DISASSOCIATED, arg);
+                    s_wm_work->userCallback(MB_CALLBACK_DISASSOCIATED, arg);
                     return;
                 case WM_STATECODE_REASSOCIATE:
-                    sWmWork->userCallback(MB_CALLBACK_REASSOCIATED, arg);
+                    s_wm_work->userCallback(MB_CALLBACK_REASSOCIATED, arg);
                     return;
                 case WM_STATECODE_AUTHENTICATE:
-                    sWmWork->userCallback(MB_CALLBACK_AUTHENTICATED, arg);
+                    s_wm_work->userCallback(MB_CALLBACK_AUTHENTICATED, arg);
                     return;
             }
             break;
 
         default:
-            sWmWork->userCallback(MB_CALLBACK_ERROR, arg);
+            s_wm_work->userCallback(MB_CALLBACK_ERROR, arg);
             return;
     }
 }
@@ -300,15 +300,15 @@ void MBi_ChildPortCallback(void* arg)
             case WM_STATECODE_DISCONNECTED:
                 break;
             case WM_STATECODE_PORT_RECV:
-                sWmWork->userCallback(MB_CALLBACK_MP_CHILD_RECV, arg);
+                s_wm_work->userCallback(MB_CALLBACK_MP_CHILD_RECV, arg);
                 break;
         }
     }
 }
 
-static inline void record_scanned_parent(WmWork* const w, WmStartScanCallback* const cb)
+static inline void record_scanned_parent(WmContext* const w, WmScanStartedArg* const cb)
 {
-    WmParentRecord* tbl = w->parents;
+    WmParentEntry* tbl = w->parents;
     int i;
     for (i = 0; i < w->parentCount; i++) {
         if (cb->macAddress[0] == tbl[i].scan.macAddress[0] && cb->macAddress[1] == tbl[i].scan.macAddress[1]
@@ -316,7 +316,7 @@ static inline void record_scanned_parent(WmWork* const w, WmStartScanCallback* c
             tbl[i].scan.gameInfoLength = cb->gameInfoLength;
             *(GameInfo*)tbl[i].scan.gameInfo = *(GameInfo*)cb->gameInfo;
             DC_InvalidateRange(&w->parents[i], MB_PARENT_RECORD_SIZE);
-            MI_DmaCopy16(sDmaNo, &w->scanBuf, &w->parents[i], MB_PARENT_RECORD_SIZE);
+            MI_DmaCopy16(s_dma_no, &w->scanBuf, &w->parents[i], MB_PARENT_RECORD_SIZE);
             w->lastParentIndex = i;
             return;
         }
@@ -325,7 +325,7 @@ static inline void record_scanned_parent(WmWork* const w, WmStartScanCallback* c
         w->parentCount = i + 1;
         MI_CpuCopy16(cb, &tbl[i].scan, MB_SCAN_RECORD_SIZE);
         DC_InvalidateRange(&w->parents[i], MB_PARENT_RECORD_SIZE);
-        MI_DmaCopy16(sDmaNo, &w->scanBuf, &w->parents[i], MB_PARENT_RECORD_SIZE);
+        MI_DmaCopy16(s_dma_no, &w->scanBuf, &w->parents[i], MB_PARENT_RECORD_SIZE);
         w->lastParentIndex = i;
     }
 }
@@ -333,7 +333,7 @@ static inline void record_scanned_parent(WmWork* const w, WmStartScanCallback* c
 void MBi_ChildCallback(void* arg)
 {
     WMCallback* cb = (WMCallback*)arg;
-    WmWork* const w = sWmWork;
+    WmContext* const w = s_wm_work;
 
     if (w->resetting != 0) {
         if (cb->apiid == WM_APIID_RESET) {
@@ -349,7 +349,7 @@ void MBi_ChildCallback(void* arg)
             return;
         if (cb->errcode == WM_ERRCODE_SUCCESS) {
             w->initialized = 0;
-            mbc->isMbInitialized = 0;
+            s_mb_context->isMbInitialized = 0;
             w->userCallback(MB_CALLBACK_END_COMPLETE, arg);
             return;
         }
@@ -392,15 +392,15 @@ void MBi_ChildCallback(void* arg)
 
         case WM_APIID_START_SCAN:
             if (cb->errcode == WM_ERRCODE_SUCCESS) {
-                switch (((WmStartScanCallback*)arg)->state) {
+                switch (((WmScanStartedArg*)arg)->state) {
                     case WM_STATECODE_SCAN_START:
                         return;
                     case WM_STATECODE_PARENT_FOUND:
-                        record_scanned_parent(w, (WmStartScanCallback*)arg);
+                        record_scanned_parent(w, (WmScanStartedArg*)arg);
                         w->userCallback(MB_CALLBACK_PARENT_FOUND, arg);
                         if (w->scanContinue == 0)
                             return;
-                        if (w->scanNextChannel != 0 && changeScanChannel(SCAN_PARAM) == 0)
+                        if (w->scanNextChannel != 0 && change_scan_channel(SCAN_PARAM) == 0)
                             MBi_CheckWmErrcode(WM_APIID_END, MBi_CommEnd());
                         MBi_CheckWmErrcode(WM_APIID_START_SCAN, WM_StartScan(MBi_ChildCallback, SCAN_PARAM));
                         return;
@@ -408,7 +408,7 @@ void MBi_ChildCallback(void* arg)
                         w->userCallback(MB_CALLBACK_PARENT_NOT_FOUND, arg);
                         if (w->scanContinue == 0)
                             return;
-                        if (w->scanNextChannel != 0 && changeScanChannel(SCAN_PARAM) == 0)
+                        if (w->scanNextChannel != 0 && change_scan_channel(SCAN_PARAM) == 0)
                             MBi_CheckWmErrcode(WM_APIID_END, MBi_CommEnd());
                         MBi_CheckWmErrcode(WM_APIID_START_SCAN, WM_StartScan(MBi_ChildCallback, SCAN_PARAM));
                         return;
@@ -433,11 +433,11 @@ void MBi_ChildCallback(void* arg)
 
         case WM_APIID_START_CONNECT:
             if (cb->errcode == WM_ERRCODE_SUCCESS) {
-                switch (((WmStartConnectCallback*)arg)->state) {
+                switch (((WmConnectStartedArg*)arg)->state) {
                     case WM_STATECODE_CONNECT_START:
                         return;
                     case WM_STATECODE_CONNECTED:
-                        w->aid = ((WmStartConnectCallback*)arg)->aid;
+                        w->aid = ((WmConnectStartedArg*)arg)->aid;
                         w->userCallback(MB_CALLBACK_CONNECTED_TO_PARENT, arg);
                         w->childBitmap = 1;
                         if (WM_SetPortCallback(1, MBi_ChildPortCallback, 0) != WM_ERRCODE_SUCCESS)
@@ -534,20 +534,20 @@ int MB_Init(void* work, const MBUserInfo* user, int ggid0, int ggid1, u16 tgid, 
     volatile unsigned short fill_s;
     volatile int fill_i;
 
-    WmWork* wm;
+    WmContext* wm;
     MB_CommPWork* mb;
     OSIntrMode irq;
-    if ((mbc != 0) && (mbc->isMbInitialized != 0)) {
+    if ((s_mb_context != 0) && (s_mb_context->isMbInitialized != 0)) {
         return MB_ERRCODE_INVALID_STATE;
     }
-    wm = (WmWork*)MATH_ROUNDUP((u32)work, MB_WORK_ALIGN);
-    mb = (MB_CommPWork*)MATH_ROUNDUP((int)wm + sizeof(WmWork), MB_WORK_ALIGN);
+    wm = (WmContext*)MATH_ROUNDUP((u32)work, MB_WORK_ALIGN);
+    mb = (MB_CommPWork*)MATH_ROUNDUP((int)wm + sizeof(WmContext), MB_WORK_ALIGN);
     irq = OS_DisableInterrupts();
     fill_i = 0;
-    sDmaNo = dma;
-    sWmWork = wm;
-    mbc = &mb->common;
-    MI_CpuFill32(wm, fill_i, sizeof(WmWork));
+    s_dma_no = dma;
+    s_wm_work = wm;
+    s_mb_context = &mb->common;
+    MI_CpuFill32(wm, fill_i, sizeof(WmContext));
     fill_s = 0;
     MI_CpuFill16(mb, fill_s, sizeof(MB_CommCommonWork));
 
@@ -612,33 +612,33 @@ int MBi_IsCommSizeValid(int parentMaxSize, int childMaxSize, int maxEntry)
 
 int MB_SetParentCommParam(int parentMaxSize, int childMaxSize, int maxEntry)
 {
-    if (sWmWork->initialized)
+    if (s_wm_work->initialized)
         return 0;
     if (MBi_IsCommSizeValid(parentMaxSize, childMaxSize, maxEntry) == 0)
         return 0;
-    sWmWork->parentParam.maxEntry = maxEntry;
-    sWmWork->parentMaxSize = parentMaxSize;
-    sWmWork->childMaxSize = childMaxSize;
+    s_wm_work->parentParam.maxEntry = maxEntry;
+    s_wm_work->parentMaxSize = parentMaxSize;
+    s_wm_work->childMaxSize = childMaxSize;
     return 1;
 }
 
 int MBi_StartCommon(void)
 {
-    WmWork* base;
+    WmContext* base;
     int ret;
-    base = sWmWork;
+    base = s_wm_work;
     base->mpStarted = 0;
-    sWmWork->childBitmap = 0;
-    sWmWork->resetting = 0;
-    *(short*)sWmWork->pad_1e48 = 0;
+    s_wm_work->childBitmap = 0;
+    s_wm_work->resetting = 0;
+    *(short*)s_wm_work->pad_1e48 = 0;
     MBi_SetMaxScanTime(MB_SCAN_TIME_MAX);
     do {
-        ret = WM_Initialize(sWmWork->wmSysBuf, sWmWork->stateCallback, sDmaNo);
+        ret = WM_Initialize(s_wm_work->wmSysBuf, s_wm_work->stateCallback, s_dma_no);
     } while (ret == WM_ERRCODE_WM_DISABLE);
     if (ret != WM_ERRCODE_OPERATING)
         return WM_ERRCODE_FIFO_ERROR;
-    WM_SetIndCallback(sWmWork->stateCallback);
-    sWmWork->initialized = 1;
+    WM_SetIndCallback(s_wm_work->stateCallback);
+    s_wm_work->initialized = 1;
     return 0;
 }
 
@@ -653,7 +653,7 @@ int MB_StartParent(int channel)
 
     saved = OS_DisableInterrupts();
 
-    sWmWork->parentParam.channel = channel;
+    s_wm_work->parentParam.channel = channel;
 
     cb = pPwork->parent_callback;
 
@@ -662,9 +662,9 @@ int MB_StartParent(int channel)
 
     MB_CommSetParentStateCallback(cb);
 
-    mbc->block_size_max = sWmWork->parentMaxSize - MB_COMM_PARENT_HEADER_SIZE;
-    mbc->req_data_piece_size = sWmWork->childMaxSize - MB_CHILD_REQ_HEADER_SIZE;
-    mbc->req_data_piece_num = MB_ENTRY_REQUEST_SIZE / (sWmWork->childMaxSize - MB_CHILD_REQ_HEADER_SIZE);
+    s_mb_context->block_size_max = s_wm_work->parentMaxSize - MB_COMM_PARENT_HEADER_SIZE;
+    s_mb_context->req_data_piece_size = s_wm_work->childMaxSize - MB_CHILD_REQ_HEADER_SIZE;
+    s_mb_context->req_data_piece_num = MB_ENTRY_REQUEST_SIZE / (s_wm_work->childMaxSize - MB_CHILD_REQ_HEADER_SIZE);
 
     for (i = 0; i < MB_MAX_CHILDREN; i++) {
         pPwork->p_comm_state[i] = 0;
@@ -677,15 +677,15 @@ int MB_StartParent(int channel)
 
     MI_CpuClear8(pPwork->req2child, sizeof(pPwork->req2child));
 
-    sWmWork->mode = 1;
-    sWmWork->userCallback = (void (*)(int, void*))MBi_CommParentCallback;
-    sWmWork->stateCallback = MBi_ParentCallback;
+    s_wm_work->mode = 1;
+    s_wm_work->userCallback = (void (*)(int, void*))MBi_CommParentCallback;
+    s_wm_work->stateCallback = MBi_ParentCallback;
 
-    sWmWork->parentParam.parentMaxSize = sWmWork->parentMaxSize;
-    sWmWork->sendBufSize = (sWmWork->parentParam.parentMaxSize + 0x23) & ~0x1f;
+    s_wm_work->parentParam.parentMaxSize = s_wm_work->parentMaxSize;
+    s_wm_work->sendBufSize = (s_wm_work->parentParam.parentMaxSize + 0x23) & ~0x1f;
 
-    sWmWork->parentParam.childMaxSize = sWmWork->childMaxSize;
-    sWmWork->recvBufSize = (((sWmWork->parentParam.childMaxSize + 0xe) * 15 + 0x29) & ~0x1f) << 1;
+    s_wm_work->parentParam.childMaxSize = s_wm_work->childMaxSize;
+    s_wm_work->recvBufSize = (((s_wm_work->parentParam.childMaxSize + 0xe) * 15 + 0x29) & ~0x1f) << 1;
 
     MB_InitSendGameInfoStatus();
     result = MBi_StartCommon();
@@ -697,12 +697,12 @@ int MB_StartParent(int channel)
 
 int MBi_CommEnd(void)
 {
-    WmWork* p = sWmWork;
+    WmContext* p = s_wm_work;
     if (p->resetting == 0) {
         int r;
         p->scanContinue = 0;
-        sWmWork->resetting = 1;
-        r = WM_Reset(sWmWork->stateCallback);
+        s_wm_work->resetting = 1;
+        r = WM_Reset(s_wm_work->stateCallback);
         if (r == WM_ERRCODE_OPERATING)
             return 0;
         return r;
@@ -724,7 +724,7 @@ int MBi_SetMPData(WMCallbackFunc callback, const u16* send_data, u16 send_data_s
 
 int MBi_SendMP(const void* buf, int len, int pollbmp)
 {
-    WmWork* hdr = sWmWork;
+    WmContext* hdr = s_wm_work;
     u16 size = len;
     u16 pollbitmap = pollbmp;
     int ret;
@@ -744,7 +744,7 @@ int MBi_SendMP(const void* buf, int len, int pollbmp)
             }
             ret = MBi_SetMPData(hdr->stateCallback, (const u16*)buf, size, wait, pollbitmap);
             if (ret == WM_ERRCODE_OPERATING) {
-                sWmWork->mpSending = 1;
+                s_wm_work->mpSending = 1;
             }
             if (ret == WM_ERRCODE_OPERATING) {
                 ret = 0;
@@ -754,7 +754,7 @@ int MBi_SendMP(const void* buf, int len, int pollbmp)
         case MB_SEND_MODE_CHILD:
             ret = MBi_SetMPData(MBi_ChildCallback, (const u16*)buf, size, 0, pollbitmap);
             if (ret == WM_ERRCODE_OPERATING) {
-                sWmWork->mpSending = 1;
+                s_wm_work->mpSending = 1;
             }
             if (ret == WM_ERRCODE_OPERATING) {
                 ret = 0;
@@ -768,26 +768,26 @@ int MBi_SendMP(const void* buf, int len, int pollbmp)
 
 u16 MBi_GetGgidLow(void)
 {
-    return sWmWork->parentParam.ggid[0];
+    return s_wm_work->parentParam.ggid[0];
 }
 
 u16 MBi_GetGgidHigh(void)
 {
-    return sWmWork->parentParam.ggid[1];
+    return s_wm_work->parentParam.ggid[1];
 }
 
 u16 MBi_GetTgid(void)
 {
-    return sWmWork->parentParam.tgid;
+    return s_wm_work->parentParam.tgid;
 }
 
 u8 MBi_GetAttribute(void)
 {
     return (
-            (((sWmWork->parentParam.entryFlag) ? WM_ATTR_FLAG_ENTRY : 0)
-             | ((sWmWork->parentParam.multiBootFlag) ? WM_ATTR_FLAG_MB : 0)
-             | ((sWmWork->parentParam.KS_Flag) ? WM_ATTR_FLAG_KS : 0)
-             | ((sWmWork->parentParam.CS_Flag) ? WM_ATTR_FLAG_CS : 0))
+            (((s_wm_work->parentParam.entryFlag) ? WM_ATTR_FLAG_ENTRY : 0)
+             | ((s_wm_work->parentParam.multiBootFlag) ? WM_ATTR_FLAG_MB : 0)
+             | ((s_wm_work->parentParam.KS_Flag) ? WM_ATTR_FLAG_KS : 0)
+             | ((s_wm_work->parentParam.CS_Flag) ? WM_ATTR_FLAG_CS : 0))
     );
 }
 
@@ -798,12 +798,12 @@ void MBi_SetMaxScanTime(u16 time)
 
 int MBi_GetParentMaxSize(void)
 {
-    return sWmWork->parentMaxSize;
+    return s_wm_work->parentMaxSize;
 }
 
 int MBi_IsStarted(void)
 {
-    return sWmWork->initialized == 1;
+    return s_wm_work->initialized == 1;
 }
 
 void MBi_CheckWmErrcode(int apiid, int errcode)
@@ -818,5 +818,5 @@ void MBi_CheckWmErrcode(int apiid, int errcode)
         return;
     p.apiid = apiid;
     p.errcode = errcode;
-    sWmWork->userCallback(MB_CALLBACK_API_ERROR, &p);
+    s_wm_work->userCallback(MB_CALLBACK_API_ERROR, &p);
 }

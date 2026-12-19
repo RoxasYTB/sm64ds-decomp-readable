@@ -5,8 +5,8 @@
 
 struct daDpLift_c : dBgActor_c {
     dExtSimpleModel_c m_model2;
-    Vector3 m_base_pos;
-    Vector3 m_marker_positions[10];
+    FxVec3 m_base_pos;
+    FxVec3 m_marker_positions[10];
     u16 m_shake_timer;
     u8 m_state;
     u8 m_had_clsn;
@@ -20,7 +20,7 @@ struct daDpLift_c : dBgActor_c {
     virtual s32 behavior();
     virtual s32 render();
 
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
     void on_stood_on(dActor_c*);
 };
 

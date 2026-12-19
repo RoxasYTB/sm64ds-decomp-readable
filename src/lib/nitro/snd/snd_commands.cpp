@@ -64,16 +64,16 @@ s32 SND_CountFreeCommand(void);
 s32 SND_CountReservedCommand(void);
 s32 SND_CountWaitingCommand(void);
 
-void InitPXI(void);
-void RequestCommandProc(void);
-SNDCommand* AllocCommand(void);
+void init_snd_pxi(void);
+void process_requested_commands(void);
+SNDCommand* alloc_snd_command(void);
 
 void SND_CommandInit(void)
 {
     int i;
     SNDCommand* cmd;
 
-    InitPXI();
+    init_snd_pxi();
 
     sSndFreeList = sCommandArray;
     for (i = 0; i < SND_CMD_COUNT - 1; i++)
@@ -144,7 +144,7 @@ SNDCommand* SND_AllocCommand(u32 flags)
     if (OS_IsRunOnEmulator())
         return 0;
 
-    cmd = AllocCommand();
+    cmd = alloc_snd_command();
     if (cmd != 0)
         return cmd;
 
@@ -155,18 +155,18 @@ SNDCommand* SND_AllocCommand(u32 flags)
         while (SND_RecvCommandReply(SND_CMD_FLAG_NOBLOCK) != 0) {
         }
 
-        cmd = AllocCommand();
+        cmd = alloc_snd_command();
         if (cmd != 0)
             return cmd;
     } else {
         SND_FlushCommand(SND_CMD_FLAG_BLOCK);
     }
 
-    RequestCommandProc();
+    process_requested_commands();
 
     do {
         SND_RecvCommandReply(SND_CMD_FLAG_BLOCK);
-        cmd = AllocCommand();
+        cmd = alloc_snd_command();
     } while (cmd == 0);
     return cmd;
 }
@@ -230,7 +230,7 @@ void SND_WaitForCommandProc(u32 tag)
     if (SND_IsFinishedCommandTag(tag))
         return;
 
-    RequestCommandProc();
+    process_requested_commands();
 
     if (SND_IsFinishedCommandTag(tag))
         return;
@@ -279,16 +279,16 @@ s32 SND_CountWaitingCommand(void)
     return SND_CMD_COUNT - SND_CountFreeCommand() - SND_CountReservedCommand();
 }
 
-void PxiFifoCallback(PXIFifoTag tag, u32 data, BOOL err)
+void snd_pxi_callback(PXIFifoTag tag, u32 data, BOOL err)
 {
     OSIntrMode saved = OS_DisableInterrupts();
     SNDi_CallAlarmHandler(data);
     OS_RestoreInterrupts(saved);
 }
 
-void InitPXI(void)
+void init_snd_pxi(void)
 {
-    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_SOUND, PxiFifoCallback);
+    PXI_SetFifoRecvCallback(PXI_FIFO_TAG_SOUND, snd_pxi_callback);
 
     if (OS_IsRunOnEmulator())
         return;
@@ -301,13 +301,13 @@ void InitPXI(void)
     } while (!PXI_IsCallbackReady(PXI_FIFO_TAG_SOUND, PXI_PROC_ARM7));
 }
 
-void RequestCommandProc(void)
+void process_requested_commands(void)
 {
     while (PXI_SendWordByFifo(PXI_FIFO_TAG_SOUND, 0, FALSE) < 0) {
     }
 }
 
-SNDCommand* AllocCommand(void)
+SNDCommand* alloc_snd_command(void)
 {
     SNDCommand* retval = sSndFreeList;
     if (retval == 0)

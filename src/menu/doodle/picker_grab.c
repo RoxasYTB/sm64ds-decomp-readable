@@ -3,7 +3,7 @@
 #include "menu/util/menu_math.h"
 #include "menu/doodle/doodle.h"
 
-void picker_grab(Ov007Picker* self, VecFx32* target, int flag)
+void picker_grab(MenuPicker* self, VecFx32* target, int flag)
 {
     self->hit_group = self->hit_index = -1;
 
@@ -28,7 +28,7 @@ void picker_grab(Ov007Picker* self, VecFx32* target, int flag)
     if (self->hit_group == -1 || self->hit_index == -1)
         return;
 
-    Ov007Follower* hit = self->point_lists[self->hit_group]->items[self->hit_index];
+    MenuFollower* hit = self->point_lists[self->hit_group]->items[self->hit_index];
 
     switch (self->mode) {
         case PICKER_MODE_MOVE:
@@ -41,7 +41,7 @@ void picker_grab(Ov007Picker* self, VecFx32* target, int flag)
         case PICKER_MODE_LINK: {
             self->pos.z = self->anchor_pos.z;
             self->anchor_pos = *hit->target;
-            Ov007Link* link = self->link;
+            MenuLink* link = self->link;
             VEC_Subtract(link->from->target, link->to->target, &link->dir);
             link->length = VEC_Mag(&link->dir);
             break;

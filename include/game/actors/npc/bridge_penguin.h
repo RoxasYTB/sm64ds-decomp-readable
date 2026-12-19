@@ -12,7 +12,7 @@
 
 struct daPgDfdr_c : dBgActor_c {
     typedef void (daPgDfdr_c::*state_func)();
-    struct State {
+    struct MachineState {
         state_func m_init_slot;
         state_func m_behavior_slot;
     };
@@ -20,7 +20,7 @@ struct daPgDfdr_c : dBgActor_c {
     dExtAnmModel_c m_anm_model;
     dExtAnmTexPat_c m_texture_sequence;
     dCcAc_c md_cc_ac_c;
-    State* m_state_table;
+    MachineState* m_state_table;
     s32 m_is_walking;
     s32 m_distance_left;
     u8 m_timer;

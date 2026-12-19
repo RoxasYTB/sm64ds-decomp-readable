@@ -68,7 +68,7 @@ _ZN8daDoor_c22fade_out_kuppa_msg_bgmEv kind:function(arm,size=0x48) addr:0x02144
 _ZN8daDoor_c20update_kuppa_msg_bgmEv kind:function(arm,size=0x5c) addr:0x02145014
 _ZN8daDoor_c19start_kuppa_msg_bgmEi kind:function(arm,size=0x10) addr:0x02145070
 _ZN8daDoor_c17update_char_introEP7daPly_c kind:function(arm,size=0xf0) addr:0x02145080
-_ZN8daDoor_c12place_playerEP7daPly_cP7Vector3S3_ kind:function(arm,size=0x54) addr:0x02145170
+_ZN8daDoor_c12place_playerEP7daPly_cP6FxVec3S3_ kind:function(arm,size=0x54) addr:0x02145170
 _ZN8daDoor_c13try_open_doorEPvP7daPly_c kind:function(arm,size=0x120) addr:0x021451c4
 _ZN8daDoor_c21is_in_front_of_playerEP7daPly_c kind:function(arm,size=0x8c) addr:0x021452e4
 _ZN8daDoor_c29calculate_relative_player_posEv kind:function(arm,size=0x68) addr:0x02145370
@@ -92,7 +92,7 @@ _ZN12daStarGate_c12st_wait_mainEP7daPly_c kind:function(arm,size=0x1b8) addr:0x0
 _ZN12daStarGate_c13try_open_doorEP7daPly_c kind:function(arm,size=0x64) addr:0x02145e10
 _ZN12daStarGate_c21is_in_front_of_playerEP7daPly_c kind:function(arm,size=0x8c) addr:0x02145e74
 _ZN12daStarGate_c29calculate_relative_player_posEv kind:function(arm,size=0x68) addr:0x02145f00
-_ZN12daStarGate_c12change_stateEPNS_5StateEP7daPly_c kind:function(arm,size=0x54) addr:0x02145f68
+_ZN12daStarGate_c12change_stateEPNS_12MachineStateEP7daPly_c kind:function(arm,size=0x54) addr:0x02145f68
 _ZN12daStarGate_c17cleanup_resourcesEv kind:function(arm,size=0x24) addr:0x02145fbc
 _ZN12daStarGate_c18on_pending_destroyEv kind:function(arm,size=0x4) addr:0x02145fe0
 _ZN12daStarGate_c6renderEv kind:function(arm,size=0xf8) addr:0x02145fe4
@@ -107,7 +107,7 @@ _ZN8daFish_c15is_spawner_idleEv kind:function(arm,size=0x14) addr:0x0214639c
 _ZN8daFish_c16state_turn_aboutEv kind:function(arm,size=0xb8) addr:0x021463b0
 _ZN8daFish_c12state_wanderEv kind:function(arm,size=0x8c) addr:0x02146468
 _ZN8daFish_c10state_fleeEv kind:function(arm,size=0x14c) addr:0x021464f4
-_ZN8daFish_c9StateIdleEv kind:function(arm,size=0x194) addr:0x02146640
+_ZN8daFish_c8run_idleEv kind:function(arm,size=0x194) addr:0x02146640
 _ZN8daFish_c22state_wait_school_goneEv kind:function(arm,size=0x14) addr:0x021467d4
 _ZN8daFish_c22state_wait_player_awayEv kind:function(arm,size=0x40) addr:0x021467e8
 _ZN8daFish_c21state_wait_for_playerEv kind:function(arm,size=0x270) addr:0x02146828
@@ -293,11 +293,11 @@ s_wait_state kind:bss addr:0x02148924
 g_obj_stargate_model_file kind:bss addr:0x02148934
 @485 kind:bss addr:0x0214893c
 s_star_gate_local_speed kind:bss addr:0x02148948
-_ZN12daStarGate_c13ST_OPEN_CLOSEE kind:bss addr:0x02148954
-_ZN12daStarGate_c14ST_STAY_CLOSEDE kind:bss addr:0x02148964
-_ZN12daStarGate_c7ST_WAITE kind:bss addr:0x02148974
-_ZN12daStarGate_c20ST_TALKING_TO_PLAYERE kind:bss addr:0x02148984
-_ZN12daStarGate_c12ST_UNLOCKINGE kind:bss addr:0x02148994
+_ZN12daStarGate_c18s_state_open_closeE kind:bss addr:0x02148954
+_ZN12daStarGate_c19s_state_stay_closedE kind:bss addr:0x02148964
+_ZN12daStarGate_c12s_state_waitE kind:bss addr:0x02148974
+_ZN12daStarGate_c25s_state_talking_to_playerE kind:bss addr:0x02148984
+_ZN12daStarGate_c17s_state_unlockingE kind:bss addr:0x02148994
 g_fish_model_file kind:bss addr:0x021489a4
 g_fish_ab_swim_animation_file kind:bss addr:0x021489ac
 g_fish_b_model_file kind:bss addr:0x021489b4

@@ -15,7 +15,7 @@ typedef struct GXBGAffineRegs {
     volatile int y;
 } GXBGAffineRegs;
 
-void G2x_SetBGyAffine_(volatile unsigned short* p, Matrix2x2* m, int a, int b, int c, int d)
+void G2x_SetBGyAffine_(volatile unsigned short* p, Mat2x2* m, int a, int b, int c, int d)
 {
     GXBGAffineRegs* regs = (GXBGAffineRegs*)p;
 

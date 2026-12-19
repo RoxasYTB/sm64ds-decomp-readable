@@ -9,10 +9,10 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/gfx2d/menu_texture_loader.h"
 
-void mesh_draw(Ov007Mesh* mesh, Ov007MeshMaterial* mat, VecFx32* pos, int scale_z, int smooth)
+void mesh_draw(MenuMesh* mesh, MenuMeshMaterial* mat, VecFx32* pos, int scale_z, int smooth)
 {
-    Ov007Texture* tex = mat->texture;
-    Ov007Grid* grid = mesh->grid;
+    MenuTexture* tex = mat->texture;
+    MenuGrid* grid = mesh->grid;
     int cell_cols = grid->columns - 1;
     int cell_rows = grid->rows - 1;
     int tw = 0;

@@ -16,7 +16,7 @@ struct dScMgBSC_c : dScMgSingle3DBase_c {
     virtual s32 can_end_state(int mode);
     virtual void on_deal_done();
 
-    enum State {
+    enum MachineState {
         STATE_DEAL_CARDS = 0,
         STATE_WAIT_DEAL,
         STATE_CHOOSE_CARD,
@@ -45,8 +45,8 @@ struct dScMgBSC_c : dScMgSingle3DBase_c {
     void state_return_cards();
     void state_done();
 
-    Dealer m_dealer;
-    Vector2 m_card_pos[2];
+    CardDealer m_dealer;
+    FxVec2 m_card_pos[2];
     s32 m_state;
     s32 m_state_timer;
     s32 m_chosen_card;

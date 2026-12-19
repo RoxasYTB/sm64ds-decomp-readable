@@ -49,7 +49,7 @@ int daObjFloatBoard_c::update_water_y()
         return 0;
     }
 
-    Vector3 vec;
+    FxVec3 vec;
     dBgCh_Gnd rg;
     int vx = m_pos.x;
     int vz = m_pos.z;
@@ -98,7 +98,7 @@ s32 daObjFloatBoard_c::render()
 
 int daObjFloatBoard_c::behavior()
 {
-    Vector3 tpos;
+    FxVec3 tpos;
     int dist;
     short atanRes;
     short angleDiff;
@@ -117,12 +117,12 @@ int daObjFloatBoard_c::behavior()
             val2 = 0;
             val1 = val2;
         } else {
-            Vector3* rider_pos = &m_rider->m_pos;
+            FxVec3* rider_pos = &m_rider->m_pos;
             tpos.x = rider_pos->x;
             tpos.y = rider_pos->y;
             tpos.z = rider_pos->z;
             dist = vec3_horz_dist(&m_pos, &tpos) >> 12;
-            atanRes = cstd::atan2(m_pos.x - tpos.x, m_pos.z - tpos.z);
+            atanRes = CoreLib::atan2(m_pos.x - tpos.x, m_pos.z - tpos.z);
             angleDiff = atanRes - m_angle.y;
             s = FX_SinIdx((u16)angleDiff >> 4);
             co = FX_CosIdx((u16)angleDiff >> 4);
@@ -152,7 +152,7 @@ int daObjFloatBoard_c::behavior()
 
 int daObjFloatBoard_c::init_resources_from(DaObjFloatBoardCResources* fp)
 {
-    Vector3 v;
+    FxVec3 v;
     BMDFile* bmd;
     KCLFile* kcl;
     int vy, vz, vx;
@@ -164,7 +164,7 @@ int daObjFloatBoard_c::init_resources_from(DaObjFloatBoardCResources* fp)
     update_clsn_pos_and_rot();
     kcl = dBgW_Kc::load_file(*fp->collision);
     m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_FLOAT_BOARD_CLSN_SCALE, m_angle.y, *fp->clps);
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
 
     m_sink_offset = 0;
@@ -210,7 +210,7 @@ void daObjFloatBoard_c::on_stood_on(dActor_c* rider)
     }
 }
 
-void daObjFloatBoard_c::StoodOnCallback(dBgW* collider, dActor_c* board, dActor_c* other)
+void daObjFloatBoard_c::on_stood_upon(dBgW* collider, dActor_c* board, dActor_c* other)
 {
     static_cast<daObjFloatBoard_c*>(board)->on_stood_on(other);
 }

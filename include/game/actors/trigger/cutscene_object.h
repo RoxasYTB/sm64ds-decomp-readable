@@ -11,13 +11,13 @@ struct dExtAnmTexPat_c;
 
 struct daDemo_c : dActor_c {
     struct param_c {
-        Vector3 m_scale[1];
+        FxVec3 m_scale[1];
 
         param_c();
     };
 
     struct anmModel_c : param_c, dExtAnmModel_c {
-        struct AnimEntry {
+        struct CutsceneAnimEntry {
             u8 anim;
             s8 tex_seq;
 
@@ -25,9 +25,9 @@ struct daDemo_c : dActor_c {
             s8 next;
         };
 
-        SharedFilePtr* m_model_file;
-        SharedFilePtr** m_anim_files;
-        SharedFilePtr** m_tex_seq_files;
+        SharedFileRef* m_model_file;
+        SharedFileRef** m_anim_files;
+        SharedFileRef** m_tex_seq_files;
         dExtAnmTexPat_c* m_tex_seq;
         u8 m_num_anim_files;
         u8 m_num_tex_seq_files;
@@ -36,30 +36,30 @@ struct daDemo_c : dActor_c {
 
         u8 m_snap_to_floor;
 
-        void update_anim(const AnimEntry* table);
-        void set_anim_entry(const AnimEntry* table, unsigned char entry);
+        void update_anim(const CutsceneAnimEntry* table);
+        void set_anim_entry(const CutsceneAnimEntry* table, unsigned char entry);
         void update_tex_seq();
         void advance_tex_seq();
         int load_files(
-                SharedFilePtr* mdl,
+                SharedFileRef* mdl,
                 int n_anims,
-                SharedFilePtr** anims,
+                SharedFileRef** anims,
                 int snapToFloor,
                 unsigned char tex_byte,
-                SharedFilePtr** texs,
+                SharedFileRef** texs,
                 int ts_data
         );
         virtual ~anmModel_c();
     };
 
     struct simpleModel_c : param_c, dExtSimpleModel_c {
-        SharedFilePtr* m_file;
+        SharedFileRef* m_file;
 
-        int load_model(SharedFilePtr* fp, int n);
+        int load_model(SharedFileRef* fp, int n);
         virtual ~simpleModel_c();
     };
 
-    struct ScrollState {
+    struct CreditScroll {
         s16 bg0_x;
         s16 bg1_x;
         s16 bg0_y;
@@ -75,8 +75,8 @@ struct daDemo_c : dActor_c {
         u8 state;
     };
 
-    struct StaffRoll {
-        struct Star {
+    struct StaffRollState {
+        struct CreditStar {
             s32 x;
             s32 y;
 
@@ -112,7 +112,7 @@ struct daDemo_c : dActor_c {
             u8 pad_4b;
         };
 
-        struct Window {
+        struct CreditWindow {
             s32 bg_x;
             s32 bg_y;
             u8 pad_08[8];
@@ -131,7 +131,7 @@ struct daDemo_c : dActor_c {
             u8 pad_2f;
         };
 
-        struct Doll {
+        struct StaffRollDoll {
             s32 x;
             s32 y;
             u8 pad_08[8];
@@ -141,7 +141,7 @@ struct daDemo_c : dActor_c {
             u8 priority;
         };
 
-        struct Credit {
+        struct StaffCredit {
             u16 timer;
             u16 blend_timer;
             u8 active;
@@ -150,10 +150,10 @@ struct daDemo_c : dActor_c {
             u8 message;
         };
 
-        Star stars[4];
-        Window window[1];
-        Doll dolls[5];
-        Credit credit[1];
+        CreditStar stars[4];
+        CreditWindow window[1];
+        StaffRollDoll dolls[5];
+        StaffCredit credit[1];
 
         s32 end_x;
         s32 end_y;
@@ -265,14 +265,14 @@ struct daDemo_c : dActor_c {
         void load_font_cue();
         void apply_cue(int);
         void free_star_chars();
-        void Draw();
-        int Update();
+        void draw_self();
+        int refresh_frame();
         void init();
         void start_credit(int);
     };
 
-    ScrollState* m_scroll;
-    StaffRoll* m_staff_roll;
+    CreditScroll* m_scroll;
+    StaffRollState* m_staff_roll;
     dExtSimpleModel_c* m_model;
     dExtAnmModel_c* m_anm_model;
     u32 m_sound_handle;
@@ -324,7 +324,7 @@ struct daDemo_c : dActor_c {
     int play_animation_entry(unsigned char* src);
     int fly_from_camera(void* src, int first, int last);
     int place_from_record(unsigned char* p);
-    void steer_toward_point(Vector3* v, int amt);
+    void steer_toward_point(FxVec3* v, int amt);
     int disable_render_clip();
     int update_descent(int a, int arg);
     int update_fade_in(int a, int arg);
@@ -339,13 +339,13 @@ struct daDemo_c : dActor_c {
 
 typedef char DaDemoCSizeMustBe0x104[sizeof(daDemo_c) == 0x104 ? 1 : -1];
 typedef char DaDemoCAnmModelCSizeMustBe0x84[sizeof(daDemo_c::anmModel_c) == 0x84 ? 1 : -1];
-typedef char DaDemoCAnmModelCAnimEntrySizeMustBe0x4[sizeof(daDemo_c::anmModel_c::AnimEntry) == 0x4 ? 1 : -1];
+typedef char DaDemoCAnmModelCAnimEntrySizeMustBe0x4[sizeof(daDemo_c::anmModel_c::CutsceneAnimEntry) == 0x4 ? 1 : -1];
 typedef char DaDemoCSimpleModelCSizeMustBe0x60[sizeof(daDemo_c::simpleModel_c) == 0x60 ? 1 : -1];
-typedef char DaDemoCScrollStateSizeMustBe0x36[sizeof(daDemo_c::ScrollState) == 0x36 ? 1 : -1];
-typedef char DaDemoCStaffRollSizeMustBe0x518[sizeof(daDemo_c::StaffRoll) == 0x518 ? 1 : -1];
-typedef char DaDemoCStaffRollStarSizeMustBe0x4c[sizeof(daDemo_c::StaffRoll::Star) == 0x4c ? 1 : -1];
-typedef char DaDemoCStaffRollWindowSizeMustBe0x30[sizeof(daDemo_c::StaffRoll::Window) == 0x30 ? 1 : -1];
-typedef char DaDemoCStaffRollDollSizeMustBe0x14[sizeof(daDemo_c::StaffRoll::Doll) == 0x14 ? 1 : -1];
+typedef char DaDemoCScrollStateSizeMustBe0x36[sizeof(daDemo_c::CreditScroll) == 0x36 ? 1 : -1];
+typedef char DaDemoCStaffRollSizeMustBe0x518[sizeof(daDemo_c::StaffRollState) == 0x518 ? 1 : -1];
+typedef char DaDemoCStaffRollStarSizeMustBe0x4c[sizeof(daDemo_c::StaffRollState::CreditStar) == 0x4c ? 1 : -1];
+typedef char DaDemoCStaffRollWindowSizeMustBe0x30[sizeof(daDemo_c::StaffRollState::CreditWindow) == 0x30 ? 1 : -1];
+typedef char DaDemoCStaffRollDollSizeMustBe0x14[sizeof(daDemo_c::StaffRollState::StaffRollDoll) == 0x14 ? 1 : -1];
 
 #endif
 

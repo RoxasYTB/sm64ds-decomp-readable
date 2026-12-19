@@ -78,8 +78,8 @@ s32 daChScene_c::init_resources()
 
 s32 daChScene_c::behavior()
 {
-    Vector3 out1;
-    Vector3 out2;
+    FxVec3 out1;
+    FxVec3 out2;
     daPly_c* player = g_players[g_local_player_id];
     if (m_horz_speed != 0) {
         MTX_MultVec43(&player->m_pos, &m_inv_mat, &out1);

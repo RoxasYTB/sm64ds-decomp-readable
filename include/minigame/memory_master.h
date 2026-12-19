@@ -57,7 +57,7 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     s32 behavior();
     s32 render();
 
-    enum SceneState {
+    enum SceneMode {
         STATE_SETUP = 0,
         STATE_PLAY,
         STATE_JUDGE_PAIRS,
@@ -65,7 +65,7 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
         STATE_EXIT
     };
 
-    enum CardState {
+    enum MemoryFlipState {
         CARD_MOVE = 0,
         CARD_IDLE,
         CARD_SELECT,
@@ -75,13 +75,13 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
         CARD_FLY_AWAY
     };
 
-    enum PlayerState {
+    enum MatchPlayerState {
         PLAYER_DROP = 0,
         PLAYER_MOVE,
         PLAYER_WAIT
     };
 
-    enum RoundState {
+    enum MatchRoundState {
         ROUND_START = 0,
         ROUND_DEAL_EASY,
         ROUND_DEAL_NORMAL,
@@ -94,7 +94,7 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
         ROUND_REVEAL
     };
 
-    enum ResultState {
+    enum MatchResultState {
         RESULT_WAIT = 0,
         RESULT_REWARD,
         RESULT_TURN_CARDS,
@@ -145,13 +145,13 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     void choose_preview_cards();
     void reset_game();
     void state_exit();
-    void StateResult();
+    void run_result();
     void state_judge();
-    void StatePlay();
+    void run_play();
     void state_setup();
     void setup_difficulty();
 
-    Dealer m_dealer;
+    CardDealer m_dealer;
     static const int CARD_NUM = 20;
     DMgMemory2CardC m_cards[CARD_NUM];
     DMgMemory2PlayerC m_players[3];

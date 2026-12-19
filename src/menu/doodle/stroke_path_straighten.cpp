@@ -6,7 +6,7 @@
 #define STROKE_MIN_POINTS_TO_STRAIGHTEN 3
 #define STROKE_FIRST_TURN_POINT 2
 
-void stroke_path_straighten(Ov007StrokePath* path, int min_turn)
+void stroke_path_straighten(MenuStrokePath* path, int min_turn)
 {
     int i;
     if (path->point_count < STROKE_MIN_POINTS_TO_STRAIGHTEN)

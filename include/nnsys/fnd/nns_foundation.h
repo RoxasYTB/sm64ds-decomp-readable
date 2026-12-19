@@ -19,7 +19,7 @@ typedef struct NNSFndList {
     u16 offset;
 } NNSFndList;
 
-typedef char NNSFndList_size_must_be_0xc[sizeof(NNSFndList) == 0xc ? 1 : -1];
+typedef char NNSFndListSizeMustBe0xc[sizeof(NNSFndList) == 0xc ? 1 : -1];
 
 typedef struct NNSiFndHeapHead {
     u32 signature;

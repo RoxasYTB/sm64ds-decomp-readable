@@ -21,7 +21,7 @@ typedef struct OSMessageQueue {
     s32 usedCount;
 } OSMessageQueue;
 
-typedef char OSMessageQueue_size_must_be_0x14[sizeof(OSMessageQueue) == 0x14 ? 1 : -1];
+typedef char OSMessageQueueSizeMustBe0x14[sizeof(OSMessageQueue) == 0x14 ? 1 : -1];
 
 void OS_InitMessageQueue(OSMessageQueue*, OSMessage*, s32);
 int OS_SendMessage(OSMessageQueue*, OSMessage, s32);

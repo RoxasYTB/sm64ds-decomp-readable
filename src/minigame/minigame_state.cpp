@@ -48,7 +48,7 @@ extern int mg_is_new_record(void);
 extern void mg_restore_music(void);
 extern void mg_play_jingle(void* c);
 extern void mg_start_music(void);
-extern void mg_render_sub_sprite_mtx(OamAttr* a, int b, int c, struct Matrix2x2* d);
+extern void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, struct Mat2x2* d);
 extern int mg_get_top_screen_y_offset(void);
 extern int mg_check_banner_button(int arg);
 extern void mg_show_banner(int c, int a1, int a2, int a3, int arg5, short arg6);
@@ -91,12 +91,12 @@ int s_mg_top_banner_y = 0x60;
 int s_mg_top_banner_x = 0x80;
 int s_mg_main_banner_y = 0x40;
 int s_mg_main_banner_x = 0x80;
-extern OamAttr* s_mg_text_sprites_english[];
-extern OamAttr* s_mg_text_sprites_spanish[];
-extern OamAttr* s_mg_text_sprites_french[];
-extern OamAttr* s_mg_text_sprites_german[];
-extern OamAttr* s_mg_text_sprites_italian[];
-OamAttr** s_mg_state_text_sprites_by_language[] = {
+extern OamEntry* s_mg_text_sprites_english[];
+extern OamEntry* s_mg_text_sprites_spanish[];
+extern OamEntry* s_mg_text_sprites_french[];
+extern OamEntry* s_mg_text_sprites_german[];
+extern OamEntry* s_mg_text_sprites_italian[];
+OamEntry** s_mg_state_text_sprites_by_language[] = {
     s_mg_text_sprites_english, s_mg_text_sprites_spanish, s_mg_text_sprites_french,
     s_mg_text_sprites_german,  s_mg_text_sprites_italian,
 };
@@ -366,7 +366,7 @@ void DMgStateC::win_enter()
         id = prev_id;
     }
     mg_show_banner(id, s_mg_win_banner_x, s_mg_win_banner_y, -1, -1, MG_BANNER_STYLE_AUTO);
-    Sound::play_bank2_2_d(NCS_SE_MGM_CASINO_WIN);
+    Audio::play_bank2_2_d(NCS_SE_MGM_CASINO_WIN);
     m_behavior = &DMgStateC::win_update;
 }
 
@@ -395,7 +395,7 @@ void DMgStateC::lose_enter()
 {
     m_timer = MG_STATE_HOLD_2S;
     mg_show_banner(MG_BANNER_TOO_BAD, s_mg_lose_banner_x, s_mg_lose_banner_y, -1, -1, MG_BANNER_STYLE_AUTO);
-    Sound::play_bank2_2_d(NCS_SE_MGM_CASINO_BAD);
+    Audio::play_bank2_2_d(NCS_SE_MGM_CASINO_BAD);
     m_behavior = &DMgStateC::lose_update;
 }
 
@@ -465,7 +465,7 @@ void DMgStateC::lose_resume_enter()
 {
     m_timer = MG_STATE_HOLD_2S;
     mg_show_banner(MG_BANNER_TOO_BAD, s_mg_lose_banner_x, s_mg_lose_banner_y, -1, -1, MG_BANNER_STYLE_AUTO);
-    Sound::play_bank2_2_d(NCS_SE_MGM_CASINO_BAD);
+    Audio::play_bank2_2_d(NCS_SE_MGM_CASINO_BAD);
     m_behavior = &DMgStateC::lose_resume_update;
 }
 

@@ -34,9 +34,9 @@ enum DaBttBkCAssetId {
 #define BTTBK_SHADOW_STRETCH 0x28000
 #define BTTBK_BOUNCE_PERCENT 60
 
-typedef daBttBk_c::StateRow DaBttBkStateRow;
+typedef daBttBk_c::StateTableRow DaBttBkStateRow;
 
-extern ModelFile g_batta_block_model_file;
+extern ModelFileRef g_batta_block_model_file;
 extern DaBttBkStateRow s_btt_bk_states[3];
 
 #pragma defer_codegen off
@@ -81,9 +81,9 @@ void daBttBk_c::handle_collision()
     if ((md_cc_ac_c.hit_flags & DCC_MEGA_CHARACTER) == 0)
         return;
     ((daPly_c*)other)->inc_mega_kill_count();
-    Vector3 v;
-    Vector3 v2;
-    Vector3 v3;
+    FxVec3 v;
+    FxVec3 v2;
+    FxVec3 v3;
     int y0 = m_pos.y;
     int z = m_pos.z;
     int x = m_pos.x;
@@ -91,7 +91,7 @@ void daBttBk_c::handle_collision()
     v.x = x;
     v.y = y;
     v.z = z;
-    Particle::System::new_simple(PTCL_BATTA_BLOCK_BREAK, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BATTA_BLOCK_BREAK, v.x, v.y, v.z);
     v2.x = v.x;
     v2.y = v.y;
     v2.z = v.z;
@@ -102,14 +102,14 @@ void daBttBk_c::handle_collision()
     v3.y = t;
     v3.z = v.z;
     spawn_coins(v3, BTTBK_COIN_COUNT, FX32_CONST(15), 0);
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     mark_for_destruction();
 }
 
 void daBttBk_c::update_model_transform()
 {
-    Vector3 t;
-    Vector3 pos;
+    FxVec3 t;
+    FxVec3 pos;
     int flags = m_flags;
     int in_yoshi_mouth_b = (flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (in_yoshi_mouth_b != false)
@@ -203,8 +203,8 @@ int daBttBk_c::state_carried_main()
     m_prev_angle.x = m_angle.x;
     m_prev_angle.y = m_angle.y;
     if (!is_flag_set(this, ACTOR_FLAG_HELD) || is_flag_set(this, ACTOR_FLAG_DROPPED)) {
-        Vector3 vec;
-        Vector3 vec2;
+        FxVec3 vec;
+        FxVec3 vec2;
         int x = m_pos.x;
         int z = m_pos.z;
         int y = m_pos.y + FX32_CONST(180);
@@ -215,14 +215,14 @@ int daBttBk_c::state_carried_main()
         vec2.y = vec.y;
         vec2.z = vec.z;
         poof_dust_at(vec2);
-        Particle::System::new_simple(PTCL_BATTA_BLOCK_BREAK, vec.x, vec.y, vec.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_BATTA_BLOCK_BREAK, vec.x, vec.y, vec.z);
 
         {
             int ybase = m_pos.y;
             int xx = vec.x;
             int y2 = ybase + FX32_CONST(100);
             int zz = vec.z;
-            Vector3 v3;
+            FxVec3 v3;
             v3.x = xx;
             v3.z = zz;
             vec.y = y2;
@@ -230,7 +230,7 @@ int daBttBk_c::state_carried_main()
             spawn_coins(v3, BTTBK_COIN_COUNT, FX32_CONST(15), 0);
         }
 
-        Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
         mark_for_destruction();
     }
     md_cc_ac_c.clear();
@@ -256,7 +256,7 @@ int daBttBk_c::state_fall_main()
     update_pos(&md_cc_ac_c);
     handle_collision();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -312,7 +312,7 @@ int daBttBk_c::behavior()
 
 int daBttBk_c::init_resources()
 {
-    Vector3 pos;
+    FxVec3 pos;
     BMDFile* file = dExtSimpleModel_c::load_file(g_batta_block_model_file);
     m_model.set_file(file, 1, 1);
     m_shadow_model.init_cuboid();
@@ -354,8 +354,8 @@ void daBttBk_c::on_turn_into_egg(daPly_c& player)
     if (player.is_collecting_cap()) {
         give_player_coins(player, BTTBK_COIN_COUNT, 0);
     }
-    Vector3 vec;
-    Vector3 vec2;
+    FxVec3 vec;
+    FxVec3 vec2;
     int x = m_pos.x;
     int z = m_pos.z;
     int y = m_pos.y + FX32_CONST(180);
@@ -366,8 +366,8 @@ void daBttBk_c::on_turn_into_egg(daPly_c& player)
     vec2.y = vec.y;
     vec2.z = vec.z;
     poof_dust_at(vec2);
-    Particle::System::new_simple(PTCL_BATTA_BLOCK_BREAK, vec.x, vec.y, vec.z);
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    ParticleFx::EffectSystem::new_simple(PTCL_BATTA_BLOCK_BREAK, vec.x, vec.y, vec.z);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     mark_for_destruction();
 }
 
@@ -376,7 +376,7 @@ daBttBk_c* da_btt_bk_c_class_init()
     return new daBttBk_c();
 }
 
-ModelFile g_batta_block_model_file(ASSET_BATTA_BLOCK_BMD);
+ModelFileRef g_batta_block_model_file(ASSET_BATTA_BLOCK_BMD);
 DaBttBkStateRow s_btt_bk_states[3] = {
     { &daBttBk_c::state_fall_init, &daBttBk_c::state_fall_main },
     { &daBttBk_c::state_carried_init, &daBttBk_c::state_carried_main },

@@ -29,16 +29,16 @@ void math_get_point_bounds(
 );
 void math_normalize_vectors16(struct Vector316* v, int count, int clamp);
 int math_random(int n);
-void math_rotate_xyz33(Matrix3x3* out, int angle_x, int angle_y, int angle_z);
-void math_rotate_zyx(union Matrix4x3* mat, int rx, int ry, int rz);
-Ov007Tween* tween_create(s32* out);
+void math_rotate_xyz33(Mat3x3* out, int angle_x, int angle_y, int angle_z);
+void math_rotate_zyx(union Mat4x3* mat, int rx, int ry, int rz);
+MenuTween* tween_create(s32* out);
 void tween_free(void* block);
-void tween_reset(Ov007Tween* tw);
-void tween_step_blend(Ov007Tween* tw);
-int tween_update(Ov007Tween* tween);
-Ov007VecTween* vec_tween_create(VecFx32* out);
+void tween_reset(MenuTween* tw);
+void tween_step_blend(MenuTween* tw);
+int tween_update(MenuTween* tween);
+MenuVecTween* vec_tween_create(VecFx32* out);
 void vec_tween_free(void* block);
-int vec_tween_update(Ov007VecTween* vec_tween);
+int vec_tween_update(MenuVecTween* vec_tween);
 
 #ifdef __cplusplus
 }

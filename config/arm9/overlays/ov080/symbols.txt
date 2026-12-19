@@ -55,7 +55,7 @@ _ZN11daPicGate_c13build_normalsEv kind:function(arm,size=0x1b0) addr:0x02125940
 _ZN11daPicGate_c13flatten_frameEv kind:function(arm,size=0xc0) addr:0x02125af0
 _ZN11daPicGate_c13ripple_heightEi kind:function(arm,size=0x124) addr:0x02125bb0
 _ZN11daPicGate_c14wave_amplitudeEi kind:function(arm,size=0x34) addr:0x02125cd4
-_ZN11daPicGate_c9WavePhaseEi kind:function(arm,size=0x5c) addr:0x02125d08
+_ZN11daPicGate_c12advance_waveEi kind:function(arm,size=0x5c) addr:0x02125d08
 _ZN11daPicGate_c21update_cell_distancesEv kind:function(arm,size=0x7c) addr:0x02125d64
 _ZN11daPicGate_c10begin_waveEiii kind:function(arm,size=0x120) addr:0x02125de0
 _ZN11daPicGate_c22place_corners_mirroredEv kind:function(arm,size=0xd0) addr:0x02125f00
@@ -78,12 +78,12 @@ _ZN13daObjMaruta_cD0Ev kind:function(arm,size=0x58) addr:0x02126fbc
 _ZN13daObjMaruta_cD1Ev kind:function(arm,size=0x44) addr:0x02127014
 _ZN13daObjMaruta_c19on_hit_by_mega_charER7daPly_c kind:function(arm,size=0x3c) addr:0x02127058
 _ZN13daObjMaruta_c22update_model_transformEv kind:function(arm,size=0x48) addr:0x02127094
-_ZN13daObjMaruta_c22cleanup_resources_fromEP18ResourceDescriptor kind:function(arm,size=0x48) addr:0x021270dc
+_ZN13daObjMaruta_c22cleanup_resources_fromEP12ResourceSpec kind:function(arm,size=0x48) addr:0x021270dc
 _ZN13daObjMaruta_c6renderEv kind:function(arm,size=0x28) addr:0x02127124
 _ZN13daObjMaruta_c14update_rollingEPKi kind:function(arm,size=0x360) addr:0x0212714c
-_ZN13daObjMaruta_c19init_resources_fromEP18ResourceDescriptor kind:function(arm,size=0xe0) addr:0x021274ac
+_ZN13daObjMaruta_c19init_resources_fromEP12ResourceSpec kind:function(arm,size=0xe0) addr:0x021274ac
 _ZN13daObjMaruta_c21handle_player_contactEP8dActor_c kind:function(arm,size=0xcc) addr:0x0212758c
-_ZN13daObjMaruta_c15StoodOnCallbackEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x02127658
+_ZN13daObjMaruta_c13on_stood_uponEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x02127658
 s_choropu_anim_files kind:data(any) addr:0x0212766c
 s_choropu_leap_cylinder_heights kind:data(any) addr:0x0212767c
 s_choropu_emerge_cylinder_heights kind:data(any) addr:0x021276c4

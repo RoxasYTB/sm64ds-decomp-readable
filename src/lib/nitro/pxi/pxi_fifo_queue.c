@@ -40,8 +40,8 @@ typedef int BOOL;
 #define REG_PXI_FIFO_CNT_SEND_CL_MASK 0x0008
 #define REG_PXI_FIFO_CNT_SEND_FULL_MASK 0x0002
 
-static u16 FifoCtrlInit = 0;
-static PXIFifoCallback FifoRecvCallbackTable[PXI_MAX_FIFO_TAG];
+static u16 fifo_control_init = 0;
+static PXIFifoCallback s_fifo_recv_callbacks[PXI_MAX_FIFO_TAG];
 
 static inline PXIFifoStatus PXIi_GetFromFifo(u32* data_buf);
 static inline PXIFifoStatus PXIi_SetToFifo(u32 data);
@@ -54,13 +54,13 @@ void PXI_InitFifo(void)
 
     enabled = OS_DisableInterrupts();
 
-    if (!FifoCtrlInit) {
-        FifoCtrlInit = TRUE;
+    if (!fifo_control_init) {
+        fifo_control_init = TRUE;
 
         p->pxiHandleChecker[PXI_PROC_ARM] = 0UL;
 
         for (i = 0; i < PXI_MAX_FIFO_TAG; i++) {
-            FifoRecvCallbackTable[i] = NULL;
+            s_fifo_recv_callbacks[i] = NULL;
         }
 
         OS_SetIrqFunction(OS_IE_SPFIFO_RECV, PXIi_HandlerRecvFifoNotEmpty);
@@ -101,7 +101,7 @@ void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback)
 
     enabled = OS_DisableInterrupts();
 
-    FifoRecvCallbackTable[fifotag] = callback;
+    s_fifo_recv_callbacks[fifotag] = callback;
     if (callback) {
         p->pxiHandleChecker[PXI_PROC_ARM] |= (1UL << fifotag);
     } else {
@@ -186,8 +186,8 @@ void PXIi_HandlerRecvFifoNotEmpty(void)
         tag = fifomsg.e.tag;
 
         if (tag) {
-            if (FifoRecvCallbackTable[tag]) {
-                (FifoRecvCallbackTable[tag])(tag, fifomsg.e.data, fifomsg.e.err);
+            if (s_fifo_recv_callbacks[tag]) {
+                (s_fifo_recv_callbacks[tag])(tag, fifomsg.e.data, fifomsg.e.err);
             } else {
                 if (fifomsg.e.err) {
                 } else {

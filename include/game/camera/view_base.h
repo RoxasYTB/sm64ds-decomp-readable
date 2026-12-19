@@ -4,10 +4,10 @@
 #include "game/framework/process_base.h"
 #include "engine/math/matrix_types.h"
 
-extern "C" void MTX_Identity43_(Matrix4x3* matrix);
+extern "C" void MTX_Identity43_(Mat4x3* matrix);
 
 struct dView_c : dBase_c {
-    Matrix4x3 view_mat;
+    Mat4x3 view_mat;
 
     dView_c()
     {

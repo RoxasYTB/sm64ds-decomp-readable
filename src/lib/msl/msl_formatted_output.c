@@ -93,14 +93,14 @@ extern char sHexZeroString[];
 #define ISUPPER(c) (((c) < 0 || (c) >= 128) ? 0 : (__msl_ctype_map[c] & 0x200))
 #define isdigit_(c) ((c) < 0 || (c) >= 128 ? 0 : __msl_ctype_map[c] & 8)
 
-unsigned char* parse_format(unsigned char* format_string, char** arg, print_format* format);
-char* long2str(long num, char* buff_end, print_format format);
-char* longlong2str(long long num, char* buff_end, print_format format);
-char* double2hex(double x, char* buff_end, print_format format);
-void round_decimal(Decimal* dec, int new_length);
-char* float2str(double x, char* buff_end, print_format format);
+unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_format* format);
+char* format_long(long num, char* buff_end, print_format format);
+char* format_long_long(long long num, char* buff_end, print_format format);
+char* format_double_hex(double x, char* buff_end, print_format format);
+void round_decimal_digits(DecimalDigits* dec, int new_length);
+char* format_float(double x, char* buff_end, print_format format);
 
-unsigned char* parse_format(unsigned char* format_string, char** arg, print_format* format)
+unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_format* format)
 {
     print_format f;
     unsigned char* s = format_string;
@@ -319,7 +319,7 @@ unsigned char* parse_format(unsigned char* format_string, char** arg, print_form
     return s + 1;
 }
 
-char* long2str(long num, char* buff_end, print_format format)
+char* format_long(long num, char* buff_end, print_format format)
 {
     unsigned long unsigned_num, base;
     char* p;
@@ -407,7 +407,7 @@ char* long2str(long num, char* buff_end, print_format format)
     return p;
 }
 
-char* longlong2str(long long num, char* buff_end, print_format format)
+char* format_long_long(long long num, char* buff_end, print_format format)
 {
     unsigned long long base;
     char* p;
@@ -494,7 +494,7 @@ char* longlong2str(long long num, char* buff_end, print_format format)
     return p;
 }
 
-char* double2hex(double x, char* buff_end, print_format format)
+char* format_double_hex(double x, char* buff_end, print_format format)
 {
     decform form;
     print_format exp_format;
@@ -583,7 +583,7 @@ char* double2hex(double x, char* buff_end, print_format format)
     exponent = (((unsigned char*)&x)[0] << 25 | ((unsigned char*)&x)[1] << 17);
     exponent = (exponent >> 21) & MSL_DOUBLE_EXP_MASK;
 
-    p = long2str(exponent - MSL_DOUBLE_EXP_BIAS, buff_end, exp_format);
+    p = format_long(exponent - MSL_DOUBLE_EXP_BIAS, buff_end, exp_format);
 
     if (code == 'a')
         *--p = 'p';
@@ -638,7 +638,7 @@ char* double2hex(double x, char* buff_end, print_format format)
     return p;
 }
 
-void round_decimal(Decimal* dec, int new_length)
+void round_decimal_digits(DecimalDigits* dec, int new_length)
 {
     unsigned char* digits;
     unsigned char* q;
@@ -700,7 +700,7 @@ void round_decimal(Decimal* dec, int new_length)
     dec->sig.length = new_length;
 }
 
-char* float2str(double x, char* buff_end, print_format format)
+char* format_float(double x, char* buff_end, print_format format)
 {
     int int_digits;
     int code;
@@ -713,7 +713,7 @@ char* float2str(double x, char* buff_end, print_format format)
     char sign;
     int alt;
     int digits;
-    Decimal dec;
+    DecimalDigits dec;
     unsigned char* p;
 
     form.style = 0;
@@ -780,7 +780,7 @@ char* float2str(double x, char* buff_end, print_format format)
         case 'g':
         case 'G':
             if (dec.sig.length > prec)
-                round_decimal(&dec, prec);
+                round_decimal_digits(&dec, prec);
 
             if (dec.exp < -MSL_GENERAL_MIN_EXP || dec.exp >= prec) {
                 if (alt)
@@ -807,7 +807,7 @@ char* float2str(double x, char* buff_end, print_format format)
         case 'E':
         e_format:
             if (dec.sig.length > prec + 1)
-                round_decimal(&dec, prec + 1);
+                round_decimal_digits(&dec, prec + 1);
 
             power = dec.exp;
             sign = '+';
@@ -862,7 +862,7 @@ char* float2str(double x, char* buff_end, print_format format)
                 digits = 0;
 
             if (digits > prec) {
-                round_decimal(&dec, dec.sig.length - (digits - prec));
+                round_decimal_digits(&dec, dec.sig.length - (digits - prec));
 
                 if ((digits = dec.sig.length - dec.exp - 1) < 0)
                     digits = 0;

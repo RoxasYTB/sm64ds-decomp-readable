@@ -1,7 +1,7 @@
 #include "base_types.h"
 #include "nitro/cp/cp_square_root.h"
 
-namespace cstd {
+namespace CoreLib {
 int sqrt(unsigned long long x)
 {
     CP_SetSqrt64(x << 2);

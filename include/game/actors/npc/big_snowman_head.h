@@ -15,11 +15,11 @@ struct daBgSnmHed_c : dActor_c {
 
     typedef int (daBgSnmHed_c::*state_func)();
 
-    struct StateEntry {
+    struct StateStep {
         state_func m_init_slot;
         state_func m_behavior_slot;
     };
-    StateEntry* m_state;
+    StateStep* m_state;
     daPly_c* m_talk_player;
     s32 m_state_value;
     u8 m_substate;

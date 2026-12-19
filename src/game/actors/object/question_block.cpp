@@ -114,22 +114,22 @@ extern unsigned char g_game_mode;
 extern dCamera_c* g_camera;
 extern char gZeroRotation[];
 
-extern ModelFile g_luigi_cap_model_file;
-extern ModelFile g_wario_cap_model_file;
-extern ModelFile g_one_up_mushroom_model_file;
-extern ModelFile g_bombhei_model_file;
-extern ModelFile g_shell_green_model_file;
-extern ModelFile g_scale_up_kinoko_model_file;
-extern ModelFile g_mario_cap_model_file;
-extern ModelFile g_feather_model_file;
-extern ModelFile g_p_flower_open_model_file;
-extern ModelFile g_p_flower_close_model_file;
+extern ModelFileRef g_luigi_cap_model_file;
+extern ModelFileRef g_wario_cap_model_file;
+extern ModelFileRef g_one_up_mushroom_model_file;
+extern ModelFileRef g_bombhei_model_file;
+extern ModelFileRef g_shell_green_model_file;
+extern ModelFileRef g_scale_up_kinoko_model_file;
+extern ModelFileRef g_mario_cap_model_file;
+extern ModelFileRef g_feather_model_file;
+extern ModelFileRef g_p_flower_open_model_file;
+extern ModelFileRef g_p_flower_close_model_file;
 
 extern CLPSBlock g_hatena_block_clps;
 
 extern void hold_d_a_obj_hatena_block(void* thiz, void* kcl, void* mtx, int fix, short s, void* clps);
 }
-void get_prize_spawn_pos(Vector3* dst, daObjHatenaBlock_c* src);
+void get_prize_spawn_pos(FxVec3* dst, daObjHatenaBlock_c* src);
 
 static inline int IsVsMode(void)
 {
@@ -146,14 +146,14 @@ static inline int is_actor_id(dActor_c* actor, int id)
     return actor->actorID == id;
 }
 
-ModelFile g_obj_hatena_y_box_model_file(ASSET_OBJ_HATENA_Y_BOX_BMD);
-ModelFile g_hatena_box_model_file(ASSET_HATENA_BOX_BMD);
-ModelFile g_hatena_karabox_model_file(ASSET_HATENA_KARABOX_BMD);
-ModelFile g_obj_cap_box_m_model_file(ASSET_OBJ_CAP_BOX_M_BMD);
-ModelFile g_obj_cap_box_l_model_file(ASSET_OBJ_CAP_BOX_L_BMD);
-ModelFile g_obj_cap_box_w_model_file(ASSET_OBJ_CAP_BOX_W_BMD);
-AnimFile g_hatena_karabox_animation_file(ASSET_HATENA_KARABOX_BCA);
-ClsnFile g_hatena_box_collision_file(ASSET_HATENA_BOX_KCL);
+ModelFileRef g_obj_hatena_y_box_model_file(ASSET_OBJ_HATENA_Y_BOX_BMD);
+ModelFileRef g_hatena_box_model_file(ASSET_HATENA_BOX_BMD);
+ModelFileRef g_hatena_karabox_model_file(ASSET_HATENA_KARABOX_BMD);
+ModelFileRef g_obj_cap_box_m_model_file(ASSET_OBJ_CAP_BOX_M_BMD);
+ModelFileRef g_obj_cap_box_l_model_file(ASSET_OBJ_CAP_BOX_L_BMD);
+ModelFileRef g_obj_cap_box_w_model_file(ASSET_OBJ_CAP_BOX_W_BMD);
+AnimationFileRef g_hatena_karabox_animation_file(ASSET_HATENA_KARABOX_BCA);
+CollisionFileRef g_hatena_box_collision_file(ASSET_HATENA_BOX_KCL);
 
 Entry s_hatena_block_states[3] = {
     { &daObjHatenaBlock_c::enter_idle, &daObjHatenaBlock_c::update_idle },
@@ -356,7 +356,7 @@ int daObjHatenaBlock_c::behavior()
         }
     } else if (IsVsMode()) {
         if (m_mesh_collider.is_enabled() == 0) {
-            m_mesh_collider.Enable(this);
+            m_mesh_collider.enable_for(this);
         }
     } else if (g_current_sublevel == SUBLEVEL_RAINBOW_CRUISE) {
         if (is_clsn_in_range(FX32_CONST(1120), FX32_CONST(70)) != 0) {
@@ -544,7 +544,7 @@ void daObjHatenaBlock_c::update_idle()
 
 void daObjHatenaBlock_c::enter_bouncing()
 {
-    Vector3 pos = m_pos;
+    FxVec3 pos = m_pos;
     earthquake(pos, FX32_CONST(1500));
     m_bounce_ang = DEG(90);
     m_bounce_timer = OBJ_HATENA_BLOCK_ENTER_BOUNCING_BOUNCE_TIMER_FRAMES;
@@ -552,7 +552,7 @@ void daObjHatenaBlock_c::enter_bouncing()
 
 void daObjHatenaBlock_c::update_bouncing()
 {
-    Vector3 pos;
+    FxVec3 pos;
     int ch;
     u16 typ;
     dActor_c* held;
@@ -573,22 +573,22 @@ void daObjHatenaBlock_c::update_bouncing()
             ((daSCoin_c*)held)->collect();
         m_held_actor = 0;
     }
-    Sound::play_bank3(NCS_SE_SCT_BIGSWITCH, m_cam_space_pos);
-    Particle::System::new_simple(PTCL_BLOCK_BREAK_A, pos.x, pos.y, pos.z);
-    Particle::System::new_simple(PTCL_BLOCK_BREAK_B, pos.x, pos.y, pos.z);
+    Audio::play_bank3(NCS_SE_SCT_BIGSWITCH, m_cam_space_pos);
+    ParticleFx::EffectSystem::new_simple(PTCL_BLOCK_BREAK_A, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BLOCK_BREAK_B, pos.x, pos.y, pos.z);
     typ = actorID;
     switch (typ - ACTOR_HATENA_BLOCK) {
         case BLOCK_KIND_ITEM:
         case BLOCK_KIND_VS_ITEM:
-            Particle::System::new_simple(PTCL_ITEM_BLOCK_BREAK, pos.x, pos.y, pos.z);
+            ParticleFx::EffectSystem::new_simple(PTCL_ITEM_BLOCK_BREAK, pos.x, pos.y, pos.z);
             break;
         case BLOCK_KIND_HATENA:
-            Particle::System::new_simple(PTCL_HATENA_BLOCK_BREAK, pos.x, pos.y, pos.z);
+            ParticleFx::EffectSystem::new_simple(PTCL_HATENA_BLOCK_BREAK, pos.x, pos.y, pos.z);
             break;
         case BLOCK_KIND_CAP_M:
         case BLOCK_KIND_CAP_W:
         case BLOCK_KIND_CAP_L:
-            Particle::System::new_simple(PTCL_CAP_BLOCK_BREAK, pos.x, pos.y, pos.z);
+            ParticleFx::EffectSystem::new_simple(PTCL_CAP_BLOCK_BREAK, pos.x, pos.y, pos.z);
             break;
     }
     ch = m_hitter_param;
@@ -613,7 +613,7 @@ void daObjHatenaBlock_c::update_bouncing()
             break;
         }
         case BLOCK_KIND_HATENA:
-            if (SaveData::has_player_lost_cap() == 0 || g_current_sublevel == SUBLEVEL_HABATAKE) {
+            if (SaveImage::has_player_lost_cap() == 0 || g_current_sublevel == SUBLEVEL_HABATAKE) {
                 PMF(*tbl)[OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS] = s_hatena_block_prize_spawners;
                 u8 content = m_content_type;
                 if (ch >= OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS)
@@ -624,19 +624,19 @@ void daObjHatenaBlock_c::update_bouncing()
             }
             break;
         case BLOCK_KIND_CAP_M:
-            if (SaveData::has_player_lost_cap() == 0)
+            if (SaveImage::has_player_lost_cap() == 0)
                 spawn_prize_mario_cap(0, OBJ_HATENA_BLOCK_CAP_PARAM);
             else
                 spawn_prize_bob_omb();
             break;
         case BLOCK_KIND_CAP_L:
-            if (SaveData::has_player_lost_cap() == 0)
+            if (SaveImage::has_player_lost_cap() == 0)
                 spawn_prize_mario_cap(1, OBJ_HATENA_BLOCK_CAP_PARAM);
             else
                 spawn_prize_bob_omb();
             break;
         case BLOCK_KIND_CAP_W:
-            if (SaveData::has_player_lost_cap() == 0)
+            if (SaveImage::has_player_lost_cap() == 0)
                 spawn_prize_mario_cap(2, OBJ_HATENA_BLOCK_CAP_PARAM);
             else
                 spawn_prize_bob_omb();
@@ -719,7 +719,7 @@ void daObjHatenaBlock_c::on_hit_from_underneath(dActor_c& other)
     }
 }
 
-void get_prize_spawn_pos(Vector3* dst, daObjHatenaBlock_c* src)
+void get_prize_spawn_pos(FxVec3* dst, daObjHatenaBlock_c* src)
 {
     int z = src->m_pos.z;
     int lifted_y = src->m_pos.y + FX32_CONST(50);
@@ -730,7 +730,7 @@ void get_prize_spawn_pos(Vector3* dst, daObjHatenaBlock_c* src)
 
 int daObjHatenaBlock_c::get_floor_y()
 {
-    Vector3 pos(m_pos.x, m_pos.y + FX32_CONST(40), m_pos.z);
+    FxVec3 pos(m_pos.x, m_pos.y + FX32_CONST(40), m_pos.z);
     dBgCh_Gnd rg;
     rg.set_obj_and_pos(pos, 0);
     rg.m_probe_height = FX32_CONST(1000);
@@ -742,7 +742,7 @@ int daObjHatenaBlock_c::get_floor_y()
 
 void daObjHatenaBlock_c::spawn_prize_mario_cap(int p1, int p2)
 {
-    Vector3 pos;
+    FxVec3 pos;
     int rnd;
     dActor_c* o;
     dCamera_c* g;
@@ -751,7 +751,7 @@ void daObjHatenaBlock_c::spawn_prize_mario_cap(int p1, int p2)
     if (o == 0)
         return;
     g = g_camera;
-    Vector3 vel(0, FX32_CONST(17), 0);
+    FxVec3 vel(0, FX32_CONST(17), 0);
     rnd = random_int_internal(&g_actor_rng.value);
     {
         int vsum = rnd + (g->m_angle_y + DEG(180));
@@ -767,19 +767,19 @@ void daObjHatenaBlock_c::spawn_prize_mario_cap(int p1, int p2)
 
 void daObjHatenaBlock_c::spawn_prize_coins()
 {
-    Vector3 pos;
+    FxVec3 pos;
     get_prize_spawn_pos(&pos, this);
     int count = (param1 >> OBJ_HATENA_BLOCK_COUNT_PARAM_SHIFT) & OBJ_HATENA_BLOCK_COUNT_PARAM_MASK;
     if (count == OBJ_HATENA_BLOCK_COUNT_UNSET)
         count = 1;
-    Vector3 from = pos;
+    FxVec3 from = pos;
     spawn_coin_spray(&from, count, OBJ_HATENA_BLOCK_SPRAY_SPREAD, 0);
     kill_and_track_in_death_table();
 }
 
 void daObjHatenaBlock_c::spawn_prize_star()
 {
-    Vector3 pos;
+    FxVec3 pos;
     get_prize_spawn_pos(&pos, this);
     dActor_c::spawn(ACTOR_STAR, mStarId | OBJ_HATENA_BLOCK_STAR_PARAM_FLAG, pos, 0, m_area_id, -1);
     mark_for_destruction();
@@ -787,7 +787,7 @@ void daObjHatenaBlock_c::spawn_prize_star()
 
 void daObjHatenaBlock_c::spawn_prize1_up()
 {
-    struct Vector3 pos;
+    struct FxVec3 pos;
     get_prize_spawn_pos(&pos, this);
     dActor_c::spawn(ACTOR_ONEUPKINOKO, 0, pos, 0, m_area_id, -1);
     kill_and_track_in_death_table();
@@ -795,7 +795,7 @@ void daObjHatenaBlock_c::spawn_prize1_up()
 
 void daObjHatenaBlock_c::spawn_prize_scale_up_kinoko()
 {
-    Vector3 v;
+    FxVec3 v;
     get_prize_spawn_pos(&v, this);
     signed char cc = m_area_id;
     dActor_c::spawn(ACTOR_SCALEUP_KINOKO, 0, v, (const Vector316*)0, cc, -1);
@@ -803,7 +803,7 @@ void daObjHatenaBlock_c::spawn_prize_scale_up_kinoko()
 
 void daObjHatenaBlock_c::spawn_prize_shell()
 {
-    Vector3 v;
+    FxVec3 v;
     get_prize_spawn_pos(&v, this);
     void* a = dActor_c::spawn(ACTOR_SHELL, 0, v, 0, m_area_id, -1);
     if (a)
@@ -812,7 +812,7 @@ void daObjHatenaBlock_c::spawn_prize_shell()
 
 void daObjHatenaBlock_c::spawn_prize_feather()
 {
-    struct Vector3 pos;
+    struct FxVec3 pos;
     struct Vector316 rot;
     get_prize_spawn_pos(&pos, this);
 
@@ -829,14 +829,14 @@ void daObjHatenaBlock_c::spawn_prize_feather()
 
 void daObjHatenaBlock_c::spawn_prize_power_up_item()
 {
-    Vector3 v;
+    FxVec3 v;
     get_prize_spawn_pos(&v, this);
     dActor_c::spawn(ACTOR_POWER_UP_ITEM, 0u, v, 0, m_area_id, -1);
 }
 
 void daObjHatenaBlock_c::spawn_prize_bob_omb()
 {
-    Vector3 v;
+    FxVec3 v;
     get_prize_spawn_pos(&v, this);
     daBmb_c* a = (daBmb_c*)dActor_c::spawn(ACTOR_BOMBHEI, OBJ_HATENA_BLOCK_BOMB_PARAM, v, 0, m_area_id, -1);
     if (a == 0)
@@ -845,7 +845,7 @@ void daObjHatenaBlock_c::spawn_prize_bob_omb()
     a->light_fuse(OBJ_HATENA_BLOCK_BOMB_FUSE_FRAMES);
 }
 
-void daObjHatenaBlock_c::spawn_coin_spray(Vector3* pos, int n, unsigned int speed, short base_angle)
+void daObjHatenaBlock_c::spawn_coin_spray(FxVec3* pos, int n, unsigned int speed, short base_angle)
 {
     dActor_c* a;
     int dir;

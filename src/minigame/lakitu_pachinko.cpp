@@ -202,7 +202,7 @@
 
 typedef void (dScMgPachinko_c::*PMF)(int);
 
-struct OamAttr;
+struct OamEntry;
 
 #include "engine/math/matrix_2d.h"
 
@@ -211,17 +211,17 @@ struct OamAttr;
 
 #define PACHINKO_RAND(n) (((((u32)random_int_internal(&g_minigame_rng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
-namespace cstd {
+namespace CoreLib {
 s16 atan2(s32, s32);
 int sqrt(unsigned long long val);
 }
 
-namespace Sound {
+namespace Audio {
 void play_bank2_2_d(unsigned int id);
 }
 
 extern "C" {
-extern void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
 extern void mg_draw_big_number(int x, int y, int h, int a, int b, int c, int d);
 extern int mg_get_submitted_score(void);
 extern void mg_draw_top_right_counter(int a, int b);
@@ -229,15 +229,15 @@ extern int mg_get_top_record(void);
 extern void mg_draw_top_left_counter(int score);
 extern void mg_submit_score(int self);
 extern void set_bg2_offset(int a, int b);
-struct OamAttr;
+struct OamEntry;
 #include "engine/render/sprite_oam.h"
 #include "nitro/gx/gx_background_control.h"
 #include "nitro/gx/gx_2d.h"
 #include "nitro/gx/gx_vram_load.h"
 #include "nitro/mi/mi_memory_ops.h"
 #include "audio/sound_ids.h"
-extern void mg_render_sprite_both_pal_mtx(OamAttr* sprite, int x, int y, int a3, Matrix2x2* m);
-extern int mg_render_sprite_both_scaled(OamAttr* a, int b, int c, int d, int e, int f, int g);
+extern void mg_render_sprite_both_pal_mtx(OamEntry* sprite, int x, int y, int a3, Mat2x2* m);
+extern int mg_render_sprite_both_scaled(OamEntry* a, int b, int c, int d, int e, int f, int g);
 extern void mg_set_shared_state(int a);
 extern void mg_set_top_screen_y_offset(int a);
 extern void play_bank2_at_screen_x(int a, int b);
@@ -251,7 +251,7 @@ extern void GX_LoadBG3Scr(void* dst, u32 offset, u32 len);
 extern unsigned char g_main_screen_layers;
 extern u8 g_sub_screen_layers;
 
-extern OamAttr* s_pachinko_deco_sprite;
+extern OamEntry* s_pachinko_deco_sprite;
 extern const unsigned char s_pachinko_pipe_rise_start_frames[4] = { 4, 5, 6, 0 };
 extern const unsigned char s_pachinko_pipe_sink_start_frames[4] = { 6, 5, 4, 0 };
 extern const unsigned char s_pachinko_pipe_rise_frames[8] = { 0, 1, 2, 3, 2, 1, 0, 0 };
@@ -264,15 +264,15 @@ extern const s32 s_pachinko_deco_row_x[3] = { 0x30, 0x70, 0xb0 };
 extern const int s_pachinko_pipe_rise_stops[4] = { 0x10, 0x94, 0x20, 0xa4 };
 extern const s32 s_pachinko_pipe_sink_stops[4] = { 0x6c, 0xf0, 0x5c, 0xe0 };
 extern const int s_pachinko_target_x[4] = { 0x38, 0x68, 0x98, 0xc8 };
-extern OamAttr* s_pachinko_fx_sprites_a[];
-extern OamAttr* s_pachinko_fx_sprites_b[];
-extern OamAttr* s_pachinko_pipe_sprites[];
-extern OamAttr* s_pachinko_target_sprites[];
-extern OamAttr* s_pachinko_flyer_sprites[];
+extern OamEntry* s_pachinko_fx_sprites_a[];
+extern OamEntry* s_pachinko_fx_sprites_b[];
+extern OamEntry* s_pachinko_pipe_sprites[];
+extern OamEntry* s_pachinko_target_sprites[];
+extern OamEntry* s_pachinko_flyer_sprites[];
 extern const int s_pachinko_wave_column_x[5] = { 0x18, 0x50, 0x80, 0xb0, 0xe0 };
 extern const int s_pachinko_pop_sfx[6] = { 383, 384, 385, 386, 387, 387 };
-extern OamAttr* s_pachinko_ball_sprites[];
-extern OamAttr* s_pachinko_bob_omb_sprites;
+extern OamEntry* s_pachinko_ball_sprites[];
+extern OamEntry* s_pachinko_bob_omb_sprites;
 extern u16 s_pachinko_pop_scores[];
 extern u8 s_pachinko_wave_slots[];
 
@@ -529,7 +529,7 @@ void dScMgPachinko_c::flyer_check_hits(int idx)
             continue;
         dx = (m_flyer[idx].x - m_shot[i].x) >> 12;
         dy = (m_flyer[idx].y - m_shot[i].y) >> 12;
-        if (cstd::sqrt(dx * dx + dy * dy) > PACHINKO_HIT_RADIUS)
+        if (CoreLib::sqrt(dx * dx + dy * dy) > PACHINKO_HIT_RADIUS)
             continue;
 
         m_hit_pause = PACHINKO_HIT_PAUSE_FRAMES;
@@ -550,7 +550,7 @@ void dScMgPachinko_c::flyer_check_hits(int idx)
         m_flyer[idx].visible = 0;
         m_flyer[idx].active = 0;
         m_flyer_out = 0;
-        Sound::play_bank2_2_d(NCS_SE_MGM_JUGEM_DEAD);
+        Audio::play_bank2_2_d(NCS_SE_MGM_JUGEM_DEAD);
         return;
     }
 }
@@ -663,7 +663,7 @@ void dScMgPachinko_c::flyer_state_waiting(int idx)
             m_flyer[idx].delay = 0;
         return;
     }
-    Sound::play_bank2_2_d(NCS_SE_MGM_JUGEM_APPEAR);
+    Audio::play_bank2_2_d(NCS_SE_MGM_JUGEM_APPEAR);
     m_flyer[idx].state = FLYER_DESCEND;
     side = PACHINKO_COIN_FLIP();
     m_flyer[idx].facing = side;
@@ -1255,7 +1255,7 @@ void dScMgPachinko_c::ball_draw_all()
         if (m_ball[i].visible != 0) {
             int scale = m_ball[i].scale;
             int sprite = m_ball[i].sprite;
-            Matrix2x2 m;
+            Mat2x2 m;
             int cosv = FX_Mul(FX_CosIdx(m_ball[i].rotation >> 4), scale);
             int sinv = FX_Mul(FX_SinIdx(m_ball[i].rotation >> 4), scale);
             int x = (m_ball[i].x + m_ball[i].off_x) >> 12;
@@ -1357,7 +1357,7 @@ void dScMgPachinko_c::ball_aim_at_target(int i)
         p_vx = vel_x_base;
         distSq += (s64)b * b;
         p_vy = vel_y_base;
-        dist = cstd::sqrt((u64)distSq);
+        dist = CoreLib::sqrt((u64)distSq);
     }
     factor = dist * PACHINKO_GLIDE_NUM / PACHINKO_GLIDE_DEN;
     idx = PACHINKO_RAND(PACHINKO_NUM_TARGETS);
@@ -1374,7 +1374,7 @@ void dScMgPachinko_c::ball_aim_at_target(int i)
         int target_x = m_target[idx].x;
         int ent_x = *x_base;
         ang_base = (char*)&m_ball[0].angle;
-        angle = cstd::atan2((target_y - yval) >> 12, (target_x - ent_x) >> 12);
+        angle = CoreLib::atan2((target_y - yval) >> 12, (target_x - ent_x) >> 12);
         *(u16*)(ang_base + n) = angle;
         u16 ang_u = *(u16*)(ang_base + n);
         {
@@ -1511,7 +1511,7 @@ void dScMgPachinko_c::ball_state_dive(int i)
     ball_check_pipes(i);
     ball_count_nearby(i);
 
-    m_ball[i].angle = cstd::atan2(m_ball[i].vel_y, m_ball[i].vel_x);
+    m_ball[i].angle = CoreLib::atan2(m_ball[i].vel_y, m_ball[i].vel_x);
     m_ball[i].rotation = m_ball[i].angle - DEG(90);
 
     ball_aim_at_target(i);
@@ -1691,7 +1691,7 @@ void dScMgPachinko_c::ball_check_hit_by_bob_omb(int i)
         dx = (m_ball[i].x - m_shot[j].x) >> 12;
         dy = (m_ball[i].y - m_shot[j].y) >> 12;
         distsq = (s64)dx * (s64)dx + (s64)dy * (s64)dy;
-        if (cstd::sqrt(distsq) <= PACHINKO_HIT_RADIUS) {
+        if (CoreLib::sqrt(distsq) <= PACHINKO_HIT_RADIUS) {
             fx16 cosv;
             fx16 sinv;
             int cc;
@@ -1897,7 +1897,7 @@ void dScMgPachinko_c::bob_omb_state_aim(int i)
         {
             s32 dy = PACHINKO_LAUNCH_X - (*(s32*)(c + SHOT_OFF(x) + off) >> 12);
             s32 dx = PACHINKO_LAUNCH_Y - (*(s32*)(c + SHOT_OFF(y) + off) >> 12);
-            s32 dist = cstd::sqrt((dy * dy + dx * dx));
+            s32 dist = CoreLib::sqrt((dy * dy + dx * dx));
             s32 prev = *(s32*)(c + SHOT_OFF(dist) + off);
 
             *(s32*)(c + SHOT_OFF(dist) + off) = dist;
@@ -1919,13 +1919,13 @@ void dScMgPachinko_c::bob_omb_state_aim(int i)
         *(u8*)(c + SHOT_OFF(state) + off) = BOBOMB_FLYING;
         dy = PACHINKO_LAUNCH_X - (*(s32*)(c + SHOT_OFF(x) + off) >> 12);
         dx = PACHINKO_LAUNCH_Y - (*(s32*)(c + SHOT_OFF(y) + off) >> 12);
-        dist = cstd::sqrt((dy * dy + dx * dx));
+        dist = CoreLib::sqrt((dy * dy + dx * dx));
         if (dist >= PACHINKO_MIN_PULL) {
             {
-                s16 ang = cstd::atan2(dx, dy);
+                s16 ang = CoreLib::atan2(dx, dy);
                 ((DScMgPachinkoShot*)((char*)m_shot + off))->angle = ang;
             }
-            *(s32*)(c + SHOT_OFF(speed) + off) = cstd::sqrt((dy * dy + dx * dx)) << 8;
+            *(s32*)(c + SHOT_OFF(speed) + off) = CoreLib::sqrt((dy * dy + dx * dx)) << 8;
             *(s32*)(c + SHOT_OFF(speed) + off) += *(s32*)(c + SHOT_OFF(speed) + off) >> 2;
             *(s32*)(c + SHOT_OFF(speed) + off) += *(s32*)(c + SHOT_OFF(speed) + off) >> 2;
             *(s32*)(c + SHOT_OFF(speed) + off) += *(s32*)(c + SHOT_OFF(speed) + off) >> 2;
@@ -1946,9 +1946,9 @@ void dScMgPachinko_c::bob_omb_state_aim(int i)
             }
             *(s16*)(c + SHOT_OFF(timer) + off) = 0;
             if (dist >= PACHINKO_STRONG_PULL)
-                Sound::play_bank2_2_d(NCS_SE_MGM_PCH_BALL2);
+                Audio::play_bank2_2_d(NCS_SE_MGM_PCH_BALL2);
             else
-                Sound::play_bank2_2_d(NCS_SE_MGM_PCH_BALL1);
+                Audio::play_bank2_2_d(NCS_SE_MGM_PCH_BALL1);
         } else {
             *(s32*)(c + SHOT_OFF(x) + off) = FX32_CONST(128);
             *(s32*)(c + SHOT_OFF(y) + off) = FX32_CONST(40);
@@ -1972,7 +1972,7 @@ void dScMgPachinko_c::bob_omb_state_flying(int idx)
     if (m_shot[idx].vel_y >= FX32_CONST(8))
         m_shot[idx].vel_y = FX32_CONST(8);
 
-    m_shot[idx].angle = cstd::atan2(m_shot[idx].vel_y >> 12, m_shot[idx].vel_x >> 12);
+    m_shot[idx].angle = CoreLib::atan2(m_shot[idx].vel_y >> 12, m_shot[idx].vel_x >> 12);
 
     if (old < 0 && m_shot[idx].vel_y >= 0)
         m_shot[idx].timer = PACHINKO_SHOT_FRAMES;
@@ -2053,7 +2053,7 @@ void dScMgPachinko_c::update_next_ball()
             m_shot[i].dist = PACHINKO_INITIAL_PREV_DIST;
             m_aim_shot = i + 1;
             if (m_balls_served != 0) {
-                Sound::play_bank2_2_d(NCS_SE_MGM_BOMB_LOAD_BALL);
+                Audio::play_bank2_2_d(NCS_SE_MGM_BOMB_LOAD_BALL);
                 return;
             }
             m_balls_served++;

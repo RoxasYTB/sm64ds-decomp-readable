@@ -19,7 +19,7 @@ struct daObjSimpleLift_c : dBgActor_c {
     int init_resources();
     int render();
 
-    Vector3 m_base_pos;
+    FxVec3 m_base_pos;
 };
 
 typedef char DaObjSimpleLiftCSizeMustBe0x330[sizeof(daObjSimpleLift_c) == 0x330 ? 1 : -1];

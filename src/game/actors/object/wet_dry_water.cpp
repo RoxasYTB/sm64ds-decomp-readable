@@ -19,8 +19,8 @@ struct KCLFile;
 
 u8 is_area_showing(int idx);
 
-extern ModelFile da_obj_wc_obj07_c_model_file;
-extern ClsnFile da_obj_wc_obj07_c_clsn_file;
+extern ModelFileRef da_obj_wc_obj07_c_model_file;
+extern CollisionFileRef da_obj_wc_obj07_c_clsn_file;
 #define OBJ_WC_MIZU_LEVEL_COUNT 3
 #define OBJ_WC_MIZU_WAVE_HEIGHT 15
 extern const int s_wc_mizu_water_levels[OBJ_WC_MIZU_LEVEL_COUNT] = {
@@ -64,7 +64,7 @@ int daObjWc_Mizu_c::init_resources()
 
     k = dBgW_Kc::load_file(da_obj_wc_obj07_c_clsn_file);
     m_mesh_collider.set_file((KCLFile*)k, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_wc_mizu_clps);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
 
     m_true_area_id = m_area_id;
     m_area_id = -1;
@@ -86,7 +86,7 @@ int daObjWc_Mizu_c::behavior()
         }
     } else {
         if (m_mesh_collider.is_enabled() == 0) {
-            m_mesh_collider.Enable(this);
+            m_mesh_collider.enable_for(this);
         }
     }
 
@@ -104,7 +104,7 @@ int daObjWc_Mizu_c::behavior()
     }
 
     if (m_pos.y != m_prev_pos.y) {
-        m_sound_id = Sound::play_long(
+        m_sound_id = Audio::play_long(
                 m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, m_cam_space_pos, 0
         );
     }
@@ -121,7 +121,7 @@ int daObjWc_Mizu_c::behavior()
 
 int daObjWc_Mizu_c::render()
 {
-    m_texture_transformer.Update(m_model.data);
+    m_texture_transformer.refresh_frame(m_model.data);
     m_model.render(0);
     return 1;
 }
@@ -150,5 +150,5 @@ void daObjWc_Mizu_c::update_clsn_transform()
     m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
-ModelFile da_obj_wc_obj07_c_model_file(ASSET_WC_MIZU_BMD);
-ClsnFile da_obj_wc_obj07_c_clsn_file(ASSET_WC_MIZU_KCL);
+ModelFileRef da_obj_wc_obj07_c_model_file(ASSET_WC_MIZU_BMD);
+CollisionFileRef da_obj_wc_obj07_c_clsn_file(ASSET_WC_MIZU_KCL);

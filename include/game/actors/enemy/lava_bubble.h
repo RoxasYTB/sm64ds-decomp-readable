@@ -10,15 +10,15 @@
 struct daBbl_c : dEnemyBase_c {
     typedef int (daBbl_c::*state_fn)();
 
-    struct State {
+    struct MachineState {
         state_fn m_enter;
         state_fn m_execute;
     };
 
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
-    State* m_state;
-    Vector3 m_spawn_pos;
+    MachineState* m_state;
+    FxVec3 m_spawn_pos;
     u8 m_jumps;
 
     u8 pad_311[0x3];
@@ -39,7 +39,7 @@ struct daBbl_c : dEnemyBase_c {
     int enter_jump();
     int execute_fountain();
     int enter_fountain();
-    int set_state(State* state);
+    int set_state(MachineState* state);
 };
 
 typedef char DaBblCSizeMustBe0x31c[sizeof(daBbl_c) == 0x31c ? 1 : -1];

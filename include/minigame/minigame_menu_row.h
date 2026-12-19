@@ -2,11 +2,11 @@
 #define MGMENUROW_H
 #include "base_types.h"
 
-struct MgRecordDefaults {
+struct MinigameRecordDefaults {
     s32 v[5];
 };
 
-struct MgEntry {
+struct MinigameRow {
     u16 id;
     u16 pad;
     s32 scene_param;
@@ -16,12 +16,12 @@ struct MgEntry {
     s32 score_cap;
 
     s32 own_records;
-    MgRecordDefaults record_defaults;
+    MinigameRecordDefaults record_defaults;
     s32 music_track;
     s32 music_mode;
 
     s32 level;
 };
-typedef char MgEntrySizeMustBe0x34[sizeof(MgEntry) == 0x34 ? 1 : -1];
+typedef char MgEntrySizeMustBe0x34[sizeof(MinigameRow) == 0x34 ? 1 : -1];
 
 #endif

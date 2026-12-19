@@ -130,7 +130,7 @@
 #define ASSET_D_2D_MG_MENU_TOUCH_NCL_BIN   0x00d9
 #define ASSET_D_2D_MG_MENU_TOUCH_S_NCG_BIN 0x00da
 
-struct OamAttr;
+struct OamEntry;
 
 typedef struct Pair {
     int x, y;
@@ -141,8 +141,8 @@ struct Off9 {
 
 extern u8 g_mg_save_dirty;
 extern u8 g_mg_menu_page;
-extern MgEntry g_mg_menu_row;
-extern MinigameSaveData g_minigame_save;
+extern MinigameRow g_mg_menu_row;
+extern MinigameSaveRecord g_minigame_save;
 extern u8 g_sub_screen_layers;
 extern u8 g_main_screen_layers;
 extern short g_sub_bg3_h_offset;
@@ -176,7 +176,7 @@ extern const int s_mini_gm_icon_chars[]
 struct Off9 s_mini_gm_icon_screen_offsets
         = { { 0x68, 0x6e, 0x74, 0x188, 0x18e, 0x194, 0x4e2, 0x4e8, 0x4ee } };
 
-MgEntry s_mini_gm_rows[] = { { 371, 0, 0x0, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 13, 1, 0 },
+MinigameRow s_mini_gm_rows[] = { { 371, 0, 0x0, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 13, 1, 0 },
                              { 362, 0, 0x10100, 2, 9999, 1, { 12, 0, 0, 0, 0 }, 9, 2, 0 },
                              { 368, 0, 0xa0600, 3, 999999, 0, { 0, 0, 0, 0, 0 }, 11, 1, 0 },
                              { 366, 0, 0x30300, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 13, 1, 0 },
@@ -213,97 +213,97 @@ MgEntry s_mini_gm_rows[] = { { 371, 0, 0x0, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 13, 1
                              { 377, 0, 0x82201, 5, 0, 0, { 2400, 2400, 2400, 2400, 2400 }, 12, 1, 0 },
                              { 380, 0, 0x232301, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 7, 2, 0 } };
 
-OamAttr s_mini_gm_group_tab6[9] = { { 0x00f1, 0x81f1, 0x200e, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
+OamEntry s_mini_gm_group_tab6[9] = { { 0x00f1, 0x81f1, 0x200e, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
                                     { 0x80e8, 0x8008, 0x401e, 0x0000 }, { 0x4008, 0x81e8, 0x409a, 0x0000 },
                                     { 0x0008, 0x4008, 0x409e, 0x0000 }, { 0x00e8, 0x81e8, 0x7000, 0x0000 },
                                     { 0x80e8, 0x8008, 0x7004, 0x0000 }, { 0x4008, 0x81e8, 0x7080, 0x0000 },
                                     { 0x0008, 0x4008, 0x7084, 0xffff } };
-OamAttr s_mini_gm_group_tab1[9] = { { 0x00f1, 0x81f1, 0x100a, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
+OamEntry s_mini_gm_group_tab1[9] = { { 0x00f1, 0x81f1, 0x100a, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
                                     { 0x80e8, 0x8008, 0x601e, 0x0000 }, { 0x4008, 0x81e8, 0x609a, 0x0000 },
                                     { 0x0008, 0x4008, 0x609e, 0x0000 }, { 0x00e8, 0x81e8, 0x4000, 0x0000 },
                                     { 0x80e8, 0x8008, 0x4004, 0x0000 }, { 0x4008, 0x81e8, 0x4080, 0x0000 },
                                     { 0x0008, 0x4008, 0x4084, 0xffff } };
-OamAttr s_mini_gm_group_tab4[9] = { { 0x00f1, 0x81f1, 0x5016, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
+OamEntry s_mini_gm_group_tab4[9] = { { 0x00f1, 0x81f1, 0x5016, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
                                     { 0x80e8, 0x8008, 0x401e, 0x0000 }, { 0x4008, 0x81e8, 0x409a, 0x0000 },
                                     { 0x0008, 0x4008, 0x409e, 0x0000 }, { 0x00e8, 0x81e8, 0x7000, 0x0000 },
                                     { 0x80e8, 0x8008, 0x7004, 0x0000 }, { 0x4008, 0x81e8, 0x7080, 0x0000 },
                                     { 0x0008, 0x4008, 0x7084, 0xffff } };
-OamAttr s_mini_gm_group_tab3[9] = { { 0x00f1, 0x81f1, 0x3012, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
+OamEntry s_mini_gm_group_tab3[9] = { { 0x00f1, 0x81f1, 0x3012, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
                                     { 0x80e8, 0x8008, 0x601e, 0x0000 }, { 0x4008, 0x81e8, 0x609a, 0x0000 },
                                     { 0x0008, 0x4008, 0x609e, 0x0000 }, { 0x00e8, 0x81e8, 0x4000, 0x0000 },
                                     { 0x80e8, 0x8008, 0x4004, 0x0000 }, { 0x4008, 0x81e8, 0x4080, 0x0000 },
                                     { 0x0008, 0x4008, 0x4084, 0xffff } };
-OamAttr s_mini_gm_group_tab2[9] = { { 0x00f1, 0x81f1, 0x200e, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
+OamEntry s_mini_gm_group_tab2[9] = { { 0x00f1, 0x81f1, 0x200e, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
                                     { 0x80e8, 0x8008, 0x601e, 0x0000 }, { 0x4008, 0x81e8, 0x609a, 0x0000 },
                                     { 0x0008, 0x4008, 0x609e, 0x0000 }, { 0x00e8, 0x81e8, 0x4000, 0x0000 },
                                     { 0x80e8, 0x8008, 0x4004, 0x0000 }, { 0x4008, 0x81e8, 0x4080, 0x0000 },
                                     { 0x0008, 0x4008, 0x4084, 0xffff } };
-OamAttr s_mini_gm_group_tab5[9] = { { 0x00f1, 0x81f1, 0x100a, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
+OamEntry s_mini_gm_group_tab5[9] = { { 0x00f1, 0x81f1, 0x100a, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
                                     { 0x80e8, 0x8008, 0x401e, 0x0000 }, { 0x4008, 0x81e8, 0x409a, 0x0000 },
                                     { 0x0008, 0x4008, 0x409e, 0x0000 }, { 0x00e8, 0x81e8, 0x7000, 0x0000 },
                                     { 0x80e8, 0x8008, 0x7004, 0x0000 }, { 0x4008, 0x81e8, 0x7080, 0x0000 },
                                     { 0x0008, 0x4008, 0x7084, 0xffff } };
-OamAttr s_mini_gm_group_tab0[9] = { { 0x00f1, 0x81f1, 0x5016, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
+OamEntry s_mini_gm_group_tab0[9] = { { 0x00f1, 0x81f1, 0x5016, 0x0000 }, { 0x00e8, 0x81e8, 0x601a, 0x0000 },
                                     { 0x80e8, 0x8008, 0x601e, 0x0000 }, { 0x4008, 0x81e8, 0x609a, 0x0000 },
                                     { 0x0008, 0x4008, 0x609e, 0x0000 }, { 0x00e8, 0x81e8, 0x4000, 0x0000 },
                                     { 0x80e8, 0x8008, 0x4004, 0x0000 }, { 0x4008, 0x81e8, 0x4080, 0x0000 },
                                     { 0x0008, 0x4008, 0x4084, 0xffff } };
-OamAttr s_mini_gm_group_tab7[9] = { { 0x00f1, 0x81f1, 0x3012, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
+OamEntry s_mini_gm_group_tab7[9] = { { 0x00f1, 0x81f1, 0x3012, 0x0000 }, { 0x00e8, 0x81e8, 0x401a, 0x0000 },
                                     { 0x80e8, 0x8008, 0x401e, 0x0000 }, { 0x4008, 0x81e8, 0x409a, 0x0000 },
                                     { 0x0008, 0x4008, 0x409e, 0x0000 }, { 0x00e8, 0x81e8, 0x7000, 0x0000 },
                                     { 0x80e8, 0x8008, 0x7004, 0x0000 }, { 0x4008, 0x81e8, 0x7080, 0x0000 },
                                     { 0x0008, 0x4008, 0x7084, 0xffff } };
-OamAttr s_mini_gm_exit_button_oam[1] = { { 0x00e0, 0xc1e0, 0x0198, 0xffff } };
-OamAttr s_mini_gm_page_arrow1[1] = { { 0x80e0, 0xc1f0, 0x0194, 0xffff } };
-OamAttr s_mini_gm_page_arrow0[1] = { { 0x80e0, 0xc1f0, 0x0190, 0xffff } };
-OamAttr s_mini_gm_digit9[1] = { { 0x80f8, 0x01fc, 0x408f, 0xffff } };
-OamAttr s_mini_gm_digit8[1] = { { 0x80f8, 0x01fc, 0x408e, 0xffff } };
-OamAttr s_mini_gm_digit7[1] = { { 0x80f8, 0x01fc, 0x408d, 0xffff } };
-OamAttr s_mini_gm_digit6[1] = { { 0x80f8, 0x01fc, 0x408c, 0xffff } };
-OamAttr s_mini_gm_digit5[1] = { { 0x80f8, 0x01fc, 0x408b, 0xffff } };
-OamAttr s_mini_gm_digit4[1] = { { 0x80f8, 0x01fc, 0x408a, 0xffff } };
-OamAttr s_mini_gm_digit3[1] = { { 0x80f8, 0x01fc, 0x4089, 0xffff } };
-OamAttr s_mini_gm_digit2[1] = { { 0x80f8, 0x01fc, 0x4088, 0xffff } };
-OamAttr s_mini_gm_digit1[1] = { { 0x80f8, 0x01fc, 0x4087, 0xffff } };
-OamAttr s_mini_gm_digit0[1] = { { 0x80f8, 0x01fc, 0x4086, 0xffff } };
-OamAttr s_mini_gm_record_label4[1] = { { 0x00fc, 0x01fc, 0x70b4, 0xffff } };
-OamAttr s_mini_gm_record_label3[1] = { { 0x00fc, 0x01fc, 0x7094, 0xffff } };
-OamAttr s_mini_gm_record_label2[1] = { { 0x00f8, 0x41f8, 0x6095, 0xffff } };
-OamAttr s_mini_gm_record_label1[1] = { { 0x00f8, 0x41f8, 0x6092, 0xffff } };
-OamAttr s_mini_gm_record_label0[1] = { { 0x00f8, 0x41f8, 0x6090, 0xffff } };
-OamAttr s_mini_gm_new_badge_sprite0[2]
+OamEntry s_mini_gm_exit_button_oam[1] = { { 0x00e0, 0xc1e0, 0x0198, 0xffff } };
+OamEntry s_mini_gm_page_arrow1[1] = { { 0x80e0, 0xc1f0, 0x0194, 0xffff } };
+OamEntry s_mini_gm_page_arrow0[1] = { { 0x80e0, 0xc1f0, 0x0190, 0xffff } };
+OamEntry s_mini_gm_digit9[1] = { { 0x80f8, 0x01fc, 0x408f, 0xffff } };
+OamEntry s_mini_gm_digit8[1] = { { 0x80f8, 0x01fc, 0x408e, 0xffff } };
+OamEntry s_mini_gm_digit7[1] = { { 0x80f8, 0x01fc, 0x408d, 0xffff } };
+OamEntry s_mini_gm_digit6[1] = { { 0x80f8, 0x01fc, 0x408c, 0xffff } };
+OamEntry s_mini_gm_digit5[1] = { { 0x80f8, 0x01fc, 0x408b, 0xffff } };
+OamEntry s_mini_gm_digit4[1] = { { 0x80f8, 0x01fc, 0x408a, 0xffff } };
+OamEntry s_mini_gm_digit3[1] = { { 0x80f8, 0x01fc, 0x4089, 0xffff } };
+OamEntry s_mini_gm_digit2[1] = { { 0x80f8, 0x01fc, 0x4088, 0xffff } };
+OamEntry s_mini_gm_digit1[1] = { { 0x80f8, 0x01fc, 0x4087, 0xffff } };
+OamEntry s_mini_gm_digit0[1] = { { 0x80f8, 0x01fc, 0x4086, 0xffff } };
+OamEntry s_mini_gm_record_label4[1] = { { 0x00fc, 0x01fc, 0x70b4, 0xffff } };
+OamEntry s_mini_gm_record_label3[1] = { { 0x00fc, 0x01fc, 0x7094, 0xffff } };
+OamEntry s_mini_gm_record_label2[1] = { { 0x00f8, 0x41f8, 0x6095, 0xffff } };
+OamEntry s_mini_gm_record_label1[1] = { { 0x00f8, 0x41f8, 0x6092, 0xffff } };
+OamEntry s_mini_gm_record_label0[1] = { { 0x00f8, 0x41f8, 0x6090, 0xffff } };
+OamEntry s_mini_gm_new_badge_sprite0[2]
         = { { 0x40f8, 0x81e0, 0x60c6, 0x0000 }, { 0x40f8, 0x8000, 0x60ca, 0xffff } };
-OamAttr s_mini_gm_new_badge_sprite1[2]
+OamEntry s_mini_gm_new_badge_sprite1[2]
         = { { 0x40f8, 0x81e0, 0x00c6, 0x0000 }, { 0x40f8, 0x8000, 0x00ca, 0xffff } };
-OamAttr s_mini_gm_saving_caption_oam[8]
+OamEntry s_mini_gm_saving_caption_oam[8]
         = { { 0x40f8, 0x8180, 0x4140, 0x0000 }, { 0x40f8, 0x81a0, 0x4144, 0x0000 },
             { 0x40f8, 0x81c0, 0x4148, 0x0000 }, { 0x40f8, 0x81e0, 0x414c, 0x0000 },
             { 0x40f8, 0x8000, 0x4150, 0x0000 }, { 0x40f8, 0x8020, 0x4154, 0x0000 },
             { 0x40f8, 0x8040, 0x4158, 0x0000 }, { 0x40f8, 0x8060, 0x415c, 0xffff } };
-OamAttr s_mini_gm_caption_oam[10]
+OamEntry s_mini_gm_caption_oam[10]
         = { { 0x40f8, 0x8180, 0x4100, 0x0000 }, { 0x40f8, 0x81a0, 0x4104, 0x0000 },
             { 0x40f8, 0x81c0, 0x4108, 0x0000 }, { 0x40f8, 0x81e0, 0x410c, 0x0000 },
             { 0x40f8, 0x8000, 0x4110, 0x0000 }, { 0x40f8, 0x8020, 0x4114, 0x0000 },
             { 0x40f8, 0x8040, 0x4118, 0x0000 }, { 0x40f8, 0x8060, 0x411c, 0xffff },
             { 0x0000, 0x0000, 0x0000, 0x0000 }, { 0x0000, 0x0000, 0x0000, 0x0000 } };
 
-OamAttr* s_mini_gm_group_tabs[] = {
+OamEntry* s_mini_gm_group_tabs[] = {
     s_mini_gm_group_tab0, s_mini_gm_group_tab1, s_mini_gm_group_tab2, s_mini_gm_group_tab3,
     s_mini_gm_group_tab4, s_mini_gm_group_tab5, s_mini_gm_group_tab6, s_mini_gm_group_tab7,
 };
-OamAttr* s_mini_gm_exit_button = s_mini_gm_exit_button_oam;
-OamAttr* s_mini_gm_page_arrows[] = { s_mini_gm_page_arrow0, s_mini_gm_page_arrow1 };
-OamAttr* s_mini_gm_digits[] = {
+OamEntry* s_mini_gm_exit_button = s_mini_gm_exit_button_oam;
+OamEntry* s_mini_gm_page_arrows[] = { s_mini_gm_page_arrow0, s_mini_gm_page_arrow1 };
+OamEntry* s_mini_gm_digits[] = {
     s_mini_gm_digit0, s_mini_gm_digit1, s_mini_gm_digit2, s_mini_gm_digit3, s_mini_gm_digit4,
     s_mini_gm_digit5, s_mini_gm_digit6, s_mini_gm_digit7, s_mini_gm_digit8, s_mini_gm_digit9,
 };
-OamAttr* s_mini_gm_record_labels[] = {
+OamEntry* s_mini_gm_record_labels[] = {
     s_mini_gm_record_label0, s_mini_gm_record_label1, s_mini_gm_record_label2,
     s_mini_gm_record_label3, s_mini_gm_record_label4,
 };
-OamAttr* s_mini_gm_new_badge[] = { s_mini_gm_new_badge_sprite0, s_mini_gm_new_badge_sprite1 };
-OamAttr* s_mini_gm_saving_caption = s_mini_gm_saving_caption_oam;
-OamAttr* s_mini_gm_caption = s_mini_gm_caption_oam;
+OamEntry* s_mini_gm_new_badge[] = { s_mini_gm_new_badge_sprite0, s_mini_gm_new_badge_sprite1 };
+OamEntry* s_mini_gm_saving_caption = s_mini_gm_saving_caption_oam;
+OamEntry* s_mini_gm_caption = s_mini_gm_caption_oam;
 }
 void set_minigame_record(int a, int b, int v);
 int get_minigame_record(int a, int b);
@@ -321,11 +321,11 @@ dScMiniGm_c* d_sc_mini_gm_c_class_init()
 s32 dScMiniGm_c::init_resources()
 {
     int i, j;
-    const MgEntry* tbl;
+    const MinigameRow* tbl;
     int i2;
     int flag;
     int j2, j3;
-    const MgEntry* tbl2;
+    const MinigameRow* tbl2;
     volatile u16 char_fill;
     volatile u16 scr_fill;
     char* dst;
@@ -334,7 +334,7 @@ s32 dScMiniGm_c::init_resources()
     load_text_narcs();
     load_archive(0);
     g_wipe_main_screen_only = 0;
-    Sound::load_group_and_set_bank(MINIGM_SOUND_GROUP, MINIGM_SOUND_BANK);
+    Audio::load_group_and_set_bank(MINIGM_SOUND_GROUP, MINIGM_SOUND_BANK);
     disable3_d_engines();
 
     if (!(g_save_block.mg.unlocked & MINIGM_ALL_UNLOCKED_FLAG)) {
@@ -548,7 +548,7 @@ s32 dScMiniGm_c::init_resources()
     g_main_screen_layers |= DISPLAY_LAYER_BG2;
     g_main_screen_layers &= ~DISPLAY_LAYER_BG3;
     g_sub_screen_layers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
-    Sound::load_and_set_music_layer1(NCS_BGM_PLAYROOM);
+    Audio::load_and_set_music_layer1(NCS_BGM_PLAYROOM);
     return 1;
 }
 
@@ -710,7 +710,7 @@ s32 dScMiniGm_c::cleanup_resources()
     if (g_mg_last_selected[0] >= 0) {
         clear_new(g_mg_last_selected[0]);
     }
-    Sound::unset_player_voice_group();
+    Audio::unset_player_voice_group();
     return 1;
 }
 
@@ -743,7 +743,7 @@ s32 dScMiniGm_c::behavior()
         if (m_exit_timer == 1) {
             dScene_c::set_and_stop_color_fader();
             exit_minigame_menu();
-            Sound::stop_loaded_music_layer1(MINIGM_MUSIC_FADE_FRAMES);
+            Audio::stop_loaded_music_layer1(MINIGM_MUSIC_FADE_FRAMES);
             m_exiting = 1;
             return 1;
         }
@@ -1068,7 +1068,7 @@ void dScMiniGm_c::update_group_tabs()
                 int e = s_mini_gm_group_bases[i];
                 if (g_mg_group_base != e) {
                     unsigned char ix = g_active_player_slot;
-                    TouchInfo* touch = &g_touch_info[ix];
+                    TouchSample* touch = &g_touch_info[ix];
                     if (touch->x <= MINIGM_TAB_TOUCH_W && touch->y >= lo && touch->y <= hi) {
                         g_mg_group_base = e;
                         m_group_base = e;
@@ -1094,7 +1094,7 @@ void dScMiniGm_c::update_group_tabs()
                 int e = s_mini_gm_group_bases[i];
                 if (m_group_base != e) {
                     unsigned char ix = g_active_player_slot;
-                    TouchInfo* touch = &g_touch_info[ix];
+                    TouchSample* touch = &g_touch_info[ix];
                     if (touch->x <= MINIGM_TAB_TOUCH_W && touch->y >= lo && touch->y <= hi) {
                         m_group_base = e;
                         sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
@@ -1219,7 +1219,7 @@ void dScMiniGm_c::update_game_select()
         return;
 
     {
-        const MgEntry* src = &s_mini_gm_rows[sel];
+        const MinigameRow* src = &s_mini_gm_rows[sel];
         g_mg_last_selected[0] = sel;
         g_mg_menu_row.id = src->id;
         g_mg_menu_row.scene_param = src->scene_param;
@@ -1239,7 +1239,7 @@ void dScMiniGm_c::update_game_select()
     dScene_c::start_scene_fade(
             s_mini_gm_rows[g_mg_last_selected[0]].id, s_mini_gm_rows[g_mg_last_selected[0]].scene_param, 0
     );
-    Sound::stop_loaded_music_layer1(MINIGM_MUSIC_FADE_FRAMES);
+    Audio::stop_loaded_music_layer1(MINIGM_MUSIC_FADE_FRAMES);
     m_exiting = 1;
     g_mini_gm_launched_game = 1;
 }
@@ -1379,7 +1379,7 @@ void dScMiniGm_c::save_if_dirty()
         return;
     if (g_scene_fader->is_at_start() == 0)
         return;
-    SaveData::save_minigames(&g_minigame_save);
+    SaveImage::save_minigames(&g_minigame_save);
     g_mg_save_dirty = 0;
     g_soft_reset_disabled = 0;
 }

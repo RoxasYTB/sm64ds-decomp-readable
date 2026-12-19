@@ -22,9 +22,9 @@ struct dScMgSlot3_c : dScMgSingle3DBase_c {
     void state_payout();
     void state_judge();
     void state_spin();
-    void StateIntro();
+    void run_intro();
 
-    Mascot m_mascot;
+    MinigameMascot m_mascot;
     s32 m_reel_pos[3];
     s32 m_reel_period;
     s32 m_reel_win_pos[3];

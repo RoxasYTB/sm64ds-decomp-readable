@@ -11,7 +11,7 @@
 
 struct daBakubaku_c : dEnemyBase_c {
     typedef int (daBakubaku_c::*state_fn)();
-    struct State {
+    struct MachineState {
         state_fn enter;
         state_fn main;
     };
@@ -20,11 +20,11 @@ struct daBakubaku_c : dEnemyBase_c {
     dCcAcPos_c m_head_clsn;
     dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
-    State* m_state;
+    MachineState* m_state;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mat;
-    Vector3 m_spawn_pos;
-    Vector3 m_target_pos;
+    Mat4x3 m_shadow_mat;
+    FxVec3 m_spawn_pos;
+    FxVec3 m_target_pos;
     s32 m_lunge_phase;
     u8 m_mouth_open;
     u8 m_unused_flag;

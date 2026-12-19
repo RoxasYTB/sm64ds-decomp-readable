@@ -20,15 +20,15 @@ extern CLPSBlock g_path_lift_clps;
 extern signed char g_current_sublevel;
 extern unsigned char g_game_mode;
 
-extern ModelFile g_kokuten_model_file;
+extern ModelFileRef g_kokuten_model_file;
 
 enum DaObjPathLiftCAssetId {
     ASSET_OBJ_PATHLIFT_BMD = 0x9c0d,
     ASSET_OBJ_PATHLIFT_KCL = 0x9c0e
 };
 
-extern ModelFile g_obj_pathlift_model_file;
-extern ClsnFile g_obj_pathlift_collision_file;
+extern ModelFileRef g_obj_pathlift_model_file;
+extern CollisionFileRef g_obj_pathlift_collision_file;
 
 daObjPathLift_c* da_obj_path_lift_c_class_init()
 {
@@ -41,7 +41,7 @@ extern "C" SpawnInfo<daObjPathLift_c> g_profile_path_lift = {
 
 int daObjPathLift_c::init_resources()
 {
-    Vector3 pos;
+    FxVec3 pos;
     dExtSimpleModel_c::load_file(g_kokuten_model_file);
     m_model.set_file(dExtSimpleModel_c::load_file(g_obj_pathlift_model_file), 1, -1);
     m_shadow_model.init_cuboid();
@@ -90,7 +90,7 @@ int daObjPathLift_c::behavior()
     if (vec3_dist(&m_pos, &m_prev_pos) != 0) {
         if (dec_if_above0_byte(&m_timer) == 0) {
             m_sound_handle
-                    = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, m_cam_space_pos, 0);
+                    = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, m_cam_space_pos, 0);
         }
     }
     update_model_matrix();
@@ -100,7 +100,7 @@ int daObjPathLift_c::behavior()
     m_mesh_collider.set_clip_offset_y(FX32_ONE);
     if (IsVsMode()) {
         if (m_mesh_collider.is_enabled() == 0) {
-            m_mesh_collider.Enable(this);
+            m_mesh_collider.enable_for(this);
         }
     } else {
         is_clsn_in_range(0, 0);
@@ -193,5 +193,5 @@ void daObjPathLift_c::update_shadow()
     }
 }
 
-ModelFile g_obj_pathlift_model_file(ASSET_OBJ_PATHLIFT_BMD);
-ClsnFile g_obj_pathlift_collision_file(ASSET_OBJ_PATHLIFT_KCL);
+ModelFileRef g_obj_pathlift_model_file(ASSET_OBJ_PATHLIFT_BMD);
+CollisionFileRef g_obj_pathlift_collision_file(ASSET_OBJ_PATHLIFT_KCL);

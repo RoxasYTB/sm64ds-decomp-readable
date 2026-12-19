@@ -15,7 +15,7 @@
 
 #define MFLAG_OFF_SCREEN 0x8
 
-extern Quaternion g_identity_quaternion;
+extern QuatFx g_identity_quaternion;
 
 static inline int is_off_screen(dActor_c* actor)
 {
@@ -34,9 +34,9 @@ void da_obj_guragura_c_emit_destructor(daObjGuragura_c* p)
 
 void daObjGuragura_c::update_model_matrix()
 {
-    Matrix4x3 q;
-    Vector3 v;
-    matrix4_x3_from_quaternion(reinterpret_cast<const Quaternion*>(m_tilt), &q);
+    Mat4x3 q;
+    FxVec3 v;
+    matrix4_x3_from_quaternion(reinterpret_cast<const QuatFx*>(m_tilt), &q);
     vec3_asr(&v, &m_pos, OBJ_GURAGURA_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     MTX_Concat43(&q, &g_scratch_mtx, &g_scratch_mtx);
@@ -44,7 +44,7 @@ void daObjGuragura_c::update_model_matrix()
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-s32 daObjGuragura_c::cleanup_resources_from(ResourceDescriptor* descriptor)
+s32 daObjGuragura_c::cleanup_resources_from(ResourceSpec* descriptor)
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
@@ -82,7 +82,7 @@ s32 daObjGuragura_c::behavior()
     return 1;
 }
 
-s32 daObjGuragura_c::init_resources_from(ResourceDescriptor* descriptor)
+s32 daObjGuragura_c::init_resources_from(ResourceSpec* descriptor)
 {
     m_model.set_file(dExtSimpleModel_c::load_file(*descriptor->model), 1, -1);
     update_model_pos_and_rot_y();
@@ -94,14 +94,14 @@ s32 daObjGuragura_c::init_resources_from(ResourceDescriptor* descriptor)
             m_angle.y,
             *descriptor->clps
     );
-    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback((::on_stood_upon)&on_stood_upon);
     return 1;
 }
 
 void daObjGuragura_c::tilt_toward(unsigned char* rider)
 {
-    Vector3 v;
-    Vector3 axis;
+    FxVec3 v;
+    FxVec3 axis;
     m_bumped = 1;
     g_scratch_mtx = m_clsn_mat;
     MTX_Inverse43(&g_scratch_mtx, &g_scratch_mtx);
@@ -116,7 +116,7 @@ void daObjGuragura_c::tilt_toward(unsigned char* rider)
 }
 
 #pragma long_calls on
-void daObjGuragura_c::StoodOnCallback(void* collider, daObjGuragura_c* self, unsigned char* rider)
+void daObjGuragura_c::on_stood_upon(void* collider, daObjGuragura_c* self, unsigned char* rider)
 {
     self->tilt_toward(rider);
 }

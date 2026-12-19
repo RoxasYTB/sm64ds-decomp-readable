@@ -16,7 +16,7 @@ struct daShark_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
 
     state_fn* m_state;
-    Vector3 m_clsn_offset;
+    FxVec3 m_clsn_offset;
     u8 pad_380[0x4];
 
     s32 m_swing_phase;

@@ -13,79 +13,79 @@ enum {
 
 extern const u16 s_teresa_house_area2_tex_anim_rotations[1];
 extern const fx32 s_teresa_house_area2_tex_anim_scales[1];
-extern const BTAMaterialRecord s_teresa_house_area2_tex_anim_materials[1];
+extern const BtaMaterialRecord s_teresa_house_area2_tex_anim_materials[1];
 extern const fx32 s_teresa_house_area2_tex_anim_translations[91];
 extern u32 s_teresa_house_star_camera;
-extern struct PathDef s_teresa_house_paths[1];
-extern ObjTable s_teresa_house_area0_obj_table;
-extern ObjTable s_teresa_house_area6_obj_table;
-extern ObjTable s_teresa_house_area1_obj_table;
-extern ObjTable s_teresa_house_area3_obj_table;
-extern ObjTable s_teresa_house_area5_obj_table;
-extern ObjTable s_teresa_house_obj_table;
-extern ObjTable s_teresa_house_area2_obj_table;
-extern ObjTable s_teresa_house_area4_obj_table;
+extern struct PathInfo s_teresa_house_paths[1];
+extern CourseObjectList s_teresa_house_area0_obj_table;
+extern CourseObjectList s_teresa_house_area6_obj_table;
+extern CourseObjectList s_teresa_house_area1_obj_table;
+extern CourseObjectList s_teresa_house_area3_obj_table;
+extern CourseObjectList s_teresa_house_area5_obj_table;
+extern CourseObjectList s_teresa_house_obj_table;
+extern CourseObjectList s_teresa_house_area2_obj_table;
+extern CourseObjectList s_teresa_house_area4_obj_table;
 extern char s_teresa_house_area2_tex_anim_material_name[];
 extern s16 s_teresa_house_minimap_scales[5];
 extern u16 s_teresa_house_minimap_tiles[5];
-extern PathNode s_teresa_house_path_nodes[2];
-extern ExitEntry s_teresa_house_exits[1];
-extern StandardEntry s_teresa_house_area5_star5_objects;
-extern StandardEntry s_teresa_house_area5_star6_objects;
-extern StandardEntry s_teresa_house_area5_star7_objects;
-extern SimpleEntry s_teresa_house_area5_simple_objects[2];
-extern StandardEntry s_teresa_house_area5_star3_objects;
-extern SimpleEntry s_teresa_house_area6_simple_objects[2];
-extern ObjSubTable s_teresa_house_area3_obj_sub_tables[2];
-extern ObjSubTable s_teresa_house_area4_obj_sub_tables[2];
-extern ObjSubTable s_teresa_house_area0_obj_sub_tables[2];
-extern StandardEntry s_teresa_house_area5_star4_objects;
-extern StandardEntry s_teresa_house_area5_star1_objects;
-extern StandardEntry s_teresa_house_area5_star2_objects;
+extern PathPoint s_teresa_house_path_nodes[2];
+extern CourseExitEntry s_teresa_house_exits[1];
+extern CourseObject s_teresa_house_area5_star5_objects;
+extern CourseObject s_teresa_house_area5_star6_objects;
+extern CourseObject s_teresa_house_area5_star7_objects;
+extern CourseSimpleObject s_teresa_house_area5_simple_objects[2];
+extern CourseObject s_teresa_house_area5_star3_objects;
+extern CourseSimpleObject s_teresa_house_area6_simple_objects[2];
+extern CourseObjectSubList s_teresa_house_area3_obj_sub_tables[2];
+extern CourseObjectSubList s_teresa_house_area4_obj_sub_tables[2];
+extern CourseObjectSubList s_teresa_house_area0_obj_sub_tables[2];
+extern CourseObject s_teresa_house_area5_star4_objects;
+extern CourseObject s_teresa_house_area5_star1_objects;
+extern CourseObject s_teresa_house_area5_star2_objects;
 extern BTAFile s_teresa_house_area2_tex_anim;
-extern SimpleEntry s_teresa_house_area3_simple_objects[3];
-extern LevelRec s_teresa_house_level_info;
-extern StandardEntry s_teresa_house_area1_star2_objects[2];
-extern StandardEntry s_teresa_house_area1_star4_objects[2];
-extern StandardEntry s_teresa_house_area1_star6_objects[2];
-extern StandardEntry s_teresa_house_area1_star7_objects[2];
-extern StandardEntry s_teresa_house_area2_star1_objects[2];
-extern StandardEntry s_teresa_house_area1_star3_objects[2];
-extern StandardEntry s_teresa_house_area1_star1_objects[2];
-extern StandardEntry s_teresa_house_area1_star5_objects[2];
-extern StandardEntry s_teresa_house_area6_star1_objects[2];
-extern StandardEntry s_teresa_house_area6_star2_objects[2];
-extern StandardEntry s_teresa_house_area6_star3_objects[2];
-extern StandardEntry s_teresa_house_area6_star4_objects[2];
-extern StandardEntry s_teresa_house_area5_objects[2];
-extern StandardEntry s_teresa_house_area6_star5_objects[2];
-extern StandardEntry s_teresa_house_area6_star6_objects[2];
-extern StandardEntry s_teresa_house_area6_star7_objects[2];
-extern SimpleEntry s_teresa_house_area0_simple_objects[5];
-extern SimpleEntry s_teresa_house_area1_simple_objects[5];
-extern SimpleEntry s_teresa_house_area4_simple_objects[6];
-extern SimpleEntry s_teresa_house_area2_simple_objects[8];
-extern StandardEntry s_teresa_house_area6_objects[4];
-extern ObjSubTable s_teresa_house_area6_obj_sub_tables[9];
-extern ObjSubTable s_teresa_house_area1_obj_sub_tables[9];
-extern ObjSubTable s_teresa_house_area5_obj_sub_tables[9];
-extern ObjSubTable s_teresa_house_obj_sub_tables[9];
-extern ObjSubTable s_teresa_house_area2_obj_sub_tables[9];
-extern StandardEntry s_teresa_house_area2_star2_objects[5];
-extern StandardEntry s_teresa_house_area2_star3_objects[5];
-extern StandardEntry s_teresa_house_area2_star5_objects[5];
-extern StandardEntry s_teresa_house_area2_star6_objects[5];
-extern StandardEntry s_teresa_house_area2_star7_objects[5];
-extern StandardEntry s_teresa_house_area4_objects[5];
-extern StandardEntry s_teresa_house_entrances[5];
-extern Area s_teresa_house_areas[7];
-extern StandardEntry s_teresa_house_area2_star4_objects[6];
-extern StandardEntry s_teresa_house_area3_objects[7];
-extern StandardEntry s_teresa_house_area1_objects[11];
-extern ViewEntry s_teresa_house_views[21];
-extern DoorEntry s_teresa_house_doors[25];
-extern StandardEntry s_teresa_house_area0_objects[19];
-extern StandardEntry s_teresa_house_area2_objects[22];
+extern CourseSimpleObject s_teresa_house_area3_simple_objects[3];
+extern CourseRecord s_teresa_house_level_info;
+extern CourseObject s_teresa_house_area1_star2_objects[2];
+extern CourseObject s_teresa_house_area1_star4_objects[2];
+extern CourseObject s_teresa_house_area1_star6_objects[2];
+extern CourseObject s_teresa_house_area1_star7_objects[2];
+extern CourseObject s_teresa_house_area2_star1_objects[2];
+extern CourseObject s_teresa_house_area1_star3_objects[2];
+extern CourseObject s_teresa_house_area1_star1_objects[2];
+extern CourseObject s_teresa_house_area1_star5_objects[2];
+extern CourseObject s_teresa_house_area6_star1_objects[2];
+extern CourseObject s_teresa_house_area6_star2_objects[2];
+extern CourseObject s_teresa_house_area6_star3_objects[2];
+extern CourseObject s_teresa_house_area6_star4_objects[2];
+extern CourseObject s_teresa_house_area5_objects[2];
+extern CourseObject s_teresa_house_area6_star5_objects[2];
+extern CourseObject s_teresa_house_area6_star6_objects[2];
+extern CourseObject s_teresa_house_area6_star7_objects[2];
+extern CourseSimpleObject s_teresa_house_area0_simple_objects[5];
+extern CourseSimpleObject s_teresa_house_area1_simple_objects[5];
+extern CourseSimpleObject s_teresa_house_area4_simple_objects[6];
+extern CourseSimpleObject s_teresa_house_area2_simple_objects[8];
+extern CourseObject s_teresa_house_area6_objects[4];
+extern CourseObjectSubList s_teresa_house_area6_obj_sub_tables[9];
+extern CourseObjectSubList s_teresa_house_area1_obj_sub_tables[9];
+extern CourseObjectSubList s_teresa_house_area5_obj_sub_tables[9];
+extern CourseObjectSubList s_teresa_house_obj_sub_tables[9];
+extern CourseObjectSubList s_teresa_house_area2_obj_sub_tables[9];
+extern CourseObject s_teresa_house_area2_star2_objects[5];
+extern CourseObject s_teresa_house_area2_star3_objects[5];
+extern CourseObject s_teresa_house_area2_star5_objects[5];
+extern CourseObject s_teresa_house_area2_star6_objects[5];
+extern CourseObject s_teresa_house_area2_star7_objects[5];
+extern CourseObject s_teresa_house_area4_objects[5];
+extern CourseObject s_teresa_house_entrances[5];
+extern CourseArea s_teresa_house_areas[7];
+extern CourseObject s_teresa_house_area2_star4_objects[6];
+extern CourseObject s_teresa_house_area3_objects[7];
+extern CourseObject s_teresa_house_area1_objects[11];
+extern CourseViewEntry s_teresa_house_views[21];
+extern CourseDoorEntry s_teresa_house_doors[25];
+extern CourseObject s_teresa_house_area0_objects[19];
+extern CourseObject s_teresa_house_area2_objects[22];
 extern CLPSBlock448 s_teresa_house_clps;
 
 const u16 s_teresa_house_area2_tex_anim_rotations[1] = { 0 };
@@ -94,82 +94,82 @@ const fx32 s_teresa_house_area2_tex_anim_scales[1] = { 0x00001000 };
 
 u32 s_teresa_house_star_camera = 0x00000004;
 
-ObjTable s_teresa_house_area1_obj_table = { 9, { 0, 0 }, (void*)&s_teresa_house_area1_obj_sub_tables[0] };
+CourseObjectList s_teresa_house_area1_obj_table = { 9, { 0, 0 }, (void*)&s_teresa_house_area1_obj_sub_tables[0] };
 
-ObjTable s_teresa_house_area3_obj_table = { 2, { 0, 0 }, (void*)&s_teresa_house_area3_obj_sub_tables[0] };
+CourseObjectList s_teresa_house_area3_obj_table = { 2, { 0, 0 }, (void*)&s_teresa_house_area3_obj_sub_tables[0] };
 
-ObjTable s_teresa_house_area2_obj_table = { 9, { 0, 0 }, (void*)&s_teresa_house_area2_obj_sub_tables[0] };
+CourseObjectList s_teresa_house_area2_obj_table = { 9, { 0, 0 }, (void*)&s_teresa_house_area2_obj_sub_tables[0] };
 
-ObjTable s_teresa_house_obj_table = { 9, { 0, 0 }, (void*)&s_teresa_house_obj_sub_tables[0] };
+CourseObjectList s_teresa_house_obj_table = { 9, { 0, 0 }, (void*)&s_teresa_house_obj_sub_tables[0] };
 
-ObjTable s_teresa_house_area0_obj_table = { 2, { 0, 0 }, (void*)&s_teresa_house_area0_obj_sub_tables[0] };
+CourseObjectList s_teresa_house_area0_obj_table = { 2, { 0, 0 }, (void*)&s_teresa_house_area0_obj_sub_tables[0] };
 
-ObjTable s_teresa_house_area5_obj_table = { 9, { 0, 0 }, (void*)&s_teresa_house_area5_obj_sub_tables[0] };
+CourseObjectList s_teresa_house_area5_obj_table = { 9, { 0, 0 }, (void*)&s_teresa_house_area5_obj_sub_tables[0] };
 
-ObjTable s_teresa_house_area6_obj_table = { 9, { 0, 0 }, (void*)&s_teresa_house_area6_obj_sub_tables[0] };
+CourseObjectList s_teresa_house_area6_obj_table = { 9, { 0, 0 }, (void*)&s_teresa_house_area6_obj_sub_tables[0] };
 
-struct PathDef s_teresa_house_paths[1] = {
+struct PathInfo s_teresa_house_paths[1] = {
     { 0x0000, 0x02, 0xff, 0x32, 0x48 },
 };
 
-ObjTable s_teresa_house_area4_obj_table = { 2, { 0, 0 }, (void*)&s_teresa_house_area4_obj_sub_tables[0] };
+CourseObjectList s_teresa_house_area4_obj_table = { 2, { 0, 0 }, (void*)&s_teresa_house_area4_obj_sub_tables[0] };
 
 u16 s_teresa_house_minimap_tiles[5] = { 0x07cd, 0x07ce, 0x07cf, 0x07d0, 0x07d1 };
 
-PathNode s_teresa_house_path_nodes[2]
+PathPoint s_teresa_house_path_nodes[2]
         = { { (s16)0xfbb4, 0x062c, (s16)0xfa29 }, { (s16)0xf7fe, 0x062c, (s16)0xfa29 } };
 
 s16 s_teresa_house_minimap_scales[5] = { 0x0af0, 0x07d0, 0x07d0, 0x0500, 0x07d0 };
 
 char s_teresa_house_area2_tex_anim_material_name[] = "th_water";
 
-ExitEntry s_teresa_house_exits[1] = {
+CourseExitEntry s_teresa_house_exits[1] = {
     { 0x07d0, 0x0708, 0x03b6, 0x0000, (s16)0xc000, { SUBLEVEL_EX_L_MAP, 0x00, 0x04, 0x22 } },
 };
 
-ObjSubTable s_teresa_house_area3_obj_sub_tables[2] = {
+CourseObjectSubList s_teresa_house_area3_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 7, { 0, 0 }, (void*)&s_teresa_house_area3_objects[0] },
     { LVL_OBJ_SIMPLE, 3, { 0, 0 }, (void*)&s_teresa_house_area3_simple_objects },
 };
 
-StandardEntry s_teresa_house_area5_star1_objects
+CourseObject s_teresa_house_area5_star1_objects
         = { 0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c, 0x0000, 0x0000, 0x0000, 0x0102 };
 
-StandardEntry s_teresa_house_area5_star4_objects
+CourseObject s_teresa_house_area5_star4_objects
         = { 0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c, 0x0000, 0x0000, 0x0000, 0x0100 };
 
-StandardEntry s_teresa_house_area5_star5_objects
+CourseObject s_teresa_house_area5_star5_objects
         = { 0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c, 0x0000, 0x0000, 0x0000, 0x0100 };
 
-StandardEntry s_teresa_house_area5_star2_objects
+CourseObject s_teresa_house_area5_star2_objects
         = { 0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c, 0x0000, 0x0000, 0x0000, 0x0100 };
 
-ObjSubTable s_teresa_house_area0_obj_sub_tables[2] = {
+CourseObjectSubList s_teresa_house_area0_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 19, { 0, 0 }, (void*)&s_teresa_house_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 5, { 0, 0 }, (void*)&s_teresa_house_area0_simple_objects[0] },
 };
 
-StandardEntry s_teresa_house_area5_star7_objects
+CourseObject s_teresa_house_area5_star7_objects
         = { 0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c, 0x0000, 0x0000, 0x0000, 0x0100 };
 
-ObjSubTable s_teresa_house_area4_obj_sub_tables[2] = {
+CourseObjectSubList s_teresa_house_area4_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 5, { 0, 0 }, (void*)&s_teresa_house_area4_objects[0] },
     { LVL_OBJ_SIMPLE, 6, { 0, 0 }, (void*)&s_teresa_house_area4_simple_objects[0] },
 };
 
-StandardEntry s_teresa_house_area5_star6_objects
+CourseObject s_teresa_house_area5_star6_objects
         = { 0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c, 0x0000, 0x0000, 0x0000, 0x0100 };
 
-SimpleEntry s_teresa_house_area5_simple_objects[2]
+CourseSimpleObject s_teresa_house_area5_simple_objects[2]
         = { { 0x8226, 0x00c8, 0x0320, (s16)0xfa88 }, { 0xe5ff, (s16)0xfe0c, 0x0258, (s16)0xfc7c } };
 
-StandardEntry s_teresa_house_area5_star3_objects
+CourseObject s_teresa_house_area5_star3_objects
         = { 0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c, 0x0000, 0x0000, 0x0000, 0x0100 };
 
-SimpleEntry s_teresa_house_area6_simple_objects[2]
+CourseSimpleObject s_teresa_house_area6_simple_objects[2]
         = { { 0x8226, (s16)0xfe70, 0x01f4, 0x0032 }, { 0x8226, (s16)0xfa88, 0x01f4, 0x03b6 } };
 
-SimpleEntry s_teresa_house_area3_simple_objects[3] = { { 0x8226, (s16)0xfb50, 0x0000, 0x08fc },
+CourseSimpleObject s_teresa_house_area3_simple_objects[3] = { { 0x8226, (s16)0xfb50, 0x0000, 0x08fc },
                                                        { 0x063d, (s16)0xf830, 0x04b0, 0x076c },
                                                        { 0xe5ff, (s16)0xf830, 0x0258, 0x0578 } };
 
@@ -180,9 +180,9 @@ BTAFile s_teresa_house_area2_tex_anim = { 91,
                                           (fx32*)&s_teresa_house_area2_tex_anim_translations[0],
                                           1,
                                           0,
-                                          (BTAMaterialRecord*)&s_teresa_house_area2_tex_anim_materials[0] };
+                                          (BtaMaterialRecord*)&s_teresa_house_area2_tex_anim_materials[0] };
 
-const BTAMaterialRecord s_teresa_house_area2_tex_anim_materials[1]
+const BtaMaterialRecord s_teresa_house_area2_tex_anim_materials[1]
         = { { 0xffff,
               0,
               (char*)&s_teresa_house_area2_tex_anim_material_name[0],
@@ -192,112 +192,112 @@ const BTAMaterialRecord s_teresa_house_area2_tex_anim_materials[1]
               { 91, 0 },
               { 91, 0 } } };
 
-LevelRec s_teresa_house_level_info = { (struct CLPSBlock*)&s_teresa_house_clps,
-                                       (ObjTable*)&s_teresa_house_obj_table,
+CourseRecord s_teresa_house_level_info = { (struct CLPSBlock*)&s_teresa_house_clps,
+                                       (CourseObjectList*)&s_teresa_house_obj_table,
                                        ASSET_TERESA_HOUSE_ALL_BMD,
                                        ASSET_TERESA_HOUSE_KCL,
                                        ASSET_TERESA_HOUSE_ICG_BIN,
                                        ASSET_TERESA_HOUSE_ICL_BIN,
-                                       (Area*)&s_teresa_house_areas[0],
+                                       (CourseArea*)&s_teresa_house_areas[0],
                                        0x07,
                                        0x00,
                                        0x0582,
                                        0x0000005f };
 
-StandardEntry s_teresa_house_area6_star1_objects[2]
+CourseObject s_teresa_house_area6_star1_objects[2]
         = { { 0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2f02 },
             { 0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0102 } };
 
-StandardEntry s_teresa_house_area2_star1_objects[2]
+CourseObject s_teresa_house_area2_star1_objects[2]
         = { { 0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0102 },
             { 0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9555, 0x0000, 0x0102 } };
 
-StandardEntry s_teresa_house_area1_star3_objects[2]
+CourseObject s_teresa_house_area1_star3_objects[2]
         = { { 0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000 },
             { 0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27 } };
 
-StandardEntry s_teresa_house_area1_star1_objects[2]
+CourseObject s_teresa_house_area1_star1_objects[2]
         = { { 0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0001 },
             { 0x0044, 0x03b6, 0x0096, 0x0384, 0x0000, 0x0000, 0x0000, 0x0102 } };
 
-StandardEntry s_teresa_house_area1_star5_objects[2]
+CourseObject s_teresa_house_area1_star5_objects[2]
         = { { 0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000 },
             { 0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27 } };
 
-StandardEntry s_teresa_house_area6_star2_objects[2]
+CourseObject s_teresa_house_area6_star2_objects[2]
         = { { 0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100 },
             { 0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100 } };
 
-StandardEntry s_teresa_house_area6_star3_objects[2]
+CourseObject s_teresa_house_area6_star3_objects[2]
         = { { 0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100 },
             { 0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100 } };
 
-StandardEntry s_teresa_house_area6_star4_objects[2]
+CourseObject s_teresa_house_area6_star4_objects[2]
         = { { 0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100 },
             { 0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100 } };
 
-StandardEntry s_teresa_house_area5_objects[2]
+CourseObject s_teresa_house_area5_objects[2]
         = { { 0x0096, 0x012c, 0x0078, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x0108, (s16)0xfe0c, 0x0112, (s16)0xfaec, 0x0000, 0x2000, 0x0000, 0xffff } };
 
-StandardEntry s_teresa_house_area6_star5_objects[2]
+CourseObject s_teresa_house_area6_star5_objects[2]
         = { { 0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100 },
             { 0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100 } };
 
-StandardEntry s_teresa_house_area6_star6_objects[2]
+CourseObject s_teresa_house_area6_star6_objects[2]
         = { { 0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100 },
             { 0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100 } };
 
-StandardEntry s_teresa_house_area6_star7_objects[2]
+CourseObject s_teresa_house_area6_star7_objects[2]
         = { { 0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100 },
             { 0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100 } };
 
-StandardEntry s_teresa_house_area1_star2_objects[2]
+CourseObject s_teresa_house_area1_star2_objects[2]
         = { { 0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27 },
             { 0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000 } };
 
-StandardEntry s_teresa_house_area1_star4_objects[2]
+CourseObject s_teresa_house_area1_star4_objects[2]
         = { { 0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000 },
             { 0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27 } };
 
-StandardEntry s_teresa_house_area1_star6_objects[2]
+CourseObject s_teresa_house_area1_star6_objects[2]
         = { { 0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000 },
             { 0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27 } };
 
-StandardEntry s_teresa_house_area1_star7_objects[2]
+CourseObject s_teresa_house_area1_star7_objects[2]
         = { { 0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000 },
             { 0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27 } };
 
-SimpleEntry s_teresa_house_area0_simple_objects[5] = { { 0x4a3f, 0x028a, 0x0b21, 0x076c },
+CourseSimpleObject s_teresa_house_area0_simple_objects[5] = { { 0x4a3f, 0x028a, 0x0b21, 0x076c },
                                                        { 0xe225, 0x015e, 0x0c80, 0x012c },
                                                        { 0xe225, 0x0226, 0x0c80, 0x012c },
                                                        { 0xe225, 0x02ee, 0x0c80, 0x012c },
                                                        { 0xe225, 0x03b6, 0x0c80, 0x012c } };
 
-SimpleEntry s_teresa_house_area1_simple_objects[5] = { { 0x8226, 0x03e8, 0x0514, 0x044c },
+CourseSimpleObject s_teresa_house_area1_simple_objects[5] = { { 0x8226, 0x03e8, 0x0514, 0x044c },
                                                        { 0x8e26, 0x0a28, 0x0320, (s16)0xfe0c },
                                                        { 0x423f, 0x03b1, 0x0352, 0x00fa },
                                                        { 0x083f, (s16)0xffb0, 0x0352, 0x0640 },
                                                        { 0xe5ff, 0x0320, 0x0258, 0x00c8 } };
 
-SimpleEntry s_teresa_house_area4_simple_objects[6]
+CourseSimpleObject s_teresa_house_area4_simple_objects[6]
         = { { 0x4c3f, 0x06a4, 0x06d6, (s16)0xfe70 }, { 0xe7ff, 0x08fc, 0x05dc, 0x0190 },
             { 0x0227, 0x0578, 0x06a4, 0x04b0 },      { 0x0227, 0x0708, 0x06a4, 0x04b0 },
             { 0x0227, 0x0064, 0x06a4, 0x04b0 },      { 0x0227, (s16)0xfe70, 0x06a4, 0x04b0 } };
 
-SimpleEntry s_teresa_house_area2_simple_objects[8]
+CourseSimpleObject s_teresa_house_area2_simple_objects[8]
         = { { 0x8226, 0x0af0, 0x0000, 0x0898 },      { 0x8226, 0x0992, 0x0320, 0x0898 },
             { 0x443f, 0x04b0, (s16)0xf6d2, 0x00c8 }, { 0xe3ff, 0x0af0, (s16)0xfc18, 0x06a4 },
             { 0xe5ff, 0x0af0, 0x0258, 0x05dc },      { 0xce3f, 0x02bc, (s16)0xf768, 0x06d6 },
             { 0xee3c, 0x04b0, (s16)0xf768, 0x06a4 }, { 0xe225, (s16)0xf60a, (s16)0xf7fe, 0x0672 } };
 
-StandardEntry s_teresa_house_area6_objects[4]
+CourseObject s_teresa_house_area6_objects[4]
         = { { 0x001e, (s16)0xf830, 0x00be, 0x0000, 0x0000, 0x0000, 0x0000, 0xff06 },
             { 0x0126, (s16)0xf8f8, 0x0000, 0x0050, 0x0000, 0x4000, 0x0000, 0xffff },
             { 0x0126, (s16)0xfbb4, 0x0000, 0x0000, 0x0000, (s16)0xc000, 0x0000, 0xffff },
             { 0x011f, (s16)0xfa88, 0x0113, 0x03b6, 0x0000, (s16)0x8000, 0x0000, 0xffff } };
 
-ObjSubTable s_teresa_house_area6_obj_sub_tables[9] = {
+CourseObjectSubList s_teresa_house_area6_obj_sub_tables[9] = {
     { LVL_OBJ_STANDARD, 4, { 0, 0 }, (void*)&s_teresa_house_area6_objects[0] },
     { LVL_OBJ_SIMPLE, 2, { 0, 0 }, (void*)&s_teresa_house_area6_simple_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, { 0, 0 }, (void*)&s_teresa_house_area6_star1_objects[0] },
@@ -309,7 +309,7 @@ ObjSubTable s_teresa_house_area6_obj_sub_tables[9] = {
     { LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, { 0, 0 }, (void*)&s_teresa_house_area6_star7_objects[0] },
 };
 
-ObjSubTable s_teresa_house_area1_obj_sub_tables[9] = {
+CourseObjectSubList s_teresa_house_area1_obj_sub_tables[9] = {
     { LVL_OBJ_STANDARD, 11, { 0, 0 }, (void*)&s_teresa_house_area1_objects[0] },
     { LVL_OBJ_SIMPLE, 5, { 0, 0 }, (void*)&s_teresa_house_area1_simple_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, { 0, 0 }, (void*)&s_teresa_house_area1_star1_objects[0] },
@@ -321,7 +321,7 @@ ObjSubTable s_teresa_house_area1_obj_sub_tables[9] = {
     { LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, { 0, 0 }, (void*)&s_teresa_house_area1_star7_objects[0] },
 };
 
-ObjSubTable s_teresa_house_area5_obj_sub_tables[9] = {
+CourseObjectSubList s_teresa_house_area5_obj_sub_tables[9] = {
     { LVL_OBJ_STANDARD, 2, { 0, 0 }, (void*)&s_teresa_house_area5_objects[0] },
     { LVL_OBJ_SIMPLE, 2, { 0, 0 }, (void*)&s_teresa_house_area5_simple_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 1, { 0, 0 }, (void*)&s_teresa_house_area5_star1_objects },
@@ -333,7 +333,7 @@ ObjSubTable s_teresa_house_area5_obj_sub_tables[9] = {
     { LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, { 0, 0 }, (void*)&s_teresa_house_area5_star7_objects },
 };
 
-ObjSubTable s_teresa_house_obj_sub_tables[9] = {
+CourseObjectSubList s_teresa_house_obj_sub_tables[9] = {
     { LVL_OBJ_PATH_NODE, 2, { 0, 0 }, (void*)&s_teresa_house_path_nodes[0] },
     { LVL_OBJ_PATH, 1, { 0, 0 }, (void*)&s_teresa_house_paths },
     { LVL_OBJ_VIEW, 21, { 0, 0 }, (void*)&s_teresa_house_views },
@@ -345,7 +345,7 @@ ObjSubTable s_teresa_house_obj_sub_tables[9] = {
     { LVL_OBJ_EXIT, 1, { 0, 0 }, (void*)&s_teresa_house_exits },
 };
 
-ObjSubTable s_teresa_house_area2_obj_sub_tables[9] = {
+CourseObjectSubList s_teresa_house_area2_obj_sub_tables[9] = {
     { LVL_OBJ_STANDARD, 22, { 0, 0 }, (void*)&s_teresa_house_area2_objects[0] },
     { LVL_OBJ_SIMPLE, 8, { 0, 0 }, (void*)&s_teresa_house_area2_simple_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, { 0, 0 }, (void*)&s_teresa_house_area2_star1_objects[0] },
@@ -357,14 +357,14 @@ ObjSubTable s_teresa_house_area2_obj_sub_tables[9] = {
     { LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 5, { 0, 0 }, (void*)&s_teresa_house_area2_star7_objects[0] },
 };
 
-StandardEntry s_teresa_house_area4_objects[5]
+CourseObject s_teresa_house_area4_objects[5]
         = { { 0x0131, 0x02bc, 0x06a4, 0x0320, 0x0000, 0x0000, 0x0000, 0xff00 },
             { 0x0097, 0x0514, 0x076c, (s16)0xfea2, 0x0000, (s16)0xc000, 0x0000, 0x0006 },
             { 0x001e, 0x01d5, 0x079e, (s16)0xfd70, 0x0000, 0x0000, 0x0000, 0xff06 },
             { 0x002a, 0x07d0, 0x0708, 0x03b6, 0x0000, (s16)0xc000, 0x0000, 0x0f22 },
             { 0x0043, 0x0337, 0x06d6, (s16)0xff3e, 0x0000, (s16)0xc000, 0x0000, 0xff00 } };
 
-StandardEntry s_teresa_house_entrances[5]
+CourseObject s_teresa_house_entrances[5]
         = { { 0x0000, 0x0384, 0x05dc, 0x16a8, 0x0000, (s16)0x8000, 0x0000, 0x0500 },
             { 0x0000, 0x02bc, 0x05dc, 0x15e0, 0x0000, (s16)0x8000, 0x0000, 0x0500 },
             { 0x0000, 0x01f4, 0x05dc, 0x16a8, 0x0000, (s16)0x8000, 0x0000, 0x0500 },
@@ -372,54 +372,54 @@ StandardEntry s_teresa_house_entrances[5]
 
             { 0x0000, 0x07d0, 0x076c, 0x03b6, 0x0000, (s16)0xc000, 0x0000, 0x059c } };
 
-StandardEntry s_teresa_house_area2_star2_objects[5]
+CourseObject s_teresa_house_area2_star2_objects[5]
         = { { 0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100 },
             { 0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100 },
             { 0x0044, (s16)0xfbbe, (s16)0xf6a0, 0x0442, 0x0000, 0x6000, 0x0000, 0x0201 },
             { 0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff },
             { 0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03 } };
 
-StandardEntry s_teresa_house_area2_star3_objects[5]
+CourseObject s_teresa_house_area2_star3_objects[5]
         = { { 0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100 },
             { 0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100 },
             { 0x0044, (s16)0xfbbe, (s16)0xf6a0, 0x0442, 0x0000, 0x6000, 0x0000, 0x0201 },
             { 0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff },
             { 0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03 } };
 
-StandardEntry s_teresa_house_area2_star5_objects[5]
+CourseObject s_teresa_house_area2_star5_objects[5]
         = { { 0x0044, (s16)0xfbbe, (s16)0xf6a0, 0x0442, 0x0000, 0x6000, 0x0000, 0x0201 },
             { 0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff },
             { 0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03 },
             { 0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100 },
             { 0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100 } };
 
-StandardEntry s_teresa_house_area2_star6_objects[5]
+CourseObject s_teresa_house_area2_star6_objects[5]
         = { { 0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100 },
             { 0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100 },
             { 0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff },
             { 0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03 },
             { 0x0044, (s16)0xfbbe, (s16)0xf6a0, 0x0442, 0x0000, 0x6000, 0x0000, 0x0201 } };
 
-StandardEntry s_teresa_house_area2_star7_objects[5]
+CourseObject s_teresa_house_area2_star7_objects[5]
         = { { 0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100 },
             { 0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100 },
             { 0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff },
             { 0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03 },
             { 0x0044, (s16)0xfbbe, (s16)0xf6a0, 0x0442, 0x0000, 0x6000, 0x0000, 0x0201 } };
 
-Area s_teresa_house_areas[7]
-        = { { (ObjTable*)&s_teresa_house_area0_obj_table, 0, 0x00, { 0x00, 0xcc, 0x10 } },
-            { (ObjTable*)&s_teresa_house_area1_obj_table, 0, 0x01, { 0x01, 0x40, 0x06 } },
-            { (ObjTable*)&s_teresa_house_area2_obj_table,
+CourseArea s_teresa_house_areas[7]
+        = { { (CourseObjectList*)&s_teresa_house_area0_obj_table, 0, 0x00, { 0x00, 0xcc, 0x10 } },
+            { (CourseObjectList*)&s_teresa_house_area1_obj_table, 0, 0x01, { 0x01, 0x40, 0x06 } },
+            { (CourseObjectList*)&s_teresa_house_area2_obj_table,
               (void*)&s_teresa_house_area2_tex_anim,
               0x04,
               { 0x01, 0x8b, 0x0c } },
-            { (ObjTable*)&s_teresa_house_area3_obj_table, 0, 0x01, { 0x01, 0x40, 0x06 } },
-            { (ObjTable*)&s_teresa_house_area4_obj_table, 0, 0x03, { 0x01, 0xbc, 0x02 } },
-            { (ObjTable*)&s_teresa_house_area5_obj_table, 0, 0x01, { 0x01, 0x40, 0x06 } },
-            { (ObjTable*)&s_teresa_house_area6_obj_table, 0, 0x01, { 0x01, 0x90, 0x01 } } };
+            { (CourseObjectList*)&s_teresa_house_area3_obj_table, 0, 0x01, { 0x01, 0x40, 0x06 } },
+            { (CourseObjectList*)&s_teresa_house_area4_obj_table, 0, 0x03, { 0x01, 0xbc, 0x02 } },
+            { (CourseObjectList*)&s_teresa_house_area5_obj_table, 0, 0x01, { 0x01, 0x40, 0x06 } },
+            { (CourseObjectList*)&s_teresa_house_area6_obj_table, 0, 0x01, { 0x01, 0x90, 0x01 } } };
 
-StandardEntry s_teresa_house_area2_star4_objects[6]
+CourseObject s_teresa_house_area2_star4_objects[6]
         = { { 0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100 },
             { 0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100 },
             { 0x0014, 0x051b, 0x0000, (s16)0xfaf9, 0x0003, 0x2000, 0x0000, 0xffff },
@@ -427,7 +427,7 @@ StandardEntry s_teresa_house_area2_star4_objects[6]
             { 0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff },
             { 0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03 } };
 
-StandardEntry s_teresa_house_area3_objects[7]
+CourseObject s_teresa_house_area3_objects[7]
         = { { 0x0047, (s16)0xf862, 0x0320, 0x00c8, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x003a, (s16)0xfaec, 0x0000, 0x0834, 0x0000, (s16)0xe71d, 0x0000, 0xffff },
             { 0x0126, (s16)0xfa0d, 0x0000, 0x0786, 0x0000, 0x238e, 0x0000, 0xffff },
@@ -436,7 +436,7 @@ StandardEntry s_teresa_house_area3_objects[7]
             { 0x0120, (s16)0xfa88, 0x0352, (s16)0xfda8, 0x0000, 0x4000, 0x0000, 0xffff },
             { 0x0120, (s16)0xfd44, 0x0352, (s16)0xfd12, 0x0000, (s16)0xc000, 0x0000, 0xffff } };
 
-StandardEntry s_teresa_house_area1_objects[11]
+CourseObject s_teresa_house_area1_objects[11]
         = { { 0x00ab, 0x0a28, 0x0320, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0xff01 },
             { 0x00ab, 0x0b54, 0x0320, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x00ab, 0x0c80, 0x0320, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0xff01 },
@@ -449,7 +449,7 @@ StandardEntry s_teresa_house_area1_objects[11]
             { 0x0108, 0x080c, 0x04b0, (s16)0xfe0c, 0x0000, (s16)0xc000, 0x0000, 0xffff },
             { 0x0108, 0x0514, 0x03ce, (s16)0xfaec, 0x0000, 0x2000, 0x0000, 0xffff } };
 
-ViewEntry s_teresa_house_views[21] = {
+CourseViewEntry s_teresa_house_views[21] = {
     { 0x02, 0xff, 0x028a, 0x0137, 0x189c, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
     { 0x04, 0x01, 0x0d5c, (s16)0xf768, (s16)0xfa60, { 0x00, 0x00 }, 0x0000, 0x0000 },
     { 0x04, 0xff, (s16)0xfd62, 0x0a8c, 0x012c, { 0x00, 0x00 }, 0x4000, 0x0000 },
@@ -473,7 +473,7 @@ ViewEntry s_teresa_house_views[21] = {
     { 0x04, 0x01, 0x0d93, 0x0514, 0x0190, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
 };
 
-DoorEntry s_teresa_house_doors[25] = { { 0x01f4, 0x0000, 0x0802, 0x0000, 0x0100, 0x0012 },
+CourseDoorEntry s_teresa_house_doors[25] = { { 0x01f4, 0x0000, 0x0802, 0x0000, 0x0100, 0x0012 },
                                        { 0x0320, 0x0000, 0x0802, (s16)0x8000, 0x1000, 0x0012 },
                                        { (s16)0xf9c0, 0x0000, (s16)0xf9f2, 0x0000, 0x6000, 0x0012 },
                                        { (s16)0xf7a4, (s16)0xff38, 0x110f, (s16)0xe000, 0x2000, 0x0012 },
@@ -499,7 +499,7 @@ DoorEntry s_teresa_house_doors[25] = { { 0x01f4, 0x0000, 0x0802, 0x0000, 0x0100,
                                        { (s16)0xf862, (s16)0xf6a0, 0x007d, (s16)0xc000, 0x2200, 0x0012 },
                                        { 0x060e, (s16)0xf6a0, 0x0113, 0x4000, 0x2200, 0x0012 } };
 
-StandardEntry s_teresa_house_area0_objects[19]
+CourseObject s_teresa_house_area0_objects[19]
         = { { 0x0044, 0x041a, 0x07ea, 0x09c4, 0x0000, (s16)0xa000, 0x0000, 0x0500 },
             { 0x001f, 0x0285, 0x0be9, 0x044c, 0x0000, 0x0000, 0x0000, 0xff02 },
             { 0x0098, (s16)0xfe0c, (s16)0xff38, 0x170c, 0x0000, (s16)0x8000, 0x0000, 0xffff },
@@ -520,7 +520,7 @@ StandardEntry s_teresa_house_area0_objects[19]
             { 0x0031, 0x01c2, 0x0c80, 0x012c, 0x0000, 0x0000, 0x0000, 0x0017 },
             { 0x0031, (s16)0xf47a, 0x044c, 0x14b4, 0x0000, 0x6000, 0x0000, 0x00f3 } };
 
-StandardEntry s_teresa_house_area2_objects[22]
+CourseObject s_teresa_house_area2_objects[22]
         = { { 0x0048, (s16)0xff42, (s16)0xf66e, 0x00be, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x0049, 0x0af0, 0x0320, 0x073a, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x00e7, (s16)0xf49a, (s16)0xff38, 0x14a6, 0x0857, (s16)0xe000, (s16)0xffff, 0x0000 },

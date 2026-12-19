@@ -38,10 +38,10 @@ typedef struct Oam {
 } Oam;
 
 extern "C" {
-MgCamera* s_mg_cur_camera;
+MinigameCamera* s_mg_cur_camera;
 void* s_d3_d_sub_obj_palette;
-MgCamera* s_mg_sub_camera;
-MgCamera* s_mg_main_camera;
+MinigameCamera* s_mg_sub_camera;
+MinigameCamera* s_mg_main_camera;
 void* s_d3_d_language_file;
 Oam s_d3_d_oam_shadow[128];
 extern const unsigned char s_d3_d_sound_pan_offsets[8] = { 0x00, 0x40, 0x80, 0xc0, 0xc0, 0x00, 0x00, 0x00 };
@@ -92,7 +92,7 @@ void d3_d_capture_to_main(void);
 void d3_d_release_sub_bg1(void* self);
 int d3_d_pan_for_x(int a);
 
-namespace Particle {
+namespace ParticleFx {
 void render_all();
 }
 
@@ -271,7 +271,7 @@ int dScMgD3DBase_c::before_behavior()
     if (dScMgBase_c::before_behavior() == 0)
         return 0;
     if (g_global_timer & 1)
-        m_particle.Update();
+        m_particle.refresh_frame();
     return 1;
 }
 
@@ -281,7 +281,7 @@ int dScMgD3DBase_c::before_render()
         return 0;
     }
 
-    Particle::render_all();
+    ParticleFx::render_all();
     return 1;
 }
 
@@ -324,7 +324,7 @@ int dScMgD3DBase_c::on_graph_callback2()
             m_draw_sub_screen = 1;
         else
             m_draw_sub_screen = 0;
-        MgCamera* camera = &m_cameras[m_draw_sub_screen];
+        MinigameCamera* camera = &m_cameras[m_draw_sub_screen];
         s_mg_cur_camera = camera;
         camera_update_matrices(camera);
         if (m_draw_sub_screen == 1) {

@@ -266,8 +266,8 @@ WMParentParam g_link_parent_param_template;
 
 MBUserInfo g_player_profiles[4];
 MBUserInfo g_download_play_profiles[4];
-PlayerInputRecord g_local_input_record;
-PlayerInputRecord g_player_input_records[4];
+InputLogRecord g_local_input_record;
+InputLogRecord g_player_input_records[4];
 char g_wfs_task_block[0x498];
 
 extern OSThread g_wfs_task_thread;
@@ -287,7 +287,7 @@ void link_raise_load_request(void);
 void link_step(void);
 void link_step_local(void);
 void link_step_download_play_parent(void);
-void link_on_channel_measured(ChannelMeasureReply* reply);
+void link_on_channel_measured(ChannelLevelReply* reply);
 void link_on_parent_state_changed(u16 aid, u32 status, void* arg);
 void link_step_wireless(void);
 void* link_allocate_or_free(void* arg, unsigned int size, void* ptr);
@@ -1813,7 +1813,7 @@ void wireless_on_set_parent_parameter(void* arg)
 
 void wireless_on_start_parent(void* arg)
 {
-    WmStartParentCallback* cb = (WmStartParentCallback*)arg;
+    WmParentStartedArg* cb = (WmParentStartedArg*)arg;
     int v;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
@@ -1885,7 +1885,7 @@ void wireless_on_start_parent(void* arg)
 
 void wireless_on_start_connect(void* arg)
 {
-    WmStartConnectCallback* p = (WmStartConnectCallback*)arg;
+    WmConnectStartedArg* p = (WmConnectStartedArg*)arg;
     int g;
     if (p->errcode == WM_ERRCODE_SUCCESS) {
         g = g_wireless_target_mode;
@@ -2221,7 +2221,7 @@ void channel_measure_set_state(int v)
 
 void channel_measure_report(int x)
 {
-    ChannelMeasureReply reply;
+    ChannelLevelReply reply;
     ChannelMeasureCallback fn = g_channel_measure_callback;
     if (fn == 0)
         return;
@@ -2256,21 +2256,21 @@ void link_step_wireless(void)
     s32 slot;
     MBUserInfo* user;
     u16 send_status;
-    PlayerInputRecord* end_rec;
-    PlayerInputRecord* in_rec;
+    InputLogRecord* end_rec;
+    InputLogRecord* in_rec;
     u16(*peer_mac)[3];
-    PlayerInputRecord* frame_rec;
+    InputLogRecord* frame_rec;
     s32 frame_idx;
     s32 all_ready;
-    PlayerInputRecord* any_rec;
+    InputLogRecord* any_rec;
     MBUserInfo* info;
     s32 end_idx;
-    PlayerInputRecord* ver_rec;
+    InputLogRecord* ver_rec;
     s32 any_idx;
     s32 all_end;
     s32 peer;
     s32 in_idx;
-    PlayerInputRecord* own;
+    InputLogRecord* own;
     s32 ver_idx;
     s32 aid;
     s32 all_in;
@@ -2278,7 +2278,7 @@ void link_step_wireless(void)
     u8* pkt;
     u8 chunk;
     s32 any_in;
-    PlayerInputRecord* rdy_rec;
+    InputLogRecord* rdy_rec;
     u32 peers;
     s32 rdy_idx;
 
@@ -2426,7 +2426,7 @@ void link_step_wireless(void)
                     } else {
                         for (aid = 0; aid < LINK_MAX_PLAYERS; aid++) {
                             pkt = (u8*)wireless_get_shared_data(aid);
-                            MI_CpuClear8(&g_player_input_records[aid], sizeof(PlayerInputRecord));
+                            MI_CpuClear8(&g_player_input_records[aid], sizeof(InputLogRecord));
                             if (pkt != 0) {
                                 MI_CpuCopy8(pkt, &g_player_input_records[aid].flags, sizeof(u16));
                                 if (g_player_input_records[aid].flags & INPUT_RECORD_PRESENT) {
@@ -2649,7 +2649,7 @@ void link_on_parent_state_changed(u16 aid, u32 status, void* arg)
             if (arg == 0)
                 return;
             MI_CpuCopy8(
-                    ((WmStartParentCallback*)arg)->macAddress,
+                    ((WmParentStartedArg*)arg)->macAddress,
                     g_download_play_mac_addresses[aid],
                     LINK_MAC_SIZE
             );
@@ -2673,7 +2673,7 @@ void link_on_parent_state_changed(u16 aid, u32 status, void* arg)
     }
 }
 
-void link_on_channel_measured(ChannelMeasureReply* reply)
+void link_on_channel_measured(ChannelLevelReply* reply)
 {
     if (reply->result != 0)
         return;

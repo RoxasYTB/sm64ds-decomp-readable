@@ -9,7 +9,7 @@
 
 struct daObjWc_Obj04_c : dBgActor_c {
     dExtSimpleModel_c m_model2;
-    Matrix4x3 m_clsn_mat2;
+    Mat4x3 m_clsn_mat2;
     u16 m_state_timer;
     u8 m_state;
     u8 m_visible;

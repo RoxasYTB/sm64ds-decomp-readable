@@ -20,12 +20,12 @@
 
 void title_update_opening(void)
 {
-    Ov007Model* model;
+    MenuModel* model;
     int ticks;
     int done;
     int start_fade;
     int no_save_files;
-    Ov007Work* work;
+    MenuWork* work;
 
     done = 0;
     start_fade = 0;

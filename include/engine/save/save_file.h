@@ -4,9 +4,9 @@
 #include "engine/save/save_section.h"
 
 #ifdef __cplusplus
-struct SaveData {
-    static void set_default_values(FileSaveData* fsd_);
-    static void set_default_values_mg(MinigameSaveData* mg_);
+struct SaveImage {
+    static void set_default_values(SaveFileData* fsd_);
+    static void set_default_values_mg(MinigameSaveRecord* mg_);
 
     static int can_player_have_cap();
     static void player_lose_cap();
@@ -20,13 +20,13 @@ struct SaveData {
 
     static int read_data_from_cart(char* buf, u32 len, u32 slot);
     static int save_data_to_cart(char* data, u32 size, u32 fileID);
-    static int read_file_data(u32 fileID, FileSaveData* dest);
-    static int save_file(u32 fileID, FileSaveData* data);
+    static int read_file_data(u32 fileID, SaveFileData* dest);
+    static int save_file(u32 fileID, SaveFileData* data);
     static int erase_save_file(u32 fileID, char* save_area);
     static int save_current_file();
     static u32 erase_all_save_data();
-    static int save_minigames(MinigameSaveData* data);
-    static int read_minigame_data(MinigameSaveData* dest);
+    static int save_minigames(MinigameSaveRecord* data);
+    static int read_minigame_data(MinigameSaveRecord* dest);
 };
 #endif
 

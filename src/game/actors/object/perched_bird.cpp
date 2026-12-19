@@ -79,21 +79,21 @@ void daSBird_c::state_fly()
         return;
     }
 
-    Vector3 diff;
+    FxVec3 diff;
     if (m_is_leader) {
-        Vector3 d1;
+        FxVec3 d1;
         vec3_sub(&d1, &m_target_pos, &m_pos);
         diff = d1;
         s32 hl = vec3_horz_len(&diff);
-        m_target_pitch = cstd::atan2(hl, m_pos.y + S_BIRD_TARGET_PITCH_Y);
-        m_target_yaw = cstd::atan2(diff.z, diff.x);
+        m_target_pitch = CoreLib::atan2(hl, m_pos.y + S_BIRD_TARGET_PITCH_Y);
+        m_target_yaw = CoreLib::atan2(diff.z, diff.x);
     } else {
-        Vector3 d2;
+        FxVec3 d2;
         vec3_sub(&d2, &owner->m_pos, &m_pos);
         diff = d2;
         s32 hl = vec3_horz_len(&diff);
-        m_target_pitch = cstd::atan2(hl, -diff.y);
-        m_target_yaw = cstd::atan2(diff.z, diff.x);
+        m_target_pitch = CoreLib::atan2(hl, -diff.y);
+        m_target_yaw = CoreLib::atan2(diff.z, diff.x);
         m_fly_speed = VEC_Mag(&diff) / S_BIRD_FOLLOW_DIST_DIVISOR + FX32_CONST(20);
     }
 
@@ -117,8 +117,8 @@ void daSBird_c::state_launch_flock()
     if (m_is_leader) {
         daPly_c* player = closest_player();
         if (player != 0) {
-            Vector3 copy;
-            Vector3 diff;
+            FxVec3 copy;
+            FxVec3 diff;
             vec3_sub(&diff, &m_pos, &player->m_pos);
             copy.x = diff.x;
             copy.y = diff.y;
@@ -154,8 +154,8 @@ void daSBird_c::state_wait_for_player()
     if (m_is_leader) {
         daPly_c* player = closest_player();
         if (player != 0) {
-            Vector3 copy;
-            Vector3 diff;
+            FxVec3 copy;
+            FxVec3 diff;
             int len;
             vec3_sub(&diff, &m_pos, &player->m_pos);
             copy.x = diff.x;
@@ -188,7 +188,7 @@ void daSBird_c::state_spawn_flock()
         if (n > 1) {
             Vector316 rot = m_prev_angle;
             for (int i = 0; i < n - 1; i++) {
-                Vector3 pos;
+                FxVec3 pos;
                 pos.x = m_pos.x
                         + (int)((Random() % S_BIRD_SCATTER_RANGE) - S_BIRD_SCATTER_OFFSET) * FX32_CONST(1);
                 pos.y = m_pos.y;
@@ -225,13 +225,13 @@ s32 daSBird_c::render()
 s32 daSBird_c::behavior()
 {
     (this->*s_s_bird_states.slots[m_state])();
-    Vector3 scaled_pos;
+    FxVec3 scaled_pos;
     vec3_asr(&scaled_pos, &m_pos, S_BIRD_POS_SHIFT);
-    MtxStack::trans_s(scaled_pos.x, scaled_pos.y, scaled_pos.z);
+    MatrixStack::trans_s(scaled_pos.x, scaled_pos.y, scaled_pos.z);
     m_angle.y = m_prev_angle.y;
-    matrix4_x3_apply_in_place_to_rotation_z(&MtxStack::get(), m_angle.z);
-    MtxStack::yrot_m(m_angle.y);
-    m_anm_model.mat4x3 = MtxStack::get();
+    matrix4_x3_apply_in_place_to_rotation_z(&MatrixStack::get(), m_angle.z);
+    MatrixStack::yrot_m(m_angle.y);
+    m_anm_model.mat4x3 = MatrixStack::get();
     drop_shadow_rad_height(
             m_shadow_model, m_anm_model.mat4x3, FX32_CONST(30), FX32_CONST(2000), S_BIRD_SHADOW_ALPHA
     );
@@ -263,7 +263,7 @@ daSBird_c* da_s_bird_c_class_init()
     return new daSBird_c();
 }
 
-ModelFile g_bird_model_file(1080);
-AnimFile g_bird_fly_animation_file(1081);
+ModelFileRef g_bird_model_file(1080);
+AnimationFileRef g_bird_fly_animation_file(1081);
 
 SBirdStateTable s_s_bird_states;

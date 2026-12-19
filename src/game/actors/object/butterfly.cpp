@@ -64,13 +64,13 @@ enum DaBtflyCAssetId {
 typedef void (daBtfly_c::*butterfly_state)();
 
 extern "C" {
-extern ModelFile g_one_up_mushroom_model_file;
-extern AnimFile g_butterfly_fly_animation_file;
-extern ModelFile g_iron_ball_model_file;
-extern ModelFile g_butterfly_model_file;
+extern ModelFileRef g_one_up_mushroom_model_file;
+extern AnimationFileRef g_butterfly_fly_animation_file;
+extern ModelFileRef g_iron_ball_model_file;
+extern ModelFileRef g_butterfly_model_file;
 extern butterfly_state s_btfly_states[];
 }
-s16 vec3_vert_angle(const Vector3* v1, const Vector3* v0);
+s16 vec3_vert_angle(const FxVec3* v1, const FxVec3* v0);
 
 daBtfly_c::~daBtfly_c()
 { }
@@ -117,7 +117,7 @@ void daBtfly_c::state7()
             dActor_c* hit = dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
             if (hit != 0) {
                 if (is_player_actor(hit)) {
-                    Vector3 pos;
+                    FxVec3 pos;
                     pos.x = m_pos.x;
                     pos.y = m_pos.y;
                     pos.z = m_pos.z;
@@ -132,13 +132,13 @@ void daBtfly_c::state7()
 
     md_cc_ac_pos_c.clear();
     {
-        Vector3 off;
+        FxVec3 off;
         off.x = 0;
         off.y = -FX32_CONST(50);
         off.z = 0;
         md_cc_ac_pos_c.set_pos_relative_to_actor(off);
     }
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
 }
 
 void daBtfly_c::state6()
@@ -275,8 +275,8 @@ void daBtfly_c::state3()
 void daBtfly_c::state2()
 {
     daPly_c* player;
-    Vector3 v;
-    Vector3 d;
+    FxVec3 v;
+    FxVec3 d;
 
     m_pos.x = m_home_pos.x;
     m_pos.y = m_home_pos.y;
@@ -341,7 +341,7 @@ void daBtfly_c::state0()
     n = (param1 & BTFLY_PARAM_COUNT_MASK) - 1;
     Vector316 rot = m_prev_angle;
     for (i = 0; i < n; i++) {
-        Vector3 pos;
+        FxVec3 pos;
         int r;
         r = random_int_internal(&g_actor_rng.value);
         pos.x = ((int)((unsigned int)r % 20) - 0xa) * FX32_CONST(10) + m_pos.x;
@@ -404,7 +404,7 @@ int daBtfly_c::behavior()
     }
 
     if (m_state != BTFLY_STATE_RELEASE) {
-        Vector3 t;
+        FxVec3 t;
         vec3_asr(&t, &m_pos, BTFLY_POS_SHIFT);
         matrix4_x3_from_translation(&g_scratch_mtx, t.x, t.y, t.z);
         m_angle.y = m_prev_angle.y;
@@ -444,7 +444,7 @@ int daBtfly_c::init_resources()
 
     m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
-    Vector3 v;
+    FxVec3 v;
     v.x = 0;
     v.y = -FX32_CONST(50);
     v.z = 0;
@@ -490,8 +490,8 @@ extern "C" SpawnInfo<daBtfly_c> g_profile_butterfly = {
     da_btfly_c_class_init, 0x0150, 0x0150, 0x00010002, 0x00032000, 0x00032000, 0x01000000, 0x00320000,
 };
 
-ModelFile g_butterfly_model_file(ASSET_BUTTERFLY_BMD);
-AnimFile g_butterfly_fly_animation_file(ASSET_BUTTERFLY_FLY_BCA);
+ModelFileRef g_butterfly_model_file(ASSET_BUTTERFLY_BMD);
+AnimationFileRef g_butterfly_fly_animation_file(ASSET_BUTTERFLY_FLY_BCA);
 
 butterfly_state s_btfly_states[8] = {
     &daBtfly_c::state0, &daBtfly_c::state1, &daBtfly_c::state2, &daBtfly_c::state3,

@@ -63,10 +63,10 @@ int daKpFr_c::render()
     int hidden = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (hidden)
         return 1;
-    m_particle1 = Particle::System::new_clean_particle(
+    m_particle1 = ParticleFx::EffectSystem::new_clean_particle(
             m_particle1, PTCL_KERONPA_FIRE_A, m_pos.x, m_pos.y + FX32_CONST(75), m_pos.z, 0
     );
-    m_particle2 = Particle::System::new_clean_particle(
+    m_particle2 = ParticleFx::EffectSystem::new_clean_particle(
             m_particle2, PTCL_KERONPA_FIRE_B, m_pos.x, m_pos.y + FX32_CONST(75), m_pos.z, 0
     );
     return 1;
@@ -124,7 +124,7 @@ int daKpFr_c::chase()
     follow_ground(&m_with_mesh_clsn);
     burn_touched_player();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -169,7 +169,7 @@ void daKpFr_c::update_shadow()
 
 void daKpFr_c::follow_ground(dBgCh_Actr* clsn)
 {
-    Vector3 normal;
+    FxVec3 normal;
     d_bg_ch_actr_update_continuous_veneer(clsn);
     if (clsn->is_on_ground()) {
         clsn->get_floor_result()->surface.copy_normal_to(normal);
@@ -183,7 +183,7 @@ void daKpFr_c::follow_ground(dBgCh_Actr* clsn)
         put_out();
 }
 
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 void daKpFr_c::burn_touched_player()
 {
@@ -220,7 +220,7 @@ void daKpFr_c::put_out()
 
 void daKpFr_c::undo_ledge_step()
 {
-    Vector3 pos;
+    FxVec3 pos;
 
     if (!m_with_mesh_clsn.is_on_ground())
         return;

@@ -6,11 +6,11 @@
 #include "engine/model/model_base.h"
 #include "engine/math/matrix_types.h"
 
-struct SharedFilePtr;
+struct SharedFileRef;
 
 struct dExtSimpleModel_c : dExtModel_c {
-    ModelComponents data;
-    Matrix4x3 mat4x3;
+    ModelParts data;
+    Mat4x3 mat4x3;
     void* transforms_buf;
 
     dExtSimpleModel_c();
@@ -18,7 +18,7 @@ struct dExtSimpleModel_c : dExtModel_c {
     virtual ~dExtSimpleModel_c();
     virtual int do_set_file(char* file, int a, int b);
     virtual void update_verts();
-    virtual void virtual10(Matrix4x3& mat);
+    virtual void virtual10(Mat4x3& mat);
     virtual void render(const VecFx32* scale);
 
     void hide_material(int bone_id, int list_idx);
@@ -35,7 +35,7 @@ struct dExtSimpleModel_c : dExtModel_c {
     void set_emission_color(int);
     void set_material_emission_color(int, unsigned int);
 
-    static BMDFile* load_file(SharedFilePtr& ptr);
+    static BMDFile* load_file(SharedFileRef& ptr);
     static void* add_to_common_model_data_arr(BMDFile& file);
     static void load_tex_and_pal(BMDFile& file);
     static void update_file_offsets(BMDFile& file);

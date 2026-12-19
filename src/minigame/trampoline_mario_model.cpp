@@ -91,25 +91,25 @@ struct TrmpGoal {
 };
 typedef char TrmpGoalSize[sizeof(TrmpGoal) == 0xc ? 1 : -1];
 
-extern ModelFileA s_trmp_mario_model_file;
-extern AnimFile s_trmp_mario_jump_anim_file;
-extern AnimFile s_trmp_mario_double_jump1_anim_file;
-extern AnimFile s_trmp_mario_wall_jump_anim_file;
-extern AnimFile s_trmp_mario_hang_up_anim_file;
-extern AnimFile s_trmp_mario_roll_jump_end_anim_file;
-extern AnimFile s_trmp_mario_walk_anim_file;
-extern AnimFile s_trmp_mario_double_jump2_anim_file;
-extern AnimFile s_trmp_mario_jump_end_anim_file;
-extern AnimFile s_trmp_mario_turn_anim_file;
-extern AnimFile s_trmp_mario_turn_end_anim_file;
-extern AnimFile s_trmp_mario_roll_jump_anim_file;
-extern AnimFile s_trmp_mario_struggle_anim_file;
-extern AnimFile s_trmp_mario_sdown_anim_file;
+extern ModelFileRefA s_trmp_mario_model_file;
+extern AnimationFileRef s_trmp_mario_jump_anim_file;
+extern AnimationFileRef s_trmp_mario_double_jump1_anim_file;
+extern AnimationFileRef s_trmp_mario_wall_jump_anim_file;
+extern AnimationFileRef s_trmp_mario_hang_up_anim_file;
+extern AnimationFileRef s_trmp_mario_roll_jump_end_anim_file;
+extern AnimationFileRef s_trmp_mario_walk_anim_file;
+extern AnimationFileRef s_trmp_mario_double_jump2_anim_file;
+extern AnimationFileRef s_trmp_mario_jump_end_anim_file;
+extern AnimationFileRef s_trmp_mario_turn_anim_file;
+extern AnimationFileRef s_trmp_mario_turn_end_anim_file;
+extern AnimationFileRef s_trmp_mario_roll_jump_anim_file;
+extern AnimationFileRef s_trmp_mario_struggle_anim_file;
+extern AnimationFileRef s_trmp_mario_sdown_anim_file;
 
-extern Vector3 g_zero_vector3;
+extern FxVec3 g_zero_vector3;
 extern const VecFx32 s_trmp2_mario_scale = { 0x2000, 0x2000, 0x2000 };
 extern const VecFx32 s_trmp3_d_mario_scale = { 0x2000, 0x2000, 0x2000 };
-extern MgCamera* s_mg_sub_camera;
+extern MinigameCamera* s_mg_sub_camera;
 extern const volatile int s_trmp_row_base_heights[2];
 extern short s_trmp_goal_row[];
 extern int s_trmp2_lives;
@@ -150,7 +150,7 @@ void puff_draw_all();
 void puff_update_all();
 void trmp_fx_spawn(int y, int combo);
 
-Vector3* dMgTrmpln2Mario_c::get_velocity()
+FxVec3* dMgTrmpln2Mario_c::get_velocity()
 {
     return &m_vel;
 }
@@ -160,12 +160,12 @@ int dMgTrmpln2Mario_c::is_active()
     return m_state != &dMgTrmpln2Mario_c::state_missed && m_state != &dMgTrmpln2Mario_c::state_hidden;
 }
 
-Vector3* dMgTrmpln2Mario_c::get_prev_pos()
+FxVec3* dMgTrmpln2Mario_c::get_prev_pos()
 {
     return &m_prev_pos;
 }
 
-Vector3* dMgTrmpln2Mario_c::get_pos()
+FxVec3* dMgTrmpln2Mario_c::get_pos()
 {
     return &m_pos;
 }
@@ -174,7 +174,7 @@ void dMgTrmpln2Mario_c::render()
 {
     if (m_visible == 0)
         return;
-    m_anm_model.render((const Vector3*)&s_trmp2_mario_scale);
+    m_anm_model.render((const FxVec3*)&s_trmp2_mario_scale);
 }
 
 void dMgTrmpln2Mario_c::update_matrix()
@@ -184,7 +184,7 @@ void dMgTrmpln2Mario_c::update_matrix()
     m_anm_model.mat4x3 = g_scratch_mtx;
 }
 
-void dMgTrmpln2Mario_c::Update()
+void dMgTrmpln2Mario_c::refresh_frame()
 {
     m_prev_pos.x = m_pos.x;
     m_prev_pos.y = m_pos.y;
@@ -195,7 +195,7 @@ void dMgTrmpln2Mario_c::Update()
     fx32 v = FX_MUL(m_bounce_vy, TRMP2_BOUNCE_RATIO);
     if (m_vel.y > v) {
         if (m_anm_model.file == s_trmp_anim_bounce) {
-            mParticleId = Particle::System::New(
+            mParticleId = ParticleFx::EffectSystem::New(
                     mParticleId, PTCL_MG_TRAMPOLINE_TRAIL, m_pos.x << 3, m_pos.y << 3, m_pos.z << 3, 0, 0
             );
         }
@@ -333,7 +333,7 @@ void dMgTrmpln2Mario_c::state_bounce()
 
 void dMgTrmpln2Mario_c::bounce_off_line_a()
 {
-    Vector3 normal, into_normal, bounce;
+    FxVec3 normal, into_normal, bounce;
     int along_line, line_half_length, dot, scale, fdivr, v, fx, cur;
 
     along_line = m_contact_offset;
@@ -341,7 +341,7 @@ void dMgTrmpln2Mario_c::bounce_off_line_a()
     if (along_line < 0)
         along_line = -along_line;
     {
-        Vector3* src = &m_contact_normal;
+        FxVec3* src = &m_contact_normal;
         normal.x = src->x;
         normal.y = src->y;
         normal.z = src->z;
@@ -382,7 +382,7 @@ void dMgTrmpln2Mario_c::bounce_off_line_a()
         vec16.z = (s16)z;
 
         if (m_state != &dMgTrmpln2Mario_c::state_appear_wait) {
-            Particle::System::New(
+            ParticleFx::EffectSystem::New(
                     0,
                     PTCL_MG_TRAMPOLINE_BOUNCE_A,
                     (m_pos.x) << 3,
@@ -391,7 +391,7 @@ void dMgTrmpln2Mario_c::bounce_off_line_a()
                     (const Vector316f*)(&vec16),
                     0
             );
-            Particle::System::New(
+            ParticleFx::EffectSystem::New(
                     0,
                     PTCL_MG_TRAMPOLINE_BOUNCE_B,
                     (m_pos.x) << 3,
@@ -400,7 +400,7 @@ void dMgTrmpln2Mario_c::bounce_off_line_a()
                     (const Vector316f*)(&vec16),
                     0
             );
-            mParticleId = Particle::System::New(
+            mParticleId = ParticleFx::EffectSystem::New(
                     mParticleId,
                     PTCL_MG_TRAMPOLINE_TRAIL,
                     (m_pos.x) << 3,
@@ -514,9 +514,9 @@ void dMgTrmpln2Mario_c::state_wall_bounce()
 
 void dMgTrmpln2Mario_c::bounce_off_line_b()
 {
-    Vector3 normal;
-    Vector3 into_normal;
-    Vector3 bounce;
+    FxVec3 normal;
+    FxVec3 into_normal;
+    FxVec3 bounce;
     int along_line;
     int line_half_length;
     int dot;
@@ -529,7 +529,7 @@ void dMgTrmpln2Mario_c::bounce_off_line_b()
     if (along_line < 0)
         along_line = -along_line;
     {
-        Vector3* src = &m_contact_normal;
+        FxVec3* src = &m_contact_normal;
         normal.x = src->x;
         normal.y = src->y;
         normal.z = src->z;
@@ -639,7 +639,7 @@ void dMgTrmpln2Mario_c::state_missed()
         puff_spawn(m_screen_pos[0], TRMP_SCREEN_H);
         s_trmp2_miss_tally = s_trmp2_miss_tally - 1;
         approach_linear(s_trmp2_lives, 0, 1);
-        Sound::play_bank2_2_d(NCS_SE_MGM_HERU_MARIO);
+        Audio::play_bank2_2_d(NCS_SE_MGM_HERU_MARIO);
         clear();
         m_wall_bump_timer = 0;
         enter_respawn_wait();
@@ -659,7 +659,7 @@ void dMgTrmpln2Mario_c::enter_missed()
     if (s_trmp2_lives > 1)
         d3_d_play_se_at_x(NCS_SE_MGS_MVFALL2, m_pos.x);
     else
-        Sound::play_bank2_2_d(NCS_SE_MGS_MVFALL1);
+        Audio::play_bank2_2_d(NCS_SE_MGS_MVFALL1);
     m_anm_model.set_anim(s_trmp_anim_struggle, ANIM_LOOP, FX32_CONST(0.5), 0);
     m_timer = TRMP2_STRUGGLE_FRAMES;
     m_state = &dMgTrmpln2Mario_c::state_missed;
@@ -917,8 +917,8 @@ void trmp2_mario_place_at_start(void)
 
 void trmp2_mario_draw_all(void)
 {
-    Vector3 v;
-    Vector3 w;
+    FxVec3 v;
+    FxVec3 w;
     int i, n, off;
     v.x = 0;
     v.y = 0;
@@ -954,8 +954,8 @@ void trmp2_mario_update_all(void)
     if (s_trmp2_mario_count > 0) {
         int off = 0;
         do {
-            ((dMgTrmpln2Mario_c*)(s_trmp2_marios + off))->Update();
-            TrmpItem::update_with_jumper((TrampolineObjectCallbacks*)(s_trmp2_marios + off), i);
+            ((dMgTrmpln2Mario_c*)(s_trmp2_marios + off))->refresh_frame();
+            TrampolineItem::update_with_jumper((TrampolineObjectCallbacks*)(s_trmp2_marios + off), i);
             i++;
             off += TRMP2_MARIO_SIZE;
         } while (i < s_trmp2_mario_count);
@@ -1027,7 +1027,7 @@ int trmp2_mario_init_pool(void* base, int n)
     return 1;
 }
 
-Vector3* dMgTrmpln3DMario_c::get_velocity()
+FxVec3* dMgTrmpln3DMario_c::get_velocity()
 {
     return &m_vel;
 }
@@ -1037,19 +1037,19 @@ int dMgTrmpln3DMario_c::is_active()
     return m_state != &dMgTrmpln3DMario_c::state_missed;
 }
 
-Vector3* dMgTrmpln3DMario_c::get_prev_pos()
+FxVec3* dMgTrmpln3DMario_c::get_prev_pos()
 {
     return &m_prev_pos;
 }
 
-Vector3* dMgTrmpln3DMario_c::get_pos()
+FxVec3* dMgTrmpln3DMario_c::get_pos()
 {
     return &m_pos;
 }
 
 void dMgTrmpln3DMario_c::render()
 {
-    m_anm_model.render((const Vector3*)&s_trmp3_d_mario_scale);
+    m_anm_model.render((const FxVec3*)&s_trmp3_d_mario_scale);
 }
 
 void dMgTrmpln3DMario_c::update_matrix()
@@ -1059,7 +1059,7 @@ void dMgTrmpln3DMario_c::update_matrix()
     m_anm_model.mat4x3 = g_scratch_mtx;
 }
 
-void dMgTrmpln3DMario_c::Update()
+void dMgTrmpln3DMario_c::refresh_frame()
 {
     m_prev_pos.x = m_pos.x;
     m_prev_pos.y = m_pos.y;
@@ -1070,7 +1070,7 @@ void dMgTrmpln3DMario_c::Update()
     fx32 v = FX_MUL(m_bounce_vy, TRMP2_BOUNCE_RATIO);
     if (m_vel.y > v) {
         if (m_anm_model.file == s_trmp_anim_bounce) {
-            mParticleId = Particle::System::New(
+            mParticleId = ParticleFx::EffectSystem::New(
                     mParticleId, PTCL_MG_TRAMPOLINE_TRAIL, m_pos.x << 3, m_pos.y << 3, m_pos.z << 3, 0, 0
             );
         }
@@ -1102,7 +1102,7 @@ void dMgTrmpln3DMario_c::enter_by_kind()
     m_gravity_step = FX32_CONST(0.0625);
     m_vel.x = 0;
     m_vel.y = FX32_CONST(2);
-    Sound::play_bank2_2_d(NCS_SE_MGS_MVFALL1);
+    Audio::play_bank2_2_d(NCS_SE_MGS_MVFALL1);
     m_anm_model.set_anim(s_trmp_anim_struggle, ANIM_LOOP, FX32_CONST(0.5), 0);
     m_anm_model.curr_frame = 0;
     m_state = &dMgTrmpln3DMario_c::state_knocked_out;
@@ -1350,9 +1350,9 @@ void dMgTrmpln3DMario_c::state_hard_bounce()
 
 void dMgTrmpln3DMario_c::bounce_off_line_a()
 {
-    Vector3 normal;
-    Vector3 into_normal;
-    Vector3 bounce;
+    FxVec3 normal;
+    FxVec3 into_normal;
+    FxVec3 bounce;
     int along_line;
     int line_half_length;
     int dot;
@@ -1364,7 +1364,7 @@ void dMgTrmpln3DMario_c::bounce_off_line_a()
     if (along_line < 0)
         along_line = -along_line;
     {
-        Vector3* src = &m_contact_normal;
+        FxVec3* src = &m_contact_normal;
         normal.x = src->x;
         normal.y = src->y;
         normal.z = src->z;
@@ -1385,7 +1385,7 @@ void dMgTrmpln3DMario_c::bounce_off_line_a()
         v.y = (s16)normal.y;
         v.z = (s16)normal.z;
 
-        Particle::System::New(
+        ParticleFx::EffectSystem::New(
                 0,
                 PTCL_MG_TRAMPOLINE_BOUNCE_A,
                 m_pos.x << 3,
@@ -1394,7 +1394,7 @@ void dMgTrmpln3DMario_c::bounce_off_line_a()
                 (const Vector316f*)(&v),
                 0
         );
-        Particle::System::New(
+        ParticleFx::EffectSystem::New(
                 0,
                 PTCL_MG_TRAMPOLINE_BOUNCE_B,
                 m_pos.x << 3,
@@ -1405,7 +1405,7 @@ void dMgTrmpln3DMario_c::bounce_off_line_a()
         );
     }
 
-    mParticleId = Particle::System::New(
+    mParticleId = ParticleFx::EffectSystem::New(
             mParticleId, PTCL_MG_TRAMPOLINE_TRAIL, m_pos.x << 3, m_pos.y << 3, m_pos.z << 3, 0, 0
     );
 
@@ -1529,9 +1529,9 @@ void dMgTrmpln3DMario_c::state_bounce()
 
 void dMgTrmpln3DMario_c::bounce_off_line_b()
 {
-    Vector3 normal;
-    Vector3 into_normal;
-    Vector3 bounce;
+    FxVec3 normal;
+    FxVec3 into_normal;
+    FxVec3 bounce;
     int along_line;
     int line_half_length;
     int dot;
@@ -1545,7 +1545,7 @@ void dMgTrmpln3DMario_c::bounce_off_line_b()
         along_line = -along_line;
 
     {
-        Vector3* src = &m_contact_normal;
+        FxVec3* src = &m_contact_normal;
         normal.x = src->x;
         normal.y = src->y;
         normal.z = src->z;
@@ -1632,7 +1632,7 @@ void dMgTrmpln3DMario_c::state_missed()
         puff_spawn(m_screen_pos[0], TRMP_SCREEN_H);
         s_trmp_marios_in_play -= 1;
         approach_linear(s_trmp3_d_lives, 0, 1);
-        Sound::play_bank2_2_d(NCS_SE_MGM_HERU_MARIO);
+        Audio::play_bank2_2_d(NCS_SE_MGM_HERU_MARIO);
         enter_offstage();
         return;
     }
@@ -1653,7 +1653,7 @@ void dMgTrmpln3DMario_c::enter_missed()
     if (s_trmp3_d_lives > 1)
         d3_d_play_se_at_x(NCS_SE_MGS_MVFALL2, m_pos.x);
     else
-        Sound::play_bank2_2_d(NCS_SE_MGS_MVFALL1);
+        Audio::play_bank2_2_d(NCS_SE_MGS_MVFALL1);
     m_anm_model.set_anim(s_trmp_anim_struggle, ANIM_LOOP, FX32_CONST(0.5), 0);
     m_timer = TRMP2_STRUGGLE_FRAMES;
     m_state = &dMgTrmpln3DMario_c::state_missed;
@@ -2017,8 +2017,8 @@ void trmp3_d_mario_start_all(void)
 
 void trmp3_d_mario_draw_all(void)
 {
-    Vector3 v;
-    Vector3 w;
+    FxVec3 v;
+    FxVec3 w;
 
     v.x = 0;
     v.y = 0;
@@ -2046,7 +2046,7 @@ void trmp3_d_mario_update_all(void)
 {
     int i;
     for (i = 0; i < s_trmp3_d_mario_count; i++)
-        ((dMgTrmpln3DMario_c*)(s_trmp3_d_marios + i * TRMP3D_MARIO_SIZE))->Update();
+        ((dMgTrmpln3DMario_c*)(s_trmp3_d_marios + i * TRMP3D_MARIO_SIZE))->refresh_frame();
     if (s_trmp_marios_on_ledges != 0)
         s_trmp_any_on_ledge[0] = 1;
     else
@@ -2170,20 +2170,20 @@ extern const volatile int s_trmp2_drift_scale_default = 0x180;
 extern const volatile int s_trmp3_d_gravity_step_default = 0xe0;
 extern const volatile int s_trmp_row_base_heights[2] = { 0x28000, -0x98000 };
 
-ModelFileA s_trmp_mario_model_file(ASSET_MARIO_MODEL_MG_BMD);
-AnimFile s_trmp_mario_jump_anim_file(ASSET_JUMP_BCA);
-AnimFile s_trmp_mario_double_jump1_anim_file(ASSET_2JMP1_BCA);
-AnimFile s_trmp_mario_wall_jump_anim_file(ASSET_WJMP_BCA);
-AnimFile s_trmp_mario_hang_up_anim_file(ASSET_HANG_UP_BCA);
-AnimFile s_trmp_mario_roll_jump_end_anim_file(ASSET_ROLL_JUMP_END_BCA);
-AnimFile s_trmp_mario_walk_anim_file(ASSET_WALK_BCA);
-AnimFile s_trmp_mario_double_jump2_anim_file(ASSET_2JMP2_BCA);
-AnimFile s_trmp_mario_jump_end_anim_file(ASSET_JMPED_BCA);
-AnimFile s_trmp_mario_turn_anim_file(ASSET_TURN_BCA);
-AnimFile s_trmp_mario_turn_end_anim_file(ASSET_TRNED_BCA);
-AnimFile s_trmp_mario_roll_jump_anim_file(ASSET_ROLL_JUMP_BCA);
-AnimFile s_trmp_mario_struggle_anim_file(ASSET_STRUGGLE_BCA);
-AnimFile s_trmp_mario_sdown_anim_file(ASSET_SDOWN_BCA);
+ModelFileRefA s_trmp_mario_model_file(ASSET_MARIO_MODEL_MG_BMD);
+AnimationFileRef s_trmp_mario_jump_anim_file(ASSET_JUMP_BCA);
+AnimationFileRef s_trmp_mario_double_jump1_anim_file(ASSET_2JMP1_BCA);
+AnimationFileRef s_trmp_mario_wall_jump_anim_file(ASSET_WJMP_BCA);
+AnimationFileRef s_trmp_mario_hang_up_anim_file(ASSET_HANG_UP_BCA);
+AnimationFileRef s_trmp_mario_roll_jump_end_anim_file(ASSET_ROLL_JUMP_END_BCA);
+AnimationFileRef s_trmp_mario_walk_anim_file(ASSET_WALK_BCA);
+AnimationFileRef s_trmp_mario_double_jump2_anim_file(ASSET_2JMP2_BCA);
+AnimationFileRef s_trmp_mario_jump_end_anim_file(ASSET_JMPED_BCA);
+AnimationFileRef s_trmp_mario_turn_anim_file(ASSET_TURN_BCA);
+AnimationFileRef s_trmp_mario_turn_end_anim_file(ASSET_TRNED_BCA);
+AnimationFileRef s_trmp_mario_roll_jump_anim_file(ASSET_ROLL_JUMP_BCA);
+AnimationFileRef s_trmp_mario_struggle_anim_file(ASSET_STRUGGLE_BCA);
+AnimationFileRef s_trmp_mario_sdown_anim_file(ASSET_SDOWN_BCA);
 
 int s_trmp_row_heights[2] = { s_trmp_row_base_heights[0], s_trmp_row_base_heights[1] };
 int s_trmp3_d_fall_speed = s_trmp3_d_fall_speed_default;

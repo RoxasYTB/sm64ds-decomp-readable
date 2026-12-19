@@ -87,7 +87,7 @@ typedef struct GXOamAffine {
 typedef char GXOamAffineSizeMustBe0x20[sizeof(GXOamAffine) == 0x20 ? 1 : -1];
 
 typedef struct Ov007ParticleSprites {
-    Ov007SpriteGroup* group;
+    MenuSpriteGroup* group;
     TrackingRecord* tracking;
 
     int affine[PARTICLE_AFFINE_COUNT][4];
@@ -97,14 +97,14 @@ typedef char Ov007ParticleSpritesSizeMustBe0x108[sizeof(Ov007ParticleSprites) ==
 
 Ov007ParticleSprites* s_particle_sprites;
 
-void Ov007Figure::aim_particles()
+void MenuFigure::aim_particles()
 {
-    struct ModelComponents* comps = this->model->model;
-    Matrix4x3* bone0_value = comps->transforms;
+    struct ModelParts* comps = this->model->model;
+    Mat4x3* bone0_value = comps->transforms;
     int* row = bone0_value->r.m[2];
     int yaw;
     VecFx16 motion;
-    Particle::System* sys;
+    ParticleFx::EffectSystem* sys;
     int frames;
     int vel;
     int speed;
@@ -117,9 +117,9 @@ void Ov007Figure::aim_particles()
         this->yaw = yaw;
         *(Vec3Words*)&this->prev_pos = *(Vec3Words*)pos;
     }
-    sys = (Particle::System*)menu_effect_get_system(this->particle_index);
+    sys = (ParticleFx::EffectSystem*)menu_effect_get_system(this->particle_index);
     {
-        Ov007Model* m = this->model;
+        MenuModel* m = this->model;
         if (m->visible != 0 && (unsigned)m->bone_anim->state <= 1) {
             vel = 0;
             frames = FX32_CONST(1.0);
@@ -153,13 +153,13 @@ void Ov007Figure::aim_particles()
     }
 }
 
-Ov007Figure* figure_create(int index, int figure_index)
+MenuFigure* figure_create(int index, int figure_index)
 {
-    Ov007Figure* fig;
+    MenuFigure* fig;
     BMDFile* file;
     int flags;
 
-    fig = (Ov007Figure*)menu_mem_alloc(0, sizeof(Ov007Figure));
+    fig = (MenuFigure*)menu_mem_alloc(0, sizeof(MenuFigure));
     fig->index = index;
     fig->figure_index = figure_index;
 
@@ -187,7 +187,7 @@ Ov007Figure* figure_create(int index, int figure_index)
     return fig;
 }
 
-void Ov007Figure::destroy_figure()
+void MenuFigure::destroy_figure()
 {
     file_cache_release(FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD);
     file_cache_release(g_figure_star_anim_slots[this->figure_index][this->index]);
@@ -199,14 +199,14 @@ void Ov007Figure::destroy_figure()
     menu_mem_free(this);
 }
 
-void Ov007Figure::pose_figure(Ov007Model* owner, void* view_matrix)
+void MenuFigure::pose_figure(MenuModel* owner, void* view_matrix)
 {
     switch (owner->bone_anim->anim) {
         case 0:
             break;
         case MENU_MODEL_ANIM_TAP:
         case MENU_MODEL_ANIM_DIALOG: {
-            Ov007Model* m = this->model;
+            MenuModel* m = this->model;
             if (m->visible != 0)
                 m->visible = 0;
             break;
@@ -214,7 +214,7 @@ void Ov007Figure::pose_figure(Ov007Model* owner, void* view_matrix)
     }
 
     {
-        Ov007Model* m = this->model;
+        MenuModel* m = this->model;
         if (m->visible != 0 && this->index == 1 && this->figure_index == 0)
             m->visible = 0;
     }
@@ -225,14 +225,14 @@ void Ov007Figure::pose_figure(Ov007Model* owner, void* view_matrix)
     aim_particles();
 }
 
-void Ov007Figure::start_anim(int anim, int a2)
+void MenuFigure::start_anim(int anim, int a2)
 {
     model_start_bone_anim(this->model, anim, a2);
     this->model->visible = 1;
     this->model->anim_tick = 1;
 }
 
-int Ov007Figure::hold_anim()
+int MenuFigure::hold_anim()
 {
     s32* state = &this->model->bone_anim->state;
     if (*state == 0) {
@@ -261,11 +261,11 @@ void particle_sprites_init_affine(void)
     }
 }
 
-Ov007Figure* figure_get_shown(void)
+MenuFigure* figure_get_shown(void)
 {
-    Ov007Work* work = g_menu_work;
-    Ov007AnimPlayer* r2;
-    Ov007Figure* res = 0;
+    MenuWork* work = g_menu_work;
+    MenuAnimPlayer* r2;
+    MenuFigure* res = 0;
     if (work->model_ready == 0)
         return res;
     r2 = work->model->bone_anim;
@@ -301,13 +301,13 @@ void particle_sprites_project_particle(
     *out_scale = PARTICLE_LIFE_SCALE_FULL;
 }
 
-void particle_sprites_track_particles(void* system, Ov007SpriteGroup* grp)
+void particle_sprites_track_particles(void* system, MenuSpriteGroup* grp)
 {
     int i;
     int priority;
-    Ov007OamNode* extra;
+    MenuOamNode* extra;
     TrackingRecord* rec;
-    Ov007SpriteItem* item;
+    MenuSpriteItem* item;
 
     extra = grp->extra->node;
     if (extra->visible != 0)
@@ -337,14 +337,14 @@ void particle_sprites_track_particles(void* system, Ov007SpriteGroup* grp)
 
 void particle_sprites_create(void)
 {
-    Ov007SpriteBank** banks;
-    Ov007SpriteItem* item;
+    MenuSpriteBank** banks;
+    MenuSpriteItem* item;
     int i;
 
     banks = g_menu_work->display->sprite_banks;
 
     s_particle_sprites = (Ov007ParticleSprites*)menu_mem_alloc(0, sizeof(Ov007ParticleSprites));
-    s_particle_sprites->group = Ov007SpriteGroup::create(&g_particle_sprite_layout, PARTICLE_EXTRA_ANIMS);
+    s_particle_sprites->group = MenuSpriteGroup::create(&g_particle_sprite_layout, PARTICLE_EXTRA_ANIMS);
 
     s_particle_sprites->tracking = (TrackingRecord*)menu_mem_alloc(
             g_particle_sprites_heap_name, g_particle_sprite_layout * sizeof(TrackingRecord)
@@ -402,7 +402,7 @@ void particle_sprites_copy_affine(void)
     }
 }
 
-static inline Matrix4x3* bone0(Ov007Figure* fig)
+static inline Mat4x3* bone0(MenuFigure* fig)
 {
     return fig->model->model->transforms;
 }
@@ -411,9 +411,9 @@ int particle_sprites_update(void)
 {
     int model_visible = 0;
     int shown;
-    Ov007OamNode* node;
+    MenuOamNode* node;
     void* system = 0;
-    Ov007Figure* fig;
+    MenuFigure* fig;
     int particle_index;
     int screen_x, screen_y;
 
@@ -488,12 +488,12 @@ int particle_sprites_update(void)
         system = menu_effect_get_system(particle_index);
 
     if (system != 0) {
-        Ov007OamNode* q = s_particle_sprites->group->root;
+        MenuOamNode* q = s_particle_sprites->group->root;
         if (q->visible == 0)
             q->visible = 1;
         particle_sprites_track_particles(system, s_particle_sprites->group);
     } else {
-        Ov007OamNode* q = s_particle_sprites->group->root;
+        MenuOamNode* q = s_particle_sprites->group->root;
         if (q->visible != 0)
             q->visible = 0;
     }

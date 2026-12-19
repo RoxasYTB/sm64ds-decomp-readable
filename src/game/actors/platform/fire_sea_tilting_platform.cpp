@@ -9,11 +9,11 @@ enum DAObjKm2GuraAssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern ModelFile g_km2_gura_model_file;
-extern ClsnFile g_km2_gura_collision_file;
+extern ModelFileRef g_km2_gura_model_file;
+extern CollisionFileRef g_km2_gura_collision_file;
 extern CLPSBlock s_obj_km2_gura_clps;
 
-extern "C" ResourceDescriptor s_km2_gura_resources
+extern "C" ResourceSpec s_km2_gura_resources
         = { &g_km2_gura_model_file, &g_km2_gura_collision_file, &s_obj_km2_gura_clps };
 
 daObjKm2_Gura_c* da_obj_km2_gura_c_class_init()
@@ -35,5 +35,5 @@ s32 daObjKm2_Gura_c::cleanup_resources()
     return cleanup_resources_from(&s_km2_gura_resources);
 }
 
-ModelFile g_km2_gura_model_file(ASSET_KM2_GURA_BMD);
-ClsnFile g_km2_gura_collision_file(ASSET_KM2_GURA_KCL);
+ModelFileRef g_km2_gura_model_file(ASSET_KM2_GURA_BMD);
+CollisionFileRef g_km2_gura_collision_file(ASSET_KM2_GURA_KCL);

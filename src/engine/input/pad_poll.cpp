@@ -17,7 +17,7 @@
 #define PADSLOT_SELECT 11
 #define PADSLOT_COUNT 12
 
-void Ov007Pad::Update(u16* src)
+void MenuPad::refresh_frame(u16* src)
 {
     int flags[PADSLOT_COUNT];
     int i;

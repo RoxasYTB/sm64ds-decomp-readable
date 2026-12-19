@@ -70,7 +70,7 @@ enum DScMgMemory2CAssetId {
 #define MEMORY2_RESULT 3
 #define MEMORY2_EXIT   4
 
-namespace cstd {
+namespace CoreLib {
 s16 atan2(s32, s32);
 }
 
@@ -83,7 +83,7 @@ extern "C" d_sc_mg_memory2_c_state s_memory2_state_table[];
 extern "C" d_sc_mg_memory2_c_state s_memory2_round_table[];
 
 extern "C" {
-extern void hud_render_sprite(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
 
 u16 s_memory2_card_positions_difficulty2[40] = {
     0x0040, 0x00a8, 0x0060, 0x00a8, 0x0080, 0x00a8, 0x00a0, 0x00a8, 0x00c0, 0x00a8,
@@ -96,7 +96,7 @@ u16 s_memory2_card_frame_sprites[56] = {
     0,  0,  0, 0, 0, 0,  1,  2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2, 8, 7, 0,  1,  2, 10, 9, 0,  1,  2,
     12, 11, 0, 1, 2, 14, 13, 0, 1, 2, 16, 15, 0, 1, 2, 18, 17, 0, 1, 2, 20, 19, 0, 1,  2, 22, 21, 0,
 };
-extern OamAttr* s_memory2_card_sprites[];
+extern OamEntry* s_memory2_card_sprites[];
 extern const s32 s_memory2_fly_away_limit_per_mode[3] = {
     4,
     6,
@@ -234,7 +234,7 @@ void dScMgMemory2_c::player_move(int player)
     dx = target_x - (m_players[player].x >> 12);
     dy = -MEMORY2_PLAYER_REST_Y - (m_players[player].y >> 12);
 
-    m_players[player].angle = cstd::atan2(dy, dx);
+    m_players[player].angle = CoreLib::atan2(dy, dx);
 
     m_players[player].speed += FX32_CONST(0.125);
 
@@ -344,12 +344,12 @@ void dScMgMemory2_c::judge_pair()
         m_cards[second].active = 0;
         m_cards[second].visible = 0;
         sound_play_bank2_2_d(NCS_SE_SYS_CORRECT_CHIME);
-        Sound::play_bank2_2_d(NCS_SE_MGM_L_PAIR);
+        Audio::play_bank2_2_d(NCS_SE_MGM_L_PAIR);
         m_pairs_found += 1;
         m_selected_count = 0;
     } else {
         sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
-        Sound::play_bank2_2_d(NCS_SE_MGM_L_NOPAIR);
+        Audio::play_bank2_2_d(NCS_SE_MGM_L_NOPAIR);
         m_misses += 1;
         mg_coins_start_lose_one_more();
         if (m_misses < m_max_misses) {
@@ -533,7 +533,7 @@ void dScMgMemory2_c::card_move(int card_index)
     target_y = positions[coordinate_index + 1];
     dy = target_y - (m_cards[card_index].y >> 12);
 
-    m_cards[card_index].angle = cstd::atan2(dy, dx);
+    m_cards[card_index].angle = CoreLib::atan2(dy, dx);
 
     {
         s16 tv = FX_CosIdx((u16)m_cards[card_index].angle >> 4);
@@ -623,9 +623,9 @@ void dScMgMemory2_c::result_turn_cards()
             }
         }
         if (cards_to_reveal <= MEMORY2_PAIR_SIZE) {
-            Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL1);
+            Audio::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL1);
         } else {
-            Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL2);
+            Audio::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL2);
         }
     }
     m_substate = RESULT_FINISH;
@@ -810,11 +810,11 @@ void dScMgMemory2_c::round_show_cards()
     }
 
     if (shown == 1)
-        Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_LS);
+        Audio::play_bank2_2_d(NCS_SE_MGM_C_TURN_LS);
     else if (shown == MEMORY2_PAIR_SIZE)
-        Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL1);
+        Audio::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL1);
     else if (shown >= 3)
-        Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL2);
+        Audio::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL2);
     if (queued != 0)
         return;
     m_substate = ROUND_HIDE_CARDS;
@@ -1065,7 +1065,7 @@ void dScMgMemory2_c::state_exit()
         m_card_timer -= 1;
 }
 
-void dScMgMemory2_c::StateResult()
+void dScMgMemory2_c::run_result()
 {
     (this->*s_memory2_result_table[m_substate])();
 }
@@ -1077,7 +1077,7 @@ void dScMgMemory2_c::state_judge()
     check_finished();
 }
 
-void dScMgMemory2_c::StatePlay()
+void dScMgMemory2_c::run_play()
 {
     int round_state = m_substate;
     (this->*s_memory2_round_table[round_state])();
@@ -1150,7 +1150,7 @@ s32 dScMgMemory2_c::render()
     draw_message();
     draw_cursor();
     draw_cards();
-    m_dealer.Draw();
+    m_dealer.draw_self();
     return 1;
 }
 
@@ -1158,7 +1158,7 @@ s32 dScMgMemory2_c::behavior()
 {
     (this->*s_memory2_state_table[m_state])();
     mg_coins_update();
-    m_dealer.Update();
+    m_dealer.refresh_frame();
     return 1;
 }
 
@@ -1200,9 +1200,9 @@ void* d_sc_mg_memory2_c_class_init()
 
 extern "C" BaseSpawnInfo<void> g_profile_mg_memory_j = { d_sc_mg_memory2_c_class_init, 0x016b, 0x016b };
 
-extern "C" OamAttr* s_mg_card_sprites[];
+extern "C" OamEntry* s_mg_card_sprites[];
 
-OamAttr* s_memory2_card_sprites[23] = {
+OamEntry* s_memory2_card_sprites[23] = {
     s_mg_card_sprites[0],  s_mg_card_sprites[1],  s_mg_card_sprites[2],  s_mg_card_sprites[11],
     s_mg_card_sprites[12], s_mg_card_sprites[13], s_mg_card_sprites[14], s_mg_card_sprites[3],
     s_mg_card_sprites[4],  s_mg_card_sprites[5],  s_mg_card_sprites[6],  s_mg_card_sprites[9],
@@ -1211,8 +1211,8 @@ OamAttr* s_memory2_card_sprites[23] = {
     s_mg_card_sprites[20], s_mg_card_sprites[21], s_mg_card_sprites[22],
 };
 d_sc_mg_memory2_c_state s_memory2_state_table[5] = {
-    &dScMgMemory2_c::state_setup, &dScMgMemory2_c::StatePlay,  &dScMgMemory2_c::state_judge,
-    &dScMgMemory2_c::StateResult, &dScMgMemory2_c::state_exit,
+    &dScMgMemory2_c::state_setup, &dScMgMemory2_c::run_play,  &dScMgMemory2_c::state_judge,
+    &dScMgMemory2_c::run_result, &dScMgMemory2_c::state_exit,
 };
 d_sc_mg_memory2_c_state s_memory2_round_table[10] = {
     &dScMgMemory2_c::round_start,      &dScMgMemory2_c::round_deal_easy,   &dScMgMemory2_c::round_deal_normal,

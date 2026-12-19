@@ -28,9 +28,9 @@ typedef struct OSHeapInfo {
 #define HEADERSIZE ROUND(sizeof(Cell), ALIGNMENT)
 #define MINOBJSIZE (HEADERSIZE + ALIGNMENT)
 
-OSHeapInfo* OSiHeapInfo[9];
+OSHeapInfo* s_heap_info_table[9];
 
-Cell* DLAddFront(Cell* list, Cell* cell)
+Cell* block_list_add_front(Cell* list, Cell* cell)
 {
     cell->next = list;
     cell->prev = 0;
@@ -39,7 +39,7 @@ Cell* DLAddFront(Cell* list, Cell* cell)
     return cell;
 }
 
-Cell* DLExtract(Cell* list, Cell* cell)
+Cell* block_list_extract(Cell* list, Cell* cell)
 {
     if (cell->next != 0)
         cell->next->prev = cell->prev;
@@ -49,7 +49,7 @@ Cell* DLExtract(Cell* list, Cell* cell)
     return list;
 }
 
-Cell* DLInsert(Cell* original, Cell* inserted)
+Cell* block_list_insert(Cell* original, Cell* inserted)
 {
     Cell* prev_cell = 0;
     Cell* next_cell = original;
@@ -93,7 +93,7 @@ void* OS_AllocFromHeap(int id, OSHeapHandle heap, u32 size)
     long leftover_size;
     OSIntrMode enabled = OS_DisableInterrupts();
 
-    heap_info = OSiHeapInfo[id];
+    heap_info = s_heap_info_table[id];
     if (heap_info == 0) {
         OS_RestoreInterrupts(enabled);
         return 0;
@@ -118,7 +118,7 @@ void* OS_AllocFromHeap(int id, OSHeapHandle heap, u32 size)
 
     leftover_size = cell->size - (long)size;
     if (leftover_size < MINOBJSIZE) {
-        hd->free = DLExtract(hd->free, cell);
+        hd->free = block_list_extract(hd->free, cell);
     } else {
         cell->size = (long)size;
 
@@ -135,7 +135,7 @@ void* OS_AllocFromHeap(int id, OSHeapHandle heap, u32 size)
             hd->free = new_cell;
     }
 
-    hd->allocated = DLAddFront(hd->allocated, cell);
+    hd->allocated = block_list_add_front(hd->allocated, cell);
 
     OS_RestoreInterrupts(enabled);
     return (char*)cell + HEADERSIZE;
@@ -148,15 +148,15 @@ void OS_FreeToHeap(int id, OSHeapHandle heap, void* ptr)
     Cell* cell;
     OSIntrMode enabled = OS_DisableInterrupts();
 
-    heap_info = OSiHeapInfo[id];
+    heap_info = s_heap_info_table[id];
     if (heap < 0)
         heap = heap_info->current_heap;
 
     cell = (Cell*)((char*)ptr - HEADERSIZE);
     hd = &heap_info->heap_array[heap];
 
-    hd->allocated = DLExtract(hd->allocated, cell);
-    hd->free = DLInsert(hd->free, cell);
+    hd->allocated = block_list_extract(hd->allocated, cell);
+    hd->free = block_list_insert(hd->free, cell);
 
     OS_RestoreInterrupts(enabled);
 }
@@ -169,7 +169,7 @@ void* OS_InitAlloc(int id, void* arena_start, void* arena_end, int max_heaps)
     OSIntrMode enabled = OS_DisableInterrupts();
 
     heap_info = (OSHeapInfo*)arena_start;
-    OSiHeapInfo[id] = heap_info;
+    s_heap_info_table[id] = heap_info;
 
     array_size = sizeof(HeapDesc) * max_heaps;
     heap_info->heap_array = (HeapDesc*)((u32)arena_start + sizeof(OSHeapInfo));

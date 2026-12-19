@@ -9,7 +9,7 @@ struct daObjKm2_Nobiru_c : dActor_c {
     u8 m_growing;
     u8 m_pad0_d5[0x3];
     dExtSimpleModel_c m_model;
-    Matrix4x3 m_collider_transform;
+    Mat4x3 m_collider_transform;
     dBgW_KcMbgSclY m_collider;
 
     virtual ~daObjKm2_Nobiru_c();

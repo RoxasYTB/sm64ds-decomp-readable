@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-extern const Ov007ItemLayout s_item_node_layouts[];
-extern const Ov007NodeSprites s_item_node_sprites[];
+extern const MenuItemLayout s_item_node_layouts[];
+extern const MenuNodeSprites s_item_node_sprites[];
 extern const u8 s_item_node_sprites_anim_count[];
 
 int item_view_play_choose_sound(int button);

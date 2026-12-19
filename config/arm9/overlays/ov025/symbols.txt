@@ -33,7 +33,7 @@ _ZN10daDpLift_c6renderEv kind:function(arm,size=0x8c) addr:0x021121fc
 _ZN10daDpLift_c8behaviorEv kind:function(arm,size=0x210) addr:0x02112288
 _ZN10daDpLift_c14init_resourcesEv kind:function(arm,size=0x124) addr:0x02112498
 _ZN10daDpLift_c11on_stood_onEP8dActor_c kind:function(arm,size=0x20) addr:0x021125bc
-_ZN10daDpLift_c15StoodOnCallbackEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x021125dc
+_ZN10daDpLift_c13on_stood_uponEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x021125dc
 _Z23da_dp_lift_c_class_initv kind:function(arm,size=0x64) addr:0x021125f0
 s_desert_py_area0_tex_anim_rotations kind:data(any) addr:0x02112654
 s_desert_py_area0_tex_anim_scales kind:data(any) addr:0x02112658

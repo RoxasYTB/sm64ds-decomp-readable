@@ -28,7 +28,7 @@
 #define ACTOR_PUSHBLOCK 192
 #define ACTOR_SECRET_COIN 329
 
-extern ModelFile g_number_model_file;
+extern ModelFileRef g_number_model_file;
 
 static inline int has_actor_id(dActor_c* actor, unsigned int id)
 {
@@ -93,7 +93,7 @@ s32 daSCoin_c::behavior()
     }
     md_cc_ac_c.clear();
     if (m_clsn_disabled == 0) {
-        md_cc_ac_c.Update();
+        md_cc_ac_c.refresh_frame();
     }
     return 1;
 }
@@ -113,7 +113,7 @@ void daSCoin_c::spawn_star()
             return;
         if (mStarID == marker->mStarID) {
             int* base = &marker->m_pos.x;
-            Vector3 pos;
+            FxVec3 pos;
             pos.x = base[0];
             pos.y = base[1];
             pos.z = base[2];
@@ -133,7 +133,7 @@ void daSCoin_c::link_to_block()
 {
     if (m_block_scan_done != 0)
         return;
-    for (dActor_c* other = dActor_c::Next(0); other != 0; other = dActor_c::Next(other)) {
+    for (dActor_c* other = dActor_c::next_after(0); other != 0; other = dActor_c::next_after(other)) {
         if (has_actor_id(other, ACTOR_HATENA_BLOCK) || has_actor_id(other, ACTOR_ITEM_BLOCK)) {
             if (vec3_dist(&m_pos, &other->m_pos) < FX32_CONST(200)) {
                 m_clsn_disabled = 1;
@@ -161,7 +161,7 @@ void daSCoin_c::collect()
     sound_play_bank2_2_d(NCS_SE_SYS_SECRETPOINT);
     leader->m_collected_count++;
     {
-        Vector3 v = m_pos;
+        FxVec3 v = m_pos;
         spawn_number(v, leader->m_collected_count, false, 0, 0);
     }
     md_cc_ac_c.flags |= DCC_DISABLED;

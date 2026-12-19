@@ -30,7 +30,7 @@ struct daObjWc_Obj05_c : dBgActor_c {
     virtual s32 render();
 
     void on_stood_on(dActor_c*);
-    static void StoodOnCallback(void*, daObjWc_Obj05_c*, dActor_c*);
+    static void on_stood_upon(void*, daObjWc_Obj05_c*, dActor_c*);
 };
 
 typedef char DaObjWcObj05CSizeMustBe0x330[sizeof(daObjWc_Obj05_c) == 0x330 ? 1 : -1];

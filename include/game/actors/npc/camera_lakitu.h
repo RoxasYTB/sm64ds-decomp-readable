@@ -17,12 +17,12 @@ struct daC_Jugem_c : dEnemyBase_c {
     state_fn* m_state;
     dExtShadowModel_c m_shadow_model1;
     dExtShadowModel_c m_shadow_model2;
-    Matrix4x3 m_shadow_mat1;
-    Matrix4x3 m_shadow_mat2;
+    Mat4x3 m_shadow_mat1;
+    Mat4x3 m_shadow_mat2;
     daPly_c* m_talk_player;
-    Vector3 m_target;
-    Vector3 m_cam_look;
-    Vector3 m_cam_pos;
+    FxVec3 m_target;
+    FxVec3 m_cam_look;
+    FxVec3 m_cam_pos;
     s32 m_timer;
     s32 m_aux_counter;
     s32 m_variant;

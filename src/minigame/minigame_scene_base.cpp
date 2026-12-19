@@ -212,17 +212,17 @@
 #define MG_CREDITS_BIG_DX       18
 #define MG_CREDITS_NUMBER_DX    12
 
-struct MgFx {
-    Vector2 m_pos;
-    Vector2 m_vec_a;
-    Vector2 m_vec_b;
+struct MinigameFx {
+    FxVec2 m_pos;
+    FxVec2 m_vec_a;
+    FxVec2 m_vec_b;
     u8 pad_18[2];
     s16 m_timer;
     s16 m_duration;
     s16 m_state;
-    MgFx()
+    MinigameFx()
     { }
-    ~MgFx()
+    ~MinigameFx()
     { }
     void draw_fly_to();
     void draw_sparkle();
@@ -230,7 +230,7 @@ struct MgFx {
     void update_drift();
 };
 
-typedef void (MgFx::*ent_pmf)();
+typedef void (MinigameFx::*ent_pmf)();
 
 extern "C" {
 void* s_mg_work_buffer;
@@ -239,17 +239,17 @@ dScMgBase_c* g_mg_scene;
 int s_mg_top_screen_y_offset;
 int s_mg_sparkle_sprites_guard;
 dScMgBase_c::graphCallback_c s_mg_graph_callback;
-MgFx s_mg_fx_pool[MG_NUM_FX];
-ent_pmf s_mg_fx_update_table[2] = { &MgFx::update_drift, &MgFx::update_fly_to };
-ent_pmf s_mg_fx_draw_table[2] = { &MgFx::draw_sparkle, &MgFx::draw_fly_to };
-OamAttr* s_mg_sparkle_sprites[16];
+MinigameFx s_mg_fx_pool[MG_NUM_FX];
+ent_pmf s_mg_fx_update_table[2] = { &MinigameFx::update_drift, &MinigameFx::update_fly_to };
+ent_pmf s_mg_fx_draw_table[2] = { &MinigameFx::draw_sparkle, &MinigameFx::draw_fly_to };
+OamEntry* s_mg_sparkle_sprites[16];
 unsigned char s_mg_banner_gfx_slot_used[4];
 }
 
 extern "C" {
 extern void* s_mg_work_buffer;
 extern dGraph_c::callback_c* g_graph_callback;
-void mg_update_fx(MgFx* c);
+void mg_update_fx(MinigameFx* c);
 extern dFdBrightness_c* g_scene_fader;
 extern unsigned short g_pad_data_pressed[];
 extern int g_frame_step;
@@ -257,16 +257,16 @@ extern void mg_commit_records(void);
 extern void free_gfx_slots_by_id(int arg);
 void mg_init_music();
 extern void enable3_d_engines(void);
-extern MgEntry g_mg_menu_row;
+extern MinigameRow g_mg_menu_row;
 extern unsigned char g_main_screen_windows;
 extern unsigned char g_sub_screen_windows;
 
-extern OamAttr* s_mg_text_sprites_english[];
-extern OamAttr* s_mg_text_sprites_spanish[];
-extern OamAttr* s_mg_text_sprites_french[];
-extern OamAttr* s_mg_text_sprites_german[];
-extern OamAttr* s_mg_text_sprites_italian[];
-OamAttr** s_mg_sprite_tables[] = {
+extern OamEntry* s_mg_text_sprites_english[];
+extern OamEntry* s_mg_text_sprites_spanish[];
+extern OamEntry* s_mg_text_sprites_french[];
+extern OamEntry* s_mg_text_sprites_german[];
+extern OamEntry* s_mg_text_sprites_italian[];
+OamEntry** s_mg_sprite_tables[] = {
     s_mg_text_sprites_english, s_mg_text_sprites_spanish, s_mg_text_sprites_french,
     s_mg_text_sprites_german,  s_mg_text_sprites_italian,
 };
@@ -281,22 +281,22 @@ extern int s_mg_sparkle_sprites_guard;
 
 int s_mg_banner_buttons_armed = 1;
 
-OamAttr s_mg_sparkle_source_sprite4[] = {
+OamEntry s_mg_sparkle_source_sprite4[] = {
     { 0x00f8, 0x41f8, 0xe293, 0xffff },
 };
-OamAttr s_mg_sparkle_source_sprite3[] = {
+OamEntry s_mg_sparkle_source_sprite3[] = {
     { 0x00f8, 0x41f8, 0xe291, 0xffff },
 };
-OamAttr s_mg_sparkle_source_sprite2[] = {
+OamEntry s_mg_sparkle_source_sprite2[] = {
     { 0x00fc, 0x01fc, 0xe295, 0xffff },
 };
-OamAttr s_mg_sparkle_source_sprite1[] = {
+OamEntry s_mg_sparkle_source_sprite1[] = {
     { 0x00fc, 0x01fc, 0xe290, 0xffff },
 };
-OamAttr s_mg_sparkle_source_sprite0[] = {
+OamEntry s_mg_sparkle_source_sprite0[] = {
     { 0x00fc, 0x01fc, 0xe2b0, 0xffff },
 };
-OamAttr* s_mg_sparkle_source_sprites[] = {
+OamEntry* s_mg_sparkle_source_sprites[] = {
     s_mg_sparkle_source_sprite0, s_mg_sparkle_source_sprite1, s_mg_sparkle_source_sprite2,
     s_mg_sparkle_source_sprite3, s_mg_sparkle_source_sprite4,
 };
@@ -331,7 +331,7 @@ int* s_mg_menu_item2_sprites_by_language[] = {
     s_mg_menu_item2_sprites_english, s_mg_menu_item2_sprites_spanish, s_mg_menu_item2_sprites_french,
     s_mg_menu_item2_sprites_german,  s_mg_menu_item2_sprites_italian,
 };
-extern OamAttr* s_mg_button_frame_sprites;
+extern OamEntry* s_mg_button_frame_sprites;
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
 extern const char s_mg_brush_palette[0x20] = {
@@ -339,7 +339,7 @@ extern const char s_mg_brush_palette[0x20] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 extern int s_mg_banner_buttons_armed;
-extern void banner_init(struct MgBanner* e, int c, int a1, int a2, int a3, int s1, short s2);
+extern void banner_init(struct MinigameBanner* e, int c, int a1, int a2, int a3, int s1, short s2);
 extern unsigned char s_mg_banner_gfx_slot_used[];
 extern void mg_draw_record_row(dScMgBase_c* scene, int x, int y, int val);
 extern const int s_mg_counter_max_by_digits[] = { 0, 9, 99, 999, 9999, 99999, 999999 };
@@ -864,20 +864,20 @@ extern void mg_sub_credits(void* c, int val);
 extern void mg_add_credits(void* c, s32 delta);
 extern void mg_draw_credits_icon(int r0, int r1, int r2, int r3);
 extern void decompress_lz16(void* src, void* dst);
-extern void render_oam_both_screens(void* attr, int x, int y, int palette, int priority, Matrix2x2* mtx);
+extern void render_oam_both_screens(void* attr, int x, int y, int palette, int priority, Mat2x2* mtx);
 extern void
-mg_render_main_sprite_pal_mtx(void* attr, int x, int y, int palette, int priority, Matrix2x2* mtx);
+mg_render_main_sprite_pal_mtx(void* attr, int x, int y, int palette, int priority, Mat2x2* mtx);
 }
-void banner_update(MgBanner* e);
+void banner_update(MinigameBanner* e);
 extern void restore_music_volume(void);
 int get_minigame_record(int table, int index);
 void set_minigame_record(int table, int index, int value);
 #include "menu/message/message_screen.h"
 #include "audio/sound_ids.h"
 #include "nitro/hw/memory_map.h"
-extern void banner_free(MgBanner* e);
-extern void banner_press(MgBanner* e);
-extern int banner_is_press_finished(MgBanner* e);
+extern void banner_free(MinigameBanner* e);
+extern void banner_press(MinigameBanner* e);
+extern int banner_is_press_finished(MinigameBanner* e);
 
 int dScMgBase_c::is_alt_variant()
 {
@@ -1209,14 +1209,14 @@ void* ov004_load_file_by_path(const char* path)
 namespace DrawFlyToExterns {
 extern "C" {
 extern int get_game_language(void);
-extern void mg_render_sprite_on_no_mtx(OamAttr*, int, int, int, int);
+extern void mg_render_sprite_on_no_mtx(OamEntry*, int, int, int, int);
 }
 }
 
-void MgFx::draw_fly_to()
+void MinigameFx::draw_fly_to()
 {
     int idx = DrawFlyToExterns::get_game_language();
-    OamAttr** t = s_mg_sprite_tables[idx];
+    OamEntry** t = s_mg_sprite_tables[idx];
     DrawFlyToExterns::mg_render_sprite_on_no_mtx(
             t[MG_SPR_CREDITS_ICON], m_pos.x >> 0xc, m_pos.y >> 0xc, -1, -1
     );
@@ -1224,15 +1224,15 @@ void MgFx::draw_fly_to()
 
 namespace DrawSparkleExterns {
 extern "C" {
-extern void mg_render_sprite_on_no_mtx(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern void mg_render_sprite_on_no_mtx(OamEntry* a0, int a1, int a2, int a3, int a4);
 }
 }
 
-void MgFx::draw_sparkle()
+void MinigameFx::draw_sparkle()
 {
     if ((s_mg_sparkle_sprites_guard & 1) == 0) {
-        OamAttr** s = s_mg_sparkle_source_sprites;
-        OamAttr** d = s_mg_sparkle_sprites;
+        OamEntry** s = s_mg_sparkle_source_sprites;
+        OamEntry** d = s_mg_sparkle_sprites;
         d[0] = s[0];
         d[1] = s[0];
         d[2] = s[0];
@@ -1261,7 +1261,7 @@ void MgFx::draw_sparkle()
 
 namespace MgDrawFxExterns {
 extern "C" {
-extern "C" void mg_draw_fx(MgFx* c)
+extern "C" void mg_draw_fx(MinigameFx* c)
 {
     (c->*s_mg_fx_draw_table[c->m_state])();
 }
@@ -1278,7 +1278,7 @@ inline long long inline_fn(int value)
 }
 }
 
-void MgFx::update_fly_to()
+void MinigameFx::update_fly_to()
 {
     using namespace UpdateFlyToExterns;
     {
@@ -1302,10 +1302,10 @@ void MgFx::update_fly_to()
     }
 }
 
-void MgFx::update_drift()
+void MinigameFx::update_drift()
 {
     approach_linear2(m_timer, 0, 1);
-    m_vec_a.Scale(FX32_CONST(0.998));
+    m_vec_a.scale_by(FX32_CONST(0.998));
     m_vec_a.x += m_vec_b.x;
     m_vec_a.y += m_vec_b.y;
     m_pos.x += m_vec_a.x;
@@ -1314,7 +1314,7 @@ void MgFx::update_drift()
 
 namespace MgUpdateFxExterns {
 extern "C" {
-extern "C" void mg_update_fx(MgFx* c)
+extern "C" void mg_update_fx(MinigameFx* c)
 {
     (c->*s_mg_fx_update_table[c->m_state])();
 }
@@ -1323,7 +1323,7 @@ extern "C" void mg_update_fx(MgFx* c)
 
 namespace MgInitFxExterns {
 extern "C" {
-void mg_init_fx(MgFx* e, short state, short timer, Vector2* pos, Vector2* vec_a, Vector2* vec_b)
+void mg_init_fx(MinigameFx* e, short state, short timer, FxVec2* pos, FxVec2* vec_a, FxVec2* vec_b)
 {
     e->m_state = state;
     e->m_timer = timer;
@@ -1344,9 +1344,9 @@ void mg_init_fx(MgFx* e, short state, short timer, Vector2* pos, Vector2* vec_a,
 
 namespace MgSpawnFxExterns {
 extern "C" {
-void mg_init_fx(MgFx* e, short state, short timer, Vector2* pos, Vector2* vec_a, Vector2* vec_b);
+void mg_init_fx(MinigameFx* e, short state, short timer, FxVec2* pos, FxVec2* vec_a, FxVec2* vec_b);
 
-void mg_spawn_fx(short state, short timer, Vector2* pos, Vector2* vec_a, Vector2* vec_b)
+void mg_spawn_fx(short state, short timer, FxVec2* pos, FxVec2* vec_a, FxVec2* vec_b)
 {
     if (pos == 0)
         return;
@@ -1479,12 +1479,12 @@ namespace MgRestoreMusicExterns {
 extern "C" {
 void mg_restore_music(void)
 {
-    Sound::play_sub(0, MG_MUSIC_VOLUME_FULL, 0, FX32_CONST(127), 1);
+    Audio::play_sub(0, MG_MUSIC_VOLUME_FULL, 0, FX32_CONST(127), 1);
     if (g_mg_scene == 0)
         return;
     if (mg_get_music_mode() != MG_MUSIC_MODE_TRACK)
         return;
-    Sound::load_and_set_music_layer1(mg_get_music_track());
+    Audio::load_and_set_music_layer1(mg_get_music_track());
 }
 }
 }
@@ -1496,7 +1496,7 @@ void mg_play_jingle(void* id)
     if (g_mg_scene == 0)
         return;
     mg_get_music_mode();
-    Sound::play_sub((unsigned int)id, MG_MUSIC_VOLUME_DUCKED, MG_MUSIC_VOLUME_FULL, FX32_CONST(127), 1);
+    Audio::play_sub((unsigned int)id, MG_MUSIC_VOLUME_DUCKED, MG_MUSIC_VOLUME_FULL, FX32_CONST(127), 1);
 }
 }
 }
@@ -1509,12 +1509,12 @@ void mg_start_music(void)
         return;
     int r = mg_get_music_mode();
     if (r == MG_MUSIC_MODE_OFF) {
-        Sound::stop_loaded_music_layer1(1);
+        Audio::stop_loaded_music_layer1(1);
         return;
     }
     if (r != MG_MUSIC_MODE_TRACK)
         return;
-    Sound::load_and_set_music_layer1(mg_get_music_track());
+    Audio::load_and_set_music_layer1(mg_get_music_track());
 }
 }
 }
@@ -1526,13 +1526,13 @@ void mg_init_music(void)
     if (g_mg_scene == 0)
         return;
     if (mg_get_music_mode() == MG_MUSIC_MODE_OFF) {
-        Sound::stop_loaded_music_layer1(1);
+        Audio::stop_loaded_music_layer1(1);
         if (g_mg_menu_row.id != MG_PROFILE_SOUND)
             return;
-        Sound::load_and_set_music_layer1(mg_get_music_track());
+        Audio::load_and_set_music_layer1(mg_get_music_track());
         return;
     }
-    Sound::load_and_set_music_layer1(mg_get_music_track());
+    Audio::load_and_set_music_layer1(mg_get_music_track());
 }
 }
 }
@@ -1725,7 +1725,7 @@ void dScMgBase_c::mg_draw_line(int x0, int y0, int x1, int y1, int colour, int s
 namespace DrawMenuExterns {
 extern "C" {
 int get_game_language(void);
-void mg_draw_sprite_list(OamAttr* list, int x, int y, Matrix2x2* mtx);
+void mg_draw_sprite_list(OamEntry* list, int x, int y, Mat2x2* mtx);
 }
 }
 
@@ -1734,10 +1734,10 @@ void dScMgBase_c::draw_menu()
     using namespace DrawMenuExterns;
     int extra[3];
     s16* tbl[3];
-    Matrix2x2 mtx;
+    Mat2x2 mtx;
     int i;
 
-    if (m_touch_options.Draw() != 0)
+    if (m_touch_options.draw_self() != 0)
         return;
 
     extra[0] = *s_mg_menu_item0_sprites_by_language[get_game_language()];
@@ -1751,14 +1751,14 @@ void dScMgBase_c::draw_menu()
     for (i = 0; i < MG_MENU_NUM_ITEMS; i++) {
         if (i == m_menu_cursor) {
             int idx = (int)(((u32)m_menu_cursor_phase << 0xf) >> 0x10) >> 4;
-            OamAttr* cursor = (OamAttr*)extra[i];
+            OamEntry* cursor = (OamEntry*)extra[i];
             s16* pos;
             u16 v;
-            Matrix2x2* pmtx = &mtx;
+            Mat2x2* pmtx = &mtx;
             int scale = FX_Inv(FX_MUL(FX_SinIdx(idx), FX32_CONST(0.5)) + FX32_CONST(1.0));
 
             {
-                volatile Matrix2x2* vp = pmtx;
+                volatile Mat2x2* vp = pmtx;
                 vp->m00 = 0;
                 vp->m01 = 0;
                 vp->m10 = 0;
@@ -1777,7 +1777,7 @@ void dScMgBase_c::draw_menu()
             mg_draw_sprite_list(s_mg_button_frame_sprites, tbl[i][0], tbl[i][1], 0);
         } else {
             s16* pos = tbl[i];
-            mg_draw_sprite_list((OamAttr*)extra[i], pos[0], pos[1], 0);
+            mg_draw_sprite_list((OamEntry*)extra[i], pos[0], pos[1], 0);
             mg_draw_sprite_list(s_mg_button_frame_sprites, pos[0], pos[1], 0);
         }
     }
@@ -1785,7 +1785,7 @@ void dScMgBase_c::draw_menu()
 
 namespace MgDrawSpriteListExterns {
 extern "C" {
-extern "C" void mg_draw_sprite_list(OamAttr* list, int x, int y, Matrix2x2* mtx)
+extern "C" void mg_draw_sprite_list(OamEntry* list, int x, int y, Mat2x2* mtx)
 {
     u16 attr3;
     do {
@@ -1799,9 +1799,9 @@ extern "C" void mg_draw_sprite_list(OamAttr* list, int x, int y, Matrix2x2* mtx)
 
 namespace MgDrawSpriteListEntryExterns {
 extern "C" {
-extern void mg_render_sprite_on_mtx(void* a0, int a1, int a2, int a3, int a4, Matrix2x2* a5);
+extern void mg_render_sprite_on_mtx(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
 
-extern "C" void mg_draw_sprite_list_entry(GXOamAttr* entry, int x, int y, Matrix2x2* mtx)
+extern "C" void mg_draw_sprite_list_entry(GXOamAttr* entry, int x, int y, Mat2x2* mtx)
 {
     GXOamAttr attr = *entry;
     if (g_mg_scene->get_display_mode() == MG_DISPLAY_D3D) {
@@ -1827,14 +1827,14 @@ void dScMgBase_c::update_menu()
     unsigned short flags = g_pad_data_pressed[idx * 2];
     int unlocked;
     short touch_pos[2];
-    Short2 d0;
-    Short2 d1;
-    Short2 d2;
+    ShortVec2 d0;
+    ShortVec2 d1;
+    ShortVec2 d2;
 
     if ((flags & PAD_KEY_UP) || (flags & PAD_KEY_DOWN) || (flags & PAD_KEY_LEFT) || (flags & PAD_KEY_RIGHT)) {
         sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
     }
-    if (m_touch_options.Update() != 0)
+    if (m_touch_options.refresh_frame() != 0)
         return;
 
     approach_linear2(m_menu_item0_x, MG_MENU_ITEM_REST_X, MG_MENU_ITEM_SLIDE);
@@ -1940,7 +1940,7 @@ void dScMgBase_c::close_menu()
     using CloseMenuExterns::enable3_d_engines;
     restore_music_volume();
     m_menu_open = 0;
-    m_touch_options.Close();
+    m_touch_options.close_panel();
     int r = get_display_mode();
     if (r != MG_DISPLAY_2D)
         enable3_d_engines();
@@ -1988,7 +1988,7 @@ void dScMgBase_c::save_screen_for_menu()
         MI_CpuFill16((char*)HW_DB_BG_PLTT, fill, MG_COLOR_BYTES);
     }
 
-    Message::open_message(m_scene_kind);
+    DialogMessage::open_message(m_scene_kind);
 
     g_main_screen_layers = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_OBJ;
     g_sub_screen_layers = DISPLAY_LAYER_OBJ;
@@ -2154,19 +2154,19 @@ int mg_copy_sprite_list(Item* src, Item* dst, int add)
 }
 }
 
-struct OamAttr;
-struct Matrix2x2;
+struct OamEntry;
+struct Mat2x2;
 namespace g_oam {
-void render(bool draw, OamAttr* obj, int px, int py, int pal, int prio, Matrix2x2* mtx);
-void render(bool, OamAttr*, int, int, int, int, int, int, int, int);
-int render(bool, OamAttr*, int, int, int, int, int, int);
-void render_sub(OamAttr* data, s32 x, s32 y, s32 palette, s32 priority);
+void render(bool draw, OamEntry* obj, int px, int py, int pal, int prio, Mat2x2* mtx);
+void render(bool, OamEntry*, int, int, int, int, int, int, int, int);
+int render(bool, OamEntry*, int, int, int, int, int, int);
+void render_sub(OamEntry* data, s32 x, s32 y, s32 palette, s32 priority);
 }
 
 namespace HudRenderSpriteExterns {
 extern "C" {
 extern "C" {
-void hud_render_sprite(OamAttr* attr, int x, int y, int palette, int priority)
+void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2188,7 +2188,7 @@ void hud_render_sprite(OamAttr* attr, int x, int y, int palette, int priority)
 namespace MgRenderSubSpriteScaledExterns {
 extern "C" {
 extern "C" {
-struct OamAttr;
+struct OamEntry;
 }
 
 extern "C" int
@@ -2201,17 +2201,17 @@ mg_render_sub_sprite_scaled(void* a0, int a1, int a2, int a3, int a4, int a5, un
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 0)
                 return 0;
-            return g_oam::render(0, (::OamAttr*)a0, a1, a2, a3, a4, a5, a6);
+            return g_oam::render(0, (::OamEntry*)a0, a1, a2, a3, a4, a5, a6);
         }
     }
-    return g_oam::render(1, (::OamAttr*)a0, a1, a2, a3, a4, a5, a6);
+    return g_oam::render(1, (::OamEntry*)a0, a1, a2, a3, a4, a5, a6);
 }
 }
 }
 
 namespace MgRenderSubSpritePalMtxExterns {
 extern "C" {
-void mg_render_sub_sprite_pal_mtx(void* attr, int x, int y, int palette, int priority, Matrix2x2* mtx)
+void mg_render_sub_sprite_pal_mtx(void* attr, int x, int y, int palette, int priority, Mat2x2* mtx)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2220,18 +2220,18 @@ void mg_render_sub_sprite_pal_mtx(void* attr, int x, int y, int palette, int pri
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 0)
                 return;
-            g_oam::render(0, (OamAttr*)attr, x, y, palette, priority, mtx);
+            g_oam::render(0, (OamEntry*)attr, x, y, palette, priority, mtx);
             return;
         }
     }
-    g_oam::render(1, (OamAttr*)attr, x, y, palette, priority, mtx);
+    g_oam::render(1, (OamEntry*)attr, x, y, palette, priority, mtx);
 }
 }
 }
 
 namespace MgRenderSubSpriteMtxExterns {
 extern "C" {
-void mg_render_sub_sprite_mtx(OamAttr* a, int b, int c, Matrix2x2* m)
+void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, Mat2x2* m)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2252,7 +2252,7 @@ void mg_render_sub_sprite_mtx(OamAttr* a, int b, int c, Matrix2x2* m)
 namespace RenderOamMainScreenExterns {
 extern "C" {
 extern "C" {
-extern "C" void render_oam_main_screen(OamAttr* oam, int x, int y, int palette, int priority)
+extern "C" void render_oam_main_screen(OamEntry* oam, int x, int y, int palette, int priority)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2274,7 +2274,7 @@ extern "C" void render_oam_main_screen(OamAttr* oam, int x, int y, int palette, 
 namespace MgRenderMainSpriteScaledExterns {
 extern "C" {
 extern "C" int
-mg_render_main_sprite_scaled(OamAttr* a0, int a1, int a2, int a3, int a4, int a5, unsigned short a6)
+mg_render_main_sprite_scaled(OamEntry* a0, int a1, int a2, int a3, int a4, int a5, unsigned short a6)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2293,7 +2293,7 @@ mg_render_main_sprite_scaled(OamAttr* a0, int a1, int a2, int a3, int a4, int a5
 
 namespace MgRenderMainSpritePalMtxExterns {
 extern "C" {
-void mg_render_main_sprite_pal_mtx(void* attr, int x, int y, int palette, int priority, Matrix2x2* mtx)
+void mg_render_main_sprite_pal_mtx(void* attr, int x, int y, int palette, int priority, Mat2x2* mtx)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2302,18 +2302,18 @@ void mg_render_main_sprite_pal_mtx(void* attr, int x, int y, int palette, int pr
         if (scene->get_display_mode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen != 1)
                 return;
-            g_oam::render(0, (OamAttr*)attr, x, y, palette, priority, mtx);
+            g_oam::render(0, (OamEntry*)attr, x, y, palette, priority, mtx);
             return;
         }
     }
-    g_oam::render(0, (OamAttr*)attr, x, y, palette, priority, mtx);
+    g_oam::render(0, (OamEntry*)attr, x, y, palette, priority, mtx);
 }
 }
 }
 
 namespace DrawOamSpriteExterns {
 extern "C" {
-extern "C" void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx)
+extern "C" void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2332,7 +2332,7 @@ extern "C" void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx)
 namespace MgRenderSpriteBothExterns {
 extern "C" {
 extern "C" {
-void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4)
+void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2371,7 +2371,7 @@ extern "C" {
 extern int s_mg_top_screen_y_offset;
 }
 
-extern "C" int mg_render_sprite_both_scaled(OamAttr* a0, int a1, int a2, int a3, int a4, fx32 a5, int a6)
+extern "C" int mg_render_sprite_both_scaled(OamEntry* a0, int a1, int a2, int a3, int a4, fx32 a5, int a6)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2402,7 +2402,7 @@ extern "C" int mg_render_sprite_both_scaled(OamAttr* a0, int a1, int a2, int a3,
 
 namespace RenderOamBothScreensExterns {
 extern "C" {
-void render_oam_both_screens(void* attr, int x, int y, int palette, int priority, Matrix2x2* mtx)
+void render_oam_both_screens(void* attr, int x, int y, int palette, int priority, Mat2x2* mtx)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2412,7 +2412,7 @@ void render_oam_both_screens(void* attr, int x, int y, int palette, int priority
             if (((dScMgD3DBase_c*)g_mg_scene)->m_draw_sub_screen == 1) {
                 g_oam::render(
                         false,
-                        (OamAttr*)attr,
+                        (OamEntry*)attr,
                         x,
                         y + MG_SCREEN_H + s_mg_top_screen_y_offset,
                         palette,
@@ -2421,21 +2421,21 @@ void render_oam_both_screens(void* attr, int x, int y, int palette, int priority
                 );
                 return;
             }
-            g_oam::render(false, (OamAttr*)attr, x, y, palette, priority, mtx);
+            g_oam::render(false, (OamEntry*)attr, x, y, palette, priority, mtx);
             return;
         }
     }
     g_oam::render(
-            false, (OamAttr*)attr, x, y + MG_SCREEN_H + s_mg_top_screen_y_offset, palette, priority, mtx
+            false, (OamEntry*)attr, x, y + MG_SCREEN_H + s_mg_top_screen_y_offset, palette, priority, mtx
     );
-    g_oam::render(true, (OamAttr*)attr, x, y, palette, priority, mtx);
+    g_oam::render(true, (OamEntry*)attr, x, y, palette, priority, mtx);
 }
 }
 }
 
 namespace MgRenderSpriteBothPalMtxExterns {
 extern "C" {
-void mg_render_sprite_both_pal_mtx(OamAttr* a0, int a1, int a2, int a3, Matrix2x2* a4)
+void mg_render_sprite_both_pal_mtx(OamEntry* a0, int a1, int a2, int a3, Mat2x2* a4)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2458,7 +2458,7 @@ void mg_render_sprite_both_pal_mtx(OamAttr* a0, int a1, int a2, int a3, Matrix2x
 
 namespace MgRenderSpriteBothMtxExterns {
 extern "C" {
-void mg_render_sprite_both_mtx(OamAttr* a0, int a1, int a2, Matrix2x2* a3)
+void mg_render_sprite_both_mtx(OamEntry* a0, int a1, int a2, Mat2x2* a3)
 {
     dScMgBase_c* scene = g_mg_scene;
     if (scene == 0)
@@ -2513,11 +2513,11 @@ s32 dScMgBase_c::render()
 int dScMgBase_c::before_render()
 {
     int i;
-    MgBanner* p;
+    MinigameBanner* p;
     int i2;
-    MgBanner* p2;
+    MinigameBanner* p2;
     int j;
-    MgFx* fx;
+    MinigameFx* fx;
 
     if (dScene_c::before_render() == 0)
         return 0;
@@ -2596,7 +2596,7 @@ int dScMgBase_c::before_behavior()
 
     if (m_state_controller.m_suspended == 0) {
         int i;
-        MgBanner* g;
+        MinigameBanner* g;
         m_state_controller.behavior();
         g = g_mg_banners;
         for (i = 0; i < MG_NUM_BANNERS; i++) {
@@ -2608,8 +2608,8 @@ int dScMgBase_c::before_behavior()
 
     {
         int j;
-        MgFx* p = s_mg_fx_pool;
-        MgFx* base = s_mg_fx_pool;
+        MinigameFx* p = s_mg_fx_pool;
+        MinigameFx* base = s_mg_fx_pool;
         for (j = 0; j < MG_NUM_FX; j++) {
             if (base[j].m_timer != 0)
                 mg_update_fx(p);
@@ -2645,7 +2645,7 @@ void dScMgBase_c::after_cleanup_resources(u32 vf_success)
         }
         if (m_menu_open != 0) {
             restore_music_volume();
-            Sound::stop_loaded_music_layer1(1);
+            Audio::stop_loaded_music_layer1(1);
         }
         mg_free_banner_files();
     }
@@ -2716,12 +2716,12 @@ extern "C" void mg_set_shared_state(s32 state)
 
 namespace FreeGfxSlotsByIdExterns {
 extern "C" {
-extern MgBanner g_mg_banners[];
+extern MinigameBanner g_mg_banners[];
 
 void free_gfx_slots_by_id(int arg)
 {
     int i;
-    MgBanner* p;
+    MinigameBanner* p;
     i = arg;
     if (i == MG_BANNER_NONE) {
         p = g_mg_banners;
@@ -2751,7 +2751,7 @@ struct Vec2 {
     short y;
 };
 
-extern MgBanner g_mg_banners[3];
+extern MinigameBanner g_mg_banners[3];
 
 int mg_check_banner_button(int arg)
 {
@@ -2765,7 +2765,7 @@ int mg_check_banner_button(int arg)
     }
 
     if (flag) {
-        MgBanner* o = g_mg_banners;
+        MinigameBanner* o = g_mg_banners;
         int cx = g_touch_info[idx].x;
         int cy = g_touch_info[idx].y;
         for (i = 0; i < MG_NUM_BANNERS; i++, o++) {
@@ -2791,7 +2791,7 @@ int mg_check_banner_button(int arg)
         }
     } else {
         int j;
-        MgBanner* o = g_mg_banners;
+        MinigameBanner* o = g_mg_banners;
         for (j = 0; j < MG_NUM_BANNERS; j++, o++) {
             if (arg == o->m_file_index) {
                 if (banner_is_press_finished(o) != 0) {
@@ -2812,7 +2812,7 @@ int mg_check_banner_button(int arg)
 
 namespace MgShowBannerExterns {
 extern "C" {
-extern struct MgBanner g_mg_banners[];
+extern struct MinigameBanner g_mg_banners[];
 
 void mg_show_banner(int c, int a1, int a2, int a3, int arg5, short arg6)
 {
@@ -2850,7 +2850,7 @@ void mg_reset_overlays(void)
 namespace DrawBlinkSpriteExterns {
 extern "C" {
 extern s32 get_game_language(void);
-extern void hud_render_sprite(OamAttr* fn, s32 a, s32 b, s32 r3arg, s32 stack_arg);
+extern void hud_render_sprite(OamEntry* fn, s32 a, s32 b, s32 r3arg, s32 stack_arg);
 }
 }
 
@@ -2860,14 +2860,14 @@ void dScMgBase_c::draw_blink_sprite(s32 x, s32 y)
     s32 frame = m_frame_counter;
     s32 word = (frame < MG_FRAME_CYCLE / 2) ? MG_SPR_BLINK_A : MG_SPR_BLINK_B;
     s32 language = get_game_language();
-    OamAttr** table = s_mg_sprite_tables[language];
+    OamEntry** table = s_mg_sprite_tables[language];
     hud_render_sprite(table[word], x, y, -1, -1);
 }
 
 namespace DrawPromptExterns {
 extern "C" {
 s32 get_game_language(void);
-void render_oam_main_screen(OamAttr* a0, int a1, int a2, int a3, int a4);
+void render_oam_main_screen(OamEntry* a0, int a1, int a2, int a3, int a4);
 }
 }
 
@@ -2894,7 +2894,7 @@ void dScMgBase_c::draw_prompt()
 namespace DrawTallyExterns {
 extern "C" {
 extern int get_game_language(void);
-extern void render_oam_main_screen(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern void render_oam_main_screen(OamEntry* a0, int a1, int a2, int a3, int a4);
 
 static inline int sdiv4(int d)
 {
@@ -2912,7 +2912,7 @@ static inline int sdiv2(int e)
 void dScMgBase_c::draw_tally(int sb)
 {
     using namespace DrawTallyExterns;
-    OamAttr** r8;
+    OamEntry** r8;
     int r7;
     int i;
     int pin;
@@ -3142,7 +3142,7 @@ void dScMgBase_c::draw_record_table()
 namespace DrawRecordRowExterns {
 extern "C" {
 extern int get_game_language(void);
-extern void hud_render_sprite(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
 }
 }
 
@@ -3151,7 +3151,7 @@ void dScMgBase_c::draw_record_row(int x, int y, int val)
     using namespace DrawRecordRowExterns;
     int idx = get_game_language();
     int mode = g_mg_menu_row.scoring_mode;
-    OamAttr** tbl = s_mg_sprite_tables[idx];
+    OamEntry** tbl = s_mg_sprite_tables[idx];
     int flag = 0;
 
     if (mode == MG_SCORING_LOWER_BETTER) {
@@ -3211,7 +3211,7 @@ void dScMgBase_c::draw_record_row(int x, int y, int val)
 namespace MgDrawTopLeftCounterExterns {
 extern "C" {
 s32 get_game_language(void);
-void render_oam_main_screen(OamAttr* a, int b, int c, int d, int e);
+void render_oam_main_screen(OamEntry* a, int b, int c, int d, int e);
 
 void mg_draw_top_left_counter(int value)
 {
@@ -3225,7 +3225,7 @@ void mg_draw_top_left_counter(int value)
 namespace MgDrawTopRightCounterExterns {
 extern "C" {
 s32 get_game_language(void);
-void render_oam_main_screen(OamAttr* a, int b, int c, int d, int e);
+void render_oam_main_screen(OamEntry* a, int b, int c, int d, int e);
 
 void mg_draw_top_right_counter(int a0, int a1)
 {
@@ -3313,7 +3313,7 @@ void dScMgBase_c::draw_credits(int x, int y, int screen)
 
 namespace MgRenderSpriteOnMtxExterns {
 extern "C" {
-void mg_render_sprite_on_mtx(void* a0, int a1, int a2, int a3, int a4, Matrix2x2* a5)
+void mg_render_sprite_on_mtx(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5)
 {
     if (a3 == -1) {
         render_oam_both_screens(a0, a1, a2, -1, a4, a5);
@@ -3330,11 +3330,11 @@ void mg_render_sprite_on_mtx(void* a0, int a1, int a2, int a3, int a4, Matrix2x2
 
 namespace MgRenderSpriteOnExterns {
 extern "C" {
-void mg_render_sprite_both(OamAttr* a, int b, int c, int d, int e);
-void hud_render_sprite(OamAttr* a, int b, int c, int d, int e);
-void render_oam_main_screen(OamAttr* a, int b, int c, int d, int e);
+void mg_render_sprite_both(OamEntry* a, int b, int c, int d, int e);
+void hud_render_sprite(OamEntry* a, int b, int c, int d, int e);
+void render_oam_main_screen(OamEntry* a, int b, int c, int d, int e);
 
-void mg_render_sprite_on(OamAttr* a, int b, int c, int sel, int e)
+void mg_render_sprite_on(OamEntry* a, int b, int c, int sel, int e)
 {
     if (sel == -1) {
         mg_render_sprite_both(a, b, c, -1, e);
@@ -3351,7 +3351,7 @@ void mg_render_sprite_on(OamAttr* a, int b, int c, int sel, int e)
 
 namespace MgRenderSpriteOnNoMtxExterns {
 extern "C" {
-void mg_render_sprite_on_no_mtx(OamAttr* list, int x, int y, int screen, int priority)
+void mg_render_sprite_on_no_mtx(OamEntry* list, int x, int y, int screen, int priority)
 {
     if (screen == -1) {
         render_oam_both_screens(list, x, y, -1, priority, 0);
@@ -3369,12 +3369,12 @@ void mg_render_sprite_on_no_mtx(OamAttr* list, int x, int y, int screen, int pri
 namespace MgDrawCreditsIconExterns {
 extern "C" {
 extern int get_game_language(void);
-extern void mg_render_sprite_on_no_mtx(OamAttr*, int, int, int, int);
+extern void mg_render_sprite_on_no_mtx(OamEntry*, int, int, int, int);
 
 void mg_draw_credits_icon(int r0, int r1, int r2, int r3)
 {
     int idx = get_game_language();
-    OamAttr** t = s_mg_sprite_tables[idx];
+    OamEntry** t = s_mg_sprite_tables[idx];
     mg_render_sprite_on_no_mtx(t[2], r0, r1, r2, r3);
 }
 }
@@ -3388,7 +3388,7 @@ void dScMgBase_c::draw_score_tally(int, int, int)
 namespace MgDrawTopCenterCounterExterns {
 extern "C" {
 extern int get_game_language(void);
-extern void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
+extern void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
 void mg_draw_top_center_counter(int arg)
 {
     int r;
@@ -3401,8 +3401,8 @@ void mg_draw_top_center_counter(int arg)
 
 namespace MgDrawNumberExterns {
 extern "C" {
-extern OamAttr* s_mg_digit_sprites[];
-extern void mg_render_sprite_on_no_mtx(OamAttr* glyph, int x, int a2, int a3, int a4);
+extern OamEntry* s_mg_digit_sprites[];
+extern void mg_render_sprite_on_no_mtx(OamEntry* glyph, int x, int a2, int a3, int a4);
 
 void mg_draw_number(int x, int a1, int val, int a3, int a4, int mode, int fb)
 {
@@ -3511,8 +3511,8 @@ void mg_draw_number(int x, int a1, int val, int a3, int a4, int mode, int fb)
 #pragma opt_propagation off
 namespace MgDrawNumberRotatedExterns {
 extern "C" {
-extern void mg_render_sprite_on_mtx(void* a0, int a1, int a2, int a3, int a4, Matrix2x2* a5);
-extern OamAttr* s_mg_digit_sprites[];
+extern void mg_render_sprite_on_mtx(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
+extern OamEntry* s_mg_digit_sprites[];
 
 static inline int FX_Mul(int v1, int v2)
 {
@@ -3520,7 +3520,7 @@ static inline int FX_Mul(int v1, int v2)
     return ((t + MG_FX_ROUND) >> 12);
 }
 
-static inline void MTX_Rot22(Matrix2x2* p, int sinVal, int cosVal)
+static inline void MTX_Rot22(Mat2x2* p, int sinVal, int cosVal)
 {
     p->m00 = cosVal;
     p->m01 = sinVal;
@@ -3530,7 +3530,7 @@ static inline void MTX_Rot22(Matrix2x2* p, int sinVal, int cosVal)
 
 void mg_draw_number_rotated(int x, int y, int value, int a3, int a4, int scale, u16 angle)
 {
-    Matrix2x2 m;
+    Mat2x2 m;
     int idx;
     int te, hu, th;
 
@@ -3574,8 +3574,8 @@ void mg_draw_number_rotated(int x, int y, int value, int a3, int a4, int scale, 
 
 namespace MgDrawBigNumberExterns {
 extern "C" {
-extern OamAttr* s_mg_digit_sprites[];
-extern void mg_render_sprite_on_no_mtx(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern OamEntry* s_mg_digit_sprites[];
+extern void mg_render_sprite_on_no_mtx(OamEntry* a0, int a1, int a2, int a3, int a4);
 
 void mg_draw_big_number(int a1, int a2, int num, int a4, int a5, int sel, int idx)
 {
@@ -3617,12 +3617,12 @@ void mg_draw_big_number(int a1, int a2, int num, int a4, int a5, int sel, int id
 namespace MgDrawStockCounterExterns {
 extern "C" {
 extern int get_game_language(void);
-extern void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
+extern void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
 
 void mg_draw_stock_counter(int count, int as_icons)
 {
-    OamAttr** table = s_mg_sprite_tables[get_game_language()];
-    OamAttr* sb = table[0];
+    OamEntry** table = s_mg_sprite_tables[get_game_language()];
+    OamEntry* sb = table[0];
     int b = MG_STOCK_ICON_X;
     if (as_icons != 1) {
         draw_oam_sprite(sb, b, b, 0);

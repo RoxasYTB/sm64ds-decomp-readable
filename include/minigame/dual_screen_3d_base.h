@@ -14,7 +14,7 @@ struct dScMgD3DBase_c : dScMgBase_c {
 
     void operator delete(void* ptr)
     {
-        Memory::deallocate(ptr, GAME_HEAP_PTR);
+        Memory::deallocate(ptr, g_game_heap);
     }
 
     virtual bool before_init_resources();
@@ -38,7 +38,7 @@ struct dScMgD3DBase_c : dScMgBase_c {
 
     u8 pad_4666[0x6];
 
-    MgCamera m_cameras[2];
+    MinigameCamera m_cameras[2];
     dPa_c m_particle;
 
     s32 m_unused_tail_word;

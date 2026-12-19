@@ -7,17 +7,17 @@ u8 is_area_showing(int areaId);
 
 extern s8 g_next_sublevel;
 extern u8 g_level_entry_band;
-extern ModelFile g_c2_hari_short_model_file;
+extern ModelFileRef g_c2_hari_short_model_file;
 enum DaObjClockCAssetId {
     ASSET_C2_HARI_LONG_BMD = 0x05b1,
     ASSET_C2_HARI_SHORT_BMD = 0x05b2
 };
 
-extern ModelFile g_c2_hari_long_model_file;
+extern ModelFileRef g_c2_hari_long_model_file;
 
 extern const s16 s_clock_hand_speeds[2] = { 0xfe80, 0xffe0 };
 
-extern SharedFilePtr* const s_clock_hand_model_files[2] = {
+extern SharedFileRef* const s_clock_hand_model_files[2] = {
     &g_c2_hari_long_model_file,
     &g_c2_hari_short_model_file,
 };
@@ -119,8 +119,8 @@ void daObjClock_c::update_model_transform()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_c2_hari_long_model_file(ASSET_C2_HARI_LONG_BMD);
-ModelFile g_c2_hari_short_model_file(ASSET_C2_HARI_SHORT_BMD);
+ModelFileRef g_c2_hari_long_model_file(ASSET_C2_HARI_LONG_BMD);
+ModelFileRef g_c2_hari_short_model_file(ASSET_C2_HARI_SHORT_BMD);
 
 extern "C" {
 u32 s_clock_bss_tail[1];

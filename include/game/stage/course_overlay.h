@@ -7,20 +7,20 @@ struct CLPSBlock;
 struct LVLOverlay {
 #ifdef __cplusplus
 
-    struct ObjTable {
+    struct CourseObjectList {
         u16 count;
         u8 pad_002[2];
         void* entries;
     };
 
-    struct ObjSubTable {
+    struct CourseObjectSubList {
         u8 category_and_star;
         u8 count;
         u8 pad_002[2];
         void* entries;
     };
 
-    struct ExitEntry {
+    struct CourseExitEntry {
         s16 x;
         s16 y;
         s16 z;
@@ -29,7 +29,7 @@ struct LVLOverlay {
         u8 param[4];
     };
 
-    struct DoorEntry {
+    struct CourseDoorEntry {
         s16 x;
         s16 y;
         s16 z;
@@ -38,61 +38,61 @@ struct LVLOverlay {
         u16 type;
     };
 
-    struct TeleportSourceEntry {
+    struct WarpSource {
         s16 x;
         s16 y;
         s16 z;
         u16 param;
     };
 
-    struct StandardEntry {
+    struct CourseObject {
         u16 raw;
         s16 x;
         s16 y;
         s16 z;
-        Vector3s rot;
+        ShortVec3 rot;
         u16 param;
 #ifdef __cplusplus
         void set_entrance_objs(int count);
 #endif
     };
 
-    struct SimpleEntry {
+    struct CourseSimpleObject {
         u16 raw;
         s16 x;
         s16 y;
         s16 z;
     };
 
-    struct Area {
-        ObjTable* obj_table;
+    struct CourseArea {
+        CourseObjectList* obj_table;
         void* bta;
         s8 minimap_id;
         u8 pad_009[3];
     };
 
     CLPSBlock* clps;
-    ObjTable* obj_table;
+    CourseObjectList* obj_table;
     u16 model_file_id;
     u16 kcl_file_id;
     u16 minimap_tiles_file;
     u16 minimap_palette_file;
-    Area* areas;
+    CourseArea* areas;
     u8 area_count;
 #endif
 };
 
 #ifdef __cplusplus
 
-typedef char LVLOverlayObjTableSizeMustBe0x8[sizeof(LVLOverlay::ObjTable) == 0x8 ? 1 : -1];
-typedef char LVLOverlayObjSubTableSizeMustBe0x8[sizeof(LVLOverlay::ObjSubTable) == 0x8 ? 1 : -1];
-typedef char LVLOverlayExitEntrySizeMustBe0xe[sizeof(LVLOverlay::ExitEntry) == 0xe ? 1 : -1];
-typedef char LVLOverlayDoorEntrySizeMustBe0xc[sizeof(LVLOverlay::DoorEntry) == 0xc ? 1 : -1];
-typedef char LVLOverlayAreaSizeMustBe0xc[sizeof(LVLOverlay::Area) == 0xc ? 1 : -1];
+typedef char LVLOverlayObjTableSizeMustBe0x8[sizeof(LVLOverlay::CourseObjectList) == 0x8 ? 1 : -1];
+typedef char LVLOverlayObjSubTableSizeMustBe0x8[sizeof(LVLOverlay::CourseObjectSubList) == 0x8 ? 1 : -1];
+typedef char LVLOverlayExitEntrySizeMustBe0xe[sizeof(LVLOverlay::CourseExitEntry) == 0xe ? 1 : -1];
+typedef char LVLOverlayDoorEntrySizeMustBe0xc[sizeof(LVLOverlay::CourseDoorEntry) == 0xc ? 1 : -1];
+typedef char LVLOverlayAreaSizeMustBe0xc[sizeof(LVLOverlay::CourseArea) == 0xc ? 1 : -1];
 typedef char
-        LVLOverlayTeleportSourceEntrySizeMustBe0x8[sizeof(LVLOverlay::TeleportSourceEntry) == 0x8 ? 1 : -1];
-typedef char LVLOverlayStandardEntrySizeMustBe0x10[sizeof(LVLOverlay::StandardEntry) == 0x10 ? 1 : -1];
-typedef char LVLOverlaySimpleEntrySizeMustBe0x8[sizeof(LVLOverlay::SimpleEntry) == 0x8 ? 1 : -1];
+        LVLOverlayTeleportSourceEntrySizeMustBe0x8[sizeof(LVLOverlay::WarpSource) == 0x8 ? 1 : -1];
+typedef char LVLOverlayStandardEntrySizeMustBe0x10[sizeof(LVLOverlay::CourseObject) == 0x10 ? 1 : -1];
+typedef char LVLOverlaySimpleEntrySizeMustBe0x8[sizeof(LVLOverlay::CourseSimpleObject) == 0x8 ? 1 : -1];
 #endif
 
 #endif

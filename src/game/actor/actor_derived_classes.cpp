@@ -13,7 +13,7 @@ static inline int OS_DisableIrq(void)
 
 #include "boot/fatal_halt.h"
 
-void FatalSpin::spin_on_crash_screen()
+void FatalHaltLoop::spin_on_crash_screen()
 {
     (void)OS_DisableIrq();
     for (;;)

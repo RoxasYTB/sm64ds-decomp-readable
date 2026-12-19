@@ -7,7 +7,7 @@
 struct daSlide_Box_c : dBgActor_c {
     dActor_c* m_ship;
     dBgCh_Actr m_with_mesh_clsn;
-    Vector3 m_base_pos;
+    FxVec3 m_base_pos;
     fx32 m_horz_pos;
     u32 m_sound_id;
     u8 m_state;

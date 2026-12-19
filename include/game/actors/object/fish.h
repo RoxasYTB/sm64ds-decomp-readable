@@ -40,7 +40,7 @@ struct daFish_c : dActor_c {
     void state_turn_about();
     void state_wander();
     void state_flee();
-    void StateIdle();
+    void run_idle();
     void state_wait_school_gone();
     int state_wait_player_away();
     void state_wait_for_player();

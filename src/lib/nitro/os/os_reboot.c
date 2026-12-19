@@ -58,7 +58,7 @@ _wait_release:
     bx ip
 }
 
-void OSReadROMArea(u32 src, void* dst, int len)
+void read_rom_area(u32 src, void* dst, int len)
 {
     vu8* const reg_card_mastercnt = (vu8*)(HW_REG_BASE + BOOT_CARD_MASTERCNT_OFS);
     vu8* const reg_card_cmd = (vu8*)(HW_REG_BASE + BOOT_CARD_CMD_OFS);

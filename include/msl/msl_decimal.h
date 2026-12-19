@@ -1,7 +1,7 @@
 #ifndef DECIMAL_H
 #define DECIMAL_H
 
-typedef struct Decimal {
+typedef struct DecimalDigits {
     unsigned char sign;
     char unused;
     short exp;
@@ -10,7 +10,7 @@ typedef struct Decimal {
         unsigned char text[32];
         unsigned char unused;
     } sig;
-} Decimal;
+} DecimalDigits;
 
 typedef struct decform {
     char style;

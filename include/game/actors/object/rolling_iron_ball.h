@@ -23,12 +23,12 @@ struct daIbl_c : dEnemyBase_c {
     dExtSimpleModel_c m_model;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
     dCcAc_c md_cc_ac_c;
 
     daIbl_c* m_dispenser;
 
-    Vector3 m_draw_scale;
+    FxVec3 m_draw_scale;
     u8 pad_3b8[0x2];
 
     s16 m_heading_to_node;
@@ -50,10 +50,10 @@ struct daIbl_c : dEnemyBase_c {
     s32 m_num_path_nodes;
     s32 m_path_node_index;
 
-    Vector3 m_prev_node_pos;
+    FxVec3 m_prev_node_pos;
 
-    Vector3 m_next_node_pos;
-    PathPtr m_path_ptr;
+    FxVec3 m_next_node_pos;
+    PathRef m_path_ptr;
 
     virtual ~daIbl_c();
 

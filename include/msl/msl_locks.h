@@ -3,7 +3,7 @@
 
 #include "nitro/os/os_threads.h"
 
-enum critical_regions {
+enum MslLockRegion {
     atexit_funcs_access = 0,
     malloc_pool_access = 1,
     stdin_access = 2,

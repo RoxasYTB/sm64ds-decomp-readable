@@ -51,7 +51,7 @@ enum DaJangoCAssetId {
 #define JANGO_BLEND_FRAMES 4
 
 #define JANGO_POS_SHIFT 3
-extern "C" int AngleDiff(int a, int b);
+extern "C" int angle_delta(int a, int b);
 #include "engine/path/path_cursor.h"
 #include "engine/file/shared_file_ref.h"
 #include "engine/save/save_file_decls.h"
@@ -87,10 +87,10 @@ struct JangoSwoopRec {
     }
 };
 
-extern ModelFile g_jango_model_file;
-extern AnimFile g_jango_attack_animation_file;
-extern AnimFile g_jango_damage_animation_file;
-extern AnimFile g_jango_fly_animation_file;
+extern ModelFileRef g_jango_model_file;
+extern AnimationFileRef g_jango_attack_animation_file;
+extern AnimationFileRef g_jango_damage_animation_file;
+extern AnimationFileRef g_jango_fly_animation_file;
 extern jango_pmf s_fly_path_state[2];
 extern jango_pmf s_circle_state[2];
 extern jango_pmf s_hurt_state[2];
@@ -105,10 +105,10 @@ enum Bool {
 struct BCAFile;
 
 extern signed char g_current_sublevel;
-void play_bank3_sound_at_position(unsigned int, const Vector3*);
-extern ModelFile g_mario_cap_model_file;
-extern ModelFile g_luigi_cap_model_file;
-extern ModelFile g_wario_cap_model_file;
+void play_bank3_sound_at_position(unsigned int, const FxVec3*);
+extern ModelFileRef g_mario_cap_model_file;
+extern ModelFileRef g_luigi_cap_model_file;
+extern ModelFileRef g_wario_cap_model_file;
 extern daPly_c* g_players[];
 
 enum {
@@ -183,7 +183,7 @@ int daJango_c::init_resources()
         m_carried_item = CARRIES_STAR;
     }
 
-    PathPtr path1;
+    PathRef path1;
     path1.from_id(mPathId);
     m_path_node_count = JANGO_NUM_PATH_NODES;
     m_terminal_velocity = -FX32_CONST(30);
@@ -194,7 +194,7 @@ int daJango_c::init_resources()
     md_cc_ac_c2.init(this, FX32_CONST(60), FX32_CONST(160), DCC_ENEMY, 0);
     m_with_mesh_clsn.init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
 
-    PathPtr path2;
+    PathRef path2;
     path2.from_id(mPathId);
     path2.get_node(m_path_node_pos, m_path_node_index);
     m_blend_anm_model.speed = FX32_ONE;
@@ -220,7 +220,7 @@ int daJango_c::init_resources()
     } else {
         pl = g_players[0];
 
-        if (pl != 0 && pl->param1 != PLAYER_CHAR_YOSHI && SaveData::has_player_lost_cap() != 0) {
+        if (pl != 0 && pl->param1 != PLAYER_CHAR_YOSHI && SaveImage::has_player_lost_cap() != 0) {
             {
                 unsigned int hat = pl->m_character;
                 int area = m_area_id;
@@ -312,9 +312,9 @@ int daJango_c::behavior()
     }
 
     md_cc_ac_c1.clear();
-    md_cc_ac_c1.Update();
+    md_cc_ac_c1.refresh_frame();
     md_cc_ac_c2.clear();
-    md_cc_ac_c2.Update();
+    md_cc_ac_c2.refresh_frame();
 
     return 1;
 }
@@ -342,7 +342,7 @@ int daJango_c::cleanup_resources()
 
 void daJango_c::update_model_and_shadow()
 {
-    Vector3 v;
+    FxVec3 v;
     dActor_c* actor;
 
     vec3_asr(&v, &m_pos, JANGO_POS_SHIFT);
@@ -400,8 +400,8 @@ int daJango_c::change_state(void* p)
 
 int daJango_c::enter_fly_path_state()
 {
-    Vector3 in;
-    Vector3 out;
+    FxVec3 in;
+    FxVec3 out;
 
     m_speed.x = 0;
     m_speed.y = 0;
@@ -430,12 +430,12 @@ int daJango_c::enter_fly_path_state()
 
 int daJango_c::update_fly_path_state()
 {
-    PathPtr path;
+    PathRef path;
     int zero[6];
-    Vector3 node;
-    Vector3 node2;
-    Vector3 diff;
-    Vector3 scaled;
+    FxVec3 node;
+    FxVec3 node2;
+    FxVec3 diff;
+    FxVec3 scaled;
     int len;
     s32 idx;
 
@@ -486,12 +486,12 @@ int daJango_c::update_fly_path_state()
         zero[1] = 0;
         zero[2] = FX32_CONST(20);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
-        MTX_MultVec43((Vector3*)zero, &g_scratch_mtx, &m_speed);
+        MTX_MultVec43((FxVec3*)zero, &g_scratch_mtx, &m_speed);
         change_state(s_circle_state);
         return 1;
     }
 
-    if (AngleDiff(vec3_horz_angle(&m_pos, &node), m_angle.y) < DEG(45)) {
+    if (angle_delta(vec3_horz_angle(&m_pos, &node), m_angle.y) < DEG(45)) {
         int s;
         zero[1] = m_pos.y;
         s = FX_Div(FX32_CONST(20), len);
@@ -536,8 +536,8 @@ int daJango_c::update_circle_state()
     s16 ang_v;
     s16 ang_d;
     daPly_c* player;
-    Vector3 ppos;
-    Vector3 node;
+    FxVec3 ppos;
+    FxVec3 node;
     int thr;
     s8 stage;
     int* pp;
@@ -563,10 +563,10 @@ int daJango_c::update_circle_state()
 
     if (m_carried_item == CARRIES_NO_STAR && m_held_actor_id == 0) {
         ang_v = vec3_vert_angle(&m_pos, &m_spawn_pos);
-        ang_d = (s16)(AngleDiff(m_target_angle_y, m_prev_angle.y) / JANGO_BANK_DIV);
+        ang_d = (s16)(angle_delta(m_target_angle_y, m_prev_angle.y) / JANGO_BANK_DIV);
     } else {
         ang_v = vec3_vert_angle(&m_pos, &m_path_node_pos);
-        ang_d = (s16)(AngleDiff(m_target_angle_y, m_prev_angle.y) / JANGO_BANK_DIV);
+        ang_d = (s16)(angle_delta(m_target_angle_y, m_prev_angle.y) / JANGO_BANK_DIV);
     }
 
     if (g_current_sublevel == SUBLEVEL_DESERT_LAND) {
@@ -583,7 +583,7 @@ int daJango_c::update_circle_state()
     }
 
     if (m_held_actor_id == 0 && m_carried_item == CARRIES_NO_STAR) {
-        if (SaveData::has_player_lost_cap() == 0) {
+        if (SaveImage::has_player_lost_cap() == 0) {
             player = closest_player();
             if (player != 0) {
                 pp = &player->m_pos.x;
@@ -652,10 +652,10 @@ int daJango_c::update_circle_state()
     update_circle_velocity();
 
     if (m_state_timer == 0 && m_leave_delay == 0) {
-        PathPtr path;
+        PathRef path;
         path.from_id(mPathId);
         path.get_node(node, m_path_node_index);
-        if (AngleDiff(vec3_horz_angle(&m_pos, &node), m_angle.y) < DEG(45)) {
+        if (angle_delta(vec3_horz_angle(&m_pos, &node), m_angle.y) < DEG(45)) {
             change_state(&s_fly_path_state);
         }
     }
@@ -686,7 +686,7 @@ int daJango_c::enter_swoop_state()
 
 int daJango_c::update_swoop_state()
 {
-    Vector3 v;
+    FxVec3 v;
     s16 pitch;
     daPly_c* player;
     int tx, ty, tz;
@@ -712,12 +712,12 @@ int daJango_c::update_swoop_state()
         }
         tz = t.z;
         ty = t.y;
-        Vector3 hv;
+        FxVec3 hv;
         hv.x = tx;
         hv.y = ty;
         hv.z = tz;
         m_target_angle_y = vec3_horz_angle(&m_pos, &hv);
-        Vector3 vv;
+        FxVec3 vv;
         vv.x = tx;
         vv.y = ty;
         vv.z = tz;
@@ -773,7 +773,7 @@ int daJango_c::enter_hurt_state()
         m_timer = JANGO_ENTER_HURT_STATE_TIMER_FRAMES;
     }
     play_bank3_sound_at_position(SND_AT_HURT_ENTER, &m_cam_space_pos);
-    Particle::System::new_simple(PARTICLE_AT_HURT_ENTER, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PARTICLE_AT_HURT_ENTER, m_pos.x, m_pos.y, m_pos.z);
     m_speed.x = 0;
     m_speed.y = 0;
     m_speed.z = 0;
@@ -825,7 +825,7 @@ int daJango_c::handle_cylinder_hit()
 {
     daPly_c* pl;
     dActor_c* sp;
-    Vector3 pos;
+    FxVec3 pos;
     unsigned int flag;
     int fl;
     int id;
@@ -880,10 +880,10 @@ int daJango_c::handle_cylinder_hit()
         if (hc != newchar) {
             pl->set_new_hat_character(hc, 0, 0);
         } else {
-            r = SaveData::has_player_lost_cap();
+            r = SaveImage::has_player_lost_cap();
             if (r != 0)
                 return r;
-            SaveData::player_lose_cap();
+            SaveImage::player_lose_cap();
         }
         {
             int area = m_area_id;
@@ -917,9 +917,9 @@ int daJango_c::handle_cylinder_hit()
 int daJango_c::change_target()
 {
     daPly_c* player;
-    Vector3 node;
-    Vector3 best;
-    Vector3 ppos;
+    FxVec3 node;
+    FxVec3 best;
+    FxVec3 ppos;
     int i;
     int best_idx;
     int best_dist;
@@ -930,7 +930,7 @@ int daJango_c::change_target()
         return 0;
 
     player = closest_player();
-    PathPtr path;
+    PathRef path;
     path.from_id(mPathId);
 
     best_idx = 0;
@@ -973,7 +973,7 @@ int daJango_c::change_target()
 
 void daJango_c::update_circle_velocity()
 {
-    Vector3 v[2];
+    FxVec3 v[2];
     v[0].z = 0;
     v[0].x = 0;
     v[0].y = 0;
@@ -995,10 +995,10 @@ void daJango_c::update_circle_velocity()
     MTX_MultVec43(&v[0], &g_scratch_mtx, &m_speed);
 }
 
-ModelFile g_jango_model_file(ASSET_JANGO_BMD);
-AnimFile g_jango_attack_animation_file(ASSET_JANGO_ATTACK_BCA);
-AnimFile g_jango_damage_animation_file(ASSET_JANGO_DAMAGE_BCA);
-AnimFile g_jango_fly_animation_file(ASSET_JANGO_FLY_BCA);
+ModelFileRef g_jango_model_file(ASSET_JANGO_BMD);
+AnimationFileRef g_jango_attack_animation_file(ASSET_JANGO_ATTACK_BCA);
+AnimationFileRef g_jango_damage_animation_file(ASSET_JANGO_DAMAGE_BCA);
+AnimationFileRef g_jango_fly_animation_file(ASSET_JANGO_FLY_BCA);
 
 jango_pmf s_fly_path_state[2] = {
     &daJango_c::enter_fly_path_state,

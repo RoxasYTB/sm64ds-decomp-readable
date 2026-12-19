@@ -4,7 +4,7 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/util/menu_math.h"
 
-void model_build_matrix(Ov007Model* model, Matrix4x3* other)
+void model_build_matrix(MenuModel* model, Mat4x3* other)
 {
     MTX_Identity43_(&model->matrix);
     math_rotate_zyx(&model->matrix, model->rot_x, model->rot_y, model->rot_z);

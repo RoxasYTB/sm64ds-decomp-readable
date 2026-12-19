@@ -6,9 +6,9 @@
 #define ISD_LOCK_FLAG_FIQ  2
 #define ISD_LOCK_FLAG_TOOK 0x20
 
-namespace IRQ {
-void SetFIQState(bool);
-void SetIRQState(bool);
+namespace InterruptState {
+void set_fiq_enabled(bool);
+void set_irq_enabled(bool);
 }
 
 extern "C" {
@@ -40,8 +40,8 @@ int Isd_TryLockCartridge(int* out)
         }
         *out = f;
     } else {
-        ((void (*)(int))IRQ::SetFIQState)(fiq);
-        ((void (*)(int))IRQ::SetIRQState)(irq);
+        ((void (*)(int))InterruptState::set_fiq_enabled)(fiq);
+        ((void (*)(int))InterruptState::set_irq_enabled)(irq);
         *out = 0;
     }
     return locked;

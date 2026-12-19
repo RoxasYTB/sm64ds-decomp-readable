@@ -5,13 +5,13 @@
 
 struct cMgSmartball_ball_c : cMgSmartball_object_c {
     virtual void save_snapshot();
-    virtual void Update();
+    virtual void refresh_frame();
     virtual void restore_initial();
-    cMgSmartball_ball_c(dScMgSmartball_c* manager, int index, Vector2 pos);
+    cMgSmartball_ball_c(dScMgSmartball_c* manager, int index, FxVec2 pos);
     ~cMgSmartball_ball_c()
     { }
 
-    void play_hit_sound(int a1, Vector2* vel);
+    void play_hit_sound(int a1, FxVec2* vel);
     void freeze();
     int has_hit();
     int is_out();
@@ -19,16 +19,16 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
     int is_finished();
     void burst();
     void put_in_play();
-    int HitWing(Vector2* src);
-    int hit_switches(Vector2* arg);
-    int hit_pakkuns(Vector2* arg);
-    int hit_dokans(Vector2* arg);
-    int hit_propellers(Vector2* pos);
-    int hit_kinokos(Vector2* pos);
-    int check_exits(Vector2* pos);
-    int at_spring(Vector2* pos);
-    int on_slope(Vector2* pos);
-    int needs_respawn(Vector2* pos);
+    int strike_wing(FxVec2* src);
+    int hit_switches(FxVec2* arg);
+    int hit_pakkuns(FxVec2* arg);
+    int hit_dokans(FxVec2* arg);
+    int hit_propellers(FxVec2* pos);
+    int hit_kinokos(FxVec2* pos);
+    int check_exits(FxVec2* pos);
+    int at_spring(FxVec2* pos);
+    int on_slope(FxVec2* pos);
+    int needs_respawn(FxVec2* pos);
     void queue_behind();
     void update_physics();
     void draw_marker();
@@ -72,7 +72,7 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
     u8 m_is_frozen;
 
     u8 pad_111[0x3];
-    Vector2 m_last_pos;
+    FxVec2 m_last_pos;
 
     s32 m_stuck_frames;
 

@@ -74,12 +74,12 @@ int MTX_Inverse43(const MtxFx43* src, MtxFx43* dst)
 
 typedef long long s64;
 
-void MTX_Concat43(const Matrix4x3* A, const Matrix4x3* B, Matrix4x3* dst)
+void MTX_Concat43(const Mat4x3* A, const Mat4x3* B, Mat4x3* dst)
 {
-    Matrix4x3 tmp;
+    Mat4x3 tmp;
     int a0, a1, a2;
     int b0, b1, b2;
-    Matrix4x3* d = dst;
+    Mat4x3* d = dst;
 
     if (dst == B)
         d = &tmp;
@@ -144,7 +144,7 @@ void MTX_MultVec43(const VecFx32* vec, const MtxFx43* m, VecFx32* dst)
     dst->z += m->m[3][2];
 }
 
-asm void MTX_Identity43_(Matrix4x3 *m)
+asm void MTX_Identity43_(Mat4x3 *m)
 {
     mov r2, #0x1000
     mov r3, #0
@@ -159,7 +159,7 @@ asm void MTX_Identity43_(Matrix4x3 *m)
 }
 
 #pragma thumb on
-asm void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz) {
+asm void MTX_Scale43_(Mat4x3 *m, int sx, int sy, int sz) {
     stmia r0!, {r1}
     mov r1, #0
     str r3, [r0, #0x1c]
@@ -173,9 +173,9 @@ asm void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz) {
     bx lr
 }
 
-union Matrix4x3;
+union Mat4x3;
 
-asm void MTX_RotX43_(union Matrix4x3 *m, int s, int c) {
+asm void MTX_RotX43_(union Mat4x3 *m, int s, int c) {
     str r1, [r0, #0x14]
     neg r1, r1
     str r1, [r0, #0x1c]
@@ -193,9 +193,9 @@ asm void MTX_RotX43_(union Matrix4x3 *m, int s, int c) {
     bx lr
 }
 
-union Matrix4x3;
+union Mat4x3;
 
-asm void MTX_RotY43_(union Matrix4x3 *m, int s, int c) {
+asm void MTX_RotY43_(union Mat4x3 *m, int s, int c) {
     str r1, [r0, #0x18]
     mov r3, #0
     stmia r0!, {r2, r3}
@@ -211,9 +211,9 @@ asm void MTX_RotY43_(union Matrix4x3 *m, int s, int c) {
     bx lr
 }
 
-union Matrix4x3;
+union Mat4x3;
 
-asm void MTX_RotZ43_(union Matrix4x3 *m, int s, int c) {
+asm void MTX_RotZ43_(union Mat4x3 *m, int s, int c) {
     stmia r0!, {r2}
     mov r3, #0
     stmia r0!, {r1, r3}

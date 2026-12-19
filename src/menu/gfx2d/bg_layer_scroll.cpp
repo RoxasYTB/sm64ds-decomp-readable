@@ -2,7 +2,7 @@
 #include "nitro/mi/mi_memory_ops.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007BgLayer::scroll(int x, int y, u16 tile)
+void MenuBgLayer::scroll(int x, int y, u16 tile)
 {
     int ty;
     char* dst;

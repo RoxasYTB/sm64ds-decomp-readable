@@ -30,7 +30,7 @@ enum DaObjEwbIceCAssetId {
 struct CLPSBlock;
 
 struct EwbIceFileSlot {
-    SharedFilePtr* file;
+    SharedFileRef* file;
     u8 pad[8];
 };
 struct EwbIceClpsSlot {
@@ -46,12 +46,12 @@ struct DaObjEwbIceState {
 };
 typedef char DaObjEwbIceStateMustBe0x10[sizeof(DaObjEwbIceState) == 0x10 ? 1 : -1];
 
-extern ModelFile g_ewb_ice_a_model_file;
-extern ModelFile g_ewb_ice_b_model_file;
-extern ModelFile g_ewb_ice_c_model_file;
-extern ClsnFile g_ewb_ice_a_collision_file;
-extern ClsnFile g_ewb_ice_b_collision_file;
-extern ClsnFile g_ewb_ice_c_collision_file;
+extern ModelFileRef g_ewb_ice_a_model_file;
+extern ModelFileRef g_ewb_ice_b_model_file;
+extern ModelFileRef g_ewb_ice_c_model_file;
+extern CollisionFileRef g_ewb_ice_a_collision_file;
+extern CollisionFileRef g_ewb_ice_b_collision_file;
+extern CollisionFileRef g_ewb_ice_c_collision_file;
 
 extern DaObjEwbIceState s_ewb_ice_report_state;
 extern DaObjEwbIceState s_ewb_ice_sink_state;
@@ -72,7 +72,7 @@ enum {
     WOBBLE_AMP = 0x400,
     WOBBLE_STEP = 0x800,
     WOBBLE_APPROACH = 0x40000,
-    SPLASH_DROP = 0x12c000,
+    spl_ash_drop = 0x12c000,
     KILL_RISE = 0x32000,
     SURFACE_ABOVE_VOID = 0x96000,
     DEATH_BELOW_VOID = 0xc8000,
@@ -83,7 +83,7 @@ enum {
 };
 
 extern "C" { }
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 extern int g_level_min_y;
 
@@ -104,7 +104,7 @@ int daObjEwbIce_c::state_settled_update()
 
 int daObjEwbIce_c::state_settled_enter()
 {
-    Vector3 pos;
+    FxVec3 pos;
     int y;
 
     m_wobble_phase = 0;
@@ -116,9 +116,9 @@ int daObjEwbIce_c::state_settled_enter()
     y = m_pos.y;
     pos.y = y;
     pos.z = m_pos.z;
-    pos.y = y - SPLASH_DROP;
-    Particle::System::new_simple(PTCL_EWB_ICE_SETTLE_A, pos.x, pos.y, pos.z);
-    Particle::System::new_simple(PTCL_EWB_ICE_SETTLE_B, pos.x, pos.y, pos.z);
+    pos.y = y - spl_ash_drop;
+    ParticleFx::EffectSystem::new_simple(PTCL_EWB_ICE_SETTLE_A, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_EWB_ICE_SETTLE_B, pos.x, pos.y, pos.z);
     play_bank3_sound_at_position(NCS_SE_SCT_KID_STAGE_FALL, &m_cam_space_pos);
     return 1;
 }
@@ -234,17 +234,17 @@ int daObjEwbIce_c::set_state(DaObjEwbIceState* state)
 
 void daObjEwbIce_c::kill()
 {
-    Vector3 pos;
-    Vector3 dust;
+    FxVec3 pos;
+    FxVec3 dust;
 
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
     pos.y += KILL_RISE;
-    Particle::System::new_simple(PTCL_BG_ACTOR_BREAK, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BG_ACTOR_BREAK, pos.x, pos.y, pos.z);
     dust = pos;
     poof_dust_at(dust);
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
 }
 
 int daObjEwbIce_c::cleanup_resources()
@@ -318,8 +318,8 @@ int daObjEwbIce_c::init_resources()
         );
     }
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.set_stood_on_callback((::on_stood_upon)&on_stood_upon);
+    m_mesh_collider.enable_for(this);
 
     m_unused_word = 0;
     m_boss_id = 0;
@@ -346,7 +346,7 @@ void daObjEwbIce_c::on_stood_on(dActor_c* other)
 
 #pragma push
 #pragma long_calls on
-void daObjEwbIce_c::StoodOnCallback(dBgW* collider, daObjEwbIce_c* ice, dActor_c* other)
+void daObjEwbIce_c::on_stood_upon(dBgW* collider, daObjEwbIce_c* ice, dActor_c* other)
 {
     ice->on_stood_on(other);
 }
@@ -367,12 +367,12 @@ daObjEwbIce_c* da_obj_ewb_ice_c_class_init_ewb_ice_a(void)
     return new daObjEwbIce_c;
 }
 
-ModelFile g_ewb_ice_a_model_file(ASSET_EWB_ICE_A_BMD);
-ModelFile g_ewb_ice_b_model_file(ASSET_EWB_ICE_B_BMD);
-ModelFile g_ewb_ice_c_model_file(ASSET_EWB_ICE_C_BMD);
-ClsnFile g_ewb_ice_a_collision_file(ASSET_EWB_ICE_A_KCL);
-ClsnFile g_ewb_ice_b_collision_file(ASSET_EWB_ICE_B_KCL);
-ClsnFile g_ewb_ice_c_collision_file(ASSET_EWB_ICE_C_KCL);
+ModelFileRef g_ewb_ice_a_model_file(ASSET_EWB_ICE_A_BMD);
+ModelFileRef g_ewb_ice_b_model_file(ASSET_EWB_ICE_B_BMD);
+ModelFileRef g_ewb_ice_c_model_file(ASSET_EWB_ICE_C_BMD);
+CollisionFileRef g_ewb_ice_a_collision_file(ASSET_EWB_ICE_A_KCL);
+CollisionFileRef g_ewb_ice_b_collision_file(ASSET_EWB_ICE_B_KCL);
+CollisionFileRef g_ewb_ice_c_collision_file(ASSET_EWB_ICE_C_KCL);
 
 DaObjEwbIceState s_ewb_ice_report_state = {
     &daObjEwbIce_c::state_report_enter,

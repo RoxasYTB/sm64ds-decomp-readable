@@ -4,7 +4,7 @@
 #include "base_types.h"
 #include "nitro/fx/fx_types.h"
 
-typedef struct Ov007Follower {
+typedef struct MenuFollower {
     VecFx32* target;
     VecFx32 velocity;
     VecFx32 force;
@@ -12,34 +12,34 @@ typedef struct Ov007Follower {
     s16 inv_mass;
     u16 pad_1e;
     int flags;
-} Ov007Follower;
+} MenuFollower;
 
-typedef struct Ov007Link {
-    Ov007Follower* from;
-    Ov007Follower* to;
+typedef struct MenuLink {
+    MenuFollower* from;
+    MenuFollower* to;
     int length;
     VecFx32 dir;
-} Ov007Link;
+} MenuLink;
 
-typedef struct Ov007PointList {
-    Ov007Follower** items;
+typedef struct MenuPointList {
+    MenuFollower** items;
     int count;
-    Ov007Link** links;
+    MenuLink** links;
     int flags;
     int spring_mode;
-} Ov007PointList;
+} MenuPointList;
 
-typedef struct Ov007Grid {
+typedef struct MenuGrid {
     int columns;
     int rows;
-    Ov007PointList** row_lists;
-    Ov007PointList** column_lists;
-} Ov007Grid;
+    MenuPointList** row_lists;
+    MenuPointList** column_lists;
+} MenuGrid;
 
-typedef char Ov007FollowerSizeMustBe0x24[sizeof(Ov007Follower) == 0x24 ? 1 : -1];
-typedef char Ov007LinkSizeMustBe0x18[sizeof(Ov007Link) == 0x18 ? 1 : -1];
-typedef char Ov007PointListSizeMustBe0x14[sizeof(Ov007PointList) == 0x14 ? 1 : -1];
-typedef char Ov007GridSizeMustBe0x10[sizeof(Ov007Grid) == 0x10 ? 1 : -1];
+typedef char Ov007FollowerSizeMustBe0x24[sizeof(MenuFollower) == 0x24 ? 1 : -1];
+typedef char Ov007LinkSizeMustBe0x18[sizeof(MenuLink) == 0x18 ? 1 : -1];
+typedef char Ov007PointListSizeMustBe0x14[sizeof(MenuPointList) == 0x14 ? 1 : -1];
+typedef char Ov007GridSizeMustBe0x10[sizeof(MenuGrid) == 0x10 ? 1 : -1];
 
 #define SPRING_MODE_LENGTH 0
 #define SPRING_MODE_OFFSET 1

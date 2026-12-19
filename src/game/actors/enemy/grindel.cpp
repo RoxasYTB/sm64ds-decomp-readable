@@ -29,7 +29,7 @@ enum DaDkkCAssetId {
 #define STATE_LAND_PAUSE 6
 #define STATE_TURN 7
 
-extern DsnBaseFileTable s_donkaku_file_table;
+extern ThwompFileTable s_donkaku_file_table;
 
 daDkk_c* da_dkk_c_class_init()
 {
@@ -45,8 +45,8 @@ int daDkk_c::init_resources()
     } else {
         m_state = STATE_RISE;
         dBgCh_Lin ray;
-        Vector3 va;
-        Vector3 vb;
+        FxVec3 va;
+        FxVec3 vb;
         int x = m_pos.x;
         vb.x = x;
         int y = m_pos.y;
@@ -59,8 +59,8 @@ int daDkk_c::init_resources()
         vb.y = y + FX32_CONST(2000);
         ray.set_obj_and_line(va, vb, this);
         if (ray.detect_clsn()) {
-            Vector3 p1 = ray.get_clsn_pos();
-            Vector3 p2 = ray.get_clsn_pos();
+            FxVec3 p1 = ray.get_clsn_pos();
+            FxVec3 p2 = ray.get_clsn_pos();
             m_rise_y = p2.y - FX32_CONST(400);
         }
     }
@@ -105,7 +105,7 @@ int daDkk_c::behavior()
 
 void daDkk_c::state_fall()
 {
-    Vector3 v[2];
+    FxVec3 v[2];
     update_pos(0);
     if (m_speed.y >= 0)
         m_vert_accel = -FX32_CONST(4);
@@ -125,7 +125,7 @@ void daDkk_c::state_fall()
     v[0].y = m_pos.y;
     v[0].z = m_pos.z;
     v[0].y = v[0].y + FX32_CONST(60);
-    Particle::System::new_simple(PTCL_GRINDEL_LANDING, v[0].x, v[0].y, v[0].z);
+    ParticleFx::EffectSystem::new_simple(PTCL_GRINDEL_LANDING, v[0].x, v[0].y, v[0].z);
     play_bank3_sound_at(NCS_SE_SCT_DSN_FALL, &m_cam_space_pos);
 }
 
@@ -161,11 +161,11 @@ int daDkk_c::on_aimed_at_with_egg()
     return FX32_CONST(206);
 }
 
-ModelFile g_donkaku_model_file(ASSET_DONKAKU_BMD);
-ClsnFile g_donkaku_collision_file(ASSET_DONKAKU_KCL);
+ModelFileRef g_donkaku_model_file(ASSET_DONKAKU_BMD);
+CollisionFileRef g_donkaku_collision_file(ASSET_DONKAKU_KCL);
 
 extern CLPSBlock s_dkk_clps;
 
-DsnBaseFileTable s_donkaku_file_table = {
+ThwompFileTable s_donkaku_file_table = {
     &g_donkaku_model_file, &g_donkaku_collision_file, &s_dkk_clps, 0, 0x1a0000, 0x170000,
 };

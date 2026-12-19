@@ -44,17 +44,17 @@ enum DaBasabasaCAssetId {
 #define BASA_FLAP_FRAME_3 0x1b
 #define BASA_HIT_FLAGS 0x7eff0
 
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
-extern AnimFile g_basabasa_fly_animation_file;
-extern ModelFile g_basabasa_model_file;
-extern AnimFile g_basabasa_wait_animation_file;
-extern ModelFile g_basabasa_wait_model_file;
+extern AnimationFileRef g_basabasa_fly_animation_file;
+extern ModelFileRef g_basabasa_model_file;
+extern AnimationFileRef g_basabasa_wait_animation_file;
+extern ModelFileRef g_basabasa_wait_model_file;
 
-extern daBasabasa_c::State s_basabasa_chase_state;
-extern daBasabasa_c::State s_basabasa_return_state;
-extern daBasabasa_c::State s_perch_state;
-extern daBasabasa_c::State s_drop_state;
+extern daBasabasa_c::MachineState s_basabasa_chase_state;
+extern daBasabasa_c::MachineState s_basabasa_return_state;
+extern daBasabasa_c::MachineState s_perch_state;
+extern daBasabasa_c::MachineState s_drop_state;
 
 daBasabasa_c::~daBasabasa_c()
 { }
@@ -124,7 +124,7 @@ void daBasabasa_c::check_touch()
         return;
 
     if (bumped_underneath_by_player(*p) == 1 || p->is_on_shell() == 1 || p->m_is_metal == 1) {
-        Vector3 pos;
+        FxVec3 pos;
         small_poof_dust();
         kill_and_track_in_death_table();
         play_bank3_sound_at_position(NCS_SE_SCT_BAT_DOWN, &m_cam_space_pos);
@@ -136,13 +136,13 @@ void daBasabasa_c::check_touch()
     }
 
     if (jumped_on_by_player(md_cc_ac_c, *p) != 0) {
-        p->Bounce(FX32_CONST(40));
+        p->bounce_off(FX32_CONST(40));
         m_death_state = ENEMY_DEATH_STOMP;
         kill_by_attack(p, 0);
         play_bank3_sound_at_position(NCS_SE_SCT_BAT_DOWN, &m_cam_space_pos);
         return;
     }
-    Vector3 pos;
+    FxVec3 pos;
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
@@ -155,7 +155,7 @@ void daBasabasa_c::check_touch()
 
 int daBasabasa_c::execute_return()
 {
-    Vector3 v;
+    FxVec3 v;
     v.x = 0;
     v.y = 0;
     v.z = 0;
@@ -209,7 +209,7 @@ int daBasabasa_c::enter_return()
 
 int daBasabasa_c::execute_chase()
 {
-    Vector3 v;
+    FxVec3 v;
     v.x = 0;
     v.y = 0;
     v.z = 0;
@@ -263,7 +263,7 @@ int daBasabasa_c::enter_drop()
     m_is_flying = 0;
     m_anm_model2.speed = 0;
     m_anm_model2.set_anim((BCAFile*)g_basabasa_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
-    Vector3 vec(m_pos.x, m_pos.y + FX32_CONST(100), m_pos.z);
+    FxVec3 vec(m_pos.x, m_pos.y + FX32_CONST(100), m_pos.z);
     m_state_timer = BASA_DROP_TIME;
     if (m_pos.y == FX32_CONST(2200))
         m_state_timer = BASA_DROP_TIME_HIGH;
@@ -275,7 +275,7 @@ int daBasabasa_c::execute_perch()
 {
     daPly_c* p = closest_non_vanish_player();
     if (p) {
-        Vector3 v;
+        FxVec3 v;
         int* q = &p->m_pos.x;
         v.x = q[0];
         v.y = q[1];
@@ -297,7 +297,7 @@ int daBasabasa_c::enter_perch()
     return 1;
 }
 
-int daBasabasa_c::set_state(State* state)
+int daBasabasa_c::set_state(MachineState* state)
 {
     m_current_state = state;
     if (m_current_state->enter == 0)
@@ -307,7 +307,7 @@ int daBasabasa_c::set_state(State* state)
 
 void daBasabasa_c::update_model_transform()
 {
-    Vector3 v;
+    FxVec3 v;
     vec3_asr(&v, &m_pos, BASA_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -354,7 +354,7 @@ int daBasabasa_c::behavior()
         md_cc_ac_c.clear();
         if (m_eaten_by_yoshi != 0) {
             if (m_spit_out_timer == 0) {
-                md_cc_ac_c.Update();
+                md_cc_ac_c.refresh_frame();
             }
         }
         update_model_transform();
@@ -400,7 +400,7 @@ int daBasabasa_c::behavior()
     {
         daPly_c* p = closest_player();
         if (p != 0 && p->m_is_vanish == 0) {
-            md_cc_ac_c.Update();
+            md_cc_ac_c.refresh_frame();
         }
     }
     if (m_is_flying == 1) {
@@ -456,11 +456,11 @@ daBasabasa_c* da_basabasa_c_class_init()
     return new daBasabasa_c();
 }
 
-ModelFile g_basabasa_model_file(ASSET_BASABASA_BMD);
-ModelFile g_basabasa_wait_model_file(ASSET_BASABASA_WAIT_BMD);
-AnimFile g_basabasa_fly_animation_file(ASSET_BASABASA_FLY_BCA);
-AnimFile g_basabasa_wait_animation_file(ASSET_BASABASA_WAIT_BCA);
-daBasabasa_c::State s_perch_state = { &daBasabasa_c::enter_perch, &daBasabasa_c::execute_perch };
-daBasabasa_c::State s_drop_state = { &daBasabasa_c::enter_drop, &daBasabasa_c::execute_drop };
-daBasabasa_c::State s_basabasa_chase_state = { &daBasabasa_c::enter_chase, &daBasabasa_c::execute_chase };
-daBasabasa_c::State s_basabasa_return_state = { &daBasabasa_c::enter_return, &daBasabasa_c::execute_return };
+ModelFileRef g_basabasa_model_file(ASSET_BASABASA_BMD);
+ModelFileRef g_basabasa_wait_model_file(ASSET_BASABASA_WAIT_BMD);
+AnimationFileRef g_basabasa_fly_animation_file(ASSET_BASABASA_FLY_BCA);
+AnimationFileRef g_basabasa_wait_animation_file(ASSET_BASABASA_WAIT_BCA);
+daBasabasa_c::MachineState s_perch_state = { &daBasabasa_c::enter_perch, &daBasabasa_c::execute_perch };
+daBasabasa_c::MachineState s_drop_state = { &daBasabasa_c::enter_drop, &daBasabasa_c::execute_drop };
+daBasabasa_c::MachineState s_basabasa_chase_state = { &daBasabasa_c::enter_chase, &daBasabasa_c::execute_chase };
+daBasabasa_c::MachineState s_basabasa_return_state = { &daBasabasa_c::enter_return, &daBasabasa_c::execute_return };

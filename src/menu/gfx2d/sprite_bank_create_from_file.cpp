@@ -44,31 +44,31 @@ typedef char Ov007CellAnimHeaderSizeMustBe0xc[sizeof(Ov007CellAnimHeader) == 0xc
 typedef char Ov007CellAnimFrameSizeMustBe0x18[sizeof(Ov007CellAnimFrame) == 0x18 ? 1 : -1];
 typedef char Ov007OamRecordSizeMustBe0x14[sizeof(Ov007OamRecord) == 0x14 ? 1 : -1];
 
-Ov007SpriteBank* Ov007SpriteBank::create_from_file(int sprite_file)
+MenuSpriteBank* MenuSpriteBank::create_from_file(int sprite_file)
 {
-    Ov007SpriteBank* sprite_bank;
+    MenuSpriteBank* sprite_bank;
     u32 i;
     u32 cell_count;
     u32 anim_count;
     u32 oam_count;
     const char* alloc_name = 0;
     GXOamAttr attrs;
-    Ov007BinFile file;
+    MenuBinFile file;
     u32 j;
     u8* cursor;
 
     bin_file_index(&file, sprite_file);
     cell_count = ((Ov007CountedList*)file.block_data[0])->count;
     anim_count = ((Ov007CountedList*)file.block_data[3])->count;
-    sprite_bank = Ov007SpriteBank::create(cell_count, anim_count);
+    sprite_bank = MenuSpriteBank::create(cell_count, anim_count);
 
     cursor = &((Ov007CountedList*)file.block_data[0])->first_entry;
     for (i = 0; i < cell_count; i++) {
-        Ov007Cell* cell;
+        MenuCell* cell;
         oam_count = *cursor;
         cursor = cursor + OV007_CELL_COUNT_WORD_BYTES;
         cell = &sprite_bank->cells[i];
-        cell->oam = (Ov007CellEntry*)menu_mem_alloc(alloc_name, oam_count * sizeof(Ov007CellEntry));
+        cell->oam = (MenuCellEntry*)menu_mem_alloc(alloc_name, oam_count * sizeof(MenuCellEntry));
         cell->count = oam_count;
         for (j = 0; j < oam_count; j++) {
             s16 x;
@@ -133,7 +133,7 @@ Ov007SpriteBank* Ov007SpriteBank::create_from_file(int sprite_file)
 
     {
         u32 anim_index;
-        Ov007CellAnim* anim;
+        MenuCellAnim* anim;
         u32 frame_index;
         u32 frameCount;
         cursor = &((Ov007CountedList*)file.block_data[3])->first_entry;

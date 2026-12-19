@@ -22,7 +22,7 @@ enum DAObjWlPoleliftAssetId {
 #define MFLAG_OFF_SCREEN 0x8
 
 extern "C" {
-extern ModelFile g_wl_pole_lift_model_file;
+extern ModelFileRef g_wl_pole_lift_model_file;
 }
 
 extern "C" int s_wl_polelift_collider_offset[3] = { 0, 0x28000, 0 };
@@ -40,10 +40,10 @@ s32 daObjWlPolelift_c::init_resources()
 
     shadow.init_cuboid();
     path.from_id(param1 & OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK);
-    numNodes = path.NumNodes();
+    numNodes = path.count_points();
     move_speed = 1;
 
-    Vector3 offset;
+    FxVec3 offset;
     offset.x = s_wl_polelift_collider_offset[0];
     offset.y = s_wl_polelift_collider_offset[1];
     offset.z = s_wl_polelift_collider_offset[2];
@@ -61,12 +61,12 @@ s32 daObjWlPolelift_c::init_resources()
 
 s32 daObjWlPolelift_c::behavior()
 {
-    Vector3 node;
-    Vector3 prev_node;
-    Vector3 delta;
-    Vector3 ray_pos;
-    Vector3 step;
-    Vector3 clsn_offset;
+    FxVec3 node;
+    FxVec3 prev_node;
+    FxVec3 delta;
+    FxVec3 ray_pos;
+    FxVec3 step;
+    FxVec3 clsn_offset;
     int moved;
     int prev_node_idx;
     int speed;
@@ -105,7 +105,7 @@ s32 daObjWlPolelift_c::behavior()
         if (moved) {
             cur_node_idx += move_speed;
             if (cur_node_idx < 0) {
-                if (path.Loops()) {
+                if (path.is_looping()) {
                     cur_node_idx = numNodes - 1;
                 } else {
                     bounce_timer = OBJ_WL_POLELIFT_END_PAUSE_FRAMES;
@@ -114,7 +114,7 @@ s32 daObjWlPolelift_c::behavior()
                 }
             }
             if (cur_node_idx >= numNodes) {
-                if (path.Loops()) {
+                if (path.is_looping()) {
                     cur_node_idx = 0;
                 } else {
                     bounce_timer = OBJ_WL_POLELIFT_END_PAUSE_FRAMES;
@@ -141,7 +141,7 @@ s32 daObjWlPolelift_c::behavior()
         clsn_offset.y = s_wl_polelift_collider_offset[1];
         clsn_offset.z = s_wl_polelift_collider_offset[2];
         clsn.set_pos_relative_to_actor(clsn_offset);
-        clsn.Update();
+        clsn.refresh_frame();
         update_model_transform();
         update_shadow();
     }
@@ -182,7 +182,7 @@ void daObjWlPolelift_c::update_shadow()
     );
 }
 
-ModelFile g_wl_pole_lift_model_file(ASSET_WL_POLE_LIFT_BMD);
+ModelFileRef g_wl_pole_lift_model_file(ASSET_WL_POLE_LIFT_BMD);
 
 extern "C" SpawnInfo<daObjWlPolelift_c> g_profile_wl_polelift = {
     da_obj_wl_polelift_c_class_init, 89, 250, 0x00000000, 0x00000000, 0x00400000, 0x01000000, 0x01000000

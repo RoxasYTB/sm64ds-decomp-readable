@@ -1,8 +1,8 @@
 #include "nnsys/spl/spl_private.h"
 
-void SPLList_PushFront(SPLList* list, SPLNode* node)
+void spl_list_push_front(SplList* list, SplNode* node)
 {
-    SPLNode* old = list->head;
+    SplNode* old = list->head;
     if (old == 0) {
         list->head = node;
         node->prev = node->next = 0;
@@ -15,10 +15,10 @@ void SPLList_PushFront(SPLList* list, SPLNode* node)
     list->count++;
 }
 
-SPLNode* SPLList_PopFront(SPLList* list)
+SplNode* spl_list_pop_front(SplList* list)
 {
-    SPLNode* popped = 0;
-    SPLNode* head = list->head;
+    SplNode* popped = 0;
+    SplNode* head = list->head;
     if (head != 0) {
         popped = head;
         list->head = head->next;
@@ -30,7 +30,7 @@ SPLNode* SPLList_PopFront(SPLList* list)
     return popped;
 }
 
-SPLNode* SPLList_Erase(SPLList* l, SPLNode* n)
+SplNode* spl_list_erase(SplList* l, SplNode* n)
 {
     if (n->next == 0) {
         if (l->head == n)

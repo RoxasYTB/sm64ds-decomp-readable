@@ -2,7 +2,7 @@
 #include "menu/core/menu_display.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007Palette::load(int target, unsigned int row, int skip)
+void MenuPalette::load(int target, unsigned int row, int skip)
 {
     unsigned int offset = row << 5;
     unsigned int size = (color_count - skip) << 1;

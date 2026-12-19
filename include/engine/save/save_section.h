@@ -18,9 +18,9 @@
 #define SAVE_STAR_BITS          8
 #include "base_types.h"
 
-struct MinigameSaveData;
+struct MinigameSaveRecord;
 
-struct FileSaveData {
+struct SaveFileData {
     u32 magic8000;
 
     u32 flags1;
@@ -36,9 +36,9 @@ struct FileSaveData {
 
     u8 controller_mode;
 };
-typedef char FileSaveDataSizeMustBe0x44[sizeof(FileSaveData) == 0x44 ? 1 : -1];
+typedef char FileSaveDataSizeMustBe0x44[sizeof(SaveFileData) == 0x44 ? 1 : -1];
 
-enum FileSaveFlags2 {
+enum SaveFileFlagsHigh {
     FILE_FLAGS2_INTRO_DONE = 0x80
 };
 
@@ -60,7 +60,7 @@ enum FileSaveFlags2 {
 #define FILE_FLAGS1_QUESTION_SWITCH_PRESSED   0x80000000
 
 #ifdef __cplusplus
-struct MinigameSaveData {
+struct MinigameSaveRecord {
     u32 magic5000;
 
     u32 unlocked;
@@ -68,15 +68,15 @@ struct MinigameSaveData {
     u8 seen_hi;
     u8 pad_00d[0x2e4 - 0xd];
 };
-typedef char MinigameSaveDataSizeMustBe0x2e4[sizeof(MinigameSaveData) == 0x2e4 ? 1 : -1];
+typedef char MinigameSaveDataSizeMustBe0x2e4[sizeof(MinigameSaveRecord) == 0x2e4 ? 1 : -1];
 
-struct SaveBlock {
-    FileSaveData file;
-    MinigameSaveData mg;
+struct SaveSection {
+    SaveFileData file;
+    MinigameSaveRecord mg;
     u8 active_file;
 };
 
-extern SaveBlock g_save_block;
+extern SaveSection g_save_block;
 
 #endif
 

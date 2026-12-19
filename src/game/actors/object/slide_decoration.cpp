@@ -22,7 +22,7 @@ enum DAObjHsBillboardActorId {
 #define HS_BILLBOARD_Y_STAR 2
 #define HS_BILLBOARD_B_STAR 3
 
-extern SharedFilePtr* const s_hs_billboard_model_files[4];
+extern SharedFileRef* const s_hs_billboard_model_files[4];
 
 daObjHsBillboard_c* da_obj_hs_billboard_c_class_init_hs_moon()
 {
@@ -87,12 +87,12 @@ void daObjHsBillboard_c::update_model_transform()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_hs_moon_model_file(ASSET_HS_MOON_BMD);
-ModelFile g_hs_star_model_file(ASSET_HS_STAR_BMD);
-ModelFile g_hs_y_star_model_file(ASSET_HS_Y_STAR_BMD);
-ModelFile g_hs_b_star_model_file(ASSET_HS_B_STAR_BMD);
+ModelFileRef g_hs_moon_model_file(ASSET_HS_MOON_BMD);
+ModelFileRef g_hs_star_model_file(ASSET_HS_STAR_BMD);
+ModelFileRef g_hs_y_star_model_file(ASSET_HS_Y_STAR_BMD);
+ModelFileRef g_hs_b_star_model_file(ASSET_HS_B_STAR_BMD);
 
-extern SharedFilePtr* const s_hs_billboard_model_files[4] = {
+extern SharedFileRef* const s_hs_billboard_model_files[4] = {
     &g_hs_moon_model_file,
     &g_hs_star_model_file,
     &g_hs_y_star_model_file,

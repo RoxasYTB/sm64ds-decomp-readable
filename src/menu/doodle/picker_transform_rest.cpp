@@ -3,7 +3,7 @@
 #include "engine/math/matrix_2d.h"
 #include "menu/doodle/doodle.h"
 
-void picker_transform_rest(Ov007Picker* self, struct Matrix2x2* matrix)
+void picker_transform_rest(MenuPicker* self, struct Mat2x2* matrix)
 {
     int i;
     int j;

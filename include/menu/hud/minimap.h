@@ -33,11 +33,11 @@ struct dMap_c : dBase_c {
     s32 m_map_width;
     s32 m_map_center_offset;
 
-    Vector3 m_map_origin;
+    FxVec3 m_map_origin;
     s32 m_unused_map_word;
     s32 m_current_scale;
 
-    Vector3 m_map_center_world;
+    FxVec3 m_map_center_world;
 
     s32 m_arrow_matrix_a;
     s32 m_arrow_matrix_b;
@@ -65,10 +65,10 @@ struct dMap_c : dBase_c {
     virtual ~dMap_c();
 
     int behavior();
-    static void fix_thi_painting_room_pos(Vector3& v_);
+    static void fix_thi_painting_room_pos(FxVec3& v_);
     static void update_level_specific();
-    static void get_pos_on_minimap(Vector3*, Vector3*, fx32, short, Vector3*);
-    static void get_pos_from_minimap_pos(Vector3&, Vector3&, fx32, short, Vector3&);
+    static void get_pos_on_minimap(FxVec3*, FxVec3*, fx32, short, FxVec3*);
+    static void get_pos_from_minimap_pos(FxVec3&, FxVec3&, fx32, short, FxVec3&);
     int init_resources();
     int render();
     s32 cleanup_resources();

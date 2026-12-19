@@ -7,11 +7,11 @@ void terminate();
 }
 
 extern u8* ReadUnsignedVarInt(u8* p, int* out);
-extern int EH_IsTypeInSpecification(void* a, ExSpecification* spec);
-extern "C" u8* ReadSignedVarInt(u8* p, int* out);
+extern int EH_IsTypeInSpecification(void* a, EhExceptionSpec* spec);
+extern "C" u8* read_sleb128(u8* p, int* out);
 extern "C" int __throw_catch_compare(const u8* throwtype, const u8* catchtype, int* offset_result);
 
-extern unsigned char EH_NextAction(struct ActionWalk* c);
+extern unsigned char EH_NextAction(struct EhActionWalk* c);
 
 struct ExCatchBlock {
     int m_catch_type;
@@ -19,9 +19,9 @@ struct ExCatchBlock {
     int mCatchInfoRef;
 };
 
-u8* ThrowContext::FindHandler(struct ActionCursor* src, int* flag)
+u8* EhThrowContext::FindHandler(struct EhActionCursor* src, int* flag)
 {
-    struct ActionWalk buf;
+    struct EhActionWalk buf;
     int state;
 
     buf.iterator = src->iterator;
@@ -37,7 +37,7 @@ u8* ThrowContext::FindHandler(struct ActionCursor* src, int* flag)
                 u8* cur = buf.iterator.mAction;
                 catch_block.m_catch_type = cur[1] | (cur[2] << 8) | (cur[3] << 16) | (cur[4] << 24);
                 u8* p = ReadUnsignedVarInt(cur + 5, &catch_block.mPCOffset);
-                p = ReadSignedVarInt(p, &catch_block.mCatchInfoRef);
+                p = read_sleb128(p, &catch_block.mCatchInfoRef);
                 if (!__throw_catch_compare((u8*)this->mThrowType, (u8*)catch_block.m_catch_type, flag)) {
                     continue;
                 }
@@ -45,11 +45,11 @@ u8* ThrowContext::FindHandler(struct ActionCursor* src, int* flag)
             }
 
             case EH_ACTION_SPECIFICATION: {
-                ExSpecification spec;
+                EhExceptionSpec spec;
                 u8* cur = buf.iterator.mAction;
                 u8* p = ReadUnsignedVarInt(cur + 1, &spec.mSpecCount);
                 p = ReadUnsignedVarInt(p, &spec.mPCOffset);
-                p = ReadSignedVarInt(p, &spec.mCatchInfoRef);
+                p = read_sleb128(p, &spec.mCatchInfoRef);
                 spec.mSpecs = p;
                 if (EH_IsTypeInSpecification((void*)this->mThrowType, &spec) == 0) {
                     HandleUnexpected(&src->iterator, &spec, buf.iterator.mAction);

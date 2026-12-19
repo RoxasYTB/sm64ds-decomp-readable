@@ -1,9 +1,9 @@
 #include "base_types.h"
 #include "runtime/eh_throw_context.h"
 
-void ThrowContext::SetupCatchInfo(int off, int add)
+void EhThrowContext::SetupCatchInfo(int off, int add)
 {
-    CatchInfo* info = (CatchInfo*)(mFP + off);
+    EhCatchInfo* info = (EhCatchInfo*)(mFP + off);
     info->mLocation = mLocation;
     info->mTypeInfo = mThrowType;
     info->mDtor = mDtor;

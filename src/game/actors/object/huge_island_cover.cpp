@@ -13,8 +13,8 @@ enum DAObjTdFutaAssetId {
 
 struct KCLFile;
 
-extern ClsnFile g_td_obj_futa_collision_file;
-extern ModelFile g_td_obj_futa_model_file;
+extern CollisionFileRef g_td_obj_futa_collision_file;
+extern ModelFileRef g_td_obj_futa_model_file;
 extern CLPSBlock s_obj_td_futa_clps;
 
 daObjTdFuta_c* da_obj_td_futa_c_class_init()
@@ -56,8 +56,8 @@ s32 daObjTdFuta_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_td_obj_futa_model_file(ASSET_TD_OBJ_FUTA_BMD);
-ClsnFile g_td_obj_futa_collision_file(ASSET_TD_OBJ_FUTA_KCL);
+ModelFileRef g_td_obj_futa_model_file(ASSET_TD_OBJ_FUTA_BMD);
+CollisionFileRef g_td_obj_futa_collision_file(ASSET_TD_OBJ_FUTA_KCL);
 
 extern "C" SpawnInfo<daObjTdFuta_c> g_profile_td_futa = {
     da_obj_td_futa_c_class_init, 106, 268, 0x00000006, 0x00064000, 0x000fa000, 0x00c80000, 0x00640000

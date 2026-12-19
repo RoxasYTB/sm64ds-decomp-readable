@@ -5,7 +5,7 @@
 
 #define PAD_NUM_BUTTONS 12
 
-typedef struct Ov007Pad {
+typedef struct MenuPad {
     u16 keys;
     u16 prev_keys;
 
@@ -25,16 +25,16 @@ typedef struct Ov007Pad {
 #ifdef __cplusplus
     void clear();
     void clear_frame_counts();
-    static Ov007Pad* create(void);
-    void Update(u16* src);
+    static MenuPad* create(void);
+    void refresh_frame(u16* src);
 #endif
-} Ov007Pad;
+} MenuPad;
 
-static inline int pad_get_input_lock(const Ov007Pad* pad)
+static inline int pad_get_input_lock(const MenuPad* pad)
 {
     return pad->input_lock;
 }
 
-typedef char Ov007PadSizeMustBe0x70[sizeof(Ov007Pad) == 0x70 ? 1 : -1];
+typedef char Ov007PadSizeMustBe0x70[sizeof(MenuPad) == 0x70 ? 1 : -1];
 
 #endif

@@ -12,7 +12,7 @@ struct daObj1UpLogo_c : dActor_c {
     dExtAnmTexPat_c m_texture_sequence;
 
     s32 m_owner_unique_id;
-    Vector3 m_start_pos;
+    FxVec3 m_start_pos;
     s32 m_follow_offset_y;
 
     u16 m_delay;

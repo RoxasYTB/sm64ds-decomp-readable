@@ -174,7 +174,7 @@ typedef struct WMBssDesc {
     unsigned char pad_50[0xc0 - 0x50];
 } WMBssDesc;
 
-typedef char WMBssDesc_size_must_be_0xc0[sizeof(WMBssDesc) == 0xc0 ? 1 : -1];
+typedef char WMBssDescSizeMustBe0xc0[sizeof(WMBssDesc) == 0xc0 ? 1 : -1];
 
 typedef struct WMParentParam {
     unsigned short* userGameInfo;
@@ -194,7 +194,7 @@ typedef struct WMParentParam {
     unsigned short rsv2[5];
 } WMParentParam;
 
-typedef char WMParentParam_size_must_be_0x40[sizeof(WMParentParam) == 0x40 ? 1 : -1];
+typedef char WMParentParamSizeMustBe0x40[sizeof(WMParentParam) == 0x40 ? 1 : -1];
 
 typedef struct WMScanParam {
     WMBssDesc* scanBuf;
@@ -204,7 +204,7 @@ typedef struct WMScanParam {
     unsigned char pad_0e[0x20 - 0xe];
 } WMScanParam;
 
-typedef char WMScanParam_size_must_be_0x20[sizeof(WMScanParam) == 0x20 ? 1 : -1];
+typedef char WMScanParamSizeMustBe0x20[sizeof(WMScanParam) == 0x20 ? 1 : -1];
 
 typedef struct WMMpRecvBuf {
     unsigned short rsv1[3];
@@ -243,9 +243,9 @@ typedef struct WMMpRecvHeader {
     WMMpRecvData data[1];
 } WMMpRecvHeader;
 
-typedef char WMMpRecvBuf_size_must_be_0x36[sizeof(WMMpRecvBuf) == 0x36 ? 1 : -1];
-typedef char WMMpRecvData_size_must_be_0xc[sizeof(WMMpRecvData) == 0xc ? 1 : -1];
-typedef char WMMpRecvHeader_size_must_be_0x16[sizeof(WMMpRecvHeader) == 0x16 ? 1 : -1];
+typedef char WMMpRecvBufSizeMustBe0x36[sizeof(WMMpRecvBuf) == 0x36 ? 1 : -1];
+typedef char WMMpRecvDataSizeMustBe0xc[sizeof(WMMpRecvData) == 0xc ? 1 : -1];
+typedef char WMMpRecvHeaderSizeMustBe0x16[sizeof(WMMpRecvHeader) == 0x16 ? 1 : -1];
 
 typedef struct WMStartMPCallback {
     unsigned short apiid;
@@ -306,7 +306,7 @@ typedef struct WMStatus {
     char pad_1f4[0x930 - 0x1f4];
 } WMStatus;
 
-typedef char WMStatus_size_must_be_0x930[sizeof(WMStatus) == 0x930 ? 1 : -1];
+typedef char WMStatusSizeMustBe0x930[sizeof(WMStatus) == 0x930 ? 1 : -1];
 
 #ifdef __cplusplus
 }

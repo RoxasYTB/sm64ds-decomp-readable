@@ -3,7 +3,7 @@
 #include "engine/math/matrix_stack.h"
 
 void matrix4_x3_from_scale_rotation_translation(
-        Matrix4x3* out,
+        Mat4x3* out,
         int sa,
         int sb,
         int sc,

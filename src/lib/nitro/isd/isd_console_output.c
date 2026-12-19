@@ -48,7 +48,7 @@ void ISDi_WriteToDebugRing(struct Csl* sl, u8* sb, int count);
 
 void ISDi_WriteToDebugRing(struct Csl* sl, u8* sb, int count)
 {
-    struct DebuggerBlock* sh = (struct DebuggerBlock*)HW_ISD_RESERVED;
+    struct DebuggerArea* sh = (struct DebuggerArea*)HW_ISD_RESERVED;
     void* base;
     void (*fn)(void*, int);
     int la[2];
@@ -122,7 +122,7 @@ void ISDi_PutCartridgeRingByte(void* obj, int val)
 
 void ISDi_PutMainRingByte(struct Ring* r, int val)
 {
-    struct DebuggerBlock* sh = (struct DebuggerBlock*)HW_ISD_RESERVED;
+    struct DebuggerArea* sh = (struct DebuggerArea*)HW_ISD_RESERVED;
     u16 head = r->head;
     u16 next = (head + 1) & ISD_MAIN_RING_MASK;
     u16 tail = r->tail;

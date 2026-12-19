@@ -1,7 +1,7 @@
 #include "menu/doodle/stroke_path.h"
 #include "menu/doodle/doodle.h"
 
-void stroke_path_remove_point(Ov007StrokePath* path, int idx)
+void stroke_path_remove_point(MenuStrokePath* path, int idx)
 {
     int* lengths;
     int* xs;
@@ -29,7 +29,7 @@ void stroke_path_remove_point(Ov007StrokePath* path, int idx)
                 angles[i] = angles[i + 1];
                 break;
             case 1:
-                ((Vector3*)path->point_storage)[i] = ((Vector3*)path->point_storage)[i + 1];
+                ((FxVec3*)path->point_storage)[i] = ((FxVec3*)path->point_storage)[i + 1];
                 break;
         }
         lengths = path->segment_lengths;

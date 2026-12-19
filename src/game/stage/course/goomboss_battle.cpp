@@ -28,15 +28,15 @@ extern const fx32 s_kuriking_damage_tex_srt_anim_key_scales[1];
 extern const fx32 s_kuriking_serch_wait_tex_srt_anim_key_scales[1];
 extern const fx32 s_kuriking_anger_tex_srt_anim_key_scales[1];
 extern const fx32 s_kuriking_unplayed_tex_srt_anim_key_scales[1];
-extern const BTAMaterialRecord s_ex_mario_area0_tex_anim_materials[1];
-extern const BTAMaterialRecord s_kuriking_serch_wait_tex_srt_anim_materials[2];
-extern const BTAMaterialRecord s_kuriking_damage_tex_srt_anim_materials[2];
-extern const BTAMaterialRecord s_kuriking_down_start_tex_srt_anim_materials[2];
-extern const BTAMaterialRecord s_kuriking_unplayed_tex_srt_anim_materials[2];
-extern const BTAMaterialRecord s_kuriking_down_tex_srt_anim_materials[2];
-extern const BTAMaterialRecord s_kuriking_anger_tex_srt_anim_materials[2];
-extern const BTAMaterialRecord s_kuriking_walk_tex_srt_anim_materials[2];
-extern const BMAMaterialRecord s_kuriking_material_anim_materials[1];
+extern const BtaMaterialRecord s_ex_mario_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_kuriking_serch_wait_tex_srt_anim_materials[2];
+extern const BtaMaterialRecord s_kuriking_damage_tex_srt_anim_materials[2];
+extern const BtaMaterialRecord s_kuriking_down_start_tex_srt_anim_materials[2];
+extern const BtaMaterialRecord s_kuriking_unplayed_tex_srt_anim_materials[2];
+extern const BtaMaterialRecord s_kuriking_down_tex_srt_anim_materials[2];
+extern const BtaMaterialRecord s_kuriking_anger_tex_srt_anim_materials[2];
+extern const BtaMaterialRecord s_kuriking_walk_tex_srt_anim_materials[2];
+extern const BmaMaterialRecord s_kuriking_material_anim_materials[1];
 extern const fx32 s_kuriking_down_tex_srt_anim_key_translations[17];
 extern const fx32 s_kuriking_walk_tex_srt_anim_key_translations[61];
 extern const fx32 s_kuriking_down_start_tex_srt_anim_key_translations[61];
@@ -47,28 +47,28 @@ extern const fx32 s_kuriking_anger_tex_srt_anim_key_translations[151];
 extern const fx32 s_ex_mario_area0_tex_anim_translations[181];
 extern const fx32 s_kuriking_serch_wait_tex_srt_anim_key_translations[181];
 extern u16 s_ex_mario_minimap_tiles[1];
-extern ObjTable s_ex_mario_obj_table;
-extern ObjSubTable s_ex_mario_area0_obj_sub_tables[1];
+extern CourseObjectList s_ex_mario_obj_table;
+extern CourseObjectSubList s_ex_mario_area0_obj_sub_tables[1];
 extern char s_ex_mario_area0_tex_anim_material_name[8];
-extern ObjTable s_ex_mario_area0_obj_table;
+extern CourseObjectList s_ex_mario_area0_obj_table;
 extern char s_kuriking_face_material_name[12];
 extern char s_kuriking_eye_l_material_name[12];
 extern char s_kuriking_eye_r_material_name[12];
-extern Area s_ex_mario_areas;
-extern StandardEntry s_ex_mario_area0_objects[1];
-extern StandardEntry s_ex_mario_entrances[1];
+extern CourseArea s_ex_mario_areas;
+extern CourseObject s_ex_mario_area0_objects[1];
+extern CourseObject s_ex_mario_entrances[1];
 extern BMAFile g_kuriking_material_animation_file;
 extern BTAFile g_kuriking_anger_tex_srt_animation;
 extern BTAFile s_ex_mario_area0_tex_anim;
 extern BTAFile g_kuriking_serch_wait_tex_srt_animation;
 extern BTAFile g_kuriking_damage_tex_srt_animation;
 extern BTAFile g_kuriking_down_start_tex_srt_animation;
-extern ObjSubTable s_ex_mario_obj_sub_tables[3];
+extern CourseObjectSubList s_ex_mario_obj_sub_tables[3];
 extern BTAFile g_kuriking_unplayed_tex_srt_animation;
 extern BTAFile g_kuriking_walk_tex_srt_animation;
 extern BTAFile g_kuriking_down_tex_srt_animation;
-extern ViewEntry s_ex_mario_views[2];
-extern LevelRec s_ex_mario_level_info;
+extern CourseViewEntry s_ex_mario_views[2];
+extern CourseRecord s_ex_mario_level_info;
 extern CLPSBlock64 s_ex_mario_clps;
 
 const fx32 s_kuriking_damage_tex_srt_anim_key_scales[1] = { 0x00001000 };
@@ -107,13 +107,13 @@ const fx32 s_kuriking_walk_tex_srt_anim_key_scales[1] = { 0x00001000 };
 
 char s_ex_mario_area0_tex_anim_material_name[8] = "gas_mat";
 
-ObjSubTable s_ex_mario_area0_obj_sub_tables[1] = {
+CourseObjectSubList s_ex_mario_area0_obj_sub_tables[1] = {
     { LVL_OBJ_STANDARD, 1, { 0, 0 }, &s_ex_mario_area0_objects[0] },
 };
 
-ObjTable s_ex_mario_obj_table = { 0x0003, { 0x00, 0x00 }, &s_ex_mario_obj_sub_tables[0] };
+CourseObjectList s_ex_mario_obj_table = { 0x0003, { 0x00, 0x00 }, &s_ex_mario_obj_sub_tables[0] };
 
-ObjTable s_ex_mario_area0_obj_table = { 0x0001, { 0x00, 0x00 }, &s_ex_mario_area0_obj_sub_tables[0] };
+CourseObjectList s_ex_mario_area0_obj_table = { 0x0001, { 0x00, 0x00 }, &s_ex_mario_area0_obj_sub_tables[0] };
 
 char s_kuriking_face_material_name[12] = "mat_face";
 
@@ -121,18 +121,18 @@ char s_kuriking_eye_l_material_name[12] = "mat_eye_l";
 
 char s_kuriking_eye_r_material_name[12] = "mat_eye_r";
 
-Area s_ex_mario_areas
+CourseArea s_ex_mario_areas
         = { &s_ex_mario_area0_obj_table, &s_ex_mario_area0_tex_anim, 0x00, { 0x00, 0x40, 0x06 } };
 
-StandardEntry s_ex_mario_entrances[1] = {
+CourseObject s_ex_mario_entrances[1] = {
     { 0x0000, 0x0000, 0x03e8, 0x0546, 0x0000, (s16)0x8000, 0x0000, 0x0578 },
 };
 
 BMAFile g_kuriking_material_animation_file
         = { 90, 0, (u8*)&s_kuriking_material_anim_key_values[0],
-            1,  0, (BMAMaterialRecord*)&s_kuriking_material_anim_materials[0] };
+            1,  0, (BmaMaterialRecord*)&s_kuriking_material_anim_materials[0] };
 
-StandardEntry s_ex_mario_area0_objects[1] = {
+CourseObject s_ex_mario_area0_objects[1] = {
     { 0x0012, 0x0000, 0x012c, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
@@ -144,7 +144,7 @@ BTAFile g_kuriking_anger_tex_srt_animation
             (fx32*)&s_kuriking_anger_tex_srt_anim_key_translations[0],
             2,
             0,
-            (BTAMaterialRecord*)&s_kuriking_anger_tex_srt_anim_materials[0] };
+            (BtaMaterialRecord*)&s_kuriking_anger_tex_srt_anim_materials[0] };
 
 BTAFile s_ex_mario_area0_tex_anim = { 181,
                                       0,
@@ -153,7 +153,7 @@ BTAFile s_ex_mario_area0_tex_anim = { 181,
                                       (fx32*)&s_ex_mario_area0_tex_anim_translations[0],
                                       1,
                                       0,
-                                      (BTAMaterialRecord*)&s_ex_mario_area0_tex_anim_materials[0] };
+                                      (BtaMaterialRecord*)&s_ex_mario_area0_tex_anim_materials[0] };
 
 BTAFile g_kuriking_serch_wait_tex_srt_animation
         = { 90,
@@ -163,7 +163,7 @@ BTAFile g_kuriking_serch_wait_tex_srt_animation
             (fx32*)&s_kuriking_serch_wait_tex_srt_anim_key_translations[0],
             2,
             0,
-            (BTAMaterialRecord*)&s_kuriking_serch_wait_tex_srt_anim_materials[0] };
+            (BtaMaterialRecord*)&s_kuriking_serch_wait_tex_srt_anim_materials[0] };
 
 BTAFile g_kuriking_damage_tex_srt_animation
         = { 44,
@@ -173,7 +173,7 @@ BTAFile g_kuriking_damage_tex_srt_animation
             (fx32*)&s_kuriking_damage_tex_srt_anim_key_translations[0],
             2,
             0,
-            (BTAMaterialRecord*)&s_kuriking_damage_tex_srt_anim_materials[0] };
+            (BtaMaterialRecord*)&s_kuriking_damage_tex_srt_anim_materials[0] };
 
 BTAFile g_kuriking_down_start_tex_srt_animation
         = { 30,
@@ -183,9 +183,9 @@ BTAFile g_kuriking_down_start_tex_srt_animation
             (fx32*)&s_kuriking_down_start_tex_srt_anim_key_translations[0],
             2,
             0,
-            (BTAMaterialRecord*)&s_kuriking_down_start_tex_srt_anim_materials[0] };
+            (BtaMaterialRecord*)&s_kuriking_down_start_tex_srt_anim_materials[0] };
 
-ObjSubTable s_ex_mario_obj_sub_tables[3] = {
+CourseObjectSubList s_ex_mario_obj_sub_tables[3] = {
     { LVL_OBJ_VIEW, 2, { 0, 0 }, &s_ex_mario_views[0] },
     { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_ex_mario_minimap_tiles[0] },
     { LVL_OBJ_ENTRANCE, 1, { 0, 0 }, &s_ex_mario_entrances[0] },
@@ -199,7 +199,7 @@ BTAFile g_kuriking_unplayed_tex_srt_animation
             (fx32*)&s_kuriking_unplayed_tex_srt_anim_key_translations[0],
             2,
             0,
-            (BTAMaterialRecord*)&s_kuriking_unplayed_tex_srt_anim_materials[0] };
+            (BtaMaterialRecord*)&s_kuriking_unplayed_tex_srt_anim_materials[0] };
 
 BTAFile g_kuriking_walk_tex_srt_animation
         = { 30,
@@ -209,7 +209,7 @@ BTAFile g_kuriking_walk_tex_srt_animation
             (fx32*)&s_kuriking_walk_tex_srt_anim_key_translations[0],
             2,
             0,
-            (BTAMaterialRecord*)&s_kuriking_walk_tex_srt_anim_materials[0] };
+            (BtaMaterialRecord*)&s_kuriking_walk_tex_srt_anim_materials[0] };
 
 BTAFile g_kuriking_down_tex_srt_animation
         = { 8,
@@ -219,9 +219,9 @@ BTAFile g_kuriking_down_tex_srt_animation
             (fx32*)&s_kuriking_down_tex_srt_anim_key_translations[0],
             2,
             0,
-            (BTAMaterialRecord*)&s_kuriking_down_tex_srt_anim_materials[0] };
+            (BtaMaterialRecord*)&s_kuriking_down_tex_srt_anim_materials[0] };
 
-const BTAMaterialRecord s_ex_mario_area0_tex_anim_materials[1] = {
+const BtaMaterialRecord s_ex_mario_area0_tex_anim_materials[1] = {
     { 0xffff,
       0x0000,
       &s_ex_mario_area0_tex_anim_material_name[0],
@@ -232,24 +232,24 @@ const BTAMaterialRecord s_ex_mario_area0_tex_anim_materials[1] = {
       { 181, 0x0000 } },
 };
 
-ViewEntry s_ex_mario_views[2] = {
+CourseViewEntry s_ex_mario_views[2] = {
     { 0x00, 0x00, 0x0000, 0x03e8, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 },
     { 0x07, 0xff, 0x0000, 0x0898, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 },
 };
 
-LevelRec s_ex_mario_level_info = { (struct CLPSBlock*)&s_ex_mario_clps,
-                                   (struct ObjTable*)&s_ex_mario_obj_table,
+CourseRecord s_ex_mario_level_info = { (struct CLPSBlock*)&s_ex_mario_clps,
+                                   (struct CourseObjectList*)&s_ex_mario_obj_table,
                                    ASSET_EX_MARIO_ALL_BMD,
                                    ASSET_EX_MARIO_KCL,
                                    ASSET_EX_MARIO_ICG_BIN,
                                    ASSET_EX_MARIO_ICL_BIN,
-                                   (struct Area*)&s_ex_mario_areas,
+                                   (struct CourseArea*)&s_ex_mario_areas,
                                    0x01,
                                    0x01,
                                    0x0320,
                                    0x0000009f };
 
-const BTAMaterialRecord s_kuriking_down_tex_srt_anim_materials[2] = {
+const BtaMaterialRecord s_kuriking_down_tex_srt_anim_materials[2] = {
     { 0xffff,
       0x0000,
       &s_kuriking_eye_l_material_name[0],
@@ -268,7 +268,7 @@ const BTAMaterialRecord s_kuriking_down_tex_srt_anim_materials[2] = {
       { 8, 0x0009 } },
 };
 
-const BTAMaterialRecord s_kuriking_anger_tex_srt_anim_materials[2] = {
+const BtaMaterialRecord s_kuriking_anger_tex_srt_anim_materials[2] = {
     { 0xffff,
       0x0000,
       &s_kuriking_eye_l_material_name[0],
@@ -287,7 +287,7 @@ const BTAMaterialRecord s_kuriking_anger_tex_srt_anim_materials[2] = {
       { 75, 0x004c } },
 };
 
-const BTAMaterialRecord s_kuriking_walk_tex_srt_anim_materials[2] = {
+const BtaMaterialRecord s_kuriking_walk_tex_srt_anim_materials[2] = {
     { 0xffff,
       0x0000,
       &s_kuriking_eye_l_material_name[0],
@@ -306,7 +306,7 @@ const BTAMaterialRecord s_kuriking_walk_tex_srt_anim_materials[2] = {
       { 30, 0x001f } },
 };
 
-const BTAMaterialRecord s_kuriking_serch_wait_tex_srt_anim_materials[2] = {
+const BtaMaterialRecord s_kuriking_serch_wait_tex_srt_anim_materials[2] = {
     { 0xffff,
       0x0000,
       &s_kuriking_eye_l_material_name[0],
@@ -325,7 +325,7 @@ const BTAMaterialRecord s_kuriking_serch_wait_tex_srt_anim_materials[2] = {
       { 90, 0x005b } },
 };
 
-const BTAMaterialRecord s_kuriking_damage_tex_srt_anim_materials[2] = {
+const BtaMaterialRecord s_kuriking_damage_tex_srt_anim_materials[2] = {
     { 0xffff,
       0x0000,
       &s_kuriking_eye_l_material_name[0],
@@ -344,7 +344,7 @@ const BTAMaterialRecord s_kuriking_damage_tex_srt_anim_materials[2] = {
       { 44, 0x002d } },
 };
 
-const BTAMaterialRecord s_kuriking_down_start_tex_srt_anim_materials[2] = {
+const BtaMaterialRecord s_kuriking_down_start_tex_srt_anim_materials[2] = {
     { 0xffff,
       0x0000,
       &s_kuriking_eye_l_material_name[0],
@@ -363,7 +363,7 @@ const BTAMaterialRecord s_kuriking_down_start_tex_srt_anim_materials[2] = {
       { 30, 0x001f } },
 };
 
-const BTAMaterialRecord s_kuriking_unplayed_tex_srt_anim_materials[2] = {
+const BtaMaterialRecord s_kuriking_unplayed_tex_srt_anim_materials[2] = {
     { 0xffff,
       0x0000,
       &s_kuriking_eye_l_material_name[0],
@@ -382,7 +382,7 @@ const BTAMaterialRecord s_kuriking_unplayed_tex_srt_anim_materials[2] = {
       { 63, 0x0040 } },
 };
 
-const BMAMaterialRecord s_kuriking_material_anim_materials[1] = { {
+const BmaMaterialRecord s_kuriking_material_anim_materials[1] = { {
         0xffff,
         0x0000,
         &s_kuriking_face_material_name[0],

@@ -62,17 +62,17 @@
 
 extern "C" {
 extern dClipper g_clipper;
-extern Matrix4x3 g_view_mtx;
+extern Mat4x3 g_view_mtx;
 
-extern ModelFile g_penguin_baby_model_file;
-extern AnimFile g_penguin_baby_dive_animation_file;
-extern AnimFile g_penguin_baby_wait_animation_file;
-extern AnimFile g_penguin_baby_stand_up_animation_file;
-extern AnimFile g_penguin_baby_slide_animation_file;
-extern AnimFile g_penguin_baby_walk_animation_file;
-extern SharedFilePtr* const g_penguin_baby_animation_files[5];
-extern Vector3 g_penguin_baby_carry_offsets[4];
-extern daPgBby_c::State g_penguin_baby_states[6];
+extern ModelFileRef g_penguin_baby_model_file;
+extern AnimationFileRef g_penguin_baby_dive_animation_file;
+extern AnimationFileRef g_penguin_baby_wait_animation_file;
+extern AnimationFileRef g_penguin_baby_stand_up_animation_file;
+extern AnimationFileRef g_penguin_baby_slide_animation_file;
+extern AnimationFileRef g_penguin_baby_walk_animation_file;
+extern SharedFileRef* const g_penguin_baby_animation_files[5];
+extern FxVec3 g_penguin_baby_carry_offsets[4];
+extern daPgBby_c::MachineState g_penguin_baby_states[6];
 }
 
 daPgBby_c* da_pg_bby_c_class_init()
@@ -242,7 +242,7 @@ int daPgBby_c::state_keep_distance_update()
     guard_step_height();
     check_carrier_contact();
     m_cyl_clsn.clear();
-    m_cyl_clsn.Update();
+    m_cyl_clsn.refresh_frame();
     if (m_anm_model.file == (BCAFile*)g_penguin_baby_walk_animation_file.file_ptr) {
         frame = (((u32)m_anm_model.curr_frame << 4) >> 16);
         if (frame == PG_BBY_FOOT_FRAME_A || frame == PG_BBY_FOOT_FRAME_B) {
@@ -296,7 +296,7 @@ int daPgBby_c::state_dive_update()
     guard_step_height();
     check_carrier_contact();
     m_cyl_clsn.clear();
-    m_cyl_clsn.Update();
+    m_cyl_clsn.refresh_frame();
     return 1;
 }
 
@@ -319,7 +319,7 @@ int daPgBby_c::state_held_update()
     m_prev_angle.y = m_angle.y;
     if (!is_flag_set(this, ACTOR_FLAG_HELD) || is_flag_set(this, ACTOR_FLAG_DROPPED)) {
         daPly_c* carrier = m_carrier;
-        Vector3 from;
+        FxVec3 from;
         int y = carrier->m_pos.y;
         int z = carrier->m_pos.z;
         int x = carrier->m_pos.x;
@@ -368,7 +368,7 @@ int daPgBby_c::state_walk_to_mother_update()
     guard_step_height();
     check_carrier_contact();
     m_cyl_clsn.clear();
-    m_cyl_clsn.Update();
+    m_cyl_clsn.refresh_frame();
     {
         int frame = ((unsigned)(m_anm_model.curr_frame << 4) >> 16);
         if (frame == PG_BBY_FOOT_FRAME_A || frame == PG_BBY_FOOT_FRAME_B) {
@@ -436,8 +436,8 @@ int daPgBby_c::state_eaten_update()
 
 int daPgBby_c::state_spat_out_enter()
 {
-    Vector3 from;
-    Vector3* fromp;
+    FxVec3 from;
+    FxVec3* fromp;
     daPly_c* eater;
     s32* pos_x;
     s32* pos_y;
@@ -518,15 +518,15 @@ int daPgBby_c::state_spat_out_update()
     update_pos(&m_cyl_clsn);
     check_carrier_contact();
     m_cyl_clsn.clear();
-    m_cyl_clsn.Update();
+    m_cyl_clsn.refresh_frame();
     return 1;
 }
 
 void daPgBby_c::update_model_and_shadow()
 {
     int idx;
-    Matrix4x3* carry;
-    Vector3 v;
+    Mat4x3* carry;
+    FxVec3 v;
     int shadow_height;
     int shadow_radius;
 
@@ -580,8 +580,8 @@ void daPgBby_c::update_model_and_shadow()
 
 void daPgBby_c::update_floor_and_walls(dBgCh_Actr* clsn)
 {
-    Vector3 floorNormal;
-    Vector3 wall_normal;
+    FxVec3 floorNormal;
+    FxVec3 wall_normal;
     if (is_flag_set(this, ACTOR_FLAG_CARRIED))
         return;
     d_bg_ch_actr_update_continuous_veneer(clsn);
@@ -605,7 +605,7 @@ static inline int Abs(int v)
 
 int daPgBby_c::guard_step_height()
 {
-    Vector3 v;
+    FxVec3 v;
 
     if (m_with_mesh_clsn.is_on_ground()) {
         dBgCh_Gnd ground;
@@ -668,8 +668,8 @@ void daPgBby_c::check_near_mother()
 
 void daPgBby_c::check_respawn()
 {
-    Vector3 out;
-    Vector3 scaled_pos;
+    FxVec3 out;
+    FxVec3 scaled_pos;
     if (mStateId == STATE_WALK_TO_MOTHER)
         return;
     if ((unsigned)m_pos.y > (unsigned)(-FX32_CONST(6144))) {
@@ -700,20 +700,20 @@ enum PenguinBabyAssetId {
     ASSET_PENGUIN_WALK_BCA = 0x0408
 };
 
-ModelFile g_penguin_baby_model_file(ASSET_PENGUIN_CHILD_BMD);
-AnimFile g_penguin_baby_wait_animation_file(ASSET_PENGUIN_WAIT1_BCA);
-AnimFile g_penguin_baby_walk_animation_file(ASSET_PENGUIN_WALK_BCA);
-AnimFile g_penguin_baby_dive_animation_file(ASSET_PENGUIN_DIVE_BCA);
-AnimFile g_penguin_baby_slide_animation_file(ASSET_PENGUIN_SLIDER_BCA);
-AnimFile g_penguin_baby_stand_up_animation_file(ASSET_PENGUIN_STAND_UP_BCA);
+ModelFileRef g_penguin_baby_model_file(ASSET_PENGUIN_CHILD_BMD);
+AnimationFileRef g_penguin_baby_wait_animation_file(ASSET_PENGUIN_WAIT1_BCA);
+AnimationFileRef g_penguin_baby_walk_animation_file(ASSET_PENGUIN_WALK_BCA);
+AnimationFileRef g_penguin_baby_dive_animation_file(ASSET_PENGUIN_DIVE_BCA);
+AnimationFileRef g_penguin_baby_slide_animation_file(ASSET_PENGUIN_SLIDER_BCA);
+AnimationFileRef g_penguin_baby_stand_up_animation_file(ASSET_PENGUIN_STAND_UP_BCA);
 
-SharedFilePtr* const g_penguin_baby_animation_files[5] = {
+SharedFileRef* const g_penguin_baby_animation_files[5] = {
     &g_penguin_baby_wait_animation_file,     &g_penguin_baby_walk_animation_file,
     &g_penguin_baby_dive_animation_file,     &g_penguin_baby_slide_animation_file,
     &g_penguin_baby_stand_up_animation_file,
 };
 
-daPgBby_c::State g_penguin_baby_states[6] = {
+daPgBby_c::MachineState g_penguin_baby_states[6] = {
     { &daPgBby_c::state_keep_distance_enter, &daPgBby_c::state_keep_distance_update },
     { &daPgBby_c::state_dive_enter, &daPgBby_c::state_dive_update },
     { &daPgBby_c::state_held_enter, &daPgBby_c::state_held_update },
@@ -722,11 +722,11 @@ daPgBby_c::State g_penguin_baby_states[6] = {
     { &daPgBby_c::state_spat_out_enter, &daPgBby_c::state_spat_out_update },
 };
 
-Vector3 g_penguin_baby_carry_offsets[4] = {
-    Vector3(0x1c000, 0, 0x1e000),
-    Vector3(0x1c000, 0, 0x1e000),
-    Vector3(0x2b000, 0, 0x1e000),
-    Vector3(0x30000, 0, 0x32000),
+FxVec3 g_penguin_baby_carry_offsets[4] = {
+    FxVec3(0x1c000, 0, 0x1e000),
+    FxVec3(0x1c000, 0, 0x1e000),
+    FxVec3(0x2b000, 0, 0x1e000),
+    FxVec3(0x30000, 0, 0x32000),
 };
 
 extern "C" {

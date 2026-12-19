@@ -40,8 +40,8 @@ struct TrapStateRec {
 };
 
 extern CLPSBlock s_obj_c1_trap_clps;
-extern ModelFile g_c1_trap_model_file;
-extern ClsnFile g_c1_trap_collision_file;
+extern ModelFileRef g_c1_trap_model_file;
+extern CollisionFileRef g_c1_trap_collision_file;
 extern TrapStateRec s_c1_trap_states;
 
 enum DaObjC1TrapCState {
@@ -60,7 +60,7 @@ daObjC1_Trap_c* da_obj_c1_trap_c_class_init()
 extern "C" SpawnInfo<daObjC1_Trap_c> g_profile_c1_trap
         = { da_obj_c1_trap_c_class_init, 0x0024, 0x0143, 0, 0, 0x001f4000, 0, 0 };
 
-void daObjC1_Trap_c::StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other)
+void daObjC1_Trap_c::on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other)
 {
     static_cast<daObjC1_Trap_c*>(owner)->on_collision(*other);
 }
@@ -69,10 +69,10 @@ void daObjC1_Trap_c::on_collision(dActor_c& other)
 {
     daObjC1_Trap_c* spawner;
     u32 spawner_id;
-    Vector3 other_pos;
-    Vector3 spawner_pos;
-    const Vector3* other_position;
-    const Vector3* spawner_position;
+    FxVec3 other_pos;
+    FxVec3 spawner_pos;
+    const FxVec3* other_position;
+    const FxVec3* spawner_position;
     s16 angle;
     s16 relative_angle;
     s32 distance;
@@ -117,7 +117,7 @@ int daObjC1_Trap_c::init_resources()
     m_spawner_id = 0;
 
     if ((param1 & C1_TRAP_KIND_PARAM_MASK) == C1_TRAP_KIND_SPAWNER) {
-        Vector3 position;
+        FxVec3 position;
         int sinAngle;
         int cosAngle;
         int x;
@@ -163,8 +163,8 @@ int daObjC1_Trap_c::init_resources()
             m_angle.y,
             s_obj_c1_trap_clps
     );
-    m_mesh_collider.set_stood_on_callback(daObjC1_Trap_c::StoodOnCallback);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.set_stood_on_callback(daObjC1_Trap_c::on_stood_upon);
+    m_mesh_collider.enable_for(this);
     m_open_speed = 0;
     m_state = C1_TRAP_STATE_CLOSED;
 
@@ -261,7 +261,7 @@ void daObjC1_Trap_c::state_closed()
     if (!spawner || !spawner->m_trap_active)
         return;
     m_state = C1_TRAP_STATE_OPENING;
-    Sound::play_bank3(NCS_SE_SCT_OTOSHIANA, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_OTOSHIANA, m_cam_space_pos);
 }
 
 void daObjC1_Trap_c::state_opening()
@@ -300,8 +300,8 @@ void daObjC1_Trap_c::state_held_open()
     m_angle.z = -C1_TRAP_HELD_OPEN_ANGLE;
 }
 
-ModelFile g_c1_trap_model_file(ASSET_C1_TRAP_BMD);
-ClsnFile g_c1_trap_collision_file(ASSET_C1_TRAP_KCL);
+ModelFileRef g_c1_trap_model_file(ASSET_C1_TRAP_BMD);
+CollisionFileRef g_c1_trap_collision_file(ASSET_C1_TRAP_KCL);
 TrapStateRec s_c1_trap_states = {
     &daObjC1_Trap_c::state_closed,  &daObjC1_Trap_c::state_opening,   &daObjC1_Trap_c::state_open,
     &daObjC1_Trap_c::state_closing, &daObjC1_Trap_c::state_held_open,

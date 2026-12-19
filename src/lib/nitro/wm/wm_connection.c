@@ -43,7 +43,7 @@ typedef struct WMStartConnectReq {
     u8 ssid[WM_SIZE_CHILD_SSID];
 } WMStartConnectReq;
 
-static BOOL WmCheckParentParameter(const WMParentParam* param);
+static BOOL wm_check_parent_param(const WMParentParam* param);
 
 WMErrCode WM_Enable(WMCallbackFunc callback)
 {
@@ -171,7 +171,7 @@ WMErrCode WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam* pp
                     + (ppara_buf->KS_Flag ? WM_SIZE_KS_CHILD_DATA + WM_SIZE_MP_CHILD_PADDING : 0)
             > WM_SIZE_MP_DATA_MAX))
         return WM_ERRCODE_INVALID_PARAM;
-    WmCheckParentParameter(ppara_buf);
+    wm_check_parent_param(ppara_buf);
     WM_SetCallbackTable(WM_APIID_SET_P_PARAM, callback);
     DC_StoreRange((void*)ppara_buf, sizeof(WMParentParam));
     if (ppara_buf->userGameInfoLength > 0)
@@ -182,7 +182,7 @@ WMErrCode WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam* pp
     return WM_ERRCODE_OPERATING;
 }
 
-static BOOL WmCheckParentParameter(const WMParentParam* param)
+static BOOL wm_check_parent_param(const WMParentParam* param)
 {
     if (param->userGameInfoLength > WM_SIZE_USER_GAMEINFO)
         return FALSE;

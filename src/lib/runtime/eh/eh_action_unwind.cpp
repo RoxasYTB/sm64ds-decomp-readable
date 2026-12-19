@@ -11,13 +11,13 @@ extern "C" {
 typedef void (*F2)(int, int);
 typedef void (*F1)(int);
 
-extern unsigned char* ReadSignedVarInt(unsigned char* p, int* out);
+extern unsigned char* read_sleb128(unsigned char* p, int* out);
 }
 
-extern void EH_FindActionTable(int a, ActionIterator* s);
+extern void EH_FindActionTable(int a, EhActionIterator* s);
 extern unsigned char* ReadUnsignedVarInt(unsigned char* p, int* out);
 
-void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
+void EhThrowContext::UnwindToAction(EhActionIterator* s, char* end)
 {
     unsigned char op;
     unsigned char* p;
@@ -37,7 +37,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
         switch (op & EH_ACTION_OP_MASK) {
             case 1: {
                 int v0;
-                ReadSignedVarInt(p + 1, &v0);
+                read_sleb128(p + 1, &v0);
                 s->mAction += v0;
                 break;
             }
@@ -45,7 +45,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int v0;
                 unsigned char* q;
                 int fp;
-                q = ReadSignedVarInt(p + 1, &v0);
+                q = read_sleb128(p + 1, &v0);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 ((F2)fp)((int)(this->mFP + v0), -1);
                 s->mAction = q + sizeof(void*);
@@ -60,7 +60,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int fp;
                 int t;
                 fl = s->mAction[0] & EH_ACTION_COND_IN_REG;
-                q = ReadSignedVarInt(ReadSignedVarInt(p + 1, &v0), &v1);
+                q = read_sleb128(read_sleb128(p + 1, &v0), &v1);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 if (fl != 0)
@@ -80,7 +80,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int fp;
                 int a;
                 fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
-                q = ReadSignedVarInt(p + 1, &v0);
+                q = read_sleb128(p + 1, &v0);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 if (fl != 0)
@@ -100,7 +100,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int fp;
                 int n;
                 int b;
-                q = ReadUnsignedVarInt(ReadUnsignedVarInt(ReadSignedVarInt(p + 1, &v0), &v1), &v2);
+                q = ReadUnsignedVarInt(ReadUnsignedVarInt(read_sleb128(p + 1, &v0), &v1), &v2);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 b = (int)(this->mFP + v0);
@@ -124,7 +124,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int fp;
                 int a;
                 fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
-                q = ReadSignedVarInt(ReadSignedVarInt(p + 1, &v0), &v1);
+                q = read_sleb128(read_sleb128(p + 1, &v0), &v1);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 if (fl != 0)
@@ -144,7 +144,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int fp;
                 int a;
                 fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
-                q = ReadSignedVarInt(ReadSignedVarInt(p + 1, &v0), &v1);
+                q = read_sleb128(read_sleb128(p + 1, &v0), &v1);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 if (fl != 0)
@@ -166,7 +166,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int t;
                 int a;
                 fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
-                q = ReadSignedVarInt(ReadSignedVarInt(ReadSignedVarInt(p + 1, &v0), &v1), &v2);
+                q = read_sleb128(read_sleb128(read_sleb128(p + 1, &v0), &v1), &v2);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 if ((op & EH_ACTION_COND_IN_REG) != 0)
@@ -196,7 +196,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int b;
                 fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
                 q = ReadUnsignedVarInt(
-                        ReadUnsignedVarInt(ReadSignedVarInt(ReadSignedVarInt(p + 1, &v0), &v1), &v2), &v3
+                        ReadUnsignedVarInt(read_sleb128(read_sleb128(p + 1, &v0), &v1), &v2), &v3
                 );
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
@@ -223,7 +223,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int fp;
                 int a;
                 fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
-                q = ReadSignedVarInt(p + 1, &v0);
+                q = read_sleb128(p + 1, &v0);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 if (fl != 0)
@@ -244,7 +244,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int t;
                 int a;
                 fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
-                q = ReadSignedVarInt(ReadSignedVarInt(p + 1, &v0), &v1);
+                q = read_sleb128(read_sleb128(p + 1, &v0), &v1);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 if ((op & EH_ACTION_COND_IN_REG) != 0)
@@ -267,17 +267,17 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 unsigned char* q;
                 if (end == (char*)p)
                     return;
-                q = ReadSignedVarInt(ReadUnsignedVarInt(p + 1 + sizeof(void*), &v0), &v1);
+                q = read_sleb128(ReadUnsignedVarInt(p + 1 + sizeof(void*), &v0), &v1);
                 s->mAction = q;
                 break;
             }
             case EH_ACTION_ACTIVE_CATCH_BLOCK: {
                 int v0;
                 unsigned char* q;
-                CatchInfo* e;
+                EhCatchInfo* e;
                 int fp;
-                q = ReadSignedVarInt(p + 1, &v0);
-                e = (CatchInfo*)(this->mFP + v0);
+                q = read_sleb128(p + 1, &v0);
+                e = (EhCatchInfo*)(this->mFP + v0);
                 fp = e->mDtor;
                 if (fp != 0) {
                     if (this->mLocation == e->mLocation)
@@ -295,7 +295,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 unsigned char* q;
                 if (end == (char*)p)
                     return;
-                q = ReadSignedVarInt(ReadUnsignedVarInt(ReadUnsignedVarInt(p + 1, &v0), &v1), &v2);
+                q = read_sleb128(ReadUnsignedVarInt(ReadUnsignedVarInt(p + 1, &v0), &v1), &v2);
                 s->mAction = q + v0 * 4;
                 break;
             }
@@ -311,9 +311,9 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int fp;
                 int a;
                 fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
-                q = ReadSignedVarInt(ReadSignedVarInt(p + 1, &v0), &v1);
+                q = read_sleb128(read_sleb128(p + 1, &v0), &v1);
                 k = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
-                q = ReadSignedVarInt(q + sizeof(void*), &v2);
+                q = read_sleb128(q + sizeof(void*), &v2);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 if (fl != 0)
@@ -337,9 +337,9 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int a;
                 int b;
                 fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
-                q = ReadSignedVarInt(ReadSignedVarInt(p + 1, &v0), &v2);
+                q = read_sleb128(read_sleb128(p + 1, &v0), &v2);
                 fl2 = *q++ & 0x20;
-                q = ReadSignedVarInt(ReadSignedVarInt(q, &v1), &v3);
+                q = read_sleb128(read_sleb128(q, &v1), &v3);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 if (fl != 0)
@@ -366,9 +366,9 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
                 int b;
                 int n;
                 fl = s->mAction[0] & EH_ACTION_OBJ_IN_REG;
-                q = ReadSignedVarInt(p + 1, &v0);
+                q = read_sleb128(p + 1, &v0);
                 fl2 = *q++ & 0x20;
-                q = ReadUnsignedVarInt(ReadSignedVarInt(q, &v1), &v2);
+                q = ReadUnsignedVarInt(read_sleb128(q, &v1), &v2);
                 fp = q[0] | (q[1] << 8) | (q[2] << 16) | (q[3] << 24);
                 adv = q + sizeof(void*);
                 {
@@ -396,7 +396,7 @@ void ThrowContext::UnwindToAction(ActionIterator* s, char* end)
             case 0x13: {
                 int v0;
                 unsigned char* q;
-                q = ReadSignedVarInt(p + 1, &v0);
+                q = read_sleb128(p + 1, &v0);
                 s->mAction = q;
                 break;
             }

@@ -3,30 +3,30 @@
 
 #include "base_types.h"
 
-struct Ov007Model;
+struct MenuModel;
 
-typedef struct Ov007Figure Ov007Figure;
-struct Ov007Figure {
+typedef struct MenuFigure MenuFigure;
+struct MenuFigure {
     u8 index;
     u8 figure_index;
 
     u8 particle_index;
     char pad_03;
-    struct Ov007Model* model;
+    struct MenuModel* model;
 
     int yaw;
-    Vector3 prev_pos;
+    FxVec3 prev_pos;
 
-    void (*update)(Ov007Figure*);
+    void (*update)(MenuFigure*);
 #ifdef __cplusplus
     void aim_particles();
     void destroy_figure();
-    void pose_figure(struct Ov007Model* owner, void* view_matrix);
+    void pose_figure(struct MenuModel* owner, void* view_matrix);
     void start_anim(int anim, int a2);
     int hold_anim();
 #endif
 };
 
-typedef char Ov007FigureSizeMustBe0x1c[sizeof(Ov007Figure) == 0x1c ? 1 : -1];
+typedef char Ov007FigureSizeMustBe0x1c[sizeof(MenuFigure) == 0x1c ? 1 : -1];
 
 #endif

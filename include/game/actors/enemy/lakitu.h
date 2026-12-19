@@ -13,12 +13,12 @@ struct daJgm_c;
 
 typedef s32 (daJgm_c::*da_jgm_state_handler)();
 
-struct DaJgmStateHandlers {
+struct LakituStateHandlers {
     da_jgm_state_handler enter;
     da_jgm_state_handler update;
 };
 
-typedef char DaJgmStateHandlersSizeMustBe0x10[sizeof(DaJgmStateHandlers) == 0x10 ? 1 : -1];
+typedef char DaJgmStateHandlersSizeMustBe0x10[sizeof(LakituStateHandlers) == 0x10 ? 1 : -1];
 
 struct daJgm_c : dActor_c {
     dExtAnmModel_c m_anm_model;
@@ -28,11 +28,11 @@ struct daJgm_c : dActor_c {
     dCcAcPos_c md_cc_ac_pos_c;
     dBgCh_Actr m_with_mesh_clsn;
 
-    Matrix4x3 m_matrix;
-    DaJgmStateHandlers* m_state_handlers;
+    Mat4x3 m_matrix;
+    LakituStateHandlers* m_state_handlers;
     s32 m_state;
-    Vector3 m_spawn_pos;
-    Vector3 m_throw_pos;
+    FxVec3 m_spawn_pos;
+    FxVec3 m_throw_pos;
     u32 m_sound_handle;
     s32 m_bob_offset_y;
     s16 m_bob_angle;

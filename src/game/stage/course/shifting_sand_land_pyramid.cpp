@@ -13,27 +13,27 @@ enum {
 
 extern const u16 s_desert_py_area0_tex_anim_rotations[1];
 extern const fx32 s_desert_py_area0_tex_anim_scales[1];
-extern const BTAMaterialRecord s_desert_py_area0_tex_anim_materials[2];
+extern const BtaMaterialRecord s_desert_py_area0_tex_anim_materials[2];
 extern const fx32 s_desert_py_area0_tex_anim_translations[183];
 extern u32 s_desert_py_star_camera[1];
-extern ObjTable s_desert_py_area1_obj_table;
-extern SimpleEntry s_desert_py_area1_simple_objects[1];
-extern ObjTable s_desert_py_area0_obj_table;
-extern ObjTable s_desert_py_obj_table;
+extern CourseObjectList s_desert_py_area1_obj_table;
+extern CourseSimpleObject s_desert_py_area1_simple_objects[1];
+extern CourseObjectList s_desert_py_area0_obj_table;
+extern CourseObjectList s_desert_py_obj_table;
 extern u16 s_desert_py_minimap_scales[4];
 extern u16 s_desert_py_minimap_tiles[4];
 extern char s_desert_py_area0_tex_anim_material_name1[12];
-extern DoorEntry s_desert_py_doors[1];
+extern CourseDoorEntry s_desert_py_doors[1];
 extern char s_desert_py_area0_tex_anim_material_name0[16];
-extern SimpleEntry s_desert_py_area0_star3_simple_objects[2];
-extern ObjSubTable s_desert_py_area1_obj_sub_tables[2];
-extern Area s_desert_py_areas[2];
+extern CourseSimpleObject s_desert_py_area0_star3_simple_objects[2];
+extern CourseObjectSubList s_desert_py_area1_obj_sub_tables[2];
+extern CourseArea s_desert_py_areas[2];
 extern BTAFile s_desert_py_area0_tex_anim;
-extern LevelRec s_desert_py_level_info;
+extern CourseRecord s_desert_py_level_info;
 extern CLPSBlock s_iwante_clps2;
 extern CLPSBlock s_dgr_clps;
-extern ObjSubTable s_desert_py_area0_obj_sub_tables[4];
-extern StandardEntry s_desert_py_area1_objects[2];
+extern CourseObjectSubList s_desert_py_area0_obj_sub_tables[4];
+extern CourseObject s_desert_py_area1_objects[2];
 extern CLPSBlock s_iwante_clps1;
 extern CLPSBlock s_iwante_clps4;
 extern CLPSBlock s_iwante_clps0;
@@ -41,21 +41,21 @@ extern CLPSBlock s_obj_dp_brock_clps;
 extern CLPSBlock s_dp_lift_clps;
 extern CLPSBlock s_dkk_clps;
 extern CLPSBlock s_iwante_clps3;
-extern SimpleEntry s_desert_py_area0_star6_simple_objects[6];
-extern ObjSubTable s_desert_py_obj_sub_tables[8];
-extern ViewEntry s_desert_py_views[5];
-extern StandardEntry s_desert_py_entrances[5];
-extern struct PathDef s_desert_py_paths[21];
-extern PathNode s_desert_py_path_nodes[42];
-extern SimpleEntry s_desert_py_area0_simple_objects[45];
-extern StandardEntry s_desert_py_area0_objects[43];
+extern CourseSimpleObject s_desert_py_area0_star6_simple_objects[6];
+extern CourseObjectSubList s_desert_py_obj_sub_tables[8];
+extern CourseViewEntry s_desert_py_views[5];
+extern CourseObject s_desert_py_entrances[5];
+extern struct PathInfo s_desert_py_paths[21];
+extern PathPoint s_desert_py_path_nodes[42];
+extern CourseSimpleObject s_desert_py_area0_simple_objects[45];
+extern CourseObject s_desert_py_area0_objects[43];
 extern CLPSBlock800 s_desert_py_clps;
 
 const u16 s_desert_py_area0_tex_anim_rotations[1] = { 0x0000 };
 
 const fx32 s_desert_py_area0_tex_anim_scales[1] = { 0x00001000 };
 
-const BTAMaterialRecord s_desert_py_area0_tex_anim_materials[2]
+const BtaMaterialRecord s_desert_py_area0_tex_anim_materials[2]
         = { { 0xffff,
               0x0000,
               &s_desert_py_area0_tex_anim_material_name0[0],
@@ -100,30 +100,30 @@ const fx32 s_desert_py_area0_tex_anim_translations[183]
 
 u32 s_desert_py_star_camera[1] = { 0x00100104 };
 
-ObjTable s_desert_py_obj_table = { 0x0008, { 0x00, 0x00 }, &s_desert_py_obj_sub_tables[0] };
+CourseObjectList s_desert_py_obj_table = { 0x0008, { 0x00, 0x00 }, &s_desert_py_obj_sub_tables[0] };
 
-ObjTable s_desert_py_area1_obj_table = { 0x0002, { 0x00, 0x00 }, &s_desert_py_area1_obj_sub_tables[0] };
+CourseObjectList s_desert_py_area1_obj_table = { 0x0002, { 0x00, 0x00 }, &s_desert_py_area1_obj_sub_tables[0] };
 
-SimpleEntry s_desert_py_area1_simple_objects[1] = { { 0x483f, 0x0000, (s16)0xfb82, (s16)0xf18c } };
+CourseSimpleObject s_desert_py_area1_simple_objects[1] = { { 0x483f, 0x0000, (s16)0xfb82, (s16)0xf18c } };
 
 u16 s_desert_py_minimap_tiles[4] = { 0x0717, 0x0718, 0x0719, 0x071a };
 
-ObjTable s_desert_py_area0_obj_table = { 0x0004, { 0x00, 0x00 }, &s_desert_py_area0_obj_sub_tables[0] };
+CourseObjectList s_desert_py_area0_obj_table = { 0x0004, { 0x00, 0x00 }, &s_desert_py_area0_obj_sub_tables[0] };
 
 u16 s_desert_py_minimap_scales[4] = { 0x07d0, 0x0708, 0x0640, 0x0640 };
 
 char s_desert_py_area0_tex_anim_material_name1[12] = "mat_ryusa";
 
-DoorEntry s_desert_py_doors[1] = { { 0x0000, 0x015e, (s16)0xfc4a, 0x0000, 0x0122, 0x0000 } };
+CourseDoorEntry s_desert_py_doors[1] = { { 0x0000, 0x015e, (s16)0xfc4a, 0x0000, 0x0122, 0x0000 } };
 
 char s_desert_py_area0_tex_anim_material_name0[16] = "mat_ryusa_taki";
 
-ObjSubTable s_desert_py_area1_obj_sub_tables[2] = {
+CourseObjectSubList s_desert_py_area1_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 2, { 0, 0 }, &s_desert_py_area1_objects[0] },
     { LVL_OBJ_SIMPLE, 1, { 0, 0 }, &s_desert_py_area1_simple_objects[0] },
 };
 
-SimpleEntry s_desert_py_area0_star3_simple_objects[2]
+CourseSimpleObject s_desert_py_area0_star3_simple_objects[2]
         = { { 0xe63d, 0x01f3, 0x08a9, (s16)0xfda8 }, { 0xe63d, 0x01f3, (s16)0xff9c, (s16)0xfda8 } };
 
 BTAFile s_desert_py_area0_tex_anim = { 0x005b,
@@ -133,19 +133,19 @@ BTAFile s_desert_py_area0_tex_anim = { 0x005b,
                                        (fx32*)&s_desert_py_area0_tex_anim_translations[0],
                                        0x0002,
                                        0,
-                                       (BTAMaterialRecord*)&s_desert_py_area0_tex_anim_materials[0] };
+                                       (BtaMaterialRecord*)&s_desert_py_area0_tex_anim_materials[0] };
 
-Area s_desert_py_areas[2]
+CourseArea s_desert_py_areas[2]
         = { { &s_desert_py_area0_obj_table, &s_desert_py_area0_tex_anim, 0x0000, { 0x0000, 0x0070, 0x0017 } },
             { &s_desert_py_area1_obj_table, 0, 0x0003, { 0x0000, 0x0070, 0x0017 } } };
 
-LevelRec s_desert_py_level_info = { (struct CLPSBlock*)&s_desert_py_clps,
-                                    (struct ObjTable*)&s_desert_py_obj_table,
+CourseRecord s_desert_py_level_info = { (struct CLPSBlock*)&s_desert_py_clps,
+                                    (struct CourseObjectList*)&s_desert_py_obj_table,
                                     ASSET_DESERT_PY_ALL_BMD,
                                     ASSET_DESERT_PY_KCL,
                                     ASSET_DESERT_PY_ICG_BIN,
                                     ASSET_DESERT_PY_ICL_BIN,
-                                    (struct Area*)&s_desert_py_areas[0],
+                                    (struct CourseArea*)&s_desert_py_areas[0],
                                     0x0002,
                                     0x0000,
                                     0x0578,
@@ -210,14 +210,14 @@ CLPSBlock s_dgr_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-ObjSubTable s_desert_py_area0_obj_sub_tables[4] = {
+CourseObjectSubList s_desert_py_area0_obj_sub_tables[4] = {
     { LVL_OBJ_STANDARD, 43, { 0, 0 }, &s_desert_py_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 45, { 0, 0 }, &s_desert_py_area0_simple_objects[0] },
     { LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 2, { 0, 0 }, &s_desert_py_area0_star3_simple_objects[0] },
     { LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 6, { 0, 0 }, &s_desert_py_area0_star6_simple_objects[0] },
 };
 
-StandardEntry s_desert_py_area1_objects[2]
+CourseObject s_desert_py_area1_objects[2]
         = { { 0x0117, 0x0000, (s16)0xfa24, (s16)0xf380, 0x0000, 0x0000, 0x0000, 0x4000 },
             { 0x0108, 0x0214, (s16)0xfbce, (s16)0xf14e, 0x0000, 0x0000, 0x0000, 0xffff } };
 
@@ -239,12 +239,12 @@ CLPSBlock s_iwante_clps0 = {
       CLPS_UNUSED_ENTRY },
 };
 
-SimpleEntry s_desert_py_area0_star6_simple_objects[6]
+CourseSimpleObject s_desert_py_area0_star6_simple_objects[6]
         = { { 0xcc3d, 0x0374, 0x0546, 0x0904 },           { 0x0c3e, 0x00fa, 0x1113, (s16)0xfcca },
             { 0x0c3e, (s16)0xfefb, 0x0b69, (s16)0xfdb4 }, { 0x0c3e, 0x00fa, 0x0f1f, (s16)0xfdc4 },
             { 0x0c3e, (s16)0xf894, 0x04e2, (s16)0xfd77 }, { 0x0c3e, (s16)0xf89e, 0x04e2, 0x08d9 } };
 
-ObjSubTable s_desert_py_obj_sub_tables[8] = {
+CourseObjectSubList s_desert_py_obj_sub_tables[8] = {
     { LVL_OBJ_PATH_NODE, 42, { 0, 0 }, &s_desert_py_path_nodes[0] },
     { LVL_OBJ_PATH, 21, { 0, 0 }, &s_desert_py_paths[0] },
     { LVL_OBJ_VIEW, 5, { 0, 0 }, &s_desert_py_views[0] },
@@ -255,21 +255,21 @@ ObjSubTable s_desert_py_obj_sub_tables[8] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_desert_py_star_camera[0] },
 };
 
-ViewEntry s_desert_py_views[5]
+CourseViewEntry s_desert_py_views[5]
         = { { 0x0001, 0x00ff, 0x0000, 0x1388, 0x00fa, { 0x0000, 0x0000 }, 0x0000, 0x0000 },
             { 0x0002, 0x00ff, (s16)0xff7a, 0x0064, 0x1954, { 0x0000, 0x0000 }, 0x71c7, 0x0000 },
             { 0x0002, 0x00ff, 0x0000, 0x13ba, 0x0352, { 0x0000, 0x0000 }, (s16)0x8000, 0x0000 },
             { 0x0004, 0x0000, 0x0000, (s16)0xf1be, (s16)0xfd76, { 0x0000, 0x0000 }, (s16)0x8000, 0x0000 },
             { 0x0002, 0x00ff, (s16)0xfffd, 0x01f7, 0x008e, { 0x0000, 0x0000 }, (s16)0x8000, 0x0000 } };
 
-StandardEntry s_desert_py_entrances[5]
+CourseObject s_desert_py_entrances[5]
         = { { 0x0000, 0x0000, 0x01a4, 0x1770, 0x0000, (s16)0x8000, 0x0000, 0x0208 },
             { 0x0000, (s16)0xff38, 0x0000, 0x170c, 0x0000, (s16)0x8000, 0x0000, 0x0008 },
             { 0x0000, 0x0000, 0x0000, 0x170c, 0x0000, (s16)0x8000, 0x0000, 0x0008 },
             { 0x0000, 0x00c8, 0x0000, 0x170c, 0x0000, (s16)0x8000, 0x0000, 0x0008 },
             { 0x0000, 0x0000, 0x170c, 0x00fa, 0x0000, 0x0000, 0x0000, 0x0210 } };
 
-struct PathDef s_desert_py_paths[21]
+struct PathInfo s_desert_py_paths[21]
         = { { 0x0000, 0x0002, 0x00ff, 0x0002, 0x007f }, { 0x0002, 0x0002, 0x00ff, 0x0002, 0x007f },
             { 0x0004, 0x0002, 0x00ff, 0x0002, 0x007f }, { 0x0006, 0x0002, 0x00ff, 0x0001, 0x007f },
             { 0x0008, 0x0002, 0x00ff, 0x0001, 0x007f }, { 0x000a, 0x0002, 0x00ff, 0x0001, 0x007f },
@@ -282,7 +282,7 @@ struct PathDef s_desert_py_paths[21]
             { 0x0024, 0x0002, 0x00ff, 0x0001, 0x007f }, { 0x0026, 0x0002, 0x00ff, 0x0001, 0x007f },
             { 0x0028, 0x0002, 0x00ff, 0x0001, 0x007f } };
 
-PathNode s_desert_py_path_nodes[42]
+PathPoint s_desert_py_path_nodes[42]
         = { { 0x0032, 0x04b0, (s16)0xfd76 },      { (s16)0xf894, 0x04b0, (s16)0xfd76 },
             { (s16)0xf894, 0x04b0, (s16)0xfda8 }, { (s16)0xf894, 0x04b0, 0x0866 },
             { (s16)0xf894, 0x04b0, 0x08fc },      { 0x03e8, 0x04b0, 0x08fc },
@@ -305,7 +305,7 @@ PathNode s_desert_py_path_nodes[42]
             { 0x092e, (s16)0xff85, 0x0898 },      { 0x073a, (s16)0xfefe, 0x076c },
             { 0x092e, (s16)0xff7f, 0x05aa },      { 0x073a, (s16)0xfefe, 0x06a4 } };
 
-SimpleEntry s_desert_py_area0_simple_objects[45] = { { 0xe225, 0x0708, 0x0000, (s16)0xf2b8 },
+CourseSimpleObject s_desert_py_area0_simple_objects[45] = { { 0xe225, 0x0708, 0x0000, (s16)0xf2b8 },
                                                      { 0xe225, 0x047e, 0x0000, (s16)0xf2b8 },
                                                      { 0xe225, 0x0a8c, 0x0320, (s16)0xf380 },
                                                      { 0xe225, 0x09c4, 0x0320, (s16)0xf3e4 },
@@ -351,7 +351,7 @@ SimpleEntry s_desert_py_area0_simple_objects[45] = { { 0xe225, 0x0708, 0x0000, (
                                                      { 0xe3ff, (s16)0xffff, 0x01a9, (s16)0xf3bc },
                                                      { 0xe5ff, 0x0000, 0x0e74, 0x051a } };
 
-StandardEntry s_desert_py_area0_objects[43]
+CourseObject s_desert_py_area0_objects[43]
         = { { 0x0066, 0x0000, 0x12f2, 0x00fa, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x0065, 0x02c8, 0x0753, (s16)0xf734, 0x0000, 0x0000, 0x0000, 0xff01 },
             { 0x0065, 0x0345, 0x0753, (s16)0xf734, 0x0000, 0x0000, 0x0000, 0xff00 },

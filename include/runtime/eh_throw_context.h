@@ -4,23 +4,23 @@
 #include "base_types.h"
 #include "runtime/cxx_runtime.h"
 
-typedef struct CatchInfo {
+typedef struct EhCatchInfo {
     int mLocation;
     int mTypeInfo;
     int mDtor;
     int mSublocation;
     int mPointerCopy;
     void* mStackTop;
-} CatchInfo;
+} EhCatchInfo;
 
-typedef struct ExSpecification {
+typedef struct EhExceptionSpec {
     int mSpecCount;
     int mPCOffset;
     int mCatchInfoRef;
     unsigned char* mSpecs;
-} ExSpecification;
+} EhExceptionSpec;
 
-typedef struct ThrowFrame {
+typedef struct EhThrowFrame {
     int mGPR[16];
 
     char* mCallerSP;
@@ -36,33 +36,33 @@ typedef struct ThrowFrame {
     u8 mHasFP;
 
     u8 mFPIsR7;
-} ThrowFrame;
+} EhThrowFrame;
 
-typedef struct ThrowContext {
+typedef struct EhThrowContext {
     int mThrowType;
     int mLocation;
     int mDtor;
 
-    struct CatchInfo* mCatchInfo;
+    struct EhCatchInfo* mCatchInfo;
 
     int mReturnAddr;
     char* mSP;
 
     char* mFP;
-    ThrowFrame mFrame;
+    EhThrowFrame mFrame;
 #ifdef __cplusplus
-    u8* FindHandler(struct ActionCursor*, int*);
-    void UnwindToAction(ActionIterator*, char*);
-    void ReadFrameHeader(ActionIterator*);
+    u8* FindHandler(struct EhActionCursor*, int*);
+    void UnwindToAction(EhActionIterator*, char*);
+    void ReadFrameHeader(EhActionIterator*);
     void* UnwindFrame(void*);
     void SetupCatchInfo(int, int);
-    void HandleUnexpected(ActionIterator*, ExSpecification*, unsigned char*);
-    void JumpToLandingPad(ActionIterator*, int);
+    void HandleUnexpected(EhActionIterator*, EhExceptionSpec*, unsigned char*);
+    void JumpToLandingPad(EhActionIterator*, int);
 #endif
-} ThrowContext;
+} EhThrowContext;
 
 typedef char ThrowContext_args_pushed_must_be_at_0x6a
-        [(int)&((ThrowContext*)0)->mFrame.mArgsPushed == 0x6a ? 1 : -1];
-typedef char ThrowContext_must_be_0x70_bytes[sizeof(ThrowContext) == 0x70 ? 1 : -1];
+        [(int)&((EhThrowContext*)0)->mFrame.mArgsPushed == 0x6a ? 1 : -1];
+typedef char EhThrowContextSizeMustBe0x70[sizeof(EhThrowContext) == 0x70 ? 1 : -1];
 
 #endif

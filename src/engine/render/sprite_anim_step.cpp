@@ -1,7 +1,7 @@
 #include "engine/render/sprite_animation.h"
 #include "engine/task/frame_counters.h"
 
-void oam_animation_update(struct OamAnimation* anim)
+void oam_animation_update(struct SpriteAnimation* anim)
 {
     if (anim->enabled == 0)
         return;

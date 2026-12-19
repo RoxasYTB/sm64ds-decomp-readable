@@ -17,17 +17,17 @@ enum DAObjRcCarpetAssetId {
 #define OBJ_RC_CARPET_CLSN_SCALE 0x199
 
 struct FlyingCarpetResources {
-    SharedFilePtr* model;
-    SharedFilePtr* collision;
+    SharedFileRef* model;
+    SharedFileRef* collision;
     CLPSBlock* clps;
 };
 
 typedef char FlyingCarpetResourcesSizeMustBe0x0c[sizeof(FlyingCarpetResources) == 0x0c ? 1 : -1];
 
-extern ModelFile g_kokuten_model_file;
-extern ModelFile g_rc_carpet_model_file;
-extern AnimFile g_rc_carpet_wait_animation_file;
-extern ClsnFile g_rc_carpet_collision_file;
+extern ModelFileRef g_kokuten_model_file;
+extern ModelFileRef g_rc_carpet_model_file;
+extern AnimationFileRef g_rc_carpet_wait_animation_file;
+extern CollisionFileRef g_rc_carpet_collision_file;
 
 extern CLPSBlock s_obj_rc_carpet_clps0;
 
@@ -117,9 +117,9 @@ void daObjRcCarpet_c::update_clsn_transform()
     m_mesh_collider.transform(m_clsn_mat, m_angle.y);
 }
 
-ModelFile g_rc_carpet_model_file(ASSET_RC_CARPET_BMD);
-AnimFile g_rc_carpet_wait_animation_file(ASSET_RC_CARPET_WAIT_BCA);
-ClsnFile g_rc_carpet_collision_file(ASSET_RC_CARPET_KCL);
+ModelFileRef g_rc_carpet_model_file(ASSET_RC_CARPET_BMD);
+AnimationFileRef g_rc_carpet_wait_animation_file(ASSET_RC_CARPET_WAIT_BCA);
+CollisionFileRef g_rc_carpet_collision_file(ASSET_RC_CARPET_KCL);
 
 extern "C" {
 u32 s_rc_carpet_bss_tail[2];

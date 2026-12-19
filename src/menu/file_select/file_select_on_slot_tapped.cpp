@@ -5,7 +5,7 @@
 
 void file_select_on_slot_tapped(int slot)
 {
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     switch (work->states[STATES_STEP]->current_state) {
         case FILE_ACTION_BUTTONS:
             menu_choose(slot + MENU_CHOICE_FILE_A);

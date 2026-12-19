@@ -5,9 +5,9 @@
 
 extern "C" void MTX_Concat33(const int* A, const int* B, int* dst);
 
-void math_rotate_xyz33(Matrix3x3* out, int angle_x, int angle_y, int angle_z)
+void math_rotate_xyz33(Mat3x3* out, int angle_x, int angle_y, int angle_z)
 {
-    Matrix3x3 rot;
+    Mat3x3 rot;
     int angle_index;
     if (angle_x != 0) {
         angle_index = angle_x >> 4;

@@ -6,10 +6,10 @@
 #include "menu/doodle/picker.h"
 #include "menu/util/tween.h"
 
-typedef struct Ov007PickerScene {
-    Ov007Picker* picker;
+typedef struct MenuPickerScene {
+    MenuPicker* picker;
 
-    Ov007MenuState* states[4];
+    MenuMenuState* states[4];
 
     int total_points;
 
@@ -29,9 +29,9 @@ typedef struct Ov007PickerScene {
 
     int replay_frames;
     s32 tween_out[2];
-    Ov007Tween* tweens[2];
-} Ov007PickerScene;
+    MenuTween* tweens[2];
+} MenuPickerScene;
 
-typedef char Ov007PickerSceneSizeMustBe0x4c[sizeof(Ov007PickerScene) == 0x4c ? 1 : -1];
+typedef char Ov007PickerSceneSizeMustBe0x4c[sizeof(MenuPickerScene) == 0x4c ? 1 : -1];
 
 #endif

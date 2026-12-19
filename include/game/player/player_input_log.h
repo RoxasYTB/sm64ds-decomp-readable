@@ -9,7 +9,7 @@
 #define INPUT_RECORD_LOAD_REQUEST   0x4000
 #define INPUT_RECORD_PRESENT        0x8000
 
-typedef struct PlayerInputRecord {
+typedef struct InputLogRecord {
     s32 frame;
     TPData touch;
 
@@ -19,11 +19,11 @@ typedef struct PlayerInputRecord {
 
     u8 settings[0x11];
     u8 pad23;
-} PlayerInputRecord;
+} InputLogRecord;
 
-typedef char PlayerInputRecordSizeMustBe0x24[sizeof(PlayerInputRecord) == 0x24 ? 1 : -1];
+typedef char PlayerInputRecordSizeMustBe0x24[sizeof(InputLogRecord) == 0x24 ? 1 : -1];
 
-extern PlayerInputRecord g_local_input_record;
-extern PlayerInputRecord g_player_input_records[4];
+extern InputLogRecord g_local_input_record;
+extern InputLogRecord g_player_input_records[4];
 
 #endif

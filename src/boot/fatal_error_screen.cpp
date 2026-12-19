@@ -110,26 +110,26 @@ int g_crash_assert_file;
 u32 g_crash_screen_previous_keys;
 char g_crash_screen_print_buffer[CRASH_PRINT_BUFFER_SIZE];
 
-extern "C" void nds_print(unsigned short* dst, const char* str)
+extern "C" void screen_print(unsigned short* dst, const char* str)
 {
     while (*str != 0) {
         put_print_glyph(dst++, *str++);
     }
 }
 
-extern "C" void nds_vprintf(unsigned short* dst, const char* fmt, char* args)
+extern "C" void screen_vprintf(unsigned short* dst, const char* fmt, char* args)
 {
     vsnprintf(g_crash_screen_print_buffer, CRASH_PRINT_BUFFER_SIZE, fmt, args);
-    nds_print(dst, g_crash_screen_print_buffer);
+    screen_print(dst, g_crash_screen_print_buffer);
 }
 
-extern "C" void nds_printf(unsigned short* dst, const char* fmt, ...)
+extern "C" void screen_printf(unsigned short* dst, const char* fmt, ...)
 {
     char* args = (char*)(((u32)&fmt & ~3u) + 4);
-    nds_vprintf(dst, fmt, args);
+    screen_vprintf(dst, fmt, args);
 }
 
-void nds_printt(unsigned short* dest, const char* str, int value)
+void screen_print_text(unsigned short* dest, const char* str, int value)
 {
     int len = strlen(str);
     int c;
@@ -172,33 +172,33 @@ void show_crash_screen(void)
     int rr;
     int cc;
 
-    nds_printt(
+    screen_print_text(
             scr + CRASH_POS(CRASH_ROW_TIME, CRASH_COL_RIGHT),
             s_crash_time_template,
             (u32)tick_get_milliseconds()
     );
-    nds_print(scr, s_crash_header_string);
-    nds_print(scr + CRASH_POS(CRASH_ROW_BUILD, CRASH_COL_BUILD), g_build_time_string);
+    screen_print(scr, s_crash_header_string);
+    screen_print(scr + CRASH_POS(CRASH_ROW_BUILD, CRASH_COL_BUILD), g_build_time_string);
     cc = g_current_sublevel;
-    nds_printf(scr + CRASH_POS(1, 0), s_crash_stage_no_format, cc, get_stage_debug_name());
-    nds_printf(scr + CRASH_POS(CRASH_ROW_ENTRANCE, 0), s_crash_player_id_format, g_current_entrance_id);
-    nds_printf(scr + CRASH_POS(CRASH_ROW_STAR, 0), s_crash_layer_no_format, g_current_star_id);
-    nds_printf(scr + CRASH_POS(CRASH_ROW_AREA, 0), s_crash_room_no_format, g_current_area_id);
+    screen_printf(scr + CRASH_POS(1, 0), s_crash_stage_no_format, cc, get_stage_debug_name());
+    screen_printf(scr + CRASH_POS(CRASH_ROW_ENTRANCE, 0), s_crash_player_id_format, g_current_entrance_id);
+    screen_printf(scr + CRASH_POS(CRASH_ROW_STAR, 0), s_crash_layer_no_format, g_current_star_id);
+    screen_printf(scr + CRASH_POS(CRASH_ROW_AREA, 0), s_crash_room_no_format, g_current_area_id);
 
     rr = FManagerC::m_now_loop_proc;
     if (rr != 0 && rr < CRASH_NUM_LOOP_PROCS)
-        nds_printf(
+        screen_printf(
                 scr + CRASH_POS(CRASH_ROW_LOOP_PROC, 0),
                 s_crash_loop_proc_format,
                 rr,
-                ProcessList::get_loop_proc_name(rr)
+                ProcessChain::get_loop_proc_name(rr)
         );
 
     hp = (g_executing_process_node != 0) ? ((FLiNdBaPrC*)g_executing_process_node)->owner->actorID
                                          : *&g_current_spawn_id;
     if (hp != CRASH_NO_ACTOR) {
         int bb = g_base_creation_state;
-        nds_printf(
+        screen_printf(
                 scr + CRASH_POS(CRASH_ROW_PROFILE, 0),
                 s_crash_prof_name_format,
                 hp,
@@ -208,16 +208,16 @@ void show_crash_screen(void)
     }
 
     if (g_last_used_file_id != 0)
-        nds_printf(scr + CRASH_POS(CRASH_ROW_FILE_ID, 0), s_crash_file_id_format, g_last_used_file_id);
+        screen_printf(scr + CRASH_POS(CRASH_ROW_FILE_ID, 0), s_crash_file_id_format, g_last_used_file_id);
 
     {
         u32 dispb = REG_IF;
         u32 dispa = REG_IE;
-        nds_printf(scr + CRASH_POS(CRASH_ROW_IRQ, 0), s_crash_irq_format, dispa, dispb);
+        screen_printf(scr + CRASH_POS(CRASH_ROW_IRQ, 0), s_crash_irq_format, dispa, dispb);
     }
 
     if (g_wfs_stat != 0)
-        nds_printf(scr + CRASH_POS(CRASH_ROW_WFS_STAT, 0), s_crash_wfs_stat_format, g_wfs_stat);
+        screen_printf(scr + CRASH_POS(CRASH_ROW_WFS_STAT, 0), s_crash_wfs_stat_format, g_wfs_stat);
 
     {
         int* regs = g_saved_register_values;
@@ -229,7 +229,7 @@ void show_crash_screen(void)
                 i = 0;
                 if (i < CRASH_NUM_REGISTERS)
                     do {
-                        nds_printf(
+                        screen_printf(
                                 scr + CRASH_POS(i + CRASH_ROW_REGISTERS, 0) + CRASH_COL_RIGHT,
                                 s_crash_register_format,
                                 &buf.c[i * CRASH_REGISTER_NAME_STRIDE],
@@ -239,43 +239,43 @@ void show_crash_screen(void)
                     } while (i < CRASH_NUM_REGISTERS);
             }
             tail = g_saved_register_values + CRASH_SAVED_SPSR_INDEX;
-            nds_printf(scr + CRASH_POS(CRASH_ROW_SPSR, CRASH_COL_RIGHT), s_crash_spsr_format, tail[0]);
-            nds_printf(scr + CRASH_POS(CRASH_ROW_CP15, CRASH_COL_RIGHT), s_crash_cp15_format, tail[1]);
+            screen_printf(scr + CRASH_POS(CRASH_ROW_SPSR, CRASH_COL_RIGHT), s_crash_spsr_format, tail[0]);
+            screen_printf(scr + CRASH_POS(CRASH_ROW_CP15, CRASH_COL_RIGHT), s_crash_cp15_format, tail[1]);
         }
     }
 
     if (g_crash_assert_file != 0) {
-        nds_printf(
+        screen_printf(
                 scr + CRASH_POS(CRASH_ROW_ASSERT_FILE, 0),
                 s_crash_name_value_format,
                 g_crash_assert_file,
                 g_crash_assert_line
         );
-        nds_print(scr + CRASH_POS(CRASH_ROW_ASSERT_MSG, 0), g_crash_assert_message);
+        screen_print(scr + CRASH_POS(CRASH_ROW_ASSERT_MSG, 0), g_crash_assert_message);
     }
 
     if (Memory::root_heap_ptr->intact()) {
         int mx = Memory::root_heap_ptr->max_allocation_unit_size();
-        nds_printf(
+        screen_printf(
                 scr + CRASH_POS(CRASH_ROW_ROOT_HEAP, 0),
                 s_crash_root_heap_format,
                 ((int)Memory::root_heap_ptr->heap_size - mx) / 1024,
                 mx / 1024
         );
     } else {
-        nds_print(scr + CRASH_POS(CRASH_ROW_ROOT_HEAP, 0), s_crash_root_heap_broken_string);
+        screen_print(scr + CRASH_POS(CRASH_ROW_ROOT_HEAP, 0), s_crash_root_heap_broken_string);
     }
 
-    if (GAME_HEAP_PTR->intact()) {
-        int mx = GAME_HEAP_PTR->max_allocation_unit_size();
-        nds_printf(
+    if (g_game_heap->intact()) {
+        int mx = g_game_heap->max_allocation_unit_size();
+        screen_printf(
                 scr + CRASH_POS(CRASH_ROW_GAME_HEAP, 0),
                 s_crash_game_heap_format,
-                ((int)GAME_HEAP_PTR->heap_size - mx) / 1024,
+                ((int)g_game_heap->heap_size - mx) / 1024,
                 mx / 1024
         );
     } else {
-        nds_print(scr + CRASH_POS(CRASH_ROW_ROOT_HEAP, 0), s_crash_game_heap_broken_string);
+        screen_print(scr + CRASH_POS(CRASH_ROW_ROOT_HEAP, 0), s_crash_game_heap_broken_string);
     }
 
     g_crash_screen_shown = 1;
@@ -373,7 +373,7 @@ void run_crash_screen_frame(void)
                 if (cur & PAD_BUTTON_SELECT) {
                     mHeap::Heap_t* pa = Memory::root_heap_ptr;
                     mHeap::Heap_t* pb = Memory::default_heap_ptr;
-                    mHeap::Heap_t* pc = GAME_HEAP_PTR;
+                    mHeap::Heap_t* pc = g_game_heap;
                     if (cur & PAD_KEY_LEFT) {
                         pa->rescue();
                     } else if (cur & PAD_KEY_RIGHT) {

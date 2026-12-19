@@ -8,7 +8,7 @@ enum DAObjCvShutterAssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern ResourceDescriptor s_cv_shutter_resources;
+extern ResourceSpec s_cv_shutter_resources;
 
 daObjCvShutter_c* da_obj_cv_shutter_c_class_init()
 {
@@ -33,12 +33,12 @@ s32 daObjCvShutter_c::cleanup_resources()
     return cleanup_resources_from(&s_cv_shutter_resources);
 }
 
-ModelFile g_cv_shutter_model_file(ASSET_CV_SHUTTER_BMD);
-ClsnFile g_cv_shutter_collision_file(ASSET_CV_SHUTTER_KCL);
+ModelFileRef g_cv_shutter_model_file(ASSET_CV_SHUTTER_BMD);
+CollisionFileRef g_cv_shutter_collision_file(ASSET_CV_SHUTTER_KCL);
 
 extern struct CLPSBlock s_obj_cv_shutter_clps;
 
-ResourceDescriptor s_cv_shutter_resources = {
+ResourceSpec s_cv_shutter_resources = {
     &g_cv_shutter_model_file,
     &g_cv_shutter_collision_file,
     &s_obj_cv_shutter_clps,

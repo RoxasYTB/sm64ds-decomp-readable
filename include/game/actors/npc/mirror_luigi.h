@@ -17,7 +17,7 @@ struct daLuigi_c : dActor_c {
     dExtShadowModel_c m_shadow_model;
     dExtAnmTexPat_c m_texture_sequences[2];
     DaLuigiState* m_state;
-    Matrix4x3 m_shadow_matrix;
+    Mat4x3 m_shadow_matrix;
 
     virtual ~daLuigi_c()
     { }

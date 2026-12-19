@@ -6,7 +6,7 @@
 #include "engine/collision/hitbox_actor.h"
 
 struct daObjFire_c : dActor_c {
-    Vector3 m_flame_pos;
+    FxVec3 m_flame_pos;
     u8 m_disappear_timer;
     u8 pad_0e1[0x3];
     dCcAc_c md_cc_ac_c;

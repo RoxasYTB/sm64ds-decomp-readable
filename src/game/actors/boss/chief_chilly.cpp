@@ -123,60 +123,60 @@ enum Bool {
     TRUE
 };
 
-extern AnimFile g_king_ice_donketu_dead_animation_file;
-extern AnimFile g_king_ice_donketu_walk_animation_file;
-extern AnimFile g_king_ice_donketu_jump_ed_animation_file;
-extern ModelFile g_king_ice_donketu_model_model_file;
-extern AnimFile g_king_ice_donketu_hit_animation_file;
-extern AnimFile g_king_ice_donketu_damage_animation_file;
-extern AnimFile g_king_ice_donketu_jump_st_animation_file;
-extern AnimFile g_king_ice_donketu_wait_animation_file;
+extern AnimationFileRef g_king_ice_donketu_dead_animation_file;
+extern AnimationFileRef g_king_ice_donketu_walk_animation_file;
+extern AnimationFileRef g_king_ice_donketu_jump_ed_animation_file;
+extern ModelFileRef g_king_ice_donketu_model_model_file;
+extern AnimationFileRef g_king_ice_donketu_hit_animation_file;
+extern AnimationFileRef g_king_ice_donketu_damage_animation_file;
+extern AnimationFileRef g_king_ice_donketu_jump_st_animation_file;
+extern AnimationFileRef g_king_ice_donketu_wait_animation_file;
 
 struct CylinderOffset {
     fx32 x, y, z;
 };
 extern CylinderOffset s_king_donketu_cylinder_offset;
 
-extern daKing_Donketu_c::State s_waypoint_hop_state;
-extern daKing_Donketu_c::State s_king_donketu_intro_talk_state;
-extern daKing_Donketu_c::State s_leap_to_spawn_state;
-extern daKing_Donketu_c::State s_intro_talk_end_state;
-extern daKing_Donketu_c::State s_king_donketu_chase_state;
-extern daKing_Donketu_c::State s_defeat_state;
-extern daKing_Donketu_c::State s_jump_end_state;
-extern daKing_Donketu_c::State s_turn_to_spawn_state;
-extern daKing_Donketu_c::State s_hit_reaction_state;
-extern daKing_Donketu_c::State s_defeat_cutscene1_state;
-extern daKing_Donketu_c::State s_knocked_off_edge_state;
-extern daKing_Donketu_c::State s_edge_wobble_state;
-extern daKing_Donketu_c::State s_defeat_cutscene2_state;
-extern daKing_Donketu_c::State s_defeat_fall_state;
-extern daKing_Donketu_c::State s_first_waypoint_hop_state;
-extern daKing_Donketu_c::State s_defeat_cutscene3_state;
+extern daKing_Donketu_c::MachineState s_waypoint_hop_state;
+extern daKing_Donketu_c::MachineState s_king_donketu_intro_talk_state;
+extern daKing_Donketu_c::MachineState s_leap_to_spawn_state;
+extern daKing_Donketu_c::MachineState s_intro_talk_end_state;
+extern daKing_Donketu_c::MachineState s_king_donketu_chase_state;
+extern daKing_Donketu_c::MachineState s_defeat_state;
+extern daKing_Donketu_c::MachineState s_jump_end_state;
+extern daKing_Donketu_c::MachineState s_turn_to_spawn_state;
+extern daKing_Donketu_c::MachineState s_hit_reaction_state;
+extern daKing_Donketu_c::MachineState s_defeat_cutscene1_state;
+extern daKing_Donketu_c::MachineState s_knocked_off_edge_state;
+extern daKing_Donketu_c::MachineState s_edge_wobble_state;
+extern daKing_Donketu_c::MachineState s_defeat_cutscene2_state;
+extern daKing_Donketu_c::MachineState s_defeat_fall_state;
+extern daKing_Donketu_c::MachineState s_first_waypoint_hop_state;
+extern daKing_Donketu_c::MachineState s_defeat_cutscene3_state;
 
 extern "C" {
 struct BCAFile;
-extern ModelFile g_scale_up_kinoko_model_file;
-extern short vec3_horz_angle(const Vector3* a, const Vector3* b);
-extern void matrix4_x3_from_rotation_y(Matrix4x3* m, int angle);
-extern void MTX_MultVec43(const VecFx32* in, const Matrix4x3* m, VecFx32* out);
+extern ModelFileRef g_scale_up_kinoko_model_file;
+extern short vec3_horz_angle(const FxVec3* a, const FxVec3* b);
+extern void matrix4_x3_from_rotation_y(Mat4x3* m, int angle);
+extern void MTX_MultVec43(const VecFx32* in, const Mat4x3* m, VecFx32* out);
 extern void MTX_Concat43(void* dst, void* a, void* b);
 extern dCamera_c* g_camera;
-extern union Matrix4x3 g_scratch_mtx;
-extern void vec3_sub(Vector3* out, const Vector3* a, const Vector3* b);
-extern fx32 vec3_horz_len(const Vector3* v);
-extern int vec3_approach_horz(Vector3*, Vector3*, int);
+extern union Mat4x3 g_scratch_mtx;
+extern void vec3_sub(FxVec3* out, const FxVec3* a, const FxVec3* b);
+extern fx32 vec3_horz_len(const FxVec3* v);
+extern int vec3_approach_horz(FxVec3*, FxVec3*, int);
 }
 int chief_chilly_change_state(C* c, PMF* p);
-extern void play_bank3_sound_at_position(unsigned int a, const Vector3* b);
+extern void play_bank3_sound_at_position(unsigned int a, const FxVec3* b);
 extern "C" {
-extern void matrix4_x3_apply_in_place_to_rotation_x(union Matrix4x3* m, short ang_x);
+extern void matrix4_x3_apply_in_place_to_rotation_x(union Mat4x3* m, short ang_x);
 
-extern void vec3_asr(Vector3* d, Vector3* s, int sh);
-extern void matrix4_x3_from_translation(union Matrix4x3* m, int x, int y, int z);
+extern void vec3_asr(FxVec3* d, FxVec3* s, int sh);
+extern void matrix4_x3_from_translation(union Mat4x3* m, int x, int y, int z);
 extern void matrix4_x3_apply_in_place_to_rotation_xyz_ext(void* m, int x, int y, int z);
 }
-extern s16 vec3_vert_angle(const Vector3* a, const Vector3* b);
+extern s16 vec3_vert_angle(const FxVec3* a, const FxVec3* b);
 extern void unload_key_models(int i);
 
 daKing_Donketu_c::~daKing_Donketu_c()
@@ -184,7 +184,7 @@ daKing_Donketu_c::~daKing_Donketu_c()
 
 void daKing_Donketu_c::renew_looped_particles()
 {
-    Vector3 pos, in, out;
+    FxVec3 pos, in, out;
     int y;
     pos.x = m_pos.x;
     y = m_pos.y;
@@ -204,17 +204,17 @@ void daKing_Donketu_c::renew_looped_particles()
     MTX_MultVec43(&in, &g_scratch_mtx, &out);
     pos.x = pos.x + out.x;
     pos.z = pos.z + out.z;
-    mParticleId0 = Particle::System::New(mParticleId0, KING_DONKETU_PTCL_STEP_A, pos.x, pos.y, pos.z, 0, 0);
-    mParticleId1 = Particle::System::New(mParticleId1, KING_DONKETU_PTCL_STEP_B, pos.x, pos.y, pos.z, 0, 0);
+    mParticleId0 = ParticleFx::EffectSystem::New(mParticleId0, KING_DONKETU_PTCL_STEP_A, pos.x, pos.y, pos.z, 0, 0);
+    mParticleId1 = ParticleFx::EffectSystem::New(mParticleId1, KING_DONKETU_PTCL_STEP_B, pos.x, pos.y, pos.z, 0, 0);
     if (mParticleId0 != 0) {
-        Particle::System* sys = Particle::System::from_unique_id(mParticleId0);
+        ParticleFx::EffectSystem* sys = ParticleFx::EffectSystem::from_unique_id(mParticleId0);
         if (sys != 0)
             sys->emitRadius = m_scale.x * KING_DONKETU_EMIT_RADIUS;
     }
     if (mParticleId1 == 0)
         return;
     {
-        Particle::System* sys = Particle::System::from_unique_id(mParticleId1);
+        ParticleFx::EffectSystem* sys = ParticleFx::EffectSystem::from_unique_id(mParticleId1);
         if (sys != 0)
             sys->emitRadius = m_scale.x * KING_DONKETU_EMIT_RADIUS;
     }
@@ -222,12 +222,12 @@ void daKing_Donketu_c::renew_looped_particles()
 
 void daKing_Donketu_c::spawn_landing_effects(int strength)
 {
-    Vector3 bone_pos;
-    Vector3 pos;
-    Vector3 offset;
-    Vector3 rotated;
-    Vector3 shifted;
-    Vector3 dust_pos;
+    FxVec3 bone_pos;
+    FxVec3 pos;
+    FxVec3 offset;
+    FxVec3 rotated;
+    FxVec3 shifted;
+    FxVec3 dust_pos;
     g_camera->shake_from_point(&m_pos, strength);
     g_scratch_mtx = m_blend_anm_model.mat4x3;
     MTX_Concat43(&m_blend_anm_model.data.transforms[m_step_bone_idx], &g_scratch_mtx, &g_scratch_mtx);
@@ -256,17 +256,17 @@ void daKing_Donketu_c::spawn_landing_effects(int strength)
         pos.x += rotated.x;
         pos.z += rotated.z;
     }
-    Particle::System::new_simple(PTCL_CHIEF_CHILLY_STEP_A, pos.x, pos.y, pos.z);
-    Particle::System::new_simple(PTCL_CHIEF_CHILLY_STEP_B, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_CHIEF_CHILLY_STEP_A, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_CHIEF_CHILLY_STEP_B, pos.x, pos.y, pos.z);
 }
 
 void daKing_Donketu_c::spawn_hit_particles(dActor_c* b)
 {
-    Vector3 dir, pos, aim, diff;
+    FxVec3 dir, pos, aim, diff;
     s16 yaw, pitch;
     fx32 radius, horz;
 
-    const Vector3& target = b->m_pos;
+    const FxVec3& target = b->m_pos;
     pos = m_pos;
     aim = target;
     radius = md_cc_ac_pos_c.radius;
@@ -274,14 +274,14 @@ void daKing_Donketu_c::spawn_hit_particles(dActor_c* b)
     aim.y += FX32_CONST(70);
     vec3_sub(&diff, &aim, &pos);
     dir = diff;
-    yaw = cstd::atan2(dir.x, dir.z);
-    pitch = cstd::atan2(dir.y, vec3_horz_len(&dir));
+    yaw = CoreLib::atan2(dir.x, dir.z);
+    pitch = CoreLib::atan2(dir.y, vec3_horz_len(&dir));
     horz = FX_MUL(radius, FX_CosIdx((u16)pitch >> 4));
     pos.x += FX_MUL(horz, FX_SinIdx((u16)yaw >> 4));
     pos.y += FX_MUL(radius, FX_SinIdx((u16)pitch >> 4));
     pos.z += FX_MUL(horz, FX_CosIdx((u16)yaw >> 4));
-    Particle::System::new_simple(PTCL_CHIEF_CHILLY_HIT_A, pos.x, pos.y, pos.z);
-    Particle::System::new_simple(PTCL_CHIEF_CHILLY_HIT_B, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_CHIEF_CHILLY_HIT_A, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_CHIEF_CHILLY_HIT_B, pos.x, pos.y, pos.z);
 }
 
 s32 daKing_Donketu_c::handle_hit()
@@ -348,7 +348,7 @@ s32 daKing_Donketu_c::handle_hit()
         s32 count;
         s32 i;
         s32 short_y;
-        Vector3 v;
+        FxVec3 v;
         s32 rnd;
 
         m_hit_cooldown = KING_DONKETU_HANDLE_HIT_HIT_COOLDOWN_FRAMES;
@@ -374,7 +374,7 @@ s32 daKing_Donketu_c::handle_hit()
                         actor->m_prev_angle.y = (s16)short_y;
                         actor->m_prev_angle.z = 0;
                         actor->m_horz_speed = FX32_CONST(10);
-                        if (SaveData::is_character_unlocked(PLAYER_CHAR_WARIO) != 0) {
+                        if (SaveImage::is_character_unlocked(PLAYER_CHAR_WARIO) != 0) {
                             m_coins_spawned += 1;
                             if (m_coins_spawned > KING_DONKETU_COINS_FOR_MUSHROOM) {
                                 dActor_c* actor2
@@ -402,13 +402,13 @@ s32 daKing_Donketu_c::handle_hit()
         return 1;
     }
 
-    Vector3 v2;
+    FxVec3 v2;
     v2.x = m_pos.x;
     v2.y = m_pos.y;
     v2.z = m_pos.z;
     if (((daPly_c*)target)->hurt(v2, 0, FX32_CONST(20), 1, 0, 1) != 0) {
         s32* pv = &target->m_pos.x;
-        Particle::System::new_simple(PTCL_CHIEF_CHILLY_HIT_PLAYER, pv[0], pv[1], pv[2]);
+        ParticleFx::EffectSystem::new_simple(PTCL_CHIEF_CHILLY_HIT_PLAYER, pv[0], pv[1], pv[2]);
         if (m_state == &s_edge_wobble_state) {
             play_bank3_sound_at_position(SND_HIT_REGISTERED, &m_cam_space_pos);
             return 1;
@@ -438,7 +438,7 @@ int daKing_Donketu_c::update_defeat()
     dActor_c* found;
 
     volatile struct Vector316 rot;
-    struct Vector3 pos;
+    struct FxVec3 pos;
     cam = g_camera;
     cam->set_flag_3();
     approach_linear(m_scale.x, 0, FX32_CONST(0.03125));
@@ -449,10 +449,10 @@ int daKing_Donketu_c::update_defeat()
         pos.x = m_spawn_pos.x;
         pos.y = m_spawn_pos.y;
         pos.z = m_spawn_pos.z;
-        Message::end_talk();
-        Sound::stop_loaded_music_layer3();
+        DialogMessage::end_talk();
+        Audio::stop_loaded_music_layer3();
         sound_set_range0();
-        Sound::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
+        Audio::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
         pos.y = pos.y + FX32_CONST(400);
         spawn_boss_landing_dust_here(1);
 
@@ -469,7 +469,7 @@ int daKing_Donketu_c::update_defeat()
         found = dActor_c::find_with_actor_id(ACTOR_OBJ_BLUE_FIRE, 0);
         play_bank3_sound_at_position(SND_POOF, &m_cam_space_pos);
         if (found != 0) {
-            struct Vector3 fp;
+            struct FxVec3 fp;
             const s32* pv = &found->m_pos.x;
             fp.x = pv[0];
             fp.y = pv[1];
@@ -494,7 +494,7 @@ int daKing_Donketu_c::update_defeat_cutscene3()
 {
     daPly_c* pl = m_talk_player;
     m_sound_handle
-            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
+            = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
     g_camera->set_flag_3();
     renew_looped_particles();
     if (pl->get_talk_state() == PLAYER_TALK_NONE) {
@@ -510,14 +510,14 @@ int daKing_Donketu_c::enter_defeat_cutscene3()
 
 int daKing_Donketu_c::update_defeat_cutscene2()
 {
-    struct Vector3 msgpos[2];
-    struct Vector3 la, ps, in, out;
+    struct FxVec3 msgpos[2];
+    struct FxVec3 la, ps, in, out;
     daPly_c* player;
     dCamera_c* cam;
 
     player = closest_player();
     m_sound_handle
-            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
+            = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
     if (player == 0)
         return 1;
 
@@ -567,8 +567,8 @@ int daKing_Donketu_c::update_defeat_cutscene2()
         int msg;
         m_talk_player = player;
         msg = (short)(m_talk_player->param1 + KING_DONKETU_MSG_UPDATE_DEFEAT_CUTSCENE2_BASE);
-        Sound::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
-        Message::prepare_talk();
+        Audio::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
+        DialogMessage::prepare_talk();
         if (m_talk_player->start_talk(*this, 1)) {
             cam->set_flag_3();
             if (m_talk_player->show_message(*this, msg, &msgpos[1], 0, KING_DONKETU_TALK_CAMERA_FLAG_3)) {
@@ -587,12 +587,12 @@ int daKing_Donketu_c::enter_defeat_cutscene2()
 
 int daKing_Donketu_c::update_defeat_cutscene1()
 {
-    struct Vector3 look, pos, in, out;
+    struct FxVec3 look, pos, in, out;
     daPly_c* player;
     dCamera_c* cam;
 
     m_sound_handle
-            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
+            = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
 
     player = closest_player();
     if (player != 0 && player->m_is_airborne == 0) {
@@ -701,8 +701,8 @@ int daKing_Donketu_c::update_leap_to_spawn()
         return 1;
     }
     if (m_state_scratch == 0) {
-        Vector3 offset;
-        Vector3 rotated;
+        FxVec3 offset;
+        FxVec3 rotated;
         s16 horz;
         approach_linear(m_angle.x, 0, DEG(45));
         horz = vec3_horz_angle(&m_pos, &m_spawn_pos);
@@ -779,7 +779,7 @@ int daKing_Donketu_c::enter_leap_to_spawn()
 
 int daKing_Donketu_c::update_waypoint_hop()
 {
-    Vector3 v;
+    FxVec3 v;
 
     if (m_state_timer != 0) {
         if (m_state_timer == 1) {
@@ -808,8 +808,8 @@ int daKing_Donketu_c::update_waypoint_hop()
     {
         short hz = vec3_horz_angle(&m_pos, &v);
         short vt = vec3_vert_angle(&m_pos, &v);
-        Vector3 in;
-        Vector3 out;
+        FxVec3 in;
+        FxVec3 out;
         approach_linear(m_prev_angle.y, hz, DEG(11.25));
         in.x = 0;
         in.y = 0;
@@ -853,7 +853,7 @@ int daKing_Donketu_c::enter_waypoint_hop()
 
 int daKing_Donketu_c::update_first_waypoint_hop()
 {
-    Vector3 v;
+    FxVec3 v;
 
     if (m_state_timer != 0) {
         if (m_state_timer == 1) {
@@ -879,8 +879,8 @@ int daKing_Donketu_c::update_first_waypoint_hop()
     {
         short hz = vec3_horz_angle(&m_pos, &v);
         short vt = vec3_vert_angle(&m_pos, &v);
-        Vector3 in;
-        Vector3 out;
+        FxVec3 in;
+        FxVec3 out;
         in.z = 0;
         in.x = 0;
         in.y = 0;
@@ -926,7 +926,7 @@ int daKing_Donketu_c::update_defeat_fall()
 {
     approach_linear(m_angle.x, -DEG(90), DEG(5.625));
     m_sound_handle
-            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
+            = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
     if (m_spawn_pos.y > m_pos.y && m_with_mesh_clsn.is_on_ground()) {
         spawn_landing_effects(FX32_CONST(2000));
         play_bank3_sound_at_position(SND_BIG_LANDING, &m_cam_space_pos);
@@ -947,8 +947,8 @@ int daKing_Donketu_c::enter_defeat_fall()
 
 int daKing_Donketu_c::update_edge_wobble()
 {
-    Vector3 in;
-    Vector3 out;
+    FxVec3 in;
+    FxVec3 out;
 
     m_vert_accel = 0;
     m_horz_speed = 0;
@@ -964,7 +964,7 @@ int daKing_Donketu_c::update_edge_wobble()
         return 1;
     }
 
-    m_sound_handle = Sound::play_long(
+    m_sound_handle = Audio::play_long(
             m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_HOLDOUT_LV, m_cam_space_pos, 0
     );
 
@@ -1059,7 +1059,7 @@ int daKing_Donketu_c::update_hit_reaction()
     if (a > KING_DONKETU_SLIDE_SPEED) {
         int i = 0;
         do {
-            Particle::running_sliding_dust_at(m_foot_pos[i].x, m_foot_pos[i].y, m_foot_pos[i].z);
+            ParticleFx::running_sliding_dust_at(m_foot_pos[i].x, m_foot_pos[i].y, m_foot_pos[i].z);
             i++;
         } while (i < KING_DONKETU_NUM_FOOT_POS);
     }
@@ -1110,7 +1110,7 @@ int daKing_Donketu_c::enter_hit_reaction()
 int daKing_Donketu_c::update_turn_to_spawn()
 {
     approach_linear(m_prev_angle.y, m_target_angle, DEG(7.03125));
-    if (AngleDiff(m_target_angle, m_angle.y) < DEG(1.40625)) {
+    if (angle_delta(m_target_angle, m_angle.y) < DEG(1.40625)) {
         chief_chilly_change_state((C*)(this), (PMF*)&s_king_donketu_chase_state);
         m_state_timer = KING_DONKETU_UPDATE_TURN_TO_SPAWN_STATE_TIMER_FRAMES;
     }
@@ -1153,7 +1153,7 @@ int daKing_Donketu_c::update_chase()
             if (m_state_timer == 0) {
                 m_target_angle = horz_angle_to_c_player();
                 m_state_scratch = 0;
-                if (AngleDiff(m_prev_angle.y, m_target_angle) <= DEG(45)) {
+                if (angle_delta(m_prev_angle.y, m_target_angle) <= DEG(45)) {
                     m_state_timer = KING_DONKETU_TURN_WAIT_FRAMES;
                     break;
                 } else {
@@ -1202,7 +1202,7 @@ int daKing_Donketu_c::update_chase()
             if (d > KING_DONKETU_SLIDE_SPEED) {
                 i = 0;
                 do {
-                    Particle::running_sliding_dust_at(m_foot_pos[i].x, m_foot_pos[i].y, m_foot_pos[i].z);
+                    ParticleFx::running_sliding_dust_at(m_foot_pos[i].x, m_foot_pos[i].y, m_foot_pos[i].z);
                     i++;
                 } while (i < KING_DONKETU_NUM_FOOT_POS);
             }
@@ -1273,8 +1273,8 @@ int daKing_Donketu_c::enter_chase()
 
 int daKing_Donketu_c::update_intro_talk_end()
 {
-    struct Vector3 la;
-    struct Vector3 ps;
+    struct FxVec3 la;
+    struct FxVec3 ps;
     dCamera_c* cam;
     daPly_c* player;
 
@@ -1299,7 +1299,7 @@ int daKing_Donketu_c::update_intro_talk_end()
 
     if (player->get_talk_state() == PLAYER_TALK_NONE) {
         cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-        Sound::load_and_set_music_layer3(NCS_BGM_BOSS);
+        Audio::load_and_set_music_layer3(NCS_BGM_BOSS);
         sound_set_range7();
         chief_chilly_change_state((C*)(this), (PMF*)&s_king_donketu_chase_state);
     }
@@ -1314,10 +1314,10 @@ int daKing_Donketu_c::enter_intro_talk_end()
 
 int daKing_Donketu_c::update_intro_talk()
 {
-    struct Vector3 vplayer;
-    struct Vector3 vmsg;
-    struct Vector3 la;
-    struct Vector3 ps;
+    struct FxVec3 vplayer;
+    struct FxVec3 vmsg;
+    struct FxVec3 la;
+    struct FxVec3 ps;
     daPly_c* player;
     dCamera_c* cam;
     int msg;
@@ -1363,7 +1363,7 @@ int daKing_Donketu_c::update_intro_talk()
     msg = (short)(p->param1 + KING_DONKETU_MSG_UPDATE_INTRO_TALK_BASE);
     if (p->start_talk(*this, 1)) {
         if (m_phase == 0) {
-            Sound::load_and_set_music_layer3(NCS_BGM_BOSSINTRO);
+            Audio::load_and_set_music_layer3(NCS_BGM_BOSSINTRO);
             m_phase = 0;
         }
 
@@ -1400,12 +1400,12 @@ int chief_chilly_change_state(C* c, PMF* p)
 void daKing_Donketu_c::update_model_and_shadow()
 {
     int sh;
-    Vector3 v;
-    Vector3 out;
+    FxVec3 v;
+    FxVec3 out;
     void* m;
-    Matrix4x3* saved;
+    Mat4x3* saved;
     int i;
-    Vector3* p;
+    FxVec3* p;
 
     vec3_asr(&v, &m_pos, KING_DONKETU_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
@@ -1481,20 +1481,20 @@ int daKing_Donketu_c::render()
 
 int daKing_Donketu_c::behavior()
 {
-    Vector3 bone_pos;
-    Vector3 start;
-    Vector3 end;
-    Vector3 dir;
-    Vector3 ray;
-    Vector3 shifted;
-    Vector3 dust_pos;
-    Vector3 offset;
+    FxVec3 bone_pos;
+    FxVec3 start;
+    FxVec3 end;
+    FxVec3 dir;
+    FxVec3 ray;
+    FxVec3 shifted;
+    FxVec3 dust_pos;
+    FxVec3 offset;
     short pitch;
 
     g_camera->m_framed_actor = this;
     dec_if_above0_short(&m_state_timer);
 
-    State* state = (State*)m_state;
+    MachineState* state = (MachineState*)m_state;
     if (state->update != 0)
         (this->*state->update)();
 
@@ -1585,7 +1585,7 @@ int daKing_Donketu_c::behavior()
     if (m_state == &s_king_donketu_chase_state || m_state == &s_turn_to_spawn_state)
         handle_hit();
     md_cc_ac_pos_c.clear();
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     update_model_and_shadow();
     m_blend_anm_model.advance();
     return 1;
@@ -1598,7 +1598,7 @@ extern void load_key_models(int idx);
 int daKing_Donketu_c::init_resources()
 {
     struct BMDFile* f;
-    Vector3 v;
+    FxVec3 v;
     int i;
     load_key_models(KING_DONKETU_NUM_KEY_MODELS);
     dExtFrameCtrl_c::load_file(g_king_ice_donketu_dead_animation_file);
@@ -1654,47 +1654,47 @@ daKing_Donketu_c* da_king_donketu_c_class_init()
     return new daKing_Donketu_c;
 }
 
-ModelFile g_king_ice_donketu_model_model_file(ASSET_KING_ICE_DONKETU_MODEL_BMD);
-AnimFile g_king_ice_donketu_dead_animation_file(ASSET_KING_ICE_DONKETU_DEAD_BCA);
-AnimFile g_king_ice_donketu_hit_animation_file(ASSET_KING_ICE_DONKETU_HIT_BCA);
-AnimFile g_king_ice_donketu_walk_animation_file(ASSET_KING_ICE_DONKETU_WALK_BCA);
-AnimFile g_king_ice_donketu_damage_animation_file(ASSET_KING_ICE_DONKETU_DAMAGE_BCA);
-AnimFile g_king_ice_donketu_jump_ed_animation_file(ASSET_KING_ICE_DONKETU_JUMP_ED_BCA);
-AnimFile g_king_ice_donketu_jump_st_animation_file(ASSET_KING_ICE_DONKETU_JUMP_ST_BCA);
-AnimFile g_king_ice_donketu_wait_animation_file(ASSET_KING_ICE_DONKETU_WAIT_BCA);
+ModelFileRef g_king_ice_donketu_model_model_file(ASSET_KING_ICE_DONKETU_MODEL_BMD);
+AnimationFileRef g_king_ice_donketu_dead_animation_file(ASSET_KING_ICE_DONKETU_DEAD_BCA);
+AnimationFileRef g_king_ice_donketu_hit_animation_file(ASSET_KING_ICE_DONKETU_HIT_BCA);
+AnimationFileRef g_king_ice_donketu_walk_animation_file(ASSET_KING_ICE_DONKETU_WALK_BCA);
+AnimationFileRef g_king_ice_donketu_damage_animation_file(ASSET_KING_ICE_DONKETU_DAMAGE_BCA);
+AnimationFileRef g_king_ice_donketu_jump_ed_animation_file(ASSET_KING_ICE_DONKETU_JUMP_ED_BCA);
+AnimationFileRef g_king_ice_donketu_jump_st_animation_file(ASSET_KING_ICE_DONKETU_JUMP_ST_BCA);
+AnimationFileRef g_king_ice_donketu_wait_animation_file(ASSET_KING_ICE_DONKETU_WAIT_BCA);
 
 CylinderOffset s_king_donketu_cylinder_offset = { 0, -0x60000, 0 };
 
-daKing_Donketu_c::State s_king_donketu_intro_talk_state
+daKing_Donketu_c::MachineState s_king_donketu_intro_talk_state
         = { &daKing_Donketu_c::enter_intro_talk, &daKing_Donketu_c::update_intro_talk };
-daKing_Donketu_c::State s_intro_talk_end_state
+daKing_Donketu_c::MachineState s_intro_talk_end_state
         = { &daKing_Donketu_c::enter_intro_talk_end, &daKing_Donketu_c::update_intro_talk_end };
-daKing_Donketu_c::State s_king_donketu_chase_state
+daKing_Donketu_c::MachineState s_king_donketu_chase_state
         = { &daKing_Donketu_c::enter_chase, &daKing_Donketu_c::update_chase };
-daKing_Donketu_c::State s_turn_to_spawn_state
+daKing_Donketu_c::MachineState s_turn_to_spawn_state
         = { &daKing_Donketu_c::enter_turn_to_spawn, &daKing_Donketu_c::update_turn_to_spawn };
-daKing_Donketu_c::State s_hit_reaction_state
+daKing_Donketu_c::MachineState s_hit_reaction_state
         = { &daKing_Donketu_c::enter_hit_reaction, &daKing_Donketu_c::update_hit_reaction };
-daKing_Donketu_c::State s_knocked_off_edge_state
+daKing_Donketu_c::MachineState s_knocked_off_edge_state
         = { &daKing_Donketu_c::enter_knocked_off_edge, &daKing_Donketu_c::update_knocked_off_edge };
-daKing_Donketu_c::State s_edge_wobble_state
+daKing_Donketu_c::MachineState s_edge_wobble_state
         = { &daKing_Donketu_c::enter_edge_wobble, &daKing_Donketu_c::update_edge_wobble };
-daKing_Donketu_c::State s_defeat_fall_state
+daKing_Donketu_c::MachineState s_defeat_fall_state
         = { &daKing_Donketu_c::enter_defeat_fall, &daKing_Donketu_c::update_defeat_fall };
-daKing_Donketu_c::State s_first_waypoint_hop_state
+daKing_Donketu_c::MachineState s_first_waypoint_hop_state
         = { &daKing_Donketu_c::enter_first_waypoint_hop, &daKing_Donketu_c::update_first_waypoint_hop };
-daKing_Donketu_c::State s_waypoint_hop_state
+daKing_Donketu_c::MachineState s_waypoint_hop_state
         = { &daKing_Donketu_c::enter_waypoint_hop, &daKing_Donketu_c::update_waypoint_hop };
-daKing_Donketu_c::State s_leap_to_spawn_state
+daKing_Donketu_c::MachineState s_leap_to_spawn_state
         = { &daKing_Donketu_c::enter_leap_to_spawn, &daKing_Donketu_c::update_leap_to_spawn };
-daKing_Donketu_c::State s_jump_end_state
+daKing_Donketu_c::MachineState s_jump_end_state
         = { &daKing_Donketu_c::enter_jump_end, &daKing_Donketu_c::update_jump_end };
-daKing_Donketu_c::State s_defeat_cutscene1_state
+daKing_Donketu_c::MachineState s_defeat_cutscene1_state
         = { (int(daKing_Donketu_c::*)()) & daKing_Donketu_c::enter_defeat_cutscene1,
             &daKing_Donketu_c::update_defeat_cutscene1 };
-daKing_Donketu_c::State s_defeat_cutscene2_state
+daKing_Donketu_c::MachineState s_defeat_cutscene2_state
         = { &daKing_Donketu_c::enter_defeat_cutscene2, &daKing_Donketu_c::update_defeat_cutscene2 };
-daKing_Donketu_c::State s_defeat_cutscene3_state
+daKing_Donketu_c::MachineState s_defeat_cutscene3_state
         = { &daKing_Donketu_c::enter_defeat_cutscene3, &daKing_Donketu_c::update_defeat_cutscene3 };
-daKing_Donketu_c::State s_defeat_state
+daKing_Donketu_c::MachineState s_defeat_state
         = { &daKing_Donketu_c::enter_defeat, &daKing_Donketu_c::update_defeat };

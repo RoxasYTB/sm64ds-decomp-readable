@@ -14,8 +14,8 @@ enum DaObjDpBrockCAssetId {
 #define DP_BROCK_PHASE_HALFWAY 1
 #define DP_BROCK_PHASE_BOTTOM 2
 
-extern ModelFile g_dp_brock_model_file;
-extern ClsnFile g_dp_brock_collision_file;
+extern ModelFileRef g_dp_brock_model_file;
+extern CollisionFileRef g_dp_brock_collision_file;
 
 extern CLPSBlock s_obj_dp_brock_clps;
 
@@ -128,5 +128,5 @@ void daObjDpBrock_c::update_step_clsn_pos_and_rot()
     m_mesh_collider.transform(m_clsn_mat2, m_angle.y);
 }
 
-ModelFile g_dp_brock_model_file(ASSET_DP_BROCK_BMD);
-ClsnFile g_dp_brock_collision_file(ASSET_DP_BROCK_KCL);
+ModelFileRef g_dp_brock_model_file(ASSET_DP_BROCK_BMD);
+CollisionFileRef g_dp_brock_collision_file(ASSET_DP_BROCK_KCL);

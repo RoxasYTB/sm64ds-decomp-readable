@@ -3,7 +3,7 @@
 dM3dGLin::~dM3dGLin()
 { }
 
-void dM3dGLin::Set(const Vector3& start_, const Vector3& end_)
+void dM3dGLin::assign_from(const FxVec3& start_, const FxVec3& end_)
 {
     start.x = start_.x;
     start.y = start_.y;
@@ -13,12 +13,12 @@ void dM3dGLin::Set(const Vector3& start_, const Vector3& end_)
     end.z = end_.z;
 }
 
-Vector3 dM3dGLin::get_start() const
+FxVec3 dM3dGLin::get_start() const
 {
     return start;
 }
 
-Vector3 dM3dGLin::get_end() const
+FxVec3 dM3dGLin::get_end() const
 {
     return end;
 }

@@ -1,7 +1,7 @@
 #include "engine/math/vector3.h"
 #include "nitro/fx/fx_vector.h"
 
-void vec3_cross(Vector3* out, Vector3* a, Vector3* b)
+void vec3_cross(FxVec3* out, FxVec3* a, FxVec3* b)
 {
     VecFx32 cross;
     VEC_CrossProduct(a, b, &cross);
@@ -10,7 +10,7 @@ void vec3_cross(Vector3* out, Vector3* a, Vector3* b)
     out->z = cross.z;
 }
 
-void vec3_cross_into(Vector3* out, VecFx32* cross, VecFx32* a, VecFx32* b)
+void vec3_cross_into(FxVec3* out, VecFx32* cross, VecFx32* a, VecFx32* b)
 {
     VEC_CrossProduct(a, b, cross);
     out->x = cross->x;

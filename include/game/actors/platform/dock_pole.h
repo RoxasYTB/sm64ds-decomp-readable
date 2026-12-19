@@ -9,7 +9,7 @@
 struct daObjWlPolelift_c : dActor_c {
     dExtSimpleModel_c model;
     dCcAcPos_c clsn;
-    PathPtr path;
+    PathRef path;
     s32 numNodes;
     s32 cur_node_idx;
     u8 pad_174[0xc];
@@ -17,7 +17,7 @@ struct daObjWlPolelift_c : dActor_c {
     u16 bounce_timer;
     u8 pad_186[0x2];
     dExtShadowModel_c shadow;
-    union Matrix4x3 drop_shadow_mtx;
+    union Mat4x3 drop_shadow_mtx;
     s32 ground_y;
 
     virtual ~daObjWlPolelift_c()

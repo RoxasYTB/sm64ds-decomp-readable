@@ -11,7 +11,7 @@
 
 u8* ReadUnsignedVarInt(u8* src, int* dst);
 
-void ThrowContext::ReadFrameHeader(ActionIterator* it)
+void EhThrowContext::ReadFrameHeader(EhActionIterator* it)
 {
     u8* data = it->mActionTable;
     unsigned int flags = data[0];

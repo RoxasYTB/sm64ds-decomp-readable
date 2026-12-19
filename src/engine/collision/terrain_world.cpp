@@ -113,12 +113,12 @@ int dBgW::detect_clsn(dBgCh_SphCrr& sphere)
     return 0;
 }
 
-void dBgW::before_clsn(dBgPi& res, dActor_c* actor, Vector3& pos, Vector316* motion_ang, Vector316* ang)
+void dBgW::before_clsn(dBgPi& res, dActor_c* actor, FxVec3& pos, Vector316* motion_ang, Vector316* ang)
 {
     before_clsn_callback(*this, actor, res, pos, motion_ang, ang);
 }
 
-int dBgW::transform_pos(const Vector3& pos, Vector3& res)
+int dBgW::transform_pos(const FxVec3& pos, FxVec3& res)
 {
     return 0;
 }
@@ -128,7 +128,7 @@ s16 dBgW::get_angular_vel_y()
     return 0;
 }
 
-void dBgW::get_velocity(Vector3& res)
+void dBgW::get_velocity(FxVec3& res)
 {
     res.z = 0;
     res.y = res.z;
@@ -165,12 +165,12 @@ BeforeClsnCallback dBgW::get_before_clsn_callback() const
     return before_clsn_callback;
 }
 
-void dBgW::set_stood_on_callback(StoodOnCallback callback)
+void dBgW::set_stood_on_callback(on_stood_upon callback)
 {
     stood_on_callback = callback;
 }
 
-StoodOnCallback dBgW::get_stood_on_callback() const
+on_stood_upon dBgW::get_stood_on_callback() const
 {
     return stood_on_callback;
 }
@@ -206,10 +206,10 @@ fx32 dBgW::get_clip_offset_y() const
 }
 
 void dBgW::update_pos_with_transform(
-        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, Vector3& pos, Vector316* motion_ang, Vector316* ang
+        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, FxVec3& pos, Vector316* motion_ang, Vector316* ang
 )
 {
-    Vector3 prev_pos;
+    FxVec3 prev_pos;
     prev_pos.x = pos.x;
     prev_pos.y = pos.y;
     prev_pos.z = pos.z;
@@ -218,7 +218,7 @@ void dBgW::update_pos_with_transform(
 }
 
 void dBgW::update_angs_with_angular_vel_y(
-        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, Vector3& pos, Vector316* motion_ang, Vector316* ang
+        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, FxVec3& pos, Vector316* motion_ang, Vector316* ang
 )
 {
     int angular_velocity_y = clsn.get_angular_vel_y();
@@ -229,7 +229,7 @@ void dBgW::update_angs_with_angular_vel_y(
 }
 
 void dBgW::update_pos_and_angs(
-        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, Vector3& pos, Vector316* motion_ang, Vector316* ang
+        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, FxVec3& pos, Vector316* motion_ang, Vector316* ang
 )
 {
     update_pos_with_transform(clsn, clsn_actor, res, pos, motion_ang, ang);
@@ -237,10 +237,10 @@ void dBgW::update_pos_and_angs(
 }
 
 void dBgW::update_pos_with_velocity(
-        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, Vector3& pos, Vector316* motion_ang, Vector316* ang
+        dBgW& clsn, dActor_c* clsn_actor, dBgPi& res, FxVec3& pos, Vector316* motion_ang, Vector316* ang
 )
 {
-    Vector3 velocity;
+    FxVec3 velocity;
     clsn.get_velocity(velocity);
     pos.x += velocity.x;
     pos.y += velocity.y;
@@ -264,7 +264,7 @@ void dScStage_c::reset_mesh_colliders()
 void stage_render_hook_stub(void)
 { }
 
-int dBgW::Enable(dActor_c* actor)
+int dBgW::enable_for(dActor_c* actor)
 {
     for (s32 slot = 0; slot < NUM_MESH_COLLIDERS; slot++) {
         if (g_active_mesh_colliders[slot] == 0) {

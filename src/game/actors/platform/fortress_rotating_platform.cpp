@@ -10,7 +10,7 @@ enum DAObjBkUkisimaAssetId {
 #include "engine/file/resource_spec.h"
 
 s16 s_bk_ukisima_spin_step = 0x80;
-extern ResourceDescriptor s_bk_ukisima_resources;
+extern ResourceSpec s_bk_ukisima_resources;
 extern struct CLPSBlock s_obj_bk_ukisima_clps;
 
 daObjBk_Ukisima_c* da_obj_bk_ukisima_c_class_init()
@@ -28,10 +28,10 @@ s32 daObjBk_Ukisima_c::cleanup_resources()
     return cleanup_resources_from(&s_bk_ukisima_resources);
 }
 
-ModelFile g_bk_ukisima_model_file(ASSET_BK_UKISIMA_BMD);
-ClsnFile g_bk_ukisima_collision_file(ASSET_BK_UKISIMA_KCL);
+ModelFileRef g_bk_ukisima_model_file(ASSET_BK_UKISIMA_BMD);
+CollisionFileRef g_bk_ukisima_collision_file(ASSET_BK_UKISIMA_KCL);
 
-ResourceDescriptor s_bk_ukisima_resources = {
+ResourceSpec s_bk_ukisima_resources = {
     &g_bk_ukisima_model_file,
     &g_bk_ukisima_collision_file,
     &s_obj_bk_ukisima_clps,

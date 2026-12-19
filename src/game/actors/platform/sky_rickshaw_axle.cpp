@@ -7,11 +7,11 @@ enum DAObjKm3KurumajikuAssetId {
 #include "engine/collision/surface_params.h"
 #include "game/actors/platform/rickshaw_axle.h"
 
-extern ModelFile g_km3_kurumajiku_model_file;
-extern ClsnFile g_km3_kurumajiku_collision_file;
+extern ModelFileRef g_km3_kurumajiku_model_file;
+extern CollisionFileRef g_km3_kurumajiku_collision_file;
 extern CLPSBlock g_km3_kurumajiku_clps;
 
-daObjKurumajiku_c::Resources g_km3_kurumajiku_resources
+daObjKurumajiku_c::ResourceSet g_km3_kurumajiku_resources
         = { &g_km3_kurumajiku_model_file, &g_km3_kurumajiku_collision_file, &g_km3_kurumajiku_clps };
 
 #include "game/actors/platform/sky_rickshaw_axle.h"
@@ -39,5 +39,5 @@ s32 daObjKm3_Kurumajiku_c::cleanup_resources()
     return cleanup_resources_from(&g_km3_kurumajiku_resources);
 }
 
-ModelFile g_km3_kurumajiku_model_file(ASSET_KM3_KURUMAJIKU_BMD);
-ClsnFile g_km3_kurumajiku_collision_file(ASSET_KM3_KURUMAJIKU_KCL);
+ModelFileRef g_km3_kurumajiku_model_file(ASSET_KM3_KURUMAJIKU_BMD);
+CollisionFileRef g_km3_kurumajiku_collision_file(ASSET_KM3_KURUMAJIKU_KCL);

@@ -14,8 +14,8 @@ enum DaObjTtFutaCAssetId {
 #define OBJ_TT_FUTA_DRAIN_EVENT_BIT 0xe
 #define OBJ_TT_FUTA_CLSN_SCALE 0x199
 
-extern ModelFile g_tt_obj_futa_model_file;
-extern ClsnFile g_tt_obj_futa_collision_file;
+extern ModelFileRef g_tt_obj_futa_model_file;
+extern CollisionFileRef g_tt_obj_futa_collision_file;
 
 extern CLPSBlock s_obj_tt_futa_clps;
 
@@ -26,9 +26,9 @@ daObjTtFuta_c::~daObjTtFuta_c()
 
 void daObjTtFuta_c::on_ground_pounded(dActor_c& other)
 {
-    Vector3* v = &other.m_pos;
-    Particle::System::new_simple(PTCL_DRAIN_LID_POUNDED, v->x, v->y, v->z);
-    Sound::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
+    FxVec3* v = &other.m_pos;
+    ParticleFx::EffectSystem::new_simple(PTCL_DRAIN_LID_POUNDED, v->x, v->y, v->z);
+    Audio::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
     Event::set_bit(OBJ_TT_FUTA_DRAIN_EVENT_BIT);
     mark_for_destruction();
 }
@@ -71,5 +71,5 @@ daObjTtFuta_c* da_obj_tt_futa_c_class_init()
     return new daObjTtFuta_c();
 }
 
-ModelFile g_tt_obj_futa_model_file(ASSET_TT_OBJ_FUTA_BMD);
-ClsnFile g_tt_obj_futa_collision_file(ASSET_TT_OBJ_FUTA_KCL);
+ModelFileRef g_tt_obj_futa_model_file(ASSET_TT_OBJ_FUTA_BMD);
+CollisionFileRef g_tt_obj_futa_collision_file(ASSET_TT_OBJ_FUTA_KCL);

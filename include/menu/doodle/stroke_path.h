@@ -3,7 +3,7 @@
 
 #include "base_types.h"
 
-typedef struct Ov007StrokePath {
+typedef struct MenuStrokePath {
     int representation;
     int flags;
     u16 point_count;
@@ -17,9 +17,9 @@ typedef struct Ov007StrokePath {
     int* x_coords;
     int* y_coords;
     void* point_storage;
-} Ov007StrokePath;
+} MenuStrokePath;
 
-typedef char Ov007StrokePathSizeMustBe48[sizeof(Ov007StrokePath) == 0x30 ? 1 : -1];
+typedef char Ov007StrokePathSizeMustBe48[sizeof(MenuStrokePath) == 0x30 ? 1 : -1];
 
 enum {
     OV007_PATH_PLANAR = 0,
@@ -33,16 +33,16 @@ enum {
 extern "C" {
 #endif
 
-Ov007StrokePath* stroke_path_create_from_bytes(
+MenuStrokePath* stroke_path_create_from_bytes(
         int point_count,
         const unsigned char* x_coords,
         const unsigned char* y_coords,
         const int* progress_thresholds
 );
-Ov007StrokePath* stroke_path_create_from_ints(
+MenuStrokePath* stroke_path_create_from_ints(
         int point_count, const int* x_coords, const int* y_coords, const int* progress_thresholds
 );
-Ov007StrokePath* stroke_path_create_planar(int point_count, const int* progress_thresholds);
+MenuStrokePath* stroke_path_create_planar(int point_count, const int* progress_thresholds);
 
 #ifdef __cplusplus
 }

@@ -2,7 +2,7 @@
 
 #define SPL_POLY_CULL_NONE   0xc0
 
-void SPLUtil_DrawXYPlane(int tileS, int tileT)
+void spl_util_draw_xy_plane(int tileS, int tileT)
 {
     fx32 s = FX32_ONE << tileS;
     fx32 t = FX32_ONE << tileT;
@@ -19,7 +19,7 @@ void SPLUtil_DrawXYPlane(int tileS, int tileT)
     G3_End();
 }
 
-void SPLUtil_DrawXZPlane(int tileS, int tileT)
+void spl_util_draw_xz_plane(int tileS, int tileT)
 {
     fx32 s = FX32_ONE << tileS;
     fx32 t = FX32_ONE << tileT;
@@ -36,7 +36,7 @@ void SPLUtil_DrawXZPlane(int tileS, int tileT)
     G3_End();
 }
 
-void SPLUtil_RotateXYZ(int sin, int cos, MtxFx43* mat)
+void spl_util_rotate_xyz(int sin, int cos, MtxFx43* mat)
 {
     int c = FX_MUL((FX32_CONST(1) - cos), FX32_CONST(1.0 / 3));
     int s = FX_MUL(sin, FX32_CONST(0.57735));
@@ -58,7 +58,7 @@ void SPLUtil_RotateXYZ(int sin, int cos, MtxFx43* mat)
     mat->m[3][2] = 0;
 }
 
-void SPLUtil_RotateY(int sin, int cos, MtxFx43* mat)
+void spl_util_rotate_y(int sin, int cos, MtxFx43* mat)
 {
     mat->m[0][0] = cos;
     mat->m[1][0] = 0;
@@ -74,9 +74,9 @@ void SPLUtil_RotateY(int sin, int cos, MtxFx43* mat)
     mat->m[3][2] = 0;
 }
 
-void SPLDraw_Billboard(ManagerView* mgr, ParticleElement* ptcl)
+void spl_draw_billboard(SplManagerView* mgr, SplElement* ptcl)
 {
-    ParticleSystem* sys = mgr->mCurrentSystem;
+    SplSystem* sys = mgr->mCurrentSystem;
     s16 aspectRatio = sys->mDefinition->data->aspectRatio;
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
@@ -92,7 +92,7 @@ void SPLDraw_Billboard(ManagerView* mgr, ParticleElement* ptcl)
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        PolygonIDs* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygonIDs;
         ids->current++;
         if (sys->polygonIDs.current > sys->polygonIDs.max)
             ids->current = sys->polygonIDs.min;
@@ -134,14 +134,14 @@ void SPLDraw_Billboard(ManagerView* mgr, ParticleElement* ptcl)
 
     G3_Color(ptcl->color);
     {
-        PtclData* data = mgr->mCurrentSystem->mDefinition->data;
-        SPLUtil_DrawXYPlane((u8)data->textureTileCountS, (u8)data->textureTileCountT);
+        SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
+        spl_util_draw_xy_plane((u8)data->textureTileCountS, (u8)data->textureTileCountT);
     }
 }
 
-void SPLDraw_Child_Billboard(ManagerView* mgr, ParticleElement* ptcl)
+void spl_draw_child_billboard(SplManagerView* mgr, SplElement* ptcl)
 {
-    ParticleSystem* sys = mgr->mCurrentSystem;
+    SplSystem* sys = mgr->mCurrentSystem;
     s16 aspectRatio = sys->mDefinition->data->aspectRatio;
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
@@ -157,7 +157,7 @@ void SPLDraw_Child_Billboard(ManagerView* mgr, ParticleElement* ptcl)
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        PolygonIDs* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygonIDs;
         ids->current++;
         if (sys->polygonIDs.current > sys->polygonIDs.max)
             ids->current = sys->polygonIDs.min;
@@ -199,14 +199,14 @@ void SPLDraw_Child_Billboard(ManagerView* mgr, ParticleElement* ptcl)
 
     G3_Color(ptcl->color);
     {
-        PtclChild* child = mgr->mCurrentSystem->mDefinition->child;
-        SPLUtil_DrawXYPlane((u8)child->textureTileCountS, (u8)child->textureTileCountT);
+        SplChildDef* child = mgr->mCurrentSystem->mDefinition->child;
+        spl_util_draw_xy_plane((u8)child->textureTileCountS, (u8)child->textureTileCountT);
     }
 }
 
-void SPLDraw_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl)
+void spl_draw_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
 {
-    ParticleSystem* sys = mgr->mCurrentSystem;
+    SplSystem* sys = mgr->mCurrentSystem;
     s16 aspectRatio = sys->mDefinition->data->aspectRatio;
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
@@ -226,7 +226,7 @@ void SPLDraw_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl)
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        PolygonIDs* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygonIDs;
         ids->current++;
         if (sys->polygonIDs.current > sys->polygonIDs.max)
             ids->current = sys->polygonIDs.min;
@@ -287,14 +287,14 @@ void SPLDraw_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl)
 
     G3_Color(ptcl->color);
     {
-        PtclData* data = mgr->mCurrentSystem->mDefinition->data;
-        SPLUtil_DrawXYPlane((u8)data->textureTileCountS, (u8)data->textureTileCountT);
+        SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
+        spl_util_draw_xy_plane((u8)data->textureTileCountS, (u8)data->textureTileCountT);
     }
 }
 
-void SPLDraw_Child_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl)
+void spl_draw_child_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
 {
-    ParticleSystem* sys = mgr->mCurrentSystem;
+    SplSystem* sys = mgr->mCurrentSystem;
     s16 aspectRatio = sys->mDefinition->data->aspectRatio;
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
@@ -314,7 +314,7 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl)
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        PolygonIDs* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygonIDs;
         ids->current++;
         if (sys->polygonIDs.current > sys->polygonIDs.max)
             ids->current = sys->polygonIDs.min;
@@ -375,22 +375,22 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl)
 
     G3_Color(ptcl->color);
     {
-        PtclChild* child = mgr->mCurrentSystem->mDefinition->child;
-        SPLUtil_DrawXYPlane((u8)child->textureTileCountS, (u8)child->textureTileCountT);
+        SplChildDef* child = mgr->mCurrentSystem->mDefinition->child;
+        spl_util_draw_xy_plane((u8)child->textureTileCountS, (u8)child->textureTileCountT);
     }
 }
 
-extern void MTX_Scale43_(Matrix4x3* m, int sx, int sy, int sz);
+extern void MTX_Scale43_(Mat4x3* m, int sx, int sy, int sz);
 extern void G3_LoadMtx43(void* m);
 extern void G3_MultMtx43(void* m);
 
-void SPLDraw_Polygon(ManagerView* mgr, ParticleElement* ptcl)
+void spl_draw_polygon(SplManagerView* mgr, SplElement* ptcl)
 {
-    ParticleSystem* sys = mgr->mCurrentSystem;
+    SplSystem* sys = mgr->mCurrentSystem;
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
-    Matrix4x3 out;
-    Matrix4x3 rot;
-    Matrix4x3 scl;
+    Mat4x3 out;
+    Mat4x3 rot;
+    Mat4x3 scl;
     u32 v;
 
     v = sys->polygonIDs.current << 24;
@@ -399,7 +399,7 @@ void SPLDraw_Polygon(ManagerView* mgr, ParticleElement* ptcl)
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        PolygonIDs* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygonIDs;
         ids->current++;
         if (sys->polygonIDs.current > sys->polygonIDs.max)
             ids->current = sys->polygonIDs.min;
@@ -409,13 +409,13 @@ void SPLDraw_Polygon(ManagerView* mgr, ParticleElement* ptcl)
         return;
 
     {
-        PtclData* data = mgr->mCurrentSystem->mDefinition->data;
+        SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
         int idx = ptcl->angle >> 4;
-        sRotationFunctions[data->polygonRotAxis](FX_SinIdx(idx), FX_CosIdx(idx), &rot);
+        s_rotation_funcs[data->polygonRotAxis](FX_SinIdx(idx), FX_CosIdx(idx), &rot);
     }
 
     {
-        PtclData* data = mgr->mCurrentSystem->mDefinition->data;
+        SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
         int sy = FX_MUL(ptcl->scale, ptcl->animScale);
         int sx = FX_MUL(sy, data->aspectRatio);
         MTX_Scale43_(&scl, sx, sy, sy);
@@ -432,18 +432,18 @@ void SPLDraw_Polygon(ManagerView* mgr, ParticleElement* ptcl)
 
     G3_Color(ptcl->color);
     {
-        PtclData* data = mgr->mCurrentSystem->mDefinition->data;
-        sPlaneDrawingFunctions[data->polygonReferencePlane](data->textureTileCountS, data->textureTileCountT);
+        SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
+        s_plane_draw_funcs[data->polygonReferencePlane](data->textureTileCountS, data->textureTileCountT);
     }
 }
 
-void SPLDraw_Child_Polygon(ManagerView* mgr, ParticleElement* ptcl)
+void spl_draw_child_polygon(SplManagerView* mgr, SplElement* ptcl)
 {
-    ParticleSystem* sys = mgr->mCurrentSystem;
+    SplSystem* sys = mgr->mCurrentSystem;
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
-    Matrix4x3 out;
-    Matrix4x3 rot;
-    Matrix4x3 scl;
+    Mat4x3 out;
+    Mat4x3 rot;
+    Mat4x3 scl;
     u32 v;
 
     v = sys->polygonIDs.current << 24;
@@ -452,7 +452,7 @@ void SPLDraw_Child_Polygon(ManagerView* mgr, ParticleElement* ptcl)
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        PolygonIDs* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygonIDs;
         ids->current++;
         if (sys->polygonIDs.current > sys->polygonIDs.max)
             ids->current = sys->polygonIDs.min;
@@ -462,13 +462,13 @@ void SPLDraw_Child_Polygon(ManagerView* mgr, ParticleElement* ptcl)
         return;
 
     {
-        PtclChild* child = mgr->mCurrentSystem->mDefinition->child;
+        SplChildDef* child = mgr->mCurrentSystem->mDefinition->child;
         int idx = ptcl->angle >> 4;
-        sRotationFunctions[child->flags.polygonRotAxis](FX_SinIdx(idx), FX_CosIdx(idx), &rot);
+        s_rotation_funcs[child->flags.polygonRotAxis](FX_SinIdx(idx), FX_CosIdx(idx), &rot);
     }
 
     {
-        PtclDef* def = mgr->mCurrentSystem->mDefinition;
+        SplParticleDef* def = mgr->mCurrentSystem->mDefinition;
         int sy = FX_MUL(ptcl->scale, ptcl->animScale);
         s16 aspectRatio = def->data->aspectRatio;
         int sx = FX_MUL(sy, aspectRatio);
@@ -486,19 +486,19 @@ void SPLDraw_Child_Polygon(ManagerView* mgr, ParticleElement* ptcl)
 
     G3_Color(ptcl->color);
     {
-        PtclChild* child = mgr->mCurrentSystem->mDefinition->child;
-        sPlaneDrawingFunctions[child->flags.polygonReferencePlane](
+        SplChildDef* child = mgr->mCurrentSystem->mDefinition->child;
+        s_plane_draw_funcs[child->flags.polygonReferencePlane](
                 child->textureTileCountS, child->textureTileCountT
         );
     }
 }
 
-void (*sPlaneDrawingFunctions[])(u8, u8) = {
-    (void (*)(u8, u8))SPLUtil_DrawXYPlane,
-    (void (*)(u8, u8))SPLUtil_DrawXZPlane,
+void (*s_plane_draw_funcs[])(u8, u8) = {
+    (void (*)(u8, u8))spl_util_draw_xy_plane,
+    (void (*)(u8, u8))spl_util_draw_xz_plane,
 };
 
-void (*sRotationFunctions[])(int, int, void*) = {
-    (void (*)(int, int, void*))SPLUtil_RotateY,
-    (void (*)(int, int, void*))SPLUtil_RotateXYZ,
+void (*s_rotation_funcs[])(int, int, void*) = {
+    (void (*)(int, int, void*))spl_util_rotate_y,
+    (void (*)(int, int, void*))spl_util_rotate_xyz,
 };

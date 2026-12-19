@@ -30,7 +30,7 @@ struct daObjCtMecha09_c : dBgActor_c {
 
     void update_shadow();
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 };
 
 typedef char DaObjCtMecha09CSizeMustBe0x38c[sizeof(daObjCtMecha09_c) == 0x38c ? 1 : -1];

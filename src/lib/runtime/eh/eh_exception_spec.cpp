@@ -3,7 +3,7 @@
 extern "C" int
 __throw_catch_compare(const unsigned char* throwtype, const unsigned char* catchtype, int* offset_result);
 
-int EH_IsTypeInSpecification(void* a, ExSpecification* spec)
+int EH_IsTypeInSpecification(void* a, EhExceptionSpec* spec)
 {
     unsigned char* p;
     unsigned int i;

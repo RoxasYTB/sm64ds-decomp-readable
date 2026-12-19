@@ -25,10 +25,10 @@ public:
     static void main_loop();
 
     static ProcessTree::Thing m_connect_manage;
-    static ProcessList m_create_manage;
-    static ProcessList m_execute_manage;
-    static ProcessList m_draw_manage;
-    static ProcessList m_delete_manage;
+    static ProcessChain m_create_manage;
+    static ProcessChain m_execute_manage;
+    static ProcessChain m_draw_manage;
+    static ProcessChain m_delete_manage;
     static LOOPPROCE m_now_loop_proc;
 };
 

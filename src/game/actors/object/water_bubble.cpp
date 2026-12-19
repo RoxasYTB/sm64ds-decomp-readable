@@ -53,23 +53,23 @@ int daObjAbuku_c::behavior()
         if (found) {
             if (is_player_actor(found)) {
                 ((daPly_c*)found)->heal(OBJ_ABUKU_HEAL_AMOUNT);
-                Pop();
+                pop_bubble();
             }
         }
     }
     if (dec_if_above0_short((unsigned short*)(&m_life_timer)) == 0 || is_near_water_surface()) {
-        Pop();
+        pop_bubble();
     }
-    m_particle = Particle::System::New(m_particle, PTCL_ABUKU_BUBBLE, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+    m_particle = ParticleFx::EffectSystem::New(m_particle, PTCL_ABUKU_BUBBLE, m_pos.x, m_pos.y, m_pos.z, 0, 0);
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
 int daObjAbuku_c::is_near_water_surface()
 {
     dBgCh_Gnd rg;
-    Vector3 probe;
+    FxVec3 probe;
     rg.start_detecting_water();
     int x = m_pos.x;
     int y = m_pos.y;
@@ -87,9 +87,9 @@ int daObjAbuku_c::is_near_water_surface()
     return 0;
 }
 
-void daObjAbuku_c::Pop()
+void daObjAbuku_c::pop_bubble()
 {
-    Sound::play_bank3(NCS_SE_SCT_BIGBUBBLE, m_cam_space_pos);
-    Particle::System::new_simple(PTCL_ABUKU_POP, m_pos.x, m_pos.y, m_pos.z);
+    Audio::play_bank3(NCS_SE_SCT_BIGBUBBLE, m_cam_space_pos);
+    ParticleFx::EffectSystem::new_simple(PTCL_ABUKU_POP, m_pos.x, m_pos.y, m_pos.z);
     mark_for_destruction();
 }

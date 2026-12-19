@@ -36,7 +36,7 @@ void title_enter(void)
     menu_show_bg_layer_set(MENU_BGSET_TITLE);
 
     {
-        Ov007Work* work = g_menu_work;
+        MenuWork* work = g_menu_work;
         if ((unsigned short)(short)(work->states[STATES_SCREEN]->previous_state - SCREEN_PICKER_EXIT)
             <= SCREEN_TITLE_RESTART - SCREEN_PICKER_EXIT) {
             work->states[STATES_STEP]->requested_state = TITLE_RETURN;

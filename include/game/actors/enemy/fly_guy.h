@@ -13,7 +13,7 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daPropeller_Heyho_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         int (daPropeller_Heyho_c::*m_init)();
         void (daPropeller_Heyho_c::*m_main)();
     };
@@ -23,14 +23,14 @@ struct daPropeller_Heyho_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_matrix;
-    State* m_current_state;
+    Mat4x3 m_shadow_matrix;
+    MachineState* m_current_state;
 
     union {
         struct {
             s32 m_home_pos_x, m_home_pos_y, m_home_pos_z;
         };
-        Vector3 m_home_pos;
+        FxVec3 m_home_pos;
     };
 
     u16 m_cooldown;
@@ -78,7 +78,7 @@ struct daPropeller_Heyho_c : dEnemyBase_c {
     void defeat_into_coins();
 };
 
-typedef char DaPropellerHeyhoCStateSizeMustBe0x10[sizeof(daPropeller_Heyho_c::State) == 0x10 ? 1 : -1];
+typedef char DaPropellerHeyhoCStateSizeMustBe0x10[sizeof(daPropeller_Heyho_c::MachineState) == 0x10 ? 1 : -1];
 typedef char DaPropellerHeyhoCSizeMustBe0x3e8[sizeof(daPropeller_Heyho_c) == 0x3e8 ? 1 : -1];
 
 #endif

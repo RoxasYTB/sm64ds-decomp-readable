@@ -1,13 +1,13 @@
 #include "runtime/cxx_runtime.h"
 
-extern int EH_GetIndexTableBounds(ActionIterator* info, int pc);
-extern struct EHIndexEntry* EH_SearchIndexTable(struct EHIndexEntry* base, int count, unsigned int key);
+extern int EH_GetIndexTableBounds(EhActionIterator* info, int pc);
+extern struct EhIndexEntry* EH_SearchIndexTable(struct EhIndexEntry* base, int count, unsigned int key);
 extern unsigned char* EH_SkipActionTableHeader(unsigned char* p);
 extern unsigned char* ReadUnsignedVarInt(unsigned char* p, int* out);
 
-void EH_FindActionTable(int pc, ActionIterator* info)
+void EH_FindActionTable(int pc, EhActionIterator* info)
 {
-    struct EHIndexEntry* e;
+    struct EhIndexEntry* e;
     unsigned char* p;
     int gap, length, action_offset;
     unsigned int end;

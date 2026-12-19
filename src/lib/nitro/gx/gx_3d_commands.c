@@ -21,7 +21,7 @@ static inline void FX_InvAsyncImm(fx32 denom)
 }
 
 void G3i_PerspectiveW_(
-        fx32 fovy_sin, fx32 fovy_cos, fx32 aspect, fx32 n, fx32 f, fx32 scale_w, int draw, Matrix4x3* mtxp
+        fx32 fovy_sin, fx32 fovy_cos, fx32 aspect, fx32 n, fx32 f, fx32 scale_w, int draw, Mat4x3* mtxp
 )
 {
     MtxFx44* mtx = (MtxFx44*)mtxp;

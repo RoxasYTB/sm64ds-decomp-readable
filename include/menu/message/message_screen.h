@@ -151,12 +151,12 @@
 #define VS_MSG_SOUND_MODES    9
 
 struct msg;
-struct Message {
+struct DialogMessage {
     u8 pad_000[0x196];
     u8 pad_196;
 #ifdef __cplusplus
 
-    static void Display(u32 msg);
+    static void show_text_box(u32 msg);
     static void prepare_talk();
     static void end_talk();
 
@@ -169,7 +169,7 @@ struct Message {
     static void layout_line();
     static void layout_line_vs();
     static int update_window();
-    static void Update();
+    static void refresh_frame();
     static void reset_all_globals();
     static void display_save_menu_text(u16 msgID);
     static void display_level_clear_text(u16 msgID, u8 course);

@@ -1,29 +1,29 @@
 #include "engine/file/shared_file_ref.h"
 
-ModelFile g_shell_green_model_file(0x03c7);
-ModelFile g_shell_red_model_file(0x03c8);
-ModelFile g_one_up_mushroom_model_file(0x9c0f);
-ModelFile g_scale_up_kinoko_model_file(0x049f);
-ModelFile g_bombhei_model_file(0x02b6);
-ModelFile g_coin_yellow_poly4_model_file(0x8006);
-ModelFile g_coin_yellow_poly32_model_file(0x8005);
-ModelFile g_coin_red_poly4_model_file(0x8008);
-ModelFile g_coin_red_poly32_model_file(0x8007);
-ModelFile g_coin_blue_poly4_model_file(0x9c07);
-ModelFile g_coin_blue_poly32_model_file(0x9c06);
-ModelFile g_feather_model_file(0x800c);
-ModelFile g_p_flower_close_model_file(0x0483);
-ModelFile g_p_flower_open_model_file(0x0484);
-ModelFile g_mario_cap_model_file(0x8011);
-ModelFile g_luigi_cap_model_file(0x8010);
-ModelFile g_wario_cap_model_file(0x8014);
-ModelFile g_number_model_file(0x8009);
-ModelFile g_silver_number_model_file(0x800b);
-TexSeqFile g_number_texture_sequence_file(0x800a);
-TexSeqFile g_s_number_texture_sequence_file(0x0453);
-ModelFile g_abuku_model_file(0x8004);
-ModelFile g_w_ring_model_file(0x04aa);
-ModelFile g_kokuten_model_file(0x9c0c);
+ModelFileRef g_shell_green_model_file(0x03c7);
+ModelFileRef g_shell_red_model_file(0x03c8);
+ModelFileRef g_one_up_mushroom_model_file(0x9c0f);
+ModelFileRef g_scale_up_kinoko_model_file(0x049f);
+ModelFileRef g_bombhei_model_file(0x02b6);
+ModelFileRef g_coin_yellow_poly4_model_file(0x8006);
+ModelFileRef g_coin_yellow_poly32_model_file(0x8005);
+ModelFileRef g_coin_red_poly4_model_file(0x8008);
+ModelFileRef g_coin_red_poly32_model_file(0x8007);
+ModelFileRef g_coin_blue_poly4_model_file(0x9c07);
+ModelFileRef g_coin_blue_poly32_model_file(0x9c06);
+ModelFileRef g_feather_model_file(0x800c);
+ModelFileRef g_p_flower_close_model_file(0x0483);
+ModelFileRef g_p_flower_open_model_file(0x0484);
+ModelFileRef g_mario_cap_model_file(0x8011);
+ModelFileRef g_luigi_cap_model_file(0x8010);
+ModelFileRef g_wario_cap_model_file(0x8014);
+ModelFileRef g_number_model_file(0x8009);
+ModelFileRef g_silver_number_model_file(0x800b);
+TexPatternFileRef g_number_texture_sequence_file(0x800a);
+TexPatternFileRef g_s_number_texture_sequence_file(0x0453);
+ModelFileRef g_abuku_model_file(0x8004);
+ModelFileRef g_w_ring_model_file(0x04aa);
+ModelFileRef g_kokuten_model_file(0x9c0c);
 
 #include "game/actor/enemy.h"
 #include "engine/collision/terrain_query_actor.h"
@@ -40,7 +40,7 @@ ModelFile g_kokuten_model_file(0x9c0c);
 
 int dEnemyBase_c::update_kill_by_wall_or_ground(dBgCh_Actr* clsn, dExtSimpleModel_c* model, int flags)
 {
-    Vector3 v;
+    FxVec3 v;
 
     if (m_death_state != ENEMY_DEATH_INVINCIBLE_CHAR)
         return 0;

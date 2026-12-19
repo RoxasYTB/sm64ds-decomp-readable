@@ -15,13 +15,13 @@ struct daObjMarioCap_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 
     s32 m_state_entry;
 
     daPly_c* m_player;
 
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     dCapIcon_c m_cap_icon;
 
     s32 m_blink_hidden;
@@ -72,7 +72,7 @@ struct daObjMarioCap_c : dEnemyBase_c {
     void check_touch();
 
     int init_wait();
-    int Wait();
+    int state_waiting();
     int init_timed_wait();
     int timed_wait();
     int init_touch_wait();
@@ -80,17 +80,17 @@ struct daObjMarioCap_c : dEnemyBase_c {
     int init_timed_wait2();
     int timed_wait2();
     int init_slide();
-    int Slide();
+    int state_slide();
     int init_taken();
     int taken();
     int init_anim();
-    int Anim();
+    int state_animate();
     int init_fall();
-    int Fall();
+    int state_falling();
     int init_dormant();
     int dormant();
 
-    enum Type {
+    enum CapKind {
         TYPE_RESPAWNING = 4,
 
         TYPE_VANISH_LUIGI_A = 6,

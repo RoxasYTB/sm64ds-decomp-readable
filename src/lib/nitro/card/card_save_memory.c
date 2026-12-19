@@ -7,16 +7,16 @@
 
 #define CARD_PROGRAM_RETRIES 10
 
-struct CardBackupSpec* gCurrentBackupSpec;
+struct CardBackupDesc* gCurrentBackupSpec;
 unsigned int sCurrentBackupAddrWidth;
 unsigned int sCardBackupUnused[6];
 
 void CARDi_WriteAndVerifyBackupCore(CARDiCommon* p);
 void CARDi_ReadBackupCore(CARDiCommon* p);
 void CARDi_IdentifyBackupCore(CARDiCommon* p);
-struct CardBackupSpec* CARDi_FindBackupSpec(int arg);
+struct CardBackupDesc* CARDi_FindBackupSpec(int arg);
 void CARDi_SelectBackupSpec(int arg);
-extern const struct CardBackupSpec sBackupSpecTable[];
+extern const struct CardBackupDesc sBackupSpecTable[];
 
 void CARDi_EndTask(CARDiCommon* p)
 {
@@ -89,7 +89,7 @@ void CARDi_WriteAndVerifyBackupCore(CARDiCommon* p)
 
 int CARDi_ReadBackup(u32 src, void* dst, u32 len, MIDmaCallback callback, void* arg, int is_async)
 {
-    CARDiCommon* const p = &cardi_common;
+    CARDiCommon* const p = &g_card_common;
 
     {
         OSIntrMode mask = OS_DisableInterrupts();
@@ -108,7 +108,7 @@ int CARDi_ReadBackup(u32 src, void* dst, u32 len, MIDmaCallback callback, void* 
         CARDi_SetTask(CARDi_ReadBackupCore);
         return 1;
     }
-    cardi_common.cur_th = OSi_ThreadInfo.current;
+    g_card_common.cur_th = OSi_ThreadInfo.current;
     CARDi_ReadBackupCore(p);
     return p->cmd->result == CARD_RESULT_SUCCESS;
 }
@@ -117,7 +117,7 @@ int CARDi_WriteAndVerifyBackup(
         u32 dst, const void* src, u32 len, MIDmaCallback callback, void* arg, int is_async
 )
 {
-    CARDiCommon* const p = &cardi_common;
+    CARDiCommon* const p = &g_card_common;
 
     {
         OSIntrMode mask = OS_DisableInterrupts();
@@ -136,7 +136,7 @@ int CARDi_WriteAndVerifyBackup(
         CARDi_SetTask(CARDi_WriteAndVerifyBackupCore);
         return 1;
     }
-    cardi_common.cur_th = OSi_ThreadInfo.current;
+    g_card_common.cur_th = OSi_ThreadInfo.current;
     CARDi_WriteAndVerifyBackupCore(p);
     return p->cmd->result == CARD_RESULT_SUCCESS;
 }
@@ -153,7 +153,7 @@ u32 CARD_GetBackupTotalSize(void)
 
 void CARD_IdentifyBackup(int type)
 {
-    CARDiCommon* const p = &cardi_common;
+    CARDiCommon* const p = &g_card_common;
 
     {
         OSIntrMode mask = OS_DisableInterrupts();
@@ -166,16 +166,16 @@ void CARD_IdentifyBackup(int type)
     CARDi_SelectBackupSpec(type);
     p->callback = 0;
     p->callback_arg = 0;
-    cardi_common.cur_th = OSi_ThreadInfo.current;
+    g_card_common.cur_th = OSi_ThreadInfo.current;
     CARDi_IdentifyBackupCore(p);
 }
 
-struct CardBackupSpec* CARDi_FindBackupSpec(int arg)
+struct CardBackupDesc* CARDi_FindBackupSpec(int arg)
 {
-    const struct CardBackupSpec* p = sBackupSpecTable;
+    const struct CardBackupDesc* p = sBackupSpecTable;
     for (;;) {
         if (p->type == arg) {
-            return (struct CardBackupSpec*)p;
+            return (struct CardBackupDesc*)p;
         }
         if (p->type == 0) {
             return 0;
@@ -186,12 +186,12 @@ struct CardBackupSpec* CARDi_FindBackupSpec(int arg)
 
 void CARDi_SelectBackupSpec(int arg)
 {
-    struct CardBackupSpec* p = CARDi_FindBackupSpec(arg);
+    struct CardBackupDesc* p = CARDi_FindBackupSpec(arg);
     gCurrentBackupSpec = p;
     sCurrentBackupAddrWidth = p->addrWidth;
 }
 
-const struct CardBackupSpec sBackupSpecTable[] = {
+const struct CardBackupDesc sBackupSpecTable[] = {
     { 0x00000901, 0x00000200, { 0x00, 0x02, 0x00, 0x00, 0x10, 0x00 }, 0x0001, { 0x4f } },
     { 0x00000d01, 0x00002000, { 0x00, 0x20, 0x00, 0x00, 0x20, 0x00 }, 0x0002, { 0x4f } },
     { 0x00001202, 0x00040000, { 0x00, 0x00, 0x01, 0x00, 0x00, 0x01 }, 0x0003, { 0x4f, 0,    0,    0,    0x8a,

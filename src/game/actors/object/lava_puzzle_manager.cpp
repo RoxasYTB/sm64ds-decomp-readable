@@ -52,8 +52,8 @@ enum {
 };
 
 extern Entry s_fl_puzzle_states[];
-extern SharedFilePtr* const s_fl_coin_model_files[];
-extern ClsnFile g_fl1400_collision_file;
+extern SharedFileRef* const s_fl_coin_model_files[];
+extern CollisionFileRef g_fl1400_collision_file;
 extern CLPSBlock s_fl_coin_clps_block;
 extern const s8* s_fl_puzzle_step_scripts[];
 
@@ -69,7 +69,7 @@ daObjFl_Coin_c* da_obj_fl_coin_c_class_init(void)
 
 #pragma push
 #pragma long_calls on
-void daObjFl_Puzzle_c::StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other)
+void daObjFl_Puzzle_c::on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other)
 {
     static_cast<daObjFl_Puzzle_c*>(owner)->mark_touched_by_player(other);
 }
@@ -103,7 +103,7 @@ int daObjFl_Puzzle_c::init_resources()
             m_angle.y,
             s_fl_coin_clps_block
     );
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
     m_step_script = s_fl_puzzle_step_scripts[m_type];
     m_step_index = 0;
     m_unused_word = 0;
@@ -220,7 +220,7 @@ void daObjFl_Puzzle_c::shake_then_slide(int dx, int dz, int slide_ticks)
 
     if (st == OBJ_FL_COIN_SHAKE_FRAMES) {
         m_shake_offset_y = 0;
-        Sound::play_bank3(NCS_SE_SCT_PUZZLE, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_PUZZLE, m_cam_space_pos);
     }
 
     if (m_step_timer >= slide_ticks + OBJ_FL_COIN_SHAKE_FRAMES) {
@@ -237,9 +237,9 @@ void daObjFl_Puzzle_c::state_init()
 {
     daObjFl_Coin_c* a = (daObjFl_Coin_c*)dActor_c::find_with_actor_id(ACTOR_ID_FL_COIN, 0);
     if (a != 0) {
-        Vector3& p = a->m_pos;
+        FxVec3& p = a->m_pos;
         m_coin_mgr_id = a->unique_id;
-        a->m_pos = Vector3(p.x, m_pos.y, p.z);
+        a->m_pos = FxVec3(p.x, m_pos.y, p.z);
         m_step_active = 0;
         m_state++;
         return;
@@ -318,21 +318,21 @@ void da_obj_fl_coin_c_emit_destructor(daObjFl_Coin_c* coin)
     coin->~daObjFl_Coin_c();
 }
 
-ModelFile g_fl1400_model_file(ASSET_FL_14_00_BMD);
-ModelFile g_fl1401_model_file(ASSET_FL_14_01_BMD);
-ModelFile g_fl1402_model_file(ASSET_FL_14_02_BMD);
-ModelFile g_fl1403_model_file(ASSET_FL_14_03_BMD);
-ModelFile g_fl1404_model_file(ASSET_FL_14_04_BMD);
-ModelFile g_fl1405_model_file(ASSET_FL_14_05_BMD);
-ModelFile g_fl1406_model_file(ASSET_FL_14_06_BMD);
-ModelFile g_fl1407_model_file(ASSET_FL_14_07_BMD);
-ModelFile g_fl1408_model_file(ASSET_FL_14_08_BMD);
-ModelFile g_fl1409_model_file(ASSET_FL_14_09_BMD);
-ModelFile g_fl1410_model_file(ASSET_FL_14_10_BMD);
-ModelFile g_fl1411_model_file(ASSET_FL_14_11_BMD);
-ModelFile g_fl1412_model_file(ASSET_FL_14_12_BMD);
-ModelFile g_fl1413_model_file(ASSET_FL_14_13_BMD);
-ClsnFile g_fl1400_collision_file(ASSET_FL_14_00_KCL);
+ModelFileRef g_fl1400_model_file(ASSET_FL_14_00_BMD);
+ModelFileRef g_fl1401_model_file(ASSET_FL_14_01_BMD);
+ModelFileRef g_fl1402_model_file(ASSET_FL_14_02_BMD);
+ModelFileRef g_fl1403_model_file(ASSET_FL_14_03_BMD);
+ModelFileRef g_fl1404_model_file(ASSET_FL_14_04_BMD);
+ModelFileRef g_fl1405_model_file(ASSET_FL_14_05_BMD);
+ModelFileRef g_fl1406_model_file(ASSET_FL_14_06_BMD);
+ModelFileRef g_fl1407_model_file(ASSET_FL_14_07_BMD);
+ModelFileRef g_fl1408_model_file(ASSET_FL_14_08_BMD);
+ModelFileRef g_fl1409_model_file(ASSET_FL_14_09_BMD);
+ModelFileRef g_fl1410_model_file(ASSET_FL_14_10_BMD);
+ModelFileRef g_fl1411_model_file(ASSET_FL_14_11_BMD);
+ModelFileRef g_fl1412_model_file(ASSET_FL_14_12_BMD);
+ModelFileRef g_fl1413_model_file(ASSET_FL_14_13_BMD);
+CollisionFileRef g_fl1400_collision_file(ASSET_FL_14_00_KCL);
 
 extern "C" {
 extern Entry s_fl_puzzle_state_wait_pmf;
@@ -347,7 +347,7 @@ Entry s_fl_puzzle_states[6] = {
     s_fl_puzzle_state_move_pos_x_pmf, s_fl_puzzle_state_move_neg_z_pmf, s_fl_puzzle_state_move_pos_z_pmf,
 };
 
-extern SharedFilePtr* const s_fl_coin_model_files[] = {
+extern SharedFileRef* const s_fl_coin_model_files[] = {
     &g_fl1400_model_file, &g_fl1401_model_file, &g_fl1402_model_file, &g_fl1403_model_file,
     &g_fl1404_model_file, &g_fl1405_model_file, &g_fl1406_model_file, &g_fl1407_model_file,
     &g_fl1408_model_file, &g_fl1409_model_file, &g_fl1410_model_file, &g_fl1411_model_file,

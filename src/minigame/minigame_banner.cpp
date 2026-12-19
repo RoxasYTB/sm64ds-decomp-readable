@@ -49,7 +49,7 @@ struct SlotCharNos {
 
 struct Entry {
     int file;
-    OamAttr** sprites;
+    OamEntry** sprites;
 };
 struct EntryTable {
     Entry e[MG_BANNER_FILE_NUM];
@@ -61,665 +61,665 @@ int get_game_language(void);
 void* load_file(int handle);
 void decompress_lz16(void* src, void* dst);
 int mg_copy_sprite_list(void* src, void* dst, int add);
-void mg_spawn_fx(short state, short timer, Vector2* pos, Vector2* vel, Vector2* accel);
-void mg_render_sprite_on_mtx(void* a0, int a1, int a2, int a3, int a4, Matrix2x2* a5);
-void mg_render_sprite_on(OamAttr* a, int b, int c, int d, int e);
+void mg_spawn_fx(short state, short timer, FxVec2* pos, FxVec2* vel, FxVec2* accel);
+void mg_render_sprite_on_mtx(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
+void mg_render_sprite_on(OamEntry* a, int b, int c, int d, int e);
 int mg_get_level(void);
 void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
 }
 
 SlotCharNos s_mg_banner_gfx_slot_char_no = { { 0x380, 0x300, 0x340 } };
 extern "C" {
-OamAttr s_mg_msg_full_house_french_sprite0[4] = { { 0x00f8, 0x41e3, 0xc000, 0x0000 },
+OamEntry s_mg_msg_full_house_french_sprite0[4] = { { 0x00f8, 0x41e3, 0xc000, 0x0000 },
                                                   { 0x00f8, 0x41f1, 0xc002, 0x0000 },
                                                   { 0x00f8, 0x41ff, 0xc004, 0x0000 },
                                                   { 0x00f8, 0x400d, 0xc006, 0xffff } };
-OamAttr s_mg_msg_no_pair_spanish_sprite0[4] = { { 0x00f8, 0x41e5, 0xc000, 0x0000 },
+OamEntry s_mg_msg_no_pair_spanish_sprite0[4] = { { 0x00f8, 0x41e5, 0xc000, 0x0000 },
                                                 { 0x00f8, 0x41f3, 0xc002, 0x0000 },
                                                 { 0x00f8, 0x4001, 0xc004, 0x0000 },
                                                 { 0x00f8, 0x400e, 0xc006, 0xffff } };
-OamAttr s_mg_msg_full_house_italian_sprite0[4] = { { 0x00f8, 0x41e3, 0xc000, 0x0000 },
+OamEntry s_mg_msg_full_house_italian_sprite0[4] = { { 0x00f8, 0x41e3, 0xc000, 0x0000 },
                                                    { 0x00f8, 0x41f1, 0xc002, 0x0000 },
                                                    { 0x00f8, 0x41ff, 0xc004, 0x0000 },
                                                    { 0x00f8, 0x400d, 0xc006, 0xffff } };
-OamAttr s_mg_msg_full_house_spanish_sprite0[4] = { { 0x00f8, 0x41e3, 0xc000, 0x0000 },
+OamEntry s_mg_msg_full_house_spanish_sprite0[4] = { { 0x00f8, 0x41e3, 0xc000, 0x0000 },
                                                    { 0x00f8, 0x41f1, 0xc002, 0x0000 },
                                                    { 0x00f8, 0x41ff, 0xc004, 0x0000 },
                                                    { 0x00f8, 0x400d, 0xc006, 0xffff } };
-OamAttr s_mg_msg_dislike_italian_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
+OamEntry s_mg_msg_dislike_italian_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
                                                 { 0x40f0, 0xc1c0, 0x9008, 0x0000 },
                                                 { 0x40f0, 0xc000, 0x9010, 0x0000 },
                                                 { 0x40f0, 0xc040, 0x9018, 0xffff } };
-OamAttr s_mg_msg_goal_german_sprite0[4] = { { 0x00f0, 0x81ca, 0x8000, 0x0000 },
+OamEntry s_mg_msg_goal_german_sprite0[4] = { { 0x00f0, 0x81ca, 0x8000, 0x0000 },
                                             { 0x00f0, 0x81e2, 0x9004, 0x0000 },
                                             { 0x00f0, 0x81fb, 0xa008, 0x0000 },
                                             { 0x00f0, 0x8017, 0xb00c, 0xffff } };
-OamAttr s_mg_msg_goal_spanish_sprite0[4] = { { 0x00f0, 0x81c7, 0x8000, 0x0000 },
+OamEntry s_mg_msg_goal_spanish_sprite0[4] = { { 0x00f0, 0x81c7, 0x8000, 0x0000 },
                                              { 0x00f0, 0x81e4, 0x9004, 0x0000 },
                                              { 0x00f0, 0x8001, 0xa008, 0x0000 },
                                              { 0x00f0, 0x8019, 0xb00c, 0xffff } };
-OamAttr s_mg_msg_hate_french_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
+OamEntry s_mg_msg_hate_french_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
                                             { 0x40f0, 0xc1c0, 0x9008, 0x0000 },
                                             { 0x40f0, 0xc000, 0x9010, 0x0000 },
                                             { 0x40f0, 0xc040, 0x9018, 0xffff } };
-OamAttr s_mg_msg_goal_english_sprite0[4] = { { 0x00f0, 0x81c3, 0x8000, 0x0000 },
+OamEntry s_mg_msg_goal_english_sprite0[4] = { { 0x00f0, 0x81c3, 0x8000, 0x0000 },
                                              { 0x00f0, 0x81e1, 0x9004, 0x0000 },
                                              { 0x00f0, 0x81ff, 0xa008, 0x0000 },
                                              { 0x00f0, 0x801d, 0xb00c, 0xffff } };
-OamAttr s_mg_msg_hate_german_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
+OamEntry s_mg_msg_hate_german_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
                                             { 0x40f0, 0xc1c0, 0x9008, 0x0000 },
                                             { 0x40f0, 0xc000, 0x9010, 0x0000 },
                                             { 0x40f0, 0xc040, 0x9018, 0xffff } };
-OamAttr s_mg_msg_hate_english_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
+OamEntry s_mg_msg_hate_english_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
                                              { 0x40f0, 0xc1c0, 0x9008, 0x0000 },
                                              { 0x40f0, 0xc000, 0x9010, 0x0000 },
                                              { 0x40f0, 0xc040, 0x9018, 0xffff } };
-OamAttr s_mg_msg_hate_italian_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
+OamEntry s_mg_msg_hate_italian_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
                                              { 0x40f0, 0xc1c0, 0x9008, 0x0000 },
                                              { 0x40f0, 0xc000, 0x9010, 0x0000 },
                                              { 0x40f0, 0xc040, 0x9018, 0xffff } };
-OamAttr s_mg_msg_hate_spanish_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
+OamEntry s_mg_msg_hate_spanish_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
                                              { 0x40f0, 0xc1c0, 0x9008, 0x0000 },
                                              { 0x40f0, 0xc000, 0x9010, 0x0000 },
                                              { 0x40f0, 0xc040, 0x9018, 0xffff } };
-OamAttr s_mg_msg_love_english_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
+OamEntry s_mg_msg_love_english_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
                                              { 0x40f0, 0xc1c0, 0xa008, 0x0000 },
                                              { 0x40f0, 0xc000, 0xa010, 0x0000 },
                                              { 0x40f0, 0xc040, 0xa018, 0xffff } };
-OamAttr s_mg_msg_no_pair_english_sprite0[4] = { { 0x00f8, 0x41e3, 0xc000, 0x0000 },
+OamEntry s_mg_msg_no_pair_english_sprite0[4] = { { 0x00f8, 0x41e3, 0xc000, 0x0000 },
                                                 { 0x00f8, 0x41f1, 0xc002, 0x0000 },
                                                 { 0x00f8, 0x41ff, 0xc004, 0x0000 },
                                                 { 0x00f8, 0x400d, 0xc006, 0xffff } };
-OamAttr s_mg_msg_quit_english_sprite0[4] = { { 0x00f8, 0x41e3, 0xc000, 0x0000 },
+OamEntry s_mg_msg_quit_english_sprite0[4] = { { 0x00f8, 0x41e3, 0xc000, 0x0000 },
                                              { 0x00f8, 0x41f2, 0xc002, 0x0000 },
                                              { 0x00f8, 0x41fe, 0xc004, 0x0000 },
                                              { 0x00f8, 0x4009, 0xc006, 0xffff } };
-OamAttr s_mg_msg_quit_italian_sprite0[4] = { { 0x00f8, 0x41e7, 0xc000, 0x0000 },
+OamEntry s_mg_msg_quit_italian_sprite0[4] = { { 0x00f8, 0x41e7, 0xc000, 0x0000 },
                                              { 0x00f8, 0x41f4, 0xc002, 0x0000 },
                                              { 0x00f8, 0x4003, 0xc004, 0x0000 },
                                              { 0x00f8, 0x4011, 0xc006, 0xffff } };
-OamAttr s_mg_msg_level_clear_spanish_sprite0[4] = { { 0x00f0, 0x81c8, 0x8000, 0x0000 },
+OamEntry s_mg_msg_level_clear_spanish_sprite0[4] = { { 0x00f0, 0x81c8, 0x8000, 0x0000 },
                                                     { 0x00f0, 0x81e0, 0x9004, 0x0000 },
                                                     { 0x00f0, 0x81f7, 0xa008, 0x0000 },
                                                     { 0x00f0, 0x8016, 0xb00c, 0xffff } };
-OamAttr s_mg_msg_like_french_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
+OamEntry s_mg_msg_like_french_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
                                             { 0x40f0, 0xc1c0, 0xa008, 0x0000 },
                                             { 0x40f0, 0xc000, 0xa010, 0x0000 },
                                             { 0x40f0, 0xc040, 0xa018, 0xffff } };
-OamAttr s_mg_msg_dislike_french_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
+OamEntry s_mg_msg_dislike_french_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
                                                { 0x40f0, 0xc1c0, 0x9008, 0x0000 },
                                                { 0x40f0, 0xc000, 0x9010, 0x0000 },
                                                { 0x40f0, 0xc040, 0x9018, 0xffff } };
-OamAttr s_mg_msg_like_german_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
+OamEntry s_mg_msg_like_german_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
                                             { 0x40f0, 0xc1c0, 0xa008, 0x0000 },
                                             { 0x40f0, 0xc000, 0xa010, 0x0000 },
                                             { 0x40f0, 0xc040, 0xa018, 0xffff } };
-OamAttr s_mg_msg_three_card_spanish_sprite0[4] = { { 0x00f8, 0x41e6, 0xc000, 0x0000 },
+OamEntry s_mg_msg_three_card_spanish_sprite0[4] = { { 0x00f8, 0x41e6, 0xc000, 0x0000 },
                                                    { 0x00f8, 0x41f4, 0xc002, 0x0000 },
                                                    { 0x00f8, 0x4002, 0xc004, 0x0000 },
                                                    { 0x00f8, 0x400b, 0xc006, 0xffff } };
-OamAttr s_mg_msg_like_spanish_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
+OamEntry s_mg_msg_like_spanish_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
                                              { 0x40f0, 0xc1c0, 0xa008, 0x0000 },
                                              { 0x40f0, 0xc000, 0xa010, 0x0000 },
                                              { 0x40f0, 0xc040, 0xa018, 0xffff } };
-OamAttr s_mg_msg_love_french_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
+OamEntry s_mg_msg_love_french_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
                                             { 0x40f0, 0xc1c0, 0xa008, 0x0000 },
                                             { 0x40f0, 0xc000, 0xa010, 0x0000 },
                                             { 0x40f0, 0xc040, 0xa018, 0xffff } };
-OamAttr s_mg_msg_love_german_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
+OamEntry s_mg_msg_love_german_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
                                             { 0x40f0, 0xc1c0, 0xa008, 0x0000 },
                                             { 0x40f0, 0xc000, 0xa010, 0x0000 },
                                             { 0x40f0, 0xc040, 0xa018, 0xffff } };
-OamAttr s_mg_msg_draw_english_sprite0[4] = { { 0x00f0, 0x81c3, 0xc000, 0x0000 },
+OamEntry s_mg_msg_draw_english_sprite0[4] = { { 0x00f0, 0x81c3, 0xc000, 0x0000 },
                                              { 0x00f0, 0x81e2, 0xc004, 0x0000 },
                                              { 0x00f0, 0x8001, 0xc008, 0x0000 },
                                              { 0x00f0, 0x801c, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_love_italian_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
+OamEntry s_mg_msg_love_italian_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
                                              { 0x40f0, 0xc1c0, 0xa008, 0x0000 },
                                              { 0x40f0, 0xc000, 0xa010, 0x0000 },
                                              { 0x40f0, 0xc040, 0xa018, 0xffff } };
-OamAttr s_mg_msg_dislike_german_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
+OamEntry s_mg_msg_dislike_german_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
                                                { 0x40f0, 0xc1c0, 0x9008, 0x0000 },
                                                { 0x40f0, 0xc000, 0x9010, 0x0000 },
                                                { 0x40f0, 0xc040, 0x9018, 0xffff } };
-OamAttr s_mg_msg_love_spanish_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
+OamEntry s_mg_msg_love_spanish_sprite0[4] = { { 0x40f0, 0xc180, 0xa000, 0x0000 },
                                              { 0x40f0, 0xc1c0, 0xa008, 0x0000 },
                                              { 0x40f0, 0xc000, 0xa010, 0x0000 },
                                              { 0x40f0, 0xc040, 0xa018, 0xffff } };
-OamAttr s_mg_msg_dislike_spanish_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
+OamEntry s_mg_msg_dislike_spanish_sprite0[4] = { { 0x40f0, 0xc180, 0x9000, 0x0000 },
                                                 { 0x40f0, 0xc1c0, 0x9008, 0x0000 },
                                                 { 0x40f0, 0xc000, 0x9010, 0x0000 },
                                                 { 0x40f0, 0xc040, 0x9018, 0xffff } };
-OamAttr s_mg_msg_no_pair_french_sprite0[4] = { { 0x00f8, 0x41e7, 0xc000, 0x0000 },
+OamEntry s_mg_msg_no_pair_french_sprite0[4] = { { 0x00f8, 0x41e7, 0xc000, 0x0000 },
                                                { 0x00f8, 0x41f5, 0xc002, 0x0000 },
                                                { 0x00f8, 0x41fe, 0xc004, 0x0000 },
                                                { 0x00f8, 0x400b, 0xc006, 0xffff } };
-OamAttr s_mg_msg_start_english_sprite0[5] = { { 0x00f0, 0x81ba, 0xa000, 0x0000 },
+OamEntry s_mg_msg_start_english_sprite0[5] = { { 0x00f0, 0x81ba, 0xa000, 0x0000 },
                                               { 0x00f0, 0x81d7, 0xa004, 0x0000 },
                                               { 0x00f0, 0x81ef, 0xa008, 0x0000 },
                                               { 0x00f0, 0x800b, 0xa00c, 0x0000 },
                                               { 0x00f0, 0x8027, 0xa004, 0xffff } };
-OamAttr s_mg_msg_one_pair_english_sprite0[5] = { { 0x00f8, 0x41d8, 0xc000, 0x0000 },
+OamEntry s_mg_msg_one_pair_english_sprite0[5] = { { 0x00f8, 0x41d8, 0xc000, 0x0000 },
                                                  { 0x00f8, 0x41f0, 0xc002, 0x0000 },
                                                  { 0x00f8, 0x41fd, 0xc004, 0x0000 },
                                                  { 0x00f8, 0x400a, 0xc006, 0x0000 },
                                                  { 0x00f8, 0x4017, 0xc008, 0xffff } };
-OamAttr s_mg_msg_five_card_english_sprite0[5] = { { 0x00f8, 0x41dc, 0xc000, 0x0000 },
+OamEntry s_mg_msg_five_card_english_sprite0[5] = { { 0x00f8, 0x41dc, 0xc000, 0x0000 },
                                                   { 0x00f8, 0x41e9, 0xc002, 0x0000 },
                                                   { 0x00f8, 0x41f7, 0xc004, 0x0000 },
                                                   { 0x00f8, 0x4006, 0xc006, 0x0000 },
                                                   { 0x00f8, 0x4014, 0xc008, 0xffff } };
-OamAttr s_mg_msg_esper_english_sprite0[5] = { { 0x00f0, 0x81b5, 0x9000, 0x0000 },
+OamEntry s_mg_msg_esper_english_sprite0[5] = { { 0x00f0, 0x81b5, 0x9000, 0x0000 },
                                               { 0x00f0, 0x81d2, 0x9004, 0x0000 },
                                               { 0x00f0, 0x81ef, 0x9008, 0x0000 },
                                               { 0x00f0, 0x800b, 0x900c, 0x0000 },
                                               { 0x00f0, 0x8029, 0x9010, 0xffff } };
-OamAttr s_mg_msg_level_clear_english_sprite0[5] = { { 0x00f0, 0x81b5, 0x8000, 0x0000 },
+OamEntry s_mg_msg_level_clear_english_sprite0[5] = { { 0x00f0, 0x81b5, 0x8000, 0x0000 },
                                                     { 0x00f0, 0x81d3, 0x9004, 0x0000 },
                                                     { 0x00f0, 0x81ef, 0xa008, 0x0000 },
                                                     { 0x00f0, 0x800e, 0xb00c, 0x0000 },
                                                     { 0x00f0, 0x802b, 0xc010, 0xffff } };
-OamAttr s_mg_msg_level_english_sprite0[5] = { { 0x00f8, 0x41db, 0x8000, 0x0000 },
+OamEntry s_mg_msg_level_english_sprite0[5] = { { 0x00f8, 0x41db, 0x8000, 0x0000 },
                                               { 0x00f8, 0x41e9, 0x8002, 0x0000 },
                                               { 0x00f8, 0x41f7, 0x8004, 0x0000 },
                                               { 0x00f8, 0x4006, 0x8006, 0x0000 },
                                               { 0x00f8, 0x4013, 0x8008, 0xffff } };
-OamAttr s_mg_msg_level_german_sprite0[5] = { { 0x00f8, 0x41db, 0x8000, 0x0000 },
+OamEntry s_mg_msg_level_german_sprite0[5] = { { 0x00f8, 0x41db, 0x8000, 0x0000 },
                                              { 0x00f8, 0x41e9, 0x8002, 0x0000 },
                                              { 0x00f8, 0x41f7, 0x8004, 0x0000 },
                                              { 0x00f8, 0x4006, 0x8006, 0x0000 },
                                              { 0x00f8, 0x4013, 0x8008, 0xffff } };
-OamAttr s_mg_msg_level_spanish_sprite0[5] = { { 0x00f8, 0x41df, 0x8000, 0x0000 },
+OamEntry s_mg_msg_level_spanish_sprite0[5] = { { 0x00f8, 0x41df, 0x8000, 0x0000 },
                                               { 0x00f8, 0x41ed, 0x8002, 0x0000 },
                                               { 0x00f8, 0x41f5, 0x8004, 0x0000 },
                                               { 0x00f8, 0x4004, 0x8006, 0x0000 },
                                               { 0x00f8, 0x4013, 0x8008, 0xffff } };
-OamAttr s_mg_msg_one_pair_german_sprite0[5] = { { 0x00f8, 0x41db, 0xc000, 0x0000 },
+OamEntry s_mg_msg_one_pair_german_sprite0[5] = { { 0x00f8, 0x41db, 0xc000, 0x0000 },
                                                 { 0x00f8, 0x41ee, 0xc002, 0x0000 },
                                                 { 0x00f8, 0x41fb, 0xc004, 0x0000 },
                                                 { 0x00f8, 0x4009, 0xc006, 0x0000 },
                                                 { 0x00f8, 0x4017, 0xc008, 0xffff } };
-OamAttr s_mg_msg_quit_spanish_sprite0[5] = { { 0x00f8, 0x41df, 0xc000, 0x0000 },
+OamEntry s_mg_msg_quit_spanish_sprite0[5] = { { 0x00f8, 0x41df, 0xc000, 0x0000 },
                                              { 0x00f8, 0x41ee, 0xc002, 0x0000 },
                                              { 0x00f8, 0x41fc, 0xc004, 0x0000 },
                                              { 0x00f8, 0x400a, 0xc006, 0x0000 },
                                              { 0x00f8, 0x4013, 0xc008, 0xffff } };
-OamAttr s_mg_msg_four_card_french_sprite0[5] = { { 0x00f8, 0x41de, 0xc000, 0x0000 },
+OamEntry s_mg_msg_four_card_french_sprite0[5] = { { 0x00f8, 0x41de, 0xc000, 0x0000 },
                                                  { 0x00f8, 0x41ec, 0xc002, 0x0000 },
                                                  { 0x00f8, 0x41fa, 0xc004, 0x0000 },
                                                  { 0x00f8, 0x4008, 0xc006, 0x0000 },
                                                  { 0x00f8, 0x4016, 0xc008, 0xffff } };
-OamAttr s_mg_msg_like_italian_sprite0[5] = { { 0x00f0, 0x81be, 0xa000, 0x0000 },
+OamEntry s_mg_msg_like_italian_sprite0[5] = { { 0x00f0, 0x81be, 0xa000, 0x0000 },
                                              { 0x00f0, 0x81d3, 0xa004, 0x0000 },
                                              { 0x00f0, 0x81e6, 0xa008, 0x0000 },
                                              { 0x00f0, 0x8004, 0xa00c, 0x0000 },
                                              { 0x00f0, 0x8023, 0xa010, 0xffff } };
-OamAttr s_mg_msg_five_card_french_sprite0[5] = { { 0x00f8, 0x41dc, 0xc000, 0x0000 },
+OamEntry s_mg_msg_five_card_french_sprite0[5] = { { 0x00f8, 0x41dc, 0xc000, 0x0000 },
                                                  { 0x00f8, 0x41e9, 0xc002, 0x0000 },
                                                  { 0x00f8, 0x41f7, 0xc004, 0x0000 },
                                                  { 0x00f8, 0x4006, 0xc006, 0x0000 },
                                                  { 0x00f8, 0x4014, 0xc008, 0xffff } };
-OamAttr s_mg_msg_five_card_german_sprite0[5] = { { 0x00f8, 0x41dc, 0xc000, 0x0000 },
+OamEntry s_mg_msg_five_card_german_sprite0[5] = { { 0x00f8, 0x41dc, 0xc000, 0x0000 },
                                                  { 0x00f8, 0x41e9, 0xc002, 0x0000 },
                                                  { 0x00f8, 0x41f7, 0xc004, 0x0000 },
                                                  { 0x00f8, 0x4006, 0xc006, 0x0000 },
                                                  { 0x00f8, 0x4014, 0xc008, 0xffff } };
-OamAttr s_mg_msg_result_hi_score_italian_sprite0[6]
+OamEntry s_mg_msg_result_hi_score_italian_sprite0[6]
         = { { 0x00f8, 0x41d7, 0xa000, 0x0000 }, { 0x00f8, 0x41e5, 0xa002, 0x0000 },
             { 0x00f8, 0x41f2, 0xa004, 0x0000 }, { 0x00f8, 0x4000, 0xa006, 0x0000 },
             { 0x00f8, 0x400f, 0xa008, 0x0000 }, { 0x00f8, 0x401d, 0xa00a, 0xffff } };
-OamAttr s_mg_msg_no_pair_german_sprite0[6]
+OamEntry s_mg_msg_no_pair_german_sprite0[6]
         = { { 0x00f8, 0x41d8, 0xc000, 0x0000 }, { 0x00f8, 0x41e6, 0xc002, 0x0000 },
             { 0x00f8, 0x41ef, 0xc004, 0x0000 }, { 0x00f8, 0x41fd, 0xc006, 0x0000 },
             { 0x00f8, 0x400b, 0xc008, 0x0000 }, { 0x00f8, 0x4019, 0xc00a, 0xffff } };
-OamAttr s_mg_msg_start_italian_sprite0[6]
+OamEntry s_mg_msg_start_italian_sprite0[6]
         = { { 0x00f0, 0x81b2, 0xa000, 0x0000 }, { 0x00f0, 0x81ca, 0xa004, 0x0000 },
             { 0x00f0, 0x81e3, 0xa008, 0x0000 }, { 0x00f0, 0x81fc, 0xa00c, 0x0000 },
             { 0x00f0, 0x8014, 0xa010, 0x0000 }, { 0x00f0, 0x8028, 0xa014, 0xffff } };
-OamAttr s_mg_msg_you_win_french_sprite0[6]
+OamEntry s_mg_msg_you_win_french_sprite0[6]
         = { { 0x00f0, 0x81a9, 0xa000, 0x0000 }, { 0x00f0, 0x81c7, 0xa004, 0x0000 },
             { 0x00f0, 0x81e4, 0xa008, 0x0000 }, { 0x00f0, 0x8002, 0xa00c, 0x0000 },
             { 0x00f0, 0x8021, 0xa010, 0x0000 }, { 0x00f0, 0x803d, 0xa014, 0xffff } };
-OamAttr s_mg_msg_too_bad_german_sprite0[6]
+OamEntry s_mg_msg_too_bad_german_sprite0[6]
         = { { 0x00f0, 0x81a7, 0x9000, 0x0000 }, { 0x00f0, 0x81c5, 0x9004, 0x0000 },
             { 0x00f0, 0x81e2, 0x9008, 0x0000 }, { 0x00f0, 0x8000, 0x900c, 0x0000 },
             { 0x00f0, 0x801c, 0x9010, 0x0000 }, { 0x00f0, 0x803b, 0x9014, 0xffff } };
-OamAttr s_mg_msg_you_win_english_sprite0[6]
+OamEntry s_mg_msg_you_win_english_sprite0[6]
         = { { 0x00f0, 0x81a2, 0xa000, 0x0000 }, { 0x00f0, 0x81bc, 0xa004, 0x0000 },
             { 0x00f0, 0x81da, 0xa008, 0x0000 }, { 0x00f0, 0x8008, 0xa00c, 0x0000 },
             { 0x00f0, 0x8023, 0xa010, 0x0000 }, { 0x00f0, 0x803e, 0xa014, 0xffff } };
-OamAttr s_mg_msg_two_pair_english_sprite0[6]
+OamEntry s_mg_msg_two_pair_english_sprite0[6]
         = { { 0x00f8, 0x41d2, 0xc000, 0x0000 }, { 0x00f8, 0x41ea, 0xc002, 0x0000 },
             { 0x00f8, 0x41f6, 0xc004, 0x0000 }, { 0x00f8, 0x4002, 0xc006, 0x0000 },
             { 0x00f8, 0x400d, 0xc008, 0x0000 }, { 0x00f8, 0x401c, 0xc00a, 0xffff } };
-OamAttr s_mg_msg_goal_italian_sprite0[6]
+OamEntry s_mg_msg_goal_italian_sprite0[6]
         = { { 0x00f0, 0x81ac, 0x8000, 0x0000 }, { 0x00f0, 0x81ca, 0x9004, 0x0000 },
             { 0x00f0, 0x81e8, 0xa008, 0x0000 }, { 0x00f0, 0x8000, 0xb00c, 0x0000 },
             { 0x00f0, 0x8019, 0xc010, 0x0000 }, { 0x00f0, 0x8033, 0x8014, 0xffff } };
-OamAttr s_mg_msg_give_up_sprite0[6]
+OamEntry s_mg_msg_give_up_sprite0[6]
         = { { 0x00f8, 0x41d1, 0xa000, 0x0000 }, { 0x00f8, 0x41de, 0xa002, 0x0000 },
             { 0x00f8, 0x41ea, 0xa004, 0x0000 }, { 0x00f8, 0x41f9, 0xa006, 0x0000 },
             { 0x00f8, 0x400e, 0xa008, 0x0000 }, { 0x00f8, 0x401d, 0xa00a, 0xffff } };
-OamAttr s_mg_msg_level_french_sprite0[6]
+OamEntry s_mg_msg_level_french_sprite0[6]
         = { { 0x00f8, 0x41d9, 0x8000, 0x0000 }, { 0x00f8, 0x41e7, 0x8002, 0x0000 },
             { 0x00f8, 0x41ef, 0x8004, 0x0000 }, { 0x00f8, 0x41fe, 0x8006, 0x0000 },
             { 0x00f8, 0x400d, 0x8008, 0x0000 }, { 0x00f8, 0x401b, 0x800a, 0xffff } };
-OamAttr s_mg_msg_too_bad_english_sprite0[6]
+OamEntry s_mg_msg_too_bad_english_sprite0[6]
         = { { 0x00f0, 0x81a1, 0x9000, 0x0000 }, { 0x00f0, 0x81ba, 0x9004, 0x0000 },
             { 0x00f0, 0x81d7, 0x9004, 0x0000 }, { 0x00f0, 0x8007, 0x9008, 0x0000 },
             { 0x00f0, 0x8022, 0x900c, 0x0000 }, { 0x00f0, 0x803d, 0x9010, 0xffff } };
-OamAttr s_mg_msg_one_pair_french_sprite0[6]
+OamEntry s_mg_msg_one_pair_french_sprite0[6]
         = { { 0x00f8, 0x41d6, 0xc000, 0x0000 }, { 0x00f8, 0x41ec, 0xc002, 0x0000 },
             { 0x00f8, 0x41f9, 0xc004, 0x0000 }, { 0x00f8, 0x4007, 0xc006, 0x0000 },
             { 0x00f8, 0x4010, 0xc008, 0x0000 }, { 0x00f8, 0x401e, 0xc00a, 0xffff } };
-OamAttr s_mg_msg_one_pair_italian_sprite0[6]
+OamEntry s_mg_msg_one_pair_italian_sprite0[6]
         = { { 0x00f8, 0x41d8, 0xc000, 0x0000 }, { 0x00f8, 0x41e6, 0xc002, 0x0000 },
             { 0x00f8, 0x41f5, 0xc004, 0x0000 }, { 0x00f8, 0x4004, 0xc006, 0x0000 },
             { 0x00f8, 0x4013, 0xc008, 0x0000 }, { 0x00f8, 0x401b, 0xc00a, 0xffff } };
-OamAttr s_mg_msg_one_pair_spanish_sprite0[6]
+OamEntry s_mg_msg_one_pair_spanish_sprite0[6]
         = { { 0x00f8, 0x41d7, 0xc000, 0x0000 }, { 0x00f8, 0x41e4, 0xc002, 0x0000 },
             { 0x00f8, 0x41f2, 0xc004, 0x0000 }, { 0x00f8, 0x4000, 0xc006, 0x0000 },
             { 0x00f8, 0x400d, 0xc008, 0x0000 }, { 0x00f8, 0x401c, 0xc00a, 0xffff } };
-OamAttr s_mg_msg_level_clear_italian_sprite0[6]
+OamEntry s_mg_msg_level_clear_italian_sprite0[6]
         = { { 0x00f0, 0x81a6, 0x8000, 0x0000 }, { 0x00f0, 0x81c6, 0x9004, 0x0000 },
             { 0x00f0, 0x81e2, 0xa008, 0x0000 }, { 0x00f0, 0x81ff, 0xb00c, 0x0000 },
             { 0x00f0, 0x801d, 0xc010, 0x0000 }, { 0x00f0, 0x8036, 0x8014, 0xffff } };
-OamAttr s_mg_msg_two_pair_german_sprite0[6]
+OamEntry s_mg_msg_two_pair_german_sprite0[6]
         = { { 0x00f8, 0x41d2, 0xc000, 0x0000 }, { 0x00f8, 0x41ea, 0xc002, 0x0000 },
             { 0x00f8, 0x41f7, 0xc004, 0x0000 }, { 0x00f8, 0x4005, 0xc006, 0x0000 },
             { 0x00f8, 0x4013, 0xc008, 0x0000 }, { 0x00f8, 0x4021, 0xc00a, 0xffff } };
-OamAttr s_mg_msg_three_card_french_sprite0[6]
+OamEntry s_mg_msg_three_card_french_sprite0[6]
         = { { 0x00f8, 0x41d7, 0xc000, 0x0000 }, { 0x00f8, 0x41e5, 0xc002, 0x0000 },
             { 0x00f8, 0x41f3, 0xc004, 0x0000 }, { 0x00f8, 0x4000, 0xc006, 0x0000 },
             { 0x00f8, 0x400e, 0xc008, 0x0000 }, { 0x00f8, 0x401c, 0xc00a, 0xffff } };
-OamAttr s_mg_msg_four_card_spanish_sprite0[6]
+OamEntry s_mg_msg_four_card_spanish_sprite0[6]
         = { { 0x00f8, 0x41d5, 0xc000, 0x0000 }, { 0x00f8, 0x41e4, 0xc002, 0x0000 },
             { 0x00f8, 0x41f3, 0xc004, 0x0000 }, { 0x00f8, 0x4003, 0xc006, 0x0000 },
             { 0x00f8, 0x4011, 0xc008, 0x0000 }, { 0x00f8, 0x401e, 0xc00a, 0xffff } };
-OamAttr s_mg_msg_draw_italian_sprite0[6]
+OamEntry s_mg_msg_draw_italian_sprite0[6]
         = { { 0x00f0, 0x81b0, 0xc000, 0x0000 }, { 0x00f0, 0x81c9, 0xc004, 0x0000 },
             { 0x00f0, 0x81e7, 0xc008, 0x0000 }, { 0x00f0, 0x81ff, 0xc00c, 0x0000 },
             { 0x00f0, 0x8017, 0xc010, 0x0000 }, { 0x00f0, 0x802f, 0xc014, 0xffff } };
-OamAttr s_mg_msg_hi_score_italian_sprite0[6]
+OamEntry s_mg_msg_hi_score_italian_sprite0[6]
         = { { 0x00f0, 0x81a5, 0x8000, 0x0000 }, { 0x00f0, 0x81c3, 0x9004, 0x0000 },
             { 0x00f0, 0x81e1, 0xa008, 0x0000 }, { 0x00f0, 0x81fe, 0xb00c, 0x0000 },
             { 0x00f0, 0x801d, 0xc010, 0x0000 }, { 0x00f0, 0x803a, 0x8014, 0xffff } };
-OamAttr s_mg_msg_hi_score_spanish_sprite0[6]
+OamEntry s_mg_msg_hi_score_spanish_sprite0[6]
         = { { 0x00f0, 0x81a6, 0x8000, 0x0000 }, { 0x00f0, 0x81c4, 0x9004, 0x0000 },
             { 0x00f0, 0x81e0, 0xa008, 0x0000 }, { 0x00f0, 0x81fd, 0xb00c, 0x0000 },
             { 0x00f0, 0x801c, 0xc010, 0x0000 }, { 0x00f0, 0x8039, 0x8014, 0xffff } };
-OamAttr s_mg_msg_esper_french_sprite0[6]
+OamEntry s_mg_msg_esper_french_sprite0[6]
         = { { 0x00f0, 0x81a6, 0x9000, 0x0000 }, { 0x00f0, 0x81c3, 0x9004, 0x0000 },
             { 0x00f0, 0x81e1, 0x9008, 0x0000 }, { 0x00f0, 0x81fe, 0x900c, 0x0000 },
             { 0x00f0, 0x801d, 0x9010, 0x0000 }, { 0x00f0, 0x803a, 0x9014, 0xffff } };
-OamAttr s_mg_msg_result_hi_score_spanish_sprite0[7]
+OamEntry s_mg_msg_result_hi_score_spanish_sprite0[7]
         = { { 0x00f8, 0x41cf, 0xa000, 0x0000 }, { 0x00f8, 0x41dd, 0xa002, 0x0000 },
             { 0x00f8, 0x41ea, 0xa004, 0x0000 }, { 0x00f8, 0x41f8, 0xa006, 0x0000 },
             { 0x00f8, 0x4007, 0xa008, 0x0000 }, { 0x00f8, 0x4015, 0xa00a, 0x0000 },
             { 0x00f8, 0x4022, 0xa00c, 0xffff } };
-OamAttr s_mg_msg_you_win_spanish_sprite0[7]
+OamEntry s_mg_msg_you_win_spanish_sprite0[7]
         = { { 0x00f0, 0x8199, 0xa000, 0x0000 }, { 0x00f0, 0x81b5, 0xa004, 0x0000 },
             { 0x00f0, 0x81d2, 0xa008, 0x0000 }, { 0x00f0, 0x81ef, 0xa00c, 0x0000 },
             { 0x00f0, 0x800c, 0xa010, 0x0000 }, { 0x00f0, 0x802b, 0xa014, 0x0000 },
             { 0x00f0, 0x8048, 0xa018, 0xffff } };
-OamAttr s_mg_msg_goal_french_sprite0[7]
+OamEntry s_mg_msg_goal_french_sprite0[7]
         = { { 0x00f0, 0x819c, 0x8000, 0x0000 }, { 0x00f0, 0x81ba, 0x9004, 0x0000 },
             { 0x00f0, 0x81d8, 0xa008, 0x0000 }, { 0x00f0, 0x81f0, 0xb00c, 0x0000 },
             { 0x00f0, 0x8009, 0xc010, 0x0000 }, { 0x00f0, 0x8027, 0x8014, 0x0000 },
             { 0x00f0, 0x8045, 0x9018, 0xffff } };
-OamAttr s_mg_msg_perfect_french_sprite0[7]
+OamEntry s_mg_msg_perfect_french_sprite0[7]
         = { { 0x00f0, 0x81a1, 0x8000, 0x0000 }, { 0x00f0, 0x81ba, 0x9004, 0x0000 },
             { 0x00f0, 0x81d8, 0xa008, 0x0000 }, { 0x00f0, 0x81f5, 0xb00c, 0x0000 },
             { 0x00f0, 0x800e, 0xc010, 0x0000 }, { 0x00f0, 0x8026, 0x8014, 0x0000 },
             { 0x00f0, 0x803e, 0x9018, 0xffff } };
-OamAttr s_mg_msg_like_english_sprite0[7]
+OamEntry s_mg_msg_like_english_sprite0[7]
         = { { 0x00f0, 0x818a, 0xa000, 0x0000 }, { 0x00f0, 0x81a6, 0xa004, 0x0000 },
             { 0x00f0, 0x81c1, 0xa008, 0x0000 }, { 0x00f0, 0x81de, 0xa00c, 0x0000 },
             { 0x00f0, 0x81fb, 0xa010, 0x0000 }, { 0x00f0, 0x8031, 0xa014, 0x0000 },
             { 0x00f0, 0x804e, 0xa00c, 0xffff } };
-OamAttr s_mg_msg_quit_french_sprite0[7]
+OamEntry s_mg_msg_quit_french_sprite0[7]
         = { { 0x00f8, 0x41d1, 0xc000, 0x0000 }, { 0x00f8, 0x41e1, 0xc002, 0x0000 },
             { 0x00f8, 0x41ef, 0xc004, 0x0000 }, { 0x00f8, 0x41f8, 0xc006, 0x0000 },
             { 0x00f8, 0x4006, 0xc008, 0x0000 }, { 0x00f8, 0x4014, 0xc00a, 0x0000 },
             { 0x00f8, 0x4021, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_too_bad_italian_sprite0[7]
+OamEntry s_mg_msg_too_bad_italian_sprite0[7]
         = { { 0x00f0, 0x819a, 0x9000, 0x0000 }, { 0x00f0, 0x81b8, 0x9004, 0x0000 },
             { 0x00f0, 0x81d6, 0x9008, 0x0000 }, { 0x00f0, 0x81f4, 0x900c, 0x0000 },
             { 0x00f0, 0x8010, 0x9010, 0x0000 }, { 0x00f0, 0x802d, 0x9014, 0x0000 },
             { 0x00f0, 0x8046, 0x9018, 0xffff } };
-OamAttr s_mg_msg_perfect_english_sprite0[7]
+OamEntry s_mg_msg_perfect_english_sprite0[7]
         = { { 0x00f0, 0x819a, 0x8000, 0x0000 }, { 0x00f0, 0x81b7, 0x9004, 0x0000 },
             { 0x00f0, 0x81d4, 0xa008, 0x0000 }, { 0x00f0, 0x81f0, 0xb00c, 0x0000 },
             { 0x00f0, 0x800d, 0xc010, 0x0000 }, { 0x00f0, 0x802a, 0x8014, 0x0000 },
             { 0x00f0, 0x8046, 0x9018, 0xffff } };
-OamAttr s_mg_msg_quit_german_sprite0[7]
+OamEntry s_mg_msg_quit_german_sprite0[7]
         = { { 0x00f8, 0x41d1, 0xc000, 0x0000 }, { 0x00f8, 0x41df, 0xc002, 0x0000 },
             { 0x00f8, 0x41ec, 0xc004, 0x0000 }, { 0x00f8, 0x41f9, 0xc006, 0x0000 },
             { 0x00f8, 0x4007, 0xc008, 0x0000 }, { 0x00f8, 0x4015, 0xc00a, 0x0000 },
             { 0x00f8, 0x4022, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_level_italian_sprite0[7]
+OamEntry s_mg_msg_level_italian_sprite0[7]
         = { { 0x00f8, 0x41d1, 0x8000, 0x0000 }, { 0x00f8, 0x41df, 0x8002, 0x0000 },
             { 0x00f8, 0x41e7, 0x8004, 0x0000 }, { 0x00f8, 0x41f6, 0x8006, 0x0000 },
             { 0x00f8, 0x4005, 0x8008, 0x0000 }, { 0x00f8, 0x4013, 0x800a, 0x0000 },
             { 0x00f8, 0x4021, 0x800c, 0xffff } };
-OamAttr s_mg_msg_level_clear_french_sprite0[7]
+OamEntry s_mg_msg_level_clear_french_sprite0[7]
         = { { 0x00f0, 0x819a, 0x8000, 0x0000 }, { 0x00f0, 0x81b7, 0x9004, 0x0000 },
             { 0x00f0, 0x81d7, 0xa008, 0x0000 }, { 0x00f0, 0x81f5, 0xb00c, 0x0000 },
             { 0x00f0, 0x800e, 0xc010, 0x0000 }, { 0x00f0, 0x8026, 0x8014, 0x0000 },
             { 0x00f0, 0x8043, 0x9018, 0xffff } };
-OamAttr s_mg_msg_two_pair_french_sprite0[7]
+OamEntry s_mg_msg_two_pair_french_sprite0[7]
         = { { 0x00f8, 0x41cf, 0xc000, 0x0000 }, { 0x00f8, 0x41e5, 0xc002, 0x0000 },
             { 0x00f8, 0x41f2, 0xc004, 0x0000 }, { 0x00f8, 0x4000, 0xc006, 0x0000 },
             { 0x00f8, 0x4009, 0xc008, 0x0000 }, { 0x00f8, 0x4017, 0xc00a, 0x0000 },
             { 0x00f8, 0x4024, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_retry_french_sprite0[7]
+OamEntry s_mg_msg_retry_french_sprite0[7]
         = { { 0x00f8, 0x41d0, 0xc000, 0x0000 }, { 0x00f8, 0x41de, 0xc002, 0x0000 },
             { 0x00f8, 0x41eb, 0xc004, 0x0000 }, { 0x00f8, 0x41fa, 0xc006, 0x0000 },
             { 0x00f8, 0x4009, 0xc008, 0x0000 }, { 0x00f8, 0x4017, 0xc00a, 0x0000 },
             { 0x00f8, 0x4024, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_three_card_italian_sprite0[7]
+OamEntry s_mg_msg_three_card_italian_sprite0[7]
         = { { 0x00f8, 0x41cd, 0xc000, 0x0000 }, { 0x00f8, 0x41e4, 0xc002, 0x0000 },
             { 0x00f8, 0x41f2, 0xc004, 0x0000 }, { 0x00f8, 0x4001, 0xc006, 0x0000 },
             { 0x00f8, 0x400f, 0xc008, 0x0000 }, { 0x00f8, 0x401d, 0xc00a, 0x0000 },
             { 0x00f8, 0x402b, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_retry_german_sprite0[7]
+OamEntry s_mg_msg_retry_german_sprite0[7]
         = { { 0x00f8, 0x41ce, 0xc000, 0x0000 }, { 0x00f8, 0x41dc, 0xc002, 0x0000 },
             { 0x00f8, 0x41eb, 0xc004, 0x0000 }, { 0x00f8, 0x41f9, 0xc006, 0x0000 },
             { 0x00f8, 0x4006, 0xc008, 0x0000 }, { 0x00f8, 0x4016, 0xc00a, 0x0000 },
             { 0x00f8, 0x4024, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_four_card_italian_sprite0[7]
+OamEntry s_mg_msg_four_card_italian_sprite0[7]
         = { { 0x00f8, 0x41cd, 0xc000, 0x0000 }, { 0x00f8, 0x41e4, 0xc002, 0x0000 },
             { 0x00f8, 0x41f2, 0xc004, 0x0000 }, { 0x00f8, 0x4001, 0xc006, 0x0000 },
             { 0x00f8, 0x400f, 0xc008, 0x0000 }, { 0x00f8, 0x401d, 0xc00a, 0x0000 },
             { 0x00f8, 0x402b, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_retry_italian_sprite0[7]
+OamEntry s_mg_msg_retry_italian_sprite0[7]
         = { { 0x00f8, 0x41d3, 0xc000, 0x0000 }, { 0x00f8, 0x41e1, 0xc002, 0x0000 },
             { 0x00f8, 0x41ea, 0xc004, 0x0000 }, { 0x00f8, 0x41f9, 0xc006, 0x0000 },
             { 0x00f8, 0x4002, 0xc008, 0x0000 }, { 0x00f8, 0x4011, 0xc00a, 0x0000 },
             { 0x00f8, 0x401f, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_draw_french_sprite0[7]
+OamEntry s_mg_msg_draw_french_sprite0[7]
         = { { 0x00f0, 0x819c, 0xc000, 0x0000 }, { 0x00f0, 0x81b9, 0xc004, 0x0000 },
             { 0x00f0, 0x81d7, 0xc008, 0x0000 }, { 0x00f0, 0x81f5, 0xc00c, 0x0000 },
             { 0x00f0, 0x800d, 0xc010, 0x0000 }, { 0x00f0, 0x8025, 0xc014, 0x0000 },
             { 0x00f0, 0x8044, 0xc018, 0xffff } };
-OamAttr s_mg_msg_five_card_italian_sprite0[7]
+OamEntry s_mg_msg_five_card_italian_sprite0[7]
         = { { 0x00f8, 0x41cd, 0xc000, 0x0000 }, { 0x00f8, 0x41e4, 0xc002, 0x0000 },
             { 0x00f8, 0x41f2, 0xc004, 0x0000 }, { 0x00f8, 0x4001, 0xc006, 0x0000 },
             { 0x00f8, 0x400f, 0xc008, 0x0000 }, { 0x00f8, 0x401d, 0xc00a, 0x0000 },
             { 0x00f8, 0x402b, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_draw_spanish_sprite0[7]
+OamEntry s_mg_msg_draw_spanish_sprite0[7]
         = { { 0x00f0, 0x8196, 0xc000, 0x0000 }, { 0x00f0, 0x81ae, 0xc004, 0x0000 },
             { 0x00f0, 0x81cd, 0xc008, 0x0000 }, { 0x00f0, 0x81ea, 0xc00c, 0x0000 },
             { 0x00f0, 0x8008, 0xc010, 0x0000 }, { 0x00f0, 0x8026, 0xc014, 0x0000 },
             { 0x00f0, 0x8044, 0xc018, 0xffff } };
-OamAttr s_mg_msg_five_card_spanish_sprite0[7]
+OamEntry s_mg_msg_five_card_spanish_sprite0[7]
         = { { 0x00f8, 0x41cf, 0xc000, 0x0000 }, { 0x00f8, 0x41dd, 0xc002, 0x0000 },
             { 0x00f8, 0x41ea, 0xc004, 0x0000 }, { 0x00f8, 0x41f9, 0xc006, 0x0000 },
             { 0x00f8, 0x4008, 0xc008, 0x0000 }, { 0x00f8, 0x4018, 0xc00c, 0x0000 },
             { 0x00f8, 0x4025, 0xc00e, 0xffff } };
-OamAttr s_mg_msg_retry_spanish_sprite0[7]
+OamEntry s_mg_msg_retry_spanish_sprite0[7]
         = { { 0x00f8, 0x41ca, 0xc000, 0x0000 }, { 0x00f8, 0x41d9, 0xc002, 0x0000 },
             { 0x00f8, 0x41e7, 0xc004, 0x0000 }, { 0x00f8, 0x41f5, 0xc006, 0x0000 },
             { 0x00f8, 0x400b, 0xc008, 0x0000 }, { 0x00f8, 0x401b, 0xc00a, 0x0000 },
             { 0x00f8, 0x4028, 0xc00c, 0xffff } };
-OamAttr s_mg_msg_too_bad_french_sprite0[7]
+OamEntry s_mg_msg_too_bad_french_sprite0[7]
         = { { 0x00f0, 0x8195, 0x9000, 0x0000 }, { 0x00f0, 0x81b3, 0x9004, 0x0000 },
             { 0x00f0, 0x81d1, 0x9008, 0x0000 }, { 0x00f0, 0x81f0, 0x900c, 0x0000 },
             { 0x00f0, 0x800f, 0x9010, 0x0000 }, { 0x00f0, 0x802c, 0x9014, 0x0000 },
             { 0x00f0, 0x804b, 0x9018, 0xffff } };
-OamAttr s_mg_msg_start_german_sprite0[8]
+OamEntry s_mg_msg_start_german_sprite0[8]
         = { { 0x00f0, 0x818c, 0xa000, 0x0000 }, { 0x00f0, 0x81aa, 0xa004, 0x0000 },
             { 0x00f0, 0x81c7, 0xa008, 0x0000 }, { 0x00f0, 0x81e0, 0xa00c, 0x0000 },
             { 0x00f0, 0x81f8, 0xa010, 0x0000 }, { 0x00f0, 0x8016, 0xa014, 0x0000 },
             { 0x00f0, 0x8035, 0xa018, 0x0000 }, { 0x00f0, 0x8052, 0xa01c, 0xffff } };
-OamAttr s_mg_msg_start_spanish_sprite0[8]
+OamEntry s_mg_msg_start_spanish_sprite0[8]
         = { { 0x00f0, 0x8187, 0xa000, 0x0000 }, { 0x00f0, 0x81a4, 0xa004, 0x0000 },
             { 0x00f0, 0x81c2, 0xa008, 0x0000 }, { 0x00f0, 0x81e0, 0xa00c, 0x0000 },
             { 0x00f0, 0x81fd, 0xa010, 0x0000 }, { 0x00f0, 0x801d, 0xa014, 0x0000 },
             { 0x00f0, 0x803b, 0xa018, 0x0000 }, { 0x00f0, 0x8059, 0xa01c, 0xffff } };
-OamAttr s_mg_msg_you_win_italian_sprite0[8]
+OamEntry s_mg_msg_you_win_italian_sprite0[8]
         = { { 0x00f0, 0x818c, 0xa000, 0x0000 }, { 0x00f0, 0x81aa, 0xa004, 0x0000 },
             { 0x00f0, 0x81c2, 0xa008, 0x0000 }, { 0x00f0, 0x81ea, 0xa00c, 0x0000 },
             { 0x00f0, 0x8002, 0xa010, 0x0000 }, { 0x00f0, 0x801a, 0xa014, 0x0000 },
             { 0x00f0, 0x8038, 0xa018, 0x0000 }, { 0x00f0, 0x8051, 0xa01c, 0xffff } };
-OamAttr s_mg_msg_three_card_english_sprite0[8]
+OamEntry s_mg_msg_three_card_english_sprite0[8]
         = { { 0x00f8, 0x400c, 0xc008, 0x0000 }, { 0x00f8, 0x41b8, 0xc000, 0x0000 },
             { 0x00f8, 0x41d0, 0xc002, 0x0000 }, { 0x00f8, 0x41de, 0xc004, 0x0000 },
             { 0x00f8, 0x41f4, 0xc006, 0x0000 }, { 0x00f8, 0x4018, 0xc00a, 0x0000 },
             { 0x00f8, 0x4023, 0xc00c, 0x0000 }, { 0x00f8, 0x4031, 0xc00e, 0xffff } };
-OamAttr s_mg_msg_four_card_english_sprite0[8]
+OamEntry s_mg_msg_four_card_english_sprite0[8]
         = { { 0x00f8, 0x41b8, 0xc000, 0x0000 }, { 0x00f8, 0x41d0, 0xc002, 0x0000 },
             { 0x00f8, 0x41de, 0xc004, 0x0000 }, { 0x00f8, 0x41f4, 0xc006, 0x0000 },
             { 0x00f8, 0x400c, 0xc008, 0x0000 }, { 0x00f8, 0x4018, 0xc00a, 0x0000 },
             { 0x00f8, 0x4023, 0xc00c, 0x0000 }, { 0x00f8, 0x4031, 0xc00e, 0xffff } };
-OamAttr s_mg_msg_perfect_german_sprite0[8]
+OamEntry s_mg_msg_perfect_german_sprite0[8]
         = { { 0x00f0, 0x818f, 0x8000, 0x0000 }, { 0x00f0, 0x81ab, 0x9004, 0x0000 },
             { 0x00f0, 0x81cb, 0xa008, 0x0000 }, { 0x00f0, 0x81e8, 0xb00c, 0x0000 },
             { 0x00f0, 0x8004, 0xc010, 0x0000 }, { 0x00f0, 0x8023, 0x8014, 0x0000 },
             { 0x00f0, 0x8041, 0x9018, 0x0000 }, { 0x00f0, 0x8059, 0xa01c, 0xffff } };
-OamAttr s_mg_msg_perfect_italian_sprite0[8]
+OamEntry s_mg_msg_perfect_italian_sprite0[8]
         = { { 0x00f0, 0x818a, 0x8000, 0x0000 }, { 0x00f0, 0x81a6, 0x9004, 0x0000 },
             { 0x00f0, 0x81c6, 0xa008, 0x0000 }, { 0x00f0, 0x81e3, 0xb00c, 0x0000 },
             { 0x00f0, 0x81ff, 0xc010, 0x0000 }, { 0x00f0, 0x801e, 0x8014, 0x0000 },
             { 0x00f0, 0x803c, 0x9018, 0x0000 }, { 0x00f0, 0x8055, 0xa01c, 0xffff } };
-OamAttr s_mg_msg_perfect_spanish_sprite0[8]
+OamEntry s_mg_msg_perfect_spanish_sprite0[8]
         = { { 0x00f0, 0x818b, 0x8000, 0x0000 }, { 0x00f0, 0x81a7, 0x9004, 0x0000 },
             { 0x00f0, 0x81c7, 0xa008, 0x0000 }, { 0x00f0, 0x81e4, 0xb00c, 0x0000 },
             { 0x00f0, 0x8000, 0xc010, 0x0000 }, { 0x00f0, 0x8020, 0x8014, 0x0000 },
             { 0x00f0, 0x803d, 0x9018, 0x0000 }, { 0x00f0, 0x8056, 0xa01c, 0xffff } };
-OamAttr s_mg_msg_super_esper_english_sprite0[8]
+OamEntry s_mg_msg_super_esper_english_sprite0[8]
         = { { 0x00f0, 0x8196, 0x9000, 0x0000 }, { 0x00f0, 0x81b3, 0x9004, 0x0000 },
             { 0x00f0, 0x81d1, 0x9008, 0x0000 }, { 0x00f0, 0x81ee, 0x900c, 0x0000 },
             { 0x00f0, 0x800a, 0x9010, 0x0000 }, { 0x00f0, 0x8022, 0x9014, 0x0000 },
             { 0x00f0, 0x803a, 0x900c, 0x0000 }, { 0x00ef, 0x8050, 0x9018, 0xffff } };
-OamAttr s_mg_msg_time_over_english_sprite0[8]
+OamEntry s_mg_msg_time_over_english_sprite0[8]
         = { { 0x00f0, 0x8187, 0x9000, 0x0000 }, { 0x00f0, 0x819f, 0x9004, 0x0000 },
             { 0x00f0, 0x81b4, 0x9008, 0x0000 }, { 0x00f0, 0x81cf, 0x900c, 0x0000 },
             { 0x00f0, 0x81f7, 0x9004, 0x0000 }, { 0x00f0, 0x800f, 0x9010, 0x0000 },
             { 0x00f0, 0x8038, 0x9014, 0x0000 }, { 0x00f0, 0x8054, 0x9018, 0xffff } };
-OamAttr s_mg_msg_three_card_german_sprite0[8]
+OamEntry s_mg_msg_three_card_german_sprite0[8]
         = { { 0x00f8, 0x41c5, 0xc000, 0x0000 }, { 0x00f8, 0x41de, 0xc002, 0x0000 },
             { 0x00f8, 0x41ed, 0xc004, 0x0000 }, { 0x00f8, 0x41fb, 0xc006, 0x0000 },
             { 0x00f8, 0x4004, 0xc008, 0x0000 }, { 0x00f8, 0x4011, 0xc00a, 0x0000 },
             { 0x00f8, 0x401f, 0xc00c, 0x0000 }, { 0x00f8, 0x402d, 0xc00e, 0xffff } };
-OamAttr s_mg_msg_four_card_german_sprite0[8]
+OamEntry s_mg_msg_four_card_german_sprite0[8]
         = { { 0x00f8, 0x41c5, 0xc000, 0x0000 }, { 0x00f8, 0x41de, 0xc002, 0x0000 },
             { 0x00f8, 0x41ed, 0xc004, 0x0000 }, { 0x00f8, 0x41fb, 0xc006, 0x0000 },
             { 0x00f8, 0x4004, 0xc008, 0x0000 }, { 0x00f8, 0x4011, 0xc00a, 0x0000 },
             { 0x00f8, 0x401f, 0xc00c, 0x0000 }, { 0x00f8, 0x402d, 0xc00e, 0xffff } };
-OamAttr s_mg_msg_time_over_spanish_sprite0[8]
+OamEntry s_mg_msg_time_over_spanish_sprite0[8]
         = { { 0x00f0, 0x8190, 0x9000, 0x0000 }, { 0x00f0, 0x81ab, 0x9004, 0x0000 },
             { 0x00f0, 0x81c4, 0x9008, 0x0000 }, { 0x00f0, 0x81dd, 0x900c, 0x0000 },
             { 0x00f0, 0x81f9, 0x9010, 0x0000 }, { 0x00f0, 0x8015, 0x9014, 0x0000 },
             { 0x00f0, 0x8032, 0x9018, 0x0000 }, { 0x00f0, 0x804f, 0x901c, 0xffff } };
-OamAttr s_mg_msg_game_over_french_sprite0[8]
+OamEntry s_mg_msg_game_over_french_sprite0[8]
         = { { 0x00f0, 0x8187, 0x9000, 0x0000 }, { 0x00f0, 0x81a3, 0x9004, 0x0000 },
             { 0x00f0, 0x81bd, 0x9008, 0x0000 }, { 0x00f0, 0x81d6, 0x900c, 0x0000 },
             { 0x00f0, 0x8007, 0x9010, 0x0000 }, { 0x00f0, 0x8021, 0x9014, 0x0000 },
             { 0x00f0, 0x803a, 0x900c, 0x0000 }, { 0x00f0, 0x8058, 0x9018, 0xffff } };
-OamAttr s_mg_msg_game_over_german_sprite0[8]
+OamEntry s_mg_msg_game_over_german_sprite0[8]
         = { { 0x00f0, 0x8187, 0x9000, 0x0000 }, { 0x00f0, 0x81a3, 0x9004, 0x0000 },
             { 0x00f0, 0x81bd, 0x9008, 0x0000 }, { 0x00f0, 0x81d6, 0x900c, 0x0000 },
             { 0x00f0, 0x8007, 0x9010, 0x0000 }, { 0x00f0, 0x8021, 0x9014, 0x0000 },
             { 0x00f0, 0x803a, 0x900c, 0x0000 }, { 0x00f0, 0x8058, 0x9018, 0xffff } };
-OamAttr s_mg_msg_game_over_italian_sprite0[8]
+OamEntry s_mg_msg_game_over_italian_sprite0[8]
         = { { 0x00f0, 0x8187, 0x9000, 0x0000 }, { 0x00f0, 0x81a3, 0x9004, 0x0000 },
             { 0x00f0, 0x81bd, 0x9008, 0x0000 }, { 0x00f0, 0x81d6, 0x900c, 0x0000 },
             { 0x00f0, 0x8007, 0x9010, 0x0000 }, { 0x00f0, 0x8021, 0x9014, 0x0000 },
             { 0x00f0, 0x803a, 0x900c, 0x0000 }, { 0x00f0, 0x8058, 0x9018, 0xffff } };
-OamAttr s_mg_msg_game_over_spanish_sprite0[8]
+OamEntry s_mg_msg_game_over_spanish_sprite0[8]
         = { { 0x00f0, 0x8187, 0x9000, 0x0000 }, { 0x00f0, 0x81a3, 0x9004, 0x0000 },
             { 0x00f0, 0x81bd, 0x9008, 0x0000 }, { 0x00f0, 0x81d6, 0x900c, 0x0000 },
             { 0x00f0, 0x8007, 0x9010, 0x0000 }, { 0x00f0, 0x8021, 0x9014, 0x0000 },
             { 0x00f0, 0x803a, 0x900c, 0x0000 }, { 0x00f0, 0x8058, 0x9018, 0xffff } };
-OamAttr s_mg_msg_game_over_english_sprite0[8]
+OamEntry s_mg_msg_game_over_english_sprite0[8]
         = { { 0x00f0, 0x8187, 0x9000, 0x0000 }, { 0x00f0, 0x81a3, 0x9004, 0x0000 },
             { 0x00f0, 0x81bd, 0x9008, 0x0000 }, { 0x00f0, 0x81d6, 0x900c, 0x0000 },
             { 0x00f0, 0x8007, 0x9010, 0x0000 }, { 0x00f0, 0x8021, 0x9014, 0x0000 },
             { 0x00f0, 0x803a, 0x900c, 0x0000 }, { 0x00f0, 0x8058, 0x9018, 0xffff } };
-OamAttr s_mg_msg_result_hi_score_german_sprite0[9]
+OamEntry s_mg_msg_result_hi_score_german_sprite0[9]
         = { { 0x00f8, 0x41c1, 0xa000, 0x0000 }, { 0x00f8, 0x41cd, 0xa002, 0x0000 },
             { 0x00f8, 0x41d9, 0xa004, 0x0000 }, { 0x00f8, 0x41e7, 0xa000, 0x0000 },
             { 0x00f8, 0x41f6, 0xa006, 0x0000 }, { 0x00f8, 0x4004, 0xa008, 0x0000 },
             { 0x00f8, 0x4013, 0xa00a, 0x0000 }, { 0x00f8, 0x4021, 0xa00c, 0x0000 },
             { 0x00f8, 0x402f, 0xa00e, 0xffff } };
-OamAttr s_mg_msg_result_hi_score_english_sprite0[9]
+OamEntry s_mg_msg_result_hi_score_english_sprite0[9]
         = { { 0x00f8, 0x41be, 0xa000, 0x0000 }, { 0x00f8, 0x41ca, 0xa002, 0x0000 },
             { 0x00f8, 0x41d6, 0xa004, 0x0000 }, { 0x00f8, 0x41e4, 0xa000, 0x0000 },
             { 0x00f8, 0x41fe, 0xa006, 0x0000 }, { 0x00f8, 0x400c, 0xa008, 0x0000 },
             { 0x00f8, 0x401b, 0xa00a, 0x0000 }, { 0x00f8, 0x4029, 0xa00c, 0x0000 },
             { 0x00f8, 0x4037, 0xa00e, 0xffff } };
-OamAttr s_mg_msg_start_french_sprite0[9]
+OamEntry s_mg_msg_start_french_sprite0[9]
         = { { 0x00f0, 0x81a6, 0xa000, 0x0000 }, { 0x00f0, 0x81b8, 0xa004, 0x0000 },
             { 0x00f0, 0x81ca, 0xa008, 0x0000 }, { 0x00f0, 0x81df, 0xa008, 0x0000 },
             { 0x00f0, 0x81f3, 0xa014, 0x0000 }, { 0x00f0, 0x8005, 0xa00c, 0x0000 },
             { 0x00f0, 0x8016, 0xa010, 0x0000 }, { 0x00f0, 0x8027, 0xa014, 0x0000 },
             { 0x00f0, 0x8039, 0xa018, 0xffff } };
-OamAttr s_mg_msg_full_house_german_sprite0[9]
+OamEntry s_mg_msg_full_house_german_sprite0[9]
         = { { 0x00f8, 0x41bb, 0xc000, 0x0000 }, { 0x00f8, 0x41c9, 0xc002, 0x0000 },
             { 0x00f8, 0x41d7, 0xc004, 0x0000 }, { 0x00f8, 0x41e5, 0xc006, 0x0000 },
             { 0x00f8, 0x41fe, 0xc008, 0x0000 }, { 0x00f8, 0x400d, 0xc00a, 0x0000 },
             { 0x00f8, 0x401b, 0xc00c, 0x0000 }, { 0x00f8, 0x402a, 0xc00e, 0x0000 },
             { 0x00f8, 0x4038, 0xc010, 0xffff } };
-OamAttr s_mg_msg_super_esper_spanish_sprite0[9]
+OamEntry s_mg_msg_super_esper_spanish_sprite0[9]
         = { { 0x00f0, 0x818d, 0x9000, 0x0000 }, { 0x00f0, 0x81ac, 0x9004, 0x0000 },
             { 0x00f0, 0x81c5, 0x9008, 0x0000 }, { 0x80f0, 0x81e4, 0x900c, 0x0000 },
             { 0x00f0, 0x81f0, 0x900e, 0x0000 }, { 0x80f0, 0x800d, 0x900c, 0x0000 },
             { 0x00f0, 0x801a, 0x9012, 0x0000 }, { 0x00f0, 0x8035, 0x9016, 0x0000 },
             { 0x00f0, 0x8055, 0x901a, 0xffff } };
-OamAttr s_mg_msg_full_house_english_sprite0[9]
+OamEntry s_mg_msg_full_house_english_sprite0[9]
         = { { 0x00f8, 0x41bb, 0xc000, 0x0000 }, { 0x00f8, 0x41c9, 0xc002, 0x0000 },
             { 0x00f8, 0x41d7, 0xc004, 0x0000 }, { 0x00f8, 0x41e5, 0xc006, 0x0000 },
             { 0x00f8, 0x41fe, 0xc008, 0x0000 }, { 0x00f8, 0x400d, 0xc00a, 0x0000 },
             { 0x00f8, 0x401b, 0xc00c, 0x0000 }, { 0x00f8, 0x402a, 0xc00e, 0x0000 },
             { 0x00f8, 0x4038, 0xc010, 0xffff } };
-OamAttr s_mg_msg_retry_english_sprite0[9]
+OamEntry s_mg_msg_retry_english_sprite0[9]
         = { { 0x00f8, 0x41c8, 0xc000, 0x0000 }, { 0x00f8, 0x41d2, 0xc002, 0x0000 },
             { 0x00f8, 0x41dd, 0xc004, 0x0000 }, { 0x00f8, 0x41ea, 0xc006, 0x0000 },
             { 0x00f8, 0x41fc, 0xc008, 0x0000 }, { 0x00f8, 0x4009, 0xc00a, 0x0000 },
             { 0x00f8, 0x4015, 0xc008, 0x0000 }, { 0x00f8, 0x401f, 0xc00c, 0x0000 },
             { 0x00f8, 0x4029, 0xc00e, 0xffff } };
-OamAttr s_mg_msg_level_clear_german_sprite0[9]
+OamEntry s_mg_msg_level_clear_german_sprite0[9]
         = { { 0x00f0, 0x81a9, 0x8000, 0x0000 }, { 0x00f0, 0x81be, 0x9004, 0x0000 },
             { 0x00f0, 0x81cd, 0xa008, 0x0000 }, { 0x00f0, 0x81df, 0xb00c, 0x0000 },
             { 0x00f0, 0x81f2, 0xc010, 0x0000 }, { 0x00f0, 0x8003, 0x8014, 0x0000 },
             { 0x00f0, 0x801b, 0x9018, 0x0000 }, { 0x00f0, 0x802f, 0xa018, 0x0000 },
             { 0x00f0, 0x8040, 0xb01c, 0xffff } };
-OamAttr s_mg_msg_hi_score_german_sprite0[9]
+OamEntry s_mg_msg_hi_score_german_sprite0[9]
         = { { 0x00f0, 0x8188, 0x8000, 0x0000 }, { 0x00f0, 0x819f, 0x9004, 0x0000 },
             { 0x00f0, 0x81b4, 0xa008, 0x0000 }, { 0x00f0, 0x81ce, 0xb000, 0x0000 },
             { 0x00f0, 0x81ea, 0xc00c, 0x0000 }, { 0x00f0, 0x8005, 0x9010, 0x0000 },
             { 0x00f0, 0x801f, 0xa014, 0x0000 }, { 0x00f0, 0x803b, 0xb018, 0x0000 },
             { 0x00f0, 0x8055, 0xc01c, 0xffff } };
-OamAttr s_mg_msg_hi_score_english_sprite0[9]
+OamEntry s_mg_msg_hi_score_english_sprite0[9]
         = { { 0x00f0, 0x8181, 0x8000, 0x0000 }, { 0x00f0, 0x8198, 0x9004, 0x0000 },
             { 0x00f0, 0x81ad, 0xa008, 0x0000 }, { 0x00f0, 0x81c8, 0xb000, 0x0000 },
             { 0x00f0, 0x81f2, 0xc00c, 0x0000 }, { 0x00f0, 0x800d, 0x9010, 0x0000 },
             { 0x00f0, 0x8027, 0xa014, 0x0000 }, { 0x00f0, 0x8043, 0xb018, 0x0000 },
             { 0x00f0, 0x805d, 0xc01c, 0xffff } };
-OamAttr s_mg_msg_esper_spanish_sprite0[10]
+OamEntry s_mg_msg_esper_spanish_sprite0[10]
         = { { 0x00f0, 0x819e, 0x9000, 0x0000 }, { 0x00f0, 0x81b7, 0x9004, 0x0000 },
             { 0x00f0, 0x81c9, 0x9008, 0x0000 }, { 0x80f0, 0x81e2, 0x900c, 0x0000 },
             { 0x00f0, 0x81e9, 0x900e, 0x0000 }, { 0x00f0, 0x81fa, 0x9012, 0x0000 },
             { 0x00f0, 0x800c, 0x9008, 0x0000 }, { 0x00f0, 0x801d, 0x9016, 0x0000 },
             { 0x80f0, 0x8035, 0x901a, 0x0000 }, { 0x00f0, 0x8042, 0x901c, 0xffff } };
-OamAttr s_mg_msg_dislike_english_sprite0[10]
+OamEntry s_mg_msg_dislike_english_sprite0[10]
         = { { 0x00f0, 0x8180, 0x9000, 0x0000 }, { 0x00f0, 0x8194, 0x9004, 0x0000 },
             { 0x00f0, 0x81a9, 0x9008, 0x0000 }, { 0x00f0, 0x81c1, 0x900c, 0x0000 },
             { 0x00f0, 0x81d7, 0x9010, 0x0000 }, { 0x00f0, 0x81fb, 0x9014, 0x0000 },
             { 0x00f0, 0x8011, 0x900c, 0x0000 }, { 0x00f0, 0x8034, 0x9018, 0x0000 },
             { 0x00f0, 0x8049, 0x9004, 0x0000 }, { 0x00f0, 0x8060, 0x901c, 0xffff } };
-OamAttr s_mg_msg_too_bad_spanish_sprite0[10]
+OamEntry s_mg_msg_too_bad_spanish_sprite0[10]
         = { { 0x00f0, 0x819a, 0x9000, 0x0000 }, { 0x00f0, 0x81ae, 0x9004, 0x0000 },
             { 0x00f0, 0x81c0, 0x9008, 0x0000 }, { 0x00f0, 0x81cf, 0x9004, 0x0000 },
             { 0x00f0, 0x81f2, 0x900c, 0x0000 }, { 0x00f0, 0x8005, 0x9010, 0x0000 },
             { 0x00f0, 0x8016, 0x9014, 0x0000 }, { 0x00f0, 0x8027, 0x9018, 0x0000 },
             { 0x00f0, 0x8037, 0x901c, 0x0000 }, { 0x00f0, 0x8049, 0x9014, 0xffff } };
-OamAttr s_mg_msg_esper_german_sprite0[11]
+OamEntry s_mg_msg_esper_german_sprite0[11]
         = { { 0x00f0, 0x819a, 0x9000, 0x0000 }, { 0x80f0, 0x81b2, 0x9004, 0x0000 },
             { 0x00f0, 0x81ba, 0x9006, 0x0000 }, { 0x80f0, 0x81d3, 0x900a, 0x0000 },
             { 0x80f0, 0x81e3, 0x900c, 0x0000 }, { 0x00f0, 0x81fb, 0x9000, 0x0000 },
             { 0x80f0, 0x8013, 0x900e, 0x0000 }, { 0x80f0, 0x8020, 0x9010, 0x0000 },
             { 0x00f0, 0x8028, 0x9012, 0x0000 }, { 0x00f0, 0x8038, 0x9016, 0x0000 },
             { 0x80f0, 0x8050, 0x901a, 0xffff } };
-OamAttr s_mg_msg_esper_italian_sprite0[11]
+OamEntry s_mg_msg_esper_italian_sprite0[11]
         = { { 0x80f0, 0x81a5, 0x9000, 0x0000 }, { 0x80f0, 0x81b3, 0x9002, 0x0000 },
             { 0x80f0, 0x81c1, 0x9004, 0x0000 }, { 0x80f0, 0x81dc, 0x9006, 0x0000 },
             { 0x80f0, 0x81ea, 0x9008, 0x0000 }, { 0x00f0, 0x81f1, 0x900a, 0x0000 },
             { 0x00f0, 0x8001, 0x900e, 0x0000 }, { 0x00f0, 0x8012, 0x9012, 0x0000 },
             { 0x80f0, 0x802b, 0x9016, 0x0000 }, { 0x00f0, 0x8034, 0x9018, 0x0000 },
             { 0x80f0, 0x804e, 0x901c, 0xffff } };
-OamAttr s_mg_msg_no_pair_italian_sprite0[11]
+OamEntry s_mg_msg_no_pair_italian_sprite0[11]
         = { { 0x00f8, 0x41ae, 0xc000, 0x0000 }, { 0x00f8, 0x41bc, 0xc002, 0x0000 },
             { 0x00f8, 0x41d4, 0xc004, 0x0000 }, { 0x00f8, 0x41e2, 0xc006, 0x0000 },
             { 0x00f8, 0x41ef, 0xc008, 0x0000 }, { 0x00f8, 0x4007, 0xc00a, 0x0000 },
             { 0x00f8, 0x4015, 0xc00c, 0x0000 }, { 0x00f8, 0x401e, 0xc00e, 0x0000 },
             { 0x00f8, 0x402b, 0xc010, 0x0000 }, { 0x00f8, 0x4039, 0xc012, 0x0000 },
             { 0x00f8, 0x4047, 0xc014, 0xffff } };
-OamAttr s_mg_msg_super_esper_italian_sprite0[11]
+OamEntry s_mg_msg_super_esper_italian_sprite0[11]
         = { { 0x00f0, 0x8195, 0x9000, 0x0000 }, { 0x00f0, 0x81a7, 0x9004, 0x0000 },
             { 0x80f0, 0x81c0, 0x9008, 0x0000 }, { 0x80f0, 0x81d7, 0x9008, 0x0000 },
             { 0x00f0, 0x81e7, 0x900a, 0x0000 }, { 0x00f0, 0x81fc, 0x900e, 0x0000 },
             { 0x00f0, 0x800d, 0x9012, 0x0000 }, { 0x00f0, 0x801d, 0x9016, 0x0000 },
             { 0x00f0, 0x8030, 0x901a, 0x0000 }, { 0x80f0, 0x805b, 0x901e, 0x0000 },
             { 0x80f0, 0x8046, 0x9008, 0xffff } };
-OamAttr s_mg_msg_time_over_french_sprite0[11]
+OamEntry s_mg_msg_time_over_french_sprite0[11]
         = { { 0x00f0, 0x8196, 0x9000, 0x0000 }, { 0x80f0, 0x81af, 0x9004, 0x0000 },
             { 0x00f0, 0x81b8, 0x9006, 0x0000 }, { 0x00f0, 0x81cb, 0x900a, 0x0000 },
             { 0x00f0, 0x81dc, 0x900e, 0x0000 }, { 0x80f0, 0x8002, 0x9004, 0x0000 },
             { 0x00f0, 0x800a, 0x9012, 0x0000 }, { 0x00f0, 0x801c, 0x9016, 0x0000 },
             { 0x00f0, 0x802e, 0x901a, 0x0000 }, { 0x80f0, 0x8046, 0x901e, 0x0000 },
             { 0x80f0, 0x8055, 0x9004, 0xffff } };
-OamAttr s_mg_msg_where_german_sprite0[11]
+OamEntry s_mg_msg_where_german_sprite0[11]
         = { { 0x00f8, 0x41a8, 0xa000, 0x0000 }, { 0x00f8, 0x41b9, 0xa002, 0x0000 },
             { 0x00f8, 0x41cf, 0xa004, 0x0000 }, { 0x00f8, 0x41db, 0xa006, 0x0000 },
             { 0x00f8, 0x41eb, 0xa008, 0x0000 }, { 0x00f8, 0x4002, 0xa00a, 0x0000 },
             { 0x00f8, 0x4010, 0xa00c, 0x0000 }, { 0x00f8, 0x401f, 0xa00e, 0x0000 },
             { 0x00f8, 0x402d, 0xa010, 0x0000 }, { 0x00f8, 0x403d, 0xa012, 0x0000 },
             { 0x00f8, 0x4048, 0xa014, 0xffff } };
-OamAttr s_mg_msg_two_pair_spanish_sprite0[11]
+OamEntry s_mg_msg_two_pair_spanish_sprite0[11]
         = { { 0x00f8, 0x41ae, 0xc000, 0x0000 }, { 0x00f8, 0x41bc, 0xc002, 0x0000 },
             { 0x00f8, 0x41cb, 0xc004, 0x0000 }, { 0x00f8, 0x41d9, 0xc006, 0x0000 },
             { 0x00f8, 0x41e7, 0xc008, 0x0000 }, { 0x00f8, 0x41ff, 0xc00a, 0x0000 },
             { 0x00f8, 0x400c, 0xc00c, 0x0000 }, { 0x00f8, 0x401a, 0xc00e, 0x0000 },
             { 0x00f8, 0x4028, 0xc010, 0x0000 }, { 0x00f8, 0x4035, 0xc012, 0x0000 },
             { 0x00f8, 0x4044, 0xc014, 0xffff } };
-OamAttr s_mg_msg_where_italian_sprite0[11]
+OamEntry s_mg_msg_where_italian_sprite0[11]
         = { { 0x00f8, 0x41b0, 0xa000, 0x0000 }, { 0x00f8, 0x41bd, 0xa002, 0x0000 },
             { 0x00f8, 0x41cd, 0xa004, 0x0000 }, { 0x00f8, 0x41dd, 0xa006, 0x0000 },
             { 0x00f8, 0x41e3, 0xa008, 0x0000 }, { 0x00f8, 0x41fc, 0xa00a, 0x0000 },
             { 0x00f8, 0x400a, 0xa00c, 0x0000 }, { 0x00f8, 0x4019, 0xa00e, 0x0000 },
             { 0x00f8, 0x4027, 0xa010, 0x0000 }, { 0x00f8, 0x4037, 0xa012, 0x0000 },
             { 0x00f8, 0x4042, 0xa014, 0xffff } };
-OamAttr s_mg_msg_super_esper_french_sprite0[11]
+OamEntry s_mg_msg_super_esper_french_sprite0[11]
         = { { 0x00f0, 0x819f, 0x9000, 0x0000 }, { 0x00f0, 0x81b2, 0x9004, 0x0000 },
             { 0x00f0, 0x81c4, 0x9008, 0x0000 }, { 0x80f0, 0x81dc, 0x900c, 0x0000 },
             { 0x00f0, 0x81e5, 0x900e, 0x0000 }, { 0x00f0, 0x81f6, 0x9012, 0x0000 },
             { 0x00f0, 0x8007, 0x9004, 0x0000 }, { 0x00f0, 0x8019, 0x9008, 0x0000 },
             { 0x00f0, 0x8028, 0x9016, 0x0000 }, { 0x80f0, 0x803e, 0x901a, 0x0000 },
             { 0x80f0, 0x804e, 0x901c, 0xffff } };
-OamAttr s_mg_msg_where_french_sprite0[11]
+OamEntry s_mg_msg_where_french_sprite0[11]
         = { { 0x00f8, 0x41a8, 0xa000, 0x0000 }, { 0x00f8, 0x41b7, 0xa002, 0x0000 },
             { 0x00f8, 0x41cf, 0xa004, 0x0000 }, { 0x00f8, 0x41db, 0xa006, 0x0000 },
             { 0x00f8, 0x41eb, 0xa008, 0x0000 }, { 0x00f8, 0x4002, 0xa00a, 0x0000 },
             { 0x00f8, 0x4010, 0xa00c, 0x0000 }, { 0x00f8, 0x401f, 0xa00e, 0x0000 },
             { 0x00f8, 0x402d, 0xa010, 0x0000 }, { 0x00f8, 0x403d, 0xa012, 0x0000 },
             { 0x00f8, 0x4048, 0xa014, 0xffff } };
-OamAttr s_mg_msg_two_pair_italian_sprite0[12]
+OamEntry s_mg_msg_two_pair_italian_sprite0[12]
         = { { 0x00f8, 0x41aa, 0xc000, 0x0000 }, { 0x00f8, 0x41b8, 0xc002, 0x0000 },
             { 0x00f8, 0x41c7, 0xc004, 0x0000 }, { 0x00f8, 0x41d6, 0xc006, 0x0000 },
             { 0x00f8, 0x41e5, 0xc008, 0x0000 }, { 0x00f8, 0x41ed, 0xc00a, 0x0000 },
             { 0x00f8, 0x4006, 0xc00c, 0x0000 }, { 0x00f8, 0x4014, 0xc00e, 0x0000 },
             { 0x00f8, 0x4023, 0xc010, 0x0000 }, { 0x00f8, 0x4032, 0xc012, 0x0000 },
             { 0x00f8, 0x4041, 0xc014, 0x0000 }, { 0x00f8, 0x4049, 0xc016, 0xffff } };
-OamAttr s_mg_msg_time_over_italian_sprite0[12]
+OamEntry s_mg_msg_time_over_italian_sprite0[12]
         = { { 0x00f0, 0x8192, 0x9000, 0x0000 }, { 0x80f0, 0x81ab, 0x9004, 0x0000 },
             { 0x00f0, 0x81b3, 0x9006, 0x0000 }, { 0x80f0, 0x81cd, 0x900a, 0x0000 },
             { 0x80f0, 0x81db, 0x9014, 0x0000 }, { 0x00f0, 0x81f0, 0x900c, 0x0000 },
             { 0x00f0, 0x8001, 0x9010, 0x0000 }, { 0x00f0, 0x8016, 0x901a, 0x0000 },
             { 0x80f0, 0x802c, 0x901e, 0x0000 }, { 0x00f0, 0x8035, 0x9016, 0x0000 },
             { 0x00f0, 0x8045, 0x9000, 0x0000 }, { 0x80f0, 0x805c, 0x9014, 0xffff } };
-OamAttr s_mg_msg_result_hi_score_french_sprite0[13]
+OamEntry s_mg_msg_result_hi_score_french_sprite0[13]
         = { { 0x00f8, 0x41a4, 0xa000, 0x0000 }, { 0x00f8, 0x41b3, 0xa002, 0x0000 },
             { 0x00f8, 0x41c0, 0xa004, 0x0000 }, { 0x00f8, 0x41c8, 0xa006, 0x0000 },
             { 0x00f8, 0x41d6, 0xa008, 0x0000 }, { 0x00f8, 0x41e4, 0xa00a, 0x0000 },
@@ -727,7 +727,7 @@ OamAttr s_mg_msg_result_hi_score_french_sprite0[13]
             { 0x00f8, 0x4016, 0xa010, 0x0000 }, { 0x00f8, 0x4025, 0xa012, 0x0000 },
             { 0x00f8, 0x4033, 0xa014, 0x0000 }, { 0x00f8, 0x4042, 0xa016, 0x0000 },
             { 0x00f8, 0x4050, 0xa018, 0xffff } };
-OamAttr s_mg_msg_where_english_sprite0[13]
+OamEntry s_mg_msg_where_english_sprite0[13]
         = { { 0x00f8, 0x41a4, 0xa000, 0x0000 }, { 0x00f8, 0x41b3, 0xa002, 0x0000 },
             { 0x00f8, 0x41c1, 0xa004, 0x0000 }, { 0x00f8, 0x41ce, 0xa006, 0x0000 },
             { 0x00f8, 0x41dc, 0xa008, 0x0000 }, { 0x00f8, 0x41e6, 0xa00a, 0x0000 },
@@ -735,7 +735,7 @@ OamAttr s_mg_msg_where_english_sprite0[13]
             { 0x00f8, 0x4019, 0xa010, 0x0000 }, { 0x00f8, 0x4028, 0xa012, 0x0000 },
             { 0x00f8, 0x4036, 0xa014, 0x0000 }, { 0x00f8, 0x4042, 0xa016, 0x0000 },
             { 0x00f8, 0x404e, 0xa018, 0xffff } };
-OamAttr s_mg_msg_draw_german_sprite0[13]
+OamEntry s_mg_msg_draw_german_sprite0[13]
         = { { 0x00f0, 0x8197, 0xc000, 0x0000 }, { 0x80f0, 0x81b1, 0xc004, 0x0000 },
             { 0x80f0, 0x81c1, 0xc014, 0x0000 }, { 0x80f0, 0x81ce, 0xc004, 0x0000 },
             { 0x00f0, 0x81d6, 0xc006, 0x0000 }, { 0x00f0, 0x81e7, 0xc00a, 0x0000 },
@@ -743,7 +743,7 @@ OamAttr s_mg_msg_draw_german_sprite0[13]
             { 0x80f0, 0x8019, 0xc012, 0x0000 }, { 0x80f0, 0x8026, 0xc014, 0x0000 },
             { 0x80f0, 0x8034, 0xc016, 0x0000 }, { 0x80f0, 0x8044, 0xc014, 0x0000 },
             { 0x80f0, 0x8052, 0xc004, 0xffff } };
-OamAttr s_mg_msg_hi_score_french_sprite0[13]
+OamEntry s_mg_msg_hi_score_french_sprite0[13]
         = { { 0x00f0, 0x8192, 0x8000, 0x0000 }, { 0x80f0, 0x81ab, 0x9004, 0x0000 },
             { 0x80f0, 0x81b6, 0xa006, 0x0000 }, { 0x80f0, 0x81c3, 0xb008, 0x0000 },
             { 0x80f0, 0x81d2, 0xc008, 0x0000 }, { 0x80f0, 0x81e1, 0x8004, 0x0000 },
@@ -751,7 +751,7 @@ OamAttr s_mg_msg_hi_score_french_sprite0[13]
             { 0x00f0, 0x8017, 0xb012, 0x0000 }, { 0x80f0, 0x802e, 0xc016, 0x0000 },
             { 0x80f0, 0x803d, 0x8018, 0x0000 }, { 0x00f0, 0x8044, 0x900e, 0x0000 },
             { 0x80f0, 0x805b, 0xa004, 0xffff } };
-OamAttr s_mg_msg_super_esper_german_sprite0[14]
+OamEntry s_mg_msg_super_esper_german_sprite0[14]
         = { { 0x00f0, 0x818e, 0x9000, 0x0000 }, { 0x80f0, 0x81a7, 0x9004, 0x0000 },
             { 0x80f0, 0x81b6, 0x9006, 0x0000 }, { 0x00f0, 0x81bd, 0x9008, 0x0000 },
             { 0x80f0, 0x81d5, 0x900c, 0x0000 }, { 0x00f0, 0x81dd, 0x900e, 0x0000 },
@@ -759,7 +759,7 @@ OamAttr s_mg_msg_super_esper_german_sprite0[14]
             { 0x00f0, 0x8011, 0x9008, 0x0000 }, { 0x80f0, 0x8028, 0x9016, 0x0000 },
             { 0x80f0, 0x8035, 0x9018, 0x0000 }, { 0x80f0, 0x8042, 0x901a, 0x0000 },
             { 0x80f0, 0x8050, 0x901c, 0x0000 }, { 0x80f0, 0x805f, 0x901e, 0xffff } };
-OamAttr s_mg_msg_you_win_german_sprite0[14]
+OamEntry s_mg_msg_you_win_german_sprite0[14]
         = { { 0x80f0, 0x8187, 0xa000, 0x0000 }, { 0x00f0, 0x8190, 0xa002, 0x0000 },
             { 0x80f0, 0x81b3, 0xa006, 0x0000 }, { 0x00f0, 0x81ba, 0xa008, 0x0000 },
             { 0x00f0, 0x81cc, 0xa00c, 0x0000 }, { 0x80f0, 0x81e5, 0xa010, 0x0000 },
@@ -767,7 +767,7 @@ OamAttr s_mg_msg_you_win_german_sprite0[14]
             { 0x00f0, 0x8015, 0xa018, 0x0000 }, { 0x80f0, 0x802e, 0xa01c, 0x0000 },
             { 0x80f0, 0x803d, 0xa01e, 0x0000 }, { 0x80f0, 0x804c, 0xa01e, 0x0000 },
             { 0x80f0, 0x805b, 0xa016, 0x0000 }, { 0x80f0, 0x8068, 0xa01e, 0xffff } };
-OamAttr s_mg_msg_time_over_german_sprite0[14]
+OamEntry s_mg_msg_time_over_german_sprite0[14]
         = { { 0x00f0, 0x8182, 0x9000, 0x0000 }, { 0x80f0, 0x819c, 0x900e, 0x0000 },
             { 0x80f0, 0x81a8, 0x9004, 0x0000 }, { 0x00f0, 0x81ae, 0x9006, 0x0000 },
             { 0x00f0, 0x81cd, 0x9012, 0x0000 }, { 0x80f0, 0x81e6, 0x900a, 0x0000 },
@@ -775,7 +775,7 @@ OamAttr s_mg_msg_time_over_german_sprite0[14]
             { 0x80f0, 0x8015, 0x9010, 0x0000 }, { 0x00f0, 0x801d, 0x9012, 0x0000 },
             { 0x00f0, 0x802f, 0x9016, 0x0000 }, { 0x80f0, 0x8048, 0x901a, 0x0000 },
             { 0x80f0, 0x8057, 0x900e, 0x0000 }, { 0x00f0, 0x805f, 0x901c, 0xffff } };
-OamAttr s_mg_msg_where_spanish_sprite0[16]
+OamEntry s_mg_msg_where_spanish_sprite0[16]
         = { { 0x00f8, 0x4025, 0xa014, 0x0000 }, { 0x00f8, 0x4033, 0xa016, 0x0000 },
             { 0x00f8, 0x4042, 0xa018, 0x0000 }, { 0x00f8, 0x4050, 0xa01a, 0x0000 },
             { 0x00f8, 0x4060, 0xa01c, 0x0000 }, { 0x00f8, 0x406a, 0xa01e, 0x0000 },
@@ -785,150 +785,150 @@ OamAttr s_mg_msg_where_spanish_sprite0[16]
             { 0x00f8, 0x41e9, 0xa00c, 0x0000 }, { 0x00f8, 0x41f5, 0xa00e, 0x0000 },
             { 0x00f8, 0x4005, 0xa010, 0x0000 }, { 0x00f8, 0x400f, 0xa012, 0xffff } };
 
-OamAttr* s_mg_msg_three_card_sprites_french = s_mg_msg_three_card_french_sprite0;
-OamAttr* s_mg_msg_full_house_sprites_italian = s_mg_msg_full_house_italian_sprite0;
-OamAttr* s_mg_msg_two_pair_sprites_german = s_mg_msg_two_pair_german_sprite0;
-OamAttr* s_mg_msg_draw_sprites_spanish = s_mg_msg_draw_spanish_sprite0;
-OamAttr* s_mg_msg_like_sprites_italian = s_mg_msg_like_italian_sprite0;
-OamAttr* s_mg_msg_four_card_sprites_spanish = s_mg_msg_four_card_spanish_sprite0;
-OamAttr* s_mg_msg_level_clear_sprites_german = s_mg_msg_level_clear_german_sprite0;
-OamAttr* s_mg_msg_level_clear_sprites_italian = s_mg_msg_level_clear_italian_sprite0;
-OamAttr* s_mg_msg_two_pair_sprites_italian = s_mg_msg_two_pair_italian_sprite0;
-OamAttr* s_mg_msg_two_pair_sprites_spanish = s_mg_msg_two_pair_spanish_sprite0;
-OamAttr* s_mg_msg_like_sprites_german = s_mg_msg_like_german_sprite0;
-OamAttr* s_mg_msg_four_card_sprites_french = s_mg_msg_four_card_french_sprite0;
-OamAttr* s_mg_msg_four_card_sprites_italian = s_mg_msg_four_card_italian_sprite0;
-OamAttr* s_mg_msg_like_sprites_spanish = s_mg_msg_like_spanish_sprite0;
-OamAttr* s_mg_msg_level_clear_sprites_french = s_mg_msg_level_clear_french_sprite0;
-OamAttr* s_mg_msg_one_pair_sprites_italian = s_mg_msg_one_pair_italian_sprite0;
-OamAttr* s_mg_msg_one_pair_sprites_spanish = s_mg_msg_one_pair_spanish_sprite0;
-OamAttr* s_mg_msg_two_pair_sprites_french = s_mg_msg_two_pair_french_sprite0;
-OamAttr* s_mg_msg_quit_sprites_spanish = s_mg_msg_quit_spanish_sprite0;
-OamAttr* s_mg_msg_super_esper_sprites_spanish = s_mg_msg_super_esper_spanish_sprite0;
-OamAttr* s_mg_msg_super_esper_sprites_english = s_mg_msg_super_esper_english_sprite0;
-OamAttr* s_mg_msg_level_clear_sprites_spanish = s_mg_msg_level_clear_spanish_sprite0;
-OamAttr* s_mg_msg_one_pair_sprites_french = s_mg_msg_one_pair_french_sprite0;
-OamAttr* s_mg_msg_three_card_sprites_italian = s_mg_msg_three_card_italian_sprite0;
-OamAttr* s_mg_msg_three_card_sprites_spanish = s_mg_msg_three_card_spanish_sprite0;
-OamAttr* s_mg_msg_where_sprites_italian = s_mg_msg_where_italian_sprite0;
-OamAttr* s_mg_msg_too_bad_sprites_italian = s_mg_msg_too_bad_italian_sprite0;
-OamAttr* s_mg_msg_too_bad_sprites_spanish = s_mg_msg_too_bad_spanish_sprite0;
-OamAttr* s_mg_msg_no_pair_sprites_english = s_mg_msg_no_pair_english_sprite0;
-OamAttr* s_mg_msg_dislike_sprites_spanish = s_mg_msg_dislike_spanish_sprite0;
-OamAttr* s_mg_msg_full_house_sprites_english = s_mg_msg_full_house_english_sprite0;
-OamAttr* s_mg_msg_time_over_sprites_english = s_mg_msg_time_over_english_sprite0;
-OamAttr* s_mg_msg_one_pair_sprites_german = s_mg_msg_one_pair_german_sprite0;
-OamAttr* s_mg_msg_quit_sprites_italian = s_mg_msg_quit_italian_sprite0;
-OamAttr* s_mg_msg_too_bad_sprites_german = s_mg_msg_too_bad_german_sprite0;
-OamAttr* s_mg_msg_quit_sprites_english = s_mg_msg_quit_english_sprite0;
-OamAttr* s_mg_msg_you_win_sprites_english = s_mg_msg_you_win_english_sprite0;
-OamAttr* s_mg_msg_game_over_sprites_french = s_mg_msg_game_over_french_sprite0;
-OamAttr* s_mg_msg_retry_sprites_english = s_mg_msg_retry_english_sprite0;
-OamAttr* s_mg_msg_level_sprites_italian = s_mg_msg_level_italian_sprite0;
-OamAttr* s_mg_msg_five_card_sprites_italian = s_mg_msg_five_card_italian_sprite0;
-OamAttr* s_mg_msg_goal_sprites_english = s_mg_msg_goal_english_sprite0;
-OamAttr* s_mg_msg_hate_sprites_english = s_mg_msg_hate_english_sprite0;
-OamAttr* s_mg_msg_hate_sprites_german = s_mg_msg_hate_german_sprite0;
-OamAttr* s_mg_msg_no_pair_sprites_italian = s_mg_msg_no_pair_italian_sprite0;
-OamAttr* s_mg_msg_time_over_sprites_french = s_mg_msg_time_over_french_sprite0;
-OamAttr* s_mg_msg_perfect_sprites_english = s_mg_msg_perfect_english_sprite0;
-OamAttr* s_mg_msg_where_sprites_english = s_mg_msg_where_english_sprite0;
-OamAttr* s_mg_msg_like_sprites_french = s_mg_msg_like_french_sprite0;
-OamAttr* s_mg_msg_time_over_sprites_italian = s_mg_msg_time_over_italian_sprite0;
-OamAttr* s_mg_msg_where_sprites_german = s_mg_msg_where_german_sprite0;
-OamAttr* s_mg_msg_level_sprites_spanish = s_mg_msg_level_spanish_sprite0;
-OamAttr* s_mg_msg_start_sprites_german = s_mg_msg_start_german_sprite0;
-OamAttr* s_mg_msg_too_bad_sprites_english = s_mg_msg_too_bad_english_sprite0;
-OamAttr* s_mg_msg_perfect_sprites_german = s_mg_msg_perfect_german_sprite0;
-OamAttr* s_mg_msg_level_sprites_french = s_mg_msg_level_french_sprite0;
-OamAttr* s_mg_msg_four_card_sprites_german = s_mg_msg_four_card_german_sprite0;
-OamAttr* s_mg_msg_like_sprites_english = s_mg_msg_like_english_sprite0;
-OamAttr* s_mg_msg_five_card_sprites_english = s_mg_msg_five_card_english_sprite0;
-OamAttr* s_mg_msg_game_over_sprites_spanish = s_mg_msg_game_over_spanish_sprite0;
-OamAttr* s_mg_msg_love_sprites_english = s_mg_msg_love_english_sprite0;
-OamAttr* s_mg_msg_game_over_sprites_italian = s_mg_msg_game_over_italian_sprite0;
-OamAttr* s_mg_msg_full_house_sprites_spanish = s_mg_msg_full_house_spanish_sprite0;
-OamAttr* s_mg_msg_two_pair_sprites_english = s_mg_msg_two_pair_english_sprite0;
-OamAttr* s_mg_msg_hi_score_sprites_italian = s_mg_msg_hi_score_italian_sprite0;
-OamAttr* s_mg_msg_level_sprites_german = s_mg_msg_level_german_sprite0;
-OamAttr* s_mg_msg_start_sprites_french = s_mg_msg_start_french_sprite0;
-OamAttr* s_mg_msg_esper_sprites_english = s_mg_msg_esper_english_sprite0;
-OamAttr* s_mg_msg_goal_sprites_spanish = s_mg_msg_goal_spanish_sprite0;
-OamAttr* s_mg_msg_esper_sprites_french = s_mg_msg_esper_french_sprite0;
-OamAttr* s_mg_msg_you_win_sprites_italian = s_mg_msg_you_win_italian_sprite0;
-OamAttr* s_mg_msg_result_hi_score_sprites_italian = s_mg_msg_result_hi_score_italian_sprite0;
-OamAttr* s_mg_msg_result_hi_score_sprites_spanish = s_mg_msg_result_hi_score_spanish_sprite0;
-OamAttr* s_mg_msg_retry_sprites_german = s_mg_msg_retry_german_sprite0;
-OamAttr* s_mg_msg_where_sprites_french = s_mg_msg_where_french_sprite0;
-OamAttr* s_mg_msg_level_clear_sprites_english = s_mg_msg_level_clear_english_sprite0;
-OamAttr* s_mg_msg_you_win_sprites_german = s_mg_msg_you_win_german_sprite0;
-OamAttr* s_mg_msg_retry_sprites_french = s_mg_msg_retry_french_sprite0;
-OamAttr* s_mg_msg_perfect_sprites_french = s_mg_msg_perfect_french_sprite0;
-OamAttr* s_mg_msg_retry_sprites_italian = s_mg_msg_retry_italian_sprite0;
-OamAttr* s_mg_msg_you_win_sprites_spanish = s_mg_msg_you_win_spanish_sprite0;
-OamAttr* s_mg_msg_draw_sprites_italian = s_mg_msg_draw_italian_sprite0;
-OamAttr* s_mg_msg_hate_sprites_french = s_mg_msg_hate_french_sprite0;
-OamAttr* s_mg_msg_no_pair_sprites_german = s_mg_msg_no_pair_german_sprite0;
-OamAttr* s_mg_msg_time_over_sprites_german = s_mg_msg_time_over_german_sprite0;
-OamAttr* s_mg_msg_give_up_sprites = s_mg_msg_give_up_sprite0;
-OamAttr* s_mg_msg_hi_score_sprites_german = s_mg_msg_hi_score_german_sprite0;
-OamAttr* s_mg_msg_result_hi_score_sprites_english = s_mg_msg_result_hi_score_english_sprite0;
-OamAttr* s_mg_msg_one_pair_sprites_english = s_mg_msg_one_pair_english_sprite0;
-OamAttr* s_mg_msg_quit_sprites_german = s_mg_msg_quit_german_sprite0;
-OamAttr* s_mg_msg_where_sprites_spanish = s_mg_msg_where_spanish_sprite0;
-OamAttr* s_mg_msg_draw_sprites_german = s_mg_msg_draw_german_sprite0;
-OamAttr* s_mg_msg_goal_sprites_french = s_mg_msg_goal_french_sprite0;
-OamAttr* s_mg_msg_quit_sprites_french = s_mg_msg_quit_french_sprite0;
-OamAttr* s_mg_msg_start_sprites_english = s_mg_msg_start_english_sprite0;
-OamAttr* s_mg_msg_dislike_sprites_english = s_mg_msg_dislike_english_sprite0;
-OamAttr* s_mg_msg_goal_sprites_german = s_mg_msg_goal_german_sprite0;
-OamAttr* s_mg_msg_start_sprites_italian = s_mg_msg_start_italian_sprite0;
-OamAttr* s_mg_msg_three_card_sprites_english = s_mg_msg_three_card_english_sprite0;
-OamAttr* s_mg_msg_perfect_sprites_spanish = s_mg_msg_perfect_spanish_sprite0;
-OamAttr* s_mg_msg_three_card_sprites_german = s_mg_msg_three_card_german_sprite0;
-OamAttr* s_mg_msg_perfect_sprites_italian = s_mg_msg_perfect_italian_sprite0;
-OamAttr* s_mg_msg_hi_score_sprites_french = s_mg_msg_hi_score_french_sprite0;
-OamAttr* s_mg_msg_dislike_sprites_german = s_mg_msg_dislike_german_sprite0;
-OamAttr* s_mg_msg_level_sprites_english = s_mg_msg_level_english_sprite0;
-OamAttr* s_mg_msg_game_over_sprites_german = s_mg_msg_game_over_german_sprite0;
-OamAttr* s_mg_msg_esper_sprites_spanish = s_mg_msg_esper_spanish_sprite0;
-OamAttr* s_mg_msg_result_hi_score_sprites_french = s_mg_msg_result_hi_score_french_sprite0;
-OamAttr* s_mg_msg_hate_sprites_italian = s_mg_msg_hate_italian_sprite0;
-OamAttr* s_mg_msg_hi_score_sprites_spanish = s_mg_msg_hi_score_spanish_sprite0;
-OamAttr* s_mg_msg_super_esper_sprites_italian = s_mg_msg_super_esper_italian_sprite0;
-OamAttr* s_mg_msg_full_house_sprites_french = s_mg_msg_full_house_french_sprite0;
-OamAttr* s_mg_msg_goal_sprites_italian = s_mg_msg_goal_italian_sprite0;
-OamAttr* s_mg_msg_no_pair_sprites_spanish = s_mg_msg_no_pair_spanish_sprite0;
-OamAttr* s_mg_msg_four_card_sprites_english = s_mg_msg_four_card_english_sprite0;
-OamAttr* s_mg_msg_hate_sprites_spanish = s_mg_msg_hate_spanish_sprite0;
-OamAttr* s_mg_msg_five_card_sprites_german = s_mg_msg_five_card_german_sprite0;
-OamAttr* s_mg_msg_super_esper_sprites_german = s_mg_msg_super_esper_german_sprite0;
-OamAttr* s_mg_msg_hi_score_sprites_english = s_mg_msg_hi_score_english_sprite0;
-OamAttr* s_mg_msg_too_bad_sprites_french = s_mg_msg_too_bad_french_sprite0;
-OamAttr* s_mg_msg_draw_sprites_french = s_mg_msg_draw_french_sprite0;
-OamAttr* s_mg_msg_love_sprites_italian = s_mg_msg_love_italian_sprite0;
-OamAttr* s_mg_msg_love_sprites_french = s_mg_msg_love_french_sprite0;
-OamAttr* s_mg_msg_start_sprites_spanish = s_mg_msg_start_spanish_sprite0;
-OamAttr* s_mg_msg_dislike_sprites_french = s_mg_msg_dislike_french_sprite0;
-OamAttr* s_mg_msg_no_pair_sprites_french = s_mg_msg_no_pair_french_sprite0;
-OamAttr* s_mg_msg_esper_sprites_german = s_mg_msg_esper_german_sprite0;
-OamAttr* s_mg_msg_draw_sprites_english = s_mg_msg_draw_english_sprite0;
-OamAttr* s_mg_msg_you_win_sprites_french = s_mg_msg_you_win_french_sprite0;
-OamAttr* s_mg_msg_love_sprites_spanish = s_mg_msg_love_spanish_sprite0;
-OamAttr* s_mg_msg_dislike_sprites_italian = s_mg_msg_dislike_italian_sprite0;
-OamAttr* s_mg_msg_retry_sprites_spanish = s_mg_msg_retry_spanish_sprite0;
-OamAttr* s_mg_msg_game_over_sprites_english = s_mg_msg_game_over_english_sprite0;
-OamAttr* s_mg_msg_five_card_sprites_spanish = s_mg_msg_five_card_spanish_sprite0;
-OamAttr* s_mg_msg_super_esper_sprites_french = s_mg_msg_super_esper_french_sprite0;
-OamAttr* s_mg_msg_love_sprites_german = s_mg_msg_love_german_sprite0;
-OamAttr* s_mg_msg_esper_sprites_italian = s_mg_msg_esper_italian_sprite0;
-OamAttr* s_mg_msg_result_hi_score_sprites_german = s_mg_msg_result_hi_score_german_sprite0;
-OamAttr* s_mg_msg_time_over_sprites_spanish = s_mg_msg_time_over_spanish_sprite0;
-OamAttr* s_mg_msg_full_house_sprites_german = s_mg_msg_full_house_german_sprite0;
-OamAttr* s_mg_msg_five_card_sprites_french = s_mg_msg_five_card_french_sprite0;
+OamEntry* s_mg_msg_three_card_sprites_french = s_mg_msg_three_card_french_sprite0;
+OamEntry* s_mg_msg_full_house_sprites_italian = s_mg_msg_full_house_italian_sprite0;
+OamEntry* s_mg_msg_two_pair_sprites_german = s_mg_msg_two_pair_german_sprite0;
+OamEntry* s_mg_msg_draw_sprites_spanish = s_mg_msg_draw_spanish_sprite0;
+OamEntry* s_mg_msg_like_sprites_italian = s_mg_msg_like_italian_sprite0;
+OamEntry* s_mg_msg_four_card_sprites_spanish = s_mg_msg_four_card_spanish_sprite0;
+OamEntry* s_mg_msg_level_clear_sprites_german = s_mg_msg_level_clear_german_sprite0;
+OamEntry* s_mg_msg_level_clear_sprites_italian = s_mg_msg_level_clear_italian_sprite0;
+OamEntry* s_mg_msg_two_pair_sprites_italian = s_mg_msg_two_pair_italian_sprite0;
+OamEntry* s_mg_msg_two_pair_sprites_spanish = s_mg_msg_two_pair_spanish_sprite0;
+OamEntry* s_mg_msg_like_sprites_german = s_mg_msg_like_german_sprite0;
+OamEntry* s_mg_msg_four_card_sprites_french = s_mg_msg_four_card_french_sprite0;
+OamEntry* s_mg_msg_four_card_sprites_italian = s_mg_msg_four_card_italian_sprite0;
+OamEntry* s_mg_msg_like_sprites_spanish = s_mg_msg_like_spanish_sprite0;
+OamEntry* s_mg_msg_level_clear_sprites_french = s_mg_msg_level_clear_french_sprite0;
+OamEntry* s_mg_msg_one_pair_sprites_italian = s_mg_msg_one_pair_italian_sprite0;
+OamEntry* s_mg_msg_one_pair_sprites_spanish = s_mg_msg_one_pair_spanish_sprite0;
+OamEntry* s_mg_msg_two_pair_sprites_french = s_mg_msg_two_pair_french_sprite0;
+OamEntry* s_mg_msg_quit_sprites_spanish = s_mg_msg_quit_spanish_sprite0;
+OamEntry* s_mg_msg_super_esper_sprites_spanish = s_mg_msg_super_esper_spanish_sprite0;
+OamEntry* s_mg_msg_super_esper_sprites_english = s_mg_msg_super_esper_english_sprite0;
+OamEntry* s_mg_msg_level_clear_sprites_spanish = s_mg_msg_level_clear_spanish_sprite0;
+OamEntry* s_mg_msg_one_pair_sprites_french = s_mg_msg_one_pair_french_sprite0;
+OamEntry* s_mg_msg_three_card_sprites_italian = s_mg_msg_three_card_italian_sprite0;
+OamEntry* s_mg_msg_three_card_sprites_spanish = s_mg_msg_three_card_spanish_sprite0;
+OamEntry* s_mg_msg_where_sprites_italian = s_mg_msg_where_italian_sprite0;
+OamEntry* s_mg_msg_too_bad_sprites_italian = s_mg_msg_too_bad_italian_sprite0;
+OamEntry* s_mg_msg_too_bad_sprites_spanish = s_mg_msg_too_bad_spanish_sprite0;
+OamEntry* s_mg_msg_no_pair_sprites_english = s_mg_msg_no_pair_english_sprite0;
+OamEntry* s_mg_msg_dislike_sprites_spanish = s_mg_msg_dislike_spanish_sprite0;
+OamEntry* s_mg_msg_full_house_sprites_english = s_mg_msg_full_house_english_sprite0;
+OamEntry* s_mg_msg_time_over_sprites_english = s_mg_msg_time_over_english_sprite0;
+OamEntry* s_mg_msg_one_pair_sprites_german = s_mg_msg_one_pair_german_sprite0;
+OamEntry* s_mg_msg_quit_sprites_italian = s_mg_msg_quit_italian_sprite0;
+OamEntry* s_mg_msg_too_bad_sprites_german = s_mg_msg_too_bad_german_sprite0;
+OamEntry* s_mg_msg_quit_sprites_english = s_mg_msg_quit_english_sprite0;
+OamEntry* s_mg_msg_you_win_sprites_english = s_mg_msg_you_win_english_sprite0;
+OamEntry* s_mg_msg_game_over_sprites_french = s_mg_msg_game_over_french_sprite0;
+OamEntry* s_mg_msg_retry_sprites_english = s_mg_msg_retry_english_sprite0;
+OamEntry* s_mg_msg_level_sprites_italian = s_mg_msg_level_italian_sprite0;
+OamEntry* s_mg_msg_five_card_sprites_italian = s_mg_msg_five_card_italian_sprite0;
+OamEntry* s_mg_msg_goal_sprites_english = s_mg_msg_goal_english_sprite0;
+OamEntry* s_mg_msg_hate_sprites_english = s_mg_msg_hate_english_sprite0;
+OamEntry* s_mg_msg_hate_sprites_german = s_mg_msg_hate_german_sprite0;
+OamEntry* s_mg_msg_no_pair_sprites_italian = s_mg_msg_no_pair_italian_sprite0;
+OamEntry* s_mg_msg_time_over_sprites_french = s_mg_msg_time_over_french_sprite0;
+OamEntry* s_mg_msg_perfect_sprites_english = s_mg_msg_perfect_english_sprite0;
+OamEntry* s_mg_msg_where_sprites_english = s_mg_msg_where_english_sprite0;
+OamEntry* s_mg_msg_like_sprites_french = s_mg_msg_like_french_sprite0;
+OamEntry* s_mg_msg_time_over_sprites_italian = s_mg_msg_time_over_italian_sprite0;
+OamEntry* s_mg_msg_where_sprites_german = s_mg_msg_where_german_sprite0;
+OamEntry* s_mg_msg_level_sprites_spanish = s_mg_msg_level_spanish_sprite0;
+OamEntry* s_mg_msg_start_sprites_german = s_mg_msg_start_german_sprite0;
+OamEntry* s_mg_msg_too_bad_sprites_english = s_mg_msg_too_bad_english_sprite0;
+OamEntry* s_mg_msg_perfect_sprites_german = s_mg_msg_perfect_german_sprite0;
+OamEntry* s_mg_msg_level_sprites_french = s_mg_msg_level_french_sprite0;
+OamEntry* s_mg_msg_four_card_sprites_german = s_mg_msg_four_card_german_sprite0;
+OamEntry* s_mg_msg_like_sprites_english = s_mg_msg_like_english_sprite0;
+OamEntry* s_mg_msg_five_card_sprites_english = s_mg_msg_five_card_english_sprite0;
+OamEntry* s_mg_msg_game_over_sprites_spanish = s_mg_msg_game_over_spanish_sprite0;
+OamEntry* s_mg_msg_love_sprites_english = s_mg_msg_love_english_sprite0;
+OamEntry* s_mg_msg_game_over_sprites_italian = s_mg_msg_game_over_italian_sprite0;
+OamEntry* s_mg_msg_full_house_sprites_spanish = s_mg_msg_full_house_spanish_sprite0;
+OamEntry* s_mg_msg_two_pair_sprites_english = s_mg_msg_two_pair_english_sprite0;
+OamEntry* s_mg_msg_hi_score_sprites_italian = s_mg_msg_hi_score_italian_sprite0;
+OamEntry* s_mg_msg_level_sprites_german = s_mg_msg_level_german_sprite0;
+OamEntry* s_mg_msg_start_sprites_french = s_mg_msg_start_french_sprite0;
+OamEntry* s_mg_msg_esper_sprites_english = s_mg_msg_esper_english_sprite0;
+OamEntry* s_mg_msg_goal_sprites_spanish = s_mg_msg_goal_spanish_sprite0;
+OamEntry* s_mg_msg_esper_sprites_french = s_mg_msg_esper_french_sprite0;
+OamEntry* s_mg_msg_you_win_sprites_italian = s_mg_msg_you_win_italian_sprite0;
+OamEntry* s_mg_msg_result_hi_score_sprites_italian = s_mg_msg_result_hi_score_italian_sprite0;
+OamEntry* s_mg_msg_result_hi_score_sprites_spanish = s_mg_msg_result_hi_score_spanish_sprite0;
+OamEntry* s_mg_msg_retry_sprites_german = s_mg_msg_retry_german_sprite0;
+OamEntry* s_mg_msg_where_sprites_french = s_mg_msg_where_french_sprite0;
+OamEntry* s_mg_msg_level_clear_sprites_english = s_mg_msg_level_clear_english_sprite0;
+OamEntry* s_mg_msg_you_win_sprites_german = s_mg_msg_you_win_german_sprite0;
+OamEntry* s_mg_msg_retry_sprites_french = s_mg_msg_retry_french_sprite0;
+OamEntry* s_mg_msg_perfect_sprites_french = s_mg_msg_perfect_french_sprite0;
+OamEntry* s_mg_msg_retry_sprites_italian = s_mg_msg_retry_italian_sprite0;
+OamEntry* s_mg_msg_you_win_sprites_spanish = s_mg_msg_you_win_spanish_sprite0;
+OamEntry* s_mg_msg_draw_sprites_italian = s_mg_msg_draw_italian_sprite0;
+OamEntry* s_mg_msg_hate_sprites_french = s_mg_msg_hate_french_sprite0;
+OamEntry* s_mg_msg_no_pair_sprites_german = s_mg_msg_no_pair_german_sprite0;
+OamEntry* s_mg_msg_time_over_sprites_german = s_mg_msg_time_over_german_sprite0;
+OamEntry* s_mg_msg_give_up_sprites = s_mg_msg_give_up_sprite0;
+OamEntry* s_mg_msg_hi_score_sprites_german = s_mg_msg_hi_score_german_sprite0;
+OamEntry* s_mg_msg_result_hi_score_sprites_english = s_mg_msg_result_hi_score_english_sprite0;
+OamEntry* s_mg_msg_one_pair_sprites_english = s_mg_msg_one_pair_english_sprite0;
+OamEntry* s_mg_msg_quit_sprites_german = s_mg_msg_quit_german_sprite0;
+OamEntry* s_mg_msg_where_sprites_spanish = s_mg_msg_where_spanish_sprite0;
+OamEntry* s_mg_msg_draw_sprites_german = s_mg_msg_draw_german_sprite0;
+OamEntry* s_mg_msg_goal_sprites_french = s_mg_msg_goal_french_sprite0;
+OamEntry* s_mg_msg_quit_sprites_french = s_mg_msg_quit_french_sprite0;
+OamEntry* s_mg_msg_start_sprites_english = s_mg_msg_start_english_sprite0;
+OamEntry* s_mg_msg_dislike_sprites_english = s_mg_msg_dislike_english_sprite0;
+OamEntry* s_mg_msg_goal_sprites_german = s_mg_msg_goal_german_sprite0;
+OamEntry* s_mg_msg_start_sprites_italian = s_mg_msg_start_italian_sprite0;
+OamEntry* s_mg_msg_three_card_sprites_english = s_mg_msg_three_card_english_sprite0;
+OamEntry* s_mg_msg_perfect_sprites_spanish = s_mg_msg_perfect_spanish_sprite0;
+OamEntry* s_mg_msg_three_card_sprites_german = s_mg_msg_three_card_german_sprite0;
+OamEntry* s_mg_msg_perfect_sprites_italian = s_mg_msg_perfect_italian_sprite0;
+OamEntry* s_mg_msg_hi_score_sprites_french = s_mg_msg_hi_score_french_sprite0;
+OamEntry* s_mg_msg_dislike_sprites_german = s_mg_msg_dislike_german_sprite0;
+OamEntry* s_mg_msg_level_sprites_english = s_mg_msg_level_english_sprite0;
+OamEntry* s_mg_msg_game_over_sprites_german = s_mg_msg_game_over_german_sprite0;
+OamEntry* s_mg_msg_esper_sprites_spanish = s_mg_msg_esper_spanish_sprite0;
+OamEntry* s_mg_msg_result_hi_score_sprites_french = s_mg_msg_result_hi_score_french_sprite0;
+OamEntry* s_mg_msg_hate_sprites_italian = s_mg_msg_hate_italian_sprite0;
+OamEntry* s_mg_msg_hi_score_sprites_spanish = s_mg_msg_hi_score_spanish_sprite0;
+OamEntry* s_mg_msg_super_esper_sprites_italian = s_mg_msg_super_esper_italian_sprite0;
+OamEntry* s_mg_msg_full_house_sprites_french = s_mg_msg_full_house_french_sprite0;
+OamEntry* s_mg_msg_goal_sprites_italian = s_mg_msg_goal_italian_sprite0;
+OamEntry* s_mg_msg_no_pair_sprites_spanish = s_mg_msg_no_pair_spanish_sprite0;
+OamEntry* s_mg_msg_four_card_sprites_english = s_mg_msg_four_card_english_sprite0;
+OamEntry* s_mg_msg_hate_sprites_spanish = s_mg_msg_hate_spanish_sprite0;
+OamEntry* s_mg_msg_five_card_sprites_german = s_mg_msg_five_card_german_sprite0;
+OamEntry* s_mg_msg_super_esper_sprites_german = s_mg_msg_super_esper_german_sprite0;
+OamEntry* s_mg_msg_hi_score_sprites_english = s_mg_msg_hi_score_english_sprite0;
+OamEntry* s_mg_msg_too_bad_sprites_french = s_mg_msg_too_bad_french_sprite0;
+OamEntry* s_mg_msg_draw_sprites_french = s_mg_msg_draw_french_sprite0;
+OamEntry* s_mg_msg_love_sprites_italian = s_mg_msg_love_italian_sprite0;
+OamEntry* s_mg_msg_love_sprites_french = s_mg_msg_love_french_sprite0;
+OamEntry* s_mg_msg_start_sprites_spanish = s_mg_msg_start_spanish_sprite0;
+OamEntry* s_mg_msg_dislike_sprites_french = s_mg_msg_dislike_french_sprite0;
+OamEntry* s_mg_msg_no_pair_sprites_french = s_mg_msg_no_pair_french_sprite0;
+OamEntry* s_mg_msg_esper_sprites_german = s_mg_msg_esper_german_sprite0;
+OamEntry* s_mg_msg_draw_sprites_english = s_mg_msg_draw_english_sprite0;
+OamEntry* s_mg_msg_you_win_sprites_french = s_mg_msg_you_win_french_sprite0;
+OamEntry* s_mg_msg_love_sprites_spanish = s_mg_msg_love_spanish_sprite0;
+OamEntry* s_mg_msg_dislike_sprites_italian = s_mg_msg_dislike_italian_sprite0;
+OamEntry* s_mg_msg_retry_sprites_spanish = s_mg_msg_retry_spanish_sprite0;
+OamEntry* s_mg_msg_game_over_sprites_english = s_mg_msg_game_over_english_sprite0;
+OamEntry* s_mg_msg_five_card_sprites_spanish = s_mg_msg_five_card_spanish_sprite0;
+OamEntry* s_mg_msg_super_esper_sprites_french = s_mg_msg_super_esper_french_sprite0;
+OamEntry* s_mg_msg_love_sprites_german = s_mg_msg_love_german_sprite0;
+OamEntry* s_mg_msg_esper_sprites_italian = s_mg_msg_esper_italian_sprite0;
+OamEntry* s_mg_msg_result_hi_score_sprites_german = s_mg_msg_result_hi_score_german_sprite0;
+OamEntry* s_mg_msg_time_over_sprites_spanish = s_mg_msg_time_over_spanish_sprite0;
+OamEntry* s_mg_msg_full_house_sprites_german = s_mg_msg_full_house_german_sprite0;
+OamEntry* s_mg_msg_five_card_sprites_french = s_mg_msg_five_card_french_sprite0;
 }
 static EntryTable s_mg_banner_file_template = { { { 0, 0 }, { 0x140, &s_mg_msg_give_up_sprites } } };
-extern OamAttr* s_mg_button_frame_sprites;
+extern OamEntry* s_mg_button_frame_sprites;
 extern int s_mg_top_screen_y_offset;
 extern int s_mg_banner_buttons_armed;
 extern unsigned char s_mg_banner_gfx_slot_used[];
@@ -942,39 +942,39 @@ extern elem_fn s_banner_update_table[];
 extern elem_fn s_banner_setup_table[];
 extern elem_fn s_banner_draw_table[];
 extern void* s_mg_banner_files[];
-extern OamAttr* s_mg_banner_sprites[];
+extern OamEntry* s_mg_banner_sprites[];
 
-OamAttr** s_mg_msg_where_sprites_by_language[] = { &s_mg_msg_where_sprites_english,
+OamEntry** s_mg_msg_where_sprites_by_language[] = { &s_mg_msg_where_sprites_english,
                                                    &s_mg_msg_where_sprites_spanish,
                                                    &s_mg_msg_where_sprites_french,
                                                    &s_mg_msg_where_sprites_german,
                                                    &s_mg_msg_where_sprites_italian };
-OamAttr** s_mg_msg_like_sprites_by_language[] = { &s_mg_msg_like_sprites_english,
+OamEntry** s_mg_msg_like_sprites_by_language[] = { &s_mg_msg_like_sprites_english,
                                                   &s_mg_msg_like_sprites_spanish,
                                                   &s_mg_msg_like_sprites_french,
                                                   &s_mg_msg_like_sprites_german,
                                                   &s_mg_msg_like_sprites_italian };
-OamAttr** s_mg_msg_love_sprites_by_language[] = { &s_mg_msg_love_sprites_english,
+OamEntry** s_mg_msg_love_sprites_by_language[] = { &s_mg_msg_love_sprites_english,
                                                   &s_mg_msg_love_sprites_spanish,
                                                   &s_mg_msg_love_sprites_french,
                                                   &s_mg_msg_love_sprites_german,
                                                   &s_mg_msg_love_sprites_italian };
-OamAttr** s_mg_msg_dislike_sprites_by_language[] = { &s_mg_msg_dislike_sprites_english,
+OamEntry** s_mg_msg_dislike_sprites_by_language[] = { &s_mg_msg_dislike_sprites_english,
                                                      &s_mg_msg_dislike_sprites_spanish,
                                                      &s_mg_msg_dislike_sprites_french,
                                                      &s_mg_msg_dislike_sprites_german,
                                                      &s_mg_msg_dislike_sprites_italian };
-OamAttr** s_mg_msg_esper_sprites_by_language[] = { &s_mg_msg_esper_sprites_english,
+OamEntry** s_mg_msg_esper_sprites_by_language[] = { &s_mg_msg_esper_sprites_english,
                                                    &s_mg_msg_esper_sprites_spanish,
                                                    &s_mg_msg_esper_sprites_french,
                                                    &s_mg_msg_esper_sprites_german,
                                                    &s_mg_msg_esper_sprites_italian };
-OamAttr** s_mg_msg_super_esper_sprites_by_language[] = { &s_mg_msg_super_esper_sprites_english,
+OamEntry** s_mg_msg_super_esper_sprites_by_language[] = { &s_mg_msg_super_esper_sprites_english,
                                                          &s_mg_msg_super_esper_sprites_spanish,
                                                          &s_mg_msg_super_esper_sprites_french,
                                                          &s_mg_msg_super_esper_sprites_german,
                                                          &s_mg_msg_super_esper_sprites_italian };
-OamAttr** s_mg_msg_goal_sprites_by_language[] = { &s_mg_msg_goal_sprites_english,
+OamEntry** s_mg_msg_goal_sprites_by_language[] = { &s_mg_msg_goal_sprites_english,
                                                   &s_mg_msg_goal_sprites_spanish,
                                                   &s_mg_msg_goal_sprites_french,
                                                   &s_mg_msg_goal_sprites_german,
@@ -982,7 +982,7 @@ OamAttr** s_mg_msg_goal_sprites_by_language[] = { &s_mg_msg_goal_sprites_english
 int s_mg_msg_one_pair_ncg_by_language[] = { 273, 274, 270, 271, 272 };
 int s_mg_msg_two_pair_ncg_by_language[] = { 278, 279, 275, 276, 277 };
 int s_mg_msg_four_card_ncg_by_language[] = { 288, 289, 285, 286, 287 };
-OamAttr** s_mg_msg_hate_sprites_by_language[] = { &s_mg_msg_hate_sprites_english,
+OamEntry** s_mg_msg_hate_sprites_by_language[] = { &s_mg_msg_hate_sprites_english,
                                                   &s_mg_msg_hate_sprites_spanish,
                                                   &s_mg_msg_hate_sprites_french,
                                                   &s_mg_msg_hate_sprites_german,
@@ -990,7 +990,7 @@ OamAttr** s_mg_msg_hate_sprites_by_language[] = { &s_mg_msg_hate_sprites_english
 int s_mg_msg_five_card_ncg_by_language[] = { 293, 294, 290, 291, 292 };
 int s_mg_msg_draw_ncg_by_language[] = { 303, 304, 300, 301, 302 };
 int s_mg_msg_no_pair_ncg_by_language[] = { 359, 360, 356, 357, 358 };
-OamAttr** s_mg_msg_time_over_sprites_by_language[] = { &s_mg_msg_time_over_sprites_english,
+OamEntry** s_mg_msg_time_over_sprites_by_language[] = { &s_mg_msg_time_over_sprites_english,
                                                        &s_mg_msg_time_over_sprites_spanish,
                                                        &s_mg_msg_time_over_sprites_french,
                                                        &s_mg_msg_time_over_sprites_german,
@@ -1012,100 +1012,100 @@ int s_mg_msg_dislike_ncg_by_language[] = { 298, 299, 295, 296, 297 };
 int s_mg_msg_esper_ncg_by_language[] = { 308, 309, 305, 306, 307 };
 int s_mg_msg_super_esper_ncg_by_language[] = { 389, 390, 386, 387, 388 };
 int s_mg_msg_goal_ncg_by_language[] = { 324, 325, 321, 322, 323 };
-OamAttr** s_mg_msg_no_pair_sprites_by_language[] = { &s_mg_msg_no_pair_sprites_english,
+OamEntry** s_mg_msg_no_pair_sprites_by_language[] = { &s_mg_msg_no_pair_sprites_english,
                                                      &s_mg_msg_no_pair_sprites_spanish,
                                                      &s_mg_msg_no_pair_sprites_french,
                                                      &s_mg_msg_no_pair_sprites_german,
                                                      &s_mg_msg_no_pair_sprites_italian };
-OamAttr** s_mg_msg_one_pair_sprites_by_language[] = { &s_mg_msg_one_pair_sprites_english,
+OamEntry** s_mg_msg_one_pair_sprites_by_language[] = { &s_mg_msg_one_pair_sprites_english,
                                                       &s_mg_msg_one_pair_sprites_spanish,
                                                       &s_mg_msg_one_pair_sprites_french,
                                                       &s_mg_msg_one_pair_sprites_german,
                                                       &s_mg_msg_one_pair_sprites_italian };
-OamAttr** s_mg_msg_two_pair_sprites_by_language[] = { &s_mg_msg_two_pair_sprites_english,
+OamEntry** s_mg_msg_two_pair_sprites_by_language[] = { &s_mg_msg_two_pair_sprites_english,
                                                       &s_mg_msg_two_pair_sprites_spanish,
                                                       &s_mg_msg_two_pair_sprites_french,
                                                       &s_mg_msg_two_pair_sprites_german,
                                                       &s_mg_msg_two_pair_sprites_italian };
-OamAttr** s_mg_msg_three_card_sprites_by_language[] = { &s_mg_msg_three_card_sprites_english,
+OamEntry** s_mg_msg_three_card_sprites_by_language[] = { &s_mg_msg_three_card_sprites_english,
                                                         &s_mg_msg_three_card_sprites_spanish,
                                                         &s_mg_msg_three_card_sprites_french,
                                                         &s_mg_msg_three_card_sprites_german,
                                                         &s_mg_msg_three_card_sprites_italian };
-OamAttr** s_mg_msg_four_card_sprites_by_language[] = { &s_mg_msg_four_card_sprites_english,
+OamEntry** s_mg_msg_four_card_sprites_by_language[] = { &s_mg_msg_four_card_sprites_english,
                                                        &s_mg_msg_four_card_sprites_spanish,
                                                        &s_mg_msg_four_card_sprites_french,
                                                        &s_mg_msg_four_card_sprites_german,
                                                        &s_mg_msg_four_card_sprites_italian };
-OamAttr** s_mg_msg_five_card_sprites_by_language[] = { &s_mg_msg_five_card_sprites_english,
+OamEntry** s_mg_msg_five_card_sprites_by_language[] = { &s_mg_msg_five_card_sprites_english,
                                                        &s_mg_msg_five_card_sprites_spanish,
                                                        &s_mg_msg_five_card_sprites_french,
                                                        &s_mg_msg_five_card_sprites_german,
                                                        &s_mg_msg_five_card_sprites_italian };
 int s_mg_msg_hate_ncg_by_language[] = { 329, 330, 326, 327, 328 };
-OamAttr** s_mg_msg_draw_sprites_by_language[] = { &s_mg_msg_draw_sprites_english,
+OamEntry** s_mg_msg_draw_sprites_by_language[] = { &s_mg_msg_draw_sprites_english,
                                                   &s_mg_msg_draw_sprites_spanish,
                                                   &s_mg_msg_draw_sprites_french,
                                                   &s_mg_msg_draw_sprites_german,
                                                   &s_mg_msg_draw_sprites_italian };
-OamAttr** s_mg_msg_full_house_sprites_by_language[] = { &s_mg_msg_full_house_sprites_english,
+OamEntry** s_mg_msg_full_house_sprites_by_language[] = { &s_mg_msg_full_house_sprites_english,
                                                         &s_mg_msg_full_house_sprites_spanish,
                                                         &s_mg_msg_full_house_sprites_french,
                                                         &s_mg_msg_full_house_sprites_german,
                                                         &s_mg_msg_full_house_sprites_italian };
-OamAttr** s_mg_msg_game_over_sprites_by_language[] = { &s_mg_msg_game_over_sprites_english,
+OamEntry** s_mg_msg_game_over_sprites_by_language[] = { &s_mg_msg_game_over_sprites_english,
                                                        &s_mg_msg_game_over_sprites_spanish,
                                                        &s_mg_msg_game_over_sprites_french,
                                                        &s_mg_msg_game_over_sprites_german,
                                                        &s_mg_msg_game_over_sprites_italian };
 int s_mg_msg_time_over_ncg_by_language[] = { 394, 395, 391, 392, 393 };
-OamAttr** s_mg_msg_level_clear_sprites_by_language[] = { &s_mg_msg_level_clear_sprites_english,
+OamEntry** s_mg_msg_level_clear_sprites_by_language[] = { &s_mg_msg_level_clear_sprites_english,
                                                          &s_mg_msg_level_clear_sprites_spanish,
                                                          &s_mg_msg_level_clear_sprites_french,
                                                          &s_mg_msg_level_clear_sprites_german,
                                                          &s_mg_msg_level_clear_sprites_italian };
-OamAttr** s_mg_msg_hi_score_sprites_by_language[] = { &s_mg_msg_hi_score_sprites_english,
+OamEntry** s_mg_msg_hi_score_sprites_by_language[] = { &s_mg_msg_hi_score_sprites_english,
                                                       &s_mg_msg_hi_score_sprites_spanish,
                                                       &s_mg_msg_hi_score_sprites_french,
                                                       &s_mg_msg_hi_score_sprites_german,
                                                       &s_mg_msg_hi_score_sprites_italian };
-OamAttr** s_mg_msg_perfect_sprites_by_language[] = { &s_mg_msg_perfect_sprites_english,
+OamEntry** s_mg_msg_perfect_sprites_by_language[] = { &s_mg_msg_perfect_sprites_english,
                                                      &s_mg_msg_perfect_sprites_spanish,
                                                      &s_mg_msg_perfect_sprites_french,
                                                      &s_mg_msg_perfect_sprites_german,
                                                      &s_mg_msg_perfect_sprites_italian };
 int s_mg_msg_start_ncg_by_language[] = { 384, 385, 381, 382, 383 };
-OamAttr** s_mg_msg_result_hi_score_sprites_by_language[] = { &s_mg_msg_result_hi_score_sprites_english,
+OamEntry** s_mg_msg_result_hi_score_sprites_by_language[] = { &s_mg_msg_result_hi_score_sprites_english,
                                                              &s_mg_msg_result_hi_score_sprites_spanish,
                                                              &s_mg_msg_result_hi_score_sprites_french,
                                                              &s_mg_msg_result_hi_score_sprites_german,
                                                              &s_mg_msg_result_hi_score_sprites_italian };
-OamAttr** s_mg_msg_quit_sprites_by_language[] = { &s_mg_msg_quit_sprites_english,
+OamEntry** s_mg_msg_quit_sprites_by_language[] = { &s_mg_msg_quit_sprites_english,
                                                   &s_mg_msg_quit_sprites_spanish,
                                                   &s_mg_msg_quit_sprites_french,
                                                   &s_mg_msg_quit_sprites_german,
                                                   &s_mg_msg_quit_sprites_italian };
-OamAttr** s_mg_msg_retry_sprites_by_language[] = { &s_mg_msg_retry_sprites_english,
+OamEntry** s_mg_msg_retry_sprites_by_language[] = { &s_mg_msg_retry_sprites_english,
                                                    &s_mg_msg_retry_sprites_spanish,
                                                    &s_mg_msg_retry_sprites_french,
                                                    &s_mg_msg_retry_sprites_german,
                                                    &s_mg_msg_retry_sprites_italian };
-OamAttr** s_mg_msg_start_sprites_by_language[] = { &s_mg_msg_start_sprites_english,
+OamEntry** s_mg_msg_start_sprites_by_language[] = { &s_mg_msg_start_sprites_english,
                                                    &s_mg_msg_start_sprites_spanish,
                                                    &s_mg_msg_start_sprites_french,
                                                    &s_mg_msg_start_sprites_german,
                                                    &s_mg_msg_start_sprites_italian };
-OamAttr** s_mg_msg_level_sprites_by_language[] = { &s_mg_msg_level_sprites_english,
+OamEntry** s_mg_msg_level_sprites_by_language[] = { &s_mg_msg_level_sprites_english,
                                                    &s_mg_msg_level_sprites_spanish,
                                                    &s_mg_msg_level_sprites_french,
                                                    &s_mg_msg_level_sprites_german,
                                                    &s_mg_msg_level_sprites_italian };
-OamAttr** s_mg_msg_too_bad_sprites_by_language[] = { &s_mg_msg_too_bad_sprites_english,
+OamEntry** s_mg_msg_too_bad_sprites_by_language[] = { &s_mg_msg_too_bad_sprites_english,
                                                      &s_mg_msg_too_bad_sprites_spanish,
                                                      &s_mg_msg_too_bad_sprites_french,
                                                      &s_mg_msg_too_bad_sprites_german,
                                                      &s_mg_msg_too_bad_sprites_italian };
-OamAttr** s_mg_msg_you_win_sprites_by_language[] = { &s_mg_msg_you_win_sprites_english,
+OamEntry** s_mg_msg_you_win_sprites_by_language[] = { &s_mg_msg_you_win_sprites_english,
                                                      &s_mg_msg_you_win_sprites_spanish,
                                                      &s_mg_msg_you_win_sprites_french,
                                                      &s_mg_msg_you_win_sprites_german,
@@ -1192,13 +1192,13 @@ void mg_load_banner_files(void)
     }
 }
 
-void banner_free(MgBanner* e)
+void banner_free(MinigameBanner* e)
 {
     e->m_file_index = MG_BANNER_FILE_NUM;
     s_mg_banner_gfx_slot_used[e->m_gfx_slot] = 0;
 }
 
-void banner_draw(MgBanner* e)
+void banner_draw(MinigameBanner* e)
 {
     if (e->m_file_index == MG_BANNER_FILE_NUM)
         return;
@@ -1209,7 +1209,7 @@ void banner_draw(MgBanner* e)
     e->draw_plain();
 }
 
-void banner_update(MgBanner* e)
+void banner_update(MinigameBanner* e)
 {
     if (e->m_file_index == MG_BANNER_FILE_NUM)
         return;
@@ -1218,7 +1218,7 @@ void banner_update(MgBanner* e)
     (e->*(e->m_behavior))();
 }
 
-extern "C" void banner_init(MgBanner* e, int file, short x, short y, int screen, int priority, short style)
+extern "C" void banner_init(MinigameBanner* e, int file, short x, short y, int screen, int priority, short style)
 {
     u8 *chars, *mirror_chars;
 
@@ -1333,7 +1333,7 @@ extern "C" void banner_init(MgBanner* e, int file, short x, short y, int screen,
     e->m_render = s_banner_draw_table[e->m_style];
 }
 
-void MgBanner::draw_level_number()
+void MinigameBanner::draw_level_number()
 {
     int x;
     int origin_x = m_x;
@@ -1361,18 +1361,18 @@ void MgBanner::draw_level_number()
 
     left = w >> 1;
     left = origin_x - left;
-    mg_render_sprite_on((OamAttr*)m_oam, left, m_y, m_screen, m_priority);
+    mg_render_sprite_on((OamEntry*)m_oam, left, m_y, m_screen, m_priority);
     mg_draw_big_number(x, m_y, n, m_screen, m_priority, MG_BIGNUM_START, 0);
 }
 
-void MgBanner::setup_none()
+void MinigameBanner::setup_none()
 { }
 
-void MgBanner::draw_spin()
+void MinigameBanner::draw_spin()
 {
     GXOamAttr* oam = m_oam;
     int angle = (u16)m_timer;
-    Matrix2x2 m;
+    Mat2x2 m;
     u16 flag;
     do {
         int mm = FX_MUL(FX_SinIdx(angle >> 4), FX32_CONST(0.5));
@@ -1391,22 +1391,22 @@ void MgBanner::draw_spin()
     } while (flag != MG_BANNER_OAM_END);
 }
 
-void MgBanner::update_spin()
+void MinigameBanner::update_spin()
 {
     if (approach_linear(m_timer, m_timer_end, FX32_ONE)) {
         m_timer = 0;
     }
 }
 
-void MgBanner::start_spin()
+void MinigameBanner::start_spin()
 {
     m_timer = 0;
     m_timer_end = FX32_CONST(39);
-    m_behavior = &MgBanner::update_spin;
-    m_render = &MgBanner::draw_spin;
+    m_behavior = &MinigameBanner::update_spin;
+    m_render = &MinigameBanner::draw_spin;
 }
 
-void MgBanner::update_drop()
+void MinigameBanner::update_drop()
 {
     if (m_timer < MG_BANNER_DROP_DELAY) {
         m_timer++;
@@ -1417,13 +1417,13 @@ void MgBanner::update_drop()
     }
 }
 
-void MgBanner::setup_drop()
+void MinigameBanner::setup_drop()
 {
     m_timer = 0;
     m_y = -(s_mg_top_screen_y_offset + MG_BANNER_DROP_START_DY);
 }
 
-void MgBanner::draw_wave()
+void MinigameBanner::draw_wave()
 {
     GXOamAttr* oam = m_oam;
     int x = m_timer >> 2;
@@ -1438,7 +1438,7 @@ void MgBanner::draw_wave()
             v += FX_MUL((FX32_ONE - d), FX32_CONST(0.25));
         v = FX_Inv(v);
         {
-            Matrix2x2 m = { 0 };
+            Mat2x2 m = { 0 };
             m.m00 = v;
             m.m11 = v;
             mg_render_sprite_on_mtx(oam, m_x, m_y, m_screen, m_priority, &m);
@@ -1449,31 +1449,31 @@ void MgBanner::draw_wave()
     } while (flag != MG_BANNER_OAM_END);
 }
 
-void MgBanner::update_wave()
+void MinigameBanner::update_wave()
 {
     if (approach_linear(m_timer, m_timer_end, FX32_ONE)) {
         m_timer = 0;
     }
 }
 
-void MgBanner::start_wave_burst()
+void MinigameBanner::start_wave_burst()
 {
     int i;
 
     m_timer = 0;
     m_timer_end = (m_oam_count + 1) << 14;
 
-    m_behavior = &MgBanner::update_wave;
-    m_render = &MgBanner::draw_wave;
+    m_behavior = &MinigameBanner::update_wave;
+    m_render = &MinigameBanner::draw_wave;
 
-    Vector2 burst_vel(0, -FX32_CONST(2));
-    Vector2 lift_vel(0, -FX32_CONST(1.5));
-    Vector2 ring_offset(0, -FX32_CONST(4));
+    FxVec2 burst_vel(0, -FX32_CONST(2));
+    FxVec2 lift_vel(0, -FX32_CONST(1.5));
+    FxVec2 ring_offset(0, -FX32_CONST(4));
 
-    Vector2 center(m_x << 12, m_y << 12);
-    Vector2 spawn_pos, spawn_vel;
+    FxVec2 center(m_x << 12, m_y << 12);
+    FxVec2 spawn_pos, spawn_vel;
 
-    static Vector2 s_banner_wave_fx_gravity(0, FX32_CONST(0.046875));
+    static FxVec2 s_banner_wave_fx_gravity(0, FX32_CONST(0.046875));
 
     for (i = 0; i < MG_BANNER_BURST_PARTICLES; i++) {
         spawn_pos.set_sum(&center, &ring_offset);
@@ -1491,7 +1491,7 @@ void MgBanner::start_wave_burst()
     }
 }
 
-void MgBanner::draw_squeeze()
+void MinigameBanner::draw_squeeze()
 {
     int m, t, v;
     unsigned short term;
@@ -1503,7 +1503,7 @@ void MgBanner::draw_squeeze()
         t = FX_MUL(FX_Div(m, FX32_ONE), FX32_ONE);
         v = FX_Inv(m);
         {
-            Matrix2x2 buf = { 0 };
+            Mat2x2 buf = { 0 };
             buf.m00 = v;
             buf.m11 = v;
             t = FX32_ONE - t;
@@ -1520,7 +1520,7 @@ void MgBanner::draw_squeeze()
     }
 }
 
-void MgBanner::update_fall()
+void MinigameBanner::update_fall()
 {
     approach_linear(m_timer, m_timer_end, FX32_ONE);
     if (approach_linear2(m_y, m_target_y, MG_BANNER_SLIDE_X_SPEED) == 0)
@@ -1528,14 +1528,14 @@ void MgBanner::update_fall()
     start_wave_burst();
 }
 
-void MgBanner::setup_fall()
+void MinigameBanner::setup_fall()
 {
     m_timer = 0;
     m_timer_end = FX32_CONST(20);
     m_y = MG_BANNER_FALL_START_Y;
 }
 
-void MgBanner::draw_pop_spin_a()
+void MinigameBanner::draw_pop_spin_a()
 {
     u16 flag;
     if (m_timer == 0)
@@ -1552,7 +1552,7 @@ void MgBanner::draw_pop_spin_a()
                 v = FX_Inv(v);
             }
             {
-                Matrix2x2 m = { 0 };
+                Mat2x2 m = { 0 };
                 m.m00 = v;
                 m.m11 = v;
                 do {
@@ -1563,7 +1563,7 @@ void MgBanner::draw_pop_spin_a()
             }
         } else {
             int angle = (u16)(m_timer - FX32_CONST(24));
-            Matrix2x2 m2;
+            Mat2x2 m2;
             do {
                 int mm = FX_MUL(FX_SinIdx(angle >> 4), FX32_CONST(0.5));
                 int cos1 = FX_CosIdx((u16)mm >> 4);
@@ -1583,7 +1583,7 @@ void MgBanner::draw_pop_spin_a()
     }
 }
 
-void MgBanner::draw_pop_spin_b()
+void MinigameBanner::draw_pop_spin_b()
 {
     u16 flag;
     if (m_timer == 0)
@@ -1600,7 +1600,7 @@ void MgBanner::draw_pop_spin_b()
                 v = FX_Inv(v);
             }
             {
-                Matrix2x2 m = { 0 };
+                Mat2x2 m = { 0 };
                 m.m00 = v;
                 m.m11 = v;
                 do {
@@ -1611,7 +1611,7 @@ void MgBanner::draw_pop_spin_b()
             }
         } else {
             int angle = (u16)(m_timer - FX32_CONST(24));
-            Matrix2x2 m2;
+            Mat2x2 m2;
             do {
                 int mm = FX_MUL(FX_SinIdx(angle >> 4), FX32_CONST(0.5));
                 int cos1 = FX_CosIdx((u16)mm >> 4);
@@ -1631,34 +1631,34 @@ void MgBanner::draw_pop_spin_b()
     }
 }
 
-void MgBanner::update_pop_spin()
+void MinigameBanner::update_pop_spin()
 {
     if (approach_linear(m_timer, m_timer_end, FX32_ONE)) {
         m_timer = FX32_CONST(24);
     }
 }
 
-void MgBanner::setup_pop_spin()
+void MinigameBanner::setup_pop_spin()
 {
     m_timer = 0;
     m_timer_end = FX32_CONST(39);
 }
 
-int banner_is_press_finished(MgBanner* e)
+int banner_is_press_finished(MinigameBanner* e)
 {
-    if (e->m_behavior == &MgBanner::update_pressed && e->m_timer == e->m_timer_end)
+    if (e->m_behavior == &MinigameBanner::update_pressed && e->m_timer == e->m_timer_end)
         return 1;
     return 0;
 }
 
-void MgBanner::draw_pressed()
+void MinigameBanner::draw_pressed()
 {
     GXOamAttr* oam = m_oam;
     int x = m_timer;
     u16 ang = (unsigned int)x >> 1;
     fx16 s = FX_SinIdx(ang >> 4);
     int v = FX_Inv(FX_MUL(s, FX32_CONST(0.5)) + FX32_CONST(1.0));
-    Matrix2x2 m = { 0 };
+    Mat2x2 m = { 0 };
     u16 flag;
     m.m00 = v;
     m.m11 = v;
@@ -1674,12 +1674,12 @@ void MgBanner::draw_pressed()
     mg_render_sprite_on(s_mg_button_frame_sprites, m_x, m_y, m_screen, m_priority);
 }
 
-void MgBanner::update_pressed()
+void MinigameBanner::update_pressed()
 {
     approach_linear(m_timer, m_timer_end, FX32_ONE);
 }
 
-void banner_press(MgBanner* e)
+void banner_press(MinigameBanner* e)
 {
     s_mg_banner_buttons_armed = 0;
     switch (e->m_file_index) {
@@ -1693,26 +1693,26 @@ void banner_press(MgBanner* e)
     }
     e->m_timer = 0;
     e->m_timer_end = FX32_CONST(16);
-    e->m_behavior = &MgBanner::update_pressed;
-    e->m_render = &MgBanner::draw_pressed;
+    e->m_behavior = &MinigameBanner::update_pressed;
+    e->m_render = &MinigameBanner::draw_pressed;
 }
 
-void MgBanner::draw_plain()
+void MinigameBanner::draw_plain()
 {
-    mg_render_sprite_on((OamAttr*)m_oam, m_x, m_y, m_screen, m_priority);
+    mg_render_sprite_on((OamEntry*)m_oam, m_x, m_y, m_screen, m_priority);
     if (m_file_index != MG_BANNER_RETRY && m_file_index != MG_BANNER_GIVE_UP
         && m_file_index != MG_BANNER_QUIT)
         return;
     mg_render_sprite_on(s_mg_button_frame_sprites, m_x, m_y, m_screen, m_priority);
 }
 
-void MgBanner::setup_zoom()
+void MinigameBanner::setup_zoom()
 {
     m_timer = 0;
     m_timer_end = ((m_oam_count + 1) << 2) + MG_BANNER_ZOOM_HOLD << 0xc;
 }
 
-void MgBanner::draw_zoom_a()
+void MinigameBanner::draw_zoom_a()
 {
     u16 flag;
     int val = m_timer;
@@ -1737,7 +1737,7 @@ void MgBanner::draw_zoom_a()
             }
             d = FX_Inv(d);
             {
-                Matrix2x2 m = { 0 };
+                Mat2x2 m = { 0 };
                 m.m00 = d;
                 m.m11 = d;
                 scale = FX32_CONST(1.0) - scale;
@@ -1764,7 +1764,7 @@ void MgBanner::draw_zoom_a()
                 }
                 r = FX_Inv(r);
                 {
-                    Matrix2x2 m2 = { 0 };
+                    Mat2x2 m2 = { 0 };
                     m2.m00 = r;
                     m2.m11 = r;
                     mg_render_sprite_on_mtx(oam, m_x, m_y, m_screen, m_priority, &m2);
@@ -1777,7 +1777,7 @@ void MgBanner::draw_zoom_a()
     }
 }
 
-void MgBanner::draw_zoom_b()
+void MinigameBanner::draw_zoom_b()
 {
     u16 flag;
     int val = m_timer;
@@ -1802,7 +1802,7 @@ void MgBanner::draw_zoom_b()
             }
             d = FX_Inv(d);
             {
-                Matrix2x2 m = { 0 };
+                Mat2x2 m = { 0 };
                 m.m00 = d;
                 m.m11 = d;
                 scale = FX32_CONST(1.0) - scale;
@@ -1829,7 +1829,7 @@ void MgBanner::draw_zoom_b()
                 }
                 r = FX_Inv(r);
                 {
-                    Matrix2x2 m2 = { 0 };
+                    Mat2x2 m2 = { 0 };
                     m2.m00 = r;
                     m2.m11 = r;
                     mg_render_sprite_on_mtx(oam, m_x, m_y, m_screen, m_priority, &m2);
@@ -1842,28 +1842,28 @@ void MgBanner::draw_zoom_b()
     }
 }
 
-void MgBanner::update_zoom()
+void MinigameBanner::update_zoom()
 {
     if (approach_linear(m_timer, m_timer_end, FX32_ONE)) {
         m_timer = FX32_CONST(30);
     }
 }
 
-void MgBanner::setup_zoom_burst()
+void MinigameBanner::setup_zoom_burst()
 {
     int i;
 
     m_timer = 0;
     m_timer_end = (((m_oam_count + 1) << 2) + MG_BANNER_ZOOM_HOLD) << 0xc;
 
-    Vector2 burst_vel(0, -FX32_CONST(2));
-    Vector2 lift_vel(0, -FX32_CONST(1.5));
-    Vector2 ring_offset(0, -FX32_CONST(4));
+    FxVec2 burst_vel(0, -FX32_CONST(2));
+    FxVec2 lift_vel(0, -FX32_CONST(1.5));
+    FxVec2 ring_offset(0, -FX32_CONST(4));
 
-    Vector2 center(m_x << 12, m_y << 12);
-    Vector2 spawn_pos, spawn_vel;
+    FxVec2 center(m_x << 12, m_y << 12);
+    FxVec2 spawn_pos, spawn_vel;
 
-    static Vector2 s_banner_zoom_fx_gravity(0, FX32_CONST(0.046875));
+    static FxVec2 s_banner_zoom_fx_gravity(0, FX32_CONST(0.046875));
 
     for (i = 0; i < MG_BANNER_BURST_PARTICLES; i++) {
         spawn_pos.set_sum(&center, &ring_offset);
@@ -1881,49 +1881,49 @@ void MgBanner::setup_zoom_burst()
     }
 }
 
-void MgBanner::update_slide_from_right()
+void MinigameBanner::update_slide_from_right()
 {
     if (approach_linear2(m_x, m_target_x, MG_BANNER_SLIDE_X_SPEED))
         m_arrived = 1;
 }
 
-void MgBanner::setup_slide_from_right()
+void MinigameBanner::setup_slide_from_right()
 {
     m_x = MG_BANNER_OFFSCREEN_RIGHT;
 }
 
-void MgBanner::update_slide_from_left()
+void MinigameBanner::update_slide_from_left()
 {
     if (approach_linear2(m_x, m_target_x, MG_BANNER_SLIDE_X_SPEED))
         m_arrived = 1;
 }
 
-void MgBanner::setup_slide_from_left()
+void MinigameBanner::setup_slide_from_left()
 {
     m_x = MG_BANNER_OFFSCREEN_LEFT;
 }
 
-void MgBanner::update_slide_from_bottom()
+void MinigameBanner::update_slide_from_bottom()
 {
     approach_linear2(m_y, m_target_y, MG_BANNER_SLIDE_Y_SPEED);
 }
 
-void MgBanner::setup_slide_from_bottom()
+void MinigameBanner::setup_slide_from_bottom()
 {
     m_y = MG_BANNER_OFFSCREEN_BOTTOM;
 }
 
-void MgBanner::update_slide_from_top()
+void MinigameBanner::update_slide_from_top()
 {
     approach_linear2(m_y, m_target_y, MG_BANNER_SLIDE_Y_SPEED);
 }
 
-void MgBanner::setup_slide_from_top()
+void MinigameBanner::setup_slide_from_top()
 {
     m_y = MG_BANNER_OFFSCREEN_TOP;
 }
 
-MgBanner::MgBanner()
+MinigameBanner::MinigameBanner()
 {
     m_file_index = MG_BANNER_FILE_NUM;
 }
@@ -1934,12 +1934,12 @@ extern elem_fn __ptmf_null;
 
 namespace StaticInitExterns {
 extern "C" {
-MgBanner g_mg_banners[3];
+MinigameBanner g_mg_banners[3];
 }
 }
 
 extern "C" {
-OamAttr* s_mg_banner_sprites[MG_BANNER_FILE_NUM]
+OamEntry* s_mg_banner_sprites[MG_BANNER_FILE_NUM]
         = { s_mg_msg_retry_sprites_english,      s_mg_msg_give_up_sprites,
             s_mg_msg_quit_sprites_english,       s_mg_msg_level_clear_sprites_english,
             s_mg_msg_goal_sprites_english,       s_mg_msg_hi_score_sprites_english,
@@ -1956,43 +1956,43 @@ OamAttr* s_mg_banner_sprites[MG_BANNER_FILE_NUM]
             s_mg_msg_full_house_sprites_english, s_mg_msg_four_card_sprites_english,
             s_mg_msg_five_card_sprites_english };
 elem_fn s_banner_setup_table[13] = { __ptmf_null,
-                                     &MgBanner::setup_slide_from_top,
-                                     &MgBanner::setup_slide_from_bottom,
-                                     &MgBanner::setup_slide_from_left,
-                                     &MgBanner::setup_slide_from_right,
-                                     &MgBanner::setup_zoom_burst,
-                                     &MgBanner::setup_pop_spin,
-                                     &MgBanner::setup_zoom,
-                                     &MgBanner::setup_zoom_burst,
-                                     &MgBanner::setup_pop_spin,
-                                     &MgBanner::setup_fall,
-                                     &MgBanner::setup_drop,
-                                     &MgBanner::setup_none };
+                                     &MinigameBanner::setup_slide_from_top,
+                                     &MinigameBanner::setup_slide_from_bottom,
+                                     &MinigameBanner::setup_slide_from_left,
+                                     &MinigameBanner::setup_slide_from_right,
+                                     &MinigameBanner::setup_zoom_burst,
+                                     &MinigameBanner::setup_pop_spin,
+                                     &MinigameBanner::setup_zoom,
+                                     &MinigameBanner::setup_zoom_burst,
+                                     &MinigameBanner::setup_pop_spin,
+                                     &MinigameBanner::setup_fall,
+                                     &MinigameBanner::setup_drop,
+                                     &MinigameBanner::setup_none };
 elem_fn s_banner_update_table[13] = { __ptmf_null,
-                                      &MgBanner::update_slide_from_top,
-                                      &MgBanner::update_slide_from_bottom,
-                                      &MgBanner::update_slide_from_left,
-                                      &MgBanner::update_slide_from_right,
-                                      &MgBanner::update_zoom,
-                                      &MgBanner::update_pop_spin,
-                                      &MgBanner::update_zoom,
-                                      &MgBanner::update_zoom,
-                                      &MgBanner::update_pop_spin,
-                                      &MgBanner::update_fall,
-                                      &MgBanner::update_drop,
+                                      &MinigameBanner::update_slide_from_top,
+                                      &MinigameBanner::update_slide_from_bottom,
+                                      &MinigameBanner::update_slide_from_left,
+                                      &MinigameBanner::update_slide_from_right,
+                                      &MinigameBanner::update_zoom,
+                                      &MinigameBanner::update_pop_spin,
+                                      &MinigameBanner::update_zoom,
+                                      &MinigameBanner::update_zoom,
+                                      &MinigameBanner::update_pop_spin,
+                                      &MinigameBanner::update_fall,
+                                      &MinigameBanner::update_drop,
                                       __ptmf_null };
 elem_fn s_banner_draw_table[13] = { __ptmf_null,
                                     __ptmf_null,
                                     __ptmf_null,
                                     __ptmf_null,
                                     __ptmf_null,
-                                    &MgBanner::draw_zoom_b,
-                                    &MgBanner::draw_pop_spin_b,
-                                    &MgBanner::draw_zoom_b,
-                                    &MgBanner::draw_zoom_a,
-                                    &MgBanner::draw_pop_spin_a,
-                                    &MgBanner::draw_squeeze,
+                                    &MinigameBanner::draw_zoom_b,
+                                    &MinigameBanner::draw_pop_spin_b,
+                                    &MinigameBanner::draw_zoom_b,
+                                    &MinigameBanner::draw_zoom_a,
+                                    &MinigameBanner::draw_pop_spin_a,
+                                    &MinigameBanner::draw_squeeze,
                                     __ptmf_null,
-                                    &MgBanner::draw_level_number };
+                                    &MinigameBanner::draw_level_number };
 void* s_mg_banner_files[MG_BANNER_FILE_NUM];
 }

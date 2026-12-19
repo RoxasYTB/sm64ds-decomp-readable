@@ -23,14 +23,14 @@ enum DAObjC1HikariActorId {
     ACTOR_PLAYER = 191,
 };
 
-extern ModelFile g_c1_hikari_model_file;
+extern ModelFileRef g_c1_hikari_model_file;
 
 extern "C" {
-extern int AngleDiff(int a, int b);
+extern int angle_delta(int a, int b);
 }
-extern unsigned char NumStars(void);
+extern unsigned char count_stars(void);
 
-namespace Sound {
+namespace Audio {
 int play_small_secret_sound(dActor_c* actor, u16* counter);
 }
 
@@ -42,7 +42,7 @@ daObjC1Hikari_c* da_obj_c1_hikari_c_class_init()
 int daObjC1Hikari_c::init_resources()
 {
     dExtSimpleModel_c::load_file(g_c1_hikari_model_file);
-    if (NumStars() < OBJ_C1_HIKARI_MIN_STARS)
+    if (count_stars() < OBJ_C1_HIKARI_MIN_STARS)
         return 0;
     if (g_save_block.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED)
         return 0;
@@ -66,15 +66,15 @@ static inline int is_player_actor(dActor_c* actor)
 
 int daObjC1Hikari_c::behavior()
 {
-    Vector3 v_in, v_mid;
-    Vector3 v_res;
-    Vector3 hv;
-    Vector3 v_in2, v_mid2;
-    Vector3 v_res2;
+    FxVec3 v_in, v_mid;
+    FxVec3 v_res;
+    FxVec3 hv;
+    FxVec3 v_in2, v_mid2;
+    FxVec3 v_res2;
 
     if (m_talk_player != 0) {
         daPly_c* p;
-        if (!Sound::play_small_secret_sound(this, m_sound_timers))
+        if (!Audio::play_small_secret_sound(this, m_sound_timers))
             return 1;
         p = m_talk_player;
 
@@ -91,14 +91,14 @@ int daObjC1Hikari_c::behavior()
         switch (p->get_talk_state()) {
             case PLAYER_TALK_STARTING:
                 if (approach_linear(p->m_angle.y, m_angle.y + DEG(180), DEG(11.25))) {
-                    Message::prepare_talk();
+                    DialogMessage::prepare_talk();
                     p->show_message(*this, OBJ_C1_HIKARI_MSG_BEHAVIOR, &v_res, 0, 0);
                 }
                 break;
             case PLAYER_TALK_ACTIVE:
                 break;
             default:
-                Message::end_talk();
+                DialogMessage::end_talk();
                 m_talk_player = 0;
                 break;
         }
@@ -107,9 +107,9 @@ int daObjC1Hikari_c::behavior()
             dActor_c* o = dActor_c::find_with_id(m_cylinder.other_owner);
             if (o) {
                 if (is_player_actor(o)) {
-                    Vector3* op = &o->m_pos;
+                    FxVec3* op = &o->m_pos;
                     hv = *op;
-                    if (AngleDiff(vec3_horz_angle(&m_pos, &hv), m_angle.y) < DEG(90)) {
+                    if (angle_delta(vec3_horz_angle(&m_pos, &hv), m_angle.y) < DEG(90)) {
                         daPly_c* player = static_cast<daPly_c*>(o);
                         if (player->m_surface_type == SURFACE_TYPE_LIGHT_BEAM) {
                             if (player->start_talk(*this, false)) {
@@ -137,7 +137,7 @@ int daObjC1Hikari_c::behavior()
     m_cylinder.pos.z = v_res2.z;
     m_cylinder.radius = FX32_CONST(240);
     m_cylinder.clear();
-    m_cylinder.Update();
+    m_cylinder.refresh_frame();
     return 1;
 }
 
@@ -161,7 +161,7 @@ void daObjC1Hikari_c::update_model_transform()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_c1_hikari_model_file(ASSET_C1_HIKARI_BMD);
+ModelFileRef g_c1_hikari_model_file(ASSET_C1_HIKARI_BMD);
 
 extern "C" SpawnInfo<daObjC1Hikari_c> g_profile_c1_hikari = {
     da_obj_c1_hikari_c_class_init, 37, 324, 0x00000003, 0x00000000, 0x007d0000, 0x00fa0000, 0x00000000

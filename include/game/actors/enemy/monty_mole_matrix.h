@@ -3,7 +3,7 @@
 
 #include "base_types.h"
 
-struct Ov080Mat {
+struct MontyMoleMatrix {
     u32 texAddr;
     u32 pltAddr;
     u32 dif_amb;

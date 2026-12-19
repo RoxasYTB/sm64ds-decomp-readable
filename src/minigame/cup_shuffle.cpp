@@ -99,11 +99,11 @@ struct IdxPair {
 typedef void (dScMgCup_c::*PMF)();
 
 struct AnimStep {
-    OamAttr* list;
+    OamEntry* list;
     int ticks;
 };
 
-struct OamAttr;
+struct OamEntry;
 #include "engine/render/sprite_oam.h"
 #include "engine/math/course_random.h"
 #include "nitro/gx/gx_background_control.h"
@@ -112,12 +112,12 @@ struct OamAttr;
 #include "audio/sound_ids.h"
 
 extern "C" {
-struct OamAttr;
+struct OamEntry;
 extern int s_cup_fx_scales[];
 extern unsigned char s_cup_fx_frame_sprites[];
-extern OamAttr* s_cup_fx_sprites[];
+extern OamEntry* s_cup_fx_sprites[];
 extern int
-oam_render8_d_s_mg_cup(int show_value, struct OamAttr* attr, int a, int b, int c, int d, int e, int f);
+oam_render8_d_s_mg_cup(int show_value, struct OamEntry* attr, int a, int b, int c, int d, int e, int f);
 extern int mg_render_sub_sprite_scaled(void* a0, int a1, int a2, int a3, int a4, int a5, unsigned short a6);
 extern RoundRow s_cup_round_table[];
 extern s16 s_cup_shuffle_speeds[];
@@ -130,10 +130,10 @@ struct CupShuffleOffset {
     s8 x, y;
 };
 extern CupShuffleOffset s_cup_shuffle_offsets[];
-void hud_render_sprite(OamAttr* a0, int a1, int a2, int a3, int a4);
+void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
 void mg_draw_stock_counter(int count, int as_icons);
 void mg_draw_score_tally(void* a, int b, int c, int d);
-OamAttr s_cup_select_hud_sprite[3] = {
+OamEntry s_cup_select_hud_sprite[3] = {
     { 0x00e8, 0x41e5, 0x35b6, 0x0000 },
     { 0x40f8, 0x41dd, 0x35fc, 0x0000 },
     { 0x4000, 0x81e1, 0x35d8, 0xffff },
@@ -146,23 +146,23 @@ extern int g_frame_step;
 extern unsigned int load_compressed_file_at(int, void*);
 extern void* load_file(int);
 }
-int cup_fx_find_free(CupFx* fx, int kind, int x, int y);
+int cup_fx_find_free(CupShuffleFx* fx, int kind, int x, int y);
 extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
-void cup_fx_move_for_cup(CupFx* fx, int cup, int dx, int dy);
-int cup_fx_spawn(CupFx* fx, int kind, int x, int y, signed char cup);
-void cup_fx_draw_for_cup(CupFx* fx, int cup);
-void cup_fx_update_all(CupFx* fx);
-void cup_fx_clear_all(CupFx* fx);
+void cup_fx_move_for_cup(CupShuffleFx* fx, int cup, int dx, int dy);
+int cup_fx_spawn(CupShuffleFx* fx, int kind, int x, int y, signed char cup);
+void cup_fx_draw_for_cup(CupShuffleFx* fx, int cup);
+void cup_fx_update_all(CupShuffleFx* fx);
+void cup_fx_clear_all(CupShuffleFx* fx);
 
 #pragma defer_codegen off
 
 dScMgCup_c::~dScMgCup_c()
 { }
 
-CupFx::~CupFx()
+CupShuffleFx::~CupShuffleFx()
 { }
 
-int cup_fx_find_free(CupFx* fx, int, int, int)
+int cup_fx_find_free(CupShuffleFx* fx, int, int, int)
 {
     int slot;
     for (slot = 0; slot < CUP_FX_POOL_SIZE; slot++) {
@@ -172,7 +172,7 @@ int cup_fx_find_free(CupFx* fx, int, int, int)
     return slot;
 }
 
-void cup_fx_move_for_cup(CupFx* fx, int cup, int dx, int dy)
+void cup_fx_move_for_cup(CupShuffleFx* fx, int cup, int dx, int dy)
 {
     int i;
     for (i = 0; i < CUP_FX_POOL_SIZE; i++) {
@@ -181,7 +181,7 @@ void cup_fx_move_for_cup(CupFx* fx, int cup, int dx, int dy)
     }
 }
 
-int cup_fx_spawn(CupFx* fx, int kind, int x, int y, signed char cup)
+int cup_fx_spawn(CupShuffleFx* fx, int kind, int x, int y, signed char cup)
 {
     int slot = cup_fx_find_free(fx, kind, x, y);
     if (slot >= 0 && slot < CUP_FX_POOL_SIZE) {
@@ -191,32 +191,32 @@ int cup_fx_spawn(CupFx* fx, int kind, int x, int y, signed char cup)
     return -1;
 }
 
-void cup_fx_draw_for_cup(CupFx* fx, int cup)
+void cup_fx_draw_for_cup(CupShuffleFx* fx, int cup)
 {
     int i;
     for (i = 0; i < CUP_FX_POOL_SIZE; i++) {
         if (fx[i].active != 0 && cup == fx[i].cup)
-            fx[i].Draw();
+            fx[i].draw_self();
     }
 }
 
-void cup_fx_update_all(CupFx* fx)
+void cup_fx_update_all(CupShuffleFx* fx)
 {
     int i;
     for (i = 0; i < CUP_FX_POOL_SIZE; i++) {
         if (fx[i].active)
-            fx[i].Update();
+            fx[i].refresh_frame();
     }
 }
 
-void cup_fx_clear_all(CupFx* fx)
+void cup_fx_clear_all(CupShuffleFx* fx)
 {
     int i;
     for (i = 0; i < CUP_FX_POOL_SIZE; i++)
         fx[i].active = 0;
 }
 
-void CupFx::move(int dx, int dy)
+void CupShuffleFx::move(int dx, int dy)
 {
     if (kind != 1)
         return;
@@ -224,7 +224,7 @@ void CupFx::move(int dx, int dy)
     y += dy;
 }
 
-void CupFx::Draw()
+void CupShuffleFx::draw_self()
 {
     int frame_index = frame + row * CUP_FX_FRAMES_PER_ROW;
     g_oam::render(
@@ -239,7 +239,7 @@ void CupFx::Draw()
     );
 }
 
-void CupFx::Update()
+void CupShuffleFx::refresh_frame()
 {
     x += vx;
     y += vy;
@@ -253,7 +253,7 @@ void CupFx::Update()
         active = 0;
 }
 
-void CupFx::init(int kind, int x, int y, s8 cup)
+void CupShuffleFx::init(int kind, int x, int y, s8 cup)
 {
     if (kind == CUPFX_KIND_SPARKLE) {
         this->kind = 0;
@@ -291,10 +291,10 @@ void dScMgCup_c::play_anim_sound(int anim, int frame, int cup)
         return;
     if (frame != 4)
         return;
-    Sound::play_bank2_2_d(NCS_SE_MGS_GOTORI);
+    Audio::play_bank2_2_d(NCS_SE_MGS_GOTORI);
 }
 
-void dScMgCup_c::draw_oam_list(OamAttr* list, int x, int y, int scale, int cup_content)
+void dScMgCup_c::draw_oam_list(OamEntry* list, int x, int y, int scale, int cup_content)
 {
     GXOamAttr* entry;
     int content;
@@ -376,7 +376,7 @@ void dScMgCup_c::setup_swap()
         m_fake_out = 0;
 }
 
-void dScMgCup_c::StateIdle()
+void dScMgCup_c::run_idle()
 { }
 
 void dScMgCup_c::state_finish()
@@ -401,7 +401,7 @@ void dScMgCup_c::state_finish()
     }
 }
 
-void dScMgCup_c::StateResult()
+void dScMgCup_c::run_result()
 {
     int score;
     int i;
@@ -443,7 +443,7 @@ void dScMgCup_c::state_select()
     int cup;
     unsigned char touch_x;
     unsigned char touch_y;
-    TouchInfo* touch;
+    TouchSample* touch;
 
     if (g_touch_info[player_slot].held != 0 && g_touch_info[player_slot].edge != 0)
         touch_pressed = 1;
@@ -482,7 +482,7 @@ void dScMgCup_c::state_select()
             m_model.m_touch_x = locked_touch_x;
             m_model.m_touch_y = locked_touch_y;
         }
-        Sound::play_bank2_2_d(NCS_SE_MGS_SITAHIT);
+        Audio::play_bank2_2_d(NCS_SE_MGS_SITAHIT);
         return;
     }
 }
@@ -842,7 +842,7 @@ s32 dScMgCup_c::render()
 
     mg_draw_stock_counter(m_credits, 1);
     draw_score_tally(CUP_TALLY_X, CUP_TALLY_Y, 1);
-    m_model.Draw();
+    m_model.draw_self();
     return 1;
 }
 
@@ -863,7 +863,7 @@ s32 dScMgCup_c::behavior()
         }
     }
     cup_fx_update_all(m_fx);
-    m_model.Update();
+    m_model.refresh_frame();
     return 1;
 }
 
@@ -941,88 +941,88 @@ void* d_sc_mg_cup_c_class_init()
     return new dScMgCup_c;
 }
 
-CupFx::CupFx()
+CupShuffleFx::CupShuffleFx()
 { }
 
 PMF s_cup_state_table[8] = {
     &dScMgCup_c::state_setup,   &dScMgCup_c::state_prepare_shuffle,
     &dScMgCup_c::state_shuffle, &dScMgCup_c::state_wait_for_input,
-    &dScMgCup_c::state_select,  &dScMgCup_c::StateResult,
-    &dScMgCup_c::state_finish,  &dScMgCup_c::StateIdle,
+    &dScMgCup_c::state_select,  &dScMgCup_c::run_result,
+    &dScMgCup_c::state_finish,  &dScMgCup_c::run_idle,
 };
 
 extern "C" {
-OamAttr s_cup_frame_sprite0[2] = {
+OamEntry s_cup_frame_sprite0[2] = {
     { 0x00c6, 0xc1d9, 0x0500, 0x0000 },
     { 0x00e9, 0x8000, 0x251c, 0xffff },
 };
-OamAttr s_cup_frame_sprite1[2] = {
+OamEntry s_cup_frame_sprite1[2] = {
     { 0x00dc, 0xc1d4, 0x0400, 0x0000 },
     { 0x00fe, 0x81f7, 0x251c, 0xffff },
 };
-OamAttr s_cup_frame_sprite2[2] = {
+OamEntry s_cup_frame_sprite2[2] = {
     { 0x00cc, 0xc1d1, 0x0410, 0x0000 },
     { 0x00ef, 0x81fe, 0x251c, 0xffff },
 };
-OamAttr s_cup_frame_sprite3[4] = {
+OamEntry s_cup_frame_sprite3[4] = {
     { 0x4002, 0x41dd, 0x35dc, 0x0000 },
     { 0x40f2, 0x81df, 0x359c, 0x0000 },
     { 0x00cc, 0xc1d1, 0x0410, 0x0000 },
     { 0x00ef, 0x81fe, 0x251c, 0xffff },
 };
-OamAttr s_cup_frame_sprite4[4] = {
+OamEntry s_cup_frame_sprite4[4] = {
     { 0x00f0, 0x81e0, 0x3598, 0x0000 },
     { 0x00e6, 0x41e8, 0x3536, 0x0000 },
     { 0x00c6, 0xc1d9, 0x0500, 0x0000 },
     { 0x00e9, 0x8000, 0x251c, 0xffff },
 };
-OamAttr s_cup_frame_sprite5[5] = {
+OamEntry s_cup_frame_sprite5[5] = {
     { 0x00d4, 0x81e3, 0x0510, 0x0000 }, { 0x80d4, 0x8003, 0x0514, 0x0000 },
     { 0x40f4, 0x81e3, 0x0590, 0x0000 }, { 0x00f4, 0x4003, 0x0594, 0x0000 },
     { 0x00ea, 0x8000, 0x251c, 0xffff },
 };
-OamAttr s_cup_frame_sprite6[8] = {
+OamEntry s_cup_frame_sprite6[8] = {
     { 0x00e8, 0x41e5, 0x35b6, 0x0000 }, { 0x40f8, 0x41dd, 0x35fc, 0x0000 },
     { 0x4000, 0x81e1, 0x35d8, 0x0000 }, { 0x00d4, 0x81e3, 0x0510, 0x0000 },
     { 0x80d4, 0x8003, 0x0514, 0x0000 }, { 0x40f4, 0x81e3, 0x0590, 0x0000 },
     { 0x00f4, 0x4003, 0x0594, 0x0000 }, { 0x00ea, 0x8000, 0x251c, 0xffff },
 };
-OamAttr s_cup_frame_sprite7[9] = {
+OamEntry s_cup_frame_sprite7[9] = {
     { 0x00fb, 0x41e5, 0x35d0, 0x0000 }, { 0x00e4, 0x81de, 0x3488, 0x0000 },
     { 0x00d4, 0x81e3, 0x0510, 0x0000 }, { 0x80d4, 0x8003, 0x0514, 0x0000 },
     { 0x40f4, 0x81e3, 0x0590, 0x0000 }, { 0x00f4, 0x4003, 0x0594, 0x0000 },
     { 0x00ea, 0x8000, 0x251c, 0x0000 }, { 0x40fc, 0x41e7, 0x2518, 0x0000 },
     { 0x4004, 0x41e3, 0x24fc, 0xffff },
 };
-OamAttr s_cup_frame_sprite8[9] = {
+OamEntry s_cup_frame_sprite8[9] = {
     { 0x40f5, 0x81dd, 0x3558, 0x0000 }, { 0x00dc, 0x81dd, 0x3488, 0x0000 },
     { 0x00d4, 0x81e3, 0x0510, 0x0000 }, { 0x80d4, 0x8003, 0x0514, 0x0000 },
     { 0x40f4, 0x81e3, 0x0590, 0x0000 }, { 0x00f4, 0x4003, 0x0594, 0x0000 },
     { 0x00ea, 0x8000, 0x251c, 0x0000 }, { 0x40f9, 0x41e9, 0x2518, 0x0000 },
     { 0x4001, 0x41e5, 0x24fc, 0xffff },
 };
-OamAttr s_cup_frame_sprite9[9] = {
+OamEntry s_cup_frame_sprite9[9] = {
     { 0x40ef, 0x81de, 0x348c, 0x0000 }, { 0x00d7, 0x81dd, 0x3488, 0x0000 },
     { 0x00d4, 0x81e3, 0x0510, 0x0000 }, { 0x80d4, 0x8003, 0x0514, 0x0000 },
     { 0x40f4, 0x81e3, 0x0590, 0x0000 }, { 0x00f4, 0x4003, 0x0594, 0x0000 },
     { 0x00ea, 0x8000, 0x251c, 0x0000 }, { 0x40f9, 0x41e8, 0x2518, 0x0000 },
     { 0x4001, 0x41e2, 0x2538, 0xffff },
 };
-OamAttr s_cup_frame_sprite10[9] = {
+OamEntry s_cup_frame_sprite10[9] = {
     { 0x40ed, 0x81dc, 0x34cc, 0x0000 }, { 0x00d3, 0x81dd, 0x3488, 0x0000 },
     { 0x00d4, 0x81e3, 0x0510, 0x0000 }, { 0x80d4, 0x8003, 0x0514, 0x0000 },
     { 0x40f4, 0x81e3, 0x0590, 0x0000 }, { 0x00f4, 0x4003, 0x0594, 0x0000 },
     { 0x00ea, 0x8000, 0x251c, 0x0000 }, { 0x40f9, 0x41e6, 0x2518, 0x0000 },
     { 0x4001, 0x41e0, 0x2538, 0xffff },
 };
-OamAttr s_cup_frame_sprite11[10] = {
+OamEntry s_cup_frame_sprite11[10] = {
     { 0x00cc, 0x81df, 0x0508, 0x0000 }, { 0x80cc, 0x81ff, 0x050c, 0x0000 },
     { 0x80cc, 0x400f, 0x050e, 0x0000 }, { 0x40ec, 0x81df, 0x0588, 0x0000 },
     { 0x00ec, 0x41ff, 0x058c, 0x0000 }, { 0x80ec, 0x000f, 0x058e, 0x0000 },
     { 0x40fc, 0x41df, 0x05c8, 0x0000 }, { 0x40fc, 0x01ff, 0x05cc, 0x0000 },
     { 0x00fc, 0x000f, 0x05ce, 0x0000 }, { 0x00ea, 0x8001, 0x251c, 0xffff },
 };
-OamAttr s_cup_frame_sprite12[12] = {
+OamEntry s_cup_frame_sprite12[12] = {
     { 0x00f0, 0x81e0, 0x3598, 0x0000 }, { 0x00e6, 0x41e6, 0x3576, 0x0000 },
     { 0x00cc, 0x81df, 0x0508, 0x0000 }, { 0x80cc, 0x81ff, 0x050c, 0x0000 },
     { 0x80cc, 0x400f, 0x050e, 0x0000 }, { 0x40ec, 0x81df, 0x0588, 0x0000 },
@@ -1075,11 +1075,11 @@ AnimStep* s_cup_anim_table[7] = {
     s_cup_anim0, s_cup_anim1, s_cup_anim2, s_cup_anim3, s_cup_anim4, s_cup_anim5, s_cup_anim6,
 };
 
-OamAttr s_cup_fx_template0 = { 0x00f8, 0x41f8, 0x15d2, 0xffff };
-OamAttr s_cup_fx_template1 = { 0x00f8, 0x41f8, 0x15d4, 0xffff };
-OamAttr s_cup_fx_template2 = { 0x00fc, 0x01fc, 0x15f6, 0xffff };
-OamAttr s_cup_fx_template3 = { 0x00fc, 0x01fc, 0x15f7, 0xffff };
-OamAttr* s_cup_fx_sprites[4]
+OamEntry s_cup_fx_template0 = { 0x00f8, 0x41f8, 0x15d2, 0xffff };
+OamEntry s_cup_fx_template1 = { 0x00f8, 0x41f8, 0x15d4, 0xffff };
+OamEntry s_cup_fx_template2 = { 0x00fc, 0x01fc, 0x15f6, 0xffff };
+OamEntry s_cup_fx_template3 = { 0x00fc, 0x01fc, 0x15f7, 0xffff };
+OamEntry* s_cup_fx_sprites[4]
         = { &s_cup_fx_template0, &s_cup_fx_template1, &s_cup_fx_template2, &s_cup_fx_template3 };
 u8 s_cup_fx_frame_sprites[14] = { 3, 2, 1, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 2 };
 CupShuffleOffset s_cup_shuffle_offsets[CUP_NUM_SHUFFLE_OFFSETS]

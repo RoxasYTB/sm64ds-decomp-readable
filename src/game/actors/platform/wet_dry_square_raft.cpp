@@ -10,8 +10,8 @@ enum DAObjWcObj01AssetId {
 
 extern CLPSBlock s_obj_wc_obj01_clps;
 
-extern ModelFile g_wc_obj01_model_file;
-extern ClsnFile g_wc_obj01_collision_file;
+extern ModelFileRef g_wc_obj01_model_file;
+extern CollisionFileRef g_wc_obj01_collision_file;
 
 DaObjFloatBoardCResources s_wc_obj01_resources = {
     &g_wc_obj01_model_file,
@@ -36,7 +36,7 @@ daObjWcObj01_c* da_obj_wc_obj01_c_class_init()
 
 int daObjWcObj01_c::init_resources()
 {
-    Vector3 start, end;
+    FxVec3 start, end;
     int water_y;
     int x, y, z;
 
@@ -59,7 +59,7 @@ int daObjWcObj01_c::init_resources()
             if (line.detect_clsn() == 0) {
                 m_pos.y = water_y;
             } else {
-                Vector3 hit = line.get_clsn_pos();
+                FxVec3 hit = line.get_clsn_pos();
                 m_pos.y = hit.y;
             }
         }
@@ -71,5 +71,5 @@ int daObjWcObj01_c::init_resources()
     return 0;
 }
 
-ModelFile g_wc_obj01_model_file(ASSET_WC_OBJ01_BMD);
-ClsnFile g_wc_obj01_collision_file(ASSET_WC_OBJ01_KCL);
+ModelFileRef g_wc_obj01_model_file(ASSET_WC_OBJ01_BMD);
+CollisionFileRef g_wc_obj01_collision_file(ASSET_WC_OBJ01_KCL);

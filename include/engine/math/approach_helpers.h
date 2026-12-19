@@ -9,7 +9,7 @@ bool approach_linear(short&, short, short);
 int approach_linear2(unsigned char&, int, int);
 int approach_linear2(short&, short, short);
 
-struct Vector3;
-int approach_linear(Vector3&, const Vector3&, int);
+struct FxVec3;
+int approach_linear(FxVec3&, const FxVec3&, int);
 
 #endif

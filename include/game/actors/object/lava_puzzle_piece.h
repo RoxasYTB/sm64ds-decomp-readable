@@ -45,7 +45,7 @@ struct daObjFl_Puzzle_c : dBgActor_c {
     void state_init();
     void shake_then_slide(int dx, int dz, int slide_ticks);
     void mark_touched_by_player(dActor_c*);
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
     void advance_step_script();
     void update_clsn_matrix();
     void update_model_matrix();

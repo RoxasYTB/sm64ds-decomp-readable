@@ -138,13 +138,13 @@ extern "C" {
 extern int g_level_min_y;
 extern u8 g_game_mode;
 
-extern AnimFile g_mario_cap_ed_w_cap_off_wait_animation_file, g_mario_cap_ed_l_cap_off_animation_file;
-extern AnimFile g_mario_cap_ed_l_cap_off_wait_animation_file, g_mario_cap_ed_m_kiss_to_pose_animation_file;
-extern AnimFile g_mario_cap_ed_w_cap_off_animation_file, g_mario_cap_ed_m_cap_off_animation_file;
-extern AnimFile g_mario_cap_puton_animation_file, g_mario_cap_puton_true_animation_file;
-extern AnimFile g_mario_cap_ed_m_cap_off_wait_animation_file, g_mario_cap_m_first_change_animation_file;
-extern AnimFile g_mario_cap_w_first_change_animation_file, g_mario_cap_ed_m_kiss_wait_animation_file;
-extern AnimFile g_mario_cap_l_first_change_animation_file;
+extern AnimationFileRef g_mario_cap_ed_w_cap_off_wait_animation_file, g_mario_cap_ed_l_cap_off_animation_file;
+extern AnimationFileRef g_mario_cap_ed_l_cap_off_wait_animation_file, g_mario_cap_ed_m_kiss_to_pose_animation_file;
+extern AnimationFileRef g_mario_cap_ed_w_cap_off_animation_file, g_mario_cap_ed_m_cap_off_animation_file;
+extern AnimationFileRef g_mario_cap_puton_animation_file, g_mario_cap_puton_true_animation_file;
+extern AnimationFileRef g_mario_cap_ed_m_cap_off_wait_animation_file, g_mario_cap_m_first_change_animation_file;
+extern AnimationFileRef g_mario_cap_w_first_change_animation_file, g_mario_cap_ed_m_kiss_wait_animation_file;
+extern AnimationFileRef g_mario_cap_l_first_change_animation_file;
 
 extern McapStateRec s_mario_cap_touch_wait_state, s_mario_cap_fall_state;
 extern McapStateRec s_mario_cap_timed_wait2_state, s_mario_cap_slide_state;
@@ -152,13 +152,13 @@ extern McapStateRec s_mario_cap_dormant_state, s_mario_cap_taken_state;
 extern McapStateRec s_mario_cap_wait_state, s_mario_cap_anim_state;
 extern McapStateRec s_mario_cap_timed_wait_state;
 
-extern SharedFilePtr* const s_mario_cap_first_change_animation_files[];
-extern SharedFilePtr* const s_mario_cap_model_files[];
-extern SharedFilePtr* const s_mario_cap_ending_cap_off_animation_files[];
-extern SharedFilePtr* const s_mario_cap_ending_cap_off_wait_animation_files[];
-extern ModelFile g_mario_cap_model_file;
-extern ModelFile g_luigi_cap_model_file;
-extern ModelFile g_wario_cap_model_file;
+extern SharedFileRef* const s_mario_cap_first_change_animation_files[];
+extern SharedFileRef* const s_mario_cap_model_files[];
+extern SharedFileRef* const s_mario_cap_ending_cap_off_animation_files[];
+extern SharedFileRef* const s_mario_cap_ending_cap_off_wait_animation_files[];
+extern ModelFileRef g_mario_cap_model_file;
+extern ModelFileRef g_luigi_cap_model_file;
+extern ModelFileRef g_wario_cap_model_file;
 }
 
 static inline int IsVsMode(void)
@@ -240,7 +240,7 @@ int daObjMarioCap_c::init_resources()
             break;
     }
 
-    SharedFilePtr* model_file = s_mario_cap_model_files[m_model_index];
+    SharedFileRef* model_file = s_mario_cap_model_files[m_model_index];
     if (m_anm_model.set_file(dExtSimpleModel_c::load_file(*model_file), 1, -1) == 0)
         return 0;
 
@@ -348,7 +348,7 @@ int daObjMarioCap_c::init_resources()
             v = 1;
         else
             v = 0;
-        m_cap_icon.Link(this, m_model_index & CAP_MODEL_INDEX_MASK, m_icon_kind, v);
+        m_cap_icon.attach_to(this, m_model_index & CAP_MODEL_INDEX_MASK, m_icon_kind, v);
     }
 
     param1 = get_param1() & OBJ_MARIO_CAP_PARAM1_PARAM_MASK;
@@ -421,7 +421,7 @@ int daObjMarioCap_c::behavior()
     }
 
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -506,8 +506,8 @@ void daObjMarioCap_c::on_turn_into_egg(daPly_c& player)
 
 void daObjMarioCap_c::update_matrix()
 {
-    Vector3 probe;
-    Vector3 v;
+    FxVec3 probe;
+    FxVec3 v;
     int m = m_type;
     if (m != TYPE_SLIDE_TIMED && m != TYPE_SLIDE_SPAWNED && m != TYPE_SLIDE_TOUCH_A
         && m != TYPE_SLIDE_TIMED_LONG && m != TYPE_VANISH_LUIGI_B && m != TYPE_METAL_WARIO_B
@@ -587,9 +587,9 @@ int daObjMarioCap_c::init_wait()
     return 1;
 }
 
-int daObjMarioCap_c::Wait()
+int daObjMarioCap_c::state_waiting()
 {
-    if (m_carry_matrix == 0 && !SaveData::has_player_lost_cap()) {
+    if (m_carry_matrix == 0 && !SaveImage::has_player_lost_cap()) {
         if (CAP_TIMER(this) == 0 && m_with_mesh_clsn.is_on_ground()) {
             if (dActor_c::spawn(ACTOR_MARIO_CAP, param1 | TYPE_SLIDE_SPAWNED, m_pos, 0, m_area_id, -1)) {
                 CAP_TIMER(this) = CAP_SPAWN_COOLDOWN_FRAMES;
@@ -605,7 +605,7 @@ int daObjMarioCap_c::Wait()
     }
     check_touch();
     if (g_level_min_y > m_pos.y) {
-        SaveData::player_lose_cap();
+        SaveImage::player_lose_cap();
         mark_for_destruction();
     }
     return 1;
@@ -661,7 +661,7 @@ int daObjMarioCap_c::init_fall()
     return 1;
 }
 
-int daObjMarioCap_c::Fall()
+int daObjMarioCap_c::state_falling()
 {
     if (m_vert_accel != 0) {
         update_pos(&md_cc_ac_c);
@@ -674,7 +674,7 @@ int daObjMarioCap_c::Fall()
         }
     }
     if (g_level_min_y > m_pos.y) {
-        SaveData::player_lose_cap();
+        SaveImage::player_lose_cap();
         mark_for_destruction();
     }
     return 1;
@@ -708,11 +708,11 @@ int daObjMarioCap_c::init_slide()
     return 1;
 }
 
-int daObjMarioCap_c::Slide()
+int daObjMarioCap_c::state_slide()
 {
-    struct Vector3 own_vel;
-    struct Vector3 slope_vel;
-    struct Vector3 out;
+    struct FxVec3 own_vel;
+    struct FxVec3 slope_vel;
+    struct FxVec3 out;
     int st;
     dBgPi* fr;
     int surface;
@@ -757,7 +757,7 @@ int daObjMarioCap_c::Slide()
     fr = m_with_mesh_clsn.get_floor_result();
     fr->surface.copy_normal_to(m_floor_normal);
     surface = fr->surface.clps.get_floor_class();
-    m_slope_angle = cstd::atan2(m_floor_normal.x, m_floor_normal.z);
+    m_slope_angle = CoreLib::atan2(m_floor_normal.x, m_floor_normal.z);
     slope_push = slope_get_slide_accel(surface);
     slope_get_slide_loss_factor(surface);
     spd = m_horz_speed;
@@ -774,7 +774,7 @@ int daObjMarioCap_c::Slide()
     slope_vel.z = FX_MUL(slope_push, co);
     vec3_mul_scalar_in_place(&slope_vel, vec3_horz_len(&m_floor_normal));
     vec3_add(&out, &own_vel, &slope_vel);
-    ang = cstd::atan2(out.x, out.z);
+    ang = CoreLib::atan2(out.x, out.z);
     m_horz_speed = vec3_horz_len(&out);
     if (m_horz_speed > FX32_CONST(15))
         m_horz_speed = FX32_CONST(15);
@@ -812,8 +812,8 @@ int daObjMarioCap_c::init_taken()
         daPly_c* p = m_player;
         if (p->m_character == PLAYER_CHAR_YOSHI) {
             if (m_model_index == p->param1) {
-                struct Vector3 v;
-                Sound::play_bank3(SFX1_UP, m_cam_space_pos);
+                struct FxVec3 v;
+                Audio::play_bank3(SFX1_UP, m_cam_space_pos);
                 give_lives(1);
                 v.x = m_pos.x;
                 v.y = m_pos.y;
@@ -967,7 +967,7 @@ int daObjMarioCap_c::init_anim()
     return 1;
 }
 
-int daObjMarioCap_c::Anim()
+int daObjMarioCap_c::state_animate()
 {
     short* sp;
     int* ip;
@@ -1037,7 +1037,7 @@ static inline int is_player_actor(dActor_c* actor)
 void daObjMarioCap_c::check_touch()
 {
     Vector316 v;
-    Vector3 normal;
+    FxVec3 normal;
     int state;
 
     if (m_with_mesh_clsn.is_on_wall() != 0) {
@@ -1085,7 +1085,7 @@ void daObjMarioCap_c::check_touch()
             return;
     }
 
-    if (SaveData::has_player_lost_cap() != 0) {
+    if (SaveImage::has_player_lost_cap() != 0) {
         enter_state(&s_mario_cap_taken_state);
         m_taken_step = 1;
         return;
@@ -1115,49 +1115,49 @@ void daObjMarioCap_c::check_touch()
     enter_state(&s_mario_cap_taken_state);
 }
 
-AnimFile g_mario_cap_puton_animation_file(ASSET_MARIO_CAP_PUTON_BCA);
-AnimFile g_mario_cap_puton_true_animation_file(ASSET_MARIO_CAP_PUTON_TRUE_BCA);
-AnimFile g_mario_cap_w_first_change_animation_file(ASSET_MARIO_CAP_W_FIRST_CHANGE_BCA);
-AnimFile g_mario_cap_l_first_change_animation_file(ASSET_MARIO_CAP_L_FIRST_CHANGE_BCA);
-AnimFile g_mario_cap_m_first_change_animation_file(ASSET_MARIO_CAP_M_FIRST_CHANGE_BCA);
-AnimFile g_mario_cap_ed_m_cap_off_animation_file(ASSET_MARIO_CAP_ED_M_CAP_OFF_BCA);
-AnimFile g_mario_cap_ed_l_cap_off_animation_file(ASSET_MARIO_CAP_ED_L_CAP_OFF_BCA);
-AnimFile g_mario_cap_ed_w_cap_off_animation_file(ASSET_MARIO_CAP_ED_W_CAP_OFF_BCA);
-AnimFile g_mario_cap_ed_m_cap_off_wait_animation_file(ASSET_MARIO_CAP_ED_M_CAP_OFF_WAIT_BCA);
-AnimFile g_mario_cap_ed_l_cap_off_wait_animation_file(ASSET_MARIO_CAP_ED_L_CAP_OFF_WAIT_BCA);
-AnimFile g_mario_cap_ed_w_cap_off_wait_animation_file(ASSET_MARIO_CAP_ED_W_CAP_OFF_WAIT_BCA);
-AnimFile g_mario_cap_ed_m_kiss_wait_animation_file(ASSET_MARIO_CAP_ED_M_KISS_WAIT_BCA);
-AnimFile g_mario_cap_ed_m_kiss_to_pose_animation_file(ASSET_MARIO_CAP_ED_M_KISS_TO_POSE_BCA);
+AnimationFileRef g_mario_cap_puton_animation_file(ASSET_MARIO_CAP_PUTON_BCA);
+AnimationFileRef g_mario_cap_puton_true_animation_file(ASSET_MARIO_CAP_PUTON_TRUE_BCA);
+AnimationFileRef g_mario_cap_w_first_change_animation_file(ASSET_MARIO_CAP_W_FIRST_CHANGE_BCA);
+AnimationFileRef g_mario_cap_l_first_change_animation_file(ASSET_MARIO_CAP_L_FIRST_CHANGE_BCA);
+AnimationFileRef g_mario_cap_m_first_change_animation_file(ASSET_MARIO_CAP_M_FIRST_CHANGE_BCA);
+AnimationFileRef g_mario_cap_ed_m_cap_off_animation_file(ASSET_MARIO_CAP_ED_M_CAP_OFF_BCA);
+AnimationFileRef g_mario_cap_ed_l_cap_off_animation_file(ASSET_MARIO_CAP_ED_L_CAP_OFF_BCA);
+AnimationFileRef g_mario_cap_ed_w_cap_off_animation_file(ASSET_MARIO_CAP_ED_W_CAP_OFF_BCA);
+AnimationFileRef g_mario_cap_ed_m_cap_off_wait_animation_file(ASSET_MARIO_CAP_ED_M_CAP_OFF_WAIT_BCA);
+AnimationFileRef g_mario_cap_ed_l_cap_off_wait_animation_file(ASSET_MARIO_CAP_ED_L_CAP_OFF_WAIT_BCA);
+AnimationFileRef g_mario_cap_ed_w_cap_off_wait_animation_file(ASSET_MARIO_CAP_ED_W_CAP_OFF_WAIT_BCA);
+AnimationFileRef g_mario_cap_ed_m_kiss_wait_animation_file(ASSET_MARIO_CAP_ED_M_KISS_WAIT_BCA);
+AnimationFileRef g_mario_cap_ed_m_kiss_to_pose_animation_file(ASSET_MARIO_CAP_ED_M_KISS_TO_POSE_BCA);
 
-McapStateRec s_mario_cap_wait_state = { &daObjMarioCap_c::init_wait, &daObjMarioCap_c::Wait };
+McapStateRec s_mario_cap_wait_state = { &daObjMarioCap_c::init_wait, &daObjMarioCap_c::state_waiting };
 McapStateRec s_mario_cap_timed_wait_state
         = { &daObjMarioCap_c::init_timed_wait, &daObjMarioCap_c::timed_wait };
 McapStateRec s_mario_cap_touch_wait_state
         = { &daObjMarioCap_c::init_touch_wait, &daObjMarioCap_c::touch_wait };
 McapStateRec s_mario_cap_timed_wait2_state
         = { &daObjMarioCap_c::init_timed_wait2, &daObjMarioCap_c::timed_wait2 };
-McapStateRec s_mario_cap_slide_state = { &daObjMarioCap_c::init_slide, &daObjMarioCap_c::Slide };
+McapStateRec s_mario_cap_slide_state = { &daObjMarioCap_c::init_slide, &daObjMarioCap_c::state_slide };
 McapStateRec s_mario_cap_taken_state = { &daObjMarioCap_c::init_taken, &daObjMarioCap_c::taken };
-McapStateRec s_mario_cap_anim_state = { &daObjMarioCap_c::init_anim, &daObjMarioCap_c::Anim };
-McapStateRec s_mario_cap_fall_state = { &daObjMarioCap_c::init_fall, &daObjMarioCap_c::Fall };
+McapStateRec s_mario_cap_anim_state = { &daObjMarioCap_c::init_anim, &daObjMarioCap_c::state_animate };
+McapStateRec s_mario_cap_fall_state = { &daObjMarioCap_c::init_fall, &daObjMarioCap_c::state_falling };
 McapStateRec s_mario_cap_dormant_state = { &daObjMarioCap_c::init_dormant, &daObjMarioCap_c::dormant };
 
-SharedFilePtr* const s_mario_cap_first_change_animation_files[3] = {
+SharedFileRef* const s_mario_cap_first_change_animation_files[3] = {
     &g_mario_cap_m_first_change_animation_file,
     &g_mario_cap_l_first_change_animation_file,
     &g_mario_cap_w_first_change_animation_file,
 };
-SharedFilePtr* const s_mario_cap_model_files[3] = {
+SharedFileRef* const s_mario_cap_model_files[3] = {
     &g_mario_cap_model_file,
     &g_luigi_cap_model_file,
     &g_wario_cap_model_file,
 };
-SharedFilePtr* const s_mario_cap_ending_cap_off_animation_files[3] = {
+SharedFileRef* const s_mario_cap_ending_cap_off_animation_files[3] = {
     &g_mario_cap_ed_m_cap_off_animation_file,
     &g_mario_cap_ed_l_cap_off_animation_file,
     &g_mario_cap_ed_w_cap_off_animation_file,
 };
-SharedFilePtr* const s_mario_cap_ending_cap_off_wait_animation_files[3] = {
+SharedFileRef* const s_mario_cap_ending_cap_off_wait_animation_files[3] = {
     &g_mario_cap_ed_m_cap_off_wait_animation_file,
     &g_mario_cap_ed_l_cap_off_wait_animation_file,
     &g_mario_cap_ed_w_cap_off_wait_animation_file,

@@ -14,7 +14,7 @@ struct daObjHatenaBlock_c : dBgActor_c {
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 
     s32 m_bounce_y_offs;
     s32 m_home_pos_y;
@@ -47,7 +47,7 @@ struct daObjHatenaBlock_c : dBgActor_c {
     void on_hit_from_underneath(dActor_c& other);
 
     int is_hit_blocked();
-    void spawn_coin_spray(Vector3* pos, int n, unsigned int speed, short base_angle);
+    void spawn_coin_spray(FxVec3* pos, int n, unsigned int speed, short base_angle);
     void spawn_prize_bob_omb();
     void spawn_prize_power_up_item();
     void spawn_prize_feather();
@@ -70,13 +70,13 @@ struct daObjHatenaBlock_c : dBgActor_c {
     void update_drop_shadow();
     void update_model_matrix();
 
-    enum State {
+    enum MachineState {
         STATE_IDLE = 0,
         STATE_BOUNCING = 1,
         STATE_POPPED = 2
     };
 
-    enum Content {
+    enum BlockContent {
         CONTENT_COINS = 0,
         CONTENT_STAR = 1,
         CONTENT_ONEUP = 2,

@@ -40,7 +40,7 @@ extern int g_session_unused_flag;
 extern u8 g_link_started;
 extern u8 g_sound_initialized;
 extern u8 g_linked_player_count;
-extern struct OamAttr* g_link_icon_oam_table[];
+extern struct OamEntry* g_link_icon_oam_table[];
 extern void (*g_session_state_handlers[])(void);
 
 extern void disable3_d_engines(void);
@@ -296,7 +296,7 @@ int session_is_handshake_done(void)
 void session_draw_link_icon(void)
 {
     if (g_session_state != SESSION_NONE) {
-        struct OamAttr* oam = g_link_icon_oam_table[link_get_signal_level()];
+        struct OamEntry* oam = g_link_icon_oam_table[link_get_signal_level()];
         g_oam::render(false, oam, SESSION_ICON_X, SESSION_ICON_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
     session_draw_stub();
@@ -320,7 +320,7 @@ extern "C" void session_end_on_error(void)
     turn_screens_back_on();
     if (g_link_started != 0 && g_sound_initialized != 0) {
         sound_play_bank2_2_d(NCS_SE_BTL_CONNECT_ERROR);
-        Sound::stop_loaded_music_layer1(4);
+        Audio::stop_loaded_music_layer1(4);
         sound_update();
     }
     link_run_frame();

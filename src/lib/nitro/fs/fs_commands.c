@@ -5,7 +5,7 @@
 #include "nitro/fs/fs_file_handle.h"
 #include "nitro/fs/fs_archives.h"
 
-extern int (*const fsi_default_command[])(FSFile* p_file);
+extern int (*const g_fs_default_commands[])(FSFile* p_file);
 
 void FSi_CutFromList(FSFile* elem);
 
@@ -59,7 +59,7 @@ int FSi_TranslateCommand(FSFile* p_file, int command)
     }
 
     if (ret == FS_RESULT_PROC_DEFAULT)
-        ret = fsi_default_command[command](p_file);
+        ret = g_fs_default_commands[command](p_file);
 
     if (ret == FS_RESULT_PROC_ASYNC) {
         int sync_mode = (p_file->stat & FS_FILE_STATUS_SYNC) ? 1 : 0;

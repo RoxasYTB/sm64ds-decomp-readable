@@ -14,13 +14,13 @@ struct DScMgTrampolineDoorMark {
     void init();
     void hide();
     void show(int side);
-    void Update();
+    void refresh_frame();
     void render(int scroll_y);
 };
 typedef char DScMgTrampolineDoorMarkSizeMustBe0xc[sizeof(DScMgTrampolineDoorMark) == 0xc ? 1 : -1];
 
 struct dScMgTrampoline_c : dScMgD3DBase_c {
-    typedef void (dScMgTrampoline_c::*State)();
+    typedef void (dScMgTrampoline_c::*MachineState)();
 
     dScMgTrampoline_c()
     {
@@ -44,8 +44,8 @@ struct dScMgTrampoline_c : dScMgD3DBase_c {
     void state_done();
     void state_wait_exit();
     void state_results();
-    void StatePlay();
-    void StateIntro();
+    void run_play();
+    void run_intro();
 
     void begin_results();
     void begin_play();
@@ -58,10 +58,10 @@ struct dScMgTrampoline_c : dScMgD3DBase_c {
     s16 get_door_side();
     void set_door_side(short v);
 
-    State m_state;
+    MachineState m_state;
     dMgTrmpln3DMario_c m_marios[4];
-    TrmpLine m_lines[3];
-    TrmpScorePopup m_score_popups[5];
+    TrampolineLine m_lines[3];
+    TrampolineScorePopup m_score_popups[5];
     DScMgTrampolineDoorMark m_door_mark;
     int m_timer;
     s32 m_scroll_y;
@@ -84,7 +84,7 @@ struct dScMgTrampoline_c : dScMgD3DBase_c {
     u8 pad_5dc6[0x2];
 };
 
-typedef char DScMgTrampolineCStateSizeMustBe0x8[sizeof(dScMgTrampoline_c::State) == 0x8 ? 1 : -1];
+typedef char DScMgTrampolineCStateSizeMustBe0x8[sizeof(dScMgTrampoline_c::MachineState) == 0x8 ? 1 : -1];
 typedef char DScMgTrampolineCSizeMustBe0x5dc8[sizeof(dScMgTrampoline_c) == 0x5dc8 ? 1 : -1];
 
 #endif

@@ -2,10 +2,10 @@
 #include "menu/core/menu_memory.h"
 #include "menu/util/menu_math.h"
 
-Ov007VecTween* vec_tween_create(VecFx32* out)
+MenuVecTween* vec_tween_create(VecFx32* out)
 {
-    Ov007VecTween* vec_tween = (Ov007VecTween*)menu_mem_alloc_clear(0, sizeof(Ov007VecTween));
+    MenuVecTween* vec_tween = (MenuVecTween*)menu_mem_alloc_clear(0, sizeof(MenuVecTween));
     vec_tween->out = out;
-    tween_reset((Ov007Tween*)vec_tween);
+    tween_reset((MenuTween*)vec_tween);
     return vec_tween;
 }

@@ -1,5 +1,5 @@
 #include "engine/math/vector3.h"
-void vec3_asr(Vector3* d, Vector3* s, int sh)
+void vec3_asr(FxVec3* d, FxVec3* s, int sh)
 {
     int a = s->x;
     int b = s->y;

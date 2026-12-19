@@ -7,9 +7,9 @@
 #ifdef __cplusplus
 
 struct daObjKurumajiku_c : dBgActor_c {
-    struct Resources {
-        SharedFilePtr* model;
-        SharedFilePtr* collision;
+    struct ResourceSet {
+        SharedFileRef* model;
+        SharedFileRef* collision;
         CLPSBlock* clps;
     };
 
@@ -25,8 +25,8 @@ struct daObjKurumajiku_c : dBgActor_c {
     virtual s32 cleanup_resources() = 0;
 
     int update_model_transform();
-    int cleanup_resources_from(Resources*);
-    int init_resources_from(Resources*, unsigned int);
+    int cleanup_resources_from(ResourceSet*);
+    int init_resources_from(ResourceSet*, unsigned int);
 };
 
 typedef char DaObjKurumajikuCSizeMustBe0x330[sizeof(daObjKurumajiku_c) == 0x330 ? 1 : -1];

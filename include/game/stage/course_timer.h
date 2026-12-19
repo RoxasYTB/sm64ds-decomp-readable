@@ -2,11 +2,11 @@
 #define TIMER_H
 #include "base_types.h"
 
-struct Timer {
+struct CourseTimer {
     s64 m_time;
     u8 m_is_running;
 #ifdef __cplusplus
-    Timer();
+    CourseTimer();
     s64 get_time();
     void reset_timer();
     void start_timer();

@@ -20,11 +20,11 @@
 
 struct BMDFile;
 
-extern ModelFile g_yurei_mucho_ball_model_file;
+extern ModelFileRef g_yurei_mucho_ball_model_file;
 
-extern daPropeller_Heyho_Fire_c::State s_propeller_heyho_fire_state;
+extern daPropeller_Heyho_Fire_c::MachineState s_propeller_heyho_fire_state;
 
-void play_bank3_sound_at_position(unsigned int a, const Vector3* v);
+void play_bank3_sound_at_position(unsigned int a, const FxVec3* v);
 
 daPropeller_Heyho_Fire_c::~daPropeller_Heyho_Fire_c()
 { }
@@ -35,7 +35,7 @@ void daPropeller_Heyho_Fire_c::check_player_hit()
     daPly_c* player;
     int isPlayer;
     int flags;
-    Vector3 v;
+    FxVec3 v;
 
     if (md_cc_ac_c.other_owner == 0) {
         return;
@@ -54,7 +54,7 @@ void daPropeller_Heyho_Fire_c::check_player_hit()
     }
     if (player->m_is_metal != 0) {
         m_deflected = 1;
-        Sound::Play(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_REBOUND, m_cam_space_pos);
+        Audio::Play(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_REBOUND, m_cam_space_pos);
         m_prev_angle.y -= DEG(180);
         m_speed.x = 0;
         m_speed.y = FX32_CONST(30);
@@ -94,10 +94,10 @@ int daPropeller_Heyho_Fire_c::init_state0()
     return 1;
 }
 
-int daPropeller_Heyho_Fire_c::set_state(State* state)
+int daPropeller_Heyho_Fire_c::set_state(MachineState* state)
 {
     m_current_state = state;
-    State* s = m_current_state;
+    MachineState* s = m_current_state;
     if (s->m_init == 0)
         return 1;
     return (this->*(s->m_init))();
@@ -105,7 +105,7 @@ int daPropeller_Heyho_Fire_c::set_state(State* state)
 
 void daPropeller_Heyho_Fire_c::update_model_matrix()
 {
-    Vector3 v;
+    FxVec3 v;
     vec3_asr(&v, &m_pos, PROPELLER_HEYHO_FIRE_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -130,7 +130,7 @@ int daPropeller_Heyho_Fire_c::render()
 int daPropeller_Heyho_Fire_c::behavior()
 {
     dec_if_above0_short(&m_state_timer);
-    State* h = m_current_state;
+    MachineState* h = m_current_state;
     if (h->m_main != 0) {
         (this->*(h->m_main))();
     }
@@ -150,7 +150,7 @@ int daPropeller_Heyho_Fire_c::behavior()
     m_angle.y = m_prev_angle.y;
     update_model_matrix();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -175,7 +175,7 @@ daPropeller_Heyho_Fire_c* da_propeller_heyho_fire_c_class_init(void)
     return new daPropeller_Heyho_Fire_c;
 }
 
-daPropeller_Heyho_Fire_c::State s_propeller_heyho_fire_state = {
+daPropeller_Heyho_Fire_c::MachineState s_propeller_heyho_fire_state = {
     &daPropeller_Heyho_Fire_c::init_state0,
     &daPropeller_Heyho_Fire_c::state0,
 };

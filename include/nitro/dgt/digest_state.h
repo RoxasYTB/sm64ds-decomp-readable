@@ -17,7 +17,7 @@
 #define SHA1_H4              0xc3d2e1f0
 #define SHA1_STATE_ERROR     3
 
-typedef struct SHA1Context {
+typedef struct Sha1Context {
     u32 Intermediate_Hash[SHA1_NUM_WORDS];
     u32 Length_Low;
     u32 Length_High;
@@ -25,6 +25,6 @@ typedef struct SHA1Context {
     u8 Message_Block[SHA1_BLOCK_SIZE];
     int Computed;
     int Corrupted;
-} SHA1Context;
+} Sha1Context;
 
 #endif

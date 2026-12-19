@@ -47,7 +47,7 @@ int message_window_is_shown(void);
 void* menu_text_get_main_screen(void);
 void* menu_text_get_source_screen(void);
 void* menu_text_get_sub_screen(void);
-void menu_text_draw_record_board(int slot, Ov007Settings* settings, int alt);
+void menu_text_draw_record_board(int slot, MenuSettings* settings, int alt);
 void menu_text_scroll_record_board(int n);
 void message_window_close(void);
 void message_window_open(int kind);

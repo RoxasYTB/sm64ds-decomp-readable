@@ -7,8 +7,8 @@
 #include "engine/math/matrix_types.h"
 
 struct dExtCommonModel_c : dExtModel_c {
-    ModelComponents* data;
-    Matrix4x3 mat4x3;
+    ModelParts* data;
+    Mat4x3 mat4x3;
 
     dExtCommonModel_c();
 

@@ -11,57 +11,57 @@ enum {
 };
 
 extern u16 s_vs_cross_minimap_tiles[1];
-extern ObjTable s_vs_cross_area0_obj_table;
-extern ObjTable s_vs_cross_obj_table;
-extern Area s_vs_cross_areas[1];
-extern struct PathDef s_vs_cross_paths[2];
-extern PathNode s_vs_cross_path_nodes[4];
-extern LevelRec s_vs_cross_level_info;
-extern ObjSubTable s_vs_cross_obj_sub_tables[5];
-extern ObjSubTable s_vs_cross_area0_obj_sub_tables[5];
-extern StandardEntry s_vs_cross_area0_objects[3];
-extern ViewEntry s_vs_cross_views[4];
-extern StandardEntry s_vs_cross_entrances[4];
+extern CourseObjectList s_vs_cross_area0_obj_table;
+extern CourseObjectList s_vs_cross_obj_table;
+extern CourseArea s_vs_cross_areas[1];
+extern struct PathInfo s_vs_cross_paths[2];
+extern PathPoint s_vs_cross_path_nodes[4];
+extern CourseRecord s_vs_cross_level_info;
+extern CourseObjectSubList s_vs_cross_obj_sub_tables[5];
+extern CourseObjectSubList s_vs_cross_area0_obj_sub_tables[5];
+extern CourseObject s_vs_cross_area0_objects[3];
+extern CourseViewEntry s_vs_cross_views[4];
+extern CourseObject s_vs_cross_entrances[4];
 extern CLPSBlock96 s_vs_cross_clps;
-extern StandardEntry s_vs_cross_area0_star2_objects[8];
-extern SimpleEntry s_vs_cross_area0_star2_simple_objects[18];
-extern SimpleEntry s_vs_cross_area0_star1_simple_objects[29];
-extern StandardEntry s_vs_cross_area0_star1_objects[46];
+extern CourseObject s_vs_cross_area0_star2_objects[8];
+extern CourseSimpleObject s_vs_cross_area0_star2_simple_objects[18];
+extern CourseSimpleObject s_vs_cross_area0_star1_simple_objects[29];
+extern CourseObject s_vs_cross_area0_star1_objects[46];
 
 u16 s_vs_cross_minimap_tiles[1] = { 0x9401 };
 
-ObjTable s_vs_cross_obj_table = { 0x0005, { 0x00, 0x00 }, &s_vs_cross_obj_sub_tables[0] };
+CourseObjectList s_vs_cross_obj_table = { 0x0005, { 0x00, 0x00 }, &s_vs_cross_obj_sub_tables[0] };
 
-ObjTable s_vs_cross_area0_obj_table = { 0x0005, { 0x00, 0x00 }, &s_vs_cross_area0_obj_sub_tables[0] };
+CourseObjectList s_vs_cross_area0_obj_table = { 0x0005, { 0x00, 0x00 }, &s_vs_cross_area0_obj_sub_tables[0] };
 
-struct PathDef s_vs_cross_paths[2] = {
+struct PathInfo s_vs_cross_paths[2] = {
     { 0x0000, 0x02, 0xff, 0xff, 0x7f },
     { 0x0002, 0x02, 0xff, 0xff, 0x7f },
 };
 
-Area s_vs_cross_areas[1]
-        = { { (struct ObjTable*)&s_vs_cross_area0_obj_table, 0, 0x00, { 0x00, 0x9a, 0x10 } } };
+CourseArea s_vs_cross_areas[1]
+        = { { (struct CourseObjectList*)&s_vs_cross_area0_obj_table, 0, 0x00, { 0x00, 0x9a, 0x10 } } };
 
-PathNode s_vs_cross_path_nodes[4] = {
+PathPoint s_vs_cross_path_nodes[4] = {
     { (s16)0xf4de, 0x0000, 0x03e8 },
     { 0x0960, 0x0000, 0x03e8 },
     { 0x03e8, 0x0000, 0x0b22 },
     { 0x03e8, 0x0000, (s16)0xf6a0 },
 };
 
-LevelRec s_vs_cross_level_info = { (struct CLPSBlock*)&s_vs_cross_clps,
-                                   (struct ObjTable*)&s_vs_cross_obj_table,
+CourseRecord s_vs_cross_level_info = { (struct CLPSBlock*)&s_vs_cross_clps,
+                                   (struct CourseObjectList*)&s_vs_cross_obj_table,
                                    FILE_VS_CROSS_ALL_BMD,
                                    FILE_VS_CROSS_KCL,
                                    FILE_VS_CROSS_ICG_BIN,
                                    FILE_VS_CROSS_ICL_BIN,
-                                   (struct Area*)&s_vs_cross_areas[0],
+                                   (struct CourseArea*)&s_vs_cross_areas[0],
                                    0x01,
                                    0x00,
                                    0x0320,
                                    0x0000001f };
 
-ObjSubTable s_vs_cross_obj_sub_tables[5] = {
+CourseObjectSubList s_vs_cross_obj_sub_tables[5] = {
     { LVL_OBJ_PATH_NODE, 4, { 0, 0 }, &s_vs_cross_path_nodes[0] },
     { LVL_OBJ_PATH, 2, { 0, 0 }, &s_vs_cross_paths[0] },
     { LVL_OBJ_VIEW, 4, { 0, 0 }, &s_vs_cross_views[0] },
@@ -69,7 +69,7 @@ ObjSubTable s_vs_cross_obj_sub_tables[5] = {
     { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_vs_cross_entrances[0] },
 };
 
-ObjSubTable s_vs_cross_area0_obj_sub_tables[5] = {
+CourseObjectSubList s_vs_cross_area0_obj_sub_tables[5] = {
     { LVL_OBJ_STANDARD, 3, { 0, 0 }, &s_vs_cross_area0_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 46, { 0, 0 }, &s_vs_cross_area0_star1_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 29, { 0, 0 }, &s_vs_cross_area0_star1_simple_objects[0] },
@@ -77,20 +77,20 @@ ObjSubTable s_vs_cross_area0_obj_sub_tables[5] = {
     { LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 18, { 0, 0 }, &s_vs_cross_area0_star2_simple_objects[0] },
 };
 
-StandardEntry s_vs_cross_area0_objects[3] = {
+CourseObject s_vs_cross_area0_objects[3] = {
     { 0x00f3, 0x0190, 0x0000, 0x0190, 0x0000, 0x0000, 0x0000, 0x0195 },
     { 0x000d, 0x03e8, 0x0000, 0x0b22, 0x0000, (s16)0x8000, 0x0000, 0x0140 },
     { 0x000d, (s16)0xf4de, 0x0000, 0x03e8, 0x0000, 0x4000, 0x0000, 0x0040 },
 };
 
-ViewEntry s_vs_cross_views[4] = {
+CourseViewEntry s_vs_cross_views[4] = {
     { 0x02, 0xff, (s16)0xf4de, 0x07d0, (s16)0xfa24, { 0x00, 0x00 }, 0x31c7, 0x0000 },
     { 0x02, 0xff, (s16)0xf8f8, 0x07d0, (s16)0xf4de, { 0x00, 0x00 }, 0x0e38, 0x0000 },
     { 0x02, 0xff, (s16)0xfa56, 0x07d0, (s16)0xf574, { 0x00, 0x00 }, 0x0e38, 0x0000 },
     { 0x02, 0xff, (s16)0xf510, 0x07d0, (s16)0xf8f8, { 0x00, 0x00 }, 0x31c7, 0x0000 },
 };
 
-StandardEntry s_vs_cross_entrances[4] = {
+CourseObject s_vs_cross_entrances[4] = {
     { 0x0000, (s16)0xf6a0, 0x09c4, (s16)0xf95c, 0x0000, 0x2000, 0x0000, 0x0518 },
     { 0x0000, (s16)0xfaba, 0x09c4, (s16)0xf736, 0x0000, 0x2000, 0x0000, 0x0510 },
     { 0x0000, (s16)0xf95c, 0x09c4, (s16)0xf6a0, 0x0000, 0x2000, 0x0000, 0x0508 },
@@ -114,7 +114,7 @@ CLPSBlock96 s_vs_cross_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_vs_cross_area0_star2_objects[8] = {
+CourseObject s_vs_cross_area0_star2_objects[8] = {
     { 0x0020, (s16)0xf510, 0x060e, (s16)0xf510, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0020, 0x0af0, 0x028a, 0x0af0, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x00fe, (s16)0xfed4, 0x0000, (s16)0xfed4, 0x0000, 0x6000, 0x0000, 0x1004 },
@@ -125,7 +125,7 @@ StandardEntry s_vs_cross_area0_star2_objects[8] = {
     { 0x00fe, 0x0708, 0x0000, (s16)0xfe70, 0x0000, 0x0000, 0x0000, 0x0204 },
 };
 
-SimpleEntry s_vs_cross_area0_star2_simple_objects[18] = {
+CourseSimpleObject s_vs_cross_area0_star2_simple_objects[18] = {
     { 0x603d, 0x0190, 0x06d6, 0x0190 },           { 0x663d, 0x0af0, 0x028a, (s16)0xf510 },
     { 0x643d, (s16)0xf704, 0x05dc, (s16)0xf704 }, { 0x683d, 0x0708, 0x00fa, 0x0708 },
     { 0x623d, (s16)0xf510, 0x028a, 0x0af0 },      { 0x203f, 0x0190, 0x06d6, 0x0190 },
@@ -137,7 +137,7 @@ SimpleEntry s_vs_cross_area0_star2_simple_objects[18] = {
     { 0xe225, 0x0708, 0x0032, (s16)0xf92a },      { 0xe225, 0x0258, 0x0546, 0x0258 },
 };
 
-SimpleEntry s_vs_cross_area0_star1_simple_objects[29] = {
+CourseSimpleObject s_vs_cross_area0_star1_simple_objects[29] = {
     { 0xc23d, (s16)0xf510, 0x05dc, (s16)0xf510 }, { 0x1e3e, 0x0258, 0x060e, 0x0258 },
     { 0x3f10, 0x0708, 0x0000, (s16)0xf92a },      { 0xff10, (s16)0xf4ac, 0x0190, 0x0b54 },
     { 0xe225, (s16)0xfe3e, 0x0465, (s16)0xfe3e }, { 0xe225, (s16)0xfed4, 0x0465, (s16)0xfed4 },
@@ -155,7 +155,7 @@ SimpleEntry s_vs_cross_area0_star1_simple_objects[29] = {
     { 0xe23c, (s16)0xf736, 0x060e, (s16)0xf736 },
 };
 
-StandardEntry s_vs_cross_area0_star1_objects[46] = {
+CourseObject s_vs_cross_area0_star1_objects[46] = {
     { 0x004c, (s16)0xf510, 0x0514, (s16)0xf5d8, (s16)0xffff, 0x2000, 0x0000, 0x074a },
     { 0x000f, (s16)0xf92a, 0x0000, 0x0096, 0x0000, (s16)0x8000, 0x0000, 0xffff },
     { 0x000f, (s16)0xfd12, 0x0190, (s16)0xf7fe, 0x0000, 0x6000, 0x0000, 0xffff },

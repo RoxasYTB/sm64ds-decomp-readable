@@ -23,9 +23,9 @@ extern int g_sprite_quad_scale;
 extern unsigned short g_obj_height_table[][4];
 extern unsigned short g_obj_width_table[][4];
 
-void sprite_set_animation(Ov007OamNode* node, int anim_index, int mode, int rev, int frame);
-Ov007BgLayer* bg_layer_create_from_file(int screen_file, int bg, int priority);
-Ov007BgLayer* bg_layer_create(void* screen, int bg, int priority, u16 width, u16 height);
+void sprite_set_animation(MenuOamNode* node, int anim_index, int mode, int rev, int frame);
+MenuBgLayer* bg_layer_create_from_file(int screen_file, int bg, int priority);
+MenuBgLayer* bg_layer_create(void* screen, int bg, int priority, u16 width, u16 height);
 void bg_layer_free(void* block);
 void bg_list_free(void* block);
 void bg_screen_fill(void* screen, int rows, unsigned short tile);
@@ -34,11 +34,11 @@ void char_record_free(void* block);
 unsigned short color_blend(int fraction, int from, int to);
 void layer_slot_uncover_sub_screen(void);
 void oam_list_free(void* block);
-int oam_list_draw(Ov007OamList* list, GXOamAttr* oam, int slot);
-void oam_node_add_child(Ov007OamNode* parent, Ov007OamNode* child);
+int oam_list_draw(MenuOamList* list, GXOamAttr* oam, int slot);
+void oam_node_add_child(MenuOamNode* parent, MenuOamNode* child);
 int oam_node_draw(
         GXOamAttr* oam,
-        Ov007OamNode* node,
+        MenuOamNode* node,
         int x,
         int y,
         int shown_in,
@@ -49,7 +49,7 @@ int oam_node_draw(
 void oam_clear_entries(int (*words)[2], unsigned count);
 void oam_write_cell_entry(
         GXOamAttr* dst,
-        const Ov007CellEntry* src,
+        const MenuCellEntry* src,
         int xoff,
         int yoff,
         unsigned char prio,
@@ -57,7 +57,7 @@ void oam_write_cell_entry(
         int mosaic,
         int affine_idx
 );
-void palette_buf_blend(int fraction, Ov007PaletteBuf* from, Ov007PaletteBuf* to, Ov007PaletteBuf* out);
+void palette_buf_blend(int fraction, MenuPaletteBuf* from, MenuPaletteBuf* to, MenuPaletteBuf* out);
 void palette_buf_free(void* block);
 void palette_free(void* block);
 void sprite_emit_cells(

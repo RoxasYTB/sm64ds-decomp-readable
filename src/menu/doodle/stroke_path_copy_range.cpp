@@ -3,9 +3,9 @@
 #include "nitro/mi/mi_memory_ops.h"
 #include "menu/doodle/doodle.h"
 
-Ov007StrokePath* stroke_path_copy_range(Ov007StrokePath* src, int start, int end)
+MenuStrokePath* stroke_path_copy_range(MenuStrokePath* src, int start, int end)
 {
-    Ov007StrokePath* strokePath;
+    MenuStrokePath* strokePath;
     int n;
     n = end - start + 1;
     strokePath = stroke_path_create(src->representation, n, src->flags);

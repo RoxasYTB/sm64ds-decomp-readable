@@ -50,10 +50,10 @@ int daObjFlamethrower_c::init_resources()
     int count;
     int i;
     int im1;
-    Vector3 offset;
-    Vector3 dst;
-    Vector3 first_pos;
-    Vector3 next_pos;
+    FxVec3 offset;
+    FxVec3 dst;
+    FxVec3 first_pos;
+    FxVec3 next_pos;
 
     count = SEGMENTS;
     if (g_current_sublevel == BIG_BOOS_HAUNT)
@@ -92,11 +92,11 @@ int daObjFlamethrower_c::behavior()
     int i;
     int im1;
     int j;
-    Vector3 in;
-    Vector3 dst;
-    Vector3 part;
-    Vector3 first_pos;
-    Vector3 next_pos;
+    FxVec3 in;
+    FxVec3 dst;
+    FxVec3 part;
+    FxVec3 first_pos;
+    FxVec3 next_pos;
     int hidden;
     u32 id;
     dActor_c* other;
@@ -136,7 +136,7 @@ int daObjFlamethrower_c::behavior()
     }
 
     if (m_active_flames != 0) {
-        m_sound_handle = Sound::play_long(m_sound_handle, SOUND_BANK, FLAME_SOUND, m_cam_space_pos, 0);
+        m_sound_handle = Audio::play_long(m_sound_handle, SOUND_BANK, FLAME_SOUND, m_cam_space_pos, 0);
     }
 
     if ((m_flags & OFF_SCREEN) != 0)
@@ -192,14 +192,14 @@ int daObjFlamethrower_c::behavior()
             part.y += PARTICLE_LIFT;
             if ((param1 & KIND_MASK) != ALT_PARAM) {
                 ang = s_flamethrower_segment_scales[i];
-                Particle::System::new_flamethrower_blue_a(part.x, part.y, part.z, ang, 0);
-                Particle::System::new_flamethrower_blue_b(
+                ParticleFx::EffectSystem::new_flamethrower_blue_a(part.x, part.y, part.z, ang, 0);
+                ParticleFx::EffectSystem::new_flamethrower_blue_b(
                         part.x, part.y, part.z, ang, s_flamethrower_segment_scales_b[i]
                 );
             } else {
                 ang = s_flamethrower_segment_scales[i];
-                Particle::System::new_flamethrower_red_a(part.x, part.y, part.z, ang, 0);
-                Particle::System::new_flamethrower_red_b(
+                ParticleFx::EffectSystem::new_flamethrower_red_a(part.x, part.y, part.z, ang, 0);
+                ParticleFx::EffectSystem::new_flamethrower_red_b(
                         part.x, part.y, part.z, ang, s_flamethrower_segment_scales_b[i]
                 );
             }
@@ -209,7 +209,7 @@ int daObjFlamethrower_c::behavior()
     for (j = 0; j < count; j++) {
         m_colliders[j].clear();
         if (j < m_active_flames)
-            m_colliders[j].dCc_c::Update();
+            m_colliders[j].dCc_c::refresh_frame();
     }
     return 1;
 }

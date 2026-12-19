@@ -11,20 +11,20 @@ enum {
 
 extern u16 s_peach_slider_minimap_tiles[1];
 extern u32 s_peach_slider_star_camera[1];
-extern ObjTable s_peach_slider_obj_table;
-extern ObjTable s_peach_slider_area0_obj_table;
+extern CourseObjectList s_peach_slider_obj_table;
+extern CourseObjectList s_peach_slider_area0_obj_table;
 extern u8 s_peach_slider_fog[8];
-extern Area s_peach_slider_areas[1];
-extern LevelRec s_peach_slider_level_info;
-extern ObjSubTable s_peach_slider_area0_obj_sub_tables[4];
-extern ObjSubTable s_peach_slider_obj_sub_tables[5];
-extern ViewEntry s_peach_slider_views[5];
-extern StandardEntry s_peach_slider_entrances[5];
+extern CourseArea s_peach_slider_areas[1];
+extern CourseRecord s_peach_slider_level_info;
+extern CourseObjectSubList s_peach_slider_area0_obj_sub_tables[4];
+extern CourseObjectSubList s_peach_slider_obj_sub_tables[5];
+extern CourseViewEntry s_peach_slider_views[5];
+extern CourseObject s_peach_slider_entrances[5];
 extern CLPSBlock96 s_peach_slider_clps;
-extern StandardEntry s_peach_slider_area0_star1_objects[9];
-extern SimpleEntry s_peach_slider_area0_star2_simple_objects[27];
-extern StandardEntry s_peach_slider_area0_star2_objects[15];
-extern SimpleEntry s_peach_slider_area0_star1_simple_objects[58];
+extern CourseObject s_peach_slider_area0_star1_objects[9];
+extern CourseSimpleObject s_peach_slider_area0_star2_simple_objects[27];
+extern CourseObject s_peach_slider_area0_star2_objects[15];
+extern CourseSimpleObject s_peach_slider_area0_star1_simple_objects[58];
 
 u16 s_peach_slider_minimap_tiles[1] = { 0x9001 };
 
@@ -34,33 +34,33 @@ u8 s_peach_slider_fog[8] = {
     0x01, 0x00, 0x00, 0x00, 0x98, 0x3a, 0x30, 0x75,
 };
 
-ObjTable s_peach_slider_area0_obj_table = { 0x0004, { 0x00, 0x00 }, &s_peach_slider_area0_obj_sub_tables[0] };
+CourseObjectList s_peach_slider_area0_obj_table = { 0x0004, { 0x00, 0x00 }, &s_peach_slider_area0_obj_sub_tables[0] };
 
-ObjTable s_peach_slider_obj_table = { 0x0005, { 0x00, 0x00 }, &s_peach_slider_obj_sub_tables[0] };
+CourseObjectList s_peach_slider_obj_table = { 0x0005, { 0x00, 0x00 }, &s_peach_slider_obj_sub_tables[0] };
 
-Area s_peach_slider_areas[1]
-        = { { (struct ObjTable*)&s_peach_slider_area0_obj_table, 0, 0x00, { 0x00, 0x4c, 0x1d } } };
+CourseArea s_peach_slider_areas[1]
+        = { { (struct CourseObjectList*)&s_peach_slider_area0_obj_table, 0, 0x00, { 0x00, 0x4c, 0x1d } } };
 
-LevelRec s_peach_slider_level_info = { (struct CLPSBlock*)&s_peach_slider_clps,
-                                       (struct ObjTable*)&s_peach_slider_obj_table,
+CourseRecord s_peach_slider_level_info = { (struct CLPSBlock*)&s_peach_slider_clps,
+                                       (struct CourseObjectList*)&s_peach_slider_obj_table,
                                        FILE_PEACH_SLIDER_ALL_BMD,
                                        FILE_PEACH_SLIDER_KCL,
                                        FILE_PEACH_SLIDER_ICG_BIN,
                                        FILE_PEACH_SLIDER_ICL_BIN,
-                                       (struct Area*)&s_peach_slider_areas[0],
+                                       (struct CourseArea*)&s_peach_slider_areas[0],
                                        0x01,
                                        0x00,
                                        0x05dc,
                                        0x0000000f };
 
-ObjSubTable s_peach_slider_area0_obj_sub_tables[4] = {
+CourseObjectSubList s_peach_slider_area0_obj_sub_tables[4] = {
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 9, { 0, 0 }, &s_peach_slider_area0_star1_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 58, { 0, 0 }, &s_peach_slider_area0_star1_simple_objects[0] },
     { LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 15, { 0, 0 }, &s_peach_slider_area0_star2_objects[0] },
     { LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 27, { 0, 0 }, &s_peach_slider_area0_star2_simple_objects[0] },
 };
 
-ObjSubTable s_peach_slider_obj_sub_tables[5] = {
+CourseObjectSubList s_peach_slider_obj_sub_tables[5] = {
     { LVL_OBJ_VIEW, 5, { 0, 0 }, &s_peach_slider_views[0] },
     { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_peach_slider_minimap_tiles[0] },
     { LVL_OBJ_ENTRANCE, 5, { 0, 0 }, &s_peach_slider_entrances[0] },
@@ -68,7 +68,7 @@ ObjSubTable s_peach_slider_obj_sub_tables[5] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_peach_slider_star_camera[0] },
 };
 
-ViewEntry s_peach_slider_views[5] = {
+CourseViewEntry s_peach_slider_views[5] = {
     { 0x02, 0xff, 0x1644, 0x18ce, (s16)0xea84, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
     { 0x02, 0xff, 0x170c, 0x1838, (s16)0xe9ee, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
     { 0x02, 0xff, 0x170c, 0x1838, (s16)0xeb1a, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
@@ -76,7 +76,7 @@ ViewEntry s_peach_slider_views[5] = {
     { 0x02, 0xff, 0x170c, 0x1838, (s16)0xec46, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
 };
 
-StandardEntry s_peach_slider_entrances[5] = {
+CourseObject s_peach_slider_entrances[5] = {
     { 0x0000, 0x157c, 0x1770, (s16)0xe9ee, 0x0000, (s16)0xc000, 0x0000, 0x0008 },
     { 0x0000, 0x157c, 0x1770, (s16)0xeb1a, 0x0000, (s16)0xc000, 0x00b6, 0x0010 },
     { 0x0000, 0x157c, 0x1770, (s16)0xe8c2, 0x0000, (s16)0xc000, 0x00b6, 0x0018 },
@@ -101,7 +101,7 @@ CLPSBlock96 s_peach_slider_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_peach_slider_area0_star1_objects[9] = {
+CourseObject s_peach_slider_area0_star1_objects[9] = {
     { 0x001f, (s16)0xe7c8, (s16)0xefca, 0x15e0, 0x0000, 0x0000, 0x0000, 0x0101 },
     { 0x004c, 0x0cac, 0x1770, (s16)0xec8e, (s16)0xffff, 0x4000, 0x0000, 0x06d7 },
     { 0x0031, 0x06d6, (s16)0xfc4a, 0x0e10, 0x0000, (s16)0x8000, 0x0000, 0x00f2 },
@@ -113,7 +113,7 @@ StandardEntry s_peach_slider_area0_star1_objects[9] = {
     { 0x0031, (s16)0xe7c8, (s16)0xee80, 0x183a, 0x0000, 0x0000, 0x0000, 0x00f6 },
 };
 
-SimpleEntry s_peach_slider_area0_star2_simple_objects[27] = {
+CourseSimpleObject s_peach_slider_area0_star2_simple_objects[27] = {
     { 0x9a25, 0x0960, 0x16e3, (s16)0xea84 },
     { 0xfa25, (s16)0xe85e, 0x0fb9, (s16)0xf15a },
     { 0x8a25, (s16)0xf1fd, 0x0b4a, 0x084c },
@@ -143,7 +143,7 @@ SimpleEntry s_peach_slider_area0_star2_simple_objects[27] = {
     { 0x083d, (s16)0xe3d6, (s16)0xefac, 0x182d },
 };
 
-StandardEntry s_peach_slider_area0_star2_objects[15] = {
+CourseObject s_peach_slider_area0_star2_objects[15] = {
     { 0x00fe, 0x0ea6, 0x1770, (s16)0xe958, 0x0000, 0x4000, 0x0000, 0x1204 },
     { 0x00fe, 0x0ea6, 0x1770, (s16)0xebb0, 0x0000, 0x4000, 0x0000, 0x1104 },
     { 0x00fe, 0x0ea6, 0x1770, (s16)0xea84, 0x0000, 0x4000, 0x0000, 0x1004 },
@@ -161,7 +161,7 @@ StandardEntry s_peach_slider_area0_star2_objects[15] = {
     { 0x00fe, (s16)0xe6b4, (s16)0xeee4, 0x14dd, 0x0000, (s16)0x8000, 0x0000, 0x0004 },
 };
 
-SimpleEntry s_peach_slider_area0_star1_simple_objects[58] = {
+CourseSimpleObject s_peach_slider_area0_star1_simple_objects[58] = {
     { 0xe225, 0x0ce4, 0x1770, (s16)0xea84 },
     { 0xe225, 0x0c1c, 0x1770, (s16)0xea84 },
     { 0xe225, 0x0b54, 0x1770, (s16)0xea84 },

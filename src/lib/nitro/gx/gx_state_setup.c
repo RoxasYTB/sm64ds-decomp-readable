@@ -3,19 +3,19 @@
 
 void GX_InitGXState(void)
 {
-    gGXState.lcdc = 0;
-    gGXState.bg = 0;
-    gGXState.obj = 0;
-    gGXState.arm7 = 0;
-    gGXState.tex = 0;
-    gGXState.texPltt = 0;
-    gGXState.clrImg = 0;
-    gGXState.bgExtPltt = 0;
-    gGXState.objExtPltt = 0;
-    gGXState.sub_bg = 0;
-    gGXState.sub_obj = 0;
-    gGXState.sub_bgExtPltt = 0;
-    gGXState.sub_objExtPltt = 0;
+    g_gx_state.lcdc = 0;
+    g_gx_state.bg = 0;
+    g_gx_state.obj = 0;
+    g_gx_state.arm7 = 0;
+    g_gx_state.tex = 0;
+    g_gx_state.texPltt = 0;
+    g_gx_state.clrImg = 0;
+    g_gx_state.bgExtPltt = 0;
+    g_gx_state.objExtPltt = 0;
+    g_gx_state.sub_bg = 0;
+    g_gx_state.sub_obj = 0;
+    g_gx_state.sub_bgExtPltt = 0;
+    g_gx_state.sub_objExtPltt = 0;
 
     REG_VRAMCNT = 0;
     REG_VRAMCNT_E = 0;

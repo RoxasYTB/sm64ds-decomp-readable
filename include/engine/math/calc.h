@@ -13,7 +13,7 @@ extern "C" {
 unsigned short dec_if_above0_short(unsigned short*);
 unsigned char dec_if_above0_byte(unsigned char*);
 
-int AngleDiff(int, int);
+int angle_delta(int, int);
 int approach_angle(short*, short, int, int, int);
 void approach_asymptotic(int*, int, int, int);
 int approach_asymptotic_min_step(int*, int, int, int, int);

@@ -12,7 +12,7 @@ struct daObjCtKaitendai_c : dBgActor_c {
     s32 m_ground_y;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 
     int cleanup_resources();
     int init_resources();

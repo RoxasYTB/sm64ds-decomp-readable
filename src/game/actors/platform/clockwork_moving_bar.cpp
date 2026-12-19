@@ -40,8 +40,8 @@ enum DaObjCtMecha05CAssetId {
 #define CLOCK_SETTING_RANDOM 2
 #define CLOCK_SETTING_STOPPED 3
 
-extern ModelFile ttc_moving_bar_model_file;
-extern ClsnFile ttc_moving_bar_clsn_file;
+extern ModelFileRef ttc_moving_bar_model_file;
+extern CollisionFileRef ttc_moving_bar_clsn_file;
 
 extern u8 g_level_entry_band;
 extern const s16 s_ttc_moving_bar_delays[4] = {
@@ -88,7 +88,7 @@ int daObjCtMecha05_c::init_resources()
     m_home_pos.z = m_pos.z;
     m_state_timer = s_ttc_moving_bar_delays[g_level_entry_band];
 
-    Vector3 position;
+    FxVec3 position;
     position.x = m_pos.x;
     position.y = m_pos.y;
     position.z = m_pos.z;
@@ -233,8 +233,8 @@ void daObjCtMecha05_c::update_shadow()
     if (distance > FX32_CONST(2500) || distance < FX32_CONST(10))
         return;
 
-    Vector3 offset;
-    Vector3 shadow_pos;
+    FxVec3 offset;
+    FxVec3 shadow_pos;
     offset.z = 0;
     offset.z = OBJ_CT_MECHA05_SHADOW_Z;
     shadow_pos.x = 0;
@@ -261,5 +261,5 @@ void daObjCtMecha05_c::update_shadow()
     );
 }
 
-ModelFile ttc_moving_bar_model_file(ASSET_CT_MECHA_OBJ05_BMD);
-ClsnFile ttc_moving_bar_clsn_file(ASSET_CT_MECHA_OBJ05_KCL);
+ModelFileRef ttc_moving_bar_model_file(ASSET_CT_MECHA_OBJ05_BMD);
+CollisionFileRef ttc_moving_bar_clsn_file(ASSET_CT_MECHA_OBJ05_KCL);

@@ -2,10 +2,10 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/util/menu_math.h"
 
-void mesh_update_normals(Ov007Mesh* mesh)
+void mesh_update_normals(MenuMesh* mesh)
 {
     int x, y;
-    Ov007Grid* grid = mesh->grid;
+    MenuGrid* grid = mesh->grid;
     int cell_columns = grid->columns - 1;
     int cell_rows = grid->rows - 1;
     Vector316* point_normal;

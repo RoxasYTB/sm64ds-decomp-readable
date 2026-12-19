@@ -11,7 +11,7 @@
 #define MENU_NUM_FILES   3
 #define MENU_NUM_COURSES 15
 
-typedef struct Ov007BootArgs {
+typedef struct MenuBootArgs {
     int boot_flags;
 
     int status;
@@ -33,14 +33,14 @@ typedef struct Ov007BootArgs {
 #ifdef __cplusplus
     void draw_sound_and_backlight_text();
 #endif
-} Ov007BootArgs;
+} MenuBootArgs;
 
-typedef char Ov007BootArgsMessagesMustBeAt0x9c[(int)&((Ov007BootArgs*)0)->messages == 0x9c ? 1 : -1];
+typedef char Ov007BootArgsMessagesMustBeAt0x9c[(int)&((MenuBootArgs*)0)->messages == 0x9c ? 1 : -1];
 
-typedef char Ov007BootArgsSizeMustBe0xa0[sizeof(Ov007BootArgs) == 0xa0 ? 1 : -1];
+typedef char Ov007BootArgsSizeMustBe0xa0[sizeof(MenuBootArgs) == 0xa0 ? 1 : -1];
 
-typedef struct Ov007Settings {
-    Ov007BootArgs* boot_args;
+typedef struct MenuSettings {
+    MenuBootArgs* boot_args;
 
     s16 star_counts[MENU_NUM_FILES];
     char pad_0a[0x2d];
@@ -51,11 +51,11 @@ typedef struct Ov007Settings {
     u8 dialog_kind;
     u8 language;
     char pad_3b;
-} Ov007Settings;
+} MenuSettings;
 
-typedef char Ov007SettingsSizeMustBe0x3c[sizeof(Ov007Settings) == 0x3c ? 1 : -1];
+typedef char Ov007SettingsSizeMustBe0x3c[sizeof(MenuSettings) == 0x3c ? 1 : -1];
 
-struct Ov007MenuHooks {
+struct MenuMenuHooks {
     int alloc;
     int free;
     int query;
@@ -63,7 +63,7 @@ struct Ov007MenuHooks {
     int file_release;
     int (*callback)(int id);
 #ifdef __cplusplus
-    int start_menu(Ov007BootArgs* boot_args);
+    int start_menu(MenuBootArgs* boot_args);
 #endif
 };
 

@@ -4,7 +4,7 @@
 
 #define STROKE_PREVIOUS_POINT_FROM_END 2
 
-int stroke_path_append_point(Ov007StrokePath* path, int x, int y, int min_len, int max_len, int min_turn)
+int stroke_path_append_point(MenuStrokePath* path, int x, int y, int min_len, int max_len, int min_turn)
 {
     int ok = 1;
     if (path->point_count != 0) {

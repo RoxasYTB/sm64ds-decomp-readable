@@ -62,8 +62,8 @@
 
 #define ASSET_D_2D_MG_CARD_NCL_BIN 0x00bb
 
-extern "C" void render_oam_main_screen(OamAttr* oam, int, int, int, int);
-extern "C" void hud_render_sprite(OamAttr* attr, int, int, int, int);
+extern "C" void render_oam_main_screen(OamEntry* oam, int, int, int, int);
+extern "C" void hud_render_sprite(OamEntry* attr, int, int, int, int);
 extern "C" void mg_commit_records(void);
 extern "C" s32 get_game_language(void);
 
@@ -83,9 +83,9 @@ extern s16 s_m_carlo2_board_delay[];
 extern s16 s_m_carlo2_cards_moving;
 extern s16 s_m_carlo2_board_step;
 extern int s_m_carlo2_face_counts[];
-extern OamAttr* s_mg_card_sprites[];
+extern OamEntry* s_mg_card_sprites[];
 
-extern OamAttr* s_m_carlo2_card_sprites[23];
+extern OamEntry* s_m_carlo2_card_sprites[23];
 
 extern unsigned short s_m_carlo2_card_frame_sprites[];
 
@@ -114,8 +114,8 @@ void decompress_lz16(void* src, void* dst);
 }
 
 void load_card2_sub_bg3(void*);
-void dealer_start_shuffle(Dealer* dealer, int unused, short count, s16* counter);
-int dealer_is_idle(Dealer* dealer);
+void dealer_start_shuffle(CardDealer* dealer, int unused, short count, s16* counter);
+int dealer_is_idle(CardDealer* dealer);
 extern "C" {
 void dealer_draw(void* t);
 }
@@ -278,7 +278,7 @@ s32 dScMgMCarlo2_c::behavior()
             break;
     }
 
-    m_dealer.Update();
+    m_dealer.refresh_frame();
     dScMgMCarlo2_c::update_board();
     return 1;
 }
@@ -321,7 +321,7 @@ s32 dScMgMCarlo2_c::render()
         flat = flat->m_prev;
     }
 
-    m_dealer.Draw();
+    m_dealer.draw_self();
     return 1;
 }
 
@@ -353,7 +353,7 @@ void dMgMCarlo2CardObj_c::init(int slot)
 
 void dMgMCarlo2CardObj_c::deal_in(int slot)
 {
-    Vector2 delta;
+    FxVec2 delta;
 
     if (slot >= MC2_BOARD_SLOTS)
         return;
@@ -380,7 +380,7 @@ void dMgMCarlo2CardObj_c::deal_in(int slot)
     delta.set_diff(&m_target, &m_pos);
 
     m_step = delta;
-    m_step.Scale(MCARLO2_DEAL_SPEED);
+    m_step.scale_by(MCARLO2_DEAL_SPEED);
 
     if (m_step.x < 0)
         m_step.x = -m_step.x;
@@ -439,7 +439,7 @@ int dMgMCarlo2CardObj_c::hit_test()
     return 0;
 }
 
-void dMgMCarlo2CardObj_c::Update(int slot)
+void dMgMCarlo2CardObj_c::refresh_frame(int slot)
 {
     switch (m_state) {
         case MC2_CARD_WAITING:
@@ -459,14 +459,14 @@ void dMgMCarlo2CardObj_c::Update(int slot)
             if (s_m_carlo2_first_pick == 0) {
                 s_m_carlo2_first_pick = this;
                 m_state = MC2_CARD_PICKED;
-                Sound::play_bank2_2_d(NCS_SE_MGM_C_TOUCH);
+                Audio::play_bank2_2_d(NCS_SE_MGM_C_TOUCH);
                 return;
             }
             if (is_pair_with(s_m_carlo2_first_pick) != 0) {
                 s_m_carlo2_second_pick = this;
                 s_m_carlo2_board_delay[0] = MCARLO2_PAIR_DELAY_FRAMES;
                 m_state = MC2_CARD_PICKED;
-                Sound::play_bank2_2_d(NCS_SE_MGM_C_SOROU);
+                Audio::play_bank2_2_d(NCS_SE_MGM_C_SOROU);
                 return;
             }
             s_m_carlo2_first_pick->m_state = MC2_CARD_IDLE;
@@ -481,7 +481,7 @@ void dMgMCarlo2CardObj_c::Update(int slot)
                 return;
             if (s_m_carlo2_second_pick != 0)
                 return;
-            Sound::play_bank2_2_d(NCS_SE_MGM_C_CANCEL);
+            Audio::play_bank2_2_d(NCS_SE_MGM_C_CANCEL);
             s_m_carlo2_first_pick = 0;
             return;
         case MC2_CARD_DEALING:
@@ -489,7 +489,7 @@ void dMgMCarlo2CardObj_c::Update(int slot)
             approach_linear(m_pos.x, m_target.x, m_step.x);
             approach_linear(m_pos.y, m_target.y, m_step.y);
             approach_linear(m_lift, FX32_CONST(4), FX32_CONST(0.1875));
-            if (m_pos.Dist(&m_target) != 0)
+            if (m_pos.distance_to(&m_target) != 0)
                 return;
             if (m_lift != FX32_CONST(4))
                 return;
@@ -818,7 +818,7 @@ void dScMgMCarlo2_c::update_board()
                 if (head == 0)
                     return;
                 if (head->m_state == MC2_CARD_DEALING)
-                    head->Update(i);
+                    head->refresh_frame(i);
                 i = i + 1;
                 head = head->m_next;
             } while (i < (s_m_carlo2_deal_progress >> 12));
@@ -835,7 +835,7 @@ void dScMgMCarlo2_c::update_board()
             do {
                 if (head == 0)
                     return;
-                head->Update(i);
+                head->refresh_frame(i);
                 i = i + 1;
                 head = head->m_next;
             } while (i < (s_m_carlo2_deal_progress >> 12));
@@ -846,7 +846,7 @@ void dScMgMCarlo2_c::update_board()
 dMgMCarlo2CardObj_c::~dMgMCarlo2CardObj_c()
 { }
 
-OamAttr* s_m_carlo2_card_sprites[23] = {
+OamEntry* s_m_carlo2_card_sprites[23] = {
     s_mg_card_sprites[0],  s_mg_card_sprites[1],  s_mg_card_sprites[2],  s_mg_card_sprites[11],
     s_mg_card_sprites[12], s_mg_card_sprites[13], s_mg_card_sprites[14], s_mg_card_sprites[3],
     s_mg_card_sprites[4],  s_mg_card_sprites[5],  s_mg_card_sprites[6],  s_mg_card_sprites[9],

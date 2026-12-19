@@ -15,76 +15,76 @@ extern u16 s_cave_minimap_tiles[2];
 extern const u16 s_cave_area5_tex_anim_rotations[2];
 extern u32 s_cave_star_camera[1];
 extern const fx32 s_cave_area2_tex_anim_scales[1];
-extern const BTAMaterialRecord s_cave_area2_tex_anim_materials[1];
-extern LevelRec s_cave_level_info;
+extern const BtaMaterialRecord s_cave_area2_tex_anim_materials[1];
+extern CourseRecord s_cave_level_info;
 extern const fx32 s_cave_area2_tex_anim_translations[181];
 extern const fx32 s_cave_area5_tex_anim_translations[181];
 extern const u16 s_cave_area2_tex_anim_rotations[2];
 extern const fx32 s_cave_area5_tex_anim_scales[1];
-extern ObjTable s_cave_area5_obj_table;
-extern ObjSubTable s_cave_area7_obj_sub_tables[1];
-extern SimpleEntry s_cave_area6_simple_objects[1];
-extern ObjTable s_cave_area2_obj_table;
-extern ObjTable s_cave_area1_obj_table;
+extern CourseObjectList s_cave_area5_obj_table;
+extern CourseObjectSubList s_cave_area7_obj_sub_tables[1];
+extern CourseSimpleObject s_cave_area6_simple_objects[1];
+extern CourseObjectList s_cave_area2_obj_table;
+extern CourseObjectList s_cave_area1_obj_table;
 extern char s_cave_area2_tex_anim_material_name[8];
-extern FogEntry s_cave_fog[1];
-extern ObjTable s_cave_area4_obj_table;
-extern ObjTable s_cave_area3_obj_table;
-extern ObjTable s_cave_obj_table;
-extern ObjTable s_cave_area7_obj_table;
-extern ObjTable s_cave_area6_obj_table;
-extern ObjTable s_cave_area0_obj_table;
-extern struct PathDef s_cave_paths[1];
-extern ObjSubTable s_cave_area4_obj_sub_tables[1];
+extern CourseFogEntry s_cave_fog[1];
+extern CourseObjectList s_cave_area4_obj_table;
+extern CourseObjectList s_cave_area3_obj_table;
+extern CourseObjectList s_cave_obj_table;
+extern CourseObjectList s_cave_area7_obj_table;
+extern CourseObjectList s_cave_area6_obj_table;
+extern CourseObjectList s_cave_area0_obj_table;
+extern struct PathInfo s_cave_paths[1];
+extern CourseObjectSubList s_cave_area4_obj_sub_tables[1];
 extern char s_cave_area5_tex_anim_material_name[12];
-extern ViewEntry s_cave_views[1];
-extern StandardEntry s_cave_area4_objects[1];
-extern StandardEntry s_cave_area1_star2_objects[1];
-extern StandardEntry s_cave_area6_objects[1];
-extern ObjSubTable s_cave_area6_obj_sub_tables[2];
-extern ExitEntry s_cave_exits[1];
-extern ObjSubTable s_cave_area2_obj_sub_tables[2];
-extern StandardEntry s_cave_area7_objects[1];
-extern ObjSubTable s_cave_area3_obj_sub_tables[2];
-extern ObjSubTable s_cave_area1_obj_sub_tables[3];
+extern CourseViewEntry s_cave_views[1];
+extern CourseObject s_cave_area4_objects[1];
+extern CourseObject s_cave_area1_star2_objects[1];
+extern CourseObject s_cave_area6_objects[1];
+extern CourseObjectSubList s_cave_area6_obj_sub_tables[2];
+extern CourseExitEntry s_cave_exits[1];
+extern CourseObjectSubList s_cave_area2_obj_sub_tables[2];
+extern CourseObject s_cave_area7_objects[1];
+extern CourseObjectSubList s_cave_area3_obj_sub_tables[2];
+extern CourseObjectSubList s_cave_area1_obj_sub_tables[3];
 extern BTAFile s_cave_area2_tex_anim;
 extern BTAFile s_cave_area5_tex_anim;
-extern const BTAMaterialRecord s_cave_area5_tex_anim_materials[1];
+extern const BtaMaterialRecord s_cave_area5_tex_anim_materials[1];
 extern CLPSBlock s_obj_cv_news_lift_clps0;
 extern CLPSBlock s_obj_cv_news_lift_clps1;
 extern CLPSBlock s_cv_ud_lift_clps_block;
-extern StandardEntry s_cave_area5_star2_objects[2];
-extern StandardEntry s_cave_area5_star3_objects[2];
-extern StandardEntry s_cave_area5_star4_objects[2];
-extern StandardEntry s_cave_area0_star2_objects[2];
-extern StandardEntry s_cave_area5_star5_objects[2];
-extern StandardEntry s_cave_area0_star5_objects[2];
-extern StandardEntry s_cave_area5_star6_objects[2];
-extern StandardEntry s_cave_area0_star4_objects[2];
-extern StandardEntry s_cave_area0_star7_objects[2];
-extern StandardEntry s_cave_area5_star7_objects[2];
+extern CourseObject s_cave_area5_star2_objects[2];
+extern CourseObject s_cave_area5_star3_objects[2];
+extern CourseObject s_cave_area5_star4_objects[2];
+extern CourseObject s_cave_area0_star2_objects[2];
+extern CourseObject s_cave_area5_star5_objects[2];
+extern CourseObject s_cave_area0_star5_objects[2];
+extern CourseObject s_cave_area5_star6_objects[2];
+extern CourseObject s_cave_area0_star4_objects[2];
+extern CourseObject s_cave_area0_star7_objects[2];
+extern CourseObject s_cave_area5_star7_objects[2];
 extern CLPSBlock s_obj_cv_shutter_clps;
-extern StandardEntry s_cave_area0_star3_objects[2];
-extern StandardEntry s_cave_area0_star6_objects[2];
-extern SimpleEntry s_cave_area0_simple_objects[5];
-extern StandardEntry s_cave_area5_star1_objects[3];
-extern ObjSubTable s_cave_area0_obj_sub_tables[8];
-extern ObjSubTable s_cave_area5_obj_sub_tables[9];
-extern ObjSubTable s_cave_obj_sub_tables[9];
-extern StandardEntry s_cave_entrances[5];
-extern SimpleEntry s_cave_area1_simple_objects[10];
-extern Area s_cave_areas[8];
-extern SimpleEntry s_cave_area2_simple_objects[13];
-extern SimpleEntry s_cave_area3_simple_objects[13];
-extern DoorEntry s_cave_doors[12];
-extern StandardEntry s_cave_area3_objects[10];
-extern StandardEntry s_cave_area0_objects[10];
-extern SimpleEntry s_cave_area5_simple_objects[24];
+extern CourseObject s_cave_area0_star3_objects[2];
+extern CourseObject s_cave_area0_star6_objects[2];
+extern CourseSimpleObject s_cave_area0_simple_objects[5];
+extern CourseObject s_cave_area5_star1_objects[3];
+extern CourseObjectSubList s_cave_area0_obj_sub_tables[8];
+extern CourseObjectSubList s_cave_area5_obj_sub_tables[9];
+extern CourseObjectSubList s_cave_obj_sub_tables[9];
+extern CourseObject s_cave_entrances[5];
+extern CourseSimpleObject s_cave_area1_simple_objects[10];
+extern CourseArea s_cave_areas[8];
+extern CourseSimpleObject s_cave_area2_simple_objects[13];
+extern CourseSimpleObject s_cave_area3_simple_objects[13];
+extern CourseDoorEntry s_cave_doors[12];
+extern CourseObject s_cave_area3_objects[10];
+extern CourseObject s_cave_area0_objects[10];
+extern CourseSimpleObject s_cave_area5_simple_objects[24];
 extern CLPSBlock224 s_cave_clps;
-extern StandardEntry s_cave_area5_objects[14];
-extern PathNode s_cave_path_nodes[49];
-extern StandardEntry s_cave_area2_objects[30];
-extern StandardEntry s_cave_area1_objects[33];
+extern CourseObject s_cave_area5_objects[14];
+extern PathPoint s_cave_path_nodes[49];
+extern CourseObject s_cave_area2_objects[30];
+extern CourseObject s_cave_area1_objects[33];
 
 const u16 s_cave_area2_tex_anim_rotations[2] = { 0x0000, 0x0000 };
 
@@ -98,88 +98,88 @@ const fx32 s_cave_area2_tex_anim_scales[1] = { 0x00001000 };
 
 u32 s_cave_star_camera[1] = { 0x00000004 };
 
-struct PathDef s_cave_paths[1] = {
+struct PathInfo s_cave_paths[1] = {
     { 0x0000, 0x31, 0xff, 0xff, 0xff },
 };
 
-ObjTable s_cave_area3_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_cave_area3_obj_sub_tables };
+CourseObjectList s_cave_area3_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_cave_area3_obj_sub_tables };
 
-ObjSubTable s_cave_area4_obj_sub_tables[1] = {
+CourseObjectSubList s_cave_area4_obj_sub_tables[1] = {
     { LVL_OBJ_STANDARD, 1, { 0, 0 }, (void*)&s_cave_area4_objects },
 };
 
-ObjTable s_cave_area1_obj_table = { 0x0003, { 0x00, 0x00 }, (void*)&s_cave_area1_obj_sub_tables };
+CourseObjectList s_cave_area1_obj_table = { 0x0003, { 0x00, 0x00 }, (void*)&s_cave_area1_obj_sub_tables };
 
-ObjTable s_cave_area6_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_cave_area6_obj_sub_tables };
+CourseObjectList s_cave_area6_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_cave_area6_obj_sub_tables };
 
-ObjTable s_cave_area2_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_cave_area2_obj_sub_tables };
+CourseObjectList s_cave_area2_obj_table = { 0x0002, { 0x00, 0x00 }, (void*)&s_cave_area2_obj_sub_tables };
 
-ObjTable s_cave_obj_table = { 0x0009, { 0x00, 0x00 }, (void*)&s_cave_obj_sub_tables };
+CourseObjectList s_cave_obj_table = { 0x0009, { 0x00, 0x00 }, (void*)&s_cave_obj_sub_tables };
 
-ObjSubTable s_cave_area7_obj_sub_tables[1] = {
+CourseObjectSubList s_cave_area7_obj_sub_tables[1] = {
     { LVL_OBJ_STANDARD, 1, { 0, 0 }, (void*)&s_cave_area7_objects },
 };
 
-FogEntry s_cave_fog[1] = {
+CourseFogEntry s_cave_fog[1] = {
     { 0x01, { 0x00, 0x00, 0x00 }, 0x7e20, 0xc048 },
 };
 
-ObjTable s_cave_area4_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_cave_area4_obj_sub_tables };
+CourseObjectList s_cave_area4_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_cave_area4_obj_sub_tables };
 
-ObjTable s_cave_area5_obj_table = { 0x0009, { 0x00, 0x00 }, (void*)&s_cave_area5_obj_sub_tables };
+CourseObjectList s_cave_area5_obj_table = { 0x0009, { 0x00, 0x00 }, (void*)&s_cave_area5_obj_sub_tables };
 
-ObjTable s_cave_area7_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_cave_area7_obj_sub_tables };
+CourseObjectList s_cave_area7_obj_table = { 0x0001, { 0x00, 0x00 }, (void*)&s_cave_area7_obj_sub_tables };
 
-SimpleEntry s_cave_area6_simple_objects[1] = {
+CourseSimpleObject s_cave_area6_simple_objects[1] = {
     { 0x063d, 0x1806, (s16)0xef02, 0x08ca },
 };
 
-ObjTable s_cave_area0_obj_table = { 0x0008, { 0x00, 0x00 }, (void*)&s_cave_area0_obj_sub_tables };
+CourseObjectList s_cave_area0_obj_table = { 0x0008, { 0x00, 0x00 }, (void*)&s_cave_area0_obj_sub_tables };
 
 char s_cave_area2_tex_anim_material_name[8] = "mat_gas";
 
 char s_cave_area5_tex_anim_material_name[12] = "mat_zy_mizu";
 
-ExitEntry s_cave_exits[1] = {
+CourseExitEntry s_cave_exits[1] = {
     { 0x0cc6, (s16)0xee9e, 0x13c9, (s16)0xc000, 0x0000, { SUBLEVEL_METAL_SWITCH, 0x00, 0xff, 0x77 } },
 };
 
-ViewEntry s_cave_views[1] = {
+CourseViewEntry s_cave_views[1] = {
     { 0x02, 0xff, (s16)0xe250, 0x0960, 0x1de2, { 0x00, 0x00 }, 0x6000, 0x0000 },
 };
 
-StandardEntry s_cave_area1_star2_objects[1] = {
+CourseObject s_cave_area1_star2_objects[1] = {
     { 0x0014, 0x02eb, 0x03e8, 0x1a05, 0x0003, 0x4000, 0x0000, 0xffff },
 };
 
-StandardEntry s_cave_area6_objects[1] = {
+CourseObject s_cave_area6_objects[1] = {
     { 0x0092, 0x0c4e, (s16)0xecdc, 0x08ca, 0x0000, (s16)0xc000, 0x0000, 0x0001 },
 };
 
-ObjSubTable s_cave_area6_obj_sub_tables[2] = {
+CourseObjectSubList s_cave_area6_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 1, { 0, 0 }, (void*)&s_cave_area6_objects },
     { LVL_OBJ_SIMPLE, 1, { 0, 0 }, (void*)&s_cave_area6_simple_objects },
 };
 
-StandardEntry s_cave_area4_objects[1] = {
+CourseObject s_cave_area4_objects[1] = {
     { 0x00e8, (s16)0xf542, 0x0897, (s16)0xf66e, 0x0a69, 0x0000, (s16)0xffff, 0x0000 },
 };
 
-ObjSubTable s_cave_area2_obj_sub_tables[2] = {
+CourseObjectSubList s_cave_area2_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 30, { 0, 0 }, (void*)&s_cave_area2_objects },
     { LVL_OBJ_SIMPLE, 13, { 0, 0 }, (void*)&s_cave_area2_simple_objects },
 };
 
-StandardEntry s_cave_area7_objects[1] = {
+CourseObject s_cave_area7_objects[1] = {
     { 0x002a, 0x0cc6, (s16)0xee9e, 0x1397, (s16)0xc000, 0x0000, 0x0000, 0x2466 },
 };
 
-ObjSubTable s_cave_area3_obj_sub_tables[2] = {
+CourseObjectSubList s_cave_area3_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 10, { 0, 0 }, (void*)&s_cave_area3_objects },
     { LVL_OBJ_SIMPLE, 13, { 0, 0 }, (void*)&s_cave_area3_simple_objects },
 };
 
-ObjSubTable s_cave_area1_obj_sub_tables[3] = {
+CourseObjectSubList s_cave_area1_obj_sub_tables[3] = {
     { LVL_OBJ_STANDARD, 33, { 0, 0 }, (void*)&s_cave_area1_objects },
     { LVL_OBJ_SIMPLE, 10, { 0, 0 }, (void*)&s_cave_area1_simple_objects },
     { LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, { 0, 0 }, (void*)&s_cave_area1_star2_objects },
@@ -192,7 +192,7 @@ BTAFile s_cave_area2_tex_anim = { 0x00b5,
                                   (fx32*)&s_cave_area2_tex_anim_translations,
                                   0x0001,
                                   0,
-                                  (BTAMaterialRecord*)&s_cave_area2_tex_anim_materials };
+                                  (BtaMaterialRecord*)&s_cave_area2_tex_anim_materials };
 
 BTAFile s_cave_area5_tex_anim = { 0x00b5,
                                   0,
@@ -201,21 +201,21 @@ BTAFile s_cave_area5_tex_anim = { 0x00b5,
                                   (fx32*)&s_cave_area5_tex_anim_translations,
                                   0x0001,
                                   0,
-                                  (BTAMaterialRecord*)&s_cave_area5_tex_anim_materials };
+                                  (BtaMaterialRecord*)&s_cave_area5_tex_anim_materials };
 
-LevelRec s_cave_level_info = { (struct CLPSBlock*)&s_cave_clps,
-                               (struct ObjTable*)&s_cave_obj_table,
+CourseRecord s_cave_level_info = { (struct CLPSBlock*)&s_cave_clps,
+                               (struct CourseObjectList*)&s_cave_obj_table,
                                ASSET_CAVE_ALL_BMD,
                                ASSET_CAVE_KCL,
                                ASSET_CAVE_ICG_BIN,
                                ASSET_CAVE_ICL_BIN,
-                               (struct Area*)&s_cave_areas,
+                               (struct CourseArea*)&s_cave_areas,
                                0x08,
                                0x00,
                                0x0640,
                                0x0000000f };
 
-const BTAMaterialRecord s_cave_area2_tex_anim_materials[1] = {
+const BtaMaterialRecord s_cave_area2_tex_anim_materials[1] = {
     { 0xffff,
       0x0000,
       (char*)&s_cave_area2_tex_anim_material_name,
@@ -226,7 +226,7 @@ const BTAMaterialRecord s_cave_area2_tex_anim_materials[1] = {
       { 181, 0 } },
 };
 
-const BTAMaterialRecord s_cave_area5_tex_anim_materials[1] = {
+const BtaMaterialRecord s_cave_area5_tex_anim_materials[1] = {
     { 0xffff,
       0x0000,
       (char*)&s_cave_area5_tex_anim_material_name,
@@ -237,12 +237,12 @@ const BTAMaterialRecord s_cave_area5_tex_anim_materials[1] = {
       { 181, 0 } },
 };
 
-StandardEntry s_cave_area0_star3_objects[2] = {
+CourseObject s_cave_area0_star3_objects[2] = {
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2 },
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2 },
 };
 
-StandardEntry s_cave_area0_star6_objects[2] = {
+CourseObject s_cave_area0_star6_objects[2] = {
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2 },
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2 },
 };
@@ -268,52 +268,52 @@ CLPSBlock s_cv_ud_lift_clps_block = {
     { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 11, 0), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_cave_area5_star2_objects[2] = {
+CourseObject s_cave_area5_star2_objects[2] = {
     { 0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-StandardEntry s_cave_area5_star3_objects[2] = {
+CourseObject s_cave_area5_star3_objects[2] = {
     { 0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-StandardEntry s_cave_area5_star4_objects[2] = {
+CourseObject s_cave_area5_star4_objects[2] = {
     { 0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-StandardEntry s_cave_area0_star2_objects[2] = {
+CourseObject s_cave_area0_star2_objects[2] = {
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2 },
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2 },
 };
 
-StandardEntry s_cave_area5_star5_objects[2] = {
+CourseObject s_cave_area5_star5_objects[2] = {
     { 0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-StandardEntry s_cave_area0_star5_objects[2] = {
+CourseObject s_cave_area0_star5_objects[2] = {
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2 },
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2 },
 };
 
-StandardEntry s_cave_area5_star6_objects[2] = {
+CourseObject s_cave_area5_star6_objects[2] = {
     { 0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-StandardEntry s_cave_area0_star4_objects[2] = {
+CourseObject s_cave_area0_star4_objects[2] = {
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2 },
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2 },
 };
 
-StandardEntry s_cave_area0_star7_objects[2] = {
+CourseObject s_cave_area0_star7_objects[2] = {
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2 },
     { 0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2 },
 };
 
-StandardEntry s_cave_area5_star7_objects[2] = {
+CourseObject s_cave_area5_star7_objects[2] = {
     { 0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff },
 };
@@ -327,19 +327,19 @@ CLPSBlock s_obj_cv_shutter_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-SimpleEntry s_cave_area0_simple_objects[5] = {
+CourseSimpleObject s_cave_area0_simple_objects[5] = {
     { 0xe225, (s16)0xf66e, 0x07d0, 0x1216 }, { 0xe225, (s16)0xf704, 0x07d0, 0x1180 },
     { 0xe225, (s16)0xf79a, 0x07d0, 0x10ea }, { 0xe225, (s16)0xf830, 0x07d0, 0x109a },
     { 0xe225, (s16)0xf8c6, 0x07d0, 0x104a },
 };
 
-StandardEntry s_cave_area5_star1_objects[3] = {
+CourseObject s_cave_area5_star1_objects[3] = {
     { 0x0014, (s16)0xf0a0, (s16)0xf63c, (s16)0xe51e, 0x00ff, 0x0000, 0x0000, 0x0b28 },
     { 0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xff01 },
     { 0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xf0f2 },
 };
 
-ObjSubTable s_cave_area0_obj_sub_tables[8] = {
+CourseObjectSubList s_cave_area0_obj_sub_tables[8] = {
     { LVL_OBJ_STANDARD, 10, { 0, 0 }, (void*)&s_cave_area0_objects },
     { LVL_OBJ_SIMPLE, 5, { 0, 0 }, (void*)&s_cave_area0_simple_objects },
     { LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, { 0, 0 }, (void*)&s_cave_area0_star2_objects },
@@ -350,7 +350,7 @@ ObjSubTable s_cave_area0_obj_sub_tables[8] = {
     { LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, { 0, 0 }, (void*)&s_cave_area0_star7_objects },
 };
 
-ObjSubTable s_cave_obj_sub_tables[9] = {
+CourseObjectSubList s_cave_obj_sub_tables[9] = {
     { LVL_OBJ_PATH_NODE, 49, { 0, 0 }, (void*)&s_cave_path_nodes },
     { LVL_OBJ_PATH, 1, { 0, 0 }, (void*)&s_cave_paths },
     { LVL_OBJ_VIEW, 1, { 0, 0 }, (void*)&s_cave_views },
@@ -362,7 +362,7 @@ ObjSubTable s_cave_obj_sub_tables[9] = {
     { LVL_OBJ_EXIT, 1, { 0, 0 }, (void*)&s_cave_exits },
 };
 
-ObjSubTable s_cave_area5_obj_sub_tables[9] = {
+CourseObjectSubList s_cave_area5_obj_sub_tables[9] = {
     { LVL_OBJ_STANDARD, 14, { 0, 0 }, (void*)&s_cave_area5_objects },
     { LVL_OBJ_SIMPLE, 24, { 0, 0 }, (void*)&s_cave_area5_simple_objects },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 3, { 0, 0 }, (void*)&s_cave_area5_star1_objects },
@@ -374,7 +374,7 @@ ObjSubTable s_cave_area5_obj_sub_tables[9] = {
     { LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, { 0, 0 }, (void*)&s_cave_area5_star7_objects },
 };
 
-SimpleEntry s_cave_area1_simple_objects[10] = {
+CourseSimpleObject s_cave_area1_simple_objects[10] = {
     { 0x043f, 0x0e9f, 0x0032, 0x12e0 }, { 0x4226, 0x1a2c, 0x03e8, 0x0c80 },
     { 0x4226, 0x15ff, 0x07d0, 0x16ac }, { 0x4226, 0x0b22, 0x07d0, 0x1900 },
     { 0x4226, 0x0802, 0x07d0, 0x1900 }, { 0x4226, 0x1240, 0x0834, 0x0ee8 },
@@ -382,7 +382,7 @@ SimpleEntry s_cave_area1_simple_objects[10] = {
     { 0x4e26, 0x1036, 0x044c, 0x157c }, { 0xce3f, 0x047a, 0x04e2, 0x1098 },
 };
 
-StandardEntry s_cave_entrances[5] = {
+CourseObject s_cave_entrances[5] = {
     { 0x0000, (s16)0xe428, 0x0ed8, 0x1bda, 0x0000, 0x6000, 0x0000, 0x0500 },
     { 0x0000, (s16)0xe318, 0x083e, 0x1b8a, 0x0000, 0x6000, 0x0000, 0x0000 },
     { 0x0000, (s16)0xe3e0, 0x083e, 0x1c20, 0x0000, 0x6000, 0x0000, 0x0000 },
@@ -390,18 +390,18 @@ StandardEntry s_cave_entrances[5] = {
     { 0x0000, (s16)0xe93c, 0x057a, (s16)0xf1cb, 0x0000, 0x0000, 0x0000, 0x007b },
 };
 
-Area s_cave_areas[8] = {
-    { (struct ObjTable*)&s_cave_area0_obj_table, 0, 0x01, { 0x00, 0xb8, 0x0b } },
-    { (struct ObjTable*)&s_cave_area1_obj_table, 0, 0x01, { 0x00, 0xa0, 0x0f } },
-    { (struct ObjTable*)&s_cave_area2_obj_table, (void*)&s_cave_area2_tex_anim, 0x01, { 0x00, 0xe8, 0x03 } },
-    { (struct ObjTable*)&s_cave_area3_obj_table, 0, 0x01, { 0x00, 0xd8, 0x0d } },
-    { (struct ObjTable*)&s_cave_area4_obj_table, 0, 0x01, { 0x00, 0xe4, 0x0c } },
-    { (struct ObjTable*)&s_cave_area5_obj_table, (void*)&s_cave_area5_tex_anim, 0x00, { 0x00, 0xf0, 0x0a } },
-    { (struct ObjTable*)&s_cave_area6_obj_table, 0, 0x00, { 0x00, 0x04, 0xf2 } },
-    { (struct ObjTable*)&s_cave_area7_obj_table, 0, 0x00, { 0x00, 0x94, 0xf3 } },
+CourseArea s_cave_areas[8] = {
+    { (struct CourseObjectList*)&s_cave_area0_obj_table, 0, 0x01, { 0x00, 0xb8, 0x0b } },
+    { (struct CourseObjectList*)&s_cave_area1_obj_table, 0, 0x01, { 0x00, 0xa0, 0x0f } },
+    { (struct CourseObjectList*)&s_cave_area2_obj_table, (void*)&s_cave_area2_tex_anim, 0x01, { 0x00, 0xe8, 0x03 } },
+    { (struct CourseObjectList*)&s_cave_area3_obj_table, 0, 0x01, { 0x00, 0xd8, 0x0d } },
+    { (struct CourseObjectList*)&s_cave_area4_obj_table, 0, 0x01, { 0x00, 0xe4, 0x0c } },
+    { (struct CourseObjectList*)&s_cave_area5_obj_table, (void*)&s_cave_area5_tex_anim, 0x00, { 0x00, 0xf0, 0x0a } },
+    { (struct CourseObjectList*)&s_cave_area6_obj_table, 0, 0x00, { 0x00, 0x04, 0xf2 } },
+    { (struct CourseObjectList*)&s_cave_area7_obj_table, 0, 0x00, { 0x00, 0x94, 0xf3 } },
 };
 
-SimpleEntry s_cave_area2_simple_objects[13] = {
+CourseSimpleObject s_cave_area2_simple_objects[13] = {
     { 0xe225, 0x0b86, 0x00c8, 0x01f4 },           { 0xe225, 0x0af0, 0x00c8, 0x01f4 },
     { 0xe225, 0x0a5a, 0x00c8, 0x01f4 },           { 0xe225, 0x09c4, 0x00c8, 0x01f4 },
     { 0xe225, 0x092e, 0x00c8, 0x01f4 },           { 0x0227, 0x0fa0, (s16)0xfc18, (s16)0xf510 },
@@ -411,7 +411,7 @@ SimpleEntry s_cave_area2_simple_objects[13] = {
     { 0xff0e, 0x107d, (s16)0xfc18, (s16)0xf93f },
 };
 
-SimpleEntry s_cave_area3_simple_objects[13] = {
+CourseSimpleObject s_cave_area3_simple_objects[13] = {
     { 0x0a3d, (s16)0xe732, 0x0a28, (s16)0xf9c0 }, { 0xe225, (s16)0xec46, 0x0a6e, (s16)0xf830 },
     { 0xe225, (s16)0xebe2, 0x0a6e, (s16)0xf8c6 }, { 0xe225, (s16)0xeb7e, 0x0a6e, (s16)0xf95c },
     { 0xe225, (s16)0xeb1a, 0x0a6e, (s16)0xf9f2 }, { 0xe225, (s16)0xeab6, 0x0a6e, (s16)0xfa88 },
@@ -421,7 +421,7 @@ SimpleEntry s_cave_area3_simple_objects[13] = {
     { 0x4c3f, (s16)0xe932, 0x073a, (s16)0xe5a4 },
 };
 
-DoorEntry s_cave_doors[12] = {
+CourseDoorEntry s_cave_doors[12] = {
     { 0x015e, 0x07d0, 0x0dac, (s16)0xc000, 0x0100, 0x0011 },
     { (s16)0xf20f, 0x05dc, 0x0299, 0x11c7, 0x1300, 0x000f },
     { 0x0e44, 0x00c8, 0x0352, 0x0000, 0x1200, 0x000f },
@@ -436,7 +436,7 @@ DoorEntry s_cave_doors[12] = {
     { (s16)0xf222, 0x08fc, (s16)0xf5bf, 0x4000, 0x4300, 0x0010 },
 };
 
-StandardEntry s_cave_area0_objects[10] = {
+CourseObject s_cave_area0_objects[10] = {
     { 0x004c, (s16)0xe8fb, 0x07d0, 0x16d6, (s16)0xffff, (s16)0xe000, 0x0000, 0x04e2 },
     { 0x004c, (s16)0xe651, 0x0712, 0x11af, (s16)0xffff, 0x0000, 0x0000, 0x073e },
     { 0x0092, (s16)0xe796, 0x07d0, 0x19fa, 0x0000, 0x0000, 0x0000, 0x0000 },
@@ -449,7 +449,7 @@ StandardEntry s_cave_area0_objects[10] = {
     { 0x001c, (s16)0xe823, 0x07d0, 0x15f5, 0x0000, (s16)0xe000, 0x0000, 0xffff },
 };
 
-StandardEntry s_cave_area3_objects[10] = {
+CourseObject s_cave_area3_objects[10] = {
     { 0x000e, (s16)0xe958, 0x0b54, (s16)0xe188, 0x0000, 0x0000, 0x0000, 0x0601 },
     { 0x004c, (s16)0xf364, 0x05dc, 0x0106, (s16)0xffff, (s16)0xd112, 0x0000, 0x04e5 },
     { 0x004c, (s16)0xf043, 0x08fc, (s16)0xf823, (s16)0xffff, 0x6666, 0x0000, 0x073d },
@@ -462,7 +462,7 @@ StandardEntry s_cave_area3_objects[10] = {
     { 0x0031, (s16)0xecdc, 0x0ab8, (s16)0xe5fc, 0x0000, 0x0000, 0x0000, 0x00f6 },
 };
 
-SimpleEntry s_cave_area5_simple_objects[24] = {
+CourseSimpleObject s_cave_area5_simple_objects[24] = {
     { 0xe225, (s16)0xf60a, 0x0708, (s16)0xe606 }, { 0xe225, (s16)0xf542, 0x0708, (s16)0xe66a },
     { 0xe225, (s16)0xf4de, 0x0708, (s16)0xe732 }, { 0xe225, (s16)0xf542, 0x0708, (s16)0xe7fa },
     { 0xe225, (s16)0xf60a, 0x0708, (s16)0xe85e }, { 0xe225, (s16)0xf6d2, 0x0708, (s16)0xe7fa },
@@ -510,7 +510,7 @@ CLPSBlock224 s_cave_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_cave_area5_objects[14] = {
+CourseObject s_cave_area5_objects[14] = {
     { 0x002b, (s16)0xfec0, (s16)0xecf0, 0x099c, 0x0000, (s16)0xc000, 0x0000, 0xff08 },
     { 0x002e, 0x0258, (s16)0xee1c, 0x0753, 0x0000, (s16)0xc000, 0x0000, 0x0042 },
     { 0x002e, 0x0258, (s16)0xee1c, 0x0a73, 0x0000, 0x4000, 0x0000, 0x0043 },
@@ -527,7 +527,7 @@ StandardEntry s_cave_area5_objects[14] = {
     { 0x000e, (s16)0xf287, (s16)0xef02, 0x0d83, 0x0000, 0x0000, 0x0000, 0x0104 },
 };
 
-PathNode s_cave_path_nodes[49] = {
+PathPoint s_cave_path_nodes[49] = {
     { 0x04e2, 0x07b7, 0x1388 }, { 0x04e2, 0x07b7, 0x11f0 }, { 0x04e2, 0x07af, 0x107f },
     { 0x04e2, 0x07a7, 0x0ef3 }, { 0x04e2, 0x07a0, 0x0da4 }, { 0x052e, 0x079e, 0x0ca2 },
     { 0x05f9, 0x079e, 0x0bf4 }, { 0x0745, 0x079e, 0x0bb8 }, { 0x08c6, 0x079e, 0x0bb8 },
@@ -547,7 +547,7 @@ PathNode s_cave_path_nodes[49] = {
     { 0x04e2, 0x07b4, 0x14e7 },
 };
 
-StandardEntry s_cave_area2_objects[30] = {
+CourseObject s_cave_area2_objects[30] = {
     { 0x004c, 0x0992, 0x00c8, (s16)0xffce, (s16)0xffff, 0x0000, 0x0000, 0x04e3 },
     { 0x004c, 0x0b54, 0x00c8, (s16)0xffce, (s16)0xffff, 0x0000, 0x0000, 0x04ea },
     { 0x00f7, 0x0898, (s16)0xfd76, (s16)0xeb1a, 0x0000, 0x0000, 0x0000, 0xffff },
@@ -580,7 +580,7 @@ StandardEntry s_cave_area2_objects[30] = {
     { 0x0017, 0x107d, (s16)0xfc18, (s16)0xf93f, 0x0000, 0x2000, 0x0000, 0xffff },
 };
 
-StandardEntry s_cave_area1_objects[33] = {
+CourseObject s_cave_area1_objects[33] = {
     { 0x00e8, (s16)0xf3a1, 0x0578, 0x054e, 0x05b9, 0x12e4, (s16)0xffff, 0x0000 },
     { 0x002f, 0x044c, 0x03b6, 0x1838, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x004c, 0x0335, 0x07d0, 0x0dd9, (s16)0xffff, (s16)0xc0b7, 0x0000, 0x04e6 },

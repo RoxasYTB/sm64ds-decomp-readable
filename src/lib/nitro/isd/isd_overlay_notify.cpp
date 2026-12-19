@@ -16,9 +16,9 @@
 
 #define EB(t, n) ((struct OverlayTable *)((char *)(t) + ((n) << 4)))
 
-namespace IRQ {
-void SetFIQState(bool);
-void SetIRQState(bool);
+namespace InterruptState {
+void set_fiq_enabled(bool);
+void set_irq_enabled(bool);
 }
 
 extern "C" {
@@ -82,7 +82,7 @@ void OverlayTable::InsertSlot(u32 nIndex)
     unsigned int n;
     int i;
     if (nIndex > this->m_header.m_nInfoCount) {
-        cstd::__assert(sIsdOverlayFileName, 66, sIsdAssertIndexAtMostCount, 1);
+        CoreLib::__assert(sIsdOverlayFileName, 66, sIsdAssertIndexAtMostCount, 1);
     }
     n = this->m_header.m_nInfoCount;
     if (n - nIndex != 0) {
@@ -96,7 +96,7 @@ void OverlayTable::DeleteSlot(u32 nIndex)
 {
     unsigned int n;
     if (nIndex >= this->m_header.m_nInfoCount) {
-        cstd::__assert(sIsdOverlayFileName, 85, sIsdAssertIndexBelowCount, 1);
+        CoreLib::__assert(sIsdOverlayFileName, 85, sIsdAssertIndexBelowCount, 1);
     }
     this->m_header.m_nInfoCount--;
     for (n = this->m_header.m_nInfoCount; nIndex < n; nIndex++)
@@ -107,18 +107,18 @@ void SavedIntState::EnterEdit()
 {
     this->irq_state = DisableIrqGetPrevious();
     this->fiq_state = DisableFiqGetPrevious();
-    this->mpu_region7 = CP15::MPUGetDataRegion7();
-    CP15::MPUDataRegion7(ISD_EDIT_MPU_REGION);
+    this->mpu_region7 = CP15::get_mpu_data_region7();
+    CP15::set_mpu_data_region7(ISD_EDIT_MPU_REGION);
 }
 
 void SavedIntState::LeaveEdit() const
 {
-    CP15::MPUDataRegion7(this->mpu_region7);
-    ((void (*)(int))IRQ::SetFIQState)(this->fiq_state);
-    ((void (*)(int))IRQ::SetIRQState)(this->irq_state);
+    CP15::set_mpu_data_region7(this->mpu_region7);
+    ((void (*)(int))InterruptState::set_fiq_enabled)(this->fiq_state);
+    ((void (*)(int))InterruptState::set_irq_enabled)(this->irq_state);
 }
 
-int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
+int _ISDbgLib_RegistOverlayInfo(OverlayInitProc type, u32 nVMA, u32 lma, u32 size)
 {
     unsigned long long end;
     unsigned long long addr64;
@@ -170,16 +170,16 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
                     if (nWrapSize <= 0)
                         break;
                     if (!(pInfo->m_info[j].m_SIZE > (u32)nWrapSize)) {
-                        cstd::__assert(sIsdOverlayFileName, 289, &sIsdAssertSizeAboveWrap, 1);
+                        CoreLib::__assert(sIsdOverlayFileName, 289, &sIsdAssertSizeAboveWrap, 1);
                     }
                     EB(pInfo, j)->m_info[0].m_VMA += (u32)nWrapSize;
                     EB(pInfo, j)->m_info[0].rom_offset += (u32)nWrapSize;
                     EB(pInfo, j)->m_info[0].m_SIZE -= (u32)nWrapSize;
                     if (!(pInfo->m_info[j].m_SIZE != 0)) {
-                        cstd::__assert(sIsdOverlayFileName, 295, sIsdAssertSizeNonZero, 1);
+                        CoreLib::__assert(sIsdOverlayFileName, 295, sIsdAssertSizeNonZero, 1);
                     }
                     if (!(pInfo->m_info[j].m_SIZE < ISD_OVERLAY_MAX_SIZE)) {
-                        cstd::__assert(sIsdOverlayFileName, 296, sIsdAssertSizeInRange, 1);
+                        CoreLib::__assert(sIsdOverlayFileName, 296, sIsdAssertSizeInRange, 1);
                     }
                     break;
                 }
@@ -187,10 +187,10 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
         } else if (ea <= nVMA) {
             if (vma64 < (unsigned long long)(u32)ea + pInfo->m_info[i].m_SIZE) {
                 if (!(ea <= nVMA)) {
-                    cstd::__assert(sIsdOverlayFileName, 302, &sIsdAssertVmaAtOrBelow, 1);
+                    CoreLib::__assert(sIsdOverlayFileName, 302, &sIsdAssertVmaAtOrBelow, 1);
                 }
                 if (!((unsigned long long)(u32)pInfo->m_info[i].m_VMA + pInfo->m_info[i].m_SIZE > vma64)) {
-                    cstd::__assert(sIsdOverlayFileName, 303, &sIsdAssertEndAboveVma, 1);
+                    CoreLib::__assert(sIsdOverlayFileName, 303, &sIsdAssertEndAboveVma, 1);
                 }
                 if (nVMA != pInfo->m_info[i].m_VMA) {
                     u32 ni;
@@ -208,7 +208,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
                     srcb->m_info[0].m_SIZE -= dstb->m_info[0].m_SIZE;
                 }
                 if (!(nVMA == pInfo->m_info[i].m_VMA)) {
-                    cstd::__assert(sIsdOverlayFileName, 316, &sIsdAssertVmaEqual, 1);
+                    CoreLib::__assert(sIsdOverlayFileName, 316, &sIsdAssertVmaEqual, 1);
                 }
                 if (pInfo->m_info[i].m_SIZE <= size) {
                     found = 1;
@@ -227,7 +227,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
                             if (nWrapSize <= 0)
                                 break;
                             if (!(wc > (u32)nWrapSize)) {
-                                cstd::__assert(sIsdOverlayFileName, 337, &sIsdAssertSizeAboveWrap, 1);
+                                CoreLib::__assert(sIsdOverlayFileName, 337, &sIsdAssertSizeAboveWrap, 1);
                             }
                             EB(pInfo, k)->m_info[0].m_VMA += (u32)nWrapSize;
                             EB(pInfo, k)->m_info[0].rom_offset += (u32)nWrapSize;
@@ -263,7 +263,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size)
     return 1;
 }
 
-int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size)
+int _ISDbgLib_UnregistOverlayInfo(OverlayInitProc type, u32 nVMA, u32 size)
 {
     unsigned long long end;
     unsigned long long addr64;
@@ -308,10 +308,10 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size)
             continue;
 
         if (!(ea <= nVMA)) {
-            cstd::__assert(sIsdOverlayFileName, 425, &sIsdAssertVmaAtOrBelow, 1);
+            CoreLib::__assert(sIsdOverlayFileName, 425, &sIsdAssertVmaAtOrBelow, 1);
         }
         if (!((unsigned long long)(u32)pInfo->m_info[i].m_VMA + pInfo->m_info[i].m_SIZE > nVMA)) {
-            cstd::__assert(sIsdOverlayFileName, 426, &sIsdAssertEndAboveVma, 1);
+            CoreLib::__assert(sIsdOverlayFileName, 426, &sIsdAssertEndAboveVma, 1);
         }
 
         if (nVMA != pInfo->m_info[i].m_VMA) {
@@ -331,7 +331,7 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size)
         }
 
         if (!(nVMA == pInfo->m_info[i].m_VMA)) {
-            cstd::__assert(sIsdOverlayFileName, 439, &sIsdAssertVmaEqual, 1);
+            CoreLib::__assert(sIsdOverlayFileName, 439, &sIsdAssertVmaEqual, 1);
         }
 
         if (pInfo->m_info[i].m_SIZE <= size) {
@@ -348,7 +348,7 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size)
                     if (nWrapSize <= 0)
                         break;
                     if (!(wc > (u32)nWrapSize)) {
-                        cstd::__assert(sIsdOverlayFileName, 458, &sIsdAssertSizeAboveWrap, 1);
+                        CoreLib::__assert(sIsdOverlayFileName, 458, &sIsdAssertSizeAboveWrap, 1);
                     }
                     EB(pInfo, i)->m_info[0].m_VMA += (u32)nWrapSize;
                     EB(pInfo, i)->m_info[0].rom_offset += (u32)nWrapSize;

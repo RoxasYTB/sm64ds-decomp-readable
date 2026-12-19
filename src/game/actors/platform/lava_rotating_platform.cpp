@@ -11,7 +11,7 @@ enum DaObjFlKomaDCAssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern "C" ResourceDescriptor s_fl_koma_d_resources;
+extern "C" ResourceSpec s_fl_koma_d_resources;
 
 daObjFl_Koma_D_c::~daObjFl_Koma_D_c()
 { }
@@ -31,12 +31,12 @@ daObjFl_Koma_D_c* da_obj_fl_koma_d_c_class_init(void)
     return new daObjFl_Koma_D_c;
 }
 
-ModelFile g_fl_koma_d_model_file(ASSET_FL_KOMA_D_BMD);
-ClsnFile g_fl_koma_d_collision_file(ASSET_FL_KOMA_D_KCL);
+ModelFileRef g_fl_koma_d_model_file(ASSET_FL_KOMA_D_BMD);
+CollisionFileRef g_fl_koma_d_collision_file(ASSET_FL_KOMA_D_KCL);
 
 extern CLPSBlock s_fl_koma_d_clps_block;
 
-ResourceDescriptor s_fl_koma_d_resources = {
+ResourceSpec s_fl_koma_d_resources = {
     &g_fl_koma_d_model_file,
     &g_fl_koma_d_collision_file,
     &s_fl_koma_d_clps_block,

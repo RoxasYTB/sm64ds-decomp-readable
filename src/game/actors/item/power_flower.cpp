@@ -69,10 +69,10 @@ enum {
 
 extern "C" {
 extern dCamera_c* g_camera;
-extern ModelFile g_p_flower_close_model_file;
-extern ModelFile g_p_flower_open_model_file;
+extern ModelFileRef g_p_flower_close_model_file;
+extern ModelFileRef g_p_flower_open_model_file;
 }
-extern void play_bank3_sound_at_position(unsigned int id, const Vector3* v);
+extern void play_bank3_sound_at_position(unsigned int id, const FxVec3* v);
 
 daObjPowerUpItem_c::~daObjPowerUpItem_c()
 { }
@@ -102,7 +102,7 @@ void daObjPowerUpItem_c::state_resting()
         pos.x = x;
         pos.y = y;
         pos.z = z;
-        m_effect_handle = Particle::System::New(
+        m_effect_handle = ParticleFx::EffectSystem::New(
                 m_effect_handle,
                 PTCL_POWER_FLOWER_RESTING,
                 ((int*)&pos)[0],
@@ -149,14 +149,14 @@ void daObjPowerUpItem_c::state_opening()
 
 void daObjPowerUpItem_c::begin_opening()
 {
-    Vector3 pos;
+    FxVec3 pos;
     int x = m_pos.x;
     int y = m_pos.y + FX32_CONST(130);
     int z = m_pos.z;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Particle::System::new_simple(PTCL_POWER_FLOWER_OPEN, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_POWER_FLOWER_OPEN, pos.x, pos.y, pos.z);
     play_bank3_sound_at_position(NCS_SE_FLOWER_BLOOM, &m_cam_space_pos);
     m_effect_handle = 0;
     m_angle.y = g_camera->m_angle_y;
@@ -165,7 +165,7 @@ void daObjPowerUpItem_c::begin_opening()
 
 void daObjPowerUpItem_c::state_launched()
 {
-    Vector3 pos;
+    FxVec3 pos;
     int a;
     int mag;
     int y;
@@ -174,7 +174,7 @@ void daObjPowerUpItem_c::state_launched()
     int gy;
     int diff;
 
-    m_effect_handle = Particle::System::New(
+    m_effect_handle = ParticleFx::EffectSystem::New(
             m_effect_handle, PTCL_POWER_FLOWER_LAUNCHED, m_pos.x, m_pos.y, m_pos.z, 0, 0
     );
 
@@ -388,8 +388,8 @@ int daObjPowerUpItem_c::behavior()
     update_matrices();
     drop_shadow();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
-    if (SaveData::has_player_lost_cap()) {
+    md_cc_ac_c.refresh_frame();
+    if (SaveImage::has_player_lost_cap()) {
         small_poof_dust();
         mark_for_destruction();
     }
@@ -398,7 +398,7 @@ int daObjPowerUpItem_c::behavior()
 
 int daObjPowerUpItem_c::init_resources()
 {
-    struct Vector3 pos;
+    struct FxVec3 pos;
 
     dExtSimpleModel_c::load_file(g_p_flower_close_model_file);
     dExtSimpleModel_c::load_file(g_p_flower_open_model_file);
@@ -435,7 +435,7 @@ int daObjPowerUpItem_c::init_resources()
     m_life_timer = OBJ_POWER_UP_ITEM_INIT_RESOURCES_LIFE_TIMER_FRAMES;
 
     if (param1 == FLOWER_PARAM_PERSISTENT) {
-        if (closest_player()->param1 == CHARACTER_LUIGI && SaveData::has_player_lost_cap() == 0) {
+        if (closest_player()->param1 == CHARACTER_LUIGI && SaveImage::has_player_lost_cap() == 0) {
             set_state(FLOWER_STATE_RESTING);
         } else {
             return 0;

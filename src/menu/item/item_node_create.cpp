@@ -7,21 +7,21 @@
 #include "menu/item/menu_item.h"
 #define ITEM_NODE_SUB_PRIORITY 2
 
-Ov007ItemNode* Ov007ItemNode::create(int index)
+MenuItemNode* MenuItemNode::create(int index)
 {
-    Ov007ItemNode* item_node = (Ov007ItemNode*)menu_mem_alloc(0, sizeof(Ov007ItemNode));
-    Ov007Display* display = g_menu_work->display;
-    Ov007OamNode* oam_node;
-    Ov007SpriteBank** banks;
+    MenuItemNode* item_node = (MenuItemNode*)menu_mem_alloc(0, sizeof(MenuItemNode));
+    MenuDisplay* display = g_menu_work->display;
+    MenuOamNode* oam_node;
+    MenuSpriteBank** banks;
     int anim;
 
-    item_node->item = Ov007Item::create(index, (Ov007ItemLayout*)&s_item_node_layouts[index], 0);
-    oam_node = Ov007OamNode::create(s_item_node_sprites_anim_count[index * 8]);
+    item_node->item = MenuItem::create(index, (MenuItemLayout*)&s_item_node_layouts[index], 0);
+    oam_node = MenuOamNode::create(s_item_node_sprites_anim_count[index * 8]);
     item_node->node = oam_node;
 
     switch (item_node->item->id) {
         case ITEM_NODE_BOBBER:
-            oam_node_add_child(oam_node, Ov007OamNode::create(1));
+            oam_node_add_child(oam_node, MenuOamNode::create(1));
             display->oam_list_sub->append(oam_node);
             oam_node->head->x = FX32_CONST(232);
             oam_node->priority = 1;
@@ -52,7 +52,7 @@ Ov007ItemNode* Ov007ItemNode::create(int index)
     banks = display->sprite_banks;
     for (anim = 0; anim < oam_node->anim_count; anim++) {
         u16 id = item_node->item->id;
-        const Ov007NodeSprites* entry = &s_item_node_sprites[id];
+        const MenuNodeSprites* entry = &s_item_node_sprites[id];
         int bank = entry->bank;
 
         if (id == ITEM_NODE_BANNER && anim >= BANNER_ANIM_FILE_ACTIONS) {

@@ -7,10 +7,10 @@
 #define OAM_BUFFER_SIZE   0x400
 
 extern int particle_sprites_update(void);
-extern "C" int oam_list_draw(Ov007OamList* list, void* oam, int slot);
+extern "C" int oam_list_draw(MenuOamList* list, void* oam, int slot);
 extern void particle_sprites_copy_affine(void);
 
-void display_draw_oam(Ov007Display* d)
+void display_draw_oam(MenuDisplay* d)
 {
     particle_sprites_update();
     MI_DmaFill32(OAM_DMA_CHANNEL, d->oam_main, OAM_HIDDEN_ENTRY, OAM_BUFFER_SIZE);

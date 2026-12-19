@@ -50,20 +50,20 @@ extern const s16 FX_SinCosTable_[];
 
 typedef void (dScMgJump2_c::*d_sc_mg_jump2_c_state)();
 
-extern ModelFile g_ov006_jump_back01_model_file;
-extern ModelFile s_jump2_back02_model_file;
+extern ModelFileRef g_ov006_jump_back01_model_file;
+extern ModelFileRef s_jump2_back02_model_file;
 
 extern "C" {
-extern struct Jump2PopupLink* s_jump2_popup_list;
+extern struct BounceScorePopupLink* s_jump2_popup_list;
 extern int s_jump2_popup_count;
-extern struct Jump2Popup* s_jump2_popups;
-extern SharedFilePtr* s_jump2_back_file;
+extern struct BounceScorePopup* s_jump2_popups;
+extern SharedFileRef* s_jump2_back_file;
 void mg_commit_records(void);
 int get_game_language(void);
-struct OamAttr;
-struct Matrix2x2;
-void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
-void render_oam_main_screen(OamAttr* a0, int a1, int a2, int a3, int a4);
+struct OamEntry;
+struct Mat2x2;
+void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
+void render_oam_main_screen(OamEntry* a0, int a1, int a2, int a3, int a4);
 extern void mg_submit_score(int);
 extern void mg_set_shared_state(int);
 extern int s_jump_combo_count;
@@ -74,12 +74,12 @@ extern void* load_file(int handle);
 extern void decompress_lz16(void* src, void* dst);
 
 int s_jump2_ncg_by_language[5] = { 208, 210, 205, 206, 207 };
-extern OamAttr* s_mg_text_sprites_english[];
-extern OamAttr* s_mg_text_sprites_spanish[];
-extern OamAttr* s_mg_text_sprites_french[];
-extern OamAttr* s_mg_text_sprites_german[];
-extern OamAttr* s_mg_text_sprites_italian[];
-OamAttr** s_jump2_text_sprites_by_language[] = { s_mg_text_sprites_english,
+extern OamEntry* s_mg_text_sprites_english[];
+extern OamEntry* s_mg_text_sprites_spanish[];
+extern OamEntry* s_mg_text_sprites_french[];
+extern OamEntry* s_mg_text_sprites_german[];
+extern OamEntry* s_mg_text_sprites_italian[];
+OamEntry** s_jump2_text_sprites_by_language[] = { s_mg_text_sprites_english,
                                                  s_mg_text_sprites_spanish,
                                                  s_mg_text_sprites_french,
                                                  s_mg_text_sprites_german,
@@ -98,9 +98,9 @@ extern void jump3_d_set_tuning(int a);
 extern void jump3_d_start_round_layout(void);
 extern void jump3_d_set_low_gravity(void);
 extern void heyho_react_all(void);
-extern int heyho_init_pool(Heyho* ptr, int n);
+extern int heyho_init_pool(HostShyGuy* ptr, int n);
 
-Jump2Popup::Jump2Popup()
+BounceScorePopup::BounceScorePopup()
 { }
 
 dScMgJump2_c* d_sc_mg_jump2_c_class_init()
@@ -195,10 +195,10 @@ void dScMgJump2_c::begin_intro()
     m_state_timer = JUMP2_INTRO_FRAMES;
     m_texture_offset_t = 0;
     m_texture_scroll_rate = DEG(90);
-    m_state = &dScMgJump2_c::State_Intro;
+    m_state = &dScMgJump2_c::step_intro;
 }
 
-void dScMgJump2_c::State_Intro()
+void dScMgJump2_c::step_intro()
 {
     m_state_timer--;
     if (m_state_timer == 0) {
@@ -216,10 +216,10 @@ void dScMgJump2_c::State_Intro()
 void dScMgJump2_c::begin_play()
 {
     m_state_timer = JUMP2_SETTLE_FRAMES;
-    m_state = &dScMgJump2_c::State_Play;
+    m_state = &dScMgJump2_c::step_play;
 }
 
-void dScMgJump2_c::State_Play()
+void dScMgJump2_c::step_play()
 {
     s16 done;
     int prev_score = s_jump_combo_count;
@@ -302,32 +302,32 @@ void dScMgJump2_c::state_end()
     }
     jump3_d_set_low_gravity();
     heyho_react_all();
-    m_state = &dScMgJump2_c::State_Result;
+    m_state = &dScMgJump2_c::step_result;
 }
 
-void dScMgJump2_c::State_Result()
+void dScMgJump2_c::step_result()
 {
     if (jump3_d_all_idle()) {
         if (heyho_all_idle()) {
             mg_submit_score(s_jump_combo_count);
             mg_set_shared_state(MG_STATE_GAME_OVER);
             m_prompt_enabled = 0;
-            m_state = &dScMgJump2_c::State_Idle;
+            m_state = &dScMgJump2_c::step_idle;
         }
     }
     heyho_separate_all();
     jump3_d_update_all();
 }
 
-void dScMgJump2_c::State_Idle()
+void dScMgJump2_c::step_idle()
 { }
 
 s32 dScMgJump2_c::behavior()
 {
-    mParticleID = Particle::System::new_clean_particle(
+    mParticleID = ParticleFx::EffectSystem::new_clean_particle(
             mParticleID, JUMP2_PARTICLE_LIFE_FRAMES, FX32_CONST(1024), FX32_CONST(2048), -FX32_CONST(1152), 0
     );
-    Particle::System* system = Particle::System::from_unique_id(mParticleID);
+    ParticleFx::EffectSystem* system = ParticleFx::EffectSystem::from_unique_id(mParticleID);
     if (system != 0) {
         system->callbackScale = FX32_CONST(4.0);
         system->emitInterval = JUMP2_PARTICLE_INTERVAL;
@@ -339,8 +339,8 @@ s32 dScMgJump2_c::behavior()
 
 void jump2_set_lights(void)
 {
-    Vector3 light0;
-    Vector3 light1;
+    FxVec3 light0;
+    FxVec3 light1;
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
     light0.x = 0;
@@ -380,7 +380,7 @@ s32 dScMgJump2_c::render()
     VecFx32 scale = s_jump2_render_scale;
 
     {
-        ModelComponents* components = &m_model.data;
+        ModelParts* components = &m_model.data;
         material = (MaterialScrollView*)components->materials;
         components->set_material_tex_coord_gen(1, 0);
     }
@@ -417,7 +417,7 @@ s32 dScMgJump2_c::cleanup_resources()
 
 void jump2_popup_init_pool(int table, int count)
 {
-    s_jump2_popups = (struct Jump2Popup*)table;
+    s_jump2_popups = (struct BounceScorePopup*)table;
     s_jump2_popup_count = count;
     s_jump2_popup_digit_base = 0;
 }
@@ -446,31 +446,31 @@ void jump2_popup_update_all(void)
 {
     int i;
     for (i = 0; i < s_jump2_popup_count; i++) {
-        s_jump2_popups[i].Tick();
+        s_jump2_popups[i].tick_reel();
     }
 }
 
 void jump2_popup_draw_all(void)
 {
-    Jump2PopupLink* node;
+    BounceScorePopupLink* node;
     for (node = s_jump2_popup_list; node != 0; node = node->next)
-        ((Jump2Popup*)node)->draw_number();
+        ((BounceScorePopup*)node)->draw_number();
 }
 
-void Jump2PopupLink::Link()
+void BounceScorePopupLink::attach_to()
 {
     next = s_jump2_popup_list;
     s_jump2_popup_list = this;
 }
 
-void Jump2PopupLink::unlink()
+void BounceScorePopupLink::unlink()
 {
-    struct Jump2PopupLink* prev = s_jump2_popup_list;
+    struct BounceScorePopupLink* prev = s_jump2_popup_list;
     if (prev == this) {
         s_jump2_popup_list = this->next;
         return;
     }
-    struct Jump2PopupLink* cur = prev->next;
+    struct BounceScorePopupLink* cur = prev->next;
     while (cur) {
         if (cur == this) {
             prev->next = this->next;
@@ -481,7 +481,7 @@ void Jump2PopupLink::unlink()
     }
 }
 
-void Jump2Popup ::spawn(int start_x, int start_y, int value)
+void BounceScorePopup ::spawn(int start_x, int start_y, int value)
 {
     x = start_x;
     y = start_y;
@@ -496,10 +496,10 @@ void Jump2Popup ::spawn(int start_x, int start_y, int value)
     life = JUMP2_POPUP_LIFE_FRAMES;
     active = 1;
     number = (short)value;
-    Link();
+    attach_to();
 }
 
-void Jump2Popup::Tick()
+void BounceScorePopup::tick_reel()
 {
     if (active == 0)
         return;
@@ -509,18 +509,18 @@ void Jump2Popup::Tick()
     }
     approach_linear(x, target_x, speed.x);
     approach_linear(y, target_y, speed.y);
-    speed.Scale(FX32_CONST(0.9375));
+    speed.scale_by(FX32_CONST(0.9375));
 }
 
-void Jump2Popup::draw_number()
+void BounceScorePopup::draw_number()
 {
     if (active == 0)
         return;
     mg_draw_big_number(x >> 12, y >> 12, number, -1, -1, 0, s_jump2_popup_digit_base);
 }
 
-Jump2Popup::~Jump2Popup()
+BounceScorePopup::~BounceScorePopup()
 { }
 
-ModelFile g_ov006_jump_back01_model_file(ASSET_JUMP_BACK01_BMD);
-ModelFile s_jump2_back02_model_file(ASSET_JUMP_BACK02_BMD);
+ModelFileRef g_ov006_jump_back01_model_file(ASSET_JUMP_BACK01_BMD);
+ModelFileRef s_jump2_back02_model_file(ASSET_JUMP_BACK02_BMD);

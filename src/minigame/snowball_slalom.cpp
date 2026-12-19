@@ -257,10 +257,10 @@ enum DScMgSnowballCAssetId {
 #define SNOW_OFF(m) ((int)&((dScMgSnowball_c *)0)->m)
 
 extern "C" {
-extern void render_oam_both_screens(void* a, int b, int c, int d, int e, Matrix2x2* f);
-extern OamAttr* s_snowball_bit_sprites[];
+extern void render_oam_both_screens(void* a, int b, int c, int d, int e, Mat2x2* f);
+extern OamEntry* s_snowball_bit_sprites[];
 extern void play_bank2_at_screen_x(int a, int b);
-extern union Matrix4x3 g_scratch_mtx;
+extern union Mat4x3 g_scratch_mtx;
 extern const unsigned char s_snowball_bit_b_resume_states[4] = { 1, 2, 0, 0 };
 extern const unsigned char s_snowball_bit_a_resume_states[4] = { 1, 2, 0, 0 };
 extern const int s_snowball_bit_kinds[2] = { 1, 2 };
@@ -288,14 +288,14 @@ static inline u32 mg_random(u32 n)
 {
     return (((u32)random_int_internal(&g_minigame_rng.value) >> 16) & SNOWBALL_RAND_MASK) * n >> 15;
 }
-extern void draw_oam_sprite(OamAttr* attr, int x, int y, struct Matrix2x2* mtx);
+extern void draw_oam_sprite(OamEntry* attr, int x, int y, struct Mat2x2* mtx);
 extern void mg_set_top_screen_y_offset(int);
 extern void set_bg2_offset(int, int);
 extern void set_bg3_offset(int, int);
 extern void set_sub_bg2_offset(int, int);
 extern void set_sub_bg3_offset(int, int);
-extern Quaternion g_identity_quaternion;
-void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern QuatFx g_identity_quaternion;
+void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
 void mg_draw_number_rotated(int a1, int a2, int a3, int a4, int a5, int a6, u16 a7);
 s32 get_game_language(void);
 void free_gfx_slots_by_id(int arg);
@@ -563,21 +563,21 @@ void dScMgSnowball_c::update_snowball()
     int z_not_all_water;
     s16 angle;
     int j;
-    Vector2 sample;
-    Vector2 hit;
-    Vector2 response;
-    Vector2 hit_normal;
-    Vector2 water_normal;
-    Vector2 push;
-    Vector2 rot_push;
+    FxVec2 sample;
+    FxVec2 hit;
+    FxVec2 response;
+    FxVec2 hit_normal;
+    FxVec2 water_normal;
+    FxVec2 push;
+    FxVec2 rot_push;
     int start_point[2];
     int wall_probe[2];
     int breakable_probe[2];
     int water_probe[2];
-    Vector3 part;
+    FxVec3 part;
     int all_water;
     int len;
-    Particle::System* sys;
+    ParticleFx::EffectSystem* sys;
     u32 id1;
     u32 id2;
     int heading_component;
@@ -625,7 +625,7 @@ void dScMgSnowball_c::update_snowball()
                 m_probe_hit[j] = 1;
                 m_probe_push[j] = 1;
                 any_hit = 1;
-                if (m_vel.Len() >= FX32_CONST(0.5))
+                if (m_vel.vec_length() >= FX32_CONST(0.5))
                     fast_wall_hit = 1;
                 hit.x = sample.x;
                 hit.y = sample.y;
@@ -665,10 +665,10 @@ void dScMgSnowball_c::update_snowball()
                 angle += DEG(11.25);
             }
             response.normalize();
-            if (m_vel.Len() < FX32_CONST(0.5))
-                response.Scale(m_vel.Len());
+            if (m_vel.vec_length() < FX32_CONST(0.5))
+                response.scale_by(m_vel.vec_length());
             else
-                response.Scale(push_dir_y);
+                response.scale_by(push_dir_y);
             m_pos.x -= response.x;
             m_pos.y -= response.y;
         } else if (started_in_water == 1) {
@@ -695,7 +695,7 @@ void dScMgSnowball_c::update_snowball()
     } while (any_hit == 1 && resolve_pass < SNOWBALL_MAX_PASSES);
 
     if (m_hit_breakable == 1) {
-        len = m_vel.Len();
+        len = m_vel.vec_length();
         m_ball_size -= len;
         if (m_ball_size < SNOWBALL_SIZE_MIN)
             m_ball_size = SNOWBALL_SIZE_MIN;
@@ -706,9 +706,9 @@ void dScMgSnowball_c::update_snowball()
             part.x = px;
             part.y = py;
             part.z = pz;
-            id1 = Particle::System::New(0, PTCL_MG_SNOWBALL_HIT_A, part.x * 8, part.y * 8, part.z * 8, 0, 0);
-            id2 = Particle::System::New(0, PTCL_MG_SNOWBALL_HIT_B, part.x * 8, part.y * 8, part.z * 8, 0, 0);
-            sys = Particle::System::from_unique_id(id1);
+            id1 = ParticleFx::EffectSystem::New(0, PTCL_MG_SNOWBALL_HIT_A, part.x * 8, part.y * 8, part.z * 8, 0, 0);
+            id2 = ParticleFx::EffectSystem::New(0, PTCL_MG_SNOWBALL_HIT_B, part.x * 8, part.y * 8, part.z * 8, 0, 0);
+            sys = ParticleFx::EffectSystem::from_unique_id(id1);
             if (sys != 0) {
                 ((int*)sys)[SNOWBALL_PTCL_WORD44_OFF / 4]
                         = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_WORD44_MUL
@@ -724,7 +724,7 @@ void dScMgSnowball_c::update_snowball()
                                                    / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
                                            + SNOWBALL_HIT_A_SCALE_BASE);
             }
-            sys = Particle::System::from_unique_id(id2);
+            sys = ParticleFx::EffectSystem::from_unique_id(id2);
             if (sys != 0) {
                 sys->callbackParam = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_B_PARAM_MUL
                                                    / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
@@ -769,7 +769,7 @@ void dScMgSnowball_c::update_snowball()
         normal_velocity = FX_MUL(normal_velocity, SNOWBALL_BOUNCE_BREAKABLE);
         m_vel.x -= FX_MUL(normal_velocity, push.x);
         m_vel.y -= FX_MUL(normal_velocity, push.y);
-        heading_component = FX_SinIdx((unsigned short)cstd::atan2(m_vel.y, m_vel.x) >> 4);
+        heading_component = FX_SinIdx((unsigned short)CoreLib::atan2(m_vel.y, m_vel.x) >> 4);
         vx = m_vel.x;
         m_vel.x = vx / 8 + FX_MUL(vx, heading_component) / 4;
         vy = m_vel.y;
@@ -784,7 +784,7 @@ void dScMgSnowball_c::update_snowball()
 void dScMgSnowball_c::update_camera()
 {
     int t = FX_Div(FX32_CONST(192), FX_SinCosTable_[SNOWBALL_CAMERA_ANGLE_IDX * 2]);
-    Vector3 v;
+    FxVec3 v;
     int x, y;
     if (m_screens_swapped == 0) {
         m_camera.m_look_at.x = 0;
@@ -1272,10 +1272,10 @@ void dScMgSnowball_c::build_course()
 
 void dScMgSnowball_c::reset_scene()
 {
-    Vector3 axis;
+    FxVec3 axis;
     int i;
     int y;
-    Vector2* saved;
+    FxVec2* saved;
 
     if (is_alt_variant()) {
         m_start_y = SNOWBALL_ROWS_ALT * SNOWBALL_TILE_SIZE - SNOWBALL_START_MARGIN;
@@ -1326,7 +1326,7 @@ void dScMgSnowball_c::reset_scene()
     m_prev_angle_y = 0;
     m_prev_heading_angle = 0;
 
-    static Vector3 s_unit_y(0, FX32_ONE, 0);
+    static FxVec3 s_unit_y(0, FX32_ONE, 0);
 
     m_spin_axis = s_unit_y;
     vec3_normalize_to(&axis, &m_spin_axis);
@@ -1364,8 +1364,8 @@ void dScMgSnowball_c::reset_scene()
 
 s32 dScMgSnowball_c::render()
 {
-    Vector3 light;
-    Vector3 scale;
+    FxVec3 light;
+    FxVec3 scale;
 
     m_anim_counter++;
     if (m_anim_counter >= SNOWBALL_ANIM_FRAMES) {
@@ -1532,14 +1532,14 @@ s32 dScMgSnowball_c::behavior()
     int speed;
     int slot, held, touched;
     s16 heading;
-    Vector2 steer;
-    Vector2 moved;
-    Vector3 part;
+    FxVec2 steer;
+    FxVec2 moved;
+    FxVec3 part;
     int v, q, t;
     unsigned short m;
     int gate;
     int id2, id1;
-    Particle::System* p;
+    ParticleFx::EffectSystem* p;
 
     if (m_prompt_blink_count == 0) {
         m_prompt_enabled = 1;
@@ -1594,11 +1594,11 @@ s32 dScMgSnowball_c::behavior()
                 steer.y = ((ty - m_touch.y) << 12) / SNOWBALL_STEER_DIV;
                 m_touch.x = tx;
                 m_touch.y = ty;
-                if (steer.Len() >= FX32_CONST(0.25)) {
+                if (steer.vec_length() >= FX32_CONST(0.25)) {
                     steer.x = 0;
                     steer.y = 0;
                 }
-                heading = cstd::atan2(m_vel.y, m_vel.x);
+                heading = CoreLib::atan2(m_vel.y, m_vel.x);
                 steer.rotate(-heading);
                 steer.y = steer.y << 2;
                 steer.rotate(heading);
@@ -1617,8 +1617,8 @@ s32 dScMgSnowball_c::behavior()
             }
 
             if (m_vel.x != 0 || m_vel.y != 0) {
-                if (m_vel.Len() >= FX32_CONST(8) && m_vel.normalize() != 0)
-                    m_vel.Scale(FX32_CONST(8));
+                if (m_vel.vec_length() >= FX32_CONST(8) && m_vel.normalize() != 0)
+                    m_vel.scale_by(FX32_CONST(8));
             }
             update_snowball();
 
@@ -1640,7 +1640,7 @@ s32 dScMgSnowball_c::behavior()
             if (m_ball_size >= SNOWBALL_SIZE_MAX)
                 m_ball_size = SNOWBALL_SIZE_MAX;
             moved.set_diff(&m_pos, &m_sound_pos);
-            gate = moved.Len() >= FX32_CONST(48);
+            gate = moved.vec_length() >= FX32_CONST(48);
             if (gate != 0) {
                 m_sound_pos = m_pos;
                 if (m_ball_size < SNOWBALL_SIZE_SMALL)
@@ -1659,12 +1659,12 @@ s32 dScMgSnowball_c::behavior()
             if (m_scroll.y >= scroll_max)
                 m_scroll.y = scroll_max;
 
-            if (m_vel.Len() >= SNOWBALL_ROLL_MIN_SPEED) {
-                v = m_vel.Len();
+            if (m_vel.vec_length() >= SNOWBALL_ROLL_MIN_SPEED) {
+                v = m_vel.vec_length();
                 q = v * SNOWBALL_ROLL_RATE / m_ball_size;
                 m_roll_angle += (u16)q;
-                m = cstd::atan2(m_vel.x, m_vel.y);
-                approach_linear(m_heading_angle, m, (m_vel.Len() / 16));
+                m = CoreLib::atan2(m_vel.x, m_vel.y);
+                approach_linear(m_heading_angle, m, (m_vel.vec_length() / 16));
             }
 
             if (m_all_water == 1 || m_time_left <= 0) {
@@ -1686,7 +1686,7 @@ s32 dScMgSnowball_c::behavior()
             if (m_pos.y - m_ball_size < (m_goal_y << 12) + SNOWBALL_GOAL_MARGIN) {
                 mg_submit_score(m_score);
                 m_state = SNOWBALL_GOAL;
-                Sound::play_bank2_2_d(NCS_SE_MGH_SB_GOAL);
+                Audio::play_bank2_2_d(NCS_SE_MGH_SB_GOAL);
             }
             break;
 
@@ -1713,14 +1713,14 @@ s32 dScMgSnowball_c::behavior()
             update_snowball();
 
             if (m_vel.x != 0 || m_vel.y != 0) {
-                speed = m_vel.Len();
+                speed = m_vel.vec_length();
                 if (m_pos.y < FX32_CONST(192))
                     speed -= SNOWBALL_BRAKE;
                 if (speed < 0) {
                     m_vel.x = 0;
                     m_vel.y = 0;
                 } else if (m_vel.normalize() != 0) {
-                    m_vel.Scale(speed);
+                    m_vel.scale_by(speed);
                 }
             }
 
@@ -1731,11 +1731,11 @@ s32 dScMgSnowball_c::behavior()
             else
                 m_screens_swapped = 1;
 
-            if (m_vel.Len() >= SNOWBALL_ROLL_MIN_SPEED) {
-                v = m_vel.Len();
+            if (m_vel.vec_length() >= SNOWBALL_ROLL_MIN_SPEED) {
+                v = m_vel.vec_length();
                 q = v * SNOWBALL_ROLL_RATE / m_ball_size;
                 m_roll_angle += (u16)q;
-                m_heading_angle = cstd::atan2(m_vel.x, m_vel.y);
+                m_heading_angle = CoreLib::atan2(m_vel.x, m_vel.y);
             }
 
             m_scroll.y = m_pos.y - FX32_CONST(400);
@@ -1750,11 +1750,11 @@ s32 dScMgSnowball_c::behavior()
         case SNOWBALL_MELT:
             if (m_crash_timer < SNOWBALL_SEC(1)) {
                 if (m_vel.x != 0 || m_vel.y != 0) {
-                    speed = m_vel.Len() + FX32_CONST(0.0625);
+                    speed = m_vel.vec_length() + FX32_CONST(0.0625);
                     if (speed >= FX32_CONST(8))
                         speed = FX32_CONST(8);
                     if (m_vel.normalize() != 0)
-                        m_vel.Scale(speed);
+                        m_vel.scale_by(speed);
                 }
                 m_crash_timer += 1;
             } else if (m_crash_timer == SNOWBALL_SEC(1)) {
@@ -1768,20 +1768,20 @@ s32 dScMgSnowball_c::behavior()
                         part.x = t0;
                         part.y = t1;
                         part.z = FX32_CONST(32);
-                        id1 = Particle::System::New(
+                        id1 = ParticleFx::EffectSystem::New(
                                 0, PTCL_MG_SNOWBALL_HIT_A, part.x << 3, part.y << 3, part.z << 3, 0, 0
                         );
-                        id2 = Particle::System::New(
+                        id2 = ParticleFx::EffectSystem::New(
                                 0, PTCL_MG_SNOWBALL_HIT_B, part.x << 3, part.y << 3, part.z << 3, 0, 0
                         );
-                        p = Particle::System::from_unique_id(id1);
+                        p = ParticleFx::EffectSystem::from_unique_id(id1);
                         if (p != 0) {
                             ((int*)p)[SNOWBALL_PTCL_WORD44_OFF / 4] = SNOWBALL_MELT_WORD44;
                             p->callbackParam = SNOWBALL_MELT_A_PARAM;
                             p->callbackVelocity = SNOWBALL_MELT_A_VEL;
                             p->callbackScale = SNOWBALL_MELT_A_SCALE;
                         }
-                        p = Particle::System::from_unique_id(id2);
+                        p = ParticleFx::EffectSystem::from_unique_id(id2);
                         if (p != 0) {
                             p->callbackParam = SNOWBALL_MELT_B_PARAM;
                             p->callbackScale = SNOWBALL_MELT_B_SCALE;
@@ -1799,11 +1799,11 @@ s32 dScMgSnowball_c::behavior()
                 }
             }
 
-            if (m_vel.Len() >= SNOWBALL_ROLL_MIN_SPEED) {
-                v = m_vel.Len();
+            if (m_vel.vec_length() >= SNOWBALL_ROLL_MIN_SPEED) {
+                v = m_vel.vec_length();
                 q = v * SNOWBALL_ROLL_RATE / m_ball_size;
                 m_roll_angle += (u16)q;
-                m_heading_angle = cstd::atan2(m_vel.x, m_vel.y);
+                m_heading_angle = CoreLib::atan2(m_vel.x, m_vel.y);
             }
             break;
 

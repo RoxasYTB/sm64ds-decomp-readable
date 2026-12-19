@@ -9,9 +9,9 @@ struct daLinelift2_c : dBgActor_c {
     s32 m_state;
     s32 m_node_count;
     s32 m_node_index;
-    Vector3 m_base_pos;
-    Vector3 m_target_pos;
-    PathPtr m_path_ptr;
+    FxVec3 m_base_pos;
+    FxVec3 m_target_pos;
+    PathRef m_path_ptr;
     s32 m_sink_offset_y;
     s16 m_base_angle_y;
     u8 m_variant;
@@ -33,9 +33,9 @@ struct daLinelift2_c : dBgActor_c {
     void state_return();
 
     int step_along_path();
-    void set_velocity_toward(const Vector3* to, const Vector3* from);
+    void set_velocity_toward(const FxVec3* to, const FxVec3* from);
 
-    static void StoodOnCallback(dBgW* collider, dActor_c* lift, dActor_c* rider);
+    static void on_stood_upon(dBgW* collider, dActor_c* lift, dActor_c* rider);
     void on_stood_on(dActor_c* rider);
 };
 

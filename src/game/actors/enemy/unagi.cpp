@@ -63,27 +63,27 @@ enum {
     ACTOR_STAR = 178,
 };
 
-extern ModelFile g_moray_model_file;
-extern AnimFile g_moray_search_animation_file;
-extern AnimFile g_moray_swim_animation_file;
-extern AnimFile g_moray_swim_start_animation_file;
+extern ModelFileRef g_moray_model_file;
+extern AnimationFileRef g_moray_search_animation_file;
+extern AnimationFileRef g_moray_swim_animation_file;
+extern AnimationFileRef g_moray_swim_start_animation_file;
 
-extern daMoray_c::State s_retreat_state;
-extern daMoray_c::State s_den_wait_state;
-extern daMoray_c::State s_lunge_state;
-extern daMoray_c::State s_swim_out_state;
-extern daMoray_c::State s_path_swim_state;
+extern daMoray_c::MachineState s_retreat_state;
+extern daMoray_c::MachineState s_den_wait_state;
+extern daMoray_c::MachineState s_lunge_state;
+extern daMoray_c::MachineState s_swim_out_state;
+extern daMoray_c::MachineState s_path_swim_state;
 
 extern "C" {
 extern VecFx32 s_moray_cylinder_offset;
 
 extern unsigned char g_current_star_id;
 
-int AngleDiff(int a, int b);
+int angle_delta(int a, int b);
 int sublevel_to_level(int sub);
 }
 int is_star_collected(int level, int star);
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 struct MorayRenderStep {
     s32 pad_00;
@@ -100,10 +100,10 @@ daMoray_c::~daMoray_c()
 
 void daMoray_c::update_hit_cylinders()
 {
-    Vector3 va;
-    Vector3 vb;
-    Vector3 out;
-    Vector3 hv;
+    FxVec3 va;
+    FxVec3 vb;
+    FxVec3 out;
+    FxVec3 hv;
     int r4;
     dActor_c* p;
     int t;
@@ -167,16 +167,16 @@ void daMoray_c::update_hit_cylinders()
         int* p44c = &this->m_segment_pos[0].y;
         int* p450 = &this->m_segment_pos[0].z;
         int idx2 = this->m_cyl_segment;
-        ((int*)((char*)p448 + idx2 * sizeof(Vector3)))[0]
-                = ((int*)((char*)p448 + idx2 * sizeof(Vector3)))[0] + out.x;
+        ((int*)((char*)p448 + idx2 * sizeof(FxVec3)))[0]
+                = ((int*)((char*)p448 + idx2 * sizeof(FxVec3)))[0] + out.x;
         idx2 = this->m_cyl_segment;
-        ((int*)((char*)p44c + idx2 * sizeof(Vector3)))[0]
-                = ((int*)((char*)p44c + idx2 * sizeof(Vector3)))[0] + out.y;
+        ((int*)((char*)p44c + idx2 * sizeof(FxVec3)))[0]
+                = ((int*)((char*)p44c + idx2 * sizeof(FxVec3)))[0] + out.y;
         idx2 = this->m_cyl_segment;
-        ((int*)((char*)p450 + idx2 * sizeof(Vector3)))[0]
-                = ((int*)((char*)p450 + idx2 * sizeof(Vector3)))[0] + out.z;
+        ((int*)((char*)p450 + idx2 * sizeof(FxVec3)))[0]
+                = ((int*)((char*)p450 + idx2 * sizeof(FxVec3)))[0] + out.z;
         idx2 = this->m_cyl_segment;
-        px = (int*)((char*)p448 + idx2 * sizeof(Vector3));
+        px = (int*)((char*)p448 + idx2 * sizeof(FxVec3));
         this->md_cc_ac_pos_c1.pos.x = px[0];
         this->md_cc_ac_pos_c1.pos.y = px[1];
         this->md_cc_ac_pos_c1.pos.z = px[2];
@@ -224,10 +224,10 @@ int daMoray_c::state_retreat_init()
 
 int daMoray_c::state_path_swim_main()
 {
-    PathPtr path;
-    Vector3 node;
-    Vector3 diff;
-    Vector3 scaled;
+    PathRef path;
+    FxVec3 node;
+    FxVec3 diff;
+    FxVec3 scaled;
     int len;
     short heading_to_node;
 
@@ -236,7 +236,7 @@ int daMoray_c::state_path_swim_main()
 
     heading_to_node = vec3_horz_angle(&this->m_pos, &node);
     {
-        int turn = AngleDiff(heading_to_node, this->m_prev_angle.y);
+        int turn = angle_delta(heading_to_node, this->m_prev_angle.y);
         this->m_segment_angle[MORAY_SEGMENT_TARGET] = turn / 2;
     }
     approach_linear(this->m_prev_angle.y, heading_to_node, MORAY_TURN_STEP);
@@ -272,8 +272,8 @@ int daMoray_c::state_path_swim_init()
 
 int daMoray_c::state_lunge_main()
 {
-    Vector3 local_offset;
-    Vector3 world_target;
+    FxVec3 local_offset;
+    FxVec3 world_target;
     local_offset.x = 0;
     local_offset.y = 0;
     local_offset.z = 0;
@@ -313,8 +313,8 @@ int daMoray_c::state_lunge_init()
 
 int daMoray_c::state_swim_out_main()
 {
-    Vector3 local_offset;
-    Vector3 world_target;
+    FxVec3 local_offset;
+    FxVec3 world_target;
     local_offset.x = 0;
     local_offset.y = 0;
     local_offset.z = 0;
@@ -351,9 +351,9 @@ int daMoray_c::state_swim_out_init()
 int daMoray_c::state_den_wait_main()
 {
     daPly_c* player;
-    Vector3 player_pos;
-    Vector3 local;
-    Vector3 world;
+    FxVec3 player_pos;
+    FxVec3 local;
+    FxVec3 world;
     int thr_horz;
     int thr_vert;
     int thr_ang;
@@ -371,7 +371,7 @@ int daMoray_c::state_den_wait_main()
 
     player = this->closest_player();
     if (player != 0) {
-        const Vector3* pos = &player->m_pos;
+        const FxVec3* pos = &player->m_pos;
         player_pos.x = pos->x;
         player_pos.y = pos->y;
         player_pos.z = pos->z;
@@ -402,7 +402,7 @@ int daMoray_c::state_den_wait_main()
                 set_state(&s_lunge_state);
         }
 
-        if (AngleDiff(this->horz_angle_to_c_player(), this->m_angle.y) < thr_ang) {
+        if (angle_delta(this->horz_angle_to_c_player(), this->m_angle.y) < thr_ang) {
             if (vec3_horz_dist(&this->m_pos, &player_pos) < thr_horz) {
                 dy = this->m_pos.y - player_pos.y;
                 if (dy < 0)
@@ -425,10 +425,10 @@ int daMoray_c::state_den_wait_init()
     return 1;
 }
 
-int daMoray_c::set_state(State* state)
+int daMoray_c::set_state(MachineState* state)
 {
     this->m_state = state;
-    const daMoray_c::State* installed = this->m_state;
+    const daMoray_c::MachineState* installed = this->m_state;
     if (installed->m_init_slot == 0)
         return 1;
     return (this->*installed->m_init_slot)();
@@ -436,10 +436,10 @@ int daMoray_c::set_state(State* state)
 
 void daMoray_c::update_pose()
 {
-    Vector3 local_offset;
-    Vector3 world_target;
-    Vector3 asr;
-    Matrix4x3* model_mtx;
+    FxVec3 local_offset;
+    FxVec3 world_target;
+    FxVec3 asr;
+    Mat4x3* model_mtx;
     dActor_c* star;
     u32 star_unique_id;
 
@@ -470,7 +470,7 @@ void daMoray_c::update_pose()
     model_mtx = &this->m_blend_anm_model.mat4x3;
     this->m_segment_angle[5] = this->m_segment_angle[6];
     for (int i = 0; i < MORAY_NUM_SEGMENT_POS; i++) {
-        Matrix4x3* dst;
+        Mat4x3* dst;
         m_segment_pos[i].x = 0;
         m_segment_pos[i].y = 0;
         m_segment_pos[i].z = 0;
@@ -478,7 +478,7 @@ void daMoray_c::update_pose()
         *dst = *model_mtx;
         MTX_Concat43(&m_blend_anm_model.data.transforms[i], dst, dst);
 
-        Vector3& pos = m_segment_pos[i];
+        FxVec3& pos = m_segment_pos[i];
         pos.x = dst->t.x;
         pos.y = dst->t.y;
         pos.z = dst->t.z;
@@ -533,7 +533,7 @@ s32 daMoray_c::render()
 {
     int i;
     MorayRenderStep* step;
-    ModelBone* bone;
+    ModelJoint* bone;
 
     m_blend_anm_model.update_bones_only();
     bone = m_blend_anm_model.data.bones + 1;
@@ -589,10 +589,10 @@ s32 daMoray_c::behavior()
 
     update_hit_cylinders();
     md_cc_ac_pos_c1.clear();
-    md_cc_ac_pos_c1.Update();
+    md_cc_ac_pos_c1.refresh_frame();
     if (g_current_star_id == 1 && m_state != &s_path_swim_state) {
         md_cc_ac_pos_c2.clear();
-        md_cc_ac_pos_c2.Update();
+        md_cc_ac_pos_c2.refresh_frame();
     }
     m_blend_anm_model.advance();
     return 1;
@@ -600,9 +600,9 @@ s32 daMoray_c::behavior()
 
 s32 daMoray_c::init_resources()
 {
-    Vector3 node;
-    Vector3 cyl_offset1;
-    Vector3 cyl_offset2;
+    FxVec3 node;
+    FxVec3 cyl_offset1;
+    FxVec3 cyl_offset2;
     int i;
     void* file;
     dActor_c* spawned;
@@ -622,9 +622,9 @@ s32 daMoray_c::init_resources()
         mPathID = 0;
 
     {
-        PathPtr path;
+        PathRef path;
         path.from_id(mPathID);
-        m_path_node_count = path.NumNodes();
+        m_path_node_count = path.count_points();
     }
 
     m_home_pos.x = m_pos.x;
@@ -643,7 +643,7 @@ s32 daMoray_c::init_resources()
     md_cc_ac_pos_c2.init(this, cyl_offset2, FX32_CONST(50), FX32_CONST(80), DCC_ENEMY, 0);
 
     {
-        PathPtr path;
+        PathRef path;
         path.from_id(mPathID);
     }
     m_path_node_index = 1;
@@ -676,7 +676,7 @@ s32 daMoray_c::init_resources()
         }
     } else {
         if (m_variant == 0) {
-            PathPtr path;
+            PathRef path;
             path.from_id(mPathID);
 
             path.get_node(m_pos, 0);
@@ -714,15 +714,15 @@ extern "C" SpawnInfo<daMoray_c> g_profile_moray
 extern "C" u32 s_moray_zero_data[3] = { 0, 0, 0 };
 #pragma explicit_zero_data off
 
-ModelFile g_moray_model_file(ASSET_MORAY_BMD);
-AnimFile g_moray_search_animation_file(ASSET_MORAY_SEARCH_BCA);
-AnimFile g_moray_swim_animation_file(ASSET_MORAY_SWIM_BCA);
-AnimFile g_moray_swim_start_animation_file(ASSET_MORAY_SWIM_START_BCA);
+ModelFileRef g_moray_model_file(ASSET_MORAY_BMD);
+AnimationFileRef g_moray_search_animation_file(ASSET_MORAY_SEARCH_BCA);
+AnimationFileRef g_moray_swim_animation_file(ASSET_MORAY_SWIM_BCA);
+AnimationFileRef g_moray_swim_start_animation_file(ASSET_MORAY_SWIM_START_BCA);
 
-daMoray_c::State s_den_wait_state = { &daMoray_c::state_den_wait_init, &daMoray_c::state_den_wait_main };
-daMoray_c::State s_lunge_state = { &daMoray_c::state_lunge_init, &daMoray_c::state_lunge_main };
-daMoray_c::State s_swim_out_state = { &daMoray_c::state_swim_out_init, &daMoray_c::state_swim_out_main };
-daMoray_c::State s_path_swim_state = { &daMoray_c::state_path_swim_init, &daMoray_c::state_path_swim_main };
-daMoray_c::State s_retreat_state = { &daMoray_c::state_retreat_init, &daMoray_c::state_retreat_main };
+daMoray_c::MachineState s_den_wait_state = { &daMoray_c::state_den_wait_init, &daMoray_c::state_den_wait_main };
+daMoray_c::MachineState s_lunge_state = { &daMoray_c::state_lunge_init, &daMoray_c::state_lunge_main };
+daMoray_c::MachineState s_swim_out_state = { &daMoray_c::state_swim_out_init, &daMoray_c::state_swim_out_main };
+daMoray_c::MachineState s_path_swim_state = { &daMoray_c::state_path_swim_init, &daMoray_c::state_path_swim_main };
+daMoray_c::MachineState s_retreat_state = { &daMoray_c::state_retreat_init, &daMoray_c::state_retreat_main };
 
 VecFx32 s_moray_cylinder_offset;

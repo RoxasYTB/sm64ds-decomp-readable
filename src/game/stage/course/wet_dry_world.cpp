@@ -13,30 +13,30 @@ enum {
 
 extern const u16 s_obj_wc_mizu_tex_anim_rotations[2];
 extern const fx32 s_obj_wc_mizu_tex_anim_scales[1];
-extern const BTAMaterialRecord s_obj_wc_mizu_tex_anim_materials[1];
+extern const BtaMaterialRecord s_obj_wc_mizu_tex_anim_materials[1];
 extern const fx32 s_obj_wc_mizu_tex_anim_translations[91];
 extern u32 s_water_city_star_camera[1];
 extern u16 s_water_city_minimap_tiles[2];
-extern ObjTable s_water_city_area1_obj_table;
-extern ObjTable s_water_city_area0_obj_table;
-extern ObjTable s_water_city_obj_table;
+extern CourseObjectList s_water_city_area1_obj_table;
+extern CourseObjectList s_water_city_area0_obj_table;
+extern CourseObjectList s_water_city_obj_table;
 extern char s_obj_wc_mizu_tex_anim_material_name[12];
-extern DoorEntry s_water_city_doors[1];
-extern StandardEntry s_water_city_area1_star5_objects[1];
-extern FogEntry s_water_city_fog[2];
-extern TeleportSourceEntry s_water_city_teleport_sources[2];
-extern StandardEntry s_water_city_area0_star1_objects[1];
-extern StandardEntry s_water_city_area0_star6_objects[1];
-extern StandardEntry s_water_city_area0_star4_objects[1];
-extern StandardEntry s_water_city_area0_star3_objects[1];
-extern StandardEntry s_water_city_area0_star5_objects[1];
-extern StandardEntry s_water_city_area0_star7_objects[1];
-extern StandardEntry s_water_city_area0_star2_objects[1];
-extern TeleportDest s_water_city_teleport_dests[2];
-extern ObjSubTable s_water_city_area1_obj_sub_tables[3];
-extern Area s_water_city_areas[2];
+extern CourseDoorEntry s_water_city_doors[1];
+extern CourseObject s_water_city_area1_star5_objects[1];
+extern CourseFogEntry s_water_city_fog[2];
+extern WarpSource s_water_city_teleport_sources[2];
+extern CourseObject s_water_city_area0_star1_objects[1];
+extern CourseObject s_water_city_area0_star6_objects[1];
+extern CourseObject s_water_city_area0_star4_objects[1];
+extern CourseObject s_water_city_area0_star3_objects[1];
+extern CourseObject s_water_city_area0_star5_objects[1];
+extern CourseObject s_water_city_area0_star7_objects[1];
+extern CourseObject s_water_city_area0_star2_objects[1];
+extern WarpTarget s_water_city_teleport_dests[2];
+extern CourseObjectSubList s_water_city_area1_obj_sub_tables[3];
+extern CourseArea s_water_city_areas[2];
 extern BTAFile s_obj_wc_mizu_tex_anim;
-extern LevelRec s_water_city_level_info;
+extern CourseRecord s_water_city_level_info;
 extern CLPSBlock s_obj_wc_mizu_clps;
 extern CLPSBlock s_obj_wc_obj01_clps;
 extern CLPSBlock s_obj_wc_obj02_clps;
@@ -44,16 +44,16 @@ extern CLPSBlock s_obj_wc_obj04_clps;
 extern CLPSBlock s_obj_wc_obj05_clps;
 extern CLPSBlock s_obj_wc_obj06_clps;
 extern CLPSBlock s_obj_wc_obj07_clps;
-extern SimpleEntry s_water_city_area0_star7_simple_objects[6];
-extern ViewEntry s_water_city_views[4];
-extern StandardEntry s_water_city_entrances[4];
-extern ObjSubTable s_water_city_obj_sub_tables[8];
-extern ObjSubTable s_water_city_area0_obj_sub_tables[10];
+extern CourseSimpleObject s_water_city_area0_star7_simple_objects[6];
+extern CourseViewEntry s_water_city_views[4];
+extern CourseObject s_water_city_entrances[4];
+extern CourseObjectSubList s_water_city_obj_sub_tables[8];
+extern CourseObjectSubList s_water_city_area0_obj_sub_tables[10];
 extern CLPSBlock192 s_water_city_clps;
-extern SimpleEntry s_water_city_area0_simple_objects[34];
-extern SimpleEntry s_water_city_area1_simple_objects[35];
-extern StandardEntry s_water_city_area1_objects[30];
-extern StandardEntry s_water_city_area0_objects[81];
+extern CourseSimpleObject s_water_city_area0_simple_objects[34];
+extern CourseSimpleObject s_water_city_area1_simple_objects[35];
+extern CourseObject s_water_city_area1_objects[30];
+extern CourseObject s_water_city_area0_objects[81];
 
 u32 s_water_city_star_camera[1] = { 0x00013004 };
 
@@ -63,74 +63,74 @@ const fx32 s_obj_wc_mizu_tex_anim_scales[1] = { 0x00001000 };
 
 const u16 s_obj_wc_mizu_tex_anim_rotations[2] = { 0x0000, 0x0000 };
 
-ObjTable s_water_city_area1_obj_table = { 0x0003, { 0x00, 0x00 }, &s_water_city_area1_obj_sub_tables[0] };
+CourseObjectList s_water_city_area1_obj_table = { 0x0003, { 0x00, 0x00 }, &s_water_city_area1_obj_sub_tables[0] };
 
-ObjTable s_water_city_area0_obj_table = { 0x000a, { 0x00, 0x00 }, &s_water_city_area0_obj_sub_tables[0] };
+CourseObjectList s_water_city_area0_obj_table = { 0x000a, { 0x00, 0x00 }, &s_water_city_area0_obj_sub_tables[0] };
 
-ObjTable s_water_city_obj_table = { 0x0008, { 0x00, 0x00 }, &s_water_city_obj_sub_tables[0] };
+CourseObjectList s_water_city_obj_table = { 0x0008, { 0x00, 0x00 }, &s_water_city_obj_sub_tables[0] };
 
-DoorEntry s_water_city_doors[1] = {
+CourseDoorEntry s_water_city_doors[1] = {
     { 0x0190, (s16)0xf908, (s16)0xf358, (s16)0xc000, 0x1099, 0x0000 },
 };
 
 char s_obj_wc_mizu_tex_anim_material_name[12] = "mat_water";
 
-StandardEntry s_water_city_area0_star5_objects[1] = {
+CourseObject s_water_city_area0_star5_objects[1] = {
     { 0x0017, 0x1130, 0x0000, 0x03e8, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-StandardEntry s_water_city_area0_star7_objects[1] = {
+CourseObject s_water_city_area0_star7_objects[1] = {
     { 0x0017, 0x1130, 0x0000, 0x03e8, 0x3e93, 0x0000, 0x0000, 0xffff },
 };
 
-StandardEntry s_water_city_area0_star2_objects[1] = {
+CourseObject s_water_city_area0_star2_objects[1] = {
     { 0x0017, 0x1130, 0x0000, 0x03e8, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-TeleportDest s_water_city_teleport_dests[2] = {
+WarpTarget s_water_city_teleport_dests[2] = {
     { (s16)0xf510, 0x0cb2, 0x0b86, 0x0000 },
     { 0x032c, 0x0000, 0x0dea, 0x0020 },
 };
 
-StandardEntry s_water_city_area0_star1_objects[1] = {
+CourseObject s_water_city_area0_star1_objects[1] = {
     { 0x0017, 0x1130, 0x0000, 0x03e8, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-StandardEntry s_water_city_area0_star6_objects[1] = {
+CourseObject s_water_city_area0_star6_objects[1] = {
     { 0x0017, 0x1130, 0x0000, 0x03e8, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-StandardEntry s_water_city_area1_star5_objects[1] = {
+CourseObject s_water_city_area1_star5_objects[1] = {
     { 0x0014, (s16)0xfc7c, (s16)0xfe0c, 0x0258, 0x0003, 0x0aaa, 0x0000, 0xffff },
 };
 
-StandardEntry s_water_city_area0_star4_objects[1] = {
+CourseObject s_water_city_area0_star4_objects[1] = {
     { 0x0017, 0x1130, 0x0000, 0x03e8, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-FogEntry s_water_city_fog[2] = {
+CourseFogEntry s_water_city_fog[2] = {
     { 0x00, { 0xff, 0xff, 0xff }, 0xc350, 0xea60 },
     { 0x01, { 0x6c, 0x97, 0xf7 }, 0x0000, 0xafc8 },
 };
 
-StandardEntry s_water_city_area0_star3_objects[1] = {
+CourseObject s_water_city_area0_star3_objects[1] = {
     { 0x0017, 0x1130, 0x0000, 0x03e8, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-TeleportSourceEntry s_water_city_teleport_sources[2] = {
+WarpSource s_water_city_teleport_sources[2] = {
     { (s16)0xf510, 0x0cb2, 0x0b86, 0x1000 },
     { 0x032c, 0x0000, 0x0dea, 0x0000 },
 };
 
-ObjSubTable s_water_city_area1_obj_sub_tables[3] = {
+CourseObjectSubList s_water_city_area1_obj_sub_tables[3] = {
     { LVL_OBJ_STANDARD, 30, { 0, 0 }, &s_water_city_area1_objects[0] },
     { LVL_OBJ_SIMPLE, 35, { 0, 0 }, &s_water_city_area1_simple_objects[0] },
     { LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, { 0, 0 }, &s_water_city_area1_star5_objects[0] },
 };
 
-Area s_water_city_areas[2] = {
-    { (struct ObjTable*)&s_water_city_area0_obj_table, 0, 0x01, { 0x00, 0x9a, 0x10 } },
-    { (struct ObjTable*)&s_water_city_area1_obj_table, 0, 0x01, { 0x00, 0x00, 0x00 } },
+CourseArea s_water_city_areas[2] = {
+    { (struct CourseObjectList*)&s_water_city_area0_obj_table, 0, 0x01, { 0x00, 0x9a, 0x10 } },
+    { (struct CourseObjectList*)&s_water_city_area1_obj_table, 0, 0x01, { 0x00, 0x00, 0x00 } },
 };
 
 BTAFile s_obj_wc_mizu_tex_anim = { 0x005b,
@@ -140,9 +140,9 @@ BTAFile s_obj_wc_mizu_tex_anim = { 0x005b,
                                    (fx32*)&s_obj_wc_mizu_tex_anim_translations[0],
                                    0x0001,
                                    0,
-                                   (BTAMaterialRecord*)&s_obj_wc_mizu_tex_anim_materials[0] };
+                                   (BtaMaterialRecord*)&s_obj_wc_mizu_tex_anim_materials[0] };
 
-const BTAMaterialRecord s_obj_wc_mizu_tex_anim_materials[1]
+const BtaMaterialRecord s_obj_wc_mizu_tex_anim_materials[1]
         = { { 0xffff,
               0x0000,
               (char*)&s_obj_wc_mizu_tex_anim_material_name[0],
@@ -152,13 +152,13 @@ const BTAMaterialRecord s_obj_wc_mizu_tex_anim_materials[1]
               { 0x005b, 0x0000 },
               { 0x005b, 0x0000 } } };
 
-LevelRec s_water_city_level_info = { (struct CLPSBlock*)&s_water_city_clps,
-                                     (struct ObjTable*)&s_water_city_obj_table,
+CourseRecord s_water_city_level_info = { (struct CLPSBlock*)&s_water_city_clps,
+                                     (struct CourseObjectList*)&s_water_city_obj_table,
                                      ASSET_WATER_CITY_ALL_BMD,
                                      ASSET_WATER_CITY_KCL,
                                      ASSET_WATER_CITY_ICG_BIN,
                                      ASSET_WATER_CITY_ICL_BIN,
-                                     (struct Area*)&s_water_city_areas[0],
+                                     (struct CourseArea*)&s_water_city_areas[0],
                                      0x02,
                                      0x00,
                                      0x03e8,
@@ -225,27 +225,27 @@ CLPSBlock s_obj_wc_obj04_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-SimpleEntry s_water_city_area0_star7_simple_objects[6] = {
+CourseSimpleObject s_water_city_area0_star7_simple_objects[6] = {
     { 0x0f10, 0x1130, 0x0000, 0x03e8 },      { 0x0e3e, 0x0640, 0x073a, 0x08fc },
     { 0x0e3e, 0x0898, 0x04b0, (s16)0xf66e }, { 0x0e3e, (s16)0xfd12, 0x08e3, 0x088e },
     { 0x0e3e, (s16)0xff38, 0x12c0, 0x0032 }, { 0xce3d, 0x0000, 0x0ccb, 0x0dac },
 };
 
-ViewEntry s_water_city_views[4] = {
+CourseViewEntry s_water_city_views[4] = {
     { 0x02, 0xff, 0x0a28, 0x0352, (s16)0xf943, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
     { 0x02, 0xff, 0x0fa0, 0x0fa0, 0x028a, { 0x00, 0x00 }, (s16)0xa000, 0x0000 },
     { 0x07, 0xff, (s16)0xef70, 0x0000, (s16)0xef34, { 0x00, 0x00 }, 0x0000, 0x0000 },
     { 0x02, 0xff, (s16)0xfd12, 0x0ce4, (s16)0xf448, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
 };
 
-StandardEntry s_water_city_entrances[4] = {
+CourseObject s_water_city_entrances[4] = {
     { 0x0000, 0x0cef, 0x0dac, 0x015e, 0x0000, (s16)0x8000, 0x0000, 0x0508 },
     { 0x0000, 0x0ea6, 0x03e8, (s16)0xff06, 0x0000, (s16)0x8000, 0x0000, 0x0008 },
     { 0x0000, 0x0cb2, 0x03e8, (s16)0xff06, 0x0000, (s16)0x8000, 0x0000, 0x0008 },
     { 0x0000, 0x0dac, 0x03e8, 0x0032, 0x0000, (s16)0x8000, 0x0000, 0x0008 },
 };
 
-ObjSubTable s_water_city_obj_sub_tables[8] = {
+CourseObjectSubList s_water_city_obj_sub_tables[8] = {
     { LVL_OBJ_VIEW, 4, { 0, 0 }, &s_water_city_views[0] },
     { LVL_OBJ_MINIMAP_TILE, 2, { 0, 0 }, &s_water_city_minimap_tiles[0] },
     { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_water_city_entrances[0] },
@@ -256,7 +256,7 @@ ObjSubTable s_water_city_obj_sub_tables[8] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_water_city_star_camera[0] },
 };
 
-ObjSubTable s_water_city_area0_obj_sub_tables[10] = {
+CourseObjectSubList s_water_city_area0_obj_sub_tables[10] = {
     { LVL_OBJ_STANDARD, 81, { 0, 0 }, &s_water_city_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 34, { 0, 0 }, &s_water_city_area0_simple_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 1, { 0, 0 }, &s_water_city_area0_star1_objects[0] },
@@ -298,7 +298,7 @@ CLPSBlock192 s_water_city_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-SimpleEntry s_water_city_area0_simple_objects[34] = {
+CourseSimpleObject s_water_city_area0_simple_objects[34] = {
     { 0xe225, (s16)0xf704, 0x08ca, (s16)0xfe0c }, { 0xe225, (s16)0xf768, 0x08ca, (s16)0xfed4 },
     { 0xe225, (s16)0xf830, 0x08ca, (s16)0xff38 }, { 0xe225, (s16)0xf8f8, 0x08ca, (s16)0xfed4 },
     { 0xe225, (s16)0xf95c, 0x08ca, (s16)0xfe0c }, { 0xe225, (s16)0xf8f8, 0x08ca, (s16)0xfd44 },
@@ -318,7 +318,7 @@ SimpleEntry s_water_city_area0_simple_objects[34] = {
     { 0xe225, 0x02e5, 0x0f3c, 0x0051 },           { 0xea3c, (s16)0xfd12, (s16)0xf95c, 0x0960 },
 };
 
-SimpleEntry s_water_city_area1_simple_objects[35] = {
+CourseSimpleObject s_water_city_area1_simple_objects[35] = {
     { 0xe225, (s16)0xfc4a, (s16)0xf5d8, 0x0226 },      { 0xe225, (s16)0xfd12, (s16)0xf5d8, 0x01c2 },
     { 0xe225, (s16)0xfdda, (s16)0xf5d8, 0x0226 },      { 0xe225, (s16)0xfe3e, (s16)0xf5d8, 0x02ee },
     { 0xe225, (s16)0xfdda, (s16)0xf5d8, 0x03b6 },      { 0xe225, (s16)0xfc4a, (s16)0xf5d8, 0x03b6 },
@@ -339,7 +339,7 @@ SimpleEntry s_water_city_area1_simple_objects[35] = {
     { 0x0a3f, (s16)0xfd12, (s16)0xf7fe, 0x0d93 },
 };
 
-StandardEntry s_water_city_area1_objects[30] = {
+CourseObject s_water_city_area1_objects[30] = {
     { 0x007d, (s16)0xf254, (s16)0xf542, (s16)0xf830, 0x0000, 0x0000, 0x0000, 0xff01 },
     { 0x007d, (s16)0xfd12, (s16)0xfdd0, 0x06d6, 0x0000, 0x0000, 0x0000, 0xff01 },
     { 0x001e, 0x0546, (s16)0xf60a, 0x0e10, 0x0000, 0x0000, 0x0000, 0xff06 },
@@ -372,7 +372,7 @@ StandardEntry s_water_city_area1_objects[30] = {
     { 0x0019, (s16)0xf5a6, (s16)0xf769, 0x0abe, 0x0000, 0x0000, 0x0000, 0xff02 },
 };
 
-StandardEntry s_water_city_area0_objects[81] = {
+CourseObject s_water_city_area0_objects[81] = {
     { 0x007d, 0x0753, 0x09c4, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0xff00 },
     { 0x007d, 0x0cb2, 0x00fa, 0x0b22, 0x0000, 0x0000, 0x0000, 0xff00 },
     { 0x007d, 0x07d0, 0x06d6, 0x084d, 0x0000, 0x0000, 0x0000, 0xff00 },

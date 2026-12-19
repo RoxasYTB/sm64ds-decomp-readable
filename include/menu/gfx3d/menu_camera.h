@@ -14,7 +14,7 @@
 #define CAMERA_TWEENING_TARGET   2
 #define CAMERA_TWEENING_DISTANCE 4
 
-typedef struct Ov007Camera {
+typedef struct MenuCamera {
     int word00;
     unsigned int tweening;
     VecFx32 eye;
@@ -25,10 +25,10 @@ typedef struct Ov007Camera {
     unsigned short azimuth;
     unsigned short half34;
     char pad_36[2];
-    Ov007VecTween* eye_tween;
-    Ov007VecTween* target_tween;
-    Ov007Tween* distance_tween;
-    Matrix4x3 view_matrix;
+    MenuVecTween* eye_tween;
+    MenuVecTween* target_tween;
+    MenuTween* distance_tween;
+    Mat4x3 view_matrix;
     int proj_matrix[16];
     int scale_w;
 
@@ -45,10 +45,10 @@ typedef struct Ov007Camera {
 #ifdef __cplusplus
     void place_screen_fade_model();
 #endif
-} Ov007Camera;
+} MenuCamera;
 
-typedef char Ov007CameraAspectMustBeAt0xbc[(int)&((Ov007Camera*)0)->aspect == 0xbc ? 1 : -1];
-typedef char Ov007CameraFovyMustBeAt0xd4[(int)&((Ov007Camera*)0)->fovy == 0xd4 ? 1 : -1];
-typedef char Ov007CameraSizeMustBe0xd8[sizeof(Ov007Camera) == 0xd8 ? 1 : -1];
+typedef char Ov007CameraAspectMustBeAt0xbc[(int)&((MenuCamera*)0)->aspect == 0xbc ? 1 : -1];
+typedef char Ov007CameraFovyMustBeAt0xd4[(int)&((MenuCamera*)0)->fovy == 0xd4 ? 1 : -1];
+typedef char Ov007CameraSizeMustBe0xd8[sizeof(MenuCamera) == 0xd8 ? 1 : -1];
 
 #endif

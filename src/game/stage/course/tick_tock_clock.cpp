@@ -15,22 +15,22 @@ extern const u16 s_ct_mecha04_s_texture_anim_key_rotations[2];
 extern const u16 s_ct_mecha04_l_texture_anim_key_rotations[2];
 extern const fx32 s_ct_mecha04_s_texture_anim_key_scales[1];
 extern const fx32 s_ct_mecha04_l_texture_anim_key_scales[1];
-extern const BTAMaterialRecord s_ct_mecha04_s_texture_anim_materials[1];
-extern const BTAMaterialRecord s_ct_mecha04_l_texture_anim_materials[1];
+extern const BtaMaterialRecord s_ct_mecha04_s_texture_anim_materials[1];
+extern const BtaMaterialRecord s_ct_mecha04_l_texture_anim_materials[1];
 extern const fx32 s_ct_mecha04_s_texture_anim_key_translations[91];
 extern const fx32 s_ct_mecha04_l_texture_anim_key_translations[91];
 extern u16 s_clock_tower_minimap_scales[1];
 extern u16 s_clock_tower_minimap_tiles[1];
 extern u32 s_clock_tower_star_camera[1];
-extern ObjTable s_clock_tower_obj_table;
-extern ObjTable s_clock_tower_area0_obj_table;
-extern FogEntry s_clock_tower_fog;
+extern CourseObjectList s_clock_tower_obj_table;
+extern CourseObjectList s_clock_tower_area0_obj_table;
+extern CourseFogEntry s_clock_tower_fog;
 extern char s_ct_mecha04_conveyor_material_name[12];
-extern Area s_clock_tower_areas;
-extern StandardEntry s_clock_tower_area0_star6_objects[1];
+extern CourseArea s_clock_tower_areas;
+extern CourseObject s_clock_tower_area0_star6_objects[1];
 extern BTAFile s_ct_mecha04_l_texture_animation;
 extern BTAFile s_ct_mecha04_s_texture_animation;
-extern LevelRec s_clock_tower_level_info;
+extern CourseRecord s_clock_tower_level_info;
 extern CLPSBlock s_ct_mecha_obj04_l_clps_block;
 extern CLPSBlock s_ct_mecha_obj06_clps_block;
 extern CLPSBlock s_obj_ct_mecha09_clps;
@@ -41,16 +41,16 @@ extern CLPSBlock s_obj_ct_mecha03_clps;
 extern CLPSBlock s_obj_ct_mecha08_clps;
 extern CLPSBlock s_obj_ct_mecha10_clps;
 extern CLPSBlock s_ct_mecha_obj04_s_clps_block;
-extern ObjSubTable s_clock_tower_area0_obj_sub_tables[4];
+extern CourseObjectSubList s_clock_tower_area0_obj_sub_tables[4];
 extern CLPSBlock s_obj_ct_mecha11_clps;
 extern CLPSBlock s_obj_ct_mecha05_clps;
-extern ObjSubTable s_clock_tower_obj_sub_tables[6];
-extern SimpleEntry s_clock_tower_area0_star7_simple_objects[6];
-extern StandardEntry s_clock_tower_entrances[4];
-extern ViewEntry s_clock_tower_views[6];
+extern CourseObjectSubList s_clock_tower_obj_sub_tables[6];
+extern CourseSimpleObject s_clock_tower_area0_star7_simple_objects[6];
+extern CourseObject s_clock_tower_entrances[4];
+extern CourseViewEntry s_clock_tower_views[6];
 extern CLPSBlock128 s_clock_tower_clps;
-extern SimpleEntry s_clock_tower_area0_simple_objects[31];
-extern StandardEntry s_clock_tower_area0_objects[90];
+extern CourseSimpleObject s_clock_tower_area0_simple_objects[31];
+extern CourseObject s_clock_tower_area0_objects[90];
 
 const u16 s_ct_mecha04_l_texture_anim_key_rotations[2] = { 0x0000, 0x0000 };
 
@@ -60,7 +60,7 @@ const fx32 s_ct_mecha04_l_texture_anim_key_scales[1] = { 0x00001000 };
 
 const u16 s_ct_mecha04_s_texture_anim_key_rotations[2] = { 0x0000, 0x0000 };
 
-const BTAMaterialRecord s_ct_mecha04_s_texture_anim_materials[1]
+const BtaMaterialRecord s_ct_mecha04_s_texture_anim_materials[1]
         = { { 0xffff,
               0x0000,
               (char*)&s_ct_mecha04_conveyor_material_name,
@@ -70,7 +70,7 @@ const BTAMaterialRecord s_ct_mecha04_s_texture_anim_materials[1]
               { 0x005b, 0x0000 },
               { 0x0001, 0x0000 } } };
 
-const BTAMaterialRecord s_ct_mecha04_l_texture_anim_materials[1]
+const BtaMaterialRecord s_ct_mecha04_l_texture_anim_materials[1]
         = { { 0xffff,
               0x0000,
               (char*)&s_ct_mecha04_conveyor_material_name,
@@ -118,18 +118,18 @@ u16 s_clock_tower_minimap_tiles[1] = {
 
 u32 s_clock_tower_star_camera[1] = { 0x00000004 };
 
-FogEntry s_clock_tower_fog = { 0x01, { 0xff, 0xff, 0xff }, 0x2710, 0x7530 };
+CourseFogEntry s_clock_tower_fog = { 0x01, { 0xff, 0xff, 0xff }, 0x2710, 0x7530 };
 
-ObjTable s_clock_tower_obj_table = { 0x0006, { 0x00, 0x00 }, &s_clock_tower_obj_sub_tables };
+CourseObjectList s_clock_tower_obj_table = { 0x0006, { 0x00, 0x00 }, &s_clock_tower_obj_sub_tables };
 
-ObjTable s_clock_tower_area0_obj_table = { 0x0004, { 0x00, 0x00 }, &s_clock_tower_area0_obj_sub_tables };
+CourseObjectList s_clock_tower_area0_obj_table = { 0x0004, { 0x00, 0x00 }, &s_clock_tower_area0_obj_sub_tables };
 
-Area s_clock_tower_areas
-        = { (struct ObjTable*)&s_clock_tower_area0_obj_table, 0x0000, 0x00, { 0x00, 0x40, 0x1f } };
+CourseArea s_clock_tower_areas
+        = { (struct CourseObjectList*)&s_clock_tower_area0_obj_table, 0x0000, 0x00, { 0x00, 0x40, 0x1f } };
 
 char s_ct_mecha04_conveyor_material_name[12] = "mecha_conv";
 
-StandardEntry s_clock_tower_area0_star6_objects[1] = {
+CourseObject s_clock_tower_area0_star6_objects[1] = {
     { 0x0014, 0x05dc, (s16)0xed9a, 0x04b0, 0x0003, (s16)0xa000, 0x0000, 0xffff },
 };
 
@@ -140,7 +140,7 @@ BTAFile s_ct_mecha04_l_texture_animation = { 0x005b,
                                              (fx32*)&s_ct_mecha04_l_texture_anim_key_translations,
                                              0x0001,
                                              0,
-                                             (BTAMaterialRecord*)&s_ct_mecha04_l_texture_anim_materials };
+                                             (BtaMaterialRecord*)&s_ct_mecha04_l_texture_anim_materials };
 
 BTAFile s_ct_mecha04_s_texture_animation = { 0x005b,
                                              0,
@@ -149,15 +149,15 @@ BTAFile s_ct_mecha04_s_texture_animation = { 0x005b,
                                              (fx32*)&s_ct_mecha04_s_texture_anim_key_translations,
                                              0x0001,
                                              0,
-                                             (BTAMaterialRecord*)&s_ct_mecha04_s_texture_anim_materials };
+                                             (BtaMaterialRecord*)&s_ct_mecha04_s_texture_anim_materials };
 
-LevelRec s_clock_tower_level_info = { (struct CLPSBlock*)&s_clock_tower_clps,
-                                      (struct ObjTable*)&s_clock_tower_obj_table,
+CourseRecord s_clock_tower_level_info = { (struct CLPSBlock*)&s_clock_tower_clps,
+                                      (struct CourseObjectList*)&s_clock_tower_obj_table,
                                       ASSET_CLOCK_TOWER_ALL_BMD,
                                       ASSET_CLOCK_TOWER_KCL,
                                       ASSET_CLOCK_TOWER_ICG_BIN,
                                       ASSET_CLOCK_TOWER_ICL_BIN,
-                                      (struct Area*)&s_clock_tower_areas,
+                                      (struct CourseArea*)&s_clock_tower_areas,
                                       0x01,
                                       0x00,
                                       0x0258,
@@ -184,7 +184,7 @@ CLPSBlock s_obj_ct_mecha10_clps = {
     { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-ObjSubTable s_clock_tower_area0_obj_sub_tables[4] = {
+CourseObjectSubList s_clock_tower_area0_obj_sub_tables[4] = {
     { LVL_OBJ_STANDARD, 90, { 0, 0 }, &s_clock_tower_area0_objects },
     { LVL_OBJ_SIMPLE, 31, { 0, 0 }, &s_clock_tower_area0_simple_objects },
     { LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, { 0, 0 }, &s_clock_tower_area0_star6_objects },
@@ -258,7 +258,7 @@ CLPSBlock s_obj_ct_mecha05_clps = {
     { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-ObjSubTable s_clock_tower_obj_sub_tables[6] = {
+CourseObjectSubList s_clock_tower_obj_sub_tables[6] = {
     { LVL_OBJ_VIEW, 6, { 0, 0 }, &s_clock_tower_views },
     { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_clock_tower_minimap_tiles },
     { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_clock_tower_entrances },
@@ -267,20 +267,20 @@ ObjSubTable s_clock_tower_obj_sub_tables[6] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_clock_tower_star_camera },
 };
 
-SimpleEntry s_clock_tower_area0_star7_simple_objects[6] = {
+CourseSimpleObject s_clock_tower_area0_star7_simple_objects[6] = {
     { 0x2e3e, 0x044c, 0x20d0, 0x02bc },           { 0x2e3e, 0x0000, 0x0fa0, 0x0000 },
     { 0x2e3e, 0x0578, 0x1770, 0x0000 },           { 0x2e3e, (s16)0xfe0c, 0x1d4c, (s16)0xfaec },
     { 0x2e3e, (s16)0xfaec, 0x1388, (s16)0xfbb4 }, { 0xce3d, 0x0282, 0x05aa, 0x0728 },
 };
 
-StandardEntry s_clock_tower_entrances[4] = {
+CourseObject s_clock_tower_entrances[4] = {
     { 0x0000, 0x05be, (s16)0xf43e, 0x0080, 0x0000, (s16)0x9c72, 0x0000, 0x0528 },
     { 0x0000, 0x06ea, (s16)0xf43e, 0x0080, 0x0000, (s16)0x9c72, 0x0000, 0x0528 },
     { 0x0000, 0x05be, (s16)0xf43e, 0x01ac, 0x0000, (s16)0x9c72, 0x0000, 0x0528 },
     { 0x0000, 0x06ea, (s16)0xf43e, 0x01ac, 0x0000, (s16)0x9c72, 0x0000, 0x0528 },
 };
 
-ViewEntry s_clock_tower_views[6] = {
+CourseViewEntry s_clock_tower_views[6] = {
     { 0x01, 0xff, 0x0000, 0x1964, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 },
     { 0x02, 0xff, (s16)0xfb50, 0x0797, 0x0000, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
     { 0x02, 0xff, 0x04e2, 0x0dac, 0x05dc, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
@@ -310,7 +310,7 @@ CLPSBlock128 s_clock_tower_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-SimpleEntry s_clock_tower_area0_simple_objects[31] = {
+CourseSimpleObject s_clock_tower_area0_simple_objects[31] = {
     { 0xc43f, (s16)0xf8ee, 0x0082, (s16)0xfc9a },
     { 0x0a3d, (s16)0xfbdc, 0x08b6, (s16)0xfca9 },
     { 0x083d, 0x092e, 0x1be9, 0x092e },
@@ -344,7 +344,7 @@ SimpleEntry s_clock_tower_area0_simple_objects[31] = {
     { 0xe43c, (s16)0xfc4a, 0x00fa, (s16)0xffb0 },
 };
 
-StandardEntry s_clock_tower_area0_objects[90] = {
+CourseObject s_clock_tower_area0_objects[90] = {
     { 0x0056, (s16)0xf8dd, 0x07e4, 0x0110, 0x0000, 0x4000, 0x0000, 0xffff },
     { 0x0056, (s16)0xfd26, (s16)0xeffc, (s16)0xfd26, 0x0000, 0x2000, 0x0000, 0xffff },
     { 0x0056, (s16)0xfafe, (s16)0xf1eb, 0x02ff, 0x0000, (s16)0xe000, 0x0000, 0xffff },

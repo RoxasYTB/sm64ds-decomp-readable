@@ -15,8 +15,8 @@ enum DAObjWcObj04AssetId {
 
 #define OBJ_WC_OBJ04_CLSN_SCALE 0x199
 
-extern ModelFile g_wc_obj04_model_file;
-extern ClsnFile g_wc_obj04_collision_file;
+extern ModelFileRef g_wc_obj04_model_file;
+extern CollisionFileRef g_wc_obj04_collision_file;
 
 extern CLPSBlock s_obj_wc_obj04_clps;
 
@@ -56,7 +56,7 @@ int daObjWc_Obj04_c::behavior()
             m_state_timer = 0;
             m_visible = 1;
 
-            m_mesh_collider.Enable(this);
+            m_mesh_collider.enable_for(this);
             update_clsn_matrix();
             m_mesh_collider.transform(m_clsn_mat2, m_angle.y);
             break;
@@ -112,8 +112,8 @@ void daObjWc_Obj04_c::update_clsn_matrix()
     m_clsn_mat2.t.z = m_pos.z;
 }
 
-ModelFile g_wc_obj04_model_file(ASSET_WC_OBJ04_BMD);
-ClsnFile g_wc_obj04_collision_file(ASSET_WC_OBJ04_KCL);
+ModelFileRef g_wc_obj04_model_file(ASSET_WC_OBJ04_BMD);
+CollisionFileRef g_wc_obj04_collision_file(ASSET_WC_OBJ04_KCL);
 
 extern "C" {
 u32 s_wc_obj04_bss_tail[5];

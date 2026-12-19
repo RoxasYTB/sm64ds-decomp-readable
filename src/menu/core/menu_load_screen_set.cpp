@@ -23,8 +23,8 @@
 
 void menu_load_screen_set(int idx)
 {
-    Ov007Display* display;
-    Ov007Work* work = g_menu_work;
+    MenuDisplay* display;
+    MenuWork* work = g_menu_work;
     display = work->display;
 
     switch (idx) {

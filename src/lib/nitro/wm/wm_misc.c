@@ -17,7 +17,7 @@ typedef struct WMMeasureChannelReq {
     u16 measure_time;
 } WMMeasureChannelReq;
 
-static u32 tmpUserGameInfoBuf[WM_SIZE_TEMP_USR_GAME_INFO_BUF / sizeof(u32)];
+static u32 s_user_game_info_tmp[WM_SIZE_TEMP_USR_GAME_INFO_BUF / sizeof(u32)];
 
 WMErrCode WM_SetGameInfo(
         WMCallbackFunc callback,
@@ -38,13 +38,13 @@ WMErrCode WM_SetGameInfo(
         return WM_ERRCODE_INVALID_PARAM;
     if (user_game_info_size > WM_SIZE_USER_GAMEINFO)
         return WM_ERRCODE_INVALID_PARAM;
-    MI_CpuCopy32(userGameInfo, tmpUserGameInfoBuf, user_game_info_size);
-    DC_StoreRange((void*)tmpUserGameInfoBuf, user_game_info_size);
+    MI_CpuCopy32(userGameInfo, s_user_game_info_tmp, user_game_info_size);
+    DC_StoreRange((void*)s_user_game_info_tmp, user_game_info_size);
     WM_SetCallbackTable(WM_APIID_SET_GAMEINFO, callback);
     result = WM_SendCommand(
             WM_APIID_SET_GAMEINFO,
             6,
-            (u32)tmpUserGameInfoBuf,
+            (u32)s_user_game_info_tmp,
             (u32)user_game_info_size,
             (u32)ggid0,
             (u32)ggid1,

@@ -12,8 +12,8 @@ struct daObjDlPyramid_c : dBgActor_c {
 
     dExtSimpleModel_c m_top_model;
 
-    Matrix4x3 m_clsn_mat2;
-    Vector3 m_home_pos;
+    Mat4x3 m_clsn_mat2;
+    FxVec3 m_home_pos;
     s32 m_spin_particle_id;
     s16 m_ang_vel_y;
     u16 m_state_timer;

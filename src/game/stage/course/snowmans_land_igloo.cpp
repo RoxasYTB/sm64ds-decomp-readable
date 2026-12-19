@@ -12,25 +12,25 @@ enum {
 
 extern const u16 s_snow_kama_area0_tex_anim_rotations[2];
 extern const fx32 s_snow_kama_area0_tex_anim_scales[1];
-extern const BTAMaterialRecord s_snow_kama_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_snow_kama_area0_tex_anim_materials[1];
 extern const fx32 s_snow_kama_area0_tex_anim_translations[91];
 extern u16 s_snow_kama_minimap_tiles[1];
 extern u32 s_snow_kama_star_camera[1];
-extern ObjTable s_snow_kama_area0_obj_table;
-extern ObjTable s_snow_kama_obj_table;
+extern CourseObjectList s_snow_kama_area0_obj_table;
+extern CourseObjectList s_snow_kama_obj_table;
 extern char s_snow_kama_area0_tex_anim_material_name[10];
-extern Area s_snow_kama_areas[1];
-extern ViewEntry s_snow_kama_views[1];
-extern ExitEntry s_snow_kama_exits[1];
-extern StandardEntry s_snow_kama_area0_star7_objects[1];
-extern ObjSubTable s_snow_kama_area0_obj_sub_tables[3];
+extern CourseArea s_snow_kama_areas[1];
+extern CourseViewEntry s_snow_kama_views[1];
+extern CourseExitEntry s_snow_kama_exits[1];
+extern CourseObject s_snow_kama_area0_star7_objects[1];
+extern CourseObjectSubList s_snow_kama_area0_obj_sub_tables[3];
 extern BTAFile s_snow_kama_area0_tex_anim;
-extern LevelRec s_snow_kama_level_info;
-extern ObjSubTable s_snow_kama_obj_sub_tables[5];
+extern CourseRecord s_snow_kama_level_info;
+extern CourseObjectSubList s_snow_kama_obj_sub_tables[5];
 extern CLPSBlock64 s_snow_kama_clps;
-extern StandardEntry s_snow_kama_entrances[4];
-extern SimpleEntry s_snow_kama_area0_simple_objects[30];
-extern StandardEntry s_snow_kama_area0_objects[16];
+extern CourseObject s_snow_kama_entrances[4];
+extern CourseSimpleObject s_snow_kama_area0_simple_objects[30];
+extern CourseObject s_snow_kama_area0_objects[16];
 
 u16 s_snow_kama_minimap_tiles[1] = { 0x07b4 };
 
@@ -43,27 +43,27 @@ const u16 s_snow_kama_area0_tex_anim_rotations[2] = {
     0x0000,
 };
 
-ObjTable s_snow_kama_area0_obj_table = { 0x0003, { 0x00, 0x00 }, &s_snow_kama_area0_obj_sub_tables[0] };
+CourseObjectList s_snow_kama_area0_obj_table = { 0x0003, { 0x00, 0x00 }, &s_snow_kama_area0_obj_sub_tables[0] };
 
-ObjTable s_snow_kama_obj_table = { 0x0005, { 0x00, 0x00 }, &s_snow_kama_obj_sub_tables[0] };
+CourseObjectList s_snow_kama_obj_table = { 0x0005, { 0x00, 0x00 }, &s_snow_kama_obj_sub_tables[0] };
 
 char s_snow_kama_area0_tex_anim_material_name[] = "water_mat";
 
-Area s_snow_kama_areas[1] = { { (struct ObjTable*)&s_snow_kama_area0_obj_table,
+CourseArea s_snow_kama_areas[1] = { { (struct CourseObjectList*)&s_snow_kama_area0_obj_table,
                                 &s_snow_kama_area0_tex_anim,
                                 0x00,
                                 { 0x00, 0x58, 0x02 } } };
 
-ViewEntry s_snow_kama_views[1]
+CourseViewEntry s_snow_kama_views[1]
         = { { 0x02, 0xff, 0x012c, 0x0096, 0x0834, { 0x00, 0x00 }, (s16)0xe889, 0x0000 } };
 
-ExitEntry s_snow_kama_exits[1]
+CourseExitEntry s_snow_kama_exits[1]
         = { { 0x0000, 0x0000, 0x0bb8, 0x0000, (s16)0x8000, { SUBLEVEL_SNOW_LAND, 0x04, 0xff, 0x23 } } };
 
-StandardEntry s_snow_kama_area0_star7_objects[1]
+CourseObject s_snow_kama_area0_star7_objects[1]
         = { { 0x0014, 0x04b0, 0x0000, 0x0802, 0x0003, (s16)0xa000, 0x0000, 0xffff } };
 
-ObjSubTable s_snow_kama_area0_obj_sub_tables[3] = {
+CourseObjectSubList s_snow_kama_area0_obj_sub_tables[3] = {
     { LVL_OBJ_STANDARD, 16, { 0, 0 }, &s_snow_kama_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 30, { 0, 0 }, &s_snow_kama_area0_simple_objects[0] },
     { LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, { 0, 0 }, &s_snow_kama_area0_star7_objects[0] },
@@ -76,21 +76,21 @@ BTAFile s_snow_kama_area0_tex_anim = { 0x005b,
                                        (fx32*)&s_snow_kama_area0_tex_anim_translations[0],
                                        0x0001,
                                        0,
-                                       (BTAMaterialRecord*)&s_snow_kama_area0_tex_anim_materials[0] };
+                                       (BtaMaterialRecord*)&s_snow_kama_area0_tex_anim_materials[0] };
 
-LevelRec s_snow_kama_level_info = { (struct CLPSBlock*)&s_snow_kama_clps,
-                                    (struct ObjTable*)&s_snow_kama_obj_table,
+CourseRecord s_snow_kama_level_info = { (struct CLPSBlock*)&s_snow_kama_clps,
+                                    (struct CourseObjectList*)&s_snow_kama_obj_table,
                                     ASSET_SNOW_KAMA_ALL_BMD,
                                     ASSET_SNOW_KAMA_KCL,
                                     ASSET_SNOW_KAMA_ICG_BIN,
                                     ASSET_SNOW_KAMA_ICL_BIN,
-                                    (struct Area*)&s_snow_kama_areas[0],
+                                    (struct CourseArea*)&s_snow_kama_areas[0],
                                     0x01,
                                     0x00,
                                     0x02bc,
                                     0x0000000f };
 
-const BTAMaterialRecord s_snow_kama_area0_tex_anim_materials[1]
+const BtaMaterialRecord s_snow_kama_area0_tex_anim_materials[1]
         = { { 0xffff,
               0x0000,
               (char*)&s_snow_kama_area0_tex_anim_material_name[0],
@@ -100,7 +100,7 @@ const BTAMaterialRecord s_snow_kama_area0_tex_anim_materials[1]
               { 0x005b, 0x0000 },
               { 0x005b, 0x0000 } } };
 
-ObjSubTable s_snow_kama_obj_sub_tables[5] = {
+CourseObjectSubList s_snow_kama_obj_sub_tables[5] = {
     { LVL_OBJ_VIEW, 1, { 0, 0 }, &s_snow_kama_views[0] },
     { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_snow_kama_minimap_tiles[0] },
     { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_snow_kama_entrances[0] },
@@ -121,14 +121,14 @@ CLPSBlock64 s_snow_kama_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_snow_kama_entrances[4] = {
+CourseObject s_snow_kama_entrances[4] = {
     { 0x0000, 0x0008, 0x0000, 0x0b10, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
     { 0x0000, (s16)0xff79, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
     { 0x0000, 0x0009, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
     { 0x0000, 0x0096, 0x0000, 0x0a8a, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
 };
 
-SimpleEntry s_snow_kama_area0_simple_objects[30] = {
+CourseSimpleObject s_snow_kama_area0_simple_objects[30] = {
     { 0x0c3d, 0x00c8, (s16)0xff06, 0x0898 },
     { 0xe225, 0x015e, 0x0000, 0x0258 },
     { 0xe225, 0x015e, 0x0000, 0x0384 },
@@ -161,7 +161,7 @@ SimpleEntry s_snow_kama_area0_simple_objects[30] = {
     { 0x0e3f, 0x0708, 0x0064, (s16)0xffce },
 };
 
-StandardEntry s_snow_kama_area0_objects[16] = {
+CourseObject s_snow_kama_area0_objects[16] = {
     { 0x0103, (s16)0xfbb4, 0x0064, 0x0096, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0103, 0x060e, 0x0064, (s16)0xff06, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0103, 0x0000, 0x0064, 0x012c, 0x0000, 0x0000, 0x0000, 0xffff },

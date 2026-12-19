@@ -4,11 +4,11 @@
 _ZN10SldMngVec3D1Ev
 _ZN12ZeroVector3sD1Ev
 _ZN13PsOptHalfSizeD1Ev
-_ZN13WatchdogAlarmD1Ev
+_ZN9HangAlarmD1Ev
 _ZN6MkyOffD1Ev
 _ZN6VecOffD1Ev
-_ZN8LevelRngD1Ev
+_ZN12CourseRandomD1Ev
 _ZN8TrmpGoalD1Ev
-_ZN9EntryPairD1Ev
+_ZN11VsEntryPairD1Ev
 _ZN9JugemVec3D1Ev
 da_trs_c_typeinfo

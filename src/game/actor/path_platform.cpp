@@ -42,10 +42,10 @@ struct PathLiftState {
 
 struct BMDFile;
 
-extern ModelFile g_kokuten_model_file;
+extern ModelFileRef g_kokuten_model_file;
 
 extern "C" { }
-void play_bank3_sound_at_position(unsigned int id, const Vector3* cam_space_pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* cam_space_pos);
 void on_path_lift_stood_on(dBgW* collider, dActor_c* lift, dActor_c* rider);
 
 extern PathLiftState s_path_lift_states[];
@@ -139,7 +139,7 @@ void dPathLiftActor_c::state_fall_init()
 
 void dPathLiftActor_c::state_path()
 {
-    Vector3 dest_node, src_node, from_dest, segment, step_a, step_b;
+    FxVec3 dest_node, src_node, from_dest, segment, step_a, step_b;
     int arrived;
     int pitch_diff;
     int yaw_diff;
@@ -165,17 +165,17 @@ void dPathLiftActor_c::state_path()
 
     src_idx = m_curr_path_node - m_path_direction;
     arrived = 0;
-    if (m_path.Loops()) {
+    if (m_path.is_looping()) {
         if (m_path_direction > 0) {
             if (src_idx < 0)
-                src_idx = m_path.NumNodes() - 1;
+                src_idx = m_path.count_points() - 1;
         } else {
-            if (src_idx >= (int)m_path.NumNodes())
+            if (src_idx >= (int)m_path.count_points())
                 src_idx = 0;
         }
         m_path.get_node(src_node, src_idx);
     } else {
-        if (src_idx < 0 || src_idx >= (int)m_path.NumNodes()) {
+        if (src_idx < 0 || src_idx >= (int)m_path.count_points()) {
             src_node.x = m_pos.x;
             src_node.y = m_pos.y;
             src_node.z = m_pos.z;
@@ -205,8 +205,8 @@ void dPathLiftActor_c::state_path()
         target_pitch = m_angle.x;
     }
 
-    yaw_diff = AngleDiff(m_prev_path_angle.y, target_yaw);
-    pitch_diff = AngleDiff(m_prev_path_angle.x, target_pitch);
+    yaw_diff = angle_delta(m_prev_path_angle.y, target_yaw);
+    pitch_diff = angle_delta(m_prev_path_angle.x, target_pitch);
     pitch_step = (pitch_diff / seg_frames);
     approach_linear(m_angle.y, target_yaw, (short)(yaw_diff / seg_frames));
     if (has_nonzero_angle_z() != 0) {
@@ -227,16 +227,16 @@ void dPathLiftActor_c::state_path()
 
     m_curr_path_node += m_path_direction;
     if (m_curr_path_node < 0) {
-        if (m_path.Loops()) {
-            m_curr_path_node = m_path.NumNodes() - 1;
+        if (m_path.is_looping()) {
+            m_curr_path_node = m_path.count_points() - 1;
         } else {
             m_trigger_delay = PATH_LIFT_TURN_FRAMES;
             m_path_direction = 1;
             m_curr_path_node += m_path_direction * 2;
         }
     }
-    if (m_curr_path_node >= (int)m_path.NumNodes()) {
-        if (m_path.Loops()) {
+    if (m_curr_path_node >= (int)m_path.count_points()) {
+        if (m_path.is_looping()) {
             m_curr_path_node = 0;
         } else if (param10_mode_is1() != 0) {
             set_state(PATH_LIFT_STATE_FALL);
@@ -331,7 +331,7 @@ void dPathLiftActor_c::update_path_models()
     int found;
     int i;
     int model_node;
-    Vector3 node;
+    FxVec3 node;
     int one;
 
     if (param12_mode_is1() == 0)
@@ -348,8 +348,8 @@ void dPathLiftActor_c::update_path_models()
         node.z = 0;
 
         if (i == 0) {
-            if (idx < (int)m_path.NumNodes() && idx >= 0) {
-                Vector3 diff;
+            if (idx < (int)m_path.count_points() && idx >= 0) {
+                FxVec3 diff;
                 m_path.get_node(node, idx);
                 vec3_sub(&diff, &node, &m_pos);
                 if (VEC_Mag(&diff) < FX32_CONST(200)) {
@@ -362,17 +362,17 @@ void dPathLiftActor_c::update_path_models()
         }
 
         model_node = i * m_path_direction + idx;
-        if (m_path.Loops()) {
-            if (model_node >= (int)m_path.NumNodes()) {
-                model_node -= m_path.NumNodes();
+        if (m_path.is_looping()) {
+            if (model_node >= (int)m_path.count_points()) {
+                model_node -= m_path.count_points();
             }
             if (model_node < 0) {
-                model_node += m_path.NumNodes();
+                model_node += m_path.count_points();
             }
-        } else if (model_node >= (int)m_path.NumNodes()) {
+        } else if (model_node >= (int)m_path.count_points()) {
             continue;
         }
-        if (model_node < (int)m_path.NumNodes() && model_node >= 0) {
+        if (model_node < (int)m_path.count_points() && model_node >= 0) {
             m_path.get_node(node, model_node);
             m_models[i].mat4x3.t.x = node.x >> 3;
             m_models[i].mat4x3.t.y = node.y >> 3;

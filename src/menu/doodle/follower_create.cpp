@@ -3,9 +3,9 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-Ov007Follower* follower_create(VecFx32* target, int mass)
+MenuFollower* follower_create(VecFx32* target, int mass)
 {
-    Ov007Follower* follower = (Ov007Follower*)menu_mem_alloc(0, sizeof(Ov007Follower));
+    MenuFollower* follower = (MenuFollower*)menu_mem_alloc(0, sizeof(MenuFollower));
     follower_clear(follower);
     follower->target = target;
     if (mass == FX32_ONE)

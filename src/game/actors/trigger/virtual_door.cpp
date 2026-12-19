@@ -9,7 +9,7 @@ void change_area(int);
 
 extern u8 g_local_player_id;
 extern daPly_c* g_players[];
-extern Vector3 g_zero_vector3;
+extern FxVec3 g_zero_vector3;
 
 daChRoom_c* da_ch_room_c_class_init()
 {
@@ -30,8 +30,8 @@ int daChRoom_c::init_resources()
 int daChRoom_c::behavior()
 {
     dActor_c* player;
-    Vector3 delta;
-    Vector3 local;
+    FxVec3 delta;
+    FxVec3 local;
     int dist_x;
 
     player = g_players[g_local_player_id];

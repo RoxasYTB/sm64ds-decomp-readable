@@ -6,22 +6,22 @@
 extern "C" void random_state_seed(int* p, int v);
 #include "engine/math/course_random.h"
 
-inline LevelRng::LevelRng()
+inline CourseRandom::CourseRandom()
 {
     random_state_seed(&value, 1);
 }
 
-LevelRng g_minigame_rng;
-Timer g_race_timer;
+CourseRandom g_minigame_rng;
+CourseTimer g_race_timer;
 
-s64 Timer::get_time()
+s64 CourseTimer::get_time()
 {
     if (!m_is_running)
         return m_time;
     return OS_GetTick() - m_time;
 }
 
-void Timer::stop_timer()
+void CourseTimer::stop_timer()
 {
     if (!m_is_running)
         return;
@@ -29,19 +29,19 @@ void Timer::stop_timer()
     m_time = OS_GetTick() - m_time;
 }
 
-void Timer::start_timer()
+void CourseTimer::start_timer()
 {
     m_is_running = 1;
     m_time = OS_GetTick() - m_time;
 }
 
-void Timer::reset_timer()
+void CourseTimer::reset_timer()
 {
     m_is_running = 0;
     m_time = 0;
 }
 
-Timer::Timer()
+CourseTimer::CourseTimer()
 {
     reset_timer();
 }

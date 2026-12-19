@@ -18,8 +18,8 @@ enum DaObjCtMecha08CAssetId {
 
 struct CLPSBlock;
 
-extern ModelFile g_ct_mecha_obj08_a_model_file;
-extern ClsnFile g_ct_mecha_obj08_a_collision_file;
+extern ModelFileRef g_ct_mecha_obj08_a_model_file;
+extern CollisionFileRef g_ct_mecha_obj08_a_collision_file;
 
 enum {
     CLOCK_SETTING_RANDOM = 2,
@@ -139,7 +139,7 @@ int daObjCtMecha08_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_ct_mecha_obj08_a_model_file(ASSET_CT_MECHA_OBJ08A_BMD);
-ModelFile g_ct_mecha_obj08_b_model_file(ASSET_CT_MECHA_OBJ08B_BMD);
-ClsnFile g_ct_mecha_obj08_a_collision_file(ASSET_CT_MECHA_OBJ08A_KCL);
-ClsnFile g_ct_mecha_obj08_b_collision_file(ASSET_CT_MECHA_OBJ08B_KCL);
+ModelFileRef g_ct_mecha_obj08_a_model_file(ASSET_CT_MECHA_OBJ08A_BMD);
+ModelFileRef g_ct_mecha_obj08_b_model_file(ASSET_CT_MECHA_OBJ08B_BMD);
+CollisionFileRef g_ct_mecha_obj08_a_collision_file(ASSET_CT_MECHA_OBJ08A_KCL);
+CollisionFileRef g_ct_mecha_obj08_b_collision_file(ASSET_CT_MECHA_OBJ08B_KCL);

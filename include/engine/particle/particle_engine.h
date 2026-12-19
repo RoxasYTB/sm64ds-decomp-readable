@@ -11,36 +11,36 @@ struct Vector316f {
 };
 #endif
 
-namespace Particle {
-struct ParticleNode {
-    ParticleNode* next;
-    ParticleNode* previous;
-    Vector3 position_asr3;
-    Vector3 offset_asr3;
-    Vector3 velocity_asr3;
+namespace ParticleFx {
+struct ParticleLink {
+    ParticleLink* next;
+    ParticleLink* previous;
+    FxVec3 position_asr3;
+    FxVec3 offset_asr3;
+    FxVec3 velocity_asr3;
 
     u16 lifetime;
     u16 age;
 };
 
-struct ParticleList {
-    ParticleNode* head;
+struct SplParticleList {
+    ParticleLink* head;
     s32 count;
 };
 
-struct System {
-    struct PolygonIDs {
+struct EffectSystem {
+    struct SplPolygonIds {
         u32 min : 6;
         u32 max : 6;
         u32 current : 6;
         u32 unused : 14;
     };
 
-    System* next;
-    System* previous;
-    ParticleList particles;
-    ParticleList particles2;
-    SystemDefinition* mDefinition;
+    EffectSystem* next;
+    EffectSystem* previous;
+    SplParticleList particles;
+    SplParticleList particles2;
+    EffectSystemDef* mDefinition;
 
     union {
         u32 callbackFlags;
@@ -52,9 +52,9 @@ struct System {
             u32 : 28;
         };
     };
-    Vector3 position;
+    FxVec3 position;
 
-    Vector3 velocity;
+    FxVec3 velocity;
 
     u16 age;
     s16 callbackValue;
@@ -78,12 +78,12 @@ struct System {
     Vector316f basisV;
     void (*callback)(void*);
     u8 pad_06c[0x08];
-    PolygonIDs polygonIDs;
+    SplPolygonIds polygonIDs;
 
-    static System* from_unique_id(u32 unique_id);
+    static EffectSystem* from_unique_id(u32 unique_id);
     static void* new_simple(u32, fx32, fx32, fx32);
 
-    static inline void* new_simple(u32, const Vector3&);
+    static inline void* new_simple(u32, const FxVec3&);
     static int New(u32, u32, fx32, fx32, fx32, const Vector316f*, dPa_c::level_c::callback_c*);
     static u32 new_ripple(fx32, fx32, fx32);
     static void new_big_splash(fx32, fx32, fx32);
@@ -98,7 +98,7 @@ struct System {
     static u32 new_splash(fx32, fx32, fx32);
     static u32 new_bubble(fx32, fx32, fx32);
 
-    static inline u32 new_bubble(const Vector3&);
+    static inline u32 new_bubble(const FxVec3&);
     static u32 new_red_flame(fx32, fx32, fx32);
     static u32 new_blue_flame(fx32, fx32, fx32);
     static void new_flamethrower_red_a(fx32, fx32, fx32, s16, s16);
@@ -112,7 +112,7 @@ struct System {
 void running_sliding_dust_at(fx32, fx32, fx32);
 void mega_running_sliding_dust_at(fx32, fx32, fx32);
 
-typedef char SystemSizeMustBe0x78[sizeof(System) == 0x78 ? 1 : -1];
+typedef char SystemSizeMustBe0x78[sizeof(EffectSystem) == 0x78 ? 1 : -1];
 }
 
 extern "C" dPa_c* g_particle_control;

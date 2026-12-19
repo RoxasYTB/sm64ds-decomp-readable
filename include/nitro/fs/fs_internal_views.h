@@ -44,7 +44,7 @@ typedef struct FSArchive {
     unsigned int proc_flag;
 } FSArchive;
 
-typedef char FSArchive_size_must_be_0x50[sizeof(FSArchive) == 0x50 ? 1 : -1];
+typedef char FSArchiveSizeMustBe0x50[sizeof(FSArchive) == 0x50 ? 1 : -1];
 
 typedef struct FSDirPos {
     FSArchive* arc;
@@ -89,7 +89,7 @@ typedef struct FSFindPathInfo {
     } result;
 } FSFindPathInfo;
 
-typedef char FSFindPathInfo_size_must_be_0x18[sizeof(FSFindPathInfo) == 0x18 ? 1 : -1];
+typedef char FSFindPathInfoSizeMustBe0x18[sizeof(FSFindPathInfo) == 0x18 ? 1 : -1];
 
 typedef struct FSGetPathInfo {
     unsigned char* buf;
@@ -145,6 +145,6 @@ typedef enum FSSeekFileMode {
     FS_SEEK_END
 } FSSeekFileMode;
 
-typedef char FSFile_size_must_be_0x44[sizeof(struct FSFile) == 0x44 ? 1 : -1];
+typedef char FSFileSizeMustBe0x44[sizeof(struct FSFile) == 0x44 ? 1 : -1];
 
 #endif

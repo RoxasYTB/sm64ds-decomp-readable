@@ -17,7 +17,7 @@
 unsigned int random_next = 1;
 extern void exit(int status);
 typedef void (*sig_func)(int);
-extern sig_func signal_funcs[];
+extern sig_func s_signal_handlers[];
 
 unsigned int strlen(const char* s)
 {
@@ -194,9 +194,9 @@ int raise(int sig)
         __cs_id[signal_funcs_access] = OSi_ThreadInfo.current->id;
         __cs_ref[signal_funcs_access] = 1;
     }
-    signal_func = signal_funcs[sig - 1];
+    signal_func = s_signal_handlers[sig - 1];
     if ((unsigned int)signal_func != 1)
-        signal_funcs[sig - 1] = 0;
+        s_signal_handlers[sig - 1] = 0;
     __cs_ref[signal_funcs_access] -= 1;
     if (__cs_ref[signal_funcs_access] == 0)
         OS_UnlockMutex(&__cs[signal_funcs_access]);

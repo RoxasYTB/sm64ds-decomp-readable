@@ -22,7 +22,7 @@ asm u32 AtomicSwap(u32 value, void *lock) { swp r0, r0, [r1]; bx lr }
 
 #pragma push
 #pragma defer_codegen off
-namespace cstd {
+namespace CoreLib {
 void __builtin_trap(void)
 {
     asm { dcd 0xe7ffffff }
@@ -579,7 +579,7 @@ enum {
 
 #define MAX_BUFF 512
 
-extern unsigned char* parse_format(unsigned char* format_string, char** arg, print_format* format);
+extern unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_format* format);
 
 typedef struct {
     char* char_str;
@@ -594,10 +594,10 @@ extern int __pformatter(
         const unsigned char* format_str,
         char* arg
 );
-extern char* float2str(double x, char* buff_end, print_format format);
-extern char* double2hex(double x, char* buff_end, print_format format);
-extern char* longlong2str(long long num, char* buff_end, print_format format);
-extern char* long2str(long num, char* buff_end, print_format format);
+extern char* format_float(double x, char* buff_end, print_format format);
+extern char* format_double_hex(double x, char* buff_end, print_format format);
+extern char* format_long_long(long long num, char* buff_end, print_format format);
+extern char* format_long(long num, char* buff_end, print_format format);
 
 extern unsigned short sPrintfNullWideString[];
 extern char sPrintfNullString[];
@@ -735,7 +735,7 @@ int __pformatter(
         if (n && !(*WriteProc)(write_proc_arg, (const char*)format_str, n))
             return -1;
 
-        format_str = parse_format((unsigned char*)curr_format, &arg, &format);
+        format_str = parse_conversion((unsigned char*)curr_format, &arg, &format);
 
         switch (format.conversion_char) {
             case 'd':
@@ -760,10 +760,10 @@ int __pformatter(
 
                 if (format.argument_options == long_long_argument) {
                     if (!(buff_ptr
-                          = (unsigned char*)longlong2str(long_long_num, conv_buff + MAX_BUFF, format)))
+                          = (unsigned char*)format_long_long(long_long_num, conv_buff + MAX_BUFF, format)))
                         goto invalid_conversion;
                 } else {
-                    if (!(buff_ptr = (unsigned char*)long2str(long_num, conv_buff + MAX_BUFF, format)))
+                    if (!(buff_ptr = (unsigned char*)format_long(long_num, conv_buff + MAX_BUFF, format)))
                         goto invalid_conversion;
                 }
                 n = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
@@ -793,10 +793,10 @@ int __pformatter(
 
                 if (format.argument_options == long_long_argument) {
                     if (!(buff_ptr
-                          = (unsigned char*)longlong2str(long_long_num, conv_buff + MAX_BUFF, format)))
+                          = (unsigned char*)format_long_long(long_long_num, conv_buff + MAX_BUFF, format)))
                         goto invalid_conversion;
                 } else {
-                    if (!(buff_ptr = (unsigned char*)long2str(long_num, conv_buff + MAX_BUFF, format)))
+                    if (!(buff_ptr = (unsigned char*)format_long(long_num, conv_buff + MAX_BUFF, format)))
                         goto invalid_conversion;
                 }
                 n = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
@@ -812,7 +812,7 @@ int __pformatter(
                     long_double_num = va_arg(arg, long double);
                 else
                     long_double_num = va_arg(arg, double);
-                if (!(buff_ptr = (unsigned char*)float2str(long_double_num, conv_buff + MAX_BUFF, format)))
+                if (!(buff_ptr = (unsigned char*)format_float(long_double_num, conv_buff + MAX_BUFF, format)))
                     goto invalid_conversion;
                 n = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
                 break;
@@ -823,7 +823,7 @@ int __pformatter(
                     long_double_num = va_arg(arg, long double);
                 else
                     long_double_num = va_arg(arg, double);
-                if (!(buff_ptr = (unsigned char*)double2hex(long_double_num, conv_buff + MAX_BUFF, format)))
+                if (!(buff_ptr = (unsigned char*)format_double_hex(long_double_num, conv_buff + MAX_BUFF, format)))
                     goto invalid_conversion;
                 n = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
                 break;

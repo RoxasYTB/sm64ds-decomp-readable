@@ -13,23 +13,23 @@ void __cxa_vec_ctor(void*, unsigned int, unsigned int, ctor_t, dtor_t);
 }
 #endif
 
-struct EHIndexEntry {
+struct EhIndexEntry {
     unsigned int start;
     unsigned int sizeFlags;
     int table;
 };
 
-typedef struct ActionIterator {
+typedef struct EhActionIterator {
     int mFuncStart;
     unsigned char* mActionTable;
     unsigned char* mAction;
-    struct EHIndexEntry* indexBegin;
-    struct EHIndexEntry* indexEnd;
-} ActionIterator;
+    struct EhIndexEntry* indexBegin;
+    struct EhIndexEntry* indexEnd;
+} EhActionIterator;
 
 typedef char
-        ActionIterator_indexBegin_must_be_at_0x0c[(int)&((ActionIterator*)0)->indexBegin == 0x0c ? 1 : -1];
-typedef char ActionIterator_indexEnd_must_be_at_0x10[(int)&((ActionIterator*)0)->indexEnd == 0x10 ? 1 : -1];
-typedef char ActionIterator_must_be_0x14_bytes[sizeof(ActionIterator) == 0x14 ? 1 : -1];
+        ActionIterator_indexBegin_must_be_at_0x0c[(int)&((EhActionIterator*)0)->indexBegin == 0x0c ? 1 : -1];
+typedef char ActionIterator_indexEnd_must_be_at_0x10[(int)&((EhActionIterator*)0)->indexEnd == 0x10 ? 1 : -1];
+typedef char EhActionIteratorSizeMustBe0x14[sizeof(EhActionIterator) == 0x14 ? 1 : -1];
 
 #endif

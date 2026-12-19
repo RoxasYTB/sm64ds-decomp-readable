@@ -9,7 +9,7 @@
 
 struct daObjPathLift_c : dPathLiftActor_c {
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
     u32 m_sound_handle;
     s32 m_ground_y;
     u8 m_timer;

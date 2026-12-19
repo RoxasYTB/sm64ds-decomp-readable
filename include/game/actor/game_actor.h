@@ -18,27 +18,27 @@ struct Vector316 {
 #ifdef __cplusplus
 
 struct daPly_c;
-struct Vector3;
+struct FxVec3;
 struct dCc_c;
 
-union Matrix4x3;
+union Mat4x3;
 struct dExtShadowModel_c;
 
-extern "C" mHeap::Heap_t* GAME_HEAP_PTR;
+extern "C" mHeap::Heap_t* g_game_heap;
 
 struct dActor_c : dBase_c {
     FLiNdBaC m_actor_list_node;
-    Vector3 m_pos;
-    Vector3 m_prev_pos;
-    Vector3 m_cam_space_pos;
-    Vector3 m_scale;
+    FxVec3 m_pos;
+    FxVec3 m_prev_pos;
+    FxVec3 m_cam_space_pos;
+    FxVec3 m_scale;
     Vector316 m_angle;
     Vector316 m_prev_angle;
     s32 m_horz_speed;
     s32 m_vert_accel;
     s32 m_terminal_velocity;
 
-    Vector3 m_speed;
+    FxVec3 m_speed;
 
     u32 m_flags;
 
@@ -48,7 +48,7 @@ struct dActor_c : dBase_c {
     s32 m_far_distance;
     u8 m_clip_result;
 
-    union Matrix4x3* m_carry_matrix;
+    union Mat4x3* m_carry_matrix;
     s8 m_area_id;
     u8 pad_0cd[0x1];
     s16 m_death_table_id;
@@ -82,7 +82,7 @@ struct dActor_c : dBase_c {
     virtual void on_hit_from_underneath(dActor_c& attacker);
     virtual int on_aimed_at_with_egg();
 
-    virtual Vector3 on_aimed_at_with_egg_return_vec();
+    virtual FxVec3 on_aimed_at_with_egg_return_vec();
 
     daPly_c* closest_player();
     daPly_c* closest_non_vanish_player();
@@ -95,20 +95,20 @@ struct dActor_c : dBase_c {
 
     void set_ranges(fx32, fx32, fx32, fx32);
     int is_too_far_away_from_player(fx32);
-    void earthquake(const Vector3&, fx32);
+    void earthquake(const FxVec3&, fx32);
 
     bool is_player_in_range(s32 max_dist);
-    bool is_player_in_range(const Vector3& pos, s32 max_dist);
+    bool is_player_in_range(const FxVec3& pos, s32 max_dist);
 
     static dActor_c* find_with_actor_id(u32 actorID, dActor_c* after);
-    static dActor_c* Next(const dActor_c* after);
+    static dActor_c* next_after(const dActor_c* after);
 
     void update_pos_with_horz_speed_and_ang();
     int bumped_underneath_by_player(daPly_c& player);
     int get_subtraction(short a, short b);
-    s16 get_pitch_along_heading(Vector3*, s16);
+    s16 get_pitch_along_heading(FxVec3*, s16);
 
-    Matrix4x3* update_carry(daPly_c& player, const Vector3& vec);
+    Mat4x3* update_carry(daPly_c& player, const FxVec3& vec);
 
     dActor_c* find_egg(dCc_c& clsn);
     dActor_c* find_explosion_actor(dCc_c& clsn);
@@ -124,21 +124,21 @@ struct dActor_c : dBase_c {
     void clamp_pos_to_world_bounds();
 
     void poof_dust();
-    void poof_dust_at(const Vector3& pos);
+    void poof_dust_at(const FxVec3& pos);
     void small_poof_dust();
-    void disappear_poof_dust_at(const Vector3& pos);
+    void disappear_poof_dust_at(const FxVec3& pos);
     void triple_poof_dust();
-    void triple_poof_dust_at(const Vector3& pos);
+    void triple_poof_dust_at(const FxVec3& pos);
     void landing_dust(bool do_raycast);
     void huge_landing_dust(bool do_raycast);
-    void huge_landing_dust_at(Vector3& pos, bool do_raycast);
-    void landing_dust_at(Vector3& pos, bool do_raycast);
-    void* spawn_boss_landing_dust(Vector3*, int);
+    void huge_landing_dust_at(FxVec3& pos, bool do_raycast);
+    void landing_dust_at(FxVec3& pos, bool do_raycast);
+    void* spawn_boss_landing_dust(FxVec3*, int);
     void spawn_boss_landing_dust_here(int);
 
     int spawn_ground_puff_here(int);
 
-    int spawn_ground_puff(Vector3*, int);
+    int spawn_ground_puff(FxVec3*, int);
 
     int get_bit_in_death_table();
     void kill_and_track_in_death_table();
@@ -150,40 +150,40 @@ struct dActor_c : dBase_c {
     void unload_blue_coin_model();
     void load_blue_coin_model();
     s32 get_water_height_wdw();
-    bool detect_raycast_clsn(Vector3& start, Vector3& end, bool store_hit_pos);
+    bool detect_raycast_clsn(FxVec3& start, FxVec3& end, bool store_hit_pos);
 
     static dActor_c* find_with_id(u32 id);
 
     s32 track_star(u32 star_idx, u32 marker_type);
     void untrack_star(s8& star_id);
     dActor_c*
-    untrack_and_spawn_star(s8& track_star_id, u32 star_id, const Vector3& spawn_pos, u8 how_to_spawn_star);
+    untrack_and_spawn_star(s8& track_star_id, u32 star_id, const FxVec3& spawn_pos, u8 how_to_spawn_star);
 
-    dActor_c* spawn_number(const Vector3& pos, u32 value, bool pack_low_nibble, u16 delay, dActor_c* owner);
+    dActor_c* spawn_number(const FxVec3& pos, u32 value, bool pack_low_nibble, u16 delay, dActor_c* owner);
     void give_player_coins(daPly_c& player, u8 count, u32 coin_kind);
     dActor_c* closest_with_actor_id(u32 actorID);
 
     static dActor_c*
     spawn(u32 actorID,
           u32 spawn_param,
-          const Vector3& pos,
+          const FxVec3& pos,
           const Vector316* rot,
           s8 areaID,
           s16 death_table_id);
 
     dActor_c*
-    spawn_fireball(const Vector3& pos, const Vector316* rot, fx32 horz_speed, fx32 target_speed, u32 param1);
+    spawn_fireball(const FxVec3& pos, const Vector316* rot, fx32 horz_speed, fx32 target_speed, u32 param1);
     bool is_player_in_range(fx32 pos_x, fx32 pos_y, fx32 pos_z, s32 max_dist);
     void drop_shadow_scale_xyz(
-            dExtShadowModel_c&, Matrix4x3& matrix, fx32 scale_x, fx32 scale_y, fx32 scale_z, u8 opacity
+            dExtShadowModel_c&, Mat4x3& matrix, fx32 scale_x, fx32 scale_y, fx32 scale_z, u8 opacity
     );
     s16 reflect_angle(fx32 normal_x, fx32 normal_z, s16 ang_to_reflect);
-    void spawn_coins(const Vector3& pos, s32 count, fx32 spread, s16 angle);
-    void drop_shadow_rad_height(dExtShadowModel_c&, Matrix4x3& matrix, fx32 radius, fx32 depth, u8 opacity);
+    void spawn_coins(const FxVec3& pos, s32 count, fx32 spread, s16 angle);
+    void drop_shadow_rad_height(dExtShadowModel_c&, Mat4x3& matrix, fx32 radius, fx32 depth, u8 opacity);
 
     void operator delete(void* ptr)
     {
-        Memory::deallocate(ptr, GAME_HEAP_PTR);
+        Memory::deallocate(ptr, g_game_heap);
     }
 };
 
@@ -205,17 +205,17 @@ struct dActor_c {
     void* m_list_prev;
     void* m_list_next;
     struct dActor_c* m_list_owner;
-    Vector3 m_pos;
-    Vector3 m_prev_pos;
-    Vector3 m_cam_space_pos;
-    Vector3 m_scale;
+    FxVec3 m_pos;
+    FxVec3 m_prev_pos;
+    FxVec3 m_cam_space_pos;
+    FxVec3 m_scale;
     struct Vector316 m_angle;
     struct Vector316 m_prev_angle;
     s32 m_horz_speed;
     s32 m_vert_accel;
     s32 m_terminal_velocity;
 
-    Vector3 m_speed;
+    FxVec3 m_speed;
     u32 m_flags;
     s32 m_clip_offset_y;
     s32 m_clip_radius;
@@ -223,7 +223,7 @@ struct dActor_c {
     s32 m_far_distance;
     u8 m_clip_result;
 
-    union Matrix4x3* m_carry_matrix;
+    union Mat4x3* m_carry_matrix;
     s8 m_area_id;
     u8 pad_0cd[0x1];
     s16 m_death_table_id;
