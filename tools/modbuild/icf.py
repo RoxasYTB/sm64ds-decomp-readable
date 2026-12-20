@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
-"""Intra-module Identical Code Folding (ICF) for the `mod --opt` target.
+"""Identical code folding for `mod --opt`, within each module, before mwldarm links.
 
-Operates on copies of `build/src/*.o` before mwldarm links them:
-  * Groups eligible `.text` sections within each memory region (ARM9, ITCM, OVnnn)
-    by exact (mode, alignment, machine-code bytes, normalized relocations).
-  * Folds duplicates onto one canonical section in the same region:
-      - In the duplicate `.o`: empties the duplicate `.text` section (and its
-        relocation section) and turns its `STT_FUNC` symbol into `SHN_UNDEF`
-        (or aliases it directly if canonical is in the same `.o`).
-      - In the canonical `.o`: appends a global `STT_FUNC` alias with the
-        duplicate's symbol name pointing to the canonical section at offset 0.
-  * Never touches `delinks/*.o`, boot objects (up to `crt0_cp15_setup.o`), or any `.o`
-    whose `.text` contribution carries a relative pin in `reloc.lcf`.
-  * Writes only modified `.o` copies under `out_dir` and emits an updated
-    `objects.txt`, leaving `build/src/*.o` untouched.
+`.text` sections of one memory region (ARM9, ITCM, each overlay) that match exactly
+(mode, alignment, machine code, relocations with their targets normalised) are folded
+onto one copy. In the duplicate's object the `.text` and its relocation section are
+emptied and the function symbol becomes `SHN_UNDEF`, or an alias when the kept copy is
+in the same object; the kept copy's object gets a global `STT_FUNC` alias with the
+duplicate's name at offset 0.
+
+`delinks/*.o`, the boot objects (up to `crt0_cp15_setup.o`) and any object whose
+`.text` holds a relative pin in `reloc.lcf` are left alone. Only the changed objects are
+written, as copies under `out_dir`, with an `objects.txt` that names them; `build/src`
+is not touched.
 """
 import collections
 import pathlib
@@ -329,17 +327,17 @@ def _patch_object(src_path, dst_path, drops, same_obj_aliases, add_aliases):
     str_off, str_sz = shdrs[str_sec][4], shdrs[str_sec][5]
 
     for dup in drops:
-        # Empty duplicate .text and its reloc section
+        # empty the duplicate's .text and its reloc section
         shdrs[dup["sec_idx"]][5] = 0
         shdrs[dup["sec_idx"]][8] = 1
         if dup["rel_sec"] is not None:
             shdrs[dup["rel_sec"]][5] = 0
-        # Zero mapping symbols inside the emptied section
+        # zero the mapping symbols inside the emptied section
         for midx in dup["mapping_sym_idxs"]:
             moff = sym_off + midx * SYM_SIZE
             st_name, _, _, st_info, st_other, st_shndx = struct.unpack_from(SYM_FMT, raw, moff)
             struct.pack_into(SYM_FMT, raw, moff, st_name, 0, 0, st_info, st_other, st_shndx)
-        # Turn dup's function symbol into SHN_UNDEF (unless handled as same-obj alias)
+        # the duplicate's function symbol becomes SHN_UNDEF, unless it is a same-object alias
         if dup["sym_idx"] not in same_obj_aliases:
             soff = sym_off + dup["sym_idx"] * SYM_SIZE
             st_name, _, _, st_info, st_other, _ = struct.unpack_from(SYM_FMT, raw, soff)
@@ -360,7 +358,7 @@ def _patch_object(src_path, dst_path, drops, same_obj_aliases, add_aliases):
             st_info = ((STB_WEAK if bind == STB_WEAK else STB_GLOBAL) << 4) | STT_FUNC
             new_sym.extend(struct.pack(SYM_FMT, name_off, st_value, 0, st_info, st_other, canon_sec))
 
-        # Place extended .strtab, .symtab, and section header table at end of file
+        # the extended .strtab, .symtab and section header table go at the end of the file
         while len(raw) % 4:
             raw.append(0)
         new_str_off = len(raw)
@@ -436,7 +434,7 @@ def run_icf(lcf_text, objects_txt, out_dir, out_objects_txt, repo):
     for key, group in by_key.items():
         if len(group) < 2:
             continue
-        # Prefer a pinned or boot candidate as canonical survivor
+        # a pinned or boot candidate is the copy that stays
         group.sort(key=lambda c: (not c["is_boot"], not c["has_text_pin"], str(c["path"]), c["sec_idx"]))
         canon = group[0]
         group_folded = 0

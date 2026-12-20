@@ -23,7 +23,6 @@ import argparse
 import collections
 import hashlib
 import json
-import os
 import pathlib
 import re
 import subprocess
@@ -179,7 +178,7 @@ def asm_lines(text):
     return mask
 
 
-def module_configs(root, files):
+def module_configs(files):
     mods = {}
     for rel in files:
         m = re.match(r"config/arm9/(?:(itcm|dtcm)/|overlays/(ov\d+)/)?(delinks|symbols)\.txt$", rel)
@@ -374,7 +373,7 @@ def main():
             R.setdefault("same_bytes", []).append(rel)
     R["files"] = {k: dict(v) for k, v in sorted(per.items())}
 
-    om, bm = module_configs(ours, of), module_configs(base, bf)
+    om, bm = module_configs(of), module_configs(bf)
     tu = collections.Counter()
     sym = collections.Counter()
     romwords = rom_strings(ours)
@@ -465,7 +464,7 @@ def main():
     import convention
     imposed_words = (set(convention.KEYWORDS) | rom_file_names(ours) | sdk_fields(ours, of)
                      | rom_strings(ours, typeinfo_only=True) | rom_actor_names(ours))
-    for d in module_configs(ours, of).values():
+    for d in module_configs(of).values():
         imposed_words.update(n for n in symbols(ours, d["symbols"]).values()
                              if not n.startswith("_Z") and classify_name(n, romwords) == "sdk")
     srcpred = lambda r: is_code(r) and not r.endswith((".h", ".hpp")) and not r.startswith(("tools/",))

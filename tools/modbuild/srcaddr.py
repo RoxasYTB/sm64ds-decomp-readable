@@ -41,7 +41,7 @@ import re
 REPO = pathlib.Path(__file__).resolve().parents[2]
 ROOTS = ("src", "include")
 EXTS = {".c", ".cpp", ".h", ".inc", ".s"}
-# owned by another brief tonight (N1: ov007 -> src/game/dsmt), reported apart
+# ov007's code (the N1 share of the naming phase), reported apart
 OTHER_OWNER = ("src/unnamed/ov007/", "src/menu/")
 DEF_DIRS = ("include/nitro/hw/",)
 

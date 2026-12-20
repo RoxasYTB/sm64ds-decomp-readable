@@ -23,10 +23,8 @@ an error, never a silent fallback.
 """
 import argparse
 import bisect
-import collections
 import pathlib
 import re
-import struct
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -372,7 +370,7 @@ def apply(obj, fit):
         if i < 0:
             continue
         lo, hi, sec = by_sec_addr[i]
-        if not (lo <= rom.addr < hi or (rom.addr == hi and False)):
+        if not lo <= rom.addr < hi:
             continue
         offset = rom.addr - lo
         same = [s for s in keep_syms if s.name == name]

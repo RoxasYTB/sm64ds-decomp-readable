@@ -4,7 +4,7 @@
 `build.sh matching` links every object at its retail address: the lcf that `dsd lcf`
 writes pins ~2,800 labels at absolute addresses, and each overlay starts where the
 retail one did. That is a decompilation that cannot grow. This tool takes the very
-same inputs (the objects, the gap objects and the lcf of a `rombuild.py` stock link)
+same inputs (the objects, the gap objects and the lcf of the `matching` link)
 and links them the way Nintendo's own build did, by position:
 
   1. relative pins: every `name = 0x<addr>;` becomes `name = . - 0x<n>;` after the
@@ -130,8 +130,6 @@ def parents_of(lcf_text):
     return out
 
 
-# --- the shift test's insertions -------------------------------------------------
-
 def insert_padding(text, kinds, pad):
     """`. = . + pad;` where nothing in the retail ROM expects bytes:
        text:   in main's .text right after the boot objects (crt0_cp15_setup, the last
@@ -159,8 +157,6 @@ def insert_padding(text, kinds, pad):
             n += 1
     return "\n".join(out), n
 
-
-# --- overlay placement -----------------------------------------------------------
 
 def ambiguity_groups(config_root, ovs):
     """Union-find over the overlay sets of `module:overlays(...)` relocations: the
@@ -190,7 +186,6 @@ def place_overlays(ref, new, lcf_text, groups):
     pars = parents_of(lcf_text)
     size = {o: new[f"{o}_BSS_END"] - new[f"{o}@base"] for o in ovs}
     base_ref = {o: ref[f"{o}@base"] for o in ovs}
-    grp = {o: g for g, members in groups.items() for o in members}
     d = {o: new["ARM9_BSS_END"] - ref["ARM9_BSS_END"] for o in ovs}
     # A group that holds an overlay and one loaded after it cannot share one D once
     # that overlay grows: the later one has to move further. Such a group is split
@@ -243,8 +238,6 @@ def fixed_origins(lcf_text, bases):
                   lambda m: f"{m[1]}0x{bases[m[2]]:08x}", lcf_text, flags=re.M)
 
 
-# --- checks ----------------------------------------------------------------------
-
 def check_layout(final, lcf_text):
     s = symbols(final)
     bad = []
@@ -268,8 +261,6 @@ def check_layout(final, lcf_text):
         sys.exit(f"!! main arena starts 0x{arena:08x}, at or above its end 0x{MAIN_ARENA_CEILING:08x}")
     return s, itcm_lo
 
-
-# --- ROM -------------------------------------------------------------------------
 
 def make_rom(final, rom_out):
     import romfix as ROMFIX
@@ -310,7 +301,7 @@ def main():
 
     for p in (BUILD / "arm9.lcf", BUILD / "objects.txt", BUILD / "final_link.o", BUILD / "final_link.o.xMAP"):
         if not p.is_file():
-            sys.exit(f"!! {p.relative_to(REPO)} missing: run rombuild.py (build.sh does) first")
+            sys.exit(f"!! {p.relative_to(REPO)} missing: run tools/build/make.py (build.sh does) first")
     shutil.rmtree(MOD, ignore_errors=True)
     (MOD / "ref").mkdir(parents=True)
     retail_ref = BUILD / "retail-ref"
@@ -320,7 +311,7 @@ def main():
         shutil.copy(retail_ref / "final.o", MOD / "ref" / "final.o")
         shutil.copy(retail_ref / "final.o.xMAP", MOD / "ref" / "final.o.xMAP")
     else:
-        # the retail-layout reference: the stock link rombuild.py just made
+        # the retail-layout reference: the link make.py just made
         shutil.copy(BUILD / "arm9.lcf", MOD / "ref" / "arm9.lcf")
         shutil.copy(BUILD / "final_link.o", MOD / "ref" / "final.o")
         shutil.copy(BUILD / "final_link.o.xMAP", MOD / "ref" / "final.o.xMAP")

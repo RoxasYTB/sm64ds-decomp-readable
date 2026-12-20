@@ -162,7 +162,6 @@ def relocs(mod):
 
 @functools.lru_cache(None)
 def sorted_symbols(mod):
-    import bisect  # noqa: F401
     rows = sorted(((s.addr, s) for s in symbols(mod)[0].values()), key=lambda x: x[0])
     return [a for a, _ in rows], [s for _, s in rows]
 

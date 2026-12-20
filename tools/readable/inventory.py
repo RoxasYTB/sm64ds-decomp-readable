@@ -183,8 +183,6 @@ def main():
     mods = modules()
     sym_index = {m: ([r[0] for r in v["symbols"]], v["symbols"]) for m, v in mods.items()}
     owner = source_modules()
-
-    # --- symbols ---
     symstat = collections.Counter()
     unnamed_by_mod = collections.Counter()
     for m, v in mods.items():
@@ -193,8 +191,6 @@ def main():
             symstat[(kind, sc is not None)] += 1
             if kind == "function" and sc:
                 unnamed_by_mod[m] += 1
-
-    # --- sources ---
     G = collections.defaultdict(collections.Counter)
     uniq = collections.defaultdict(lambda: collections.defaultdict(set))
     addr_examples = collections.defaultdict(list)

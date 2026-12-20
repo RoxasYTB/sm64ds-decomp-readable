@@ -15,7 +15,6 @@ import argparse
 import hashlib
 import os
 import pathlib
-import subprocess
 import sys
 import time
 

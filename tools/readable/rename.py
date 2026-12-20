@@ -92,7 +92,7 @@ def all_symbol_files():
             *sorted(CFG.glob("ov*/labels.txt")))
 
 
-# --- Itanium mangling: just enough to find and swap one identifier component --------
+# Itanium mangling: just enough to find and swap one identifier component
 
 @functools.lru_cache(maxsize=None)
 def components(mangled):
@@ -166,8 +166,6 @@ def swap_component(symbol, old, new):
     out.append(symbol[last:])
     return "".join(out)
 
-
-# --- the tree ------------------------------------------------------------------------
 
 @functools.lru_cache(maxsize=None)
 def source_files():
@@ -345,21 +343,18 @@ def rtti_components(symbols, plan=None):
     return out
 
 
-def check_new(new, symbols, plan, allow_word=False):
+def check_new(new, plan):
     if not IDENT.match(new):
         raise RenameError(f"{new!r} is not a C identifier")
-    # `symbols` is load_symbols(plan) taken before this row edited anything, so the
-    # plan's per-file census answers the same scan: the first row, in order, using it.
     first = symbols_using(plan, new)
     if first:
         raise RenameError(f"{new!r} already names a symbol ({first[0][2]})")
-    if not allow_word:
-        # In code, not in comments: the evidence comment next to a placeholder often
-        # spells the very name it should get (`data_ov002_0211013c /* St_Walk */`).
-        rx = word_re(new)
-        for p in plan.candidates(source_files(), new):
-            if rx.search(plan.text(p)) and rx.search(plan.code(p)):
-                raise RenameError(f"{new!r} already appears in {p.relative_to(REPO)}")
+    # In code, not in comments: the evidence comment next to a placeholder often
+    # spells the very name it should get (`data_ov002_0211013c /* St_Walk */`).
+    rx = word_re(new)
+    for p in plan.candidates(source_files(), new):
+        if rx.search(plan.text(p)) and rx.search(plan.code(p)):
+            raise RenameError(f"{new!r} already appears in {p.relative_to(REPO)}")
 
 
 def rewrite_sources(plan, old, new, files):
@@ -464,7 +459,7 @@ def rename_symbol(plan, module, addr, new, old_name=None, files=None, why=""):
     if not unique and files is None:
         raise RenameError(f"{old!r} is also used by {len(users)} other symbol(s) "
                           f"(e.g. {users[0][2]}): pass --files with the files to edit")
-    check_new(new, symbols, plan, allow_word=False)
+    check_new(new, plan)
     new_sym = swap_component(old_sym, old, new)
     lines = plan.text(sym_file).splitlines(keepends=True)
     m = SYMLINE.match(lines[lineno].rstrip("\n"))
@@ -482,7 +477,7 @@ def rename_ident(plan, old, new, files=None, why=""):
         raise RenameError(f"{old!r} is not an identifier")
     if old in rtti_components(symbols, plan):
         raise RenameError(f"{old!r} is part of an RTTI name (stored in the ROM): not renamable")
-    check_new(new, symbols, plan, allow_word=False)
+    check_new(new, plan)
     rx = word_re(old)
     headers = [p for p in plan.candidates([p for p in (REPO / "include").rglob("*")
                                            if p.is_file()], old)
