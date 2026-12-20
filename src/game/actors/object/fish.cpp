@@ -12,7 +12,7 @@ enum DAFishAssetId {
 #include "game/player/player_actor.h"
 #include "engine/file/shared_file_ref.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/math/course_random.h"

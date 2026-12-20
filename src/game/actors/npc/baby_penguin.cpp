@@ -7,7 +7,7 @@
 #include "engine/collision/view_culling.h"
 #include "nitro/fx/fx_types.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "nitro/fx/fx_trigonometry.h"
 #include "engine/math/calc.h"

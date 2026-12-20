@@ -9,7 +9,7 @@ enum DAStarGateAssetId {
 #include "engine/file/shared_file_ref.h"
 #include "engine/model/model_simple.h"
 #include "game/camera/camera.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/fx/fx_types.h"
 #include "engine/save/save_section.h"
 #include "engine/math/calc.h"

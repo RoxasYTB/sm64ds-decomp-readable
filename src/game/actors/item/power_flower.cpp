@@ -12,7 +12,7 @@
 #include "game/player/player_actor.h"
 #include "game/camera/camera.h"
 #include "nitro/fx/fx_types.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/particle/particle_engine.h"
 #include "engine/particle/particle_effect_ids.h"
 #include "nitro/fx/fx_coprocessor.h"

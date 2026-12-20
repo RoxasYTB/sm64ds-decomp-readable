@@ -21,7 +21,7 @@
 #include "game/player/player_controls.h"
 #include "game/game_decls.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/course_random.h"
 #include "nitro/gx/gx_vram_load.h"
 #include "nitro/gx/gx_2d.h"

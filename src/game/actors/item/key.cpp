@@ -19,7 +19,7 @@ enum DaObjKeyCAssetId {
 #include "engine/file/shared_file_ref.h"
 #include "menu/message/message_screen.h"
 #include "msl/msl_core.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/particle/particle_engine.h"
 #include "nitro/fx/fx_types.h"
 #include "engine/save/save_section.h"

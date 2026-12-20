@@ -3,7 +3,7 @@
 #include "game/player/player_actor.h"
 #include "menu/message/message_screen.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "nitro/fx/fx_types.h"
 #include "nitro/fx/fx_trigonometry.h"

@@ -23,7 +23,7 @@ enum DaGmchCAssetId {
 #pragma defer_codegen off
 
 #include "base_types.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "game/game_common.h"
 #include "game/actors/enemy/moneybag.h"

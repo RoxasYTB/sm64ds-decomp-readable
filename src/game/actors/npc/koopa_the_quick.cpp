@@ -23,7 +23,7 @@ enum DaRNkCAssetId {
 #include "nitro/fx/fx_trigonometry.h"
 #include "engine/math/calc.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/matrix_stack.h"
 #include "audio/sound_ids.h"
 #include "game/player/player_dialog_ids.h"

@@ -5,7 +5,7 @@
 #define PUFF_FRAMES 90
 #include "nitro/fx/fx_types.h"
 #include "nitro/fx/fx_trigonometry.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/render/sprite_attributes.h"
 
 struct MinigamePuff {

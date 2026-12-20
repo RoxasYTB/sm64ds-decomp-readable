@@ -2,7 +2,7 @@
 #include "audio/sound_player.h"
 #include "engine/watchdog/hang_detector.h"
 #include "engine/heap/memory_api.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nnsys/snd/nns_sound_player.h"
 #include "audio/sound_3d_position.h"
 #include "game/player/player_actor.h"

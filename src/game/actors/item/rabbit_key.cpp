@@ -6,7 +6,7 @@
 #include "game/camera/camera.h"
 #include "menu/message/message_screen.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/save/save_section.h"

@@ -6,7 +6,7 @@
 #include "engine/render/sprite_attributes.h"
 #include "nitro/gx/gx_background_control.h"
 #include "nitro/hw/io_registers.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 
 extern "C" {
 void decompress_lz16(void*, void*);

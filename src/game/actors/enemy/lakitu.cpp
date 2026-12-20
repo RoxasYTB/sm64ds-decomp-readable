@@ -19,7 +19,7 @@ enum DAJgmAssetId {
 #include "audio/sound_player.h"
 #include "engine/collision/surface_attributes.h"
 #include "nitro/fx/fx_types.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/matrix_stack.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "nitro/fx/fx_trigonometry.h"

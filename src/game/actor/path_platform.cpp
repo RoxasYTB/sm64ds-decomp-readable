@@ -5,7 +5,7 @@
 #include "engine/path/path_cursor_decls.h"
 #include "game/game_decls.h"
 #include "game/game_common.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/fx/fx_types.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "nitro/fx/fx_trigonometry.h"

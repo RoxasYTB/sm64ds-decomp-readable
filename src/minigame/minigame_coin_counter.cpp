@@ -37,7 +37,7 @@
 #include "engine/render/sprite_attributes.h"
 #include "nitro/fx/fx_types.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/vector_2d.h"
 #include "audio/sound_ids.h"
 

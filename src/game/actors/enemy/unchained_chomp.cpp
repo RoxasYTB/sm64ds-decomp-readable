@@ -1,6 +1,6 @@
 #include "engine/math/vector3_s16.h"
 #include "game/game_mode.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 
 #pragma defer_codegen off
 

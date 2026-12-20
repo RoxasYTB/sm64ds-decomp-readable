@@ -58,7 +58,7 @@ enum DaStarCAssetId {
 #include "audio/sound_player.h"
 #include "msl/msl_core.h"
 #include "game/stage/stage_events.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/math/course_random.h"

@@ -19,7 +19,7 @@ enum DaSnowmanCAssetId {
 #include "engine/save/save_file.h"
 #include "game/player/player_actor.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/course_random.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/matrix_stack.h"

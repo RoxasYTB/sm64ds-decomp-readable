@@ -7,7 +7,7 @@
 #include "engine/file/shared_file_ref.h"
 #include "game/player/player_actor.h"
 #include "engine/animation/frame_control.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/particle/particle_engine.h"
 #include "nitro/fx/fx_types.h"
 #include "engine/math/course_random.h"

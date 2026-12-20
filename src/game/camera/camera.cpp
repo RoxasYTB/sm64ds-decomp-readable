@@ -10,7 +10,7 @@
 #include "engine/particle/particle_decls.h"
 #include "engine/collision/view_culling.h"
 #include "msl/msl_core.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "game/player/player_controls.h"
 #include "engine/input/controller_state.h"
 #include "engine/path/path_cursor.h"

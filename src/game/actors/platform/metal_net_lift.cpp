@@ -7,7 +7,7 @@ enum DaObjFlAmiliftCAssetId {
 #include "game/actors/platform/metal_net_lift.h"
 #include "game/game_common.h"
 #include "engine/file/shared_file_ref.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "msl/msl_core.h"
 #include "nitro/fx/fx_trigonometry.h"
 #include "engine/math/calc.h"

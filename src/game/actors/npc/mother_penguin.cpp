@@ -21,7 +21,7 @@ enum DAPgMthrAssetId {
 #include "game/player/player_actor.h"
 #include "engine/collision/terrain_query_actor.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"

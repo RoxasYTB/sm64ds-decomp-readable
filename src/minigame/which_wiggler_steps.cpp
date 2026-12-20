@@ -163,7 +163,7 @@ enum DScMgHanachanCAssetId {
 #include "nitro/fx/fx_trigonometry.h"
 #include "game/actor/spawn_params.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/course_random.h"
 #include "nitro/gx/gx_background_control.h"

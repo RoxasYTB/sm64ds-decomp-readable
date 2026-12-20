@@ -19,7 +19,7 @@
 #include "nitro/gx/gx_vram_load.h"
 #include "engine/render/graphics_state.h"
 #include "engine/heap/memory_api.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/hw/io_registers.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "nitro/mi/mi_memory_ops.h"

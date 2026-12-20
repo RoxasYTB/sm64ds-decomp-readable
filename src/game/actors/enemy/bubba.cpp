@@ -10,7 +10,7 @@ enum DaBakubakuCAssetId {
 #include "game/player/player_actor.h"
 #include "engine/file/shared_file_ref.h"
 #include "engine/math/course_random.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/fx/fx_types.h"
 #include "engine/particle/particle_engine.h"
 #include "engine/particle/particle_effect_ids.h"

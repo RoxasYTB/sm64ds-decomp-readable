@@ -16,7 +16,7 @@ enum DaCJugemCAssetId {
 #include "engine/save/save_file.h"
 #include "nitro/fx/fx_types.h"
 #include "nitro/fx/fx_trigonometry.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/matrix_stack.h"
 
 struct JugemVec3 {

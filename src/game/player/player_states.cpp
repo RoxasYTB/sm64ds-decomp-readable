@@ -43,7 +43,7 @@
 #include "nitro/gx/gx_3d_engine.h"
 #include "engine/heap/memory_api.h"
 #include "msl/msl_core.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "nitro/fx/fx_trigonometry.h"
 #include "nitro/pad/pad_key_masks.h"
@@ -21015,17 +21015,17 @@ int daPly_c::update_carry_hand_pose()
 
 void daPly_c::prepare_draw()
 {
-    u8 save_6fd;
-    u8 save_6f9;
-    u8 save_6fb;
-    u8 save_6ff;
+    u8 was_balloon;
+    u8 was_metal;
+    u8 was_vanish;
+    u8 had_wings;
 
     update_character_change();
 
-    save_6fd = m_is_balloon;
-    save_6f9 = m_is_metal;
-    save_6fb = m_is_vanish;
-    save_6ff = m_has_wings;
+    was_balloon = m_is_balloon;
+    was_metal = m_is_metal;
+    was_vanish = m_is_vanish;
+    had_wings = m_has_wings;
 
     m_powerup_blink_on = 0;
     if (m_powerup_timer < POWERUP_BLINK_FRAMES) {
@@ -21078,10 +21078,10 @@ void daPly_c::prepare_draw()
     m_drawn_has_wings = m_has_wings;
     m_drawn_has_no_cap = (u8)has_no_cap();
 
-    m_is_balloon = save_6fd;
-    m_is_metal = save_6f9;
-    m_is_vanish = save_6fb;
-    m_has_wings = save_6ff;
+    m_is_balloon = was_balloon;
+    m_is_metal = was_metal;
+    m_is_vanish = was_vanish;
+    m_has_wings = had_wings;
 }
 
 #define LAU(cursor) (cursor)

@@ -24,7 +24,7 @@ enum DaTrsCAssetId {
 #include "game/camera/camera.h"
 #include "engine/collision/terrain_query_ground.h"
 #include "nitro/fx/fx_types.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/course_random.h"
 #include "engine/save/save_section.h"

@@ -12,7 +12,7 @@ enum DAPropellerHeyhoAssetId {
 #include "engine/particle/particle_engine.h"
 #include "engine/particle/particle_effect_ids.h"
 #include "game/actor/spawn_params.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/course_random.h"
 #include "engine/math/calc.h"
 

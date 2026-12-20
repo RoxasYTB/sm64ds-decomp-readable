@@ -25,7 +25,7 @@
 #include "game/player/player_controls.h"
 #include "engine/model/model_simple.h"
 #include "msl/msl_core.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/course_random.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"

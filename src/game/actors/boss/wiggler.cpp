@@ -49,7 +49,7 @@ enum DaHanachanCAssetId {
 #include "engine/math/vector3_s16.h"
 #include "nitro/fx/fx_types.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/particle/particle_engine.h"
 #include "engine/math/course_random.h"
 #include "nitro/fx/fx_trigonometry.h"

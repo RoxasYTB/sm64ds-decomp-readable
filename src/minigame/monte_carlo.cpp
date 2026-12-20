@@ -44,7 +44,7 @@ enum DSMgMCarloAssetId {
 #include "minigame/picture_poker.h"
 #include "game/player/player_controls.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/course_random.h"
 #include "nitro/gx/gx_vram_load.h"

@@ -13,7 +13,7 @@
 #include "engine/collision/hitbox.h"
 #include "audio/sound_player.h"
 #include "msl/msl_core.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/particle/particle_engine.h"
 #include "nitro/fx/fx_trigonometry.h"

@@ -10,7 +10,7 @@ enum DaObjSlIceBlockCAssetId {
 #include "engine/collision/terrain_world.h"
 #include "game/actor/terrain_actor.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "audio/sound_ids.h"
 

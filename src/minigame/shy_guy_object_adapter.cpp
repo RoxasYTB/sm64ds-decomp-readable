@@ -52,7 +52,7 @@
 #include "game/framework/process_root.h"
 #include "minigame/bounce_mario_model.h"
 #include "minigame/shy_guy_host.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/math/course_random.h"

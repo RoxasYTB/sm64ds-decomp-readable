@@ -11,7 +11,7 @@ enum DaObjCtMecha04CAssetId {
 #include "engine/collision/terrain_world.h"
 #include "engine/collision/terrain_query_ground.h"
 #include "nitro/fx/fx_types.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/math/course_random.h"

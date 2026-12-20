@@ -11,7 +11,7 @@ enum DaUdliftCAssetId {
 #include "engine/file/shared_file_ref.h"
 #include "game/player/player_actor.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "audio/sound_ids.h"
 
 #define STATE_WAIT 0

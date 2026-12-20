@@ -8,7 +8,7 @@ enum DaObjSmLiftCAssetId {
 #include "engine/file/shared_file_ref.h"
 #include "engine/path/path_cursor.h"
 #include "nitro/fx/fx_types.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "audio/sound_player.h"

@@ -7,7 +7,7 @@ enum DAObjC1HikariAssetId {
 #include "menu/message/message_screen.h"
 #include "game/player/player_actor.h"
 #include "engine/file/shared_file_ref.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "nitro/fx/fx_types.h"

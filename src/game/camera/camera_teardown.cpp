@@ -1,7 +1,7 @@
 #include "base_types.h"
 #include "game/camera/camera.h"
 #include "game/actor/game_actor.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 
 #define CAM_STEP_UNLIMITED 0x7fffffff

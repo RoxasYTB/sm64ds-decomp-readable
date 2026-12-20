@@ -80,7 +80,7 @@ enum DaDemoCAssetId {
 #include "game/actors/object/perched_bird.h"
 #include "engine/math/course_random.h"
 #include "msl/msl_core.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "game/game_mode.h"
 #include "engine/particle/particle_engine.h"
 #include "engine/particle/particle_effect_ids.h"

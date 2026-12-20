@@ -25,7 +25,7 @@ enum DScMgSnowballCAssetId {
 #include "engine/particle/particle_effect_ids.h"
 #include "game/player/player_controls.h"
 #include "nitro/fx/fx_types.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/render/sprite_attributes.h"
 #include "engine/math/vector_2d.h"
 #include "nitro/gx/gx_3d_engine.h"

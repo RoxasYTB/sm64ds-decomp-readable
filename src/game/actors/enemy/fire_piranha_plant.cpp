@@ -8,7 +8,7 @@
 #include "engine/particle/particle_engine.h"
 #include "engine/particle/particle_effect_ids.h"
 #include "nitro/fx/fx_types.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/matrix_stack.h"
 #include "nitro/fx/fx_trigonometry.h"
 #include "engine/math/calc.h"

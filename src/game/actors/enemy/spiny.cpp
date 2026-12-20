@@ -9,7 +9,7 @@
 #include "engine/collision/terrain_query_ground.h"
 #include "engine/particle/particle_decls.h"
 #include "engine/collision/terrain_query_actor.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "game/actor/spawn_params.h"
 #include "engine/math/matrix_stack.h"

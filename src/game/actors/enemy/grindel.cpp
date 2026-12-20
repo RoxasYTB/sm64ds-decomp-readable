@@ -10,7 +10,7 @@ enum DaDkkCAssetId {
 #include "engine/collision/terrain_query_ray.h"
 #include "engine/file/shared_file_ref.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/particle/particle_engine.h"
 #include "engine/particle/particle_effect_ids.h"
 #include "audio/sound_ids.h"

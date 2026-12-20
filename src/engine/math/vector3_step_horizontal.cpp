@@ -1,4 +1,4 @@
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/vector2_s16.h"

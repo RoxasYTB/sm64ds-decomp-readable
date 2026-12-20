@@ -6,7 +6,7 @@
 #include "engine/collision/surface_attributes.h"
 #include "engine/collision/surface_hit.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "game/actor/spawn_params.h"
 #include "engine/math/course_random.h"

@@ -7,7 +7,7 @@
 #include "engine/save/save_file.h"
 #include "game/actors/object/cannon_shutter.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "game/actor/spawn_params.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/calc.h"

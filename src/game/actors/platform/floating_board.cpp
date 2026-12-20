@@ -4,7 +4,7 @@
 #include "game/game_common.h"
 #include "engine/collision/terrain_query_ground.h"
 #include "engine/file/shared_file_ref.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "msl/msl_core.h"
 #include "engine/math/matrix_stack.h"

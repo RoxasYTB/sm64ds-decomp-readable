@@ -28,7 +28,7 @@ enum DaKingDonketuCAssetId {
 #include "nitro/fx/fx_trigonometry.h"
 #include "audio/sound_player.h"
 #include "msl/msl_core.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/course_random.h"
 #include "audio/sound_ids.h"
 #include "game/player/player_dialog_ids.h"

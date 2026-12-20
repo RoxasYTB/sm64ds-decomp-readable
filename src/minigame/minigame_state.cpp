@@ -35,7 +35,7 @@
 #include "engine/render/sprite_attributes.h"
 #include "game/player/player_controls.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "audio/sound_ids.h"
 #include "minigame/minigame_banner_ids.h"
 

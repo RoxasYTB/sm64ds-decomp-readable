@@ -26,7 +26,7 @@
 #include "engine/file/shared_file_ref.h"
 #include "base_types.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/gx/gx_3d_engine.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/calc.h"

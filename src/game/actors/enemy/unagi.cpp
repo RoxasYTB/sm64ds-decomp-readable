@@ -14,7 +14,7 @@ enum DaMorayCAssetId {
 #include "engine/animation/frame_control.h"
 #include "engine/model/model_simple.h"
 #include "game/player/player_actor.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "nitro/fx/fx_types.h"

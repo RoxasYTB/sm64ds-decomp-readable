@@ -6,7 +6,7 @@
 #include "audio/sound_player.h"
 #include "nitro/fx/fx_types.h"
 #include "nitro/fx/fx_trigonometry.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/math/calc.h"
 #include "msl/msl_core.h"

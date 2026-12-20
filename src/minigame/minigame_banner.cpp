@@ -6,7 +6,7 @@
 #include "nitro/fx/fx_trigonometry.h"
 #include "engine/math/vector_2d.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/gx/gx_shared.h"
 #include "nitro/gx/gx_background_control.h"
 #include "runtime/cxx_runtime.h"

@@ -5,7 +5,7 @@
 #include "menu/message/message_screen.h"
 #include "engine/collision/hitbox.h"
 #include "engine/collision/terrain_query_ground.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "game/actor/spawn_params.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/save/save_section.h"

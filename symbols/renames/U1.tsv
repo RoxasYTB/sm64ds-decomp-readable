@@ -1,0 +1,10 @@
+kind	file	old	new
+move		include/engine/math/approach_helpers.h	include/engine/math/approach.h
+type	include/game/actors/item/koopa_shell.h	m_particle_handle_3c_8	m_ride_lava_particle
+type	include/game/actors/item/koopa_shell.h	m_particle_handle_3cc	m_ride_water_a_particle
+type	include/game/actors/item/koopa_shell.h	m_particle_handle_3d_0	m_ride_water_b_particle
+type	include/game/actors/item/koopa_shell.h	m_particle_handle_3d_4	m_ride_trail_particle
+local	src/game/player/player_states.cpp	save_6fd	was_balloon
+local	src/game/player/player_states.cpp	save_6f9	was_metal
+local	src/game/player/player_states.cpp	save_6fb	was_vanish
+local	src/game/player/player_states.cpp	save_6ff	had_wings

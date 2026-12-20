@@ -25,7 +25,7 @@ enum DaPicGateCAssetId {
 #include "game/actors/object/painting.h"
 #include "engine/file/shared_file_ref.h"
 #include "game/game_common.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/save/save_section.h"
 #include "nitro/gx/gx_3d_immediate_commands.h"

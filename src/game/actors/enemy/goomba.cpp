@@ -27,7 +27,7 @@ enum DaKrbCAssetId {
 #include "game/player/player_actor.h"
 #include "game/actors/boss/goomboss.h"
 #include "game/actors/item/star_marker.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "nitro/fx/fx_coprocessor.h"

@@ -9,7 +9,7 @@ enum DALinelift2AssetId {
 #include "engine/file/shared_file_ref.h"
 #include "engine/collision/terrain_world.h"
 #include "nitro/fx/fx_types.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "msl/msl_core.h"
 #include "nitro/fx/fx_trigonometry.h"

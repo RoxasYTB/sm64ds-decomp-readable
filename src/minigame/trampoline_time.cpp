@@ -53,7 +53,7 @@
 
 #include "engine/display/fader_brightness.h"
 #include "nitro/hw/io_registers.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "nitro/gx/gx_3d_engine.h"
 #include "nitro/fx/fx_coprocessor.h"

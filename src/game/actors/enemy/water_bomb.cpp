@@ -35,7 +35,7 @@ enum DaWbmCAssetId {
 #include "game/actors/enemy/water_bomb_carry.h"
 #include "nitro/fx/fx_trigonometry.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/math/calc.h"
 #include "nitro/fx/fx_coprocessor.h"

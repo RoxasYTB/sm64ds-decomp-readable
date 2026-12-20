@@ -5,7 +5,7 @@
 #include "engine/math/vector3.h"
 
 #ifdef __cplusplus
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 
 extern "C" {
 #endif

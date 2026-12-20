@@ -9,7 +9,7 @@ enum DAObjRcCarpetAssetId {
 #include "game/actor/spawn_params.h"
 #include "engine/file/shared_file_ref.h"
 #include "engine/collision/terrain_world.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/matrix_stack.h"
 
 #define OBJ_RC_CARPET_RENDER_WAIT_TIMER_FRAMES_LIMIT 90

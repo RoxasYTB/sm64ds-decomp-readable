@@ -28,7 +28,7 @@ enum DaObjMarioCapCAssetId {
 #include "engine/collision/surface_attributes.h"
 #include "engine/collision/terrain_query_ground.h"
 #include "engine/collision/terrain_query_actor.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "nitro/fx/fx_trigonometry.h"
 #include "engine/math/calc.h"

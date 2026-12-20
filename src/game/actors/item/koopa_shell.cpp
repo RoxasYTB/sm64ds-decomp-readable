@@ -82,10 +82,10 @@ s32 daShl_c::init_resources()
     m_mesh_clsn.init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     m_mesh_clsn.start_detecting_water();
     set_state(&s_shell_idle_state);
-    m_particle_handle_3d_4 = 0;
-    m_particle_handle_3d_0 = m_particle_handle_3d_4;
-    m_particle_handle_3cc = m_particle_handle_3d_0;
-    m_particle_handle_3c_8 = m_particle_handle_3cc;
+    m_ride_trail_particle = 0;
+    m_ride_water_b_particle = m_ride_trail_particle;
+    m_ride_water_a_particle = m_ride_water_b_particle;
+    m_ride_lava_particle = m_ride_water_a_particle;
     return 1;
 }
 
@@ -401,13 +401,13 @@ void daShl_c::update_ride_trail()
         if (ground.detect_clsn()) {
             if (surface_info_test_flag0_x20((int*)&ground.surface)) {
                 trail.y = ground.clsn_y + FX32_CONST(60);
-                m_particle_handle_3d_4 = 0;
-                m_particle_handle_3c_8 = m_particle_handle_3d_4;
-                m_particle_handle_3cc = ParticleFx::EffectSystem::new_check_water_ripple(
-                        m_particle_handle_3cc, PTCL_SHELL_RIDE_WATER_A, trail.x, trail.y, trail.z, 0
+                m_ride_trail_particle = 0;
+                m_ride_lava_particle = m_ride_trail_particle;
+                m_ride_water_a_particle = ParticleFx::EffectSystem::new_check_water_ripple(
+                        m_ride_water_a_particle, PTCL_SHELL_RIDE_WATER_A, trail.x, trail.y, trail.z, 0
                 );
-                m_particle_handle_3d_0 = ParticleFx::EffectSystem::New(
-                        m_particle_handle_3d_0, PTCL_SHELL_RIDE_WATER_B, trail.x, trail.y, trail.z, 0, 0
+                m_ride_water_b_particle = ParticleFx::EffectSystem::New(
+                        m_ride_water_b_particle, PTCL_SHELL_RIDE_WATER_B, trail.x, trail.y, trail.z, 0, 0
                 );
                 if (m_sound_id != ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE)
                     m_sound_handle = 0;
@@ -418,13 +418,13 @@ void daShl_c::update_ride_trail()
             if (ground.surface.clps.get_surface_type() == SURFACE_TYPE_LAVA) {
                 if (ground.surface.clps.get_sound_type() == SHL_SLIP_SOUND_ICE_TYPE) {
                     trail.y = ground.clsn_y + FX32_CONST(60);
-                    m_particle_handle_3d_4 = 0;
-                    m_particle_handle_3c_8 = m_particle_handle_3d_4;
-                    m_particle_handle_3cc = ParticleFx::EffectSystem::new_check_water_ripple(
-                            m_particle_handle_3cc, PTCL_SHELL_RIDE_WATER_A, trail.x, trail.y, trail.z, 0
+                    m_ride_trail_particle = 0;
+                    m_ride_lava_particle = m_ride_trail_particle;
+                    m_ride_water_a_particle = ParticleFx::EffectSystem::new_check_water_ripple(
+                            m_ride_water_a_particle, PTCL_SHELL_RIDE_WATER_A, trail.x, trail.y, trail.z, 0
                     );
-                    m_particle_handle_3d_0 = ParticleFx::EffectSystem::New(
-                            m_particle_handle_3d_0, PTCL_SHELL_RIDE_WATER_B, trail.x, trail.y, trail.z, 0, 0
+                    m_ride_water_b_particle = ParticleFx::EffectSystem::New(
+                            m_ride_water_b_particle, PTCL_SHELL_RIDE_WATER_B, trail.x, trail.y, trail.z, 0, 0
                     );
                     if (m_sound_id != ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE)
                         m_sound_handle = 0;
@@ -432,11 +432,11 @@ void daShl_c::update_ride_trail()
                     m_sound_handle = Audio::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
                 } else {
                     trail.y = ground.clsn_y + FX32_CONST(10);
-                    m_particle_handle_3d_0 = 0;
-                    m_particle_handle_3cc = m_particle_handle_3d_0;
-                    m_particle_handle_3d_4 = m_particle_handle_3cc;
-                    m_particle_handle_3c_8 = ParticleFx::EffectSystem::New(
-                            m_particle_handle_3c_8, PTCL_SHELL_RIDE_LAVA, trail.x, trail.y, trail.z, 0, 0
+                    m_ride_water_b_particle = 0;
+                    m_ride_water_a_particle = m_ride_water_b_particle;
+                    m_ride_trail_particle = m_ride_water_a_particle;
+                    m_ride_lava_particle = ParticleFx::EffectSystem::New(
+                            m_ride_lava_particle, PTCL_SHELL_RIDE_LAVA, trail.x, trail.y, trail.z, 0, 0
                     );
                     if (m_sound_id != NCS_SE_PL_KOURA_SLIP_MAGMA)
                         m_sound_handle = 0;
@@ -455,12 +455,12 @@ void daShl_c::update_ride_trail()
         }
     }
 
-    m_particle_handle_3d_0 = 0;
-    m_particle_handle_3cc = m_particle_handle_3d_0;
-    m_particle_handle_3c_8 = m_particle_handle_3cc;
+    m_ride_water_b_particle = 0;
+    m_ride_water_a_particle = m_ride_water_b_particle;
+    m_ride_lava_particle = m_ride_water_a_particle;
     trail.y += FX32_CONST(30);
-    m_particle_handle_3d_4 = ParticleFx::EffectSystem::New(
-            m_particle_handle_3d_4, PTCL_SHELL_RIDE_TRAIL, trail.x, trail.y, trail.z, 0, 0
+    m_ride_trail_particle = ParticleFx::EffectSystem::New(
+            m_ride_trail_particle, PTCL_SHELL_RIDE_TRAIL, trail.x, trail.y, trail.z, 0, 0
     );
 }
 

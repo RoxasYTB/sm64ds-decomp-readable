@@ -50,7 +50,7 @@
 #include "nitro/gx/gx_background_control.h"
 #include "nitro/gx/gx_2d.h"
 #include "nitro/gx/gx_vram_load.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/fx/fx_types.h"
 #include "nitro/gx/gx_3d_engine.h"
 #include "nitro/fx/fx_coprocessor.h"

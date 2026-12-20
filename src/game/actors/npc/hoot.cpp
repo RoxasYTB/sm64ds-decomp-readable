@@ -22,7 +22,7 @@ int s_owl_rider_offset[3] = { 0, 0xfffe0000, 0 };
 #include "engine/file/shared_file_ref.h"
 #include "game/player/player_actor.h"
 #include "nitro/fx/fx_types.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/math/calc.h"
 #include "engine/math/course_random.h"

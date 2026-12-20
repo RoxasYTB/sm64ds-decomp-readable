@@ -50,7 +50,7 @@
 #include "engine/model/model_texture_pattern.h"
 #include "engine/model/model_texture_srt.h"
 #include "nitro/gx/gx_background_control.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "minigame/minigame_scene_base.h"

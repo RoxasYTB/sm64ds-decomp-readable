@@ -12,7 +12,7 @@
 #include "engine/file/shared_file_ref.h"
 #include "nitro/fx/fx_types.h"
 #include "nitro/fx/fx_trigonometry.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/particle/particle_engine.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/calc.h"

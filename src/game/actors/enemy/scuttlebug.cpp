@@ -14,7 +14,7 @@ enum ScuttlebugAssetId {
 #include "nitro/fx/fx_trigonometry.h"
 #include "audio/sound_player.h"
 #include "engine/particle/particle_engine.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"

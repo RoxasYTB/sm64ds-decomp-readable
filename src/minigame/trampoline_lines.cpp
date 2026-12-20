@@ -38,7 +38,7 @@
 #include "engine/math/vector2_s16.h"
 #include "engine/model/model_simple.h"
 #include "engine/model/model_texture_srt.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/quaternion_ops.h"
 #include "engine/math/matrix_stack.h"

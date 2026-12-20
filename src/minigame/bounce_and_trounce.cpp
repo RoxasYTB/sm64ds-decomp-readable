@@ -38,7 +38,7 @@ enum DSMgJump2AssetId {
 #include "game/game_decls.h"
 #include "engine/math/vector_2d.h"
 #include "engine/particle/particle_engine.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 #include "nitro/gx/gx_vram_load.h"

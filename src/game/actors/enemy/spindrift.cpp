@@ -20,7 +20,7 @@ enum DaHuwaCAssetId {
 #include "game/player/player_actor.h"
 #include "engine/file/shared_file_ref.h"
 #include "audio/sound_player.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/math/matrix_stack.h"
 #include "engine/particle/particle_engine.h"
 #include "engine/particle/particle_effect_ids.h"

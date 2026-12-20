@@ -10,7 +10,7 @@
 #include "game/actor/spawn_params.h"
 #include "audio/sound_player.h"
 #include "nitro/gx/gx_3d_engine.h"
-#include "engine/math/approach_helpers.h"
+#include "engine/math/approach.h"
 #include "engine/model/model_file.h"
 #include "engine/math/course_random.h"
 #include "nitro/gx/gx_3d_util.h"

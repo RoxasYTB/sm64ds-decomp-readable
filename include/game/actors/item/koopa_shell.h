@@ -29,10 +29,10 @@ struct daShl_c : dEnemyBase_c {
 
     u8 m_despawn_timer;
     u8 pad_3c7[0x1];
-    s32 m_particle_handle_3c_8;
-    s32 m_particle_handle_3cc;
-    s32 m_particle_handle_3d_0;
-    s32 m_particle_handle_3d_4;
+    s32 m_ride_lava_particle;
+    s32 m_ride_water_a_particle;
+    s32 m_ride_water_b_particle;
+    s32 m_ride_trail_particle;
     s32 m_sound_handle;
     s32 m_sound_id;
 
