@@ -53,12 +53,30 @@ OFFSET = [
     re.compile(r"^(?:[msg]_)?[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)*_(?=[0-9a-f_]*[0-9])(?=[0-9a-f_]*[a-f]|[0-9]{3})"
                r"[0-9a-f]{2,4}(?:_[0-9a-f])?$"),
 ]
+TAIL = re.compile(r"^(?:[msg]_)?([a-z]+)([0-9][0-9a-f]*)$")
+WIDTHS = ("16", "32", "64", "128", "256", "512", "1024", "2048", "4096", "8000")
+VIRTUAL = re.compile(r"^(?:virtual|vfunc|vf|method)_?[0-9a-f]+$|^(?:Entry|entry|rec)[0-9]+$")
+
+
+def tail_offset(name):
+    """A word and the offset it was found at: p39a, v40, e43c, old9c, state3a, b408."""
+    m = TAIL.match(name)
+    if not m:
+        return False
+    pre, run = m.groups()
+    if run in WIDTHS:
+        return False
+    if re.search(r"[a-f]", run) or len(run) >= 3:
+        return True
+    return len(pre) <= 2 and len(run) == 2 and not re.match(r"^[mpa][0-3][0-3]$", name)
+
+
 PAD = re.compile(r"^(?:[msg]_)?(?:pad|padding|reserved|unused|dummy|unread)(?:[0-9]*_?[0-9a-f]*)?$|"
                  r"^(?:[msg]_)?(?:pad|unused)[0-9]*_(?:byte_|word_)?[0-9a-f_]+$")
 SHORT = re.compile(r"^(?:[bhwd][0-9a-f]|nib[0-9])$")
 REGISTER = re.compile(r"^(?:r(?:[0-9]|1[0-5])|lr|ip|sp|sp_[0-9a-f]+|sp[0-9][0-9a-f]*|stack_[0-9a-f]+|"
                       r"var_[0-9a-f]+|arg_[0-9a-f]{2,}|loc_?[0-9a-f]+|local_?[0-9a-f]+)$")
-POSITION = re.compile(r"^(?:a|arg|param|p|in|out|m)[0-9]$|^(?:arg|param)_[0-9]$")
+POSITION = re.compile(r"^(?:a|arg|param|p|in|out|m)[0-9]$|^(?:a|arg|param)1[0-9]$|^(?:arg|param)_[0-9]$")
 GENERIC = re.compile(r"^(?:[msg]_)?(?:tmp|temp|foo|bar|baz|thing|stuff|misc|something|whatever|"
                      r"blah|xxx|todo)[0-9]*$|^(?:[msg]_)?(?:data|buf|val|var|ptr|obj|value|item|flag|flags|off|"
                      r"offset)[0-9]$|^(?:[msg]_)?(?:tmp|temp)_[a-z0-9_]+$")
@@ -90,11 +108,13 @@ def classify(name):
         return "pad"
     if SHORT.match(name):
         return "short"
-    if any(p.match(name) for p in OFFSET):
+    if any(p.match(name) for p in OFFSET) or VIRTUAL.match(name):
         return "offset"
     for cls, pat in CLASSES[1:]:
         if pat.match(name):
             return cls
+    if tail_offset(name):
+        return "offset"
     return None
 
 
