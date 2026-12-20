@@ -221,10 +221,10 @@ void play_bank2_2_d(unsigned int id);
 }
 
 extern "C" {
-extern void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
-extern void mg_draw_big_number(int x, int y, int h, int a, int b, int c, int d);
+extern void mg_render_sprite_both(OamEntry* attr, int x, int y, int palette, int priority);
+extern void mg_draw_big_number(int x, int y, int num, int screen, int priority, int align, int digit_base);
 extern int mg_get_submitted_score(void);
-extern void mg_draw_top_right_counter(int a, int b);
+extern void mg_draw_top_right_counter(int value, int digits);
 extern int mg_get_top_record(void);
 extern void mg_draw_top_left_counter(int score);
 extern void mg_submit_score(int self);
@@ -237,8 +237,10 @@ struct OamEntry;
 #include "nitro/mi/mi_memory_ops.h"
 #include "audio/sound_ids.h"
 extern void mg_render_sprite_both_pal_mtx(OamEntry* sprite, int x, int y, int a3, Mat2x2* m);
-extern int mg_render_sprite_both_scaled(OamEntry* a, int b, int c, int d, int e, int f, int g);
-extern void mg_set_shared_state(int a);
+extern int mg_render_sprite_both_scaled(
+        OamEntry* attr, int x, int y, int palette, int priority, int scale, int rotation
+);
+extern void mg_set_shared_state(int state);
 extern void mg_set_top_screen_y_offset(int a);
 extern void play_bank2_at_screen_x(int a, int b);
 extern void free_gfx_slots_by_id(int arg);
@@ -283,8 +285,10 @@ extern PMF s_pachinko_flyer_state_table[];
 extern PMF s_pachinko_ball_state_table[];
 }
 extern int screen_x_to_pan(int a);
-extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
-extern void play_bank2_with_track_params(int a0, int a1, int a2, int a3, int s0);
+extern int sound_keep_looping_with_track_params(
+        int reg_id, int seq_arc_no, int index, int flags, int volume, int pitch, int pan, short fade_frames
+);
+extern void play_bank2_with_track_params(int index, int flags, int volume, int pitch, int pan);
 extern int sound_play_if_not_active(int handle, int player, int id, short unused);
 
 dScMgPachinko_c::~dScMgPachinko_c()

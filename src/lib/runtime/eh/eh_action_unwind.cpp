@@ -14,7 +14,7 @@ typedef void (*F1)(int);
 extern unsigned char* read_sleb128(unsigned char* p, int* out);
 }
 
-extern void EH_FindActionTable(int a, EhActionIterator* s);
+extern void EH_FindActionTable(int pc, EhActionIterator* info);
 extern unsigned char* ReadUnsignedVarInt(unsigned char* p, int* out);
 
 void EhThrowContext::UnwindToAction(EhActionIterator* s, char* end)

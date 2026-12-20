@@ -44,8 +44,8 @@
 #define OBJ_MIP_KEY_MSG_RABBIT_7_KEY 0x18c
 #define OBJ_MIP_KEY_MSG_SPECIAL_KEY 0x149
 #define OBJ_MIP_KEY_CARRIED_SPIN 0x500
-void collect_minigame_key(int t, int x);
-void start_minigame_menu(u8 a);
+void collect_minigame_key(int rabbit, int character);
+void start_minigame_menu(u8 return_to_rec_room);
 
 extern dCamera_c* g_camera;
 extern u8 g_msg_box_open;

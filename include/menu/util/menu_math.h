@@ -12,7 +12,7 @@ struct Vector316;
 extern "C" {
 #endif
 
-void math_find_min_max_indices(int* arr, int n, int* pmin, int* pmax);
+void math_find_min_max_indices(int* arr, int count, int* pmin, int* pmax);
 int math_find_nearest_point(VecFx32* points, int count, VecFx32* target, int max_distance, int* out_distance);
 int math_find_nearest_point_xy(
         int* xs, int* ys, int count, int x, int y, int max_distance, int* out_distance

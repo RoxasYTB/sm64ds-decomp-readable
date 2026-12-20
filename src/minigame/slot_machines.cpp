@@ -206,9 +206,18 @@ extern unsigned char g_main_screen_layers;
 extern void mg_submit_score(int self);
 extern int s_slot3_reel_step_by_stopped_count[];
 void oam_render10_d_s_mg_slots(
-        int b, void* attr, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9
+        int sub,
+        void* attr,
+        int x,
+        int y,
+        int palette,
+        int priority,
+        int scale_x,
+        int scale_y,
+        int rotation,
+        int mode
 );
-void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
+void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority);
 extern OamEntry** s_slot_lang_sprites[];
 extern slot_state s_slot3_state_table[];
 extern void* load_file(int handle);
@@ -217,22 +226,24 @@ extern u8 g_sub_screen_layers;
 extern int g_frame_step;
 extern void render_oam_main_screen(OamEntry*, int, int, int, int);
 extern OamEntry s_slots_slot_blink_sprites[];
-extern void mg_lose_credits(int c);
+extern void mg_lose_credits(int amount);
 void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, Mat2x2* m);
-void mg_gain_credits(int x);
+void mg_gain_credits(int amount);
 extern int mg_get_saved_record0(void);
 extern int s_slot1_reel_pos[][2];
 extern OamEntry* s_slot1_sprites[];
 unsigned char s_slot1_payouts[8] = { 15, 10, 10, 5, 5, 20, 0, 0 };
-extern void mg_draw_big_number(int a1, int a2, int num, int a4, int a5, int sel, int idx);
-extern void mg_render_sub_sprite_pal_mtx(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
-extern void mg_save_record_pair(int a, int b);
-extern void mg_play_jingle(void* c);
+extern void mg_draw_big_number(int x, int y, int num, int screen, int priority, int align, int digit_base);
+extern void mg_render_sub_sprite_pal_mtx(void* attr, int x, int y, int palette, int priority, Mat2x2* matrix);
+extern void mg_save_record_pair(int first, int second);
+extern void mg_play_jingle(void* id);
 extern int s_slot_reel_scroll_speeds[];
 extern s16 s_slot_match_blink_x[][2];
 extern s16 s_slot_match_blink_y[][2];
 
-extern int mg_render_sub_sprite_scaled(void* a0, int a1, int a2, int a3, int a4, int a5, unsigned short a6);
+extern int mg_render_sub_sprite_scaled(
+        void* attr, int x, int y, int palette, int priority, int scale, unsigned short rotation
+);
 }
 extern int sound_play_if_not_active(int, int, int, short);
 
@@ -514,7 +525,7 @@ void dScMgSlot3_c::state_spin()
 }
 
 extern "C" {
-void mg_show_banner(int c, int a1, int a2, int a3, int arg5, short arg6);
+void mg_show_banner(int file, int x, int y, int screen, int priority, short style);
 void free_gfx_slots_by_id(int arg);
 }
 

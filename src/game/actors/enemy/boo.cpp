@@ -94,10 +94,10 @@ extern const int s_hurt_damage_by_variant[16] = {
     2, 2, 2, 0, 0, 3, 2, 0, 2, 2, 2, 0, 3, 3, 3, 3,
 };
 }
-void load_key_models(int n);
-void unload_key_models(int n);
+void load_key_models(int kind);
+void unload_key_models(int kind);
 unsigned char count_stars(void);
-int is_star_collected_in_cur_level(int n);
+int is_star_collected_in_cur_level(int star_id);
 u8 is_area_showing(int idx);
 
 extern ModelFileRef g_teresa_model_file;

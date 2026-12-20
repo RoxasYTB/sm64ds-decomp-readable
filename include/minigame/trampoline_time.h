@@ -56,7 +56,7 @@ struct dScMgTrampoline_c : dScMgD3DBase_c {
     void init_display();
     void init_brush(int layer);
     s16 get_door_side();
-    void set_door_side(short v);
+    void set_door_side(short value);
 
     MachineState m_state;
     dMgTrmpln3DMario_c m_marios[4];

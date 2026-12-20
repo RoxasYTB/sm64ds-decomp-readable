@@ -88,8 +88,8 @@ extern void set_bg3_offset(int a, int b);
 extern void set_sub_bg1_offset(int a, int b);
 }
 
-extern int is_star_collected(s32 a, s32 b);
-extern "C" int sublevel_to_level(int a);
+extern int is_star_collected(s32 course_id, s32 star_id);
+extern "C" int sublevel_to_level(int i);
 extern "C" {
 extern int get_owner_language(void);
 extern void* load_file(int handle);
@@ -103,7 +103,7 @@ namespace Audio {
 int change_music_volume(u32 a, s32 b);
 }
 
-void load_controller_mode_text(int param0);
+void load_controller_mode_text(int message_id);
 void message_draw_line_bg2(void);
 extern "C" void message_draw_centered_line(int map_pos, int width);
 
@@ -274,13 +274,13 @@ void DialogMessage::display_options_menu_text(s16 n)
     message_draw_centered_line(MSG_MAP_POS(20, 0), MSG_MAP_COLUMNS);
 }
 
-void load_controller_mode_text(int param0)
+void load_controller_mode_text(int message_id)
 {
     u8 n;
     int m, i;
     short* scr;
 
-    g_current_msg_id = param0;
+    g_current_msg_id = message_id;
     g_msg_box_open = 0;
     DialogMessage::reset_globals();
 

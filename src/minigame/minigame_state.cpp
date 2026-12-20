@@ -46,13 +46,13 @@ extern void mg_commit_records(void);
 extern int mg_get_submitted_score(void);
 extern int mg_is_new_record(void);
 extern void mg_restore_music(void);
-extern void mg_play_jingle(void* c);
+extern void mg_play_jingle(void* id);
 extern void mg_start_music(void);
 extern void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, struct Mat2x2* d);
 extern int mg_get_top_screen_y_offset(void);
 extern int mg_check_banner_button(int arg);
-extern void mg_show_banner(int c, int a1, int a2, int a3, int arg5, short arg6);
-extern void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
+extern void mg_show_banner(int file, int x, int y, int screen, int priority, short style);
+extern void mg_draw_big_number(int x, int y, int num, int screen, int priority, int align, int digit_base);
 }
 extern void stop_minigame_music_and_sounds(void* c);
 extern void mg_set_next_banner(int);

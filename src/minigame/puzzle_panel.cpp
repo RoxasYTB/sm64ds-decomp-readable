@@ -149,13 +149,13 @@ void set_sub_bg0_offset(int a, int b);
 void free_gfx_slots_by_id(int arg);
 struct Mat2x2;
 void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
-void hud_render_sprite(OamEntry* a, int b, int c, int d, int e);
-void mg_submit_score(int a);
+void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority);
+void mg_submit_score(int score);
 void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, Mat2x2* d);
-void mg_render_sprite_both(OamEntry* a, int b, int c, int d, int e);
-void mg_set_shared_state(int a);
-void mg_render_sub_sprite_pal_mtx(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
-void mg_draw_big_number(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
+void mg_render_sprite_both(OamEntry* attr, int x, int y, int palette, int priority);
+void mg_set_shared_state(int state);
+void mg_render_sub_sprite_pal_mtx(void* attr, int x, int y, int palette, int priority, Mat2x2* matrix);
+void mg_draw_big_number(int x, int y, int num, int screen, int priority, int align, int digit_base);
 }
 
 typedef void (dScMgPanel_c::*panel_state_fn)();
@@ -252,7 +252,7 @@ void dScMgPanel_c::scroll_update()
     int x;
     int y;
     u32 r;
-    u32 r2;
+    u32 random;
 
     if (m_scroll.phase == 0) {
         m_scroll.timer += 1;
@@ -271,9 +271,9 @@ void dScMgPanel_c::scroll_update()
             particle_spawn(x << 12, y << 12, 0);
 
             r = random_int_internal(&g_minigame_rng.value);
-            r2 = random_int_internal(&g_minigame_rng.value);
+            random = random_int_internal(&g_minigame_rng.value);
             x = (((r >> 16 & PANEL_RAND_MASK) * PANEL_PARTICLE_COLUMNS) >> 15) * PANEL_PARTICLE_COLUMN_W;
-            y = ((((r2 >> 16) & PANEL_RAND_MASK) << 4) >> 15) + PANEL_PARTICLE_ROW_Y;
+            y = ((((random >> 16) & PANEL_RAND_MASK) << 4) >> 15) + PANEL_PARTICLE_ROW_Y;
             particle_spawn((PANEL_SCREEN_W - x) << 12, y << 12, 0);
             m_scroll.spawn_delay = PANEL_SPAWN_DELAY_SIDES;
         }

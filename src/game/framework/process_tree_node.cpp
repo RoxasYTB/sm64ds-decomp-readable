@@ -35,11 +35,11 @@ FLiNdBaC::~FLiNdBaC()
 }
 
 namespace ProcessTree {
-struct Thing {
+struct CallbackList {
     fBase_c::SceneTreeNode* head;
     fBase_c::process_function callback;
 
-    Thing(fBase_c::process_function& p)
+    CallbackList(fBase_c::process_function& p)
     {
         callback = p;
         head = 0;
@@ -56,7 +56,7 @@ extern fBase_c::process_function g_create_process_function, g_execute_process_fu
 
 #define LIFECYCLE_CONTINUE 2
 
-ProcessTree::Thing FManagerC::m_connect_manage(g_connect_process_function);
+ProcessTree::CallbackList FManagerC::m_connect_manage(g_connect_process_function);
 ProcessChain FManagerC::m_create_manage(g_create_process_function);
 ProcessChain FManagerC::m_execute_manage(g_execute_process_function);
 ProcessChain FManagerC::m_draw_manage(g_draw_process_function);
@@ -87,7 +87,7 @@ struct TreeNd {
 };
 
 namespace ProcessTree {
-int Thing::run_callbacks()
+int CallbackList::run_callbacks()
 {
     fBase_c::SceneTreeNode* node;
     if (callback == 0)

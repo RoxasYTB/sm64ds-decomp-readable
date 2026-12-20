@@ -199,7 +199,7 @@ s_update_player_sync_step kind:data(any) addr:0x0211c760
 s_enter_course_select_step kind:data(any) addr:0x0211c768
 s_update_rematch_prompt_step kind:data(any) addr:0x0211c770
 s_choice_icon1_sprite kind:data(any) addr:0x0211c778
-s_render_waiting_text_step2 kind:data(any) addr:0x0211c780
+s_render_sync_waiting_text_step kind:data(any) addr:0x0211c780
 g_profile_result kind:data(any) addr:0x0211c788 ambiguous
 s_selection_cursor_sprite kind:data(any) addr:0x0211c790
 s_render_win_counts_step kind:data(any) addr:0x0211c798
@@ -232,7 +232,7 @@ s_enter_sound_settings_step kind:data(any) addr:0x0211c868
 s_score_coin_icon_sprite kind:data(any) addr:0x0211c870
 s_enter_player_sync_step kind:data(any) addr:0x0211c878
 g_profile_entry kind:data(any) addr:0x0211c880 ambiguous
-s_render_win_counts_step2 kind:data(any) addr:0x0211c888
+s_render_rematch_win_counts_step kind:data(any) addr:0x0211c888
 s_choice_icon0_sprite kind:data(any) addr:0x0211c890
 s_update_course_select_step kind:data(any) addr:0x0211c898
 s_enter_quit_message_step kind:data(any) addr:0x0211c8a0

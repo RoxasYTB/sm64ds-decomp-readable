@@ -78,16 +78,16 @@ typedef char SpriteSizeMustBe0x24[sizeof(CoinSprite) == 0x24 ? 1 : -1];
 
 extern "C" {
 extern int get_game_language(void);
-extern void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
+extern void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority);
 
-extern void mg_gain_credits(int c);
-extern void mg_lose_credits(int x);
-extern void mg_draw_credits_icon(int a, int b, int c, int d);
+extern void mg_gain_credits(int amount);
+extern void mg_lose_credits(int amount);
+extern void mg_draw_credits_icon(int x, int y, int screen, int priority);
 extern int mg_get_top_screen_y_offset(void);
 extern int mg_get_scoring_mode(void);
 extern void mg_submit_score(int score);
 extern void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, struct Mat2x2* d);
-extern void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
+extern void mg_draw_big_number(int x, int y, int num, int screen, int priority, int align, int digit_base);
 
 #pragma define_section coinframes ".rodata"                                                                  \
                                   ".rodata"                                                                  \
@@ -204,7 +204,7 @@ void mg_coins_update(void)
 void mg_coins_draw_delta(int arg)
 {
     int absv;
-    int r4;
+    int delta_color;
     OamEntry* gfx;
 
     if (arg < 0)
@@ -214,17 +214,17 @@ void mg_coins_draw_delta(int arg)
 
     if (arg >= 0) {
         int idx = get_game_language();
-        r4 = MGCOINS_DELTA_PLUS_COLOR;
+        delta_color = MGCOINS_DELTA_PLUS_COLOR;
         gfx = s_mg_coins_delta_sprites[idx][MGCOINS_DELTA_PLUS_SPRITE];
     } else {
         int idx = get_game_language();
-        r4 = MGCOINS_DELTA_MINUS_COLOR;
+        delta_color = MGCOINS_DELTA_MINUS_COLOR;
         gfx = s_mg_coins_delta_sprites[idx][MGCOINS_DELTA_MINUS_SPRITE];
     }
 
     mg_draw_credits_icon(MGCOINS_DELTA_ICON_X, MGCOINS_DELTA_Y, 0, -1);
     mg_render_sub_sprite_mtx(gfx, MGCOINS_DELTA_SIGN_X, MGCOINS_DELTA_Y, 0);
-    mg_draw_big_number(MGCOINS_DELTA_NUMBER_X, MGCOINS_DELTA_Y, absv, 0, -1, MG_BIGNUM_START, r4);
+    mg_draw_big_number(MGCOINS_DELTA_NUMBER_X, MGCOINS_DELTA_Y, absv, 0, -1, MG_BIGNUM_START, delta_color);
 }
 
 void mg_coins_draw(void)
@@ -729,17 +729,17 @@ void CoinSprite::hide()
 
 void CoinSprite::launch(FxVec2* in)
 {
-    FxVec2 loc0;
-    FxVec2 loc2;
+    FxVec2 to_target;
+    FxVec2 step;
     m_visible = 1;
     m_pos.x = FX32_CONST(12);
     m_pos.y = FX32_CONST(12);
     m_target.x = in->x;
     m_target.y = in->y;
-    loc0.set_diff(&m_target, &m_pos);
-    loc2.set_scaled(&loc0, FX32_CONST(0.0625));
-    m_step.x = loc2.x;
-    m_step.y = loc2.y;
+    to_target.set_diff(&m_target, &m_pos);
+    step.set_scaled(&to_target, FX32_CONST(0.0625));
+    m_step.x = step.x;
+    m_step.y = step.y;
     {
         int v = m_step.x;
         if (v < 0)

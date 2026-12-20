@@ -63,7 +63,7 @@ int get_game_language(void);
 struct OamEntry;
 struct Mat2x2;
 void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
-void render_oam_main_screen(OamEntry* a0, int a1, int a2, int a3, int a4);
+void render_oam_main_screen(OamEntry* oam, int x, int y, int palette, int priority);
 extern void mg_submit_score(int);
 extern void mg_set_shared_state(int);
 extern int s_jump_combo_count;

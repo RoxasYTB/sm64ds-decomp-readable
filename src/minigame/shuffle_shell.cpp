@@ -131,13 +131,13 @@ typedef void (dScMgCurling_c::*PMF0)();
 extern "C" {
 extern int mg_get_submitted_score(void);
 extern void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, Mat2x2* matrix);
-extern void mg_render_sprite_both(OamEntry* a, int b, int c, int d, int e);
-extern void mg_draw_number_rotated(int a1, int a2, int a3, int a4, int a5, int a6, u16 a7);
-extern void mg_draw_big_number(int a1, int a2, int num, int a4, int a5, int sel, int idx);
+extern void mg_render_sprite_both(OamEntry* attr, int x, int y, int palette, int priority);
+extern void mg_draw_number_rotated(int x, int y, int value, int screen, int priority, int scale, u16 angle);
+extern void mg_draw_big_number(int x, int y, int num, int screen, int priority, int align, int digit_base);
 extern void play_bank2_at_screen_x(int a, int b);
 struct Mat2x2;
 extern void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
-extern void render_oam_both_screens(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
+extern void render_oam_both_screens(void* attr, int x, int y, int palette, int priority, Mat2x2* matrix);
 extern int mg_is_new_record(void);
 extern void mg_set_shared_state(int state);
 extern void mg_submit_score(int score);
@@ -149,7 +149,7 @@ extern void mg_set_top_screen_y_offset(int a);
 extern void decompress_lz16(const void* src, void* dst);
 extern void* load_file(int handle);
 extern void deallocate(void* ptr);
-extern void ov004_deallocate(void* p);
+extern void ov004_deallocate(void* ptr);
 
 extern const unsigned char s_curling_bit_a_states[2] = { 1, 2 };
 extern const unsigned char s_curling_bit_b_states[2] = { 1, 2 };
@@ -181,8 +181,10 @@ OamEntry s_curling_stone_left_sprite = { 0x00f0, 0x81f0, 0x2000, 0x0000 };
 OamEntry s_curling_stone_left_shadow_sprite = { 0x04f0, 0x81f0, 0x3404, 0x0000 };
 
 extern int screen_x_to_pan(int a);
-extern void play_bank2_with_track_params(int a0, int a1, int a2, int a3, int s0);
-extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
+extern void play_bank2_with_track_params(int index, int flags, int volume, int pitch, int pan);
+extern int sound_keep_looping_with_track_params(
+        int reg_id, int seq_arc_no, int index, int flags, int volume, int pitch, int pan, short fade_frames
+);
 
 namespace CoreLib {
 s16 atan2(s32, s32);

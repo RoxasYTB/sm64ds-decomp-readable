@@ -43,12 +43,12 @@ struct SeqPlayer {
     static void set_playable_seq_count(int index, int count);
 };
 
-void Play(u32, u32, const FxVec3& v);
+void Play(u32, u32, const FxVec3& pos);
 u32 play2_d(u32, u32);
 void play_bank0(u32 id, const FxVec3& pos);
 u32 play_bank2_2_d(u32);
 u32 play_bank3_2_d(u32);
-u32 play_char_voice(u32, u32, const FxVec3& v);
+u32 play_char_voice(u32, u32, const FxVec3& pos);
 int play_long(u32 handle, u32, u32, const FxVec3& pos, s16);
 bool play_sub(u32, u32, u32, fx32, int);
 

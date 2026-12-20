@@ -798,7 +798,7 @@ int daCoin_c::behavior()
     return 1;
 }
 
-extern void set_star_marker(int i, dActor_c* actor, int v2);
+extern void set_star_marker(int i, dActor_c* actor, int marker_type);
 
 s32 daCoin_c::init_resources()
 {

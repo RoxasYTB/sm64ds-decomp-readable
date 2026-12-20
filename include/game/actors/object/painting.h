@@ -60,7 +60,7 @@ struct daPicGate_c : dActor_c {
     void build_normals();
     void flatten_frame();
     s32 ripple_height(s32 dist);
-    s32 wave_amplitude(s32 n);
+    s32 wave_amplitude(s32 frame);
     s32 advance_wave(s32 dist);
     void update_cell_distances();
     void begin_wave(s32 x, s32 y, s32 front);

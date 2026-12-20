@@ -657,7 +657,7 @@ void da1up_c::update_pop_out_drift()
     update_trail_effect();
 }
 
-int is_star_collected_in_cur_level(int a);
+int is_star_collected_in_cur_level(int star_id);
 
 typedef void (da1up_c::*PMF)();
 

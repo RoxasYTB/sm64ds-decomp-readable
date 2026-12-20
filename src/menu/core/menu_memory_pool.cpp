@@ -43,22 +43,22 @@ void* menu_mem_alloc(const char* name, int size)
 void* menu_mem_alloc_clear(const char* name, int n)
 {
     int* r = (int*)menu_mem_alloc(name, n);
-    volatile unsigned short v16;
-    volatile unsigned v32;
+    volatile unsigned short zero16;
+    volatile unsigned zero32;
     volatile int vint;
     switch (n - (n & ~3)) {
         case 0:
             if (n - (n & ~MENUMEM_BLOCK_FILL_MASK) != 0) {
-                v32 = 0;
-                MI_CpuFillFast(r, v32, n);
+                zero32 = 0;
+                MI_CpuFillFast(r, zero32, n);
             } else {
                 vint = 0;
                 MI_CpuFill32(r, vint, n);
             }
             break;
         case MENUMEM_SIZE_MOD4_HALFWORD:
-            v16 = 0;
-            MI_CpuFill16(r, v16, n);
+            zero16 = 0;
+            MI_CpuFill16(r, zero16, n);
             break;
         case 1:
         case MENUMEM_SIZE_MOD4_ODD:

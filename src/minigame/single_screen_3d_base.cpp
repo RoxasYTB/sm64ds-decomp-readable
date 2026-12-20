@@ -32,7 +32,7 @@ enum DSMgSingle3DBaseAssetId {
 extern "C" {
 void* load_file(int sound_file_id);
 void decompress_lz16(void* src, void* dst);
-void ov004_deallocate(void* p);
+void ov004_deallocate(void* ptr);
 void mg_reset_bg_offsets(void);
 void mg_disable_all_banks(void);
 s32 get_game_language(void);

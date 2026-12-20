@@ -11,7 +11,7 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
     ~cMgSmartball_ball_c()
     { }
 
-    void play_hit_sound(int a1, FxVec2* vel);
+    void play_hit_sound(int sound_id, FxVec2* vel);
     void freeze();
     int has_hit();
     int is_out();
@@ -38,9 +38,9 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
     u8 m_upper_wall_solid;
 
     u8 m_unused_wall_flag;
-    u8 state3a;
+    u8 swallowed;
 
-    u8 state3b;
+    u8 finished;
     s32 m_zone_dwell;
 
     s32 m_expire_timer;

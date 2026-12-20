@@ -334,7 +334,16 @@ void g_oam::render(
 #pragma cplusplus on
 #pragma opt_propagation on
 
-OamEntry* g_oam::render(bool draw, OamEntry* obj_, int pos_x, int pos_y, int pal, int prio, int scale0, int rot0)
+OamEntry* g_oam::render(
+        bool draw,
+        OamEntry* obj_,
+        int pos_x,
+        int pos_y,
+        int pal,
+        int prio,
+        int requested_scale,
+        int requested_angle
+)
 {
     GXOamAttr* obj = (GXOamAttr*)obj_;
     int* counter;
@@ -349,8 +358,8 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int pos_x, int pos_y, int pal
     int x;
     int y;
     Mat2x2 matrix;
-    scale = scale0;
-    rot_angle = rot0;
+    scale = requested_scale;
+    rot_angle = requested_angle;
     if ((!draw) || (g_oam_main_screen_only[0] == 1)) {
         counter = &obj_count_main;
         cnt = *counter;

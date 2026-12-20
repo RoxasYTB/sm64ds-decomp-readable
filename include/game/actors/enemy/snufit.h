@@ -46,7 +46,7 @@ struct daYurei_Mucho_c : dEnemyBase_c {
     int render();
 
     void update_model_transform();
-    int change_state(MachineState* s);
+    int change_state(MachineState* state);
     int enter_idle();
     int update_idle();
     int enter_chase();

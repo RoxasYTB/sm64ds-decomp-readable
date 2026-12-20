@@ -52,11 +52,11 @@ extern void install_scene_overlay_hooks(void);
 char s_save_magic[12] = "ds mario";
 extern char g_actor_spawn_table[];
 extern void* g_actor_info_table;
-struct S0209Ee90 {
+struct DebugSettings {
     char pad[0x44];
-    u32 f44;
+    u32 unread_44;
 };
-extern struct S0209Ee90 g_debug_settings;
+extern struct DebugSettings g_debug_settings;
 
 void init_game(void)
 {
@@ -95,7 +95,7 @@ void init_game(void)
     debug_font_boot_stub();
     dScene_c::prepare_to_spawn_boot();
     init_backlight_and_random();
-    g_debug_settings.f44 = 0x100;
+    g_debug_settings.unread_44 = 0x100;
     G3_LightVector(GX_LIGHTID_0, 0, -FX16_CONST(0.707), -FX16_CONST(0.707));
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     REG_DIF_AMB = GX_RGB(31, 31, 31);

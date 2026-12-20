@@ -23,7 +23,7 @@ enum DAObjKiFuneActorId {
 extern "C" {
 extern unsigned char g_current_star_id;
 }
-extern int is_star_collected(int a, int b);
+extern int is_star_collected(int course_id, int star_id);
 extern SharedFileRef* const s_ki_fune_model_files[2];
 extern SharedFileRef* const s_ki_fune_collision_files[2];
 

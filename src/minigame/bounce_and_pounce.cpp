@@ -82,7 +82,7 @@ int get_game_language(void);
 struct OamEntry;
 struct Mat2x2;
 void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
-void render_oam_main_screen(OamEntry* a0, int a1, int a2, int a3, int a4);
+void render_oam_main_screen(OamEntry* oam, int x, int y, int palette, int priority);
 void free_gfx_slots_by_id(int arg);
 void* load_file(int handle);
 void decompress_lz16(void* src, void* dst);
@@ -197,18 +197,18 @@ int dScMgJump_c::can_end_state(int sel)
 s32 dScMgJump_c::init_resources()
 {
     s32 idx;
-    void *buf1, *buf2;
+    void *obj_chars, *obj_palette;
     s32 fov;
     void* model_file;
     int r;
 
     idx = get_game_language();
-    buf1 = load_file(s_jump_ncg_by_language[idx]);
-    buf2 = load_file(ASSET_D_2D_MG_JUMP_NCL_BIN);
-    decompress_lz16(buf1, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(buf2, 0, JUMP_OBJ_PLTT_BYTES);
-    deallocate(buf1);
-    deallocate(buf2);
+    obj_chars = load_file(s_jump_ncg_by_language[idx]);
+    obj_palette = load_file(ASSET_D_2D_MG_JUMP_NCL_BIN);
+    decompress_lz16(obj_chars, G2_GetOBJCharPtr());
+    GX_LoadOBJPltt(obj_palette, 0, JUMP_OBJ_PLTT_BYTES);
+    deallocate(obj_chars);
+    deallocate(obj_palette);
 
     g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     G3X_SetFog(false, 0, 2, 0x1000);

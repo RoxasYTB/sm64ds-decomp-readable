@@ -6,7 +6,7 @@ void picker_reset(MenuPicker* picker)
     VecFx32 zero;
     VecFx32* tp;
     picker->mode = 1;
-    picker->word00 = 0;
+    picker->unread_00 = 0;
     picker->pos.z = 0;
     picker->pos.y = picker->pos.z;
     picker->pos.x = picker->pos.y;

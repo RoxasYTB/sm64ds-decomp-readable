@@ -16,8 +16,8 @@ extern unsigned char g_show_touch_screen_arrows;
 extern unsigned char g_game_mode;
 extern signed char g_current_sublevel;
 
-int claim_map_cap_icon_slot(int a, u8 b);
-int is_actor_on_current_minimap(int x);
+int claim_map_cap_icon_slot(int owner, u8 character);
+int is_actor_on_current_minimap(int actor);
 extern "C" int sublevel_to_level(int i);
 
 extern "C" void cap_icon_mgr_dispatch_vs(void);
@@ -188,7 +188,7 @@ void cap_icon_mgr_dispatch(void)
                         max_kind = node->m_icon_kind;
                     } else {
                         int request = *request_flags;
-                        if ((request & CAPREQ_UNLOCKED_OR_KIND2) || node->m_icon_kind >= CAPICON_KIND_DOSSY) {
+                        if ((request & CAPREQ_UNLOCKED_OR_DOSSY) || node->m_icon_kind >= CAPICON_KIND_DOSSY) {
                             if (flags->bank) {
                                 if (node->m_slot == -1) {
                                     node->m_slot
@@ -203,7 +203,7 @@ void cap_icon_mgr_dispatch(void)
                                 if ((*request_flags & CAPREQ_STATE_MASK) == CAPREQ_STATE_UNSET)
                                     *request_flags |= CAPREQ_STATE_ACTIVE;
                                 if (node->m_icon_kind >= CAPICON_KIND_DOSSY)
-                                    *request_flags |= CAPREQ_KIND2_SEEN;
+                                    *request_flags |= CAPREQ_DOSSY_SEEN;
                             } else {
                                 if (node->m_icon_kind != 0) {
                                     if (max_kind < node->m_icon_kind) {
@@ -213,7 +213,7 @@ void cap_icon_mgr_dispatch(void)
                                     if ((request & CAPREQ_STATE_MASK) == CAPREQ_STATE_UNSET)
                                         *request_flags |= CAPREQ_STATE_ACTIVE;
                                     if (node->m_icon_kind >= CAPICON_KIND_DOSSY)
-                                        *request_flags |= CAPREQ_KIND2_SEEN;
+                                        *request_flags |= CAPREQ_DOSSY_SEEN;
                                 } else {
                                     if ((request & CAPREQ_STATE_MASK) == CAPREQ_STATE_ACTIVE
                                         && max_kind == 0) {

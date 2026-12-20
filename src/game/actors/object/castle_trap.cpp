@@ -32,11 +32,11 @@ enum DAObjC1TrapActorId {
 typedef void (daObjC1_Trap_c::*trap_state)();
 
 struct TrapStateRec {
-    trap_state m_state0;
-    trap_state state1_value;
-    trap_state state2_value;
-    trap_state state3_value;
-    trap_state state4_value;
+    trap_state closed;
+    trap_state opening;
+    trap_state open;
+    trap_state closing;
+    trap_state held_open;
 };
 
 extern CLPSBlock s_obj_c1_trap_clps;
@@ -181,7 +181,7 @@ int daObjC1_Trap_c::behavior()
         return 1;
     }
 
-    trap_state* states = &s_c1_trap_states.m_state0;
+    trap_state* states = &s_c1_trap_states.closed;
     (this->*states[m_state])();
     update_model_transform();
     update_collision_transform();

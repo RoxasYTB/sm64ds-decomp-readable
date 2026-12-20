@@ -221,7 +221,7 @@ extern const unsigned char s_coin_caption_blink_times[];
 extern const unsigned char s_coin_caption_blink_sprites[];
 extern const u16 s_coin_caption_count_in_times[];
 extern const u8 s_coin_caption_count_in_sprites[];
-extern void mg_draw_big_number(int a1, int a2, int num, int a4, int a5, int sel, int idx);
+extern void mg_draw_big_number(int x, int y, int num, int screen, int priority, int align, int digit_base);
 extern const int s_coin_sparkle_spawn_offsets[];
 extern const u16 s_coin_sparkle_angles[];
 OamEntry s_coin_popup_sprite0 = { 0x40f8, 0x81f0, 0x100a, 0xffff };
@@ -237,10 +237,10 @@ OamEntry** s_coin_score_player_sprites[] = {
     s_mg_text_sprites_german,  s_mg_text_sprites_italian,
 };
 extern int get_game_language(void);
-extern void mg_draw_credits_icon(int r0, int r1, int r2, int r3);
+extern void mg_draw_credits_icon(int x, int y, int screen, int priority);
 struct OamEntry;
 extern void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
-extern void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
+extern void mg_render_sprite_both(OamEntry* attr, int x, int y, int palette, int priority);
 OamEntry s_coin_values_sprite1 = { 0x00f0, 0x81f0, 0x10a0, 0xffff };
 OamEntry s_coin_values_sprite0 = { 0x00f0, 0x81f0, 0x1004, 0xffff };
 OamEntry* s_coin_values_sprites[] = { &s_coin_values_sprite0, &s_coin_values_sprite1 };
@@ -252,8 +252,8 @@ OamEntry s_coin_bag_sprite0 = { 0x00f0, 0x81f0, 0x512f, 0xffff };
 OamEntry* s_coin_bag_sprites[] = { &s_coin_bag_sprite0, &s_coin_bag_sprite1 };
 extern void mg_render_sprite_both_pal_mtx(OamEntry* obj, int x, int y, int w, Mat2x2* mtx);
 extern const int s_coin_row_y[];
-extern void render_oam_both_screens(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
-extern void render_oam_main_screen(OamEntry* a, int b, int c, int d, int e);
+extern void render_oam_both_screens(void* attr, int x, int y, int palette, int priority, Mat2x2* matrix);
+extern void render_oam_main_screen(OamEntry* oam, int x, int y, int palette, int priority);
 extern const u16 s_coin_block_frame_sprites[];
 
 extern OamEntry s_coin_blocks_sprite2[];
@@ -268,8 +268,8 @@ extern const int s_coin_block_hop_row_y[];
 extern const int s_coin_block_hop_row_height[];
 extern const int s_coin_block_hop_vx[];
 extern const u16 s_coin_block_frame_times[];
-extern void free_gfx_slots_by_id(int n);
-extern void mg_play_jingle(void* c);
+extern void free_gfx_slots_by_id(int arg);
+extern void mg_play_jingle(void* id);
 extern int mg_get_top_record(void);
 extern void* load_file(int handle);
 extern void decompress_lz16(void* src, void* dst);
@@ -279,7 +279,7 @@ extern u8 g_sub_screen_layers;
 extern int g_frame_step;
 extern void random_state_seed(int* p, int v);
 }
-extern void play_sound_with_track_pan(int a, int b, int c, int d);
+extern void play_sound_with_track_pan(int seq_arc_no, int index, int track_mask, int pan);
 
 typedef void (dScMgCoin_c::*coin_pmf)(int);
 struct CoinPmfEntry {

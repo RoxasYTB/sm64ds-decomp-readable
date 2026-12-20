@@ -66,7 +66,7 @@ struct daMky_c : dActor_c {
     int handle_contact();
     int update_safe_pos();
     int revert_off_ledge();
-    void update_floor_and_walls(dBgCh_Actr* w);
+    void update_floor_and_walls(dBgCh_Actr* clsn);
     void update_model_and_cap();
 
     int st_flee_main();

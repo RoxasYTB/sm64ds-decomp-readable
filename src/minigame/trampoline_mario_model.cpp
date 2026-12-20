@@ -237,7 +237,7 @@ void dMgTrmpln2Mario_c::enter_by_kind()
 
 void dMgTrmpln2Mario_c::state_bounce()
 {
-    int v24;
+    int pos_x;
 
     if (m_vel.y <= 0) {
         enter_fall();
@@ -253,10 +253,10 @@ void dMgTrmpln2Mario_c::state_bounce()
 
     camera_project_to_screen16(s_mg_main_camera, &m_pos, m_screen_pos);
 
-    v24 = m_pos.x;
+    pos_x = m_pos.x;
 
-    if ((v24 < -FX32_CONST(104) && m_vel.x < 0) || (v24 > FX32_CONST(104) && m_vel.x > 0)) {
-        int v = v24;
+    if ((pos_x < -FX32_CONST(104) && m_vel.x < 0) || (pos_x > FX32_CONST(104) && m_vel.x > 0)) {
+        int v = pos_x;
         if (v < -FX32_CONST(144))
             v = -FX32_CONST(144);
         else if (v > FX32_CONST(144))
@@ -282,14 +282,14 @@ void dMgTrmpln2Mario_c::state_bounce()
             m_vel.y += FX_MUL(s_trmp_speed_scale, FX32_CONST(0.25));
 
             {
-                int v40 = s_trmp2_rise_speed_max;
-                if (m_vel.y <= v40)
-                    v40 = m_vel.y;
-                m_vel.y = v40;
+                int rise_speed = s_trmp2_rise_speed_max;
+                if (m_vel.y <= rise_speed)
+                    rise_speed = m_vel.y;
+                m_vel.y = rise_speed;
             }
         } else {
             int t = FX_MUL(-m_vel.x, FX32_CONST(0.9375));
-            int v40;
+            int rise_speed;
             int high_bound;
             int low_bound;
 
@@ -304,15 +304,15 @@ void dMgTrmpln2Mario_c::state_bounce()
 
             high_bound = s_trmp2_rise_speed_max;
             low_bound = s_trmp2_fall_speed;
-            v40 = m_vel.y;
-            if (v40 < low_bound) {
-                v40 = low_bound;
+            rise_speed = m_vel.y;
+            if (rise_speed < low_bound) {
+                rise_speed = low_bound;
             } else {
-                if (v40 <= high_bound)
-                    high_bound = v40;
-                v40 = high_bound;
+                if (rise_speed <= high_bound)
+                    high_bound = rise_speed;
+                rise_speed = high_bound;
             }
-            m_vel.y = v40;
+            m_vel.y = rise_speed;
         }
     } else if (m_contact == TRMP2_CONTACT_WALL) {
         clear();
@@ -426,7 +426,7 @@ void dMgTrmpln2Mario_c::bounce_off_line_a()
 
 void dMgTrmpln2Mario_c::state_wall_bounce()
 {
-    int v24;
+    int pos_x;
 
     if (m_vel.y <= 0) {
         enter_fall();
@@ -435,10 +435,10 @@ void dMgTrmpln2Mario_c::state_wall_bounce()
 
     camera_project_to_screen16(s_mg_main_camera, &m_pos, m_screen_pos);
 
-    v24 = m_pos.x;
+    pos_x = m_pos.x;
 
-    if ((v24 < -FX32_CONST(104) && m_vel.x < 0) || (v24 > FX32_CONST(104) && m_vel.x > 0)) {
-        int v = v24;
+    if ((pos_x < -FX32_CONST(104) && m_vel.x < 0) || (pos_x > FX32_CONST(104) && m_vel.x > 0)) {
+        int v = pos_x;
         if (v < -FX32_CONST(144))
             v = -FX32_CONST(144);
         else if (v > FX32_CONST(144))
@@ -447,7 +447,7 @@ void dMgTrmpln2Mario_c::state_wall_bounce()
 
         if (m_item_push_count == 0 && approach_linear(m_wall_bump_timer, TRMP_WALL_BUMP_FRAMES, 1) == 0) {
             int t = FX_MUL(-m_vel.x, FX32_CONST(1.125));
-            int v40;
+            int speed_y;
 
             if (t < -FX32_CONST(1.25))
                 t = -FX32_CONST(1.25);
@@ -457,10 +457,10 @@ void dMgTrmpln2Mario_c::state_wall_bounce()
 
             m_vel.y += FX_MUL(s_trmp_speed_scale, FX32_CONST(0.25));
 
-            v40 = s_trmp2_rise_speed_max;
-            if (m_vel.y <= v40)
-                v40 = m_vel.y;
-            m_vel.y = v40;
+            speed_y = s_trmp2_rise_speed_max;
+            if (m_vel.y <= speed_y)
+                speed_y = m_vel.y;
+            m_vel.y = speed_y;
 
             m_anim = TRMP2_ANIM_WALL_JUMP;
             m_anm_model.set_anim(*s_trmp_bounce_anim_table[m_anim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
@@ -472,7 +472,7 @@ void dMgTrmpln2Mario_c::state_wall_bounce()
             int pos;
             int high_bound;
             int low_bound;
-            int v40;
+            int speed_y;
 
             m_vel.x = t;
 
@@ -485,15 +485,15 @@ void dMgTrmpln2Mario_c::state_wall_bounce()
 
             high_bound = s_trmp2_rise_speed_max;
             low_bound = s_trmp2_fall_speed;
-            v40 = m_vel.y;
-            if (v40 < low_bound) {
-                v40 = low_bound;
+            speed_y = m_vel.y;
+            if (speed_y < low_bound) {
+                speed_y = low_bound;
             } else {
-                if (v40 <= high_bound)
-                    high_bound = v40;
-                v40 = high_bound;
+                if (speed_y <= high_bound)
+                    high_bound = speed_y;
+                speed_y = high_bound;
             }
-            m_vel.y = v40;
+            m_vel.y = speed_y;
         }
     } else if (m_contact == TRMP2_CONTACT_WALL) {
         clear();
@@ -668,7 +668,7 @@ void dMgTrmpln2Mario_c::enter_missed()
 void dMgTrmpln2Mario_c::state_fall()
 {
     u16 state = m_contact;
-    int v24;
+    int pos_x;
 
     if (state == 1) {
         bounce_off_line_b();
@@ -681,10 +681,10 @@ void dMgTrmpln2Mario_c::state_fall()
 
     camera_project_to_screen16(s_mg_main_camera, &m_pos, m_screen_pos);
 
-    v24 = m_pos.x;
+    pos_x = m_pos.x;
 
-    if ((v24 < -FX32_CONST(104) && m_vel.x < 0) || (v24 > FX32_CONST(104) && m_vel.x > 0)) {
-        int v = v24;
+    if ((pos_x < -FX32_CONST(104) && m_vel.x < 0) || (pos_x > FX32_CONST(104) && m_vel.x > 0)) {
+        int v = pos_x;
         if (v < -FX32_CONST(144))
             v = -FX32_CONST(144);
         else if (v > FX32_CONST(144))
@@ -1286,34 +1286,34 @@ void dMgTrmpln3DMario_c::state_hard_bounce()
     v = m_pos.x;
 
     if ((v < -FX32_CONST(92) && m_vel.x < 0) || (v > FX32_CONST(92) && m_vel.x > 0)) {
-        int unk_0 = s_trmp_row_heights[0];
+        int top_row_y = s_trmp_row_heights[0];
         int p = m_pos.y;
 
-        if (p > unk_0) {
+        if (p > top_row_y) {
             m_height_row = 0;
             enter_fall_to_ledge();
             return;
         }
 
-        unk_0 -= FX32_CONST(32);
-        if (p > unk_0) {
+        top_row_y -= FX32_CONST(32);
+        if (p > top_row_y) {
             if (v > 0) {
                 m_height_row = 0;
                 enter_land();
                 return;
             }
         } else if (v > 0) {
-            int unk_1 = s_trmp_row_heights[1];
+            int second_row_y = s_trmp_row_heights[1];
 
-            if (p < unk_1 + FX32_CONST(48)) {
-                if (p > unk_1) {
+            if (p < second_row_y + FX32_CONST(48)) {
+                if (p > second_row_y) {
                     m_height_row = 1;
                     enter_fall_to_ledge();
                     return;
                 }
 
-                unk_1 -= FX32_CONST(32);
-                if (p > unk_1) {
+                second_row_y -= FX32_CONST(32);
+                if (p > second_row_y) {
                     m_height_row = 1;
                     enter_land();
                     return;
@@ -1465,34 +1465,34 @@ void dMgTrmpln3DMario_c::state_bounce()
     v = m_pos.x;
 
     if ((v < -FX32_CONST(92) && m_vel.x < 0) || (v > FX32_CONST(92) && m_vel.x > 0)) {
-        int unk_0 = s_trmp_row_heights[0];
+        int top_row_y = s_trmp_row_heights[0];
         int p = m_pos.y;
 
-        if (p > unk_0) {
+        if (p > top_row_y) {
             m_height_row = 0;
             enter_fall_to_ledge();
             return;
         }
 
-        unk_0 -= FX32_CONST(32);
-        if (p > unk_0) {
+        top_row_y -= FX32_CONST(32);
+        if (p > top_row_y) {
             if (v > 0) {
                 m_height_row = 0;
                 enter_land();
                 return;
             }
         } else if (v > 0) {
-            int unk_1 = s_trmp_row_heights[1];
+            int second_row_y = s_trmp_row_heights[1];
 
-            if (p < unk_1 + FX32_CONST(48)) {
-                if (p > unk_1) {
+            if (p < second_row_y + FX32_CONST(48)) {
+                if (p > second_row_y) {
                     m_height_row = 1;
                     enter_fall_to_ledge();
                     return;
                 }
 
-                unk_1 -= FX32_CONST(32);
-                if (p > unk_1) {
+                second_row_y -= FX32_CONST(32);
+                if (p > second_row_y) {
                     m_height_row = 1;
                     enter_land();
                     return;
@@ -1598,7 +1598,7 @@ void dMgTrmpln3DMario_c::bounce_off_line_b()
 
 void dMgTrmpln3DMario_c::jump_off()
 {
-    int* p38;
+    int* vel_y;
     int b;
 
     m_gravity_step = s_trmp3_d_gravity_step;
@@ -1608,8 +1608,8 @@ void dMgTrmpln3DMario_c::jump_off()
     if (b > 0)
         m_vel.x = -m_vel.x;
 
-    p38 = &m_vel.y;
-    *p38 += (int)((((long long)s_trmp3_d_bounce_scale << 11) + FX32_CONST(0.5)) >> 12);
+    vel_y = &m_vel.y;
+    *vel_y += (int)((((long long)s_trmp3_d_bounce_scale << 11) + FX32_CONST(0.5)) >> 12);
 
     clear();
 
@@ -1678,34 +1678,34 @@ void dMgTrmpln3DMario_c::state_fall()
     v = m_pos.x;
 
     if ((v < -FX32_CONST(92) && m_vel.x < 0) || (v > FX32_CONST(92) && m_vel.x > 0)) {
-        int unk_0 = s_trmp_row_heights[0];
+        int top_row_y = s_trmp_row_heights[0];
         int p = m_pos.y;
 
-        if (p > unk_0) {
+        if (p > top_row_y) {
             m_height_row = 0;
             enter_fall_to_ledge();
             return;
         }
 
-        unk_0 -= FX32_CONST(32);
-        if (p > unk_0) {
+        top_row_y -= FX32_CONST(32);
+        if (p > top_row_y) {
             if (v > 0) {
                 m_height_row = 0;
                 enter_land();
                 return;
             }
         } else if (v > 0) {
-            int unk_1 = s_trmp_row_heights[1];
+            int second_row_y = s_trmp_row_heights[1];
 
-            if (p < unk_1 + FX32_CONST(48)) {
-                if (p > unk_1) {
+            if (p < second_row_y + FX32_CONST(48)) {
+                if (p > second_row_y) {
                     m_height_row = 1;
                     enter_fall_to_ledge();
                     return;
                 }
 
-                unk_1 -= FX32_CONST(32);
-                if (p > unk_1) {
+                second_row_y -= FX32_CONST(32);
+                if (p > second_row_y) {
                     m_height_row = 1;
                     enter_land();
                     return;
@@ -2089,23 +2089,23 @@ void trmp3_d_mario_set_spawn_height(int n)
     s_trmp_row_heights[1] = s_trmp_row_base_heights[1] + (n << 12);
 }
 
-int trmp3_d_mario_init_pool(unsigned char* a0, int a1)
+int trmp3_d_mario_init_pool(unsigned char* pool, int count)
 {
     int i = 0;
-    int off;
-    char* x;
-    s_trmp3_d_mario_count = a1;
-    s_trmp3_d_marios = (char*)a0;
-    if (a1 > 0) {
-        off = 0;
+    int offset;
+    char* mario;
+    s_trmp3_d_mario_count = count;
+    s_trmp3_d_marios = (char*)pool;
+    if (count > 0) {
+        offset = 0;
         do {
-            if (((dMgTrmpln3DMario_c*)(s_trmp3_d_marios + off))->load() == 0)
+            if (((dMgTrmpln3DMario_c*)(s_trmp3_d_marios + offset))->load() == 0)
                 return 0;
-            x = s_trmp3_d_marios + off;
+            mario = s_trmp3_d_marios + offset;
             if (i < TRMP2_NUM_POINTERS)
-                s_trmp_jumpers[i] = x;
+                s_trmp_jumpers[i] = mario;
             i++;
-            off += TRMP3D_MARIO_SIZE;
+            offset += TRMP3D_MARIO_SIZE;
         } while (i < s_trmp3_d_mario_count);
     }
     return 1;

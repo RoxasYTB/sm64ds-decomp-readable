@@ -187,7 +187,7 @@ extern u32 MB_GetSegmentLength(FSFile* file);
 extern int MB_Init(void* work, const MBUserInfo* user, int ggid0, int ggid1, u16 tgid, int dma);
 extern int MB_ReadSegment(FSFile* file, void* buf, u32 len);
 extern int MB_RegisterFile(MBGameRegistry* game_reg, const void* buf);
-extern int MB_SetParentCommParam(int a, int b, int c);
+extern int MB_SetParentCommParam(int parentMaxSize, int childMaxSize, int maxEntry);
 extern int MB_StartParent(int channel);
 extern void OS_GetMacAddress(void* p);
 extern void OS_GetOwnerInfo(void* dst);

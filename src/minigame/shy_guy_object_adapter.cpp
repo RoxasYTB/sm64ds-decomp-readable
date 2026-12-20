@@ -892,7 +892,7 @@ extern const ShyGuyPath s_heyho_layout_fly_in_paths[15][3] = {
 };
 extern MinigameCamera* s_mg_sub_camera;
 }
-extern void jump2_popup_spawn(int a, int b, int c);
+extern void jump2_popup_spawn(int x, int y, int number);
 
 static inline dMg3DHeyhoObjAdapter_c* jump_adapter(int i)
 {
@@ -1375,17 +1375,17 @@ void HostShyGuy::start_motion_v_shape()
 void HostShyGuy::motion_v_shape()
 {
     FxVec3 to_top, up_dir, to_bottom, down_dir;
-    int r5, r0v;
+    int x_moving, r0v;
     int t;
 
     t = m_vel.x;
-    r5 = approach_linear(m_pos.x, m_waypoint.x, t < 0 ? -t : t);
+    x_moving = approach_linear(m_pos.x, m_waypoint.x, t < 0 ? -t : t);
     t = m_vel.y;
     r0v = approach_linear(m_pos.y, m_waypoint.y, t < 0 ? -t : t);
 
-    if (r5 != 0 && r0v != 0 && m_waypoint.y == m_path.range.bottom) {
-        int c_a8 = m_vel.x;
-        if (c_a8 > 0) {
+    if (x_moving != 0 && r0v != 0 && m_waypoint.y == m_path.range.bottom) {
+        int vel_x = m_vel.x;
+        if (vel_x > 0) {
             m_waypoint.x = m_path.range.right;
             m_waypoint.y = m_path.range.top;
         } else {
@@ -1399,7 +1399,7 @@ void HostShyGuy::motion_v_shape()
         vec3_normalize_to(&up_dir, &m_vel);
         vec3_mul_scalar_in_place(&m_vel, m_speed);
         m_phase = 0;
-    } else if (r5 != 0 && r0v != 0 && m_waypoint.y == m_path.range.top) {
+    } else if (x_moving != 0 && r0v != 0 && m_waypoint.y == m_path.range.top) {
         m_waypoint.x = (m_path.range.left + m_path.range.right) >> 1;
         m_waypoint.y = m_path.range.bottom;
         vec3_sub(&to_bottom, &m_waypoint, &m_pos);
@@ -1498,15 +1498,15 @@ void HostShyGuy::start_motion_diagonal()
 void HostShyGuy::motion_diagonal()
 {
     FxVec3 to_top, up_dir, to_bottom, down_dir;
-    int r5, r0v;
+    int x_moving, r0v;
     int t;
 
     t = m_vel.x;
-    r5 = approach_linear(m_pos.x, m_waypoint.x, t < 0 ? -t : t);
+    x_moving = approach_linear(m_pos.x, m_waypoint.x, t < 0 ? -t : t);
     t = m_vel.y;
     r0v = approach_linear(m_pos.y, m_waypoint.y, t < 0 ? -t : t);
 
-    if (r5 != 0 && r0v != 0 && m_waypoint.y == m_path.range.bottom) {
+    if (x_moving != 0 && r0v != 0 && m_waypoint.y == m_path.range.bottom) {
         m_waypoint.x = m_path.range.left;
         m_waypoint.y = m_path.range.top;
         vec3_sub(&to_top, &m_waypoint, &m_pos);
@@ -1516,7 +1516,7 @@ void HostShyGuy::motion_diagonal()
         vec3_normalize_to(&up_dir, &m_vel);
         vec3_mul_scalar_in_place(&m_vel, m_speed);
         m_phase = 0;
-    } else if (r5 != 0 && r0v != 0 && m_waypoint.y == m_path.range.top) {
+    } else if (x_moving != 0 && r0v != 0 && m_waypoint.y == m_path.range.top) {
         m_waypoint.x = m_path.range.right;
         m_waypoint.y = m_path.range.bottom;
         vec3_sub(&to_bottom, &m_waypoint, &m_pos);
@@ -1585,15 +1585,15 @@ void HostShyGuy::start_motion_diagonal_mirror()
 void HostShyGuy::motion_diagonal_mirror()
 {
     FxVec3 to_top, up_dir, to_bottom, down_dir;
-    int r5, r0v;
+    int x_moving, r0v;
     int t;
 
     t = m_vel.x;
-    r5 = approach_linear(m_pos.x, m_waypoint.x, t < 0 ? -t : t);
+    x_moving = approach_linear(m_pos.x, m_waypoint.x, t < 0 ? -t : t);
     t = m_vel.y;
     r0v = approach_linear(m_pos.y, m_waypoint.y, t < 0 ? -t : t);
 
-    if (r5 != 0 && r0v != 0 && m_waypoint.y == m_path.range.bottom) {
+    if (x_moving != 0 && r0v != 0 && m_waypoint.y == m_path.range.bottom) {
         m_waypoint.x = m_path.range.right;
         m_waypoint.y = m_path.range.top;
         vec3_sub(&to_top, &m_waypoint, &m_pos);
@@ -1603,7 +1603,7 @@ void HostShyGuy::motion_diagonal_mirror()
         vec3_normalize_to(&up_dir, &m_vel);
         vec3_mul_scalar_in_place(&m_vel, m_speed);
         m_phase = 0;
-    } else if (r5 != 0 && r0v != 0 && m_waypoint.y == m_path.range.top) {
+    } else if (x_moving != 0 && r0v != 0 && m_waypoint.y == m_path.range.top) {
         m_waypoint.x = m_path.range.left;
         m_waypoint.y = m_path.range.bottom;
         vec3_sub(&to_bottom, &m_waypoint, &m_pos);
@@ -1839,13 +1839,13 @@ void HostShyGuy::start_motion_hit_spin()
 void HostShyGuy::motion_hit_spin()
 {
     if (m_phase < HEYHO_HIT_SPIN_END) {
-        int ang, r0;
+        int ang, scale_x;
         m_phase += HEYHO_HIT_SPIN_STEP;
         ang = (u16)m_phase >> 4;
-        r0 = FX_MUL((FX_SinIdx(ang) >> 1) + FX32_ONE, HEYHO_HIT_SCALE);
-        m_scale.x = r0;
+        scale_x = FX_MUL((FX_SinIdx(ang) >> 1) + FX32_ONE, HEYHO_HIT_SCALE);
+        m_scale.x = scale_x;
         m_scale.y = FX_MUL((FX_CosIdx(ang) >> 1) + FX32_CONST(0.5), HEYHO_HIT_SCALE);
-        m_scale.z = r0;
+        m_scale.z = scale_x;
         return;
     }
     d3_d_play_se_at_x(NCS_SE_MGS_KIERU, m_pos.x);
@@ -2051,11 +2051,11 @@ int heyho_init_pool(HostShyGuy* heyhos, int count)
     return 1;
 }
 
-void heyho_spawn_all(void* arg0, int layout)
+void heyho_spawn_all(void* owner, int layout)
 {
     int i;
     s_heyho_layout = layout;
-    s_heyho_spawn_owner = arg0;
+    s_heyho_spawn_owner = owner;
     s_heyho_unsettled_count = s_heyho_count;
     s_jump_combo_count = 0;
     for (i = 0; i < s_heyho_count; i++) {

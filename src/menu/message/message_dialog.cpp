@@ -122,11 +122,11 @@ void DialogMessage::prepare_talk()
 
 void DialogMessage::add_choice()
 {
-    struct S {
-        u8 b[8];
+    struct TextCommand {
+        u8 bytes[8];
     };
-    struct S* p = (struct S*)g_msg_text_cursor;
-    u16 v = p->b[4] | (p->b[3] << 8);
+    struct TextCommand* p = (struct TextCommand*)g_msg_text_cursor;
+    u16 v = p->bytes[4] | (p->bytes[3] << 8);
     u8 idx;
     switch (v) {
         case 0:
@@ -139,12 +139,12 @@ void DialogMessage::add_choice()
             add_char(MSG_CHAR_SPACER);
             g_msg_choice_mode = MSG_CHOICE_MODE_ROW;
             break;
-        case MSG_CHOICE_MODE_3:
+        case MSG_CHOICE_MODE_TOUCH_DRAG:
             idx = g_msg_choice_index;
             g_msg_choice_index = idx + 1;
             g_msg_choice_positions[idx] = g_msg_line_index;
             add_char(MSG_CHAR_SPACER);
-            g_msg_choice_mode = MSG_CHOICE_MODE_3;
+            g_msg_choice_mode = MSG_CHOICE_MODE_TOUCH_DRAG;
             break;
         case MSG_CHOICE_MODE_COLUMN:
             idx = g_msg_choice_index;
@@ -569,8 +569,8 @@ void DialogMessage::layout_line()
                             if (m == MSG_CHOICE_MODE_ROW) {
                                 g_msg_state = MSG_STATE_CHOICE_ROW;
                                 g_msg_choice_index = 0;
-                            } else if (m == MSG_CHOICE_MODE_3) {
-                                g_msg_state = MSG_STATE_CHOICE_3;
+                            } else if (m == MSG_CHOICE_MODE_TOUCH_DRAG) {
+                                g_msg_state = MSG_STATE_CHOICE_TOUCH_DRAG;
                                 g_msg_choice_index = 0;
                             } else if (m == MSG_CHOICE_MODE_COLUMN) {
                                 g_msg_state = MSG_STATE_CHOICE_COLUMN;
@@ -584,8 +584,8 @@ void DialogMessage::layout_line()
                         if (m == MSG_CHOICE_MODE_ROW) {
                             g_msg_state = MSG_STATE_CHOICE_ROW;
                             g_msg_choice_index = 0;
-                        } else if (m == MSG_CHOICE_MODE_3) {
-                            g_msg_state = MSG_STATE_CHOICE_3;
+                        } else if (m == MSG_CHOICE_MODE_TOUCH_DRAG) {
+                            g_msg_state = MSG_STATE_CHOICE_TOUCH_DRAG;
                             g_msg_choice_index = 0;
                         } else if (m == MSG_CHOICE_MODE_COLUMN) {
                             g_msg_state = MSG_STATE_CHOICE_COLUMN;
@@ -807,14 +807,26 @@ void DialogMessage::refresh_frame()
                 sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
             }
             {
-                int r5 = g_msg_choice_positions[g_msg_choice_index] + g_msg_box_left + MSG_CURSOR_OFFSET_X;
-                int r4 = g_msg_box_top + (g_msg_choice_line * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
+                int cursor_x
+                        = g_msg_choice_positions[g_msg_choice_index] + g_msg_box_left + MSG_CURSOR_OFFSET_X;
+                int cursor_y = g_msg_box_top + (g_msg_choice_line * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
                     g_oam::render(
-                            0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                            0,
+                            &g_message_choice_cursor_blink,
+                            cursor_x,
+                            cursor_y,
+                            -1,
+                            -1,
+                            FX32_ONE,
+                            FX32_ONE,
+                            0,
+                            -1
                     );
                 } else {
-                    g_oam::render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(
+                            0, &g_message_choice_cursor, cursor_x, cursor_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 }
                 return;
             }
@@ -844,23 +856,35 @@ void DialogMessage::refresh_frame()
                 sound_play_bank2_2_d(NCS_SE_SYS_MENU_CURSOR);
             }
             {
-                int r5 = g_msg_box_left + MSG_CURSOR_OFFSET_X;
-                int r4 = g_msg_box_top + (g_msg_choice_positions[g_msg_choice_index] * MSG_CHOICE_LINE_PX)
+                int cursor_x = g_msg_box_left + MSG_CURSOR_OFFSET_X;
+                int cursor_y = g_msg_box_top
+                        + (g_msg_choice_positions[g_msg_choice_index] * MSG_CHOICE_LINE_PX)
                         + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
                     g_oam::render(
-                            0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                            0,
+                            &g_message_choice_cursor_blink,
+                            cursor_x,
+                            cursor_y,
+                            -1,
+                            -1,
+                            FX32_ONE,
+                            FX32_ONE,
+                            0,
+                            -1
                     );
                 } else {
-                    g_oam::render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(
+                            0, &g_message_choice_cursor, cursor_x, cursor_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 }
                 return;
             }
         }
-        case MSG_STATE_CHOICE_3: {
+        case MSG_STATE_CHOICE_TOUCH_DRAG: {
             int touch_began;
             int idx;
-            u8 f0;
+            u8 touch_held;
             if (is_button_input_valid() != 0) {
                 g_msg_choice_result = g_msg_choice_index + 1;
                 g_msg_closing = 1;
@@ -869,13 +893,13 @@ void DialogMessage::refresh_frame()
             idx = g_active_player_slot;
 
             touch_began = 0;
-            f0 = g_touch_info[idx].held;
-            if (f0 != 0 && g_touch_info[idx].edge != 0)
+            touch_held = g_touch_info[idx].held;
+            if (touch_held != 0 && g_touch_info[idx].edge != 0)
                 touch_began = 1;
             if (touch_began != 0) {
                 g_msg_choice_touch_anchor_y = g_touch_info[idx].y;
                 g_msg_choice_touch_anchor_y -= (s16)(g_msg_choice_index * MSG_TOUCH_STEP_PX);
-            } else if (f0 != 0) {
+            } else if (touch_held != 0) {
                 s16 debval = g_touch_info[idx].y;
                 g_msg_choice_touch_drag_y = debval - g_msg_choice_touch_anchor_y;
                 if (g_msg_choice_touch_drag_y > MSG_TOUCH_DRAG_MAX) {
@@ -925,15 +949,27 @@ void DialogMessage::refresh_frame()
                 }
             }
             {
-                int r5 = g_msg_box_left + MSG_CURSOR_OFFSET_X;
-                int r4 = g_msg_box_top + (g_msg_choice_positions[g_msg_choice_index] * MSG_CHOICE_LINE_PX)
+                int cursor_x = g_msg_box_left + MSG_CURSOR_OFFSET_X;
+                int cursor_y = g_msg_box_top
+                        + (g_msg_choice_positions[g_msg_choice_index] * MSG_CHOICE_LINE_PX)
                         + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
                     g_oam::render(
-                            0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                            0,
+                            &g_message_choice_cursor_blink,
+                            cursor_x,
+                            cursor_y,
+                            -1,
+                            -1,
+                            FX32_ONE,
+                            FX32_ONE,
+                            0,
+                            -1
                     );
                 } else {
-                    g_oam::render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(
+                            0, &g_message_choice_cursor, cursor_x, cursor_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 }
                 return;
             }
@@ -953,17 +989,28 @@ void DialogMessage::refresh_frame()
                 return;
             }
             {
-                int r5 = ((g_msg_box_center_x * 2) - MSG_WAIT_MARKER_INSET_X) - g_msg_box_left;
-                int r4 = ((g_msg_box_center_y * 2) + MSG_WAIT_MARKER_OFFSET_Y) - g_msg_box_top;
+                int marker_x = ((g_msg_box_center_x * 2) - MSG_WAIT_MARKER_INSET_X) - g_msg_box_left;
+                int marker_y = ((g_msg_box_center_y * 2) + MSG_WAIT_MARKER_OFFSET_Y) - g_msg_box_top;
                 if (!(g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step))) {
                     return;
                 }
                 if (g_msg_box_style != 0) {
                     g_oam::render(
-                            0, &g_message_wait_marker_tinted, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                            0,
+                            &g_message_wait_marker_tinted,
+                            marker_x,
+                            marker_y,
+                            -1,
+                            -1,
+                            FX32_ONE,
+                            FX32_ONE,
+                            0,
+                            -1
                     );
                 } else {
-                    g_oam::render(0, &g_message_wait_marker, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(
+                            0, &g_message_wait_marker, marker_x, marker_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 }
                 return;
             }

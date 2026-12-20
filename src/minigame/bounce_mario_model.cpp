@@ -100,13 +100,13 @@ OamEntry* s_jump3_d_marker_sprite = s_jump3_d_marker_oam;
 
 extern fBase_c* g_current_scene;
 }
-void sound_play_bank1_panned(int a, int b, int c);
+void sound_play_bank1_panned(int character, int voice, int x);
 int set_model_file_of(SharedFileRef* f, dExtModel_c* m, int extra);
 void d3_d_play_se_at_x(int a, int b);
-void puff_spawn(int a, int b);
+void puff_spawn(int x, int y);
 void puff_draw_all(void);
 void puff_update_all(void);
-void puff_clear_all(int a, OamEntry** b);
+void puff_clear_all(int next_index, OamEntry** x_table);
 
 void jump3_d_set_tuning(int a)
 {
@@ -141,18 +141,18 @@ void jump3_d_update_all(void)
     puff_update_all();
 }
 
-extern "C" void jump3_d_arrange(u32 a0, u32 a1)
+extern "C" void jump3_d_arrange(u32 level, u32 layout)
 {
     int i;
-    int x;
-    s_jump3_d_arrange_level = a0;
-    s_jump3_d_layout = a1;
-    if (a0 < 5) {
-        x = a0 * FX32_CONST(0.078125) + FX32_CONST(1.0);
+    int tuning;
+    s_jump3_d_arrange_level = level;
+    s_jump3_d_layout = layout;
+    if (level < 5) {
+        tuning = level * FX32_CONST(0.078125) + FX32_CONST(1.0);
     } else {
-        x = (a0 % 5 + a0 / 5) * FX32_CONST(0.15625) + FX32_CONST(1.0);
+        tuning = (level % 5 + level / 5) * FX32_CONST(0.15625) + FX32_CONST(1.0);
     }
-    jump3_d_set_tuning(x);
+    jump3_d_set_tuning(tuning);
     if ((u32)s_jump3_d_arrange_level % 5 == 0) {
         s_jump3_d_marios_left = s_jump3_d_mario_count;
     }

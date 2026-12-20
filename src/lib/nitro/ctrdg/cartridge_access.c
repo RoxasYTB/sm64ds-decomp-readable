@@ -38,7 +38,7 @@ typedef int BOOL;
 #define FALSE 0
 #define NULL 0
 
-extern void SVC_WaitByLoop(int n);
+extern void SVC_WaitByLoop(int count);
 
 extern CTRDGWork CTRDGi_Work;
 extern int sCtrdgModuleInfoInitialized;

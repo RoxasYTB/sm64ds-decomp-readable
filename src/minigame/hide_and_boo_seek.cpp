@@ -814,7 +814,9 @@ extern Pmf s_teresa_boo_state_table[];
 extern PmfEntry s_teresa_scene_state_table[];
 }
 extern int screen_x_to_pan(int a);
-extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int sound_keep_looping_with_track_params(
+        int reg_id, int seq_arc_no, int index, int flags, int volume, int pitch, int pan, short fade_frames
+);
 
 namespace Audio {
 void play_bank2_2_d(unsigned int id);
@@ -921,12 +923,12 @@ void dScMgTeresa_c::big_boo_state_exit(int i)
     int v;
     *p16 = *p16 + 1;
     if (*p16 >= 8) {
-        unsigned char* p8;
+        unsigned char* frame;
         *p16 = 0;
-        p8 = &m_big_boo[i].frame;
-        *p8 = *p8 + 1;
-        if (*p8 >= 4)
-            *p8 = 0;
+        frame = &m_big_boo[i].frame;
+        *frame = *frame + 1;
+        if (*frame >= 4)
+            *frame = 0;
     }
     add = &m_big_boo[i].x_vel;
     sum = &m_big_boo[i].x;

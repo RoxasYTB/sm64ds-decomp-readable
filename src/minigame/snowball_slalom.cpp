@@ -257,7 +257,7 @@ enum DScMgSnowballCAssetId {
 #define SNOW_OFF(m) ((int)&((dScMgSnowball_c *)0)->m)
 
 extern "C" {
-extern void render_oam_both_screens(void* a, int b, int c, int d, int e, Mat2x2* f);
+extern void render_oam_both_screens(void* attr, int x, int y, int palette, int priority, Mat2x2* matrix);
 extern OamEntry* s_snowball_bit_sprites[];
 extern void play_bank2_at_screen_x(int a, int b);
 extern union Mat4x3 g_scratch_mtx;
@@ -295,11 +295,11 @@ extern void set_bg3_offset(int, int);
 extern void set_sub_bg2_offset(int, int);
 extern void set_sub_bg3_offset(int, int);
 extern QuatFx g_identity_quaternion;
-void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
-void mg_draw_number_rotated(int a1, int a2, int a3, int a4, int a5, int a6, u16 a7);
+void mg_render_sprite_both(OamEntry* attr, int x, int y, int palette, int priority);
+void mg_draw_number_rotated(int x, int y, int value, int screen, int priority, int scale, u16 angle);
 s32 get_game_language(void);
 void free_gfx_slots_by_id(int arg);
-extern void ov004_deallocate(void* p);
+extern void ov004_deallocate(void* ptr);
 u32 load_compressed_file_at(int fileID, void* target);
 void* ov004_load_file_by_path(void* p);
 void decompress_lz16(void* src, void* dst);
@@ -849,7 +849,7 @@ void dScMgSnowball_c::draw_course_column(int col, int flag)
     char* row;
     int j;
     long off;
-    int k842;
+    int bg_offset;
     int masked;
     u32 idx;
     u16* scr;
@@ -918,7 +918,7 @@ void dScMgSnowball_c::draw_course_column(int col, int flag)
     row = scene + (col << 1);
     off = masked << 7;
     n = SNOWBALL_BG_ENTRY_BYTES;
-    k842 = SNOWBALL_BG_B2_BELOW_RIGHT;
+    bg_offset = SNOWBALL_BG_B2_BELOW_RIGHT;
     do {
         idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][0];
@@ -937,7 +937,7 @@ void dScMgSnowball_c::draw_course_column(int col, int flag)
 
         idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][3];
-        scr = (u16*)((char*)G2_GetBG2ScrPtr() + k842 + off);
+        scr = (u16*)((char*)G2_GetBG2ScrPtr() + bg_offset + off);
         MI_CpuFill16(scr + j, w3 = tile, n);
 
         idx = *(u16*)(row + SNOW_OFF(m_tile_map));
@@ -957,7 +957,7 @@ void dScMgSnowball_c::draw_course_column(int col, int flag)
 
         idx = *(u16*)(row + SNOW_OFF(m_tile_map));
         tile = s_snowball_course_tiles[idx][3];
-        scr = (u16*)((char*)G2S_GetBG2ScrPtr() + k842 + off);
+        scr = (u16*)((char*)G2S_GetBG2ScrPtr() + bg_offset + off);
         MI_CpuFill16(scr + j, w7 = tile, n);
 
         row += SNOWBALL_LANE_STRIDE;
@@ -1482,7 +1482,7 @@ s32 dScMgSnowball_c::render()
                 || (mode == SNOWBALL_GOAL_END && m_end_delay_timer > 0)
                 || (mode == SNOWBALL_MELT && m_crash_timer <= SNOWBALL_SEC(1))) {
                 int v = m_time_left;
-                int q60 = v / SNOWBALL_SEC(1);
+                int seconds = v / SNOWBALL_SEC(1);
                 int centis = v % SNOWBALL_SEC(1) * SNOWBALL_CENTISECS / SNOWBALL_SEC(1);
                 int timer_y;
                 int ones;
@@ -1495,7 +1495,7 @@ s32 dScMgSnowball_c::render()
                                     / SNOWBALL_TIMER_SLIDE_FRAMES
                             + SNOWBALL_TIMER_Y;
                 }
-                mg_draw_big_number(SNOWBALL_TIMER_X_SECS, timer_y, q60, -1, -1, 1, 0);
+                mg_draw_big_number(SNOWBALL_TIMER_X_SECS, timer_y, seconds, -1, -1, 1, 0);
                 mg_draw_big_number(
                         SNOWBALL_TIMER_X_TENTHS, timer_y, centis / SNOWBALL_DIGIT_BASE, -1, -1, 1, 0
                 );

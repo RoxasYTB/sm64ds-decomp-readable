@@ -40,14 +40,14 @@ struct dScMgAmida_c : dScMgBase_c {
     virtual void init_sub_screen_bg();
     virtual void paint_square(int cx, int cy, int colour, int size);
     virtual int is_alt_variant();
-    virtual int is_variant2();
+    virtual int is_preset_lines();
 
     void shuffle_goals(int count);
     void clear_stroke();
     void check_hurry_button();
     void check_edge_boost();
     void handle_pen();
-    int probe_rung(LadderPoint p1, LadderPoint p2);
+    int probe_rung(LadderPoint from, LadderPoint to);
     int step_walker(int walker, int dir);
     void step_walkers();
     void init_walkers();

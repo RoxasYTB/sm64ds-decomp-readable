@@ -234,11 +234,11 @@ void DialogMessage::load_player_name_vs(int arg)
 
 void DialogMessage::add_choice_vs()
 {
-    struct S {
-        u8 b[8];
+    struct TextCommand {
+        u8 bytes[8];
     };
-    struct S* cursor = (struct S*)g_vs_msg_text_cursor;
-    u16 v = cursor->b[4] | (cursor->b[3] << 8);
+    struct TextCommand* cursor = (struct TextCommand*)g_vs_msg_text_cursor;
+    u16 v = cursor->bytes[4] | (cursor->bytes[3] << 8);
     u8 index;
     switch (v) {
         case 0:
@@ -251,12 +251,12 @@ void DialogMessage::add_choice_vs()
             add_char_vs(MSG_CHAR_SPACER);
             g_vs_msg_choice_mode = MSG_CHOICE_MODE_ROW;
             break;
-        case MSG_CHOICE_MODE_3:
+        case MSG_CHOICE_MODE_TOUCH_DRAG:
             index = g_vs_msg_choice_index;
             g_vs_msg_choice_index = index + 1;
             g_vs_msg_choice_positions[index] = g_vs_msg_line_index;
             add_char_vs(MSG_CHAR_SPACER);
-            g_vs_msg_choice_mode = MSG_CHOICE_MODE_3;
+            g_vs_msg_choice_mode = MSG_CHOICE_MODE_TOUCH_DRAG;
             break;
         case MSG_CHOICE_MODE_COLUMN:
             index = g_vs_msg_choice_index;
@@ -720,8 +720,8 @@ void DialogMessage::layout_line_vs()
                         if (m == MSG_CHOICE_MODE_ROW) {
                             g_vs_msg_state = MSG_STATE_CHOICE_ROW;
                             g_vs_msg_choice_index = 0;
-                        } else if (m == MSG_CHOICE_MODE_3) {
-                            g_vs_msg_state = MSG_STATE_CHOICE_3;
+                        } else if (m == MSG_CHOICE_MODE_TOUCH_DRAG) {
+                            g_vs_msg_state = MSG_STATE_CHOICE_TOUCH_DRAG;
                             g_vs_msg_choice_index = 0;
                         } else if (m == MSG_CHOICE_MODE_COLUMN) {
                             g_vs_msg_state = MSG_STATE_CHOICE_COLUMN;
@@ -735,8 +735,8 @@ void DialogMessage::layout_line_vs()
                         if (m == MSG_CHOICE_MODE_ROW) {
                             g_vs_msg_state = MSG_STATE_CHOICE_ROW;
                             g_vs_msg_choice_index = 0;
-                        } else if (m == MSG_CHOICE_MODE_3) {
-                            g_vs_msg_state = MSG_STATE_CHOICE_3;
+                        } else if (m == MSG_CHOICE_MODE_TOUCH_DRAG) {
+                            g_vs_msg_state = MSG_STATE_CHOICE_TOUCH_DRAG;
                             g_vs_msg_choice_index = 0;
                         } else if (m == MSG_CHOICE_MODE_COLUMN) {
                             g_vs_msg_state = MSG_STATE_CHOICE_COLUMN;
@@ -940,15 +940,27 @@ void DialogMessage::update_vs(void)
                 g_vs_msg_choice_index ^= 1;
             }
             {
-                int r5 = g_vs_msg_choice_positions[g_vs_msg_choice_index] * MSG_VS_CHOICE_CHAR_PX
+                int cursor_x = g_vs_msg_choice_positions[g_vs_msg_choice_index] * MSG_VS_CHOICE_CHAR_PX
                         + g_vs_msg_box_left + MSG_CURSOR_OFFSET_X;
-                int r4 = g_vs_msg_box_top + (g_vs_msg_choice_line * MSG_CHOICE_LINE_PX) + MSG_CURSOR_OFFSET_Y;
+                int cursor_y = g_vs_msg_box_top + (g_vs_msg_choice_line * MSG_CHOICE_LINE_PX)
+                        + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
                     g_oam::render(
-                            0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                            0,
+                            &g_message_choice_cursor_blink,
+                            cursor_x,
+                            cursor_y,
+                            -1,
+                            -1,
+                            FX32_ONE,
+                            FX32_ONE,
+                            0,
+                            -1
                     );
                 } else {
-                    g_oam::render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(
+                            0, &g_message_choice_cursor, cursor_x, cursor_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 }
                 return;
             }
@@ -970,49 +982,60 @@ void DialogMessage::update_vs(void)
                 g_vs_msg_choice_index ^= 1;
             }
             {
-                int r5 = g_vs_msg_box_left + MSG_CURSOR_OFFSET_X;
-                int r4 = g_vs_msg_box_top
+                int cursor_x = g_vs_msg_box_left + MSG_CURSOR_OFFSET_X;
+                int cursor_y = g_vs_msg_box_top
                         + (g_vs_msg_choice_positions[g_vs_msg_choice_index] * MSG_CHOICE_LINE_PX)
                         + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
                     g_oam::render(
-                            0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                            0,
+                            &g_message_choice_cursor_blink,
+                            cursor_x,
+                            cursor_y,
+                            -1,
+                            -1,
+                            FX32_ONE,
+                            FX32_ONE,
+                            0,
+                            -1
                     );
                 } else {
-                    g_oam::render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(
+                            0, &g_message_choice_cursor, cursor_x, cursor_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 }
                 return;
             }
         }
-        case MSG_STATE_CHOICE_3: {
-            int hasf1;
+        case MSG_STATE_CHOICE_TOUCH_DRAG: {
+            int touch_started;
             int index;
-            u8 f0;
+            u8 touch_held;
             if (is_button_input_valid() != 0) {
                 g_vs_msg_choice_result = g_vs_msg_choice_index + 1;
                 g_vs_msg_closing = 1;
                 return;
             }
             index = g_active_player_slot;
-            hasf1 = 0;
-            f0 = g_touch_info[index].held;
-            if (f0 != 0) {
+            touch_started = 0;
+            touch_held = g_touch_info[index].held;
+            if (touch_held != 0) {
                 if (g_touch_info[index].edge != 0) {
-                    hasf1 = 1;
+                    touch_started = 1;
                 }
             }
-            if (hasf1 != 0) {
+            if (touch_started != 0) {
                 g_vs_msg_choice_touch_anchor_y = g_touch_info[index].y;
                 g_vs_msg_choice_touch_anchor_y -= (s16)(g_vs_msg_choice_index * 8);
-            } else if (f0 != 0) {
-                s16 debval = g_touch_info[index].y;
-                g_vs_msg_choice_touch_drag_y = debval - g_vs_msg_choice_touch_anchor_y;
+            } else if (touch_held != 0) {
+                s16 touch_y = g_touch_info[index].y;
+                g_vs_msg_choice_touch_drag_y = touch_y - g_vs_msg_choice_touch_anchor_y;
                 if (g_vs_msg_choice_touch_drag_y > MSG_TOUCH_DRAG_MAX) {
                     g_vs_msg_choice_touch_drag_y = MSG_TOUCH_DRAG_MAX;
-                    g_vs_msg_choice_touch_anchor_y = debval - MSG_TOUCH_DRAG_MAX;
+                    g_vs_msg_choice_touch_anchor_y = touch_y - MSG_TOUCH_DRAG_MAX;
                 } else if (g_vs_msg_choice_touch_drag_y < 0) {
                     g_vs_msg_choice_touch_drag_y = 0;
-                    g_vs_msg_choice_touch_anchor_y = debval;
+                    g_vs_msg_choice_touch_anchor_y = touch_y;
                 }
                 switch (g_vs_msg_choice_index) {
                     case 0:
@@ -1050,16 +1073,27 @@ void DialogMessage::update_vs(void)
                 }
             }
             {
-                int r5 = g_vs_msg_box_left + MSG_CURSOR_OFFSET_X;
-                int r4 = g_vs_msg_box_top
+                int cursor_x = g_vs_msg_box_left + MSG_CURSOR_OFFSET_X;
+                int cursor_y = g_vs_msg_box_top
                         + (g_vs_msg_choice_positions[g_vs_msg_choice_index] * MSG_CHOICE_LINE_PX)
                         + MSG_CURSOR_OFFSET_Y;
                 if (g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step)) {
                     g_oam::render(
-                            0, &g_message_choice_cursor_blink, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                            0,
+                            &g_message_choice_cursor_blink,
+                            cursor_x,
+                            cursor_y,
+                            -1,
+                            -1,
+                            FX32_ONE,
+                            FX32_ONE,
+                            0,
+                            -1
                     );
                 } else {
-                    g_oam::render(0, &g_message_choice_cursor, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(
+                            0, &g_message_choice_cursor, cursor_x, cursor_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 }
                 return;
             }
@@ -1075,17 +1109,28 @@ void DialogMessage::update_vs(void)
                 return;
             }
             {
-                int r5 = ((g_vs_msg_box_center_x * 2) - MSG_WAIT_MARKER_INSET_X) - g_vs_msg_box_left;
-                int r4 = ((g_vs_msg_box_center_y * 2) + MSG_WAIT_MARKER_OFFSET_Y) - g_vs_msg_box_top;
+                int marker_x = ((g_vs_msg_box_center_x * 2) - MSG_WAIT_MARKER_INSET_X) - g_vs_msg_box_left;
+                int marker_y = ((g_vs_msg_box_center_y * 2) + MSG_WAIT_MARKER_OFFSET_Y) - g_vs_msg_box_top;
                 if (!(g_global_timer & (MSG_CURSOR_BLINK_FRAMES / g_frame_step))) {
                     return;
                 }
                 if (g_vs_msg_box_style != 0) {
                     g_oam::render(
-                            0, &g_message_wait_marker_tinted, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                            0,
+                            &g_message_wait_marker_tinted,
+                            marker_x,
+                            marker_y,
+                            -1,
+                            -1,
+                            FX32_ONE,
+                            FX32_ONE,
+                            0,
+                            -1
                     );
                 } else {
-                    g_oam::render(0, &g_message_wait_marker, r5, r4, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                    g_oam::render(
+                            0, &g_message_wait_marker, marker_x, marker_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
+                    );
                 }
                 return;
             }
@@ -1188,7 +1233,7 @@ void DialogMessage::display_winner_text_vs(int a)
     g_vs_msg_bg2_next_tile = (((g_vs_msg_line_width + MSG_TILE_PX_MASK) >> 3) << 1);
 }
 
-void DialogMessage::display_player_name_vs(int a0, int a1, int a2)
+void DialogMessage::display_player_name_vs(int screen_tile, int width_tiles, int player_slot)
 {
     volatile int li;
     short* scr;
@@ -1202,20 +1247,20 @@ void DialogMessage::display_player_name_vs(int a0, int a1, int a2)
     base = (int)G2_GetBG3CharPtr() + MSG_LARGE_FONT_CHAR_OFFSET;
     g_vs_msg_line_tiles = 0;
     g_vs_msg_line_width = 0;
-    g_vs_name_player_slot = a2;
+    g_vs_name_player_slot = player_slot;
 
     {
         int cp = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
         li = 0;
         MI_CpuFill32((void*)(cp + (g_vs_msg_line_tiles << 5)), li, MSG_MAP_COLUMNS * MSG_TILE_BYTES * 2);
     }
-    scr = (short*)((u32)G2S_GetBG0ScrPtr() + a0 * 2);
+    scr = (short*)((u32)G2S_GetBG0ScrPtr() + screen_tile * 2);
     load_player_name_vs(1);
 
     old = g_vs_msg_line_width;
-    g_vs_msg_line_indent = (((a1 << 3) - old) >> 1) & MSG_TILE_PX_MASK;
+    g_vs_msg_line_indent = (((width_tiles << 3) - old) >> 1) & MSG_TILE_PX_MASK;
     acc = g_vs_msg_line_indent;
-    cnt = (unsigned char)((a1 - MSG_PX_TO_TILES(old)) >> 1);
+    cnt = (unsigned char)((width_tiles - MSG_PX_TO_TILES(old)) >> 1);
     g_vs_msg_line_width = old + acc;
     i = 0;
     if (i < g_vs_player_name_length) {
@@ -1272,7 +1317,7 @@ void DialogMessage::clear_text_layer_vs(int sub)
 #define VS_NAME_STRIP_COLUMNS 12
 #define VS_NAME_STRIP_TILES   (VS_NAME_STRIP_COLUMNS * 2)
 #define g_vs_msg_line_tiles (*(u8 *)&g_vs_msg_line_tiles)
-void DialogMessage::draw_player_name_vs(int arg0, int arg1, int arg2)
+void DialogMessage::draw_player_name_vs(int tile_pos, int player_slot, int on_main_screen)
 {
     volatile unsigned short sv0;
     volatile unsigned short sv2;
@@ -1294,18 +1339,18 @@ void DialogMessage::draw_player_name_vs(int arg0, int arg1, int arg2)
     g_vs_msg_box_open = 0;
     g_vs_msg_line_width = 0;
     g_vs_msg_char_count = 0;
-    g_vs_name_player_slot = arg1;
+    g_vs_name_player_slot = player_slot;
 
     MI_CpuFill32(g_vs_msg_glyph_buffer, li4, sizeof(g_vs_msg_glyph_buffer));
 
-    if (arg2 == 0) {
-        x = (arg0 * 2 + 8) << 0x15;
+    if (on_main_screen == 0) {
+        x = (tile_pos * 2 + 8) << 0x15;
         g_vs_msg_draw_on_sub_bg0 = 1;
         t = x >> 16;
         d = (char*)((u32)G2S_GetBG0ScrPtr() + (((x >> 16) & 0xffe0) << 1));
         sv0 = MSG_BLANK_TILE;
         MI_CpuFill16(d, sv0, MSG_MAP_COLUMNS * 2 * sizeof(u16));
-        if (arg1 < 0)
+        if (player_slot < 0)
             return;
         load_player_name_vs(0);
         g_vs_msg_line_indent = ((MSG_SCREEN_WIDTH - g_vs_msg_line_width) >> 1);
@@ -1322,7 +1367,7 @@ void DialogMessage::draw_player_name_vs(int arg0, int arg1, int arg2)
                 cursor++;
             } while (i < g_vs_player_name_length);
         }
-        g_vs_msg_line_tiles = (arg0 * VS_NAME_STRIP_TILES + g_vs_msg_bg2_next_tile);
+        g_vs_msg_line_tiles = (tile_pos * VS_NAME_STRIP_TILES + g_vs_msg_bg2_next_tile);
         {
             int cp = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
             int* dst = (int*)(cp + (g_vs_msg_line_tiles << 5));
@@ -1349,7 +1394,7 @@ void DialogMessage::draw_player_name_vs(int arg0, int arg1, int arg2)
         draw_line_vs(VS_NAME_STRIP_COLUMNS);
     } else {
         g_vs_msg_draw_on_sub_bg0 = 0;
-        d = (char*)G2_GetBG3ScrPtr() + (arg0 << 1);
+        d = (char*)G2_GetBG3ScrPtr() + (tile_pos << 1);
         sv2 = MSG_BLANK_TILE;
         MI_CpuFill16(d, sv2, MSG_MAP_COLUMNS * 2 * sizeof(u16));
         load_player_name_vs(0);
@@ -1367,14 +1412,14 @@ void DialogMessage::draw_player_name_vs(int arg0, int arg1, int arg2)
                 cursor++;
             } while (i < g_vs_player_name_length);
         }
-        g_vs_msg_line_tiles = (arg1 * VS_NAME_STRIP_TILES + g_vs_msg_bg2_next_tile);
+        g_vs_msg_line_tiles = (player_slot * VS_NAME_STRIP_TILES + g_vs_msg_bg2_next_tile);
         {
             int cp = (int)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET;
             int* dst = (int*)(cp + (g_vs_msg_line_tiles << 5));
             li_c = 0;
             MI_CpuFill32(dst, li_c, VS_NAME_STRIP_TILES * MSG_TILE_BYTES);
         }
-        base = (u16*)((char*)G2_GetBG3ScrPtr() + ((arg0 + (g_vs_msg_line_indent >> 3)) << 1));
+        base = (u16*)((char*)G2_GetBG3ScrPtr() + ((tile_pos + (g_vs_msg_line_indent >> 3)) << 1));
         {
             u32 ch = g_vs_msg_line_tiles;
             x = ch + MSG_GLYPH_FIRST_TILE;
@@ -1508,7 +1553,7 @@ void DialogMessage::display_options_menu_text_vs(s16 arg)
     message_draw_centered_line_vs(MSG_MAP_POS(20, 0), MSG_MAP_COLUMNS);
 }
 
-void DialogMessage::display_control_settings_text_vs(int param0)
+void DialogMessage::display_control_settings_text_vs(int message_id)
 {
     volatile int li;
     volatile unsigned short sv;
@@ -1516,7 +1561,7 @@ void DialogMessage::display_control_settings_text_vs(int param0)
     int m, i;
     short* scr;
 
-    g_vs_current_msg_id = param0;
+    g_vs_current_msg_id = message_id;
     g_vs_msg_box_open = 0;
     reset_globals_vs();
 
@@ -1899,17 +1944,17 @@ enum LoadFont3DArchivedFile {
 
 void load_font3_d(void)
 {
-    void* r5;
-    void* r4;
+    void* font_chars;
+    void* large_font_chars;
 
-    r5 = load_file(ASSET_D_2D_MARIO_3DFONT_PAL_NCG_BIN);
-    MI_CpuCopy32(r5, G2_GetBG3CharPtr(), 0x4000);
+    font_chars = load_file(ASSET_D_2D_MARIO_3DFONT_PAL_NCG_BIN);
+    MI_CpuCopy32(font_chars, G2_GetBG3CharPtr(), 0x4000);
 
-    r4 = load_file(ASSET_D_2D_MARIO_3DFONT_16_16_PAL_NCG_BIN);
-    decompress_lz16(r4, (u8*)G2_GetBG3CharPtr() + MSG_LARGE_FONT_CHAR_OFFSET);
+    large_font_chars = load_file(ASSET_D_2D_MARIO_3DFONT_16_16_PAL_NCG_BIN);
+    decompress_lz16(large_font_chars, (u8*)G2_GetBG3CharPtr() + MSG_LARGE_FONT_CHAR_OFFSET);
 
-    deallocate(r4);
-    deallocate(r5);
+    deallocate(large_font_chars);
+    deallocate(font_chars);
 
     DialogMessage::load_text_vs();
 

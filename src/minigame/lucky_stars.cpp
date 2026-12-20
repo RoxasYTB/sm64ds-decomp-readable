@@ -73,8 +73,8 @@ extern int approach_asymptotic_min_step(int* ptr, int target, int rate, int limi
 extern void mg_resume_shared_state(void);
 extern int g_mg_coins_in_play;
 extern void mg_submit_score(int self);
-extern void mg_set_shared_state(int v);
-extern void mg_save_record_pair(int a, int b);
+extern void mg_set_shared_state(int state);
+extern void mg_save_record_pair(int first, int second);
 extern int s_mg_coins_bet_placed;
 extern void free_gfx_slots_by_id(int arg);
 void hud_render_sprite(OamEntry* sprite, int x, int y, int a3, int a4);
@@ -84,7 +84,7 @@ extern s32 get_game_language(void);
 extern u32 load_compressed_file_at(int fileID, void* target);
 extern void* load_file(int handle);
 }
-extern void mg_coins_start_payout(int x);
+extern void mg_coins_start_payout(int count);
 extern void mg_coins_start_lose(void);
 extern void mg_coins_reset(void);
 void mg_coins_update(void);

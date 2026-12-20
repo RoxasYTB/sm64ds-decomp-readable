@@ -35,7 +35,7 @@ struct dBgActor_c : dActor_c {
     int is_clsn_in_range(fx32, fx32);
     int is_clsn_in_range_on_screen(fx32, fx32);
 
-    int update_kill_by_mega_char(s16 a, s16 b, s16 c, fx32 d);
+    int update_kill_by_mega_char(s16 ang_step_x, s16 ang_step_y, s16 ang_step_z, fx32 pivot_y);
 };
 
 typedef char DBgActorCSizeMustBe0x320[sizeof(dBgActor_c) == 0x320 ? 1 : -1];

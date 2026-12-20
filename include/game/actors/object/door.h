@@ -41,9 +41,9 @@ struct daDoor_c : dActor_c {
     int st_unlocking_with_key_init(daPly_c* p);
     int st_unlocking_with_star_main(daPly_c* state_arg);
     int st_unlocking_with_star_init();
-    int st_talking_to_player_main(daPly_c* r1);
+    int st_talking_to_player_main(daPly_c* player);
     int st_talking_to_player_init();
-    int st_stay_closed_main(daPly_c* b);
+    int st_stay_closed_main(daPly_c* player);
     static int is_kuppa_msg_bgm_over();
     static int fade_out_kuppa_msg_bgm();
     static int update_kuppa_msg_bgm();
@@ -51,9 +51,9 @@ struct daDoor_c : dActor_c {
     int update_char_intro(daPly_c* player);
     void place_player(daPly_c* pl, FxVec3* a, FxVec3* b);
     int try_open_door(void* state, daPly_c* player);
-    int is_in_front_of_player(daPly_c* r1);
+    int is_in_front_of_player(daPly_c* player);
     daPly_c* calculate_relative_player_pos();
-    int set_state(void* p, int state_arg);
+    int set_state(void* state, int state_arg);
 };
 
 typedef char DaDoorCSizeMustBe0x148[sizeof(daDoor_c) == 0x148 ? 1 : -1];

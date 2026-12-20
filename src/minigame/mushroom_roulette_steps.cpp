@@ -156,16 +156,16 @@ FxVec2 s_roulette_tiles[37] = {
 
 extern "C" {
 int get_game_language(void);
-void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
-void render_oam_both_screens(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
+void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority);
+void render_oam_both_screens(void* attr, int x, int y, int palette, int priority, Mat2x2* matrix);
 void* load_file(int id);
 void decompress_lz16(void* src, void* dst);
-void ov004_deallocate(void* p);
-void free_gfx_slots_by_id(int a);
+void ov004_deallocate(void* ptr);
+void free_gfx_slots_by_id(int arg);
 
 void* ov004_load_file(int id);
-void mg_lose_credits(int c);
-void mg_gain_credits(int c);
+void mg_lose_credits(int amount);
+void mg_gain_credits(int amount);
 void mg_draw_number_rotated(int, int, int, int, int, int, u16);
 
 int s_roulette_results_timer;
@@ -230,7 +230,7 @@ extern u16 g_mg_coins_status;
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
 }
-int sound_play_if_not_active(int a, int b, int c, short d);
+int sound_play_if_not_active(int reg_id, int seq_arc_no, int index, short fade_frames);
 void mg_coins_start_payout(int);
 void mg_coins_update(void);
 void mg_coins_reset(void);
@@ -545,18 +545,18 @@ s32 dScMgRoulette_c::render()
             {
                 int d1 = *(int*)(s_roulette_camera_preset_pos_z + off);
                 int b1 = *(int*)(s_roulette_camera_preset_pos_y + off);
-                int a1 = *(int*)(s_roulette_camera_preset_pos_x + off);
-                m_camera.m_pos.x = a1;
+                int pos_x = *(int*)(s_roulette_camera_preset_pos_x + off);
+                m_camera.m_pos.x = pos_x;
                 m_camera.m_pos.y = b1;
                 m_camera.m_pos.z = d1;
             }
             {
-                int unk_2 = *(int*)(s_roulette_camera_preset_look_at_z + off);
+                int look_at_z = *(int*)(s_roulette_camera_preset_look_at_z + off);
                 int e2 = *(int*)(s_roulette_camera_preset_look_at_y + off);
                 int d2 = *(int*)(s_roulette_camera_preset_look_at_x + off);
                 m_camera.m_look_at.x = d2;
                 m_camera.m_look_at.y = e2;
-                m_camera.m_look_at.z = unk_2;
+                m_camera.m_look_at.z = look_at_z;
             }
             m_camera.m_fov_angle = angle;
             camera_update_matrices(&m_camera);
@@ -1137,13 +1137,13 @@ void RouletteWheel::state_spin()
     u16 angle = m_orbit_angle;
     int dist = m_ball_radius;
     int idx = angle >> 4;
-    s16 val1 = FX_CosIdx(idx);
-    s16 val0 = FX_SinIdx(idx);
+    s16 cos_value = FX_CosIdx(idx);
+    s16 sin_value = FX_SinIdx(idx);
 
     FxVec3 ball_pos;
-    ball_pos.x = FX_MUL(dist, val1);
+    ball_pos.x = FX_MUL(dist, cos_value);
     ball_pos.y = FX_MUL(dist, FX32_CONST(0.25)) + FX32_CONST(0.46875);
-    ball_pos.z = FX_MUL(dist, val0);
+    ball_pos.z = FX_MUL(dist, sin_value);
     matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, ball_pos.x, ball_pos.y, ball_pos.z);
 
     m_ball.mat4x3 = g_scratch_mtx;

@@ -79,11 +79,11 @@ int get_game_language(void);
 void decompress_lz16(void* src, void* dst);
 
 u32 load_compressed_file_at(int fileID, void* target);
-void ov004_deallocate(void* x);
+void ov004_deallocate(void* ptr);
 }
 int screen_x_to_pan(int a);
-void play_bank2_with_track_params(int a0, int a1, int a2, int a3, int s0);
-void play_sound_with_track_params(int a0, int a1, int a2, int a3, int a4, int a5);
+void play_bank2_with_track_params(int index, int flags, int volume, int pitch, int pan);
+void play_sound_with_track_params(int seq_arc_no, int index, int flags, int volume, int pitch, int pan);
 void d3_d_init_dual_screen(void);
 void d3_d_clear_capture_table(void);
 void d3_d_draw_sprite_table(void);
@@ -355,17 +355,17 @@ void d3_d_play_se_at_x(int a, int b)
     play_bank2_at_screen_x(a, b + D3D_SOUND_X_BIAS);
 }
 
-void sound_play_bank1_panned(int a0, int a1, int a2)
+void sound_play_bank1_panned(int character, int voice, int x)
 {
-    a1 += s_d3_d_sound_pan_offsets[a0];
-    int pan = d3_d_pan_for_x(a2);
-    play_sound_with_track_params(NCS_SEQARC_VOICE, a1, 4, 0, 0, pan);
+    voice += s_d3_d_sound_pan_offsets[character];
+    int pan = d3_d_pan_for_x(x);
+    play_sound_with_track_params(NCS_SEQARC_VOICE, voice, 4, 0, 0, pan);
 }
 
-void d3_d_play_se_panned_loop(int a0, int a1, int a2)
+void d3_d_play_se_panned_loop(int sound_id, int x, int pitch)
 {
-    int pan = screen_x_to_pan(a1 + D3D_SOUND_X_BIAS);
-    play_bank2_with_track_params(a0, 6, 0, a2, pan);
+    int pan = screen_x_to_pan(x + D3D_SOUND_X_BIAS);
+    play_bank2_with_track_params(sound_id, 6, 0, pitch, pan);
 }
 
 int d3_d_pan_for_x(int a)

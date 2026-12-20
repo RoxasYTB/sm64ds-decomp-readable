@@ -62,10 +62,10 @@ void* load_file(int handle);
 void decompress_lz16(void* src, void* dst);
 int mg_copy_sprite_list(void* src, void* dst, int add);
 void mg_spawn_fx(short state, short timer, FxVec2* pos, FxVec2* vel, FxVec2* accel);
-void mg_render_sprite_on_mtx(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
+void mg_render_sprite_on_mtx(void* attr, int x, int y, int screen, int priority, Mat2x2* matrix);
 void mg_render_sprite_on(OamEntry* a, int b, int c, int d, int e);
 int mg_get_level(void);
-void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
+void mg_draw_big_number(int x, int y, int num, int screen, int priority, int align, int digit_base);
 }
 
 SlotCharNos s_mg_banner_gfx_slot_char_no = { { 0x380, 0x300, 0x340 } };

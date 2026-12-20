@@ -124,11 +124,11 @@ struct dScMgPachinko2_c : dScMgBase_c {
     void cup_slot_draw_all();
     void cup_slot_reset_all();
     void cup_pick_target(int k);
-    void cup_state_decide(int k);
-    void cup_state_hop_right(int k);
-    void cup_state_hop_left(int k);
+    void cup_state_decide(int n);
+    void cup_state_hop_right(int i);
+    void cup_state_hop_left(int i);
     void cup_state_wait(int k);
-    void cup_state_init(int k);
+    void cup_state_init(int i);
     void cup_draw_all();
     void cup_show_all();
     void cup_hide_all();
@@ -143,7 +143,7 @@ struct dScMgPachinko2_c : dScMgBase_c {
     void draw_countdown();
     void update_countdown();
     void clear_aim_line();
-    void plot_sub_bg2_pixels(int a1, int a2, int a3);
+    void plot_sub_bg2_pixels(int x, int y, int colour);
     void draw_aim_line();
     void start_countdown();
     void update_next_ball();
@@ -151,10 +151,10 @@ struct dScMgPachinko2_c : dScMgBase_c {
 
     void popup_draw_all();
     void popup_update_all();
-    void popup_spawn(int r1, int r2, int r3);
+    void popup_spawn(int ball_x, int ball_y, int value);
     void spark_draw_all();
     void spark_update_all();
-    void spark_spawn(int a2, int a3);
+    void spark_spawn(int x, int y);
 
     void paddle_draw_all();
     void paddle_hide_all();
@@ -163,10 +163,10 @@ struct dScMgPachinko2_c : dScMgBase_c {
     void paddle_update_all();
     void paddle_clear_all();
     void paddle_state_fly_away(int i);
-    void paddle_state_drop_balls(int i);
+    void paddle_state_drop_balls(int idx);
     void paddle_state_gather(int i);
-    void paddle_state_rise_home(int i);
-    void paddle_state_swing(int i);
+    void paddle_state_rise_home(int idx);
+    void paddle_state_swing(int idx);
     void paddle_state_fall_to_ground(int i);
     void paddle_state_knocked_down(int i);
     void paddle_hit(int i);
@@ -177,7 +177,7 @@ struct dScMgPachinko2_c : dScMgBase_c {
     void paddle_state_box_loop(int i);
     void paddle_state_sweep(int i);
     void paddle_state_descend(int i);
-    void paddle_state_spawn(int i);
+    void paddle_state_spawn(int idx);
 
     void ball_hit_at(int x, int z, int d);
     void ball_bounce(int i);
@@ -190,7 +190,7 @@ struct dScMgPachinko2_c : dScMgBase_c {
     void ball_state_tumble(int i);
     void ball_state_hop(int i);
     void ball_state_walk_off(int i);
-    void ball_state_remove(int i);
+    void ball_state_remove(int idx);
     void ball_state_scored(int i);
 
     DScMgPachinko2Ball m_balls[0x30];

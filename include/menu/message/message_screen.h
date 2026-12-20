@@ -8,7 +8,7 @@
 #define MSG_STATE_SCROLL        3
 #define MSG_STATE_CHOICE_ROW    4
 #define MSG_STATE_CHOICE_COLUMN 5
-#define MSG_STATE_CHOICE_3      6
+#define MSG_STATE_CHOICE_TOUCH_DRAG      6
 #define MSG_STATE_WAIT_PAGE     7
 #define MSG_STATE_WAIT_CLOSE    8
 #define MSG_STATE_CLOSED        9
@@ -41,7 +41,7 @@
 #define MSG_CODE_END      0xff
 
 #define MSG_CHOICE_MODE_ROW    1
-#define MSG_CHOICE_MODE_3      2
+#define MSG_CHOICE_MODE_TOUCH_DRAG      2
 #define MSG_CHOICE_MODE_COLUMN 3
 
 #define MSG_PAUSE_COURSE    0x277

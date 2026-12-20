@@ -234,19 +234,21 @@ struct Entry {
 #define PACHINKO_RAND(n) (((((u32)random_int_internal(&g_minigame_rng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 extern "C" {
-extern void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
-extern int mg_render_sprite_both_scaled(OamEntry* a, int b, int c, int d, int e, int f, int g);
-extern void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
+extern void mg_render_sprite_both(OamEntry* attr, int x, int y, int palette, int priority);
+extern int mg_render_sprite_both_scaled(
+        OamEntry* attr, int x, int y, int palette, int priority, int scale, int rotation
+);
+extern void mg_draw_big_number(int x, int y, int num, int screen, int priority, int align, int digit_base);
 extern int mg_get_submitted_score(void);
 extern int mg_is_new_record(void);
 extern int mg_get_top_record(void);
 extern void mg_draw_top_left_counter(int score);
 extern void mg_draw_top_right_counter(int, int);
-extern void mg_draw_top_center_counter(int a0);
+extern void mg_draw_top_center_counter(int arg);
 extern void mg_submit_score(int self);
 extern void mg_set_top_screen_y_offset(int);
 extern void mg_set_shared_state(int);
-extern void free_gfx_slots_by_id(int n);
+extern void free_gfx_slots_by_id(int arg);
 extern void play_bank2_at_screen_x(int, int);
 extern void* load_file(int handle);
 extern void deallocate(void*);
@@ -399,9 +401,11 @@ extern Entry s_pachinko2_cup_state_table[];
 extern Entry s_pachinko2_ball_state_table[];
 extern PMF s_pachinko2_paddle_state_table[];
 }
-extern int sound_play_if_not_active(int a, int b, int c, short d);
+extern int sound_play_if_not_active(int reg_id, int seq_arc_no, int index, short fade_frames);
 extern int screen_x_to_pan(int a);
-extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int sound_keep_looping_with_track_params(
+        int reg_id, int seq_arc_no, int index, int flags, int volume, int pitch, int pan, short fade_frames
+);
 
 dScMgPachinko2_c::~dScMgPachinko2_c()
 { }
@@ -1807,23 +1811,23 @@ void dScMgPachinko2_c::clear_aim_line()
 #pragma push
 
 #pragma opt_loop_invariants off
-void dScMgPachinko2_c::plot_sub_bg2_pixels(int a1, int a2, int a3)
+void dScMgPachinko2_c::plot_sub_bg2_pixels(int y, int center_x, int colour)
 {
-    int i, j, x, lo, hi, col, row, yb, s;
+    int i, j, x, lo, hi, col, row, yb, center_y;
     u32* bp;
-    s = a1;
+    center_y = y;
     for (i = 0; i < PLOT_DOT_SIZE; i++) {
-        x = a2 - 1 + i;
+        x = center_x - 1 + i;
         lo = x & PACHINKO2_TILE_PIXEL_MASK;
         hi = x >> 3;
         col = lo * 4;
         for (j = 0; j < PLOT_DOT_SIZE; j++) {
             row = hi * 32;
-            yb = s - 1;
-            a1 = yb + j;
+            yb = center_y - 1;
+            y = yb + j;
             bp = (u32*)G2S_GetBG2CharPtr();
-            u32* cell = (u32*)((char*)(bp + (row + (a1 >> 3)) * 8) + col);
-            *cell |= a3 << ((a1 & PACHINKO2_TILE_PIXEL_MASK) * 4);
+            u32* cell = (u32*)((char*)(bp + (row + (y >> 3)) * 8) + col);
+            *cell |= colour << ((y & PACHINKO2_TILE_PIXEL_MASK) * 4);
         }
     }
 }

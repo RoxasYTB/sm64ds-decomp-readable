@@ -30,7 +30,7 @@ struct MinigamePuff {
 
 extern "C" {
 int get_game_language(void);
-void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
+void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority);
 }
 
 extern "C" OamEntry s_puff_german_sprite1[3];

@@ -118,19 +118,21 @@ extern unsigned char s_cup_fx_frame_sprites[];
 extern OamEntry* s_cup_fx_sprites[];
 extern int
 oam_render8_d_s_mg_cup(int show_value, struct OamEntry* attr, int a, int b, int c, int d, int e, int f);
-extern int mg_render_sub_sprite_scaled(void* a0, int a1, int a2, int a3, int a4, int a5, unsigned short a6);
+extern int mg_render_sub_sprite_scaled(
+        void* attr, int x, int y, int palette, int priority, int scale, unsigned short rotation
+);
 extern RoundRow s_cup_round_table[];
 extern s16 s_cup_shuffle_speeds[];
 extern IdxPair s_cup_swap_first[];
 extern RestPos s_cup_home_positions[];
-extern void mg_set_shared_state(int c);
+extern void mg_set_shared_state(int state);
 extern void mg_submit_score(int self);
 extern void free_gfx_slots_by_id(int arg);
 struct CupShuffleOffset {
     s8 x, y;
 };
 extern CupShuffleOffset s_cup_shuffle_offsets[];
-void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
+void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority);
 void mg_draw_stock_counter(int count, int as_icons);
 void mg_draw_score_tally(void* a, int b, int c, int d);
 OamEntry s_cup_select_hud_sprite[3] = {
@@ -147,7 +149,9 @@ extern unsigned int load_compressed_file_at(int, void*);
 extern void* load_file(int);
 }
 int cup_fx_find_free(CupShuffleFx* fx, int kind, int x, int y);
-extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int sound_keep_looping_with_track_params(
+        int reg_id, int seq_arc_no, int index, int flags, int volume, int pitch, int pan, short fade_frames
+);
 void cup_fx_move_for_cup(CupShuffleFx* fx, int cup_no, int dx, int dy);
 int cup_fx_spawn(CupShuffleFx* fx, int kind, int x, int y, signed char cup_no);
 void cup_fx_draw_for_cup(CupShuffleFx* fx, int cup_no);

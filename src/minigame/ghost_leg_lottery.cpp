@@ -80,7 +80,7 @@ enum {
 #define AMIDA_BLEND_EV1 6
 #define AMIDA_BLEND_EV2 16
 #define AMIDA_PARAM_MASK 0xff
-#define AMIDA_PARAM_VARIANT2 2
+#define AMIDA_PARAM_PRESET_LINES 2
 #define AMIDA_SOUND_FADE_FRAMES 5
 #define AMIDA_PEN_SE_TRACK 4
 #define AMIDA_LANE0_X 0x20
@@ -184,8 +184,8 @@ enum {
 #define AMIDA_EXTRA_RUNG_SIDE_Y 0x5a
 
 extern "C" {
-extern void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
-extern void free_gfx_slots_by_id(int a);
+extern void mg_render_sprite_both(OamEntry* attr, int x, int y, int palette, int priority);
+extern void free_gfx_slots_by_id(int arg);
 extern u32 load_compressed_file_at(int fileID, void* target);
 extern void* load_file(int handle);
 extern void set_sub_bg2_offset(int a, int b);
@@ -227,7 +227,7 @@ extern s32 s_amida_lane_saved[];
 }
 extern void stop_minigame_sounds(int a);
 extern int screen_x_to_pan(int a);
-extern void play_bank2_with_track_params(int a0, int a1, int a2, int a3, int a4);
+extern void play_bank2_with_track_params(int index, int flags, int volume, int pitch, int pan);
 extern int
 sound_keep_looping_with_track_params(int handle, int a, int sfx, int b, int c, int d, int pan, short e);
 extern void amida_restore_bg_chars(void*);
@@ -263,9 +263,9 @@ int dScMgAmida_c::is_alt_variant()
     return (create_param & AMIDA_PARAM_MASK) == 1;
 }
 
-int dScMgAmida_c::is_variant2()
+int dScMgAmida_c::is_preset_lines()
 {
-    return ((create_param)&AMIDA_PARAM_MASK) == AMIDA_PARAM_VARIANT2;
+    return ((create_param)&AMIDA_PARAM_MASK) == AMIDA_PARAM_PRESET_LINES;
 }
 
 void dScMgAmida_c::init_sub_screen_bg()
@@ -297,7 +297,7 @@ void dScMgAmida_c::shuffle_goals(int count)
     u32 t;
     int u;
 
-    if (is_variant2()) {
+    if (is_preset_lines()) {
         switch (m_pattern_index) {
             case 0:
                 m_lane_result[0] = AMIDA_GOAL_MARIO;
@@ -507,7 +507,7 @@ void dScMgAmida_c::paint_square(int brush_x, int brush_y, int colour, int)
 
 void dScMgAmida_c::check_hurry_button()
 {
-    if (is_variant2() == 0)
+    if (is_preset_lines() == 0)
         return;
     if (m_hurry == 1)
         return;
@@ -540,7 +540,7 @@ void dScMgAmida_c::check_edge_boost()
     int touch_x;
     int touch_y;
 
-    if (is_variant2())
+    if (is_preset_lines())
         return;
 
     player_slot = g_active_player_slot;
@@ -848,16 +848,16 @@ void dScMgAmida_c::handle_pen()
     }
 }
 
-int dScMgAmida_c::probe_rung(LadderPoint p1, LadderPoint p2)
+int dScMgAmida_c::probe_rung(LadderPoint from, LadderPoint to)
 {
     int start_y, start_x;
     this->m_probe_hit = 0;
     this->m_probe_mode = 1;
-    start_y = p1.y;
-    start_x = p1.x;
+    start_y = from.y;
+    start_x = from.x;
     this->m_prev.x = start_x;
     this->m_prev.y = start_y;
-    mg_draw_line(p1.x, p1.y, p2.x, p2.y, this->m_line_color, 1);
+    mg_draw_line(from.x, from.y, to.x, to.y, this->m_line_color, 1);
     this->m_probe_mode = 0;
     return this->m_probe_hit;
 }
@@ -920,7 +920,7 @@ int dScMgAmida_c::step_walker(int walker, int dir)
         m_walker_cell[walker].y = grid_y - AMIDA_GRID_Y_OFFSET;
         return 1;
     } else {
-        int progress500, sound_position;
+        int progress_pitch, sound_position;
 
         if (*(m_ink_grid + grid_x * AMIDA_GRID_H + grid_y) < AMIDA_MARK_LANE)
             return 0;
@@ -930,10 +930,10 @@ int dScMgAmida_c::step_walker(int walker, int dir)
         m_walker_cell[walker].x = grid_x;
         m_walker_cell[walker].y = grid_y - AMIDA_GRID_Y_OFFSET;
 
-        progress500 = (m_walker_cell[walker].y + AMIDA_WALKER_START_Y) * AMIDA_PROGRESS_MAX
+        progress_pitch = (m_walker_cell[walker].y + AMIDA_WALKER_START_Y) * AMIDA_PROGRESS_MAX
                 / (m_line_end_y + AMIDA_WALKER_START_Y);
         sound_position = screen_x_to_pan(m_walker_cell[walker].x << 0xc);
-        play_bank2_with_track_params(NCS_SE_MGS_TURN1, AMIDA_SE_TRACK, 0, progress500, sound_position);
+        play_bank2_with_track_params(NCS_SE_MGS_TURN1, AMIDA_SE_TRACK, 0, progress_pitch, sound_position);
         return 1;
     }
 }
@@ -970,7 +970,7 @@ void dScMgAmida_c::step_walkers()
 
         {
             int ent = (int)scene_bytes + walker * 8;
-            s32 progress500;
+            s32 progress_pitch;
             s32* walker_y = &((dScMgAmida_c*)ent)->m_walker_cell[0].y;
             s32 y = *walker_y;
             s32 goal_y = m_line_end_y;
@@ -982,7 +982,7 @@ void dScMgAmida_c::step_walkers()
                     s32* walker_x;
                     s32 x;
 
-                    if (is_variant2() != 0) {
+                    if (is_preset_lines() != 0) {
                         u32 wanted_goal = m_lane_wants[walker];
                         walker_x = &((dScMgAmida_c*)(scene_bytes + walker * 8))->m_walker_cell[0].x;
                         x = *walker_x;
@@ -1052,7 +1052,7 @@ void dScMgAmida_c::step_walkers()
                     }
 
                     if (reached_goal == 1) {
-                        if (is_variant2() != 0) {
+                        if (is_preset_lines() != 0) {
                             if (m_round_failed == 0) {
                                 play_bank2_at_screen_x(NCS_SE_MGT_AMIDA_OK, *walker_x << 0xc);
                                 u32 wanted_goal = m_lane_wants[walker];
@@ -1132,7 +1132,7 @@ void dScMgAmida_c::step_walkers()
                         return;
                     }
 
-                    if (is_variant2() != 0) {
+                    if (is_preset_lines() != 0) {
                         stop_minigame_sounds(AMIDA_SOUND_FADE_FRAMES);
                         if (m_round_failed == 0) {
                             play_bank2_at_screen_x(NCS_SE_MGS_MIAIMISS, m_walker_cell[walker].x << 0xc);
@@ -1166,7 +1166,7 @@ void dScMgAmida_c::step_walkers()
                         step_walker(walker, AMIDA_DIR_RIGHT);
                     }
                 } else {
-                    progress500 = ((y + AMIDA_WALKER_START_Y) * AMIDA_PROGRESS_MAX)
+                    progress_pitch = ((y + AMIDA_WALKER_START_Y) * AMIDA_PROGRESS_MAX)
                             / (goal_y + AMIDA_WALKER_START_Y);
                     s32* walker_dir = &((dScMgAmida_c*)(scene_bytes + walker * 4))->m_walker_dir[0];
                     u32 direction = *walker_dir;
@@ -1189,7 +1189,7 @@ void dScMgAmida_c::step_walkers()
                                             NCS_SE_MGS_TURN2,
                                             AMIDA_SE_TRACK,
                                             0,
-                                            progress500,
+                                            progress_pitch,
                                             screen_x_to_pan(*walker_x << 0xc)
                                     );
                                 }
@@ -1228,7 +1228,7 @@ void dScMgAmida_c::step_walkers()
                                             NCS_SE_MGS_TURN2,
                                             AMIDA_SE_TRACK,
                                             0,
-                                            progress500,
+                                            progress_pitch,
                                             screen_x_to_pan(*walker_x << 0xc)
                                     );
                                 }
@@ -1257,7 +1257,7 @@ void dScMgAmida_c::step_walkers()
                                             NCS_SE_MGS_TURN2,
                                             AMIDA_SE_TRACK,
                                             0,
-                                            progress500,
+                                            progress_pitch,
                                             screen_x_to_pan(*walker_x << 0xc)
                                     );
                                 }
@@ -1286,7 +1286,7 @@ void dScMgAmida_c::step_walkers()
                                             NCS_SE_MGS_TURN2,
                                             AMIDA_SE_TRACK,
                                             0,
-                                            progress500,
+                                            progress_pitch,
                                             screen_x_to_pan(*walker_x << 0xc)
                                     );
                                 }
@@ -1315,7 +1315,7 @@ void dScMgAmida_c::step_walkers()
                                             NCS_SE_MGS_TURN2,
                                             AMIDA_SE_TRACK,
                                             0,
-                                            progress500,
+                                            progress_pitch,
                                             screen_x_to_pan(*walker_x << 0xc)
                                     );
                                 }
@@ -1354,7 +1354,7 @@ void dScMgAmida_c::step_walkers()
                                             NCS_SE_MGS_TURN2,
                                             AMIDA_SE_TRACK,
                                             0,
-                                            progress500,
+                                            progress_pitch,
                                             screen_x_to_pan(*walker_x << 0xc)
                                     );
                                 }
@@ -1403,7 +1403,7 @@ void dScMgAmida_c::init_walkers()
     u8 seen_before[AMIDA_NUM_LANES];
 
     this->m_hurry = 0;
-    if (this->is_variant2() != 0) {
+    if (this->is_preset_lines() != 0) {
         again = 1;
         for (i = 0; i < AMIDA_NUM_LANES; i++) {
             this->m_lane_perm[i] = i;
@@ -1508,14 +1508,14 @@ void dScMgAmida_c::init_walkers()
     }
 
     for (i = 0; i < AMIDA_NUM_LANES; i++) {
-        if (this->is_variant2() != 0) {
+        if (this->is_preset_lines() != 0) {
             this->m_walker_delay[i] = 0;
         } else {
             this->m_walker_delay[i]
                     = i * s_amida_patterns[this->m_pattern_index].walker_stagger * AMIDA_SECOND_FRAMES;
         }
         this->m_walker_cell[i].x = (this->m_lane_perm[i] << 6) + AMIDA_LANE0_X;
-        if (this->is_variant2() != 0) {
+        if (this->is_preset_lines() != 0) {
             this->m_walker_cell[i].y = -AMIDA_WALKER_START_Y_V2;
         } else {
             this->m_walker_cell[i].y = -AMIDA_WALKER_START_Y;
@@ -1544,7 +1544,7 @@ void dScMgAmida_c::setup_round()
     shuffle = 0;
 
     level = m_level;
-    if (is_variant2() != 0) {
+    if (is_preset_lines() != 0) {
         if (m_level >= AMIDA_V2_LAST_PATTERN) {
             level = AMIDA_V2_LAST_PATTERN;
             shuffle = 1;
@@ -1558,7 +1558,7 @@ void dScMgAmida_c::setup_round()
     }
     m_pattern_index = level;
 
-    if (is_variant2() != 0) {
+    if (is_preset_lines() != 0) {
         m_walker_count = AMIDA_NUM_LANES;
     } else {
         m_walker_count = s_amida_patterns[m_pattern_index].walker_count;
@@ -1628,7 +1628,7 @@ void dScMgAmida_c::setup_round()
         }
     }
 
-    if (is_variant2() != 0) {
+    if (is_preset_lines() != 0) {
         mg_draw_line(AMIDA_LANE0_X, -AMIDA_LANE_TOP_Y_V2, AMIDA_LANE0_X, m_line_end_y, m_line_color, 1);
         mg_draw_line(AMIDA_LANE1_X, -AMIDA_LANE_TOP_Y_V2, AMIDA_LANE1_X, m_line_end_y, m_line_color, 1);
         mg_draw_line(AMIDA_LANE2_X, -AMIDA_LANE_TOP_Y_V2, AMIDA_LANE2_X, m_line_end_y, m_line_color, 1);
@@ -1651,7 +1651,7 @@ void dScMgAmida_c::setup_round()
     }
 
     if (shuffle == 1) {
-        if (is_variant2() != 0) {
+        if (is_preset_lines() != 0) {
             int remaining = 3;
             do {
                 int idx = MG_RAND(AMIDA_NUM_RUNGS);
@@ -1687,7 +1687,7 @@ void dScMgAmida_c::setup_round()
 
     {
         int sel2;
-        if (is_variant2() != 0) {
+        if (is_preset_lines() != 0) {
             switch (m_pattern_index) {
                 case 0:
                 case 1:
@@ -1738,7 +1738,7 @@ void dScMgAmida_c::setup_round()
     }
 
     m_line_count++;
-    if (is_variant2() == 0) {
+    if (is_preset_lines() == 0) {
         int v = s_amida_patterns[m_pattern_index].extra_rungs;
         if (v != 0 && v == 1) {
             mg_draw_line(
@@ -1923,7 +1923,7 @@ s32 dScMgAmida_c::render()
     if (m_state == AMIDA_FINALE && m_end_delay_timer == 0) {
         g_main_screen_layers &= ~DISPLAY_LAYER_BG0;
         g_sub_screen_layers &= ~DISPLAY_LAYER_BG0;
-        if (is_variant2() == 0 && m_finished == 1) {
+        if (is_preset_lines() == 0 && m_finished == 1) {
             int i;
             for (i = 0; i < AMIDA_NUM_LANES; i++) {
                 if (m_lane_result[i] != 0) {
@@ -1962,7 +1962,7 @@ s32 dScMgAmida_c::render()
     } else {
         g_main_screen_layers |= DISPLAY_LAYER_BG0;
         g_sub_screen_layers |= DISPLAY_LAYER_BG0;
-        if (is_variant2() != 0) {
+        if (is_preset_lines() != 0) {
             render_board_alt();
         } else {
             render_board();
@@ -2002,7 +2002,7 @@ s32 dScMgAmida_c::behavior()
             check_edge_boost();
             check_hurry_button();
             handle_pen();
-            if (is_variant2() != 0) {
+            if (is_preset_lines() != 0) {
                 if (m_hurry == 1) {
                     m_scroll_accum += m_round_count * AMIDA_SPEED_STEP + AMIDA_HURRY_SPEED_BASE;
                 }
@@ -2014,7 +2014,7 @@ s32 dScMgAmida_c::behavior()
             accum = m_scroll_accum;
             m_scroll_accum &= AMIDA_ACCUM_MASK;
             steps = accum / 16;
-            if (is_variant2() == 0 || m_hurry != 0) {
+            if (is_preset_lines() == 0 || m_hurry != 0) {
                 if (m_round_timer > 0) {
                     m_round_timer -= 1;
                     if (m_round_timer == 0) {
@@ -2056,7 +2056,7 @@ s32 dScMgAmida_c::behavior()
             break;
         case AMIDA_RESULT_WAIT:
             m_edge_boost = 0;
-            if (is_variant2() != 0) {
+            if (is_preset_lines() != 0) {
                 if (m_result_wait_timer > 0)
                     m_result_wait_timer -= 1;
             } else {
@@ -2087,7 +2087,7 @@ s32 dScMgAmida_c::behavior()
             }
             if (touched != 0)
                 m_end_delay_timer = 0;
-            if (is_variant2() != 0)
+            if (is_preset_lines() != 0)
                 break;
             if (m_finished != 1)
                 break;
@@ -2179,7 +2179,7 @@ s32 dScMgAmida_c::init_resources()
     m_stroke_grid = (u8*)Memory::allocate(AMIDA_GRID_BYTES);
     m_ink_grid = (u8*)Memory::allocate(AMIDA_GRID_BYTES);
 
-    if (is_variant2() != 0) {
+    if (is_preset_lines() != 0) {
         m_line_end_y = AMIDA_LINE_END_Y_V2;
         m_line_color = AMIDA_INK_COLOR;
     } else {
@@ -2227,7 +2227,7 @@ s32 dScMgAmida_c::init_resources()
     G2_SetBG3Offset(0, 0);
     G2_SetBG3Priority(AMIDA_BG_PRIORITY_BACK);
 
-    if (is_variant2() != 0) {
+    if (is_preset_lines() != 0) {
         load_compressed_file_at(ASSET_D_2D_MG_BG_AMIDA_FACE_UP_NCG_BIN, G2_GetBG3CharPtr());
         file = load_file(ASSET_D_2D_MG_BG_AMIDA_FACE_UP_NCL_BIN);
         DC_FlushRange(file, AMIDA_BG_PALETTE_BYTES);
@@ -2256,7 +2256,7 @@ s32 dScMgAmida_c::init_resources()
     G2S_SetBG3Offset(0, 0);
     G2S_SetBG3Priority(AMIDA_BG_PRIORITY_BACK);
 
-    if (is_variant2() != 0) {
+    if (is_preset_lines() != 0) {
         load_compressed_file_at(ASSET_D_2D_MG_BG_AMIDA_FACE_DOWN_NCG_BIN, G2S_GetBG3CharPtr());
         file = load_file(ASSET_D_2D_MG_BG_AMIDA_FACE_DOWN_NCL_BIN);
         GXS_LoadBGPltt(file, AMIDA_BG_PALETTE_OFFSET, AMIDA_BG_PALETTE_BYTES);
@@ -2277,7 +2277,7 @@ s32 dScMgAmida_c::init_resources()
         g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     }
 
-    if (is_variant2() != 0) {
+    if (is_preset_lines() != 0) {
         if (get_owner_language() == OWNER_LANGUAGE_SPANISH) {
             load_compressed_file_at(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2_GetOBJCharPtr());
             load_compressed_file_at(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2S_GetOBJCharPtr());

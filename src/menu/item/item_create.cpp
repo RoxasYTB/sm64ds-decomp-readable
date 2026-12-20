@@ -10,7 +10,7 @@ MenuItem* MenuItem::create(int id, MenuItemLayout* layout, MenuHitBox* hit_box)
     MenuItem* item = (MenuItem*)menu_mem_alloc(0, sizeof(MenuItem));
     item->state = MenuMenuState::create(1);
     item->id = id;
-    item->half02 = 0;
+    item->unread_02 = 0;
     item->layout = layout;
     item->hit_box = hit_box;
     item->pos_y = 0;

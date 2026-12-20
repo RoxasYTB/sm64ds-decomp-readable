@@ -1565,7 +1565,7 @@ s_player_vs_player_knockback kind:data(any) addr:0x020ff29c
 s_scale_anim_targets kind:data(any) addr:0x020ff2c0
 g_player_tex_seq_files kind:data(any) addr:0x020ff2f0
 g_player_anim_files kind:data(any) addr:0x020ff480
-g_player_anim_files_part2 kind:data(any) addr:0x020ff790
+g_player_char_anim_files kind:data(any) addr:0x020ff790
 g_player_anim_files_part3 kind:data(any) addr:0x02100000 ambiguous
 s_egg_model_files kind:data(any) addr:0x021000a0
 s_egg_wobble_directions kind:data(any) addr:0x021000a8

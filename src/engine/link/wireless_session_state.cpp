@@ -57,7 +57,7 @@ extern void link_raise_handshake_flag(void);
 extern void link_request_download_play_stop(void);
 extern void link_release_download_play_wait(void);
 extern int link_is_host(void);
-extern int link_is_player_present(int i);
+extern int link_is_player_present(int index);
 extern int link_get_posted_player_count(void);
 extern s32 link_get_signal_level(void);
 extern void session_end_on_error(void);

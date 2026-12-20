@@ -10,8 +10,8 @@ A placeholder is a name that says where a value sits instead of what it is:
 
   offset      an offset spelled in the name: unk_1c, m_unk3cc, word_d0, byte_b9, half34,
               m_particle_handle_3c_8, is_unk42_c_set, param08_mode_is2, v40, b9, f1c, slot_14,
-              slot4; pad_12, reserved_14, unused, dummy when
-              code reads them as members (padding nobody reads is padding)
+              slot4; pad_12, reserved_14, unused, unread, dummy when
+              code reads them as members (padding nobody reads, or that only receives a value, is padding)
               b9, w1, nib1 when code reads them as members
   address     a RAM address spelled in the name: Absorb0204405C, S0209Ee90
   register    a register or a stack slot: r6, sp_10, var_2c, lr, ip (outside asm bodies)
@@ -84,7 +84,7 @@ GENERIC = re.compile(r"^(?:[msg]_)?(?:tmp|temp|foo|bar|baz|thing|stuff|misc|some
 HELPER = re.compile(r"^(?:helper|helper_?[0-9]+|[a-z0-9_]*_helper[0-9]*|sub_[0-9a-f]*[0-9][0-9a-f]*|"
                     r"func[0-9]+|fn[0-9]+|impl[0-9]*|routine[0-9]*|do_(?:it|stuff|thing|work)[0-9]*|"
                     r"[a-z0-9_]*_part[0-9]+|[a-z0-9_]*_step[0-9]+|inline_fn|inline_func|"
-                    r"(?:set|clear|clr|get|is|has|test|check)_(?:flag|bit|mode|state)_?[0-9a-f]+)$")
+                    r"(?:set|clear|clr|get|is|has|test|check)_(?:flag|bit|mode|state)_?(?=[0-9a-f]*[0-9])[0-9a-f]+)$")
 ADDRESS = re.compile(r"^.*(?:^|[A-Za-z_])0[12][0-9A-Fa-f]{6}(?:[^0-9A-Fa-f].*)?$")
 NUMBERED = re.compile(r"^(?:[A-Z][A-Z0-9]*_)*(?:KIND|TYPE|MODE|STATE|FLAG|CASE|PHASE|STEP|VARIANT|"
                       r"BIT)_?[0-9]+$|^(?:.*_)?(?:bit|flag)_?(?:0x_?)?[0-9a-f]*_?x?(?=[0-9a-f]*[0-9])[0-9a-f]{2,8}$|"
@@ -139,6 +139,20 @@ def declared_types(texts):
     return out
 
 
+def stored(toks, i):
+    """A member that only receives a value (x->pad = 0;) is not read."""
+    nxt = [t[1] for t in toks[i + 1:i + 3]]
+    if len(nxt) == 2 and nxt[0] == "=" and nxt[1] != "=":
+        return True
+    if not nxt or nxt[0] != ";":
+        return False
+    back = [t[1] for t in toks[max(0, i - 6):i]]
+    if "=" not in back:
+        return False
+    j = len(back) - 1 - back[::-1].index("=")
+    return j > 0 and classify(back[j - 1]) in ("pad", "short")
+
+
 def scan():
     romwords = rom_strings(REPO)
     texts = {}
@@ -150,9 +164,8 @@ def scan():
     read = collections.defaultdict(collections.Counter)
     for rel, text in texts.items():
         prev = None
-        for kind, tok, in_asm, _ in tokens(text):
-            if kind == "other" and tok in " \t\r\f\v":
-                continue
+        toks = [t for t in tokens(text) if not (t[0] == "other" and t[1] in " \t\r\f\v")]
+        for i, (kind, tok, in_asm, _) in enumerate(toks):
             if kind == "id" and not in_asm and tok not in romwords:
                 cls = classify(tok)
                 if cls == "register" and rel in REGISTER_FILES:
@@ -161,7 +174,7 @@ def scan():
                     cls = None
                 if cls:
                     uses[tok][rel] += 1
-                    if cls in ("pad", "short") and prev in (".", ">"):
+                    if cls in ("pad", "short") and prev in (".", ">") and not stored(toks, i):
                         read[tok][rel] += 1
             if kind != "nl":
                 prev = tok

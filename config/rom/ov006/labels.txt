@@ -342,7 +342,7 @@ _ZN12dScMgAmida_cD1Ev kind:function(arm,size=0xa0) addr:0x020d1018
 _ZN12dScMgAmida_cD0Ev kind:function(arm,size=0xb4) addr:0x020d10b8
 _ZN16DScMgAmidaCPieceD1Ev kind:function(arm,size=0x4) addr:0x020d116c
 _ZN12dScMgAmida_c14is_alt_variantEv kind:function(arm,size=0x18) addr:0x020d1170
-_ZN12dScMgAmida_c11is_variant2Ev kind:function(arm,size=0x18) addr:0x020d1188
+_ZN12dScMgAmida_c15is_preset_linesEv kind:function(arm,size=0x18) addr:0x020d1188
 _ZN12dScMgAmida_c18init_sub_screen_bgEv kind:function(arm,size=0x8c) addr:0x020d11a0
 _ZN12dScMgAmida_c13shuffle_goalsEi kind:function(arm,size=0x224) addr:0x020d122c
 _ZN12dScMgAmida_c12clear_strokeEv kind:function(arm,size=0x70) addr:0x020d1450
@@ -2744,8 +2744,8 @@ s_hana_wiggler_target_sprite2 kind:data(any) addr:0x021375a8
 s_hana_wiggler_target_sprite1 kind:data(any) addr:0x021375b0
 s_hana_wiggler_target_sprite0 kind:data(any) addr:0x021375b8
 s_hana_wiggler_target_sprites kind:data(any) addr:0x021375c0
-s_hana_background_part_b1 kind:data(any) addr:0x021375cc
-s_hana_background_part_b0 kind:data(any) addr:0x021375d4
+s_wiggler_sprite6_oam kind:data(any) addr:0x021375cc
+s_wiggler_sprite5_oam kind:data(any) addr:0x021375d4
 s_hana_background_parts_b kind:data(any) addr:0x021375dc
 s_pachinko_flyer_sprite1 kind:data(any) addr:0x021375e4
 s_pachinko_flyer_sprite1_tail kind:data(any) addr:0x021375e8 ambiguous

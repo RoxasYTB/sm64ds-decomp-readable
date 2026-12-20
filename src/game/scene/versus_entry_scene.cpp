@@ -513,7 +513,7 @@ extern dScEntry_c::StepProc s_enter_control_settings_step;
 extern dScEntry_c::StepProc s_update_player_sync_step;
 extern dScEntry_c::StepProc s_enter_course_select_step;
 extern dScEntry_c::StepProc s_update_rematch_prompt_step;
-extern dScEntry_c::StepProc s_render_waiting_text_step2;
+extern dScEntry_c::StepProc s_render_sync_waiting_text_step;
 extern dScEntry_c::StepProc s_render_win_counts_step;
 extern dScEntry_c::StepProc s_render_control_settings_step;
 extern dScEntry_c::StepProc s_enter_quit_confirm_step;
@@ -538,7 +538,7 @@ extern dScEntry_c::StepProc s_enter_rematch_sync_step;
 extern dScEntry_c::StepProc s_render_results_step;
 extern dScEntry_c::StepProc s_enter_sound_settings_step;
 extern dScEntry_c::StepProc s_enter_player_sync_step;
-extern dScEntry_c::StepProc s_render_win_counts_step2;
+extern dScEntry_c::StepProc s_render_rematch_win_counts_step;
 extern dScEntry_c::StepProc s_update_course_select_step;
 extern dScEntry_c::StepProc s_enter_quit_message_step;
 extern dScEntry_c::StepProc s_enter_match_loading_step;
@@ -582,7 +582,7 @@ dScEntry_c::VsStepSet s_entry_session_start_steps
         = { s_enter_session_start_step, s_update_session_start_step, s_render_waiting_text_step };
 dScEntry_c::VsStepSet s_entry_solo_start_steps = { s_enter_solo_start_step, s_update_solo_start_step, 0 };
 dScEntry_c::VsStepSet s_entry_player_sync_steps
-        = { s_enter_player_sync_step, s_update_player_sync_step, s_render_waiting_text_step2 };
+        = { s_enter_player_sync_step, s_update_player_sync_step, s_render_sync_waiting_text_step };
 dScEntry_c::VsStepSet entry_player_select_intro_steps
         = { s_enter_player_select_intro_step, s_update_player_select_intro_step, 0 };
 dScEntry_c::VsStepSet entry_course_select_steps
@@ -593,7 +593,7 @@ dScEntry_c::VsStepSet s_entry_arm_link_handshake_steps = { 0, s_arm_link_handsha
 dScEntry_c::VsStepSet s_entry_results_steps
         = { s_enter_results_step, s_update_results_step, s_render_results_step };
 dScEntry_c::VsStepSet s_entry_rematch_prompt_steps
-        = { s_enter_rematch_prompt_step, s_update_rematch_prompt_step, s_render_win_counts_step2 };
+        = { s_enter_rematch_prompt_step, s_update_rematch_prompt_step, s_render_rematch_win_counts_step };
 dScEntry_c::VsStepSet s_entry_rematch_sync_steps
         = { s_enter_rematch_sync_step, s_update_rematch_sync_step, s_render_win_counts_step };
 dScEntry_c::VsStepSet s_entry_quit_confirm_steps = { s_enter_quit_confirm_step, s_update_quit_confirm_step, 0 };

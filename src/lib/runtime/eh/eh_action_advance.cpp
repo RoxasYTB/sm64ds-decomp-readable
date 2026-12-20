@@ -4,7 +4,7 @@
 namespace std {
 void terminate();
 }
-extern void EH_FindActionTable(int x, EhActionIterator* b);
+extern void EH_FindActionTable(int pc, EhActionIterator* info);
 extern u8* ReadUnsignedVarInt(u8* p, int* out);
 extern "C" u8* read_sleb128(u8* p, int* out);
 

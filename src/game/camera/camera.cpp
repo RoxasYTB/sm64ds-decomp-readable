@@ -39,7 +39,7 @@
 #define CAM_PITCH_LIMIT         DEG(89.296875)
 #define CAM_DIST_MIN_STEP       0x100
 #define CAM_STICK_TURN_SCALE    0x200
-#define CAM_STICK_STEP_MODE2    0x240
+#define CAM_STICK_TURN_SCALE_DUAL_HAND    0x240
 #define CAM_FX_ROUND            0x800
 #define CAM_NUM_STAR_MARKERS    12
 #define CAM_STAR_MARKER_RANGE_SQ 0x40000000LL
@@ -212,10 +212,10 @@ extern void MTX_Concat43(const Mat4x3* a, const Mat4x3* b, Mat4x3* output);
 extern void MTX_Identity43_(Mat4x3* matrix);
 }
 
-typedef struct Entry3 {
-    int a, b, c;
-} Entry3;
-extern Entry3 s_fixed_camera_limits[];
+typedef struct FixedCameraLimit {
+    int max_dist, max_dist_alt, follow_ratio;
+} FixedCameraLimit;
+extern FixedCameraLimit s_fixed_camera_limits[];
 
 #define CAM_DIST_UNLIMITED 0x07ffffff
 #define CAM_DIST_NONE ((s32)0xf8000000)
@@ -1168,7 +1168,7 @@ void dCamera_c::set_look_target_state(unsigned char player_id, FxVec3* target)
 
 void dCamera_c::go_behind_player(unsigned int j)
 {
-    int slot4, slot8, slotc;
+    int mode, view, framed;
 
     if (j != g_local_player_id)
         return;
@@ -1179,12 +1179,12 @@ void dCamera_c::go_behind_player(unsigned int j)
     set_mode(CAM_MODE_BEHIND_PLAYER);
     m_flags |= CAM_FLAG_SNAP_POS;
 
-    slot4 = (int)m_mode;
-    slotc = 0;
-    choose_area_mode(&m_target_player->m_pos, &slot8, &slot4, &slotc);
-    if (slot4 == (int)&s_camera_mode_fixed)
+    mode = (int)m_mode;
+    framed = 0;
+    choose_area_mode(&m_target_player->m_pos, &view, &mode, &framed);
+    if (mode == (int)&s_camera_mode_fixed)
         return;
-    if (slot4 == (int)&s_camera_mode_parallel_tracking)
+    if (mode == (int)&s_camera_mode_parallel_tracking)
         return;
     change_state(&s_camera_behind_player_state);
 }
@@ -1782,7 +1782,8 @@ extern int normalize_vec3_if_non_zero(FxVec3* v);
 extern long long vec3_distance_squared(int* a, int* b);
 }
 
-extern void evaluate_cubic_spline(FxVec3* output, s32 t, FxVec3* p0, FxVec3* p1, FxVec3* p2, FxVec3* p3);
+extern void
+evaluate_cubic_spline(FxVec3* output, s32 t, FxVec3* point0, FxVec3* point1, FxVec3* point2, FxVec3* point3);
 
 extern void start_cannon_view_wipe(void);
 extern int sound_play_if_not_active(int handle, int bank, int id, short arg);
@@ -1989,7 +1990,7 @@ void dCamera_c::update_fixed_camera(CamViewObj* obj, int floorY)
     FxVec3 v3;
     FxVec3 v4;
     int idx;
-    Entry3* e;
+    FixedCameraLimit* e;
     int len;
     int limit;
     int scale;
@@ -2020,7 +2021,7 @@ void dCamera_c::update_fixed_camera(CamViewObj* obj, int floorY)
         v1.y = dy;
         v1.z = dz;
     }
-    c = e->c;
+    c = e->follow_ratio;
     v2.y = sum;
     v2.x = view_pos.x + FX_MUL(v1.x, c);
     v2.z = view_pos.z + FX_MUL(v1.z, c);
@@ -2034,9 +2035,9 @@ void dCamera_c::update_fixed_camera(CamViewObj* obj, int floorY)
     v1 = v3;
     len = VEC_Mag(&v1);
 
-    limit = e->a;
+    limit = e->max_dist;
     if (m_flags & CAM_FLAG_FIXED_LIMIT_BITS)
-        limit = e->b;
+        limit = e->max_dist_alt;
 
     if (len > limit) {
         scale = FX_Div(limit, len);
@@ -2404,12 +2405,12 @@ s32 dCamera_c::update_default_camera()
     s32 max_rise;
     struct FxVec3 target_move;
     struct FxVec3 offset;
-    s32 r7;
-    s32 r6;
+    s32 move_dist;
+    s32 area_result;
     s32 sb;
-    s32 r4;
+    s32 goal_dist;
     s16 sba;
-    s32 r5;
+    s32 pos_dist;
     s32 fp;
     u32 goal_y;
     struct CamMode* m;
@@ -2424,7 +2425,7 @@ s32 dCamera_c::update_default_camera()
         mode = (m_flags & CAM_FLAG_HOLD_MODE) ? &s_camera_mode_hold : m_mode;
         vec3_sub(&target_move, &m_target_player->m_pos, &m_target_pos);
         m_target_pos = m_target_player->m_pos;
-        r7 = vec3_horz_len(&target_move);
+        move_dist = vec3_horz_len(&target_move);
         view = 0;
         framing = 0;
         if (m_focus_actor != 0) {
@@ -2433,40 +2434,40 @@ s32 dCamera_c::update_default_camera()
             m_look_target_pos = m_focus_actor->m_pos;
             m_focus_dist = CAM_FRAMING_DIST;
         }
-        r6 = choose_area_mode(&m_target_pos, (int*)&view, (int*)&mode, &framing);
-        r4 = 0;
+        area_result = choose_area_mode(&m_target_pos, (int*)&view, (int*)&mode, &framing);
+        goal_dist = 0;
         if (framing != 0) {
-            r4 = FX32_ONE;
+            goal_dist = FX32_ONE;
             VEC_Subtract(&m_look_target_pos, &m_target_pos, &m_look_target_pos);
         }
-        approach_asymptotic_min_step(&m_focus_blend, r4, 0x100, 0x80, 0x10);
+        approach_asymptotic_min_step(&m_focus_blend, goal_dist, 0x100, 0x80, 0x10);
 
         fp = mode->flags;
-        r4 = mode->min_dist;
-        r5 = mode->pos_dist;
+        goal_dist = mode->min_dist;
+        pos_dist = mode->pos_dist;
         if ((fp & 1) == 0 && (m_flags & CAM_FLAG_ZOOMED_OUT) != 0) {
-            r4 = FX_MUL(r4, CAM_FAR_SCALE);
-            r5 = FX_MUL(r5, CAM_FAR_SCALE);
+            goal_dist = FX_MUL(goal_dist, CAM_FAR_SCALE);
+            pos_dist = FX_MUL(pos_dist, CAM_FAR_SCALE);
         }
         if (check_mode() && (fp & CAMMODE_FLAG_STAR_ZOOM) != 0 && is_target_near_star_marker() != 0) {
-            r4 = FX_MUL(r4, CAM_STAR_ZOOM_SCALE);
-            r5 = FX_MUL(r5, CAM_STAR_ZOOM_SCALE);
+            goal_dist = FX_MUL(goal_dist, CAM_STAR_ZOOM_SCALE);
+            pos_dist = FX_MUL(pos_dist, CAM_STAR_ZOOM_SCALE);
         }
         if (m_flags & CAMERA_FLAG_MEGA) {
-            r4 = FX_MUL(r4, CAM_FAR_SCALE);
-            r5 = FX_MUL(r5, CAM_FAR_SCALE);
+            goal_dist = FX_MUL(goal_dist, CAM_FAR_SCALE);
+            pos_dist = FX_MUL(pos_dist, CAM_FAR_SCALE);
         }
 
-        t0 = m_focus_dist - r4;
-        fp = scale_dist_by_fov(r4 + FX_MUL(t0, m_focus_blend));
+        t0 = m_focus_dist - goal_dist;
+        fp = scale_dist_by_fov(goal_dist + FX_MUL(t0, m_focus_blend));
         if (framing != 0) {
-            r4 = fp;
+            goal_dist = fp;
         } else {
-            if (r5 < 0)
-                r5 = -r5;
-            r4 = scale_dist_by_fov(r5);
+            if (pos_dist < 0)
+                pos_dist = -pos_dist;
+            goal_dist = scale_dist_by_fov(pos_dist);
         }
-        look_at_ground_y = update_follow_look_at(&m_target_pos, r6, (char*)mode, r7);
+        look_at_ground_y = update_follow_look_at(&m_target_pos, area_result, (char*)mode, move_dist);
         turn_input
                 = g_controller_inputs[g_active_player_slot].pressed & (CAM_BUTTON_BEHIND | CAM_BUTTON_TURN);
         if (m_focus_actor != 0) {
@@ -2475,12 +2476,12 @@ s32 dCamera_c::update_default_camera()
             mode8_directions_camera(view);
             turn_input = 0;
         } else if (mode == &s_camera_mode_fixed) {
-            update_fixed_camera(view, r6);
+            update_fixed_camera(view, area_result);
         } else if ((m_flags & CAM_FLAG_KEEP_AREA) == 0) {
             if (mode == &s_camera_mode_spiral_stairs) {
-                update_spiral_stairs_camera(view, r6);
+                update_spiral_stairs_camera(view, area_result);
             } else if (mode == &s_camera_mode_parallel_tracking) {
-                update_parallel_tracking_camera(view, r6);
+                update_parallel_tracking_camera(view, area_result);
             } else {
                 m_flags |= CAM_FLAG_USER_TURN;
                 near_dist = scale_dist_by_fov(mode->near_dist);
@@ -2569,7 +2570,7 @@ s32 dCamera_c::update_default_camera()
                         }
 
                         if (turn_input != 0 || m_recentering != 0 || m_turning_to_target != 0
-                            || r7 <= near_dist || (sb = dist) < fp || sb <= far_dist) {
+                            || move_dist <= near_dist || (sb = dist) < fp || sb <= far_dist) {
                             sb = m_angle_y;
                             m_angle_y = vec3_horz_angle(&lookAt, &pos);
                             if (turn_input != 0 || m_recentering != 0) {
@@ -2603,7 +2604,7 @@ s32 dCamera_c::update_default_camera()
                             } else {
                                 m = mode;
                                 if (m == &s_camera_mode_radial || m == &s_camera_mode_radial_far) {
-                                    update_radial_camera(view, r7);
+                                    update_radial_camera(view, move_dist);
                                 } else if (framing == 0) {
                                     if (m == &s_camera_mode_slide)
                                         t0 = m_target_player->m_prev_angle.y;
@@ -2616,15 +2617,15 @@ s32 dCamera_c::update_default_camera()
                                         approach_angle(&m_angle_y, t0, 0x14, DEG(8.4375), 0x28);
                                     } else if (m->flags & CAMMODE_FLAG_KEEP_YAW) {
                                         m_angle_y = sb;
-                                    } else if (r7 <= near_dist) {
+                                    } else if (move_dist <= near_dist) {
                                         approach_angle(&m_angle_y, t0, 0x14, DEG(0.55), 0x28);
                                     }
                                 }
                             }
 
                             prev_dist = dist;
-                            if (dist > r4) {
-                                if (r7 != 0 && mode == s_camera_modes) {
+                            if (dist > goal_dist) {
+                                if (move_dist != 0 && mode == s_camera_modes) {
                                     sb = CoreLib::atan2(target_move.y, vec3_horz_len(&target_move));
                                     if (sb < -CAM_PITCH_LIMIT)
                                         sb = -CAM_PITCH_LIMIT;
@@ -2639,20 +2640,28 @@ s32 dCamera_c::update_default_camera()
                                     offset.z = FX_MUL(offset.z, t0);
                                 }
                                 approach_asymptotic_min_step(
-                                        &dist, r4, FX32_CONST(0.25), r7 + FX32_CONST(32), CAM_DIST_MIN_STEP
+                                        &dist,
+                                        goal_dist,
+                                        FX32_CONST(0.25),
+                                        move_dist + FX32_CONST(32),
+                                        CAM_DIST_MIN_STEP
                                 );
                                 vec3_mul_scalar_in_place(&offset, FX_Div(dist, prev_dist));
                             } else if (dist < fp) {
                                 approach_asymptotic_min_step(
-                                        &dist, fp, FX32_CONST(0.25), r7 + FX32_CONST(32), CAM_DIST_MIN_STEP
+                                        &dist,
+                                        fp,
+                                        FX32_CONST(0.25),
+                                        move_dist + FX32_CONST(32),
+                                        CAM_DIST_MIN_STEP
                                 );
                                 {
                                     s64 distance_sq = dist;
                                     distance_sq *= dist;
                                     distance_sq -= (s64)offset.y * offset.y;
-                                    r7 = CoreLib::sqrt(distance_sq);
+                                    move_dist = CoreLib::sqrt(distance_sq);
                                 }
-                                t0 = FX_Div(r7, vec3_horz_len(&offset));
+                                t0 = FX_Div(move_dist, vec3_horz_len(&offset));
                                 offset.x = FX_MUL(offset.x, t0);
                                 offset.z = FX_MUL(offset.z, t0);
                                 m_input_yaw_lag -= m_angle_y - sb;
@@ -2664,9 +2673,13 @@ s32 dCamera_c::update_default_camera()
                             offset.x = 0;
                             vec3_rotate_y_and_translate(&pos, &lookAt, m_angle_y, &offset);
                         } else {
-                            if (sb > r4) {
+                            if (sb > goal_dist) {
                                 approach_asymptotic_min_step(
-                                        &dist, r4, FX32_CONST(0.25), r7 + FX32_CONST(32), CAM_DIST_MIN_STEP
+                                        &dist,
+                                        goal_dist,
+                                        FX32_CONST(0.25),
+                                        move_dist + FX32_CONST(32),
+                                        CAM_DIST_MIN_STEP
                                 );
                                 vec3_mul_scalar_in_place(&offset, FX_Div(dist, sb));
                                 move_camera_position(this, offset);
@@ -2704,11 +2717,11 @@ s32 dCamera_c::update_default_camera()
                             goal_y = sb + FX32_CONST(100);
                         } else {
                             goal_y = sb;
-                            if (sb < r6)
-                                goal_y = r6;
+                            if (sb < area_result)
+                                goal_y = area_result;
                             goal_y = goal_y
                                     + scale_height_by_fov(
-                                             (r6 - look_at_ground_y)
+                                             (area_result - look_at_ground_y)
                                              + ((m_flags & CAM_FLAG_ZOOMED_OUT) ? FX32_CONST(488)
                                                                                 : FX32_CONST(312))
                                     );
@@ -2724,10 +2737,10 @@ s32 dCamera_c::update_default_camera()
                                 t0 = 0xa49;
                             else
                                 t0 = min_rise;
-                            r6 = FX_MUL(dist, t0);
+                            area_result = FX_MUL(dist, t0);
                             t0 = FX_MUL(dist, max_rise);
-                            if (offset.y < r6)
-                                goal_y = lookAt.y + r6;
+                            if (offset.y < area_result)
+                                goal_y = lookAt.y + area_result;
                             else if (offset.y > t0)
                                 goal_y = lookAt.y + t0;
                             if (g_current_sublevel == SUBLEVEL_KOOPA2_BOSS) {
@@ -3003,8 +3016,9 @@ int dCamera_c::inside_cannon_state_main()
     this->update_input_scale();
 
     if (g_controller_inputs[g_active_player_slot].mag != 0) {
-        step = (g_controller_inputs[g_active_player_slot].mode == 2) ? CAM_STICK_STEP_MODE2
-                                                                     : CAM_STICK_TURN_SCALE;
+        step = (g_controller_inputs[g_active_player_slot].mode == CONTROLLER_MODE_DUAL_HAND)
+                ? CAM_STICK_TURN_SCALE_DUAL_HAND
+                : CAM_STICK_TURN_SCALE;
         prev_target_yaw = this->m_target_angle_y;
         {
             int a = this->get_scaled_input_x();

@@ -111,7 +111,7 @@ extern "C" {
 extern void OS_GetOwnerInfo(unsigned char* dst);
 }
 
-extern "C" void link_init(void* a, const void* b);
+extern "C" void link_init(void* parentParam, const void* game_registry);
 extern "C" int link_get_present_player_count(void);
 
 #define OWNER_INFO_SIZE    0x50

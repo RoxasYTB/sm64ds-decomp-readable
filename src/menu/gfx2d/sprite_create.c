@@ -35,8 +35,8 @@ MenuSprite* sprite_create(int count)
         sprite->rot_x = sprite->rot_y;
 
         {
-            VecFx32 z3b = { 0, 0, 0 };
-            sprite->pos_offset = z3b;
+            VecFx32 zero_offset = { 0, 0, 0 };
+            sprite->pos_offset = zero_offset;
         }
     }
 

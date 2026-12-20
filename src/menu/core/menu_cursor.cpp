@@ -419,13 +419,13 @@ void cursor_update_state(void)
     }
 
     {
-        int state1_value = g_menu_work->states[STATES_SCREEN]->current_state;
+        int screen_state = g_menu_work->states[STATES_SCREEN]->current_state;
 
-        switch (state1_value) {
+        switch (screen_state) {
             case SCREEN_TITLE: {
                 MenuMenuState* s2 = g_menu_work->states[STATES_STEP];
-                int state2_value = s2->current_state;
-                switch (state2_value) {
+                int step_state = s2->current_state;
+                switch (step_state) {
                     case TITLE_IDLE:
                         if (s2->requested_state == -1)
                             s_cursor->state->requested_state = cursor_next_state();
@@ -454,8 +454,8 @@ void cursor_update_state(void)
             case SCREEN_FILE_SELECT: {
                 MenuMenuState* s2 = g_menu_work->states[STATES_STEP];
                 if (s2->state_ticks == 0) {
-                    int state3_value = s2->current_state;
-                    switch (state3_value) {
+                    int file_step_state = s2->current_state;
+                    switch (file_step_state) {
                         case FILE_ACTION_BUTTONS: {
                             MenuMenuState* p = s_cursor->state;
                             int cur = p->current_state;
@@ -533,12 +533,12 @@ void cursor_update_state(void)
 void cursor_update_parked(void)
 {
     MenuWork* g = g_menu_work;
-    int state1_value = g->states[STATES_SCREEN]->current_state;
+    int screen_state = g->states[STATES_SCREEN]->current_state;
 
-    switch (state1_value) {
+    switch (screen_state) {
         case SCREEN_TITLE: {
-            int state2_value = g->states[STATES_STEP]->current_state;
-            switch (state2_value) {
+            int step_state = g->states[STATES_STEP]->current_state;
+            switch (step_state) {
                 case TITLE_IDLE: {
                     int accept = 0;
                     int pressed = 0;
@@ -548,8 +548,8 @@ void cursor_update_parked(void)
                             pressed = 1;
                     }
                     if (pressed) {
-                        MenuPad* p2 = g_menu_work->pad;
-                        if ((p2->keys & PAD_BUTTON_B) == 0)
+                        MenuPad* pad = g_menu_work->pad;
+                        if ((pad->keys & PAD_BUTTON_B) == 0)
                             accept = 1;
                     }
                     if (accept == 0)
@@ -574,8 +574,8 @@ void cursor_update_parked(void)
                     pressed = 1;
             }
             if (pressed) {
-                MenuPad* p2 = g_menu_work->pad;
-                if ((p2->keys & PAD_BUTTON_B) == 0)
+                MenuPad* pad = g_menu_work->pad;
+                if ((pad->keys & PAD_BUTTON_B) == 0)
                     accept = 1;
             }
             if (accept == 0)

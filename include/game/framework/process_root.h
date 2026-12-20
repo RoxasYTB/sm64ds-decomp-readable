@@ -107,8 +107,8 @@ struct fBase_c {
     virtual int before_render();
     virtual void after_render(u32 vf_success);
     virtual void on_pending_destroy();
-    virtual int create_fitted_heap(u32 a, u32 b);
-    virtual int create_sized_heap(u32 a, u32 b);
+    virtual int create_fitted_heap(u32 size, u32 parent_heap);
+    virtual int create_sized_heap(u32 size, u32 parent_heap);
     virtual bool on_heap_created();
     virtual ~fBase_c();
 

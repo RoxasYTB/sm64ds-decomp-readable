@@ -927,7 +927,7 @@ struct daPly_c : dActor_c {
     void play_mamma_mia_sound();
     void register_egg_coin_count(const u32 count, const bool b2, const bool b3);
     void set_anim(const u32, const int, const fx32, const u16);
-    void set_new_hat_character(const u32 p1, const u32 p2, const bool p3);
+    void set_new_hat_character(const u32 character, const u32 keep_mouth_obj, const bool silent);
     void set_real_character(const u32 chr_);
     void turn_off_toon_shading(const u32 j);
 

@@ -11,7 +11,7 @@ extern void vec3_f_get_dist_and_angle(
         const FxVec3* from, const FxVec3* to, int* out_dist, short* out_vert_ang, short* out_horz_ang
 );
 extern void vec3_f_set_dist_and_angle(FxVec3* res, const FxVec3* trans, int mag, short ang, short ang_y);
-extern void approach_vec3_f_asymptotic_uniform(void* a, const FxVec3* b, int c);
+extern void approach_vec3_f_asymptotic_uniform(void* dest, const FxVec3* src, int step);
 extern void approach_asymptotic(int* value, int target, int step, int max);
 extern int angle_delta(int a, int b);
 }

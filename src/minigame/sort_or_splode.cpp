@@ -181,7 +181,7 @@
 #define ROUND_GAME_OVER 4
 
 extern "C" {
-extern void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
+extern void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority);
 OamEntry s_bomroom_pen_gate_sprite0[5] = {
     { 0x8000, 0x01fd, 0x101a, 0x0000 }, { 0x80f0, 0x01fd, 0x101a, 0x0000 },
     { 0x0010, 0x01fd, 0x105a, 0x0000 }, { 0x0018, 0x01fd, 0x105a, 0x0000 },
@@ -320,7 +320,7 @@ OamEntry* s_bomroom_top_door_sprites[] = {
 
 extern unsigned char* s_bomroom_bomb_frame_times[];
 extern unsigned char s_bomroom_bomb_frame_counts[];
-extern void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
+extern void mg_render_sprite_both(OamEntry* attr, int x, int y, int palette, int priority);
 extern unsigned char* s_bomroom_bomb_sprites[];
 extern unsigned char* s_bomroom_bomb_lit_sprites[];
 extern "C" char s_bomroom_bombs_sprite0[];
@@ -348,7 +348,7 @@ extern "C" char s_bomroom_bombs_sprite21[];
 extern "C" char s_bomroom_bombs_sprite22[];
 extern "C" char s_bomroom_bombs_sprite23[];
 extern OamEntry* s_bomroom_bombs_sprites[];
-extern void render_oam_main_screen(OamEntry* a0, int a1, int a2, int a3, int a4);
+extern void render_oam_main_screen(OamEntry* oam, int x, int y, int palette, int priority);
 OamEntry s_bomroom_round_over_sprite0[21] = {
     { 0x00f8, 0x01f8, 0x011d, 0x0000 }, { 0x00f8, 0x01f0, 0x011d, 0x0000 },
     { 0x00f8, 0x01e8, 0x011d, 0x0000 }, { 0x00f8, 0x01e0, 0x011d, 0x0000 },
@@ -423,7 +423,9 @@ extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
 }
 extern int screen_x_to_pan(int a);
-extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int sound_keep_looping_with_track_params(
+        int reg_id, int seq_arc_no, int index, int flags, int volume, int pitch, int pan, short fade_frames
+);
 
 enum DScMgBomroomCAssetId {
     ASSET_D_2D_BLUE_SHADOW_NSC_BIN = 0x0002,

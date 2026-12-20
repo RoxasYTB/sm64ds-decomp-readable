@@ -178,7 +178,7 @@ dMap_c::~dMap_c()
 void dMap_c::fix_thi_painting_room_pos(FxVec3& v_)
 {
     struct FxVec3* v = &v_;
-    struct FxVec3 p0, p1, out, out2;
+    struct FxVec3 p0, p1, far_offset, near_offset;
 
     p0.x = DMAP_THI_FAR_ANCHOR_X;
     p0.y = 0;
@@ -196,16 +196,16 @@ void dMap_c::fix_thi_painting_room_pos(FxVec3& v_)
 
     if (v->z <= p0.z) {
         int factor;
-        vec3_sub(&out, v, &p0);
-        factor = FX32_CONST(0.75) - (FX_Div(out.z, DMAP_THI_FAR_DEPTH_DIV) >> 12);
-        v->x = p0.x + FX_MUL(out.x, factor);
-        v->z = p0.z + FX_MUL(out.z, DMAP_THI_FAR_Z_SCALE);
+        vec3_sub(&far_offset, v, &p0);
+        factor = FX32_CONST(0.75) - (FX_Div(far_offset.z, DMAP_THI_FAR_DEPTH_DIV) >> 12);
+        v->x = p0.x + FX_MUL(far_offset.x, factor);
+        v->z = p0.z + FX_MUL(far_offset.z, DMAP_THI_FAR_Z_SCALE);
     } else {
         if (v->x > p1.x)
             return;
-        vec3_sub(&out2, v, &p1);
-        v->x = p1.x + FX_MUL(out2.x, DMAP_THI_NEAR_X_SCALE);
-        v->z = p1.z + FX_MUL(out2.z, DMAP_THI_NEAR_Z_SCALE);
+        vec3_sub(&near_offset, v, &p1);
+        v->x = p1.x + FX_MUL(near_offset.x, DMAP_THI_NEAR_X_SCALE);
+        v->z = p1.z + FX_MUL(near_offset.z, DMAP_THI_NEAR_Z_SCALE);
     }
 }
 
@@ -367,15 +367,16 @@ static inline int IsVsMode(void)
 
 int dMap_c::render()
 {
-    u8 flag20c = g_level_clear_screen_active;
-    u8 flag2c4 = g_game_paused;
-    u8 flag294 = g_vs_exit_screen_active;
+    u8 level_clear_active = g_level_clear_screen_active;
+    u8 paused = g_game_paused;
+    u8 vs_exit_active = g_vs_exit_screen_active;
     int i;
     int j;
     u8 idx = g_local_player_id;
 
-    if ((u8)(flag294 | (flag2c4 | flag20c)) == 0 || !(g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE)
-        || (flag20c != 0 && g_level_clear_step < DMAP_LEVEL_CLEAR_STEP_MENU)) {
+    if ((u8)(vs_exit_active | (paused | level_clear_active)) == 0
+        || !(g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE)
+        || (level_clear_active != 0 && g_level_clear_step < DMAP_LEVEL_CLEAR_STEP_MENU)) {
         daPly_c* player = g_players[idx];
         if (IsVsMode()) {
             g_oam::render_sub(
@@ -531,17 +532,17 @@ int dMap_c::render()
         }
 
         {
-            u8* p1 = g_map_cap_icon_shown;
-            u8* p2 = g_map_cap_icon_characters;
+            u8* shown = g_map_cap_icon_shown;
+            u8* character = g_map_cap_icon_characters;
             OamEntry** tbl = IsVsMode() ? g_oam::g_mm_vs_cap_icons : g_oam::g_mm_cap_icons;
-            for (i = 0; i < DMAP_CAP_ICONS; i++, p1++, p2++) {
-                if (*p1 != 0) {
+            for (i = 0; i < DMAP_CAP_ICONS; i++, shown++, character++) {
+                if (*shown != 0) {
                     if (g_current_minimap_id == this->m_cap_map_i_ds[i]) {
                         int y = this->m_cap_icon_y[i];
                         if (ICON_Y_VISIBLE(y)) {
                             int x = this->m_cap_icon_x[i];
                             if (ICON_X_VISIBLE(x)) {
-                                g_oam::render(true, tbl[*p2], x, y, -1, DMAP_ICON_PRIORITY, 0);
+                                g_oam::render(true, tbl[*character], x, y, -1, DMAP_ICON_PRIORITY, 0);
                             }
                         }
                     }

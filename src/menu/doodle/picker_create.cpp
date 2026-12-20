@@ -24,7 +24,7 @@ MenuPicker* picker_create(
 
     picker->group_points = (VecFx32**)menu_mem_alloc(0, pointer_table_size);
     picker->group_point_copies = (VecFx32**)menu_mem_alloc(0, pointer_table_size);
-    picker->word30 = 0;
+    picker->unread_30 = 0;
     picker->groups = (MenuStrokePath**)menu_mem_alloc(0, pointer_table_size);
     picker->point_lists = (MenuPointList**)menu_mem_alloc(0, pointer_table_size);
 

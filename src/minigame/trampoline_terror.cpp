@@ -112,7 +112,7 @@ struct BMDFile;
 
 struct Vector316f;
 
-struct Tbl {
+struct SpinnerSpeeds {
     int a, b, c;
 };
 
@@ -138,7 +138,7 @@ int trmp2_pick_face_b(int kind);
 dScMgTrampoline2_c* d_sc_mg_trampoline2_c_class_init(void);
 
 extern "C" {
-extern void trmp2_spinner_update_matrix(char* c);
+extern void trmp2_spinner_update_matrix(char* raw);
 extern ModelFileRefA s_trmp2_star_model_file;
 extern int s_trmp2_spinner_count;
 extern char* s_trmp2_spinners;
@@ -183,7 +183,7 @@ BaseSpawnInfo<dScMgTrampoline2_c> g_profile_mg_trampoline2 = {
     0x181,
     0x181,
 };
-Tbl s_trmp2_spinner_speeds = { 0x600, 0xc00, 0xe00 };
+SpinnerSpeeds s_trmp2_spinner_speeds = { 0x600, 0xc00, 0xe00 };
 
 int s_trmp2_score_gates[] = { 1000, 5000, 10000, 20000 };
 OamEntry** s_trmp2_puff_x_by_language[] = {
@@ -200,9 +200,11 @@ OamEntry** s_trmp2_text_sprites_by_language[] = { s_mg_text_sprites_english,
 extern "C" void mg_commit_records(void);
 extern "C" int get_game_language(void);
 extern "C" void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
-extern "C" void render_oam_main_screen(OamEntry* a0, int a1, int a2, int a3, int a4);
+extern "C" void render_oam_main_screen(OamEntry* oam, int x, int y, int palette, int priority);
 int screen_x_to_pan(int a);
-int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
+int sound_keep_looping_with_track_params(
+        int reg_id, int seq_arc_no, int index, int flags, int volume, int pitch, int pan, short fade_frames
+);
 
 TrampolineItem::TrampolineItem()
 { }
@@ -385,15 +387,17 @@ void dScMgTrampoline2_c::run_intro()
     {
         int t = FX_Div(counter << 12, FX32_CONST(90));
 
-        volatile s16 old9c = m_touch.x;
-        volatile s16 old9e = m_touch.y;
+        volatile s16 prev_touch_x = m_touch.x;
+        volatile s16 prev_touch_y = m_touch.y;
         int mix_raw = s_trmp2_intro_to_x * t + s_trmp2_intro_from_x * (FX32_ONE - t);
         m_touch.x = (mix_raw >> 12);
         m_touch.y = s_trmp_start_touch_y;
 
         m_touch.y += ((RAND_FX() - FX32_CONST(0.5)) << 2) >> 12;
 
-        mg_draw_line(old9c, old9e, m_touch.x, m_touch.y, TRMP2_LINE_WIDTH, TRMP2_LINE_COLOUR_INTRO);
+        mg_draw_line(
+                prev_touch_x, prev_touch_y, m_touch.x, m_touch.y, TRMP2_LINE_WIDTH, TRMP2_LINE_COLOUR_INTRO
+        );
 
         m_drag_sound_handle = sound_keep_looping_with_track_params(
                 m_drag_sound_handle,
@@ -616,32 +620,32 @@ int trmp2_column_for_kind(int x)
     return 0;
 }
 
-unsigned short trmp2_occupancy_bits(int sel_index, int slot_b)
+unsigned short trmp2_occupancy_bits(int sel_index, int second_slot)
 {
     unsigned short r = 0;
     switch (sel_index) {
         case 0:
-            if (slot_b == 0)
+            if (second_slot == 0)
                 r |= 4;
             break;
         case 1:
-            if (slot_b == 0)
+            if (second_slot == 0)
                 r |= 0x60;
             else
                 r |= 2;
             break;
         case 2:
-            if (slot_b == 0)
+            if (second_slot == 0)
                 r |= 0x48;
             break;
         case 3:
-            if (slot_b == 0)
+            if (second_slot == 0)
                 r |= 0x100;
             else
                 r |= 0x28;
             break;
         case 4:
-            if (slot_b == 1)
+            if (second_slot == 1)
                 r |= 0x80;
             break;
     }
@@ -1111,14 +1115,14 @@ void trmp2_spinner_set_model(void* raw)
 }
 
 extern "C" {
-extern struct Tbl s_trmp2_spinner_speeds;
+extern struct SpinnerSpeeds s_trmp2_spinner_speeds;
 extern const u16 s_trmp2_spinner_colors[];
 }
 
-void trmp2_spinner_init(void* r0, int value)
+void trmp2_spinner_init(void* object, int value)
 {
-    TrampolineSpinner* spinner = (TrampolineSpinner*)r0;
-    struct Tbl t = s_trmp2_spinner_speeds;
+    TrampolineSpinner* spinner = (TrampolineSpinner*)object;
+    struct SpinnerSpeeds t = s_trmp2_spinner_speeds;
     fx32 rnd = RAND_FX();
     int index;
     if (rnd < t.a) {

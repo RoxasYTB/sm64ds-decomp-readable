@@ -148,7 +148,7 @@ struct dScMgSound_c : dScMgSingle3DBase_c {
     void pop00_start(int slot);
     void pop00_update(int slot);
     void update_pops();
-    void spawn_pops(int n);
+    void spawn_pops(int note_slot);
     void check_round_over();
     void check_pair();
     void update_notes();

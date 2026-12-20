@@ -30,7 +30,7 @@ extern Sound3dSlot g_seq_player_unused_slots[];
 extern Sound3dSlot g_seq_player2_slots[];
 extern Sound3dSlot g_seq_player_unused_slot;
 
-extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle* handle, int v);
+extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle* handle, int fade);
 extern "C" void NNS_SndHandleReleaseSeq(NNSSndHandle* handle);
 extern "C" void NNS_SndHandleInit(NNSSndHandle* handle);
 extern "C" void* NNS_SndArcGetSeqArcParam(int kind, int id);

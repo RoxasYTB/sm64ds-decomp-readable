@@ -149,14 +149,14 @@ extern int s_card_select_locked[];
 extern int s_card_swap_requested;
 extern int s_card_unused_flag;
 extern const five s_card_hand_order;
-extern void render_oam_main_screen(OamEntry* a0, int a1, int a2, int a3, int a4);
-extern void mg_draw_score_tally(void* a0, int a1, int a2, int a3);
+extern void render_oam_main_screen(OamEntry* oam, int x, int y, int palette, int priority);
+extern void mg_draw_score_tally(void* sprites, int x, int y, int score);
 extern "C" OamEntry s_card_payout_overlay_oam[];
 OamEntry* s_card_payout_overlay_sprite = s_card_payout_overlay_oam;
-extern void mg_save_record_pair(int a0, int a1);
-extern void mg_show_banner(int a0, int a1, int a2, int a3, int a4, s16 a5);
-extern void mg_submit_score(int v);
-extern void mg_set_shared_state(int v);
+extern void mg_save_record_pair(int first, int second);
+extern void mg_show_banner(int file, int x, int y, int screen, int priority, s16 style);
+extern void mg_submit_score(int score);
+extern void mg_set_shared_state(int state);
 extern int s_mg_coins_bet_placed;
 extern int s_card_draws_left;
 extern int g_mg_coins_in_play;
@@ -169,7 +169,7 @@ extern int get_game_language(void);
 extern void decompress_lz16(void*, void*);
 }
 void mg_coins_update(void);
-extern void mg_coins_start_payout(int a);
+extern void mg_coins_start_payout(int count);
 extern void mg_coins_reset(void);
 extern void load_card2_sub_bg3(void*);
 
@@ -370,16 +370,16 @@ void dScMgCard_c::update_state()
     int n;
     int ok;
     int idx;
-    int v5;
-    int v4;
+    int touch_x;
+    int touch_y;
     int r;
     int a;
     int b;
-    int t4;
-    int t5;
+    int dealer_hand;
+    int player_hand;
     dScMgBase_c* g;
-    int a0;
-    int a1;
+    int credits;
+    int score;
     s16 cnt;
 
     switch (m_state) {
@@ -419,14 +419,14 @@ void dScMgCard_c::update_state()
             if (g_touch_info[g_active_player_slot].held != 0 && g_touch_info[g_active_player_slot].edge != 0)
                 ok = 1;
             if (ok != 0 && dScMgCard_c::all_lifted(m_array1) != 0 && s_card_select_locked[0] == 0) {
-                v5 = g_touch_info[g_active_player_slot].x;
-                v4 = g_touch_info[g_active_player_slot].y;
+                touch_x = g_touch_info[g_active_player_slot].x;
+                touch_y = g_touch_info[g_active_player_slot].y;
                 if (dScMgCard_c::all_in_state(m_array1, CARD_IN_HAND) != 0) {
-                    r = v5 - CARD_HUD_X;
+                    r = touch_x - CARD_HUD_X;
                     if (r < 0)
                         r = -r;
                     if (r < CARD_BUTTON_HALF_W) {
-                        r = v4 - CARD_HUD_Y;
+                        r = touch_y - CARD_HUD_Y;
                         if (r < 0)
                             r = -r;
                         if (r < CARD_BUTTON_HALF_H) {
@@ -436,17 +436,17 @@ void dScMgCard_c::update_state()
                             s_mg_coins_bet_placed = 1;
                             Audio::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
                             g = g_mg_scene;
-                            a0 = g ? g->m_credits : 0;
-                            a1 = g ? g->m_hud_score : 0;
-                            mg_save_record_pair(a0, a1);
+                            credits = g ? g->m_credits : 0;
+                            score = g ? g->m_hud_score : 0;
+                            mg_save_record_pair(credits, score);
                         }
                     }
                 } else {
-                    r = v5 - CARD_HUD_X;
+                    r = touch_x - CARD_HUD_X;
                     if (r < 0)
                         r = -r;
                     if (r < CARD_BUTTON_HALF_W) {
-                        r = v4 - CARD_HUD_Y;
+                        r = touch_y - CARD_HUD_Y;
                         if (r < 0)
                             r = -r;
                         if (r < CARD_BUTTON_HALF_H) {
@@ -456,9 +456,9 @@ void dScMgCard_c::update_state()
                             s_mg_coins_bet_placed = 1;
                             Audio::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
                             g = g_mg_scene;
-                            a0 = g ? g->m_credits : 0;
-                            a1 = g ? g->m_hud_score : 0;
-                            mg_save_record_pair(a0, a1);
+                            credits = g ? g->m_credits : 0;
+                            score = g ? g->m_hud_score : 0;
+                            mg_save_record_pair(credits, score);
                             cnt3 = 0;
                             i = cnt3;
                             do {
@@ -567,11 +567,11 @@ void dScMgCard_c::update_state()
         case CARD_ROUND_SHOW_RANKS:
             m_state_timer--;
             if (m_state_timer == 0) {
-                t4 = dScMgCard_c::evaluate_hand(m_array2, &m_dealer_hand_face);
-                t5 = dScMgCard_c::evaluate_hand(m_array1, &m_player_hand_face);
+                dealer_hand = dScMgCard_c::evaluate_hand(m_array2, &m_dealer_hand_face);
+                player_hand = dScMgCard_c::evaluate_hand(m_array1, &m_player_hand_face);
                 if (s_card_select_locked[0] != 0 && s_card_select_locked[0] != 0) {
                     mg_show_banner(
-                            t4 + MG_BANNER_NO_PAIR,
+                            dealer_hand + MG_BANNER_NO_PAIR,
                             CARD_BANNER_X,
                             CARD_DEALER_BANNER_Y,
                             0,
@@ -579,14 +579,14 @@ void dScMgCard_c::update_state()
                             MG_BANNER_STYLE_SLIDE_TOP
                     );
                     mg_show_banner(
-                            t5 + MG_BANNER_NO_PAIR,
+                            player_hand + MG_BANNER_NO_PAIR,
                             CARD_BANNER_X,
                             CARD_PLAYER_BANNER_Y,
                             0,
                             -1,
                             MG_BANNER_STYLE_SLIDE_BOTTOM
                     );
-                    if (t4 != t5) {
+                    if (dealer_hand != player_hand) {
                         m_dealer_hand_face = CARD_NO_FACE;
                         m_dealer_hand_face2 = CARD_NO_FACE;
                         m_player_hand_face = CARD_NO_FACE;
@@ -599,9 +599,9 @@ void dScMgCard_c::update_state()
                 r = dScMgCard_c::compare_hands(m_array1, m_array2);
                 if (r == -1) {
                     g = g_mg_scene;
-                    a0 = g ? g->m_credits : 0;
-                    a1 = g ? g->m_hud_score : 0;
-                    mg_save_record_pair(a0, a1 - 1);
+                    credits = g ? g->m_credits : 0;
+                    score = g ? g->m_hud_score : 0;
+                    mg_save_record_pair(credits, score - 1);
                     m_state_timer = CARD_RESULT_DELAY;
                 } else if (r == 1) {
                     g = g_mg_scene;
@@ -609,10 +609,10 @@ void dScMgCard_c::update_state()
                         int* tbl = s_card_hand_payouts;
                         int scale;
                         int prod;
-                        a0 = g ? g->m_credits : 0;
-                        r = tbl[t5];
+                        credits = g ? g->m_credits : 0;
+                        r = tbl[player_hand];
                         scale = g_mg_coins_in_play;
-                        prod = r * scale + a0;
+                        prod = r * scale + credits;
                         r = g ? g->m_hud_score : 0;
                         mg_save_record_pair(prod, r + 1);
                     }
@@ -643,9 +643,9 @@ void dScMgCard_c::update_state()
                         if (g->m_hud_score < MG_COUNTER_MAX) {
                             g->m_hud_score++;
                         }
-                        a1 = g->m_hud_score;
-                        if (a1 > g->m_best_hud_score)
-                            g->m_best_hud_score = a1;
+                        score = g->m_hud_score;
+                        if (score > g->m_best_hud_score)
+                            g->m_best_hud_score = score;
                     }
                     mg_submit_score(m_hud_score);
                     mg_set_shared_state(MG_STATE_WIN);
@@ -1083,12 +1083,12 @@ int dScMgCard_c::arrange_hand(dMgCardObj_c* hand)
             s32 k = 0;
             while (k < n) {
                 s32 v1 = order.v[k];
-                dMgCardObj_c* ptr1 = &hand[v1];
-                s32 u1 = ptr1->m_value;
+                dMgCardObj_c* card_a = &hand[v1];
+                s32 u1 = card_a->m_value;
                 s32 next = k + 1;
                 s32 v2;
-                dMgCardObj_c* ptr2 = &hand[order.v[next]];
-                s32 u2 = ptr2->m_value;
+                dMgCardObj_c* card_b = &hand[order.v[next]];
+                s32 u2 = card_b->m_value;
                 if (u1 == best_face && best_count > 1)
                     u1 = CARD_SORT_KEY_BEST;
                 else if (u1 == next_face && next_count > 1)
@@ -1388,19 +1388,19 @@ void dMgDilarCardObj_c::refresh_frame()
     u8 state = m_state;
 
     if (state == CARD_DEAL) {
-        int r5 = approach_linear(m_pos.y, m_target.y, m_step.y);
-        int r0 = approach_linear(m_pos.x, m_target.x, m_step.x);
-        if (r5 == 0)
+        int y_moving = approach_linear(m_pos.y, m_target.y, m_step.y);
+        int x_moving = approach_linear(m_pos.x, m_target.x, m_step.x);
+        if (y_moving == 0)
             return;
-        if (r0 != 0)
+        if (x_moving != 0)
             m_state = CARD_FLY_IN;
         return;
     }
 
     if (state == CARD_DISCARD && m_lift == 0) {
         int v = get_offscreen_y();
-        int r0 = approach_linear(m_pos.y, v, FX32_CONST(8));
-        if (r0 == 0)
+        int x_moving = approach_linear(m_pos.y, v, FX32_CONST(8));
+        if (x_moving == 0)
             return;
         m_pos.x = FX32_CONST(128);
         m_state = CARD_AT_DECK;
@@ -1409,8 +1409,8 @@ void dMgDilarCardObj_c::refresh_frame()
     }
 
     if (state == CARD_FLY_HOME) {
-        int r0 = approach_linear(m_pos.x, m_home.x, FX32_CONST(6));
-        if (r0 != 0)
+        int x_moving = approach_linear(m_pos.x, m_home.x, FX32_CONST(6));
+        if (x_moving != 0)
             m_state = CARD_HOME;
         return;
     }

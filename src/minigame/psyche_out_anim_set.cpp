@@ -150,7 +150,7 @@ extern ModelFileRefA g_esp_hamon_model_file;
 
 extern ModelFileRefA g_esp_irie_model_file;
 
-int set_model_file_of(SharedFileRef* r0, dExtModel_c* r1, int r2);
+int set_model_file_of(SharedFileRef* file, dExtModel_c* model, int arg);
 extern "C" {
 void mg_set_next_banner(int);
 }
@@ -819,16 +819,17 @@ void dScMg3DEsp_c::render_cards()
             int x = m_cards[i].m_x >> 12;
             int y = m_cards[i].m_y >> 12;
             int priority = m_cards[i].m_priority;
-            EspCardOamAttr* r7 = s_esp3_d_card_face_sprites[m_cards[i].m_face];
+            EspCardOamAttr* face_sprite = s_esp3_d_card_face_sprites[m_cards[i].m_face];
             for (;;) {
-                GXOamAttr* oam
-                        = (GXOamAttr*)mg_render_sub_sprite_scaled(r7, x, y, -1, priority, FX32_CONST(1.0), 0);
+                GXOamAttr* oam = (GXOamAttr*)mg_render_sub_sprite_scaled(
+                        face_sprite, x, y, -1, priority, FX32_CONST(1.0), 0
+                );
                 if (m_fade && !m_cards[i].m_state) {
                     G2_SetOBJMode(oam, GX_OAM_MODE_XLU, oam->c_param);
                 }
-                if (r7->f6 == 0xffff)
+                if (face_sprite->f6 == 0xffff)
                     break;
-                r7++;
+                face_sprite++;
             }
         }
     }

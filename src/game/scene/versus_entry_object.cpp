@@ -74,10 +74,10 @@ struct BTPFile;
 namespace ParticleFx {
 void render_all();
 }
-void copy_to_view_mat(const Mat4x3* m);
+void copy_to_view_mat(const Mat4x3* src);
 
 extern "C" {
-int approach_asymptotic_min_step(int* p, int target, int a, int b, int c);
+int approach_asymptotic_min_step(int* ptr, int target, int rate, int limit, int step);
 
 extern dClipper g_clipper;
 extern Mat4x3 g_view_mtx;
@@ -127,14 +127,14 @@ extern const int s_vs_player_exit_x[16]
         = { 0,       1843200, 1843200, 1843200, -204800, 204800,  1843200, 1843200,
             -368640, 0,       368640,  1843200, -491520, -163840, 163840,  491520 };
 }
-unsigned int play_char_voice2_d(unsigned int a, unsigned int b);
+unsigned int play_char_voice2_d(unsigned int character, unsigned int voice);
 
-typedef void (VsEntryPlayer::*unknown_vs_player_state)();
-struct UnknownVsPlayerStateRow {
-    unknown_vs_player_state state;
+typedef void (VsEntryPlayer::*VsPlayerStateFn)();
+struct VsPlayerStateRow {
+    VsPlayerStateFn state;
 };
-extern "C" UnknownVsPlayerStateRow s_vs_player_move_states[];
-extern "C" UnknownVsPlayerStateRow s_vs_player_anim_states[];
+extern "C" VsPlayerStateRow s_vs_player_move_states[];
+extern "C" VsPlayerStateRow s_vs_player_anim_states[];
 
 #pragma defer_codegen off
 
@@ -945,7 +945,7 @@ extern "C" BaseSpawnInfo<dEntObj_c> g_profile_entry_object = {
     0x015a,
 };
 
-extern "C" UnknownVsPlayerStateRow s_vs_player_move_states[10] = {
+extern "C" VsPlayerStateRow s_vs_player_move_states[10] = {
     { &VsEntryPlayer::move_none },
     { &VsEntryPlayer::move_to_slot },
     { &VsEntryPlayer::move_wait_for_exit },
@@ -957,7 +957,7 @@ extern "C" UnknownVsPlayerStateRow s_vs_player_move_states[10] = {
     { &VsEntryPlayer::move_wait_for_pose_sound },
     { &VsEntryPlayer::move_pose_particles },
 };
-extern "C" UnknownVsPlayerStateRow s_vs_player_anim_states[6] = {
+extern "C" VsPlayerStateRow s_vs_player_anim_states[6] = {
     { &VsEntryPlayer::anim_none },          { &VsEntryPlayer::anim_walk_sounds },
     { &VsEntryPlayer::anim_wait_for_next }, { &VsEntryPlayer::anim_wait_for_idle },
     { &VsEntryPlayer::anim_slow_gait },     { &VsEntryPlayer::anim_fast_gait },

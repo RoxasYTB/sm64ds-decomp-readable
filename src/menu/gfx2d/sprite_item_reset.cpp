@@ -3,8 +3,8 @@
 
 void MenuSpriteItem::reset()
 {
-    half8 = -1;
-    half6 = 0;
-    half4 = half6;
+    unread_8 = -1;
+    unread_6 = 0;
+    unread_4 = unread_6;
     node->visible = 0;
 }

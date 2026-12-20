@@ -52,23 +52,23 @@ extern "C" void*
 NNS_SndHeapAlloc(struct SndHeap* heap, u32 size, SndHeapDisposeCallback callback, u32 arc, u32 sound_file_id);
 extern "C" int link_is_not_host(void);
 extern "C" s32 NNS_SndHeapSaveState(struct SndHeap* heap);
-extern "C" int link_check_file_result(int a);
+extern "C" int link_check_file_result(int arg);
 extern "C" void NNS_SndPlayerStopSeqByPlayerNo(int player_no, int fade_frames);
 extern "C" void NNS_SndPlayerPauseByPlayerNo(int player_no, int fade_frames);
-extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle* handle, int z);
+extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle* handle, int fade);
 struct NNSSndArc;
-extern "C" void NNS_SndHandleInit(NNSSndHandle* p);
+extern "C" void NNS_SndHandleInit(NNSSndHandle* handle);
 extern "C" void NNS_SndInit(void);
 extern "C" struct SndHeap* NNS_SndHeapCreate(u32 addr, u32 size);
 extern "C" void NNS_SndArcInit(NNSSndArc* arc, const char* path, struct SndHeap* heap, int load_symbols);
 extern "C" int NNS_SndArcPlayerSetup(struct SndHeap* heap);
 extern "C" void capture_thread_start(int arg);
 extern "C" {
-extern void capture_effect_start(void* a, int b, int mode);
+extern void capture_effect_start(void* buffer, int size, int mode);
 }
 
 extern "C" int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap* heap);
-extern "C" int NNS_SndArcPlayerStartSeq(void* g, unsigned int x);
+extern "C" int NNS_SndArcPlayerStartSeq(void* handle, unsigned int seqNo);
 extern "C" {
 extern void music_track_fades_reset(void);
 extern void music_track_fades_set_mode(NNSSndHandle* handle, int v);
@@ -92,7 +92,7 @@ extern void
 play_sound_with_track_params(int seq_arc_no, int index, int flags, int volume, int pitch, int pan);
 extern int screen_x_to_pan(int a);
 extern void sound_apply_position(NNSSndHandle* handle, int type, int code, const FxVec3* arg);
-extern int sound_start_seq(NNSSndHandle* handle, int x);
+extern int sound_start_seq(NNSSndHandle* handle, int seq_no);
 extern void stop_players_for_pause(void);
 extern void reset_music_volumes(void);
 struct SndRegTable;

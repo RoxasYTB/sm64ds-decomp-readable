@@ -5,7 +5,7 @@ typedef short s16;
 #include "engine/math/unit_scales.h"
 
 extern "C" {
-s32 _fflt(s32 a);
+s32 _fflt(s32 value);
 s32 _fls(s32 a, s32 b);
 extern unsigned short g_arctan_table[];
 }

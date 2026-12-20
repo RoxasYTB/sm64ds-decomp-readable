@@ -15,7 +15,7 @@
 #define CAMERA_TWEENING_DISTANCE 4
 
 typedef struct MenuCamera {
-    int word00;
+    int unread_00;
     unsigned int tweening;
     VecFx32 eye;
     VecFx32 target;
@@ -23,7 +23,7 @@ typedef struct MenuCamera {
     int distance;
     unsigned short elevation;
     unsigned short azimuth;
-    unsigned short half34;
+    unsigned short roll;
     char pad_36[2];
     MenuVecTween* eye_tween;
     MenuVecTween* target_tween;
@@ -39,8 +39,8 @@ typedef struct MenuCamera {
     long long aspect;
     int near_z;
     int far_z;
-    int word_cc;
-    int word_d0;
+    int unread_cc;
+    int unread_d0;
     unsigned short fovy;
 #ifdef __cplusplus
     void place_screen_fade_model();

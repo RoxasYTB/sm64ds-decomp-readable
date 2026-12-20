@@ -75,7 +75,7 @@ void decompress_lz16(void* src, void* dst);
 
 void session_arm_handshake(void);
 
-void run_scene_overlay_hooks(int t);
+void run_scene_overlay_hooks(int actor_id_value);
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
 

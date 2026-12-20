@@ -56,7 +56,7 @@ struct dScMgCard_c : dScMgSingle3DBase_c {
     void update_state();
     void render_hud();
 
-    static int compare_hands(const dMgCardObj_c* a, const dMgCardObj_c* b);
+    static int compare_hands(const dMgCardObj_c* hand_a, const dMgCardObj_c* hand_b);
     static int evaluate_hand(const dMgCardObj_c* hand, s16* out);
     static void mark_singles(dMgCardObj_c* hand);
     static int arrange_hand(dMgCardObj_c* hand);

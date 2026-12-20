@@ -215,7 +215,7 @@ static inline int is_silver_star(dActor_c* actor)
     return actor->actor_id_value == ACTOR_SILVER_STAR;
 }
 
-extern void d_bg_ch_actr_set_actor_pos(dBgCh_Actr* o, const FxVec3* src);
+extern void d_bg_ch_actr_set_actor_pos(dBgCh_Actr* self, const FxVec3* src);
 extern "C" {
 extern dCamera_c* g_camera;
 }
@@ -229,7 +229,7 @@ extern int g_water_height;
 extern signed char g_current_sublevel;
 }
 
-extern void set_star_marker(int i, dActor_c* actor, int v2);
+extern void set_star_marker(int i, dActor_c* actor, int marker_type);
 extern int is_star_collected_in_cur_level(int star_id);
 extern "C" {
 extern dActor_c* g_star_markers[12];
@@ -238,7 +238,7 @@ extern unsigned char g_current_entrance_id;
 }
 
 void give_vs_stars(int idx, int delta);
-void collect_star_in_cur_level(int i);
+void collect_star_in_cur_level(int star_id);
 extern "C" int sublevel_to_level(int i);
 s16 num_coins(void);
 extern "C" {
@@ -248,7 +248,7 @@ extern s16 g_num_coins[];
 extern u8 g_msg_choice_result;
 }
 
-extern "C" s16 get_angle_to_camera(int i);
+extern "C" s16 get_angle_to_camera(int index);
 extern "C" {
 extern u8* g_vs_star_spawn_order;
 }

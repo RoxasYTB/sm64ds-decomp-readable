@@ -402,10 +402,10 @@ dClipper g_clipper;
 extern "C" int is_button_input_valid(void);
 extern "C" int sublevel_to_level(int lv);
 extern "C" int get_owner_language(void);
-extern "C" void give_lives(int n);
+extern "C" void give_lives(int delta);
 extern "C" void deallocate(void* ptr);
 int can_local_player_pause(void);
-void set_controller_mode(unsigned char m);
+void set_controller_mode(unsigned char mode);
 int is_star_collected(int lv, int star);
 extern "C" {
 void set_bg2_offset(int x, int y);
@@ -416,7 +416,7 @@ void set_sub_bg1_offset(int x, int y);
 void* load_file(int handle);
 unsigned int load_compressed_file_at(int id, void* dst);
 int get_sound_mode(void);
-void set_sound_mode(int m);
+void set_sound_mode(int mode);
 void turn_backlight_on(void);
 void turn_backlight_off(void);
 
@@ -720,7 +720,7 @@ extern u16 g_vs_timer_tick_timer;
 }
 
 struct ObjTeleport;
-int is_actor_on_current_minimap(int x);
+int is_actor_on_current_minimap(int actor);
 void update_minimap(MinimapDesc* desc, u32 a, u32 b, u32 c, u32 d);
 void start_entrance_fader_wipe(int index);
 void start_exit_character_wipe(void);
@@ -774,7 +774,7 @@ void open_cannon_in_level(s8 level_id);
 int is_cannon_open_in_level(s8 level_id);
 void collect_star_in_level(s8 level_id, s32 star_id);
 int is_star_collected_in_level(s8 level_id, s32 star_id);
-void spawn_hundred_coin_star(char* a);
+void spawn_hundred_coin_star(char* raw);
 void unload_level_overlays(int level_id);
 void load_level_overlays(int level);
 void load_or_unload_object_overlays(void (*fn)(int), int level_id);
@@ -1487,21 +1487,21 @@ void dScStage_c::check_camera_input()
                     s_camera_touch_masks[i] = 0;
                 }
                 {
-                    u8 state2_value = g_controller_inputs[i].mode;
-                    if (state2_value != CONTROLLER_MODE_STANDARD) {
+                    u8 controller_mode = g_controller_inputs[i].mode;
+                    if (controller_mode != CONTROLLER_MODE_STANDARD) {
                         if (is_touch_just_begun(i)
-                            && ((state2_value == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 215
+                            && ((controller_mode == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 215
                                  && g_touch_info[i].y >= 141)
-                                || (state2_value == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 215
+                                || (controller_mode == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 215
                                     && g_touch_info[i].y >= 115 && g_touch_info[i].y < 151))) {
                             g_zoom_button_active_timer = ZOOM_BUTTON_ACTIVE_FRAMES;
                             cam->pressed |= PLAYER_INPUT_CAMERA_VIEW;
                             *st = CAMERA_TOUCH_ZOOM;
                             cam->touching = 0;
                         } else if (*st == CAMERA_TOUCH_ZOOM) {
-                            if ((state2_value == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 213
+                            if ((controller_mode == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 213
                                  && g_touch_info[i].y >= 141)
-                                || (state2_value == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 213
+                                || (controller_mode == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 213
                                     && g_touch_info[i].y >= 115 && g_touch_info[i].y < 151)) {
                                 cam->touching = 0;
                             } else {
@@ -1693,8 +1693,8 @@ void dScStage_c::ps_render()
         }
     }
 
-    unsigned char unk_248b = s_pause_state;
-    if ((unsigned char)(unk_248b + (u8)-PAUSE_STATE_CONTROLS_INIT)
+    unsigned char pause_state = s_pause_state;
+    if ((unsigned char)(pause_state + (u8)-PAUSE_STATE_CONTROLS_INIT)
         <= PAUSE_STATE_CONTROLS - PAUSE_STATE_CONTROLS_INIT) {
         if (s_selected_menu_button == CONTROLS_ROW_OK_BACK) {
             if (s_back_button_selected == 0) {
@@ -1794,7 +1794,7 @@ void dScStage_c::ps_render()
         return;
     }
 
-    if (unk_248b != PAUSE_STATE_OPTIONS) {
+    if (pause_state != PAUSE_STATE_OPTIONS) {
         return;
     }
 
@@ -2750,9 +2750,9 @@ void dScStage_c::ps_update()
                         && is_button_input_valid() != 0) {
                         s_back_button_selected = 0;
                     } else {
-                        u8 slot2 = g_active_player_slot;
-                        if ((u8)(g_touch_info[slot2].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT
-                            && (u8)(g_touch_info[slot2].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
+                        u8 touch_slot = g_active_player_slot;
+                        if ((u8)(g_touch_info[touch_slot].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT
+                            && (u8)(g_touch_info[touch_slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
                             s_back_button_selected = 1;
                         }
                     }
@@ -2916,12 +2916,12 @@ void dScStage_c::ps_update()
                     }
                 }
                 if ((u8)tmpv < 0x3c) {
-                    u8 ty2b = g_touch_info[slot].y;
-                    if ((u8)(ty2b - 0x56) < 0x24) {
+                    u8 touch_y = g_touch_info[slot].y;
+                    if ((u8)(touch_y - 0x56) < 0x24) {
                         tmpv = tx - 0x70;
                         if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
                             return;
-                        tmpv = ty2b - 0x58;
+                        tmpv = touch_y - 0x58;
                         if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
                             return;
                         if (s_last_small_button == OPTIONS_LAST_BACKLIGHT_ON) {
@@ -4527,8 +4527,8 @@ struct TexPalEntry {
     u32 tex_idx;
     u32 pal_idx;
     char pad1[0x14];
-    u32 unk_1c;
-    u32 unk_20;
+    u32 tex_image_param;
+    u32 palette_base;
     char pad2[0xc];
 };
 
@@ -4569,8 +4569,8 @@ extern "C" int copy_tex_pal_from_level_model(void* p)
         for (j = 0; j < sm->count; j++) {
             if (strcmp(tex_name, mtex[s->tex_idx].name) == 0
                 && strcmp(pal_name, mpal[s->pal_idx].name) == 0) {
-                e->unk_1c = s->unk_1c;
-                e->unk_20 = s->unk_20;
+                e->tex_image_param = s->tex_image_param;
+                e->palette_base = s->palette_base;
                 found = 1;
             }
             s++;
@@ -4770,7 +4770,7 @@ int dScStage_c::render()
 
 void update_open_message_vs();
 void pause_music_immediately();
-void open_message_vs(int a);
+void open_message_vs(int msgID);
 extern "C" {
 void run_link_error_loop();
 void turn_screens_back_on();
@@ -4805,8 +4805,8 @@ int dScStage_c::behavior()
         if (!IsVsMode()) {
             update_message();
         } else {
-            u8 c9c = g_vs_msg_box_open;
-            if (c9c != 0) {
+            u8 vs_msg_open = g_vs_msg_box_open;
+            if (vs_msg_open != 0) {
                 DialogMessage::update_open_message_vs();
                 if (g_vs_msg_state >= (unsigned)MSG_STATE_WAIT_PAGE)
                     run_link_error_loop();
@@ -4814,7 +4814,7 @@ int dScStage_c::behavior()
             }
             if (g_session_state != SESSION_NONE) {
                 if (has_connection_error()) {
-                    if (c9c == 0) {
+                    if (vs_msg_open == 0) {
                         turn_screens_back_on();
                         sound_play_bank2_2_d(NCS_SE_BTL_CONNECT_ERROR);
                         pause_music_immediately();
@@ -5517,12 +5517,12 @@ int dScStage_c::init_resources()
         g_stage_resources_ready = 1;
         m_particle.initialise();
 
-        u8 unk_2fc = g_prev_return_state;
+        u8 prev_return_state = g_prev_return_state;
         g_vs_exit_screen_active = 0;
         s_vs_exit_screen_step = VS_EXIT_STEP_MENU;
         g_show_touch_screen_arrows = 0;
         s_pause_input_lockout = 0;
-        if (unk_2fc != 1) {
+        if (prev_return_state != 1) {
             g_level_clear_screen_active = 0;
             g_level_clear_step = LC_STEP_INIT;
         }
@@ -5569,7 +5569,7 @@ enum ZN10DScStageC14LoadGraphics2DEbiAssetId {
 
 extern "C" void load_font(u8 arg);
 extern "C" int get_owner_language(void);
-void load_controller_mode_text(int a);
+void load_controller_mode_text(int message_id);
 void load_font3_d(void);
 extern "C" {
 void set_bg0_offset(int a, int b);

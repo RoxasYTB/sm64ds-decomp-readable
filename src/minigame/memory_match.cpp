@@ -95,16 +95,16 @@ extern d_sc_mg_memory_c_card_state s_memory_card_table[];
 extern "C" d_sc_mg_memory_c_player_state s_memory_player_table[];
 
 extern "C" {
-extern void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
+extern void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority);
 extern u16 s_memory_card_frame_sprites[];
 extern OamEntry* s_memory_card_sprites[];
 extern unsigned short s_memory_flip_frame_times[];
-extern void mg_save_record_pair(int a, int b);
+extern void mg_save_record_pair(int first, int second);
 extern u16* s_memory_card_positions_per_difficulty[];
 extern short g_mg_coins_status;
-extern void mg_set_shared_state(int c);
+extern void mg_set_shared_state(int state);
 extern void mg_submit_score(int self);
-extern void free_gfx_slots_by_id(int x);
+extern void free_gfx_slots_by_id(int arg);
 s32 get_game_language(void);
 void* load_file(int handle);
 void decompress_lz16(void* src, void* dst);

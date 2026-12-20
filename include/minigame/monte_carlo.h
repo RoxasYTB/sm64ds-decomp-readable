@@ -14,7 +14,7 @@ struct dMgMCarloCardObj_c {
     int hit_test();
     int is_pair_with(dMgMCarloCardObj_c* other);
     void flip_away(int n);
-    void deal_in(int m);
+    void deal_in(int slot);
     void init(int n);
 
     dMgMCarloCardObj_c* m_prev;

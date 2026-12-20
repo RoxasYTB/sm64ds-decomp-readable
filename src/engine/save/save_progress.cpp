@@ -17,9 +17,9 @@
 extern "C" {
 int link_get_mode(void);
 u32 CARD_GetBackupTotalSize(void);
-int CARDi_ReadBackup(u32 src, void* dst, u32 len, MIDmaCallback callback, void* arg, int is_async);
+int CARDi_ReadBackup(u32 src, void* dst, u32 len, MIDmaCallback callback, void* argument, int is_async);
 int CARDi_WriteAndVerifyBackup(
-        u32 dst, const void* src, u32 len, MIDmaCallback callback, void* arg, int is_async
+        u32 dst, const void* src, u32 len, MIDmaCallback callback, void* argument, int is_async
 );
 void CARD_Init(void);
 void CARD_IdentifyBackup(int type);

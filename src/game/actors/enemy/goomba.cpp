@@ -178,7 +178,7 @@ extern const int s_scale_by_type[4];
 extern const int s_run_speed_by_type[4];
 extern BMAFile s_kuribo_eaten_material_animation;
 extern BMAFile s_kuribo_tumble_material_animation;
-extern "C" int approach_asymptotic_min_step(int* v, int target, int a, int b, int c);
+extern "C" int approach_asymptotic_min_step(int* ptr, int target, int rate, int limit, int step);
 extern s8 g_current_sublevel;
 void load_silver_star_and_number(void);
 extern SharedFileRef* const s_kuribo_animation_files[7];

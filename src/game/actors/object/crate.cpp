@@ -82,7 +82,7 @@ int clps_is_water(int* p);
 
 #define OBJ_BLOCK_S_SHADOW_ALPHA 15
 
-int slope_get_slide_loss_factor(int x);
+int slope_get_slide_loss_factor(int segment);
 
 extern "C" int approach_asymptotic_min_step(int* dst, int a, int b, int c, int d);
 

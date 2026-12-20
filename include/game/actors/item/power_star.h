@@ -185,7 +185,7 @@ struct daStar_c : dEnemyBase_c {
     void check_pickup();
     void set_default_gravity();
     void stop_motion();
-    void aim_arc_to(FxVec3* p, int n);
+    void aim_arc_to(FxVec3* target, int height);
     void find_marker();
     int is_collect_talk_level();
     void state_spin_and_end();

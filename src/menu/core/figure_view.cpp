@@ -264,13 +264,13 @@ void particle_sprites_init_affine(void)
 MenuFigure* figure_get_shown(void)
 {
     MenuWork* work = g_menu_work;
-    MenuAnimPlayer* r2;
+    MenuAnimPlayer* anim_player;
     MenuFigure* res = 0;
     if (work->model_ready == 0)
         return res;
-    r2 = work->model->bone_anim;
-    if (r2->anim == 0) {
-        if (r2->frame >= FIGURE_ALT_FIGURE_FRAME) {
+    anim_player = work->model->bone_anim;
+    if (anim_player->anim == 0) {
+        if (anim_player->frame >= FIGURE_ALT_FIGURE_FRAME) {
             if (work->figure_index == 1)
                 return work->alt_figure;
         }

@@ -185,7 +185,7 @@ void change_music_volume(u32 a, int f);
 extern unsigned short s_material_frames[];
 extern "C" int __aeabi_idiv(int a, int b);
 extern "C" int angle_delta(int a, int b);
-extern "C" int approach_asymptotic_min_step(int* p, int a, int b, int d, int e);
+extern "C" int approach_asymptotic_min_step(int* ptr, int target, int rate, int limit, int step);
 extern unsigned short s_max_walk_speed_by_size[];
 extern const int s_quake_by_size[4] = { 0, 0x320000, 0x258000, 0x190000 };
 extern const int s_walk_anim_divisor_by_size[4] = { 0, 0, 0x70000, 0 };
@@ -217,7 +217,7 @@ static inline int is_actor_id(dActor_c* actor, int id)
 {
     return actor->actor_id_value == id;
 }
-void unload_key_models(int i);
+void unload_key_models(int kind);
 void load_key_models(int idx);
 
 extern BMAFile g_kuriking_material_animation_file;

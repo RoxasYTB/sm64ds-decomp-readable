@@ -170,14 +170,14 @@ extern int vec3_approach_horz(FxVec3*, FxVec3*, int);
 int chief_chilly_change_state(ChiefChillyStateView* c, PMF* p);
 extern void play_bank3_sound_at_position(unsigned int a, const FxVec3* b);
 extern "C" {
-extern void matrix4_x3_apply_in_place_to_rotation_x(union Mat4x3* m, short ang_x);
+extern void matrix4_x3_apply_in_place_to_rotation_x(union Mat4x3* m_f, short ang_x);
 
 extern void vec3_asr(FxVec3* d, FxVec3* s, int sh);
 extern void matrix4_x3_from_translation(union Mat4x3* m, int x, int y, int z);
 extern void matrix4_x3_apply_in_place_to_rotation_xyz_ext(void* m, int x, int y, int z);
 }
 extern s16 vec3_vert_angle(const FxVec3* a, const FxVec3* b);
-extern void unload_key_models(int i);
+extern void unload_key_models(int kind);
 
 daKing_Donketu_c::~daKing_Donketu_c()
 { }

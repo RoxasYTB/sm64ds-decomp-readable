@@ -14,7 +14,7 @@ extern char g_touch_heap_name[];
 MenuTouch* touch_create(void);
 void touch_destroy(void* p);
 void touch_reset(MenuTouch* t);
-void touch_update(MenuTouch* a, TPData* b);
+void touch_update(MenuTouch* touch_ctx, TPData* touch_sample);
 
 #ifdef __cplusplus
 }

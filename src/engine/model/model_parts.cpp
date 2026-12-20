@@ -109,7 +109,7 @@ extern "C" {
 void G3_LoadMtx43(void* m);
 void G3_MultMtx43(void* m);
 void MTX_Concat33(void* a, void* b, void* dst);
-void MTX_Copy33To44_(void* a, void* b);
+void MTX_Copy33To44_(void* src, void* dest);
 }
 
 void ModelParts::sample_bone_tree(BMDBone* file_bone, BCAFile* file, int frame)

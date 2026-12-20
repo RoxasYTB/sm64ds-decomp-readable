@@ -100,12 +100,12 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
 
     void update_cards();
     void card_seek(int i);
-    void card_touch(int i);
+    void card_touch(int idx);
     void card_exit(int i);
     void deal_cards();
     void clear_cards();
     void render_cards();
-    void spawn_rows(int i);
+    void spawn_rows(int idx);
 
     void update_rows();
     void row_wait(int i);
@@ -114,9 +114,9 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
     void render_rows();
 
     void update_slots();
-    void slot_wait(int i);
-    void slot_fall(int i);
-    void slot_setup(int i);
+    void slot_wait(int idx);
+    void slot_fall(int idx);
+    void slot_setup(int idx);
     void slot_rise(int i);
     void slot_kick(int i);
     void slot_dampen(int i);

@@ -56,7 +56,7 @@ typedef struct MenuPickerParams {
     int min_len;
     int max_len;
     int min_turn;
-    int word14;
+    int unread_14;
 
     int merge_angle;
 
@@ -66,7 +66,7 @@ typedef struct MenuPickerParams {
 typedef char Ov007PickerParamsSizeMustBe0x20[sizeof(MenuPickerParams) == 0x20 ? 1 : -1];
 
 typedef struct MenuPicker {
-    int word00;
+    int unread_00;
     int mode;
 
     int group_count;
@@ -83,7 +83,7 @@ typedef struct MenuPicker {
 
     VecFx32** group_points;
     VecFx32** group_point_copies;
-    int word30;
+    int unread_30;
     MenuLink*** group_links;
     MenuStrokePath** groups;
     MenuPointList** point_lists;

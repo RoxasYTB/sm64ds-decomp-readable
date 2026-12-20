@@ -114,12 +114,12 @@ struct dScMgCurling2_c : dScMgBase_c {
     void end_round();
     void idle();
 
-    void stone_wait(int i);
-    void slide_stone(int i);
+    void stone_wait(int idx);
+    void slide_stone(int stone_index);
     void stone_rest(int i);
-    void stone_steer(int i);
+    void stone_steer(int stone_index);
 
-    void stone_spin(int i);
+    void stone_spin(int stone_index);
     void next_stone();
     void seed_stones();
     void clear_stone_flags();

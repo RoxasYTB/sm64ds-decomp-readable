@@ -51,7 +51,7 @@ MenuSpriteGroup* MenuSpriteGroup::create(int* layout, int extra_anims)
         oam_node_add_child(grp->root, item->node);
         i++;
     }
-    grp->word14 = 0;
-    grp->word10 = -1;
+    grp->unread_14 = 0;
+    grp->unread_10 = -1;
     return grp;
 }

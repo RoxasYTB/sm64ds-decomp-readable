@@ -17,7 +17,7 @@ void matrix4_x3_from_translation(Mat4x3* m, int x, int y, int z);
 void matrix4_x3_apply_in_place_to_rotation_x(Mat4x3*, short);
 void matrix4_x3_apply_in_place_to_rotation_y(Mat4x3* m, short angle);
 void matrix4_x3_apply_in_place_to_rotation_z(Mat4x3*, short);
-void matrix4_x3_apply_in_place_to_translation(Mat4x3* m, int x, int y, int z);
+void matrix4_x3_apply_in_place_to_translation(Mat4x3* m_f, int x, int y, int z);
 void matrix4_x3_apply_in_place_to_scale(Mat4x3*, int, int, int);
 void matrix4_x3_apply_in_place_to_rotation_xyz_ext(Mat4x3* m, int x, int y, int z);
 void matrix4_x3_apply_in_place_to_rotation_zxy_ext(Mat4x3*, int, int, int);

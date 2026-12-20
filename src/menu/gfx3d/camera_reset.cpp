@@ -14,8 +14,8 @@ void camera_reset(MenuCamera* menu_camera)
     menu_camera->target.y = menu_camera->target.z;
     menu_camera->target.x = menu_camera->target.y;
     menu_camera->distance = 0;
-    menu_camera->half34 = 0;
-    menu_camera->azimuth = menu_camera->half34;
+    menu_camera->roll = 0;
+    menu_camera->azimuth = menu_camera->roll;
     menu_camera->elevation = menu_camera->azimuth;
     menu_camera->up.z = 0;
     menu_camera->up.x = menu_camera->up.z;
@@ -29,11 +29,11 @@ void camera_reset(MenuCamera* menu_camera)
     menu_camera->viewport_max_x = 0xff;
     menu_camera->viewport_min_y = 0;
     menu_camera->viewport_max_y = 0xbf;
-    menu_camera->word_cc = 0x1000;
-    menu_camera->word_d0 = 0xc00;
+    menu_camera->unread_cc = 0x1000;
+    menu_camera->unread_d0 = 0xc00;
     MTX_Identity43_(&menu_camera->view_matrix);
     MTX_Identity44_(menu_camera->proj_matrix);
     menu_camera->scale_w = 0x1000;
-    menu_camera->word00 = 0;
+    menu_camera->unread_00 = 0;
     menu_camera->tweening = 0;
 }

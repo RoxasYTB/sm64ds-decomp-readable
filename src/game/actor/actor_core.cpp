@@ -25,7 +25,7 @@ struct Node {
     struct Node* prev_sibling;
     struct Node* next_sibling;
 
-    int remove_tree_node(Node* n);
+    int remove_tree_node(Node* node);
 };
 }
 namespace SceneTreeLink {

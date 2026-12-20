@@ -101,8 +101,8 @@ enum DScMgHanachanCAssetId {
 #define WIGGLER_HOLD_FRAME_FAR     0x20
 #define WIGGLER_BOB_RATE_RUN       0x900
 #define WIGGLER_BOB_RATE_CRUISE    0x600
-#define WIGGLER_VOICE_VOLUME_BUSY  0x1f4
-#define WIGGLER_VOICE_TRACKS       2
+#define WIGGLER_VOICE_PITCH_BUSY  0x1f4
+#define WIGGLER_VOICE_TRACK_PARAMS       2
 #define WIGGLER_SLOW_SPEED_SHIFT   2
 #define WIGGLER_MAX_RETRIES        3
 #define WIGGLER_RETARGET_FRAMES_BASE 0x60
@@ -185,39 +185,40 @@ typedef struct {
     int x, y;
 } Vec2;
 
-struct B72 {
-    unsigned short unk_0 : 2;
-    unsigned short unk_1 : 2;
-    unsigned short unk_2 : 2;
-    unsigned short unk_3 : 2;
+struct WigglerColorFields {
+    unsigned short segment1_color : 2;
+    unsigned short segment2_color : 2;
+    unsigned short segment3_color : 2;
+    unsigned short segment4_color : 2;
 };
 
 typedef dScMgHanachan_c::WigglerCard WigglerCard;
 
-struct VtableView {
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void v18(s32 a);
+struct MinigameSceneView {
+    virtual void init_resources();
+    virtual void before_init_resources();
+    virtual void after_init_resources();
+    virtual void cleanup_resources();
+    virtual void before_cleanup_resources();
+    virtual void after_cleanup_resources();
+    virtual void behavior();
+    virtual void before_behavior();
+    virtual void after_behavior();
+    virtual void render();
+    virtual void before_render();
+    virtual void after_render();
+    virtual void on_pending_destroy();
+    virtual void create_fitted_heap();
+    virtual void create_sized_heap();
+    virtual void on_heap_created();
+    virtual void destroy_complete();
+    virtual void destroy_deleting();
+    virtual void start_round(s32 round);
     char pad[0xa4];
     int m_credits;
     int m_credits_shown;
 };
+
 
 namespace Audio {
 u32 play_bank2_2_d(u32 id);
@@ -253,7 +254,7 @@ extern unsigned short s_hana_used_ids[];
 extern void mg_commit_records(void);
 extern int get_game_language(void);
 extern void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
-extern void mg_draw_number_rotated(int a, int b, int c, int d, int e, int f, u16 g);
+extern void mg_draw_number_rotated(int x, int y, int value, int screen, int priority, int scale, u16 angle);
 extern const s16 s_hana_round_patterns[10] = { 0, 0, 0, 1, 1, 2, 2, 2, 3, 3 };
 extern const int s_hana_field_wiggler_counts[10] = { 3, 4, 5, 4, 6, 3, 4, 5, 15, 15 };
 extern u8 g_main_screen_layers;
@@ -264,13 +265,15 @@ extern unsigned short s_hana_picked_low;
 extern s16 s_hana_round_pattern;
 extern void* load_file(int handle);
 extern void decompress_lz16(void* src, void* dst);
-extern void free_gfx_slots_by_id(int x);
+extern void free_gfx_slots_by_id(int arg);
 }
 extern int hana_pick_unused(int n, int mask);
 extern void hana_choose_star_wiggler(int count);
 extern int hana_pick_move_kind(void);
 extern void hana_load_background(void);
-extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int sound_keep_looping_with_track_params(
+        int reg_id, int seq_arc_no, int index, int flags, int volume, int pitch, int pan, short fade_frames
+);
 extern void star_popup_start(int x, int y);
 extern void hana_popup_spawn(int x, int y);
 
@@ -430,14 +433,14 @@ void hana_popup_draw_all(void)
     for (ix = 0; ix < HANA_NUM_POPUPS; ix++) {
         HanaPopup* e = &s_hana_popups[ix];
         if (e->visible != 0) {
-            int sb = e->x >> 12;
-            int r8 = e->y >> 12;
+            int x = e->x >> 12;
+            int y = e->y >> 12;
             int idx = get_game_language();
             OamEntry** obj = s_hana_text_sprites_by_language[idx];
-            mg_render_sub_sprite_mtx(obj[HANA_POPUP_TEXT_SPRITE], sb - HANA_POPUP_SPRITE_SPACING, r8, a);
-            mg_render_sub_sprite_mtx(s_mg_digit_sprites[HANA_POPUP_DIGIT_SPRITE_A], sb, r8, b);
+            mg_render_sub_sprite_mtx(obj[HANA_POPUP_TEXT_SPRITE], x - HANA_POPUP_SPRITE_SPACING, y, a);
+            mg_render_sub_sprite_mtx(s_mg_digit_sprites[HANA_POPUP_DIGIT_SPRITE_A], x, y, b);
             mg_render_sub_sprite_mtx(
-                    s_mg_digit_sprites[HANA_POPUP_DIGIT_SPRITE_B], sb + HANA_POPUP_SPRITE_SPACING, r8, c
+                    s_mg_digit_sprites[HANA_POPUP_DIGIT_SPRITE_B], x + HANA_POPUP_SPRITE_SPACING, y, c
             );
         }
     }
@@ -477,7 +480,7 @@ void hana_popup_update_all(void)
     }
 }
 
-void hana_popup_spawn(int r0, int r1)
+void hana_popup_spawn(int x, int y)
 {
     int ix;
     for (ix = 0; ix < HANA_NUM_POPUPS; ix++) {
@@ -485,12 +488,12 @@ void hana_popup_spawn(int r0, int r1)
             s_hana_popups[ix].active = 1;
             s_hana_popups[ix].visible = 1;
             s_hana_popups[ix].timer = HANA_POPUP_FRAMES;
-            if (r0 < FX32_CONST(HANA_POPUP_MIN_X))
-                r0 = FX32_CONST(HANA_POPUP_MIN_X);
-            else if (r0 > FX32_CONST(HANA_POPUP_MAX_X))
-                r0 = FX32_CONST(HANA_POPUP_MAX_X);
-            s_hana_popups[ix].x = r0;
-            s_hana_popups[ix].y = r1;
+            if (x < FX32_CONST(HANA_POPUP_MIN_X))
+                x = FX32_CONST(HANA_POPUP_MIN_X);
+            else if (x > FX32_CONST(HANA_POPUP_MAX_X))
+                x = FX32_CONST(HANA_POPUP_MAX_X);
+            s_hana_popups[ix].x = x;
+            s_hana_popups[ix].y = y;
             s_hana_popups[ix].vel_y = FX32_CONST(0.5);
             s_hana_popups[ix].phase = 0;
             return;
@@ -594,9 +597,9 @@ void dScMgHanachan_c::WigglerCard::draw_field()
     struct {
         s32 A, B, urot, va0x, res;
     } t;
-    Vec2 vb0;
+    Vec2 b_offset;
     struct {
-        Vec2 vc0;
+        Vec2 c_offset;
     } s3;
     struct {
         FxVec2 pos, va, vb, vc, vout;
@@ -607,12 +610,12 @@ void dScMgHanachan_c::WigglerCard::draw_field()
     short rot, sway;
 
     ix = 0;
-    vb0.y = -FX32_CONST(24);
-    s3.vc0.y = -FX32_CONST(20);
+    b_offset.y = -FX32_CONST(24);
+    s3.c_offset.y = -FX32_CONST(20);
     t.A = 0;
     t.B = 0;
-    vb0.x = FX32_CONST(2);
-    s3.vc0.x = 0;
+    b_offset.x = FX32_CONST(2);
+    s3.c_offset.x = 0;
     t.va0x = 0;
     for (; ix < HANA_NUM_SEGMENTS; ix++) {
         rot = ang[ix];
@@ -658,8 +661,8 @@ void dScMgHanachan_c::WigglerCard::draw_field()
                 int fp2;
                 int scale;
                 fp2 = (WIGGLER_BLOOM_START - flower) >> 12;
-                s.vb.x = vb0.x;
-                s.vb.y = vb0.y;
+                s.vb.x = b_offset.x;
+                s.vb.y = b_offset.y;
                 s.vb.rotate(rot);
                 s.vb.x += s.pos.x;
                 s.vb.y += s.pos.y;
@@ -679,9 +682,9 @@ void dScMgHanachan_c::WigglerCard::draw_field()
                 );
             } else if (state == &WigglerCard::state_wait) {
                 if (hold > WIGGLER_HINT_FIRST_HOLD && hold < WIGGLER_HOLD_NOTICE) {
-                    int idx = s3.vc0.x;
-                    s.vc.x = s3.vc0.x;
-                    s.vc.y = s3.vc0.y;
+                    int idx = s3.c_offset.x;
+                    s.vc.x = s3.c_offset.x;
+                    s.vc.y = s3.c_offset.y;
                     if (hold < WIGGLER_HINT_RISE_HOLD) {
                         idx = 1;
                         s.vc.y -= (WIGGLER_HOLD_NOTICE - hold) * WIGGLER_HINT_RISE_SPEED;
@@ -885,7 +888,7 @@ void dScMgHanachan_c::WigglerCard::move()
 {
     FxVec2 v;
     int step;
-    int v93;
+    int voice_pitch;
 
     if (alive != 0) {
         step = FX32_ONE;
@@ -905,11 +908,11 @@ void dScMgHanachan_c::WigglerCard::move()
         }
     }
     if (voice_id != 0 && decoy == 0) {
-        v93 = 0;
+        voice_pitch = 0;
         if (busy != 0)
-            v93 = WIGGLER_VOICE_VOLUME_BUSY;
+            voice_pitch = WIGGLER_VOICE_PITCH_BUSY;
         voice = sound_keep_looping_with_track_params(
-                voice, NCS_SEQARC_SYSTEM, voice_id, WIGGLER_VOICE_TRACKS, 0, v93, 0, 0
+                voice, NCS_SEQARC_SYSTEM, voice_id, WIGGLER_VOICE_TRACK_PARAMS, 0, voice_pitch, 0, 0
         );
     } else {
         voice = 0;
@@ -1043,13 +1046,13 @@ int dScMgHanachan_c::WigglerCard::get_flag(int n)
         case 0:
             return face_test;
         case 1:
-            return ((struct B72*)&color)->unk_0 + WIGGLER_COLOR_SPRITE_BASE;
+            return ((struct WigglerColorFields*)&color)->segment1_color + WIGGLER_COLOR_SPRITE_BASE;
         case 2:
-            return ((struct B72*)&color)->unk_1 + WIGGLER_COLOR_SPRITE_BASE;
+            return ((struct WigglerColorFields*)&color)->segment2_color + WIGGLER_COLOR_SPRITE_BASE;
         case 3:
-            return ((struct B72*)&color)->unk_2 + WIGGLER_COLOR_SPRITE_BASE;
+            return ((struct WigglerColorFields*)&color)->segment3_color + WIGGLER_COLOR_SPRITE_BASE;
         default:
-            return ((struct B72*)&color)->unk_3 + WIGGLER_COLOR_SPRITE_BASE;
+            return ((struct WigglerColorFields*)&color)->segment4_color + WIGGLER_COLOR_SPRITE_BASE;
     }
 }
 
@@ -1827,7 +1830,7 @@ void dScMgHanachan_c::phase_play()
 
             if (found != -1) {
                 int j;
-                WigglerCard* ptr2;
+                WigglerCard* card;
                 WigglerCard* sel = m_wiggler + found;
                 {
                     if (sel->state == &WigglerCard::turn_toward_aim)
@@ -1839,14 +1842,14 @@ void dScMgHanachan_c::phase_play()
                 {
                     j = 0;
                     if (s_hana_field_wiggler_count > 0) {
-                        ptr2 = m_wiggler;
+                        card = m_wiggler;
                         do {
-                            FxVec2* s2 = ptr2->seg;
+                            FxVec2* s2 = card->seg;
                             vec.x = s2->x;
                             vec.y = s2->y;
-                            ptr2->retarget(vec.distance_to(&a));
+                            card->retarget(vec.distance_to(&a));
                             j++;
-                            ptr2++;
+                            card++;
                         } while (j < s_hana_field_wiggler_count);
                     }
                 }
@@ -2059,9 +2062,9 @@ OamEntry* s_wiggler_sprite2 = s_wiggler_sprite2_oam;
 extern OamEntry* s_wiggler_sprite3;
 OamEntry s_wiggler_sprite4_oam[1] = { { 0x80e0, 0xc1f0, 0x1006, 0xffff } };
 OamEntry* s_wiggler_sprite4 = s_wiggler_sprite4_oam;
-OamEntry s_hana_background_part_b0[1] = { { 0x80e8, 0xc1f0, 0x010e, 0xffff } };
-OamEntry s_hana_background_part_b1[1] = { { 0x80e8, 0xc1f0, 0x1112, 0xffff } };
-OamEntry* s_hana_background_parts_b[] = { s_hana_background_part_b0, s_hana_background_part_b1 };
+OamEntry s_wiggler_sprite5_oam[1] = { { 0x80e8, 0xc1f0, 0x010e, 0xffff } };
+OamEntry s_wiggler_sprite6_oam[1] = { { 0x80e8, 0xc1f0, 0x1112, 0xffff } };
+OamEntry* s_hana_background_parts_b[] = { s_wiggler_sprite5_oam, s_wiggler_sprite6_oam };
 
 OamEntry* s_wiggler_sprites[11] = {
     s_wiggler_sprite0,

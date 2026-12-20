@@ -99,7 +99,7 @@ struct dScMgLuigi_c : dScMgBase_c {
         IRIS_STOP
     };
 
-    void build_iris_table(int i);
+    void build_iris_table(int iris_index);
     void iris_stop(int idx);
     void iris_grow(int idx);
     void iris_hold(int idx);
@@ -107,14 +107,14 @@ struct dScMgLuigi_c : dScMgBase_c {
     void start_iris();
     void draw_reward();
     void update_reward();
-    void start_reward(int i);
+    void start_reward(int picture_index);
     void draw_curtains();
-    void curtain_state_slow(int i);
-    void curtain_state_fast(int i);
-    void curtain_state_hold(int i);
-    void curtain_state_bounce(int i);
+    void curtain_state_slow(int curtain_index);
+    void curtain_state_fast(int curtain_index);
+    void curtain_state_hold(int curtain_index);
+    void curtain_state_bounce(int curtain_index);
     void curtain_update(int i);
-    void curtain_start(int i);
+    void curtain_start(int curtain_index);
     int curtains_done();
     void reset_curtains();
     void draw_timer();
@@ -125,7 +125,7 @@ struct dScMgLuigi_c : dScMgBase_c {
     void add_penalty(int idx);
     void draw_wanted_icon();
     void tick_picture_flash(int idx);
-    void move_picture_bounce(int i);
+    void move_picture_bounce(int picture_index);
     void move_picture_sway(int idx);
     void move_picture_drift_random(int idx);
     void move_picture_drift_by_row(int idx);

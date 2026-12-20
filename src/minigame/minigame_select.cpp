@@ -135,7 +135,7 @@ struct OamEntry;
 typedef struct Pair {
     int x, y;
 } Pair;
-struct Off9 {
+struct IconScreenOffsets {
     int v[9];
 };
 
@@ -173,7 +173,7 @@ extern const int s_mini_gm_icon_chars[]
         = { 414, 470, 464, 460, 458, 462, 482, 480, 420, 428, 416, 476, 478, 468, 422, 466, 426, 412,
             430, 474, 432, 418, 472, 424, 436, 446, 448, 442, 440, 452, 438, 444, 454, 434, 456, 450 };
 
-struct Off9 s_mini_gm_icon_screen_offsets
+struct IconScreenOffsets s_mini_gm_icon_screen_offsets
         = { { 0x68, 0x6e, 0x74, 0x188, 0x18e, 0x194, 0x4e2, 0x4e8, 0x4ee } };
 
 MinigameRow s_mini_gm_rows[] = { { 371, 0, 0x0, 1, 9999, 0, { 0, 0, 0, 0, 0 }, 13, 1, 0 },
@@ -305,11 +305,11 @@ OamEntry* s_mini_gm_new_badge[] = { s_mini_gm_new_badge_sprite0, s_mini_gm_new_b
 OamEntry* s_mini_gm_saving_caption = s_mini_gm_saving_caption_oam;
 OamEntry* s_mini_gm_caption = s_mini_gm_caption_oam;
 }
-void set_minigame_record(int a, int b, int v);
-int get_minigame_record(int a, int b);
-void mark_minigame_seen(int x);
-int is_minigame_unseen(int r0);
-int is_minigame_unlocked(int n);
+void set_minigame_record(int table, int index, int value);
+int get_minigame_record(int table, int index);
+void mark_minigame_seen(int minigame);
+int is_minigame_unseen(int minigame);
+int is_minigame_unlocked(int minigame);
 extern "C" void* load_file(int id);
 extern "C" void decompress_lz16(void* src, void* dst);
 
@@ -568,7 +568,7 @@ void dScMiniGm_c::load_group_icons()
     int reset_val;
     volatile u16 val_a;
     volatile u16 val_b;
-    struct Off9 tbl;
+    struct IconScreenOffsets tbl;
     void* f;
     int fill;
     int nbytes;
@@ -1042,9 +1042,9 @@ void dScMiniGm_c::update_group_tabs()
     if (m_scroll_delay > 0) {
         m_scroll_delay--;
         if (m_scroll_delay == 0) {
-            int f58 = m_group_base;
-            if (f58 != g_mg_group_base) {
-                g_mg_group_base = f58;
+            int group_base = m_group_base;
+            if (group_base != g_mg_group_base) {
+                g_mg_group_base = group_base;
                 load_group_icons();
                 m_scroll_delay = MINIGM_SCROLL_DELAY;
             }
@@ -1365,12 +1365,12 @@ int dScMiniGm_c::get_record(int b, int c)
     return get_minigame_record(res, c);
 }
 
-void dScMiniGm_c::set_record(int a1, int r2, int r3)
+void dScMiniGm_c::set_record(int minigame, int first, int second)
 {
-    int r5 = r2;
-    int r4 = r3;
-    int r0 = get_save_table(a1);
-    set_minigame_record(r0, r5, r4);
+    int first_value = first;
+    int second_value = second;
+    int table = get_save_table(minigame);
+    set_minigame_record(table, first_value, second_value);
 }
 
 void dScMiniGm_c::save_if_dirty()

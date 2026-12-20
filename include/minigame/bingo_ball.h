@@ -62,12 +62,12 @@ struct dScMgSmartball_c : dScMgBase_c {
     void end_round();
     void serve_next_ball();
     void count_out();
-    void count_award(int i);
+    void count_award(int ix);
     void count_dokan();
     void count_ana();
     void count_kinoko();
     void count_bingo();
-    int count_line(int i);
+    int count_line(int ix);
     void count_cell();
     unsigned short get_tile(int* pos);
     void update_dust();
@@ -76,7 +76,7 @@ struct dScMgSmartball_c : dScMgBase_c {
     void emit_score(FxVec2* src, int v2, int v3, int v5);
     void kick_gate(int idx);
     int is_table_at_rest();
-    void resolve_ball_pair(int b, int c, u8* d, u8* e);
+    void resolve_ball_pair(int first_index, int second_index, u8* first_object, u8* second_object);
     void collide_balls();
     void spawn_objects();
 

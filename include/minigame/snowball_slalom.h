@@ -78,13 +78,13 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     void bit_draw_all();
     void bit_state_fall_slow_down(int idx);
     void bit_state_fall_speed_up(int idx);
-    void bit_state_fall_start(int i);
+    void bit_state_fall_start(int index);
     void bit_a_state_drift_stop(int idx);
-    void bit_a_state_drift_left(int i);
+    void bit_a_state_drift_left(int index);
     void bit_a_state_drift_right(int index);
-    void bit_a_state_pause(int i);
-    void bit_run_kind_a(int i);
-    void bit_b_state_drift_stop(int i);
+    void bit_a_state_pause(int index);
+    void bit_run_kind_a(int index);
+    void bit_b_state_drift_stop(int index);
     void bit_b_state_drift_left(int idx);
     void bit_b_state_drift_right(int index);
     void bit_b_state_pause(int idx);

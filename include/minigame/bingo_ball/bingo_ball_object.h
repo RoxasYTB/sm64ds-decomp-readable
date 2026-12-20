@@ -12,7 +12,7 @@ struct cMgSmartball_object_c {
     virtual void restore_initial();
 
     int point_in_triangle(FxVec2* p, FxVec2* q0, FxVec2* q1, FxVec2* q2);
-    void set_vel(FxVec2* v);
+    void set_vel(FxVec2* velocity);
 
     dScMgSmartball_c* mp_manager;
 

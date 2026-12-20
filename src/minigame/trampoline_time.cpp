@@ -122,7 +122,9 @@ struct OamEntry;
 struct Mat2x2;
 extern int screen_x_to_pan(int a);
 
-extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int sound_keep_looping_with_track_params(
+        int reg_id, int seq_arc_no, int index, int flags, int volume, int pitch, int pan, short fade_frames
+);
 
 extern short s_trmp_goal_row[];
 
@@ -153,7 +155,7 @@ extern int s_trmp_ncg_by_language[];
 
 extern "C" void initialise_vram_globals(void);
 
-extern "C" int trmp3_d_mario_init_pool(unsigned char* a0, int a1);
+extern "C" int trmp3_d_mario_init_pool(unsigned char* pool, int count);
 void trmp_fx_init_pool(TrampolineScorePopup* records, int count);
 void trmp_line_load_textures(void);
 extern "C" void trmp3_d_mario_reset_all(unsigned int n, int spawn_height);

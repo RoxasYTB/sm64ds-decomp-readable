@@ -3,13 +3,13 @@
 
 void mesh_push(MenuMesh* mesh, int i, int j, int strength)
 {
-    MenuFollower* lr;
+    MenuFollower* follower;
     int lo, hi;
     int push;
 
-    lr = mesh->grid->row_lists[j]->items[i];
+    follower = mesh->grid->row_lists[j]->items[i];
 
-    if (lr->flags & 1)
+    if (follower->flags & 1)
         return;
 
     hi = mesh->params.push_max;
@@ -23,5 +23,5 @@ void mesh_push(MenuMesh* mesh, int i, int j, int strength)
         push = (((s64)(FX32_CONST(1.0) - strength) * lo + (s64)strength * hi) >> 12);
     }
 
-    lr->force.z += push;
+    follower->force.z += push;
 }

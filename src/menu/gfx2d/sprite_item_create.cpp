@@ -6,8 +6,8 @@ MenuSpriteItem* MenuSpriteItem::create(int anim_count)
 {
     MenuSpriteItem* item = (MenuSpriteItem*)menu_mem_alloc(0, sizeof(MenuSpriteItem));
     item->node = MenuOamNode::create(anim_count);
-    item->half6 = 0;
-    item->half4 = item->half6;
+    item->unread_6 = 0;
+    item->unread_4 = item->unread_6;
     item->margin = 0;
     item->reset();
     return item;

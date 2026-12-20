@@ -318,7 +318,7 @@ extern int OVERLAY_102_ID;
 
 extern "C" int get_language_index(void);
 extern "C" void set_bg1_offset(int a, int b);
-void clear_text_layer_vs(int a);
+void clear_text_layer_vs(int sub);
 void display_winner_text_vs(int a);
 extern "C" int session_get_slot_of_rank(int val);
 extern "C" void multiplayer_screens_load_main_graphics(void);
@@ -328,12 +328,12 @@ extern "C" void set_sound_mode(int mode);
 extern "C" void turn_backlight_on(void);
 extern "C" void turn_backlight_off(void);
 void set_controller_mode(unsigned char mode);
-void display_control_settings_text_vs(int a);
+void display_control_settings_text_vs(int message_id);
 extern "C" void unload_overlay(int id);
 extern "C" void session_rank_present_players(void);
 void oam_animation_draw(SpriteAnimation* dst, int a, int b);
 extern "C" void oam_animation_update(SpriteAnimation* anim);
-void display_player_name_vs(int a, int b, int c);
+void display_player_name_vs(int screen_tile, int width_tiles, int player_slot);
 void prepare_vs_mode(void);
 extern "C" void load_level_no_return(int level_id, u32 entrance_id, u32 star_id, u32 load_mode);
 extern u8 g_session_active;
@@ -351,17 +351,17 @@ void dScEntry_c::tally_round_winners()
     int maximum;
     u8 b;
     int t;
-    u8* byte_b;
+    u8* stage_stars;
     int i;
     int num_items;
-    u8* byte_c;
+    u8* round_winner;
 
     i = 0;
-    byte_c = g_vs_round_winners;
+    round_winner = g_vs_round_winners;
     do {
         i = i + 1;
-        *byte_c = 0;
-        byte_c = byte_c + 1;
+        *round_winner = 0;
+        round_winner = round_winner + 1;
     } while (i < ENTRY_MAX_PLAYERS);
 
     if (g_num_stage_stars[0] != 0 || g_num_stage_stars[1] != 0 || g_num_stage_stars[2] != 0
@@ -369,99 +369,99 @@ void dScEntry_c::tally_round_winners()
         || g_num_coins[3] != 0) {
         maximum = 0;
         i = maximum;
-        byte_c = (u8*)g_num_stage_stars;
+        round_winner = (u8*)g_num_stage_stars;
         do {
-            t = (s8)*byte_c;
+            t = (s8)*round_winner;
             i = i + 1;
-            byte_c = byte_c + 1;
+            round_winner = round_winner + 1;
             if (maximum < t) {
                 maximum = t & 0xff;
             }
         } while (i < ENTRY_MAX_PLAYERS);
 
         num_items = 0;
-        byte_b = (u8*)g_num_stage_stars;
-        byte_c = g_vs_round_winners;
+        stage_stars = (u8*)g_num_stage_stars;
+        round_winner = g_vs_round_winners;
         i = num_items;
         do {
-            t = (s8)*byte_b;
+            t = (s8)*stage_stars;
             i = i + 1;
-            byte_b = byte_b + 1;
+            stage_stars = stage_stars + 1;
             if (t >= maximum) {
-                *byte_c = 1;
+                *round_winner = 1;
                 num_items = num_items + 1;
             } else {
-                *byte_c = 0;
+                *round_winner = 0;
             }
-            byte_c = byte_c + 1;
+            round_winner = round_winner + 1;
         } while (i < ENTRY_MAX_PLAYERS);
 
         if (num_items >= ENTRY_MIN_PLAYERS) {
             {
                 int w;
                 w = 0;
-                byte_c = g_vs_round_winners;
+                round_winner = g_vs_round_winners;
                 i = w;
                 do {
-                    if (*byte_c != 0 && w < g_num_coins[i]) {
+                    if (*round_winner != 0 && w < g_num_coins[i]) {
                         w = g_num_coins[i] & 0xff;
                     }
                     i = i + 1;
-                    byte_c = byte_c + 1;
+                    round_winner = round_winner + 1;
                 } while (i < ENTRY_MAX_PLAYERS);
 
-                byte_c = g_vs_round_winners;
+                round_winner = g_vs_round_winners;
                 i = 0;
                 do {
-                    if (*byte_c != 0 && g_num_coins[i] < w) {
-                        *byte_c = 0;
+                    if (*round_winner != 0 && g_num_coins[i] < w) {
+                        *round_winner = 0;
                     }
                     i = i + 1;
-                    byte_c = byte_c + 1;
+                    round_winner = round_winner + 1;
                 } while (i < ENTRY_MAX_PLAYERS);
             }
         }
 
-        byte_c = g_vs_round_winners;
-        byte_b = g_vs_round_wins;
+        round_winner = g_vs_round_winners;
+        stage_stars = g_vs_round_wins;
         i = 0;
         do {
-            if (*byte_c != 0 && *byte_b < ENTRY_MAX_ROUND_WINS) {
-                *byte_b = *byte_b + 1;
+            if (*round_winner != 0 && *stage_stars < ENTRY_MAX_ROUND_WINS) {
+                *stage_stars = *stage_stars + 1;
             }
             i = i + 1;
-            byte_c = byte_c + 1;
-            byte_b = byte_b + 1;
+            round_winner = round_winner + 1;
+            stage_stars = stage_stars + 1;
         } while (i < ENTRY_MAX_PLAYERS);
     }
 
     b = g_vs_round_wins[0];
-    byte_c = &g_session_slot_present[1];
-    byte_b = &g_vs_round_wins[1];
+    round_winner = &g_session_slot_present[1];
+    stage_stars = &g_vs_round_wins[1];
     i = 1;
     do {
-        if (*byte_c != 0) {
-            if (*byte_b > b) {
-                b = *byte_b;
+        if (*round_winner != 0) {
+            if (*stage_stars > b) {
+                b = *stage_stars;
             }
         }
         i = i + 1;
-        byte_c = byte_c + 1;
-        byte_b = byte_b + 1;
+        round_winner = round_winner + 1;
+        stage_stars = stage_stars + 1;
     } while (i < ENTRY_MAX_PLAYERS);
 
-    byte_c = g_session_slot_present;
-    byte_b = g_vs_round_wins;
+    round_winner = g_session_slot_present;
+    stage_stars = g_vs_round_wins;
     i = 0;
     do {
-        if (*byte_c != 0 && *byte_b >= b && b != 0) {
+        if (*round_winner != 0 && *stage_stars >= b && b != 0) {
             m_result_leader_flags[i] = 1;
         } else {
             m_result_leader_flags[i] = 0;
         }
         i = i + 1;
-        byte_c = byte_c + 1;
-        byte_b = byte_b + 1;
+        round_winner = round_winner + 1;
+        stage_stars = stage_stars + 1;
     } while (i < ENTRY_MAX_PLAYERS);
 }
 
@@ -1082,7 +1082,7 @@ void dScEntry_c::enter_quit()
     unload_overlay((int)&OVERLAY_102_ID);
 }
 
-static inline unsigned is_mode6(dScEntry_c* scene)
+static inline unsigned is_entry_profile(dScEntry_c* scene)
 {
     unsigned dok = (scene->actor_id_value == PROFILE_ENTRY);
     return dok;
@@ -1096,7 +1096,7 @@ void dScEntry_c::update_quit_confirm()
     if (m_icons[0].touch_area_update(id) != 0 || (check_menu_confirm(id) != 0 && m_selected_icon == 0)) {
         m_icons[1].m_on = 0;
         m_icons[0].select();
-        if (link_is_host() != 0 && is_mode6(this)) {
+        if (link_is_host() != 0 && is_entry_profile(this)) {
             change_steps_after_delay(&s_entry_quit_steps, ENTRY_MENU_DELAY_FRAMES);
         } else {
             session_leave();
@@ -1113,7 +1113,7 @@ void dScEntry_c::update_quit_confirm()
     }
     m_icons[0].m_on = 0;
     m_icons[1].select();
-    if (is_mode6(this)) {
+    if (is_entry_profile(this)) {
         change_steps_after_delay(&s_entry_recruit_steps, ENTRY_MENU_DELAY_FRAMES);
         session_start(SESSION_RANK_PLAYERS);
     } else {

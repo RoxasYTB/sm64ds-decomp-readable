@@ -84,12 +84,12 @@ struct PmfEntry {
 #define RND (((u32)random_int_internal(&g_minigame_rng.value) >> 16) & 0x7fff)
 
 extern "C" {
-extern void hud_render_sprite(OamEntry* a, int b, int c, int d, int e);
+extern void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority);
 extern OamEntry* s_sound_win_sprite_b_sprites[];
 extern const u16 s_sound_win_sprite_b_times[4] = { 50, 3, 3, 50 };
 extern OamEntry* s_sound_win_sprite_a_sprites[];
 extern const u16 s_sound_win_sprite_a_times[4] = { 50, 4, 50, 0 };
-extern void mg_draw_stock_counter(int a, int b);
+extern void mg_draw_stock_counter(int count, int as_icons);
 OamEntry s_sound_pops_sprite1 = { 0x8000, 0x8000, 0x002e, 0x0000 };
 OamEntry s_sound_pops_sprite0 = { 0x8000, 0x8000, 0x2028, 0x0000 };
 OamEntry s_sound_pops_sprite2 = { 0x8000, 0x8000, 0x0028, 0x0000 };
@@ -1446,7 +1446,7 @@ void dScMgSound_c::pop12_finish(int slot)
     }
 }
 
-extern "C" void mg_render_sprite_both_pal_mtx(OamEntry* a0, int a1, int a2, int a3, Mat2x2* a4);
+extern "C" void mg_render_sprite_both_pal_mtx(OamEntry* attr, int x, int y, int palette, Mat2x2* matrix);
 
 void dScMgSound_c::draw_pops()
 {

@@ -138,7 +138,7 @@ extern "C" {
 void btn_get_body_center(FxVec3* out, daBtn_c* self);
 }
 
-int is_star_collected_in_cur_level(int a);
+int is_star_collected_in_cur_level(int star_id);
 extern "C" void sound_set_range0(void);
 void sound_set_range3(void);
 void play_bank3_sound_at_position(unsigned int a, const FxVec3* p);

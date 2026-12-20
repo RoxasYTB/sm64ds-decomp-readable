@@ -563,7 +563,7 @@ void TrampolineItem::reflect_off_line(TrampolineObjectCallbacks* jumper)
     VEC_Add(velocity, &normal_velocity_change, velocity);
 }
 
-void TrampolineItem::update_with_jumper(TrampolineObjectCallbacks* jumper_object, int arg1)
+void TrampolineItem::update_with_jumper(TrampolineObjectCallbacks* jumper_object, int hit_flags)
 {
     TrampolineJumperCounts* jumper = (TrampolineJumperCounts*)jumper_object;
     int item_index;
@@ -580,7 +580,7 @@ void TrampolineItem::update_with_jumper(TrampolineObjectCallbacks* jumper_object
         if (s_trmp_items[item_index].m_active == 0)
             continue;
         s_trmp_items[item_index].reflect_off_line(jumper);
-        if (s_trmp_items[item_index].hit_test2_d(jumper, arg1) == 0)
+        if (s_trmp_items[item_index].hit_test2_d(jumper, hit_flags) == 0)
             continue;
         approach_linear(s_trmp_items_hit, MG_COUNTER_MAX, 1);
         hit_count = jumper->m_item_hit_count;
@@ -961,13 +961,13 @@ void TrampolineLine::draw_self()
 {
     int i;
     Mat4x3 m2;
-    Mat4x3 m1;
+    Mat4x3 view_mtx;
     matrix4_x3_from_translation(&g_scratch_mtx, m_center.x, m_center.y, m_center.z);
-    MTX_Concat43(&g_scratch_mtx, &g_view_mtx, &m1);
+    MTX_Concat43(&g_scratch_mtx, &g_view_mtx, &view_mtx);
     matrix4_x3_apply_in_place_to_scale(&g_scratch_mtx, m_scale.x, m_scale.y, m_scale.z);
     MTX_Concat43(&g_scratch_mtx, &g_view_mtx, &m2);
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
-    G3_LoadMtx43(m1.m);
+    G3_LoadMtx43(view_mtx.m);
     G3_MtxMode(GX_MTXMODE_POSITION);
     G3_LoadMtx43(m2.m);
     G3_Scale(FX32_CONST(256), FX32_CONST(256), FX32_CONST(256));
@@ -1742,10 +1742,10 @@ int TrampolineLine::create(s16* start_point, s16* end_point)
         int bx = end_point[0];
         int y = (angle_y + by) >> 1;
         int x = (angle_x + bx) >> 1;
-        int x12 = x << 12;
-        int y12 = y << 12;
-        midpoint.x = x12;
-        midpoint.y = y12;
+        int fx_x = x << 12;
+        int fx_y = y << 12;
+        midpoint.x = fx_x;
+        midpoint.y = fx_y;
     }
 
     if (direction.normalize() == 0)

@@ -173,7 +173,7 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
 
 void player_regain_cap(void);
 
-int slope_get_slide_loss_factor(int x);
+int slope_get_slide_loss_factor(int segment);
 
 daObjMarioCap_c* da_obj_mario_cap_c_class_init(void)
 {

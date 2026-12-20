@@ -187,17 +187,18 @@ struct IrisScanline {
 extern "C" {
 extern s32 get_game_language(void);
 extern void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, Mat2x2* matrix);
-extern int
-mg_render_main_sprite_scaled(OamEntry* attr, int a1, int a2, int a3, int a4, int a5, unsigned short a6);
+extern int mg_render_main_sprite_scaled(
+        OamEntry* attr, int x, int y, int palette, int priority, int scale, unsigned short rotation
+);
 struct Mat2x2;
 extern void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
-extern void mg_draw_number_rotated(int a, int b, int c, int d, int e, int f, u16 g);
+extern void mg_draw_number_rotated(int x, int y, int value, int screen, int priority, int scale, u16 angle);
 extern void hud_render_sprite(OamEntry* sprite, int b, int c, int d, int e);
 extern void free_gfx_slots_by_id(int arg);
-extern void mg_set_shared_state(int c);
+extern void mg_set_shared_state(int state);
 }
-extern void play_sound_with_track_pan(int a0, int a1, int a2, int a3);
-extern int sound_play_if_not_active(int a, int b, int c, short d);
+extern void play_sound_with_track_pan(int seq_arc_no, int index, int track_mask, int pan);
+extern int sound_play_if_not_active(int reg_id, int seq_arc_no, int index, short fade_frames);
 extern void luigi_prepare_scanlines(void);
 extern void luigi_push_scanline_record(void);
 extern dScMgLuigi_c* d_sc_mg_luigi_c_class_init(void);

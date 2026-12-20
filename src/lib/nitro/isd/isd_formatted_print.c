@@ -158,7 +158,7 @@ u64 ISDi_SoftDoubleAdd(u64 a, u64 frac_digits);
 int ISDi_SoftDoubleExponent(u64 x);
 int ISDi_SoftDoubleSign(u64 x);
 unsigned int ISDi_DivideByRadix(unsigned int x, unsigned int base);
-void ISDi_WritePadding(struct Stream* s, unsigned int num_items);
+void ISDi_WritePadding(struct Stream* self, unsigned int num_items);
 int ISDi_StrLen(const char* s);
 
 #pragma opt_common_subs off

@@ -83,7 +83,7 @@ extern "C" d_sc_mg_memory2_c_state s_memory2_state_table[];
 extern "C" d_sc_mg_memory2_c_state s_memory2_round_table[];
 
 extern "C" {
-extern void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
+extern void hud_render_sprite(OamEntry* attr, int x, int y, int palette, int priority);
 
 u16 s_memory2_card_positions_difficulty2[40] = {
     0x0040, 0x00a8, 0x0060, 0x00a8, 0x0080, 0x00a8, 0x00a0, 0x00a8, 0x00c0, 0x00a8,
@@ -108,7 +108,7 @@ u16* s_memory2_card_positions_per_difficulty[] = { s_memory2_card_positions_diff
                                                    s_memory2_card_positions_difficulty1,
                                                    s_memory2_card_positions_difficulty2 };
 unsigned short s_memory2_flip_frame_times[6] = { 8, 6, 4, 6, 24, 24 };
-extern void mg_save_record_pair(int a, int b);
+extern void mg_save_record_pair(int first, int second);
 extern const int s_memory2_result_rows_per_difficulty[3] = {
     4,
     3,
@@ -152,7 +152,7 @@ extern const int s_memory2_preview_time_per_difficulty[3] = {
     18,
     20,
 };
-extern void free_gfx_slots_by_id(int x);
+extern void free_gfx_slots_by_id(int arg);
 s32 get_game_language(void);
 void* load_file(int handle);
 void decompress_lz16(void* src, void* dst);

@@ -139,29 +139,29 @@ extern int mg_get_submitted_score(void);
 extern void mg_submit_score(int self);
 extern int mg_is_new_record(void);
 extern int mg_get_top_record(void);
-extern void* ov004_load_file_by_path(const char* p);
+extern void* ov004_load_file_by_path(const char* path);
 extern void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, Mat2x2* matrix);
 extern void mg_set_top_screen_y_offset(int a);
 extern void mg_set_shared_state(s32 state);
 extern void mg_draw_top_left_counter(int self);
-extern void mg_draw_top_right_counter(int a, int b);
-extern void mg_draw_number(int a, int b, int c, int d, int e, int f, int g);
-extern void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
-extern void mg_render_sprite_both(OamEntry* a, int b, int c, int d, int e);
+extern void mg_draw_top_right_counter(int value, int digits);
+extern void mg_draw_number(int x, int y, int val, int screen, int priority, int mode, int digit_set);
+extern void mg_draw_big_number(int x, int y, int num, int screen, int priority, int align, int digit_base);
+extern void mg_render_sprite_both(OamEntry* attr, int x, int y, int palette, int priority);
 extern void play_bank2_at_screen_x(int id, int v);
 struct OamEntry;
 struct Mat2x2;
 extern void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
-extern void render_oam_both_screens(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
+extern void render_oam_both_screens(void* attr, int x, int y, int palette, int priority, Mat2x2* matrix);
 extern int get_game_language(void);
 extern void set_bg2_offset(int a, int b);
 extern void set_bg0_offset(int a, int b);
 extern void decompress_lz16(const void* src, void* dst);
 extern void* load_file(int handle);
 extern void deallocate(void* p);
-extern void ov004_deallocate(void* p);
+extern void ov004_deallocate(void* ptr);
 
-extern void GX_LoadBG3Scr(void* a, u32 b, u32 c);
+extern void GX_LoadBG3Scr(void* pSrc, u32 offset, u32 sz_byte);
 
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
@@ -190,8 +190,10 @@ OamEntry s_curling2_stone_sprite = { 0x00f0, 0x81f0, 0x2000, 0x0000 };
 OamEntry s_curling2_target_stone_sprite = { 0x00f0, 0x81f0, 0x4000, 0x0000 };
 OamEntry s_curling2_stones_sprites = { 0x04f0, 0x81f0, 0x3404, 0x0000 };
 extern int screen_x_to_pan(int a);
-extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, s16 h);
-extern void play_bank2_with_track_params(int a0, int a1, int a2, int a3, int s0);
+extern int sound_keep_looping_with_track_params(
+        int reg_id, int seq_arc_no, int index, int flags, int volume, int pitch, int pan, s16 fade_frames
+);
+extern void play_bank2_with_track_params(int index, int flags, int volume, int pitch, int pan);
 
 namespace CoreLib {
 s16 atan2(s32, s32);
@@ -1463,14 +1465,14 @@ s32 dScMgCurling2_c::behavior()
 
 s32 dScMgCurling2_c::init_resources()
 {
-    char* r6 = (char*)ov004_load_file_by_path(&s_curling2_bg_jokyu_ncg_path);
+    char* bg_chars = (char*)ov004_load_file_by_path(&s_curling2_bg_jokyu_ncg_path);
     void* f;
     void* c7;
     void* c8;
     volatile u16 bg2_fill;
     volatile u16 bg0_fill;
 
-    if (r6 == 0)
+    if (bg_chars == 0)
         return 0;
 
     g_main_screen_layers |= DISPLAY_LAYER_BG3;
@@ -1478,7 +1480,7 @@ s32 dScMgCurling2_c::init_resources()
     G2_SetBG3ControlText(
             GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x20000
     );
-    decompress_lz16(r6, G2_GetBG3CharPtr());
+    decompress_lz16(bg_chars, G2_GetBG3CharPtr());
 
     f = load_file(ASSET_D_2D_MG_BG_JOKYU_CURLING_NCL_BIN);
     GX_LoadBGPltt(f, CURLING2_BG_PLTT_OFFSET, CURLING2_BG_PLTT_BYTES);
@@ -1528,7 +1530,7 @@ s32 dScMgCurling2_c::init_resources()
     G2S_SetBG2ControlText(
             GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x4000, GX_BG_CHARBASE_0x14000
     );
-    decompress_lz16(r6, G2S_GetBG2CharPtr());
+    decompress_lz16(bg_chars, G2S_GetBG2CharPtr());
 
     f = load_file(ASSET_D_2D_MG_BG_JOKYU_CURLING_NCL_BIN);
     GXS_LoadBGPltt(f, CURLING2_BG_PLTT_OFFSET, CURLING2_BG_PLTT_BYTES);
@@ -1538,7 +1540,7 @@ s32 dScMgCurling2_c::init_resources()
     GXS_LoadBG2Scr(f, 0, CURLING2_SCREEN_BYTES);
     deallocate(f);
 
-    ov004_deallocate(r6);
+    ov004_deallocate(bg_chars);
 
     decompress_lz16(c7, G2S_GetOBJCharPtr());
     GXS_LoadOBJPltt(c8, 0, CURLING2_OBJ_PLTT_BYTES);

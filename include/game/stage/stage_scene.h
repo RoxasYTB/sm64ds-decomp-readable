@@ -101,7 +101,7 @@ struct dScStage_c : dScene_c {
     static void set_vram_banks();
     static void reset_mesh_colliders();
     static void render_number(u8 h, int i, int i2, bool b, int i3);
-    static void load_graphics2_d(bool e3d, int level);
+    static void load_graphics2_d(bool vs_mode, int sublevel);
     static void ps_update();
     static int is_pause_disabled();
     static int can_pause();

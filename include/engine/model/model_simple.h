@@ -50,8 +50,8 @@ typedef char DExtSimpleModelCSizeMustBe0x50[sizeof(dExtSimpleModel_c) == 0x50 ? 
 extern "C" {
 #endif
 
-int bmd_get_blend_buffer_size(void* p);
-int bmd_get_transform_buffer_size(void* p);
+int bmd_get_blend_buffer_size(void* cursor);
+int bmd_get_transform_buffer_size(void* cursor);
 void initialise_vram_globals(void);
 int vram_get_palette_start(void);
 int vram_get_palette_end(void);

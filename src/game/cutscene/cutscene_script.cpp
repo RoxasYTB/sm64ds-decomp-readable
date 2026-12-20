@@ -57,7 +57,7 @@ enum KuppaScriptCommand {
 #define CS_SOUND_GROUP_CASTLE_FALL 0x26
 
 extern "C" {
-void load_level_no_return(int level_id, u32 entrance, u32 arg2, u32 arg3);
+void load_level_no_return(int level_id, u32 entrance, u32 star_id, u32 load_mode);
 int get_sound_mode();
 void set_sound_mode(int mode);
 }

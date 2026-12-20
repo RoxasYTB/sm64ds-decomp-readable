@@ -6,9 +6,9 @@
 
 typedef struct MenuSpriteItem {
     MenuOamNode* node;
-    short half4;
-    short half6;
-    short half8;
+    short unread_4;
+    short unread_6;
+    short unread_8;
     u8 margin;
 #ifdef __cplusplus
     static MenuSpriteItem* create(int anim_count);
@@ -25,8 +25,8 @@ typedef struct MenuSpriteGroup {
     MenuOamNode* root;
     MenuSpriteItem** items;
     MenuSpriteItem* extra;
-    int word10;
-    int word14;
+    int unread_10;
+    int unread_14;
 #ifdef __cplusplus
     void add_to_list(MenuOamList* list);
     static MenuSpriteGroup* create(int* layout, int extra_anims);

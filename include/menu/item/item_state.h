@@ -72,7 +72,7 @@ typedef struct MenuHitBox {
 
 typedef struct MenuItem {
     u16 id;
-    s16 half02;
+    s16 unread_02;
     MenuMenuState* state;
     s32 pos_x;
     s32 pos_y;
