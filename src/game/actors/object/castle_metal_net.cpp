@@ -41,8 +41,8 @@ s32 daObjMc_Metalnet_c::init_resources()
     KCLFile* kcl = dBgW_Kc::load_file(g_mc_metalnet_collision_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_mc_metalnet_clps);
 
-    if ((param1 & OBJ_MC_METALNET_VARIANT_MASK) == OBJ_MC_METALNET_WATER_VARIANT) {
-        if (!IsVsMode() && (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) != 0)
+    if ((create_param & OBJ_MC_METALNET_VARIANT_MASK) == OBJ_MC_METALNET_WATER_VARIANT) {
+        if (!IsVsMode() && (g_save_block.file.event_flags & FILE_EVENT_BASEMENT_WATER_DRAINED) != 0)
             return 0;
     } else {
         if (!IsVsMode() && count_stars() >= OBJ_MC_METALNET_STARS_TO_REMOVE)

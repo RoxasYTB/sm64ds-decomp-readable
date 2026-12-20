@@ -91,7 +91,7 @@ s32 daFish_c::init_resources()
 {
     u8 model_index;
     dExtFrameCtrl_c::load_file(g_fish_wait_animation_file);
-    m_model_index = (param1 >> 4) & FISH_MODEL_MASK;
+    m_model_index = (create_param >> 4) & FISH_MODEL_MASK;
     model_index = m_model_index;
     if (model_index > FISH_VARIANT_BIAS) {
         if (model_index < FISH_NUM_MODEL_VALUES)
@@ -173,14 +173,14 @@ void daFish_c::state_wait_for_player()
     if (vec3_horz_len(&diff) >= FX32_CONST(5000))
         return;
 
-    if (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
+    if (g_save_block.file.event_flags & FILE_EVENT_BASEMENT_WATER_DRAINED) {
         int lim = g_water_height - FX32_CONST(100);
         if (this->m_surface_y > lim) {
             this->m_surface_y = lim;
         }
     }
 
-    n = this->param1 & FISH_SCHOOL_SIZE_MASK;
+    n = this->create_param & FISH_SCHOOL_SIZE_MASK;
     Vector316 rot = this->m_prev_angle;
     this->m_num_fish = 0;
     if (n < 1)

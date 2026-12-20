@@ -3,7 +3,7 @@
 #include "nitro/fx/fx_vector.h"
 #include "engine/math/matrix_types.h"
 
-extern "C" void matrix4_x3_blend(const Mat4x3* m0, const Mat4x3* m1, Mat4x3* dest, int t)
+extern "C" void matrix4_x3_blend(const Mat4x3* from, const Mat4x3* to, Mat4x3* dest, int t)
 {
     FxVec3 vec_a;
     FxVec3 vec_b;
@@ -14,12 +14,12 @@ extern "C" void matrix4_x3_blend(const Mat4x3* m0, const Mat4x3* m1, Mat4x3* des
     int lb;
     int length;
 
-    vec_a.x = m0->r.m[1][0];
-    vec_a.y = m0->r.m[1][1];
-    vec_a.z = m0->r.m[1][2];
-    vec_b.x = m1->r.m[1][0];
-    vec_b.y = m1->r.m[1][1];
-    vec_b.z = m1->r.m[1][2];
+    vec_a.x = from->r.m[1][0];
+    vec_a.y = from->r.m[1][1];
+    vec_a.z = from->r.m[1][2];
+    vec_b.x = to->r.m[1][0];
+    vec_b.y = to->r.m[1][1];
+    vec_b.z = to->r.m[1][2];
     la = VEC_Mag(&vec_a);
     lb = VEC_Mag(&vec_b);
     length = la + FX_MUL(t, (lb - la));
@@ -33,12 +33,12 @@ extern "C" void matrix4_x3_blend(const Mat4x3* m0, const Mat4x3* m1, Mat4x3* des
     dest->r.m[1][1] = FX_MUL(vel_y.y, length);
     dest->r.m[1][2] = FX_MUL(vel_y.z, length);
 
-    vec_a.x = m0->r.m[0][0];
-    vec_a.y = m0->r.m[0][1];
-    vec_a.z = m0->r.m[0][2];
-    vec_b.x = m1->r.m[0][0];
-    vec_b.y = m1->r.m[0][1];
-    vec_b.z = m1->r.m[0][2];
+    vec_a.x = from->r.m[0][0];
+    vec_a.y = from->r.m[0][1];
+    vec_a.z = from->r.m[0][2];
+    vec_b.x = to->r.m[0][0];
+    vec_b.y = to->r.m[0][1];
+    vec_b.z = to->r.m[0][2];
     la = VEC_Mag(&vec_a);
     lb = VEC_Mag(&vec_b);
     length = la + FX_MUL(t, (lb - la));
@@ -52,12 +52,12 @@ extern "C" void matrix4_x3_blend(const Mat4x3* m0, const Mat4x3* m1, Mat4x3* des
     dest->r.m[0][1] = FX_MUL(vel_x.y, length);
     dest->r.m[0][2] = FX_MUL(vel_x.z, length);
 
-    vec_a.x = m0->r.m[2][0];
-    vec_a.y = m0->r.m[2][1];
-    vec_a.z = m0->r.m[2][2];
-    vec_b.x = m1->r.m[2][0];
-    vec_b.y = m1->r.m[2][1];
-    vec_b.z = m1->r.m[2][2];
+    vec_a.x = from->r.m[2][0];
+    vec_a.y = from->r.m[2][1];
+    vec_a.z = from->r.m[2][2];
+    vec_b.x = to->r.m[2][0];
+    vec_b.y = to->r.m[2][1];
+    vec_b.z = to->r.m[2][2];
     la = VEC_Mag(&vec_a);
     lb = VEC_Mag(&vec_b);
     length = la + FX_MUL(t, (lb - la));
@@ -83,7 +83,7 @@ extern "C" void matrix4_x3_blend(const Mat4x3* m0, const Mat4x3* m1, Mat4x3* des
     dest->r.m[2][1] = FX_MUL(vel_z.y, length);
     dest->r.m[2][2] = FX_MUL(vel_z.z, length);
 
-    dest->t.x = m0->t.x + FX_MUL(t, (m1->t.x - m0->t.x));
-    dest->t.y = m0->t.y + FX_MUL(t, (m1->t.y - m0->t.y));
-    dest->t.z = m0->t.z + FX_MUL(t, (m1->t.z - m0->t.z));
+    dest->t.x = from->t.x + FX_MUL(t, (to->t.x - from->t.x));
+    dest->t.y = from->t.y + FX_MUL(t, (to->t.y - from->t.y));
+    dest->t.z = from->t.z + FX_MUL(t, (to->t.z - from->t.z));
 }

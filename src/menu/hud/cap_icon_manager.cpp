@@ -283,7 +283,7 @@ int cap_icon_mgr_should_dispatch(int character, daPly_c* player)
         return 0;
     if ((g_cap_icon_request_flags[character] & CAPREQ_STATE_MASK) == CAPREQ_STATE_SUPPRESSED)
         return 0;
-    if (!player->is_collecting_cap() && character == player->param1
+    if (!player->is_collecting_cap() && character == player->create_param
         && (g_cap_icon_request_flags[character] & CAPREQ_STATE_MASK))
         return 0;
     return 1;
@@ -311,7 +311,7 @@ int cap_icon_mgr_should_commit(
             return 0;
     }
     if (!player->is_collecting_cap()) {
-        if (character == player->param1)
+        if (character == player->create_param)
             return 0;
     }
     return 1;
@@ -330,7 +330,7 @@ int cap_icon_mgr_should_commit_vs(int character, dCapIcon_c* best)
             continue;
         if (player->is_collecting_cap())
             return 0;
-        if (character == player->param1)
+        if (character == player->create_param)
             return 0;
     }
     return 1;
@@ -462,7 +462,7 @@ extern "C" void cap_icon_mgr_dispatch_vs(void)
         num_players = g_match_player_count;
         for (idx = 0; idx < num_players; idx++) {
             player = g_players[idx];
-            if (character == player->param1)
+            if (character == player->create_param)
                 break;
             player = 0;
         }

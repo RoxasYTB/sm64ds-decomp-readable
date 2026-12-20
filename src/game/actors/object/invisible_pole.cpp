@@ -26,13 +26,15 @@ extern "C" SpawnInfo<daBar_c> g_profile_bar = {
 
 s32 daBar_c::init_resources()
 {
-    s32 height = (((param1 & BAR_PARAM_MASK) - HEIGHT_PARAM_BIAS) * HEIGHT_MUL) << 12;
+    s32 height = (((create_param & BAR_PARAM_MASK) - HEIGHT_PARAM_BIAS) * HEIGHT_MUL) << 12;
     if (height <= 0)
         height = MIN_HEIGHT;
     s32 half_height = height >> 1;
 
     set_ranges(half_height, half_height, half_height + CLIP_PAD, 0);
-    m_clsn.init(this, CYLINDER_RADIUS, height, (param1 & PARAM_HURT_BIT) ? CLSN_FLAGS_HURT : CLSN_FLAGS, 0);
+    m_clsn.init(
+            this, CYLINDER_RADIUS, height, (create_param & PARAM_HURT_BIT) ? CLSN_FLAGS_HURT : CLSN_FLAGS, 0
+    );
     return 1;
 }
 

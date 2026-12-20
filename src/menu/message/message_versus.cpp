@@ -1065,13 +1065,13 @@ void DialogMessage::update_vs(void)
             }
         }
         case MSG_STATE_WAIT_PAGE: {
-            if ((g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) && is_button_input_valid() != 0) {
+            if ((g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) && is_button_input_valid() != 0) {
                 g_vs_msg_text_cursor += 1;
                 g_vs_msg_page_scrolls = 1;
                 g_vs_msg_line_index = 0;
                 g_vs_msg_state = MSG_STATE_LAYOUT;
             }
-            if (!(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
+            if (!(g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE)) {
                 return;
             }
             {

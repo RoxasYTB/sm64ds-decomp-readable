@@ -80,7 +80,7 @@ extern ModelFileRef g_togezo_model_file;
 extern int g_water_height;
 extern signed char g_current_sublevel;
 }
-int surface_info_test_flag0_x20(int* p);
+int clps_is_water(int* p);
 void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 daTgz_c::~daTgz_c()
@@ -112,7 +112,7 @@ int daTgz_c::get_height_above_water()
         }
         rg.set_obj_and_pos(pos, this);
         rg.start_detecting_water();
-        if (rg.detect_clsn() != 0 && surface_info_test_flag0_x20((int*)&rg.surface) != 0)
+        if (rg.detect_clsn() != 0 && clps_is_water((int*)&rg.surface) != 0)
             this->m_water_y = rg.clsn_y;
         else
             return 0;

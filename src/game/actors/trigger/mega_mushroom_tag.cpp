@@ -42,7 +42,7 @@ s32 daObjKinokoTag_c::init_resources()
     m_moving_cylinder_clsn.init(
             this, FX32_CONST(300), FX32_CONST(50), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_GROUND_POUND
     );
-    m_group_id = param1;
+    m_group_id = create_param;
     dExtSimpleModel_c::load_file(g_scale_up_kinoko_model_file);
     return 1;
 }

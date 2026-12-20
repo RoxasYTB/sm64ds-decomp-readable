@@ -116,7 +116,7 @@ int daObjC1_Trap_c::init_resources()
     m_trap_active = 0;
     m_spawner_id = 0;
 
-    if ((param1 & C1_TRAP_KIND_PARAM_MASK) == C1_TRAP_KIND_SPAWNER) {
+    if ((create_param & C1_TRAP_KIND_PARAM_MASK) == C1_TRAP_KIND_SPAWNER) {
         FxVec3 position;
         int sinAngle;
         int cosAngle;
@@ -168,7 +168,7 @@ int daObjC1_Trap_c::init_resources()
     m_open_speed = 0;
     m_state = C1_TRAP_STATE_CLOSED;
 
-    if ((param1 & C1_TRAP_KIND_PARAM_MASK) == C1_TRAP_KIND_FLIPPED) {
+    if ((create_param & C1_TRAP_KIND_PARAM_MASK) == C1_TRAP_KIND_FLIPPED) {
         m_angle.y += DEG(180);
     }
     return 1;
@@ -199,7 +199,7 @@ int daObjC1_Trap_c::cleanup_resources()
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
-    if ((param1 & C1_TRAP_KIND_PARAM_MASK) != C1_TRAP_KIND_SPAWNER) {
+    if ((create_param & C1_TRAP_KIND_PARAM_MASK) != C1_TRAP_KIND_SPAWNER) {
         g_c1_trap_model_file.release();
         g_c1_trap_collision_file.release();
     }

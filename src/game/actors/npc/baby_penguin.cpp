@@ -333,7 +333,7 @@ int daPgBby_c::state_held_update()
     }
     m_anm_model.advance();
     m_cyl_clsn.clear();
-    if (param1 == 0) {
+    if (create_param == 0) {
         u32 frame = (u32)(m_anm_model.curr_frame << 4) >> 16;
         if (frame == PG_BBY_CRY_FRAME_A || frame == PG_BBY_CRY_FRAME_B) {
             play_bank3_sound_at(NCS_SE_SCT_SPN_VOICE, &m_cam_space_pos);
@@ -535,7 +535,7 @@ void daPgBby_c::update_model_and_shadow()
         if (m_carrier->is_front_sliding() || m_carrier->lost_grabbed_object()) {
             idx = 1;
         }
-        if (m_carrier->param1 == PLAYER_CHAR_WARIO) {
+        if (m_carrier->create_param == PLAYER_CHAR_WARIO) {
             idx = (idx + PG_BBY_CARRY_WARIO_OFFSET) & PG_BBY_IDX_MASK;
         }
         carry = update_carry(*m_carrier, g_penguin_baby_carry_offsets[idx]);

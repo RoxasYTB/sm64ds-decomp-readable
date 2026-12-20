@@ -44,7 +44,7 @@ s32 daChScene_c::init_resources()
             return 0;
     }
 
-    if ((unsigned char)(param1 >> 24) == SUBLEVEL_WATER_LAND) {
+    if ((unsigned char)(create_param >> 24) == SUBLEVEL_WATER_LAND) {
         if (is_star_collected_in_level(SUBLEVEL_WATER_LAND, 1) != 0) {
             m_pos.x += FX32_CONST(2050);
         }
@@ -57,8 +57,8 @@ s32 daChScene_c::init_resources()
         m_scale.x = FX32_CONST(16000);
         m_scale.y = FX32_CONST(16000);
     } else {
-        m_scale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1;
-        m_scale.y = (((param1 >> 4) & 15) + 1) * FX32_CONST(100);
+        m_scale.x = (((create_param & 15) + 1) * FX32_CONST(100)) >> 1;
+        m_scale.y = (((create_param >> 4) & 15) + 1) * FX32_CONST(100);
     }
 
     if (m_angle.x == 0) {
@@ -142,7 +142,7 @@ s32 daChScene_c::behavior()
                                             sound_play_bank2_2_d(NCS_SE_SYS_PIPEWARP);
                                         }
                                     } else {
-                                        int t = (signed char)(int)((param1 >> 24));
+                                        int t = (signed char)(int)((create_param >> 24));
                                         if (t == SUBLEVEL_CLOCK_TOWER || t == SUBLEVEL_WATER_LAND) {
                                             load_destination_level();
                                             dScene_c::set_and_stop_color_fader();
@@ -181,7 +181,7 @@ void daChScene_c::load_destination_level()
 {
     g_level_entry_band = (u8)m_angle.z;
     {
-        u32 v = param1;
+        u32 v = create_param;
         u32 hi = v >> 24;
         u32 mid = (v >> 8) & 0xff;
         if (mid == 0xff)

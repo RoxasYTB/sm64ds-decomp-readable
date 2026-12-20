@@ -566,7 +566,7 @@ int daKing_Donketu_c::update_defeat_cutscene2()
     if (player != 0) {
         int msg;
         m_talk_player = player;
-        msg = (short)(m_talk_player->param1 + KING_DONKETU_MSG_UPDATE_DEFEAT_CUTSCENE2_BASE);
+        msg = (short)(m_talk_player->create_param + KING_DONKETU_MSG_UPDATE_DEFEAT_CUTSCENE2_BASE);
         Audio::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
         DialogMessage::prepare_talk();
         if (m_talk_player->start_talk(*this, 1)) {
@@ -1360,7 +1360,7 @@ int daKing_Donketu_c::update_intro_talk()
 
     m_talk_player = player;
     p = m_talk_player;
-    msg = (short)(p->param1 + KING_DONKETU_MSG_UPDATE_INTRO_TALK_BASE);
+    msg = (short)(p->create_param + KING_DONKETU_MSG_UPDATE_INTRO_TALK_BASE);
     if (p->start_talk(*this, 1)) {
         if (m_phase == 0) {
             Audio::load_and_set_music_layer3(NCS_BGM_BOSSINTRO);

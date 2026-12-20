@@ -82,7 +82,7 @@ int daWbm_c::init_resources()
 {
     BMDFile* bmd;
 
-    m_variant = param1 & WBM_VARIANT_MASK;
+    m_variant = create_param & WBM_VARIANT_MASK;
 
     if (m_variant == WBM_VARIANT_FRAGMENT) {
         bmd = dExtSimpleModel_c::load_file(g_abuku_model_file);

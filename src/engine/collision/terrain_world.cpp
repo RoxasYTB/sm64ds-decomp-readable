@@ -9,7 +9,7 @@
 extern "C" {
 u8 g_default_clps[0x68];
 }
-extern int surface_info_test_flag0_x20(int* clps_words);
+extern int clps_is_water(int* clps_words);
 
 void dBgW_Kc::set_depth_dir_min_dot(fx32 value)
 {
@@ -42,7 +42,7 @@ void dBgW::reset()
     clip_offset_y = 0;
 }
 
-void dBgW::virtual08()
+void dBgW::unused_hook()
 { }
 
 void dBgW::set_actor(dActor_c* actor)
@@ -63,7 +63,7 @@ bool dBgCh::should_pass_through_impl(
     int* clps_words = (int*)&surface_properties;
     bool rule_applies = false;
 
-    if (surface_info_test_flag0_x20(clps_words)) {
+    if (clps_is_water(clps_words)) {
         rule_applies = true;
         if (query.is_detecting_water() == 0)
             return true;

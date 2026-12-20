@@ -198,7 +198,7 @@ int daDoor_c::st_char_intro_main(int p)
 {
     if (!update_char_intro((daPly_c*)p)) {
         g_door_character_intro_active = 0;
-        if (param1 != DOOR_LAST_KEY_MODEL) {
+        if (create_param != DOOR_LAST_KEY_MODEL) {
             SaveImage::set_character_intro(m_key_model_idx - 1);
         } else {
             Audio::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(12.7));
@@ -221,7 +221,7 @@ int daDoor_c::st_char_change_main(daPly_c* pl)
     m_model.advance();
     if (m_model.finished() != 0) {
         if (m_timer == 0) {
-            if (param1 != DOOR_LAST_KEY_MODEL) {
+            if (create_param != DOOR_LAST_KEY_MODEL) {
                 unsigned int ch = s_key_model_characters[m_key_model_idx - 1];
                 if (ch == g_save_block.file.m_character)
                     ch = SAVE_CHAR_YOSHI;
@@ -243,7 +243,7 @@ int daDoor_c::st_char_change_main(daPly_c* pl)
                 Audio::change_music_volume(0, FX32_CONST(25.4));
             }
             play_bank3_sound_at_position(
-                    param1 == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END, &m_cam_space_pos
+                    create_param == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END, &m_cam_space_pos
             );
         }
         if (dec_if_above0_byte(&m_timer) == 0) {
@@ -256,7 +256,7 @@ int daDoor_c::st_char_change_main(daPly_c* pl)
             }
         } else {
             if (g_door_character_intro_active == 0 && m_timer == DOOR_VOLUME_RESTORE_FRAME
-                && param1 == DOOR_LAST_KEY_MODEL) {
+                && create_param == DOOR_LAST_KEY_MODEL) {
                 Audio::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(12.7));
             }
         }
@@ -297,12 +297,12 @@ int daDoor_c::st_open_close_main(daPly_c* player)
             g_camera->m_flags &= ~DOOR_CAMERA_FLAGS;
         }
         play_bank3_sound_at_position(
-                param1 == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END, &m_cam_space_pos
+                create_param == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END, &m_cam_space_pos
         );
     } else if (m_key_model_idx != 0) {
         if (m_model.will_hit_frame((u16)(m_model.get_frame_count() - DOOR_KEY_VOICE_BEFORE_END)) != 0) {
             g_camera->m_flags &= ~DOOR_CAMERA_FLAGS;
-            if (param1 != DOOR_LAST_KEY_MODEL) {
+            if (create_param != DOOR_LAST_KEY_MODEL) {
                 Audio::play_char_voice(g_save_block.file.m_character, NCS_SE_VO_AFTER_CHG, m_cam_space_pos);
             } else if (g_door_character_intro_active == 0) {
                 player->play_mamma_mia_sound();
@@ -334,7 +334,7 @@ int daDoor_c::st_open_close_init(daPly_c* pl, int unused)
     show_area((signed char)m_angle.z);
     g_camera->m_flags |= DOOR_CAMERA_FLAGS;
     play_bank3_sound_at_position(
-            (param1 == DOOR_ALT_SOUND) ? SND_SWING_START_ALT : SND_SWING_START, &m_cam_space_pos
+            (create_param == DOOR_ALT_SOUND) ? SND_SWING_START_ALT : SND_SWING_START, &m_cam_space_pos
     );
     m_timer = 0;
     return 1;
@@ -343,8 +343,8 @@ int daDoor_c::st_open_close_init(daPly_c* pl, int unused)
 int daDoor_c::st_unlocking_with_key_main(daPly_c* a2)
 {
     if (!a2->is_unlocking_key_door()) {
-        signed char sh = (((signed char*)g_door_variant_table) + (param1 << 4))[0xa];
-        g_save_block.file.flags1 |= DOOR_SAVE_KEY_UNLOCKED << sh;
+        signed char sh = (((signed char*)g_door_variant_table) + (create_param << 4))[0xa];
+        g_save_block.file.file_flags |= DOOR_SAVE_KEY_UNLOCKED << sh;
         set_state(&s_stay_closed_state, (int)a2);
     }
     return 1;
@@ -364,7 +364,7 @@ int daDoor_c::st_unlocking_with_key_init(daPly_c* p)
 
     static FxVec3 s_key_off(-FX32_CONST(76), 0, FX32_CONST(109));
 
-    e = &g_door_variant_table[param1];
+    e = &g_door_variant_table[create_param];
 
     vec3_rotate_y_and_translate(&pos, &p->m_pos, p->m_angle.y, &s_key_off);
 
@@ -385,8 +385,8 @@ int daDoor_c::st_unlocking_with_key_init(daPly_c* p)
 int daDoor_c::st_unlocking_with_star_main(daPly_c* a2)
 {
     if (!a2->is_opening_door_with_star()) {
-        signed char sh = (((signed char*)g_door_variant_table) + (param1 << 4))[0xa];
-        g_save_block.file.flags1 |= DOOR_SAVE_STAR_UNLOCKED << sh;
+        signed char sh = (((signed char*)g_door_variant_table) + (create_param << 4))[0xa];
+        g_save_block.file.file_flags |= DOOR_SAVE_STAR_UNLOCKED << sh;
         try_open_door(&s_open_close_state, a2);
     }
     return 1;
@@ -420,9 +420,9 @@ int daDoor_c::st_stay_closed_main(daPly_c* b)
     DoorVariantInfo* entry;
 
     if (is_in_front_of_player(b)) {
-        entry = &g_door_variant_table[param1];
+        entry = &g_door_variant_table[create_param];
         if (entry->stars_needed >= 0) {
-            if ((g_save_block.file.flags1 & (DOOR_SAVE_STAR_UNLOCKED << entry->flag_shift)) == 0) {
+            if ((g_save_block.file.file_flags & (DOOR_SAVE_STAR_UNLOCKED << entry->flag_shift)) == 0) {
                 if (count_stars() < entry->stars_needed) {
                     if (daDoor_c::is_kuppa_msg_bgm_over() == 0)
                         return 1;
@@ -438,7 +438,7 @@ int daDoor_c::st_stay_closed_main(daPly_c* b)
         } else {
             int e9 = entry->key_index;
             if (e9 >= 0) {
-                int val = g_save_block.file.flags1;
+                int val = g_save_block.file.file_flags;
                 if ((val & (DOOR_SAVE_KEY_UNLOCKED << entry->flag_shift)) == 0) {
                     if ((val & (DOOR_SAVE_HAVE_KEY << e9)) == 0) {
                         if (daDoor_c::is_kuppa_msg_bgm_over() == 0)
@@ -449,12 +449,12 @@ int daDoor_c::st_stay_closed_main(daPly_c* b)
                                 msg = SaveImage::num_glowing_rabbits_found() ? DOOR_MSG_RABBITS_FOUND
                                                                             : DOOR_MSG_RABBITS_MISSING;
                             } else {
-                                int idx2 = param1;
+                                int idx2 = create_param;
                                 int sel = 1;
                                 int in_range = (unsigned)idx2 >= DOOR_FIRST_KEY_MODEL
                                         && (unsigned)idx2 <= DOOR_LAST_PLAIN_KEY_MODEL;
                                 if (!in_range) {
-                                    if (!(g_save_block.file.flags1 & DOOR_ANY_KEY_BITS))
+                                    if (!(g_save_block.file.file_flags & DOOR_ANY_KEY_BITS))
                                         sel = 0;
                                 }
                                 msg = sel ? entry->msg : DOOR_MSG_NEED_KEY;
@@ -462,7 +462,7 @@ int daDoor_c::st_stay_closed_main(daPly_c* b)
                             if (b->show_message(*this, (short)msg, &m_speed, 0, DOOR_MSG_ARG) != 0) {
                                 set_state(&s_talking_to_player_state, (int)b);
                                 if (entry->key_index == DOOR_STAR_KEY_INDEX)
-                                    g_save_block.file.flags2 |= FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN;
+                                    g_save_block.file.event_flags |= FILE_EVENT_KEY_DOOR_5_MESSAGE_SHOWN;
                                 return 1;
                             }
                         }
@@ -507,7 +507,7 @@ void daDoor_c::start_kuppa_msg_bgm(int v)
 
 int daDoor_c::update_char_intro(daPly_c* player)
 {
-    if (param1 != DOOR_LAST_KEY_MODEL) {
+    if (create_param != DOOR_LAST_KEY_MODEL) {
         if (m_timer == 0) {
             if ((player)->try_start_character_intro() != 0) {
                 Audio::play_sub(NCS_BGM_DEBUT, 0, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
@@ -596,7 +596,7 @@ int daDoor_c::set_state(void* p, int a2)
 
 s32 daDoor_c::cleanup_resources()
 {
-    DoorVariantInfo* e = &g_door_variant_table[param1];
+    DoorVariantInfo* e = &g_door_variant_table[create_param];
     dExtSimpleModel_c* key;
     e->file->release();
     g_door_open_animation_file.release();
@@ -606,7 +606,7 @@ s32 daDoor_c::cleanup_resources()
         e->key_file->release();
     }
     if (m_key_file != 0) {
-        unsigned int v = param1;
+        unsigned int v = create_param;
         if (v >= DOOR_FIRST_KEY_MODEL && v <= DOOR_LAST_KEY_MODEL)
             unload_key_models(v - DOOR_KEY_MODEL_BIAS);
         m_key_file->release();
@@ -624,7 +624,7 @@ s32 daDoor_c::render()
         m_model.render(0);
         key = m_key_model;
         if (key != 0) {
-            key->virtual10(*m_model.data.transforms);
+            key->pose_from_root(*m_model.data.transforms);
             m_key_model->render(0);
         }
     }
@@ -643,7 +643,7 @@ s32 daDoor_c::behavior()
 
 inline u32 daDoor_c::get_param1() const
 {
-    return param1;
+    return create_param;
 }
 
 s32 daDoor_c::init_resources()
@@ -659,13 +659,13 @@ s32 daDoor_c::init_resources()
     int y;
     int z;
 
-    param1 = get_param1() >> 0x10;
+    create_param = get_param1() >> 0x10;
 
     static FxVec3 s_door_off(FX32_CONST(75), 0, 0);
 
     vec3_rotate_y_and_translate(&m_pos, &m_pos, m_angle.y, &s_door_off);
 
-    idx = param1;
+    idx = create_param;
     e = &g_door_variant_table[idx];
     f = dExtSimpleModel_c::load_file(*e->file);
     m_model.set_file((BMDFile*)f, 1, 1);
@@ -676,12 +676,12 @@ s32 daDoor_c::init_resources()
         if (e->stars_needed > 0) {
             m_key_file = &g_power_star_model_file;
         } else if (e->key_index >= 0) {
-            unsigned int t = param1;
+            unsigned int t = create_param;
             if (t >= DOOR_FIRST_KEY_MODEL && t <= DOOR_LAST_KEY_MODEL) {
                 m_key_model_idx = (t - DOOR_KEY_IDX_BIAS);
                 load_key_models(m_key_model_idx + 1);
                 m_key_file = g_key_model_files[m_key_model_idx + 1];
-                if (param1 == DOOR_KEY_MODEL_SKIPPED)
+                if (create_param == DOOR_KEY_MODEL_SKIPPED)
                     m_key_model_idx = 0;
             } else {
                 m_key_file = &g_koopa_key_model_file;

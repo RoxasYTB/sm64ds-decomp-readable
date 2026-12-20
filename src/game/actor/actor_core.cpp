@@ -18,22 +18,22 @@ struct FBaseActorInfo {
     u16 render_priority;
 };
 
-namespace Absorb0203B3C0 {
+namespace SceneTreeUnlink {
 struct Node {
-    struct Node* f0;
-    struct Node* f4;
-    struct Node* f8;
-    struct Node* fc;
+    struct Node* parent;
+    struct Node* first_child;
+    struct Node* prev_sibling;
+    struct Node* next_sibling;
 
     int remove_tree_node(Node* n);
 };
 }
-namespace Absorb0203B438 {
+namespace SceneTreeLink {
 struct N {
-    struct N* f0;
-    struct N* f4;
-    struct N* f8;
-    struct N* fc;
+    struct N* parent;
+    struct N* first_child;
+    struct N* prev_sibling;
+    struct N* next_sibling;
 
     int add_tree_node(N* node, N* parent);
 };
@@ -51,16 +51,16 @@ extern int linked_list_insert_after(void* l, void* n, void* p);
 void* g_executing_process_node;
 extern FBaseActorInfo** g_actor_info_table;
 
-u8 fBase_c::m_tmp_ct_group_type;
+u8 fBase_c::m_pending_group_type;
 u8 g_base_creation_state;
 u16 g_current_spawn_id;
-u16 fBase_c::m_tmp_ct_prof_name;
+u16 fBase_c::m_pending_actor_id;
 extern "C" {
 int (*g_before_create_hook)(int actor_id_value);
 void (*g_after_delete_hook)(int actor_id_value);
 }
-u32 fBase_c::m_tmp_ct_param;
-void* fBase_c::m_tmp_ct_connect_parent;
+u32 fBase_c::m_pending_create_param;
+void* fBase_c::m_pending_parent;
 
 struct LifecycleSequence {
     int step_pending();
@@ -96,16 +96,16 @@ static inline int owner_actor_id_differs(FLiNdBaC* node, unsigned int id)
     return node->owner->actor_id_value != id;
 }
 
-namespace Absorb0204405C {
+namespace PriorityList {
 struct N {
     struct N* prev;
     struct N* next;
-    int pad8;
-    unsigned short c;
+    int pad_8;
+    unsigned short priority;
 
     unsigned short get_priority() const
     {
-        return c;
+        return priority;
     }
 };
 struct L {
@@ -116,12 +116,12 @@ struct L {
 };
 }
 
-int Absorb0204405C::L::insert_by_priority(void* nodep)
+int PriorityList::L::insert_by_priority(void* nodep)
 {
-    Absorb0204405C::L* l = (Absorb0204405C::L*)this;
-    Absorb0204405C::N* n = (Absorb0204405C::N*)nodep;
-    Absorb0204405C::N* node;
-    Absorb0204405C::N* next;
+    PriorityList::L* l = (PriorityList::L*)this;
+    PriorityList::N* n = (PriorityList::N*)nodep;
+    PriorityList::N* node;
+    PriorityList::N* next;
     node = l->head;
     if (n == 0)
         return 0;
@@ -134,7 +134,7 @@ int Absorb0204405C::L::insert_by_priority(void* nodep)
     return linked_list_insert_after(l, n, node);
 }
 
-namespace Absorb02043Fdc {
+namespace ProcessList {
 typedef int (fBase_c::*process_callback)();
 
 struct ProcessListDescriptor {
@@ -198,13 +198,13 @@ fBase_c::fBase_c()
 {
     unique_id = m_root_unique_id;
     m_root_unique_id++;
-    param1 = m_tmp_ct_param;
-    actor_id_value = m_tmp_ct_prof_name;
-    m_group_type = m_tmp_ct_group_type;
+    create_param = m_pending_create_param;
+    actor_id_value = m_pending_actor_id;
+    m_group_type = m_pending_group_type;
 
-    ((Absorb0203B438::N*)&FManagerC::m_connect_manage)
+    ((SceneTreeLink::N*)&FManagerC::m_connect_manage)
             ->add_tree_node(
-                    (Absorb0203B438::N*)&manager.scene_node, (Absorb0203B438::N*)m_tmp_ct_connect_parent
+                    (SceneTreeLink::N*)&manager.scene_node, (SceneTreeLink::N*)m_pending_parent
             );
 
     FBaseActorInfo* info = g_actor_info_table[actor_id_value];
@@ -261,8 +261,8 @@ void fBase_c::after_init_resources(u32 vf_success)
         m_defer_execute = 1;
         return;
     }
-    ((Absorb0204405C::L*)&FManagerC::m_execute_manage)->insert_by_priority(&manager.behavior_node);
-    ((Absorb0204405C::L*)&FManagerC::m_draw_manage)->insert_by_priority(&manager.render_node);
+    ((PriorityList::L*)&FManagerC::m_execute_manage)->insert_by_priority(&manager.behavior_node);
+    ((PriorityList::L*)&FManagerC::m_draw_manage)->insert_by_priority(&manager.render_node);
     alive_state = FBASE_STATE_ALIVE;
 }
 
@@ -283,8 +283,8 @@ void fBase_c::after_cleanup_resources(u32 vf_success)
 {
     if (vf_success != FBASE_PROCESS_SUCCESS)
         return;
-    ((Absorb0203B3C0::Node*)&FManagerC::m_connect_manage)
-            ->remove_tree_node((Absorb0203B3C0::Node*)&manager.scene_node);
+    ((SceneTreeUnlink::Node*)&FManagerC::m_connect_manage)
+            ->remove_tree_node((SceneTreeUnlink::Node*)&manager.scene_node);
     linked_list_remove(&FManagerC::m_delete_manage, &manager.behavior_node);
     if (heap)
         ((HeapBase*)heap)->do_destroy();
@@ -365,7 +365,7 @@ int fBase_c::connect_proc()
                     linked_list_remove(&FManagerC::m_execute_manage, &manager.behavior_node);
                     m = (&manager.behavior_node);
                     m->current_priority = m->next_priority;
-                    ((Absorb0204405C::L*)&FManagerC::m_execute_manage)->insert_by_priority(m);
+                    ((PriorityList::L*)&FManagerC::m_execute_manage)->insert_by_priority(m);
                 }
             }
             {
@@ -375,7 +375,7 @@ int fBase_c::connect_proc()
                     linked_list_remove(&FManagerC::m_draw_manage, &manager.render_node);
                     m = (&manager.render_node);
                     m->current_priority = m->next_priority;
-                    ((Absorb0204405C::L*)&FManagerC::m_draw_manage)->insert_by_priority(m);
+                    ((PriorityList::L*)&FManagerC::m_draw_manage)->insert_by_priority(m);
                 }
             }
         } else if (!is_dying_state(state)) {
@@ -384,9 +384,9 @@ int fBase_c::connect_proc()
                 linked_list_push_back(&FManagerC::m_create_manage, &manager.behavior_node);
             } else if (m_defer_execute != 0) {
                 m_defer_execute = 0;
-                ((Absorb0204405C::L*)&FManagerC::m_execute_manage)
+                ((PriorityList::L*)&FManagerC::m_execute_manage)
                         ->insert_by_priority(&manager.behavior_node);
-                ((Absorb0204405C::L*)&FManagerC::m_draw_manage)->insert_by_priority(&manager.render_node);
+                ((PriorityList::L*)&FManagerC::m_draw_manage)->insert_by_priority(&manager.render_node);
                 alive_state = FBASE_STATE_ALIVE;
             }
         }
@@ -412,7 +412,7 @@ fBase_c* fBase_c::get_connect_parent()
     return 0;
 }
 
-int fBase_c::virtual34(u32 a, u32 b)
+int fBase_c::create_fitted_heap(u32 size, u32 parent_heap)
 {
     void* h = 0;
     u32 avail;
@@ -420,8 +420,8 @@ int fBase_c::virtual34(u32 a, u32 b)
     if (heap != 0)
         return 1;
 
-    if (a != 0) {
-        h = HeapBase::initialize_solid_heap_as_default(a, (HeapBase*)b, BASE_HEAP_ALIGN);
+    if (size != 0) {
+        h = HeapBase::initialize_solid_heap_as_default(size, (HeapBase*)parent_heap, BASE_HEAP_ALIGN);
         if (h != 0) {
             u32 flag_a = (u32)((HeapBase*)h)->heapStart & BASE_HEAP_ODD_ALIGN_BIT;
             if (flag_a != 0)
@@ -442,7 +442,7 @@ int fBase_c::virtual34(u32 a, u32 b)
                 u32 top_a = ((HeapBase*)h)->heap_size;
                 avail = top_a - ((HeapBase*)h)->max_allocation_unit_size();
                 avail = (avail + BASE_HEAP_ALIGN_MASK) & ~BASE_HEAP_ALIGN_MASK;
-                if (a == avail) {
+                if (size == avail) {
                     ((HeapBase*)h)->resize_to_fit();
                     heap = h;
                     return 1;
@@ -452,18 +452,18 @@ int fBase_c::virtual34(u32 a, u32 b)
     }
 
     if (h == 0) {
-        h = HeapBase::initialize_solid_heap_as_default((u32)-1, (HeapBase*)b, BASE_HEAP_ALIGN);
+        h = HeapBase::initialize_solid_heap_as_default((u32)-1, (HeapBase*)parent_heap, BASE_HEAP_ALIGN);
         u32 flag_b = (u32)((HeapBase*)h)->heapStart & BASE_HEAP_ODD_ALIGN_BIT;
         if (flag_b != 0)
             Memory::allocate(BASE_HEAP_PROBE_SIZE, BASE_HEAP_PROBE_ALIGN, 0);
-        a = on_heap_created();
+        size = on_heap_created();
         if (flag_b == 0) {
             void* alloc_res2 = Memory::allocate(BASE_HEAP_PROBE_SIZE, BASE_HEAP_PROBE_ALIGN, 0);
             if (alloc_res2 == 0)
-                a = 0;
+                size = 0;
         }
         HeapBase::restore_from_temporary();
-        if (a == 0) {
+        if (size == 0) {
             ((HeapBase*)h)->do_destroy();
             mark_for_destruction();
             return 0;
@@ -478,8 +478,8 @@ int fBase_c::virtual34(u32 a, u32 b)
         void* h2 = 0;
         u32 avail_in_h = top_h - ((HeapBase*)h)->max_allocation_unit_size();
         u32 needed = ((avail_in_h + BASE_HEAP_UNIT_MASK) & ~BASE_HEAP_UNIT_MASK) + BASE_HEAP_HEADER_SIZE;
-        if (needed < ((HeapBase*)b)->max_allocation_unit_size()) {
-            h2 = HeapBase::initialize_solid_heap_as_default(avail, (HeapBase*)b, BASE_HEAP_ALIGN);
+        if (needed < ((HeapBase*)parent_heap)->max_allocation_unit_size()) {
+            h2 = HeapBase::initialize_solid_heap_as_default(avail, (HeapBase*)parent_heap, BASE_HEAP_ALIGN);
         }
         if (h2 != 0) {
             if ((u32)h2 < (u32)h) {
@@ -514,12 +514,12 @@ int fBase_c::virtual34(u32 a, u32 b)
     return 0;
 }
 
-int fBase_c::virtual38(u32 a, u32 b)
+int fBase_c::create_sized_heap(u32 size, u32 parent_heap)
 {
     if (heap != 0)
         return 1;
-    if (a != 0) {
-        void* h = HeapBase::initialize_solid_heap_as_default(a, (HeapBase*)b, BASE_HEAP_ALIGN);
+    if (size != 0) {
+        void* h = HeapBase::initialize_solid_heap_as_default(size, (HeapBase*)parent_heap, BASE_HEAP_ALIGN);
         if (h != 0) {
             int ok;
             int flag = (int)((HeapBase*)h)->heapStart & BASE_HEAP_ODD_ALIGN_BIT;
@@ -660,12 +660,12 @@ int fBase_c::check_child_process_create_state()
     return 0;
 }
 
-void fBase_c::set_tmp_ct_data(int actor_id_value, void* parent_node, u32 param1, int group_type)
+void fBase_c::stage_create_args(int actor_id_value, void* parent_node, u32 create_param, int group_type)
 {
-    m_tmp_ct_param = param1;
-    m_tmp_ct_prof_name = actor_id_value;
-    m_tmp_ct_group_type = group_type;
-    m_tmp_ct_connect_parent = parent_node;
+    m_pending_create_param = create_param;
+    m_pending_actor_id = actor_id_value;
+    m_pending_group_type = group_type;
+    m_pending_parent = parent_node;
 }
 
 #define BASE_CREATE_IDLE         0
@@ -675,7 +675,7 @@ void fBase_c::set_tmp_ct_data(int actor_id_value, void* parent_node, u32 param1,
 #define BASE_CREATE_RUNNING      5
 #define NO_SPAWN_ID              0xffff
 
-fBase_c* fBase_c::f_base_make(int actor_id_value, void* parent_node, u32 param1, int group_type)
+fBase_c* fBase_c::f_base_make(int actor_id_value, void* parent_node, u32 create_param, int group_type)
 {
     fBase_c* actor;
     g_current_spawn_id = (u16)actor_id_value;
@@ -683,7 +683,7 @@ fBase_c* fBase_c::f_base_make(int actor_id_value, void* parent_node, u32 param1,
     if (run_before_create_hook(actor_id_value) == FBASE_PROCESS_ERROR)
         return 0;
     g_base_creation_state = BASE_CREATE_STAGING;
-    set_tmp_ct_data(actor_id_value, parent_node, param1, group_type);
+    stage_create_args(actor_id_value, parent_node, create_param, group_type);
     g_base_creation_state = BASE_CREATE_CONSTRUCTING;
     actor = g_actor_info_table[actor_id_value]->class_init();
     if (actor == 0) {
@@ -711,14 +711,14 @@ void run_after_delete_hook(int actor_id_value)
         g_after_delete_hook(actor_id_value);
 }
 
-fBase_c* fBase_c::create_child(u32 actor_id_value, fBase_c* parent, u32 param1, int group_type)
+fBase_c* fBase_c::create_child(u32 actor_id_value, fBase_c* parent, u32 create_param, int group_type)
 {
     if (parent == 0)
         return 0;
-    return f_base_make(actor_id_value, &parent->manager.scene_node, param1, group_type);
+    return f_base_make(actor_id_value, &parent->manager.scene_node, create_param, group_type);
 }
 
-int fBase_c::create_root(int actor_id_value, u32 param1, int group_type)
+int fBase_c::create_root(int actor_id_value, u32 create_param, int group_type)
 {
-    return (int)f_base_make(actor_id_value, 0, param1, group_type);
+    return (int)f_base_make(actor_id_value, 0, create_param, group_type);
 }

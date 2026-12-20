@@ -64,7 +64,7 @@ struct dBgW_Kc : dBgW {
     u8 pad_4e[2];
 
     virtual ~dBgW_Kc();
-    virtual void virtual08();
+    virtual void unused_hook();
     virtual void get_surface_info(s16 tri_id, SurfaceProps& res);
     virtual void get_normal(s16 tri_id, FxVec3& res);
     virtual void get_triangle_origin(s16 tri_id, FxVec3& res);
@@ -79,7 +79,7 @@ struct dBgW_Kc : dBgW {
     void set_file(KCLFile* file, CLPSBlock& clps);
 
     fx32 get_octree_origin_y() const;
-    fx32 get_unk_octree_y() const;
+    fx32 get_octree_top_y() const;
 
     KCLFile* get_file() const;
     void set_shallow_only();

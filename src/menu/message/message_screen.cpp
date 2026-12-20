@@ -1257,7 +1257,7 @@ void DialogMessage::open_message(int msgID)
     }
     g_msg_line_tiles = (MSG_PX_TO_TILES(entry->width));
 
-    if (is_game_mode(0) && !(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)
+    if (is_game_mode(0) && !(g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE)
         && !is_kuppa_script_running()) {
         g_msg_box_left = 0x10;
         g_msg_box_top = 0x64;

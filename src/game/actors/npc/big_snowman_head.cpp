@@ -93,7 +93,7 @@ int daBgSnmHed_c::state3()
             break;
         case 2:
             if (m_talk_player->get_talk_state() == PLAYER_TALK_NONE) {
-                u8 star_id = param1 & SNM_HED_PARAM_MASK;
+                u8 star_id = create_param & SNM_HED_PARAM_MASK;
                 spawn(ACTOR_STAR, star_id | SNM_HED_STAR_PARAM_FLAG, m_pos, 0, m_area_id, -1);
                 m_substate++;
             }

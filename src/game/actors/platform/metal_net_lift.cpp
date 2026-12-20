@@ -201,7 +201,7 @@ s32 daObjFl_Amilift_c::init_resources()
     bmd = dExtSimpleModel_c::load_file(g_fl_amilift_model_file);
     m_model.set_file(bmd, 1, -1);
 
-    b = (param1 >> 8) & 1;
+    b = (create_param >> 8) & 1;
     m_auto_run = b;
     b = m_auto_run;
     if (b == 0)
@@ -218,7 +218,7 @@ s32 daObjFl_Amilift_c::init_resources()
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_mesh_collider.set_stood_on_callback((::on_stood_upon)&on_stood_upon);
 
-    m_path_ptr.from_id(param1 & OBJ_FL_AMILIFT_PATH_ID_PARAM_MASK);
+    m_path_ptr.from_id(create_param & OBJ_FL_AMILIFT_PATH_ID_PARAM_MASK);
     m_node_count = m_path_ptr.count_points();
     m_node_index = 1;
 

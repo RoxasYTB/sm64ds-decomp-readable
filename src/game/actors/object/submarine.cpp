@@ -54,7 +54,7 @@ s32 daObjWlSubmarine_c::init_resources()
                 *reinterpret_cast<CLPSBlock*>(&s_obj_wl_submarine_clps)
         );
     }
-    if (g_save_block.file.flags1 & OBJ_WL_SUBMARINE_SAVE_FLAGS)
+    if (g_save_block.file.file_flags & OBJ_WL_SUBMARINE_SAVE_FLAGS)
         return 0;
     m_mesh_collider.enable_for(this);
     return 1;

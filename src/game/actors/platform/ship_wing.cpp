@@ -32,8 +32,8 @@ s32 daObjRc_Hane_c::init_resources()
     BMDFile* file = dExtSimpleModel_c::load_file(g_rc_hane_model_file);
     m_model.set_file(file, 1, -1);
 
-    m_reverse_motion = param1 & 1;
-    m_play_sound = (param1 >> 8) & 1;
+    m_reverse_motion = create_param & 1;
+    m_play_sound = (create_param >> 8) & 1;
     if (m_reverse_motion != 0) {
         m_angle.x += OBJ_RC_HANE_MIRROR_PITCH;
         m_angle.y += DEG(180);

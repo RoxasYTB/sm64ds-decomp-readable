@@ -82,7 +82,7 @@ int daFeather_c::behavior()
     {
         if (!IsVsMode()) {
             daPly_c* p = closest_player();
-            if (p->param1 != PLAYER_CHAR_MARIO || p->is_collecting_cap() != 0) {
+            if (p->create_param != PLAYER_CHAR_MARIO || p->is_collecting_cap() != 0) {
                 small_poof_dust();
                 mark_for_destruction();
                 return 1;

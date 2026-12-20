@@ -881,7 +881,7 @@ extern int banner_is_press_finished(MinigameBanner* e);
 
 int dScMgBase_c::is_alt_variant()
 {
-    return (param1 & MG_PARAM_BYTE_MASK) != 0;
+    return (create_param & MG_PARAM_BYTE_MASK) != 0;
 }
 
 namespace GetGameLanguageExterns {
@@ -1166,7 +1166,7 @@ int mg_get_top_record(void)
 
 int dScMgBase_c::get_save_table()
 {
-    return (param1 & MG_PARAM_SAVE_MASK) >> 8;
+    return (create_param & MG_PARAM_SAVE_MASK) >> 8;
 }
 
 namespace MgGetWorkBufferExterns {
@@ -3829,7 +3829,7 @@ short s_mg_scene_kind_by_game[] = {
 
 inline u32 dScMgBase_c::get_param1() const
 {
-    return param1;
+    return create_param;
 }
 
 dScMgBase_c::dScMgBase_c()
@@ -3845,8 +3845,8 @@ dScMgBase_c::dScMgBase_c()
     g_mg_scene = this;
     m_level = g_mg_menu_row.level;
 
-    m_scene_kind = s_mg_scene_kind_by_game[(param1 >> 16) & MG_PARAM_BYTE_MASK];
-    param1 = get_param1() & MG_PARAM_LOW_MASK;
+    m_scene_kind = s_mg_scene_kind_by_game[(create_param >> 16) & MG_PARAM_BYTE_MASK];
+    create_param = get_param1() & MG_PARAM_LOW_MASK;
     m_tally_shown = 0;
     m_tally_anim_timer = 0;
 

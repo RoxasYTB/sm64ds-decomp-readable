@@ -154,129 +154,130 @@ extern "C" int bmd_get_transform_buffer_size(void* cursor)
     return t;
 }
 
-typedef struct SrcA {
-    s32 f0, f4, f8, fc, f10;
-    u16 f14, f16;
-    s32 f18, f1c, f20, f24, f28, f2c;
-} SrcA;
+typedef struct BmdMaterialView {
+    s32 name, texture_id, palette_id, tex_scale_s, tex_scale_t;
+    u16 tex_rotation, tex_rotation_pad;
+    s32 tex_trans_s, tex_trans_t, tex_image_param, polygon_attr, diffuse_ambient, specular_emission;
+} BmdMaterialView;
 
-typedef struct ElemA {
-    s32 f0, f4, f8, fc;
-    u16 f10, f12;
-    s32 f14, f18, f1c, f20, f24, f28, f2c;
-} ElemA;
+typedef struct LiveMaterial {
+    s32 texture_id, palette_id, tex_scale_s, tex_scale_t;
+    u16 tex_rotation, tex_rotation_pad;
+    s32 tex_trans_s, tex_trans_t, tex_image_param, pltt_base, polygon_attr, diffuse_ambient,
+            specular_emission;
+} LiveMaterial;
 
-typedef struct SrcB {
-    s32 f0, f4;
-    s16 f8, fa;
-    s32 fc, f10, f14, f18;
-    u16 f1c, f1e, f20, f22;
-    s32 f24, f28, f2c, f30, f34, f38, f3c;
-} SrcB;
+typedef struct BmdBoneView {
+    s32 id, name;
+    s16 parent_offset, has_children;
+    s32 next_sibling_offset, scale_x, scale_y, scale_z;
+    u16 rot_x, rot_y, rot_z, rot_pad;
+    s32 trans_x, trans_y, trans_z, num_materials, material_ids, display_list_ids, flags;
+} BmdBoneView;
 
-typedef struct ElemB {
-    s32 f0, f4, f8, fc, f10, f14;
-    u16 f18, f1a, f1c, f1e;
-    s32 f20, f24, f28, f2c;
-    u16 f30, f32;
-} ElemB;
+typedef struct LiveJoint {
+    s32 pad_00, pad_04, pad_08, scale_x, scale_y, scale_z;
+    u16 scaled, rot_x, rot_y, rot_z;
+    s32 trans_x, trans_y, trans_z, anim;
+    u16 anim_frame, pad_32;
+} LiveJoint;
 
-typedef struct T14 {
-    s32 f0, f4, f8, fc, f10;
-} T14;
+typedef struct BmdTextureView {
+    s32 name, data, size, dimensions, tex_image_param;
+} BmdTextureView;
 
-typedef struct T16 {
-    s32 f0, f4, f8, fc;
-} T16;
+typedef struct BmdPaletteView {
+    s32 name, data, size, vram_offset;
+} BmdPaletteView;
 
-typedef struct Desc {
-    int f0;
-    u32 f4;
-    SrcB* f8;
-    int fc, f10, f14;
-    T14* f18;
-    int f1c;
-    T16* f20;
-    u32 f24;
-    SrcA* f28;
-    int f2c;
-    int f30;
-} Desc;
+typedef struct BmdFileView {
+    int scale_shift;
+    u32 num_bones;
+    BmdBoneView* bones;
+    int num_display_list_groups, display_list_groups, num_textures;
+    BmdTextureView* textures;
+    int num_palettes;
+    BmdPaletteView* palettes;
+    u32 num_materials;
+    BmdMaterialView* materials;
+    int transform_bone_map;
+    int num_weighted_matrices;
+} BmdFileView;
 
-void LiveModel::build_from_bmd(Desc* h, ElemA* arr)
+void LiveModel::build_from_bmd(BmdFileView* file, LiveMaterial* buffer)
 {
-    u32 ix;
-    ElemA* cursor;
-    SrcB* s2;
-    ElemB* elem_b;
+    u32 i;
+    LiveMaterial* cursor;
+    BmdBoneView* bone;
+    LiveJoint* joint;
 
-    cursor = arr;
-    this->f0 = h;
-    this->f10 = 0;
-    this->fc = cursor;
-    cursor += h->f4 + h->f30;
-    this->f4 = cursor;
-    cursor += h->f24;
-    for (ix = 0; ix < h->f24; ix++) {
-        SrcA* bmd_file;
-        ElemA* e;
+    cursor = buffer;
+    this->model_file = file;
+    this->blend_transforms = 0;
+    this->transforms = cursor;
+    cursor += file->num_bones + file->num_weighted_matrices;
+    this->materials = cursor;
+    cursor += file->num_materials;
+    for (i = 0; i < file->num_materials; i++) {
+        BmdMaterialView* material;
+        LiveMaterial* live;
         u32 shift;
-        int idx2;
-        int c1;
-        bmd_file = &h->f28[ix];
-        e = &this->f4[ix];
-        e->f0 = bmd_file->f4;
-        e->f4 = bmd_file->f8;
-        c1 = h->f28[ix].f4;
-        e->f1c = bmd_file->f20;
-        if (c1 != -1) {
-            u32 v = h->f18[c1].f10;
+        int palette_index;
+        int texture_index;
+        material = &file->materials[i];
+        live = &this->materials[i];
+        live->texture_id = material->texture_id;
+        live->palette_id = material->palette_id;
+        texture_index = file->materials[i].texture_id;
+        live->tex_image_param = material->tex_image_param;
+        if (texture_index != -1) {
+            u32 v = file->textures[texture_index].tex_image_param;
             shift = (v >> 26) & MAT_TEXFMT_MASK;
-            e->f1c |= v;
+            live->tex_image_param |= v;
         }
-        idx2 = h->f28[ix].f8;
-        if (idx2 != -1) {
-            u32 word_v2;
-            if (h->f20 == 0)
+        palette_index = file->materials[i].palette_id;
+        if (palette_index != -1) {
+            u32 vram_offset;
+            if (file->palettes == 0)
                 OS_Terminate();
-            word_v2 = h->f20[idx2].fc;
+            vram_offset = file->palettes[palette_index].vram_offset;
             if (shift == MAT_TEXFMT_PLTT4)
-                e->f20 = word_v2 >> 3;
+                live->pltt_base = vram_offset >> 3;
             else
-                e->f20 = word_v2 >> 4;
+                live->pltt_base = vram_offset >> 4;
         }
-        e->f24 = bmd_file->f24;
-        e->f28 = bmd_file->f28;
-        e->f2c = bmd_file->f2c;
-        e->f8 = bmd_file->fc;
-        e->fc = bmd_file->f10;
-        e->f10 = bmd_file->f14;
-        e->f14 = bmd_file->f18;
-        e->f18 = bmd_file->f1c;
+        live->polygon_attr = material->polygon_attr;
+        live->diffuse_ambient = material->diffuse_ambient;
+        live->specular_emission = material->specular_emission;
+        live->tex_scale_s = material->tex_scale_s;
+        live->tex_scale_t = material->tex_scale_t;
+        live->tex_rotation = material->tex_rotation;
+        live->tex_trans_s = material->tex_trans_s;
+        live->tex_trans_t = material->tex_trans_t;
     }
-    this->f8 = (ElemB*)cursor;
-    for (ix = 0; ix < h->f4; ix++) {
-        s2 = &h->f8[ix];
-        elem_b = &this->f8[ix];
-        elem_b->f18 = 0;
-        if (s2->f10 != FX32_ONE)
-            elem_b->f18 |= 1;
-        if (s2->f14 != FX32_ONE)
-            elem_b->f18 |= 1;
-        if (s2->f18 != FX32_ONE)
-            elem_b->f18 |= 1;
-        elem_b->f18 |= elem_b[s2->f8].f18;
-        elem_b->fc = s2->f10;
-        elem_b->f10 = s2->f14;
-        elem_b->f14 = s2->f18;
-        elem_b->f1a = s2->f1c << 4;
-        elem_b->f1c = s2->f1e << 4;
-        elem_b->f1e = s2->f20 << 4;
-        elem_b->f20 = s2->f24;
-        elem_b->f24 = s2->f28;
-        elem_b->f28 = s2->f2c;
-        elem_b->f2c = 0;
-        elem_b->f30 = 0;
+    this->bones = (LiveJoint*)cursor;
+    for (i = 0; i < file->num_bones; i++) {
+        bone = &file->bones[i];
+        joint = &this->bones[i];
+        joint->scaled = 0;
+        if (bone->scale_x != FX32_ONE)
+            joint->scaled |= 1;
+        if (bone->scale_y != FX32_ONE)
+            joint->scaled |= 1;
+        if (bone->scale_z != FX32_ONE)
+            joint->scaled |= 1;
+        joint->scaled |= joint[bone->parent_offset].scaled;
+        joint->scale_x = bone->scale_x;
+        joint->scale_y = bone->scale_y;
+        joint->scale_z = bone->scale_z;
+        joint->rot_x = bone->rot_x << 4;
+        joint->rot_y = bone->rot_y << 4;
+        joint->rot_z = bone->rot_z << 4;
+        joint->trans_x = bone->trans_x;
+        joint->trans_y = bone->trans_y;
+        joint->trans_z = bone->trans_z;
+        joint->anim = 0;
+        joint->anim_frame = 0;
     }
 }
 

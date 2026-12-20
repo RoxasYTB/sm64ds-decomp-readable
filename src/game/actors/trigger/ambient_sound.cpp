@@ -50,10 +50,10 @@ int daSetSE_c::init_resources()
         && (g_current_star_id == 1 || is_star_collected_in_level(COURSE_WATER_LAND, 1) == 0))
         return 0;
 
-    int soundID = param1 & SET_SE_SOUND_ID_PARAM_MASK;
-    param1 = soundID;
+    int soundID = create_param & SET_SE_SOUND_ID_PARAM_MASK;
+    create_param = soundID;
 
-    if (is_game_mode(0) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0
+    if (is_game_mode(0) && (g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) == 0
         && !is_kuppa_script_running())
         disabled = 1;
     else
@@ -72,7 +72,7 @@ int daSetSE_c::behavior()
     if (g_waterfall_sounds_disabled[0] != 0)
         return 1;
 
-    effect = param1;
+    effect = create_param;
     if (effect >= SET_SE_FIRST_AMBIENT_EFFECT && effect <= SET_SE_LAST_AMBIENT_EFFECT) {
         cam = g_camera;
         music = g_current_music_id;
@@ -82,7 +82,7 @@ int daSetSE_c::behavior()
     }
 
     m_sound_handle = Audio::play_long(
-            m_sound_handle, NCS_SEQARC_SCENE, s_set_se_sound_ids[param1], m_cam_space_pos, 0
+            m_sound_handle, NCS_SEQARC_SCENE, s_set_se_sound_ids[create_param], m_cam_space_pos, 0
     );
     return 1;
 }

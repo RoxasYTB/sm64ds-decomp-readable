@@ -1290,13 +1290,13 @@ void dCamera_c::reset_camera()
     m_far = FX32_CONST(5000);
     m_area_mode = &s_camera_mode_default;
     m_view_obj = 0;
-    if (param1 != ENTRANCE_VIEW_NONE) {
+    if (create_param != ENTRANCE_VIEW_NONE) {
         CamViewObj* view;
         set_mode(CAM_MODE_BEHIND_PLAYER);
         m_fov_angle = m_mode->fov_angle;
         set_fov_angle(m_fov_angle);
         place_behind_target_player();
-        view = (CamViewObj*)get_view_obj(param1 & CAM_BYTE_MASK);
+        view = (CamViewObj*)get_view_obj(create_param & CAM_BYTE_MASK);
         set_vec(pos, view->x << 12, view->y << 12, view->z << 12);
         m_base_angle_y = view->angle_y + DEG(180);
         return;
@@ -1769,7 +1769,7 @@ int dCamera_c::update_follow_look_at(FxVec3* target, int base_y, char* mode_arg,
 }
 
 dActor_c* CutsceneScript::find_script_player(u32 character);
-dActor_c* CutsceneScript::find_demo_actor(u32 param1);
+dActor_c* CutsceneScript::find_demo_actor(u32 create_param);
 
 extern "C" s32 approach_angle(s16* cur, s32 target, s32 div, s32 band, s32 step);
 extern "C" {
@@ -2182,10 +2182,10 @@ void dCamera_c::update_parallel_tracking_camera(CamViewObj* obj, int floorY)
     proj_dir = VEC_DotProduct(&to_pos, &dir);
     difference = proj_dir - VEC_DotProduct(&to_target, &dir);
 
-    if (path.get_unk004() == CAM_VIEW_PARAM_NONE) {
+    if (path.get_param() == CAM_VIEW_PARAM_NONE) {
         max_delta = 0;
     } else {
-        max_delta = path.get_unk004() << 12;
+        max_delta = path.get_param() << 12;
     }
     neg_max = -max_delta;
     if (difference < neg_max) {

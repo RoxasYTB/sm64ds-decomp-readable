@@ -57,7 +57,7 @@ s32 daObjHmBskt_c::init_resources()
     star_pos.y += FX32_CONST(60);
     m_star_actor = dActor_c::spawn(
             ACTOR_STAR,
-            (u8)(param1 & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_HELD,
+            (u8)(create_param & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_HELD,
             star_pos,
             0,
             m_area_id,
@@ -118,7 +118,7 @@ void daObjHmBskt_c::check_landing(dBgCh_Actr* clsn)
     FxVec3 p(px, py, pz);
     dActor_c::spawn(
             ACTOR_STAR,
-            (unsigned char)(param1 & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_RELEASED,
+            (unsigned char)(create_param & OBJ_HM_BSKT_STAR_ID_PARAM_MASK) | OBJ_HM_BSKT_STAR_PARAM_RELEASED,
             p,
             0,
             m_area_id,

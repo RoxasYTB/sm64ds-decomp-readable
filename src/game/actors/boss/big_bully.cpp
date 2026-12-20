@@ -45,11 +45,11 @@ int daBDonketu_c::init_resources()
 
     m_file_table = &s_b_donketu_file_table;
     result = init_resources_common();
-    mStarID = param1 & BDONKETU_PARAM_MASK;
+    mStarID = create_param & BDONKETU_PARAM_MASK;
     m_track_star_id = (s8)track_star(mStarID, BDONKETU_STAR_MARKER);
     m_secret_sound_counter = 0;
 
-    if ((param1 & BDONKETU_PARAM_BYTE1) == BDONKETU_PARAM_WITH_BULLIES) {
+    if ((create_param & BDONKETU_PARAM_BYTE1) == BDONKETU_PARAM_WITH_BULLIES) {
         m_num_bullies_killed = 0;
 
         dBgCh_Gnd ground;

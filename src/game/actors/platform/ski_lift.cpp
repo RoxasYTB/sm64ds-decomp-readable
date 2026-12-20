@@ -193,7 +193,7 @@ int daObjSm_Lift_c::behavior()
 
 s32 daObjSm_Lift_c::init_resources()
 {
-    mPathId = param1 & OBJ_SM_LIFT_PATH_ID_PARAM_MASK;
+    mPathId = create_param & OBJ_SM_LIFT_PATH_ID_PARAM_MASK;
     if (mPathId == OBJ_SM_LIFT_NO_PATH)
         return 0;
     BMDFile* f = dExtSimpleModel_c::load_file(g_sm_lift_model_file);

@@ -40,7 +40,7 @@ int daDkk_c::init_resources()
 {
     m_file_table = &s_donkaku_file_table;
     int r = init();
-    if (param1 & 1) {
+    if (create_param & 1) {
         m_state = STATE_LAND_PAUSE;
     } else {
         m_state = STATE_RISE;

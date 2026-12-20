@@ -19,8 +19,8 @@ daWarpkun_c* da_warpkun_c_class_init()
 
 s32 daWarpkun_c::init_resources()
 {
-    u32 spawn_param = param1;
-    fx32 radius = ((param1 & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
+    u32 spawn_param = create_param;
+    fx32 radius = ((create_param & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
     set_ranges(0, radius, radius + FX32_CONST(2000), 0);
     fx32 height = (((spawn_param >> 4) & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
     md_cc_ac_c.init(this, radius, height, DCC_CHAR_MOVEMENT, DCC_PLAYER);
@@ -38,7 +38,7 @@ s32 daWarpkun_c::behavior()
                 if (is_player_warping(player->m_player_no) != 0) {
                     m_angle.y = 1;
                 } else if (player->can_warp()) {
-                    u32 warp_param = (param1 >> 12) + 1;
+                    u32 warp_param = (create_param >> 12) + 1;
                     warp_player(player->m_player_no, warp_param & WARPKUN_WARP_ID_MASK);
                 }
             }

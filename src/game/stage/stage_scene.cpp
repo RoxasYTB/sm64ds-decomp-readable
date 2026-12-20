@@ -4903,7 +4903,7 @@ int dScStage_c::behavior()
             && mask_off(g_next_actor_update_mask, 0) == 0) {
             int isVsMode = IsVsMode();
             if ((isVsMode && g_session_state == SESSION_NONE)
-                || (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
+                || (g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE)) {
                 if (!is_castle_fall_cutscene_running()) {
                     if (!is_kuppa_script_running()) {
                         if (s_pause_input_lockout == 0) {
@@ -4941,7 +4941,7 @@ int dScStage_c::behavior()
 void dScStage_c::check_input()
 {
     if (!IsVsMode()) {
-        if (is_castle_fall_cutscene_running() || !(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)
+        if (is_castle_fall_cutscene_running() || !(g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE)
             || (g_msg_box_open == 0 && is_kuppa_script_running())) {
             {
                 PadInputState* pad_state = g_controller_inputs;
@@ -5493,7 +5493,7 @@ int dScStage_c::init_resources()
                     if (!is_level_tiny_huge_island_outside(g_current_sublevel)
                         || !is_level_tiny_huge_island_outside(previous_sublevel)) {
                         if (g_current_sublevel != SUBLEVEL_CASTLE_1F
-                            || (g_save_block.file.flags2 & SAVE_FLAG2_CASTLE_MUSIC)) {
+                            || (g_save_block.file.event_flags & SAVE_FLAG2_CASTLE_MUSIC)) {
                             Audio::load_and_set_music_layer1(
                                     s_stage_music_ids[g_current_sublevel * STAGE_SOUND_ENTRIES_PER_LEVEL]
                             );
@@ -5621,7 +5621,7 @@ void dScStage_c::load_graphics2_d(bool vs_mode, int sublevel)
         load_font3_d();
     }
 
-    if (is_game_mode(GAME_MODE_ADVENTURE) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0
+    if (is_game_mode(GAME_MODE_ADVENTURE) && (g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) == 0
         && !is_kuppa_script_running()) {
         G2S_SetBG0Priority(0);
         G2S_BG0Mosaic(0);

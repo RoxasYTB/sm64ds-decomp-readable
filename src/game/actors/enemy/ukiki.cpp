@@ -430,7 +430,7 @@ void daMky_c::update_model_and_cap()
         if (this->m_player->is_front_sliding() || this->m_player->lost_grabbed_object()) {
             idx = 1;
         }
-        if (this->m_player->param1 == PLAYER_CHAR_WARIO) {
+        if (this->m_player->create_param == PLAYER_CHAR_WARIO) {
             idx = (idx + MKY_CARRY_WARIO_ROWS) & MKY_CARRY_INDEX_MASK;
         }
         res = update_carry(*this->m_player, s_mky_carry_offsets[idx].offset);
@@ -669,7 +669,7 @@ int daMky_c::enter_state8()
 {
     this->m_anm_model.set_anim((BCAFile*)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     this->m_anm_model.speed = FX32_ONE;
-    this->m_path_ptr.from_id(this->param1 & MKY_PATH_ID_MASK);
+    this->m_path_ptr.from_id(this->create_param & MKY_PATH_ID_MASK);
     m_path_node = 1;
     m_sub_state = PUSH_STEP_FOLLOW_PATH;
     this->m_horz_speed = FX32_CONST(6);
@@ -1032,7 +1032,7 @@ int daMky_c::st_thief_grabbed_main()
             if (this->m_has_spawned_cap != 0) {
                 {
                     daPly_c* p = this->m_player;
-                    int t = (p->m_character == p->param1);
+                    int t = (p->m_character == p->create_param);
                     t = (t != 0);
                     this->m_player_was_own_character = t;
                 }
@@ -1045,7 +1045,7 @@ int daMky_c::st_thief_grabbed_main()
                 {
                     daPly_c* p = this->m_player;
                     void* spawned;
-                    this->m_cap_player_no = p->param1;
+                    this->m_cap_player_no = p->create_param;
                     msg = this->m_area_id;
                     spawned
                             = spawn(ACTOR_OBJ_MARIO_CAP,
@@ -1399,7 +1399,7 @@ s32 daMky_c::behavior()
     if (is_too_far_away_from_player(FX32_CONST(1500)) != 0 && m_state != STATE_PUSH_CAGE) {
         if (is_ukiki_thief(this) && m_has_spawned_cap == 0 && SaveImage::has_player_lost_cap() != 0) {
             daPly_c* pl = closest_player();
-            unsigned cp = pl->param1;
+            unsigned cp = pl->create_param;
             if (cp < MKY_NUM_PLAYABLE_CAP_OWNERS) {
                 dActor_c* spawned;
                 m_cap_player_no = cp;
@@ -1460,9 +1460,9 @@ s32 daMky_c::init_resources()
     if (is_ukiki_thief(this)) {
         if (SaveImage::has_player_lost_cap() != 0) {
             daPly_c* player = closest_player();
-            if (player->param1 < PLAYER_CHAR_YOSHI) {
+            if (player->create_param < PLAYER_CHAR_YOSHI) {
                 dActor_c* spawned;
-                m_cap_player_no = player->param1;
+                m_cap_player_no = player->create_param;
                 spawned
                         = spawn(ACTOR_OBJ_MARIO_CAP,
                                 (m_cap_player_no << 8) | MKY_CAP_TYPE_TOUCH_WAIT,

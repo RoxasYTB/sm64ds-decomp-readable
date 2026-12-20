@@ -168,10 +168,10 @@ int daPgRcer_c::init_resources()
     }
 
     m_star_slot = track_star(
-            (u8)((param1 >> PG_RCER_STAR_ID_SHIFT) & PG_RCER_STAR_ID_MASK), PG_RCER_STAR_MARKER_TYPE
+            (u8)((create_param >> PG_RCER_STAR_ID_SHIFT) & PG_RCER_STAR_ID_MASK), PG_RCER_STAR_MARKER_TYPE
     );
     set_state(STATE_WAIT_FOR_MARIO);
-    m_path.from_id(param1 & PG_RCER_PARAM_PATH_ID_MASK);
+    m_path.from_id(create_param & PG_RCER_PARAM_PATH_ID_MASK);
     m_path_node_index = 0;
     m_path.get_node(m_pos, m_path_node_index);
     advance_path_node();
@@ -607,7 +607,7 @@ int daPgRcer_c::state_show_final_text()
                 if (m_penguin_won == 0) {
                     untrack_and_spawn_star(
                             m_star_slot,
-                            (unsigned char)((param1 >> PG_RCER_STAR_ID_SHIFT) & PG_RCER_STAR_ID_MASK),
+                            (unsigned char)((create_param >> PG_RCER_STAR_ID_SHIFT) & PG_RCER_STAR_ID_MASK),
                             m_pos,
                             PG_RCER_STAR_SPAWN_MODE
                     );

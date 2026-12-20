@@ -175,7 +175,7 @@ struct dActor_c* dCapEnemy_c::respawn_if_has_cap()
     unlink_cap_icon();
     if ((m_cap_id & CAP_ID_BANK_MASK) >= CAP_ID_NONE)
         return 0;
-    r = dActor_c::spawn(actor_id_value, param1, m_pos, &m_angle, m_area_id, -1);
+    r = dActor_c::spawn(actor_id_value, create_param, m_pos, &m_angle, m_area_id, -1);
     if (!r)
         return r;
     ((dCapEnemy_c*)r)->m_is_dormant = 1;
@@ -198,7 +198,7 @@ int dCapEnemy_c::get_cap_state()
         daPly_c* p = closest_player();
         if (p != 0) {
             int s = m_cap_id & CAP_ID_MASK;
-            int ps = p->param1;
+            int ps = p->create_param;
             if (s == ps) {
                 return CAP_STATE_DORMANT;
             }
@@ -249,7 +249,7 @@ int dCapEnemy_c::is_cap_character_in_play()
         for (i = 0; i < n; i++) {
             daPly_c* p = g_players[i];
             if (p != 0) {
-                if (p->param1 == m_cap_id)
+                if (p->create_param == m_cap_id)
                     return 1;
             }
         }
@@ -258,7 +258,7 @@ int dCapEnemy_c::is_cap_character_in_play()
         daPly_c* p = closest_player();
         int r1;
         if (p != 0)
-            r1 = p->param1;
+            r1 = p->create_param;
         else
             r1 = m_cap_id;
         return r1 == m_cap_id;

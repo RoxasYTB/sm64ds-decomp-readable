@@ -386,7 +386,7 @@ void daOnms_c::launch(dActor_c* player, u32 how)
     int t = (f & ONMS_ORIENT_FLAT_SUM_MASK) + ((f >> 4) & ONMS_QUARTER_MASK);
     if ((t & ONMS_QUARTER_MASK) != 0)
         return;
-    if ((player->param1 & ONMS_PLAYER_CHAR_MASK) != PLAYER_CHAR_WARIO)
+    if ((player->create_param & ONMS_PLAYER_CHAR_MASK) != PLAYER_CHAR_WARIO)
         return;
     if (vec3_horz_dist(ActorPos(this), ActorPos(player)) >= FX32_CONST(210))
         return;
@@ -523,13 +523,13 @@ int daOnms_c::init_resources()
     m_with_mesh_clsn.init(this, FX32_CONST(250), 0, 0, 0);
     m_with_mesh_clsn.set_lim_mov_flag();
 
-    m_move_kind = param1 & ONMS_MOVE_KIND_PARAM_MASK;
+    m_move_kind = create_param & ONMS_MOVE_KIND_PARAM_MASK;
     if (m_move_kind != MOVE_ALONG_PATH) {
         m_move_seq = s_move_sequences[m_move_kind];
         m_move_seq_index = 0;
         m_move_dir = *m_move_seq;
     } else {
-        m_path_ptr.from_id((param1 >> 8) & ONMS_PARAM_PATH_ID_MASK);
+        m_path_ptr.from_id((create_param >> 8) & ONMS_PARAM_PATH_ID_MASK);
         m_path_node_count = m_path_ptr.count_points();
         m_path_node_index = 0;
         m_path_ptr.get_node(m_path_node, m_path_node_index);

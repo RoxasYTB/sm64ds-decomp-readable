@@ -91,7 +91,7 @@ void daObjPowerUpItem_c::state_resting()
 {
     VecFx32 pos;
 
-    if (param1 != FLOWER_PARAM_PERSISTENT && dec_if_above0_byte(&m_life_timer) == 0
+    if (create_param != FLOWER_PARAM_PERSISTENT && dec_if_above0_byte(&m_life_timer) == 0
         && !is_in_yoshi_mouth(this) && !is_being_eaten(this))
         mark_for_destruction();
 
@@ -291,9 +291,9 @@ void daObjPowerUpItem_c::check_pickup()
         return;
     }
 
-    switch (player->param1) {
+    switch (player->create_param) {
         case CHARACTER_MARIO:
-            if (param1 == 1) {
+            if (create_param == 1) {
                 player->init_wing_feathers(1);
             } else {
                 player->init_balloon_mario();
@@ -434,8 +434,8 @@ int daObjPowerUpItem_c::init_resources()
         m_ground_y = ground.clsn_y;
     m_life_timer = OBJ_POWER_UP_ITEM_INIT_RESOURCES_LIFE_TIMER_FRAMES;
 
-    if (param1 == FLOWER_PARAM_PERSISTENT) {
-        if (closest_player()->param1 == CHARACTER_LUIGI && SaveImage::has_player_lost_cap() == 0) {
+    if (create_param == FLOWER_PARAM_PERSISTENT) {
+        if (closest_player()->create_param == CHARACTER_LUIGI && SaveImage::has_player_lost_cap() == 0) {
             set_state(FLOWER_STATE_RESTING);
         } else {
             return 0;

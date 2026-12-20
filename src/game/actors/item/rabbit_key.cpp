@@ -188,16 +188,16 @@ int daObj_Mip_Key_c::state_carried_enter()
     kind = m_key_kind;
     if (kind != OBJ_MIP_KEY_KIND_SPECIAL) {
         if (kind != OBJ_MIP_KEY_KIND_RABBIT_7) {
-            collect_minigame_key(kind, m_player->param1);
+            collect_minigame_key(kind, m_player->create_param);
             m_player->set_no_control_state(PLAYER_NOCTRL_COLLECT, OBJ_MIP_KEY_MSG_MINIGAME_KEY, 1);
             m_talk_state = TALK_STEP_START_JINGLE;
         } else {
-            g_save_block.file.flags1 |= FILE_FLAGS1_RABBIT_7_KEY_TAKEN;
+            g_save_block.file.file_flags |= FILE_FLAG_RABBIT_7_KEY_TAKEN;
             m_player->set_no_control_state(PLAYER_NOCTRL_COLLECT, OBJ_MIP_KEY_MSG_RABBIT_7_KEY, 1);
             m_talk_state = TALK_STEP_JINGLE_AND_CHOICE;
         }
     } else {
-        g_save_block.file.flags1 |= OBJ_MIP_KEY_FLAGS1_SPECIAL_TAKEN;
+        g_save_block.file.file_flags |= OBJ_MIP_KEY_FLAGS1_SPECIAL_TAKEN;
         m_player->set_no_control_state(PLAYER_NOCTRL_COLLECT, OBJ_MIP_KEY_MSG_SPECIAL_KEY, 1);
         m_talk_state = TALK_STEP_JINGLE_AND_CHOICE;
     }
@@ -316,7 +316,7 @@ int daObj_Mip_Key_c::init_resources()
     if (m_model.set_file(f, 1, -1) == 0)
         return 0;
     m_shadow_model.init_cylinder();
-    m_key_kind = param1 & OBJ_MIP_KEY_KEY_KIND_PARAM_MASK;
+    m_key_kind = create_param & OBJ_MIP_KEY_KEY_KIND_PARAM_MASK;
     m_terminal_velocity = -FX32_CONST(60);
     m_mip_unique_id = 0;
     change_state(&s_mip_key_loose_state);

@@ -40,9 +40,9 @@ u32 SaveImage::erase_all_save_data()
 void SaveImage::set_default_values(SaveFileData* fsd_)
 {
     MI_CpuClear8(fsd_, FILE_SAVE_DATA_SIZE);
-    fsd_->magic8000 = SAVE_MAGIC_FILE;
+    fsd_->file_magic = SAVE_MAGIC_FILE;
     fsd_->m_character = SAVE_CHAR_YOSHI;
-    fsd_->flags2 |= FILE_FLAGS2_YOSHI;
+    fsd_->event_flags |= FILE_EVENT_YOSHI;
     fsd_->controller_mode = 0;
 }
 
@@ -61,7 +61,7 @@ int SaveImage::read_file_data(u32 fileID, SaveFileData* dest)
 
 int SaveImage::save_file(u32 fileID, SaveFileData* data)
 {
-    data->flags1 |= FILE_FLAGS1_SAVED;
+    data->file_flags |= FILE_FLAG_SAVED;
     if (SaveImage::save_data_to_cart((char*)data, FILE_SAVE_DATA_SIZE, fileID) == 0)
         return 1;
     return 0;
@@ -88,7 +88,7 @@ extern "C" int copy_file_save_data(int fileID, SaveFileData* src, s32 file_index
 void SaveImage::set_default_values_mg(MinigameSaveRecord* mg_)
 {
     MI_CpuClear8(mg_, MINIGAME_SAVE_DATA_SIZE);
-    mg_->magic5000 = SAVE_MAGIC_MINIGAMES;
+    mg_->minigame_magic = SAVE_MAGIC_MINIGAMES;
 }
 
 int SaveImage::read_minigame_data(MinigameSaveRecord* dest)
@@ -135,21 +135,21 @@ int SaveImage::has_player_lost_cap()
 {
     if (!SaveImage::can_player_have_cap())
         return 0;
-    return g_save_block.file.flags1 & (SAVE_FILE_CAP_LOST_FIRST << g_save_block.file.m_character);
+    return g_save_block.file.file_flags & (SAVE_FILE_CAP_LOST_FIRST << g_save_block.file.m_character);
 }
 
 void SaveImage::player_lose_cap()
 {
     if (!SaveImage::can_player_have_cap())
         return;
-    g_save_block.file.flags1 |= (SAVE_FILE_CAP_LOST_FIRST << g_save_block.file.m_character);
+    g_save_block.file.file_flags |= (SAVE_FILE_CAP_LOST_FIRST << g_save_block.file.m_character);
 }
 
 void player_regain_cap(void)
 {
     if (!SaveImage::can_player_have_cap())
         return;
-    g_save_block.file.flags1 &= ~(SAVE_FILE_CAP_LOST_FIRST << g_save_block.file.m_character);
+    g_save_block.file.file_flags &= ~(SAVE_FILE_CAP_LOST_FIRST << g_save_block.file.m_character);
     clear_cap_held_by_toad();
 }
 
@@ -157,28 +157,28 @@ extern "C" int is_cap_held_by_toad(void)
 {
     if (!SaveImage::can_player_have_cap())
         return 0;
-    return g_save_block.file.flags1 & (0x8000000u << g_save_block.file.m_character);
+    return g_save_block.file.file_flags & (0x8000000u << g_save_block.file.m_character);
 }
 
 void set_cap_held_by_toad(void)
 {
     if (!SaveImage::can_player_have_cap())
         return;
-    g_save_block.file.flags1 |= (SAVE_FILE_CAP_TOAD_FIRST << g_save_block.file.m_character);
+    g_save_block.file.file_flags |= (SAVE_FILE_CAP_TOAD_FIRST << g_save_block.file.m_character);
 }
 
 void clear_cap_held_by_toad(void)
 {
     if (!SaveImage::can_player_have_cap())
         return;
-    g_save_block.file.flags1 &= ~(SAVE_FILE_CAP_TOAD_FIRST << g_save_block.file.m_character);
+    g_save_block.file.file_flags &= ~(SAVE_FILE_CAP_TOAD_FIRST << g_save_block.file.m_character);
 }
 
 int SaveImage::num_glowing_rabbits_found()
 {
     int count = 0;
-    int f = g_save_block.file.flags2;
-    unsigned int mask = FILE_FLAGS2_GLOWING_RABBIT_0;
+    int f = g_save_block.file.event_flags;
+    unsigned int mask = FILE_EVENT_GLOWING_RABBIT_0;
     int i = 0;
     do {
         i++;
@@ -192,19 +192,19 @@ int SaveImage::num_glowing_rabbits_found()
 void mark_glowing_rabbit_found(void)
 {
     int count = SaveImage::num_glowing_rabbits_found();
-    g_save_block.file.flags2 |= (FILE_FLAGS2_GLOWING_RABBIT_0 << count);
+    g_save_block.file.event_flags |= (FILE_EVENT_GLOWING_RABBIT_0 << count);
     if (count >= SAVE_NUM_RABBITS_FOR_FLAG)
-        g_save_block.file.flags1 |= SAVE_FILE_ALL_RABBITS;
+        g_save_block.file.file_flags |= SAVE_FILE_ALL_RABBITS;
 }
 
 s32 SaveImage::is_character_unlocked(u32 character)
 {
-    return g_save_block.file.flags2 & (1 << character);
+    return g_save_block.file.event_flags & (1 << character);
 }
 
 void SaveImage::set_character_intro(s32 character)
 {
-    g_save_block.file.flags2 |= 1 << character;
+    g_save_block.file.event_flags |= 1 << character;
 }
 
 int num_rabbits_caught(void)

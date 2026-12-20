@@ -210,7 +210,7 @@ int daDossy_c::init_resources()
     m_clsn_player = 0;
     m_rider = 0;
     m_push_down_height = m_sink_height = 0;
-    if ((param1 & 0xff) == 1)
+    if ((create_param & 0xff) == 1)
         m_has_cap = 1;
     else
         m_has_cap = 0;

@@ -335,7 +335,7 @@ void dWipe_c::build_star_table()
     int dur;
     int v, w;
     int a, b;
-    s64 d64;
+    s64 duration_wide;
 
     idx = g_wipe_irq_table_index == 0;
     buf = (struct WindowEdges*)&g_wipe_scanline_tables[idx];
@@ -346,8 +346,8 @@ void dWipe_c::build_star_table()
     dur = wipe_interp;
     if (dur > 0) {
         pos = (int)(-0x6000000000LL / dur) + FX32_CONST(256);
-        d64 = dur;
-        step = (int)(0x100000000LL / d64);
+        duration_wide = dur;
+        step = (int)(0x100000000LL / duration_wide);
         while (pos < 0) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
@@ -355,7 +355,7 @@ void dWipe_c::build_star_table()
             i++;
         }
 
-        v = (int)(d64 * ((s64)pos * 0x532DLL) / 0x10000000000LL);
+        v = (int)(duration_wide * ((s64)pos * 0x532DLL) / 0x10000000000LL);
         while (pos < FX32_CONST(176.875)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;

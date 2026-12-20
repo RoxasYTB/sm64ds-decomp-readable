@@ -263,7 +263,7 @@ int daTor_c::init_resources()
     m_vert_accel = -FX32_CONST(1.0);
     m_terminal_velocity = -FX32_CONST(30);
     {
-        unsigned int t = param1 & TOR_CHASE_RANGE_UNSET;
+        unsigned int t = create_param & TOR_CHASE_RANGE_UNSET;
         if (t == TOR_CHASE_RANGE_UNSET)
             m_chase_range = FX32_CONST(1500);
         else

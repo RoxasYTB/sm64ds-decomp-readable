@@ -89,7 +89,7 @@ void daFPknBall_c::try_drop_item()
     {
         daPly_c* player = closest_player();
         daKpa_c* koopa;
-        if (player != 0 && player->param1 == PLAYER_CHAR_YOSHI
+        if (player != 0 && player->create_param == PLAYER_CHAR_YOSHI
             && (koopa = (daKpa_c*)dActor_c::find_with_actor_id(ACTOR_KOOPA, 0)) != 0
             && koopa->m_cap_actor_alive == 0) {
             int c;
@@ -307,7 +307,7 @@ int daFPknBall_c::init_resources()
     m_unused_angle = 0;
     m_distance_flown = 0;
     m_max_distance = FX32_CONST(1500);
-    m_variant = param1 & FPKN_VARIANT_MASK;
+    m_variant = create_param & FPKN_VARIANT_MASK;
     m_trail_effect = 0;
     m_spark_effect = 0;
     {

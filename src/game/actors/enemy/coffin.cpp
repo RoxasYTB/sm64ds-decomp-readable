@@ -90,7 +90,7 @@ int daObjCasket_c::init_resources()
 
 int daObjCasket_c::behavior()
 {
-    if ((param1 & OBJ_CASKET_KIND_PARAM_MASK) == OBJ_CASKET_FIXED_SETTING) {
+    if ((create_param & OBJ_CASKET_KIND_PARAM_MASK) == OBJ_CASKET_FIXED_SETTING) {
         update_model_transform();
         if (is_clsn_in_range(0, 0))
             update_clsn_pos_and_rot();

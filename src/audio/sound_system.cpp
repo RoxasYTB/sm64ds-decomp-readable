@@ -214,7 +214,7 @@ struct E {
     int volume_offset;
 };
 
-struct S82 {
+struct ArchiveHandle {
     FSArchive arc;
     char* narc;
     NarcFatBlock* unk_54;
@@ -328,10 +328,10 @@ extern void SND_DestroyWaveArc(struct SNDWaveArc* wave_arc);
 extern void SND_DestroyBank(struct SNDBankData* bank);
 extern void SND_AssignWaveArc(struct SNDBankData* bank, int index, struct SNDWaveArc* wave_arc);
 
-extern int NNS_FndOpenArchiveFileByIndex(FSFile* file, struct S82* archive, u32 idx);
-extern int NNS_FndUnmountArchive(struct S82* self);
-extern unsigned char* NNS_FndGetArchiveFileByIndex(struct S82* o, unsigned int i);
-extern int NNS_FndMountArchive(struct S82* self, char* name, char* cursor);
+extern int NNS_FndOpenArchiveFileByIndex(FSFile* file, struct ArchiveHandle* archive, u32 idx);
+extern int NNS_FndUnmountArchive(struct ArchiveHandle* self);
+extern unsigned char* NNS_FndGetArchiveFileByIndex(struct ArchiveHandle* o, unsigned int i);
+extern int NNS_FndMountArchive(struct ArchiveHandle* self, char* name, char* cursor);
 extern int is_valid_archive_binary(void* cursor);
 extern void sound_engine_end_sleep(void);
 extern void begin_sleep(void);
@@ -2479,7 +2479,7 @@ extern "C" int is_valid_archive_binary(void* cursor)
     return ((struct NitroFileHeader*)cursor)->version == 0x100;
 }
 
-extern "C" int NNS_FndMountArchive(struct S82* self, char* name, char* cursor)
+extern "C" int NNS_FndMountArchive(struct ArchiveHandle* self, char* name, char* cursor)
 {
     char* fatb;
     char* fntb;
@@ -2546,7 +2546,7 @@ extern "C" int NNS_FndMountArchive(struct S82* self, char* name, char* cursor)
     return 0;
 }
 
-extern "C" int NNS_FndUnmountArchive(struct S82* self)
+extern "C" int NNS_FndUnmountArchive(struct ArchiveHandle* self)
 {
     if (!FS_UnloadArchive(&self->arc))
         return 0;
@@ -2554,7 +2554,7 @@ extern "C" int NNS_FndUnmountArchive(struct S82* self)
     return 1;
 }
 
-extern "C" unsigned char* NNS_FndGetArchiveFileByIndex(struct S82* o, unsigned int i)
+extern "C" unsigned char* NNS_FndGetArchiveFileByIndex(struct ArchiveHandle* o, unsigned int i)
 {
     unsigned char* r = 0;
     if (i < o->unk_54->file_count) {
@@ -2563,7 +2563,7 @@ extern "C" unsigned char* NNS_FndGetArchiveFileByIndex(struct S82* o, unsigned i
     return r;
 }
 
-extern "C" int NNS_FndOpenArchiveFileByIndex(FSFile* file, struct S82* archive, u32 idx)
+extern "C" int NNS_FndOpenArchiveFileByIndex(FSFile* file, struct ArchiveHandle* archive, u32 idx)
 {
     int r = 0;
     if (idx < archive->unk_54->file_count) {

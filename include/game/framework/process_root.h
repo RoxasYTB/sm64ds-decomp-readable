@@ -77,7 +77,7 @@ struct fBase_c {
     };
 
     u32 unique_id;
-    u32 param1;
+    u32 create_param;
     u16 actor_id_value;
     u8 alive_state;
     u8 should_be_killed;
@@ -107,8 +107,8 @@ struct fBase_c {
     virtual int before_render();
     virtual void after_render(u32 vf_success);
     virtual void on_pending_destroy();
-    virtual int virtual34(u32 a, u32 b);
-    virtual int virtual38(u32 a, u32 b);
+    virtual int create_fitted_heap(u32 a, u32 b);
+    virtual int create_sized_heap(u32 a, u32 b);
     virtual bool on_heap_created();
     virtual ~fBase_c();
 
@@ -128,16 +128,16 @@ struct fBase_c {
     void run_create();
     int check_child_process_create_state();
 
-    static void set_tmp_ct_data(int, void*, u32, int);
+    static void stage_create_args(int, void*, u32, int);
     static fBase_c* f_base_make(int, void*, u32, int);
     static fBase_c* create_child(u32, fBase_c*, u32, int);
     static int create_root(int, u32, int);
 
     static u32 m_root_unique_id;
-    static u32 m_tmp_ct_param;
-    static u16 m_tmp_ct_prof_name;
-    static u8 m_tmp_ct_group_type;
-    static void* m_tmp_ct_connect_parent;
+    static u32 m_pending_create_param;
+    static u16 m_pending_actor_id;
+    static u8 m_pending_group_type;
+    static void* m_pending_parent;
 
     static void* operator new(size_t);
 
@@ -152,7 +152,7 @@ struct fBase_c {
 struct fBase_c {
     void** vtable;
     u32 unique_id;
-    u32 param1;
+    u32 create_param;
     u16 actor_id_value;
     u8 alive_state;
     u8 should_be_killed;

@@ -121,7 +121,7 @@ int daObjEmmYuka_c::init_resources()
             *(s_emm_yuka_resources.clps)
     );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_path.from_id(param1 & OBJ_EMM_YUKA_PARAM_PATH_ID_MASK);
+    m_path.from_id(create_param & OBJ_EMM_YUKA_PARAM_PATH_ID_MASK);
     m_path_dir = 1;
     m_horz_speed = FX32_CONST(10);
     return 1;

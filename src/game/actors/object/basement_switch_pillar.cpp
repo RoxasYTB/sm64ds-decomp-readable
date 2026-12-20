@@ -28,7 +28,7 @@ int daObjC0_Switch_c::init_resources()
 {
     BMDFile* mdl = dExtSimpleModel_c::load_file(g_c0_switch_model_file);
     m_model.set_file(mdl, 1, -1);
-    if (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
+    if (g_save_block.file.event_flags & FILE_EVENT_BASEMENT_WATER_DRAINED) {
         m_pos.y -= FX32_CONST(100);
         m_pressed = 1;
     }
@@ -71,7 +71,7 @@ void daObjC0_Switch_c::on_ground_pounded(dActor_c& other)
          p = dActor_c::find_with_actor_id(ACTOR_C0_SWITCH, p)) {
         if (p != this) {
             if (((daObjC0_Switch_c*)p)->m_pressed) {
-                g_save_block.file.flags2 |= FILE_FLAGS2_BASEMENT_WATER_DRAINED;
+                g_save_block.file.event_flags |= FILE_EVENT_BASEMENT_WATER_DRAINED;
             }
             return;
         }

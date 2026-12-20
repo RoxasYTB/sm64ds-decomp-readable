@@ -620,13 +620,13 @@ s32 daChoropu_c::init_resources()
     m_anm_model.set_file(dExtSimpleModel_c::load_file(g_choropu_model_file), 1, -1);
     m_anm_model.set_anim((BCAFile*)g_choropu_start_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     md_cc_ac_c.init(this, FX32_CONST(80), FX32_CONST(100), DCC_ENEMY, CHOROPU_HIT_FLAGS);
-    m_group_mode = param1 & CHOROPU_NIBBLE_MASK;
+    m_group_mode = create_param & CHOROPU_NIBBLE_MASK;
     m_state = da_choropu_st_setup;
     if (m_group_mode == da_choropu_group_solo)
         m_has_turn = 1;
     else
-        m_has_turn = (param1 >> 8) & 1;
-    m_group_id = (param1 >> 4) & CHOROPU_NIBBLE_MASK;
+        m_has_turn = (create_param >> 8) & 1;
+    m_group_id = (create_param >> 4) & CHOROPU_NIBBLE_MASK;
     m_times_hit = 0;
     m_num_partners = 0;
     for (i = 0; i < CHOROPU_MAX_PARTNERS; i++)
@@ -640,7 +640,7 @@ s32 daChoro_Rock_c::init_resources()
     if (!m_model.set_file(dExtSimpleModel_c::load_file(g_rock_model_file), 1, -1))
         return 0;
     md_cc_ac_c.init(this, FX32_CONST(30), FX32_CONST(30), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
-    m_is_small = param1 & 1;
+    m_is_small = create_param & 1;
     m_with_mesh_clsn.init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);

@@ -11,7 +11,7 @@ namespace Memory {
 extern HeapBase* default_heap_ptr;
 extern HeapBase* root_heap_ptr;
 
-extern HeapBase* tmp_heap_ptr;
+extern HeapBase* saved_default_heap_ptr;
 
 extern u8 heap_damaged;
 

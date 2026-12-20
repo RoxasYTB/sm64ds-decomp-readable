@@ -22,7 +22,7 @@ typedef struct ParticleTrack {
     short y;
     short fade;
     unsigned char flags;
-    unsigned char pad_07;
+    unsigned char spare;
     void* particle;
 } ParticleTrack;
 
@@ -32,7 +32,7 @@ void ParticleTrack_Clear(char* self)
     rec->flags &= ~TRACK_MASK_BITS;
     rec->flags &= ~TRACK_FLAG_UPDATED;
     rec->fade = 0;
-    rec->pad_07 = 0;
+    rec->spare = 0;
     rec->y = 0;
     rec->x = rec->y;
     rec->particle = 0;
@@ -47,7 +47,7 @@ struct TrackingRecord {
     short life_scale;
 
     unsigned char flags;
-    unsigned char pad_07;
+    unsigned char spare;
     SplElement* particle;
 };
 

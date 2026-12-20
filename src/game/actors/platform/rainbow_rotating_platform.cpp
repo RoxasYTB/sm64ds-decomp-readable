@@ -24,7 +24,7 @@ daObjRc_Kaitendai_c* da_obj_rc_kaitendai_c_class_init()
 s32 daObjRc_Kaitendai_c::init_resources()
 {
     s16 angle = s_rc_kaitendai_spin_step[0];
-    if ((param1 & OBJ_RC_KAITENDAI_VARIANT_MASK) == 1)
+    if ((create_param & OBJ_RC_KAITENDAI_VARIANT_MASK) == 1)
         angle = s_rc_kaitendai_reverse_spin_step[0];
     return init_resources_from(&s_rc_kaitendai_resources, angle);
 }

@@ -99,7 +99,7 @@ void daObjPile_c::on_ground_pounded(dActor_c& other)
         return;
     Audio::play_bank3(NCS_SE_SCT_PILE_HIT, m_cam_space_pos);
     int f = 0;
-    if (other.param1 == PLAYER_CHAR_WARIO || ((daPly_c&)other).m_is_mega != 0)
+    if (other.create_param == PLAYER_CHAR_WARIO || ((daPly_c&)other).m_is_mega != 0)
         f = 1;
     sink(f);
 }

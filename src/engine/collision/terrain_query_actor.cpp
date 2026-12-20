@@ -9,16 +9,16 @@
 #define DBGCH_FLOOR_FLAT_NORMAL_Y 0xf20
 #define DBGCH_NORMAL_WALL         1
 #define DBGCH_NORMAL_UNDERSIDE    2
-#define DBGCH_SPHERE_FLAG_BIT1    2
-#define DBGCH_ACTR_FLAG_200       0x200
-#define DBGCH_ACTR_FLAG_400       0x400
-#define DBGCH_ACTR_FLAG_800       0x800
+#define DBGCH_SPHERE_SKIP_EDGE_FILTER    2
+#define DBGCH_ACTR_SKIP_EDGE_FILTER       0x200
+#define DBGCH_ACTR_SNAP_TO_SURFACE       0x400
+#define DBGCH_ACTR_IGNORE_PLATFORM_MOTION       0x800
 
 extern "C" { }
 int surface_info_get_normal(int p);
 void d_bg_s_ride_call_back(dBgPi* hit, dActor_c* rider);
 void d_bg_s_move_bg_crr_pos(dBgPi* hit, FxVec3* pos, Vector316* motion_ang, Vector316* ang);
-int surface_info_test_flag0_x20(int* p);
+int clps_is_water(int* p);
 
 dBgCh_Actr::dBgCh_Actr()
 { }
@@ -105,7 +105,7 @@ void dBgCh_Actr::update_discrete_no_lava()
     struct FxVec3* pos = &m_actor->m_pos;
     struct FxVec3* prev = &m_actor->m_prev_pos;
 
-    if (is_on_ground() && is_flag800_clear() && should_update_pos()) {
+    if (is_on_ground() && follows_platform_motion() && should_update_pos()) {
         d_bg_s_move_bg_crr_pos(
                 m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr
         );
@@ -198,7 +198,7 @@ void dBgCh_Actr::update_continuous_except_slot0()
     pos = &a->m_pos;
     prev = &a->m_prev_pos;
 
-    if (is_on_ground() && is_flag800_clear() && should_update_pos())
+    if (is_on_ground() && follows_platform_motion() && should_update_pos())
         d_bg_s_move_bg_crr_pos(
                 m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr
         );
@@ -325,7 +325,7 @@ void dBgCh_Actr::update_continuous()
     pos = &a->m_pos;
     prev = &a->m_prev_pos;
 
-    if (is_on_ground() && is_flag800_clear() && should_update_pos())
+    if (is_on_ground() && follows_platform_motion() && should_update_pos())
         d_bg_s_move_bg_crr_pos(
                 m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr
         );
@@ -570,7 +570,7 @@ void dBgCh_Actr::update_extra_continous()
     pos = &actor->m_pos;
     prev = &actor->m_prev_pos;
 
-    if (is_on_ground() && is_flag800_clear())
+    if (is_on_ground() && follows_platform_motion())
         d_bg_s_move_bg_crr_pos(
                 m_sphere_clsn.get_floor_result(), pos, m_sphere_clsn.m_motion_ang_ptr, m_ang_ptr
         );
@@ -690,8 +690,8 @@ void dBgCh_Actr::update_extra_continous()
         m_sphere_clsn.set_obj_and_sphere(sphere, m_radius, m_actor);
 
         m_sphere_clsn.m_max_normal_y = m_max_normal_y;
-        if (test_flag200())
-            m_sphere_clsn.flags |= DBGCH_SPHERE_FLAG_BIT1;
+        if (is_skipping_edge_filter())
+            m_sphere_clsn.flags |= DBGCH_SPHERE_SKIP_EDGE_FILTER;
         if (pos->y - prev->y > 0)
             m_sphere_clsn.flags |= SPHCRR_RISING;
 
@@ -727,7 +727,7 @@ void dBgCh_Actr::update_extra_continous()
                 pos->y = pos->y + disp->y;
             pos->z = pos->z + disp->z;
 
-            if (test_flag400()) {
+            if (is_snapping_to_surface()) {
                 FxVec3 top;
                 V3D(top, pos, (height << 1))
                 FxVec3 foot;
@@ -830,10 +830,10 @@ void d_bg_ch_actr_set_actor_pos(dBgCh_Actr* self, const FxVec3* src)
     d1->x = src->x;
     d1->y = src->y;
     d1->z = src->z;
-    struct FxVec3* d2 = &base->m_prev_pos;
-    d2->x = src->x;
-    d2->y = src->y;
-    d2->z = src->z;
+    struct FxVec3* prev_pos = &base->m_prev_pos;
+    prev_pos->x = src->x;
+    prev_pos->y = src->y;
+    prev_pos->z = src->z;
 }
 
 void dBgCh_Actr::start_detecting_water()
@@ -877,19 +877,19 @@ void d_bg_ch_actr_set_max_normal_y(dBgCh_Actr* self, fx32 max_normal_y)
     self->m_max_normal_y = max_normal_y;
 }
 
-void dBgCh_Actr::set_flag200()
+void dBgCh_Actr::start_skipping_edge_filter()
 {
-    m_flags |= DBGCH_ACTR_FLAG_200;
+    m_flags |= DBGCH_ACTR_SKIP_EDGE_FILTER;
 }
 
-void dBgCh_Actr::clear_flag200()
+void dBgCh_Actr::stop_skipping_edge_filter()
 {
-    m_flags &= ~DBGCH_ACTR_FLAG_200;
+    m_flags &= ~DBGCH_ACTR_SKIP_EDGE_FILTER;
 }
 
-int dBgCh_Actr::test_flag200()
+int dBgCh_Actr::is_skipping_edge_filter()
 {
-    return m_flags & DBGCH_ACTR_FLAG_200;
+    return m_flags & DBGCH_ACTR_SKIP_EDGE_FILTER;
 }
 
 void dBgCh_Actr::clear_all_ground_flags()
@@ -997,44 +997,44 @@ s32 dBgCh_Actr::is_on_wall() const
     return m_sphere_clsn.flags & SPHCRR_WALL;
 }
 
-s32 dBgCh_Actr::get_result_flag1() const
+s32 dBgCh_Actr::hit_anything() const
 {
     return m_sphere_clsn.flags & SPHCRR_HIT;
 }
 
 s32 dBgCh_Actr::touches_water() const
 {
-    return surface_info_test_flag0_x20((int*)&m_sphere_clsn.surface);
+    return clps_is_water((int*)&m_sphere_clsn.surface);
 }
 
-void dBgCh_Actr::set_flag400()
+void dBgCh_Actr::start_snapping_to_surface()
 {
-    m_flags |= DBGCH_ACTR_FLAG_400;
+    m_flags |= DBGCH_ACTR_SNAP_TO_SURFACE;
 }
 
-void dBgCh_Actr::clear_flag400()
+void dBgCh_Actr::stop_snapping_to_surface()
 {
-    m_flags &= ~DBGCH_ACTR_FLAG_400;
+    m_flags &= ~DBGCH_ACTR_SNAP_TO_SURFACE;
 }
 
-int dBgCh_Actr::test_flag400()
+int dBgCh_Actr::is_snapping_to_surface()
 {
-    return m_flags & DBGCH_ACTR_FLAG_400;
+    return m_flags & DBGCH_ACTR_SNAP_TO_SURFACE;
 }
 
-void dBgCh_Actr::clear_flag800()
+void dBgCh_Actr::stop_ignoring_platform_motion()
 {
-    m_flags &= ~DBGCH_ACTR_FLAG_800;
+    m_flags &= ~DBGCH_ACTR_IGNORE_PLATFORM_MOTION;
 }
 
-void dBgCh_Actr::set_flag800()
+void dBgCh_Actr::start_ignoring_platform_motion()
 {
-    m_flags |= DBGCH_ACTR_FLAG_800;
+    m_flags |= DBGCH_ACTR_IGNORE_PLATFORM_MOTION;
 }
 
-int dBgCh_Actr::is_flag800_clear()
+int dBgCh_Actr::follows_platform_motion()
 {
-    return (m_flags & DBGCH_ACTR_FLAG_800) == 0;
+    return (m_flags & DBGCH_ACTR_IGNORE_PLATFORM_MOTION) == 0;
 }
 
 void dBgCh_Actr::set_no_update_pos_y_flag()

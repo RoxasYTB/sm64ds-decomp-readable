@@ -1628,7 +1628,7 @@ s32 dScMgSlot1_c::init_resources()
     s_mg_main_banner_x = SLOT_BANNER_X;
     s_mg_main_banner_y = SLOT1_BANNER_Y;
 
-    if (param1 & SLOT1_ALT_REELS_MASK) {
+    if (create_param & SLOT1_ALT_REELS_MASK) {
         unsigned char* tbl = s_slot_reel_symbols_alt;
         for (j = 0; j < SLOT_REEL_COUNT; j++) {
             for (i = 0; i < SLOT1_STRIP_LENGTH; i++) {

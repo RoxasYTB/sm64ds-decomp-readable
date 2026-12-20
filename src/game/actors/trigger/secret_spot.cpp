@@ -47,8 +47,8 @@ extern "C" SpawnInfo<daSCoin_c> g_profile_secret_coin = {
 s32 daSCoin_c::init_resources()
 {
     md_cc_ac_c.init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
-    mStarID = param1 & S_COIN_STAR_ID_PARAM_MASK;
-    m_group_id = (param1 >> S_COIN_GROUP_ID_PARAM_SHIFT) & S_COIN_GROUP_ID_PARAM_MASK;
+    mStarID = create_param & S_COIN_STAR_ID_PARAM_MASK;
+    m_group_id = (create_param >> S_COIN_GROUP_ID_PARAM_SHIFT) & S_COIN_GROUP_ID_PARAM_MASK;
     m_group_role = 0;
     m_leader_unique_id = 0;
     m_collected_count = 0;

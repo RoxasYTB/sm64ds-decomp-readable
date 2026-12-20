@@ -24,7 +24,7 @@ extern "C" {
 extern s8 g_current_sublevel;
 extern int g_water_height;
 }
-int surface_info_test_flag0_x20(int* p);
+int clps_is_water(int* p);
 
 void da_obj_float_board_c_emit_deleting_destructor(daObjFloatBoard_c* p)
 {
@@ -61,7 +61,7 @@ int daObjFloatBoard_c::update_water_y()
     rg.set_obj_and_pos(vec, this);
     if (rg.detect_clsn() != 0) {
         m_water_y = rg.clsn_y;
-        if (surface_info_test_flag0_x20((int*)&rg.surface) != 0) {
+        if (clps_is_water((int*)&rg.surface) != 0) {
             return 1;
         }
     }

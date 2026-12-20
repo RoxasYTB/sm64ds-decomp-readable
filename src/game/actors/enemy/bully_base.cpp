@@ -259,7 +259,7 @@ void daOts_c::check_mario_collision()
     hit_flags = this->md_cc_ac_c.hit_flags;
     if ((hit_flags & HIT_ATTACK_MASK) || hitPlayer->m_is_metal != 0) {
         this->m_prev_angle.y = hitPlayer->m_angle.y;
-        if (hitPlayer->param1 == PLAYER_CHAR_WARIO)
+        if (hitPlayer->create_param == PLAYER_CHAR_WARIO)
             this->m_horz_speed = HIT_SPEED_HEAVY;
         else
             this->m_horz_speed = HIT_SPEED_LIGHT;
@@ -313,7 +313,7 @@ void daOts_c::check_mario_collision()
 
     if (this->jumped_on_by_player(this->md_cc_ac_c, *hitPlayer) != 0) {
         this->m_prev_angle.y = hitPlayer->m_angle.y;
-        if (hitPlayer->param1 == PLAYER_CHAR_WARIO)
+        if (hitPlayer->create_param == PLAYER_CHAR_WARIO)
             this->m_horz_speed = HIT_SPEED_HEAVY;
         else
             this->m_horz_speed = HIT_SPEED_LIGHT;

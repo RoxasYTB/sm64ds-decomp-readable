@@ -61,7 +61,7 @@ void dBgW_KcMbgSclY::to_world_space(FxVec3* local_pos, FxVec3* world_pos)
     MTX_MultVec43(&scaled_pos, &new_scaled_mat, world_pos);
 }
 
-void dBgW_KcMbgSclY::virtual08()
+void dBgW_KcMbgSclY::unused_hook()
 { }
 
 int dBgW_KcMbgSclY::detect_clsn(dBgCh_Gnd& ground)

@@ -100,7 +100,7 @@ int daHyuhyu_c::on_aimed_at_with_egg()
 
 int daHyuhyu_c::init_resources()
 {
-    m_variant = param1 & HYUHYU_PARAM_MASK;
+    m_variant = create_param & HYUHYU_PARAM_MASK;
     m_terminal_velocity = -FX32_CONST(30);
     if (m_variant == HYUHYU_PARAM_MASK)
         m_variant = 0;
@@ -395,7 +395,7 @@ void daHyuhyu_c::handle_cylinder_hit()
         if (player->m_is_balloon != 0)
             return;
         {
-            u32 cur = player->param1;
+            u32 cur = player->create_param;
             u32 cap_param = 1;
             if (character != cur) {
                 player->set_new_hat_character(character, 0, 0);
@@ -405,7 +405,7 @@ void daHyuhyu_c::handle_cylinder_hit()
                 SaveImage::player_lose_cap();
             }
             {
-                u32 cap_char = player->param1;
+                u32 cap_char = player->create_param;
                 Vector316 rot;
                 dActor_c* cap;
                 rot.x = 0;

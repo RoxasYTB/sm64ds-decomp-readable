@@ -292,7 +292,7 @@ int daBtn_c::init_resources()
         m_texture_sequence.set_flags(ANIM_PLAY_ONCE);
         m_texture_sequence.speed = FX32_ONE;
         m_texture_sequence.curr_frame = 0;
-        mStarID = (param1 & BTN_STAR_ID_MASK);
+        mStarID = (create_param & BTN_STAR_ID_MASK);
         m_track_star_id = track_star(mStarID, BTN_STAR_MARKER_TYPE);
     } else {
         m_hit_points = 1;

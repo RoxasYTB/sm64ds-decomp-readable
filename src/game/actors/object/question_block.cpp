@@ -285,11 +285,11 @@ int daObjHatenaBlock_c::init_resources()
         );
     }
     m_home_pos_y = m_pos.y;
-    m_content_type = (unsigned char)param1;
+    m_content_type = (unsigned char)create_param;
     if (m_content_type == OBJ_HATENA_BLOCK_CONTENT_UNSET)
         m_content_type = 0;
     if (m_content_type == CONTENT_STAR) {
-        mStarId = (unsigned char)(param1 >> 8);
+        mStarId = (unsigned char)(create_param >> 8);
         if (mStarId == STAR_ID_NONE)
             mStarId = 0;
         m_star_tracked = track_star(mStarId, OBJ_HATENA_BLOCK_STAR_MARKER_TYPE);
@@ -349,7 +349,8 @@ int daObjHatenaBlock_c::behavior()
         if (m_mesh_collider.is_enabled() != 0) {
             m_mesh_collider.disable();
         }
-    } else if ((g_save_block.file.flags1 & SAVE_FLAGS1_BIT31) == 0 && is_actor_id(this, ACTOR_HATENA_BLOCK)) {
+    } else if ((g_save_block.file.file_flags & SAVE_FLAGS1_BIT31) == 0
+               && is_actor_id(this, ACTOR_HATENA_BLOCK)) {
         m_anm_model.advance();
         if (m_mesh_collider.is_enabled() != 0) {
             m_mesh_collider.disable();
@@ -371,7 +372,7 @@ int daObjHatenaBlock_c::behavior()
 int daObjHatenaBlock_c::render()
 {
     if (m_state != STATE_POPPED) {
-        if ((g_save_block.file.flags1 & SAVE_FLAGS1_BIT31) == 0 && is_actor_id(this, ACTOR_HATENA_BLOCK))
+        if ((g_save_block.file.file_flags & SAVE_FLAGS1_BIT31) == 0 && is_actor_id(this, ACTOR_HATENA_BLOCK))
             m_anm_model.render(0);
         else
             m_model.render(&m_scale);
@@ -454,7 +455,7 @@ void daObjHatenaBlock_c::update_model_matrix()
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = (m_pos.y + m_bounce_y_offs) >> 3;
     m_model.mat4x3.t.z = m_pos.z >> 3;
-    if (g_save_block.file.flags1 & SAVE_FLAGS1_BIT31)
+    if (g_save_block.file.file_flags & SAVE_FLAGS1_BIT31)
         return;
     if (!is_actor_id(this, ACTOR_HATENA_BLOCK))
         return;
@@ -528,7 +529,7 @@ void daObjHatenaBlock_c::enter_idle()
 void daObjHatenaBlock_c::update_idle()
 {
     daPly_c* player;
-    if (!(g_save_block.file.flags1 & SAVE_FLAGS1_BIT31)) {
+    if (!(g_save_block.file.file_flags & SAVE_FLAGS1_BIT31)) {
         if (is_actor_id(this, ACTOR_HATENA_BLOCK))
             return;
     }
@@ -669,7 +670,7 @@ void daObjHatenaBlock_c::on_ground_pounded(dActor_c& other)
     int r = is_hit_blocked();
     if (r != 0)
         return;
-    m_hitter_param = other.param1;
+    m_hitter_param = other.create_param;
     change_state(STATE_BOUNCING);
 }
 
@@ -678,7 +679,7 @@ void daObjHatenaBlock_c::on_attacked1(dActor_c& other)
     int v = m_state;
     if (v != STATE_BOUNCING) {
         if (!is_hit_blocked()) {
-            int val = other.param1;
+            int val = other.create_param;
             m_hitter_param = val;
             change_state(STATE_BOUNCING);
         }
@@ -692,7 +693,7 @@ void daObjHatenaBlock_c::on_kicked(dActor_c& other)
     int r = is_hit_blocked();
     if (r != 0)
         return;
-    m_hitter_param = other.param1;
+    m_hitter_param = other.create_param;
     change_state(STATE_BOUNCING);
 }
 
@@ -703,7 +704,7 @@ void daObjHatenaBlock_c::on_hit_by_mega_char(daPly_c& player)
     if (is_hit_blocked() != 0)
         return;
     player.inc_mega_kill_count();
-    m_hitter_param = player.param1;
+    m_hitter_param = player.create_param;
     change_state(STATE_BOUNCING);
 }
 
@@ -713,7 +714,7 @@ void daObjHatenaBlock_c::on_hit_from_underneath(dActor_c& other)
         m_vert_accel = -FX32_CONST(8);
         m_speed.y = FX32_CONST(30);
         if (!is_hit_blocked()) {
-            m_hitter_param = other.param1;
+            m_hitter_param = other.create_param;
             change_state(STATE_BOUNCING);
         }
     }
@@ -769,7 +770,7 @@ void daObjHatenaBlock_c::spawn_prize_coins()
 {
     FxVec3 pos;
     get_prize_spawn_pos(&pos, this);
-    int count = (param1 >> OBJ_HATENA_BLOCK_COUNT_PARAM_SHIFT) & OBJ_HATENA_BLOCK_COUNT_PARAM_MASK;
+    int count = (create_param >> OBJ_HATENA_BLOCK_COUNT_PARAM_SHIFT) & OBJ_HATENA_BLOCK_COUNT_PARAM_MASK;
     if (count == OBJ_HATENA_BLOCK_COUNT_UNSET)
         count = 1;
     FxVec3 from = pos;

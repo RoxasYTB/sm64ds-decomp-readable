@@ -24,7 +24,7 @@ struct dBgW_KcMbg : dBgW_Kc {
     Mat4x3 prev_inv_scaled_mat;
 
     virtual ~dBgW_KcMbg();
-    virtual void virtual08();
+    virtual void unused_hook();
 
     virtual void get_normal(s16 tri_id, FxVec3& res);
     virtual void get_triangle_origin(s16 tri_id, FxVec3& res);

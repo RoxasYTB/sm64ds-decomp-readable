@@ -41,8 +41,8 @@ s32 daObjEmmLog_c::init_resources()
     );
 
     m_base_pos_y = m_pos.y;
-    u8 amplitude = param1 & OBJ_EMM_LOG_AMPLITUDE_PARAM_MASK;
-    if (amplitude == OBJ_EMM_LOG_AMPLITUDE_UNSET || param1 == 0)
+    u8 amplitude = create_param & OBJ_EMM_LOG_AMPLITUDE_PARAM_MASK;
+    if (amplitude == OBJ_EMM_LOG_AMPLITUDE_UNSET || create_param == 0)
         m_bob_amplitude = FX32_CONST(100);
     else
         m_bob_amplitude = amplitude * FX32_CONST(10);

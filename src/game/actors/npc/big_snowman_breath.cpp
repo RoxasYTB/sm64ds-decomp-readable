@@ -88,7 +88,7 @@ void SnowmanBreathPuff::strike_player()
     rotation.x = 0;
     rotation.y = (s16)angle;
     rotation.z = 0;
-    if (player->m_character != actor->param1) {
+    if (player->m_character != actor->create_param) {
         player->set_new_hat_character(player->m_character, 0, 0);
     } else {
         if (SaveImage::has_player_lost_cap())
@@ -106,7 +106,12 @@ void SnowmanBreathPuff::strike_player()
         spawn_pos.z = pos_z;
     }
     dActor_c* cap = dActor_c::spawn(
-            ACTOR_OBJ_MARIO_CAP, (actor->param1 << 8) | SNM_BTH_CAP_SPAWN_PARAM, spawn_pos, &rotation, 0, -1
+            ACTOR_OBJ_MARIO_CAP,
+            (actor->create_param << 8) | SNM_BTH_CAP_SPAWN_PARAM,
+            spawn_pos,
+            &rotation,
+            0,
+            -1
     );
     if (cap == 0)
         return;

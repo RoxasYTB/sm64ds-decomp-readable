@@ -26,39 +26,39 @@ void fBase_c::SceneTreeNode::reset()
     next = 0;
 }
 
-namespace Absorb0203B438 {
+namespace SceneTreeLink {
 struct N {
-    struct N* unk_0;
-    struct N* unk_4;
-    struct N* unk_8;
-    struct N* fc;
+    struct N* parent;
+    struct N* first_child;
+    struct N* prev_sibling;
+    struct N* next_sibling;
 
-    int add_tree_node(struct N* b, struct N* c);
+    int add_tree_node(struct N* child, struct N* new_parent);
 };
 
-int N::add_tree_node(struct N* b, struct N* c)
+int N::add_tree_node(struct N* child, struct N* new_parent)
 {
-    struct N* t;
-    struct N* count;
-    if (b != 0) {
-        if (c != 0) {
-            b->unk_0 = c;
-            t = c->unk_4;
-            if (t == 0) {
-                c->unk_4 = b;
+    struct N* last;
+    struct N* node;
+    if (child != 0) {
+        if (new_parent != 0) {
+            child->parent = new_parent;
+            last = new_parent->first_child;
+            if (last == 0) {
+                new_parent->first_child = child;
             } else {
-                count = t->fc;
-                while (count != 0) {
-                    t = count;
-                    count = count->fc;
+                node = last->next_sibling;
+                while (node != 0) {
+                    last = node;
+                    node = node->next_sibling;
                 }
-                t->fc = b;
-                b->unk_8 = t;
+                last->next_sibling = child;
+                child->prev_sibling = last;
             }
         } else {
-            if (this->unk_0 != 0)
+            if (this->parent != 0)
                 return 0;
-            this->unk_0 = b;
+            this->parent = child;
         }
     } else {
         return 0;
@@ -67,36 +67,36 @@ int N::add_tree_node(struct N* b, struct N* c)
 }
 }
 
-namespace Absorb0203B3C0 {
+namespace SceneTreeUnlink {
 struct Node {
-    struct Node* unk_0;
-    struct Node* unk_4;
-    struct Node* unk_8;
-    struct Node* fc;
+    struct Node* parent;
+    struct Node* first_child;
+    struct Node* prev_sibling;
+    struct Node* next_sibling;
 
-    int remove_tree_node(struct Node* count);
+    int remove_tree_node(struct Node* node);
 };
 
-int Node::remove_tree_node(struct Node* count)
+int Node::remove_tree_node(struct Node* node)
 {
-    if (count != 0) {
-        if (count->unk_4 != 0)
+    if (node != 0) {
+        if (node->first_child != 0)
             return 0;
-        if (count->unk_8 != 0) {
-            count->unk_8->fc = count->fc;
+        if (node->prev_sibling != 0) {
+            node->prev_sibling->next_sibling = node->next_sibling;
         } else {
-            if (count->unk_0 != 0) {
-                count->unk_0->unk_4 = count->fc;
+            if (node->parent != 0) {
+                node->parent->first_child = node->next_sibling;
             } else {
-                unk_0 = 0;
+                parent = 0;
             }
         }
-        if (count->fc != 0) {
-            count->fc->unk_8 = count->unk_8;
+        if (node->next_sibling != 0) {
+            node->next_sibling->prev_sibling = node->prev_sibling;
         }
-        count->unk_8 = 0;
-        count->fc = 0;
-        count->unk_0 = 0;
+        node->prev_sibling = 0;
+        node->next_sibling = 0;
+        node->parent = 0;
     } else {
         return 0;
     }
@@ -114,14 +114,14 @@ TreeNd* TreeNd::get_tree_next()
 
 TreeNd* TreeNd::get_tree_next_not_child()
 {
-    TreeNd* count;
+    TreeNd* node;
     if (next)
         return next;
-    count = parent;
-    while (count) {
-        if (count->next)
-            return count->next;
-        count = count->parent;
+    node = parent;
+    while (node) {
+        if (node->next)
+            return node->next;
+        node = node->parent;
     }
     return 0;
 }

@@ -6,7 +6,7 @@
 
 typedef struct HangAlarm {
     OSAlarm alarm;
-    int unread_2c;
+    int spare;
     u64 limit;
     u64 base;
     u8 suspended;

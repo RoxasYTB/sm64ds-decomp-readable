@@ -73,13 +73,13 @@ int daSoundObj_c::init_resources()
     dActor_c* actor;
     int current;
 
-    if (param1 > SOUND_OBJ_LAST_ROW)
+    if (create_param > SOUND_OBJ_LAST_ROW)
         return 0;
 
-    m_sound_id = g_sound_obj_rows[param1].soundID;
-    m_volume = g_sound_obj_rows[param1].volume;
-    m_counter_limit = g_sound_obj_rows[param1].counter_limit;
-    m_loop = g_sound_obj_rows[param1].loop;
+    m_sound_id = g_sound_obj_rows[create_param].soundID;
+    m_volume = g_sound_obj_rows[create_param].volume;
+    m_counter_limit = g_sound_obj_rows[create_param].counter_limit;
+    m_loop = g_sound_obj_rows[create_param].loop;
 
     actor = 0;
     current = g_sub_sound_id;
@@ -107,7 +107,7 @@ int daSoundObj_c::init_resources()
 int daSoundObj_c::behavior()
 {
     SoundObjectCallbackOwner* owner = (SoundObjectCallbackOwner*)this;
-    int done = (owner->*s_sound_obj_starters_by_param[param1])(&m_counter);
+    int done = (owner->*s_sound_obj_starters_by_param[create_param])(&m_counter);
     if (done != 0 || m_sound_id != g_sub_sound_id
         || (m_counter > SOUND_OBJ_MAX_QUIET_FRAMES && g_sub_volume <= SOUND_VOLUME_MAX)) {
         mark_for_destruction();
@@ -115,7 +115,7 @@ int daSoundObj_c::behavior()
             Audio::play_sub(g_sub_sound_id, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
         }
     }
-    if (param1 != SOUND_OBJ_ROW_KEEP_ON_LOUD_MUSIC) {
+    if (create_param != SOUND_OBJ_ROW_KEEP_ON_LOUD_MUSIC) {
         if (g_music_volume < m_volume)
             m_counter = m_counter_limit;
     }

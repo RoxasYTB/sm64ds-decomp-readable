@@ -939,7 +939,7 @@ void DialogMessage::refresh_frame()
             }
         }
         case MSG_STATE_WAIT_PAGE: {
-            if (((g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !is_castle_fall_cutscene_running()
+            if (((g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) && !is_castle_fall_cutscene_running()
                  && is_button_input_valid() != 0)
                 || g_msg_script_close_request != 0) {
                 g_msg_text_cursor += 1;
@@ -949,7 +949,7 @@ void DialogMessage::refresh_frame()
                 g_msg_state = MSG_STATE_LAYOUT;
                 sound_play_bank2_2_d(NCS_SE_SYS_MESSAGEPASS);
             }
-            if (!(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
+            if (!(g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE)) {
                 return;
             }
             {
@@ -969,7 +969,7 @@ void DialogMessage::refresh_frame()
             }
         }
         case MSG_STATE_WAIT_CLOSE: {
-            if (((g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !is_castle_fall_cutscene_running()
+            if (((g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) && !is_castle_fall_cutscene_running()
                  && is_button_input_valid() != 0)
                 || g_msg_script_close_request != 0) {
                 g_msg_closing = 1;

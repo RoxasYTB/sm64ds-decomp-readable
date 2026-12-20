@@ -168,7 +168,7 @@ int daC_Jugem_c::state_intro_main()
             daPly_c* player = closest_player();
             if (player != 0) {
                 (player)->start_walk();
-                g_save_block.file.flags2 |= FILE_FLAGS2_INTRO_DONE;
+                g_save_block.file.event_flags |= FILE_EVENT_INTRO_DONE;
             }
             set_state(s_hidden_state);
         }
@@ -541,7 +541,7 @@ int daC_Jugem_c::state_talk_main()
 int daC_Jugem_c::state_talk_init()
 {
     SaveSection* save = &g_save_block;
-    save->file.flags2 |= FILE_FLAGS2_LAKITU_TALK_DONE;
+    save->file.event_flags |= FILE_EVENT_LAKITU_TALK_DONE;
     m_talk_step = 0;
     return 1;
 }
@@ -603,7 +603,8 @@ int daC_Jugem_c::state_hidden_main()
     daPly_c* cursor = closest_player();
     if (cursor != 0) {
         VecFx32 v = *(VecFx32*)&cursor->m_pos;
-        if ((g_save_block.file.flags2 & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN) != 0 && v.z > -FX32_CONST(40)
+        if ((g_save_block.file.event_flags & FILE_EVENT_KEY_DOOR_5_MESSAGE_SHOWN) != 0
+            && v.z > -FX32_CONST(40)
             && cursor->set_no_control_state(PLAYER_NOCTRL_HEAD_TRACK_TARGET, -1, 0) != 0) {
             cursor->m_state_target = m_pos;
             *(VecFx32*)&m_pos = v;
@@ -827,7 +828,7 @@ int daC_Jugem_c::init_resources()
             *(BTPFile*)g_c_jugem_wait_c_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
     );
     m_anm_model1.speed = FX32_ONE;
-    m_variant = param1 & JUGEM_VARIANT_NONE;
+    m_variant = create_param & JUGEM_VARIANT_NONE;
     if (m_variant == JUGEM_VARIANT_NONE)
         m_variant = 0;
     switch (m_variant) {
@@ -835,13 +836,13 @@ int daC_Jugem_c::init_resources()
             set_state(s_hover_state);
             break;
         case 1: {
-            int v = g_save_block.file.flags2;
-            if (v & FILE_FLAGS2_LAKITU_TALK_DONE)
+            int v = g_save_block.file.event_flags;
+            if (v & FILE_EVENT_LAKITU_TALK_DONE)
                 return 0;
-            if (v & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN)
-                g_save_block.file.flags2 = v & ~FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN;
+            if (v & FILE_EVENT_KEY_DOOR_5_MESSAGE_SHOWN)
+                g_save_block.file.event_flags = v & ~FILE_EVENT_KEY_DOOR_5_MESSAGE_SHOWN;
             m_hidden = 1;
-            if (!(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE))
+            if (!(g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE))
                 set_state(s_arrive_state);
             else
                 set_state(s_hidden_state);

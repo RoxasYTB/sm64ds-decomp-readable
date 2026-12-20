@@ -13,9 +13,9 @@ struct dExtAnmModel_c : dExtSimpleModel_c, dExtFrameCtrl_c {
 
     virtual ~dExtAnmModel_c();
     virtual void update_verts();
-    virtual void virtual10(Mat4x3& mat);
+    virtual void pose_from_root(Mat4x3& mat);
     virtual void render(const VecFx32* scale);
-    virtual void virtual18(u32 mat, const FxVec3* scale);
+    virtual void render_from_root(u32 mat, const FxVec3* scale);
 
     dExtAnmModel_c();
     void set_anim(BCAFile* anim_file, int flags, fx32 speed, u16 start_frame);

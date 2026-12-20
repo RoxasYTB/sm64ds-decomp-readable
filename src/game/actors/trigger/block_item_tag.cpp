@@ -165,7 +165,7 @@ int daObjBlockItemTag_c::behavior()
 
 int daObjBlockItemTag_c::init_resources()
 {
-    mStarID = param1 & OBJ_BLOCK_ITEM_TAG_STAR_ID_PARAM_MASK;
+    mStarID = create_param & OBJ_BLOCK_ITEM_TAG_STAR_ID_PARAM_MASK;
     if (mStarID == OBJ_BLOCK_ITEM_TAG_STAR_ID_UNSET)
         mStarID = 0;
 

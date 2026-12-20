@@ -32,7 +32,7 @@ int daObjWc_Obj03_c::init_resources()
     m_model.set_file(dExtSimpleModel_c::load_file(g_wc_obj03_model_file), 1, -1);
     m_cylinder.init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
     m_water_id = 0;
-    m_water_param = param1 & 1;
+    m_water_param = create_param & 1;
     m_active = 0;
     m_angle.y = 0;
     return 1;

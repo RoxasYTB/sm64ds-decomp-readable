@@ -3,10 +3,10 @@
 
 #include "engine/file/archive_ids.h"
 
-struct S82;
+struct ArchiveHandle;
 
 typedef struct ArchiveListEntry {
-    struct S82* archive;
+    struct ArchiveHandle* archive;
     void* heap;
     unsigned short first_file_id;
     unsigned short end_file_id;

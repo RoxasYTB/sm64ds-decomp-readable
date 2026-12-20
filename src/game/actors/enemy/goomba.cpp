@@ -165,7 +165,7 @@ extern ModelFileRef g_kuribo_low_model_model_file;
 extern state_handler s_krb_states[];
 extern "C" int clps_is_toxic(int* p);
 void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
-int surface_info_test_flag0_x20(int* p);
+int clps_is_water(int* p);
 extern u8 g_num_vs_stars_collected;
 extern u8* g_vs_star_spawn_order;
 extern const u8 s_hurt_damage_by_type[4];
@@ -350,7 +350,7 @@ void daKrb_c::check_ground_surface()
     if (!m_with_mesh_clsn.is_on_ground())
         return;
 
-    if (surface_info_test_flag0_x20((int*)&m_with_mesh_clsn.get_floor_result()->surface)) {
+    if (clps_is_water((int*)&m_with_mesh_clsn.get_floor_result()->surface)) {
         pay_out_reward();
         spawn_coin();
         remove_self();
@@ -387,7 +387,7 @@ void daKrb_c::set_home_pos(FxVec3* pos)
 
 inline u32 daKrb_c::get_param1() const
 {
-    return param1;
+    return create_param;
 }
 
 void daKrb_c::pay_out_reward()
@@ -405,7 +405,7 @@ void daKrb_c::pay_out_reward()
             ((daStarBase_c*)star_marker)->link_silver_star_and_star_marker((daStar_c*)silver_star);
             spawn_sound_obj(1);
         }
-        param1 = get_param1() & KRB_PARAM1_PARAM_MASK;
+        create_param = get_param1() & KRB_PARAM1_PARAM_MASK;
         return;
     }
     if (m_reward_type != daKrb_c::REWARD_SILVER_STAR_IF_CURRENT)
@@ -416,7 +416,7 @@ void daKrb_c::pay_out_reward()
     dActor_c::spawn(ACTOR_STARBASE, mStarID | KRB_STAR_PARAM_VS, m_pos, 0, m_area_id, -1);
     dActor_c::spawn(ACTOR_SILVER_STAR, mStarID | KRB_STAR_PARAM_VS, m_pos, 0, m_area_id, -1);
     m_reward_type = daKrb_c::REWARD_SPENT;
-    param1 = get_param1() & KRB_PARAM1_PARAM_MASK;
+    create_param = get_param1() & KRB_PARAM1_PARAM_MASK;
     spawn_sound_obj(1);
 }
 
@@ -1221,7 +1221,7 @@ void daKrb_c::on_turn_into_egg(daPly_c& player_ref)
                 untrack_star(m_star_tracked);
                 b4 = 1;
                 dActor_c::spawn(ACTOR_STARBASE, KRB_STAR_PARAM_MARKER, m_home_pos, 0, m_area_id, -1);
-                param1 = get_param1() & KRB_PARAM1_PARAM_MASK;
+                create_param = get_param1() & KRB_PARAM1_PARAM_MASK;
             } else if (m_reward_type == REWARD_SILVER_STAR_IF_CURRENT) {
                 if (mStarID == g_vs_star_spawn_order[g_num_vs_stars_collected]) {
                     untrack_star(m_star_tracked);
@@ -1445,10 +1445,10 @@ int daKrb_c::init_resources()
 {
     int i;
 
-    m_reward_type = (param1 >> KRB_REWARD_TYPE_PARAM_SHIFT) & KRB_REWARD_TYPE_PARAM_MASK;
+    m_reward_type = (create_param >> KRB_REWARD_TYPE_PARAM_SHIFT) & KRB_REWARD_TYPE_PARAM_MASK;
     m_star_tracked = -1;
-    m_had_bank1_cap = (param1 >> KRB_HAD_BANK1_CAP_PARAM_SHIFT) & KRB_HAD_BANK1_CAP_PARAM_MASK;
-    mStarID = (param1 >> KRB_STAR_ID_PARAM_SHIFT) & KRB_STAR_ID_PARAM_MASK;
+    m_had_bank1_cap = (create_param >> KRB_HAD_BANK1_CAP_PARAM_SHIFT) & KRB_HAD_BANK1_CAP_PARAM_MASK;
+    mStarID = (create_param >> KRB_STAR_ID_PARAM_SHIFT) & KRB_STAR_ID_PARAM_MASK;
 
     if (m_reward_type == REWARD_SILVER_STAR) {
         m_star_tracked = track_star(mStarID, 1);
@@ -1461,10 +1461,10 @@ int daKrb_c::init_resources()
     for (i = 0; i < KRB_NUM_KURIBO_ANIMATION_FILES; i++)
         dExtFrameCtrl_c::load_file(*s_kuribo_animation_files[i]);
 
-    add_cap((unsigned char)(param1 & KRB_CAP_ID_MASK));
+    add_cap((unsigned char)(create_param & KRB_CAP_ID_MASK));
 
     if ((m_cap_id & KRB_CAP_ID_MASK) < KRB_NO_CAP)
-        param1 = get_param1() & KRB_PARAM1_2_PARAM_MASK;
+        create_param = get_param1() & KRB_PARAM1_2_PARAM_MASK;
 
     if (destroy_if_cap_not_needed() == 0)
         return 0;
@@ -1487,10 +1487,11 @@ int daKrb_c::init_resources()
             m_goomba_type = GOOMBA_SMALL;
         } else {
             if (is_actor_id(this, ACTOR_KURIBO)) {
-                if (param1 == KURIBO_PARAM_KING_MINION_NO_COIN || param1 == KURIBO_PARAM_KING_MINION) {
+                if (create_param == KURIBO_PARAM_KING_MINION_NO_COIN
+                    || create_param == KURIBO_PARAM_KING_MINION) {
                     m_goomba_type = GOOMBA_KING_MINION;
                     m_flags &= ~MFLAG_CLIP_RENDER;
-                    if (param1 == KURIBO_PARAM_KING_MINION_NO_COIN)
+                    if (create_param == KURIBO_PARAM_KING_MINION_NO_COIN)
                         m_coin_type = COIN_NONE;
                 } else {
                     m_goomba_type = GOOMBA_NORMAL;
@@ -1549,7 +1550,7 @@ int daKrb_c::init_resources()
     m_anm_model.set_anim((BCAFile*)g_kuribo_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 
     m_bounce_count = 0;
-    m_saved_param = param1;
+    m_saved_param = create_param;
     return 1;
 }
 

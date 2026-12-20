@@ -44,7 +44,7 @@ int daObjC1Hikari_c::init_resources()
     dExtSimpleModel_c::load_file(g_c1_hikari_model_file);
     if (count_stars() < OBJ_C1_HIKARI_MIN_STARS)
         return 0;
-    if (g_save_block.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED)
+    if (g_save_block.file.file_flags & FILE_FLAG_QUESTION_SWITCH_PRESSED)
         return 0;
     m_model.set_file((BMDFile*)g_c1_hikari_model_file.file_ptr, 1, OBJ_C1_HIKARI_C1_HIKARI_POLYGON_ID);
     m_cylinder.init(

@@ -141,13 +141,13 @@ int SaveImage::read_data_from_cart(char* buf, u32 len, u32 slot)
     u16 crc;
     u8 magic[SAVE_MAGIC_SIZE];
     s32 attempt;
-    u32 a2;
-    u32 a10;
+    u32 magic_offset;
+    u32 data_offset;
     u32 off;
     u32 offset_b;
-    u32 b2;
+    u32 magic_offset_b;
     s32 attempt_b;
-    u32 b10;
+    u32 data_offset_b;
     int i;
     u32 j;
     const u8* pd;
@@ -167,11 +167,11 @@ int SaveImage::read_data_from_cart(char* buf, u32 len, u32 slot)
         return 1;
     CARD_LockBackup(lock);
     attempt = 0;
-    a2 = off + SAVE_CHECKSUM_SIZE;
-    a10 = off + SAVE_HEADER_SIZE;
+    magic_offset = off + SAVE_CHECKSUM_SIZE;
+    data_offset = off + SAVE_HEADER_SIZE;
     while (CARDi_ReadBackup(off, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
-           || CARDi_ReadBackup(a2, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
-           || CARDi_ReadBackup(a10, buf, len, 0, 0, 0) != 1) {
+           || CARDi_ReadBackup(magic_offset, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
+           || CARDi_ReadBackup(data_offset, buf, len, 0, 0, 0) != 1) {
         attempt++;
         if (attempt > 0)
             break;
@@ -205,11 +205,11 @@ int SaveImage::read_data_from_cart(char* buf, u32 len, u32 slot)
     CARD_LockBackup(lock);
     attempt_b = 0;
     offset_b = half + off;
-    b2 = offset_b + SAVE_CHECKSUM_SIZE;
-    b10 = offset_b + SAVE_HEADER_SIZE;
+    magic_offset_b = offset_b + SAVE_CHECKSUM_SIZE;
+    data_offset_b = offset_b + SAVE_HEADER_SIZE;
     while (CARDi_ReadBackup(offset_b, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
-           || CARDi_ReadBackup(b2, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
-           || CARDi_ReadBackup(b10, buf, len, 0, 0, 0) != 1) {
+           || CARDi_ReadBackup(magic_offset_b, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
+           || CARDi_ReadBackup(data_offset_b, buf, len, 0, 0, 0) != 1) {
         attempt_b++;
         if (attempt_b > 0) {
             CARD_UnlockBackup(lock);

@@ -260,12 +260,12 @@ dScMgAmida_c::~dScMgAmida_c()
 
 int dScMgAmida_c::is_alt_variant()
 {
-    return (param1 & AMIDA_PARAM_MASK) == 1;
+    return (create_param & AMIDA_PARAM_MASK) == 1;
 }
 
 int dScMgAmida_c::is_variant2()
 {
-    return ((param1)&AMIDA_PARAM_MASK) == AMIDA_PARAM_VARIANT2;
+    return ((create_param)&AMIDA_PARAM_MASK) == AMIDA_PARAM_VARIANT2;
 }
 
 void dScMgAmida_c::init_sub_screen_bg()

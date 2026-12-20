@@ -30,7 +30,7 @@ s32 daBbl_c::on_yoshi_try_eat()
 
 int daBbl_c::init_resources()
 {
-    m_jumps = (param1 & 1) ^ 1;
+    m_jumps = (create_param & 1) ^ 1;
     if (m_jumps == 0) {
         md_cc_ac_c.init(this, 0, 0, DCC_DISABLED, 0);
     } else {

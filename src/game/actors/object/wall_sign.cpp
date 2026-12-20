@@ -86,8 +86,8 @@ int daObjKanban_c::behavior()
                     case OBJ_KANBAN_STATE_TURN_TO_SIGN:
                         if (approach_linear(tgt->m_angle.y, (s16)(m_angle.y + DEG(180)), DEG(11.25))) {
                             mMessageID = 0;
-                            if (param1 != OBJ_KANBAN_NO_MESSAGE)
-                                mMessageID = param1;
+                            if (create_param != OBJ_KANBAN_NO_MESSAGE)
+                                mMessageID = create_param;
                             tgt->show_message2(*this, mMessageID, &mine, 0, 1);
                             m_state = 0;
                         }

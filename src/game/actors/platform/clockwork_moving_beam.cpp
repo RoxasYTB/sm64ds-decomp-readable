@@ -131,7 +131,7 @@ int daObjCtMecha09_c::init_resources()
 
     m_start_pos_y = m_pos.y;
     {
-        int distance = param1 & OBJ_CT_MECHA09_DISTANCE_PARAM_MASK;
+        int distance = create_param & OBJ_CT_MECHA09_DISTANCE_PARAM_MASK;
         if (distance != OBJ_CT_MECHA09_DISTANCE_UNSET && distance != 0)
             m_end_pos_y = distance * FX32_CONST(10) + m_start_pos_y;
         else

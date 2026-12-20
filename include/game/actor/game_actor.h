@@ -70,7 +70,7 @@ struct dActor_c : dBase_c {
 
     virtual int on_yoshi_try_eat();
     virtual void on_turn_into_egg(daPly_c& player);
-    virtual int virtual50();
+    virtual int is_egg_homing_target();
 
     virtual void on_ground_pounded(dActor_c& pounder);
     virtual void on_attacked1(dActor_c& attacker);
@@ -171,8 +171,9 @@ struct dActor_c : dBase_c {
           s8 areaID,
           s16 death_table_id);
 
-    dActor_c*
-    spawn_fireball(const FxVec3& pos, const Vector316* rot, fx32 horz_speed, fx32 target_speed, u32 param1);
+    dActor_c* spawn_fireball(
+            const FxVec3& pos, const Vector316* rot, fx32 horz_speed, fx32 target_speed, u32 create_param
+    );
     bool is_player_in_range(fx32 pos_x, fx32 pos_y, fx32 pos_z, s32 max_dist);
     void drop_shadow_scale_xyz(
             dExtShadowModel_c&, Mat4x3& matrix, fx32 scale_x, fx32 scale_y, fx32 scale_z, u8 opacity
@@ -192,7 +193,7 @@ struct dActor_c : dBase_c {
 struct dActor_c {
     void** vtable;
     u32 unique_id;
-    u32 param1;
+    u32 create_param;
     u16 actor_id_value;
     u8 alive_state;
     u8 should_be_killed;

@@ -98,7 +98,7 @@ int daObjBk_Lift_c::init_resources()
     m_prev_angle.y = m_angle.y + DEG(180);
     m_move_timer = OBJ_BK_LIFT_INIT_RESOURCES_MOVE_TIMER_FRAMES;
 
-    int kind = param1 & OBJ_BK_LIFT_KIND_PARAM_MASK;
+    int kind = create_param & OBJ_BK_LIFT_KIND_PARAM_MASK;
     if (kind != OBJ_BK_LIFT_KIND_RISING) {
         m_horz_speed = FX32_CONST(3);
     } else {
@@ -117,7 +117,7 @@ int daObjBk_Lift_c::init_resources()
 
 int daObjBk_Lift_c::behavior()
 {
-    int kind = param1 & OBJ_BK_LIFT_KIND_PARAM_MASK;
+    int kind = create_param & OBJ_BK_LIFT_KIND_PARAM_MASK;
 
     if (kind == 1) {
         if (dec_if_above0_byte(&m_move_timer) == 0) {

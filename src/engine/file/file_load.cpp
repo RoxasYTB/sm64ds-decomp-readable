@@ -34,10 +34,10 @@ struct OverlaySlot {
 };
 
 extern void decompress_lz16(void* src, void* dst);
-extern int NNS_FndOpenArchiveFileByIndex(FSFile* file, struct S82* archive, unsigned int index);
-extern unsigned char* NNS_FndGetArchiveFileByIndex(struct S82* archive, unsigned int i);
-extern int NNS_FndUnmountArchive(struct S82* archive);
-extern int NNS_FndMountArchive(struct S82* archive, char* name, char* narc);
+extern int NNS_FndOpenArchiveFileByIndex(FSFile* file, struct ArchiveHandle* archive, unsigned int index);
+extern unsigned char* NNS_FndGetArchiveFileByIndex(struct ArchiveHandle* archive, unsigned int i);
+extern int NNS_FndUnmountArchive(struct ArchiveHandle* archive);
+extern int NNS_FndMountArchive(struct ArchiveHandle* archive, char* name, char* narc);
 extern s32 get_owner_language(void);
 extern int s_lz77_tag[];
 
@@ -82,22 +82,24 @@ int convert_path_to_file_id(const char* path)
 enum {
     ARCHIVE_HEAD_SIZE = 0x60
 };
-struct S82* mount_archive_from_path(char* name, char* path, void* heap)
+struct ArchiveHandle* mount_archive_from_path(char* name, char* path, void* heap)
 {
     FSFile file;
-    struct S82* result = 0;
-    struct S82* pointer;
-    char* p60;
+    struct ArchiveHandle* result = 0;
+    struct ArchiveHandle* pointer;
+    char* archive_data;
     int diff, aligned;
 
     FS_InitFile(&file);
     myFS_OpenFile(&file, path);
     diff = FS_GetLength(&file);
     aligned = (diff + ARCHIVE_ALIGN - 1) & ~(ARCHIVE_ALIGN - 1);
-    pointer = (struct S82*)((mHeap::Heap_t*)heap)->do_allocate(aligned + ARCHIVE_HEAD_SIZE, -ARCHIVE_ALIGN);
-    p60 = (char*)pointer + ARCHIVE_HEAD_SIZE;
-    DC_FlushRange(p60, aligned);
-    if (myFS_ReadFile(&file, p60, diff) == diff && NNS_FndMountArchive(pointer, name, p60)) {
+    pointer = (struct ArchiveHandle*)((mHeap::Heap_t*)heap)
+                      ->do_allocate(aligned + ARCHIVE_HEAD_SIZE, -ARCHIVE_ALIGN);
+    archive_data = (char*)pointer + ARCHIVE_HEAD_SIZE;
+    DC_FlushRange(archive_data, aligned);
+    if (myFS_ReadFile(&file, archive_data, diff) == diff
+        && NNS_FndMountArchive(pointer, name, archive_data)) {
         result = pointer;
     } else {
         ((mHeap::Heap_t*)heap)->do_deallocate(pointer);
@@ -106,7 +108,7 @@ struct S82* mount_archive_from_path(char* name, char* path, void* heap)
     return result;
 }
 
-void unmount_archive(struct S82* archive, void* heap)
+void unmount_archive(struct ArchiveHandle* archive, void* heap)
 {
     NNS_FndUnmountArchive(archive);
     ((mHeap::Heap_t*)heap)->do_deallocate(archive);
@@ -125,7 +127,7 @@ int load_archive(int idx)
 void unload_archive(int i)
 {
     ArchiveListEntry* p = &g_archive_table[i];
-    struct S82* a = p->archive;
+    struct ArchiveHandle* a = p->archive;
     if (a == 0)
         return;
     unmount_archive(a, p->heap);

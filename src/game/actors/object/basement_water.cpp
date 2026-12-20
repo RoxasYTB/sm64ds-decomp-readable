@@ -49,7 +49,7 @@ int daObjC0Water_c::init_resources()
     );
     m_mesh_collider.enable_for(this);
     m_lowered_y = m_pos.y - FX32_CONST(1200);
-    if (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
+    if (g_save_block.file.event_flags & FILE_EVENT_BASEMENT_WATER_DRAINED) {
         m_pos.y = m_lowered_y;
     }
     return 1;
@@ -61,7 +61,7 @@ int daObjC0Water_c::behavior()
         Audio::play_secret_sound(this, &m_sound_timer);
     if (m_pos.y <= m_lowered_y) {
         m_pos.y = m_lowered_y;
-    } else if (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
+    } else if (g_save_block.file.event_flags & FILE_EVENT_BASEMENT_WATER_DRAINED) {
         m_sound_id = Audio::play_long(
                 m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, m_cam_space_pos, 0
         );

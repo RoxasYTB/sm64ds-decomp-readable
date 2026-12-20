@@ -46,7 +46,7 @@ struct dBgW {
     on_stood_upon stood_on_callback;
 
     virtual ~dBgW();
-    virtual void virtual08();
+    virtual void unused_hook();
     virtual void get_surface_info(s16 tri_id, SurfaceProps& res) = 0;
     virtual void get_normal(s16 tri_id, FxVec3& res) = 0;
     virtual void get_triangle_origin(s16 tri_id, FxVec3& res) = 0;

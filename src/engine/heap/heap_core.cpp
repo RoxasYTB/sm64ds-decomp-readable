@@ -26,7 +26,7 @@ u32 g_root_arena_id;
 
 HeapBase* Memory::root_heap_ptr;
 HeapBase* Memory::default_heap_ptr;
-HeapBase* Memory::tmp_heap_ptr;
+HeapBase* Memory::saved_default_heap_ptr;
 
 extern "C" {
 unsigned int OS_GetArenaLo(s32 arena);
@@ -440,7 +440,7 @@ void* Heap_t::setup_solid_heap_as_default(u32 size, Heap_t* root, int align)
     if (!heap)
         return 0;
 
-    Memory::tmp_heap_ptr = Memory::default_heap_ptr;
+    Memory::saved_default_heap_ptr = Memory::default_heap_ptr;
     heap->set_default();
     return heap;
 }
@@ -452,8 +452,8 @@ void* Heap_t::initialize_solid_heap_as_default(u32 size, Heap_t* root, int align
 
 void Heap_t::restore_from_temporary()
 {
-    Memory::tmp_heap_ptr->set_default();
-    Memory::tmp_heap_ptr = 0;
+    Memory::saved_default_heap_ptr->set_default();
+    Memory::saved_default_heap_ptr = 0;
 }
 
 void* Heap_t::do_allocate(u32 size, int align)

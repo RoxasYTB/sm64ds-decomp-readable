@@ -159,7 +159,7 @@ int daPropeller_Heyho_Fire_c::init_resources()
     BMDFile* file = dExtSimpleModel_c::load_file(g_yurei_mucho_ball_model_file);
     if (m_model.set_file(file, 1, -1) == 0)
         return 0;
-    m_fire_variant = param1 & PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK;
+    m_fire_variant = create_param & PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK;
     if (m_fire_variant > 1)
         m_fire_variant = 0;
     m_terminal_velocity = -FX32_CONST(100);

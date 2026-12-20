@@ -438,8 +438,8 @@ int daKpa_c::init_resources()
     this->m_with_mesh_clsn.set_lim_mov_flag();
 
     this->m_state = BOWSER_STATE_IDLE;
-    this->m_variant_id = (char)(this->param1 & KPA_VARIANT_ID_PARAM_MASK);
-    this->m_choose_jump_only = (char)((this->param1 >> 2) & 1);
+    this->m_variant_id = (char)(this->create_param & KPA_VARIANT_ID_PARAM_MASK);
+    this->m_choose_jump_only = (char)((this->create_param >> 2) & 1);
     this->m_timer = 0;
     this->m_step = 0;
     this->m_drops_shadow = 1;

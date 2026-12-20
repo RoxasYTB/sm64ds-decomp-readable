@@ -340,7 +340,7 @@ int daIwante_c::check_attacked()
         if (hit == 0) {
             if (flags & HIT_BY_HAND_VULNERABLE) {
                 if (flags & HIT_BY_PUNCH) {
-                    if (actor->param1 == PLAYER_CHAR_WARIO)
+                    if (actor->create_param == PLAYER_CHAR_WARIO)
                         (m_hit_points)--;
                 }
                 if (flags & HIT_BY_FIRE)
@@ -2209,10 +2209,10 @@ int daIwante_c::init_resources()
     FxVec3 v;
     FxVec3 w;
 
-    m_part_idx = param1 & IWANTE_PART_IDX_PARAM_MASK;
+    m_part_idx = create_param & IWANTE_PART_IDX_PARAM_MASK;
     if (m_part_idx == IWANTE_PART_IDX_UNSET)
         m_part_idx = 0;
-    mStarId = (param1 >> IWANTE_STAR_ID_PARAM_SHIFT) & IWANTE_STAR_ID_PARAM_MASK;
+    mStarId = (create_param >> IWANTE_STAR_ID_PARAM_SHIFT) & IWANTE_STAR_ID_PARAM_MASK;
     m_star_tracked = track_star(mStarId, IWANTE_STAR_MARKER_TYPE);
     if (m_part_idx > PART_HAND_2)
         m_part_idx = 0;

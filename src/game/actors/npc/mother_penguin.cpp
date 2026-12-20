@@ -204,7 +204,7 @@ int daPgMthr_c::state_stand_update()
     toucher = find_new_toucher();
     held = 0;
     if (toucher != 0) {
-        if (toucher->param1 != YOSHI_CHARACTER)
+        if (toucher->create_param != YOSHI_CHARACTER)
             held = toucher->m_held_obj;
         begin_talk(toucher, held);
     }
@@ -267,7 +267,7 @@ int daPgMthr_c::state_talk_update()
                     unsigned star_param;
                     unsigned char slot;
                     m_gave_star = 1;
-                    slot = (unsigned char)(param1 & PG_MTHR_SLOT_PARAM_MASK);
+                    slot = (unsigned char)(create_param & PG_MTHR_SLOT_PARAM_MASK);
                     star_param = slot | PG_MTHR_STAR_PARAM_NO_MARKER;
                     dActor_c::spawn(ACTOR_POWER_STAR_ID, star_param, m_pos, 0, m_area_id, -1);
                 }
@@ -314,7 +314,7 @@ int daPgMthr_c::state_follow_update()
     if (frame == PG_MTHR_FOOT_FRAME_A || frame == PG_MTHR_FOOT_FRAME_B)
         play_bank3_sound_at(NCS_SE_SCT_LPN_WALK, &m_cam_space_pos);
     int holding;
-    if (m_player->param1 == YOSHI_CHARACTER)
+    if (m_player->create_param == YOSHI_CHARACTER)
         holding = (m_player->m_obj_in_mouth != 0);
     else
         holding = (m_player->m_held_obj != 0);
@@ -376,7 +376,7 @@ void daPgMthr_c::check_follow()
         return;
     if (vec3_dist(&m_home_pos, &p->m_pos) > HOME_RANGE)
         return;
-    if (p->param1 == YOSHI_CHARACTER)
+    if (p->create_param == YOSHI_CHARACTER)
         held = (dActor_c*)p->m_obj_in_mouth;
     else
         held = (dActor_c*)p->m_held_obj;
@@ -386,7 +386,7 @@ void daPgMthr_c::check_follow()
         if (!is_actor_id(held, ACTOR_BABY_PENGUIN_ID))
             return;
     }
-    if (held->param1 != BABY_IS_OWN)
+    if (held->create_param != BABY_IS_OWN)
         return;
     m_player = p;
     change_state(STATE_FOLLOW);
@@ -434,7 +434,7 @@ void daPgMthr_c::turn_head_toward(char* b)
 
 void daPgMthr_c::begin_talk(daPly_c* who, dActor_c* held)
 {
-    if (held && is_actor_id(held, ACTOR_BABY_PENGUIN_ID) && held->param1 == BABY_IS_OTHER) {
+    if (held && is_actor_id(held, ACTOR_BABY_PENGUIN_ID) && held->create_param == BABY_IS_OTHER) {
         m_player = who;
         mMessageId = MESSAGE_OTHER_BABY;
         m_holding_baby = 1;
@@ -443,7 +443,7 @@ void daPgMthr_c::begin_talk(daPly_c* who, dActor_c* held)
     }
     if (m_gave_star)
         return;
-    if (held && is_actor_id(held, ACTOR_BABY_PENGUIN_ID) && held->param1 == BABY_IS_OWN) {
+    if (held && is_actor_id(held, ACTOR_BABY_PENGUIN_ID) && held->create_param == BABY_IS_OWN) {
         mMessageId = MESSAGE_OWN_BABY;
     } else {
         if (m_holding_baby)

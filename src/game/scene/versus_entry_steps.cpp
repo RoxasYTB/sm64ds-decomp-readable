@@ -581,7 +581,7 @@ s32 dScEntry_c::init_entry_resources()
     void* pltt;
     int mode;
 
-    if (param1 != ENTRY_START_NEW || link_is_host() != 0) {
+    if (create_param != ENTRY_START_NEW || link_is_host() != 0) {
         multiplayer_screens_load_main_graphics();
         if (link_is_host() != 0) {
             load_compressed_file_at(ASSET_D_2D_BATTLE_FRAMEWORK_GAMESTART_P_NSC_BIN, G2S_GetBG2ScrPtr());
@@ -601,7 +601,7 @@ s32 dScEntry_c::init_entry_resources()
     m_step_delay = 0;
     m_icon_count = 0;
 
-    if (param1 == ENTRY_START_NEW) {
+    if (create_param == ENTRY_START_NEW) {
         if (link_get_mode() == LINK_MODE_LOCAL) {
             session_start(SESSION_NONE);
             set_steps(&s_entry_recruit_steps);
@@ -2226,7 +2226,7 @@ s32 dScEntry_c::init_resources()
     multiplayer_screens_set_up_display();
 
     {
-        if (is_result_scene(this) || param1 != ENTRY_START_NEW || link_is_host() != 0) {
+        if (is_result_scene(this) || create_param != ENTRY_START_NEW || link_is_host() != 0) {
             load_text_narcs();
             load_archive(ARCHIVE_AR0);
             load_archive(ARCHIVE_EN1);
@@ -2275,7 +2275,7 @@ s32 dScEntry_c::init_resources()
     {
         if (is_entry_scene(this)) {
             init_entry_resources();
-            if (param1 == ENTRY_START_NEW) {
+            if (create_param == ENTRY_START_NEW) {
                 if (link_get_mode() == LINK_MODE_LOCAL) {
                     g_session_waiting_screen = load_file(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
                     unload_archive(ARCHIVE_AR0);
@@ -2297,7 +2297,7 @@ s32 dScEntry_c::init_resources()
 
     {
         if (is_entry_scene(this)) {
-            if (param1 < ENTRY_START_REMATCH) {
+            if (create_param < ENTRY_START_REMATCH) {
                 Audio::load_and_set_music_layer1(NCS_BGM_VSSHIRO);
             }
         } else {

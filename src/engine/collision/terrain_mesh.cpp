@@ -66,5 +66,5 @@ unsigned d_bg_w_kc_get_tri_index(dBgW_Kc* self, KCLTri* tri)
     return ((unsigned)tri - (unsigned)self->kcl_file->tris) >> 4;
 }
 
-void dBgW_Kc::virtual08()
+void dBgW_Kc::unused_hook()
 { }

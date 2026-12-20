@@ -130,7 +130,7 @@ int daBgSnmBdy_c::init_resources()
     m_talk_player = 0;
     m_shadow_mat = g_identity_matrix4x3;
     update_model();
-    m_path.from_id(param1 & SNM_BDY_PARAM_MASK);
+    m_path.from_id(create_param & SNM_BDY_PARAM_MASK);
     return 1;
 }
 

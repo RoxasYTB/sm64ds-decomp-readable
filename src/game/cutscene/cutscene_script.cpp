@@ -4396,13 +4396,13 @@ int CutsceneScript::run_demo_command(u8* command, int first, int last)
     ((daDemo_c*)demo)->run_command(command, first, last);
 }
 
-dActor_c* CutsceneScript::spawn_demo_actor(u32 param1)
+dActor_c* CutsceneScript::spawn_demo_actor(u32 create_param)
 {
     u32* slot = g_demo_actor_i_ds;
     int i;
     for (i = 0; i < CS_NUM_DEMO_ACTORS; i++, slot++) {
         if (*slot == 0) {
-            dActor_c* demo = dActor_c::spawn(CS_ACTOR_ID_DEMO, param1, *(const FxVec3*)0, 0, -1, -1);
+            dActor_c* demo = dActor_c::spawn(CS_ACTOR_ID_DEMO, create_param, *(const FxVec3*)0, 0, -1, -1);
             if (demo)
                 *slot = demo->unique_id;
             return demo;
@@ -4411,13 +4411,13 @@ dActor_c* CutsceneScript::spawn_demo_actor(u32 param1)
     return 0;
 }
 
-dActor_c* CutsceneScript::find_demo_actor(u32 param1)
+dActor_c* CutsceneScript::find_demo_actor(u32 create_param)
 {
     u32* id = g_demo_actor_i_ds;
     int i;
     for (i = 0; i < CS_NUM_DEMO_ACTORS; i++, id++) {
         dActor_c* demo = dActor_c::find_with_id(*id);
-        if (demo && param1 == demo->param1)
+        if (demo && create_param == demo->create_param)
             return demo;
     }
     return 0;
@@ -4464,7 +4464,7 @@ dActor_c* CutsceneScript::spawn_script_player(u32 character)
 dActor_c* CutsceneScript::find_script_player(u32 character)
 {
     dActor_c* player = g_players[g_local_player_id];
-    if (character == player->param1)
+    if (character == player->create_param)
         return player;
     return dActor_c::find_with_id(g_kuppa_script_player_i_ds[character]);
 }
@@ -4685,7 +4685,7 @@ int CutsceneScript::continue_if_necessary()
     if (saved == s_cutscene_ending_mario_fall) {
         g_game_mode = GAME_MODE_CASTLE_FALL;
         Audio::load_initial_group(CS_SOUND_GROUP_CASTLE_FALL);
-        g_save_block.file.flags1 &= ~CS_CASTLE_FALL_FLAGS1_CLEAR;
+        g_save_block.file.file_flags &= ~CS_CASTLE_FALL_FLAGS1_CLEAR;
         collect_star_in_level(SUBLEVEL_BATTAN_KING_MAP, 1);
         collect_star_in_level(SUBLEVEL_KAIZOKU_IRIE, 1);
     } else if (saved == s_cutscene_credits_bo_b) {

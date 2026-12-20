@@ -794,10 +794,10 @@ daPly_c* dActor_c::get_grabbing_player(dCc_c* clsn)
 }
 
 dActor_c* dActor_c::spawn_fireball(
-        const FxVec3& pos, const Vector316* rot, fx32 horz_speed, fx32 target_speed, u32 param1
+        const FxVec3& pos, const Vector316* rot, fx32 horz_speed, fx32 target_speed, u32 create_param
 )
 {
-    dActor_c* ball = dActor_c::spawn(ACTOR_ID_FPAKUN_BALL, param1, pos, rot, m_area_id, -1);
+    dActor_c* ball = dActor_c::spawn(ACTOR_ID_FPAKUN_BALL, create_param, pos, rot, m_area_id, -1);
     if (ball != 0) {
         ball->m_horz_speed = horz_speed;
         static_cast<daFPknBall_c*>(ball)->m_target_speed = target_speed;
@@ -853,7 +853,7 @@ void dActor_c::on_turn_into_egg(daPly_c& player)
     kill_and_track_in_death_table();
 }
 
-int dActor_c::virtual50()
+int dActor_c::is_egg_homing_target()
 {
     return 1;
 }

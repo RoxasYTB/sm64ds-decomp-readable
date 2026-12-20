@@ -146,14 +146,14 @@ int daObjFlamethrower_c::behavior()
     if (hidden != 0)
         return 1;
 
-    if (((param1 & KIND_MASK) != ALT_PARAM) || (g_current_sublevel == BIG_BOOS_HAUNT))
+    if (((create_param & KIND_MASK) != ALT_PARAM) || (g_current_sublevel == BIG_BOOS_HAUNT))
         matrix4_x3_from_rotation_xyz_ext(&m_transform, m_angle.x, m_angle.y, m_angle.z);
 
     if (m_active_flames != 0) {
         for (index = 0; index < total; index++) {
             if (index == m_active_flames)
                 break;
-            if (((param1 & KIND_MASK) != ALT_PARAM) || (g_current_sublevel == BIG_BOOS_HAUNT)) {
+            if (((create_param & KIND_MASK) != ALT_PARAM) || (g_current_sublevel == BIG_BOOS_HAUNT)) {
                 im1 = index - 1;
                 input.x = 0;
                 input.y = 0;
@@ -190,7 +190,7 @@ int daObjFlamethrower_c::behavior()
             }
             part = m_flame_positions[index];
             part.y += PARTICLE_LIFT;
-            if ((param1 & KIND_MASK) != ALT_PARAM) {
+            if ((create_param & KIND_MASK) != ALT_PARAM) {
                 ang = s_flamethrower_segment_scales[index];
                 ParticleFx::EffectSystem::new_flamethrower_blue_a(part.x, part.y, part.z, ang, 0);
                 ParticleFx::EffectSystem::new_flamethrower_blue_b(

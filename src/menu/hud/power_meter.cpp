@@ -403,7 +403,7 @@ int dMeter_c::init_resources()
         m_life_count_x = METER_LIFE_X;
         m_star_count_x = METER_STAR_X;
         m_star_count_slide_in = 0;
-    } else if (!(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
+    } else if (!(g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE)) {
         g_meter_counter_slide_state = COUNTER_SLIDE_RETURN;
         m_life_count_x = METER_LIFE_HIDDEN_X;
         m_star_count_x = (s16)(star_digits_width + METER_STAR_OFFSCREEN_X);
@@ -434,7 +434,7 @@ int dMeter_c::behavior()
     int vs;
 
     if (g_scene_fader->is_at_start() == 0
-        || ((vs = IsVsMode()) == 0 && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0))
+        || ((vs = IsVsMode()) == 0 && (g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) == 0))
         return 1;
     if (vs != 0) {
         update_vs_timer();
@@ -538,7 +538,7 @@ int dMeter_c::render()
                 }
             }
         }
-    } else if ((g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) != 0) {
+    } else if ((g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) != 0) {
         unsigned char v = g_level_clear_screen_active;
         if ((unsigned char)(g_game_paused | v | g_vs_exit_screen_active) == 0) {
             render_health_meter();

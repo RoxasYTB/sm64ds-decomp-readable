@@ -583,11 +583,11 @@ void daObjKey_c::start_collect(daPly_c& p)
 {
     daPly_c* player = &p;
 
-    if (g_save_block.file.flags1 & (OBJ_KEY_SAVE_FLAG_BIT_BASE << m_state))
+    if (g_save_block.file.file_flags & (OBJ_KEY_SAVE_FLAG_BIT_BASE << m_state))
         g_new_star_collected = 0;
     else
         g_new_star_collected = 1;
-    g_save_block.file.flags1 |= (OBJ_KEY_SAVE_FLAG_BIT_BASE << m_state);
+    g_save_block.file.file_flags |= (OBJ_KEY_SAVE_FLAG_BIT_BASE << m_state);
 
     if (m_state <= 1) {
         player->set_no_control_state(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
@@ -756,7 +756,7 @@ int daObjKey_c::init_resources()
 {
     FxVec3 offset7;
     FxVec3 offset;
-    int kind = param1 & OBJ_KEY_KIND_PARAM_MASK;
+    int kind = create_param & OBJ_KEY_KIND_PARAM_MASK;
     m_state = kind;
     load_key_models(m_state);
     dExtFrameCtrl_c::load_file(*&g_power_star_wait_animation_file);

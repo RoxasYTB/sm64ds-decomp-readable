@@ -456,7 +456,7 @@ void daObjTatefuda_c::on_talk()
     s32 param;
 
     msg_id = 0;
-    param = param1;
+    param = create_param;
     player = m_talking_player;
     if (param != OBJ_TATEFUDA_NO_MSG_PARAM) {
         msg_id = param;
@@ -614,7 +614,7 @@ void daObjTatefuda_c::check_grab_or_break()
     }
     {
         int ang = vec3_horz_angle(&m_pos, &other->m_pos);
-        if (other->param1 != PLAYER_CHAR_WARIO)
+        if (other->create_param != PLAYER_CHAR_WARIO)
             return;
         if (angle_delta(ang, m_angle.y) <= DEG(90))
             return;
@@ -661,7 +661,7 @@ void daObjTatefuda_c::on_ground_pounded(dActor_c& other)
     if (m_pound_cooldown != 0)
         return;
     Audio::play_bank3(NCS_SE_SCT_PILE_HIT, m_cam_space_pos);
-    if (other.param1 == PLAYER_CHAR_WARIO || ((daPly_c&)other).m_is_mega != 0) {
+    if (other.create_param == PLAYER_CHAR_WARIO || ((daPly_c&)other).m_is_mega != 0) {
         m_pos.y -= (m_pounds_left * OBJ_TATEFUDA_SINK_PER_POUND) << 12;
         m_pounds_left = 0;
         update_model_pos_and_rot_y();

@@ -146,8 +146,8 @@ typedef struct {
     wfs_table_section fat;
 } wfs_table_block;
 struct Pair {
-    int* unk_0;
-    int unk_4;
+    int* data;
+    int size;
 };
 typedef struct {
     char stack[0x400];
@@ -163,15 +163,15 @@ typedef struct {
     u8 packet_size_low;
 } open_request;
 typedef struct {
-    u32 unk_0 : 4;
-    u32 unk_4 : 4;
-    u32 unk_8 : 24;
-    u32 w1;
-    u8 b8;
-    u8 b9;
-    u8 ba;
-    u8 bb;
-    s16 hc;
+    u32 kind : 4;
+    u32 packet_size_high : 4;
+    u32 length : 24;
+    u32 arg;
+    u8 packet_size_low;
+    u8 tail_0;
+    u8 tail_1;
+    u8 tail_2;
+    s16 pad_0c;
 } raw_msg;
 typedef char WFSParentContextListMustBe0xc0[(int)&((WFSParentContext*)0)->list == 0xc0 ? 1 : -1];
 typedef char WFSChildContextRecvPktBmpBufMustBe0xc70
@@ -188,7 +188,7 @@ extern int MB_Init(void* work, const MBUserInfo* user, int ggid0, int ggid1, u16
 extern int MB_ReadSegment(FSFile* file, void* buf, u32 len);
 extern int MB_RegisterFile(MBGameRegistry* game_reg, const void* buf);
 extern int MB_SetParentCommParam(int a, int b, int c);
-extern int MB_StartParent(int param0);
+extern int MB_StartParent(int channel);
 extern void OS_GetMacAddress(void* p);
 extern void OS_GetOwnerInfo(void* dst);
 extern int OS_GetTickLo(void);
@@ -351,14 +351,14 @@ void wf_si_move_list(WFSiFileList** from, WFSiFileList** to, WFSiFileList* item)
 WFSiFileList* wf_si_find_alive_for_id(WFSParentContext* parent_ctx, int blockId);
 WFSiFileList* wf_si_find_busy(WFSParentContext* parent_ctx, int offset, int size);
 WFSiFileList* wf_si_find_alive(WFSParentContext* parent_ctx, int offset, int size);
-void wf_si_send_open_ack(char* r7, WFSiFileList* item, int);
+void wf_si_send_open_ack(char* context, WFSiFileList* item, int);
 void wf_si_send_ack(void);
 void wf_si_on_send_message_done(void* arg);
 void wf_si_end_task_thread(void);
 void wf_si_create_task_thread(void);
 void wf_si_task_thread(void);
 void wf_si_notify_busy(void);
-int wf_si_replace_rom_archive(int* r6);
+int wf_si_replace_rom_archive(int* cursor);
 void wf_si_load_tables(void);
 int wf_si_rom_archive_proc(FSFile* self, int sel);
 int wf_si_write_rom_callback(FSArchive* p_arc, const void* src, u32 pos, u32 size);
@@ -485,15 +485,15 @@ void wf_si_load_tables(void)
         do {
             const CARDRomRegion* p = ptrs[inner];
             int orig_size = p->length;
-            int data0;
+            int rom_offset;
             int end;
 
             rounded_size = sizes[inner];
             *(int*)buf = orig_size;
             buf += sizeof(int);
-            data0 = p->offset;
-            end = rounded_size + data0;
-            FS_OpenFileDirect(&file, sb, data0, end, -1);
+            rom_offset = p->offset;
+            end = rounded_size + rom_offset;
+            FS_OpenFileDirect(&file, sb, rom_offset, end, -1);
             FS_ReadFile(&file, buf, rounded_size);
             FS_CloseFile(&file);
             buf += rounded_size;
@@ -525,36 +525,37 @@ void wf_si_load_tables(void)
     g_wfs_work.table_size = start_len;
 }
 
-int wf_si_replace_rom_archive(int* r6)
+int wf_si_replace_rom_archive(int* cursor)
 {
-    int r5;
+    int archive_size;
     FSArchive* h;
-    int r3;
+    int region;
     struct Pair arr[WFS_NUM_ROM_REGIONS];
 
     h = FS_FindArchive(s_wfs_rom_archive_name, WFS_ROM_ARCHIVE_NAME_LEN);
     FS_UnloadArchive(h);
     FS_SetArchiveProc(h, &wf_si_rom_archive_proc, -1);
-    r5 = *r6;
-    r6++;
-    for (r3 = 0; r3 < WFS_NUM_ROM_REGIONS; r3++) {
-        arr[r3].unk_0 = r6 + 1;
-        arr[r3].unk_4 = *r6;
-        r6 = (int*)((char*)arr[r3].unk_0 + ((arr[r3].unk_4 + WFS_ROM_ALIGN_MASK) & ~WFS_ROM_ALIGN_MASK));
+    archive_size = *cursor;
+    cursor++;
+    for (region = 0; region < WFS_NUM_ROM_REGIONS; region++) {
+        arr[region].data = cursor + 1;
+        arr[region].size = *cursor;
+        cursor = (int*)((char*)arr[region].data
+                        + ((arr[region].size + WFS_ROM_ALIGN_MASK) & ~WFS_ROM_ALIGN_MASK));
     }
     FS_LoadArchive(
             h,
             0,
-            (u32)arr[0].unk_0,
-            arr[0].unk_4,
-            (u32)arr[1].unk_0,
-            arr[1].unk_4,
+            (u32)arr[0].data,
+            arr[0].size,
+            (u32)arr[1].data,
+            arr[1].size,
             &wf_si_read_rom_callback,
             &wf_si_write_rom_callback
     );
-    FS_AttachOverlayTable(MI_PROCESSOR_ARM9, arr[2].unk_0, arr[2].unk_4);
-    FS_AttachOverlayTable(MI_PROCESSOR_ARM7, arr[3].unk_0, arr[3].unk_4);
-    return r5;
+    FS_AttachOverlayTable(MI_PROCESSOR_ARM9, arr[2].data, arr[2].size);
+    FS_AttachOverlayTable(MI_PROCESSOR_ARM7, arr[3].data, arr[3].size);
+    return archive_size;
 }
 
 void wf_si_notify_busy(void)
@@ -765,14 +766,14 @@ void wf_si_send_ack(void)
     }
 }
 
-void wf_si_send_open_ack(char* r7, WFSiFileList* item, int)
+void wf_si_send_open_ack(char* context, WFSiFileList* item, int)
 {
     OSIntrMode saved = OS_DisableInterrupts();
     int mask;
 
     if (g_wfs_work.state != 0) {
         int bit;
-        int* q = &((WFSParentContext*)r7)->ack_bitmap;
+        int* q = &((WFSParentContext*)context)->ack_bitmap;
         mask = item->req_bitmap;
         item->req_bitmap = 0;
         *q |= mask;
@@ -787,7 +788,7 @@ void wf_si_send_open_ack(char* r7, WFSiFileList* item, int)
                     difference,
                     0
             );
-            wf_si_from_busy_to_alive((WFSParentContext*)r7, item);
+            wf_si_from_busy_to_alive((WFSParentContext*)context, item);
         }
         for (bit = 0;; bit++) {
             if ((1 << bit) > mask) {
@@ -795,9 +796,9 @@ void wf_si_send_open_ack(char* r7, WFSiFileList* item, int)
             }
             if ((1 << bit) & mask) {
                 item->ref_value++;
-                ((WFSiMessage*)r7)->arg = item->own_id;
+                ((WFSiMessage*)context)->arg = item->own_id;
             }
-            r7 += sizeof(WFSiMessage);
+            context += sizeof(WFSiMessage);
         }
     }
     OS_RestoreInterrupts(saved);
@@ -922,25 +923,25 @@ void wf_si_read_request(FSFile* file)
 void wf_si_set_mp_data(void)
 {
     WFSWork* work = &g_wfs_work;
-    int unk_0 = work->m_is_parent;
-    u16 a;
-    u16 r;
-    if (unk_0 != 0)
-        a = (u16)work->parent_packet_size;
+    int is_parent = work->m_is_parent;
+    u16 packet_size;
+    u16 sent;
+    if (is_parent != 0)
+        packet_size = (u16)work->parent_packet_size;
     else
-        a = (u16)work->child_packet_size;
+        packet_size = (u16)work->child_packet_size;
     if (work->send_idle == 0)
         return;
     {
         unsigned char* sub = work->send_buf;
-        if (unk_0 != 0)
-            r = WBT_MpParentSendHook(sub, a);
+        if (is_parent != 0)
+            sent = WBT_MpParentSendHook(sub, packet_size);
         else
-            r = WBT_MpChildSendHook(sub, a);
+            sent = WBT_MpChildSendHook(sub, packet_size);
         work->is_running = WM_SetMPDataToPort(
                                    wf_si_on_set_mp_data_done,
                                    (u16*)sub,
-                                   r,
+                                   sent,
                                    WFS_SEND_ALL_AIDS,
                                    work->port,
                                    WM_PRIORITY_LOW
@@ -1018,14 +1019,14 @@ void WFSi_ForceWakeupCard(void)
 
 void wf_si_on_parent_system_callback(void* arg)
 {
-    int sb;
+    int aid;
     int type;
-    u32 r6;
+    u32 msg_offset;
     WFSiFileList* p;
-    WBTPrepareSendDataCallback* num_items;
+    WBTPrepareSendDataCallback* prepare;
     WBTCommand* cmd = (WBTCommand*)arg;
 
-    sb = WBT_AidbitmapToAid(cmd->peer_bmp);
+    aid = WBT_AidbitmapToAid(cmd->peer_bmp);
     if (cmd->command != WBT_CMD_SYSTEM_CALLBACK)
         return;
 
@@ -1039,51 +1040,51 @@ void wf_si_on_parent_system_callback(void* arg)
             break;
 
         case WBT_CMD_REQ_USER_DATA: {
-            r6 = sb * sizeof(WFSiMessage);
+            msg_offset = aid * sizeof(WFSiMessage);
             raw_msg* m = (raw_msg*)cmd->u.user_data.data;
             char* base = g_wfs_work_context;
             WFSParentContext* parent_ctx = (WFSParentContext*)base;
             int kind;
 
-            *(int*)(base + r6) = *(int*)m;
-            *(int*)(g_wfs_recv_msg_args + r6) = m->w1;
-            g_wfs_recv_msg_packet_lows[r6] = m->b8;
+            *(int*)(base + msg_offset) = *(int*)m;
+            *(int*)(g_wfs_recv_msg_args + msg_offset) = m->arg;
+            g_wfs_recv_msg_packet_lows[msg_offset] = m->packet_size_low;
             {
                 u8* dst_bytes = g_wfs_recv_msg_tail_bytes;
-                u8* dst_d9 = dst_bytes + r6;
-                u8 byte_b9 = m->b9;
-                u8 byte_ba = m->ba;
+                u8* tail = dst_bytes + msg_offset;
+                u8 tail_0 = m->tail_0;
+                u8 tail_1 = m->tail_1;
                 dst_bytes = dst_bytes ? dst_bytes : dst_bytes;
-                dst_bytes[r6] = byte_b9;
-                dst_d9[1] = byte_ba;
-                dst_d9[2] = m->bb;
+                dst_bytes[msg_offset] = tail_0;
+                tail[1] = tail_1;
+                tail[2] = m->tail_2;
             }
 
-            kind = m->unk_0;
+            kind = m->kind;
 
             switch (kind) {
                 case 0: {
-                    u32 nib1 = m->unk_8;
-                    u32 unk18v = m->w1;
-                    int val_value = (m->unk_4 << 8) | m->b8;
+                    u32 length = m->length;
+                    u32 offset = m->arg;
+                    int packet_size = (m->packet_size_high << 8) | m->packet_size_low;
 
-                    if (parent_ctx->is_changing != 0 || val_value != g_wfs_work.parent_packet_size) {
+                    if (parent_ctx->is_changing != 0 || packet_size != g_wfs_work.parent_packet_size) {
                         parent_ctx->is_changing = 1;
-                        parent_ctx->deny_bitmap |= (1 << sb);
-                        parent_ctx->busy_bitmap |= (1 << sb);
+                        parent_ctx->deny_bitmap |= (1 << aid);
+                        parent_ctx->busy_bitmap |= (1 << aid);
                     } else {
-                        WFSiFileList* p = wf_si_find_alive(parent_ctx, unk18v, nib1);
+                        WFSiFileList* p = wf_si_find_alive(parent_ctx, offset, length);
 
                         if (p != 0) {
-                            parent_ctx->ack_bitmap |= (1 << sb);
-                            *(int*)(base + r6 + 4) = p->own_id;
+                            parent_ctx->ack_bitmap |= (1 << aid);
+                            *(int*)(base + msg_offset + 4) = p->own_id;
                             p->ref_value += 1;
                         } else {
-                            WFSiFileList* q = wf_si_find_busy(parent_ctx, unk18v, nib1);
-                            q->req_bitmap |= (1 << sb);
+                            WFSiFileList* q = wf_si_find_busy(parent_ctx, offset, length);
+                            q->req_bitmap |= (1 << aid);
                         }
 
-                        parent_ctx->busy_bitmap |= (1 << sb);
+                        parent_ctx->busy_bitmap |= (1 << aid);
                     }
                     break;
                 }
@@ -1091,14 +1092,14 @@ void wf_si_on_parent_system_callback(void* arg)
                     OSIntrMode saved = OS_DisableInterrupts();
                     WFSiFileList* p;
 
-                    parent_ctx->ack_bitmap |= (1 << sb);
-                    p = wf_si_find_alive_for_id((WFSParentContext*)base, m->w1);
+                    parent_ctx->ack_bitmap |= (1 << aid);
+                    p = wf_si_find_alive_for_id((WFSParentContext*)base, m->arg);
 
                     if (p != 0) {
                         p->ref_value -= 1;
                         if (p->ref_value <= 0) {
                             p->req_bitmap = 0;
-                            WBT_UnregisterBlock(m->w1);
+                            WBT_UnregisterBlock(m->arg);
                             wf_si_from_alive_to_busy((WFSParentContext*)base, p);
                             wf_si_notify_busy();
                         }
@@ -1116,9 +1117,9 @@ void wf_si_on_parent_system_callback(void* arg)
             char* base = g_wfs_work_context;
             int key;
 
-            num_items = &cmd->u.prepare_send_data;
-            key = num_items->block_id;
-            int short_val, p94, unk18v;
+            prepare = &cmd->u.prepare_send_data;
+            key = prepare->block_id;
+            int own_packet_size, sent_seq, next_seq;
             int index;
 
             g_wfs_wakeup_card_counter += 1;
@@ -1127,14 +1128,14 @@ void wf_si_on_parent_system_callback(void* arg)
                 g_wfs_wakeup_card_counter = 0;
             }
 
-            num_items->data_ptr = 0;
+            prepare->data_ptr = 0;
             p = wf_si_find_alive_for_id((WFSParentContext*)base, key);
             if (p == 0)
                 break;
 
-            short_val = num_items->own_packet_size;
-            p94 = p->ack_seq;
-            unk18v = num_items->block_seq_no;
+            own_packet_size = prepare->own_packet_size;
+            sent_seq = p->ack_seq;
+            next_seq = prepare->block_seq_no;
 
             if (p->busy_page != WFS_NUM_CACHE_PAGES) {
                 if (!FS_IsBusy(&p->file))
@@ -1142,18 +1143,18 @@ void wf_si_on_parent_system_callback(void* arg)
             }
 
             {
-                int prod = short_val * p94;
-                int cnt2;
+                int sent_pos = own_packet_size * sent_seq;
+                int busy_page;
 
-                p->ack_seq = unk18v;
-                cnt2 = p->busy_page;
+                p->ack_seq = next_seq;
+                busy_page = p->busy_page;
 
                 for (index = 0; index < WFS_NUM_CACHE_PAGES; index++) {
-                    if (index != cnt2) {
-                        int rem = prod - p->page[index];
-                        if (rem >= 0 && rem + short_val <= WFS_PAGE_SIZE) {
-                            num_items->block_seq_no = p94;
-                            num_items->data_ptr = p->cache[index] + rem;
+                    if (index != busy_page) {
+                        int rem = sent_pos - p->page[index];
+                        if (rem >= 0 && rem + own_packet_size <= WFS_PAGE_SIZE) {
+                            prepare->block_seq_no = sent_seq;
+                            prepare->data_ptr = p->cache[index] + rem;
                             g_wfs_wakeup_card_counter = 0;
                             break;
                         }
@@ -1166,12 +1167,12 @@ void wf_si_on_parent_system_callback(void* arg)
 
             {
                 int inner;
-                int prod2 = short_val * unk18v;
+                int next_pos = own_packet_size * next_seq;
 
                 for (inner = 0; inner < WFS_NUM_CACHE_PAGES; inner++) {
-                    int rem = prod2 - p->page[inner];
+                    int rem = next_pos - p->page[inner];
 
-                    if (rem >= 0 && rem + short_val <= WFS_PAGE_SIZE)
+                    if (rem >= 0 && rem + own_packet_size <= WFS_PAGE_SIZE)
                         break;
                 }
 
@@ -1190,7 +1191,7 @@ void wf_si_on_parent_system_callback(void* arg)
 
                     p->last_page = nxt;
                     p->busy_page = nxt;
-                    masked = prod2 & -WFS_PAGE_ALIGN;
+                    masked = next_pos & -WFS_PAGE_ALIGN;
                     p->page[nxt] = masked;
                     FS_SeekFile(&p->file, masked, FS_SEEK_SET);
                     FS_ReadFileAsync(&p->file, p->cache[nxt], WFS_PAGE_SIZE);
@@ -2871,21 +2872,21 @@ void link_step_download_play_parent(void)
             Memory::deallocate(g_mb_work_buffer);
             Memory::deallocate(g_mb_segment_buffer);
             if (g_download_play_stop_request != 0) {
-                u8* p9d = g_download_play_child_accepted_from_aid1;
+                u8* accepted = g_download_play_child_accepted_from_aid1;
                 MBUserInfo* profile = &g_download_play_profiles[1];
-                u16(*pbe)[3] = g_download_play_mac_addresses_from_aid1;
+                u16(*mac_address)[3] = g_download_play_mac_addresses_from_aid1;
                 int start_len;
                 g_download_play_stop_request = 0;
                 g_link_posted_player_count = 0;
                 start_len = 1;
                 do {
-                    *p9d = 0;
+                    *accepted = 0;
                     MI_CpuClear8(profile, LINK_PROFILE_SIZE);
-                    MI_CpuClear8(pbe, LINK_MAC_SIZE);
+                    MI_CpuClear8(mac_address, LINK_MAC_SIZE);
                     start_len += 1;
-                    p9d += 1;
+                    accepted += 1;
                     profile++;
-                    pbe += 1;
+                    mac_address += 1;
                 } while (start_len < LINK_MAX_PLAYERS);
             }
             break;

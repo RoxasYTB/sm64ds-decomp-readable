@@ -74,7 +74,7 @@ extern ResourceSpec s_block_s_resources;
 namespace ParticleFx {
 void running_sliding_dust_at(s32, s32, s32);
 }
-int surface_info_test_flag0_x20(int* p);
+int clps_is_water(int* p);
 #include "engine/collision/terrain_event.h"
 #include "audio/sound_ids.h"
 
@@ -157,9 +157,9 @@ void daObjBlockS_c::update_in_mouth()
     }
 
     {
-        unsigned int flags2 = m_flags;
+        unsigned int actor_flags = m_flags;
         int t4;
-        t4 = flags2 & ACTOR_FLAG_YOSHI_MOUTH_A;
+        t4 = actor_flags & ACTOR_FLAG_YOSHI_MOUTH_A;
         t4 = t4 != 0;
         if (t4 == 0) {
             if (m_eating_player != 0) {
@@ -326,7 +326,7 @@ void daObjBlockS_c::enter_thrown()
     p = m_holding_player;
     idx = 0;
     if (p != 0) {
-        idx = p->param1;
+        idx = p->create_param;
         if (idx > OBJ_BLOCK_S_THROW_TABLE_LAST)
             idx = OBJ_BLOCK_S_THROW_TABLE_LAST;
     }
@@ -347,7 +347,7 @@ void daObjBlockS_c::update_carried()
 
     d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
     if (m_with_mesh_clsn.is_on_ground() != 0) {
-        if (surface_info_test_flag0_x20((int*)&m_with_mesh_clsn.get_floor_result()->surface) != 0) {
+        if (clps_is_water((int*)&m_with_mesh_clsn.get_floor_result()->surface) != 0) {
             daPly_c* p = m_holding_player;
             if (p != 0) {
                 p->drop_actor();
@@ -443,7 +443,7 @@ void daObjBlockS_c::call_state_update()
 int daObjBlockS_c::is_on_water_floor()
 {
     if (m_with_mesh_clsn.is_on_ground()) {
-        if (surface_info_test_flag0_x20((int*)&m_with_mesh_clsn.get_floor_result()->surface))
+        if (clps_is_water((int*)&m_with_mesh_clsn.get_floor_result()->surface))
             return 1;
     }
     return 0;
@@ -833,7 +833,7 @@ void daObjBlockS_c::update_model_matrix()
                 if ((unsigned int)(body->curr_frame << 4) >> 0x10 < OBJ_BLOCK_S_CARRY_FRAME)
                     r5 = 1;
             }
-            if (m_holding_player->param1 == PLAYER_CHAR_WARIO) {
+            if (m_holding_player->create_param == PLAYER_CHAR_WARIO) {
                 r5 = (r5 + OBJ_BLOCK_S_CARRY_WARIO_ROWS) & OBJ_BLOCK_S_CARRY_INDEX_MASK;
             }
             approach_asymptotic_min_step(

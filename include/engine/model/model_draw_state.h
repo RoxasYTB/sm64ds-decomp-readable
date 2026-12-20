@@ -3,18 +3,18 @@
 
 #include "base_types.h"
 
-struct Desc;
-struct ElemA;
-struct ElemB;
+struct BmdFileView;
+struct LiveMaterial;
+struct LiveJoint;
 
 struct LiveModel {
-    Desc* f0;
-    ElemA* f4;
-    ElemB* f8;
-    ElemA* fc;
-    int f10;
+    BmdFileView* model_file;
+    LiveMaterial* materials;
+    LiveJoint* bones;
+    LiveMaterial* transforms;
+    int blend_transforms;
 
-    void build_from_bmd(Desc* h, ElemA* arr);
+    void build_from_bmd(BmdFileView* file, LiveMaterial* buffer);
 };
 
 #endif

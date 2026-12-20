@@ -59,7 +59,7 @@ void dBgW_KcMbg::set_file(KCLFile* file, const Mat4x3& matrix, fx32 scale, s16 a
     filter_by_move_dir = false;
 }
 
-void dBgW_KcMbg::virtual08()
+void dBgW_KcMbg::unused_hook()
 { }
 
 void dBgW_KcMbg::transform(const Mat4x3& matrix, s16 angle)

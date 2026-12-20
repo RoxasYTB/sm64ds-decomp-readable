@@ -141,7 +141,7 @@ extern SharedFileRef* const s_nknk_shell_model_files[2];
 extern ModelFileRef g_shell_green_model_file;
 extern ModelFileRef g_shell_red_model_file;
 
-int surface_info_test_flag0_x20(int* p);
+int clps_is_water(int* p);
 
 daNknk_c* da_nknk_c_class_init_nokonoko()
 {
@@ -195,7 +195,7 @@ int daNknk_c::init_resources()
     BMDFile* f;
     unsigned int is_special;
 
-    kind = param1 & 1;
+    kind = create_param & 1;
     m_model_index = kind;
 
     for (i = 0; i < NKNK_NUM_ANIM_FILES; i++)
@@ -1146,7 +1146,7 @@ void daNknk_c::kill_on_water_floor()
     if (!m_with_mesh_clsn.is_on_ground())
         return;
     dBgPi* floor = m_with_mesh_clsn.get_floor_result();
-    if (!surface_info_test_flag0_x20((int*)&floor->surface))
+    if (!clps_is_water((int*)&floor->surface))
         return;
     spawn_coin();
     kill_and_track_in_death_table();

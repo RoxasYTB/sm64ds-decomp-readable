@@ -239,7 +239,7 @@ s32 dScMgJump_c::init_resources()
     if (jump3_d_init_pool(m_players, JUMP_MAX_LIVES) == 0)
         return 0;
 
-    if (param1 & 1) {
+    if (create_param & 1) {
         s_jump_back_file = &g_jump_back02_model_file;
     } else {
         s_jump_back_file = &g_jump_back01_model_file;

@@ -150,6 +150,7 @@ def table(found):
         if cls in ("pad", "short"):
             if name not in read_pads:
                 continue
+            files = {f: files[f] for f in read_pads[name]}
             cls = "offset"
         rows[name] = {"class": cls, "uses": sum(files.values()), "files": dict(files)}
     return rows

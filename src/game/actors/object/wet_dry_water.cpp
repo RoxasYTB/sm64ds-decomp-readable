@@ -49,7 +49,7 @@ int daObjWc_Mizu_c::init_resources()
     dExtAnmTexSRT_c::prepare(*(BMDFile*)da_obj_wc_obj07_c_model_file.file_ptr, s_obj_wc_mizu_tex_anim);
     m_texture_transformer.set_file(s_obj_wc_mizu_tex_anim, ANIM_LOOP, FX32_ONE, 0);
 
-    m_use_spawn_pos_y = (u8)(param1 & 1);
+    m_use_spawn_pos_y = (u8)(create_param & 1);
     if (m_use_spawn_pos_y == 0) {
         unsigned int idx = g_level_entry_band;
         if (idx >= OBJ_WC_MIZU_LEVEL_COUNT)

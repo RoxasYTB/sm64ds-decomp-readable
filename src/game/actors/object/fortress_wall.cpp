@@ -107,7 +107,7 @@ int daObjBk_Kabe_c::init_resources()
     int is_breakable = actor_id_value == BREAKABLE_ACTOR;
     if (is_breakable) {
         m_variant = 0;
-        mStarId = param1;
+        mStarId = create_param;
         if (mStarId == STAR_ID_NONE)
             mStarId = 0;
     } else {

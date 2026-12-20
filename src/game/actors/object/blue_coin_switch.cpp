@@ -72,7 +72,7 @@ int daObjBC_Switch_c::init_resources()
     bmd = dExtSimpleModel_c::load_file(da_obj_bc_switch_c_model_file);
     m_model.set_file((BMDFile*)bmd, 1, -1);
 
-    m_event_bit = param1 & OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK;
+    m_event_bit = create_param & OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK;
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
 
@@ -86,7 +86,7 @@ int daObjBC_Switch_c::init_resources()
     m_pressed = 0;
 
     m_stop_pos_y = m_pos.y - FX32_CONST(100);
-    m_coin_timer_seed = (param1 >> OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT)
+    m_coin_timer_seed = (create_param >> OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT)
             & OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK;
     m_home_area_id = m_area_id;
 

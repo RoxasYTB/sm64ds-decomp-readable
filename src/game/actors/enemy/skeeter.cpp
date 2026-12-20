@@ -72,7 +72,7 @@ extern "C" u16 dec_if_above0_short(u16* p);
 extern "C" int random_int_internal(int* seed);
 void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
-int surface_info_test_flag0_x20(int* p);
+int clps_is_water(int* p);
 extern "C" int d_bg_ch_actr_is_on_ceiling(dBgCh_Actr* clsn);
 
 extern int g_level_min_y;
@@ -760,7 +760,7 @@ int daMenbo_c::init_resources()
         ground.set_obj_and_pos(pos, this);
         m_floor_y = g_level_min_y;
         if (ground.detect_clsn() != 0) {
-            if (surface_info_test_flag0_x20((int*)&ground.surface) != 0) {
+            if (clps_is_water((int*)&ground.surface) != 0) {
                 m_on_water = 1;
                 m_surface_y = ground.clsn_y;
             } else {

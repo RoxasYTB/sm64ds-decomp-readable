@@ -738,7 +738,7 @@ int da1up_c::init_resources()
     BMDFile* f;
     int is_one_up, is_mega;
 
-    m_mushroom_type = param1 & ONEUP_PARAM_MASK;
+    m_mushroom_type = create_param & ONEUP_PARAM_MASK;
 
     is_one_up = (actor_id_value == ACTOR_ONEUPKINOKO);
     if (is_one_up) {
@@ -792,7 +792,7 @@ int da1up_c::init_resources()
         m_shown = 0;
     }
     m_blink_on = 1;
-    m_unlock_count = (param1 >> ONEUP_UNLOCK_SHIFT) & ONEUP_PARAM_MASK;
+    m_unlock_count = (create_param >> ONEUP_UNLOCK_SHIFT) & ONEUP_PARAM_MASK;
     m_spawn_pos.x = m_pos.x;
     m_spawn_pos.y = m_pos.y;
     m_spawn_pos.z = m_pos.z;

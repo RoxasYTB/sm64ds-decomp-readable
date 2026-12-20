@@ -195,7 +195,7 @@ u8 dsmt_menu_callback(s32 command)
         s32 save_slot;
         for (save_slot = 0; save_slot < NUM_SAVE_FILES; save_slot++) {
             SaveFileData* file_buffer = dsmt_get_file_buffer(save_slot);
-            if ((file_buffer->flags1 & FILE_FLAGS1_SAVED) == 0)
+            if ((file_buffer->file_flags & FILE_FLAG_SAVED) == 0)
                 SaveImage::erase_save_file(save_slot, (char*)file_buffer);
         }
     } else if (command == DSMT_CMD_SAVE_MINIGAMES) {
@@ -320,7 +320,7 @@ void dsmt_update_boot_args(u32 save_slot)
     }
 
     g_dsmt_boot_args.backlight_on = g_backlight_enabled;
-    g_dsmt_boot_args_file_used[save_slot] = (g_save_block.file.flags1 & FILE_FLAGS1_SAVED) != 0;
+    g_dsmt_boot_args_file_used[save_slot] = (g_save_block.file.file_flags & FILE_FLAG_SAVED) != 0;
 
     highest_unlocked_plus_one = DSMT_NUM_CHARACTERS;
     character = DSMT_NUM_CHARACTERS - 1;

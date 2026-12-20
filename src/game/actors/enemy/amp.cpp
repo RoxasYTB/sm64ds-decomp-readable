@@ -122,7 +122,7 @@ int daBrq_c::init_resources()
     if (!m_shadow_model.init_cylinder())
         return 0;
 
-    if ((unsigned char)((param1 >> 1) & 1)) {
+    if ((unsigned char)((create_param >> 1) & 1)) {
         set_ranges(0, FX32_CONST(525), FX32_CONST(4096), FX32_CONST(2600));
     } else {
         set_ranges(0, FX32_CONST(705), FX32_CONST(4096), FX32_CONST(2600));
@@ -250,7 +250,7 @@ s32 daBrq_c::update_active_state()
 {
     approach_linear(m_turn_speed, BRQ_TURN_TARGET, BRQ_TURN_STEP);
 
-    if ((u8)(param1 & 1)) {
+    if ((u8)(create_param & 1)) {
         m_prev_angle.y = m_prev_angle.y + m_turn_speed;
     } else {
         m_prev_angle.y = m_prev_angle.y - m_turn_speed;
@@ -258,7 +258,7 @@ s32 daBrq_c::update_active_state()
 
     m_orbit_angle = m_orbit_angle + DEG(14.0625);
 
-    int orbit_radius = (u8)(param1 >> 1 & 1) ? FX32_CONST(180.0) : FX32_CONST(360.0);
+    int orbit_radius = (u8)(create_param >> 1 & 1) ? FX32_CONST(180.0) : FX32_CONST(360.0);
 
     m_orbit_center = m_pos;
 

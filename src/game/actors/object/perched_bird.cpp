@@ -125,7 +125,7 @@ void daSBird_c::state_launch_flock()
             copy.z = diff.z;
             if (vec3_horz_len(&copy) > FX32_CONST(2000))
                 return;
-            int n = param1 & S_BIRD_N_PARAM_MASK;
+            int n = create_param & S_BIRD_N_PARAM_MASK;
             if (n > 1) {
                 for (int i = 0; i < n - 1; i++) {
                     daSBird_c* follower = (daSBird_c*)dActor_c::spawn(
@@ -184,7 +184,7 @@ void daSBird_c::state_wait_for_player()
 void daSBird_c::state_spawn_flock()
 {
     if (m_is_leader) {
-        int n = param1 & S_BIRD_N_PARAM_MASK;
+        int n = create_param & S_BIRD_N_PARAM_MASK;
         if (n > 1) {
             Vector316 rot = m_prev_angle;
             for (int i = 0; i < n - 1; i++) {

@@ -142,7 +142,7 @@ ModelParts* get_common_model_components(BMDFile* file)
             e->components = 0;
             return 0;
         }
-        ((LiveModel*)e->components)->build_from_bmd((Desc*)file, (ElemA*)b);
+        ((LiveModel*)e->components)->build_from_bmd((BmdFileView*)file, (LiveMaterial*)b);
     }
     return e->components;
 }
@@ -193,7 +193,7 @@ int dExtSimpleModel_c::do_set_file(char* file_, int a, int b)
     buffer = transforms_buf;
     if (buffer == 0)
         return 0;
-    ((LiveModel*)&data)->build_from_bmd((Desc*)file, (ElemA*)buffer);
+    ((LiveModel*)&data)->build_from_bmd((BmdFileView*)file, (LiveMaterial*)buffer);
     data.update_verts_using_bones();
     if (a != 0)
         set_material_flags(EXTMODEL_MATFLAG_FOG);
@@ -203,7 +203,7 @@ int dExtSimpleModel_c::do_set_file(char* file_, int a, int b)
     return 1;
 }
 
-void dExtSimpleModel_c::virtual10(Mat4x3& mat)
+void dExtSimpleModel_c::pose_from_root(Mat4x3& mat)
 {
     *data.transforms = mat;
     data.compose_bone_tree(data.model_file->bones);
@@ -311,11 +311,11 @@ void dExtAnmModel_c::update_verts()
     data.update_verts_using_bones();
 }
 
-void dExtAnmModel_c::virtual10(Mat4x3& mat)
+void dExtAnmModel_c::pose_from_root(Mat4x3& mat)
 {
     s32 frame = curr_frame;
     data.update_bones(file, (u32)(frame << 4) >> 16);
-    dExtSimpleModel_c::virtual10(mat);
+    dExtSimpleModel_c::pose_from_root(mat);
 }
 
 void dExtAnmModel_c::render(const VecFx32* scale)
@@ -324,9 +324,9 @@ void dExtAnmModel_c::render(const VecFx32* scale)
     dExtSimpleModel_c::render(scale);
 }
 
-void dExtAnmModel_c::virtual18(u32 mat, const FxVec3* scale)
+void dExtAnmModel_c::render_from_root(u32 mat, const FxVec3* scale)
 {
-    virtual10(*(Mat4x3*)mat);
+    pose_from_root(*(Mat4x3*)mat);
     dExtSimpleModel_c::render(scale);
 }
 
@@ -397,14 +397,14 @@ void dExtBlendAnmModel_c::update_verts()
     }
 }
 
-void dExtBlendAnmModel_c::virtual10(Mat4x3& mat)
+void dExtBlendAnmModel_c::pose_from_root(Mat4x3& mat)
 {
     s32 frame = curr_frame;
     data.update_bones(file, (u32)(frame << 4) >> 16);
     if (blend_weight < FX32_ONE) {
         data.blend_bones(blend_weight);
     } else {
-        dExtSimpleModel_c::virtual10(mat);
+        dExtSimpleModel_c::pose_from_root(mat);
     }
 }
 
@@ -414,9 +414,9 @@ void dExtBlendAnmModel_c::render(const VecFx32* scale)
     dExtSimpleModel_c::render(scale);
 }
 
-void dExtBlendAnmModel_c::virtual18(u32 mat, const FxVec3* scale)
+void dExtBlendAnmModel_c::render_from_root(u32 mat, const FxVec3* scale)
 {
-    virtual10(*(Mat4x3*)mat);
+    pose_from_root(*(Mat4x3*)mat);
     dExtSimpleModel_c::render(scale);
 }
 

@@ -449,7 +449,7 @@ int daBombking_c::tick_knockback()
                 if (pl->start_talk(*this, 1) != 0) {
                     msg = 0;
                     if (g_current_star_id == 1) {
-                        msg += (short)(pl->param1 + BK_MSG_HIT_BASE);
+                        msg += (short)(pl->create_param + BK_MSG_HIT_BASE);
                     } else {
                         msg = BK_MSG_HIT;
                     }
@@ -803,7 +803,7 @@ int daBombking_c::tick_thrown()
                     short msg = 0;
                     Audio::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
                     if (g_current_star_id == 1) {
-                        msg += (short)(other->param1 + BK_MSG_HIT_BASE);
+                        msg += (short)(other->create_param + BK_MSG_HIT_BASE);
                     } else {
                         msg = BK_MSG_HIT;
                     }
@@ -866,7 +866,7 @@ int daBombking_c::tick_held_by_player()
         this->md_cc_ac_pos_c.flags &= ~DCC_CHAR_MOVEMENT;
         king_bob_omb_set_state(&s_thrown_state);
         daPly_c* p = this->m_held_actor;
-        if (p != 0 && p->param1 == PLAYER_CHAR_WARIO) {
+        if (p != 0 && p->create_param == PLAYER_CHAR_WARIO) {
             this->m_speed.y = FX32_CONST(50);
             this->m_horz_speed = FX32_CONST(30);
         }
@@ -954,7 +954,7 @@ int daBombking_c::tick_throw_bomb()
     if ((&this->m_blend_anm_model)->finished() != 0) {
         player = this->closest_player();
         if (player != 0) {
-            if (player->param1 != PLAYER_CHAR_YOSHI) {
+            if (player->create_param != PLAYER_CHAR_YOSHI) {
                 this->m_throw_cooldown = BK_THROW_COOLDOWN_FRAMES;
             }
         }
@@ -1221,7 +1221,8 @@ int daBombking_c::tick_inactive()
 
                 if (this->m_talking_player->start_talk(*this, 1)) {
                     DialogMessage::prepare_talk();
-                    b = (g_current_star_id != 1) ? BK_MSG_INTRO : (short)(player->param1 + BK_MSG_INTRO_BASE);
+                    b = (g_current_star_id != 1) ? BK_MSG_INTRO
+                                                 : (short)(player->create_param + BK_MSG_INTRO_BASE);
                     if (player->show_message(*this, b, &v, 0, 0)) {
                         play_bank3_sound_at_position(NCS_SE_SCT_BMK_MESSAGE, &this->m_cam_space_pos);
                         this->m_intro_talked = 1;
@@ -1354,7 +1355,7 @@ void daBombking_c::attach_held_player()
     int idx = 0;
     if (player == 0)
         return;
-    if (player->param1 == PLAYER_CHAR_WARIO)
+    if (player->create_param == PLAYER_CHAR_WARIO)
         idx = 1;
     Mat4x3* res = this->update_carry(*player, s_held_player_carry_offsets[idx]);
     this->m_blend_anm_model.mat4x3 = *res;
@@ -1519,7 +1520,7 @@ int daBombking_c::init_resources()
     m_with_mesh_clsn.set_water_track_flag();
     m_anim_speed = 1;
     m_health = BK_MAX_HEALTH;
-    mStarID = param1 & BK_STAR_ID_MASK;
+    mStarID = create_param & BK_STAR_ID_MASK;
     m_star_tracked = track_star(mStarID, BK_STAR_MARKER_TYPE);
     for (i = 0; i < BK_NUM_BOMB_SLOTS; i++) {
         m_spawned_id[i] = 0;

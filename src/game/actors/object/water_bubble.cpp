@@ -19,7 +19,7 @@ enum DaObjAbukuCActorId {
     ACTOR_PLAYER = 191,
 };
 
-int surface_info_test_flag0_x20(int* p);
+int clps_is_water(int* p);
 
 daObjAbuku_c* da_obj_abuku_c_class_init()
 {
@@ -80,7 +80,7 @@ int daObjAbuku_c::is_near_water_surface()
     probe.z = z;
     rg.set_obj_and_pos(probe, this);
     if (rg.detect_clsn()) {
-        if (surface_info_test_flag0_x20((int*)&rg.surface)) {
+        if (clps_is_water((int*)&rg.surface)) {
             return 1;
         }
     }

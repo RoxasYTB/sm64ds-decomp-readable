@@ -180,7 +180,7 @@ void daObjIceBlock_c::release_star()
 
     FxVec3 pos;
     FxVec3* star_pos = &star->m_pos;
-    u32 param1 = star->param1;
+    u32 create_param = star->create_param;
     pos.x = star_pos->x;
     pos.y = star_pos->y;
     pos.z = star_pos->z;
@@ -189,7 +189,7 @@ void daObjIceBlock_c::release_star()
 
     m_contained_actor->mark_for_destruction();
 
-    u32 spawn_param = (u8)(param1 & OBJ_ICE_BLOCK_STAR_ID_PARAM_MASK) | OBJ_ICE_BLOCK_STAR_PARAM_FLAG;
+    u32 spawn_param = (u8)(create_param & OBJ_ICE_BLOCK_STAR_ID_PARAM_MASK) | OBJ_ICE_BLOCK_STAR_PARAM_FLAG;
     dActor_c::spawn(STAR_BASE_ACTOR_ID, spawn_param, pos, &rot, m_area_id, -1);
     m_contained_actor = dActor_c::spawn(kStarActorID, spawn_param, pos, &rot, m_area_id, -1);
     m_flags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;

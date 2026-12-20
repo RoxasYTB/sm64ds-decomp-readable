@@ -210,7 +210,7 @@ void daBtfly_c::state5()
 
 void daBtfly_c::state4()
 {
-    int typ = param1 & 0xff;
+    int typ = create_param & 0xff;
     if ((typ & BTFLY_PARAM_KIND_MASK) != 0) {
         m_kind = (u8)(typ >> 6);
     } else {
@@ -338,7 +338,7 @@ void daBtfly_c::state0()
 {
     int n;
     int i;
-    n = (param1 & BTFLY_PARAM_COUNT_MASK) - 1;
+    n = (create_param & BTFLY_PARAM_COUNT_MASK) - 1;
     Vector316 rot = m_prev_angle;
     for (i = 0; i < n; i++) {
         FxVec3 pos;
@@ -450,12 +450,12 @@ int daBtfly_c::init_resources()
     v.z = 0;
     md_cc_ac_pos_c.init(this, v, FX32_CONST(50), FX32_CONST(100), DCC_ENEMY, 0);
 
-    int sub = (u8)(param1 & BTFLY_PARAM_GROUP_MASK);
+    int sub = (u8)(create_param & BTFLY_PARAM_GROUP_MASK);
     if (sub != BTFLY_GROUP_PLAIN && sub != BTFLY_GROUP_BOMB) {
         m_kind = BTFLY_KIND_SWARM;
         m_horz_speed = FX32_CONST(7.5);
         m_state_timer = ((u32)random_int_internal(&g_actor_rng.value) >> 16) % BTFLY_BOB_FRAMES;
-        if ((u32)(u8)(param1 & BTFLY_PARAM_COUNT_MASK) > 1)
+        if ((u32)(u8)(create_param & BTFLY_PARAM_COUNT_MASK) > 1)
             m_state = BTFLY_STATE_SPAWN_SWARM;
         else
             m_state = BTFLY_STATE_WAIT;

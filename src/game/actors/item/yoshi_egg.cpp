@@ -375,7 +375,7 @@ void daYegg_c::seek_homing()
         } else {
             b = ((unk_b0 & da_yegg_flag_flying) != 0);
             if (b != 0) {
-                if (m_with_mesh_clsn.get_result_flag1() != 0) {
+                if (m_with_mesh_clsn.hit_anything() != 0) {
                     handle_wall_hit((int)&m_with_mesh_clsn);
                     this->burst_and_pay_out();
                     return;
@@ -792,7 +792,7 @@ int daYegg_c::find_target(int a1, int best)
         if (matched != 0)
             continue;
         if (is_even_param_variant() != 0) {
-            if (actor->virtual50() == 0)
+            if (actor->is_egg_homing_target() == 0)
                 continue;
         }
         {
@@ -978,7 +978,7 @@ int daYegg_c::init_resources()
     int idx;
     int i;
 
-    m_param_high = (param1 >> 4);
+    m_param_high = (create_param >> 4);
 
     idx = 0;
     if (is_even_param_variant() != 0)
@@ -1005,7 +1005,7 @@ int daYegg_c::init_resources()
     m_spawn_pos.z = m_pos.z;
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
-    m_state = param1 & YEGG_VARIANT_MASK;
+    m_state = create_param & YEGG_VARIANT_MASK;
 
     switch (m_state) {
         case 0:

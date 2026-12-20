@@ -81,7 +81,7 @@ void daLinelift2_c::on_stood_on(dActor_c* rider)
 
 int daLinelift2_c::init_resources()
 {
-    m_variant = param1 >> 8;
+    m_variant = create_param >> 8;
     m_model.set_file(dExtSimpleModel_c::load_file(*g_linelift2_model_files[m_variant]), 1, -1);
 
     m_mesh_collider.set_file(
@@ -96,7 +96,7 @@ int daLinelift2_c::init_resources()
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
     m_mesh_collider.set_stood_on_callback(&on_stood_upon);
 
-    m_path_ptr.from_id(param1 & LINELIFT2_PATH_ID_PARAM_MASK);
+    m_path_ptr.from_id(create_param & LINELIFT2_PATH_ID_PARAM_MASK);
     m_node_count = m_path_ptr.count_points();
     m_node_index = 0;
     m_base_pos.x = m_pos.x;

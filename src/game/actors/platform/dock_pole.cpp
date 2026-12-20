@@ -35,11 +35,11 @@ daObjWlPolelift_c* da_obj_wl_polelift_c_class_init()
 s32 daObjWlPolelift_c::init_resources()
 {
     model.set_file(dExtSimpleModel_c::load_file(g_wl_pole_lift_model_file), 1, -1);
-    if ((g_save_block.file.flags1 & OBJ_WL_POLELIFT_SAVE_FLAGS) == 0)
+    if ((g_save_block.file.file_flags & OBJ_WL_POLELIFT_SAVE_FLAGS) == 0)
         return 0;
 
     shadow.init_cuboid();
-    path.from_id(param1 & OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK);
+    path.from_id(create_param & OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK);
     numNodes = path.count_points();
     move_speed = 1;
 

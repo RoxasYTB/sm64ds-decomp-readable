@@ -50,7 +50,7 @@ extern SharedFileRef* const s_shl_model_files[2] = {
 };
 }
 
-int surface_info_test_flag0_x20(int* si);
+int clps_is_water(int* si);
 
 daShl_c* da_shl_c_class_init()
 {
@@ -64,8 +64,8 @@ s32 daShl_c::on_yoshi_try_eat()
 
 s32 daShl_c::init_resources()
 {
-    m_model_index = param1 & 1;
-    m_variant = (param1 >> 4) & 1;
+    m_model_index = create_param & 1;
+    m_variant = (create_param >> 4) & 1;
     BMDFile* bmd = dExtSimpleModel_c::load_file(*s_shl_model_files[m_model_index]);
     if (m_model.set_file(bmd, 1, 1) == 0)
         return 0;
@@ -399,7 +399,7 @@ void daShl_c::update_ride_trail()
         FxVec3 probe(m_pos.x, m_pos.y + FX32_CONST(50), m_pos.z);
         ground.set_obj_and_pos(probe, this);
         if (ground.detect_clsn()) {
-            if (surface_info_test_flag0_x20((int*)&ground.surface)) {
+            if (clps_is_water((int*)&ground.surface)) {
                 trail.y = ground.clsn_y + FX32_CONST(60);
                 m_ride_trail_particle = 0;
                 m_ride_lava_particle = m_ride_trail_particle;
@@ -469,7 +469,7 @@ void daShl_c::vanish_on_water()
     if (!m_mesh_clsn.is_on_ground())
         return;
     dBgPi* floor = m_mesh_clsn.get_floor_result();
-    if (!surface_info_test_flag0_x20((int*)&floor->surface))
+    if (!clps_is_water((int*)&floor->surface))
         return;
     poof_dust();
     mark_for_destruction();

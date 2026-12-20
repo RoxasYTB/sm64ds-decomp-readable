@@ -732,7 +732,7 @@ int daFPkn_c::init_resources()
         }
     }
 
-    mStarID = (unsigned char)(param1 & PKN_STAR_ID_MASK);
+    mStarID = (unsigned char)(create_param & PKN_STAR_ID_MASK);
     return 1;
 }
 

@@ -60,7 +60,7 @@ s32 daObjWc_Obj05_c::init_resources()
     m_prev_player_on_top = 0;
     m_player_on_top = m_prev_player_on_top;
     m_dwell_timer = 0;
-    if (param1 & CAGE_LIFT_PARAM_PARKED)
+    if (create_param & CAGE_LIFT_PARAM_PARKED)
         m_state = STATE_PARKED;
     else
         m_state = STATE_WAIT_PLAYER;

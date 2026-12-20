@@ -109,7 +109,7 @@ s32 daObjDorifu_c::init_resources(DaObjDorifuResources* resources)
 
     m_active_plank = OBJ_DORIFU_LAST_PLANK;
     m_step_timer = OBJ_DORIFU_INIT_RESOURCES_STEP_TIMER_FRAMES;
-    m_event_bit = param1 & OBJ_DORIFU_EVENT_BIT_PARAM_MASK;
+    m_event_bit = create_param & OBJ_DORIFU_EVENT_BIT_PARAM_MASK;
     matrix4_x3_from_rotation_y(&m_plank_models[0].mat4x3, m_angle.y);
     m_plank_models[0].mat4x3.t.x = m_pos.x >> 3;
     m_plank_models[0].mat4x3.t.y = m_pos.y >> 3;

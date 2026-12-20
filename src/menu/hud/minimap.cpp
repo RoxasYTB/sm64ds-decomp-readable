@@ -270,7 +270,7 @@ void dMap_c::update_level_specific()
             u16 tile;
             int i;
             u16* p;
-            if (!(g_save_block.file.flags1 & 0x204))
+            if (!(g_save_block.file.file_flags & 0x204))
                 return;
             p = (u16*)((char*)G2S_GetBG3CharPtr() - DMAP_WATER_LAND_BACK);
             tile = DMAP_WATER_LAND_TILE;
@@ -285,7 +285,7 @@ void dMap_c::update_level_specific()
             u16 tile;
             int i;
             u16* p;
-            if (!(g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
+            if (!(g_save_block.file.event_flags & FILE_EVENT_BASEMENT_WATER_DRAINED))
                 return;
             p = (u16*)((char*)G2S_GetBG3CharPtr() - DMAP_MAIN_CASTLE_BACK);
             tile = DMAP_MAIN_CASTLE_TILE;
@@ -300,7 +300,7 @@ void dMap_c::update_level_specific()
             u16 tile;
             int i;
             u16* p;
-            if (!(g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
+            if (!(g_save_block.file.event_flags & FILE_EVENT_BASEMENT_WATER_DRAINED))
                 return;
             p = (u16*)((char*)G2S_GetBG3CharPtr() - DMAP_CASTLE_B1_BACK);
             tile = DMAP_CASTLE_B1_TILE;
@@ -374,12 +374,12 @@ int dMap_c::render()
     int j;
     u8 idx = g_local_player_id;
 
-    if ((u8)(flag294 | (flag2c4 | flag20c)) == 0 || !(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)
+    if ((u8)(flag294 | (flag2c4 | flag20c)) == 0 || !(g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE)
         || (flag20c != 0 && g_level_clear_step < DMAP_LEVEL_CLEAR_STEP_MENU)) {
         daPly_c* player = g_players[idx];
         if (IsVsMode()) {
             g_oam::render_sub(
-                    g_oam::g_mm_vs_player_icons[player->param1 + idx * 4],
+                    g_oam::g_mm_vs_player_icons[player->create_param + idx * 4],
                     this->m_player_icon_x[idx],
                     this->m_player_icon_y[idx],
                     -1,
@@ -413,7 +413,7 @@ int dMap_c::render()
                             if (ICON_X_VISIBLE(x)) {
                                 if (g_current_minimap_id == this->m_player_map_i_ds[i]) {
                                     g_oam::render_sub(
-                                            g_oam::g_mm_vs_player_icons_s[j + g_players[i]->param1],
+                                            g_oam::g_mm_vs_player_icons_s[j + g_players[i]->create_param],
                                             x,
                                             y,
                                             -1,
@@ -434,7 +434,7 @@ int dMap_c::render()
                     if (player->has_no_cap() != 0)
                         icon = player->m_character * DMAP_ICONS_PER_CHARACTER + DMAP_ICON_NO_CAP;
                     else
-                        icon = player->param1 + player->m_character * DMAP_ICONS_PER_CHARACTER;
+                        icon = player->create_param + player->m_character * DMAP_ICONS_PER_CHARACTER;
                     g_oam::render_sub(
                             g_oam::g_mm_player_icons[icon],
                             this->m_player_icon_x[idx],
@@ -443,7 +443,7 @@ int dMap_c::render()
                             DMAP_ICON_PRIORITY
                     );
                 }
-                if (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) {
+                if (g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) {
                     u8 s = this->m_arrow_type;
                     if (s != 0) {
                         u16 ang;
@@ -549,8 +549,8 @@ int dMap_c::render()
             }
         }
 
-        if (!(g_save_block.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN)
-            && (g_save_block.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)) {
+        if (!(g_save_block.file.file_flags & FILE_FLAG_RABBIT_7_KEY_TAKEN)
+            && (g_save_block.file.event_flags & FILE_EVENT_LAKITU_TALK_DONE)) {
             this->m_star_key_blink_timer += 1;
             if (this->m_star_key_blink_timer >= DMAP_STAR_KEY_BLINK_FRAMES)
                 this->m_star_key_blink_timer = 0;
@@ -643,7 +643,7 @@ s32 dMap_c::behavior()
                         GX_BG_CHARBASE_0x00000
                 );
         } else {
-            if (IsVsMode() || (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
+            if (IsVsMode() || (g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE)) {
                 g_sub_screen_layers &= ~DISPLAY_LAYER_BG2;
                 if (!(u8)flags_or) {
                     GXS_SetVisiblePlane(g_sub_screen_layers);
@@ -653,7 +653,7 @@ s32 dMap_c::behavior()
             }
         }
     } else {
-        if ((g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) || g_transition_fader != 0)
+        if ((g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) || g_transition_fader != 0)
             g_sub_screen_layers &= ~DISPLAY_LAYER_BG2;
     }
 
@@ -664,7 +664,7 @@ s32 dMap_c::behavior()
             || sublevel_to_level(g_current_sublevel) == COURSE_TERESA_HOUSE
             || (sublevel_to_level(g_current_sublevel) == COURSE_EX_LUIGI
                 && g_current_sublevel == SUBLEVEL_EX_L_MAP)
-            || (is_game_mode(0) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0
+            || (is_game_mode(0) && (g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) == 0
                 && this->m_in_intro_cutscene == 0)) {
             this->m_angle = 0;
         } else if (this->m_in_intro_cutscene != 0) {
@@ -826,8 +826,8 @@ s32 dMap_c::behavior()
             }
         }
 
-        if (!(g_save_block.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN)
-            && (g_save_block.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)) {
+        if (!(g_save_block.file.file_flags & FILE_FLAG_RABBIT_7_KEY_TAKEN)
+            && (g_save_block.file.event_flags & FILE_EVENT_LAKITU_TALK_DONE)) {
             dActor_c* o = g_castle_key_rabbit;
             if (o == 0) {
                 this->m_star_key_map_id = -1;
@@ -1019,7 +1019,7 @@ int dMap_c::init_resources()
 
     m_target_inv_scale = get_minimap_scale(g_current_minimap_id);
 
-    if (is_game_mode(0) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0
+    if (is_game_mode(0) && (g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) == 0
         && !is_kuppa_script_running()) {
         m_inv_scale = m_target_inv_scale << 1;
         m_angle = 0;

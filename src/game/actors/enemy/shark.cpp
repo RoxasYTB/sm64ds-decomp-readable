@@ -211,7 +211,7 @@ int daShark_c::init_resources()
 {
     m_anm_model.set_file(dExtSimpleModel_c::load_file(g_hojiro_model_file), 1, -1);
     dExtFrameCtrl_c::load_file(g_hojiro_swim_animation_file);
-    mPathID = param1 & SHARK_PATH_ID_PARAM_MASK;
+    mPathID = create_param & SHARK_PATH_ID_PARAM_MASK;
     if (mPathID < 0)
         mPathID = 0;
     {

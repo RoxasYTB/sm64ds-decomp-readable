@@ -3,7 +3,7 @@
 #define PA_EMITTERS_PER_LEVEL   0x40
 #define PA_NUM_BUCKETS          16
 #define PA_BUCKET_MASK          0xf
-#define PA_SYSTEM_FLAG_4000     0x4000
+#define PA_SYSTEM_SELF_DESTRUCT     0x4000
 #define PA_FIXED_POLYGON_ID     5
 
 bool dPa_c::level_c::LevelEmitter::entry(
@@ -11,7 +11,7 @@ bool dPa_c::level_c::LevelEmitter::entry(
 )
 {
     ParticleFx::EffectSystemDef::PoolData& data = *g_particle_control->m_manager->m_definitions[name_id].data;
-    data.flags &= ~PA_SYSTEM_FLAG_4000;
+    data.flags &= ~PA_SYSTEM_SELF_DESTRUCT;
     m_emitter = g_particle_control->m_manager->add_system(name_id, position);
     if (m_emitter == 0)
         return false;

@@ -62,10 +62,10 @@ extern daPicGate_c::MachineState s_states[];
 
 void daPicGate_c::update_continuous_ripple()
 {
-    if ((u8)((this->param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == PIC_SLIDE
-        && !(g_save_block.file.flags2 & OPENED) && is_star_collected_in_level(GATE_LEVEL, GATE_STAR)) {
+    if ((u8)((this->create_param >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == PIC_SLIDE
+        && !(g_save_block.file.event_flags & OPENED) && is_star_collected_in_level(GATE_LEVEL, GATE_STAR)) {
         if (approach_linear(this->m_pos.x, this->m_closed_pos_x + SLIDE, SLIDE_STEP))
-            g_save_block.file.flags2 |= OPENED;
+            g_save_block.file.event_flags |= OPENED;
         this->build_gate_matrix();
     }
     this->hit_test();
@@ -93,21 +93,23 @@ void daPicGate_c::init_continuous_ripple()
             v->pos.z = 0;
             v->normal = FLAT_NORMAL;
             if (col == this->m_cols - 2)
-                x = ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL;
+                x = ((u8)(this->create_param & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL;
             else
-                x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL / (this->m_cols - 1);
+                x += ((u8)(this->create_param & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL / (this->m_cols - 1);
         }
         x = 0;
         if (row == this->m_rows - 2)
-            y = ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * CELL;
+            y = ((u8)((this->create_param >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1)
+                    * CELL;
         else
-            y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * CELL
-                    / (this->m_rows - 1);
+            y += ((u8)((this->create_param >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1)
+                    * CELL / (this->m_rows - 1);
     }
     this->place_corners();
     {
-        int width = ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL;
-        int height = ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1)
+        int width = ((u8)(this->create_param & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL;
+        int height
+                = ((u8)((this->create_param >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1)
                 * CELL;
         this->begin_wave(width / 2, height / 2, 0);
     }
@@ -193,16 +195,18 @@ void daPicGate_c::init_proximity_ripple()
             int t = TEX_SPAN - dv * row;
             v->tex_coord = GX_ST(s, t);
             if (col == this->m_cols - 2)
-                x = (u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * CELL + CELL;
+                x = (u8)(this->create_param & PIC_GATE_PARAM_WIDTH_MASK) * CELL + CELL;
             else
-                x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * CELL + CELL) / (this->m_cols - 1);
+                x += ((u8)(this->create_param & PIC_GATE_PARAM_WIDTH_MASK) * CELL + CELL)
+                        / (this->m_cols - 1);
         }
         x = 0;
         if (row == this->m_rows - 2)
-            y = (u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * CELL
+            y = (u8)((this->create_param >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * CELL
                     + CELL;
         else
-            y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * CELL
+            y += ((u8)((this->create_param >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK)
+                          * CELL
                   + CELL)
                     / (this->m_rows - 1);
     }
@@ -232,14 +236,15 @@ s32 daPicGate_c::behavior()
 
 s32 daPicGate_c::init_resources()
 {
-    unsigned int state = (unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK);
+    unsigned int state
+            = (unsigned char)((create_param >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK);
 
     if (state >= PIC_GATE_STATE_FIRST_FLAT) {
         m_rows = PIC_GATE_FLAT_GRID_DIM;
         m_cols = m_rows;
         m_num_cells = (u16)(m_cols * m_rows);
     } else {
-        unsigned int size = (unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1;
+        unsigned int size = (unsigned char)(create_param & PIC_GATE_PARAM_WIDTH_MASK) + 1;
         switch (size) {
             case 0:
             case 1:
@@ -286,27 +291,31 @@ s32 daPicGate_c::init_resources()
     }
 
     m_cells = (PaintingVertex*)::operator new[]((unsigned)m_num_cells * sizeof(PaintingVertex));
-    m_tex_record = (s32
-    )this->load_texture((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK));
+    m_tex_record = (s32)this->load_texture((unsigned char)((create_param >> PIC_GATE_PARAM_KIND_SHIFT)
+                                                           & PIC_GATE_PARAM_KIND_MASK));
     m_wave_params = &s_default_wave;
-    m_state = &s_states[(unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK)];
+    m_state = &s_states[(unsigned char)((create_param >> PIC_GATE_PARAM_STATE_SHIFT)
+                                        & PIC_GATE_PARAM_STATE_MASK)];
     (this->*m_state->m_init_slot)();
 
     {
-        int width = ((unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL;
+        int width = ((unsigned char)(create_param & PIC_GATE_PARAM_WIDTH_MASK) + 1) * CELL;
         int height
-                = ((unsigned char)((param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1)
+                = ((unsigned char)((create_param >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK)
+                   + 1)
                 * CELL;
         set_ranges(height / 2, width / 2 + RANGE_PAD, FAR, FAR);
     }
-    if ((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == PIC_UNCLIPPED) {
-        if ((unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK) == 1)
+    if ((unsigned char)((create_param >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK)
+        == PIC_UNCLIPPED) {
+        if ((unsigned char)((create_param >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK) == 1)
             m_flags &= ~CLIP_ENABLE;
     }
-    if ((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == PIC_SLIDE) {
-        if ((unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK) == 1) {
+    if ((unsigned char)((create_param >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK)
+        == PIC_SLIDE) {
+        if ((unsigned char)((create_param >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK) == 1) {
             m_closed_pos_x = m_pos.x;
-            if (g_save_block.file.flags2 & OPENED)
+            if (g_save_block.file.event_flags & OPENED)
                 m_pos.x += SLIDE;
         }
     }

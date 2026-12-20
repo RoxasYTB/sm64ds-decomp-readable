@@ -406,7 +406,7 @@ static inline int is_game_mode(int mode)
 
 static inline int intro_allowed()
 {
-    return is_game_mode(GAME_MODE_ADVENTURE) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0;
+    return is_game_mode(GAME_MODE_ADVENTURE) && (g_save_block.file.event_flags & FILE_EVENT_INTRO_DONE) == 0;
 }
 
 void load_simple_objects(LVLOverlay::CourseObjectSubList& table, s8 areaID, u32 param)
@@ -645,7 +645,7 @@ void dScStage_c::load_clsn_and_objects(LVLOverlay& overlay, u32 entrance_index, 
         KCLFile* collision_file = static_cast<KCLFile*>(load_file(overlay.kcl_file_id));
         dBgW_Kc::update_file_offsets(*collision_file);
         mesh_collider.set_file(collision_file, *overlay.clps);
-        set_level_height_bounds(mesh_collider.get_octree_origin_y(), mesh_collider.get_unk_octree_y());
+        set_level_height_bounds(mesh_collider.get_octree_origin_y(), mesh_collider.get_octree_top_y());
         mesh_collider.enable_for(0);
     }
 

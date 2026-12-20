@@ -165,7 +165,7 @@ void daObjRotateUpdownLift_c::reset_to_home()
     m_pos.x = m_base_pos.x;
     m_pos.y = m_base_pos.y;
     m_pos.z = m_base_pos.z;
-    m_waypoint_index = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
+    m_waypoint_index = (create_param & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
     MTX_MultVec43(&s_updown_paths[m_variant].node[m_waypoint_index], &g_scratch_mtx, &offset);
     vec3_add(&pos, &m_base_pos, &offset);
@@ -261,7 +261,7 @@ void daObjRotateUpdownLift_c::write_model_matrix()
 
 int daObjRotateUpdownLift_c::cleanup_resources()
 {
-    if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM)
+    if (create_param == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM)
         return 1;
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
@@ -274,7 +274,7 @@ int daObjRotateUpdownLift_c::render()
 {
     if (m_is_dead)
         return 1;
-    if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM)
+    if (create_param == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM)
         return 1;
     m_model.render(0);
     return 1;
@@ -301,7 +301,7 @@ int daObjRotateUpdownLift_c::behavior()
     if (m_is_dead != 0)
         return 1;
 
-    if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
+    if (create_param == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
         int is_parent;
         keep_sound = 1;
         is_parent = actor_id_value;
@@ -437,7 +437,7 @@ int daObjRotateUpdownLift_c::init_resources()
     void* bmd;
     void* kcl;
 
-    if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
+    if (create_param == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
         m_flags &= ~MFLAG_CLIP_RENDER;
         set_ranges(0, FX32_ONE, 0, 0);
         return 1;
@@ -456,7 +456,7 @@ int daObjRotateUpdownLift_c::init_resources()
             m_variant = OBJ_ROTATE_UPDOWN_LIFT_VARIANT_BATTAN;
     }
 
-    m_waypoint_index = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
+    m_waypoint_index = (create_param & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
 
     if (m_waypoint_index == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_WAYPOINT) {
         vec3_add(&spawn_at, &m_base_pos, &s_updown_paths[m_variant].node[0]);

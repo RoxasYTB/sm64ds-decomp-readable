@@ -613,9 +613,9 @@ s32 daMoray_c::init_resources()
     dExtFrameCtrl_c::load_file(g_moray_swim_animation_file);
     dExtFrameCtrl_c::load_file(g_moray_swim_start_animation_file);
 
-    mPathID = param1 & MORAY_PATH_ID_PARAM_MASK;
-    m_variant = (param1 >> MORAY_VARIANT_PARAM_SHIFT) & MORAY_VARIANT_PARAM_MASK;
-    m_star_param = (param1 >> MORAY_STAR_PARAM_SHIFT) & MORAY_STAR_PARAM_MASK;
+    mPathID = create_param & MORAY_PATH_ID_PARAM_MASK;
+    m_variant = (create_param >> MORAY_VARIANT_PARAM_SHIFT) & MORAY_VARIANT_PARAM_MASK;
+    m_star_param = (create_param >> MORAY_STAR_PARAM_SHIFT) & MORAY_STAR_PARAM_MASK;
     if (m_variant == MORAY_VARIANT_UNSET)
         m_variant = 0;
     if (mPathID < 0)

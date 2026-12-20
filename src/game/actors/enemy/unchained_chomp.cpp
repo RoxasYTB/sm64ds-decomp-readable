@@ -555,8 +555,8 @@ int daWanwan2_c::init_resources()
     for (int i = 0; i < da_wanwan2_num_links; i++)
         m_shadow_models[i].init_cylinder();
 
-    mPathID = param1 & WANWAN2_PATH_PARAM_MASK;
-    m_spawn_param = (param1 >> WANWAN2_SPAWN_PARAM_SHIFT) & WANWAN2_SPAWN_PARAM_MASK;
+    mPathID = create_param & WANWAN2_PATH_PARAM_MASK;
+    m_spawn_param = (create_param >> WANWAN2_SPAWN_PARAM_SHIFT) & WANWAN2_SPAWN_PARAM_MASK;
     if (mPathID == WANWAN2_PATH_PARAM_MASK)
         mPathID = 0;
 

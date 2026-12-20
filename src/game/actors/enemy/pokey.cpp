@@ -137,7 +137,7 @@ int daSanbo_c::init_resources()
             m_scale.x = 0;
             m_scale.y = 0;
             m_scale.z = 0;
-            m_prev_segment = (daSanbo_c*)dActor_c::find_with_id(param1);
+            m_prev_segment = (daSanbo_c*)dActor_c::find_with_id(create_param);
             m_next_segment = 0;
             m_root_pos = m_prev_segment->m_root_pos;
         }
@@ -336,7 +336,7 @@ int daSanbo_c::enter_knockback()
     unlink_segment();
     m_prev_angle.y = vec3_horz_angle(&m_hit_actor->m_pos, &m_pos);
     m_speed.y = FX32_CONST(20);
-    if (m_hit_actor->param1 == PLAYER_CHAR_WARIO)
+    if (m_hit_actor->create_param == PLAYER_CHAR_WARIO)
         m_horz_speed = FX32_CONST(40);
     else
         m_horz_speed = FX32_CONST(20);

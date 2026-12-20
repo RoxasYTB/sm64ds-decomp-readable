@@ -3256,7 +3256,7 @@ void daDemo_c::run_command(unsigned char* command, int first, int last)
 
 int daDemo_c::cleanup_resources()
 {
-    int r1 = param1;
+    int r1 = create_param;
     if (r1 == DEMO_STAFF_ROLL)
         return free_staff_roll();
     if (r1 == DEMO_SCROLL)
@@ -3273,7 +3273,7 @@ void daDemo_c::on_pending_destroy()
 
 int daDemo_c::render()
 {
-    if (param1 == DEMO_CLOUDS) {
+    if (create_param == DEMO_CLOUDS) {
         struct {
             Mat4x3* p;
             Mat4x3* cur;
@@ -3315,7 +3315,7 @@ int daDemo_c::behavior()
     FxVec3 asr;
 
     u32 t;
-    t = this->param1;
+    t = this->create_param;
     if (t == DEMO_STAFF_ROLL) {
         return update_staff_roll();
     }
@@ -3352,7 +3352,7 @@ int daDemo_c::behavior()
     }
     vec3_asr(&asr, &this->m_pos, DEMO_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, asr.x, asr.y, asr.z);
-    t = this->param1;
+    t = this->create_param;
     if ((t >= DEMO_BIRD_FIRST) && (t <= DEMO_BIRD_LAST)) {
         matrix4_x3_apply_in_place_to_rotation_zxy_ext(
                 &g_scratch_mtx, this->m_angle.x, this->m_angle.y, this->m_angle.z
@@ -3377,7 +3377,7 @@ int daDemo_c::init_resources()
 {
     int t;
 
-    if (param1 == DEMO_LAKITU) {
+    if (create_param == DEMO_LAKITU) {
         this->m_anm_model = new anmModel_c;
         if (this->m_anm_model == 0)
             return 0;
@@ -3393,7 +3393,7 @@ int daDemo_c::init_resources()
                     )
             == 0)
             return 0;
-    } else if (param1 == DEMO_PEACH) {
+    } else if (create_param == DEMO_PEACH) {
         this->m_anm_model = new anmModel_c;
         if (this->m_anm_model == 0)
             return 0;
@@ -3425,31 +3425,31 @@ int daDemo_c::init_resources()
                 == 0)
                 return 0;
         }
-    } else if (param1 >= DEMO_PIPE_FIRST && param1 <= DEMO_PIPE_LAST) {
+    } else if (create_param >= DEMO_PIPE_FIRST && create_param <= DEMO_PIPE_LAST) {
         this->m_model = new simpleModel_c;
         if (this->m_model == 0)
             return 0;
         if (((simpleModel_c*)this->m_model)->load_model(&g_demo_pipe_model_file, -1) == 0)
             return 0;
-    } else if (param1 == DEMO_LETTER) {
+    } else if (create_param == DEMO_LETTER) {
         this->m_model = new simpleModel_c;
         if (this->m_model == 0)
             return 0;
         if (((simpleModel_c*)this->m_model)->load_model(&g_demo_peach_letter_model_file, 0x19) == 0)
             return 0;
-    } else if (param1 == DEMO_POWER_STAR) {
+    } else if (create_param == DEMO_POWER_STAR) {
         this->m_model = new simpleModel_c;
         if (this->m_model == 0)
             return 0;
         if (((simpleModel_c*)this->m_model)->load_model(&g_power_star_model_file, -1) == 0)
             return 0;
-    } else if (param1 == DEMO_CLOUDS) {
+    } else if (create_param == DEMO_CLOUDS) {
         this->m_model = new simpleModel_c;
         if (this->m_model == 0)
             return 0;
         if (((simpleModel_c*)this->m_model)->load_model(&g_demo_cloud_model_file, 0x13) == 0)
             return 0;
-    } else if (param1 >= DEMO_BIRD_FIRST && param1 <= DEMO_BIRD_LAST) {
+    } else if (create_param >= DEMO_BIRD_FIRST && create_param <= DEMO_BIRD_LAST) {
         this->m_anm_model = new anmModel_c;
         if (this->m_anm_model == 0)
             return 0;

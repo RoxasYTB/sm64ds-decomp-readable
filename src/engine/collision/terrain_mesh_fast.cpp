@@ -321,16 +321,16 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     u16* prev1;
     u16* prev2;
     u16* prev3;
-    u16* p1;
-    u16* p2;
-    u16* p3;
+    u16* best_leaf;
+    u16* second_leaf;
+    u16* third_leaf;
     s64 rsq;
     s32 step_x;
     s32 step_y;
     s32 step_z;
-    s32 s1;
-    s32 s2;
-    s32 s3;
+    s32 top_y;
+    s32 second_y;
+    s32 third_y;
     u32 y;
     u32 x;
     u16* leaf;
@@ -341,10 +341,10 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     s32 d3h;
     s32 normal_len;
     s32 nnh;
-    s32 z108;
+    s32 zero_height;
     s32 k1;
     s32 k0;
-    s32 z154;
+    s32 no_vertex_contact;
     s32 k3;
     s32 k2;
     s32 tlen;
@@ -442,15 +442,15 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     hi_pz = lo_pz = 0;
     hit_flags2 = hit_flags = 0;
     prev3 = prev2 = prev1 = 0;
-    p3 = p2 = p1 = 0;
+    third_leaf = second_leaf = best_leaf = 0;
 
     rsq = (s64)rsc * rsc;
     k0 = lo_px;
     k1 = 1;
-    z154 = lo_px;
+    no_vertex_contact = lo_px;
     k3 = 3;
     k2 = 2;
-    z108 = lo_px;
+    zero_height = lo_px;
 
     z = lo_z;
     do {
@@ -458,9 +458,9 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
         y = lo_y;
         do {
             step_y = KC_NO_STEP;
-            s1 = z108;
-            s2 = z108;
-            s3 = z108;
+            top_y = zero_height;
+            second_y = zero_height;
+            third_y = zero_height;
             x = lo_x;
             do {
                 shift = f->coord_shift;
@@ -489,24 +489,24 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                     step_y = cy;
 
                 if (leaf != prev1 && leaf != prev2 && leaf != prev3) {
-                    if (leaf[1] != 0 && cy > s3) {
-                        if (cy > s2) {
-                            if (cy > s1) {
-                                s3 = s2;
-                                s2 = s1;
-                                s1 = cy;
-                                p3 = p2;
-                                p2 = p1;
-                                p1 = leaf;
+                    if (leaf[1] != 0 && cy > third_y) {
+                        if (cy > second_y) {
+                            if (cy > top_y) {
+                                third_y = second_y;
+                                second_y = top_y;
+                                top_y = cy;
+                                third_leaf = second_leaf;
+                                second_leaf = best_leaf;
+                                best_leaf = leaf;
                             } else {
-                                s3 = s2;
-                                s2 = cy;
-                                p3 = p2;
-                                p2 = leaf;
+                                third_y = second_y;
+                                second_y = cy;
+                                third_leaf = second_leaf;
+                                second_leaf = leaf;
                             }
                         } else {
-                            s3 = cy;
-                            p3 = leaf;
+                            third_y = cy;
+                            third_leaf = leaf;
                         }
                     }
 
@@ -586,15 +586,15 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                             d1h = dot_1 >> 31;
                             nnh = normal_len >> 31;
                             if (MUL10(normal_len, dot_1) > dot_2)
-                                goto edge1;
-                            goto v12;
+                                goto on_edge_1;
+                            goto on_vertex_12;
                         } else {
                             normal_len = EDGENORMAL_DOT(en1, en3);
                             d1h = dot_1 >> 31;
                             nnh = normal_len >> 31;
                             if (MUL10(normal_len, dot_1) > dot_3)
-                                goto edge1;
-                            goto v31;
+                                goto on_edge_1;
+                            goto on_vertex_31;
                         }
 
                     on_face_2:
@@ -607,15 +607,15 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                             d2h = dot_2 >> 31;
                             nnh = normal_len >> 31;
                             if (MUL10(normal_len, dot_2) > dot_3)
-                                goto edge2;
+                                goto on_edge_2;
                             goto on_vertex_23;
                         } else {
                             normal_len = EDGENORMAL_DOT(en2, en1);
                             d2h = dot_2 >> 31;
                             nnh = normal_len >> 31;
                             if (MUL10(normal_len, dot_2) > dot_1)
-                                goto edge2;
-                            goto v12;
+                                goto on_edge_2;
+                            goto on_vertex_12;
                         }
 
                     on_face_3:
@@ -629,7 +629,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                             nnh = normal_len >> 31;
                             if (MUL10(normal_len, dot_3) > dot_1)
                                 goto on_edge_3;
-                            goto v31;
+                            goto on_vertex_31;
                         } else {
                             normal_len = EDGENORMAL_DOT(en3, en2);
                             d3h = dot_3 >> 31;
@@ -639,13 +639,13 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                             goto on_vertex_23;
                         }
 
-                    edge1:
+                    on_edge_1:
                         EDGE_FILTER(dot_1, hyp_1)
                         d1h = dot_1 >> 31;
                         dsq = rsq - (s64)dot_1 * dot_1;
                         goto tail;
 
-                    edge2:
+                    on_edge_2:
                         EDGE_FILTER(dot_2, hyp_2)
                         d2h = dot_2 >> 31;
                         dsq = rsq - (s64)dot_2 * dot_2;
@@ -657,16 +657,16 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                         dsq = rsq - (s64)dot_3 * dot_3;
                         goto tail;
 
-                    v12:
+                    on_vertex_12:
                         VERTEX_BLOCK(normal_len, nnh, denom_12, en1, en2, dot_1, dot_2)
                     on_vertex_23:
                         VERTEX_BLOCK(normal_len, nnh, denom_23, en2, en3, dot_2, dot_3)
-                    v31:
+                    on_vertex_31:
                         VERTEX_BLOCK(normal_len, nnh, denom_31, en3, en1, dot_3, dot_1)
 
                     vtail:
                         if (sphere.flags & SPHCRR_WATER_TRACK)
-                            v = z154;
+                            v = no_vertex_contact;
                         else
                             v = k1;
                         if (!v)
@@ -765,9 +765,9 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                 x += step_x;
             } while (x <= hi_x);
             y += step_y;
-            prev1 = p1;
-            prev2 = p2;
-            prev3 = p3;
+            prev1 = best_leaf;
+            prev2 = second_leaf;
+            prev3 = third_leaf;
         } while (y <= hi_y);
         z += step_z;
     } while (z <= hi_z);
@@ -1022,7 +1022,7 @@ fx32 dBgW_Kc::get_octree_origin_y() const
     return kcl_file->origin.y << 6;
 }
 
-fx32 dBgW_Kc::get_unk_octree_y() const
+fx32 dBgW_Kc::get_octree_top_y() const
 {
     return (kcl_file->origin.y << 6) + (~kcl_file->y_mask << 12);
 }

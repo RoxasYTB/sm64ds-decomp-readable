@@ -1,6 +1,6 @@
 #include "engine/collision/terrain_query_sphere.h"
 
-#define SPHCRR_BIT1 2
+#define SPHCRR_SKIP_EDGE_FILTER 2
 #define SPHCRR_CONTACT_MASK (SPHCRR_FLOOR | SPHCRR_WALL | SPHCRR_UNDERSIDE)
 
 dBgCh_SphCrr::dBgCh_SphCrr()
@@ -25,7 +25,7 @@ void dBgCh_SphCrr::reset_query()
     flags &= ~SPHCRR_FLOOR;
     flags &= ~SPHCRR_WALL;
     flags &= ~SPHCRR_UNDERSIDE;
-    flags &= ~SPHCRR_BIT1;
+    flags &= ~SPHCRR_SKIP_EDGE_FILTER;
     flags &= ~SPHCRR_RISING;
     flags &= ~SPHCRR_WATER_TRACK;
     dBgPi::reset();

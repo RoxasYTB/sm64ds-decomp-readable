@@ -37,7 +37,7 @@ extern "C" SpawnInfo<daObjKm2_Ami_Bou_c> g_profile_km2_ami_bou
 s32 daObjKm2_Ami_Bou_c::init_resources()
 {
     m_model.set_file(dExtSimpleModel_c::load_file(g_km2_ami_bou_model_file), 1, -1);
-    if (param1 != UNSET_PARAM)
+    if (create_param != UNSET_PARAM)
         m_pos.y -= LOWERED_Y;
     update_model_pos_and_rot_y();
     update_clsn_pos_and_rot();
@@ -52,7 +52,7 @@ s32 daObjKm2_Ami_Bou_c::behavior()
 {
     md_cc_ac_c.clear();
     md_cc_ac_c.refresh_frame();
-    if (param1 != UNSET_PARAM)
+    if (create_param != UNSET_PARAM)
         m_pos.y += FX_MUL(FX_SinIdx((u16)m_height_ang >> 4), RISE_AMP);
     else
         m_pos.y -= FX_MUL(FX_SinIdx((u16)m_height_ang >> 4), FALL_AMP);

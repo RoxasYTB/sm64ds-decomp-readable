@@ -253,7 +253,7 @@ void play_bank3_sound_at_position(unsigned int a, const FxVec3* p);
 #define TRS_VARIANT_PLAIN_BOO 9
 #define TRS_BIG_BOO_MUSIC_FRAMES 0x4b
 #define TRS_NUM_KEY_MODELS 3
-#define FILE_FLAGS1_KEY_BOO_ALT_INTRO 0x10
+#define FILE_FLAG_KEY_BOO_ALT_INTRO 0x10
 #define TRS_COIN_SPAWN_BEHAVIOR 2
 #define TRS_RED_COIN_SPAWN_FILTER 0x10
 #define TRS_CHASE_DY_UNITS 100
@@ -417,8 +417,9 @@ void daTrs_c::spawn_star_marker()
         return;
     if (this->m_spawned_actor_id != 0)
         return;
-    this->m_found_actor
-            = dActor_c::spawn(BOO_SPAWN_ICON_TERESA, this->param1, this->m_pos, (0), this->m_area_idx, -1);
+    this->m_found_actor = dActor_c::spawn(
+            BOO_SPAWN_ICON_TERESA, this->create_param, this->m_pos, (0), this->m_area_idx, -1
+    );
     if (this->m_found_actor != 0)
         this->m_spawned_actor_id = this->m_found_actor->unique_id;
     this->m_found_actor = 0;
@@ -1158,7 +1159,7 @@ void daTrs_c::update_key_boo_talk()
             }
             {
                 void* pl = this->m_talk_player;
-                unsigned m = (int)s_key_boo_talk_messages[((daPly_c*)pl)->param1];
+                unsigned m = (int)s_key_boo_talk_messages[((daPly_c*)pl)->create_param];
                 if (!this->m_closest_player->show_message(*this, m, &v, 0, TRS_SHOW_MESSAGE_LAST))
                     return;
                 sound_play_bank3_2_d(NCS_SE_SCT_KTL_MESSAGE);
@@ -1271,13 +1272,13 @@ void daTrs_c::update_key_boo_intro()
         case INTRO_STEP_WAIT_MIRROR_FADE: {
             int v0;
             if (g_mirror_luigi_fade == TRS_MIRROR_LUIGI_FADE_DONE
-                || (g_save_block.file.flags1 & FILE_FLAGS1_KEY_BOO_ALT_INTRO)) {
+                || (g_save_block.file.file_flags & FILE_FLAG_KEY_BOO_ALT_INTRO)) {
                 v0 = 1;
             } else {
                 v0 = 0;
             }
             if (v0 == 0) {
-                if ((g_save_block.file.flags1 & FILE_FLAGS1_KEY_BOO_ALT_INTRO) == 0) {
+                if ((g_save_block.file.file_flags & FILE_FLAG_KEY_BOO_ALT_INTRO) == 0) {
                     return;
                 }
             }
@@ -1343,14 +1344,14 @@ void daTrs_c::update_key_boo_intro()
                 int x = 0 - this->m_pos.x;
                 int z = this->m_pos.z;
                 int y = this->m_pos.y + FX32_CONST(200);
-                int fl = g_save_block.file.flags1 & FILE_FLAGS1_KEY_BOO_ALT_INTRO;
+                int fl = g_save_block.file.file_flags & FILE_FLAG_KEY_BOO_ALT_INTRO;
                 w.x = x;
                 w.y = y;
                 w.z = z;
                 if (fl)
-                    msg = s_key_boo_intro_messages_alt[this->m_talk_player->param1];
+                    msg = s_key_boo_intro_messages_alt[this->m_talk_player->create_param];
                 else
-                    msg = s_key_boo_intro_messages[this->m_talk_player->param1];
+                    msg = s_key_boo_intro_messages[this->m_talk_player->create_param];
             }
             if (this->m_closest_player->show_message(*this, msg, &w, 0, TRS_SHOW_MESSAGE_LAST) == 0) {
                 return;
@@ -1629,7 +1630,7 @@ void daTrs_c::update_big_boo_defeated()
                 trap = dActor_c::find_with_actor_id(BOO_SPAWN_KAIDAN, trap);
                 if (trap == 0)
                     break;
-                if ((trap->param1 >> TRS_TRAP_STEP_SHIFT & TRS_TRAP_STEP_MASK) == 0) {
+                if ((trap->create_param >> TRS_TRAP_STEP_SHIFT & TRS_TRAP_STEP_MASK) == 0) {
                     ((daTrsTrap_c*)trap)->m_triggered = 1;
                     break;
                 }
@@ -2373,7 +2374,7 @@ int daTrs_c::get_attack_status()
 
                 {
                     if (is_player_actor((dActor_c*)found)) {
-                        if (((dActor_c*)found)->param1 == PLAYER_CHAR_YOSHI) {
+                        if (((dActor_c*)found)->create_param == PLAYER_CHAR_YOSHI) {
                             this->m_trs_flags |= BOO_FLAG_HIT_BY_PARAM3_PLAYER;
                         }
                     }
@@ -3121,7 +3122,7 @@ int daTBasket_c::behavior()
 
 inline u32 daTrs_c::get_param1() const
 {
-    return param1;
+    return create_param;
 }
 
 int daTrs_c::init_resources()
@@ -3137,13 +3138,13 @@ int daTrs_c::init_resources()
     if (actor_id_value == BOO_SPAWN_BOSS_TERESA)
         cond = 1;
     if (cond) {
-        m_variant = (param1 & TRS_VARIANT_PARAM_MASK) + TRS_VARIANT_BIG_GHOST_HUNT;
+        m_variant = (create_param & TRS_VARIANT_PARAM_MASK) + TRS_VARIANT_BIG_GHOST_HUNT;
         if (m_variant == TRS_VARIANT_BIG_KEY) {
             load_key_models(TRS_NUM_KEY_MODELS);
             dExtFrameCtrl_c::load_file(g_boss_teresa_fire_animation_file);
             dExtFrameCtrl_c::load_file(g_boss_teresa_fire_st_animation_file);
         } else if (m_variant == TRS_VARIANT_BIG_GHOST_HUNT) {
-            m_found_actor = dActor_c::spawn(BOO_SPAWN_ICON_TERESA, param1, m_pos, 0, m_area_idx, -1);
+            m_found_actor = dActor_c::spawn(BOO_SPAWN_ICON_TERESA, create_param, m_pos, 0, m_area_idx, -1);
             if (m_found_actor != 0) {
                 m_spawned_actor_id = m_found_actor->unique_id;
             }
@@ -3169,7 +3170,7 @@ int daTrs_c::init_resources()
             m_with_mesh_clsn.init(this, FX32_CONST(200), FX32_CONST(180), 0, 0);
         }
     } else {
-        m_variant = param1 & TRS_VARIANT_PARAM_MASK;
+        m_variant = create_param & TRS_VARIANT_PARAM_MASK;
         dExtFrameCtrl_c::load_file(g_teresa_wait_animation_file);
         m_anm_model.set_file(dExtSimpleModel_c::load_file(g_teresa_model_file), 1, TRS_TERESA_POLYGON_ID);
         m_anm_model.set_anim((BCAFile*)g_teresa_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
@@ -3230,11 +3231,11 @@ int daTrs_c::init_resources()
         cond = 1;
     if (cond && m_variant != TRS_VARIANT_LEASHED) {
         unsigned char cap_idx;
-        m_had_bank1_cap = (param1 >> TRS_HAD_BANK1_CAP_PARAM_SHIFT) & TRS_HAD_BANK1_CAP_PARAM_MASK;
-        cap_idx = (param1 >> TRS_CAP_IDX_PARAM_SHIFT) & TRS_CAP_IDX_PARAM_MASK;
+        m_had_bank1_cap = (create_param >> TRS_HAD_BANK1_CAP_PARAM_SHIFT) & TRS_HAD_BANK1_CAP_PARAM_MASK;
+        cap_idx = (create_param >> TRS_CAP_IDX_PARAM_SHIFT) & TRS_CAP_IDX_PARAM_MASK;
         add_cap(cap_idx);
         if ((m_cap_id & TRS_CAP_TYPE_MASK) < TRS_NO_CAP) {
-            param1 = get_param1() & TRS_PARAM1_PARAM_MASK;
+            create_param = get_param1() & TRS_PARAM1_PARAM_MASK;
         }
         if (destroy_if_cap_not_needed() == 0) {
             return 0;
@@ -3292,7 +3293,7 @@ int daTrs_c::init_resources()
     m_sound_count = 0;
     m_relocate_timer = 0;
     m_next_relocate_timer = 0;
-    m_leash_dist = ((param1 >> TRS_LEASH_PARAM_SHIFT) & TRS_LEASH_PARAM_MASK) * TRS_LEASH_DIST_UNIT;
+    m_leash_dist = ((create_param >> TRS_LEASH_PARAM_SHIFT) & TRS_LEASH_PARAM_MASK) * TRS_LEASH_DIST_UNIT;
     m_unused_flag = 0;
     m_carried_scale.x = FX32_CONST(0.75);
     m_carried_scale.y = FX32_CONST(0.75);
@@ -3385,7 +3386,7 @@ int daTBasket_c::init_resources()
 
 int daTrsIcon_c::init_resources()
 {
-    mStarID = (param1 >> TRS_STAR_ID_PARAM_SHIFT) & TRS_STAR_ID_PARAM_MASK;
+    mStarID = (create_param >> TRS_STAR_ID_PARAM_SHIFT) & TRS_STAR_ID_PARAM_MASK;
     m_track_star_id = -1;
     m_track_star_id = track_star(mStarID, TRS_STAR_MARKER_TYPE);
     return 1;

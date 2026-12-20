@@ -205,7 +205,7 @@ int daRNk_c::init_resources()
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
     m_with_mesh_clsn.init(this, FX32_CONST(120), FX32_CONST(120), 0, 0);
-    m_path_ptr.from_id(param1 & R_NK_PARAM_PATH_ID_MASK);
+    m_path_ptr.from_id(create_param & R_NK_PARAM_PATH_ID_MASK);
     m_num_path_pts = m_path_ptr.count_points();
     m_cur_path_pt = 0;
     m_prev_path_pt.x = m_pos.x;
@@ -213,8 +213,8 @@ int daRNk_c::init_resources()
     m_prev_path_pt.z = m_pos.z;
     m_path_ptr.get_node(m_path_target, m_cur_path_pt);
     m_has_player_used_cannon = 0;
-    m_path_pt_to_jump_at1 = ((param1 >> 4) + 1) & R_NK_JUMP_POINT_MASK;
-    m_path_pt_to_jump_at2 = ((param1 >> 10) + 1) & R_NK_JUMP_POINT_MASK;
+    m_path_pt_to_jump_at1 = ((create_param >> 4) + 1) & R_NK_JUMP_POINT_MASK;
+    m_path_pt_to_jump_at2 = ((create_param >> 10) + 1) & R_NK_JUMP_POINT_MASK;
     if (m_path_pt_to_jump_at1 <= 1)
         m_path_pt_to_jump_at1 = R_NK_NO_JUMP_POINT;
     if (m_path_pt_to_jump_at2 <= 1)
@@ -327,7 +327,7 @@ void daRNk_c::state_show_init_text()
                 SET_ANIM(this, ANIM_TALK, kAnimLoop);
                 this->m_step += 1;
                 play_bank3_sound_at(SFX_TURN_TO_TALK, &this->m_cam_space_pos);
-                if (this->m_player->param1 == PLAYER_CHAR_MARIO) {
+                if (this->m_player->create_param == PLAYER_CHAR_MARIO) {
                     sound_play_bank2_2_d(NCS_SE_SYS_SMALL_HAPPY);
                     this->m_is_talking_to_mario = 1;
                 }
@@ -597,7 +597,7 @@ void daRNk_c::state_after_race()
             this->m_angle.y = this->m_prev_angle.y;
             return;
         case AFTER_RACE_STEP_RESULT_MESSAGE:
-            if (this->m_player->param1 == PLAYER_CHAR_MARIO) {
+            if (this->m_player->create_param == PLAYER_CHAR_MARIO) {
                 if (this->m_player_won == 0) {
                     msg = MSG_RESULT_KOOPA_FIRST;
                 } else if (this->m_has_player_used_cannon != 0) {
@@ -671,7 +671,7 @@ void daRNk_c::state_after_race()
             return;
         case AFTER_RACE_STEP_CHAT_MESSAGE: {
             daPly_c* p = this->m_player;
-            if (p->param1 == PLAYER_CHAR_MARIO)
+            if (p->create_param == PLAYER_CHAR_MARIO)
                 msg = MSG_CHAT_MARIO;
             else
                 msg = MSG_CHAT_NOT_MARIO;

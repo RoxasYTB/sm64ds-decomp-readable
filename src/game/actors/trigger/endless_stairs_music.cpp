@@ -43,8 +43,8 @@ int daMugenBGM_c::init_resources()
     DistanceFog* p;
 
     const daMugenBGM_c* ro = this;
-    param1 = ro->param1 & MUGEN_BGM_PARAM1_MASK;
-    if (param1 != 1) {
+    create_param = ro->create_param & MUGEN_BGM_PARAM1_MASK;
+    if (create_param != 1) {
         s_endless_stairs_fog_angle = m_angle.y;
         p = new DistanceFog;
         s_endless_stairs_fog = p;
@@ -70,7 +70,7 @@ int daMugenBGM_c::behavior()
     vec3_sub(&diff, &g_players[g_local_player_id]->m_pos, &m_pos);
     vec3_rotate_y_and_translate(&rotated, &g_zero_vector3, m_angle.y, &diff);
 
-    if (param1 == 1) {
+    if (create_param == 1) {
         int z = rotated.z;
         int x = rotated.x;
         int az = (z < 0) ? -z : z;

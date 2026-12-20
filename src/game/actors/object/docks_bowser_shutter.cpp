@@ -55,7 +55,7 @@ s32 daObjWlKoopaShutter_c::init_resources()
                 k, m_clsn_mat, OBJ_WL_KOOPA_SHUTTER_CLSN_SCALE, m_angle.y, s_obj_wl_koopa_shutter_clps
         );
     }
-    if (g_save_block.file.flags1 & OBJ_WL_KOOPA_SHUTTER_SAVE_FLAGS)
+    if (g_save_block.file.file_flags & OBJ_WL_KOOPA_SHUTTER_SAVE_FLAGS)
         return 0;
     m_mesh_collider.enable_for(this);
     return 1;

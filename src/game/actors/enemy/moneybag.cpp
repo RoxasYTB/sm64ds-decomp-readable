@@ -682,7 +682,7 @@ int daGmch_c::behavior()
 {
     call_state_update();
     make_vanish_luigi_work(md_cc_ac_c);
-    if (m_with_mesh_clsn.get_result_flag1() != 0) {
+    if (m_with_mesh_clsn.hit_anything() != 0) {
         if (m_with_mesh_clsn.touches_water() != 0) {
             spawn_coins_and_die();
         }

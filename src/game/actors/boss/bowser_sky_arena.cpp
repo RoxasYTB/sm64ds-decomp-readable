@@ -93,7 +93,7 @@ void daKpa3Bg_c::on_stood_on(dActor_c* other)
 
 s32 daKpa3Bg_c::init_resources()
 {
-    m_variant = (param1 & KPA3_BG_VARIANT_PARAM_MASK);
+    m_variant = (create_param & KPA3_BG_VARIANT_PARAM_MASK);
     g_load_textures_on_register = 0;
     m_model.set_file(dExtSimpleModel_c::load_file(*s_kpa3_bg_model_files[m_variant]), 1, -1);
     copy_tex_pal_from_level_model(&m_model.data);

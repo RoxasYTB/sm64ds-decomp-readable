@@ -45,7 +45,7 @@ extern "C" SpawnInfo<daObjNumber_c> g_profile_obj_number = {
 
 s32 daObjNumber_c::init_resources()
 {
-    if (param1 & OBJ_NUMBER_SILVER_PARAM) {
+    if (create_param & OBJ_NUMBER_SILVER_PARAM) {
         dExtAnmTexPat_c::load_file(g_s_number_texture_sequence_file);
         BMDFile* m = dExtSimpleModel_c::load_file(g_silver_number_model_file);
         if (m_model.set_file(m, 1, 1) == 0)
@@ -58,7 +58,7 @@ s32 daObjNumber_c::init_resources()
                 *(BTPFile*)g_s_number_texture_sequence_file.file_ptr, ANIM_PLAY_ONCE, 0, 0
         );
         m_texture_sequence.curr_frame
-                = (int)((((param1 & OBJ_NUMBER_DIGIT_PARAM_MASK) % OBJ_NUMBER_DIGIT_COUNT) << 16) >> 4);
+                = (int)((((create_param & OBJ_NUMBER_DIGIT_PARAM_MASK) % OBJ_NUMBER_DIGIT_COUNT) << 16) >> 4);
     } else {
         dExtAnmTexPat_c::load_file(g_number_texture_sequence_file);
         BMDFile* m = dExtSimpleModel_c::load_file(g_number_model_file);
@@ -69,7 +69,7 @@ s32 daObjNumber_c::init_resources()
         );
         m_texture_sequence.set_file(*(BTPFile*)g_number_texture_sequence_file.file_ptr, ANIM_PLAY_ONCE, 0, 0);
         m_texture_sequence.curr_frame
-                = (int)((((param1 & OBJ_NUMBER_DIGIT_PARAM_MASK) % OBJ_NUMBER_DIGIT_COUNT) << 16) >> 4);
+                = (int)((((create_param & OBJ_NUMBER_DIGIT_PARAM_MASK) % OBJ_NUMBER_DIGIT_COUNT) << 16) >> 4);
     }
 
     m_state = 0;
@@ -154,7 +154,7 @@ s32 daObjNumber_c::render()
 
 s32 daObjNumber_c::cleanup_resources()
 {
-    if (param1 & OBJ_NUMBER_SILVER_PARAM) {
+    if (create_param & OBJ_NUMBER_SILVER_PARAM) {
         g_silver_number_model_file.release();
         g_s_number_texture_sequence_file.release();
     } else {

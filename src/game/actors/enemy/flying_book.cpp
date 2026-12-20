@@ -280,18 +280,18 @@ void daBook_c::update_switch_book()
             if (m_pos.z < m_home_pos_z)
                 return;
             {
-                int idx = param1;
+                int idx = create_param;
                 if ((partner->m_book_flags & BOOKSHELF_BOOKS_MASK) != s_book_push_order[idx])
                     spawn_shoot_book();
             }
             m_touched_player = 0;
-            partner->on_book_switch((1u << param1) & 0xff);
+            partner->on_book_switch((1u << create_param) & 0xff);
             m_pos.z = m_home_pos_z;
             m_state = STATE_SWITCH_DONE;
             return;
         }
         case STATE_SWITCH_DONE: {
-            if ((partner->m_book_flags & (1 << param1)) == 0) {
+            if ((partner->m_book_flags & (1 << create_param)) == 0) {
                 m_state = STATE_SWITCH_RETRACT;
                 m_state_timer = BOOK_SWITCH_RETRACT_FRAMES;
                 return;

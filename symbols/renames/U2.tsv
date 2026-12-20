@@ -1,0 +1,311 @@
+kind	file	old	new	scope
+local	src/game/actor/actor_core.cpp	f0	parent	-
+local	src/game/actor/actor_core.cpp	f4	first_child	-
+local	src/game/actor/actor_core.cpp	f8	prev_sibling	-
+local	src/game/actor/actor_core.cpp	fc	next_sibling	-
+local	src/game/actor/actor_core.cpp	pad8	pad_8	-
+local	src/game/actor/actor_core.cpp	c	priority	-
+local	src/game/actor/actor_core.cpp	a	size	-
+local	src/game/actor/actor_core.cpp	b	parent_heap	-
+local	src/game/actor/actor_scene_node.cpp	unk_0	parent	-
+local	src/game/actor/actor_scene_node.cpp	unk_4	first_child	-
+local	src/game/actor/actor_scene_node.cpp	unk_8	prev_sibling	-
+local	src/game/actor/actor_scene_node.cpp	fc	next_sibling	-
+local	src/game/actor/actor_scene_node.cpp	count	node	-
+local	src/game/actor/actor_scene_node.cpp	b	child	-
+local	src/game/actor/actor_scene_node.cpp	c	new_parent	-
+local	src/game/actor/actor_scene_node.cpp	t	last	-
+local	src/game/framework/process_tree_node.cpp	v00	unused_slot_a	-
+local	src/game/framework/process_tree_node.cpp	v04	unused_slot_b	-
+local	src/game/framework/process_tree_node.cpp	v08	run_entry	-
+local	src/game/framework/process_tree_node.cpp	m3	undo_entry	-
+local	src/game/framework/process_tree_node.cpp	f0c	pad_0c	-
+local	src/game/framework/process_tree_node.cpp	f10	pad_10	-
+local	src/game/framework/process_tree_node.cpp	f12	frames_in_entry	-
+local	src/game/framework/process_tree_node.cpp	flag	run_all	-
+local	src/game/actors/object/crate.cpp	flags2	actor_flags	-
+local	include/engine/watchdog/hang_detector.h	unread_2c	spare	-
+local	src/engine/watchdog/hang_detector_init.cpp	unread_2c	spare	-
+local	include/engine/particle/particle_engine.h	unused	spare_bits	-
+local	src/engine/particle/particle_pool.cpp	unused	spare_bits	-
+local	src/engine/particle/particle_tracker_list.c	pad_07	spare	-
+local	src/engine/file/file_load.cpp	p60	archive_data	-
+local	src/engine/file/shared_file_ref.cpp	obj2	game_file	-
+local	src/engine/save/save_progress.cpp	a2	magic_offset	-
+local	src/engine/save/save_progress.cpp	a10	data_offset	-
+local	src/engine/save/save_progress.cpp	b2	magic_offset_b	-
+local	src/engine/save/save_progress.cpp	b10	data_offset_b	-
+local	src/engine/display/screen_wipe.cpp	d64	duration_wide	-
+local	src/engine/math/quat_from_vector.cpp	r4	twice_cos_half	-
+local	src/engine/math/quat_from_vector.cpp	absr4	abs_twice_cos_half	-
+local	src/engine/math/quat_from_vector.cpp	vb2	vec_b_copy	-
+local	src/engine/math/spline_eval.cpp	p0	point0	-
+local	src/engine/math/spline_eval.cpp	p1	point1	-
+local	src/engine/math/spline_eval.cpp	p2	point2	-
+local	src/engine/math/spline_eval.cpp	p3	point3	-
+local	src/engine/collision/terrain_mesh_fast.cpp	v12	on_vertex_12	-
+local	src/engine/collision/terrain_mesh_fast.cpp	v31	on_vertex_31	-
+local	src/engine/collision/terrain_mesh_fast.cpp	edge1	on_edge_1	-
+local	src/engine/collision/terrain_mesh_fast.cpp	edge2	on_edge_2	-
+local	src/engine/collision/terrain_mesh_fast.cpp	p1	best_leaf	-
+local	src/engine/collision/terrain_mesh_fast.cpp	p2	second_leaf	-
+local	src/engine/collision/terrain_mesh_fast.cpp	p3	third_leaf	-
+local	src/engine/collision/terrain_mesh_fast.cpp	s1	top_y	-
+local	src/engine/collision/terrain_mesh_fast.cpp	s2	second_y	-
+local	src/engine/collision/terrain_mesh_fast.cpp	s3	third_y	-
+local	src/engine/collision/terrain_mesh_fast.cpp	z108	zero_height	-
+local	src/engine/collision/terrain_mesh_fast.cpp	z154	no_vertex_contact	-
+local	src/engine/collision/terrain_query_actor.cpp	d2	prev_pos	-
+local	src/engine/model/model_parts.cpp	Node	BmdBoneNode	-
+local	src/engine/model/model_parts.cpp	unk_0	id	-
+local	src/engine/model/model_parts.cpp	unk_2	id_high	-
+local	src/engine/model/model_parts.cpp	unk_4	name_low	-
+local	src/engine/model/model_parts.cpp	unk_6	name_high	-
+local	src/engine/model/model_parts.cpp	unk_8	parent_offset	-
+local	src/engine/model/model_parts.cpp	fa	first_child_offset	-
+local	src/engine/model/model_parts.cpp	fc	next_sibling_offset	-
+local	src/engine/model/model_parts.cpp	fe	next_sibling_high	-
+local	src/engine/model/model_parts.cpp	unk_10	scale_x	-
+local	src/engine/model/model_parts.cpp	unk_14	scale_y	-
+local	src/engine/model/model_parts.cpp	unk_18	scale_z	-
+local	src/engine/model/model_parts.cpp	unk_1c	rot_x	-
+local	src/engine/model/model_parts.cpp	unk_1e	rot_y	-
+local	src/engine/model/model_parts.cpp	unk_20	rot_z	-
+local	src/engine/model/model_parts.cpp	unk_22	rot_pad	-
+local	src/engine/model/model_parts.cpp	unk_24	trans_x	-
+local	src/engine/model/model_parts.cpp	unk_28	trans_y	-
+local	src/engine/model/model_parts.cpp	unk_2c	trans_z	-
+local	src/engine/model/model_parts.cpp	Sub	SkinData	-
+local	src/engine/model/model_parts.cpp	Buf8	HalfSizeTable	-
+local	src/engine/model/model_parts.cpp	a0	sin_x	-
+local	src/engine/model/model_parts.cpp	a1	cos_x	-
+local	src/engine/model/model_parts.cpp	b0	sin_y	-
+local	src/engine/model/model_parts.cpp	b1	cos_y	-
+local	src/engine/model/model_parts.cpp	c0	sin_z	-
+local	src/engine/model/model_parts.cpp	c1	cos_z	-
+local	src/engine/model/model_parts.cpp	m0	from	-
+local	src/engine/model/model_parts.cpp	m1	to	-
+local	src/engine/math/transform_compose.cpp	a0	sin_x	-
+local	src/engine/math/transform_compose.cpp	a1	cos_x	-
+local	src/engine/math/transform_compose.cpp	b0	sin_y	-
+local	src/engine/math/transform_compose.cpp	b1	cos_y	-
+local	src/engine/math/transform_compose.cpp	c0	sin_z	-
+local	src/engine/math/transform_compose.cpp	c1	cos_z	-
+local	src/engine/math/transform_compose.cpp	sa	scale_x	-
+local	src/engine/math/transform_compose.cpp	sb	scale_y	-
+local	src/engine/math/transform_compose.cpp	sc	scale_z	-
+local	src/engine/math/transform_compose.cpp	ia	index_x	-
+local	src/engine/math/transform_compose.cpp	ib	index_y	-
+local	src/engine/math/transform_compose.cpp	ic	index_z	-
+local	src/engine/animation/transform_blend.cpp	m0	from	-
+local	src/engine/animation/transform_blend.cpp	m1	to	-
+local	src/engine/animation/transform_weighted_add.cpp	m1	rhs	-
+local	src/engine/animation/transform_weighted_add.cpp	s0	scaled_00	-
+local	src/engine/animation/transform_weighted_add.cpp	s1	scaled_01	-
+local	src/engine/animation/transform_weighted_add.cpp	s2	scaled_02	-
+local	src/engine/animation/transform_weighted_add.cpp	s3	scaled_10	-
+local	src/engine/animation/transform_weighted_add.cpp	s4	scaled_11	-
+local	src/engine/animation/transform_weighted_add.cpp	s5	scaled_12	-
+local	src/engine/animation/transform_weighted_add.cpp	s6	scaled_20	-
+local	src/engine/animation/transform_weighted_add.cpp	s7	scaled_21	-
+local	src/engine/animation/transform_weighted_add.cpp	s8	scaled_22	-
+local	src/engine/animation/transform_weighted_add.cpp	sum9	scaled_tx	-
+local	src/engine/animation/transform_weighted_add.cpp	s10	scaled_ty	-
+local	src/engine/animation/transform_weighted_add.cpp	s11	scaled_tz	-
+local	src/engine/link/wireless_session.cpp	unk_0	kind	struct:raw_msg
+local	src/engine/link/wireless_session.cpp	unk_4	packet_size_high	struct:raw_msg
+local	src/engine/link/wireless_session.cpp	unk_8	length	struct:raw_msg
+local	src/engine/link/wireless_session.cpp	w1	arg	struct:raw_msg
+local	src/engine/link/wireless_session.cpp	b8	packet_size_low	struct:raw_msg
+local	src/engine/link/wireless_session.cpp	b9	tail_0	struct:raw_msg
+local	src/engine/link/wireless_session.cpp	ba	tail_1	struct:raw_msg
+local	src/engine/link/wireless_session.cpp	bb	tail_2	struct:raw_msg
+local	src/engine/link/wireless_session.cpp	hc	pad_0c	struct:raw_msg
+member	src/engine/link/wireless_session.cpp	unk_0	kind	fn:void wf_si_on_parent_system_callback(
+member	src/engine/link/wireless_session.cpp	unk_4	packet_size_high	fn:void wf_si_on_parent_system_callback(
+member	src/engine/link/wireless_session.cpp	unk_8	length	fn:void wf_si_on_parent_system_callback(
+member	src/engine/link/wireless_session.cpp	w1	arg	fn:void wf_si_on_parent_system_callback(
+member	src/engine/link/wireless_session.cpp	b8	packet_size_low	fn:void wf_si_on_parent_system_callback(
+member	src/engine/link/wireless_session.cpp	b9	tail_0	fn:void wf_si_on_parent_system_callback(
+member	src/engine/link/wireless_session.cpp	ba	tail_1	fn:void wf_si_on_parent_system_callback(
+member	src/engine/link/wireless_session.cpp	bb	tail_2	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	r6	msg_offset	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	dst_d9	tail	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	byte_b9	tail_0	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	byte_ba	tail_1	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	nib1	length	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	val_value	packet_size	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	short_val	own_packet_size	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	p94	sent_seq	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	prod	sent_pos	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	prod2	next_pos	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	cnt2	busy_page	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	num_items	prepare	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	sb	aid	fn:void wf_si_on_parent_system_callback(
+local	src/engine/link/wireless_session.cpp	unk_0	data	struct:Pair
+local	src/engine/link/wireless_session.cpp	unk_4	size	struct:Pair
+member	src/engine/link/wireless_session.cpp	unk_0	data	fn:int wf_si_replace_rom_archive(int* r6)
+member	src/engine/link/wireless_session.cpp	unk_4	size	fn:int wf_si_replace_rom_archive(int* r6)
+local	src/engine/link/wireless_session.cpp	r5	archive_size	fn:int wf_si_replace_rom_archive(int* r6)
+local	src/engine/link/wireless_session.cpp	r3	region	fn:int wf_si_replace_rom_archive(int* r6)
+local	src/engine/link/wireless_session.cpp	r6	cursor	fn:int wf_si_replace_rom_archive(int* r6)
+local	src/engine/link/wireless_session.cpp	r7	context	fn:void wf_si_send_open_ack(
+local	src/engine/link/wireless_session.cpp	unk_0	is_parent	fn:void wf_si_set_mp_data(void)
+local	src/engine/link/wireless_session.cpp	a	packet_size	fn:void wf_si_set_mp_data(void)
+local	src/engine/link/wireless_session.cpp	r	sent	fn:void wf_si_set_mp_data(void)
+local	src/engine/link/wireless_session.cpp	unk18v	offset	lines:1060-1090
+local	src/engine/link/wireless_session.cpp	unk18v	next_seq	lines:1115-1200
+local	src/engine/link/wireless_session.cpp	r7	context	lines:350-362
+local	src/engine/link/wireless_session.cpp	r6	cursor	lines:350-362
+local	src/engine/link/wireless_session.cpp	data0	rom_offset	lines:480-500
+local	src/engine/link/wireless_session.cpp	p9d	accepted	lines:2870-2890
+local	src/engine/link/wireless_session.cpp	pbe	mac_address	lines:2870-2890
+local	src/engine/link/wireless_session.cpp	param0	channel	lines:185-195
+member	src/engine/model/model_transforms.cpp	f0	name	SrcA
+member	src/engine/model/model_transforms.cpp	f4	texture_id	SrcA
+member	src/engine/model/model_transforms.cpp	f8	palette_id	SrcA
+member	src/engine/model/model_transforms.cpp	fc	tex_scale_s	SrcA
+member	src/engine/model/model_transforms.cpp	f10	tex_scale_t	SrcA
+member	src/engine/model/model_transforms.cpp	f14	tex_rotation	SrcA
+member	src/engine/model/model_transforms.cpp	f16	tex_rotation_pad	SrcA
+member	src/engine/model/model_transforms.cpp	f18	tex_trans_s	SrcA
+member	src/engine/model/model_transforms.cpp	f1c	tex_trans_t	SrcA
+member	src/engine/model/model_transforms.cpp	f20	tex_image_param	SrcA
+member	src/engine/model/model_transforms.cpp	f24	polygon_attr	SrcA
+member	src/engine/model/model_transforms.cpp	f28	diffuse_ambient	SrcA
+member	src/engine/model/model_transforms.cpp	f2c	specular_emission	SrcA
+member	src/engine/model/model_transforms.cpp	f0	texture_id	ElemA
+member	src/engine/model/model_transforms.cpp	f4	palette_id	ElemA
+member	src/engine/model/model_transforms.cpp	f8	tex_scale_s	ElemA
+member	src/engine/model/model_transforms.cpp	fc	tex_scale_t	ElemA
+member	src/engine/model/model_transforms.cpp	f10	tex_rotation	ElemA
+member	src/engine/model/model_transforms.cpp	f12	tex_rotation_pad	ElemA
+member	src/engine/model/model_transforms.cpp	f14	tex_trans_s	ElemA
+member	src/engine/model/model_transforms.cpp	f18	tex_trans_t	ElemA
+member	src/engine/model/model_transforms.cpp	f1c	tex_image_param	ElemA
+member	src/engine/model/model_transforms.cpp	f20	pltt_base	ElemA
+member	src/engine/model/model_transforms.cpp	f24	polygon_attr	ElemA
+member	src/engine/model/model_transforms.cpp	f28	diffuse_ambient	ElemA
+member	src/engine/model/model_transforms.cpp	f2c	specular_emission	ElemA
+member	src/engine/model/model_transforms.cpp	f0	id	SrcB
+member	src/engine/model/model_transforms.cpp	f4	name	SrcB
+member	src/engine/model/model_transforms.cpp	f8	parent_offset	SrcB
+member	src/engine/model/model_transforms.cpp	fa	has_children	SrcB
+member	src/engine/model/model_transforms.cpp	fc	next_sibling_offset	SrcB
+member	src/engine/model/model_transforms.cpp	f10	scale_x	SrcB
+member	src/engine/model/model_transforms.cpp	f14	scale_y	SrcB
+member	src/engine/model/model_transforms.cpp	f18	scale_z	SrcB
+member	src/engine/model/model_transforms.cpp	f1c	rot_x	SrcB
+member	src/engine/model/model_transforms.cpp	f1e	rot_y	SrcB
+member	src/engine/model/model_transforms.cpp	f20	rot_z	SrcB
+member	src/engine/model/model_transforms.cpp	f22	rot_pad	SrcB
+member	src/engine/model/model_transforms.cpp	f24	trans_x	SrcB
+member	src/engine/model/model_transforms.cpp	f28	trans_y	SrcB
+member	src/engine/model/model_transforms.cpp	f2c	trans_z	SrcB
+member	src/engine/model/model_transforms.cpp	f30	num_materials	SrcB
+member	src/engine/model/model_transforms.cpp	f34	material_ids	SrcB
+member	src/engine/model/model_transforms.cpp	f38	display_list_ids	SrcB
+member	src/engine/model/model_transforms.cpp	f3c	flags	SrcB
+member	src/engine/model/model_transforms.cpp	f0	pad_00	ElemB
+member	src/engine/model/model_transforms.cpp	f4	pad_04	ElemB
+member	src/engine/model/model_transforms.cpp	f8	pad_08	ElemB
+member	src/engine/model/model_transforms.cpp	fc	scale_x	ElemB
+member	src/engine/model/model_transforms.cpp	f10	scale_y	ElemB
+member	src/engine/model/model_transforms.cpp	f14	scale_z	ElemB
+member	src/engine/model/model_transforms.cpp	f18	scaled	ElemB
+member	src/engine/model/model_transforms.cpp	f1a	rot_x	ElemB
+member	src/engine/model/model_transforms.cpp	f1c	rot_y	ElemB
+member	src/engine/model/model_transforms.cpp	f1e	rot_z	ElemB
+member	src/engine/model/model_transforms.cpp	f20	trans_x	ElemB
+member	src/engine/model/model_transforms.cpp	f24	trans_y	ElemB
+member	src/engine/model/model_transforms.cpp	f28	trans_z	ElemB
+member	src/engine/model/model_transforms.cpp	f2c	anim	ElemB
+member	src/engine/model/model_transforms.cpp	f30	anim_frame	ElemB
+member	src/engine/model/model_transforms.cpp	f32	pad_32	ElemB
+member	src/engine/model/model_transforms.cpp	f0	name	T14
+member	src/engine/model/model_transforms.cpp	f4	data	T14
+member	src/engine/model/model_transforms.cpp	f8	size	T14
+member	src/engine/model/model_transforms.cpp	fc	dimensions	T14
+member	src/engine/model/model_transforms.cpp	f10	tex_image_param	T14
+member	src/engine/model/model_transforms.cpp	f0	name	T16
+member	src/engine/model/model_transforms.cpp	f4	data	T16
+member	src/engine/model/model_transforms.cpp	f8	size	T16
+member	src/engine/model/model_transforms.cpp	fc	vram_offset	T16
+member	src/engine/model/model_transforms.cpp	f0	scale_shift	Desc
+member	src/engine/model/model_transforms.cpp	f4	num_bones	Desc
+member	src/engine/model/model_transforms.cpp	f8	bones	Desc
+member	src/engine/model/model_transforms.cpp	fc	num_display_list_groups	Desc
+member	src/engine/model/model_transforms.cpp	f10	display_list_groups	Desc
+member	src/engine/model/model_transforms.cpp	f14	num_textures	Desc
+member	src/engine/model/model_transforms.cpp	f18	textures	Desc
+member	src/engine/model/model_transforms.cpp	f1c	num_palettes	Desc
+member	src/engine/model/model_transforms.cpp	f20	palettes	Desc
+member	src/engine/model/model_transforms.cpp	f24	num_materials	Desc
+member	src/engine/model/model_transforms.cpp	f28	materials	Desc
+member	src/engine/model/model_transforms.cpp	f2c	transform_bone_map	Desc
+member	src/engine/model/model_transforms.cpp	f30	num_weighted_matrices	Desc
+member	src/engine/model/model_transforms.cpp	f0	model_file	LiveModel
+member	include/engine/model/model_draw_state.h	f0	model_file	LiveModel
+member	src/engine/model/model_transforms.cpp	f4	materials	LiveModel
+member	include/engine/model/model_draw_state.h	f4	materials	LiveModel
+member	src/engine/model/model_transforms.cpp	f8	bones	LiveModel
+member	include/engine/model/model_draw_state.h	f8	bones	LiveModel
+member	src/engine/model/model_transforms.cpp	fc	transforms	LiveModel
+member	include/engine/model/model_draw_state.h	fc	transforms	LiveModel
+member	src/engine/model/model_transforms.cpp	f10	blend_transforms	LiveModel
+member	include/engine/model/model_draw_state.h	f10	blend_transforms	LiveModel
+local	src/engine/model/model_transforms.cpp	h	file	LiveModel::build_from_bmd
+local	include/engine/model/model_draw_state.h	h	file	LiveModel::build_from_bmd
+local	src/engine/model/model_transforms.cpp	arr	buffer	LiveModel::build_from_bmd
+local	include/engine/model/model_draw_state.h	arr	buffer	LiveModel::build_from_bmd
+local	src/engine/model/model_transforms.cpp	s2	bone	LiveModel::build_from_bmd
+local	src/engine/model/model_transforms.cpp	elem_b	joint	LiveModel::build_from_bmd
+local	src/engine/model/model_transforms.cpp	bmd_file	material	LiveModel::build_from_bmd
+local	src/engine/model/model_transforms.cpp	e	live	LiveModel::build_from_bmd
+local	src/engine/model/model_transforms.cpp	c1	texture_index	LiveModel::build_from_bmd
+local	src/engine/model/model_transforms.cpp	idx2	palette_index	LiveModel::build_from_bmd
+local	src/engine/model/model_transforms.cpp	word_v2	vram_offset	LiveModel::build_from_bmd
+local	src/engine/model/model_transforms.cpp	ix	i	LiveModel::build_from_bmd
+symbol	-	_ZN14Absorb0203B3C04Node16remove_tree_nodeEPS0_	_ZN15SceneTreeUnlink4Node16remove_tree_nodeEPS0_	-
+symbol	-	_ZN14Absorb0203B4381N13add_tree_nodeEPS0_S1_	_ZN13SceneTreeLink1N13add_tree_nodeEPS0_S1_	-
+symbol	-	_ZN14Absorb02043Fdc21ProcessListDescriptor13run_each_nodeEv	_ZN11ProcessList21ProcessListDescriptor13run_each_nodeEv	-
+symbol	-	_ZN14Absorb0204405C1L18insert_by_priorityEPv	_ZN12PriorityList1L18insert_by_priorityEPv	-
+symbol	-	_ZN7fBase_c14m_tmp_ct_paramE	_ZN7fBase_c22m_pending_create_paramE	-
+symbol	-	_ZN7fBase_c15set_tmp_ct_dataEiPvji	_ZN7fBase_c17stage_create_argsEiPvji	-
+symbol	-	_ZN7fBase_c18m_tmp_ct_prof_nameE	_ZN7fBase_c18m_pending_actor_idE	-
+symbol	-	_ZN7fBase_c19m_tmp_ct_group_typeE	_ZN7fBase_c20m_pending_group_typeE	-
+symbol	-	_ZN7fBase_c23m_tmp_ct_connect_parentE	_ZN7fBase_c16m_pending_parentE	-
+symbol	-	_ZN7fBase_c9virtual34Ejj	_ZN7fBase_c18create_fitted_heapEjj	-
+symbol	-	_ZN7fBase_c9virtual38Ejj	_ZN7fBase_c17create_sized_heapEjj	-
+symbol	-	_ZN8dActor_c9virtual50Ev	_ZN8dActor_c20is_egg_homing_targetEv	-
+symbol	-	_ZNK16dPathLiftActor_c14is_unk42_c_setEv	_ZNK16dPathLiftActor_c19respawns_after_fallEv	-
+symbol	-	_ZNK16dPathLiftActor_c16param08_mode_is2Ev	_ZNK16dPathLiftActor_c17returns_when_leftEv	-
+symbol	-	_ZNK16dPathLiftActor_c16param10_mode_is1Ev	_ZNK16dPathLiftActor_c17falls_at_path_endEv	-
+symbol	-	_ZNK16dPathLiftActor_c16param12_mode_is1Ev	_ZNK16dPathLiftActor_c15shows_path_dotsEv	-
+symbol	-	_ZNK16dPathLiftActor_c20param08_mode_is1_or2Ev	_ZNK16dPathLiftActor_c15waits_for_riderEv	-
+symbol	-	_Z15bca_sample_boneP3CtxP3SrciP3Dst	_Z15bca_sample_boneP13BcaHeaderViewP12BcaTrackViewiP9JointPose	-
+symbol	-	_Z26bmd_compose_bind_pose_treePvP4Node	_Z26bmd_compose_bind_pose_treePvP11BmdBoneNode	-
+symbol	-	_Z27surface_info_test_flag0_x20Pi	_Z13clps_is_waterPi	-
+symbol	-	_ZN10dBgCh_Actr11set_flag200Ev	_ZN10dBgCh_Actr26start_skipping_edge_filterEv	-
+symbol	-	_ZN10dBgCh_Actr11set_flag400Ev	_ZN10dBgCh_Actr25start_snapping_to_surfaceEv	-
+symbol	-	_ZN10dBgCh_Actr11set_flag800Ev	_ZN10dBgCh_Actr30start_ignoring_platform_motionEv	-
+symbol	-	_ZN10dBgCh_Actr12test_flag200Ev	_ZN10dBgCh_Actr23is_skipping_edge_filterEv	-
+symbol	-	_ZN10dBgCh_Actr12test_flag400Ev	_ZN10dBgCh_Actr22is_snapping_to_surfaceEv	-
+symbol	-	_ZN10dBgCh_Actr13clear_flag200Ev	_ZN10dBgCh_Actr25stop_skipping_edge_filterEv	-
+symbol	-	_ZN10dBgCh_Actr13clear_flag400Ev	_ZN10dBgCh_Actr24stop_snapping_to_surfaceEv	-
+symbol	-	_ZN10dBgCh_Actr13clear_flag800Ev	_ZN10dBgCh_Actr29stop_ignoring_platform_motionEv	-
+symbol	-	_ZN10dBgCh_Actr16is_flag800_clearEv	_ZN10dBgCh_Actr23follows_platform_motionEv	-
+symbol	-	_ZN10dBgW_KcMbg9virtual08Ev	_ZN10dBgW_KcMbg11unused_hookEv	-
+symbol	-	_ZN14dBgW_KcMbgSclY9virtual08Ev	_ZN14dBgW_KcMbgSclY11unused_hookEv	-
+symbol	-	_ZN14dExtAnmModel_c9virtual10ER6Mat4x3	_ZN14dExtAnmModel_c14pose_from_rootER6Mat4x3	-
+symbol	-	_ZN14dExtAnmModel_c9virtual18EjPK6FxVec3	_ZN14dExtAnmModel_c16render_from_rootEjPK6FxVec3	-
+symbol	-	_ZN17dExtSimpleModel_c9virtual10ER6Mat4x3	_ZN17dExtSimpleModel_c14pose_from_rootER6Mat4x3	-
+symbol	-	_ZN19dExtBlendAnmModel_c9virtual10ER6Mat4x3	_ZN19dExtBlendAnmModel_c14pose_from_rootER6Mat4x3	-
+symbol	-	_ZN19dExtBlendAnmModel_c9virtual18EjPK6FxVec3	_ZN19dExtBlendAnmModel_c16render_from_rootEjPK6FxVec3	-
+symbol	-	_ZN4dBgW9virtual08Ev	_ZN4dBgW11unused_hookEv	-
+symbol	-	_ZN6Memory12tmp_heap_ptrE	_ZN6Memory22saved_default_heap_ptrE	-
+symbol	-	_ZN7dBgW_Kc9virtual08Ev	_ZN7dBgW_Kc11unused_hookEv	-
+symbol	-	_ZN9LiveModel14build_from_bmdEP4DescP5ElemA	_ZN9LiveModel14build_from_bmdEP11BmdFileViewP12LiveMaterial	-
+symbol	-	_ZNK10dBgCh_Actr16get_result_flag1Ev	_ZNK10dBgCh_Actr12hit_anythingEv	-
+symbol	-	_ZNK7PathRef10get_unk004Ev	_ZNK7PathRef9get_paramEv	-
+symbol	-	_ZNK7dBgW_Kc16get_unk_octree_yEv	_ZNK7dBgW_Kc16get_octree_top_yEv	-

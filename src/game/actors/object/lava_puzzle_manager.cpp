@@ -92,7 +92,7 @@ s32 daObjFl_Coin_c::init_resources()
 
 int daObjFl_Puzzle_c::init_resources()
 {
-    m_type = param1 & OBJ_FL_COIN_TYPE_PARAM_MASK;
+    m_type = create_param & OBJ_FL_COIN_TYPE_PARAM_MASK;
     m_model.set_file(dExtSimpleModel_c::load_file(*s_fl_coin_model_files[m_type]), 1, -1);
     update_model_matrix();
     update_clsn_matrix();

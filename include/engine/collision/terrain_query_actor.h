@@ -59,15 +59,15 @@ struct dBgCh_Actr : dBgCh {
     void commit_floor_hit(s32);
     void reset_sphere_query();
 
-    int test_flag200();
-    void set_flag200();
-    void clear_flag200();
-    int test_flag400();
-    void set_flag400();
-    void clear_flag400();
-    int is_flag800_clear();
-    void set_flag800();
-    void clear_flag800();
+    int is_skipping_edge_filter();
+    void start_skipping_edge_filter();
+    void stop_skipping_edge_filter();
+    int is_snapping_to_surface();
+    void start_snapping_to_surface();
+    void stop_snapping_to_surface();
+    int follows_platform_motion();
+    void start_ignoring_platform_motion();
+    void stop_ignoring_platform_motion();
     void set_no_update_pos_y_flag();
     void set_water_track_flag();
     int is_water_track_flag_clear();
@@ -82,7 +82,7 @@ struct dBgCh_Actr : dBgCh {
     void start_ignoring_type14_walls();
     void stop_ignoring_type14_walls();
 
-    s32 get_result_flag1() const;
+    s32 hit_anything() const;
     s32 is_on_wall() const;
     s32 get_lim_mov_flag() const;
     s32 is_on_ground() const;

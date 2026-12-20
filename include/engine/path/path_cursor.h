@@ -23,7 +23,7 @@ struct PathRef {
     unsigned int is_looping() const;
     unsigned int count_points() const;
     unsigned int get_pull_factor() const;
-    unsigned int get_unk004() const;
+    unsigned int get_param() const;
     void get_node(FxVec3& node, unsigned int idx) const;
     void set_def(PathInfo* def);
     static void set_path_table(PathInfo* defs, int num_paths);

@@ -230,7 +230,7 @@ int daHolhei_c::cleanup_resources()
 void daHolhei_c::home_carry_offset()
 {
     int idx = 0;
-    if (m_held->param1 == PLAYER_CHAR_WARIO)
+    if (m_held->create_param == PLAYER_CHAR_WARIO)
         idx = 1;
     approach_asymptotic_min_step(
             &m_carry_offs.x,
@@ -512,7 +512,7 @@ int daHolhei_c::st_grabbed_main()
         m_prev_angle.y = held->m_angle.y;
         md_cc_c.flags |= DCC_CHAR_MOVEMENT;
         change_state(&s_holhei_thrown_state);
-        if (m_held->param1 == PLAYER_CHAR_WARIO) {
+        if (m_held->create_param == PLAYER_CHAR_WARIO) {
             m_speed.y = FX32_CONST(80);
             m_horz_speed = FX32_CONST(20);
         }

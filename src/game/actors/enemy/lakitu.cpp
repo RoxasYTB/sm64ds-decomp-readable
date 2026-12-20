@@ -135,7 +135,7 @@ s32 daJgm_c::init_resources()
 
 s32 daJgm_c::behavior()
 {
-    int v = param1;
+    int v = create_param;
     if (is_too_far_away_from_player(v ? JGM_ACTIVE_RANGE_PARAM1 : JGM_ACTIVE_RANGE))
         return 1;
     update_state();
@@ -544,7 +544,7 @@ void daJgm_c::update_flight()
     const FxVec3* target;
     int chase_range;
     if (p != 0) {
-        chase_range = (param1 != 0) ? FX32_CONST(4200) : FX32_CONST(2000);
+        chase_range = (create_param != 0) ? FX32_CONST(4200) : FX32_CONST(2000);
         for (;;) {
             if (vec3_horz_dist(&m_spawn_pos, &p->m_pos) < chase_range) {
                 int d = m_spawn_pos.y - p->m_pos.y;

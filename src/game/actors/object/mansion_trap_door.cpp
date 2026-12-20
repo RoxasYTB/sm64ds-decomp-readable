@@ -379,7 +379,7 @@ int daTrsTrap_c::init_resources()
     FxVec3 pos;
     void* sp;
 
-    param = param1;
+    param = create_param;
     m_step_index = (param >> STAIRS_STEP_PARAM_SHIFT) & STAIRS_STEP_PARAM_MASK;
     m_parent_unique_id = 0;
     m_visible = 1;
@@ -387,7 +387,7 @@ int daTrsTrap_c::init_resources()
     if (is_actor_type(actor_type, PROFILE_KAIDAN)) {
         m_index = TRAP_STAIRCASE;
         if (m_step_index == 0) {
-            bit = param1 & 1;
+            bit = create_param & 1;
             dx = (bit ^ 1) * FX32_CONST(200);
             if (bit)
                 m_visible = 0;

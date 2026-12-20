@@ -210,7 +210,7 @@ int daWater_Ring_c::init_resources()
     if (m_model.set_file(f, 1, -1) == 0)
         return 0;
 
-    m_ring_type = param1 & WATER_RING_TYPE_PARAM_MASK;
+    m_ring_type = create_param & WATER_RING_TYPE_PARAM_MASK;
     if (m_ring_type > WATER_RING_TYPE_HAKIDASI || m_ring_type == WATER_RING_TYPE_PARAM_MASK) {
         m_ring_type = 0;
     }

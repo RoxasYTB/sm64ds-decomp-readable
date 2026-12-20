@@ -109,7 +109,7 @@ void daObjBlockL_c::on_kicked(dActor_c& other)
     int p1;
     if (is_actor_id(this, ACTOR_BK_FUTA))
         kill();
-    p1 = other.param1;
+    p1 = other.create_param;
     if (p1 == PLAYER_CHAR_YOSHI)
         return;
     if (is_actor_id(this, ACTOR_BLOCK_LL)) {
@@ -124,7 +124,7 @@ void daObjBlockL_c::on_kicked(dActor_c& other)
 void daObjBlockL_c::on_attacked2(dActor_c& other)
 {
     if (is_actor_id(this, ACTOR_BLOCK_LL)) {
-        if (other.param1 != PLAYER_CHAR_WARIO)
+        if (other.create_param != PLAYER_CHAR_WARIO)
             return;
         kill();
         return;
@@ -141,10 +141,10 @@ void daObjBlockL_c::on_attacked1(dActor_c& other)
 
 void daObjBlockL_c::on_ground_pounded(dActor_c& other)
 {
-    if (other.param1 == PLAYER_CHAR_YOSHI)
+    if (other.create_param == PLAYER_CHAR_YOSHI)
         return;
     if (is_actor_id(this, ACTOR_BLOCK_LL)) {
-        if (other.param1 != PLAYER_CHAR_WARIO)
+        if (other.create_param != PLAYER_CHAR_WARIO)
             return;
         kill();
     } else {
@@ -166,7 +166,7 @@ void daObjBlockL_c::kill()
         star_pos.z = m_pos.z;
         star_pos.y += FX32_CONST(150);
 
-        if (((param1 >> 8) & OBJ_BLOCK_L_BYTE1_PARAM_MASK) == OBJ_BLOCK_L_BYTE1_TRACKED_STAR) {
+        if (((create_param >> 8) & OBJ_BLOCK_L_BYTE1_PARAM_MASK) == OBJ_BLOCK_L_BYTE1_TRACKED_STAR) {
             untrack_and_spawn_star(m_track_star_id, mStarID, star_pos, OBJ_BLOCK_L_STAR_SPAWN_HOW);
         } else {
             spawn(ACTOR_STAR, mStarID | OBJ_BLOCK_L_STAR_PARAM_FLAG, star_pos, 0, m_area_id, -1);
@@ -319,8 +319,8 @@ int daObjBlockL_c::init_resources()
 
     if (is_actor_id(this, ACTOR_BLOCK_LL)) {
         int byte1;
-        mStarID = param1;
-        byte1 = (param1 >> OBJ_BLOCK_L_BYTE1_PARAM_SHIFT) & OBJ_BLOCK_L_BYTE1_PARAM_MASK;
+        mStarID = create_param;
+        byte1 = (create_param >> OBJ_BLOCK_L_BYTE1_PARAM_SHIFT) & OBJ_BLOCK_L_BYTE1_PARAM_MASK;
         if (mStarID == STAR_ID_NONE)
             mStarID = 0;
         if (mStarID != 0 && byte1 == OBJ_BLOCK_L_BYTE1_TRACKED_STAR)
@@ -348,7 +348,7 @@ int daObjBlockL_c::init_resources()
     }
 
     if (is_actor_id(this, ACTOR_SW_BLOCK_L))
-        mEventID = param1 & OBJ_BLOCK_L_EVENT_ID_PARAM_MASK;
+        mEventID = create_param & OBJ_BLOCK_L_EVENT_ID_PARAM_MASK;
     m_prev_event_bit = Event::get_bit(mEventID);
 
     {

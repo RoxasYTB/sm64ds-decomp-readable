@@ -292,7 +292,7 @@ EffectSystem* Coordinator::add_system(int definition_id, FxVec3& position)
         system->polygon_ids.min = m_min_polygon_id;
         system->polygon_ids.max = m_max_polygon_id;
         system->polygon_ids.current = system->polygon_ids.min;
-        system->polygon_ids.unused = 0;
+        system->polygon_ids.spare_bits = 0;
 
         spl_list_push_front(&m_active_systems, system);
         if ((system->m_definition->data->flags << 17) >> 31)

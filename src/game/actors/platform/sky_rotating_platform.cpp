@@ -34,7 +34,7 @@ extern "C" SpawnInfo<daObjKm3_Kaitendai_c> g_profile_km3_kaitendai
 s32 daObjKm3_Kaitendai_c::init_resources()
 {
     s16 rotation_increment = g_km3_kaitendai_rotation_increment;
-    if ((param1 & OBJ_KM3_KAITENDAI_VARIANT_MASK) == 1)
+    if ((create_param & OBJ_KM3_KAITENDAI_VARIANT_MASK) == 1)
         rotation_increment = g_km3_kaitendai_alternate_rotation_increment;
     return init_resources_from(&s_km3_kaitendai_resources, rotation_increment);
 }

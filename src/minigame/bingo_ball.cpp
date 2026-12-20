@@ -2153,7 +2153,7 @@ cMgSmartball_propeller_c::cMgSmartball_propeller_c(dScMgSmartball_c* manager, in
 
 void cMgSmartball_spring_c::refresh_frame()
 {
-    if ((mp_manager->param1 & SMARTBALL_VARIANT_MASK) == 0) {
+    if ((mp_manager->create_param & SMARTBALL_VARIANT_MASK) == 0) {
         mg_render_sprite_both(s_smartball_spring_sprites[0], m_current.x >> 12, m_current.y >> 12, -1, 1);
         mg_render_sprite_both(
                 s_smartball_spring_sprites[1],
@@ -2541,7 +2541,7 @@ int cMgSmartball_ball_c::arm_expire(int val)
 
 int cMgSmartball_ball_c::is_finished()
 {
-    if ((mp_manager->param1 & SMARTBALL_VARIANT_MASK) != 0 && m_current.x < FX32_CONST(224)
+    if ((mp_manager->create_param & SMARTBALL_VARIANT_MASK) != 0 && m_current.x < FX32_CONST(224)
         && m_current.y >= FX32_CONST(80) && m_current.y < FX32_CONST(136)) {
         if (m_stuck_frames >= SMARTBALL_STUCK_FRAMES)
             return 1;
@@ -3033,7 +3033,7 @@ void cMgSmartball_ball_c::update_physics()
             if (dot >= 0) {
                 work.x += m_current.x;
                 work.y += m_current.y;
-                if ((u8)mp_manager->param1 == 0) {
+                if ((u8)mp_manager->create_param == 0) {
                     respawn_probe = work;
                     if (needs_respawn(&respawn_probe) != 0) {
                         hit[ix] = 1;
@@ -3433,7 +3433,7 @@ void cMgSmartball_ball_c::draw_marker()
     if (state3a == 1)
         return;
 
-    if ((mp_manager->param1 & SMARTBALL_VARIANT_MASK) != 0) {
+    if ((mp_manager->create_param & SMARTBALL_VARIANT_MASK) != 0) {
         int x = m_current.x;
         if (x >= FX32_CONST(64) && x < FX32_CONST(160)) {
             int y = m_current.y;
@@ -3461,7 +3461,7 @@ void cMgSmartball_ball_c::draw_marker()
         }
     }
 
-    if ((mp_manager->param1 & SMARTBALL_VARIANT_MASK) == 0)
+    if ((mp_manager->create_param & SMARTBALL_VARIANT_MASK) == 0)
         render_oam_both_screens(
                 s_smartball_ball_sprites[1],
                 (m_current.x + FX32_CONST(0.5)) >> 12,
@@ -3491,7 +3491,7 @@ void cMgSmartball_ball_c::refresh_frame()
     r2 = 1;
     if (state3a == 1)
         r2 = SMARTBALL_LAYER_BACK;
-    if ((mp_manager->param1 & SMARTBALL_VARIANT_MASK) == 0) {
+    if ((mp_manager->create_param & SMARTBALL_VARIANT_MASK) == 0) {
         int x = m_current.x;
         int y = m_current.y;
         mg_render_sprite_both(
@@ -3580,7 +3580,7 @@ void cMgSmartball_ball_c::save_snapshot()
         || m_current.y >= FX32_CONST(192)) {
         m_stuck_frames += 1;
     } else {
-        if ((mp_manager->param1 & SMARTBALL_VARIANT_MASK) != 0
+        if ((mp_manager->create_param & SMARTBALL_VARIANT_MASK) != 0
             && has_barely_moved(&d1, &m_current, &m_last_pos)) {
             m_stuck_frames += 1;
         } else {
@@ -3711,7 +3711,7 @@ void cMgSmartball_ball_c::restore_initial()
     m_stuck_frames = 0;
     m_pipe_used = 0;
     m_in_play = 1;
-    if ((mp_manager->param1 & SMARTBALL_VARIANT_MASK) && m_index >= SMARTBALL_NUM_START_BALLS)
+    if ((mp_manager->create_param & SMARTBALL_VARIANT_MASK) && m_index >= SMARTBALL_NUM_START_BALLS)
         m_in_play = 0;
     else
         m_in_play = 1;
@@ -3886,7 +3886,7 @@ void dScMgSmartball_c::render_sparks()
     int ix;
     for (ix = 0; ix < SMARTBALL_NUM_SPARKS; ix++) {
         if (m_sparks[ix].m_active != 0) {
-            if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
+            if ((create_param & SMARTBALL_VARIANT_MASK) == 0) {
                 int idx = m_sparks[ix].m_frame / SMARTBALL_SPARK_FRAMES_PER_SPRITE + SMARTBALL_SPARK_BASE_MAIN;
                 if (m_sparks[ix].m_alt != 0)
                     idx += SMARTBALL_SPARK_FRAMES_PER_SPRITE;
@@ -4146,7 +4146,7 @@ void dScMgSmartball_c::update_scores()
                 }
             }
             *age += 1;
-            if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
+            if ((create_param & SMARTBALL_VARIANT_MASK) == 0)
                 *pos_y -= FX32_ONE;
             else
                 *pos_y -= FX32_CONST(0.5);
@@ -4406,7 +4406,7 @@ void dScMgSmartball_c::spawn_objects()
         OS_SPrintf(s_smartball_path_buf, s_smartball_layout_ncg_fmt_german, m_level & 1);
     } else if (get_owner_language() == OWNER_LANGUAGE_FRENCH) {
         OS_SPrintf(s_smartball_path_buf, s_smartball_layout_ncg_fmt_french, m_level & 1);
-    } else if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
+    } else if ((create_param & SMARTBALL_VARIANT_MASK) == 0) {
         OS_SPrintf(s_smartball_path_buf, s_smartball_layout_ncg_fmt_e, m_level & 1);
     } else {
         OS_SPrintf(s_smartball_path_buf, s_smartball_layout_ncg_fmt, m_level & 1);
@@ -4429,7 +4429,7 @@ void dScMgSmartball_c::spawn_objects()
         decompress_lz16(d, m_bg2_map);
         ov004_deallocate(d);
     }
-    if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
+    if ((create_param & SMARTBALL_VARIANT_MASK) == 0) {
         void* d = ov004_load_file_by_path(s_smartball_lay0_bg1_frame_nsc_path);
         decompress_lz16(d, G2_GetBG2ScrPtr());
         ov004_deallocate(d);
@@ -4569,7 +4569,7 @@ void dScMgSmartball_c::spawn_objects()
         }
     }
 
-    if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
+    if ((create_param & SMARTBALL_VARIANT_MASK) == 0) {
         m_ball_count = SMARTBALL_NUM_BALLS - 1;
     } else {
         m_ball_count = SMARTBALL_NUM_BALLS;
@@ -5152,7 +5152,7 @@ s32 dScMgSmartball_c::render()
         }
 
         if (m_result_timer >= col * SMARTBALL_TALLY_REVEAL_FRAMES) {
-            if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
+            if ((create_param & SMARTBALL_VARIANT_MASK) == 0)
                 mg_render_sprite_both(
                         s_smartball_timer_sprite[0], SMARTBALL_TALLY_TIMER_ICON_X, xpos, -1, -1
                 );
@@ -5176,7 +5176,7 @@ s32 dScMgSmartball_c::render()
         }
     }
 
-    if ((param1 & SMARTBALL_VARIANT_MASK) != 0 || m_draining == 0)
+    if ((create_param & SMARTBALL_VARIANT_MASK) != 0 || m_draining == 0)
         render_sparks();
 
     mg_draw_top_right_counter(mg_get_submitted_score(), SMARTBALL_SCORE_DIGITS);
@@ -5266,7 +5266,7 @@ s32 dScMgSmartball_c::render()
             if (m_gate_lamp_timer[0] > 0)
                 flag = 1;
         }
-        if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
+        if ((create_param & SMARTBALL_VARIANT_MASK) == 0)
             mg_render_sprite_both(
                     s_smartball_side_sprites[flag], SMARTBALL_LAMP_LEFT_X, SMARTBALL_LAMP_Y, -1, 0
             );
@@ -5286,7 +5286,7 @@ s32 dScMgSmartball_c::render()
             if (m_gate_lamp_timer[1] > 0)
                 flag = 1;
         }
-        if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
+        if ((create_param & SMARTBALL_VARIANT_MASK) == 0)
             mg_render_sprite_both(
                     s_smartball_side_sprites[flag], SMARTBALL_LAMP_RIGHT_X, SMARTBALL_LAMP_Y, -1, -1
             );
@@ -5344,7 +5344,7 @@ s32 dScMgSmartball_c::render()
             mp_balls[k]->draw_marker();
     }
 
-    if ((param1 & SMARTBALL_VARIANT_MASK) == 0 && m_draining != 0)
+    if ((create_param & SMARTBALL_VARIANT_MASK) == 0 && m_draining != 0)
         render_sparks();
 
     return 1;
@@ -5488,7 +5488,7 @@ s32 dScMgSmartball_c::behavior()
                         flag = 1;
                     }
                     if (flag != 0) {
-                        if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
+                        if ((create_param & SMARTBALL_VARIANT_MASK) == 0) {
                             s_mg_results_banner_x = SMARTBALL_BANNER_X;
                             s_mg_results_banner_y = SMARTBALL_RESULT_BANNER_Y;
                         }
@@ -5567,8 +5567,8 @@ s32 dScMgSmartball_c::init_resources()
 {
     void* f;
     s32 ix;
-    if (param1 & SMARTBALL_VARIANT_MASK) {
-        m_level = (u8)(param1 & SMARTBALL_VARIANT_MASK);
+    if (create_param & SMARTBALL_VARIANT_MASK) {
+        m_level = (u8)(create_param & SMARTBALL_VARIANT_MASK);
         if ((m_level) > SMARTBALL_LEVEL_MAX) {
             m_level = SMARTBALL_LEVEL_MAX;
         }
@@ -5626,7 +5626,7 @@ s32 dScMgSmartball_c::init_resources()
     G2S_BG3Mosaic(false);
     G2S_SetBG3Offset(0, 0);
     G2S_SetBG3Priority(SMARTBALL_BG3_PRIORITY);
-    if ((u8)param1 == 0) {
+    if ((u8)create_param == 0) {
         f = ov004_load_file_by_path(&s_smartball_lay0_bg1_frame_ncg_path);
         decompress_lz16(f, G2_GetBG2CharPtr());
         ov004_deallocate(f);
@@ -5653,7 +5653,7 @@ s32 dScMgSmartball_c::init_resources()
         decompress_lz16(f, G2S_GetBG3CharPtr());
         ov004_deallocate(f);
     }
-    if ((u8)param1 == 0) {
+    if ((u8)create_param == 0) {
         f = ov004_load_file_by_path(&s_smartball_lay0_bg1_ncl_path);
         DC_FlushRange(f, SMARTBALL_BG_PALETTE_BYTES);
         GX_LoadBGPltt(f, SMARTBALL_BG_PALETTE_OFFSET, SMARTBALL_BG_PALETTE_BYTES);

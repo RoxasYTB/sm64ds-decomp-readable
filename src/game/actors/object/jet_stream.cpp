@@ -241,9 +241,9 @@ s32 daWater_Hakidasi_c::init_resources()
 {
     dExtSimpleModel_c::load_file(g_w_ring_model_file);
     dExtSimpleModel_c::load_file(g_number_model_file);
-    mStarID = (param1 >> 0xc) & WATER_HAKIDASI_STAR_ID_MASK;
-    m_no_rings = param1 & 1;
-    if ((param1 & WATER_HAKIDASI_KIND_MASK) > 1)
+    mStarID = (create_param >> 0xc) & WATER_HAKIDASI_STAR_ID_MASK;
+    m_no_rings = create_param & 1;
+    if ((create_param & WATER_HAKIDASI_KIND_MASK) > 1)
         m_no_rings = 0;
     if (g_current_sublevel == SUBLEVEL_KAIZOKU_IRIE
         && (g_current_star_id == 1 || is_star_collected(sublevel_to_level(SUBLEVEL_KAIZOKU_IRIE), 1) == 0)) {

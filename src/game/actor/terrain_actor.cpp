@@ -87,7 +87,7 @@ int TerrainContactEvent::notify_front_attacked2(dActor_c* mover)
     end.y = y + FX32_CONST(60);
 
     int reach = BG_PUNCH_REACH;
-    if (mover->param1 == BG_CHAR_WARIO)
+    if (mover->create_param == BG_CHAR_WARIO)
         reach = BG_WARIO_REACH;
     end.x += reach * FX_SinIdx((u16)mover->m_angle.y >> 4);
     end.z += reach * FX_CosIdx((u16)mover->m_angle.y >> 4);
@@ -127,7 +127,7 @@ int TerrainContactEvent::notify_front_kicked(dActor_c* mover)
     end.y = y + FX32_CONST(60);
 
     int reach = BG_KICK_REACH;
-    if (mover->param1 == BG_CHAR_WARIO)
+    if (mover->create_param == BG_CHAR_WARIO)
         reach = BG_WARIO_REACH;
 
     end.x += reach * FX_SinIdx((u16)mover->m_angle.y >> 4);

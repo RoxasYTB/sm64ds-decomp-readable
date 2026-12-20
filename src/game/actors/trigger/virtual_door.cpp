@@ -21,8 +21,8 @@ extern "C" SpawnInfo<daChRoom_c> g_profile_ch_room
 
 int daChRoom_c::init_resources()
 {
-    m_scale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1;
-    m_scale.y = (((param1 >> 4 & 15) + 1) * FX32_CONST(100));
+    m_scale.x = (((create_param & 15) + 1) * FX32_CONST(100)) >> 1;
+    m_scale.y = (((create_param >> 4 & 15) + 1) * FX32_CONST(100));
     m_angle.y = -m_angle.y;
     return 1;
 }

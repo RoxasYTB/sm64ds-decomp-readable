@@ -65,17 +65,18 @@ int slope_get_slide_accel(int segment)
     }
 }
 
-void evaluate_cubic_spline(FxVec3* out, s32 t, FxVec3* p0, FxVec3* p1, FxVec3* p2, FxVec3* p3)
+void evaluate_cubic_spline(FxVec3* out, s32 t, FxVec3* point0, FxVec3* point1, FxVec3* point2, FxVec3* point3)
 {
     s32 half_t3, rest;
     s32 t16, u, u16;
     s32 t_sq, t_cube, u_sq, u_cube;
     s32 w0, w1, w2, w3;
 
-    if (vec3_equal(p0, p1) != 0 && vec3_equal(p1, p2) != 0 && vec3_equal(p2, p3) != 0) {
-        out->x = p0->x;
-        out->y = p0->y;
-        out->z = p0->z;
+    if (vec3_equal(point0, point1) != 0 && vec3_equal(point1, point2) != 0
+        && vec3_equal(point2, point3) != 0) {
+        out->x = point0->x;
+        out->y = point0->y;
+        out->z = point0->z;
         return;
     }
     if (t > FX32_ONE)
@@ -94,7 +95,7 @@ void evaluate_cubic_spline(FxVec3* out, s32 t, FxVec3* p0, FxVec3* p1, FxVec3* p
     w2 = (rest + ((t16 + 1) >> 1)) + spl_ine_one_sixth_fx16;
     w1 = (half_t3 - t_sq) + spl_ine_four_sixths_fx16;
 
-    out->x = TERM(p0->x, w0) + TERM(p1->x, w1) + TERM(p2->x, w2) + TERM(p3->x, w3);
-    out->y = TERM(p0->y, w0) + TERM(p1->y, w1) + TERM(p2->y, w2) + TERM(p3->y, w3);
-    out->z = TERM(p0->z, w0) + TERM(p1->z, w1) + TERM(p2->z, w2) + TERM(p3->z, w3);
+    out->x = TERM(point0->x, w0) + TERM(point1->x, w1) + TERM(point2->x, w2) + TERM(point3->x, w3);
+    out->y = TERM(point0->y, w0) + TERM(point1->y, w1) + TERM(point2->y, w2) + TERM(point3->y, w3);
+    out->z = TERM(point0->z, w0) + TERM(point1->z, w1) + TERM(point2->z, w2) + TERM(point3->z, w3);
 }

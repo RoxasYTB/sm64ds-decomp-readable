@@ -151,7 +151,7 @@ s32 daObjBkKillerdai_c::init_resources()
 
     course = g_current_sublevel;
     if (course == SUBLEVEL_WATER_LAND) {
-        if (g_save_block.file.flags1 & OBJ_BK_KILLERDAI_DORMANT_FLAGS)
+        if (g_save_block.file.file_flags & OBJ_BK_KILLERDAI_DORMANT_FLAGS)
             return 0;
     }
     if (course == SUBLEVEL_BATTAN_KING_MAP) {

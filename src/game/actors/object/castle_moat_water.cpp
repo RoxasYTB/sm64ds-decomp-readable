@@ -65,7 +65,7 @@ static inline int IsVsMode(void)
 int daObjMcWater_c::init_resources()
 {
     if (!IsVsMode()) {
-        if (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
+        if (g_save_block.file.event_flags & FILE_EVENT_BASEMENT_WATER_DRAINED) {
             m_pos.y = -FX32_CONST(700);
         }
     }
@@ -123,7 +123,7 @@ void daObjMcWater_c::spawn_waterfalls()
             return;
         vec = s_mc_water_vs_waterfall_positions;
     } else {
-        vec = (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED)
+        vec = (g_save_block.file.event_flags & FILE_EVENT_BASEMENT_WATER_DRAINED)
                 ? s_mc_water_lowered_waterfall_positions
                 : s_mc_water_waterfall_positions;
     }

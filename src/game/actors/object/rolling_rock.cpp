@@ -117,7 +117,7 @@ void daGrock_c::handle_cylinder_hit()
         return;
 
     if ((hit & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) != 0) {
-        if (other->param1 == PLAYER_CHAR_WARIO) {
+        if (other->create_param == PLAYER_CHAR_WARIO) {
             play_bank3_sound_at_position(NCS_SE_SCT_ROCK_BURST, &m_cam_space_pos);
             mark_for_destruction();
             triple_poof_dust();
@@ -306,7 +306,7 @@ int daGrock_c::behavior()
 
 int daGrock_c::init_resources()
 {
-    m_type = (u8)(param1 & GROCK_PARAM_MASK);
+    m_type = (u8)(create_param & GROCK_PARAM_MASK);
     mStarID = STAR_ID_NONE;
     m_track_star_id = -1;
     m_spawn_count = 0;
@@ -325,7 +325,7 @@ int daGrock_c::init_resources()
 
         if (m_type == GROCK_STILL) {
             FxVec3 offset;
-            mStarID = (u8)((param1 >> 8) & GROCK_PARAM_MASK);
+            mStarID = (u8)((create_param >> 8) & GROCK_PARAM_MASK);
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
@@ -352,7 +352,7 @@ int daGrock_c::init_resources()
             );
 
             if (m_type == GROCK_STAR)
-                mStarID = (u8)((param1 >> 8) & GROCK_PARAM_MASK);
+                mStarID = (u8)((create_param >> 8) & GROCK_PARAM_MASK);
             m_vert_accel = -FX32_CONST(4);
             m_terminal_velocity = -FX32_CONST(40);
             m_horz_speed = FX32_CONST(30);
@@ -360,7 +360,7 @@ int daGrock_c::init_resources()
             m_speed.z = FX_CosIdx((u16)m_prev_angle.y >> 4) * GROCK_LAUNCH_SPEED;
         }
     } else if (m_type == GROCK_STAR_SPAWNER) {
-        mStarID = (u8)((param1 >> 8) & GROCK_PARAM_MASK);
+        mStarID = (u8)((create_param >> 8) & GROCK_PARAM_MASK);
     }
 
     if (m_type != GROCK_STAR_SPAWNER && mStarID != STAR_ID_NONE)

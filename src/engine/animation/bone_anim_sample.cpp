@@ -7,65 +7,65 @@
 
 typedef struct {
     unsigned char b[3];
-} B3;
+} TrackKeyStrides;
 
-struct B3C {
+struct AngleKeyStrides {
     unsigned char b[3];
 };
 
 typedef struct {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    u8 b4;
-    u8 b5;
-    u16 h6;
-    u8 b8;
-    u8 b9;
-    u16 h_a;
-    u8 b_c;
-    u8 b_d;
-    u16 h_e;
-    u8 b10;
-    u8 b11;
-    u16 h12;
-    u8 b14;
-    u8 b15;
-    u16 h16;
-    u8 b18;
-    u8 b19;
-    u16 h1_a;
-    u8 b1_c;
-    u8 b1_d;
-    u16 h1_e;
-    u8 b20;
-    u8 b21;
-    u16 h22;
-} Src;
+    u8 sx_shift;
+    u8 sx_animated;
+    u16 sx_start;
+    u8 sy_shift;
+    u8 sy_animated;
+    u16 sy_start;
+    u8 sz_shift;
+    u8 sz_animated;
+    u16 sz_start;
+    u8 rx_shift;
+    u8 rx_animated;
+    u16 rx_start;
+    u8 ry_shift;
+    u8 ry_animated;
+    u16 ry_start;
+    u8 rz_shift;
+    u8 rz_animated;
+    u16 rz_start;
+    u8 tx_shift;
+    u8 tx_animated;
+    u16 tx_start;
+    u8 ty_shift;
+    u8 ty_animated;
+    u16 ty_start;
+    u8 tz_shift;
+    u8 tz_animated;
+    u16 tz_start;
+} BcaTrackView;
 
 typedef struct {
-    int pad0, pad4, pad8;
-    int f_c, unk_10, unk_14;
-    u16 unk_18;
-    u16 h1_a, h1_c, h1_e;
-    int unk_20, unk_24, unk_28;
-} Dst;
+    int pad_00, pad_04, pad_08;
+    int scale_x, scale_y, scale_z;
+    u16 scaled;
+    u16 rot_x, rot_y, rot_z;
+    int trans_x, trans_y, trans_z;
+} JointPose;
 
 typedef struct {
-    u8 pad0, pad1;
-    u16 h2;
-    u32 pad4;
-    int* p8;
-    short* pC;
-    int* p10;
-} Ctx;
+    u8 pad_00, pad_01;
+    u16 num_frames;
+    u32 looping;
+    int* scale_values;
+    short* rotation_values;
+    int* translation_values;
+} BcaHeaderView;
 
-extern B3 s_bca_track_key_stride;
-extern const struct B3C s_bca_angle_key_stride;
+extern TrackKeyStrides s_bca_track_key_stride;
+extern const struct AngleKeyStrides s_bca_angle_key_stride;
 
-int bca_interpolate_track(int v, int index, int shift, int flag, int* tbl)
+int bca_interpolate_track(int num_frames, int frame, int shift, int animated, int* values)
 {
-    B3 buf;
+    TrackKeyStrides buf;
     int rem;
     int hi;
     int low_bound;
@@ -74,22 +74,22 @@ int bca_interpolate_track(int v, int index, int shift, int flag, int* tbl)
     int base;
     int t;
 
-    if (flag == 0)
-        return tbl[0];
+    if (animated == 0)
+        return values[0];
 
     if (shift == 0)
-        return tbl[index];
+        return values[frame];
 
-    base = ((v - 1) >> shift) << shift;
-    t = index >> shift;
+    base = ((num_frames - 1) >> shift) << shift;
+    t = frame >> shift;
 
-    if (index >= base)
-        return tbl[t + (index - base)];
+    if (frame >= base)
+        return values[t + (frame - base)];
 
-    low_bound = tbl[t];
-    hi = tbl[t + 1];
+    low_bound = values[t];
+    hi = values[t + 1];
     aligned = t << shift;
-    rem = index - aligned;
+    rem = frame - aligned;
     buf = s_bca_track_key_stride;
 
     frac = buf.b[shift] - rem;
@@ -100,27 +100,27 @@ int bca_interpolate_track(int v, int index, int shift, int flag, int* tbl)
     return low_bound;
 }
 
-unsigned short bca_interpolate_angle(int a0, int a1, int shift, int a3, short* tbl)
+unsigned short bca_interpolate_angle(int num_frames, int frame, int shift, int animated, short* values)
 {
     int i, frac;
     short low_bound, hi, srange, sfrac;
-    struct B3C buf;
+    struct AngleKeyStrides buf;
 
-    if (a3 == 0)
-        return ((unsigned short*)tbl)[0];
+    if (animated == 0)
+        return ((unsigned short*)values)[0];
     if (shift == 0)
-        return ((unsigned short*)tbl)[a1];
+        return ((unsigned short*)values)[frame];
 
-    i = a1 >> shift;
+    i = frame >> shift;
     {
-        int rounded = ((a0 - 1) >> shift) << shift;
-        if (a1 >= rounded)
-            return ((unsigned short*)tbl)[i + (a1 - rounded)];
+        int rounded = ((num_frames - 1) >> shift) << shift;
+        if (frame >= rounded)
+            return ((unsigned short*)values)[i + (frame - rounded)];
     }
 
-    frac = a1 - (i << shift);
-    low_bound = tbl[i];
-    hi = tbl[i + 1];
+    frac = frame - (i << shift);
+    low_bound = values[i];
+    hi = values[i + 1];
 
     buf = s_bca_angle_key_stride;
 
@@ -140,33 +140,66 @@ unsigned short bca_interpolate_angle(int a0, int a1, int shift, int a3, short* t
     return (unsigned short)((low_bound * srange + hi * sfrac) >> shift);
 }
 
-void bca_sample_bone(Ctx* ctx, Src* s, int a2, Dst* d)
+void bca_sample_bone(BcaHeaderView* ctx, BcaTrackView* track, int frame, JointPose* pose)
 {
-    u16 v = ctx->h2;
+    u16 num_frames = ctx->num_frames;
 
-    d->unk_18 = 0;
-    d->unk_18 |= s->h2;
-    d->unk_18 |= s->h6;
-    d->unk_18 |= s->h_a;
-    d->unk_18 |= s->b1;
-    d->unk_18 |= s->b5;
-    d->unk_18 |= s->b9;
+    pose->scaled = 0;
+    pose->scaled |= track->sx_start;
+    pose->scaled |= track->sy_start;
+    pose->scaled |= track->sz_start;
+    pose->scaled |= track->sx_animated;
+    pose->scaled |= track->sy_animated;
+    pose->scaled |= track->sz_animated;
 
-    if (d->unk_18 == 0) {
-        d->f_c = BCA_SCALE_ONE;
-        d->unk_10 = BCA_SCALE_ONE;
-        d->unk_14 = BCA_SCALE_ONE;
+    if (pose->scaled == 0) {
+        pose->scale_x = BCA_SCALE_ONE;
+        pose->scale_y = BCA_SCALE_ONE;
+        pose->scale_z = BCA_SCALE_ONE;
     } else {
-        d->f_c = bca_interpolate_track(v, a2, s->b0, s->b1, ctx->p8 + s->h2);
-        d->unk_10 = bca_interpolate_track(v, a2, s->b4, s->b5, ctx->p8 + s->h6);
-        d->unk_14 = bca_interpolate_track(v, a2, s->b8, s->b9, ctx->p8 + s->h_a);
+        pose->scale_x = bca_interpolate_track(
+                num_frames, frame, track->sx_shift, track->sx_animated, ctx->scale_values + track->sx_start
+        );
+        pose->scale_y = bca_interpolate_track(
+                num_frames, frame, track->sy_shift, track->sy_animated, ctx->scale_values + track->sy_start
+        );
+        pose->scale_z = bca_interpolate_track(
+                num_frames, frame, track->sz_shift, track->sz_animated, ctx->scale_values + track->sz_start
+        );
     }
 
-    d->h1_a = bca_interpolate_angle(v, a2, s->b_c, s->b_d, ctx->pC + s->h_e) << 4;
-    d->h1_c = bca_interpolate_angle(v, a2, s->b10, s->b11, ctx->pC + s->h12) << 4;
-    d->h1_e = bca_interpolate_angle(v, a2, s->b14, s->b15, ctx->pC + s->h16) << 4;
+    pose->rot_x = bca_interpolate_angle(
+                          num_frames,
+                          frame,
+                          track->rx_shift,
+                          track->rx_animated,
+                          ctx->rotation_values + track->rx_start
+                  )
+            << 4;
+    pose->rot_y = bca_interpolate_angle(
+                          num_frames,
+                          frame,
+                          track->ry_shift,
+                          track->ry_animated,
+                          ctx->rotation_values + track->ry_start
+                  )
+            << 4;
+    pose->rot_z = bca_interpolate_angle(
+                          num_frames,
+                          frame,
+                          track->rz_shift,
+                          track->rz_animated,
+                          ctx->rotation_values + track->rz_start
+                  )
+            << 4;
 
-    d->unk_20 = bca_interpolate_track(v, a2, s->b18, s->b19, ctx->p10 + s->h1_a);
-    d->unk_24 = bca_interpolate_track(v, a2, s->b1_c, s->b1_d, ctx->p10 + s->h1_e);
-    d->unk_28 = bca_interpolate_track(v, a2, s->b20, s->b21, ctx->p10 + s->h22);
+    pose->trans_x = bca_interpolate_track(
+            num_frames, frame, track->tx_shift, track->tx_animated, ctx->translation_values + track->tx_start
+    );
+    pose->trans_y = bca_interpolate_track(
+            num_frames, frame, track->ty_shift, track->ty_animated, ctx->translation_values + track->ty_start
+    );
+    pose->trans_z = bca_interpolate_track(
+            num_frames, frame, track->tz_shift, track->tz_animated, ctx->translation_values + track->tz_start
+    );
 }

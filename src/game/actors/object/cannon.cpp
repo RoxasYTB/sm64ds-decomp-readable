@@ -85,7 +85,7 @@ int daCnn_c::init_resources()
     BMDFile* file = dExtSimpleModel_c::load_file(g_houdai_model_file);
     m_model.set_file(file, 1, -1);
     m_barrel_rest_y = m_model.data.bones[1].trans_y;
-    m_variant = param1 & 3;
+    m_variant = create_param & 3;
     m_timer = 0;
     m_pos.y -= FX32_CONST(80);
     m_spawn_pos.x = m_pos.x;

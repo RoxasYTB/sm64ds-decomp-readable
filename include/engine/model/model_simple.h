@@ -18,7 +18,7 @@ struct dExtSimpleModel_c : dExtModel_c {
     virtual ~dExtSimpleModel_c();
     virtual int do_set_file(char* file, int a, int b);
     virtual void update_verts();
-    virtual void virtual10(Mat4x3& mat);
+    virtual void pose_from_root(Mat4x3& mat);
     virtual void render(const VecFx32* scale);
 
     void hide_material(int bone_id, int list_idx);

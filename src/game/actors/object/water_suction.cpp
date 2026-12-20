@@ -86,7 +86,7 @@ int daWater_Suikomi_c::behavior()
 int daWater_Suikomi_c::init_resources()
 {
     FxVec3 vec;
-    m_unused_param = param1 & WATER_SUIKOMI_UNUSED_PARAM_MASK;
+    m_unused_param = create_param & WATER_SUIKOMI_UNUSED_PARAM_MASK;
     vec = s_suikomi_collider_offset;
     md_cc_ac_pos_c.init(
             this,

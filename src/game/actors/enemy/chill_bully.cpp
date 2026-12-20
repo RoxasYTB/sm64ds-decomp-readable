@@ -32,7 +32,7 @@ int daIDonketu_c::init_resources()
 {
     m_file_table = &s_i_donketu_file_table;
     int r = init_resources_common();
-    m_star_idx = param1 & I_DONKETU_STAR_IDX_PARAM_MASK;
+    m_star_idx = create_param & I_DONKETU_STAR_IDX_PARAM_MASK;
     m_star_slot = track_star(m_star_idx, I_DONKETU_STAR_MARKER_TYPE);
     return r;
 }

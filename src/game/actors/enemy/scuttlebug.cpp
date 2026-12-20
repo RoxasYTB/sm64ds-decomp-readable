@@ -94,7 +94,7 @@ void daSpd_c::on_turn_into_egg(daPly_c& player)
         give_player_coins(player, m_coin_count, 0);
     else
         player.register_egg_coin_count(m_coin_count, 0, 0);
-    if (param1 != 0) {
+    if (create_param != 0) {
         m_coin_count = 0;
         m_flags &= ~MFLAG_YOSHI_MOUTH_B;
         set_state(STATE_WAIT);
@@ -120,7 +120,7 @@ int daSpd_c::init_resources()
     m_anchor.x = m_pos.x;
     m_anchor.y = m_pos.y;
     m_anchor.z = m_pos.z;
-    if (param1 != 0)
+    if (create_param != 0)
         set_state(STATE_WAIT);
     else
         set_state(STATE_WALK);
@@ -142,7 +142,7 @@ int daSpd_c::behavior()
     dec_if_above0_short(&m_timer);
     run_state();
     make_vanish_luigi_work(md_cc_ac_c);
-    if (m_with_mesh_clsn.get_result_flag1() && m_with_mesh_clsn.touches_water()) {
+    if (m_with_mesh_clsn.hit_anything() && m_with_mesh_clsn.touches_water()) {
         kill_with_coins();
     }
     update_model_and_shadow();
@@ -541,7 +541,7 @@ void daSpd_c::kill_with_coins()
     spawn_coins(v, m_coin_count, FX32_CONST(15), 0);
     poof_dust();
     play_bank3_sound_at_position(NCS_SE_SCT_ENEMYDOWN, &m_cam_space_pos);
-    if (param1) {
+    if (create_param) {
         m_coin_count = 0;
         set_state(STATE_WAIT);
         return;

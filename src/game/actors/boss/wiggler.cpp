@@ -977,7 +977,7 @@ int daHanachan_c::init_resources()
     FxVec3 out;
     s32 j;
 
-    mStarID = param1;
+    mStarID = create_param;
     if (mStarID == STAR_ID_NONE) {
         mStarID = 0;
     }

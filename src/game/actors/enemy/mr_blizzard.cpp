@@ -275,7 +275,7 @@ void daSnowman_c::check_attacks()
             play_bank3_sound_at_position(NCS_SE_SCT_HIT_SMALL, &this->m_cam_space_pos);
             hit = 1;
         }
-        if ((flags & DCC_PUNCH) && found->param1 == PLAYER_CHAR_WARIO) {
+        if ((flags & DCC_PUNCH) && found->create_param == PLAYER_CHAR_WARIO) {
             this->m_death_state = ENEMY_DEATH_PUNCH;
             kill_by_attack(found, 0);
             this->m_death_sound = SNOWMAN_DEATH_SOUND_PENDING;
@@ -942,8 +942,8 @@ int daSnowman_c::init_resources()
     dExtFrameCtrl_c::load_file(g_snowman_jump_st_animation_file);
     dExtFrameCtrl_c::load_file(g_snowman_jump_ed_animation_file);
 
-    mPathId = param1 & SNOWMAN_PATH_ID_PARAM_MASK;
-    m_type = ((s32)param1 & SNOWMAN_PARAM_KIND_MASK) >> 8;
+    mPathId = create_param & SNOWMAN_PATH_ID_PARAM_MASK;
+    m_type = ((s32)create_param & SNOWMAN_PARAM_KIND_MASK) >> 8;
     if (mPathId == SNOWMAN_NO_VALUE)
         mPathId = 0;
     if (m_type == SNOWMAN_NO_VALUE)

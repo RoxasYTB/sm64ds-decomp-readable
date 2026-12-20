@@ -501,7 +501,7 @@ void VsEntryPlayer::render()
         }
         m_model.dExtSimpleModel_c::render(0);
         dExtAnmModel_c* animation = &m_animation;
-        animation->virtual10(components->transforms[ENT_POSE_PARTICLE_BONE]);
+        animation->pose_from_root(components->transforms[ENT_POSE_PARTICLE_BONE]);
     }
 
     m_animation.mat4x3 = m_model.mat4x3;
@@ -723,7 +723,7 @@ int dEntObj_c::cleanup_resources()
     s_ent_obj_yoshi_model.release();
     s_ent_obj_yoshi_head_model.release();
     s_ent_obj_y_head_eat_anim.release();
-    if (param1 != ENT_OBJ_RESULTS) {
+    if (create_param != ENT_OBJ_RESULTS) {
         s_ent_obj_y_vs_wait1_p_anim.release();
         s_ent_obj_y_vs_wait2_p_anim.release();
         s_ent_obj_y_vs_wait3_p_anim.release();
@@ -743,7 +743,7 @@ int dEntObj_c::cleanup_resources()
     }
     s_ent_obj_y_tx_wait_tex_seq.release();
     s_e3_start_map_r00_model.release();
-    if (param1 != ENT_OBJ_RESULTS) {
+    if (create_param != ENT_OBJ_RESULTS) {
         s_arrow_model.release();
         s_arrow_anim.release();
     }
@@ -824,7 +824,7 @@ int dEntObj_c::init_resources()
 
     initialise_vram_globals();
     dExtSimpleModel_c::load_file(s_e3_start_map_r00_model);
-    if (param1 != ENT_OBJ_RESULTS) {
+    if (create_param != ENT_OBJ_RESULTS) {
         dExtSimpleModel_c::load_file(s_arrow_model);
         dExtFrameCtrl_c::load_file(s_arrow_anim);
     }
@@ -832,7 +832,7 @@ int dEntObj_c::init_resources()
     dExtSimpleModel_c::load_file(s_ent_obj_yoshi_head_model);
     dExtFrameCtrl_c::load_file(s_ent_obj_y_head_eat_anim);
 
-    if (param1 != ENT_OBJ_RESULTS) {
+    if (create_param != ENT_OBJ_RESULTS) {
         dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_wait1_p_anim);
         dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_wait2_p_anim);
         dExtFrameCtrl_c::load_file(s_ent_obj_y_vs_wait3_p_anim);
@@ -862,7 +862,7 @@ int dEntObj_c::init_resources()
 
     m_model.mat4x3 = g_scratch_mtx;
 
-    if (param1 != ENT_OBJ_RESULTS) {
+    if (create_param != ENT_OBJ_RESULTS) {
         m_anm_model.set_file((BMDFile*)s_arrow_model.file_ptr, 1, -1);
         m_anm_model.set_anim((BCAFile*)s_arrow_anim.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     }
@@ -873,7 +873,7 @@ int dEntObj_c::init_resources()
     player = m_players;
     i = 0;
     do {
-        kind = param1;
+        kind = create_param;
         int slot_x = get_standing_x(i);
         if (!player->init(kind, i, slot_x))
             return 0;
@@ -884,7 +884,7 @@ int dEntObj_c::init_resources()
     s_pose_pattern = -1;
     m_anim_active = 0;
 
-    if (param1 == ENT_OBJ_COURSE_SELECT) {
+    if (create_param == ENT_OBJ_COURSE_SELECT) {
         int local_player = get_local_player_id();
         play_select_anim_when_idle(local_player);
     }

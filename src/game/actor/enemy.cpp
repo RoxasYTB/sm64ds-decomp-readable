@@ -163,7 +163,7 @@ void dEnemyBase_c::set_low_knockback(dActor_c* arg)
 {
     m_speed.y = FX32_CONST(20);
     if (is_player_actor(arg)) {
-        u16 t = s_player_knockback_strength[(u16)arg->param1];
+        u16 t = s_player_knockback_strength[(u16)arg->create_param];
         m_horz_speed = (t << 0xf) / 50;
     } else {
         m_horz_speed = FX32_CONST(20);
@@ -181,7 +181,7 @@ void dEnemyBase_c::start_punch_death(dActor_c* a, dBgCh_Actr*)
 void dEnemyBase_c::set_high_knockback(dActor_c* arg)
 {
     if (is_player_actor(arg)) {
-        u16 t = s_player_knockback_strength[(u16)arg->param1];
+        u16 t = s_player_knockback_strength[(u16)arg->create_param];
         int scaled = t << 3;
         int ip = scaled << 12;
         int d1 = ip / ENEMY_PERCENT;
@@ -227,7 +227,7 @@ void dEnemyBase_c::start_short_knockback_death(dActor_c* a, dBgCh_Actr*)
     m_speed.y = FX32_CONST(10);
 
     if (is_player_actor(a))
-        m_horz_speed = (s_player_knockback_strength[(unsigned short)a->param1] << 15) / 50;
+        m_horz_speed = (s_player_knockback_strength[(unsigned short)a->create_param] << 15) / 50;
     else
         m_horz_speed = FX32_CONST(20);
 

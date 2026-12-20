@@ -94,8 +94,8 @@ s32 daObjSwdoor_c::init_resources_from(ResourceSpec* descriptor)
     );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
     m_mesh_collider.enable_for(this);
-    m_turn_dir = param1 & 1;
-    m_event_bit = (param1 >> OBJ_SWDOOR_EVENT_BIT_PARAM_SHIFT) & OBJ_SWDOOR_EVENT_BIT_PARAM_MASK;
+    m_turn_dir = create_param & 1;
+    m_event_bit = (create_param >> OBJ_SWDOOR_EVENT_BIT_PARAM_SHIFT) & OBJ_SWDOOR_EVENT_BIT_PARAM_MASK;
     m_state = STATE_WAIT_EVENT;
     m_timer = OBJ_SWDOOR_INIT_RESOURCES_FROM_TIMER_FRAMES;
     return 1;

@@ -595,7 +595,7 @@ int SurfaceParams::get_sound_type() const
     return w0 & CLPS_SOUND_TYPE_MASK;
 }
 
-int surface_info_test_flag0_x20(int* p)
+int clps_is_water(int* p)
 {
     return p[0] & CLPS_WATER;
 }

@@ -369,7 +369,7 @@ int daEykn_c::st_die_main()
                 poof_dust();
             } else {
                 if (is_actor_id(this, BIG_MR_I)) {
-                    unsigned char star = (param1 & EYKN_PARAM_MASK);
+                    unsigned char star = (create_param & EYKN_PARAM_MASK);
                     untrack_and_spawn_star(m_star_track_id, star, m_pos, EYKN_STAR_SPAWN_KIND);
                     ParticleFx::EffectSystem::new_simple(PTCL_TRIPLE_POOF_A, m_pos.x, m_pos.y, m_pos.z);
                     ParticleFx::EffectSystem::new_simple(PTCL_TRIPLE_POOF_B, m_pos.x, m_pos.y, m_pos.z);
@@ -668,7 +668,7 @@ s32 daEykn_c::init_resources()
             dActor_c::m_scale.z = FX32_CONST(2);
             m_scale = FX32_CONST(2.0);
             {
-                unsigned char star_id = (param1 & EYKN_PARAM_MASK);
+                unsigned char star_id = (create_param & EYKN_PARAM_MASK);
                 m_star_track_id = track_star(star_id, EYKN_STAR_MARKER);
             }
         }

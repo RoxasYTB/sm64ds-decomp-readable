@@ -129,7 +129,7 @@ void daIbl_c::check_contact()
         return;
     }
     if ((fl & da_ibl_hit_attack) != 0) {
-        if (a->param1 == PLAYER_CHAR_WARIO) {
+        if (a->create_param == PLAYER_CHAR_WARIO) {
             ParticleFx::EffectSystem::new_simple(da_ibl_ptcl_break, m_pos.x, m_pos.y, m_pos.z);
             poof_dust();
             mark_for_destruction();
@@ -502,7 +502,7 @@ void daIbl_c::spawner_behavior()
         pos.z = *reinterpret_cast<const s32*>(coords + 8);
     }
 
-    if ((param1 & IBL_PARAM_MASK) != da_ibl_kind_path_ramp) {
+    if ((create_param & IBL_PARAM_MASK) != da_ibl_kind_path_ramp) {
         if (pos.y >= m_pos.y - FX32_CONST(40))
             return;
     }
@@ -526,7 +526,7 @@ void daIbl_c::spawner_behavior()
     {
         daIbl_c* a;
         int cc = m_area_id;
-        a = (daIbl_c*)dActor_c::spawn(da_ibl_actor_ironball, param1, m_pos, &m_prev_angle, cc, -1);
+        a = (daIbl_c*)dActor_c::spawn(da_ibl_actor_ironball, create_param, m_pos, &m_prev_angle, cc, -1);
         if (a == 0)
             return;
         {
@@ -565,7 +565,7 @@ int daIbl_c::behavior()
 
 inline u32 daIbl_c::get_param1() const
 {
-    return param1;
+    return create_param;
 }
 
 int daIbl_c::init_resources()
@@ -578,13 +578,13 @@ int daIbl_c::init_resources()
         return 0;
     m_vert_accel = -FX32_CONST(4);
     m_terminal_velocity = -FX32_CONST(70);
-    m_variant = param1 & IBL_PARAM_MASK;
+    m_variant = create_param & IBL_PARAM_MASK;
 
-    param1 = get_param1() >> 4;
+    create_param = get_param1() >> 4;
     kind = m_variant;
 
     if (kind == da_ibl_kind_path_slope || kind == da_ibl_kind_path_ramp) {
-        m_path_ptr.from_id(param1 & IBL_PARAM_MASK);
+        m_path_ptr.from_id(create_param & IBL_PARAM_MASK);
         m_num_path_nodes = m_path_ptr.count_points();
         m_path_node_index = 0;
         m_prev_node_pos.x = m_pos.x;

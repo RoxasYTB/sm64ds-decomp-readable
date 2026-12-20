@@ -13,7 +13,8 @@ void model_init(MenuModel* self)
     if ((self->flags & 8) == 0) {
         dExtSimpleModel_c::load_tex_and_pal(*components->model_file);
     }
-    ((LiveModel*)components)->build_from_bmd((Desc*)components->model_file, (ElemA*)self->transforms);
+    ((LiveModel*)components)
+            ->build_from_bmd((BmdFileView*)components->model_file, (LiveMaterial*)self->transforms);
     if ((self->flags & 4) != 0) {
         model_set_blend_buffer((int*)components, (int)self->blend_buffer);
     }

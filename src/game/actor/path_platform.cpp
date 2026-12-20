@@ -14,8 +14,8 @@
 #include "audio/sound_ids.h"
 
 #define PATHLIFT_MODE_MASK 3
-#define PATHLIFT_MODE_1    1
-#define PATHLIFT_MODE_2    2
+#define PATHLIFT_WAITS_FOR_RIDER    1
+#define PATHLIFT_RETURNS_WHEN_LEFT    2
 
 #define PATH_LIFT_STATE_WAIT  0
 #define PATH_LIFT_STATE_PATH  1
@@ -79,7 +79,7 @@ void dPathLiftActor_c::state_fall()
     s16 raw;
     s16 v;
 
-    if (param08_mode_is2() != 0) {
+    if (returns_when_left() != 0) {
         if (m_after_clsn_ran == 0) {
             if (dec_if_above0_short(&m_wait_timer) == 0) {
                 reset_path();
@@ -103,7 +103,7 @@ void dPathLiftActor_c::state_fall()
         approach_linear(m_angle.x, DEG(67.5), DEG(1.40625));
     if (dec_if_above0_byte(&m_trigger_delay) != 0)
         return;
-    if (is_unk42_c_set() != 0) {
+    if (respawns_after_fall() != 0) {
         reset_path();
         return;
     }
@@ -152,7 +152,7 @@ void dPathLiftActor_c::state_path()
     short pitch_step;
     int dest_dist;
 
-    if (param08_mode_is2() != 0) {
+    if (returns_when_left() != 0) {
         if (m_after_clsn_ran == 0) {
             if (dec_if_above0_short(&m_wait_timer) == 0) {
                 reset_path();
@@ -238,7 +238,7 @@ void dPathLiftActor_c::state_path()
     if (m_curr_path_node >= (int)m_path.count_points()) {
         if (m_path.is_looping()) {
             m_curr_path_node = 0;
-        } else if (param10_mode_is1() != 0) {
+        } else if (falls_at_path_end() != 0) {
             set_state(PATH_LIFT_STATE_FALL);
         } else {
             m_trigger_delay = PATH_LIFT_TURN_FRAMES;
@@ -276,8 +276,8 @@ void dPathLiftActor_c::base_init_resources()
     for (int i = 0; i < PATH_LIFT_NUM_MODELS; i++)
         m_models[i].set_file((BMDFile*)g_kokuten_model_file.file_ptr, 1, -1);
 
-    m_path.from_id(param1 & 0xff);
-    if (param08_mode_is1_or2())
+    m_path.from_id(create_param & 0xff);
+    if (waits_for_rider())
         set_state(PATH_LIFT_STATE_WAIT);
     else
         set_state(PATH_LIFT_STATE_PATH);
@@ -307,7 +307,7 @@ void dPathLiftActor_c::reset_path()
     m_prev_angle.z = m_initial_angle.z;
     m_curr_path_node = 0;
     m_horz_speed = m_path_speed;
-    if (param08_mode_is1_or2())
+    if (waits_for_rider())
         set_state(PATH_LIFT_STATE_WAIT);
     else
         set_state(PATH_LIFT_STATE_PATH);
@@ -315,7 +315,7 @@ void dPathLiftActor_c::reset_path()
 
 void dPathLiftActor_c::render_path_models()
 {
-    if (param12_mode_is1() == 0)
+    if (shows_path_dots() == 0)
         return;
     if (m_state == PATH_LIFT_STATE_FALL)
         return;
@@ -334,7 +334,7 @@ void dPathLiftActor_c::update_path_models()
     FxVec3 node;
     int one;
 
-    if (param12_mode_is1() == 0)
+    if (shows_path_dots() == 0)
         return;
 
     found = 0;
@@ -386,33 +386,33 @@ int dPathLiftActor_c::has_nonzero_angle_z() const
     return m_angle.z != 0;
 }
 
-int dPathLiftActor_c::param10_mode_is1() const
+int dPathLiftActor_c::falls_at_path_end() const
 {
-    return (unsigned char)((param1 >> 0xa) & PATHLIFT_MODE_MASK) == 1;
+    return (unsigned char)((create_param >> 0xa) & PATHLIFT_MODE_MASK) == 1;
 }
 
-int dPathLiftActor_c::param12_mode_is1() const
+int dPathLiftActor_c::shows_path_dots() const
 {
-    return (unsigned char)((param1 >> 0xc) & PATHLIFT_MODE_MASK) == 1;
+    return (unsigned char)((create_param >> 0xc) & PATHLIFT_MODE_MASK) == 1;
 }
 
-int dPathLiftActor_c::param08_mode_is2() const
+int dPathLiftActor_c::returns_when_left() const
 {
-    return (unsigned char)((param1 >> 8) & PATHLIFT_MODE_MASK) == PATHLIFT_MODE_2;
+    return (unsigned char)((create_param >> 8) & PATHLIFT_MODE_MASK) == PATHLIFT_RETURNS_WHEN_LEFT;
 }
 
-int dPathLiftActor_c::param08_mode_is1_or2() const
+int dPathLiftActor_c::waits_for_rider() const
 {
-    unsigned char v = (param1 >> 8) & PATHLIFT_MODE_MASK;
+    unsigned char v = (create_param >> 8) & PATHLIFT_MODE_MASK;
     int r = 1;
     if (v == 1)
         return r;
-    if (v != PATHLIFT_MODE_2)
+    if (v != PATHLIFT_RETURNS_WHEN_LEFT)
         r = 0;
     return r;
 }
 
-int dPathLiftActor_c::is_unk42_c_set() const
+int dPathLiftActor_c::respawns_after_fall() const
 {
     u8 respawn = m_respawn_after_fall;
     return respawn != 0;
@@ -420,7 +420,7 @@ int dPathLiftActor_c::is_unk42_c_set() const
 
 void dPathLiftActor_c::after_clsn(int)
 {
-    if (param08_mode_is1_or2() != 0 && m_state == PATH_LIFT_STATE_WAIT
+    if (waits_for_rider() != 0 && m_state == PATH_LIFT_STATE_WAIT
         && dec_if_above0_byte(&m_trigger_delay) == 0) {
         if (is_actor_id(this, PATH_LIFT_ACTOR_ID_PATH_LIFT))
             play_bank3_sound_at_position(NCS_SE_SCT_PATHLIFT_START, &m_cam_space_pos);

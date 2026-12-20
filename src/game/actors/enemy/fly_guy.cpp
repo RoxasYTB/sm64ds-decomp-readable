@@ -150,7 +150,7 @@ int daPropeller_Heyho_c::init_resources()
     dExtFrameCtrl_c::load_file(g_propeller_heyho_attack03_animation_file);
     dExtFrameCtrl_c::load_file(g_propeller_heyho_attack04_animation_file);
     dExtFrameCtrl_c::load_file(g_propeller_heyho_fire_attack_animation_file);
-    m_can_spit_fire = param1 & PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK;
+    m_can_spit_fire = create_param & PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK;
     if (m_can_spit_fire == PROPELLER_HEYHO_NO_FIRE_PARAM)
         m_can_spit_fire = 0;
     m_terminal_velocity = -FX32_CONST(30);

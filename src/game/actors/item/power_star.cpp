@@ -223,7 +223,7 @@ extern dCamera_c* g_camera;
 extern unsigned char is_area_showing(int idx);
 extern void play_bank3_sound_at_position(unsigned int a, const FxVec3* p);
 
-extern int surface_info_test_flag0_x20(int* p);
+extern int clps_is_water(int* p);
 extern "C" {
 extern int g_water_height;
 extern signed char g_current_sublevel;
@@ -358,7 +358,7 @@ s32 daStar_c::init_resources()
             ret = 0;
     }
 
-    p = param1;
+    p = create_param;
     k = p & STAR_PARAM_LOW_BITS_MASK;
     if (k == STAR_PARAM_KIND8) {
         init_kind8();
@@ -372,7 +372,7 @@ s32 daStar_c::init_resources()
 
     b = (actor_id_value == ACTOR_STAR);
     if (b != 0) {
-        if (g_current_star_id == (param1 & STAR_PARAM_ID_MASK)
+        if (g_current_star_id == (create_param & STAR_PARAM_ID_MASK)
             || sublevel_to_level(g_current_sublevel) > COURSE_RAINBOW_CRUISE)
             m_marker_type = STAR_MARKER_POWER;
         else
@@ -398,7 +398,7 @@ s32 daStar_c::init_resources()
     );
     m_with_mesh_clsn.init(this, FX32_CONST(80), 0, 0, 0);
     m_with_mesh_clsn.set_lim_mov_flag();
-    mStarID = (u8)(param1 & STAR_PARAM_ID_MASK);
+    mStarID = (u8)(create_param & STAR_PARAM_ID_MASK);
     if (m_kind != KIND_7 && m_kind != KIND_3)
         m_star_flags |= FLAG_VISIBLE;
 
@@ -523,7 +523,7 @@ int daStarBase_c::init_resources()
     u8 kind;
     int r3;
 
-    raw = (param1 >> STAR_RAW_PARAM_SHIFT) & STAR_RAW_PARAM_MASK;
+    raw = (create_param >> STAR_RAW_PARAM_SHIFT) & STAR_RAW_PARAM_MASK;
     kind = (u8)raw;
     m_flags = 0;
     v0.x = 0;
@@ -549,7 +549,7 @@ int daStarBase_c::init_resources()
         m_ground_y = ground.clsn_y;
 
     r3 = 0;
-    mStarID = (u8)(param1 & STAR_PARAM_ID_MASK);
+    mStarID = (u8)(create_param & STAR_PARAM_ID_MASK);
     m_state = 0;
 
     if (kind == daStar_c::KIND_6) {
@@ -1832,7 +1832,7 @@ void daStar_c::return_to_home()
         m_bits.visible = 0;
         m_bits.no_pickup = 1;
         m_bits.water = WATER_NONE;
-        if (a->param1 & STAR_BASE_PARAM_STAY_HIDDEN) {
+        if (a->create_param & STAR_BASE_PARAM_STAY_HIDDEN) {
             return;
         }
         {
@@ -1943,7 +1943,7 @@ void daStar_c::update_water()
         v.z = tz;
         rc.set_obj_and_pos(v, this);
         if (rc.detect_clsn() != 0) {
-            if (surface_info_test_flag0_x20((int*)&rc.surface) != 0) {
+            if (clps_is_water((int*)&rc.surface) != 0) {
                 m_water_height = rc.clsn_y;
                 g_water_height = m_water_height;
                 if (m_water_height >= m_pos.y + FX32_CONST(60)) {
@@ -2230,7 +2230,7 @@ int daStar_c::place_camera_at_star_camera(dCamera_c* cam)
         a = dActor_c::find_with_actor_id(ACTOR_CAMERA_MARKER, a);
         if (a == 0)
             break;
-        if (mStarID == (a->param1 & STAR_PARAM_ID_MASK)) {
+        if (mStarID == (a->create_param & STAR_PARAM_ID_MASK)) {
             cam->set_look_at(m_pos);
             cam->set_pos(a->m_pos);
             return 1;

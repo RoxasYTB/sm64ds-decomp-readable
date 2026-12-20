@@ -16,7 +16,7 @@ extern const char* const s_loop_proc_names[6] = {
     s_loop_proc_name_execute, s_loop_proc_name_delete,  s_loop_proc_name_draw,
 };
 
-namespace Absorb02043Fdc {
+namespace ProcessList {
 struct ProcessListDescriptor {
     void* run_each_node();
 };
@@ -65,13 +65,13 @@ ProcessChain FManagerC::m_delete_manage(g_delete_process_function);
 void FManagerC::main_loop()
 {
     m_now_loop_proc = DELETE;
-    ((Absorb02043Fdc::ProcessListDescriptor*)&m_delete_manage)->run_each_node();
+    ((ProcessList::ProcessListDescriptor*)&m_delete_manage)->run_each_node();
     m_now_loop_proc = CREATE;
-    ((Absorb02043Fdc::ProcessListDescriptor*)&m_create_manage)->run_each_node();
+    ((ProcessList::ProcessListDescriptor*)&m_create_manage)->run_each_node();
     m_now_loop_proc = EXECUTE;
-    ((Absorb02043Fdc::ProcessListDescriptor*)&m_execute_manage)->run_each_node();
+    ((ProcessList::ProcessListDescriptor*)&m_execute_manage)->run_each_node();
     m_now_loop_proc = DRAW;
-    ((Absorb02043Fdc::ProcessListDescriptor*)&m_draw_manage)->run_each_node();
+    ((ProcessList::ProcessListDescriptor*)&m_draw_manage)->run_each_node();
     m_now_loop_proc = CONNECT;
     m_connect_manage.run_callbacks();
     m_now_loop_proc = NONE;
@@ -103,19 +103,19 @@ int Thing::run_callbacks()
 }
 
 struct LifecycleSequence {
-    virtual void v00();
-    virtual void v04();
-    virtual int v08(void* p);
-    virtual void m3(void* p);
+    virtual void unused_slot_a();
+    virtual void unused_slot_b();
+    virtual int run_entry(void* p);
+    virtual void undo_entry(void* p);
 
     s16 state;
     s16 idx;
     void** arr;
-    int f0c;
-    s16 f10;
-    s16 f12;
+    int pad_0c;
+    s16 pad_10;
+    s16 frames_in_entry;
 
-    int run_entries(int flag);
+    int run_entries(int run_all);
     int step_pending();
     void undo_started();
 };
@@ -129,7 +129,7 @@ int LifecycleSequence::step_pending()
     return 1;
 }
 
-int LifecycleSequence::run_entries(int flag)
+int LifecycleSequence::run_entries(int run_all)
 {
     void** arr = this->arr;
     s16 index;
@@ -139,12 +139,12 @@ int LifecycleSequence::run_entries(int flag)
 
     index = this->idx;
     while (this->arr[this->idx] != 0) {
-        this->state = this->v08(arr[index]);
+        this->state = this->run_entry(arr[index]);
         if (this->state != LIFECYCLE_CONTINUE)
             break;
         this->idx++;
-        this->f12 = 0;
-        if (flag == 0)
+        this->frames_in_entry = 0;
+        if (run_all == 0)
             break;
         index = this->idx;
         arr = this->arr;
@@ -162,7 +162,7 @@ void LifecycleSequence::undo_started()
     if (idx < 0)
         return;
     do {
-        m3(arr[idx]);
+        undo_entry(arr[idx]);
         idx--;
     } while (idx >= 0);
 }

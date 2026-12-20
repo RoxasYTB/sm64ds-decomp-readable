@@ -171,9 +171,9 @@ int daJango_c::init_resources()
     dExtSimpleModel_c::load_file(g_luigi_cap_model_file);
     dExtSimpleModel_c::load_file(g_wario_cap_model_file);
 
-    mPathId = param1 & JANGO_PATH_ID_PARAM_MASK;
-    m_carried_item = (param1 >> JANGO_CARRIED_ITEM_PARAM_SHIFT) & JANGO_CARRIED_ITEM_PARAM_MASK;
-    m_held_item_param = (param1 >> JANGO_HELD_ITEM_PARAM_SHIFT) & JANGO_HELD_ITEM_PARAM_MASK;
+    mPathId = create_param & JANGO_PATH_ID_PARAM_MASK;
+    m_carried_item = (create_param >> JANGO_CARRIED_ITEM_PARAM_SHIFT) & JANGO_CARRIED_ITEM_PARAM_MASK;
+    m_held_item_param = (create_param >> JANGO_HELD_ITEM_PARAM_SHIFT) & JANGO_HELD_ITEM_PARAM_MASK;
     if (mPathId < 0)
         mPathId = 0;
     if (m_carried_item == JANGO_NO_ITEM)
@@ -220,7 +220,7 @@ int daJango_c::init_resources()
     } else {
         pl = g_players[0];
 
-        if (pl != 0 && pl->param1 != PLAYER_CHAR_YOSHI && SaveImage::has_player_lost_cap() != 0) {
+        if (pl != 0 && pl->create_param != PLAYER_CHAR_YOSHI && SaveImage::has_player_lost_cap() != 0) {
             {
                 unsigned int hat = pl->m_character;
                 int area = m_area_id;
@@ -875,8 +875,8 @@ int daJango_c::handle_cylinder_hit()
     st = m_silver_star_flag;
     hc = pl->m_character;
     if (st != JANGO_SILVER_STAR_MODE && pl->m_has_wings == 0 && pl->m_is_balloon == 0 && pl->m_is_vanish == 0
-        && pl->m_is_metal == 0 && pl->param1 != PLAYER_CHAR_YOSHI) {
-        newchar = pl->param1;
+        && pl->m_is_metal == 0 && pl->create_param != PLAYER_CHAR_YOSHI) {
+        newchar = pl->create_param;
         if (hc != newchar) {
             pl->set_new_hat_character(hc, 0, 0);
         } else {
@@ -887,7 +887,7 @@ int daJango_c::handle_cylinder_hit()
         }
         {
             int area = m_area_id;
-            unsigned int ch = pl->param1;
+            unsigned int ch = pl->create_param;
             unsigned int param = 0;
             param = param | (ch << 8);
             sp = dActor_c::spawn(ACTOR_OBJ_MARIO_CAP, param, m_pos, 0, area, -1);
@@ -901,7 +901,7 @@ int daJango_c::handle_cylinder_hit()
 
     m_hit_player = 1;
     flag = 0;
-    if (m_silver_star_flag == JANGO_SILVER_STAR_MODE || pl->param1 == PLAYER_CHAR_YOSHI)
+    if (m_silver_star_flag == JANGO_SILVER_STAR_MODE || pl->create_param == PLAYER_CHAR_YOSHI)
         flag = 1;
 
     pos.x = m_pos.x;

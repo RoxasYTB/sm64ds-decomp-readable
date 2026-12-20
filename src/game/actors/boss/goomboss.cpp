@@ -445,7 +445,7 @@ int daKuriKing_c::spawn_vanish_copy()
     spawn_target = s_goombas_to_summon_by_size[this->m_size_index];
     player = this->closest_player();
     if (this->m_size_index == 1) {
-        if (player->param1 != PLAYER_CHAR_YOSHI)
+        if (player->create_param != PLAYER_CHAR_YOSHI)
             spawn_target += 1;
     }
     return this->m_spawned_count >= spawn_target;
@@ -475,7 +475,7 @@ void daKuriKing_c::update_defeat()
         case DEFEAT_STEP_MESSAGE:
             set_defeat_talk_camera();
             {
-                u16 msg_id = (u16)((s32)player->param1 + KURI_KING_MSG_UPDATE_DEFEAT_BASE);
+                u16 msg_id = (u16)((s32)player->create_param + KURI_KING_MSG_UPDATE_DEFEAT_BASE);
                 state = player->get_talk_state();
                 if (state != PLAYER_TALK_STARTING) {
                     if (state == PLAYER_TALK_ACTIVE)
@@ -711,7 +711,7 @@ void daKuriKing_c::update_summon_goombas()
 
     int spawn_target = s_goombas_to_summon_by_size[this->m_size_index];
     daPly_c* pl = this->closest_player();
-    if (this->m_size_index == 1 && pl->param1 != PLAYER_CHAR_YOSHI)
+    if (this->m_size_index == 1 && pl->create_param != PLAYER_CHAR_YOSHI)
         spawn_target = spawn_target + 1;
 
     if (this->m_anm_model.finished() == 0)
@@ -727,7 +727,7 @@ void daKuriKing_c::update_summon_goombas()
     this->disappear_poof_dust_at(pp);
 
     u32 sid = KURIBO_PARAM_KING_MINION_NO_COIN;
-    if (pl->param1 != PLAYER_CHAR_YOSHI) {
+    if (pl->create_param != PLAYER_CHAR_YOSHI) {
         if (this->m_spawned_count % 2 == 0)
             sid = KURIBO_PARAM_KING_MINION;
     }
@@ -747,7 +747,7 @@ void daKuriKing_c::update_summon_goombas()
 
     daPly_c* pl2 = this->closest_player();
     int dv = KURI_KING_SLOTS_SMALL;
-    if (pl2->param1 != PLAYER_CHAR_YOSHI) {
+    if (pl2->create_param != PLAYER_CHAR_YOSHI) {
         if (this->m_size_index == KURI_KING_MEDIUM_SIZE_INDEX)
             dv = KURI_KING_SLOTS_MEDIUM;
     }
@@ -882,7 +882,7 @@ void daKuriKing_c::update_intro_talk()
         Audio::load_and_set_music_layer3(NCS_BGM_BOSSINTRO);
         this->m_music_started = 1;
     }
-    msg = (unsigned short)((int)player->param1 + KURI_KING_MSG_UPDATE_INTRO_TALK_BASE);
+    msg = (unsigned short)((int)player->create_param + KURI_KING_MSG_UPDATE_INTRO_TALK_BASE);
     if (player->show_message(*this, msg, &msgpos[1], 0, KURI_KING_TALK_CAMERA_FLAG_3) == 0)
         return;
     play_bank3_sound_at_position(NCS_SE_SCT_KRK_MESSAGE, &this->m_cam_space_pos);
@@ -1016,7 +1016,7 @@ FxVec3 daKuriKing_c::goomba_spawn_pos(int n_)
     output->y = m_pos.y;
     output->z = m_pos.z;
 
-    if (closest_player()->param1 == PLAYER_CHAR_YOSHI) {
+    if (closest_player()->create_param == PLAYER_CHAR_YOSHI) {
         int rem;
         int quo;
         int scale;
@@ -1254,7 +1254,7 @@ void daKuriKing_c::handle_cylinder_hits()
                                 change_state(STATE_SUMMON_GOOMBAS);
                             else
                                 change_state(STATE_PLAYER_BEHIND);
-                            if (pl->param1 == PLAYER_CHAR_MARIO) {
+                            if (pl->create_param == PLAYER_CHAR_MARIO) {
                                 v0.x = this->m_pos.x;
                                 v0.y = this->m_pos.y;
                                 v0.z = this->m_pos.z;
@@ -1522,7 +1522,7 @@ int daKuriKing_c::cleanup_resources()
 {
     int i;
 
-    if (param1 == KURI_KING_VANISH_PARAM) {
+    if (create_param == KURI_KING_VANISH_PARAM) {
         return cleanup_vanish_resources();
     }
     g_scale_up_kinoko_model_file.release();
@@ -1539,7 +1539,7 @@ int daKuriKing_c::cleanup_resources()
 
 int daKuriKing_c::render()
 {
-    if (param1 == KURI_KING_VANISH_PARAM)
+    if (create_param == KURI_KING_VANISH_PARAM)
         return render_vanish();
     if (m_should_render == 0)
         return 1;
@@ -1556,7 +1556,7 @@ int daKuriKing_c::behavior()
     int u;
     int quake;
 
-    if (param1 == KURI_KING_VANISH_PARAM) {
+    if (create_param == KURI_KING_VANISH_PARAM) {
         return behavior_vanish();
     }
 
@@ -1651,7 +1651,7 @@ int daKuriKing_c::init_resources()
     void* p;
     FxVec3 pos;
 
-    if (param1 == KURI_KING_VANISH_PARAM) {
+    if (create_param == KURI_KING_VANISH_PARAM) {
         return init_vanish_resources();
     }
 

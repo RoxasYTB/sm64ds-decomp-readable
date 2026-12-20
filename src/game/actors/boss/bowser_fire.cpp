@@ -140,7 +140,7 @@ int daKpaFire_c::init_resources()
 
     this->m_vert_accel = -FX32_CONST(4);
     this->m_terminal_velocity = -FX32_CONST(30);
-    this->m_variant = this->param1 & KPA_FIRE_VARIANT_PARAM_MASK;
+    this->m_variant = this->create_param & KPA_FIRE_VARIANT_PARAM_MASK;
     this->m_frame_count = 0;
     if (this->m_variant == VARIANT_MOUTH)
         this->m_drops_shadow = 0;
@@ -148,7 +148,7 @@ int daKpaFire_c::init_resources()
         this->m_drops_shadow = 1;
     this->m_landed = 0;
     this->m_sub_variant
-            = (this->param1 >> KPA_FIRE_SUB_VARIANT_PARAM_SHIFT) & KPA_FIRE_SUB_VARIANT_PARAM_MASK;
+            = (this->create_param >> KPA_FIRE_SUB_VARIANT_PARAM_SHIFT) & KPA_FIRE_SUB_VARIANT_PARAM_MASK;
     if (this->m_variant == VARIANT_MOUTH)
         this->md_cc_ac_c.flags |= DCC_DISABLED;
     this->m_fire_scale = FX32_CONST(2.0);
@@ -303,7 +303,7 @@ void daKpaFire_c::end_burn_out()
     {
         daPly_c* player = this->closest_player();
         daKpa_c* koopa;
-        if (player != 0 && player->param1 == PLAYER_CHAR_YOSHI
+        if (player != 0 && player->create_param == PLAYER_CHAR_YOSHI
             && (koopa = (daKpa_c*)dActor_c::find_with_actor_id(ACTOR_KOOPA, 0)) != 0
             && koopa->m_cap_actor_alive == 0) {
             int chr;

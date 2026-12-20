@@ -100,7 +100,7 @@ int daKinopio_c::get_message_id()
                 return KINOPIO_MSG_ALL_RABBITS_CAUGHT;
             case 0: {
                 int message = object_message_id_to_actual_message_id(messageID);
-                int sum = message + player->param1;
+                int sum = message + player->create_param;
                 return (u16)sum;
             }
             default:
@@ -109,14 +109,14 @@ int daKinopio_c::get_message_id()
     }
 
     if (m_variant == 1 && is_cap_held_by_toad() != 0) {
-        int player_param = player->param1;
+        int player_param = player->create_param;
         int message = KINOPIO_MSG_CAP_BASE;
         message += player_param;
         return object_message_id_to_actual_message_id((u16)message);
     }
 
     int message = object_message_id_to_actual_message_id(messageID);
-    int sum = message + player->param1;
+    int sum = message + player->create_param;
     return (u16)sum;
 }
 
@@ -145,8 +145,8 @@ void daKinopio_c::st_talk_main()
             if (approach_linear(m_angle.y, angle_to_player, DEG(11.25)) == 0)
                 return;
             if (g_current_sublevel == SUBLEVEL_PLAYROOM) {
-                if ((g_save_block.file.flags1 & FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE) == 0)
-                    g_save_block.file.flags1 |= FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE;
+                if ((g_save_block.file.file_flags & FILE_FLAG_PLAYROOM_TOAD_TALK_DONE) == 0)
+                    g_save_block.file.file_flags |= FILE_FLAG_PLAYROOM_TOAD_TALK_DONE;
             }
             if (Audio::play_sub(NCS_BGM_KINOPIO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 1)
                 == 0)
@@ -407,7 +407,7 @@ int daKinopio_c::init_resources()
     m_collider.init(this, FX32_CONST(120), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
     m_opacity = KINOPIO_OPACITY_FULL;
     m_target_opacity = KINOPIO_OPACITY_FULL;
-    mMessageID = param1;
+    mMessageID = create_param;
     mStarID = (u8)m_angle.x;
     m_variant = (u8)(m_angle.x >> 8);
     if (mMessageID == KINOPIO_MSG_UNSET)

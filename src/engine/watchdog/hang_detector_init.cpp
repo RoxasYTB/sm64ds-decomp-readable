@@ -7,7 +7,7 @@ HangAlarm* watchdog_construct(HangAlarm* w)
     alarm_construct(&w->alarm);
     w->limit = 0;
     w->suspended = 1;
-    w->unread_2c = 0;
+    w->spare = 0;
     w->base = 0;
     return w;
 }

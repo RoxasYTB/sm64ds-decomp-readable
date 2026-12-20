@@ -53,8 +53,8 @@ int daObjTbox_c::init_resources()
     );
     m_cylinder.init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     update_model_transform();
-    m_order = param1;
-    mStarID = param1 >> 8;
+    m_order = create_param;
+    mStarID = create_param >> 8;
     if (mStarID != STAR_ID_NONE) {
         m_tracked_star_id = track_star(mStarID, OBJ_TBOX_STAR_MARKER_TYPE);
     }

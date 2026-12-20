@@ -132,7 +132,7 @@ int daObjEwmIceBlock_c::init_resources()
             *s_ewm_ice_block_files.clps
     );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_path.from_id(param1 & OBJ_EWM_ICE_BLOCK_PARAM_PATH_ID_MASK);
+    m_path.from_id(create_param & OBJ_EWM_ICE_BLOCK_PARAM_PATH_ID_MASK);
     m_path_dir = 1;
     m_horz_speed = FX32_CONST(10);
     return 1;

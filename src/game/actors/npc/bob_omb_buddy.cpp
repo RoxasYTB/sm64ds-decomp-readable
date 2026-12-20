@@ -154,8 +154,9 @@ s32 daRedBombhei_c::init_resources()
 
     if (is_character_specific() != 0) {
         u8 character = closest_player()->m_character;
-        if ((character == 0 && param1 == PARAM_MARIO) || (character == 1 && param1 == PARAM_LUIGI)
-            || (character == PLAYER_CHAR_WARIO && param1 == PARAM_WARIO) || SaveImage::has_player_lost_cap())
+        if ((character == 0 && create_param == PARAM_MARIO) || (character == 1 && create_param == PARAM_LUIGI)
+            || (character == PLAYER_CHAR_WARIO && create_param == PARAM_WARIO)
+            || SaveImage::has_player_lost_cap())
             return 0;
     }
 
@@ -348,7 +349,7 @@ int daRedBombhei_c::is_character_specific()
 {
     int result = 1;
     int is_mario_or_luigi = result;
-    int param = this->param1;
+    int param = this->create_param;
     if (param != PARAM_MARIO) {
         if (param != PARAM_LUIGI)
             is_mario_or_luigi = 0;
@@ -418,7 +419,7 @@ void daRedBombhei_c::update_talk()
 {
     daPly_c* player = this->m_talk_player;
     int msgID = 0;
-    int param = this->param1;
+    int param = this->create_param;
     s16 angle;
     FxVec3 player_pos;
     int msg;
@@ -447,8 +448,8 @@ void daRedBombhei_c::update_talk()
         case PLAYER_TALK_STARTING:
             if (approach_linear(this->m_angle.y, angle, DEG(11.25)) != 0) {
                 if (is_red_coin_role() != 0) {
-                    if ((g_save_block.file.flags2 & FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE) == 0) {
-                        g_save_block.file.flags2 |= FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE;
+                    if ((g_save_block.file.event_flags & FILE_EVENT_RED_COIN_BOMB_TALK_DONE) == 0) {
+                        g_save_block.file.event_flags |= FILE_EVENT_RED_COIN_BOMB_TALK_DONE;
                         msg = RED_BOMBHEI_MSG_UPDATE_TALK;
                     } else if (num_red_coins() <= RED_BOMBHEI_RED_COINS_FEW) {
                         msg = RED_BOMBHEI_MSG_UPDATE_TALK_2;
@@ -477,7 +478,7 @@ void daRedBombhei_c::update_talk()
                     show_talk_message(msg, 0);
                 } else {
                     msg = object_message_id_to_actual_message_id(msgID);
-                    msg = msg + player->param1;
+                    msg = msg + player->create_param;
                     show_talk_message((u16)msg, 0);
                 }
             }
@@ -541,7 +542,7 @@ void daRedBombhei_c::enter_cannon_opening()
     dActor_c* actor;
     actor = dActor_c::find_with_actor_id(CANNON_SHUTTER_ACTOR_ID, 0);
     while (actor) {
-        if ((actor->param1 & RED_BOMBHEI_SHUTTER_PARAM_MASK) == 1) {
+        if ((actor->create_param & RED_BOMBHEI_SHUTTER_PARAM_MASK) == 1) {
             if (((daObjCannonShutter_c*)actor)->m_cannon_open == 0) {
                 this->m_shutter_id = actor->unique_id;
             }

@@ -41,7 +41,7 @@ extern unsigned char g_current_star_id;
 extern unsigned char g_game_mode;
 }
 void give_coins(int who, int count);
-int surface_info_test_flag0_x20(int* si);
+int clps_is_water(int* si);
 #include "engine/collision/terrain_event.h"
 #include "audio/sound_ids.h"
 #include "game/stage/area_ids.h"
@@ -128,7 +128,7 @@ int daBmb_c::init_resources()
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    m_variant = (unsigned char)(param1 & BMB_VARIANT_MASK);
+    m_variant = (unsigned char)(create_param & BMB_VARIANT_MASK);
     m_notice_angle = DEG(45);
     begin_walk();
     md_cc_c.init(this, FX32_CONST(60), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, BMB_HIT_MASK);
@@ -233,7 +233,7 @@ int daBmb_c::behavior()
             }
 
             if (m_with_mesh_clsn.is_on_ground()) {
-                if (surface_info_test_flag0_x20((int*)&m_with_mesh_clsn.get_floor_result()->surface)) {
+                if (clps_is_water((int*)&m_with_mesh_clsn.get_floor_result()->surface)) {
                     explode();
                     return 1;
                 }
@@ -451,7 +451,7 @@ void daBmb_c::begin_thrown()
     daPly_c* p = m_carrier;
     u32 idx = 0;
     if (p != 0) {
-        idx = p->param1;
+        idx = p->create_param;
         if (idx > BMB_MAX_THROW_INDEX)
             idx = BMB_MAX_THROW_INDEX;
     }
@@ -521,7 +521,7 @@ void daBmb_c::begin_respawn()
 
     m_with_mesh_clsn.set_radius(FX32_CONST(50));
     m_with_mesh_clsn.set_height(FX32_CONST(50));
-    param1 = 0;
+    create_param = 0;
 }
 
 static inline int IsVsMode(void)
@@ -592,7 +592,7 @@ void daBmb_c::update_attached_pose()
                 && ((((u32)(ret->curr_frame << 4)) >> 0x10) < BMB_CARRY_ANIM_FRAME)) {
                 idx = 1;
             }
-            if (m_carrier->param1 == PLAYER_CHAR_WARIO) {
+            if (m_carrier->create_param == PLAYER_CHAR_WARIO) {
                 idx = (idx + BMB_CARRY_WARIO_ROWS);
             }
             approach_asymptotic_min_step(

@@ -284,8 +284,8 @@ int daManta_c::init_resources()
     dExtSimpleModel_c::load_file(g_number_model_file);
     dExtFrameCtrl_c::load_file(g_manta_swim_animation_file);
 
-    mPathID = param1 & MANTA_PATH_ID_PARAM_MASK;
-    mStarID = (param1 >> MANTA_STAR_ID_PARAM_SHIFT) & MANTA_STAR_ID_PARAM_MASK;
+    mPathID = create_param & MANTA_PATH_ID_PARAM_MASK;
+    mStarID = (create_param >> MANTA_STAR_ID_PARAM_SHIFT) & MANTA_STAR_ID_PARAM_MASK;
     if (mPathID < 0)
         mPathID = 0;
 

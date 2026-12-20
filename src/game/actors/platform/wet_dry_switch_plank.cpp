@@ -38,7 +38,7 @@ int daObjWc_Obj04_c::init_resources()
     m_state = 0;
     m_state_timer = 0;
     m_visible = 0;
-    mEventID = (u8)(param1 & OBJ_WC_OBJ04_EVENT_ID_PARAM_MASK);
+    mEventID = (u8)(create_param & OBJ_WC_OBJ04_EVENT_ID_PARAM_MASK);
     return 1;
 }
 

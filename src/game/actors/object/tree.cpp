@@ -53,7 +53,7 @@ extern "C" SpawnInfo<daTree_c> g_profile_tree = {
 
 int daTree_c::init_resources()
 {
-    int variant = (param1 >> TREE_VARIANT_PARAM_SHIFT) & TREE_VARIANT_PARAM_MASK;
+    int variant = (create_param >> TREE_VARIANT_PARAM_SHIFT) & TREE_VARIANT_PARAM_MASK;
     TreeNode** slot;
     TreeNode* item;
 

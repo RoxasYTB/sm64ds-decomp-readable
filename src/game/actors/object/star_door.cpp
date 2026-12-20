@@ -72,12 +72,12 @@ daStarGate_c* da_star_gate_c_class_init()
 
 inline u32 daStarGate_c::get_param1() const
 {
-    return param1;
+    return create_param;
 }
 
 int daStarGate_c::init_resources()
 {
-    param1 = get_param1() >> 16;
+    create_param = get_param1() >> 16;
 
     BMDFile* file = dExtSimpleModel_c::load_file(g_obj_stargate_model_file);
     if (!m_model.set_file(file, 1, 1))
@@ -178,12 +178,12 @@ bool daStarGate_c::st_wait_main(daPly_c* player)
     int is_special, not_enough_stars, is_mario, messageID;
 
     if (is_in_front_of_player(player)) {
-        entry = &s_star_gate_infos[param1];
+        entry = &s_star_gate_infos[create_param];
         is_special = entry->numStars == STAR_GATE_SPECIAL_STAR_COUNT;
         not_enough_stars = count_stars() < entry->numStars;
         is_mario = g_save_block.file.m_character == PLAYER_CHAR_MARIO;
 
-        if (!(g_save_block.file.flags1 & (STAR_GATE_UNLOCKED_FLAG << entry->save_flag))) {
+        if (!(g_save_block.file.file_flags & (STAR_GATE_UNLOCKED_FLAG << entry->save_flag))) {
             if (!is_special || (m_scale.z > 0 && (not_enough_stars || !is_mario))) {
                 FxVec3 message_pos(m_pos.x, m_pos.y + FX32_CONST(180), m_pos.z);
 
@@ -221,7 +221,7 @@ bool daStarGate_c::st_talking_to_player_main(daPly_c* player)
 {
     daDoor_c::update_kuppa_msg_bgm();
     if (player->get_talk_state() == PLAYER_TALK_NONE) {
-        if (s_star_gate_infos[param1].numStars == STAR_GATE_SPECIAL_STAR_COUNT) {
+        if (s_star_gate_infos[create_param].numStars == STAR_GATE_SPECIAL_STAR_COUNT) {
             try_open_door(player);
         } else if (!is_in_front_of_player(player)) {
             change_state(&s_state_stay_closed, player);
@@ -239,9 +239,9 @@ bool daStarGate_c::st_unlocking_init(daPly_c* player)
 bool daStarGate_c::st_unlocking_main(daPly_c* player)
 {
     if (!player->is_opening_door_with_star()) {
-        DaStarGateInfo* entry = &s_star_gate_infos[param1];
+        DaStarGateInfo* entry = &s_star_gate_infos[create_param];
         s8 sh = entry->save_flag;
-        g_save_block.file.flags1 |= STAR_GATE_UNLOCKED_FLAG << sh;
+        g_save_block.file.file_flags |= STAR_GATE_UNLOCKED_FLAG << sh;
         try_open_door(player);
     }
     return true;

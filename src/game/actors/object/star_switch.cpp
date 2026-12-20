@@ -147,17 +147,17 @@ int daObjSwitch_c::init_resources()
     if (is_star_switch(this)) {
         m_flags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
         m_switch_type = SWITCH_TYPE_STAR;
-        mStarID = param1;
+        mStarID = create_param;
         if (mStarID == STAR_ID_NONE)
             mStarID = 0;
-        m_time_limit = (param1 >> OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT) & OBJ_SWITCH_TIME_LIMIT_PARAM_MASK;
+        m_time_limit = (create_param >> OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT) & OBJ_SWITCH_TIME_LIMIT_PARAM_MASK;
         load_silver_star_and_number();
         dExtSimpleModel_c::load_file(g_star_box_model_file);
         m_resource_idx = 1;
     } else {
-        m_switch_type = param1 & OBJ_SWITCH_SWITCH_TYPE_PARAM_MASK;
-        m_event_bit = (param1 >> OBJ_SWITCH_EVENT_BIT_PARAM_SHIFT) & OBJ_SWITCH_EVENT_BIT_PARAM_MASK;
-        m_time_limit = (param1 >> OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT) & OBJ_SWITCH_TIME_LIMIT_PARAM_MASK;
+        m_switch_type = create_param & OBJ_SWITCH_SWITCH_TYPE_PARAM_MASK;
+        m_event_bit = (create_param >> OBJ_SWITCH_EVENT_BIT_PARAM_SHIFT) & OBJ_SWITCH_EVENT_BIT_PARAM_MASK;
+        m_time_limit = (create_param >> OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT) & OBJ_SWITCH_TIME_LIMIT_PARAM_MASK;
         Event::clear_bit(m_event_bit);
         m_resource_idx = 0;
     }

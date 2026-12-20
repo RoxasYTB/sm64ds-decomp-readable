@@ -109,7 +109,7 @@ s32 daObj1UpLogo_c::behavior()
 
 s32 daObj1UpLogo_c::init_resources()
 {
-    unsigned int count = param1;
+    unsigned int count = create_param;
     unsigned short frame = (unsigned short)(count > FRAME_COUNT_CAP ? LAST_FRAME : (count - 1));
     dExtAnmTexPat_c::load_file(g_big1_up_number_texture_sequence_file);
     if (m_model.set_file(dExtSimpleModel_c::load_file(g_big1_up_number_model_file), 1, -1) == 0)

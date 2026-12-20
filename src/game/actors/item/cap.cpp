@@ -186,7 +186,7 @@ extern "C" SpawnInfo<daObjMarioCap_c> g_profile_obj_mario_cap = {
 
 inline u32 daObjMarioCap_c::get_param1() const
 {
-    return param1;
+    return create_param;
 }
 
 int daObjMarioCap_c::init_resources()
@@ -194,9 +194,10 @@ int daObjMarioCap_c::init_resources()
     int flag;
     unsigned char v;
 
-    m_type = param1 & CAP_PARAM_TYPE_MASK;
-    m_model_index = (param1 >> OBJ_MARIO_CAP_MODEL_INDEX_PARAM_SHIFT) & OBJ_MARIO_CAP_MODEL_INDEX_PARAM_MASK;
-    m_icon_kind = (param1 >> OBJ_MARIO_CAP_ICON_KIND_PARAM_SHIFT) & OBJ_MARIO_CAP_ICON_KIND_PARAM_MASK;
+    m_type = create_param & CAP_PARAM_TYPE_MASK;
+    m_model_index
+            = (create_param >> OBJ_MARIO_CAP_MODEL_INDEX_PARAM_SHIFT) & OBJ_MARIO_CAP_MODEL_INDEX_PARAM_MASK;
+    m_icon_kind = (create_param >> OBJ_MARIO_CAP_ICON_KIND_PARAM_SHIFT) & OBJ_MARIO_CAP_ICON_KIND_PARAM_MASK;
 
     if (m_type == CAP_TYPE_UNSET)
         m_type = 0;
@@ -309,7 +310,7 @@ int daObjMarioCap_c::init_resources()
             m_icon_kind = CAP_ICON_KIND_RESPAWNING_LARGE;
             md_cc_ac_c.radius = CLSN_SIZE_LARGE;
             md_cc_ac_c.height = CLSN_SIZE_LARGE;
-            param1 = get_param1() - 0xa;
+            create_param = get_param1() - 0xa;
             m_type = TYPE_RESPAWNING;
             enter_state(&s_mario_cap_slide_state);
             break;
@@ -351,7 +352,7 @@ int daObjMarioCap_c::init_resources()
         m_cap_icon.attach_to(this, m_model_index & CAP_MODEL_INDEX_MASK, m_icon_kind, v);
     }
 
-    param1 = get_param1() & OBJ_MARIO_CAP_PARAM1_PARAM_MASK;
+    create_param = get_param1() & OBJ_MARIO_CAP_PARAM1_PARAM_MASK;
     return 1;
 }
 
@@ -591,7 +592,9 @@ int daObjMarioCap_c::state_waiting()
 {
     if (m_carry_matrix == 0 && !SaveImage::has_player_lost_cap()) {
         if (CAP_TIMER(this) == 0 && m_with_mesh_clsn.is_on_ground()) {
-            if (dActor_c::spawn(ACTOR_MARIO_CAP, param1 | TYPE_SLIDE_SPAWNED, m_pos, 0, m_area_id, -1)) {
+            if (dActor_c::spawn(
+                        ACTOR_MARIO_CAP, create_param | TYPE_SLIDE_SPAWNED, m_pos, 0, m_area_id, -1
+                )) {
                 CAP_TIMER(this) = CAP_SPAWN_COOLDOWN_FRAMES;
             }
         }
@@ -811,7 +814,7 @@ int daObjMarioCap_c::init_taken()
     if (!IsVsMode()) {
         daPly_c* p = m_player;
         if (p->m_character == PLAYER_CHAR_YOSHI) {
-            if (m_model_index == p->param1) {
+            if (m_model_index == p->create_param) {
                 struct FxVec3 v;
                 Audio::play_bank3(SFX1_UP, m_cam_space_pos);
                 give_lives(1);
@@ -896,7 +899,7 @@ int daObjMarioCap_c::taken()
     if (m_anim_started == 1) {
         if (m_anm_model.finished() != 0) {
             if (m_type == TYPE_RESPAWNING) {
-                dActor_c::spawn(ACTOR_MARIO_CAP, param1, m_home_pos, 0, m_area_id, -1);
+                dActor_c::spawn(ACTOR_MARIO_CAP, create_param, m_home_pos, 0, m_area_id, -1);
             }
             mark_for_destruction();
         }
@@ -1063,7 +1066,7 @@ void daObjMarioCap_c::check_touch()
     if (m_player->is_collecting_cap() != 0)
         return;
 
-    if (m_player->param1 == PLAYER_CHAR_YOSHI) {
+    if (m_player->create_param == PLAYER_CHAR_YOSHI) {
         if (m_player->m_obj_in_mouth != 0)
             return;
     }

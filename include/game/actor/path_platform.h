@@ -49,11 +49,11 @@ struct dPathLiftActor_c : dBgActor_c {
     void update_path_models();
 
     int has_nonzero_angle_z() const;
-    int param10_mode_is1() const;
-    int param12_mode_is1() const;
-    int param08_mode_is2() const;
-    int param08_mode_is1_or2() const;
-    int is_unk42_c_set() const;
+    int falls_at_path_end() const;
+    int shows_path_dots() const;
+    int returns_when_left() const;
+    int waits_for_rider() const;
+    int respawns_after_fall() const;
 
     void base_behavior();
 };

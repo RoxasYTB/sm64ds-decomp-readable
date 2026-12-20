@@ -62,7 +62,7 @@ void daObjIceBoard_c::on_ground_pounded(dActor_c& other)
 {
     if (&other == 0)
         return;
-    if (other.param1 != PLAYER_CHAR_WARIO)
+    if (other.create_param != PLAYER_CHAR_WARIO)
         return;
     kill();
 }

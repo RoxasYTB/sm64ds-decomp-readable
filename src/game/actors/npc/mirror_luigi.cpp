@@ -105,7 +105,7 @@ int daLuigi_c::behavior()
         g_mirror_luigi_fade = 0;
         g_mirror_luigi_unused_fade = FADE_FULL;
         g_mirror_luigi_unused_word = 0;
-    } else if ((g_mirror_luigi_request & REQ_FADE) && !(g_save_block.file.flags1 & SYS_HOLD)) {
+    } else if ((g_mirror_luigi_request & REQ_FADE) && !(g_save_block.file.file_flags & SYS_HOLD)) {
         approach_linear(g_mirror_luigi_fade, FADE_FULL, FADE_STEP);
         g_mirror_luigi_fade_dither
                 = (g_mirror_luigi_fade_dither & ~HIDE_BIT) + (FADE_FULL - g_mirror_luigi_fade);

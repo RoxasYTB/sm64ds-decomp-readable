@@ -11,7 +11,7 @@ struct dBgW_KcMbgSclY : dBgW_KcMbg {
     fx32 inv_scale_y;
 
     virtual ~dBgW_KcMbgSclY();
-    virtual void virtual08();
+    virtual void unused_hook();
     virtual void get_normal(s16 tri_id, FxVec3& res);
     virtual int detect_clsn(dBgCh_Gnd& ray);
     virtual int detect_clsn(dBgCh_Lin& ray);

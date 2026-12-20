@@ -51,7 +51,7 @@ int daObjDpBrock_c::init_resources()
     );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
 
-    int phase = param1 & DP_BROCK_PARAM_PHASE_MASK;
+    int phase = create_param & DP_BROCK_PARAM_PHASE_MASK;
     m_speed.y = -VERT_STEP;
     m_state = SINKING;
     m_state_timer = 0;

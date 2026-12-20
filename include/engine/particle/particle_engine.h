@@ -33,7 +33,7 @@ struct EffectSystem {
         u32 min : 6;
         u32 max : 6;
         u32 current : 6;
-        u32 unused : 14;
+        u32 spare_bits : 14;
     };
 
     EffectSystem* next;

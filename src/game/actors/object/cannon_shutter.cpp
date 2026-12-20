@@ -118,7 +118,7 @@ int daObjCannonShutter_c::behavior()
 
 int daObjCannonShutter_c::render()
 {
-    if (g_current_sublevel == SUBLEVEL_BOMBHEI_MAP && g_current_star_id == 1 && (param1 & 0xff) == 1)
+    if (g_current_sublevel == SUBLEVEL_BOMBHEI_MAP && g_current_star_id == 1 && (create_param & 0xff) == 1)
         return 1;
     if (m_cannon_open != 0)
         return 1;

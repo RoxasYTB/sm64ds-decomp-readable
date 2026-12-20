@@ -38,7 +38,7 @@ unsigned int PathRef::count_points() const
     return def->numNodes;
 }
 
-unsigned int PathRef::get_unk004() const
+unsigned int PathRef::get_param() const
 {
     return def->param;
 }

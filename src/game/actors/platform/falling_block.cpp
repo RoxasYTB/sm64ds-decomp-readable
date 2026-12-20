@@ -108,7 +108,7 @@ void daObjFallBlock_c::find_linked_star()
     dActor_c* star;
     star = dActor_c::find_with_actor_id(ACTOR_STAR, 0);
     while (star) {
-        if (static_cast<daStar_c*>(star)->mStarID == (param1 & OBJ_FALL_BLOCK_STAR_ID_PARAM_MASK)) {
+        if (static_cast<daStar_c*>(star)->mStarID == (create_param & OBJ_FALL_BLOCK_STAR_ID_PARAM_MASK)) {
             m_linked_star_id = star->unique_id;
         }
         star = dActor_c::find_with_actor_id(ACTOR_STAR, star);

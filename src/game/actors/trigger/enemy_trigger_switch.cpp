@@ -27,8 +27,8 @@ int daESwitch_c::init_resources()
     md_cc_ac_c.init(
             this, ((m_angle.x + 1) * 100) << 12, ((m_angle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER
     );
-    mEventID = param1 & ESWITCH_EVENT_MASK;
-    m_is_reusable = (param1 >> 5) & 1;
+    mEventID = create_param & ESWITCH_EVENT_MASK;
+    m_is_reusable = (create_param >> 5) & 1;
     if (m_angle.z <= 0)
         m_hold_duration = ESWITCH_DEFAULT_HOLD;
     else

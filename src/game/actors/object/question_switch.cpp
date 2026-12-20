@@ -111,7 +111,7 @@ s32 daObjHatenaSwitch_c::init_resources()
 
     m_static_mesh_collider.set_stood_on_callback(&daObjHatenaSwitch_c::after_clsn_callback);
 
-    if (g_save_block.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED) {
+    if (g_save_block.file.file_flags & FILE_FLAG_QUESTION_SWITCH_PRESSED) {
         m_active_mesh_collider = &m_moving_mesh_collider;
         m_anm_model.curr_frame = m_anm_model.get_frame_count() << 12;
         m_anm_model.advance();
@@ -189,7 +189,7 @@ s32 daObjHatenaSwitch_c::behavior()
                 if (m_active_mesh_collider->is_enabled() != 0)
                     m_active_mesh_collider->disable();
                 m_active_mesh_collider = &m_moving_mesh_collider;
-                g_save_block.file.flags1 |= FILE_FLAGS1_QUESTION_SWITCH_PRESSED;
+                g_save_block.file.file_flags |= FILE_FLAG_QUESTION_SWITCH_PRESSED;
                 {
                     FxVec3 position(m_pos.x, m_pos.y + FX32_CONST(100), m_pos.z);
                     ParticleFx::EffectSystem::new_simple(
@@ -210,7 +210,7 @@ s32 daObjHatenaSwitch_c::behavior()
         }
     }
 
-    if ((g_save_block.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED) == 0)
+    if ((g_save_block.file.file_flags & FILE_FLAG_QUESTION_SWITCH_PRESSED) == 0)
         m_active_mesh_collider = &m_static_mesh_collider;
 
     if (update_clsn_state() == 0) {
