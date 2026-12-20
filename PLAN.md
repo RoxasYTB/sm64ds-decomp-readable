@@ -7,14 +7,13 @@
 
 ## How this project is made
 
-This project is **AI-assisted, not vibe-coded**. The maintainer designs the
-logic and the algorithms (the two-target build, the relocatable link, the
-naming rules, what gets renamed and why) and steers every phase. AI agents
-speed up the mechanical part: renaming thousands of placeholders, typing
-struct fields, writing comments from evidence, and running the byte checks.
-No change is accepted on an agent's word. Every change has to keep the
-`matching` ROM byte-identical to the retail cartridge, and the build checks
-that, not the agent.
+The project is AI-assisted, not vibe-coded. I design the logic and the
+algorithms (the two-target build, the relocatable link, the naming rules, what
+gets renamed and why) and run every phase. AI agents do the mechanical part
+faster: renaming thousands of placeholders, typing struct fields, writing
+comments from evidence, running the byte checks. No change is accepted on an
+agent's word. Every change has to keep the `matching` ROM byte-identical to the
+retail cartridge, and the build checks that.
 
 ## Goal
 
@@ -28,23 +27,21 @@ One source tree, two targets:
 Readability rules: real names, types, structs, enums, comments. No raw RAM
 address in code or comments. Addresses are resolved by the linker.
 
----
-
 ## 0. Where we start (step 0, done)
 
 - Seeded from the original decomp (MIT).
-- **Matching build verified**: see "Step 0 result" at the end of this file.
+- Matching build verified, see "Step 0 result" at the end of this file.
 
 ### What step 0 found about the toolchain
 
-1. **wibo is not byte-transparent.** Compiled under wibo (x86_64 or i686),
+1. wibo is not byte-transparent. Compiled under wibo (x86_64 or i686),
    mwccarm b56 lowers some `switch` statements with a different pivot.
    Three functions in the tree come out wrong (`GX_SetBankForSubBG`,
    `__pformatter` in `cstd4.cpp`, `daPly_c::func_ov002_020cb474`), and
    `GX_SetBankForSubBG` even grows by 4 bytes. Under Wine they are exact.
    The object cache (`build/objcache`) does not key on the launcher, so one
-   wibo build poisons later Wine builds. Rule: **`matching` compiles under
-   Wine only**, and wiping `build/` is part of switching launchers. (The
+   wibo build poisons later Wine builds. So `matching` compiles under
+   Wine only, and wiping `build/` is part of switching launchers. (The
    co-op build uses wibo for `mods/` only. Those files are not byte-checked,
    so it is not affected. But its `d_a_ply_methods.cpp` and the SDK printf
    are among the affected switches, so a co-op build that recompiles them
@@ -54,14 +51,14 @@ address in code or comments. Addresses are resolved by the linker.
    build then waits forever on a compile that has exited. Two builds hung that
    way. `tools/readable/wine-launch.sh` runs each tool with its output in temp
    files, which fixes it.
-2. **The dsd ROM packager drops two container facts**, so the upstream build
+2. The dsd ROM packager drops two container facts, so the upstream build
    gives the right modules but a different `.nds` (107 bytes differ: the
    overlay-table "signed" flag of all 103 overlays, the secure-area CRC and
    the header CRC). `tools/readable/romfix.py` puts them back: it copies the
-   `signed` flags from the extraction and passes the user's own ARM7 BIOS to
+   `signed` flags from the extraction and passes your own ARM7 BIOS to
    `dsd rom build` (`SM64DS_ARM7_BIOS`) so the secure-area CRC can be
    computed. With both, the `.nds` SHA-1 equals retail.
-3. **The upstream ROM gate depends on its build fleet.** `rombuild.py` stock
+3. The upstream ROM gate depends on its build fleet. `rombuild.py` stock
    checks its intact-TU control against a fleet-wide ROM SHA-256
    (`d1506e90…`) that no single machine reproduces. The fork also accepts a
    control ROM that is byte-identical to the retail dump. That is a stronger
@@ -73,9 +70,9 @@ Symbols (`config/rom/*/labels.txt`, 106 modules):
 
 | kind | named | placeholder (`func_`/`data_`/`Unk`, mangled too) |
 |---|---:|---:|
-| functions | 10,151 | **1,250** (764 plain C, 229 mangled free functions, 257 class members) |
-| data | 4,373 | **10,702** |
-| bss | 2,499 | **2,409** |
+| functions | 10,151 | 1,250 (764 plain C, 229 mangled free functions, 257 class members) |
+| data | 4,373 | 10,702 |
+| bss | 2,499 | 2,409 |
 
 The ~650 figure people quote for unnamed functions counts plain `func_` only.
 Once mangled C++ (`_Z19func_ov007_…`, `daPly_c::func_ov002_…`) is counted
@@ -111,7 +108,9 @@ Uses in code (occurrences / unique names):
 | `unk*` | 472 | 149 |
 | `field_*` / `m_XX` | 408 | 36 |
 
-**Hard-coded addresses.** The "~20,000 hard-coded addresses" are almost all
+### Hard-coded addresses
+
+The "~20,000 hard-coded addresses" are almost all
 *names that are addresses*: the 21.5k `data_0209f498`-style and 7k
 `func_…` uses above. Those are already resolved at link time (dsd turns
 `labels.txt` into linker definitions), but they read like raw RAM. Real
@@ -125,18 +124,22 @@ numeric address literals in code are few:
 | exact symbol address in code | 6 | e.g. `(fn_t *)0x2086b60` in `__call_static_initializers` → `__ctor_start`-style link symbol |
 | main/overlay, no symbol | 3 | check by hand |
 | not an address (fx32 `0x02000000`, flags) | 82 | leave, or name as fx32 constants |
-| addresses in **comments** | 5,445 | rewrite as symbol names (`at 0x0203c538` → `Heap::Deallocate`) |
+| addresses in comments | 5,445 | rewrite as symbol names (`at 0x0203c538` → `Heap::Deallocate`) |
 
 The co-op's relocatable build also patches 6 raw boot words after linking
 (arena start `0x0214eaa0` in `OS_GetInitArenaLo`/`FS_LoadOverlay`, ITCM arena
 start, ctor table, IRQ handler, ITCM base). In this tree those become link
 symbols, so both targets get them from the linker and none is patched.
 
-**Untyped structs.** 309 of 662 headers still have placeholder members:
-477 `u8 pad_xx[n]` / `unk` arrays covering **~36 KB** of struct space, plus
+### Untyped structs
+
+309 of 662 headers still have placeholder members:
+477 `u8 pad_xx[n]` / `unk` arrays covering ~36 KB of struct space, plus
 ~10 raw `(u8 *)p + 0x…` offset views in code.
 
-**Data not decompiled (18.1%)**: 3,602 of 19,902 data addresses, 153 KB
+### Data not decompiled (18.1%)
+
+3,602 of 19,902 data addresses, 153 KB
 (121 KB `.data`, 22 KB `.bss`, 7 KB `.rodata`). By module: ov006
 (minigames) 1,104 items / 33 KB, main 927 / 57 KB, ov002 327 / 10 KB, then
 long tails (ov075, ov064, ov065…). The biggest single items:
@@ -144,7 +147,7 @@ long tails (ov075, ov064, ov065…). The biggest single items:
 `gArctanTable`, `ACTOR_SPAWN_TABLE`, `ACTOR_DEBUG_NAMES`. 1,380 of them already
 have names.
 
-**What the existing metadata gives us**
+### What the existing metadata gives us
 
 - `config/rom/*/labels.txt`: name, kind, size, address for every symbol
   (the single source of truth; dsd writes the linker definitions from it).
@@ -152,8 +155,8 @@ have names.
   This is how a symbol gets an owner and a chunk.
 - `config/rom/*/pointers.txt`: every pointer in the ROM, keyed by address.
   Renames do not touch it.
-- `config/tu_manifest.d/**.json`: per-TU symbol lists and proofs. They **name
-  symbols**, so a rename has to update them.
+- `config/tu_manifest.d/**.json`: per-TU symbol lists and proofs. They name
+  symbols, so a rename has to update them.
 - `symbols/verified.tsv` (2,179 verified names), `actor_renames.tsv` (12k rows
   of rename history), `profile_reconstruction_*` (actor profile ↔ class),
   `actor_debug_names.tsv` (the game's own actor debug names, 392),
@@ -161,15 +164,15 @@ have names.
 - Tools already there: `tools/names.py` (address ↔ name), `cpp_rename.py`,
   `class_rename.py`, `check_rename_ledger.py`, `rtti_symbols.py`.
 
-**How addresses are handled today.** Sources use `extern` declarations with
+### How addresses are handled today
+
+Sources use `extern` declarations with
 the symbol name. dsd generates `build/arm9.lcf`, where every symbol that no
 object defines becomes an absolute `name = 0x0209f498;` line (~2,900 such
 pins), and `. = 0x…` paddings keep each object at its retail address. ROM
 bytes that are not decompiled come from `dsd delink` gap objects. So the
 source has no address, but the *link* is absolute. That is why the co-op
 needed `relative_pins.py` before code could move.
-
----
 
 ## 1. Naming convention
 
@@ -178,7 +181,7 @@ co-op already knows what a thing is.
 
 | Thing | Rule | Examples |
 |---|---|---|
-| Classes with RTTI | **never renamed**: `_ZTS` strings are ROM bytes | `daPly_c`, `dScStage_c`, `dBgW_Kc` |
+| Classes with RTTI | never renamed: `_ZTS` strings are ROM bytes | `daPly_c`, `dScStage_c`, `dBgW_Kc` |
 | Classes without RTTI | `PascalCase`, EAD style if a sibling exists | `Ov007Figure` → `DsmtFigure` |
 | NitroSDK / MSL / runtime | the SDK's own spelling (pret, NitroSDK) | `GX_SetBankForSubBG`, `OS_GetInitArenaLo`, `REG_VRAMCNT_C` |
 | Member functions | `PascalCase` verb, keep the class's style | `InitResources`, `Behavior`, `St_Walk_Main` |
@@ -198,11 +201,9 @@ debug table), NitroSDK/pret, the co-op's comments and code
 community references (ACKNOWLEDGEMENTS.md). Each rename records its evidence in one
 line of its brief's ledger, `symbols/renames/Nk.tsv` (`module addr old new evidence`).
 
-**Hazard: overlays share addresses.** `0x020ad660` is a different function
+Overlays share addresses: `0x020ad660` is a different function
 in ov000, ov002, ov003, ov004 and ov007. Renames are keyed by
 (module, address), never by address or file name alone.
-
----
 
 ## 2. Phases
 
@@ -256,8 +257,8 @@ agents the build queue sets the pace. Agents batch 50-200 renames per build.
 ### Phase 3: types and structs (parallel, after phase 2 for the same files)
 
 Replace `pad_`/`unk` members with typed fields, add enums for states and
-flags, `const` and real pointer types. Unlike renames, **type changes can
-change codegen**, so each batch is smaller. Briefs T1-T4 in section 3.
+flags, `const` and real pointer types. Unlike renames, type changes can
+change codegen, so each batch is smaller. Briefs T1-T4 in section 3.
 
 ### Phase 4: addresses out of the source (serial, small)
 
@@ -272,11 +273,11 @@ Then the address comments (phase 1 tool, then by hand).
 Decompile the 3,602 data items into typed C in their owning TUs, verified by
 `romdata_check` (byte-exact data) and the matching SHA-1. Big binary assets
 (particle archive, NCG) stay as build-time placeholders filled from the
-user's ROM (`cartridge_resources.py`), never committed.
+your own ROM (`cartridge_resources.py`), never committed.
 
 ### Phase 6: the `mod` target
 
-1. **Relocatable link.** Port the co-op's pipeline into this tree as a build
+1. Relocatable link. Port the co-op's pipeline into this tree as a build
    profile instead of a co-op tool: `tools/modbuild/` = `fast_mod_build.py`'s
    padded reference link, `relative_pins.py` (each absolute pin becomes
    `name = . - 0xN;` after the object that holds it), the relocatable link,
@@ -287,7 +288,7 @@ user's ROM (`cartridge_resources.py`), never committed.
    bytes in the SPA particle file at `from:0x0207c834`/`0x0207c888`) get
    removed from `pointers.txt`. That changes no matching bytes, so it can go
    upstream-style into the shared config.
-2. **Thumb for cold code.** mwccarm takes `-thumb` per file (the co-op's
+2. Thumb for cold code. mwccarm takes `-thumb` per file (the co-op's
    `COOP_THUMB` already builds 525 of 1,142 objects as Thumb). The policy
    goes in a file (`config/mod/thumb.txt`: `+src/game/` allowed, hot dirs
    kept ARM). What breaks and how it is handled:
@@ -305,22 +306,22 @@ user's ROM (`cartridge_resources.py`), never committed.
      static-init pointers are relocations, so the linker sets the Thumb bit.
    - *Pins inside Thumb text* are wrong (offsets change). The co-op refuses
      those today; after phases 2-4 there should be none left.
-3. **Optimisations**: `-O4,s` on cold code, more hot code in ITCM (the co-op
+3. Optimisations: `-O4,s` on cold code, more hot code in ITCM (the co-op
    measured the budget: ~700 B free today), dead-strip unused SDK code in the
    mod link, build parallelism (compile is parallel; the link is serial, and
    the co-op's speculative overlay-shift link already overlaps two links).
    For ports and emulators: link-time addresses make every global findable
    by name (map file), which is what a PC port or a cheat/trainer needs.
 
-**Keeping `matching` untouched while `mod` differs.** The source has no
+Keeping `matching` untouched while `mod` differs: the source has no
 `#ifdef MOD` by default. The targets differ only in build inputs:
 different profile config (`build/rombuild-config/{stock,mod}`), per-file
 flags from a policy file (Thumb, `-O4,s`), a different lcf (relative pins,
 no paddings), and link symbols that get different values. Mod-only code
 (new features) lives in `mods/`-style directories that `matching` does not
 enroll. The rule that keeps this honest: every merge runs `matching`; `mod`
-runs a boot smoke test (melonDS headless in Claude's own lab boxes, never
-the user's melonDS).
+runs a boot smoke test (headless melonDS instances in the test lab, never
+the melonDS I play on).
 
 Verification for phase 6: matching SHA-1 unchanged; mod ROM boots to the
 title screen, enters a level, saves; the co-op lab sweep (15 levels) passes;
@@ -333,13 +334,11 @@ disappears (the relocatable link and the reloc fixes are here), its `mods/`
 use the readable names (the co-op uses 1,015 distinct `data_`/`func_` names
 today), and its build becomes `build.sh mod` plus its own `mods/`.
 
----
+## 3. Briefs
 
-## 3. Briefs for parallel agents
-
-The naming briefs are files, one per agent: [docs/briefs/](docs/briefs/) N1-N10. Each
-one is self-contained (scope, evidence, convention, tools, build command, commit rules).
-Ownership is mechanical, from `tools/readable/owners.py`:
+The naming phase was split into ten briefs, N1-N10, one per agent. How they were
+split and run is in [docs/briefs/README.md](docs/briefs/README.md). Ownership is
+mechanical, from `tools/readable/owners.py`:
 
 | brief | scope |
 |---|---|
@@ -356,15 +355,13 @@ Ownership is mechanical, from `tools/readable/owners.py`:
 
 Address comments (the former N11) go with phase 4.
 
-**T1-T4 - Struct typing** (phase 3, after the N chunk of the same files):
+Struct typing, T1-T4 (phase 3, after the N chunk of the same files):
 T1 player + `dActor_c` family headers, T2 actors, T3 engine/collision
 headers, T4 UI and minigames. 477 pad/unk arrays, ~36 KB. Smaller batches
 (one class per build), because a type can change codegen.
 
-**D1-D3 - Data** (phase 5): D1 ov006 minigames (1,104 items), D2 main (927),
+Data, D1-D3 (phase 5): D1 ov006 minigames (1,104 items), D2 main (927),
 D3 ov002 and the long tail. Byte-exact data checks plus the SHA-1.
-
----
 
 ## 4. Effort (rough)
 
@@ -374,7 +371,7 @@ recompiles and ~4 min after a rename in `daPly_c.h` (215 files recompile). See
 "Phase 1 result". Renames only recompile the files that spell the name or include
 the header it is in.
 
-| Phase | Agent time | Calendar (6 agents, one build slot) | User time |
+| Phase | Agent time | Calendar (6 agents, one build slot) | My time |
 |---|---|---|---|
 | 1 tooling | 1-2 days | 1-2 days (serial) | review rename.py |
 | 2 naming N1-N10 | ~12-18 agent-days | 4-6 days | spot-check names, ~1 h per chunk |
@@ -384,49 +381,43 @@ the header it is in.
 | 6 mod target | 4-8 days | 1-2 weeks incl. lab tests | play tests |
 | 7 co-op rebase | 2-4 days | 1 week | play tests |
 
-The limit is the single build slot, not the agents: 6 agents share one
-build slot. Bigger batches (100+ renames per build) keep it moving.
-
----
+The single build slot sets the pace, not the number of agents: 6 agents
+share it. Bigger batches (100+ renames per build) keep it moving.
 
 ## 5. Video note: "How we made the SM64DS decomp readable and optimised, and you can use it"
 
 Before/after shots that read well on screen:
 
-1. **The same function twice.** A player state from `d_a_ply_methods.cpp`
+1. The same function twice. A player state from `d_a_ply_methods.cpp`
    with `data_ov002_0211013c`, `func_ov002_020cb474`, `pad_2c[4]` → the same
    code with `sStateWalk`, `daPly_c::StWalkEnd`, `mLandTimer`. Same ROM bytes:
    show the SHA-1 line turning green after the rename.
-2. **The 20,000 "addresses".** A heat map of `data_XXXXXXXX` in the tree
+2. The 20,000 "addresses". A heat map of `data_XXXXXXXX` in the tree
    shrinking phase by phase (inventory numbers as a counter).
-3. **The wibo trap.** One `switch`, two compilers launched two ways, 4 bytes
+3. The wibo trap. One `switch`, two compilers launched two ways, 4 bytes
    of difference: why "matching" needs a check and not trust.
-4. **The 107 bytes.** Modules all green, ROM still different: the overlay
-   flag and the secure-area CRC. Satisfying fix, SHA-1 equal.
-5. **Relocatable link.** The co-op's 2,900 pins turning from `= 0x0209f498`
+4. The 107 bytes. Modules all green, ROM still different: the overlay
+   flag and the secure-area CRC. Then the fix, and the SHA-1 is equal.
+5. Relocatable link. The co-op's 2,900 pins turning from `= 0x0209f498`
    into `= . - 0x14`, then the overlays sliding up by D in a memory map
    animation (3D lab style), and the game booting.
-6. **Thumb.** The same function as ARM (4-byte instructions) and Thumb (2-byte),
+6. Thumb. The same function as ARM (4-byte instructions) and Thumb (2-byte),
    bytes freed counted live; then real player models in that space.
-7. **"You can use it."** A modder renames nothing, just writes
+7. "You can use it." A modder renames nothing, just writes
    `gCurrentSublevel` and `daPly_c::mPos` in a 10-line mod, builds `mod`, and
    it runs on DS and emulator.
 
 Footage: the lab's melonDS replays (1080p, never stretched), Excalidraw
 diagrams in motion, code shown as large-font diffs.
 
----
-
-## 6. Decisions (user, 2026-12-17)
+## 6. Decisions (2026-12-17)
 
 1. Rename every placeholder and every wrong name; never the class names stored in the
    ROM (RTTI).
 2. No tracking of the original decomp from here on.
 3. Files move out of `unnamed/` into real folders, in the same brief as their names.
 4. The upstream tooling is cut down to what the build needs (phase 1, done).
-5. Private until the video; the user makes it public himself.
-
----
+5. Private until the video; I make it public myself.
 
 ## Step 0 result
 

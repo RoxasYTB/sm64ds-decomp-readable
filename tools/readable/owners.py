@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Who owns what during the naming phase (docs/briefs/N1..N10).
+"""Who owns what during the naming phase (docs/briefs/README.md).
 
 Every source file has exactly one owner brief, by path. Every symbol has exactly one
 owner: the owner of the source file whose units.txt range contains its address in its

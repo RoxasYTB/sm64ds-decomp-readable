@@ -511,7 +511,7 @@ def main():
     h = R["headline"]
     md.append(f"In total, {h['pct']:.1f} % of {h['lines']:,} meaningful lines (code, headers, tools, config, docs) "
               f"are inside a block copied from the seed; {h['free_pct']:.1f} % ({h['free_in_block']:,} lines) "
-              f"hold a word of free choice, the other {h['imposed_in_block']:,} are imposed.**\n")
+              f"hold a word of free choice, the other {h['imposed_in_block']:,} are imposed.\n")
     md.append("## Lines\n")
     md.append("| area | lines | same line | in a copied block | of which free | copied, imposed words only | asm and literal-only lines (imposed) |")
     md.append("|---|---:|---:|---:|---:|---:|---:|")
