@@ -298,7 +298,7 @@ int FSi_GetPathCommand(FSFile* file_ptr)
 {
     FSArchive* arc_ptr;
     FSDirEntry entry;
-    FSFile temp;
+    FSFile dir_file;
 
     FSGetPathInfo* m;
     int dir_id;
@@ -309,8 +309,8 @@ int FSi_GetPathCommand(FSFile* file_ptr)
 
     arc_ptr = file_ptr->arc;
     m = &file_ptr->arg.getpath;
-    FS_InitFile(&temp);
-    temp.arc = file_ptr->arc;
+    FS_InitFile(&dir_file);
+    dir_file.arc = file_ptr->arc;
 
     is_dir = (file_ptr->stat & FS_FILE_STATUS_IS_DIR) ? 1 : 0;
     if (is_dir != 0) {
@@ -325,18 +325,18 @@ int FSi_GetPathCommand(FSFile* file_ptr)
             ix = 0;
             cnt_value = 0;
             do {
-                FSi_SeekDirDirect(&temp, ix);
+                FSi_SeekDirDirect(&dir_file, ix);
                 if (ix == 0)
-                    cnt_value = temp.prop.dir.parent;
-                temp.arg.readdir.p_entry = &entry;
-                temp.arg.readdir.skip_string = 1;
-                if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) == FS_RESULT_SUCCESS) {
+                    cnt_value = dir_file.prop.dir.parent;
+                dir_file.arg.readdir.p_entry = &entry;
+                dir_file.arg.readdir.skip_string = 1;
+                if (FSi_TranslateCommand(&dir_file, FS_COMMAND_READDIR) == FS_RESULT_SUCCESS) {
                     for (;;) {
                         if (entry.is_directory == 0 && entry.file_id.file_id == file_id) {
-                            dir_id = temp.prop.dir.pos.own_id;
+                            dir_id = dir_file.prop.dir.pos.own_id;
                             break;
                         }
-                        if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) != FS_RESULT_SUCCESS)
+                        if (FSi_TranslateCommand(&dir_file, FS_COMMAND_READDIR) != FS_RESULT_SUCCESS)
                             break;
                     }
                 }
@@ -366,22 +366,22 @@ int FSi_GetPathCommand(FSFile* file_ptr)
 
         ix = dir_id;
         if (dir_id != 0) {
-            FSi_SeekDirDirect(&temp, dir_id);
+            FSi_SeekDirDirect(&dir_file, dir_id);
             do {
-                FSi_SeekDirDirect(&temp, temp.prop.dir.parent);
-                temp.arg.readdir.p_entry = &entry;
-                temp.arg.readdir.skip_string = 1;
-                if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) == FS_RESULT_SUCCESS) {
+                FSi_SeekDirDirect(&dir_file, dir_file.prop.dir.parent);
+                dir_file.arg.readdir.p_entry = &entry;
+                dir_file.arg.readdir.skip_string = 1;
+                if (FSi_TranslateCommand(&dir_file, FS_COMMAND_READDIR) == FS_RESULT_SUCCESS) {
                     for (;;) {
                         if (entry.is_directory != 0 && entry.dir_id.own_id == ix) {
                             cnt_value += entry.name_len + 1;
                             break;
                         }
-                        if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) != FS_RESULT_SUCCESS)
+                        if (FSi_TranslateCommand(&dir_file, FS_COMMAND_READDIR) != FS_RESULT_SUCCESS)
                             break;
                     }
                 }
-                ix = temp.prop.dir.pos.own_id;
+                ix = dir_file.prop.dir.pos.own_id;
             } while (ix != 0);
         }
         m->total_len = (u16)(cnt_value + 1);
@@ -415,15 +415,15 @@ int FSi_GetPathCommand(FSFile* file_ptr)
             MI_CpuCopy8(sFsArchiveSeparator, buf + pos, FS_ARCHIVE_SEPARATOR_LEN);
         }
 
-        FSi_SeekDirDirect(&temp, dir_id);
+        FSi_SeekDirDirect(&dir_file, dir_id);
         if (file_id != FS_INVALID_ID) {
-            temp.arg.readdir.p_entry = &entry;
-            temp.arg.readdir.skip_string = 0;
-            if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) == FS_RESULT_SUCCESS) {
+            dir_file.arg.readdir.p_entry = &entry;
+            dir_file.arg.readdir.skip_string = 0;
+            if (FSi_TranslateCommand(&dir_file, FS_COMMAND_READDIR) == FS_RESULT_SUCCESS) {
                 for (;;) {
                     if (entry.is_directory == 0 && entry.file_id.file_id == file_id)
                         break;
-                    if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) != FS_RESULT_SUCCESS)
+                    if (FSi_TranslateCommand(&dir_file, FS_COMMAND_READDIR) != FS_RESULT_SUCCESS)
                         break;
                 }
             }
@@ -439,12 +439,12 @@ int FSi_GetPathCommand(FSFile* file_ptr)
 
         if (dir_id != 0) {
             do {
-                FSi_SeekDirDirect(&temp, temp.prop.dir.parent);
-                temp.arg.readdir.p_entry = &entry;
-                temp.arg.readdir.skip_string = 0;
+                FSi_SeekDirDirect(&dir_file, dir_file.prop.dir.parent);
+                dir_file.arg.readdir.p_entry = &entry;
+                dir_file.arg.readdir.skip_string = 0;
                 *(buf + count - 1) = '/';
                 count--;
-                if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) == FS_RESULT_SUCCESS) {
+                if (FSi_TranslateCommand(&dir_file, FS_COMMAND_READDIR) == FS_RESULT_SUCCESS) {
                     for (;;) {
                         if (entry.is_directory != 0 && entry.dir_id.own_id == dir_id) {
                             int n = entry.name_len;
@@ -452,11 +452,11 @@ int FSi_GetPathCommand(FSFile* file_ptr)
                             count -= n;
                             break;
                         }
-                        if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) != FS_RESULT_SUCCESS)
+                        if (FSi_TranslateCommand(&dir_file, FS_COMMAND_READDIR) != FS_RESULT_SUCCESS)
                             break;
                     }
                 }
-                dir_id = temp.prop.dir.pos.own_id;
+                dir_id = dir_file.prop.dir.pos.own_id;
             } while (dir_id != 0);
         }
         return FS_RESULT_SUCCESS;

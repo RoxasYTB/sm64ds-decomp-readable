@@ -177,10 +177,10 @@ FSFile* FSi_NextCommand(FSArchive* arc_ptr)
     if (FSi_IsArchiveRunning(arc_ptr)) {
         arc_ptr->flag &= ~FS_ARCHIVE_FLAG_RUNNING;
         if (arc_ptr->proc_flag & FS_ARCHIVE_PROC_IDLE) {
-            FSFile temp;
-            FS_InitFile(&temp);
-            temp.arc = arc_ptr;
-            (*arc_ptr->proc)(&temp, FS_COMMAND_IDLE);
+            FSFile idle_file;
+            FS_InitFile(&idle_file);
+            idle_file.arc = arc_ptr;
+            (*arc_ptr->proc)(&idle_file, FS_COMMAND_IDLE);
         }
     }
     if (FSi_IsArchiveSuspending(arc_ptr)) {
@@ -388,16 +388,16 @@ u32 FS_LoadArchiveTables(FSArchive* arc_ptr, void* mem, u32 max_size_value)
     u32 total_size = ALIGN_BYTE(arc_ptr->fat_size + arc_ptr->fnt_size + FS_TABLE_ALIGN, FS_TABLE_ALIGN);
     if (total_size <= max_size_value) {
         u8* cache = (u8*)ALIGN_BYTE(mem, FS_TABLE_ALIGN);
-        FSFile temp;
-        FS_InitFile(&temp);
-        FS_OpenFileDirect(&temp, arc_ptr, arc_ptr->fat, arc_ptr->fat + arc_ptr->fat_size, ~0);
-        FS_ReadFile(&temp, cache, arc_ptr->fat_size);
-        FS_CloseFile(&temp);
+        FSFile table_file;
+        FS_InitFile(&table_file);
+        FS_OpenFileDirect(&table_file, arc_ptr, arc_ptr->fat, arc_ptr->fat + arc_ptr->fat_size, ~0);
+        FS_ReadFile(&table_file, cache, arc_ptr->fat_size);
+        FS_CloseFile(&table_file);
         arc_ptr->fat = (u32)cache;
         cache += arc_ptr->fat_size;
-        FS_OpenFileDirect(&temp, arc_ptr, arc_ptr->fnt, arc_ptr->fnt + arc_ptr->fnt_size, ~0);
-        FS_ReadFile(&temp, cache, arc_ptr->fnt_size);
-        FS_CloseFile(&temp);
+        FS_OpenFileDirect(&table_file, arc_ptr, arc_ptr->fnt, arc_ptr->fnt + arc_ptr->fnt_size, ~0);
+        FS_ReadFile(&table_file, cache, arc_ptr->fnt_size);
+        FS_CloseFile(&table_file);
         arc_ptr->fnt = (u32)cache;
         arc_ptr->load_mem = mem;
         arc_ptr->table_func = FSi_ReadMemoryCore;

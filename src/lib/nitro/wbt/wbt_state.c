@@ -28,7 +28,7 @@ int WBTi_TryResUserData(WBTWork* work, int aid, void* buf, int size);
 int WBTi_TryResGetBlockDone(WBTWork* work, int index, void* buf, int size);
 int WBTi_TryResSync(WBTWork* work, int aid, void* buf, int size);
 int WBTi_ParsePacket(WBTWork* work, int aid, int buf, int size);
-void WBTi_NotifyCommandResponse(WBTWork* wbt_work, int wbt_result, int r2);
+void WBTi_NotifyCommandResponse(WBTWork* wbt_work, int wbt_result, int aid);
 void WBTi_NotifySystemCallback(WBTWork* work, int sel, int index, s16 a3);
 int WBTi_StorePacket(WBTPacketBitmap* pkt_bmp, int index, const void* dest);
 int WBTi_FindMissingPacket(WBTPacketBitmap* pkt_bmp);
@@ -37,25 +37,56 @@ int WBTi_IsPacketReceived(WBTPacketBitmap* p, int i);
 void WBTi_InitPacketBitmap(WBTPacketBitmap* packet, int length, unsigned int* bitmap, unsigned char* buffer);
 char* WBTi_GetPacketData(unsigned int id, int index);
 int WBTi_ChooseSendSeqNo(unsigned int key, int val);
-int WBTi_WriteResUserDataPacket(unsigned char* dest, unsigned short v, unsigned char b);
+int WBTi_WriteResUserDataPacket(unsigned char* dest, unsigned short target_bmp, unsigned char counter);
 int WBTi_WriteReqUserDataPacket(
-        unsigned char* dest, unsigned short a1, unsigned char a2, const void* a3, unsigned char a4
+        unsigned char* dest,
+        unsigned short target_bmp,
+        unsigned char counter,
+        const void* data,
+        unsigned char length
 );
-int WBTi_WriteResGetBlockDonePacket(unsigned char* dest, unsigned short b, int c, int d);
-int WBTi_WriteReqGetBlockDonePacket(unsigned char* dest, unsigned short a1, unsigned char a2, unsigned int a3);
-int WBTi_WriteResGetBlockInfoPacket(u8* dest, u16 a, u8 b, int c, int d, const void* p, int num_items);
+int WBTi_WriteResGetBlockDonePacket(
+        unsigned char* dest, unsigned short target_bmp, int counter, int block_id
+);
+int WBTi_WriteReqGetBlockDonePacket(
+        unsigned char* dest, unsigned short target_bmp, unsigned char counter, unsigned int block_id
+);
+int WBTi_WriteResGetBlockInfoPacket(
+        u8* dest, u16 target_bmp, u8 counter, int block_id, int seq_no, const void* data, int size
+);
 int WBTi_WriteReqGetBlockInfoPacket(
-        unsigned char* dest, unsigned short a1, unsigned char a2, unsigned int a3, unsigned int a4
+        unsigned char* dest,
+        unsigned short target_bmp,
+        unsigned char counter,
+        unsigned int block_id,
+        unsigned int seq_no
 );
-int WBTi_WriteResGetBlockPacket(u8* dest, u16 a, u8 b, int c, int d, const void* p, int num_items);
+int WBTi_WriteResGetBlockPacket(
+        u8* dest, u16 target_bmp, u8 counter, int block_id, int seq_no, const void* data, int size
+);
 int WBTi_WriteReqGetBlockPacket(
-        unsigned char* dest, unsigned short a1, unsigned char a2, unsigned int a3, unsigned int a4
+        unsigned char* dest,
+        unsigned short target_bmp,
+        unsigned char counter,
+        unsigned int block_id,
+        unsigned int seq_no
 );
 int WBTi_WriteResSyncPacket(
-        unsigned char* dest, unsigned short a1, unsigned char a2, short a3, int a4, int a5
+        unsigned char* dest,
+        unsigned short target_bmp,
+        unsigned char counter,
+        short num_blocks,
+        int own_packet_size,
+        int peer_packet_size
 );
-int WBTi_WriteReqSyncPacket(unsigned char* dest, unsigned short b, unsigned char c, int d, int e);
-int WBTi_WriteReqWaitPacket(void* dest, unsigned short b, char c);
+int WBTi_WriteReqSyncPacket(
+        unsigned char* dest,
+        unsigned short target_bmp,
+        unsigned char counter,
+        int own_packet_size,
+        int peer_packet_size
+);
+int WBTi_WriteReqWaitPacket(void* dest, unsigned short target_bmp, char counter);
 
 WBTBlockInfoList* WBTi_FindBlockInfo(int key);
 WBTBlockInfoList* WBTi_GetBlockInfoListHead(void);
@@ -66,196 +97,227 @@ int WBTi_GetPeerPacketSize(void);
 void WBTi_NextCommandCounter(void);
 int WBTi_GetCommandCounter(void);
 
-int WBTi_WriteReqWaitPacket(void* dest, unsigned short b, char c)
+int WBTi_WriteReqWaitPacket(void* dest, unsigned short target_bmp, char counter)
 {
-    char* p;
-    char* q;
+    char* bmp_at;
+    char* counter_at;
     unsigned char one = 1;
-    unsigned short s = b;
+    unsigned short bmp = target_bmp;
     MI_CpuCopy8(&one, dest, 1);
-    p = dest + 1;
-    MI_CpuCopy8(&s, p, sizeof(u16));
-    q = p + sizeof(u16);
-    MI_CpuCopy8(&c, q, 1);
-    return q + 1 - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    return counter_at + 1 - dest;
 }
 
-int WBTi_WriteReqSyncPacket(unsigned char* dest, unsigned short b, unsigned char c, int d, int e)
+int WBTi_WriteReqSyncPacket(
+        unsigned char* dest,
+        unsigned short target_bmp,
+        unsigned char counter,
+        int own_packet_size,
+        int peer_packet_size
+)
 {
     unsigned char tag = WBT_CMD_REQ_SYNC;
-    short val = b;
-    unsigned char *p1, *p2, *p3, *p4;
+    short bmp = target_bmp;
+    unsigned char *bmp_at, *counter_at, *own_size_at, *peer_size_at;
     MI_CpuCopy8(&tag, dest, 1);
-    p1 = dest + 1;
-    MI_CpuCopy8(&val, p1, sizeof(u16));
-    p2 = p1 + sizeof(u16);
-    MI_CpuCopy8(&c, p2, 1);
-    p3 = p2 + 1;
-    MI_CpuCopy8(&d, p3, sizeof(u16));
-    p4 = p3 + sizeof(u16);
-    MI_CpuCopy8(&e, p4, sizeof(u16));
-    return (p4 + sizeof(u16)) - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    own_size_at = counter_at + 1;
+    MI_CpuCopy8(&own_packet_size, own_size_at, sizeof(u16));
+    peer_size_at = own_size_at + sizeof(u16);
+    MI_CpuCopy8(&peer_packet_size, peer_size_at, sizeof(u16));
+    return (peer_size_at + sizeof(u16)) - dest;
 }
 
-int WBTi_WriteResSyncPacket(unsigned char* dest, unsigned short a1, unsigned char a2, short a3, int a4, int a5)
+int WBTi_WriteResSyncPacket(
+        unsigned char* dest,
+        unsigned short target_bmp,
+        unsigned char counter,
+        short num_blocks,
+        int own_packet_size,
+        int peer_packet_size
+)
 {
     unsigned char hdr = WBT_CMD_RES_SYNC;
-    unsigned short s = a1;
-    unsigned char *p1, *p2, *p3, *p4, *p5;
+    unsigned short bmp = target_bmp;
+    unsigned char *bmp_at, *counter_at, *num_blocks_at, *own_size_at, *peer_size_at;
     MI_CpuCopy8(&hdr, dest, 1);
-    p1 = dest + 1;
-    MI_CpuCopy8(&s, p1, sizeof(u16));
-    p2 = p1 + sizeof(u16);
-    MI_CpuCopy8(&a2, p2, 1);
-    p3 = p2 + 1;
-    MI_CpuCopy8(&a3, p3, sizeof(u16));
-    p4 = p3 + sizeof(u16);
-    MI_CpuCopy8(&a4, p4, sizeof(u16));
-    p5 = p4 + sizeof(u16);
-    MI_CpuCopy8(&a5, p5, sizeof(u16));
-    return (p5 + sizeof(u16)) - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    num_blocks_at = counter_at + 1;
+    MI_CpuCopy8(&num_blocks, num_blocks_at, sizeof(u16));
+    own_size_at = num_blocks_at + sizeof(u16);
+    MI_CpuCopy8(&own_packet_size, own_size_at, sizeof(u16));
+    peer_size_at = own_size_at + sizeof(u16);
+    MI_CpuCopy8(&peer_packet_size, peer_size_at, sizeof(u16));
+    return (peer_size_at + sizeof(u16)) - dest;
 }
 
 int WBTi_WriteReqGetBlockPacket(
-        unsigned char* dest, unsigned short a1, unsigned char a2, unsigned int a3, unsigned int a4
+        unsigned char* dest,
+        unsigned short target_bmp,
+        unsigned char counter,
+        unsigned int block_id,
+        unsigned int seq_no
 )
 {
     unsigned char hdr = WBT_CMD_REQ_GET_BLOCK;
-    unsigned short s = a1;
-    unsigned char *p1, *p2, *p3, *p4;
+    unsigned short bmp = target_bmp;
+    unsigned char *bmp_at, *counter_at, *block_id_at, *seq_no_at;
     MI_CpuCopy8(&hdr, dest, 1);
-    p1 = dest + 1;
-    MI_CpuCopy8(&s, p1, sizeof(u16));
-    p2 = p1 + sizeof(u16);
-    MI_CpuCopy8(&a2, p2, 1);
-    p3 = p2 + 1;
-    MI_CpuCopy8(&a3, p3, sizeof(u32));
-    p4 = p3 + sizeof(u32);
-    MI_CpuCopy8(&a4, p4, sizeof(u32));
-    return (p4 + sizeof(u32)) - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    block_id_at = counter_at + 1;
+    MI_CpuCopy8(&block_id, block_id_at, sizeof(u32));
+    seq_no_at = block_id_at + sizeof(u32);
+    MI_CpuCopy8(&seq_no, seq_no_at, sizeof(u32));
+    return (seq_no_at + sizeof(u32)) - dest;
 }
 
-int WBTi_WriteResGetBlockPacket(u8* dest, u16 a, u8 b, int c, int d, const void* p, int num_items)
+int WBTi_WriteResGetBlockPacket(
+        u8* dest, u16 target_bmp, u8 counter, int block_id, int seq_no, const void* data, int size
+)
 {
     u32 len;
     u8 kind = WBT_CMD_RES_GET_BLOCK;
-    u16 a16 = a;
-    u8 *p1, *p2, *p3, *p4, *p5;
+    u16 bmp = target_bmp;
+    u8 *bmp_at, *counter_at, *block_id_at, *seq_no_at, *data_at;
     MI_CpuCopy8(&kind, dest, 1);
-    p1 = dest + 1;
-    MI_CpuCopy8(&a16, p1, sizeof(u16));
-    p2 = p1 + sizeof(u16);
-    MI_CpuCopy8(&b, p2, 1);
-    p3 = p2 + 1;
-    MI_CpuCopy8(&c, p3, sizeof(u32));
-    p4 = p3 + sizeof(u32);
-    MI_CpuCopy8(&d, p4, sizeof(u32));
-    p5 = p4 + sizeof(u32);
-    len = num_items;
-    MI_CpuCopy8(p, p5, len);
-    return (p5 + len) - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    block_id_at = counter_at + 1;
+    MI_CpuCopy8(&block_id, block_id_at, sizeof(u32));
+    seq_no_at = block_id_at + sizeof(u32);
+    MI_CpuCopy8(&seq_no, seq_no_at, sizeof(u32));
+    data_at = seq_no_at + sizeof(u32);
+    len = size;
+    MI_CpuCopy8(data, data_at, len);
+    return (data_at + len) - dest;
 }
 
 int WBTi_WriteReqGetBlockInfoPacket(
-        unsigned char* dest, unsigned short a1, unsigned char a2, unsigned int a3, unsigned int a4
+        unsigned char* dest,
+        unsigned short target_bmp,
+        unsigned char counter,
+        unsigned int block_id,
+        unsigned int seq_no
 )
 {
     unsigned char hdr = WBT_CMD_REQ_GET_BLOCKINFO;
-    unsigned short s = a1;
-    unsigned char *p1, *p2, *p3, *p4;
+    unsigned short bmp = target_bmp;
+    unsigned char *bmp_at, *counter_at, *block_id_at, *seq_no_at;
     MI_CpuCopy8(&hdr, dest, 1);
-    p1 = dest + 1;
-    MI_CpuCopy8(&s, p1, sizeof(u16));
-    p2 = p1 + sizeof(u16);
-    MI_CpuCopy8(&a2, p2, 1);
-    p3 = p2 + 1;
-    MI_CpuCopy8(&a3, p3, sizeof(u32));
-    p4 = p3 + sizeof(u32);
-    MI_CpuCopy8(&a4, p4, sizeof(u32));
-    return (p4 + sizeof(u32)) - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    block_id_at = counter_at + 1;
+    MI_CpuCopy8(&block_id, block_id_at, sizeof(u32));
+    seq_no_at = block_id_at + sizeof(u32);
+    MI_CpuCopy8(&seq_no, seq_no_at, sizeof(u32));
+    return (seq_no_at + sizeof(u32)) - dest;
 }
 
-int WBTi_WriteResGetBlockInfoPacket(u8* dest, u16 a, u8 b, int c, int d, const void* p, int num_items)
+int WBTi_WriteResGetBlockInfoPacket(
+        u8* dest, u16 target_bmp, u8 counter, int block_id, int seq_no, const void* data, int size
+)
 {
     u32 len;
     u8 kind = WBT_CMD_RES_GET_BLOCKINFO;
-    u16 a16 = a;
-    u8 *p1, *p2, *p3, *p4, *p5;
+    u16 bmp = target_bmp;
+    u8 *bmp_at, *counter_at, *block_id_at, *seq_no_at, *data_at;
     MI_CpuCopy8(&kind, dest, 1);
-    p1 = dest + 1;
-    MI_CpuCopy8(&a16, p1, sizeof(u16));
-    p2 = p1 + sizeof(u16);
-    MI_CpuCopy8(&b, p2, 1);
-    p3 = p2 + 1;
-    MI_CpuCopy8(&c, p3, sizeof(u32));
-    p4 = p3 + sizeof(u32);
-    MI_CpuCopy8(&d, p4, sizeof(u32));
-    p5 = p4 + sizeof(u32);
-    len = num_items;
-    MI_CpuCopy8(p, p5, len);
-    return (p5 + len) - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    block_id_at = counter_at + 1;
+    MI_CpuCopy8(&block_id, block_id_at, sizeof(u32));
+    seq_no_at = block_id_at + sizeof(u32);
+    MI_CpuCopy8(&seq_no, seq_no_at, sizeof(u32));
+    data_at = seq_no_at + sizeof(u32);
+    len = size;
+    MI_CpuCopy8(data, data_at, len);
+    return (data_at + len) - dest;
 }
 
-int WBTi_WriteReqGetBlockDonePacket(unsigned char* dest, unsigned short a1, unsigned char a2, unsigned int a3)
+int WBTi_WriteReqGetBlockDonePacket(
+        unsigned char* dest, unsigned short target_bmp, unsigned char counter, unsigned int block_id
+)
 {
     unsigned char hdr = WBT_CMD_REQ_GET_BLOCK_DONE;
-    unsigned short s = a1;
-    unsigned char *p1, *p2, *p3;
+    unsigned short bmp = target_bmp;
+    unsigned char *bmp_at, *counter_at, *block_id_at;
     MI_CpuCopy8(&hdr, dest, 1);
-    p1 = dest + 1;
-    MI_CpuCopy8(&s, p1, sizeof(u16));
-    p2 = p1 + sizeof(u16);
-    MI_CpuCopy8(&a2, p2, 1);
-    p3 = p2 + 1;
-    MI_CpuCopy8(&a3, p3, sizeof(u32));
-    return (p3 + sizeof(u32)) - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    block_id_at = counter_at + 1;
+    MI_CpuCopy8(&block_id, block_id_at, sizeof(u32));
+    return (block_id_at + sizeof(u32)) - dest;
 }
 
-int WBTi_WriteResGetBlockDonePacket(unsigned char* dest, unsigned short b, int c, int d)
+int WBTi_WriteResGetBlockDonePacket(unsigned char* dest, unsigned short target_bmp, int counter, int block_id)
 {
     unsigned char tag = WBT_CMD_RES_GET_BLOCK_DONE;
-    short val = b;
-    unsigned char *c1, *c2, *c3;
+    short bmp = target_bmp;
+    unsigned char *bmp_at, *counter_at, *block_id_at;
     MI_CpuCopy8(&tag, dest, 1);
-    c1 = dest + 1;
-    MI_CpuCopy8(&val, c1, sizeof(u16));
-    c2 = c1 + sizeof(u16);
-    MI_CpuCopy8(&c, c2, 1);
-    c3 = c2 + 1;
-    MI_CpuCopy8(&d, c3, sizeof(u32));
-    return c3 + sizeof(u32) - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    block_id_at = counter_at + 1;
+    MI_CpuCopy8(&block_id, block_id_at, sizeof(u32));
+    return block_id_at + sizeof(u32) - dest;
 }
 
 int WBTi_WriteReqUserDataPacket(
-        unsigned char* dest, unsigned short a1, unsigned char a2, const void* a3, unsigned char a4
+        unsigned char* dest,
+        unsigned short target_bmp,
+        unsigned char counter,
+        const void* data,
+        unsigned char length
 )
 {
     unsigned char hdr = WBT_CMD_REQ_USER_DATA;
-    unsigned short s = a1;
-    unsigned char *p1, *p2, *p3, *p4;
+    unsigned short bmp = target_bmp;
+    unsigned char *bmp_at, *counter_at, *length_at, *data_at;
     MI_CpuCopy8(&hdr, dest, 1);
-    p1 = dest + 1;
-    MI_CpuCopy8(&s, p1, sizeof(u16));
-    p2 = p1 + sizeof(u16);
-    MI_CpuCopy8(&a2, p2, 1);
-    p3 = p2 + 1;
-    MI_CpuCopy8(&a4, p3, 1);
-    p4 = p3 + 1;
-    MI_CpuCopy8(a3, p4, WBT_SIZE_USER_DATA);
-    return (p4 + WBT_SIZE_USER_DATA) - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    length_at = counter_at + 1;
+    MI_CpuCopy8(&length, length_at, 1);
+    data_at = length_at + 1;
+    MI_CpuCopy8(data, data_at, WBT_SIZE_USER_DATA);
+    return (data_at + WBT_SIZE_USER_DATA) - dest;
 }
 
-int WBTi_WriteResUserDataPacket(unsigned char* dest, unsigned short v, unsigned char b)
+int WBTi_WriteResUserDataPacket(unsigned char* dest, unsigned short target_bmp, unsigned char counter)
 {
     unsigned char tag = WBT_CMD_RES_USER_DATA;
-    short val = v;
-    unsigned char *c1, *c2;
+    short bmp = target_bmp;
+    unsigned char *bmp_at, *counter_at;
     MI_CpuCopy8(&tag, dest, 1);
-    c1 = dest + 1;
-    MI_CpuCopy8(&val, c1, sizeof(u16));
-    c2 = c1 + sizeof(u16);
-    MI_CpuCopy8(&b, c2, 1);
-    return c2 + 1 - dest;
+    bmp_at = dest + 1;
+    MI_CpuCopy8(&bmp, bmp_at, sizeof(u16));
+    counter_at = bmp_at + sizeof(u16);
+    MI_CpuCopy8(&counter, counter_at, 1);
+    return counter_at + 1 - dest;
 }
 
 int sLastSentSeqNo = -1;
@@ -461,10 +523,10 @@ void WBTi_NotifySystemCallback(WBTWork* work, int sel, int index, s16 a3)
     }
 }
 
-void WBTi_NotifyCommandResponse(WBTWork* wbt_work, int wbt_result, int r2)
+void WBTi_NotifyCommandResponse(WBTWork* wbt_work, int wbt_result, int aid)
 {
-    WBTPeerRecord* e = &wbt_work->peer[r2];
-    unsigned short bit_mask = 1 << r2;
+    WBTPeerRecord* e = &wbt_work->peer[aid];
+    unsigned short bit_mask = 1 << aid;
 
     wbt_work->cmd.peer_bmp = bit_mask;
     if (wbt_work->cmd.my_cmd_counter != e->cmd_counter)
@@ -722,19 +784,21 @@ int WBTi_TryResSync(WBTWork* work, int aid, void* buf, int size)
 {
     WBTPeerRecord* peer;
     unsigned short bit_mask;
-    int a, b, c, r;
+    int num_blocks, own_packet_size, peer_packet_size, written;
 
-    r = 0;
+    written = 0;
     peer = &work->peer[aid];
     bit_mask = (1 << aid);
     if (peer->state == WBT_PEER_STATE_COMPLETE && peer->command == WBT_CMD_REQ_SYNC) {
-        a = WBT_NumOfRegisteredBlock();
-        b = WBTi_GetOwnPacketSize();
-        c = WBTi_GetPeerPacketSize();
-        r = WBTi_WriteResSyncPacket(buf, bit_mask, peer->cmd_counter, a, b, c);
+        num_blocks = WBT_NumOfRegisteredBlock();
+        own_packet_size = WBTi_GetOwnPacketSize();
+        peer_packet_size = WBTi_GetPeerPacketSize();
+        written = WBTi_WriteResSyncPacket(
+                buf, bit_mask, peer->cmd_counter, num_blocks, own_packet_size, peer_packet_size
+        );
         peer->state = 1;
     }
-    return r;
+    return written;
 }
 
 int WBTi_TryResGetBlockDone(WBTWork* work, int index, void* buf, int size)
@@ -768,40 +832,46 @@ int WBTi_TryResUserData(WBTWork* work, int aid, void* buf, int size)
 
 int WBTi_TryResGetBlock(WBTWork* work, int index, void* buf, int size)
 {
-    int r6 = 0;
+    int written = 0;
     WBTCommand* sys = &work->system_cmd;
     WBTPeerRecord* e = &work->peer[index];
     if (e->state == WBT_PEER_STATE_COMPLETE) {
-        u16 r7;
+        u16 target_bmp;
         if (WBT_GetOwnAid() == 0)
-            r7 = WBT_TARGET_BMP_PEERS;
+            target_bmp = WBT_TARGET_BMP_PEERS;
         else
-            r7 = 1;
+            target_bmp = 1;
         if (e->command == WBT_CMD_REQ_GET_BLOCK) {
             WBTBlockInfoList* node = WBTi_FindBlockInfo(e->block_id);
             if (node != 0) {
-                int v = WBTi_ChooseSendSeqNo(e->block_id, e->seq_no);
+                int seq_no = WBTi_ChooseSendSeqNo(e->block_id, e->seq_no);
                 if (node->block_type == WBT_BLOCK_LIST_TYPE_COMMON) {
-                    char* data = WBTi_GetPacketData(e->block_id, v);
+                    char* data = WBTi_GetPacketData(e->block_id, seq_no);
                     if (data == 0) {
-                        r6 = WBTi_WriteResGetBlockPacket(
-                                buf, r7, e->cmd_counter, e->block_id, e->seq_no, 0, 0
+                        written = WBTi_WriteResGetBlockPacket(
+                                buf, target_bmp, e->cmd_counter, e->block_id, e->seq_no, 0, 0
                         );
                     } else {
-                        r6 = WBTi_WriteResGetBlockPacket(
-                                buf, r7, e->cmd_counter, e->block_id, v, data, WBTi_GetOwnPacketSize()
+                        written = WBTi_WriteResGetBlockPacket(
+                                buf,
+                                target_bmp,
+                                e->cmd_counter,
+                                e->block_id,
+                                seq_no,
+                                data,
+                                WBTi_GetOwnPacketSize()
                         );
                     }
                 } else if (node->block_type == WBT_BLOCK_LIST_TYPE_USER) {
                     sys->u.prepare_send_data.block_id = e->block_id;
-                    sys->u.prepare_send_data.block_seq_no = v;
+                    sys->u.prepare_send_data.block_seq_no = seq_no;
                     sys->u.prepare_send_data.own_packet_size = WBTi_GetOwnPacketSize();
                     sys->u.prepare_send_data.data_ptr = 0;
                     WBTi_NotifySystemCallback(work, WBT_CMD_PREPARE_SEND_DATA, index, 0);
                     if (sys->u.prepare_send_data.data_ptr != 0) {
-                        r6 = WBTi_WriteResGetBlockPacket(
+                        written = WBTi_WriteResGetBlockPacket(
                                 buf,
-                                r7,
+                                target_bmp,
                                 e->cmd_counter,
                                 sys->u.prepare_send_data.block_id,
                                 sys->u.prepare_send_data.block_seq_no,
@@ -814,32 +884,36 @@ int WBTi_TryResGetBlock(WBTWork* work, int index, void* buf, int size)
             e->state = 1;
         }
     }
-    return r6;
+    return written;
 }
 
 int WBTi_TryResGetBlockInfo(WBTWork* work, int index, void* buf, int size)
 {
     WBTPeerRecord* e = &work->peer[index];
-    int r7 = 0;
+    int written = 0;
     if (e->state == WBT_PEER_STATE_COMPLETE) {
-        u16 r5;
+        u16 target_bmp;
         if (WBT_GetOwnAid() == 0)
-            r5 = WBT_TARGET_BMP_ALL;
+            target_bmp = WBT_TARGET_BMP_ALL;
         else
-            r5 = 1;
+            target_bmp = 1;
         if (e->command == WBT_CMD_REQ_GET_BLOCKINFO) {
-            int r8 = WBTi_ChooseSendSeqNo(e->block_id, e->seq_no);
-            char* data = WBTi_GetPacketData(e->block_id, r8);
+            int seq_no = WBTi_ChooseSendSeqNo(e->block_id, e->seq_no);
+            char* data = WBTi_GetPacketData(e->block_id, seq_no);
             if (data == 0) {
-                r7 = WBTi_WriteResGetBlockInfoPacket(buf, r5, e->cmd_counter, e->block_id, e->seq_no, 0, 0);
+                written = WBTi_WriteResGetBlockInfoPacket(
+                        buf, target_bmp, e->cmd_counter, e->block_id, e->seq_no, 0, 0
+                );
             } else {
-                int t = WBTi_GetOwnPacketSize();
-                r7 = WBTi_WriteResGetBlockInfoPacket(buf, r5, e->cmd_counter, e->block_id, r8, data, t);
+                int packet_size = WBTi_GetOwnPacketSize();
+                written = WBTi_WriteResGetBlockInfoPacket(
+                        buf, target_bmp, e->cmd_counter, e->block_id, seq_no, data, packet_size
+                );
             }
             e->state = 1;
         }
     }
-    return r7;
+    return written;
 }
 
 int WBTi_ContinueCommand(WBTWork* work, void* buf, int size)

@@ -14,9 +14,9 @@ u8 EH_NextAction(EhActionWalk* c)
     u8* ip;
     u8 op;
     int m;
-    u8* p1;
-    u8* p2;
-    u8* p3;
+    u8* after_first;
+    u8* after_second;
+    u8* after_third;
     u8* p4;
     EhActionWalk* ctx;
     void* x;
@@ -45,94 +45,95 @@ u8 EH_NextAction(EhActionWalk* c)
 
     switch (op & EH_ACTION_OP_MASK) {
         case EH_ACTION_DESTROY_LOCAL:
-            p1 = read_sleb128(ip + 1, &buf[0]);
-            c->iterator.m_action = p1 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[0]);
+            c->iterator.m_action = after_first + sizeof(void*);
             break;
         case EH_ACTION_DESTROY_LOCAL_COND:
-            p1 = read_sleb128(ip + 1, &buf[1]);
-            p2 = read_sleb128(p1, &buf[2]);
-            c->iterator.m_action = p2 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[1]);
+            after_second = read_sleb128(after_first, &buf[2]);
+            c->iterator.m_action = after_second + sizeof(void*);
             break;
         case EH_ACTION_DESTROY_LOCAL_POINTER:
-            p1 = read_sleb128(ip + 1, &buf[3]);
-            c->iterator.m_action = p1 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[3]);
+            c->iterator.m_action = after_first + sizeof(void*);
             break;
         case EH_ACTION_DESTROY_LOCAL_ARRAY:
-            p1 = read_sleb128(ip + 1, &buf[4]);
-            p2 = ReadUnsignedVarInt(p1, &buf[5]);
-            p3 = ReadUnsignedVarInt(p2, &buf[6]);
-            c->iterator.m_action = p3 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[4]);
+            after_second = ReadUnsignedVarInt(after_first, &buf[5]);
+            after_third = ReadUnsignedVarInt(after_second, &buf[6]);
+            c->iterator.m_action = after_third + sizeof(void*);
             break;
         case EH_ACTION_DESTROY_BASE:
-            p1 = read_sleb128(ip + 1, &buf[7]);
-            p2 = read_sleb128(p1, &buf[8]);
-            c->iterator.m_action = p2 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[7]);
+            after_second = read_sleb128(after_first, &buf[8]);
+            c->iterator.m_action = after_second + sizeof(void*);
             break;
         case EH_ACTION_DESTROY_MEMBER:
-            p1 = read_sleb128(ip + 1, &buf[9]);
-            p2 = read_sleb128(p1, &buf[10]);
-            c->iterator.m_action = p2 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[9]);
+            after_second = read_sleb128(after_first, &buf[10]);
+            c->iterator.m_action = after_second + sizeof(void*);
             break;
         case EH_ACTION_DESTROY_MEMBER_COND:
-            p1 = read_sleb128(ip + 1, &buf[11]);
-            p2 = read_sleb128(p1, &buf[12]);
-            p3 = read_sleb128(p2, &buf[13]);
-            c->iterator.m_action = p3 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[11]);
+            after_second = read_sleb128(after_first, &buf[12]);
+            after_third = read_sleb128(after_second, &buf[13]);
+            c->iterator.m_action = after_third + sizeof(void*);
             break;
         case EH_ACTION_DESTROY_MEMBER_ARRAY:
-            p1 = read_sleb128(ip + 1, &buf[14]);
-            p2 = read_sleb128(p1, &buf[15]);
-            p3 = ReadUnsignedVarInt(p2, &buf[16]);
-            p4 = ReadUnsignedVarInt(p3, &buf[17]);
+            after_first = read_sleb128(ip + 1, &buf[14]);
+            after_second = read_sleb128(after_first, &buf[15]);
+            after_third = ReadUnsignedVarInt(after_second, &buf[16]);
+            p4 = ReadUnsignedVarInt(after_third, &buf[17]);
             c->iterator.m_action = p4 + sizeof(void*);
             break;
         case EH_ACTION_DELETE_POINTER:
-            p1 = read_sleb128(ip + 1, &buf[18]);
-            c->iterator.m_action = p1 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[18]);
+            c->iterator.m_action = after_first + sizeof(void*);
             break;
         case EH_ACTION_DELETE_POINTER_COND:
-            p1 = read_sleb128(ip + 1, &buf[19]);
-            p2 = read_sleb128(p1, &buf[20]);
-            c->iterator.m_action = p2 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[19]);
+            after_second = read_sleb128(after_first, &buf[20]);
+            c->iterator.m_action = after_second + sizeof(void*);
             break;
         case EH_ACTION_CATCH_BLOCK:
-            p1 = ReadUnsignedVarInt(ip + 5, &buf[21]);
-            p2 = read_sleb128(p1, &buf[22]);
-            c->iterator.m_action = p2;
+            after_first = ReadUnsignedVarInt(ip + 5, &buf[21]);
+            after_second = read_sleb128(after_first, &buf[22]);
+            c->iterator.m_action = after_second;
             break;
         case EH_ACTION_ACTIVE_CATCH_BLOCK:
-            p1 = read_sleb128(ip + 1, &buf[23]);
-            c->iterator.m_action = p1;
+            after_first = read_sleb128(ip + 1, &buf[23]);
+            c->iterator.m_action = after_first;
             break;
         case EH_ACTION_SPECIFICATION:
-            p1 = ReadUnsignedVarInt(ip + 1, &buf[24]);
-            p2 = ReadUnsignedVarInt(p1, &buf[25]);
-            p3 = read_sleb128(p2, &buf[26]);
-            c->iterator.m_action = p3 + (buf[24] * 4);
+            after_first = ReadUnsignedVarInt(ip + 1, &buf[24]);
+            after_second = ReadUnsignedVarInt(after_first, &buf[25]);
+            after_third = read_sleb128(after_second, &buf[26]);
+            c->iterator.m_action = after_third + (buf[24] * 4);
             break;
         case EH_ACTION_CATCH_BLOCK_32:
-            p1 = read_sleb128(ip + 1, &buf[27]);
-            p2 = read_sleb128(p1, &buf[28]);
-            buf[30] = ((p2[0] | (p2[1] << 8)) | (p2[2] << 16)) | (p2[3] << 24);
-            p3 = read_sleb128(p2 + 4, &buf[29]);
-            c->iterator.m_action = p3 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[27]);
+            after_second = read_sleb128(after_first, &buf[28]);
+            buf[30] = ((after_second[0] | (after_second[1] << 8)) | (after_second[2] << 16))
+                    | (after_second[3] << 24);
+            after_third = read_sleb128(after_second + 4, &buf[29]);
+            c->iterator.m_action = after_third + sizeof(void*);
             break;
         case 17:
-            p1 = read_sleb128(ip + 1, &buf[31]);
-            p2 = read_sleb128(p1, &buf[33]);
-            p3 = read_sleb128(p2 + 1, &buf[32]);
-            p4 = read_sleb128(p3, &buf[34]);
+            after_first = read_sleb128(ip + 1, &buf[31]);
+            after_second = read_sleb128(after_first, &buf[33]);
+            after_third = read_sleb128(after_second + 1, &buf[32]);
+            p4 = read_sleb128(after_third, &buf[34]);
             c->iterator.m_action = p4 + sizeof(void*);
             break;
         case 18:
-            p1 = read_sleb128(ip + 1, &buf[35]);
-            p2 = read_sleb128(p1 + 1, &buf[36]);
-            p3 = ReadUnsignedVarInt(p2, &buf[37]);
-            c->iterator.m_action = p3 + sizeof(void*);
+            after_first = read_sleb128(ip + 1, &buf[35]);
+            after_second = read_sleb128(after_first + 1, &buf[36]);
+            after_third = ReadUnsignedVarInt(after_second, &buf[37]);
+            c->iterator.m_action = after_third + sizeof(void*);
             break;
         case 19:
-            p1 = read_sleb128(ip + 1, &buf[38]);
-            c->iterator.m_action = p1;
+            after_first = read_sleb128(ip + 1, &buf[38]);
+            c->iterator.m_action = after_first;
             break;
         case 0:
         case 1:

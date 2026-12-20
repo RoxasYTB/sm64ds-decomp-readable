@@ -95,7 +95,7 @@ void sha1_process_block(Sha1Context* context)
 {
     T4 K;
     int t;
-    unsigned int temp;
+    unsigned int next_a;
     unsigned int W[SHA1_NUM_ROUNDS];
     unsigned int A, B, C, D, E;
     unsigned int save[2];
@@ -128,39 +128,39 @@ void sha1_process_block(Sha1Context* context)
     E = context->Intermediate_Hash[4];
 
     for (t = 0; t < SHA1_ROUNDS_PER_K; t++) {
-        temp = sha1_circular_shift(5, A) + ((B & C) | ((~B) & D)) + E + W[t] + K.w[0];
+        next_a = sha1_circular_shift(5, A) + ((B & C) | ((~B) & D)) + E + W[t] + K.w[0];
         E = D;
         D = C;
         C = sha1_circular_shift(30, B);
         B = A;
-        A = temp;
+        A = next_a;
     }
 
     for (t = SHA1_ROUNDS_PER_K; t < 2 * SHA1_ROUNDS_PER_K; t++) {
-        temp = sha1_circular_shift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[1];
+        next_a = sha1_circular_shift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[1];
         E = D;
         D = C;
         C = sha1_circular_shift(30, B);
         B = A;
-        A = temp;
+        A = next_a;
     }
 
     for (t = 2 * SHA1_ROUNDS_PER_K; t < 3 * SHA1_ROUNDS_PER_K; t++) {
-        temp = sha1_circular_shift(5, A) + ((B & C) | (B & D) | (C & D)) + E + W[t] + K.w[2];
+        next_a = sha1_circular_shift(5, A) + ((B & C) | (B & D) | (C & D)) + E + W[t] + K.w[2];
         E = D;
         D = C;
         C = sha1_circular_shift(30, B);
         B = A;
-        A = temp;
+        A = next_a;
     }
 
     for (t = 3 * SHA1_ROUNDS_PER_K; t < SHA1_NUM_ROUNDS; t++) {
-        temp = sha1_circular_shift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[3];
+        next_a = sha1_circular_shift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[3];
         E = D;
         D = C;
         C = sha1_circular_shift(30, B);
         B = A;
-        A = temp;
+        A = next_a;
     }
 
     context->Intermediate_Hash[0] += A;

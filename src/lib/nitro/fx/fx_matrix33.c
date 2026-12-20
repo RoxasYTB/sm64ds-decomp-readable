@@ -11,43 +11,43 @@ typedef struct {
 
 void MTX_Concat33(const int* mat_a, const int* mat_b, int* dest)
 {
-    int temp[MTX33_ELEMS];
-    int a0, a1, a_2;
-    int b0, b1, b2;
+    int product[MTX33_ELEMS];
+    int row_x, row_y, row_z;
+    int col_x, col_y, col_z;
     int* d = dest;
 
     if (dest == mat_b)
-        d = temp;
+        d = product;
 
-    a0 = mat_a[0];
-    a1 = mat_a[1];
-    a_2 = mat_a[2];
-    d[0] = (((s64)a0 * mat_b[0] + (s64)a1 * mat_b[3] + (s64)a_2 * mat_b[6]) >> 12);
-    d[1] = (((s64)a0 * mat_b[1] + (s64)a1 * mat_b[4] + (s64)a_2 * mat_b[7]) >> 12);
-    b0 = mat_b[2];
-    b1 = mat_b[5];
-    b2 = mat_b[8];
-    d[2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
+    row_x = mat_a[0];
+    row_y = mat_a[1];
+    row_z = mat_a[2];
+    d[0] = (((s64)row_x * mat_b[0] + (s64)row_y * mat_b[3] + (s64)row_z * mat_b[6]) >> 12);
+    d[1] = (((s64)row_x * mat_b[1] + (s64)row_y * mat_b[4] + (s64)row_z * mat_b[7]) >> 12);
+    col_x = mat_b[2];
+    col_y = mat_b[5];
+    col_z = mat_b[8];
+    d[2] = (((s64)row_x * col_x + (s64)row_y * col_y + (s64)row_z * col_z) >> 12);
 
-    a0 = mat_a[3];
-    a1 = mat_a[4];
-    a_2 = mat_a[5];
-    d[5] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
-    d[4] = (((s64)a0 * mat_b[1] + (s64)a1 * mat_b[4] + (s64)a_2 * mat_b[7]) >> 12);
-    b0 = mat_b[0];
-    b1 = mat_b[3];
-    b2 = mat_b[6];
-    d[3] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
+    row_x = mat_a[3];
+    row_y = mat_a[4];
+    row_z = mat_a[5];
+    d[5] = (((s64)row_x * col_x + (s64)row_y * col_y + (s64)row_z * col_z) >> 12);
+    d[4] = (((s64)row_x * mat_b[1] + (s64)row_y * mat_b[4] + (s64)row_z * mat_b[7]) >> 12);
+    col_x = mat_b[0];
+    col_y = mat_b[3];
+    col_z = mat_b[6];
+    d[3] = (((s64)row_x * col_x + (s64)row_y * col_y + (s64)row_z * col_z) >> 12);
 
-    a0 = mat_a[6];
-    a1 = mat_a[7];
-    a_2 = mat_a[8];
-    d[6] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
-    d[7] = (((s64)a0 * mat_b[1] + (s64)a1 * mat_b[4] + (s64)a_2 * mat_b[7]) >> 12);
-    d[8] = (((s64)a0 * mat_b[2] + (s64)a1 * mat_b[5] + (s64)a_2 * mat_b[8]) >> 12);
+    row_x = mat_a[6];
+    row_y = mat_a[7];
+    row_z = mat_a[8];
+    d[6] = (((s64)row_x * col_x + (s64)row_y * col_y + (s64)row_z * col_z) >> 12);
+    d[7] = (((s64)row_x * mat_b[1] + (s64)row_y * mat_b[4] + (s64)row_z * mat_b[7]) >> 12);
+    d[8] = (((s64)row_x * mat_b[2] + (s64)row_y * mat_b[5] + (s64)row_z * mat_b[8]) >> 12);
 
-    if (d == temp) {
-        *(mat9*)dest = *(mat9*)temp;
+    if (d == product) {
+        *(mat9*)dest = *(mat9*)product;
     }
 }
 

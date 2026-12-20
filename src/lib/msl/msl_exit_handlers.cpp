@@ -113,7 +113,7 @@ typedef union IntOrFloat {
         int x, y;
     } w;
 } IntOrFloat;
-void SoftFp_DispatchTrap(int a0, IntOrFloat p1, IntOrFloat p2, unsigned int flags);
+void SoftFp_DispatchTrap(int op_code, IntOrFloat lhs, IntOrFloat rhs, unsigned int flags);
 
 #pragma push
 #pragma defer_codegen off
@@ -179,7 +179,7 @@ float SoftFp_TrapFloatUnary(float a, int op)
 extern unsigned int __ieee_status(unsigned int mask, unsigned int flags);
 extern int raise(int significand);
 
-typedef void (*DispatchFn)(int a0, IntOrFloat p1, IntOrFloat p2, unsigned int flags);
+typedef void (*DispatchFn)(int op_code, IntOrFloat lhs, IntOrFloat rhs, unsigned int flags);
 
 typedef struct FpHandlerTable {
     unsigned int head;
@@ -187,7 +187,7 @@ typedef struct FpHandlerTable {
 } FpHandlerTable;
 extern void* SoftFp_GetHandlerTable(void);
 
-void SoftFp_DispatchTrap(int a0, IntOrFloat p1, IntOrFloat p2, unsigned int flags)
+void SoftFp_DispatchTrap(int op_code, IntOrFloat lhs, IntOrFloat rhs, unsigned int flags)
 {
     FpHandlerTable* table = (FpHandlerTable*)SoftFp_GetHandlerTable();
     DispatchFn fn;
@@ -223,7 +223,7 @@ void SoftFp_DispatchTrap(int a0, IntOrFloat p1, IntOrFloat p2, unsigned int flag
     if (fn == 0) {
         raise(SIGFPE);
     }
-    fn(a0, p1, p2, flags);
+    fn(op_code, lhs, rhs, flags);
 }
 #pragma pop
 

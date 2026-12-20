@@ -435,11 +435,11 @@ int OS_VSNPrintf(char* buffer, int bufsz, const char* fmt, int* arg_list)
                             }
                             string_fill_char(&str, zch, zeros);
                             if (cnt_value > 0) {
-                                char* p2 = numbuf + cnt_value;
+                                char* digit_end = numbuf + cnt_value;
                                 do {
-                                    s8 dch2 = *--p2;
+                                    s8 digit = *--digit_end;
                                     cnt_value--;
-                                    string_put_char(&str, dch2);
+                                    string_put_char(&str, digit);
                                 } while (cnt_value > 0);
                             }
                             if (lj)

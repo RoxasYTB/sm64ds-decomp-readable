@@ -413,18 +413,18 @@ void ModelParts::set_emission(unsigned int color)
 
 void ModelParts::set_material_tex_coord_gen(unsigned int value, int index)
 {
-    struct ElementData {
+    struct MaterialFlagsView {
         char pad[MAT_FLAGS_OFFSET];
         unsigned int flags;
         char pad2[MAT_RECORD_SIZE - MAT_FLAGS_OFFSET - sizeof(unsigned int)];
     };
-    struct Obj {
-        void* pad0;
-        struct ElementData* arr;
+    struct MaterialListView {
+        void* model_file;
+        struct MaterialFlagsView* materials;
     };
-    struct Obj* obj = (struct Obj*)this;
-    struct ElementData* e = &obj->arr[index];
-    unsigned int* flags = &e->flags;
+    struct MaterialListView* view = (struct MaterialListView*)this;
+    struct MaterialFlagsView* material = &view->materials[index];
+    unsigned int* flags = &material->flags;
     *flags &= ~MAT_TEXGEN_MASK;
     *flags |= value << MAT_TEXGEN_SHIFT;
 }

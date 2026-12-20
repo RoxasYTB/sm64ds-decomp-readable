@@ -12,7 +12,7 @@ void EH_FindActionTable(int pc, EhActionIterator* info)
     int gap, length, action_offset;
     unsigned int end;
     unsigned int acc;
-    unsigned int tmp;
+    unsigned int range_start;
 
     info->mActionTable = 0;
     info->m_action = 0;
@@ -35,10 +35,10 @@ void EH_FindActionTable(int pc, EhActionIterator* info)
             return;
         p = ReadUnsignedVarInt(p, &length);
         p = ReadUnsignedVarInt(p, &action_offset);
-        tmp = acc + (unsigned int)gap;
-        if (end < tmp)
+        range_start = acc + (unsigned int)gap;
+        if (end < range_start)
             return;
-        acc = tmp + (unsigned int)length;
+        acc = range_start + (unsigned int)length;
     } while (end > acc);
     info->m_action = info->mActionTable + action_offset;
 }

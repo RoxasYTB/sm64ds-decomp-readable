@@ -658,7 +658,7 @@ void g_oam::render_sub(OamEntry* data, s32 x, s32 y, s32 palette, s32 priority)
     g_oam::render(1, data, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-u32 g_oam::enable_sub_oam(OamTmp* tmp)
+u32 g_oam::enable_sub_oam(OamUnusedArg* unused_arg)
 {
     g_oam_main_screen_only[0] = (long)0;
 }

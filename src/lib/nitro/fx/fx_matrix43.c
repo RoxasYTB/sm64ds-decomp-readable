@@ -76,57 +76,69 @@ typedef long long s64;
 
 void MTX_Concat43(const Mat4x3* mat_a, const Mat4x3* mat_b, Mat4x3* dst)
 {
-    Mat4x3 tmp;
-    int a0, a1, a2;
-    int b0, b1, b2;
+    Mat4x3 product;
+    int row_x, row_y, row_z;
+    int col_x, col_y, col_z;
     Mat4x3* dst_mat = dst;
 
     if (dst == mat_b)
-        dst_mat = &tmp;
+        dst_mat = &product;
 
-    a0 = mat_a->r.m[0][0];
-    a1 = mat_a->r.m[0][1];
-    a2 = mat_a->r.m[0][2];
-    dst_mat->r.m[0][0] = (((s64)a0 * mat_b->r.m[0][0] + (s64)a1 * mat_b->r.m[1][0] + (s64)a2 * mat_b->r.m[2][0]) >> 12);
-    dst_mat->r.m[0][1] = (((s64)a0 * mat_b->r.m[0][1] + (s64)a1 * mat_b->r.m[1][1] + (s64)a2 * mat_b->r.m[2][1]) >> 12);
-    b0 = mat_b->r.m[0][2];
-    b1 = mat_b->r.m[1][2];
-    b2 = mat_b->r.m[2][2];
-    dst_mat->r.m[0][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    row_x = mat_a->r.m[0][0];
+    row_y = mat_a->r.m[0][1];
+    row_z = mat_a->r.m[0][2];
+    dst_mat->r.m[0][0]
+            = (((s64)row_x * mat_b->r.m[0][0] + (s64)row_y * mat_b->r.m[1][0] + (s64)row_z * mat_b->r.m[2][0])
+               >> 12);
+    dst_mat->r.m[0][1]
+            = (((s64)row_x * mat_b->r.m[0][1] + (s64)row_y * mat_b->r.m[1][1] + (s64)row_z * mat_b->r.m[2][1])
+               >> 12);
+    col_x = mat_b->r.m[0][2];
+    col_y = mat_b->r.m[1][2];
+    col_z = mat_b->r.m[2][2];
+    dst_mat->r.m[0][2] = (((s64)row_x * col_x + (s64)row_y * col_y + (s64)row_z * col_z) >> 12);
 
-    a0 = mat_a->r.m[1][0];
-    a1 = mat_a->r.m[1][1];
-    a2 = mat_a->r.m[1][2];
-    dst_mat->r.m[1][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    dst_mat->r.m[1][1] = (((s64)a0 * mat_b->r.m[0][1] + (s64)a1 * mat_b->r.m[1][1] + (s64)a2 * mat_b->r.m[2][1]) >> 12);
-    b0 = mat_b->r.m[0][0];
-    b1 = mat_b->r.m[1][0];
-    b2 = mat_b->r.m[2][0];
-    dst_mat->r.m[1][0] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    row_x = mat_a->r.m[1][0];
+    row_y = mat_a->r.m[1][1];
+    row_z = mat_a->r.m[1][2];
+    dst_mat->r.m[1][2] = (((s64)row_x * col_x + (s64)row_y * col_y + (s64)row_z * col_z) >> 12);
+    dst_mat->r.m[1][1]
+            = (((s64)row_x * mat_b->r.m[0][1] + (s64)row_y * mat_b->r.m[1][1] + (s64)row_z * mat_b->r.m[2][1])
+               >> 12);
+    col_x = mat_b->r.m[0][0];
+    col_y = mat_b->r.m[1][0];
+    col_z = mat_b->r.m[2][0];
+    dst_mat->r.m[1][0] = (((s64)row_x * col_x + (s64)row_y * col_y + (s64)row_z * col_z) >> 12);
 
-    a0 = mat_a->r.m[2][0];
-    a1 = mat_a->r.m[2][1];
-    a2 = mat_a->r.m[2][2];
-    dst_mat->r.m[2][0] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    dst_mat->r.m[2][1] = (((s64)a0 * mat_b->r.m[0][1] + (s64)a1 * mat_b->r.m[1][1] + (s64)a2 * mat_b->r.m[2][1]) >> 12);
-    b0 = mat_b->r.m[0][2];
-    b1 = mat_b->r.m[1][2];
-    b2 = mat_b->r.m[2][2];
-    dst_mat->r.m[2][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    row_x = mat_a->r.m[2][0];
+    row_y = mat_a->r.m[2][1];
+    row_z = mat_a->r.m[2][2];
+    dst_mat->r.m[2][0] = (((s64)row_x * col_x + (s64)row_y * col_y + (s64)row_z * col_z) >> 12);
+    dst_mat->r.m[2][1]
+            = (((s64)row_x * mat_b->r.m[0][1] + (s64)row_y * mat_b->r.m[1][1] + (s64)row_z * mat_b->r.m[2][1])
+               >> 12);
+    col_x = mat_b->r.m[0][2];
+    col_y = mat_b->r.m[1][2];
+    col_z = mat_b->r.m[2][2];
+    dst_mat->r.m[2][2] = (((s64)row_x * col_x + (s64)row_y * col_y + (s64)row_z * col_z) >> 12);
 
-    a0 = mat_a->t.x;
-    a1 = mat_a->t.y;
-    a2 = mat_a->t.z;
-    dst_mat->t.z = ((s64)mat_b->t.z + (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12));
+    row_x = mat_a->t.x;
+    row_y = mat_a->t.y;
+    row_z = mat_a->t.z;
+    dst_mat->t.z = ((s64)mat_b->t.z + (((s64)row_x * col_x + (s64)row_y * col_y + (s64)row_z * col_z) >> 12));
     dst_mat->t.y
             = ((s64)mat_b->t.y
-               + (((s64)a0 * mat_b->r.m[0][1] + (s64)a1 * mat_b->r.m[1][1] + (s64)a2 * mat_b->r.m[2][1]) >> 12));
+               + (((s64)row_x * mat_b->r.m[0][1] + (s64)row_y * mat_b->r.m[1][1]
+                   + (s64)row_z * mat_b->r.m[2][1])
+                  >> 12));
     dst_mat->t.x
             = ((s64)mat_b->t.x
-               + (((s64)a0 * mat_b->r.m[0][0] + (s64)a1 * mat_b->r.m[1][0] + (s64)a2 * mat_b->r.m[2][0]) >> 12));
+               + (((s64)row_x * mat_b->r.m[0][0] + (s64)row_y * mat_b->r.m[1][0]
+                   + (s64)row_z * mat_b->r.m[2][0])
+                  >> 12));
 
-    if (dst_mat == &tmp) {
-        *dst = tmp;
+    if (dst_mat == &product) {
+        *dst = product;
     }
 }
 

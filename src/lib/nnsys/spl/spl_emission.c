@@ -261,7 +261,7 @@ void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList
     SplElement* cursor;
     SplChildDef* def;
     int i;
-    int eA, e_b, e_c, d1c;
+    int zero_speed, zero_angle, zero_age, unit_scale;
     u32 rng_a, rng_c;
 
     def = sys->m_definition->child;
@@ -269,10 +269,10 @@ void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList
     if (i >= def->count)
         return;
 
-    eA = 0;
-    e_b = 0;
-    e_c = 0;
-    d1c = FX32_ONE;
+    zero_speed = 0;
+    zero_angle = 0;
+    zero_age = 0;
+    unit_scale = FX32_ONE;
     rng_a = SPL_RAND_MUL;
     rng_c = SPL_RAND_ADD;
 
@@ -309,7 +309,7 @@ void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList
             cursor->scale = (m * (def->scaleRatio + 1)) >> 6;
         }
 
-        cursor->anim_scale = d1c;
+        cursor->anim_scale = unit_scale;
 
         if (def->flags.useChildColor)
             cursor->color = def->color;
@@ -326,12 +326,12 @@ void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList
             int mode = def->flags.rotationType;
             switch (mode) {
                 case 0:
-                    cursor->angle = e_b;
-                    cursor->angular_speed = e_b;
+                    cursor->angle = zero_angle;
+                    cursor->angular_speed = zero_angle;
                     break;
                 case 1:
                     cursor->angle = self->angle;
-                    cursor->angular_speed = eA;
+                    cursor->angular_speed = zero_speed;
                     break;
                 case SPL_ROT_INHERIT_ALL:
                     cursor->angle = self->angle;
@@ -341,7 +341,7 @@ void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList
         }
 
         cursor->lifetime = def->lifetime;
-        cursor->age = e_c;
+        cursor->age = zero_age;
         cursor->texture = def->texture;
         cursor->loopTimeFactor = SPL_FACTOR_ONE / (int)((u32)self->lifetime >> 1);
         cursor->lifeRateFactor = SPL_FACTOR_ONE / self->lifetime;

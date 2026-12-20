@@ -23,11 +23,11 @@ struct H2 {
     u16 a, b;
 };
 
-void spl_emitter_init(SplSystem* origin_ptr, void* p18, struct FxVec3* src3)
+void spl_emitter_init(SplSystem* origin_ptr, void* definition, struct FxVec3* position_ptr)
 {
-    origin_ptr->m_definition = p18;
+    origin_ptr->m_definition = definition;
     origin_ptr->callback_flags = 0;
-    origin_ptr->position = *src3;
+    origin_ptr->position = *position_ptr;
     origin_ptr->velocity.z = 0;
     origin_ptr->velocity.y = origin_ptr->velocity.z;
     origin_ptr->velocity.x = origin_ptr->velocity.y;
@@ -52,8 +52,8 @@ void spl_emitter_init(SplSystem* origin_ptr, void* p18, struct FxVec3* src3)
     origin_ptr->particles2.count = 0;
     origin_ptr->particles.count = origin_ptr->particles2.count;
     origin_ptr->callback = 0;
-    origin_ptr->m6c = 0;
-    origin_ptr->m70 = 0;
+    origin_ptr->spare_a = 0;
+    origin_ptr->spare_b = 0;
 }
 
 typedef void (*Cb1)(void*, void*, int);
@@ -311,11 +311,12 @@ void spl_emitter_update(void* manager, void* self)
 
             if (emit_children != 0) {
                 u16 life = node->age;
-                s32 a = node->lifetime << 12;
-                s32 b = (cfg->emission_delay + 1) << 12;
-                s32 r1 = FX_MUL(a, b);
-                s32 r0 = (life << 12) - (r1 >> 8);
-                if (life != 0 && r0 >= 0 && ((r0 >> 12) % cfg->emission_interval) == 0) {
+                s32 lifetime_fx = node->lifetime << 12;
+                s32 delay_fx = (cfg->emission_delay + 1) << 12;
+                s32 delay_age = FX_MUL(lifetime_fx, delay_fx);
+                s32 age_after_delay = (life << 12) - (delay_age >> 8);
+                if (life != 0 && age_after_delay >= 0
+                    && ((age_after_delay >> 12) % cfg->emission_interval) == 0) {
                     spl_emitter_emit_children((SplElement*)node, self, (SplList*)&mgr->freeParticles);
                 }
             }

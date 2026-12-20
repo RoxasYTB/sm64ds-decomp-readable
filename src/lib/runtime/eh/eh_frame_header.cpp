@@ -15,22 +15,22 @@ void EhThrowContext::ReadFrameHeader(EhActionIterator* it)
 {
     u8* data = it->mActionTable;
     unsigned int flags = data[0];
-    int f40 = flags & EH_FRAME_HAS_FP;
-    int f80;
+    int has_fp = flags & EH_FRAME_HAS_FP;
+    int fp_is_r7;
     u8* p;
-    m_frame.mHasFP = (f40 != 0);
+    m_frame.mHasFP = (has_fp != 0);
     m_frame.mArgsPushed = ((flags & EH_FRAME_ARGS_PUSHED) != 0);
-    f80 = flags & EH_FRAME_FP_IS_R7;
-    m_frame.mFPIsR7 = (f80 != 0);
+    fp_is_r7 = flags & EH_FRAME_FP_IS_R7;
+    m_frame.mFPIsR7 = (fp_is_r7 != 0);
     m_frame.mSavedRegMask = data[1] << 4;
     p = data + EH_FRAME_HEADER_LEN;
     m_frame.mSavedRegMask |= EH_FRAME_SAVED_LR;
     p = ReadUnsignedVarInt(p, &m_frame.mFrameSize);
-    if (f40) {
+    if (has_fp) {
         p = ReadUnsignedVarInt(p, &m_frame.mFPInfo);
     }
-    if (f40) {
-        if (f80) {
+    if (has_fp) {
+        if (fp_is_r7) {
             m_fp = (char*)m_frame.m_gpr[EH_FP_REG_R7];
         } else {
             m_fp = (char*)m_frame.m_gpr[EH_FP_REG_R11];

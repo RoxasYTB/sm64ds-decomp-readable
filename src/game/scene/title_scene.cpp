@@ -38,7 +38,7 @@
 #define TITLE_CURSOR_X            8
 #define TITLE_REPEAT_FRAMES       2
 
-struct OamTmp {
+struct OamUnusedArg {
     int x;
 };
 
@@ -285,8 +285,8 @@ s32 dScTitle_c::behavior()
 
 s32 dScTitle_c::render()
 {
-    OamTmp tmp;
-    g_oam::enable_sub_oam(&tmp);
+    OamUnusedArg unused_arg;
+    g_oam::enable_sub_oam(&unused_arg);
     {
         int idx = g_oam::obj_count_main;
         unsigned int v = ((g_title_cursor - g_title_list_top + TITLE_CURSOR_FIRST_ROW) << 3) & 0xff;

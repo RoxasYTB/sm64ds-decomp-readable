@@ -19,13 +19,13 @@ struct ExCatchBlock {
     int mCatchInfoRef;
 };
 
-u8* EhThrowContext::FindHandler(struct EhActionCursor* src, int* flag)
+u8* EhThrowContext::FindHandler(struct EhActionCursor* src, int* pointer_adjust)
 {
     struct EhActionWalk buf;
     int state;
 
     buf.iterator = src->iterator;
-    buf.unknown_14 = src->unknown_14;
+    buf.saved_word = src->saved_word;
     buf.m_throw = *this;
 
     state = buf.CurrentAction();
@@ -38,7 +38,9 @@ u8* EhThrowContext::FindHandler(struct EhActionCursor* src, int* flag)
                 catch_block.m_catch_type = cur[1] | (cur[2] << 8) | (cur[3] << 16) | (cur[4] << 24);
                 u8* p = ReadUnsignedVarInt(cur + 5, &catch_block.mPCOffset);
                 p = read_sleb128(p, &catch_block.mCatchInfoRef);
-                if (!__throw_catch_compare((u8*)this->mThrowType, (u8*)catch_block.m_catch_type, flag)) {
+                if (!__throw_catch_compare(
+                            (u8*)this->mThrowType, (u8*)catch_block.m_catch_type, pointer_adjust
+                    )) {
                     continue;
                 }
                 break;

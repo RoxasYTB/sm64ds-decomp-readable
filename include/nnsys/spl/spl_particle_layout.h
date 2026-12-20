@@ -127,8 +127,8 @@ typedef struct SplSystem {
     ShortVec3 basisU;
     ShortVec3 basisV;
     void* callback;
-    int m6c;
-    int m70;
+    int spare_a;
+    int spare_b;
     SplPolygonIds polygon_ids;
 } SplSystem;
 

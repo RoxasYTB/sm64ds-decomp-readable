@@ -112,6 +112,13 @@ local	src/engine/animation/transform_weighted_add.cpp	s8	scaled_22	-
 local	src/engine/animation/transform_weighted_add.cpp	sum9	scaled_tx	-
 local	src/engine/animation/transform_weighted_add.cpp	s10	scaled_ty	-
 local	src/engine/animation/transform_weighted_add.cpp	s11	scaled_tz	-
+local	src/audio/sound_system.cpp	T	CaptureStream	-
+local	src/audio/sound_system.cpp	Q	CaptureMessage	-
+local	src/audio/sound_system.cpp	C	SoundStream	-
+local	src/audio/sound_system.cpp	E	StreamChannelInfo	-
+local	src/audio/sound_system.cpp	Elem	SeqArcEntry	-
+local	src/audio/sound_system.cpp	ElemTable	SeqArcFile	-
+local	src/audio/sound_system.cpp	P5	SeqFile	-
 local	src/engine/link/wireless_session.cpp	unk_0	kind	struct:raw_msg
 local	src/engine/link/wireless_session.cpp	unk_4	packet_size_high	struct:raw_msg
 local	src/engine/link/wireless_session.cpp	unk_8	length	struct:raw_msg
@@ -161,6 +168,490 @@ local	src/engine/link/wireless_session.cpp	data0	rom_offset	lines:480-500
 local	src/engine/link/wireless_session.cpp	p9d	accepted	lines:2870-2890
 local	src/engine/link/wireless_session.cpp	pbe	mac_address	lines:2870-2890
 local	src/engine/link/wireless_session.cpp	param0	channel	lines:185-195
+local	src/lib/nitro/wbt/wbt_state.c	b	target_bmp	fn:int WBTi_WriteReqWaitPacket(
+local	src/lib/nitro/wbt/wbt_state.c	b	target_bmp	lines:58-58
+local	src/lib/nitro/wbt/wbt_state.c	c	counter	fn:int WBTi_WriteReqWaitPacket(
+local	src/lib/nitro/wbt/wbt_state.c	c	counter	lines:58-58
+local	src/lib/nitro/wbt/wbt_state.c	p	bmp_at	fn:int WBTi_WriteReqWaitPacket(
+local	src/lib/nitro/wbt/wbt_state.c	q	counter_at	fn:int WBTi_WriteReqWaitPacket(
+local	src/lib/nitro/wbt/wbt_state.c	s	bmp	fn:int WBTi_WriteReqWaitPacket(
+local	src/lib/nitro/wbt/wbt_state.c	b	target_bmp	fn:int WBTi_WriteReqSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	b	target_bmp	lines:57-57
+local	src/lib/nitro/wbt/wbt_state.c	c	counter	fn:int WBTi_WriteReqSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	c	counter	lines:57-57
+local	src/lib/nitro/wbt/wbt_state.c	d	own_packet_size	fn:int WBTi_WriteReqSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	d	own_packet_size	lines:57-57
+local	src/lib/nitro/wbt/wbt_state.c	e	peer_packet_size	fn:int WBTi_WriteReqSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	e	peer_packet_size	lines:57-57
+local	src/lib/nitro/wbt/wbt_state.c	val	bmp	fn:int WBTi_WriteReqSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p1	bmp_at	fn:int WBTi_WriteReqSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p2	counter_at	fn:int WBTi_WriteReqSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p3	own_size_at	fn:int WBTi_WriteReqSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p4	peer_size_at	fn:int WBTi_WriteReqSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a1	target_bmp	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a1	target_bmp	lines:54-56
+local	src/lib/nitro/wbt/wbt_state.c	a2	counter	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a2	counter	lines:54-56
+local	src/lib/nitro/wbt/wbt_state.c	a3	num_blocks	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a3	num_blocks	lines:54-56
+local	src/lib/nitro/wbt/wbt_state.c	a4	own_packet_size	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a4	own_packet_size	lines:54-56
+local	src/lib/nitro/wbt/wbt_state.c	a5	peer_packet_size	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a5	peer_packet_size	lines:54-56
+local	src/lib/nitro/wbt/wbt_state.c	s	bmp	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p1	bmp_at	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p2	counter_at	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p3	num_blocks_at	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p4	own_size_at	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p5	peer_size_at	fn:int WBTi_WriteResSyncPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a1	target_bmp	fn:int WBTi_WriteReqGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a1	target_bmp	lines:51-53
+local	src/lib/nitro/wbt/wbt_state.c	a2	counter	fn:int WBTi_WriteReqGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a2	counter	lines:51-53
+local	src/lib/nitro/wbt/wbt_state.c	a3	block_id	fn:int WBTi_WriteReqGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a3	block_id	lines:51-53
+local	src/lib/nitro/wbt/wbt_state.c	a4	seq_no	fn:int WBTi_WriteReqGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a4	seq_no	lines:51-53
+local	src/lib/nitro/wbt/wbt_state.c	s	bmp	fn:int WBTi_WriteReqGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p1	bmp_at	fn:int WBTi_WriteReqGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p2	counter_at	fn:int WBTi_WriteReqGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p3	block_id_at	fn:int WBTi_WriteReqGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p4	seq_no_at	fn:int WBTi_WriteReqGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a	target_bmp	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a	target_bmp	lines:50-50
+local	src/lib/nitro/wbt/wbt_state.c	b	counter	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	b	counter	lines:50-50
+local	src/lib/nitro/wbt/wbt_state.c	c	block_id	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	c	block_id	lines:50-50
+local	src/lib/nitro/wbt/wbt_state.c	d	seq_no	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	d	seq_no	lines:50-50
+local	src/lib/nitro/wbt/wbt_state.c	p	data	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p	data	lines:50-50
+local	src/lib/nitro/wbt/wbt_state.c	num_items	size	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	num_items	size	lines:50-50
+local	src/lib/nitro/wbt/wbt_state.c	a16	bmp	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p1	bmp_at	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p2	counter_at	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p3	block_id_at	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p4	seq_no_at	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p5	data_at	fn:int WBTi_WriteResGetBlockPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a1	target_bmp	fn:int WBTi_WriteReqGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a1	target_bmp	lines:47-49
+local	src/lib/nitro/wbt/wbt_state.c	a2	counter	fn:int WBTi_WriteReqGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a2	counter	lines:47-49
+local	src/lib/nitro/wbt/wbt_state.c	a3	block_id	fn:int WBTi_WriteReqGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a3	block_id	lines:47-49
+local	src/lib/nitro/wbt/wbt_state.c	a4	seq_no	fn:int WBTi_WriteReqGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a4	seq_no	lines:47-49
+local	src/lib/nitro/wbt/wbt_state.c	s	bmp	fn:int WBTi_WriteReqGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p1	bmp_at	fn:int WBTi_WriteReqGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p2	counter_at	fn:int WBTi_WriteReqGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p3	block_id_at	fn:int WBTi_WriteReqGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p4	seq_no_at	fn:int WBTi_WriteReqGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a	target_bmp	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a	target_bmp	lines:46-46
+local	src/lib/nitro/wbt/wbt_state.c	b	counter	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	b	counter	lines:46-46
+local	src/lib/nitro/wbt/wbt_state.c	c	block_id	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	c	block_id	lines:46-46
+local	src/lib/nitro/wbt/wbt_state.c	d	seq_no	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	d	seq_no	lines:46-46
+local	src/lib/nitro/wbt/wbt_state.c	p	data	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p	data	lines:46-46
+local	src/lib/nitro/wbt/wbt_state.c	num_items	size	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	num_items	size	lines:46-46
+local	src/lib/nitro/wbt/wbt_state.c	a16	bmp	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p1	bmp_at	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p2	counter_at	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p3	block_id_at	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p4	seq_no_at	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p5	data_at	fn:int WBTi_WriteResGetBlockInfoPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a1	target_bmp	fn:int WBTi_WriteReqGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	a1	target_bmp	lines:45-45
+local	src/lib/nitro/wbt/wbt_state.c	a2	counter	fn:int WBTi_WriteReqGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	a2	counter	lines:45-45
+local	src/lib/nitro/wbt/wbt_state.c	a3	block_id	fn:int WBTi_WriteReqGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	a3	block_id	lines:45-45
+local	src/lib/nitro/wbt/wbt_state.c	s	bmp	fn:int WBTi_WriteReqGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	p1	bmp_at	fn:int WBTi_WriteReqGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	p2	counter_at	fn:int WBTi_WriteReqGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	p3	block_id_at	fn:int WBTi_WriteReqGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	b	target_bmp	fn:int WBTi_WriteResGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	b	target_bmp	lines:44-44
+local	src/lib/nitro/wbt/wbt_state.c	c	counter	fn:int WBTi_WriteResGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	c	counter	lines:44-44
+local	src/lib/nitro/wbt/wbt_state.c	d	block_id	fn:int WBTi_WriteResGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	d	block_id	lines:44-44
+local	src/lib/nitro/wbt/wbt_state.c	val	bmp	fn:int WBTi_WriteResGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	c1	bmp_at	fn:int WBTi_WriteResGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	c2	counter_at	fn:int WBTi_WriteResGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	c3	block_id_at	fn:int WBTi_WriteResGetBlockDonePacket(
+local	src/lib/nitro/wbt/wbt_state.c	a1	target_bmp	fn:int WBTi_WriteReqUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a1	target_bmp	lines:41-43
+local	src/lib/nitro/wbt/wbt_state.c	a2	counter	fn:int WBTi_WriteReqUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a2	counter	lines:41-43
+local	src/lib/nitro/wbt/wbt_state.c	a3	data	fn:int WBTi_WriteReqUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a3	data	lines:41-43
+local	src/lib/nitro/wbt/wbt_state.c	a4	length	fn:int WBTi_WriteReqUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	a4	length	lines:41-43
+local	src/lib/nitro/wbt/wbt_state.c	s	bmp	fn:int WBTi_WriteReqUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p1	bmp_at	fn:int WBTi_WriteReqUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p2	counter_at	fn:int WBTi_WriteReqUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p3	length_at	fn:int WBTi_WriteReqUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	p4	data_at	fn:int WBTi_WriteReqUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	v	target_bmp	fn:int WBTi_WriteResUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	v	target_bmp	lines:40-40
+local	src/lib/nitro/wbt/wbt_state.c	b	counter	fn:int WBTi_WriteResUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	b	counter	lines:40-40
+local	src/lib/nitro/wbt/wbt_state.c	val	bmp	fn:int WBTi_WriteResUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	c1	bmp_at	fn:int WBTi_WriteResUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	c2	counter_at	fn:int WBTi_WriteResUserDataPacket(
+local	src/lib/nitro/wbt/wbt_state.c	r6	written	fn:int WBTi_TryResGetBlock(WBTWork
+local	src/lib/nitro/wbt/wbt_state.c	r7	target_bmp	fn:int WBTi_TryResGetBlock(WBTWork
+local	src/lib/nitro/wbt/wbt_state.c	v	seq_no	fn:int WBTi_TryResGetBlock(WBTWork
+local	src/lib/nitro/wbt/wbt_state.c	r7	written	fn:int WBTi_TryResGetBlockInfo(WBTWork
+local	src/lib/nitro/wbt/wbt_state.c	r5	target_bmp	fn:int WBTi_TryResGetBlockInfo(WBTWork
+local	src/lib/nitro/wbt/wbt_state.c	r8	seq_no	fn:int WBTi_TryResGetBlockInfo(WBTWork
+local	src/lib/nitro/wbt/wbt_state.c	t	packet_size	fn:int WBTi_TryResGetBlockInfo(WBTWork
+local	src/lib/nitro/wbt/wbt_state.c	r2	aid	fn:void WBTi_NotifyCommandResponse(
+local	src/lib/nitro/wbt/wbt_state.c	r2	aid	lines:31-31
+local	src/lib/nitro/wbt/wbt_state.c	a	num_blocks	fn:int WBTi_TryResSync(WBTWork
+local	src/lib/nitro/wbt/wbt_state.c	b	own_packet_size	fn:int WBTi_TryResSync(WBTWork
+local	src/lib/nitro/wbt/wbt_state.c	c	peer_packet_size	fn:int WBTi_TryResSync(WBTWork
+local	src/lib/nitro/wbt/wbt_state.c	r	written	fn:int WBTi_TryResSync(WBTWork
+local	src/audio/sound_system.cpp	a	kind	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	b	buffer_l	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	c	buffer_r	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	d	buffer_size	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p5	format	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p6	capture_in	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p7	capture_out	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p8	loop	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p9	sample_rate	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p10	volume	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p11	pan_l	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p12	pan_r	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p13	num_blocks	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p14	callback	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	p15	callback_arg	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	dd	size	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	pp8	loop_enabled	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	pp10	channel_volume	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	q	block_size	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	m	alarm_mask	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	stereo	is_pcm8	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	fmt1	wave_format	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	fmt2	capture_format	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	green	capture	fn:int NNSi_SndCaptureStart(
+local	src/audio/sound_system.cpp	a	kind	lines:383-401
+local	src/audio/sound_system.cpp	b	buffer_l	lines:383-401
+local	src/audio/sound_system.cpp	c	buffer_r	lines:383-401
+local	src/audio/sound_system.cpp	d	buffer_size	lines:383-401
+local	src/audio/sound_system.cpp	p5	format	lines:383-401
+local	src/audio/sound_system.cpp	p6	capture_in	lines:383-401
+local	src/audio/sound_system.cpp	p7	capture_out	lines:383-401
+local	src/audio/sound_system.cpp	p8	loop	lines:383-401
+local	src/audio/sound_system.cpp	p9	sample_rate	lines:383-401
+local	src/audio/sound_system.cpp	p10	volume	lines:383-401
+local	src/audio/sound_system.cpp	p11	pan_l	lines:383-401
+local	src/audio/sound_system.cpp	p12	pan_r	lines:383-401
+local	src/audio/sound_system.cpp	p13	num_blocks	lines:383-401
+local	src/audio/sound_system.cpp	p14	callback	lines:383-401
+local	src/audio/sound_system.cpp	p15	callback_arg	lines:383-401
+local	src/audio/sound_system.cpp	a0	buffer	lines:404-404
+local	src/audio/sound_system.cpp	a0	buffer	fn:NNS_SndCaptureStartEffect(
+local	src/audio/sound_system.cpp	a1	size	lines:404-404
+local	src/audio/sound_system.cpp	a1	size	fn:NNS_SndCaptureStartEffect(
+local	src/audio/sound_system.cpp	a2	format	lines:404-404
+local	src/audio/sound_system.cpp	a2	format	fn:NNS_SndCaptureStartEffect(
+local	src/audio/sound_system.cpp	a3	sample_rate	lines:404-404
+local	src/audio/sound_system.cpp	a3	sample_rate	fn:NNS_SndCaptureStartEffect(
+local	src/audio/sound_system.cpp	a4	num_blocks	lines:404-404
+local	src/audio/sound_system.cpp	a4	num_blocks	fn:NNS_SndCaptureStartEffect(
+local	src/audio/sound_system.cpp	a5	callback	lines:404-404
+local	src/audio/sound_system.cpp	a5	callback	fn:NNS_SndCaptureStartEffect(
+local	src/audio/sound_system.cpp	a6	callback_arg	lines:404-404
+local	src/audio/sound_system.cpp	a6	callback_arg	fn:NNS_SndCaptureStartEffect(
+local	src/audio/sound_system.cpp	a0	handle	lines:473-473
+local	src/audio/sound_system.cpp	a1	seq_arc_no	lines:473-473
+local	src/audio/sound_system.cpp	a2	index	lines:473-473
+local	src/audio/sound_system.cpp	b	player_no	lines:472-472
+local	src/audio/sound_system.cpp	c	bank_no	lines:472-472
+local	src/audio/sound_system.cpp	d	player_prio	lines:472-472
+local	src/audio/sound_system.cpp	arg5	seq_arc_no	lines:472-472
+local	src/audio/sound_system.cpp	arg6	index	lines:472-472
+local	src/audio/sound_system.cpp	a	seq_arc_no	lines:418-418
+local	src/audio/sound_system.cpp	a	seq_arc_no	fn:NNS_SndArcGetSeqArcParam(
+local	src/audio/sound_system.cpp	o	seq_arc	fn:NNS_SndArcGetSeqArcParam(
+local	src/audio/sound_system.cpp	e	seq	fn:NNS_SndArcGetSeqArcParam(
+local	src/audio/sound_system.cpp	a	channel_mask	lines:345-345
+local	src/audio/sound_system.cpp	idx	player_no	lines:368-368
+local	src/audio/sound_system.cpp	arg1	fade_frames	lines:368-368
+local	src/audio/sound_system.cpp	a	target	lines:487-487
+local	src/audio/sound_system.cpp	b	frames	lines:487-487
+local	src/audio/sound_system.cpp	a	target	fn:void NNSi_SndFaderSet(
+local	src/audio/sound_system.cpp	b	frames	fn:void NNSi_SndFaderSet(
+local	src/audio/sound_system.cpp	d	capture	fn:void NNSi_SndCaptureStop(
+local	src/audio/sound_system.cpp	strm	capture	fn:void alarm_fired_callback(
+local	src/audio/sound_system.cpp	quot	block_size	fn:void alarm_fired_callback(
+local	src/audio/sound_system.cpp	prod	block_offset	fn:void alarm_fired_callback(
+local	src/audio/sound_system.cpp	e6	block_l	fn:void alarm_fired_callback(
+local	src/audio/sound_system.cpp	e5	block_r	fn:void alarm_fired_callback(
+local	src/audio/sound_system.cpp	green	capture	file
+local	src/audio/sound_system.cpp	uf0	flags	file
+local	src/audio/sound_system.cpp	u114	owner_handle	file
+local	src/audio/sound_system.cpp	data1	arc	file
+local	src/audio/sound_system.cpp	alloc_user_data	sound_file_id	file
+local	src/audio/sound_player.cpp	data1	arc	file
+local	src/audio/sound_player.cpp	alloc_user_data	sound_file_id	file
+local	src/audio/sound_player.cpp	data2	sound_file_id	file
+local	src/audio/sound_player.cpp	a	handle	lines:45-45
+local	src/audio/sound_player.cpp	b	seq_arc_no	lines:45-45
+local	src/audio/sound_player.cpp	c	index	lines:45-45
+local	src/audio/sound_player.cpp	b	player_no	lines:46-46
+local	src/audio/sound_player.cpp	c	bank_no	lines:46-46
+local	src/audio/sound_player.cpp	d	player_prio	lines:46-46
+local	src/audio/sound_player.cpp	e	seq_arc_no	lines:46-46
+local	src/audio/sound_player.cpp	f	index	lines:46-46
+local	src/audio/sound_player.cpp	a	player_no	lines:54-55
+local	src/audio/sound_player.cpp	b	fade_frames	lines:54-55
+local	src/audio/sound_player.cpp	a	seq_arc_no	lines:78-78
+local	src/audio/sound_player.cpp	idx_value	index	lines:78-78
+local	src/audio/sound_player.cpp	c	volume	lines:88-88
+local	src/audio/sound_player.cpp	d	pitch	lines:88-88
+local	src/audio/sound_player.cpp	e	pan	lines:88-88
+local	src/audio/sound_player.cpp	a0	seq_arc_no	lines:89-89
+local	src/audio/sound_player.cpp	a1	index	lines:89-89
+local	src/audio/sound_player.cpp	a2	flags	lines:89-89
+local	src/audio/sound_player.cpp	a3	volume	lines:89-89
+local	src/audio/sound_player.cpp	a4	pitch	lines:89-89
+local	src/audio/sound_player.cpp	a5	pan	lines:89-89
+local	src/audio/sound_player.cpp	a	reg_id	lines:102-102
+local	src/audio/sound_player.cpp	b	seq_arc_no	lines:102-102
+local	src/audio/sound_player.cpp	c	index	lines:102-102
+local	src/audio/sound_player.cpp	d	fade_frames	lines:102-102
+local	src/audio/sound_player.cpp	a1	reg_id	lines:183-185
+local	src/audio/sound_player.cpp	a2	seq_arc_no	lines:183-185
+local	src/audio/sound_player.cpp	a3	index	lines:183-185
+local	src/audio/sound_player.cpp	a5	fade_frames	lines:183-185
+local	src/audio/sound_player.cpp	s0	pos	lines:183-185
+local	src/audio/sound_player.cpp	s1	fade_frames	lines:184-184
+local	src/audio/sound_player.cpp	s1	scale	lines:185-185
+local	src/audio/sound_player.cpp	s2	fade_frames	lines:185-185
+local	src/audio/sound_player.cpp	a1	seq_arc_no	lines:198-201
+local	src/audio/sound_player.cpp	a2	index	lines:198-201
+local	src/audio/sound_player.cpp	a3	pos	lines:198-198
+local	src/audio/sound_player.cpp	s1	fade_frames	lines:198-198
+local	src/audio/sound_player.cpp	a3	fade_frames	lines:199-199
+local	src/audio/sound_player.cpp	a3	pos	lines:201-201
+local	src/audio/sound_player.cpp	s0	scale	lines:201-201
+local	src/audio/sound_player.cpp	s1	fade_frames	lines:201-201
+local	src/audio/sound_player.cpp	c	volume	fn:void set_track_params(
+local	src/audio/sound_player.cpp	d	pitch	fn:void set_track_params(
+local	src/audio/sound_player.cpp	e	pan	fn:void set_track_params(
+local	src/audio/sound_player.cpp	a0	seq_arc_no	fn:void play_sound_with_track_params(
+local	src/audio/sound_player.cpp	a1	index	fn:void play_sound_with_track_params(
+local	src/audio/sound_player.cpp	a2	flags	fn:void play_sound_with_track_params(
+local	src/audio/sound_player.cpp	a3	volume	fn:void play_sound_with_track_params(
+local	src/audio/sound_player.cpp	a4	pitch	fn:void play_sound_with_track_params(
+local	src/audio/sound_player.cpp	a5	pan	fn:void play_sound_with_track_params(
+local	src/audio/sound_player.cpp	r0	seq_arc_no	fn:void play_sound_with_track_pan(
+local	src/audio/sound_player.cpp	r1	index	fn:void play_sound_with_track_pan(
+local	src/audio/sound_player.cpp	r2	track_mask	fn:void play_sound_with_track_pan(
+local	src/audio/sound_player.cpp	r3	pan	fn:void play_sound_with_track_pan(
+local	src/audio/sound_player.cpp	a0	index	fn:void play_bank2_with_track_params(
+local	src/audio/sound_player.cpp	a1	flags	fn:void play_bank2_with_track_params(
+local	src/audio/sound_player.cpp	a2	volume	fn:void play_bank2_with_track_params(
+local	src/audio/sound_player.cpp	a3	pitch	fn:void play_bank2_with_track_params(
+local	src/audio/sound_player.cpp	s0	pan	fn:void play_bank2_with_track_params(
+local	src/audio/sound_player.cpp	j1	seq_arc_no	fn:unsigned int play2_d(
+local	src/audio/sound_player.cpp	j2	index	fn:unsigned int play2_d(
+local	src/audio/sound_player.cpp	s	param	fn:void Play(unsigned int
+local	src/audio/sound_player.cpp	t	player_no	fn:void Play(unsigned int
+local	src/audio/sound_player.cpp	v	pos	fn:void Play(unsigned int
+local	src/audio/sound_player.cpp	j1	seq_arc_no	fn:void Play(unsigned int
+local	src/audio/sound_player.cpp	j2	index	fn:void Play(unsigned int
+local	src/audio/sound_player.cpp	r4	pitched_index	fn:void sound_play_at_with_pitch(
+local	src/audio/sound_player.cpp	a	seq_arc_no	fn:void sound_play_at_with_pitch(
+local	src/audio/sound_player.cpp	b	index	fn:void sound_play_at_with_pitch(
+local	src/audio/sound_player.cpp	c	pos	fn:void sound_play_at_with_pitch(
+local	src/audio/sound_player.cpp	d	pitch	fn:void sound_play_at_with_pitch(
+local	src/audio/sound_player.cpp	a	reg_id	fn:int sound_play_if_not_active(
+local	src/audio/sound_player.cpp	b	seq_arc_no	fn:int sound_play_if_not_active(
+local	src/audio/sound_player.cpp	c	index	fn:int sound_play_if_not_active(
+local	src/audio/sound_player.cpp	d	fade_frames	fn:int sound_play_if_not_active(
+local	src/audio/sound_player.cpp	o	entry	fn:int sound_play_if_not_active(
+local	src/audio/sound_player.cpp	dd	track_flags	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	a	reg_id	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	b	seq_arc_no	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	c	index	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	d	flags	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	e	volume	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	f	pitch	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	g	pan	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	h	fade_frames	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	x	id	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	p	entry	fn:int sound_keep_looping_with_track_params(
+local	src/audio/sound_player.cpp	a	seq_arc_no	fn:int play_long(
+local	src/audio/sound_player.cpp	b	index	fn:int play_long(
+local	src/audio/sound_player.cpp	e	fade_frames	fn:int play_long(
+local	src/audio/sound_player.cpp	sound	index	fn:int play_bank2_if_not_active(
+local	src/audio/sound_player.cpp	arg	fade_frames	fn:int play_bank2_if_not_active(
+local	src/audio/sound_player.cpp	a0	reg_id	fn:int sound_keep_looping_at_scaled(
+local	src/audio/sound_player.cpp	a1	seq_arc_no	fn:int sound_keep_looping_at_scaled(
+local	src/audio/sound_player.cpp	a2	index	fn:int sound_keep_looping_at_scaled(
+local	src/audio/sound_player.cpp	a3	pos	fn:int sound_keep_looping_at_scaled(
+local	src/audio/sound_player.cpp	a4	scale	fn:int sound_keep_looping_at_scaled(
+local	src/audio/sound_player.cpp	a5	fade_frames	fn:int sound_keep_looping_at_scaled(
+local	src/audio/sound_player.cpp	p	entry	fn:int sound_keep_looping_at_scaled(
+local	src/audio/sound_player.cpp	handle	reg_id	fn:sound_keep_looping_at_with_pitch(
+local	src/audio/sound_player.cpp	a1	seq_arc_no	fn:sound_keep_looping_at_with_pitch(
+local	src/audio/sound_player.cpp	a2	index	fn:sound_keep_looping_at_with_pitch(
+local	src/audio/sound_player.cpp	a3	track_mask	fn:sound_keep_looping_at_with_pitch(
+local	src/audio/sound_player.cpp	s0	pitch	fn:sound_keep_looping_at_with_pitch(
+local	src/audio/sound_player.cpp	s1	pos	fn:sound_keep_looping_at_with_pitch(
+local	src/audio/sound_player.cpp	s2	fade_frames	fn:sound_keep_looping_at_with_pitch(
+local	src/audio/sound_player.cpp	e	entry	fn:sound_keep_looping_at_with_pitch(
+local	src/audio/sound_player.cpp	e2	new_entry	fn:sound_keep_looping_at_with_pitch(
+local	src/audio/sound_player.cpp	n	id	fn:sound_keep_looping_at_with_pitch(
+local	src/audio/sound_player.cpp	a	character	fn:unsigned int play_char_voice2_d(
+local	src/audio/sound_player.cpp	b	voice	fn:unsigned int play_char_voice2_d(
+local	src/audio/sound_player.cpp	a	character	fn:unsigned int play_char_voice(
+local	src/audio/sound_player.cpp	b	voice	fn:unsigned int play_char_voice(
+local	src/audio/sound_player.cpp	v	pos	fn:unsigned int play_char_voice(
+local	src/audio/sound_player.cpp	p0	reg_id	fn:int play_char_voice_long(
+local	src/audio/sound_player.cpp	p1	character	fn:int play_char_voice_long(
+local	src/audio/sound_player.cpp	p2	voice	fn:int play_char_voice_long(
+local	src/audio/sound_player.cpp	p3	pos	fn:int play_char_voice_long(
+local	src/audio/sound_player.cpp	p4	fade_frames	fn:int play_char_voice_long(
+local	src/audio/sound_player.cpp	a1	reg_id	fn:void SndRegEntry::start_sound(
+local	src/audio/sound_player.cpp	a2	seq_arc_no	fn:void SndRegEntry::start_sound(
+local	src/audio/sound_player.cpp	a3	index	fn:void SndRegEntry::start_sound(
+local	src/audio/sound_player.cpp	a5	fade_frames_value	fn:void SndRegEntry::start_sound(
+local	src/audio/sound_player.cpp	a1	reg_id	fn:void SndRegEntry::start_sound_at(
+local	src/audio/sound_player.cpp	a2	seq_arc_no	fn:void SndRegEntry::start_sound_at(
+local	src/audio/sound_player.cpp	a3	index	fn:void SndRegEntry::start_sound_at(
+local	src/audio/sound_player.cpp	s0	pos	fn:void SndRegEntry::start_sound_at(
+local	src/audio/sound_player.cpp	s1	fade_frames_value	fn:void SndRegEntry::start_sound_at(
+local	src/audio/sound_player.cpp	a1	reg_id	fn:void SndRegEntry::start_sound_at_ex(
+local	src/audio/sound_player.cpp	a2	seq_arc_no	fn:void SndRegEntry::start_sound_at_ex(
+local	src/audio/sound_player.cpp	a3	index	fn:void SndRegEntry::start_sound_at_ex(
+local	src/audio/sound_player.cpp	s0	pos	fn:void SndRegEntry::start_sound_at_ex(
+local	src/audio/sound_player.cpp	s1	scale	fn:void SndRegEntry::start_sound_at_ex(
+local	src/audio/sound_player.cpp	s2	fade_frames_value	fn:void SndRegEntry::start_sound_at_ex(
+local	src/audio/sound_player.cpp	a1	seq_arc_no	fn:int SndRegTable::add_sound(
+local	src/audio/sound_player.cpp	a2	index	fn:int SndRegTable::add_sound(
+local	src/audio/sound_player.cpp	a3	fade_frames	fn:int SndRegTable::add_sound(
+local	src/audio/sound_player.cpp	a1	seq_arc_no	fn:int SndRegTable::add_sound_at(
+local	src/audio/sound_player.cpp	a2	index	fn:int SndRegTable::add_sound_at(
+local	src/audio/sound_player.cpp	a3	pos	fn:int SndRegTable::add_sound_at(
+local	src/audio/sound_player.cpp	s1	fade_frames	fn:int SndRegTable::add_sound_at(
+local	src/audio/sound_player.cpp	a1	seq_arc_no	fn:int SndRegTable::add_sound_at_ex(
+local	src/audio/sound_player.cpp	a2	index	fn:int SndRegTable::add_sound_at_ex(
+local	src/audio/sound_player.cpp	a3	pos	fn:int SndRegTable::add_sound_at_ex(
+local	src/audio/sound_player.cpp	s0	scale	fn:int SndRegTable::add_sound_at_ex(
+local	src/audio/sound_player.cpp	s1	fade_frames	fn:int SndRegTable::add_sound_at_ex(
+local	src/audio/sound_player.cpp	x	seq_no	fn:int sound_start_seq(
+local	src/audio/sound_player.cpp	r4	started	fn:int sound_start_seq(
+local	src/audio/sound_player.cpp	a	music_id	fn:void stop_loaded_music_layer3(
+local	src/audio/sound_player.cpp	b	layer1_music	fn:void stop_loaded_music_layer3(
+local	src/audio/sound_player.cpp	e440	layer2_music	fn:void stop_loaded_music_layer3(
+local	src/audio/sound_player.cpp	j1	player_no	fn:void set_music(
+local	src/audio/sound_player.cpp	j2	music_id	fn:void set_music(
+local	src/audio/sound_player.cpp	e	layer3_music	fn:void set_music(
+local	src/audio/sound_player.cpp	e43c	layer1_music	fn:void end_music(
+local	src/audio/sound_player.cpp	e444	layer3_music	fn:void end_music(
+local	src/audio/sound_player.cpp	e440	layer2_music	fn:void end_music(
+local	src/audio/sound_player.cpp	handle	reg_id	fn:int play_long(
+local	src/lib/nitro/wm/wm_data_sharing.c	r4	ds_info	fn:void wm_ds_set_data_callback(
+local	src/lib/nitro/wm/wm_data_sharing.c	b408	write_index	fn:void wm_ds_parent_recv_callback(
+local	src/lib/nitro/wm/wm_data_sharing.c	r4	length	fn:void wm_ds_child_recv_callback(
+local	src/lib/nitro/wm/wm_data_sharing.c	r5	ds_info	fn:void wm_ds_child_recv_callback(
+local	src/lib/nitro/fx/fx_matrix33.c	a0	row_x	file
+local	src/lib/nitro/fx/fx_matrix33.c	a1	row_y	file
+local	src/lib/nitro/fx/fx_matrix33.c	a_2	row_z	file
+local	src/lib/nitro/fx/fx_matrix33.c	b0	col_x	file
+local	src/lib/nitro/fx/fx_matrix33.c	b1	col_y	file
+local	src/lib/nitro/fx/fx_matrix33.c	b2	col_z	file
+local	src/lib/nitro/fx/fx_matrix33.c	temp	product	file
+local	src/lib/nitro/fx/fx_matrix43.c	a0	row_x	lines:75-131
+local	src/lib/nitro/fx/fx_matrix43.c	a1	row_y	lines:75-131
+local	src/lib/nitro/fx/fx_matrix43.c	a2	row_z	lines:75-131
+local	src/lib/nitro/fx/fx_matrix43.c	b0	col_x	lines:75-131
+local	src/lib/nitro/fx/fx_matrix43.c	b1	col_y	lines:75-131
+local	src/lib/nitro/fx/fx_matrix43.c	b2	col_z	lines:75-131
+local	src/lib/nitro/fx/fx_matrix43.c	tmp	product	lines:75-131
+local	src/lib/nitro/dgt/digest_sha1.c	temp	next_a	file
+local	src/lib/nitro/fs/fs_archives.cpp	temp	idle_file	lines:175-190
+local	src/lib/nitro/fs/fs_archives.cpp	temp	table_file	lines:386-405
+local	src/lib/nitro/fs/fs_default_commands.cpp	temp	dir_file	file
+local	src/lib/nitro/wm/wm_core.c	tmp_addr	fifo_buf	file
+local	src/lib/nitro/wm/wm_core.c	temp	arg_word	lines:195-220
+local	src/lib/nitro/snd/snd_api.cpp	tmp_mask	pending_mask	file
+local	src/lib/nitro/isd/isd_formatted_print.c	c35	bit_limit	file
+local	src/lib/nitro/isd/isd_formatted_print.c	tmp	exponent2	lines:950-975
+local	src/lib/nitro/mb/mb_beacon_info.c	tmp	zero	lines:95-102
+local	src/lib/nitro/os/os_formatted_print.c	p2	digit_end	lines:436-444
+local	src/lib/nitro/os/os_formatted_print.c	dch2	digit	lines:436-444
+local	src/lib/msl/msl_exit_handlers.cpp	a0	op_code	file
+local	src/lib/msl/msl_exit_handlers.cpp	p1	lhs	file
+local	src/lib/msl/msl_exit_handlers.cpp	p2	rhs	file
+local	src/lib/msl/msl_string_ops.c	wa	chunk_a	lines:95-145
+local	src/lib/msl/msl_string_ops.c	word_b	chunk_b	lines:95-145
+local	src/lib/msl/msl_string_ops.c	t	zero_bytes	lines:95-145
+local	src/lib/runtime/eh/eh_action_advance.cpp	p1	after_first	file
+local	src/lib/runtime/eh/eh_action_advance.cpp	p2	after_second	file
+local	src/lib/runtime/eh/eh_action_advance.cpp	p3	after_third	file
+local	src/lib/runtime/eh/eh_action_table_lookup.cpp	tmp	range_start	file
+local	src/lib/runtime/eh/eh_frame_header.cpp	f40	has_fp	file
+local	src/lib/runtime/eh/eh_frame_header.cpp	f80	fp_is_r7	file
+local	src/lib/runtime/eh/eh_handler_search.cpp	unknown_14	saved_word	file
+local	src/lib/runtime/eh/eh_handler_search.cpp	flag	pointer_adjust	fn:FindHandler(
+local	src/lib/runtime/eh/eh_rethrow_info.cpp	unknown_14	saved_word	file
+local	src/lib/runtime/eh/eh_rethrow_info.cpp	tmp	catch_info_offset	file
+local	src/lib/runtime/eh/eh_throw.cpp	local0	pointer_adjust	file
+local	include/game/player/player_walk_action.h	unknown_14	saved_word	file
+local	src/lib/nitro/isd/isd_console_output.c	unk_0	spare	struct:Console
+local	src/lib/nitro/isd/isd_assert_output.cpp	S	ConsoleSink	fn:void Isd_AssertPrintf(
+local	src/lib/nitro/isd/isd_assert_output.cpp	f0	spare	fn:void Isd_AssertPrintf(
+local	src/lib/nitro/isd/isd_assert_output.cpp	f1	max_length	fn:void Isd_AssertPrintf(
+local	src/lib/nitro/isd/isd_assert_output.cpp	f2	char_count	fn:void Isd_AssertPrintf(
+local	src/lib/nitro/isd/isd_assert_output.cpp	f3	stored_count	fn:void Isd_AssertPrintf(
+local	src/lib/nitro/isd/isd_assert_output.cpp	cb	write	fn:void Isd_AssertPrintf(
+local	src/lib/nitro/isd/isd_overlay_notify.cpp	unused	spare	file
+member	src/lib/nitro/mb/mb_transfer_blocks.c	reserved	payload	file
+local	include/nitro/mb/mb_child_block_header.h	reserved	payload	file
+local	src/lib/nnsys/spl/spl_emitters.c	p18	definition	file
+local	src/lib/nnsys/spl/spl_emitters.c	src3	position_ptr	file
+local	src/lib/nnsys/spl/spl_emitters.c	m6c	spare_a	file
+local	src/lib/nnsys/spl/spl_emitters.c	m70	spare_b	file
+local	include/nnsys/spl/spl_private.h	p18	definition	lines:121-121
+local	include/nnsys/spl/spl_private.h	src3	position_ptr	lines:121-121
+local	include/nnsys/spl/spl_private.h	o	system	lines:121-121
+local	include/nnsys/spl/spl_particle_layout.h	m6c	spare_a	lines:130-131
+local	include/nnsys/spl/spl_particle_layout.h	m70	spare_b	lines:130-131
+local	src/lib/nnsys/spl/spl_emitters.c	a	lifetime_fx	lines:310-320
+local	src/lib/nnsys/spl/spl_emitters.c	b	delay_fx	lines:310-320
+local	src/lib/nnsys/spl/spl_emitters.c	r1	delay_age	lines:310-320
+local	src/lib/nnsys/spl/spl_emitters.c	r0	age_after_delay	lines:310-320
+local	src/lib/nnsys/spl/spl_emission.c	eA	zero_speed	file
+local	src/lib/nnsys/spl/spl_emission.c	e_b	zero_angle	file
+local	src/lib/nnsys/spl/spl_emission.c	e_c	zero_age	file
+local	src/lib/nnsys/spl/spl_emission.c	d1c	unit_scale	file
+local	src/lib/msl/msl_string_ops.c	word_b	chunk_b	lines:143-143
+local	src/engine/model/model_transforms.cpp	Obj	MaterialListView	fn:void ModelParts::set_material_tex_coord_gen(
+local	src/engine/model/model_transforms.cpp	pad0	model_file	fn:void ModelParts::set_material_tex_coord_gen(
+local	src/engine/model/model_transforms.cpp	arr	materials	fn:void ModelParts::set_material_tex_coord_gen(
+local	src/engine/model/model_transforms.cpp	obj	view	fn:void ModelParts::set_material_tex_coord_gen(
+local	src/engine/model/model_transforms.cpp	ElementData	MaterialFlagsView	fn:void ModelParts::set_material_tex_coord_gen(
+local	src/engine/model/model_transforms.cpp	e	material	fn:void ModelParts::set_material_tex_coord_gen(
+local	src/game/scene/title_scene.cpp	OamTmp	OamUnusedArg	file
+local	src/game/scene/title_scene.cpp	tmp	unused_arg	fn:s32 dScTitle_c::render(
+local	src/engine/render/sprite_oam.cpp	OamTmp	OamUnusedArg	file
+local	src/engine/render/sprite_oam.cpp	tmp	unused_arg	fn:u32 g_oam::enable_sub_oam(
+local	include/engine/render/sprite_oam.h	OamTmp	OamUnusedArg	file
+local	src/audio/sound_system.cpp	arc	callback_arc	fn:NNSi_SndArcLoadFile(
+local	src/audio/sound_system.cpp	alloc_user_data	callback_file_id	fn:NNSi_SndArcLoadFile(
 member	src/engine/model/model_transforms.cpp	f0	name	SrcA
 member	src/engine/model/model_transforms.cpp	f4	texture_id	SrcA
 member	src/engine/model/model_transforms.cpp	f8	palette_id	SrcA
@@ -266,6 +757,36 @@ local	src/engine/model/model_transforms.cpp	c1	texture_index	LiveModel::build_fr
 local	src/engine/model/model_transforms.cpp	idx2	palette_index	LiveModel::build_from_bmd
 local	src/engine/model/model_transforms.cpp	word_v2	vram_offset	LiveModel::build_from_bmd
 local	src/engine/model/model_transforms.cpp	ix	i	LiveModel::build_from_bmd
+member	src/audio/sound_system.cpp	unk_0	active	T
+member	src/audio/sound_system.cpp	unk_4	kind	T
+member	src/audio/sound_system.cpp	unk_8	format	T
+member	src/audio/sound_system.cpp	fc	buffer_l	T
+member	src/audio/sound_system.cpp	unk_10	buffer_r	T
+member	src/audio/sound_system.cpp	unk_14	buffer_size	T
+member	src/audio/sound_system.cpp	unk_18	block_index	T
+member	src/audio/sound_system.cpp	unk_1c	channel_mask	T
+member	src/audio/sound_system.cpp	unk_20	timer_channels	T
+member	src/audio/sound_system.cpp	unk_24	capture_mask	T
+member	src/audio/sound_system.cpp	unk_28	alarm	T
+member	src/audio/sound_system.cpp	unk_2c	num_blocks	T
+member	src/audio/sound_system.cpp	f30	callback	T
+member	src/audio/sound_system.cpp	unk_34	callback_arg	T
+member	src/audio/sound_system.cpp	unk_48	stop_after_fade	T
+member	src/audio/sound_system.cpp	unk_4c	volume	T
+member	src/audio/sound_system.cpp	unk_0	stream	Q
+member	src/audio/sound_system.cpp	unk_4	size	Q
+member	src/audio/sound_system.cpp	unk_8	offset	Q
+member	src/audio/sound_system.cpp	fc	buffer_l	Q
+member	src/audio/sound_system.cpp	unk_10	buffer_r	Q
+member	src/audio/sound_system.cpp	fc	flags	C
+member	src/audio/sound_system.cpp	unk_20	block_index	C
+member	src/audio/sound_system.cpp	unk_28	alarm	C
+member	src/audio/sound_system.cpp	unk_2c	channel_mask	C
+member	src/audio/sound_system.cpp	unk_54	fat	ArchiveHandle
+member	src/audio/sound_system.cpp	unk_58	file_image	ArchiveHandle
+member	src/audio/sound_system.cpp	Fmt::FMT_A	WAVE_FORMAT_PCM8	
+member	src/audio/sound_system.cpp	Fmt::FMT_B	WAVE_FORMAT_PCM16	
+member	include/nitro/wm/wm_work_area.h	pad_1e48	mpBusy	WmContext
 symbol	-	_ZN14Absorb0203B3C04Node16remove_tree_nodeEPS0_	_ZN15SceneTreeUnlink4Node16remove_tree_nodeEPS0_	-
 symbol	-	_ZN14Absorb0203B4381N13add_tree_nodeEPS0_S1_	_ZN13SceneTreeLink1N13add_tree_nodeEPS0_S1_	-
 symbol	-	_ZN14Absorb02043Fdc21ProcessListDescriptor13run_each_nodeEv	_ZN11ProcessList21ProcessListDescriptor13run_each_nodeEv	-
@@ -309,3 +830,6 @@ symbol	-	_ZN9LiveModel14build_from_bmdEP4DescP5ElemA	_ZN9LiveModel14build_from_b
 symbol	-	_ZNK10dBgCh_Actr16get_result_flag1Ev	_ZNK10dBgCh_Actr12hit_anythingEv	-
 symbol	-	_ZNK7PathRef10get_unk004Ev	_ZNK7PathRef9get_paramEv	-
 symbol	-	_ZNK7dBgW_Kc16get_unk_octree_yEv	_ZNK7dBgW_Kc16get_octree_top_yEv	-
+symbol	-	_ZN1C13advance_blockEPv	_ZN11SoundStream13advance_blockEPv	-
+symbol	-	_ZN1C19start_channel_timerEv	_ZN11SoundStream19start_channel_timerEv	-
+symbol	-	_ZN5g_oam14enable_sub_oamEP6OamTmp	_ZN5g_oam14enable_sub_oamEP12OamUnusedArg	-

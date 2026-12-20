@@ -3,7 +3,7 @@
 #include "base_types.h"
 struct OamEntry;
 struct Mat2x2;
-struct OamTmp;
+struct OamUnusedArg;
 union GXOamAttr;
 
 struct g_oam {
@@ -21,7 +21,7 @@ struct g_oam {
 
     static u8 get_obj_width(int shape, int size_bits);
     static u8 get_obj_height(int shape, int size_bits);
-    static u32 enable_sub_oam(OamTmp*);
+    static u32 enable_sub_oam(OamUnusedArg*);
     static void Flush();
     static void load();
     static void reset();

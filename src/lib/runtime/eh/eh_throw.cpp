@@ -13,7 +13,7 @@ extern "C" unsigned char* read_sleb128(unsigned char* p, int* out);
 
 extern "C" void EH_HandleThrow(EhThrowContext* s)
 {
-    int local0;
+    int pointer_adjust;
     struct EhActionCursor ctx;
     int blk[3];
     unsigned char* q;
@@ -27,10 +27,10 @@ extern "C" void EH_HandleThrow(EhThrowContext* s)
     } else {
         s->mCatchInfo = EH_FindRethrowCatchInfo(s, &ctx);
     }
-    q = s->FindHandler(&ctx, &local0);
+    q = s->FindHandler(&ctx, &pointer_adjust);
     blk[0] = q[1] | (q[2] << 8) | (q[3] << 16) | (q[4] << 24);
     read_sleb128(ReadUnsignedVarInt(q + 5, &blk[1]), &blk[2]);
     s->UnwindToAction(&ctx.iterator, (char*)q);
-    s->SetupCatchInfo(blk[2], local0);
+    s->SetupCatchInfo(blk[2], pointer_adjust);
     s->JumpToLandingPad(&ctx.iterator, ctx.iterator.mFuncStart + blk[1]);
 }

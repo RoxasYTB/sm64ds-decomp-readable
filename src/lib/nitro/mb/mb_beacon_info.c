@@ -95,10 +95,10 @@ void MBi_SendVolatBeacon(void);
 void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent)
 {
     MBGameInfo* info = (MBGameInfo*)dst;
-    volatile unsigned short tmp;
+    volatile unsigned short zero;
     volatile int z;
-    tmp = 0;
-    MI_CpuFill16(dst, tmp, MB_GAME_INFO_SIZE);
+    zero = 0;
+    MI_CpuFill16(dst, zero, MB_GAME_INFO_SIZE);
     info->dataAttr = 0;
     if (MBi_ReadIconInfo(src->iconCharPathp, dst, 1) == 0
         | MBi_ReadIconInfo(src->iconPalettePathp, dst, 0) == 0) {

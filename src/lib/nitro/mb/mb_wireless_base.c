@@ -630,7 +630,7 @@ int MBi_StartCommon(void)
     base->mpStarted = 0;
     s_wm_work->childBitmap = 0;
     s_wm_work->resetting = 0;
-    *(short*)s_wm_work->pad_1e48 = 0;
+    s_wm_work->mpBusy = 0;
     MBi_SetMaxScanTime(MB_SCAN_TIME_MAX);
     do {
         ret_value = WM_Initialize(s_wm_work->wmSysBuf, s_wm_work->stateCallback, s_dma_no);

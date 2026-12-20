@@ -9,7 +9,7 @@
 #include "nitro/hw/memory_map.h"
 #include "nitro/mi/mi_dma_transfer.h"
 
-#define CTRDG_EXMEMCNT_BIT15      0x8000
+#define CTRDG_EXMEMCNT_MAIN_MEM_PRIORITY      0x8000
 #define CTRDG_HEADER_TAIL_OFFSET  0x80
 #define CTRDG_HEADER_TAIL_SIZE    0x40
 #define CTRDG_BIOS_LOGO_ADDR      0xffff0020
@@ -85,16 +85,16 @@ void CTRDGi_InitModuleInfo(void)
     last_irq = OS_SetIrqMask(OS_IE_SPFIFO_RECV);
     last_ime = OS_EnableIrq();
     CTRDGi_LockByProcessor(CTRDGi_Work.lockID, sp);
-    flag = ((int)REG_EXMEMCNT & CTRDG_EXMEMCNT_BIT15) >> 15;
+    flag = ((int)REG_EXMEMCNT & CTRDG_EXMEMCNT_MAIN_MEM_PRIORITY) >> 15;
     CTRDGi_ChangeLatestAccessCycle(sp + 2);
-    REG_EXMEMCNT &= ~CTRDG_EXMEMCNT_BIT15;
+    REG_EXMEMCNT &= ~CTRDG_EXMEMCNT_MAIN_MEM_PRIORITY;
     MI_DmaCopy16(
             0,
             (void*)(HW_CTRDG_ROM + CTRDG_HEADER_TAIL_OFFSET),
             (void*)((char*)&sCtrdgHeader + CTRDG_HEADER_TAIL_OFFSET),
             CTRDG_HEADER_TAIL_SIZE
     );
-    REG_EXMEMCNT = (REG_EXMEMCNT & ~CTRDG_EXMEMCNT_BIT15) | (flag << 15);
+    REG_EXMEMCNT = (REG_EXMEMCNT & ~CTRDG_EXMEMCNT_MAIN_MEM_PRIORITY) | (flag << 15);
     CTRDGi_RestoreAccessCycle(sp + 2);
     CTRDGi_UnlockByProcessor(CTRDGi_Work.lockID, sp);
     {

@@ -19,6 +19,7 @@ A placeholder is a name that says where a value sits instead of what it is:
               (x0, y1, t2, v1 and the like stay: they are the usual letters of a formula)
   generic     tmp, temp, temp_vec, foo, thing, stuff, and numbered generics: data2, buf1, ptr3, flags2
   numbered    an enumerator or flag named by its value: KIND_5, STATE_2, MODE_1
+  type        a declared type named by a letter or a size: T, Q, B72, S18A, Off9, Thing
   helper      a function named after its shape, not its job: helper, helper2, do_thing_1, sub_xx,
               func1, impl, routine
 
@@ -95,13 +96,21 @@ ALLOWED = {
 }
 REGISTER_FILES = ("include/nitro/os/os_cpu_context.h", "src/lib/nitro/os/os_exceptions.c",
                   "src/lib/nitro/os/os_threads.c")
+TYPE_DECL = re.compile(r"\b(?:class|struct|union|enum)\s+([A-Za-z_]\w*)\s*[:{]|\}\s*([A-Za-z_]\w*)\s*;")
+TYPE_NAME = re.compile(r"^(?:[A-Z]|[A-Z][a-z]?[0-9][0-9A-Za-z]{0,3}|[A-Z]{1,3}[0-9]+[A-Za-z]?|Off[0-9]+|G[A-Z][a-z][0-9a-f]+|"
+                       r"Thing|Stuff|Elem[A-Z]?|Obj|Tbl|Blk|Tmp|Temp|Sub|Src|Dst|Ctx|Desc|Unknown[A-Za-z]*|Unk[A-Za-z0-9]*)$")
 CLASSES = (("offset", None), ("address", ADDRESS), ("register", REGISTER), ("position", POSITION), ("generic", GENERIC),
-           ("helper", HELPER), ("numbered", NUMBERED))
+           ("helper", HELPER), ("numbered", NUMBERED), ("type", None))
+
+
+VAGUE_TYPES = set()
 
 
 def classify(name):
     if name in TYPES or name in ALLOWED:
         return None
+    if name in VAGUE_TYPES:
+        return "type"
     if ADDRESS.match(name):
         return "address"
     if PAD.match(name):
@@ -111,20 +120,34 @@ def classify(name):
     if any(p.match(name) for p in OFFSET) or VIRTUAL.match(name):
         return "offset"
     for cls, pat in CLASSES[1:]:
-        if pat.match(name):
+        if pat is not None and pat.match(name):
             return cls
     if tail_offset(name):
         return "offset"
     return None
 
 
+def declared_types(texts):
+    """Type names that say nothing (T, Q, B72, S18A, Off9, Thing, Unknown...), with the files declaring them."""
+    out = collections.defaultdict(set)
+    for rel, text in texts.items():
+        for m in TYPE_DECL.finditer(text):
+            name = m.group(1) or m.group(2)
+            if TYPE_NAME.match(name):
+                out[name].add(rel)
+    return out
+
+
 def scan():
     romwords = rom_strings(REPO)
+    texts = {}
+    for p in code_files():
+        texts[str(p.relative_to(REPO))] = COMMENT.sub(lambda m: m.group(1) or " ", p.read_text(errors="replace"))
+    declared = declared_types(texts)
+    VAGUE_TYPES.update(n for n in declared if n not in romwords)
     uses = collections.defaultdict(collections.Counter)
     read = collections.defaultdict(collections.Counter)
-    for p in code_files():
-        rel = str(p.relative_to(REPO))
-        text = COMMENT.sub(lambda m: m.group(1) or " ", p.read_text(errors="replace"))
+    for rel, text in texts.items():
         prev = None
         for kind, tok, in_asm, _ in tokens(text):
             if kind == "other" and tok in " \t\r\f\v":
@@ -132,6 +155,8 @@ def scan():
             if kind == "id" and not in_asm and tok not in romwords:
                 cls = classify(tok)
                 if cls == "register" and rel in REGISTER_FILES:
+                    cls = None
+                if cls == "type" and rel not in declared[tok]:
                     cls = None
                 if cls:
                     uses[tok][rel] += 1

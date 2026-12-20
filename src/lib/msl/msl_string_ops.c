@@ -97,7 +97,7 @@ char* strncpy(char* dst, const char* src, unsigned int n)
 
 int strcmp(const char* a, const char* b)
 {
-    unsigned int word_b, wa, t;
+    unsigned int chunk_b, chunk_a, zero_bytes;
     unsigned int count;
     unsigned int align_a, align_b;
     int difference;
@@ -128,19 +128,19 @@ int strcmp(const char* a, const char* b)
             ++b;
         }
 
-        wa = *(unsigned int*)a;
-        t = (wa + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
-        word_b = *(unsigned int*)b;
-        if (t != 0)
+        chunk_a = *(unsigned int*)a;
+        zero_bytes = (chunk_a + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
+        chunk_b = *(unsigned int*)b;
+        if (zero_bytes != 0)
             goto reload_scalar;
-        while (wa == word_b) {
-            wa = *(unsigned int*)(a += STR_WORD_BYTES);
-            word_b = *(unsigned int*)(b += STR_WORD_BYTES);
-            t = (wa + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
-            if (t != 0)
+        while (chunk_a == chunk_b) {
+            chunk_a = *(unsigned int*)(a += STR_WORD_BYTES);
+            chunk_b = *(unsigned int*)(b += STR_WORD_BYTES);
+            zero_bytes = (chunk_a + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
+            if (zero_bytes != 0)
                 goto reload_scalar;
         }
-        return (wa > word_b) ? 1 : -1;
+        return (chunk_a > chunk_b) ? 1 : -1;
 
     reload_scalar:
         ch_a = *a;

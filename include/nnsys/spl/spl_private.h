@@ -118,7 +118,7 @@ void spl_draw_polygon(SplManagerView* mgr, SplElement* ptcl);
 void spl_draw_child_polygon(SplManagerView* mgr, SplElement* ptcl);
 void spl_util_set_texture(struct SplTexture* self);
 void spl_util_set_texture_stub(struct SplTexture* texture);
-void spl_emitter_init(SplSystem* o, void* p18, struct FxVec3* src3);
+void spl_emitter_init(SplSystem* system, void* definition, struct FxVec3* position_ptr);
 void spl_emitter_update(void* manager, void* self);
 void spl_manager_do_draw(void* self);
 void spl_emitter_emit(void* self, void* list);

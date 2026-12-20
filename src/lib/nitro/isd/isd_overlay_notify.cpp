@@ -26,7 +26,7 @@ struct OverlayInfo {
     u32 m_VMA;
     u32 rom_offset;
     u32 m_SIZE;
-    u32 unused;
+    u32 spare;
 };
 
 struct OverlayInfoWords {
@@ -158,7 +158,7 @@ int _ISDbgLib_RegistOverlayInfo(OverlayInitProc type, u32 vma_count, u32 lma, u3
             info_ptr->m_info[i].m_VMA = vma_count;
             info_ptr->m_info[i].rom_offset = lma;
             info_ptr->m_info[i].m_SIZE = size;
-            info_ptr->m_info[i].unused = 0;
+            info_ptr->m_info[i].spare = 0;
             j = i + 1;
             while (i + 1 < info_ptr->m_header.m_nInfoCount) {
                 if ((unsigned long long)info_ptr->m_info[j].m_VMA + info_ptr->m_info[j].m_SIZE <= end) {
@@ -243,7 +243,7 @@ int _ISDbgLib_RegistOverlayInfo(OverlayInitProc type, u32 vma_count, u32 lma, u3
                     info_ptr->m_info[i].m_VMA = vma_count;
                     info_ptr->m_info[i].rom_offset = lma;
                     info_ptr->m_info[i].m_SIZE = size;
-                    info_ptr->m_info[i].unused = 0;
+                    info_ptr->m_info[i].spare = 0;
                 }
             }
         }
@@ -254,7 +254,7 @@ int _ISDbgLib_RegistOverlayInfo(OverlayInitProc type, u32 vma_count, u32 lma, u3
         info_ptr->m_info[i].m_VMA = vma_count;
         info_ptr->m_info[i].rom_offset = lma;
         info_ptr->m_info[i].m_SIZE = size;
-        info_ptr->m_info[i].unused = 0;
+        info_ptr->m_info[i].spare = 0;
     }
 
     info_ptr->m_header.flags &= ~ISD_OVERLAY_EDITING;

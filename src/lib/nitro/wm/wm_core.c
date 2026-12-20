@@ -138,27 +138,27 @@ void WM_SetCallbackTable(WMApiid id, WMCallbackFunc callback)
 
 WMErrCode WM_SendCommand(WMApiid id, u16 paramNum, ...)
 {
-    u32* tmp_addr;
+    u32* fifo_buf;
     char* vlist;
     s32 i;
     int outcome;
 
-    (void)OS_ReceiveMessage(&s_msg_queue, (OSMessage*)&tmp_addr, OS_MESSAGE_BLOCK);
+    (void)OS_ReceiveMessage(&s_msg_queue, (OSMessage*)&fifo_buf, OS_MESSAGE_BLOCK);
 
     if (paramNum == 0) {
         DC_StoreRange(s_wm9_buffer->fifo9to7, WM_FIFO_BUF_SIZE);
-        DC_InvalidateRange(tmp_addr, WM_FIFO_BUF_SIZE);
-        MI_DmaCopy32(s_wm9_buffer->dmaNo, s_wm9_buffer->fifo9to7, tmp_addr, WM_FIFO_BUF_SIZE);
+        DC_InvalidateRange(fifo_buf, WM_FIFO_BUF_SIZE);
+        MI_DmaCopy32(s_wm9_buffer->dmaNo, s_wm9_buffer->fifo9to7, fifo_buf, WM_FIFO_BUF_SIZE);
     }
 
-    *(u16*)tmp_addr = (u16)id;
+    *(u16*)fifo_buf = (u16)id;
     vlist = (char*)(((u32)&paramNum) & ~(WM_ARG_WORD_BYTES - 1)) + WM_ARG_WORD_BYTES;
     for (i = 0; i < paramNum; i++)
-        *(tmp_addr + i + 1) = *(u32*)((vlist += WM_ARG_WORD_BYTES) - WM_ARG_WORD_BYTES);
+        *(fifo_buf + i + 1) = *(u32*)((vlist += WM_ARG_WORD_BYTES) - WM_ARG_WORD_BYTES);
 
-    DC_StoreRange(tmp_addr, WM_FIFO_BUF_SIZE);
-    outcome = PXI_SendWordByFifo(PXI_FIFO_TAG_WM, (u32)tmp_addr, FALSE);
-    (void)OS_SendMessage(&s_msg_queue, tmp_addr, OS_MESSAGE_BLOCK);
+    DC_StoreRange(fifo_buf, WM_FIFO_BUF_SIZE);
+    outcome = PXI_SendWordByFifo(PXI_FIFO_TAG_WM, (u32)fifo_buf, FALSE);
+    (void)OS_SendMessage(&s_msg_queue, fifo_buf, OS_MESSAGE_BLOCK);
 
     if (outcome < 0)
         return WM_ERRCODE_FIFO_ERROR;
@@ -196,7 +196,7 @@ WMErrCode WM_CheckStateEx(s32 paramNum, ...)
 {
     WMErrCode outcome;
     u16 now;
-    u32 temp;
+    u32 arg_word;
     char* vlist;
 
     outcome = WMi_CheckInitialized();
@@ -209,8 +209,8 @@ WMErrCode WM_CheckStateEx(s32 paramNum, ...)
     outcome = WM_ERRCODE_ILLEGAL_STATE;
     vlist = (char*)(((u32)&paramNum) & ~(WM_ARG_WORD_BYTES - 1)) + WM_ARG_WORD_BYTES;
     for (; paramNum; paramNum--) {
-        temp = *(u32*)((vlist += WM_ARG_WORD_BYTES) - WM_ARG_WORD_BYTES);
-        if (temp == now)
+        arg_word = *(u32*)((vlist += WM_ARG_WORD_BYTES) - WM_ARG_WORD_BYTES);
+        if (arg_word == now)
             outcome = WM_ERRCODE_SUCCESS;
     }
 

@@ -119,7 +119,7 @@ u8* MBi_SetRecvBufferFromChild(u8* source, u8* dst)
                 pointer = source + MB_U16_HEADER_SIZE;
                 *p = (*p) | ((hi << 8) & MB_HIGH_BYTE_MASK);
             }
-            MI_CpuCopy8(pointer, hd->u.data.reserved, pPwork->common.req_data_piece_size);
+            MI_CpuCopy8(pointer, hd->u.data.payload, pPwork->common.req_data_piece_size);
             pointer = pointer + pPwork->common.req_data_piece_size;
         } break;
 

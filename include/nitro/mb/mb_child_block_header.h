@@ -9,7 +9,7 @@ typedef struct MBCommChildBlockHeader {
     union {
         struct {
             u16 req;
-            u8 reserved[0x10];
+            u8 payload[0x10];
         } data;
         struct {
             u8 piece;

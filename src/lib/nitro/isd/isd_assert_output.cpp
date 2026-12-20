@@ -77,18 +77,18 @@ void __assert(const char* file, int line, const char* exponent10, int stop_value
 
 void Isd_AssertPrintf(const char* fmt, ...)
 {
-    struct S {
-        int f0, f1, f2, f3;
-        void* cb;
+    struct ConsoleSink {
+        int spare, max_length, char_count, stored_count;
+        void* write;
     };
-    S s;
+    ConsoleSink s;
     int* p;
 
     if (Isd_IsDebuggerFlagSet(ISD_FLAG_CONSOLE_ENABLED) != 0) {
-        s.f0 = 0;
-        s.f3 = 0;
-        s.f1 = -1;
-        s.cb = (void*)ISDi_WriteToDebugRing;
+        s.spare = 0;
+        s.stored_count = 0;
+        s.max_length = -1;
+        s.write = (void*)ISDi_WriteToDebugRing;
 
         p = (int*)(((int)&fmt) & ~VA_WORD_ALIGN_MASK) + 1;
         ISDi_VFormat(&s, fmt, &p);

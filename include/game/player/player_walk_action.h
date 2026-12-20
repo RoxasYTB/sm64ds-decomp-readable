@@ -8,12 +8,12 @@
 
 struct EhActionCursor {
     EhActionIterator iterator;
-    int unknown_14;
+    int saved_word;
 };
 
 struct EhActionWalk {
     EhActionIterator iterator;
-    int unknown_14;
+    int saved_word;
     EhThrowContext m_throw;
 #ifdef __cplusplus
     unsigned char CurrentAction();

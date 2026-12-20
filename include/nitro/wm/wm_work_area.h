@@ -59,7 +59,8 @@ typedef struct {
     unsigned char pad_1e2e[2];
     unsigned char uname[8];
     unsigned char gname[16];
-    unsigned char pad_1e48[0x98];
+    unsigned short mpBusy;
+    unsigned char pad_1e4a[0x96];
     unsigned short parentCount;
     unsigned short aid;
     int scanContinue;

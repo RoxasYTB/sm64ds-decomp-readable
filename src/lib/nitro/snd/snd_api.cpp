@@ -112,13 +112,13 @@ void SND_StartTimer(u32 chn_bit_mask, u32 cap_bit_mask, u32 alarm_bit_mask, u32 
 void SND_StopTimer(u32 chn_bit_mask, u32 cap_bit_mask, u32 alarm_bit_mask, u32 flags)
 {
     s32 i = 0;
-    u32 tmp_mask = alarm_bit_mask;
+    u32 pending_mask = alarm_bit_mask;
 
-    while (i < SND_ALARM_COUNT && tmp_mask != 0) {
-        if (tmp_mask & 1)
+    while (i < SND_ALARM_COUNT && pending_mask != 0) {
+        if (pending_mask & 1)
             SNDi_IncAlarmId(i);
         i++;
-        tmp_mask >>= 1;
+        pending_mask >>= 1;
     }
 
     push_command_impl(SND_CMD_STOP_TIMER, chn_bit_mask, cap_bit_mask, alarm_bit_mask, flags);

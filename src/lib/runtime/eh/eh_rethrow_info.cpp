@@ -13,11 +13,11 @@ EhCatchInfo* EH_FindRethrowCatchInfo(EhThrowContext* c, struct EhActionCursor* c
 {
     struct EhActionWalk l;
     unsigned char sel;
-    int tmp;
+    int catch_info_offset;
     EhCatchInfo* info;
 
     l.iterator = cursor->iterator;
-    l.unknown_14 = cursor->unknown_14;
+    l.saved_word = cursor->saved_word;
     l.m_throw = *c;
 
     sel = l.CurrentAction();
@@ -51,8 +51,8 @@ EhCatchInfo* EH_FindRethrowCatchInfo(EhThrowContext* c, struct EhActionCursor* c
         }
         break;
     }
-    read_sleb128(l.iterator.m_action + 1, &tmp);
-    info = (EhCatchInfo*)(l.m_throw.m_fp + tmp);
+    read_sleb128(l.iterator.m_action + 1, &catch_info_offset);
+    info = (EhCatchInfo*)(l.m_throw.m_fp + catch_info_offset);
     c->mThrowType = info->mTypeInfo;
     c->m_location = info->m_location;
     c->m_dtor = 0;

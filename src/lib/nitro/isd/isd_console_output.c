@@ -23,7 +23,7 @@ struct RingBuffer {
 };
 
 struct Console {
-    int unk_0;
+    int spare;
     int max_length;
     int char_count;
     int stored_count;

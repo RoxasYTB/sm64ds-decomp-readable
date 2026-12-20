@@ -763,7 +763,7 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode)
     char* q;
     char* cursor;
     u64 acc;
-    int c35;
+    int bit_limit;
     int lim;
     u64 output;
     unsigned exp2;
@@ -795,7 +795,7 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode)
         exponent10 -= ISD_X10_EXP_SHIFT;
     else
         exponent10 = 0;
-    c35 = ISD_DOUBLE_PRECISION;
+    bit_limit = ISD_DOUBLE_PRECISION;
     m |= ISD_DOUBLE_IMPLICIT_BIT;
     acc = 0;
     cnt_value = 0;
@@ -805,7 +805,7 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode)
     else
         fpflag = 0;
 
-    while (index < (((int)exp2 <= ISD_DOUBLE_PRECISION && fpflag) ? (int)exp2 : c35)) {
+    while (index < (((int)exp2 <= ISD_DOUBLE_PRECISION && fpflag) ? (int)exp2 : bit_limit)) {
         acc <<= 1;
         num_items++;
         num_items--;
@@ -877,8 +877,8 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode)
 
     for (index = ISD_DOUBLE_BYTE_MANT_HI; index >= 0; index--) {
         m = mm;
-        c35 = index << 3;
-        for (frac_k = 0; frac_k < c35; frac_k++)
+        bit_limit = index << 3;
+        for (frac_k = 0; frac_k < bit_limit; frac_k++)
             m >>= 1;
         cursor = pad((char*)(&output), index);
         frac_digits = read8_u(cursor) | ((int)m & ISD_CHAR_MASK);
@@ -953,7 +953,7 @@ u64 ISDi_SoftDoubleMul10(u64 d)
 
 u64 ISDi_SoftDoubleAdd(u64 a, u64 frac_digits)
 {
-    int tmp;
+    int exponent2;
     int expb;
     int index;
     int j;
@@ -967,9 +967,9 @@ u64 ISDi_SoftDoubleAdd(u64 a, u64 frac_digits)
     int exponent10;
 
     {
-        tmp = ISDi_SoftDoubleExponent(a);
+        exponent2 = ISDi_SoftDoubleExponent(a);
         manta = 0;
-        exponent10 = tmp;
+        exponent10 = exponent2;
     }
     expb = ISDi_SoftDoubleExponent(frac_digits);
     mantb = 0;
