@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""List the names in src/ and include/ that still read as placeholders.
+
+    python3 tools/readable/placeholders.py                 counts per class
+    python3 tools/readable/placeholders.py --list          every name, its class, uses and files
+    python3 tools/readable/placeholders.py --files         names per file
+    python3 tools/readable/placeholders.py --json OUT      everything, for scripts
+
+A placeholder is a name that says where a value sits instead of what it is:
+
+  offset      an offset spelled in the name: unk_1c, m_unk3cc, word_d0, byte_b9, half34,
+              m_particle_handle_3c_8, b9, f1c, slot_14; pad_12, reserved_14, unused, dummy when
+              code reads them as members (padding nobody reads is padding)
+              b9, w1, nib1 when code reads them as members
+  address     a RAM address spelled in the name: Absorb0204405C, S0209Ee90
+  register    a register or a stack slot: r6, sp_10, var_2c, lr, ip (outside asm bodies)
+  position    a parameter or local named after its position: a1, arg2, param0, p3
+  generic     tmp, temp, temp_vec, foo, thing, stuff, and numbered generics: data2, buf1, ptr3, flags2
+  numbered    an enumerator or flag named by its value: KIND_5, STATE_2, MODE_1
+  helper      a function named after its shape, not its job: helper, helper2, do_thing_1, sub_xx,
+              func1, impl, routine
+
+Code is read without comments, strings or asm bodies, so a register in an asm body or a
+word in a comment never counts. A name the ROM spells as a string (typeinfo, debug names)
+cannot change and is not listed.
+"""
+import argparse
+import collections
+import json
+import pathlib
+import re
+import sys
+
+REPO = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "tools" / "readable"))
+from convention import code_files, tokens  # noqa: E402
+from rewrite_audit import rom_strings  # noqa: E402
+
+COMMENT = re.compile(r'("(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\')|//[^\n]*|/\*.*?\*/', re.S)
+
+HEX = r"(?=[0-9a-f_]*[0-9])[0-9a-f]{1,4}(?:_[0-9a-f]{1,2})?"
+TYPES = set("u8 u16 u32 u64 s8 s16 s32 s64 vu8 vu16 vu32 vs8 vs16 vs32 f32 f64 fx16 fx32 fx64 fx64c".split())
+OFFSET = [
+    re.compile(r"^(?:[msg]_)?unk(?:nown)?(?:_?[0-9a-fA-F]+[a-z]?)?(?:_[0-9a-f]+)*$", re.I),
+    re.compile(r"^(?:[msg]_)?(?:field|member|offset|ofs|word|dword|half|hword|byte|slot|get|set|"
+               r"u8|u16|u32|s8|s16|s32)_?(?=[0-9a-f]*[0-9])[0-9a-f]{2,4}$"),
+    re.compile(r"^(?:[msg]_)?(?:word|dword|half|hword|byte|field|member)_?[0-9a-f]{1,4}$"),
+    re.compile(r"^[bhwdf](?=[0-9a-f_]*[0-9])[0-9a-f]{2,4}(?:_[0-9a-f])?$"),
+    re.compile(r"^(?:[msg]_)?[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)*_(?=[0-9a-f_]*[0-9])(?=[0-9a-f_]*[a-f]|[0-9]{3})"
+               r"[0-9a-f]{2,4}(?:_[0-9a-f])?$"),
+]
+PAD = re.compile(r"^(?:[msg]_)?(?:pad|padding|reserved|unused|dummy|unread)(?:[0-9]*_?[0-9a-f]*)?$|"
+                 r"^(?:[msg]_)?(?:pad|unused)[0-9]*_(?:byte_|word_)?[0-9a-f_]+$")
+SHORT = re.compile(r"^(?:[bhwd][0-9a-f]|nib[0-9])$")
+REGISTER = re.compile(r"^(?:r(?:[0-9]|1[0-5])|lr|ip|sp|sp_[0-9a-f]+|sp[0-9][0-9a-f]*|stack_[0-9a-f]+|"
+                      r"var_[0-9a-f]+|arg_[0-9a-f]{2,}|loc_?[0-9a-f]+|local_?[0-9a-f]+)$")
+POSITION = re.compile(r"^(?:a|arg|param|p|in|out)[0-9]$|^(?:arg|param)_[0-9]$")
+GENERIC = re.compile(r"^(?:[msg]_)?(?:tmp|temp|foo|bar|baz|thing|stuff|misc|something|whatever|"
+                     r"blah|xxx|todo)[0-9]*$|^(?:[msg]_)?(?:data|buf|val|var|ptr|obj|value|item|flag|flags|off|"
+                     r"offset)[0-9]$|^(?:[msg]_)?(?:tmp|temp)_[a-z0-9_]+$")
+HELPER = re.compile(r"^(?:helper|helper_?[0-9]+|[a-z0-9_]*_helper[0-9]*|sub_[0-9a-f]*[0-9][0-9a-f]*|"
+                    r"func[0-9]+|fn[0-9]+|impl[0-9]*|routine[0-9]*|do_(?:it|stuff|thing|work)[0-9]*|"
+                    r"[a-z0-9_]*_part[0-9]+|[a-z0-9_]*_step[0-9]+|inline_fn|inline_func|"
+                    r"(?:set|clear|clr|get|is|has|test|check)_(?:flag|bit|mode|state)_?[0-9a-f]+)$")
+ADDRESS = re.compile(r"^.*(?:^|[A-Za-z_])0[12][0-9A-Fa-f]{6}(?:[^0-9A-Fa-f].*)?$")
+NUMBERED = re.compile(r"^(?:[A-Z][A-Z0-9]*_)*(?:KIND|TYPE|MODE|STATE|FLAG|CASE|PHASE|STEP|VARIANT|"
+                      r"BIT)_?[0-9]+$")
+ALLOWED = {
+    "on_face_1": "terrain edge labels: the face reached through edge 1, 2, 3",
+    "on_face_2": "", "on_face_3": "",
+    "on_vertex_12": "the vertex shared by edges 1 and 2", "on_vertex_23": "", "on_vertex_31": "",
+    "denom_12": "the denominator of the edge from vertex 1 to vertex 2", "denom_23": "", "denom_31": "",
+}
+REGISTER_FILES = ("include/nitro/os/os_cpu_context.h", "src/lib/nitro/os/os_exceptions.c",
+                  "src/lib/nitro/os/os_threads.c")
+CLASSES = (("offset", None), ("address", ADDRESS), ("register", REGISTER), ("position", POSITION), ("generic", GENERIC),
+           ("helper", HELPER), ("numbered", NUMBERED))
+
+
+def classify(name):
+    if name in TYPES or name in ALLOWED:
+        return None
+    if ADDRESS.match(name):
+        return "address"
+    if PAD.match(name):
+        return "pad"
+    if SHORT.match(name):
+        return "short"
+    if any(p.match(name) for p in OFFSET):
+        return "offset"
+    for cls, pat in CLASSES[1:]:
+        if pat.match(name):
+            return cls
+    return None
+
+
+def scan():
+    romwords = rom_strings(REPO)
+    uses = collections.defaultdict(collections.Counter)
+    read = collections.defaultdict(collections.Counter)
+    for p in code_files():
+        rel = str(p.relative_to(REPO))
+        text = COMMENT.sub(lambda m: m.group(1) or " ", p.read_text(errors="replace"))
+        prev = None
+        for kind, tok, in_asm, _ in tokens(text):
+            if kind == "other" and tok in " \t\r\f\v":
+                continue
+            if kind == "id" and not in_asm and tok not in romwords:
+                cls = classify(tok)
+                if cls == "register" and rel in REGISTER_FILES:
+                    cls = None
+                if cls:
+                    uses[tok][rel] += 1
+                    if cls in ("pad", "short") and prev in (".", ">"):
+                        read[tok][rel] += 1
+            if kind != "nl":
+                prev = tok
+    return uses, read
+
+
+def table(found):
+    uses, read_pads = found
+    rows = {}
+    for name, files in uses.items():
+        cls = classify(name)
+        if cls in ("pad", "short"):
+            if name not in read_pads:
+                continue
+            cls = "offset"
+        rows[name] = {"class": cls, "uses": sum(files.values()), "files": dict(files)}
+    return rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--list", action="store_true")
+    ap.add_argument("--files", action="store_true")
+    ap.add_argument("--json")
+    a = ap.parse_args()
+    rows = table(scan())
+    if a.json:
+        pathlib.Path(a.json).write_text(json.dumps(rows, indent=1, sort_keys=True))
+    if a.list:
+        for name in sorted(rows, key=lambda n: (rows[n]["class"], -rows[n]["uses"], n)):
+            r = rows[name]
+            print(f"{r['class']:9} {r['uses']:5} {name:40} {' '.join(sorted(r['files']))}")
+    if a.files:
+        per = collections.defaultdict(list)
+        for name, r in rows.items():
+            for f in r["files"]:
+                per[f].append(name)
+        for f in sorted(per):
+            print(f"{f}: {' '.join(sorted(per[f]))}")
+    by = collections.Counter(r["class"] for r in rows.values())
+    occ = collections.Counter()
+    pairs = collections.Counter()
+    for r in rows.values():
+        occ[r["class"]] += r["uses"]
+        pairs[r["class"]] += len(r["files"])
+    for cls, _ in CLASSES:
+        print(f"{cls:9} {by[cls]:5} names {pairs[cls]:5} name-file pairs {occ[cls]:6} uses")
+    print(f"{'total':9} {len(rows):5} names {sum(pairs.values()):5} name-file pairs {sum(occ.values()):6} uses")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
