@@ -9,12 +9,14 @@
 A placeholder is a name that says where a value sits instead of what it is:
 
   offset      an offset spelled in the name: unk_1c, m_unk3cc, word_d0, byte_b9, half34,
-              m_particle_handle_3c_8, b9, f1c, slot_14; pad_12, reserved_14, unused, dummy when
+              m_particle_handle_3c_8, is_unk42_c_set, param08_mode_is2, v40, b9, f1c, slot_14,
+              slot4; pad_12, reserved_14, unused, dummy when
               code reads them as members (padding nobody reads is padding)
               b9, w1, nib1 when code reads them as members
   address     a RAM address spelled in the name: Absorb0204405C, S0209Ee90
   register    a register or a stack slot: r6, sp_10, var_2c, lr, ip (outside asm bodies)
-  position    a parameter or local named after its position: a1, arg2, param0, p3
+  position    a parameter, local or method named after its position: a1, arg2, param0, p3, m3
+              (x0, y1, t2, v1 and the like stay: they are the usual letters of a formula)
   generic     tmp, temp, temp_vec, foo, thing, stuff, and numbered generics: data2, buf1, ptr3, flags2
   numbered    an enumerator or flag named by its value: KIND_5, STATE_2, MODE_1
   helper      a function named after its shape, not its job: helper, helper2, do_thing_1, sub_xx,
@@ -46,6 +48,8 @@ OFFSET = [
                r"u8|u16|u32|s8|s16|s32)_?(?=[0-9a-f]*[0-9])[0-9a-f]{2,4}$"),
     re.compile(r"^(?:[msg]_)?(?:word|dword|half|hword|byte|field|member)_?[0-9a-f]{1,4}$"),
     re.compile(r"^[bhwdf](?=[0-9a-f_]*[0-9])[0-9a-f]{2,4}(?:_[0-9a-f])?$"),
+    re.compile(r"^(?:.*_)?unk(?:nown)?[0-9a-f]*(?:_.*)?$"),
+    re.compile(r"^v(?=[0-9a-f]*[0-9])[0-9a-f]{2}$|^slot_?[0-9a-f]{1,2}$|^(?:.*_)?param[0-9a-f]{2}(?:_.*)?$"),
     re.compile(r"^(?:[msg]_)?[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)*_(?=[0-9a-f_]*[0-9])(?=[0-9a-f_]*[a-f]|[0-9]{3})"
                r"[0-9a-f]{2,4}(?:_[0-9a-f])?$"),
 ]
@@ -54,7 +58,7 @@ PAD = re.compile(r"^(?:[msg]_)?(?:pad|padding|reserved|unused|dummy|unread)(?:[0
 SHORT = re.compile(r"^(?:[bhwd][0-9a-f]|nib[0-9])$")
 REGISTER = re.compile(r"^(?:r(?:[0-9]|1[0-5])|lr|ip|sp|sp_[0-9a-f]+|sp[0-9][0-9a-f]*|stack_[0-9a-f]+|"
                       r"var_[0-9a-f]+|arg_[0-9a-f]{2,}|loc_?[0-9a-f]+|local_?[0-9a-f]+)$")
-POSITION = re.compile(r"^(?:a|arg|param|p|in|out)[0-9]$|^(?:arg|param)_[0-9]$")
+POSITION = re.compile(r"^(?:a|arg|param|p|in|out|m)[0-9]$|^(?:arg|param)_[0-9]$")
 GENERIC = re.compile(r"^(?:[msg]_)?(?:tmp|temp|foo|bar|baz|thing|stuff|misc|something|whatever|"
                      r"blah|xxx|todo)[0-9]*$|^(?:[msg]_)?(?:data|buf|val|var|ptr|obj|value|item|flag|flags|off|"
                      r"offset)[0-9]$|^(?:[msg]_)?(?:tmp|temp)_[a-z0-9_]+$")
@@ -64,7 +68,7 @@ HELPER = re.compile(r"^(?:helper|helper_?[0-9]+|[a-z0-9_]*_helper[0-9]*|sub_[0-9
                     r"(?:set|clear|clr|get|is|has|test|check)_(?:flag|bit|mode|state)_?[0-9a-f]+)$")
 ADDRESS = re.compile(r"^.*(?:^|[A-Za-z_])0[12][0-9A-Fa-f]{6}(?:[^0-9A-Fa-f].*)?$")
 NUMBERED = re.compile(r"^(?:[A-Z][A-Z0-9]*_)*(?:KIND|TYPE|MODE|STATE|FLAG|CASE|PHASE|STEP|VARIANT|"
-                      r"BIT)_?[0-9]+$")
+                      r"BIT)_?[0-9]+$|^(?:.*_)?(?:bit|flag)_?(?:0x_?)?[0-9a-f]*_?x?(?=[0-9a-f]*[0-9])[0-9a-f]{2,8}$")
 ALLOWED = {
     "on_face_1": "terrain edge labels: the face reached through edge 1, 2, 3",
     "on_face_2": "", "on_face_3": "",
