@@ -33,8 +33,8 @@ struct daWater_Hakidasi_c : dEnemyBase_c {
     virtual void on_pending_destroy();
     virtual s32 render();
 
-    int state0();
-    int init_state0();
+    int update_blow();
+    int init_blow();
     int set_state(MachineState*);
     void empty_hakidasi_step();
 

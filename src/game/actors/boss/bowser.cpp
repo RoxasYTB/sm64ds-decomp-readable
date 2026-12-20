@@ -91,7 +91,7 @@ enum DaKpaCAssetId {
 #define KPA_MAX_FIREBALL_SHOTS 3
 #define KPA_HEALTH_FULL_SPEED 2
 #define KPA_SOUND_BANK 3
-#define KPA_TALK_CAMERA_FLAG_3 2
+#define KPA_TALK_CAMERA_HOLD_SCRIPT 2
 #define KPA_FOOT_A 1
 #define KPA_FOOT_B 2
 #define KPA_FOOT_B_JOINT 3
@@ -1960,7 +1960,9 @@ int daKpa_c::dead_default_stage_ending()
                 if (this->m_target_player->get_talk_state() == PLAYER_TALK_STARTING) {
                     int msg = (this->m_variant_id == BOWSER_FIGHT_DARK_WORLD) ? KPA_MSG_DEFEATED_DARK_WORLD
                                                                               : KPA_MSG_DEFEATED_OTHER;
-                    if (this->m_target_player->show_message(*this, msg, &m_pos, 0, KPA_TALK_CAMERA_FLAG_3))
+                    if (this->m_target_player->show_message(
+                                *this, msg, &m_pos, 0, KPA_TALK_CAMERA_HOLD_SCRIPT
+                        ))
                         this->m_talk_step++;
                 }
                 break;
@@ -2008,7 +2010,9 @@ int daKpa_c::dead_final_stage_ending()
                 if (this->m_target_player->get_talk_state() == PLAYER_TALK_STARTING) {
                     unsigned m = (count_stars() != KPA_TOTAL_STARS) ? KPA_MSG_LAST_STAR
                                                                  : KPA_MSG_LAST_STAR_ALL_STARS;
-                    if (this->m_target_player->show_message(*this, m, &m_pos, 0, KPA_TALK_CAMERA_FLAG_3)) {
+                    if (this->m_target_player->show_message(
+                                *this, m, &m_pos, 0, KPA_TALK_CAMERA_HOLD_SCRIPT
+                        )) {
                         this->m_talk_step++;
                         DialogMessage::prepare_talk();
                     }
@@ -2395,7 +2399,7 @@ int daKpa_c::update_intro_camera()
 
     switch (this->m_cutscene_step) {
         case INTRO_CAM_STEP_START:
-            cam->set_flag_3();
+            cam->hold_for_script();
             pv = &((dActor_c*)player)->m_pos;
             sp = *pv;
             sp.y = this->m_pos.y;

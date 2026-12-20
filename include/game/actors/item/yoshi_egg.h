@@ -95,7 +95,7 @@ struct daYegg_c : dEnemyBase_c {
     void update_tilt();
     void update_shadow();
     void update_model_matrix();
-    int find_target(int a1, int best);
+    int find_target(int unused_arg, int best);
     int handle_cylinder_hit();
     int behavior();
     int cleanup_resources();

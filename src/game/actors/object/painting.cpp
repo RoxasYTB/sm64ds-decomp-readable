@@ -133,18 +133,18 @@ void daPicGate_c::hit_test()
     FxVec3 b;
     FxVec3 end_b;
     FxVec3 oa;
-    daPly_c* r5;
+    daPly_c* player;
     int x, y;
     int lim;
     u32 raw;
     u8 nib;
 
-    r5 = closest_player();
-    if (r5 == 0)
+    player = closest_player();
+    if (player == 0)
         return;
 
-    vec3_asr(&a, &r5->m_prev_pos, PIC_GATE_POS_SHIFT);
-    vec3_asr(&b, &r5->m_pos, PIC_GATE_POS_SHIFT);
+    vec3_asr(&a, &player->m_prev_pos, PIC_GATE_POS_SHIFT);
+    vec3_asr(&b, &player->m_pos, PIC_GATE_POS_SHIFT);
     g_scratch_mtx = m_inv_mtx;
     MTX_MultVec43(&a, &g_scratch_mtx, &oa);
     MTX_MultVec43(&b, &g_scratch_mtx, &end_b);
@@ -268,15 +268,15 @@ void daPicGate_c::flatten_frame()
     }
 }
 
-s32 daPicGate_c::ripple_height(s32 r6)
+s32 daPicGate_c::ripple_height(s32 dist)
 {
-    unsigned short r4 = m_wave_timer;
+    unsigned short wave_timer = m_wave_timer;
     const RippleParams* wave;
-    int r5res, r4res, sum;
-    fx32 f;
-    fx16 tv;
+    int phase, amplitude, sum;
+    fx32 falloff;
+    fx16 wave_sin;
 
-    if (r4 == 0)
+    if (wave_timer == 0)
         return 0;
 
     if (((unsigned char)((create_param >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK)) == 0) {
@@ -284,30 +284,30 @@ s32 daPicGate_c::ripple_height(s32 r6)
         {
             int a = PIC_GATE_PHASE_CYCLE / wave->phase_step;
             int b = wave->wavelength / a;
-            if (r6 > b * (wave->duration - r4))
+            if (dist > b * (wave->duration - wave_timer))
                 return 0;
         }
     }
 
-    r5res = advance_wave(r6);
-    r4res = wave_amplitude(m_wave_params->duration - m_wave_timer);
+    phase = advance_wave(dist);
+    amplitude = wave_amplitude(m_wave_params->duration - m_wave_timer);
 
-    f = FX_Div(r4res, m_wave_params->radius);
-    sum = r4res + FX_MUL(-f, r6);
+    falloff = FX_Div(amplitude, m_wave_params->radius);
+    sum = amplitude + FX_MUL(-falloff, dist);
     if (sum < 0)
         sum = 0;
 
-    tv = FX_SinIdx((unsigned short)r5res >> 4);
-    return FX_MUL(tv, sum);
+    wave_sin = FX_SinIdx((unsigned short)phase >> 4);
+    return FX_MUL(wave_sin, sum);
 }
 
-s32 daPicGate_c::wave_amplitude(s32 n)
+s32 daPicGate_c::wave_amplitude(s32 frame)
 {
     const RippleParams* p = m_wave_params;
-    int r4 = p->amplitude;
-    int r1 = p->duration;
-    int r = r4 / r1;
-    return r4 - r * n;
+    int amplitude = p->amplitude;
+    int duration = p->duration;
+    int step = amplitude / duration;
+    return amplitude - step * frame;
 }
 
 s32 daPicGate_c::advance_wave(s32 dist)
@@ -330,49 +330,49 @@ void daPicGate_c::update_cell_distances()
     }
 }
 
-void daPicGate_c::begin_wave(s32 a1, s32 a2, s32 a3)
+void daPicGate_c::begin_wave(s32 x, s32 y, s32 front)
 {
-    u32 m8;
-    int r0;
-    unsigned char f;
-    m_wave_origin.x = a1;
-    m_wave_origin.y = a2;
+    u32 param;
+    int wave_row;
+    unsigned char kind;
+    m_wave_origin.x = x;
+    m_wave_origin.y = y;
     m_wave_origin.z = 0;
     update_cell_distances();
-    m8 = create_param;
-    r0 = 0;
-    if ((unsigned char)((m8 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK)
+    param = create_param;
+    wave_row = 0;
+    if ((unsigned char)((param >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK)
         == PIC_GATE_STATE_CONTINUOUS_RIPPLE) {
-        f = ((m8 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK);
-        if (f == PIC_GATE_KIND_OWN_WAVE)
-            r0 = PIC_GATE_WAVE_ROW_KIND_A;
-        else if (f == PIC_GATE_KIND_TRANSLUCENT)
-            r0 = PIC_GATE_WAVE_ROW_KIND_B;
+        kind = ((param >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK);
+        if (kind == PIC_GATE_KIND_OWN_WAVE)
+            wave_row = PIC_GATE_WAVE_ROW_KIND_A;
+        else if (kind == PIC_GATE_KIND_TRANSLUCENT)
+            wave_row = PIC_GATE_WAVE_ROW_KIND_B;
     } else {
-        switch ((unsigned char)(m8 & PIC_GATE_PARAM_WIDTH_MASK) + 1) {
+        switch ((unsigned char)(param & PIC_GATE_PARAM_WIDTH_MASK) + 1) {
             case 3:
-                r0 = 0;
+                wave_row = 0;
                 break;
             case 4:
-                r0 = 1;
+                wave_row = 1;
                 break;
             case 5:
-                r0 = 2;
+                wave_row = 2;
                 break;
             case 6:
-                r0 = 3;
+                wave_row = 3;
                 break;
             case 7:
-                r0 = 4;
+                wave_row = 4;
                 break;
             case 16:
-                r0 = 5;
+                wave_row = 5;
                 break;
         }
-        if (a3 != 0)
-            r0 += PIC_GATE_NUM_FRONT_WAVE_ROWS;
+        if (front != 0)
+            wave_row += PIC_GATE_NUM_FRONT_WAVE_ROWS;
     }
-    m_wave_params = &s_wave_params_by_shape[r0];
+    m_wave_params = &s_wave_params_by_shape[wave_row];
     m_wave_timer = m_wave_params->duration;
 }
 

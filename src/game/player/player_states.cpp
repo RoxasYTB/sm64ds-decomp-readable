@@ -1352,7 +1352,7 @@ extern int slope_is_steep(unsigned int sel, int r1);
 #define TALK_AFTER_FADE_MUSIC                  2
 #define TALK_CAMERA_LOOK_TARGET                0
 #define TALK_CAMERA_TALK                       1
-#define TALK_CAMERA_FLAG_3                     2
+#define TALK_CAMERA_HOLD_SCRIPT                     2
 
 #define PLAYER_TEXSEQ_VS_FIRST                 0x11
 #define PLAYER_TEXSEQ_END                      0x19
@@ -1703,8 +1703,8 @@ extern int slope_is_steep(unsigned int sel, int r1);
 #define DEATH_EATEN_FRAMES 60
 #define DEATH_EATEN_INVISIBLE_FRAMES 30
 #define DEATH_VS_RESPAWN_WAIT_FRAMES 30
-#define LINE_CLSN_ACTOR_FLAG_KIND_1 0x1000000
-#define LINE_CLSN_ACTOR_FLAG_KIND_2 0x2000000
+#define LINE_CLSN_ACTOR_FLAG_SQUISHES 0x1000000
+#define LINE_CLSN_ACTOR_FLAG_SQUISHING_NOW 0x2000000
 #define SQUISH_WORK_ABOVE 1
 #define SQUISH_WORK_BELOW 2
 #define SQUISH_RELEASE_WAIT_FRAMES 10
@@ -2036,7 +2036,7 @@ extern "C" {
 extern u8 g_show_touch_screen_arrows;
 }
 
-extern void load_level(int level_id, u32 entrance_id, int star_id, u32 arg3, s8 return_state);
+extern void load_level(int level_id, u32 entrance_id, int star_id, u32 load_mode, s8 return_entrance_id);
 extern u8 count_stars(void);
 
 extern int slope_get_slide_accel(int sel);
@@ -5791,7 +5791,7 @@ int daPly_c::update_event()
                 if (mEventId < PLAYER_EVENT_FIRST_LEVEL_EVENT) {
                     cursor->set_look_target_state(m_player_no, 0);
                 } else {
-                    cursor->set_flag_3();
+                    cursor->hold_for_script();
                 }
                 m_event_step++;
                 if (mEventId >= PLAYER_EVENT_FIRST_LEVEL_EVENT) {
@@ -5917,7 +5917,7 @@ int daPly_c::try_start_level_entry_event()
                 static FxVec3 s_level_intro_off(0, FX32_CONST(150), FX32_CONST(100));
                 vec3_rotate_y_and_translate(&pos, &m_pos, this->m_angle.y, &s_level_intro_off);
                 this->show_message(
-                        *this, LEVEL_ENTRY_EVENT_MESSAGE, &pos, TALK_AFTER_FADE_MUSIC, TALK_CAMERA_FLAG_3
+                        *this, LEVEL_ENTRY_EVENT_MESSAGE, &pos, TALK_AFTER_FADE_MUSIC, TALK_CAMERA_HOLD_SCRIPT
                 );
                 daDoor_c::start_kuppa_msg_bgm(KUPPA_MSG_BGM_FRAMES);
                 daDoor_c::update_kuppa_msg_bgm();
@@ -6180,8 +6180,8 @@ int daPly_c::show_message2(
     m_state_step = 1;
     m_attach_offset_y = msg;
 
-    if (e == TALK_CAMERA_FLAG_3) {
-        g_camera->set_flag_3();
+    if (e == TALK_CAMERA_HOLD_SCRIPT) {
+        g_camera->hold_for_script();
     }
 
     return 1;
@@ -6753,10 +6753,10 @@ int daPly_c::cast_vertical_line(int p1, int p2, int* outptr)
             dActor_c* found = dActor_c::find_with_id(rc.get_clsn_id());
             m_line_clsn_actor = found;
             if (found != 0) {
-                if (is_flag_set(found, LINE_CLSN_ACTOR_FLAG_KIND_1)) {
+                if (is_flag_set(found, LINE_CLSN_ACTOR_FLAG_SQUISHES)) {
                     return 1;
                 }
-                if (is_flag_set(found, LINE_CLSN_ACTOR_FLAG_KIND_2)) {
+                if (is_flag_set(found, LINE_CLSN_ACTOR_FLAG_SQUISHING_NOW)) {
                     return 2;
                 }
             }
@@ -7202,8 +7202,10 @@ int daPly_c::show_star_count_message()
         if (idx_value == -1)
             return 0;
 
-        if (show_message(*this, s_star_count_messages[idx_value], 0, TALK_AFTER_END, TALK_CAMERA_FLAG_3)) {
-            g_camera->set_flag_3();
+        if (show_message(
+                    *this, s_star_count_messages[idx_value], 0, TALK_AFTER_END, TALK_CAMERA_HOLD_SCRIPT
+            )) {
+            g_camera->hold_for_script();
             return 1;
         }
     }
@@ -8107,7 +8109,7 @@ int daPly_c::update_unlock_star_door()
             unsigned int msg = STAR_DOOR_UNLOCK_MESSAGE;
             if (m_state_arg)
                 msg = STAR_DOOR_UNLOCK_MESSAGE_ALT;
-            show_message(*this, msg, &v, TALK_AFTER_END, TALK_CAMERA_FLAG_3);
+            show_message(*this, msg, &v, TALK_AFTER_END, TALK_CAMERA_HOLD_SCRIPT);
             m_is_opening_big_door = saved;
         }
     }

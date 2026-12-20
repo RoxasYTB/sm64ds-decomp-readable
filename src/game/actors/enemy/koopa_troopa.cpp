@@ -48,7 +48,7 @@ enum DANknkAssetId {
 #define NKNK_DIVE_SLIDE_DECEL 0x800
 #define NKNK_WALK_ACCEL 0x4cc
 #define NKNK_VERT_SPEED_DIVISOR 30
-#define NKNK_RANDOM_BIT15 0x8000
+#define NKNK_RANDOM_COIN_FLIP_BIT 0x8000
 #define NKNK_COIN_KIND 2
 #define NKNK_KILL_MODE 3
 #define NKNK_CLIFF_ANGLE_LIMIT 0x3800
@@ -418,7 +418,7 @@ void daNknk_c::update_wait()
         m_state = NOSHELL_STATE_WALK;
     else
         m_state = SHELL_STATE_WALK;
-    if (((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_RANDOM_BIT15) {
+    if (((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_RANDOM_COIN_FLIP_BIT) {
         int r = ((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
         m_target_angle = (s16)(m_prev_angle.y - r);
     } else {
@@ -565,7 +565,7 @@ void daNknk_c::update_chase_shell()
                 if (m_turn_timer != 0) {
                     m_turn_timer--;
                 } else {
-                    if (((unsigned)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_RANDOM_BIT15)
+                    if (((unsigned)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_RANDOM_COIN_FLIP_BIT)
                         m_target_angle -= ((unsigned)random_int_internal(&g_actor_rng.value) >> 16)
                                 & NKNK_TURN_RANDOM_MASK;
                     else
@@ -785,12 +785,12 @@ void daNknk_c::try_start_run()
     set_anim_by_index(ANIM_RUN);
 }
 
-void daNknk_c::slide_to_stop(int a1)
+void daNknk_c::slide_to_stop(int limit)
 {
     int r = m_with_mesh_clsn.is_on_ground();
     if (r == 0)
         return;
-    approach_linear(m_horz_speed, 0, a1);
+    approach_linear(m_horz_speed, 0, limit);
     int x = m_pos.x;
     int y = m_pos.y;
     int z = m_pos.z;
@@ -1034,10 +1034,12 @@ void daNknk_c::set_anim_by_index(int index)
     m_anim_index = (u8)index;
 }
 
-void daNknk_c::spawn_footstep_dust(unsigned int a1, unsigned int a2, unsigned int a3, unsigned short a4)
+void daNknk_c::spawn_footstep_dust(
+        unsigned int first_start, unsigned int first_end, unsigned int second_start, unsigned short second_end
+)
 {
     unsigned int h = (unsigned int)(m_anm_model.curr_frame << 4) >> 16;
-    if ((h >= a1 && h <= a2) || (h >= a3 && h <= a4)) {
+    if ((h >= first_start && h <= first_end) || (h >= second_start && h <= second_end)) {
         FxVec3 position;
         int k, iscb, index, uid, iscb2;
         short ang;
@@ -1055,7 +1057,7 @@ void daNknk_c::spawn_footstep_dust(unsigned int a1, unsigned int a2, unsigned in
         iscb = actor_id_value == ACTOR_NOKONOKO;
         k = iscb ? NKNK_DUST_OFFSET_NOKONOKO : NKNK_DUST_OFFSET_SMALL;
         position.y = position.y + (k << 12);
-        if (h <= a2) {
+        if (h <= first_end) {
             index = (unsigned short)ang >> 4;
             position.x -= k * FX_SinIdx(index);
             position.z -= k * FX_CosIdx(index);

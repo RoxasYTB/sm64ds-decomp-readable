@@ -57,7 +57,7 @@ enum DaKuriKingCAssetId {
 #define KURI_KING_COPY_SPEED_RAND_MASK 0xf
 #define KURI_KING_COPY_LAUNCH_RAND_MASK 0x1f
 #define KURI_KING_COPY_SPIN_RAND_MASK 0x1000
-#define KURI_KING_TALK_CAMERA_FLAG_3 2
+#define KURI_KING_TALK_CAMERA_HOLD_SCRIPT 2
 #define KURI_KING_TALK_AFTER_HELD 1
 #define KURI_KING_COPY_POOF_TIMER_FRAMES 2
 #define KURI_KING_DEFEAT_WAIT_FRAMES 15
@@ -324,7 +324,7 @@ void daKuriKing_c::set_defeat_talk_camera()
     struct FxVec3 look, pos, input, output;
     dCamera_c* cam;
     cam = g_camera;
-    cam->set_flag_3();
+    cam->hold_for_script();
     input.x = 0;
     input.y = 0;
     input.z = 0;
@@ -488,7 +488,7 @@ void daKuriKing_c::update_defeat()
                                 (s16)msg_id,
                                 &vmsg,
                                 KURI_KING_TALK_AFTER_HELD,
-                                KURI_KING_TALK_CAMERA_FLAG_3
+                                KURI_KING_TALK_CAMERA_HOLD_SCRIPT
                         )
                         == 0)
                         return;
@@ -523,12 +523,12 @@ void daKuriKing_c::update_defeat()
             if (this->m_spawned_count == 1) {
                 dActor_c* a2 = dActor_c::find_with_actor_id(ACTOR_KURIBO, 0);
                 if (a2 != 0) {
-                    s32 flag2;
+                    s32 in_yoshi_mouth;
                     if (a2->m_flags & MFLAG_YOSHI_MOUTH_B)
-                        flag2 = 1;
+                        in_yoshi_mouth = 1;
                     else
-                        flag2 = 0;
-                    if (flag2 != 0) {
+                        in_yoshi_mouth = 0;
+                    if (in_yoshi_mouth != 0) {
                         this->m_spawned_count -= 1;
                     }
                 }
@@ -544,10 +544,10 @@ void daKuriKing_c::update_defeat()
                 this->m_wave_finished = 1;
             }
             {
-                s32 r4 = advance_material_changer();
+                s32 material_done = advance_material_changer();
                 if (step_scale_transition() == 0)
                     return;
-                if (r4 == 0)
+                if (material_done == 0)
                     return;
             }
             this->m_spawned_count = 0;
@@ -841,7 +841,7 @@ void daKuriKing_c::update_intro_talk()
 
     player = this->closest_player();
     cam = g_camera;
-    cam->set_flag_3();
+    cam->hold_for_script();
 
     look.x = this->m_pos.x;
     look.y = this->m_pos.y;
@@ -883,7 +883,7 @@ void daKuriKing_c::update_intro_talk()
         this->m_music_started = 1;
     }
     msg = (unsigned short)((int)player->create_param + KURI_KING_MSG_UPDATE_INTRO_TALK_BASE);
-    if (player->show_message(*this, msg, &msgpos[1], 0, KURI_KING_TALK_CAMERA_FLAG_3) == 0)
+    if (player->show_message(*this, msg, &msgpos[1], 0, KURI_KING_TALK_CAMERA_HOLD_SCRIPT) == 0)
         return;
     play_bank3_sound_at_position(NCS_SE_SCT_KRK_MESSAGE, &this->m_cam_space_pos);
     change_state(STATE_INTRO_TALK_END);
@@ -1339,19 +1339,19 @@ void daKuriKing_c::update_cylinders_and_footsteps()
     int yoff[3], rad[3], hgt[3];
     FxVec3 v[3];
     int i;
-    int h0, r0, y0;
+    int body_height, body_radius, body_offset_y;
     int d, a, b;
     int tx, ty, tz;
 
-    y0 = FX_MUL(this->m_scale.y, FX32_CONST(64));
+    body_offset_y = FX_MUL(this->m_scale.y, FX32_CONST(64));
     rad[1] = FX_MUL(this->m_scale.x, FX32_CONST(80));
     hgt[1] = FX_MUL(this->m_scale.y, FX32_CONST(64));
     yoff[1] = FX_MUL(this->m_scale.y, -FX32_CONST(16));
     rad[2] = FX_MUL(this->m_scale.x, FX32_CONST(80));
     hgt[2] = FX_MUL(this->m_scale.y, FX32_CONST(64));
     yoff[2] = FX_MUL(this->m_scale.y, -FX32_CONST(16));
-    h0 = FX_MUL(this->m_scale.y, FX32_CONST(150));
-    r0 = FX_MUL(this->m_scale.x, FX32_CONST(90));
+    body_height = FX_MUL(this->m_scale.y, FX32_CONST(150));
+    body_radius = FX_MUL(this->m_scale.x, FX32_CONST(90));
     yoff[0] = FX_MUL(this->m_scale.y, FX32_CONST(20));
     rad[0] = FX_MUL(this->m_scale.x, FX32_CONST(180));
     hgt[0] = FX_MUL(this->m_scale.y, FX32_CONST(260));
@@ -1372,10 +1372,10 @@ void daKuriKing_c::update_cylinders_and_footsteps()
     }
 
     tx = this->m_pos.x;
-    ty = this->m_pos.y + y0;
+    ty = this->m_pos.y + body_offset_y;
     tz = this->m_pos.z;
-    this->md_cc_cs[0].radius = r0;
-    this->md_cc_cs[0].height = h0;
+    this->md_cc_cs[0].radius = body_radius;
+    this->md_cc_cs[0].height = body_height;
     this->md_cc_cs[0].pos.x = tx;
     this->md_cc_cs[0].pos.y = ty;
     this->md_cc_cs[0].pos.z = tz;
@@ -1744,17 +1744,17 @@ int daKuriKing_c::init_resources()
     m_pos.z = FX_MUL(FX_CosIdx((u16)m_walk_angle >> 4), KURI_KING_ARENA_RADIUS);
 
     {
-        s32 a2;
-        s32 a1;
-        s32 a0;
-        s32 a3;
-        a2 = m_pos.y;
-        a1 = m_pos.z;
-        a0 = m_pos.x;
-        a3 = a2 + FX32_CONST(100);
-        pos.x = a0;
-        pos.y = a3;
-        pos.z = a1;
+        s32 pos_y;
+        s32 pos_z;
+        s32 pos_x;
+        s32 raised_y;
+        pos_y = m_pos.y;
+        pos_z = m_pos.z;
+        pos_x = m_pos.x;
+        raised_y = pos_y + FX32_CONST(100);
+        pos.x = pos_x;
+        pos.y = raised_y;
+        pos.z = pos_z;
     }
 
     dBgCh_Gnd ground;

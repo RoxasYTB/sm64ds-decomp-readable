@@ -178,8 +178,8 @@ void daFeather_c::update_model_and_shadow()
     }
 
     {
-        int r5;
-        int r4;
+        int height_above_ground;
+        int shadow_radius;
 
         dBgCh_Gnd rg;
         pos.x = m_pos.x;
@@ -189,17 +189,23 @@ void daFeather_c::update_model_and_shadow()
         rg.set_obj_and_pos(pos, this);
         rg.detect_clsn();
 
-        r5 = m_pos.y - rg.clsn_y;
-        if (r5 <= FX32_ONE)
-            r5 = FX32_ONE;
-        r4 = FX32_CONST(150) - FX_MUL(r5, FEATHER_SHADOW_SHRINK);
-        if (r4 < FX32_CONST(10))
-            r4 = FX32_CONST(10);
+        height_above_ground = m_pos.y - rg.clsn_y;
+        if (height_above_ground <= FX32_ONE)
+            height_above_ground = FX32_ONE;
+        shadow_radius = FX32_CONST(150) - FX_MUL(height_above_ground, FEATHER_SHADOW_SHRINK);
+        if (shadow_radius < FX32_CONST(10))
+            shadow_radius = FX32_CONST(10);
 
         matrix4_x3_from_rotation_y(&m_shadow_mtx, m_angle.y);
         m_shadow_mtx.t.x = m_pos.x >> 3;
         m_shadow_mtx.t.y = m_pos.y >> 3;
         m_shadow_mtx.t.z = m_pos.z >> 3;
-        drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, r4, r5 + FX32_CONST(40), FEATHER_SHADOW_ALPHA);
+        drop_shadow_rad_height(
+                m_shadow_model,
+                m_shadow_mtx,
+                shadow_radius,
+                height_above_ground + FX32_CONST(40),
+                FEATHER_SHADOW_ALPHA
+        );
     }
 }

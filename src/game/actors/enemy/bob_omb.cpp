@@ -34,7 +34,7 @@ FxVec3 g_bmb_carry_offsets[4] = {
 extern "C" {
 int angle_delta(int, int);
 
-int approach_asymptotic_min_step(int* out, int a1, int a2, int a3, int a4);
+int approach_asymptotic_min_step(int* value, int target, int rate, int limit, int step);
 
 extern signed char g_current_sublevel;
 extern unsigned char g_current_star_id;
@@ -257,9 +257,9 @@ int daBmb_c::behavior()
                 if (b == BMB_VARIANT_INERT || b == BMB_VARIANT_ACTIVATED) {
                     other = dActor_c::find_with_id(md_cc_c.other_owner);
                     if (other != 0) {
-                        int flag2 = ((dActor_c*)other)->actor_id_value;
-                        flag2 = flag2 == BMB_ACTOR_BOMBKING;
-                        if (flag2 != false) {
+                        int is_king_bob_omb = ((dActor_c*)other)->actor_id_value;
+                        is_king_bob_omb = is_king_bob_omb == BMB_ACTOR_BOMBKING;
+                        if (is_king_bob_omb != false) {
                             light_fuse(BMB_FUSE_CHAIN_FRAMES);
                             md_cc_c.flags |= DCC_EXPLOSION;
                         }
@@ -313,7 +313,7 @@ static inline int is_grabbed(daPly_c* player)
     return player->m_grabbed_by_actor != 0;
 }
 
-void daBmb_c::state0()
+void daBmb_c::update_walk()
 {
     dec_if_above0_short(&m_turn_timer);
     if (m_variant != BMB_VARIANT_STILL) {
@@ -371,7 +371,7 @@ void daBmb_c::begin_turn()
 }
 }
 
-void daBmb_c::state1()
+void daBmb_c::update_turn()
 {
     if (m_chase_player == 0) {
         m_anm_model.speed = FX32_CONST(0.5);
@@ -389,7 +389,7 @@ void daBmb_c::state1()
     begin_walk();
 }
 
-void daBmb_c::state2()
+void daBmb_c::update_notice_hop()
 {
     if (m_with_mesh_clsn.just_hit_ground()) {
         struct FxVec3 v;
@@ -404,7 +404,7 @@ void daBmb_c::state2()
         }
         begin_turn();
     } else {
-        state1();
+        update_turn();
     }
 }
 
@@ -424,7 +424,7 @@ static inline int is_flag_set(dActor_c* actor, u32 bit)
     return (actor->m_flags & bit) != 0;
 }
 
-void daBmb_c::state3()
+void daBmb_c::update_carried()
 {
     if (is_flag_set(this, ACTOR_FLAG_THROWN)) {
         toss_bomb();
@@ -446,7 +446,7 @@ extern "C" quad s_throw_vert_speeds = { { 0xa000, 0xa000, 0x1a000, 0xa000 } };
 
 void daBmb_c::begin_thrown()
 {
-    quad a1 = s_throw_horz_speeds;
+    quad speeds = s_throw_horz_speeds;
     quad a2 = s_throw_vert_speeds;
     daPly_c* p = m_carrier;
     u32 idx = 0;
@@ -455,14 +455,14 @@ void daBmb_c::begin_thrown()
         if (idx > BMB_MAX_THROW_INDEX)
             idx = BMB_MAX_THROW_INDEX;
     }
-    m_horz_speed = a1.v[idx];
+    m_horz_speed = speeds.v[idx];
     m_speed.y = a2.v[idx];
     m_state = STATE_THROWN;
     m_anm_model.set_anim((BCAFile*)g_bmb_walk_anim_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_vert_accel = -FX32_CONST(2);
 }
 
-int daBmb_c::state4()
+int daBmb_c::update_thrown()
 {
     if (m_with_mesh_clsn.is_on_ground() == 0) {
         int r = m_with_mesh_clsn.is_on_wall();
@@ -529,7 +529,7 @@ static inline int IsVsMode(void)
     return g_game_mode == GAME_MODE_VS;
 }
 
-void daBmb_c::state5()
+void daBmb_c::update_respawn()
 {
     if (dist_to_c_player() < FX32_CONST(2000))
         return;
@@ -704,12 +704,12 @@ void daBmb_c::update_shadow()
 }
 
 extern "C" {
-void daBmb_c::pick_up(int a1)
+void daBmb_c::pick_up(int carrier_actor)
 {
     if (m_state == STATE_CARRIED || m_state == STATE_THROWN)
         return;
     if (m_fuse > BMB_FUSE_EXPLODE_FRAMES || m_fuse == 0) {
-        m_carrier = (daPly_c*)a1;
+        m_carrier = (daPly_c*)carrier_actor;
         begin_carried();
     }
 }
@@ -820,22 +820,22 @@ void daBmb_c::update_state()
     }
     switch (m_state) {
         case STATE_WALK:
-            state0();
+            update_walk();
             return;
         case STATE_TURN:
-            state1();
+            update_turn();
             return;
         case STATE_NOTICE_HOP:
-            state2();
+            update_notice_hop();
             return;
         case STATE_CARRIED:
-            state3();
+            update_carried();
             return;
         case STATE_THROWN:
-            state4();
+            update_thrown();
             return;
         case STATE_RESPAWN:
-            state5();
+            update_respawn();
             return;
     }
 }

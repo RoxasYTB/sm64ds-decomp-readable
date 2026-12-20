@@ -36,7 +36,7 @@ enum DaOnmsCAssetId {
 #define ONMS_HOW_KICK 1
 #define ONMS_HOW_BUMP 2
 #define ONMS_PLAYER_CHAR_MASK 3
-#define ONMS_PROFILE_FLAG_BIT25 0x2000000
+#define ONMS_FLAG_SQUISHING_NOW 0x2000000
 #define ONMS_PARAM_PATH_ID_MASK 0xf
 
 #define ONMS_VULN_FLAGS (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_ENEMY | DCC_PLAYER)
@@ -405,7 +405,7 @@ void daOnms_c::launch(dActor_c* player, u32 how)
     m_tumble_vel_x = (FX_CosIdx(n) >> 2);
     m_tumble_vel_y = 0;
     m_tumble_vel_z = ((-FX_SinIdx(n)) >> 2);
-    m_flags &= ~ONMS_PROFILE_FLAG_BIT25;
+    m_flags &= ~ONMS_FLAG_SQUISHING_NOW;
     md_cc_ac_pos_c.radius = FX32_CONST(425);
 }
 

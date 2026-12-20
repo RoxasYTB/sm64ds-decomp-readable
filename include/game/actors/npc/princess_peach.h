@@ -41,16 +41,16 @@ struct daPeach_c : dActor_c {
     virtual int render();
     virtual void on_pending_destroy();
 
-    int init_state0();
-    int state0();
-    int init_state1();
-    int state1();
-    int init_state2();
-    int state2();
-    int init_state3();
-    int state3();
-    int init_state4();
-    int state4();
+    int update_jump();
+    int init_jump();
+    int init_talk();
+    int init_walk();
+    int init_run();
+    int update_run();
+    int update_wait();
+    int update_talk();
+    int update_walk();
+    int init_wait();
 
     void update_look_at();
     void update_ground_collision(dBgCh_Actr* collision);

@@ -404,19 +404,19 @@ int daBakubaku_c::execute_dive()
         m_speed.y = 0;
         m_speed.z = 0;
     } else {
-        FxVec3 in2;
-        FxVec3 out2;
-        in2.z = 0;
-        in2.z = FX32_CONST(20);
-        in2.x = 0;
-        in2.y = 0;
-        out2.x = 0;
-        out2.y = 0;
-        out2.z = 0;
+        FxVec3 local_lift;
+        FxVec3 world_lift;
+        local_lift.z = 0;
+        local_lift.z = FX32_CONST(20);
+        local_lift.x = 0;
+        local_lift.y = 0;
+        world_lift.x = 0;
+        world_lift.y = 0;
+        world_lift.z = 0;
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle.x);
-        MTX_MultVec43(&in2, &g_scratch_mtx, &out2);
-        m_speed.y = out2.y;
+        MTX_MultVec43(&local_lift, &g_scratch_mtx, &world_lift);
+        m_speed.y = world_lift.y;
     }
     approach_linear(m_ang_target, speed, BAKU_CHASE_TURN_STEP);
     approach_linear(m_prev_angle.x, m_ang_target, BAKU_CHASE_TURN_STEP);
@@ -459,8 +459,8 @@ int daBakubaku_c::enter_surface()
 
 int daBakubaku_c::execute_surface()
 {
-    daPly_c* r5 = closest_player();
-    if (r5 == 0)
+    daPly_c* player = closest_player();
+    if (player == 0)
         return 1;
 
     if (should_return_home() == 1 || find_chase_target() == 0) {
@@ -499,7 +499,7 @@ int daBakubaku_c::execute_surface()
     } else {
         FxVec3 vec;
         unsigned int n;
-        const s32* player_pos = &r5->m_pos.x;
+        const s32* player_pos = &player->m_pos.x;
         vec.x = player_pos[0];
         vec.y = player_pos[1];
         vec.z = player_pos[2];

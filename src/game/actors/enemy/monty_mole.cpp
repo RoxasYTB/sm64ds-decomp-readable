@@ -139,23 +139,23 @@ void daChoropu_c::update_throw_rock()
 {
     m_anm_model.advance();
     if (m_anm_model.will_hit_frame(CHOROPU_THROW_FRAME)) {
-        Vector316 v16;
+        Vector316 throw_angle;
         FxVec3 pos;
         unsigned short ax, ay;
         dActor_c* a;
         int d;
         short s;
         int px, py, pz;
-        Vector316* p_ang = &v16;
+        Vector316* p_ang = &throw_angle;
 
         ax = *(unsigned short*)&m_angle.x;
         ay = *(unsigned short*)&m_angle.y;
-        v16.y = ay;
-        v16.x = ax;
+        throw_angle.y = ay;
+        throw_angle.x = ax;
         {
             unsigned short z = *(unsigned short*)&m_angle.z;
             p_ang->z = z;
-            short yv = v16.y;
+            short yv = throw_angle.y;
             px = m_pos.x;
             pos.x = px;
             yv = (short)(yv + DEG(5.625));
@@ -210,9 +210,9 @@ void daChoropu_c::update_emerge()
     state = (raw << 4) >> 16;
 
     if (state == CHOROPU_EMERGE_FIRST_FRAME) {
-        u32* p150 = (u32*)((int)&md_cc_ac_c.flags);
+        u32* clsn_flags = (u32*)((int)&md_cc_ac_c.flags);
         u32* pb0 = (u32*)((int)&m_flags);
-        *p150 = *p150 & ~da_choropu_cc_disabled;
+        *clsn_flags = *clsn_flags & ~da_choropu_cc_disabled;
         *pb0 = *pb0 | da_choropu_flag_emerged;
     }
 
@@ -305,8 +305,8 @@ void daChoropu_c::update_hidden()
     if (dist >= FX32_CONST(250)) {
         m_state = da_choropu_st_emerge;
         m_anm_model.set_anim((BCAFile*)g_choropu_start_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-        daPly_c* p2 = closest_player();
-        m_angle.y = vec3_horz_angle(&m_pos, &p2->m_pos);
+        daPly_c* player = closest_player();
+        m_angle.y = vec3_horz_angle(&m_pos, &player->m_pos);
         {
             u32* a = (u32*)((int)&md_cc_ac_c.flags);
             u32* b = (u32*)((int)&m_flags);
@@ -323,9 +323,9 @@ void daChoropu_c::update_hidden()
 void daChoropu_c::update_setup()
 {
     {
-        u32* p150 = (u32*)((int)&md_cc_ac_c.flags);
+        u32* clsn_flags = (u32*)((int)&md_cc_ac_c.flags);
         u32* pb0 = (u32*)((int)&m_flags);
-        *p150 = *p150 | da_choropu_cc_disabled;
+        *clsn_flags = *clsn_flags | da_choropu_cc_disabled;
         *pb0 = *pb0 & ~da_choropu_flag_emerged;
     }
     if (m_group_mode != 0) {
@@ -363,8 +363,8 @@ void daChoropu_c::knock_underground()
 
     m_anm_model.curr_frame = 0;
     {
-        u32* p150 = (u32*)LAUND(&md_cc_ac_c.flags);
-        *p150 |= da_choropu_cc_disabled;
+        u32* clsn_flags = (u32*)LAUND(&md_cc_ac_c.flags);
+        *clsn_flags |= da_choropu_cc_disabled;
     }
     {
         u32* pb0 = (u32*)LAUND(&m_flags);
@@ -415,8 +415,8 @@ void daChoropu_c::knock_underground()
     }
 
     {
-        u8* p184 = (u8*)LAUND(&m_times_hit);
-        (*p184)++;
+        u8* times_hit = (u8*)LAUND(&m_times_hit);
+        (*times_hit)++;
     }
 }
 

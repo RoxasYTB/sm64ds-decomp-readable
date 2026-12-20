@@ -119,6 +119,206 @@ local	src/audio/sound_system.cpp	E	StreamChannelInfo	-
 local	src/audio/sound_system.cpp	Elem	SeqArcEntry	-
 local	src/audio/sound_system.cpp	ElemTable	SeqArcFile	-
 local	src/audio/sound_system.cpp	P5	SeqFile	-
+local	src/game/actors/object/treasure_chest.cpp	init_state0	init_closed	-
+local	include/game/actors/object/treasure_chest.h	init_state0	init_closed	-
+local	src/game/actors/object/treasure_chest.cpp	state0	update_closed	-
+local	include/game/actors/object/treasure_chest.h	state0	update_closed	-
+local	src/game/actors/object/treasure_chest.cpp	init_state1	init_opening	-
+local	include/game/actors/object/treasure_chest.h	init_state1	init_opening	-
+local	src/game/actors/object/treasure_chest.cpp	state1	update_opening	-
+local	include/game/actors/object/treasure_chest.h	state1	update_opening	-
+local	src/game/actors/object/treasure_chest.cpp	init_state2	init_open	-
+local	include/game/actors/object/treasure_chest.h	init_state2	init_open	-
+local	src/game/actors/object/treasure_chest.cpp	state2	update_open	-
+local	include/game/actors/object/treasure_chest.h	state2	update_open	-
+local	src/game/actors/object/treasure_chest.cpp	OBJ_TBOX_STATE0_STATE_TIMER_FRAMES_LIMIT	OBJ_TBOX_BUZZER_FRAME	-
+local	src/game/actors/object/treasure_chest.cpp	OBJ_TBOX_STATE0_STATE_TIMER_FRAMES	OBJ_TBOX_WRONG_ORDER_FRAMES	-
+local	src/game/actors/object/treasure_chest.cpp	OBJ_TBOX_INIT_STATE1_STATE_TIMER_FRAMES	OBJ_TBOX_STAR_DELAY_FRAMES	-
+local	src/game/actors/enemy/tornado.cpp	state0	update_wait	-
+local	include/game/actors/enemy/tornado.h	state0	update_wait	-
+local	src/game/actors/enemy/tornado.cpp	state1	update_chase	-
+local	include/game/actors/enemy/tornado.h	state1	update_chase	-
+local	src/game/actors/enemy/tornado.cpp	state2	update_vanish	-
+local	include/game/actors/enemy/tornado.h	state2	update_vanish	-
+local	src/game/actors/enemy/tornado.cpp	TOR_STATE2_STATE_TIMER_FRAMES_LIMIT	TOR_VANISH_MAX_FRAMES	-
+local	src/game/actors/enemy/tornado.cpp	TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT	TOR_CHASE_MAX_FRAMES	-
+local	src/game/actors/enemy/tornado.cpp	TOR_STATE0_CHASE_TIMER_FRAMES_LIMIT	TOR_WAIT_RESET_CHASE_FRAMES	-
+local	src/game/actors/enemy/tornado.cpp	TOR_STATE0_STATE_TIMER_FRAMES_LIMIT	TOR_WAIT_GROW_FRAMES	-
+local	src/game/actors/enemy/haunted_chair.cpp	state0	update_init	-
+local	include/game/actors/enemy/haunted_chair.h	state0	update_init	-
+local	src/game/actors/enemy/haunted_chair.cpp	state1	update_wait	-
+local	include/game/actors/enemy/haunted_chair.h	state1	update_wait	-
+local	src/game/actors/enemy/haunted_chair.cpp	state2	update_launch	-
+local	include/game/actors/enemy/haunted_chair.h	state2	update_launch	-
+local	src/game/actors/enemy/haunted_chair.cpp	state3	update_tip_over	-
+local	include/game/actors/enemy/haunted_chair.h	state3	update_tip_over	-
+local	src/game/actors/object/jet_stream.cpp	init_state0	init_blow	-
+local	include/game/actors/object/jet_stream.h	init_state0	init_blow	-
+local	src/game/actors/object/jet_stream.cpp	state0	update_blow	-
+local	include/game/actors/object/jet_stream.h	state0	update_blow	-
+local	src/game/actors/object/water_suction.cpp	init_state0	init_suck	-
+local	include/game/actors/object/water_suction.h	init_state0	init_suck	-
+local	src/game/actors/object/water_suction.cpp	state0	update_suck	-
+local	include/game/actors/object/water_suction.h	state0	update_suck	-
+local	src/game/actors/enemy/fly_guy_fireball.cpp	init_state0	init_fly	-
+local	include/game/actors/enemy/fly_guy_fireball.h	init_state0	init_fly	-
+local	src/game/actors/enemy/fly_guy_fireball.cpp	state0	update_fly	-
+local	include/game/actors/enemy/fly_guy_fireball.h	state0	update_fly	-
+local	src/game/actors/enemy/fly_guy_fireball.cpp	PROPELLER_HEYHO_FIRE_INIT_STATE0_STATE_TIMER_FRAMES	PROPELLER_HEYHO_FIRE_LIFETIME_FRAMES	-
+local	src/game/actors/enemy/rolling_snowball.cpp	init_state0	init_fly	-
+local	include/game/actors/enemy/rolling_snowball.h	init_state0	init_fly	-
+local	src/game/actors/enemy/rolling_snowball.cpp	state0	update_fly	-
+local	include/game/actors/enemy/rolling_snowball.h	state0	update_fly	-
+local	src/game/actors/enemy/rolling_snowball.cpp	SNOWBALL_INIT_STATE0_STATE_TIMER_FRAMES	SNOWBALL_LIFETIME_FRAMES	-
+local	src/game/actors/npc/princess_peach.cpp	state4	init_wait	-
+local	include/game/actors/npc/princess_peach.h	state4	init_wait	-
+local	src/game/actors/npc/princess_peach.cpp	init_state3	update_wait	-
+local	include/game/actors/npc/princess_peach.h	init_state3	update_wait	-
+local	src/game/actors/npc/princess_peach.cpp	init_state1	init_talk	-
+local	include/game/actors/npc/princess_peach.h	init_state1	init_talk	-
+local	src/game/actors/npc/princess_peach.cpp	state3	update_talk	-
+local	include/game/actors/npc/princess_peach.h	state3	update_talk	-
+local	src/game/actors/npc/princess_peach.cpp	state1	init_walk	-
+local	include/game/actors/npc/princess_peach.h	state1	init_walk	-
+local	src/game/actors/npc/princess_peach.cpp	init_state4	update_walk	-
+local	include/game/actors/npc/princess_peach.h	init_state4	update_walk	-
+local	src/game/actors/npc/princess_peach.cpp	init_state2	init_run	-
+local	include/game/actors/npc/princess_peach.h	init_state2	init_run	-
+local	src/game/actors/npc/princess_peach.cpp	state2	update_run	-
+local	include/game/actors/npc/princess_peach.h	state2	update_run	-
+local	src/game/actors/npc/princess_peach.cpp	state0	init_jump	-
+local	include/game/actors/npc/princess_peach.h	state0	init_jump	-
+local	src/game/actors/npc/princess_peach.cpp	init_state0	update_jump	-
+local	include/game/actors/npc/princess_peach.h	init_state0	update_jump	-
+local	src/game/actors/npc/big_snowman_head.cpp	init_state0	init_cry	-
+local	include/game/actors/npc/big_snowman_head.h	init_state0	init_cry	-
+local	src/game/actors/npc/big_snowman_head.cpp	state0	update_cry	-
+local	include/game/actors/npc/big_snowman_head.h	state0	update_cry	-
+local	src/game/actors/npc/big_snowman_head.cpp	init_state1	init_talk	-
+local	include/game/actors/npc/big_snowman_head.h	init_state1	init_talk	-
+local	src/game/actors/npc/big_snowman_head.cpp	state1	update_talk	-
+local	include/game/actors/npc/big_snowman_head.h	state1	update_talk	-
+local	src/game/actors/npc/big_snowman_head.cpp	init_state2	init_jump_on_body	-
+local	include/game/actors/npc/big_snowman_head.h	init_state2	init_jump_on_body	-
+local	src/game/actors/npc/big_snowman_head.cpp	state2	update_jump_on_body	-
+local	include/game/actors/npc/big_snowman_head.h	state2	update_jump_on_body	-
+local	src/game/actors/npc/big_snowman_head.cpp	init_state3	init_give_star	-
+local	include/game/actors/npc/big_snowman_head.h	init_state3	init_give_star	-
+local	src/game/actors/npc/big_snowman_head.cpp	state3	update_give_star	-
+local	include/game/actors/npc/big_snowman_head.h	state3	update_give_star	-
+local	src/game/actors/npc/big_snowman_body.cpp	init_state0	init_wait	-
+local	include/game/actors/npc/big_snowman_body.h	init_state0	init_wait	-
+local	src/game/actors/npc/big_snowman_body.cpp	state0	update_wait	-
+local	include/game/actors/npc/big_snowman_body.h	state0	update_wait	-
+local	src/game/actors/npc/big_snowman_body.cpp	init_state1	init_talk	-
+local	include/game/actors/npc/big_snowman_body.h	init_state1	init_talk	-
+local	src/game/actors/npc/big_snowman_body.cpp	state1	update_talk	-
+local	include/game/actors/npc/big_snowman_body.h	state1	update_talk	-
+local	src/game/actors/npc/big_snowman_body.cpp	init_state2	init_roll	-
+local	include/game/actors/npc/big_snowman_body.h	init_state2	init_roll	-
+local	src/game/actors/npc/big_snowman_body.cpp	state2	update_roll	-
+local	include/game/actors/npc/big_snowman_body.h	state2	update_roll	-
+local	src/game/actors/npc/big_snowman_body.cpp	init_state3	init_jump_to_head	-
+local	include/game/actors/npc/big_snowman_body.h	init_state3	init_jump_to_head	-
+local	src/game/actors/npc/big_snowman_body.cpp	state3	update_jump_to_head	-
+local	include/game/actors/npc/big_snowman_body.h	state3	update_jump_to_head	-
+local	src/game/actors/npc/big_snowman_body.cpp	init_state4	init_roll_off	-
+local	include/game/actors/npc/big_snowman_body.h	init_state4	init_roll_off	-
+local	src/game/actors/npc/big_snowman_body.cpp	state4	update_roll_off	-
+local	include/game/actors/npc/big_snowman_body.h	state4	update_roll_off	-
+local	src/game/actors/npc/big_snowman_body.cpp	init_state5	init_respawn	-
+local	include/game/actors/npc/big_snowman_body.h	init_state5	init_respawn	-
+local	src/game/actors/npc/big_snowman_body.cpp	state5	update_respawn	-
+local	include/game/actors/npc/big_snowman_body.h	state5	update_respawn	-
+local	src/game/actors/enemy/bob_omb.cpp	state0	update_walk	-
+local	include/game/actors/enemy/bob_omb.h	state0	update_walk	-
+local	src/game/actors/enemy/bob_omb.cpp	state1	update_turn	-
+local	include/game/actors/enemy/bob_omb.h	state1	update_turn	-
+local	src/game/actors/enemy/bob_omb.cpp	state2	update_notice_hop	-
+local	include/game/actors/enemy/bob_omb.h	state2	update_notice_hop	-
+local	src/game/actors/enemy/bob_omb.cpp	state3	update_carried	-
+local	include/game/actors/enemy/bob_omb.h	state3	update_carried	-
+local	src/game/actors/enemy/bob_omb.cpp	state4	update_thrown	-
+local	include/game/actors/enemy/bob_omb.h	state4	update_thrown	-
+local	src/game/actors/enemy/bob_omb.cpp	state5	update_respawn	-
+local	include/game/actors/enemy/bob_omb.h	state5	update_respawn	-
+local	src/game/actors/object/butterfly.cpp	state0	update_spawn_swarm	-
+local	include/game/actors/object/butterfly.h	state0	update_spawn_swarm	-
+local	src/game/actors/object/butterfly.cpp	state1	update_wait	-
+local	include/game/actors/object/butterfly.h	state1	update_wait	-
+local	src/game/actors/object/butterfly.cpp	state2	update_follow_player	-
+local	include/game/actors/object/butterfly.h	state2	update_follow_player	-
+local	src/game/actors/object/butterfly.cpp	state3	update_return_home	-
+local	include/game/actors/object/butterfly.h	state3	update_return_home	-
+local	src/game/actors/object/butterfly.cpp	state4	update_release	-
+local	include/game/actors/object/butterfly.h	state4	update_release	-
+local	src/game/actors/object/butterfly.cpp	state5	update_wander	-
+local	include/game/actors/object/butterfly.h	state5	update_wander	-
+local	src/game/actors/object/butterfly.cpp	state6	update_transform	-
+local	include/game/actors/object/butterfly.h	state6	update_transform	-
+local	src/game/actors/object/butterfly.cpp	state7	update_bomb_chase	-
+local	include/game/actors/object/butterfly.h	state7	update_bomb_chase	-
+local	src/game/actors/enemy/moneybag.cpp	enter_state0	enter_hidden	-
+local	include/game/actors/enemy/moneybag.h	enter_state0	enter_hidden	-
+local	src/game/actors/enemy/moneybag.cpp	update_state0	update_hidden	-
+local	include/game/actors/enemy/moneybag.h	update_state0	update_hidden	-
+local	src/game/actors/enemy/moneybag.cpp	enter_state1	enter_walk	-
+local	include/game/actors/enemy/moneybag.h	enter_state1	enter_walk	-
+local	src/game/actors/enemy/moneybag.cpp	update_state1	update_walk	-
+local	include/game/actors/enemy/moneybag.h	update_state1	update_walk	-
+local	src/game/actors/enemy/moneybag.cpp	enter_state2	enter_walk_end	-
+local	include/game/actors/enemy/moneybag.h	enter_state2	enter_walk_end	-
+local	src/game/actors/enemy/moneybag.cpp	update_state2	update_walk_end	-
+local	include/game/actors/enemy/moneybag.h	update_state2	update_walk_end	-
+local	src/game/actors/enemy/moneybag.cpp	enter_state3	enter_hop	-
+local	include/game/actors/enemy/moneybag.h	enter_state3	enter_hop	-
+local	src/game/actors/enemy/moneybag.cpp	update_state3	update_hop	-
+local	include/game/actors/enemy/moneybag.h	update_state3	update_hop	-
+local	src/game/actors/enemy/moneybag.cpp	enter_state4	enter_hop_end	-
+local	include/game/actors/enemy/moneybag.h	enter_state4	enter_hop_end	-
+local	src/game/actors/enemy/moneybag.cpp	update_state4	update_hop_end	-
+local	include/game/actors/enemy/moneybag.h	update_state4	update_hop_end	-
+local	src/game/actors/enemy/moneybag.cpp	enter_state5	enter_return_home	-
+local	include/game/actors/enemy/moneybag.h	enter_state5	enter_return_home	-
+local	src/game/actors/enemy/moneybag.cpp	update_state5	update_return_home	-
+local	include/game/actors/enemy/moneybag.h	update_state5	update_return_home	-
+local	src/game/actors/enemy/moneybag.cpp	enter_state6	enter_eaten	-
+local	include/game/actors/enemy/moneybag.h	enter_state6	enter_eaten	-
+local	src/game/actors/enemy/moneybag.cpp	update_state6	update_eaten	-
+local	include/game/actors/enemy/moneybag.h	update_state6	update_eaten	-
+local	src/game/actors/enemy/moneybag.cpp	enter_state7	enter_spat_out	-
+local	include/game/actors/enemy/moneybag.h	enter_state7	enter_spat_out	-
+local	src/game/actors/enemy/moneybag.cpp	update_state7	update_spat_out	-
+local	include/game/actors/enemy/moneybag.h	update_state7	update_spat_out	-
+local	src/game/actors/enemy/moneybag.cpp	enter_state8	enter_knocked_away	-
+local	include/game/actors/enemy/moneybag.h	enter_state8	enter_knocked_away	-
+local	src/game/actors/enemy/moneybag.cpp	update_state8	update_knocked_away	-
+local	include/game/actors/enemy/moneybag.h	update_state8	update_knocked_away	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state0	st_follow_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state0	st_follow_init	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state1	st_keep_away_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state1	st_keep_away_init	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state2	st_jump_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state2	st_jump_init	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state3	st_thief_grabbed_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state3	st_thief_grabbed_init	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state4	st_star_grabbed_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state4	st_star_grabbed_init	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state5	st_thief_eaten_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state5	st_thief_eaten_init	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state6	st_star_eaten_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state6	st_star_eaten_init	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state7	st_leave_mouth_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state7	st_leave_mouth_init	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state8	st_push_cage_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state8	st_push_cage_init	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state9	st_wait_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state9	st_wait_init	-
+local	src/game/actors/enemy/ukiki.cpp	enter_state10	st_flee_init	-
+local	include/game/actors/enemy/ukiki.h	enter_state10	st_flee_init	-
+local	src/game/actors/enemy/ukiki.cpp	MKY_ENTER_STATE10_ACTION_TIMER_FRAMES	MKY_FLEE_ACTION_FRAMES	-
+local	src/game/actors/enemy/ukiki.cpp	MKY_ENTER_STATE6_ACTION_TIMER_FRAMES	MKY_STAR_EATEN_ACTION_FRAMES	-
+local	src/game/actors/enemy/ukiki.cpp	MKY_ENTER_STATE4_ACTION_TIMER_FRAMES	MKY_STAR_GRABBED_ACTION_FRAMES	-
 local	src/engine/link/wireless_session.cpp	unk_0	kind	struct:raw_msg
 local	src/engine/link/wireless_session.cpp	unk_4	packet_size_high	struct:raw_msg
 local	src/engine/link/wireless_session.cpp	unk_8	length	struct:raw_msg
@@ -652,6 +852,292 @@ local	src/engine/render/sprite_oam.cpp	tmp	unused_arg	fn:u32 g_oam::enable_sub_o
 local	include/engine/render/sprite_oam.h	OamTmp	OamUnusedArg	file
 local	src/audio/sound_system.cpp	arc	callback_arc	fn:NNSi_SndArcLoadFile(
 local	src/audio/sound_system.cpp	alloc_user_data	callback_file_id	fn:NNSi_SndArcLoadFile(
+local	src/game/actors/boss/goomboss.cpp	flag2	in_yoshi_mouth	lines:524-534
+local	src/game/actors/boss/goomboss.cpp	r4	material_done	lines:545-552
+local	src/game/actors/boss/goomboss.cpp	r0	body_radius	fn:void daKuriKing_c::update_cylinders_and_footsteps(
+local	src/game/actors/boss/goomboss.cpp	h0	body_height	fn:void daKuriKing_c::update_cylinders_and_footsteps(
+local	src/game/actors/boss/goomboss.cpp	y0	body_offset_y	fn:void daKuriKing_c::update_cylinders_and_footsteps(
+local	src/game/actors/boss/goomboss.cpp	a2	pos_y	lines:1745-1758
+local	src/game/actors/boss/goomboss.cpp	a1	pos_z	lines:1745-1758
+local	src/game/actors/boss/goomboss.cpp	a0	pos_x	lines:1745-1758
+local	src/game/actors/boss/goomboss.cpp	a3	raised_y	lines:1745-1758
+local	src/game/actors/enemy/piranha_plant.cpp	md_cc_ac_c1	m_head_clsn	file
+local	src/game/actors/enemy/piranha_plant.cpp	md_cc_ac_c2	m_body_clsn	file
+local	include/game/actors/enemy/piranha_plant.h	md_cc_ac_c1	m_head_clsn	file
+local	include/game/actors/enemy/piranha_plant.h	md_cc_ac_c2	m_body_clsn	file
+local	src/game/actors/enemy/klepto_condor.cpp	md_cc_ac_c1	m_body_clsn	file
+local	src/game/actors/enemy/klepto_condor.cpp	md_cc_ac_c2	m_grab_clsn	file
+local	include/game/actors/enemy/klepto_condor.h	md_cc_ac_c1	m_body_clsn	file
+local	include/game/actors/enemy/klepto_condor.h	md_cc_ac_c2	m_grab_clsn	file
+local	src/game/actors/enemy/unagi.cpp	md_cc_ac_pos_c1	m_body_clsn	file
+local	src/game/actors/enemy/unagi.cpp	md_cc_ac_pos_c2	m_head_clsn	file
+local	include/game/actors/enemy/unagi.h	md_cc_ac_pos_c1	m_body_clsn	file
+local	include/game/actors/enemy/unagi.h	md_cc_ac_pos_c2	m_head_clsn	file
+local	src/game/actors/enemy/unagi.cpp	r4	body_radius	fn:void daMoray_c::update_hit_cylinders(
+local	src/game/actors/enemy/unagi.cpp	p448	segment_x	fn:void daMoray_c::update_hit_cylinders(
+local	src/game/actors/enemy/unagi.cpp	p44c	segment_y	fn:void daMoray_c::update_hit_cylinders(
+local	src/game/actors/enemy/unagi.cpp	p450	segment_z	fn:void daMoray_c::update_hit_cylinders(
+local	src/game/actors/object/crate.cpp	md_cc_ac_pos_c1	m_body_clsn	file
+local	src/game/actors/object/crate.cpp	md_cc_ac_pos_c2	m_interact_clsn	file
+local	include/game/actors/object/crate.h	md_cc_ac_pos_c1	m_body_clsn	file
+local	include/game/actors/object/crate.h	md_cc_ac_pos_c2	m_interact_clsn	file
+local	src/game/actors/boss/king_bob_omb.cpp	md_cc_ac_pos_c2	m_hurt_clsn	file
+local	include/game/actors/boss/king_bob_omb.h	md_cc_ac_pos_c2	m_hurt_clsn	file
+local	src/game/actors/item/koopa_shell.cpp	md_cc_c2	m_slide_clsn	file
+local	include/game/actors/item/koopa_shell.h	md_cc_c2	m_slide_clsn	file
+local	src/game/actors/enemy/boo.cpp	r5	attack_status	lines:766-799
+local	src/game/actors/enemy/boo.cpp	r4	turn_rate	lines:819-892
+local	src/game/actors/enemy/boo.cpp	r4	talker	lines:1896-2035
+local	src/game/actors/enemy/boo.cpp	r0	random	lines:2078-2116
+local	src/game/actors/enemy/boo.cpp	r4	attack_status	lines:2153-2165
+local	src/game/actors/enemy/boo.cpp	r6	bearing_to_player	lines:2583-2603
+local	src/game/actors/enemy/boo.cpp	r0	facing_diff	lines:2583-2603
+local	src/game/actors/enemy/boo.cpp	r4	active_dist	lines:2693-2717
+local	src/game/actors/enemy/boo.cpp	a1	min_dy_units	fn:void daTrs_c::chase_mario(
+local	src/game/actors/enemy/boo.cpp	a2	turn_rate	fn:void daTrs_c::chase_mario(
+local	src/game/actors/enemy/boo.cpp	a3	speed_factor	fn:void daTrs_c::chase_mario(
+local	src/game/actors/enemy/boo.cpp	a1	value	fn:int daTrs_c::deadband_step(
+local	src/game/actors/enemy/boo.cpp	a2	target	fn:int daTrs_c::deadband_step(
+local	src/game/actors/enemy/boo.cpp	a3	deadband	fn:int daTrs_c::deadband_step(
+local	src/game/actors/enemy/boo.cpp	a4	step	fn:int daTrs_c::deadband_step(
+local	src/game/actors/enemy/boo.cpp	a	min_speed	fn:void daTrs_c::set_vel_from_player_vel(
+local	src/game/actors/enemy/boo.cpp	b	speed_factor	fn:void daTrs_c::set_vel_from_player_vel(
+local	src/game/actors/enemy/boo.cpp	h	half_factor	fn:void daTrs_c::set_vel_from_player_vel(
+local	src/game/actors/enemy/boo.cpp	pv	player_speed	fn:void daTrs_c::set_vel_from_player_vel(
+local	src/game/actors/enemy/boo.cpp	m	scaled_min	fn:void daTrs_c::set_vel_from_player_vel(
+local	src/game/actors/enemy/boo.cpp	a2	turn_rate	fn:void daTrs_c::update_big_boo_chase(
+local	src/game/actors/enemy/boo.cpp	a3	speed_factor	fn:void daTrs_c::update_big_boo_chase(
+local	src/game/actors/enemy/boo.cpp	r5v	attack_status	fn:void daTrs_c::update_big_boo_chase(
+local	src/game/actors/enemy/boo.cpp	a	turn_rate	fn:void daTrs_c::update_key_boo_chase(
+local	src/game/actors/enemy/boo.cpp	b	speed_factor	fn:void daTrs_c::update_key_boo_chase(
+local	include/game/actors/enemy/boo.h	a1	min_dy_units	lines:196-198
+local	include/game/actors/enemy/boo.h	a2	turn_rate	lines:196-198
+local	include/game/actors/enemy/boo.h	a3	speed_factor	lines:196-198
+local	include/game/actors/enemy/boo.h	a	min_speed	lines:197-197
+local	include/game/actors/enemy/boo.h	b	speed_factor	lines:197-197
+local	include/game/actors/enemy/boo.h	a1	value	lines:198-198
+local	include/game/actors/enemy/boo.h	a2	target	lines:198-198
+local	include/game/actors/enemy/boo.h	a3	deadband	lines:198-198
+local	include/game/actors/enemy/boo.h	a4	step	lines:198-198
+local	src/game/actors/enemy/bubba.cpp	in2	local_lift	file
+local	src/game/actors/enemy/bubba.cpp	out2	world_lift	file
+local	src/game/actors/enemy/bubba.cpp	r5	player	file
+local	src/game/actors/enemy/bully_base.cpp	HIT_BIT40000	HIT_FIRE	file
+local	src/game/actors/enemy/bully_base.cpp	HIT_SPEED_BIT40000	HIT_SPEED_FIRE	file
+local	src/game/actors/enemy/bully_base.cpp	a1	attacker	fn:void daOts_c::spawn_hit_particles(
+local	include/game/actors/enemy/bully_base.h	a1	attacker	file
+local	src/game/actors/enemy/bob_omb.cpp	flag2	is_king_bob_omb	lines:255-265
+local	src/game/actors/enemy/bob_omb.cpp	a1	speeds	lines:445-460
+local	src/game/actors/enemy/bob_omb.cpp	a1	carrier_actor	fn:void daBmb_c::pick_up(
+local	src/game/actors/enemy/bob_omb.cpp	out	value	lines:37-37
+local	src/game/actors/enemy/bob_omb.cpp	a1	target	lines:37-37
+local	src/game/actors/enemy/bob_omb.cpp	a2	rate	lines:37-37
+local	src/game/actors/enemy/bob_omb.cpp	a3	limit	lines:37-37
+local	src/game/actors/enemy/bob_omb.cpp	a4	step	lines:37-37
+local	src/game/actors/item/power_star.cpp	v444	home_state	lines:1470-1492
+local	src/game/actors/item/power_star.cpp	r5	showed_message	lines:1586-1705
+local	src/game/actors/item/power_star.cpp	r4	talk_state	lines:1586-1705
+local	src/game/actors/item/power_star.cpp	f43c	kind	lines:1756-1790
+local	src/game/actors/item/power_star.cpp	r2	scale	lines:2016-2054
+local	src/game/actors/item/power_star.cpp	flag2	cond	lines:2016-2054
+local	src/game/actors/item/power_star.cpp	r8	shadow_radius	lines:2016-2054
+local	src/game/actors/item/power_star.cpp	r6	try_index	lines:2242-2315
+local	src/game/actors/item/wing_feather.cpp	r5	height_above_ground	lines:178-205
+local	src/game/actors/item/wing_feather.cpp	r4	shadow_radius	lines:178-205
+local	src/game/actors/item/yoshi_egg.cpp	unk_b0	flags	lines:282-345
+local	src/game/actors/item/yoshi_egg.cpp	unk_b0	flags	lines:347-420
+local	src/game/actors/item/yoshi_egg.cpp	r5	target	lines:430-454
+local	src/game/actors/item/yoshi_egg.cpp	v98	horz_speed	lines:456-606
+local	src/game/actors/item/yoshi_egg.cpp	unk_d1	roll_x_units	lines:456-606
+local	src/game/actors/item/yoshi_egg.cpp	r1	roll_x	lines:456-606
+local	src/game/actors/item/yoshi_egg.cpp	unk_d2	roll_z_units	lines:456-606
+local	src/game/actors/item/yoshi_egg.cpp	r2	roll_z	lines:456-606
+local	src/game/actors/item/yoshi_egg.cpp	a4ang	roll_x_angle	lines:456-606
+local	src/game/actors/item/yoshi_egg.cpp	a4	speed_x	lines:456-606
+local	src/game/actors/item/yoshi_egg.cpp	ac	speed_z	lines:456-606
+local	src/game/actors/item/yoshi_egg.cpp	r5	height_above_ground	lines:686-724
+local	src/game/actors/item/yoshi_egg.cpp	r4	shadow_radius	lines:686-724
+local	src/game/actors/item/yoshi_egg.cpp	a1	unused_arg	lines:756-813
+local	src/game/actors/item/yoshi_egg.cpp	P	StackPad	lines:756-813
+local	src/game/actors/item/yoshi_egg.cpp	_p	stack_pad	lines:756-813
+local	src/game/actors/item/yoshi_egg.cpp	_q	stack_pad_ptr	lines:756-813
+local	include/game/actors/item/yoshi_egg.h	a1	unused_arg	file
+local	src/game/actors/boss/bowser_fire.cpp	PARTICLE_VARIANT_4	PARTICLE_BOUNCING_FIRE	file
+local	src/game/actors/boss/chief_chilly.cpp	C	ChiefChillyStateView	file
+local	src/game/actors/boss/chief_chilly.cpp	pp	current_state	struct:ChiefChillyStateView
+local	src/game/actors/boss/king_bob_omb.cpp	v4a0	phase	file
+local	src/game/actors/boss/wiggler.cpp	arg0	camera	lines:113-113
+local	src/game/actors/enemy/fire_piranha_plant.cpp	scaled_sin_acc0	scaled_sin_pitch	file
+local	src/game/actors/enemy/fire_piranha_plant.cpp	scaled_cos_acc0	scaled_cos_pitch	file
+local	src/game/actors/enemy/fire_piranha_plant.cpp	sinAcc1	sin_yaw	file
+local	src/game/actors/enemy/fire_piranha_plant.cpp	cosAcc1	cos_yaw	file
+local	src/game/actors/enemy/fly_guy.cpp	V3W	Vec3Words	file
+local	src/game/actors/enemy/flying_book.cpp	p234	clsn_flags	file
+local	src/game/actors/enemy/goomba.cpp	Flags	MoveFlagBits	file
+local	src/game/actors/enemy/koopa_troopa.cpp	NKNK_RANDOM_BIT15	NKNK_RANDOM_COIN_FLIP_BIT	file
+local	src/game/actors/enemy/koopa_troopa.cpp	a1	limit	fn:void daNknk_c::slide_to_stop(
+local	src/game/actors/enemy/koopa_troopa.cpp	a1	first_start	fn:void daNknk_c::spawn_footstep_dust(
+local	src/game/actors/enemy/koopa_troopa.cpp	a2	first_end	fn:void daNknk_c::spawn_footstep_dust(
+local	src/game/actors/enemy/koopa_troopa.cpp	a3	second_start	fn:void daNknk_c::spawn_footstep_dust(
+local	src/game/actors/enemy/koopa_troopa.cpp	a4	second_end	fn:void daNknk_c::spawn_footstep_dust(
+local	include/game/actors/boss/bowser_common.h	a1	first_start	lines:55-55
+local	include/game/actors/boss/bowser_common.h	a2	first_end	lines:55-55
+local	include/game/actors/boss/bowser_common.h	a3	second_start	lines:55-55
+local	include/game/actors/boss/bowser_common.h	a4	second_end	lines:55-55
+local	src/game/actors/enemy/goomba.cpp	b0	avoiding	lines:112-115
+local	src/game/actors/enemy/goomba.cpp	flag	step_sound_latch	lines:112-115
+member	src/game/actors/enemy/goomba.cpp	b0	avoiding	file
+member	src/game/actors/enemy/goomba.cpp	flag	step_sound_latch	file
+local	src/game/actors/enemy/goomba.cpp	v98	horz_speed	lines:925-940
+local	src/game/actors/enemy/goomba.cpp	av	abs_speed	lines:925-940
+local	src/game/actors/enemy/grindel.cpp	p2	ceiling_pos	lines:60-66
+local	src/game/actors/enemy/grindel.cpp	p1	ceiling_pos_again	lines:60-66
+local	src/game/actors/enemy/monty_mole.cpp	v16	throw_angle	lines:140-200
+local	src/game/actors/enemy/monty_mole.cpp	p150	clsn_flags	file
+local	src/game/actors/enemy/monty_mole.cpp	p2	player	lines:305-312
+local	src/game/actors/enemy/rolling_snowball.cpp	snowball_hit_bit_0x_10	SNOWBALL_HIT_MEGA_CHARACTER	file
+local	src/game/actors/enemy/rolling_snowball.cpp	snowball_hit_bit_0x_40000	SNOWBALL_HIT_FIRE	file
+local	src/game/actors/enemy/rolling_snowball.cpp	a0	sound_id	lines:19-19
+local	src/game/actors/enemy/rolling_snowball.cpp	a1	pos	lines:19-19
+local	src/game/actors/enemy/scuttlebug.cpp	SPD_PROFILE_FLAG_10000000	SPD_FLAG_EGG_TARGET	file
+local	src/game/actors/enemy/scuttlebug.cpp	SPD_PROFILE_FLAG_80000	SPD_FLAG_SPAT_OUT	file
+local	src/game/actors/enemy/skeeter.cpp	p39a	target_angle_y	file
+local	src/game/actors/enemy/skeeter.cpp	p390	anim_loops	file
+local	src/game/actors/enemy/snufit.cpp	V3A	Vec3Words	file
+local	src/game/actors/enemy/spiny.cpp	TGZ_PROFILE_FLAG_10000000	TGZ_FLAG_EGG_TARGET	file
+local	src/game/actors/enemy/tox_box.cpp	ONMS_PROFILE_FLAG_BIT25	ONMS_FLAG_SQUISHING_NOW	file
+local	src/game/player/player_states.cpp	LINE_CLSN_ACTOR_FLAG_KIND_1	LINE_CLSN_ACTOR_FLAG_SQUISHES	file
+local	src/game/player/player_states.cpp	LINE_CLSN_ACTOR_FLAG_KIND_2	LINE_CLSN_ACTOR_FLAG_SQUISHING_NOW	file
+local	src/game/actors/enemy/unchained_chomp.cpp	v48	next_pos	file
+local	src/game/actors/enemy/unchained_chomp.cpp	v54	step	file
+local	src/game/actors/enemy/unchained_chomp.cpp	v60	damped_step	file
+local	src/game/actors/enemy/unchained_chomp.cpp	p6a0	chain_timer	file
+local	src/game/actors/item/extra_life_mushroom.cpp	is115	is_mega_mushroom	lines:240-252
+local	src/game/actors/item/extra_life_mushroom.cpp	is114	is_one_up	lines:240-252
+local	src/game/actors/item/key.cpp	offset7	star_clsn_offset	file
+local	src/game/actors/item/rabbit_key.cpp	unk0_ac_copy	saved_speed_z	lines:300-310
+local	src/game/actors/npc/big_snowman_body.cpp	v32	value	lines:69-72
+local	src/game/actors/npc/big_snowman_body.cpp	v64c	factor	lines:69-72
+local	src/game/actors/npc/camera_lakitu.cpp	a1	bob_speed	lines:270-280
+local	src/game/actors/npc/camera_lakitu.cpp	p1	shadow_height	lines:710-770
+local	src/game/actors/npc/camera_lakitu.cpp	p2	shadow_radius	lines:710-770
+local	src/game/actors/npc/princess_peach.cpp	PEACH_MSG_STATE3	PEACH_MSG_AFTER_RESCUE	file
+local	src/game/actors/object/brick_block.cpp	is11	is_block_ll	file
+local	src/game/actors/object/brick_block.cpp	byte1	marker_param	file
+local	src/game/actors/object/cloud.cpp	d	dist_to_camera	lines:36-46
+local	src/game/actors/object/cloud.cpp	d2	other_dist	lines:36-46
+local	src/game/actors/object/crate.cpp	a1	body_offset	lines:475-515
+local	src/game/actors/object/crate.cpp	a2	interact_offset	lines:475-515
+local	src/game/actors/object/crate.cpp	a1	move_vel	lines:669-760
+local	src/game/actors/object/crate.cpp	a2	slope_vel	lines:669-760
+local	src/game/actors/object/crate.cpp	m0	push_x	lines:669-760
+local	src/game/actors/object/crate.cpp	m1	push_z	lines:669-760
+local	src/game/actors/object/crate.cpp	r5	target_pitch	lines:768-775
+local	src/game/actors/object/crate.cpp	r4	target_roll	lines:768-775
+local	src/game/actors/object/crate.cpp	r5	height_above_ground	lines:780-806
+local	src/game/actors/object/crate.cpp	r4	shadow_radius	lines:780-806
+local	src/game/actors/object/painting.cpp	r6	dist	fn:s32 daPicGate_c::ripple_height(
+local	src/game/actors/object/painting.cpp	r4	wave_timer	fn:s32 daPicGate_c::ripple_height(
+local	src/game/actors/object/painting.cpp	r5res	phase	fn:s32 daPicGate_c::ripple_height(
+local	src/game/actors/object/painting.cpp	r4res	amplitude	fn:s32 daPicGate_c::ripple_height(
+local	src/game/actors/object/painting.cpp	f	falloff	fn:s32 daPicGate_c::ripple_height(
+local	src/game/actors/object/painting.cpp	tv	wave_sin	fn:s32 daPicGate_c::ripple_height(
+local	src/game/actors/object/painting.cpp	n	frame	fn:s32 daPicGate_c::wave_amplitude(
+local	src/game/actors/object/painting.cpp	r4	amplitude	fn:s32 daPicGate_c::wave_amplitude(
+local	src/game/actors/object/painting.cpp	r1	duration	fn:s32 daPicGate_c::wave_amplitude(
+local	src/game/actors/object/painting.cpp	r	step	fn:s32 daPicGate_c::wave_amplitude(
+local	src/game/actors/object/painting.cpp	r5	player	lines:130-150
+local	include/game/actors/object/painting.h	frames	dist	lines:64-64
+local	src/game/actors/object/crazed_crate.cpp	has_bit14	is_carried	lines:115-122
+local	src/game/actors/object/door.cpp	a1	state_arg	fn:int daDoor_c::st_wait_main(
+local	src/game/actors/object/door.cpp	p	state	fn:int daDoor_c::set_state(
+local	src/game/actors/object/door.cpp	a2	state_arg	fn:int daDoor_c::set_state(
+local	src/game/actors/object/door.cpp	q	record	fn:int daDoor_c::set_state(
+local	src/game/actors/object/door.cpp	r5	state	fn:int daDoor_c::try_open_door(
+local	src/game/actors/object/door.cpp	r4	player	fn:int daDoor_c::try_open_door(
+local	src/game/actors/object/door.cpp	r5	player	lines:578-586
+local	src/game/actors/object/door.cpp	r4	player_arg	lines:650-730
+local	include/game/actors/object/door.h	a1	state_arg	file
+local	include/game/actors/object/door.h	r5	state	file
+local	include/game/actors/object/door.h	r4	player	file
+local	include/game/actors/object/door.h	a2	state_arg	file
+local	src/game/actors/object/jet_stream.cpp	r0	level	lines:35-35
+local	src/game/actors/object/jet_stream.cpp	r1	star_id	lines:35-35
+local	src/game/actors/object/mansion_trap_door.cpp	v16	spawn_angle	lines:455-480
+local	src/game/actors/object/manta_ray.cpp	keep0ac	saved_speed_z	lines:258-268
+local	src/game/actors/object/question_block.cpp	SAVE_FLAGS1_BIT31	HATENA_SWITCH_PRESSED_FLAG	file
+local	src/game/actors/object/sign_post.cpp	r4	pose	lines:695-730
+local	src/game/actors/object/star_switch.cpp	id344	target_id	lines:193-232
+local	src/game/actors/platform/floating_board.cpp	val1	tilt_x	lines:104-136
+local	src/game/actors/platform/floating_board.cpp	val2	tilt_z	lines:104-136
+local	src/game/actors/object/rolling_iron_ball.cpp	px	next_x	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	ax	cur_x	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	prevx	prev_x	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	pz	next_z	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	az	cur_z	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	prevz	prev_z	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	py	next_y	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	prevy	prev_y	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	ay	cur_y	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	coef_a	seg_x	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	coef_b	seg_y	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	coef_c8	seg_z	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	coef_c6	to_next_x	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	coef_c7	to_next_y	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	coef_csl	to_next_z	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	sign_6	seg_sign_x	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	sign_7	seg_sign_y	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	s8	seg_sign_z	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	sin_a	to_next_sign_x	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	sign_sl	to_next_sign_y	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/rolling_iron_ball.cpp	s_b	to_next_sign_z	fn:int daIbl_c::advance_path(
+local	src/game/actors/object/question_block.cpp	p1	character	fn:void daObjHatenaBlock_c::spawn_prize_mario_cap(
+local	src/game/actors/object/question_block.cpp	p2	cap_param	fn:void daObjHatenaBlock_c::spawn_prize_mario_cap(
+local	include/game/actors/object/question_block.h	p1	character	lines:59-59
+local	include/game/actors/object/question_block.h	p2	cap_param	lines:59-59
+local	src/game/actors/trigger/cutscene_object.cpp	temp_vec	trig	file
+local	src/game/actors/trigger/cutscene_object.cpp	inline_fn	identity_u32	file
+local	src/game/actors/trigger/cutscene_object.cpp	p1	x	fn:void StaffRollState::spawn_sparkle(
+local	src/game/actors/trigger/cutscene_object.cpp	p2	y	fn:void StaffRollState::spawn_sparkle(
+local	src/game/actors/trigger/cutscene_object.cpp	p3	definition_param	fn:void StaffRollState::spawn_sparkle(
+local	src/game/actors/trigger/cutscene_object.cpp	p4	system_param	fn:void StaffRollState::spawn_sparkle(
+local	include/game/actors/trigger/cutscene_object.h	p1	x	lines:183-183
+local	include/game/actors/trigger/cutscene_object.h	p2	y	lines:183-183
+local	include/game/actors/trigger/cutscene_object.h	p3	definition_param	lines:183-183
+local	include/game/actors/trigger/cutscene_object.h	p4	system_param	lines:183-183
+member	src/game/actors/trigger/cutscene_object.cpp	pad_38	spare	file
+local	include/game/actors/trigger/cutscene_object.h	pad_38	spare	lines:98-98
+local	src/game/actors/trigger/cutscene_object.cpp	r5	asset	fn:void StaffRollState::init(
+local	src/game/actors/trigger/cutscene_object.cpp	unk_6	doll_chars	fn:void StaffRollState::init(
+local	src/game/actors/trigger/cutscene_object.cpp	unk_1	target_magnitude	fn:int daDemo_c::update_view_space_slide(
+local	src/game/actors/trigger/cutscene_object.cpp	unk_2	magnitude_step	fn:int daDemo_c::update_view_space_slide(
+local	src/game/actors/trigger/scene_exit.cpp	arg3	load_mode	lines:19-19
+local	src/game/actors/trigger/scene_exit.cpp	return_state	return_entrance_id	lines:19-19
+local	src/game/player/player_states.cpp	arg3	load_mode	lines:2039-2039
+local	src/game/player/player_states.cpp	return_state	return_entrance_id	lines:2039-2039
+local	src/game/actors/trigger/scene_exit.cpp	out1	held_local_pos	lines:78-165
+local	src/game/actors/trigger/scene_exit.cpp	out2	local_pos	lines:78-165
+local	src/game/actor/actor_core.cpp	N	Node	file
+local	src/game/actor/actor_core.cpp	L	List	file
+local	src/game/actor/actor_scene_node.cpp	N	Node	file
+local	src/game/actor/capturable_enemy_main.cpp	pin_d1	force_destructor_emission	file
+local	src/game/actor/game_actor.cpp	tmp	stack_reserve	lines:150-156
+local	src/game/actors/object/painting.cpp	a1	x	fn:void daPicGate_c::begin_wave(
+local	src/game/actors/object/painting.cpp	a2	y	fn:void daPicGate_c::begin_wave(
+local	src/game/actors/object/painting.cpp	a3	front	fn:void daPicGate_c::begin_wave(
+local	src/game/actors/object/painting.cpp	r0	wave_row	fn:void daPicGate_c::begin_wave(
+local	src/game/actors/object/painting.cpp	m8	param	fn:void daPicGate_c::begin_wave(
+local	src/game/actors/object/painting.cpp	f	kind	fn:void daPicGate_c::begin_wave(
+local	src/game/actors/object/crate.cpp	r5	carry_row	lines:822-860
+local	src/game/actors/item/power_star.cpp	step2	shrink_step	lines:1015-1035
+local	src/game/actors/item/power_star.cpp	spd2	scale	lines:1015-1035
+local	src/game/actors/item/power_star.cpp	r2	star_id	fn:u8 daStar_c::pick_talk_state(
+local	src/game/actors/enemy/monty_mole.cpp	p184	times_hit	lines:415-420
+local	src/game/actors/item/power_star.cpp	spd2	scale	lines:952-1061
+member	src/game/actors/boss/chief_chilly.cpp	pp	current_state	file
+local	src/game/actors/object/crate.cpp	i94	unused_index	file
+local	src/game/actors/object/crate.cpp	iang	unused_angle	file
+local	src/game/actors/enemy/boo.cpp	p19c	unused_ptr	file
 member	src/engine/model/model_transforms.cpp	f0	name	SrcA
 member	src/engine/model/model_transforms.cpp	f4	texture_id	SrcA
 member	src/engine/model/model_transforms.cpp	f8	palette_id	SrcA
@@ -833,3 +1319,104 @@ symbol	-	_ZNK7dBgW_Kc16get_unk_octree_yEv	_ZNK7dBgW_Kc16get_octree_top_yEv	-
 symbol	-	_ZN1C13advance_blockEPv	_ZN11SoundStream13advance_blockEPv	-
 symbol	-	_ZN1C19start_channel_timerEv	_ZN11SoundStream19start_channel_timerEv	-
 symbol	-	_ZN5g_oam14enable_sub_oamEP6OamTmp	_ZN5g_oam14enable_sub_oamEP12OamUnusedArg	-
+symbol	-	_Z25chief_chilly_change_stateP1CPMS_FivE	_Z25chief_chilly_change_stateP20ChiefChillyStateViewPMS_FivE	-
+symbol	-	_Z6pin_d1P11dCapEnemy_c	_Z25force_destructor_emissionP11dCapEnemy_c	-
+symbol	-	_ZN11daObjTbox_c11init_state0Ev	_ZN11daObjTbox_c11init_closedEv	-
+symbol	-	_ZN11daObjTbox_c11init_state1Ev	_ZN11daObjTbox_c12init_openingEv	-
+symbol	-	_ZN11daObjTbox_c11init_state2Ev	_ZN11daObjTbox_c9init_openEv	-
+symbol	-	_ZN11daObjTbox_c6state0Ev	_ZN11daObjTbox_c13update_closedEv	-
+symbol	-	_ZN11daObjTbox_c6state1Ev	_ZN11daObjTbox_c14update_openingEv	-
+symbol	-	_ZN11daObjTbox_c6state2Ev	_ZN11daObjTbox_c11update_openEv	-
+symbol	-	_ZN12PriorityList1L18insert_by_priorityEPv	_ZN12PriorityList4List18insert_by_priorityEPv	-
+symbol	-	_ZN12daBgSnmBdy_c11init_state0Ev	_ZN12daBgSnmBdy_c9init_waitEv	-
+symbol	-	_ZN12daBgSnmBdy_c11init_state1Ev	_ZN12daBgSnmBdy_c9init_talkEv	-
+symbol	-	_ZN12daBgSnmBdy_c11init_state2Ev	_ZN12daBgSnmBdy_c9init_rollEv	-
+symbol	-	_ZN12daBgSnmBdy_c11init_state3Ev	_ZN12daBgSnmBdy_c17init_jump_to_headEv	-
+symbol	-	_ZN12daBgSnmBdy_c11init_state4Ev	_ZN12daBgSnmBdy_c13init_roll_offEv	-
+symbol	-	_ZN12daBgSnmBdy_c11init_state5Ev	_ZN12daBgSnmBdy_c12init_respawnEv	-
+symbol	-	_ZN12daBgSnmBdy_c6state0Ev	_ZN12daBgSnmBdy_c11update_waitEv	-
+symbol	-	_ZN12daBgSnmBdy_c6state1Ev	_ZN12daBgSnmBdy_c11update_talkEv	-
+symbol	-	_ZN12daBgSnmBdy_c6state2Ev	_ZN12daBgSnmBdy_c11update_rollEv	-
+symbol	-	_ZN12daBgSnmBdy_c6state3Ev	_ZN12daBgSnmBdy_c19update_jump_to_headEv	-
+symbol	-	_ZN12daBgSnmBdy_c6state4Ev	_ZN12daBgSnmBdy_c15update_roll_offEv	-
+symbol	-	_ZN12daBgSnmBdy_c6state5Ev	_ZN12daBgSnmBdy_c14update_respawnEv	-
+symbol	-	_ZN12daBgSnmHed_c11init_state0Ev	_ZN12daBgSnmHed_c8init_cryEv	-
+symbol	-	_ZN12daBgSnmHed_c11init_state1Ev	_ZN12daBgSnmHed_c9init_talkEv	-
+symbol	-	_ZN12daBgSnmHed_c11init_state2Ev	_ZN12daBgSnmHed_c17init_jump_on_bodyEv	-
+symbol	-	_ZN12daBgSnmHed_c11init_state3Ev	_ZN12daBgSnmHed_c14init_give_starEv	-
+symbol	-	_ZN12daBgSnmHed_c6state0Ev	_ZN12daBgSnmHed_c10update_cryEv	-
+symbol	-	_ZN12daBgSnmHed_c6state1Ev	_ZN12daBgSnmHed_c11update_talkEv	-
+symbol	-	_ZN12daBgSnmHed_c6state2Ev	_ZN12daBgSnmHed_c19update_jump_on_bodyEv	-
+symbol	-	_ZN12daBgSnmHed_c6state3Ev	_ZN12daBgSnmHed_c16update_give_starEv	-
+symbol	-	_ZN12daSnowball_c11init_state0Ev	_ZN12daSnowball_c8init_flyEv	-
+symbol	-	_ZN12daSnowball_c6state0Ev	_ZN12daSnowball_c10update_flyEv	-
+symbol	-	_ZN13SceneTreeLink1N13add_tree_nodeEPS0_S1_	_ZN13SceneTreeLink4Node13add_tree_nodeEPS0_S1_	-
+symbol	-	_ZN17daWater_Suikomi_c11init_state0Ev	_ZN17daWater_Suikomi_c9init_suckEv	-
+symbol	-	_ZN17daWater_Suikomi_c6state0Ev	_ZN17daWater_Suikomi_c11update_suckEv	-
+symbol	-	_ZN18daWater_Hakidasi_c11init_state0Ev	_ZN18daWater_Hakidasi_c9init_blowEv	-
+symbol	-	_ZN18daWater_Hakidasi_c6state0Ev	_ZN18daWater_Hakidasi_c11update_blowEv	-
+symbol	-	_ZN24daPropeller_Heyho_Fire_c11init_state0Ev	_ZN24daPropeller_Heyho_Fire_c8init_flyEv	-
+symbol	-	_ZN24daPropeller_Heyho_Fire_c6state0Ev	_ZN24daPropeller_Heyho_Fire_c10update_flyEv	-
+symbol	-	_ZN7daBmb_c6state0Ev	_ZN7daBmb_c11update_walkEv	-
+symbol	-	_ZN7daBmb_c6state1Ev	_ZN7daBmb_c11update_turnEv	-
+symbol	-	_ZN7daBmb_c6state2Ev	_ZN7daBmb_c17update_notice_hopEv	-
+symbol	-	_ZN7daBmb_c6state3Ev	_ZN7daBmb_c14update_carriedEv	-
+symbol	-	_ZN7daBmb_c6state4Ev	_ZN7daBmb_c13update_thrownEv	-
+symbol	-	_ZN7daBmb_c6state5Ev	_ZN7daBmb_c14update_respawnEv	-
+symbol	-	_ZN7daMky_c12enter_state0Ev	_ZN7daMky_c14st_follow_initEv	-
+symbol	-	_ZN7daMky_c12enter_state1Ev	_ZN7daMky_c17st_keep_away_initEv	-
+symbol	-	_ZN7daMky_c12enter_state2Ev	_ZN7daMky_c12st_jump_initEv	-
+symbol	-	_ZN7daMky_c12enter_state3Ev	_ZN7daMky_c21st_thief_grabbed_initEv	-
+symbol	-	_ZN7daMky_c12enter_state4Ev	_ZN7daMky_c20st_star_grabbed_initEv	-
+symbol	-	_ZN7daMky_c12enter_state5Ev	_ZN7daMky_c19st_thief_eaten_initEv	-
+symbol	-	_ZN7daMky_c12enter_state6Ev	_ZN7daMky_c18st_star_eaten_initEv	-
+symbol	-	_ZN7daMky_c12enter_state7Ev	_ZN7daMky_c19st_leave_mouth_initEv	-
+symbol	-	_ZN7daMky_c12enter_state8Ev	_ZN7daMky_c17st_push_cage_initEv	-
+symbol	-	_ZN7daMky_c12enter_state9Ev	_ZN7daMky_c12st_wait_initEv	-
+symbol	-	_ZN7daMky_c13enter_state10Ev	_ZN7daMky_c12st_flee_initEv	-
+symbol	-	_ZN7daTor_c6state0Ev	_ZN7daTor_c11update_waitEv	-
+symbol	-	_ZN7daTor_c6state1Ev	_ZN7daTor_c12update_chaseEv	-
+symbol	-	_ZN7daTor_c6state2Ev	_ZN7daTor_c13update_vanishEv	-
+symbol	-	_ZN8daGmch_c12enter_state0Ev	_ZN8daGmch_c12enter_hiddenEv	-
+symbol	-	_ZN8daGmch_c12enter_state1Ev	_ZN8daGmch_c10enter_walkEv	-
+symbol	-	_ZN8daGmch_c12enter_state2Ev	_ZN8daGmch_c14enter_walk_endEv	-
+symbol	-	_ZN8daGmch_c12enter_state3Ev	_ZN8daGmch_c9enter_hopEv	-
+symbol	-	_ZN8daGmch_c12enter_state4Ev	_ZN8daGmch_c13enter_hop_endEv	-
+symbol	-	_ZN8daGmch_c12enter_state5Ev	_ZN8daGmch_c17enter_return_homeEv	-
+symbol	-	_ZN8daGmch_c12enter_state6Ev	_ZN8daGmch_c11enter_eatenEv	-
+symbol	-	_ZN8daGmch_c12enter_state7Ev	_ZN8daGmch_c14enter_spat_outEv	-
+symbol	-	_ZN8daGmch_c12enter_state8Ev	_ZN8daGmch_c18enter_knocked_awayEv	-
+symbol	-	_ZN8daGmch_c13update_state0Ev	_ZN8daGmch_c13update_hiddenEv	-
+symbol	-	_ZN8daGmch_c13update_state1Ev	_ZN8daGmch_c11update_walkEv	-
+symbol	-	_ZN8daGmch_c13update_state2Ev	_ZN8daGmch_c15update_walk_endEv	-
+symbol	-	_ZN8daGmch_c13update_state3Ev	_ZN8daGmch_c10update_hopEv	-
+symbol	-	_ZN8daGmch_c13update_state4Ev	_ZN8daGmch_c14update_hop_endEv	-
+symbol	-	_ZN8daGmch_c13update_state5Ev	_ZN8daGmch_c18update_return_homeEv	-
+symbol	-	_ZN8daGmch_c13update_state6Ev	_ZN8daGmch_c12update_eatenEv	-
+symbol	-	_ZN8daGmch_c13update_state7Ev	_ZN8daGmch_c15update_spat_outEv	-
+symbol	-	_ZN8daGmch_c13update_state8Ev	_ZN8daGmch_c19update_knocked_awayEv	-
+symbol	-	_ZN8daStar_c10init_kind8Ev	_ZN8daStar_c14init_open_animEv	-
+symbol	-	_ZN8daStar_c10init_kind9Ev	_ZN8daStar_c13init_get_animEv	-
+symbol	-	_ZN9dCamera_c10set_flag_3Ev	_ZN9dCamera_c15hold_for_scriptEv	-
+symbol	-	_ZN9daBtfly_c6state0Ev	_ZN9daBtfly_c18update_spawn_swarmEv	-
+symbol	-	_ZN9daBtfly_c6state1Ev	_ZN9daBtfly_c11update_waitEv	-
+symbol	-	_ZN9daBtfly_c6state2Ev	_ZN9daBtfly_c20update_follow_playerEv	-
+symbol	-	_ZN9daBtfly_c6state3Ev	_ZN9daBtfly_c18update_return_homeEv	-
+symbol	-	_ZN9daBtfly_c6state4Ev	_ZN9daBtfly_c14update_releaseEv	-
+symbol	-	_ZN9daBtfly_c6state5Ev	_ZN9daBtfly_c13update_wanderEv	-
+symbol	-	_ZN9daBtfly_c6state6Ev	_ZN9daBtfly_c16update_transformEv	-
+symbol	-	_ZN9daBtfly_c6state7Ev	_ZN9daBtfly_c17update_bomb_chaseEv	-
+symbol	-	_ZN9daChair_c6state0Ev	_ZN9daChair_c11update_initEv	-
+symbol	-	_ZN9daChair_c6state1Ev	_ZN9daChair_c11update_waitEv	-
+symbol	-	_ZN9daChair_c6state2Ev	_ZN9daChair_c13update_launchEv	-
+symbol	-	_ZN9daChair_c6state3Ev	_ZN9daChair_c15update_tip_overEv	-
+symbol	-	_ZN9daPeach_c11init_state0Ev	_ZN9daPeach_c11update_jumpEv	-
+symbol	-	_ZN9daPeach_c11init_state1Ev	_ZN9daPeach_c9init_talkEv	-
+symbol	-	_ZN9daPeach_c11init_state2Ev	_ZN9daPeach_c8init_runEv	-
+symbol	-	_ZN9daPeach_c11init_state3Ev	_ZN9daPeach_c11update_waitEv	-
+symbol	-	_ZN9daPeach_c11init_state4Ev	_ZN9daPeach_c11update_walkEv	-
+symbol	-	_ZN9daPeach_c6state0Ev	_ZN9daPeach_c9init_jumpEv	-
+symbol	-	_ZN9daPeach_c6state1Ev	_ZN9daPeach_c9init_walkEv	-
+symbol	-	_ZN9daPeach_c6state2Ev	_ZN9daPeach_c10update_runEv	-
+symbol	-	_ZN9daPeach_c6state3Ev	_ZN9daPeach_c11update_talkEv	-
+symbol	-	_ZN9daPeach_c6state4Ev	_ZN9daPeach_c9init_waitEv	-

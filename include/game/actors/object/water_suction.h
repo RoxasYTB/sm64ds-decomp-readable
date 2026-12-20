@@ -30,8 +30,8 @@ struct daWater_Suikomi_c : dEnemyBase_c {
     int render();
 
     void check_contact();
-    int state0();
-    int init_state0();
+    int update_suck();
+    int init_suck();
     int set_state(MachineState*);
     void empty_suikomi_step();
 };

@@ -259,7 +259,7 @@ void daObjKey_c::state_fly_to_center()
             m_saved_cam_pos.x = pos->x;
             m_saved_cam_pos.y = pos->y;
             m_saved_cam_pos.z = pos->z;
-            cam->set_flag_3();
+            cam->hold_for_script();
             m_step++;
             Audio::change_music_volume(0, g_music_volume / OBJ_KEY_BGM_DUCK_DIVISOR);
             break;
@@ -386,7 +386,7 @@ void daObjKey_c::state_star_jump()
             m_saved_cam_pos.x = pos->x;
             m_saved_cam_pos.y = pos->y;
             m_saved_cam_pos.z = pos->z;
-            cam->set_flag_3();
+            cam->hold_for_script();
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
@@ -517,7 +517,7 @@ void daObjKey_c::state_drop()
             m_saved_cam_pos.x = pos->x;
             m_saved_cam_pos.y = pos->y;
             m_saved_cam_pos.z = pos->z;
-            cam->set_flag_3();
+            cam->hold_for_script();
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
@@ -680,7 +680,7 @@ static inline int is_actor_id(dActor_c* actor, int id)
 int daObjKey_c::behavior()
 {
     FxVec3 vec;
-    FxVec3 offset7;
+    FxVec3 star_clsn_offset;
     FxVec3 offset;
     int animID = m_anim_id;
 
@@ -738,10 +738,10 @@ int daObjKey_c::behavior()
     update_model_transform();
     md_cc_ac_pos_c.clear();
     if (m_state == KEY_KIND_POWER_STAR) {
-        offset7.x = s_key_star_collider_offset.x;
-        offset7.y = s_key_star_collider_offset.y;
-        offset7.z = s_key_star_collider_offset.z;
-        md_cc_ac_pos_c.set_pos_relative_to_actor(offset7);
+        star_clsn_offset.x = s_key_star_collider_offset.x;
+        star_clsn_offset.y = s_key_star_collider_offset.y;
+        star_clsn_offset.z = s_key_star_collider_offset.z;
+        md_cc_ac_pos_c.set_pos_relative_to_actor(star_clsn_offset);
     } else {
         offset.x = s_key_collider_offset.x;
         offset.y = s_key_collider_offset.y;
@@ -754,7 +754,7 @@ int daObjKey_c::behavior()
 
 int daObjKey_c::init_resources()
 {
-    FxVec3 offset7;
+    FxVec3 star_clsn_offset;
     FxVec3 offset;
     int kind = create_param & OBJ_KEY_KIND_PARAM_MASK;
     m_state = kind;
@@ -768,10 +768,17 @@ int daObjKey_c::init_resources()
         m_scale.x = KEY_SCALE_STAR;
         m_scale.y = KEY_SCALE_STAR;
         m_scale.z = KEY_SCALE_STAR;
-        offset7.x = s_key_star_collider_offset.x;
-        offset7.y = s_key_star_collider_offset.y;
-        offset7.z = s_key_star_collider_offset.z;
-        md_cc_ac_pos_c.init(this, offset7, KEY_HITBOX_RADIUS, KEY_STAR_HITBOX_HEIGHT, KEY_HITBOX_FLAGS, KEY_HITBOX_VULNERABLE);
+        star_clsn_offset.x = s_key_star_collider_offset.x;
+        star_clsn_offset.y = s_key_star_collider_offset.y;
+        star_clsn_offset.z = s_key_star_collider_offset.z;
+        md_cc_ac_pos_c.init(
+                this,
+                star_clsn_offset,
+                KEY_HITBOX_RADIUS,
+                KEY_STAR_HITBOX_HEIGHT,
+                KEY_HITBOX_FLAGS,
+                KEY_HITBOX_VULNERABLE
+        );
         m_with_mesh_clsn.init(this, KEY_STAR_COLLISION_RADIUS, 0, 0, 0);
         m_spin_speed = SPIN_FAST;
         m_vert_accel = 0;

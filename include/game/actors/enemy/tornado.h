@@ -48,9 +48,9 @@ struct daTor_c : dActor_c {
     virtual int render();
 
     void update_spin(s32 scale);
-    void state2();
-    void state1();
-    void state0();
+    void update_vanish();
+    void update_chase();
+    void update_wait();
 };
 
 typedef char DaTorCSizeMustBe0x370[sizeof(daTor_c) == 0x370 ? 1 : -1];

@@ -110,9 +110,9 @@ enum DaKrbCAssetId {
 #define KRB_NO_TARGET_DIST 0x61a8000
 
 typedef struct {
-    unsigned char b0 : 1;
-    unsigned char flag : 1;
-} Flags;
+    unsigned char avoiding : 1;
+    unsigned char step_sound_latch : 1;
+} MoveFlagBits;
 
 typedef void (daKrb_c::*state_handler)();
 
@@ -315,7 +315,7 @@ void daKrb_c::play_footstep_sound()
 
     if (type == (int)g_kuribo_walk_animation_file.file_ptr) {
         if (kind <= 4 || (kind >= 0xc && kind <= 0x10)) {
-            if (((Flags*)&m_move_flags)->flag)
+            if (((MoveFlagBits*)&m_move_flags)->step_sound_latch)
                 return;
             play_bank3_sound_at_position(SND_FOOTSTEP, &m_cam_space_pos);
             m_move_flags |= daKrb_c::MOVE_STEP_SOUND_LATCH;
@@ -327,7 +327,7 @@ void daKrb_c::play_footstep_sound()
 
     if (type == (int)g_kuribo_run_animation_file.file_ptr) {
         if (kind <= 3 || (kind >= 0x10 && kind <= 0x13)) {
-            if (((Flags*)&m_move_flags)->flag)
+            if (((MoveFlagBits*)&m_move_flags)->step_sound_latch)
                 return;
             play_bank3_sound_at_position(SND_FOOTSTEP, &m_cam_space_pos);
             m_move_flags |= daKrb_c::MOVE_STEP_SOUND_LATCH;
@@ -928,10 +928,10 @@ void daKrb_c::act_tumble()
             m_horz_speed >>= 1;
         }
         {
-            int v98 = m_horz_speed;
-            int av = v98 < 0 ? -v98 : v98;
-            if (av < FX32_CONST(5)) {
-                if (v98 < 0)
+            int horz_speed = m_horz_speed;
+            int abs_speed = horz_speed < 0 ? -horz_speed : horz_speed;
+            if (abs_speed < FX32_CONST(5)) {
+                if (horz_speed < 0)
                     m_horz_speed = -FX32_CONST(5);
                 else
                     m_horz_speed = FX32_CONST(5);
@@ -1003,7 +1003,7 @@ void daKrb_c::update_walk()
     short step = KRB_TURN_STEP_SLOW;
     choose_target(FX32_CONST(1000));
     approach_linear(m_horz_speed, m_target_horz_speed, KRB_WALK_HORZ_ACCEL);
-    if (((Flags*)&m_move_flags)->b0) {
+    if (((MoveFlagBits*)&m_move_flags)->avoiding) {
         if (approach_linear(m_prev_angle.y, m_init_angle_y, step)) {
             m_move_flags &= ~daKrb_c::MOVE_AVOIDING;
             return;
@@ -1043,7 +1043,7 @@ void daKrb_c::update_walk()
         bit &= 1;
         *p = (*p & ~daKrb_c::MOVE_AVOIDING) | bit;
     }
-    if (!((Flags*)&m_move_flags)->b0) {
+    if (!((MoveFlagBits*)&m_move_flags)->avoiding) {
         if (m_dist_to_player < m_chase_radius
             || (m_cap_id < KRB_NO_CAP && vec3_dist(&m_pos, &m_home_pos) > FX32_CONST(1000))) {
             if (m_target_horz_speed <= s_walk_speed_by_type[m_goomba_type]) {

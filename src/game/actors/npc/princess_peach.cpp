@@ -17,7 +17,7 @@
 
 #define PEACH_NUM_ANIMATION_FILES 7
 
-#define PEACH_MSG_STATE3 0xd0
+#define PEACH_MSG_AFTER_RESCUE 0xd0
 
 #define PEACH_SHADOW_ALPHA 15
 #define PEACH_LOOK_HORZ_STEP 0x250
@@ -64,9 +64,9 @@ extern SharedFileRef* const s_peach_animation_files[7] = {
 };
 
 daPeach_c::StateStep s_peach_states[5] = {
-    { &daPeach_c::state4, &daPeach_c::init_state3 }, { &daPeach_c::init_state1, &daPeach_c::state3 },
-    { &daPeach_c::state1, &daPeach_c::init_state4 }, { &daPeach_c::init_state2, &daPeach_c::state2 },
-    { &daPeach_c::state0, &daPeach_c::init_state0 },
+    { &daPeach_c::init_wait, &daPeach_c::update_wait }, { &daPeach_c::init_talk, &daPeach_c::update_talk },
+    { &daPeach_c::init_walk, &daPeach_c::update_walk }, { &daPeach_c::init_run, &daPeach_c::update_run },
+    { &daPeach_c::init_jump, &daPeach_c::update_jump },
 };
 
 #pragma defer_codegen off
@@ -161,7 +161,7 @@ void daPeach_c::update_model()
     );
 }
 
-int daPeach_c::init_state0()
+int daPeach_c::update_jump()
 {
     update_pos(&m_cylinder);
     update_ground_collision(&m_with_mesh_clsn);
@@ -169,7 +169,7 @@ int daPeach_c::init_state0()
     return 1;
 }
 
-int daPeach_c::state0()
+int daPeach_c::init_jump()
 {
     m_anm_model.set_anim((BCAFile*)g_peach_jump_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.set_flags(ANIM_PLAY_ONCE);
@@ -179,12 +179,12 @@ int daPeach_c::state0()
     return 1;
 }
 
-int daPeach_c::state2()
+int daPeach_c::update_run()
 {
     return 1;
 }
 
-int daPeach_c::init_state2()
+int daPeach_c::init_run()
 {
     m_anm_model.set_anim((BCAFile*)g_peach_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_horz_speed = FX32_CONST(4);
@@ -192,7 +192,7 @@ int daPeach_c::init_state2()
     return 1;
 }
 
-int daPeach_c::init_state4()
+int daPeach_c::update_walk()
 {
     short ang_y = m_angle.y;
     m_prev_angle.y = ang_y;
@@ -202,7 +202,7 @@ int daPeach_c::init_state4()
     return 1;
 }
 
-int daPeach_c::state1()
+int daPeach_c::init_walk()
 {
     m_anm_model.set_anim((BCAFile*)g_peach_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_horz_speed = FX32_CONST(1.5);
@@ -210,7 +210,7 @@ int daPeach_c::state1()
     return 1;
 }
 
-int daPeach_c::state3()
+int daPeach_c::update_talk()
 {
     FxVec3 msg_pos;
     switch (m_talk_state) {
@@ -227,7 +227,7 @@ int daPeach_c::state3()
                 msg_pos.y = m_pos.y;
                 msg_pos.z = m_pos.z;
                 msg_pos.y = msg_pos.y + FX32_CONST(160);
-                if (m_talk_player->show_message(*this, PEACH_MSG_STATE3, &msg_pos, 0, 0) != 0)
+                if (m_talk_player->show_message(*this, PEACH_MSG_AFTER_RESCUE, &msg_pos, 0, 0) != 0)
                     m_talk_state += 1;
             }
             break;
@@ -239,7 +239,7 @@ int daPeach_c::state3()
     return 1;
 }
 
-int daPeach_c::init_state1()
+int daPeach_c::init_talk()
 {
     m_anm_model.set_anim((BCAFile*)g_peach_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.curr_frame = 0;
@@ -254,7 +254,7 @@ static inline int is_player_actor(dActor_c* actor)
     return actor->actor_id_value == ACTOR_PLAYER;
 }
 
-int daPeach_c::init_state3()
+int daPeach_c::update_wait()
 {
     if (m_cylinder.hit_flags & DCC_TOUCHED) {
         dActor_c* a = dActor_c::find_with_id(m_cylinder.other_owner);
@@ -270,7 +270,7 @@ int daPeach_c::init_state3()
     return 1;
 }
 
-int daPeach_c::state4()
+int daPeach_c::init_wait()
 {
     m_anm_model.set_anim((BCAFile*)g_peach_op_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_state_value = 0;

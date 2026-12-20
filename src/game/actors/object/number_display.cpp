@@ -135,7 +135,7 @@ s32 daObjNumber_c::render()
         for (;;) {
             if ((a = (daStar_c*)find_with_actor_id(ACTOR_STAR, a)) == 0)
                 break;
-            if (a->m_kind == daStar_c::KIND_6 && a->m_cam_seq == OBJ_NUMBER_STAR_CAM_SEQ_DONE) {
+            if (a->m_kind == daStar_c::KIND_SILVER_STARS && a->m_cam_seq == OBJ_NUMBER_STAR_CAM_SEQ_DONE) {
                 mark_for_destruction();
                 return 1;
             }

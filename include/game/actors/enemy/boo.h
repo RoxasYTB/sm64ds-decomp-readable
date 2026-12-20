@@ -193,9 +193,9 @@ struct daTrs_c : dCapEnemy_c {
     void find_trap(unsigned int id);
     void find_parent_big_boo();
     void chase_mario_on_leash(int unused, s16 a2, int a3);
-    void chase_mario(int a1, short a2, int a3);
-    void set_vel_from_player_vel(int a, int b);
-    int deadband_step(int a1, int a2, int a3, int a4);
+    void chase_mario(int min_dy_units, short turn_rate, int speed_factor);
+    void set_vel_from_player_vel(int min_speed, int speed_factor);
+    int deadband_step(int min_dy_units, int turn_rate, int speed_factor, int step);
     int get_attack_status();
     int update_during_death();
     int update_during_nonlethal_hit(int speed);

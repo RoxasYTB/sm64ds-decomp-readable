@@ -1271,7 +1271,7 @@ void dCamera_c::zoom_in(unsigned char player_id)
     }
 }
 
-void dCamera_c::set_flag_3()
+void dCamera_c::hold_for_script()
 {
     u32* p = &m_flags;
     u32 v = *p | CAM_FLAG_SCRIPT_HOLD;

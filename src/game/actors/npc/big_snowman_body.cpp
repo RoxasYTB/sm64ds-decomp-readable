@@ -50,12 +50,12 @@ ModelFileRef g_bg_snm_bdy_model_file(ASSET_BIG_SNOWMAN_BODY_BMD);
 #define SNM_BDY_STATE_RESPAWN 5
 
 daBgSnmBdy_c::StateStep g_bg_snm_bdy_states[6] = {
-    { &daBgSnmBdy_c::init_state0, &daBgSnmBdy_c::state0 },
-    { &daBgSnmBdy_c::init_state1, &daBgSnmBdy_c::state1 },
-    { &daBgSnmBdy_c::init_state2, &daBgSnmBdy_c::state2 },
-    { &daBgSnmBdy_c::init_state3, &daBgSnmBdy_c::state3 },
-    { &daBgSnmBdy_c::init_state4, &daBgSnmBdy_c::state4 },
-    { &daBgSnmBdy_c::init_state5, &daBgSnmBdy_c::state5 },
+    { &daBgSnmBdy_c::init_wait, &daBgSnmBdy_c::update_wait },
+    { &daBgSnmBdy_c::init_talk, &daBgSnmBdy_c::update_talk },
+    { &daBgSnmBdy_c::init_roll, &daBgSnmBdy_c::update_roll },
+    { &daBgSnmBdy_c::init_jump_to_head, &daBgSnmBdy_c::update_jump_to_head },
+    { &daBgSnmBdy_c::init_roll_off, &daBgSnmBdy_c::update_roll_off },
+    { &daBgSnmBdy_c::init_respawn, &daBgSnmBdy_c::update_respawn },
 };
 
 FxVec3 g_bg_snm_bdy_reach_point(-0xad0000, 0x290000, -0x9d0000);
@@ -66,9 +66,9 @@ static inline int FX_Mul(int v1, int v2)
     return (int)(((s64)v1 * v2 + 0x800) >> 12);
 }
 
-static inline int FX_Mul32x64c(int v32, s64 v64c)
+static inline int FX_Mul32x64c(int value, s64 factor)
 {
-    return (int)(((s64)v32 * v64c + 0x80000000LL) >> 32);
+    return (int)(((s64)value * factor + 0x80000000LL) >> 32);
 }
 
 #define FX64C_PI 0x00000003243F6A89LL
@@ -174,7 +174,7 @@ void daBgSnmBdy_c::call_state_behavior()
     (this->*m_state->m_behavior_slot)();
 }
 
-int daBgSnmBdy_c::init_state0()
+int daBgSnmBdy_c::init_wait()
 {
     m_vert_accel = 0;
     m_terminal_velocity = 0;
@@ -192,7 +192,7 @@ int daBgSnmBdy_c::init_state0()
     return 1;
 }
 
-int daBgSnmBdy_c::state0()
+int daBgSnmBdy_c::update_wait()
 {
     daPly_c* player = closest_player();
     if (vec3_horz_dist(&m_pos, &player->m_pos) < FX32_CONST(270)) {
@@ -204,7 +204,7 @@ int daBgSnmBdy_c::state0()
     return 1;
 }
 
-int daBgSnmBdy_c::init_state1()
+int daBgSnmBdy_c::init_talk()
 {
     m_substate = 0;
     m_state_timer = SNM_BDY_TALK_WAIT;
@@ -212,7 +212,7 @@ int daBgSnmBdy_c::init_state1()
     return 1;
 }
 
-int daBgSnmBdy_c::state1()
+int daBgSnmBdy_c::update_talk()
 {
     FxVec3 message_pos;
     message_pos.x = m_pos.x;
@@ -238,7 +238,7 @@ int daBgSnmBdy_c::state1()
     return 1;
 }
 
-int daBgSnmBdy_c::init_state2()
+int daBgSnmBdy_c::init_roll()
 {
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
@@ -249,7 +249,7 @@ int daBgSnmBdy_c::init_state2()
     return 1;
 }
 
-int daBgSnmBdy_c::state2()
+int daBgSnmBdy_c::update_roll()
 {
     int growScale;
     int new_scale;
@@ -287,14 +287,14 @@ int daBgSnmBdy_c::state2()
     return 1;
 }
 
-int daBgSnmBdy_c::init_state3()
+int daBgSnmBdy_c::init_jump_to_head()
 {
     m_substate = 0;
     m_state_value = SNM_BDY_STATE_JUMP_TO_HEAD;
     return 1;
 }
 
-int daBgSnmBdy_c::state3()
+int daBgSnmBdy_c::update_jump_to_head()
 {
     switch (m_substate) {
         case 0: {
@@ -346,14 +346,14 @@ int daBgSnmBdy_c::state3()
     return 1;
 }
 
-int daBgSnmBdy_c::init_state4()
+int daBgSnmBdy_c::init_roll_off()
 {
     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
     m_state_value = SNM_BDY_STATE_ROLL_OFF;
     return 1;
 }
 
-int daBgSnmBdy_c::state4()
+int daBgSnmBdy_c::update_roll_off()
 {
     approach_linear(m_horz_speed, FX32_CONST(40), FX32_CONST(0.25));
     ParticleFx::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
@@ -367,14 +367,14 @@ int daBgSnmBdy_c::state4()
     return 1;
 }
 
-int daBgSnmBdy_c::init_state5()
+int daBgSnmBdy_c::init_respawn()
 {
     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
     m_state_value = SNM_BDY_STATE_RESPAWN;
     return 1;
 }
 
-int daBgSnmBdy_c::state5()
+int daBgSnmBdy_c::update_respawn()
 {
     if (!is_off_screen(this))
         return 1;

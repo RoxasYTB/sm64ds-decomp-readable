@@ -95,7 +95,7 @@ struct daDemo_c : dActor_c {
             u16 frame_timer;
             u16 kira_timer;
             u16 fly_timer;
-            u16 pad_38;
+            u16 spare;
             u16 frame;
 
             u16 loops;
@@ -180,7 +180,7 @@ struct daDemo_c : dActor_c {
         u8 pad_515[3];
 
         void draw_sparkles();
-        void spawn_sparkle(int p1, int p2, int p3, s16 p4);
+        void spawn_sparkle(int x, int y, int definition_param, s16 system_param);
         int update_burst();
         void start_burst();
         int stop_burst();

@@ -85,7 +85,7 @@ enum {
 
 enum {
     PARTICLE_SCALED_9A = 0x9a,
-    PARTICLE_VARIANT_4 = 0xa6
+    PARTICLE_BOUNCING_FIRE = 0xa6
 };
 
 enum {
@@ -590,7 +590,7 @@ void daKpaFire_c::update_bounce()
         this->m_speed.y = FX32_CONST(30);
     }
     this->update_pos(0);
-    keep_particle_pair(PARTICLE_VARIANT_4, 0, FX32_CONST(50));
+    keep_particle_pair(PARTICLE_BOUNCING_FIRE, 0, FX32_CONST(50));
     if (this->frame_count_exceeds(KPA_FIRE_BOUNCE_MAX_FRAMES) != 0) {
         this->mark_for_destruction();
     }

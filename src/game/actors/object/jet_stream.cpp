@@ -32,7 +32,7 @@ extern daWater_Hakidasi_c::MachineState s_hakidasi_state;
 extern "C" {
 extern int sublevel_to_level(int);
 }
-extern int is_star_collected(int r0, int r1);
+extern int is_star_collected(int level, int star_id);
 
 extern ModelFileRef g_w_ring_model_file;
 extern ModelFileRef g_number_model_file;
@@ -42,7 +42,7 @@ extern unsigned char g_current_star_id;
 daWater_Hakidasi_c::~daWater_Hakidasi_c()
 { }
 
-int daWater_Hakidasi_c::state0()
+int daWater_Hakidasi_c::update_blow()
 {
     FxVec3 vector;
     FxVec3 delta;
@@ -184,7 +184,7 @@ int daWater_Hakidasi_c::state0()
     return 1;
 }
 
-int daWater_Hakidasi_c::init_state0()
+int daWater_Hakidasi_c::init_blow()
 {
     int i = 0;
     m_passed_ring = 0;
@@ -260,6 +260,6 @@ daWater_Hakidasi_c* da_water_hakidasi_c_class_init()
 }
 
 daWater_Hakidasi_c::MachineState s_hakidasi_state = {
-    &daWater_Hakidasi_c::init_state0,
-    &daWater_Hakidasi_c::state0,
+    &daWater_Hakidasi_c::init_blow,
+    &daWater_Hakidasi_c::update_blow,
 };

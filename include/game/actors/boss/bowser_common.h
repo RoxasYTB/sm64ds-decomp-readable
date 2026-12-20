@@ -52,7 +52,12 @@ struct daNknk_c : dEnemyBase_c {
 
     void kill_on_water_floor();
     void spawn_landing_dust();
-    void spawn_footstep_dust(unsigned int a1, unsigned int a2, unsigned int a3, unsigned short a4);
+    void spawn_footstep_dust(
+            unsigned int first_start,
+            unsigned int first_end,
+            unsigned int second_start,
+            unsigned short second_end
+    );
     void set_anim_by_index(int idx);
     void spawn_blue_coin();
     void update_state_no_shell();

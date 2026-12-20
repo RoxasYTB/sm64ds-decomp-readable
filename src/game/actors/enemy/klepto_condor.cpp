@@ -190,8 +190,8 @@ int daJango_c::init_resources()
     m_spawn_pos.x = m_pos.x;
     m_spawn_pos.y = m_pos.y;
     m_spawn_pos.z = m_pos.z;
-    md_cc_ac_c1.init(this, FX32_CONST(100), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, JANGO_VULN_FLAGS);
-    md_cc_ac_c2.init(this, FX32_CONST(60), FX32_CONST(160), DCC_ENEMY, 0);
+    m_body_clsn.init(this, FX32_CONST(100), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, JANGO_VULN_FLAGS);
+    m_grab_clsn.init(this, FX32_CONST(60), FX32_CONST(160), DCC_ENEMY, 0);
     m_with_mesh_clsn.init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
 
     PathRef path2;
@@ -269,7 +269,7 @@ int daJango_c::behavior()
         m_speed.y = lim;
         m_speed.z = t;
     }
-    update_pos_with_only_speed(&md_cc_ac_c1);
+    update_pos_with_only_speed(&m_body_clsn);
     update_wm_clsn(m_with_mesh_clsn, 0);
 
     m_angle.x = m_prev_angle.x;
@@ -311,10 +311,10 @@ int daJango_c::behavior()
         handle_cylinder_hit();
     }
 
-    md_cc_ac_c1.clear();
-    md_cc_ac_c1.refresh_frame();
-    md_cc_ac_c2.clear();
-    md_cc_ac_c2.refresh_frame();
+    m_body_clsn.clear();
+    m_body_clsn.refresh_frame();
+    m_grab_clsn.clear();
+    m_grab_clsn.refresh_frame();
 
     return 1;
 }
@@ -836,12 +836,12 @@ int daJango_c::handle_cylinder_hit()
     u8 st;
     int newchar;
 
-    id = md_cc_ac_c1.other_owner;
+    id = m_body_clsn.other_owner;
     if (id != 0) {
         pl = (daPly_c*)dActor_c::find_with_id(id);
         if (pl == 0)
             return (int)pl;
-        fl = md_cc_ac_c1.hit_flags;
+        fl = m_body_clsn.hit_flags;
         if ((fl & DCC_EXPLOSION) != 0)
             return change_state(s_hurt_state);
         if ((fl & JANGO_HIT_FLAGS_FROM_PLAYER) != 0)
@@ -853,7 +853,7 @@ int daJango_c::handle_cylinder_hit()
         }
     }
 
-    id = md_cc_ac_c2.other_owner;
+    id = m_grab_clsn.other_owner;
     if (id == 0)
         return id;
     pl = (daPly_c*)dActor_c::find_with_id(id);

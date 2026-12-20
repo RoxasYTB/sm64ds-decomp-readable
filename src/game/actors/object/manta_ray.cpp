@@ -259,11 +259,11 @@ int daManta_c::behavior()
     {
         int speed = m_speed.y + m_vert_accel;
         int clamped = m_terminal_velocity;
-        int keep0ac = m_speed.z;
+        int saved_speed_z = m_speed.z;
         if (speed >= clamped)
             clamped = speed;
         m_speed.y = clamped;
-        m_speed.z = keep0ac;
+        m_speed.z = saved_speed_z;
     }
     update_pos_with_only_speed(&md_cc_ac_pos_c);
     update_model_and_ring_pos();

@@ -46,18 +46,18 @@ struct daBgSnmBdy_c : dActor_c {
     virtual int render();
     virtual void on_pending_destroy();
 
-    int init_state0();
-    int state0();
-    int init_state1();
-    int state1();
-    int init_state2();
-    int state2();
-    int init_state3();
-    int state3();
-    int init_state4();
-    int state4();
-    int init_state5();
-    int state5();
+    int init_wait();
+    int update_wait();
+    int init_talk();
+    int update_talk();
+    int init_roll();
+    int update_roll();
+    int init_jump_to_head();
+    int update_jump_to_head();
+    int init_roll_off();
+    int update_roll_off();
+    int init_respawn();
+    int update_respawn();
 
     int is_player_near_center();
     void update_roll_angle();

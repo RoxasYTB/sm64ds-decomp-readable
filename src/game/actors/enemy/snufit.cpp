@@ -35,7 +35,7 @@
 #define ACTOR_PLAYER 191
 #define ACTOR_PROPELLER_HEYHO_FIRE 233
 
-struct V3A {
+struct Vec3Words {
     int w[3];
 };
 
@@ -356,7 +356,7 @@ int daYurei_Mucho_c::update_shoot()
     FxVec3 player_pos, shot_speed, shot_vel, shot_pos, target;
     daPly_c* pl = closest_non_vanish_player();
     if (pl != 0) {
-        *(V3A*)(&player_pos) = *(V3A*)(&pl->m_pos.x);
+        *(Vec3Words*)(&player_pos) = *(Vec3Words*)(&pl->m_pos.x);
         target = player_pos;
         m_target_angle = vec3_horz_angle(&m_pos, &target);
         approach_angle(&m_prev_angle.y, m_target_angle, 1, DEG(7.03125), DEG(7.03125));

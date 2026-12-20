@@ -40,8 +40,8 @@ struct daSnowball_c : dEnemyBase_c {
     void on_pending_destroy();
 
     void handle_contact();
-    int state0();
-    int init_state0();
+    int update_fly();
+    int init_fly();
     int set_state(DaSnowballStateRec*);
     void update_model_matrix();
 };

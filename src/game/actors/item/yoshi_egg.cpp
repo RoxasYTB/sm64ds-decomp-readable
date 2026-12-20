@@ -285,7 +285,7 @@ void daYegg_c::seek_straight()
     u32 id;
     s32 flag;
     s32 b;
-    u32 unk_b0;
+    u32 flags;
     s32 onwall;
     Vector316f rot;
 
@@ -301,15 +301,15 @@ void daYegg_c::seek_straight()
             return;
         }
     }
-    unk_b0 = m_flags;
+    flags = m_flags;
     flag = 0;
-    b = ((unk_b0 & da_yegg_flag_attached) != 0);
+    b = ((flags & da_yegg_flag_attached) != 0);
     if (b == 0) {
-        b = ((unk_b0 & da_yegg_flag_dropped) != 0);
+        b = ((flags & da_yegg_flag_dropped) != 0);
         if (b != 0) {
             this->change_yegg_state(da_yegg_state_drop);
         } else {
-            b = ((unk_b0 & da_yegg_flag_flying) != 0);
+            b = ((flags & da_yegg_flag_flying) != 0);
             if (b != 0) {
                 FxVec3 pos(m_pos.x, m_pos.y + FX32_CONST(40), m_pos.z);
                 rot.x = FX_SinIdx((u16)m_angle.y >> 4);
@@ -349,7 +349,7 @@ void daYegg_c::seek_homing()
     dActor_c* o;
     s32 flag;
     s32 b;
-    u32 unk_b0;
+    u32 flags;
 
     o = 0;
     if (mTargetId != 0)
@@ -365,15 +365,15 @@ void daYegg_c::seek_homing()
         this->change_yegg_state(da_yegg_state_seek);
         return;
     }
-    unk_b0 = m_flags;
+    flags = m_flags;
     flag = 0;
-    b = ((unk_b0 & da_yegg_flag_attached) != 0);
+    b = ((flags & da_yegg_flag_attached) != 0);
     if (b == 0) {
-        b = ((unk_b0 & da_yegg_flag_dropped) != 0);
+        b = ((flags & da_yegg_flag_dropped) != 0);
         if (b != 0) {
             this->change_yegg_state(da_yegg_state_drop);
         } else {
-            b = ((unk_b0 & da_yegg_flag_flying) != 0);
+            b = ((flags & da_yegg_flag_flying) != 0);
             if (b != 0) {
                 if (m_with_mesh_clsn.hit_anything() != 0) {
                     handle_wall_hit((int)&m_with_mesh_clsn);
@@ -429,20 +429,20 @@ void daYegg_c::execute_seek()
 
 void daYegg_c::enter_seek()
 {
-    dActor_c* r5;
+    dActor_c* target;
     mTargetId = 0;
     m_anm_model.set_anim((BCAFile*)g_y_egg_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_horz_speed = FX32_CONST(100);
     if (!is_even_param_variant()) {
         m_vert_accel = 0;
-        r5 = (dActor_c*)find_target(0, 0x7d0000);
+        target = (dActor_c*)find_target(0, 0x7d0000);
         m_with_mesh_clsn.set_radius(FX32_CONST(42));
     } else {
         m_vert_accel = -FX32_CONST(10);
-        r5 = (dActor_c*)find_target(0, 0xfa0000);
+        target = (dActor_c*)find_target(0, 0xfa0000);
     }
-    if (r5) {
-        m_angle.y = vec3_horz_angle(&m_pos, &r5->m_pos);
+    if (target) {
+        m_angle.y = vec3_horz_angle(&m_pos, &target->m_pos);
     } else {
         if (m_targeted_count) {
             if (!is_even_param_variant())
@@ -539,8 +539,8 @@ void daYegg_c::execute_follow_player()
     m_angle.y = m_eased_angle_y;
 
     {
-        int v98 = m_horz_speed;
-        int t = v98 >> 5;
+        int horz_speed = m_horz_speed;
+        int t = horz_speed >> 5;
         if (t > FX32_ONE)
             t = FX32_ONE;
         if (t < 0)
@@ -551,7 +551,7 @@ void daYegg_c::execute_follow_player()
         int speed = idx << 8;
         if (m_player->m_is_airborne != 0)
             speed = 0;
-        if (v98 != 0) {
+        if (horz_speed != 0) {
             m_anm_model.set_anim((BCAFile*)g_y_egg_run_animation_file.file_ptr, ANIM_LOOP, speed, 0);
         } else {
             m_anm_model.set_anim((BCAFile*)g_y_egg_wait_animation_file.file_ptr, ANIM_LOOP, speed, 0);
@@ -559,35 +559,35 @@ void daYegg_c::execute_follow_player()
     }
 
     if (is_even_param_variant() == 0) {
-        int a4 = m_speed.x;
-        if (a4 < 0)
-            a4 = -a4;
-        m_speed.x = a4;
-        int ac = m_speed.z;
-        if (ac < 0)
-            ac = -ac;
-        m_speed.z = ac;
-        a4 = m_speed.x;
-        if (a4 > YEGG_MAX_ROLL_SPEED) {
-            a4 = YEGG_MAX_ROLL_SPEED;
-            m_speed.x = a4;
+        int speed_x = m_speed.x;
+        if (speed_x < 0)
+            speed_x = -speed_x;
+        m_speed.x = speed_x;
+        int speed_z = m_speed.z;
+        if (speed_z < 0)
+            speed_z = -speed_z;
+        m_speed.z = speed_z;
+        speed_x = m_speed.x;
+        if (speed_x > YEGG_MAX_ROLL_SPEED) {
+            speed_x = YEGG_MAX_ROLL_SPEED;
+            m_speed.x = speed_x;
         }
-        a4 = m_speed.x;
+        speed_x = m_speed.x;
         {
-            int unk_d1 = FX_Div(a4, FX32_CONST(32));
-            int r1 = FX_MUL(unk_d1, YEGG_ROLL_PER_SPEED);
-            short a4ang = (-r1);
-            ac = m_speed.z;
-            if (ac > YEGG_MAX_ROLL_SPEED) {
-                ac = YEGG_MAX_ROLL_SPEED;
-                m_speed.z = ac;
+            int roll_x_units = FX_Div(speed_x, FX32_CONST(32));
+            int roll_x = FX_MUL(roll_x_units, YEGG_ROLL_PER_SPEED);
+            short roll_x_angle = (-roll_x);
+            speed_z = m_speed.z;
+            if (speed_z > YEGG_MAX_ROLL_SPEED) {
+                speed_z = YEGG_MAX_ROLL_SPEED;
+                m_speed.z = speed_z;
             }
-            ac = m_speed.z;
+            speed_z = m_speed.z;
             {
-                int unk_d2 = FX_Div(ac, FX32_CONST(32));
-                int r2 = FX_MUL(unk_d2, YEGG_ROLL_PER_SPEED);
-                m_angle.x = a4ang;
-                m_angle.z = r2;
+                int roll_z_units = FX_Div(speed_z, FX32_CONST(32));
+                int roll_z = FX_MUL(roll_z_units, YEGG_ROLL_PER_SPEED);
+                m_angle.x = roll_x_angle;
+                m_angle.z = roll_z;
             }
         }
     } else {
@@ -686,8 +686,8 @@ void daYegg_c::update_tilt()
 void daYegg_c::update_shadow()
 {
     FxVec3 v;
-    int r5;
-    int r4;
+    int height_above_ground;
+    int shadow_radius;
 
     if (m_player->m_opacity < 1)
         return;
@@ -698,15 +698,15 @@ void daYegg_c::update_shadow()
     v.y += FX32_CONST(40);
     dBgCh_Gnd rg;
     rg.set_obj_and_pos(v, 0);
-    r4 = v.y;
+    shadow_radius = v.y;
     if (rg.detect_clsn())
-        r4 = rg.clsn_y;
-    r5 = m_pos.y - r4;
-    if (r5 <= FX32_CONST(1))
-        r5 = FX32_CONST(1);
-    r4 = FX32_CONST(80) - FX_MUL(r5, FX32_CONST(0.09375));
-    if (r4 < FX32_CONST(10))
-        r4 = FX32_CONST(10);
+        shadow_radius = rg.clsn_y;
+    height_above_ground = m_pos.y - shadow_radius;
+    if (height_above_ground <= FX32_CONST(1))
+        height_above_ground = FX32_CONST(1);
+    shadow_radius = FX32_CONST(80) - FX_MUL(height_above_ground, FX32_CONST(0.09375));
+    if (shadow_radius < FX32_CONST(10))
+        shadow_radius = FX32_CONST(10);
     matrix4_x3_from_rotation_y(&m_shadow_mtx, m_angle.y);
     m_shadow_mtx.t.x = m_pos.x >> 3;
     m_shadow_mtx.t.y = m_pos.y >> 3;
@@ -714,10 +714,21 @@ void daYegg_c::update_shadow()
     if (!is_in_yoshi_mouth(this) && m_player->m_climb_clsn == 0 && !(m_player)->is_hanging_from_ceiling()
         && !m_player->is_hanging_from_ledge()) {
         if (is_even_param_variant() == 0) {
-            drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, r4, r5 + FX32_CONST(40), YEGG_SHADOW_ALPHA);
+            drop_shadow_rad_height(
+                    m_shadow_model,
+                    m_shadow_mtx,
+                    shadow_radius,
+                    height_above_ground + FX32_CONST(40),
+                    YEGG_SHADOW_ALPHA
+            );
         } else {
             drop_shadow_scale_xyz(
-                    m_shadow_model, m_shadow_mtx, r4, r5 + FX32_CONST(40), r4, YEGG_SHADOW_ALPHA
+                    m_shadow_model,
+                    m_shadow_mtx,
+                    shadow_radius,
+                    height_above_ground + FX32_CONST(40),
+                    shadow_radius,
+                    YEGG_SHADOW_ALPHA
             );
         }
     }
@@ -753,18 +764,18 @@ void daYegg_c::update_model_matrix()
     m_anm_model.mat4x3 = g_scratch_mtx;
 }
 
-int daYegg_c::find_target(int a1, int best)
+int daYegg_c::find_target(int unused_arg, int best)
 {
     dActor_c* found;
     dActor_c* actor;
     int matched;
 
-    struct P {
+    struct StackPad {
         int a, b, c, d;
     };
 
-    volatile struct P _p;
-    struct P* _q = const_cast<struct P*>(&_p);
+    volatile struct StackPad stack_pad;
+    struct StackPad* stack_pad_ptr = const_cast<struct StackPad*>(&stack_pad);
 
     if (m_targeted_count >= YEGG_NUM_TARGETS) {
         if (is_even_param_variant() == 0) {

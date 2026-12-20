@@ -271,7 +271,7 @@ void daWanwan2_c::update_chain_end_actor()
 
 void daWanwan2_c::update_chain()
 {
-    FxVec3 in, out, cur, delta, added, v48, v54, v60;
+    FxVec3 in, out, cur, delta, added, next_pos, step, damped_step;
     FxVec3 *pos, *vel, *src;
     int* heights;
     int loop;
@@ -296,7 +296,7 @@ void daWanwan2_c::update_chain()
 
     {
         int ax = added.x, ay = added.y, az = added.z;
-        int* p6a0;
+        int* chain_timer;
         int zin;
         loop = 0;
         cur.x = ax;
@@ -304,15 +304,15 @@ void daWanwan2_c::update_chain()
         cur.z = az;
         this->m_link_pos[0].x = ax;
         ay = cur.y;
-        p6a0 = &this->m_chain_timer;
+        chain_timer = &this->m_chain_timer;
         this->m_link_pos[0].y = ay;
         {
             int cz = cur.z;
             zin = 0x32000;
             this->m_link_pos[0].z = cz;
             {
-                int c = *p6a0;
-                *p6a0 = c + 1;
+                int c = *chain_timer;
+                *chain_timer = c + 1;
             }
         }
         in.z = zin;
@@ -342,15 +342,15 @@ void daWanwan2_c::update_chain()
         vel->x = pos->x;
         vel->y = pos->y;
         vel->z = pos->z;
-        vec3_add(&v48, src, &out);
-        pos->x = v48.x;
-        pos->y = v48.y;
-        pos->z = v48.z;
-        vec3_sub(&v54, pos, vel);
-        vec3_mul_scalar(&v60, &v54, WANWAN2_LINK_DAMPING);
-        vel->x = v60.x;
-        vel->y = v60.y;
-        vel->z = v60.z;
+        vec3_add(&next_pos, src, &out);
+        pos->x = next_pos.x;
+        pos->y = next_pos.y;
+        pos->z = next_pos.z;
+        vec3_sub(&step, pos, vel);
+        vec3_mul_scalar(&damped_step, &step, WANWAN2_LINK_DAMPING);
+        vel->x = damped_step.x;
+        vel->y = damped_step.y;
+        vel->z = damped_step.z;
         *heights = this->m_pos.y - FX32_CONST(200);
         if (*heights - pos->y > FX32_CONST(200))
             *heights = pos->y;

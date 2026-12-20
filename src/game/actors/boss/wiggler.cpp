@@ -110,7 +110,7 @@ extern TexPatternFileRef* const s_segment_tex_seq_files[];
 extern AnimationFileRef* const s_segment_walk_anims[];
 extern unsigned char s_demo_wait_time_by_health[];
 extern const s32 s_segment_clip_radius[];
-extern int camera_ease_out_toward(void* arg0, void* out, void* target);
+extern int camera_ease_out_toward(void* camera, void* out, void* target);
 extern const u32 s_segment_particle_ids[];
 extern dCamera_c* g_camera;
 }
@@ -319,7 +319,7 @@ void daHanachan_c::state_damage_main()
     if (!talk->start_talk(*this, true))
         return;
 
-    g_camera->set_flag_3();
+    g_camera->hold_for_script();
     m_drive_camera = 1;
 
     approach_linear(m_player->m_angle.y, vec3_horz_angle(&m_segment_pos[0], &m_player->m_pos), DEG(1.406));
@@ -554,7 +554,7 @@ void daHanachan_c::state_demo_call_main()
     if (player->show_message(*this, s_talk_message_ids[0], &v, 1, 0) == 0)
         return;
     DialogMessage::prepare_talk();
-    g_camera->set_flag_3();
+    g_camera->hold_for_script();
     m_drive_camera = 1;
     play_bank3_sound_at(NCS_SE_SCT_HNA_MESSAGE, &m_cam_space_pos);
     set_state(STATE_MOVE_STOP);

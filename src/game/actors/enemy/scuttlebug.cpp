@@ -44,8 +44,8 @@ enum ScuttlebugAssetId {
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
-#define SPD_PROFILE_FLAG_10000000 0x10000000
-#define SPD_PROFILE_FLAG_80000 0x80000
+#define SPD_FLAG_EGG_TARGET 0x10000000
+#define SPD_FLAG_SPAT_OUT 0x80000
 #define SPD_PERCENT 100
 #define SPD_COIN_COUNT 3
 #define SPD_DROP_BOUNCE_PERCENT 40
@@ -195,7 +195,7 @@ int daSpd_c::st_wait_init()
     int z;
     short ang;
 
-    m_flags = m_flags & ~(SPD_PROFILE_FLAG_10000000 | MFLAG_CLIP_BEHAVIOR);
+    m_flags = m_flags & ~(SPD_FLAG_EGG_TARGET | MFLAG_CLIP_BEHAVIOR);
     m_pos.x = m_home.x;
     z = 0;
     m_pos.y = m_home.y;
@@ -251,7 +251,7 @@ int daSpd_c::st_drop_main()
         m_anchor.x = m_pos.x;
         m_anchor.y = m_pos.y;
         m_anchor.z = m_pos.z;
-        m_flags |= SPD_PROFILE_FLAG_10000000 | MFLAG_CLIP_BEHAVIOR;
+        m_flags |= SPD_FLAG_EGG_TARGET | MFLAG_CLIP_BEHAVIOR;
         set_state(STATE_WALK);
     }
     check_interactions();
@@ -430,7 +430,7 @@ int daSpd_c::st_eaten_main()
 
 int daSpd_c::st_spit_init()
 {
-    m_flags &= ~(SPD_PROFILE_FLAG_80000 | MFLAG_CLIP_BEHAVIOR);
+    m_flags &= ~(SPD_FLAG_SPAT_OUT | MFLAG_CLIP_BEHAVIOR);
     m_horz_speed = m_eating_player->m_horz_speed + FX32_CONST(7);
     m_speed.y = 0;
     m_angle.y = m_eating_player->m_angle.y;

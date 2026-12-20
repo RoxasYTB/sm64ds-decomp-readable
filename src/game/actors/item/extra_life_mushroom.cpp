@@ -241,12 +241,12 @@ void da1up_c::collect_on_touch()
         return;
 
     unsigned short h = actor_id_value;
-    unsigned is115 = (h == ACTOR_SCALEUP_KINOKO);
-    if (is115) {
+    unsigned is_mega_mushroom = (h == ACTOR_SCALEUP_KINOKO);
+    if (is_mega_mushroom) {
         r->init_mega();
     } else {
-        unsigned is114 = (h == ACTOR_ONEUPKINOKO);
-        if (is114) {
+        unsigned is_one_up = (h == ACTOR_ONEUPKINOKO);
+        if (is_one_up) {
             struct FxVec3 vec;
             Audio::play_bank3(SND3_GIVE_LIFE, m_cam_space_pos);
             give_lives(1);

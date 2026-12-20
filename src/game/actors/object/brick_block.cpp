@@ -159,8 +159,8 @@ void daObjBlockL_c::kill()
     FxVec3 coin_pos;
     FxVec3 dust_pos;
 
-    int is11 = (actor_id_value == ACTOR_BLOCK_LL);
-    if (is11 && mStarID != 0) {
+    int is_block_ll = (actor_id_value == ACTOR_BLOCK_LL);
+    if (is_block_ll && mStarID != 0) {
         star_pos.x = m_pos.x;
         star_pos.y = m_pos.y;
         star_pos.z = m_pos.z;
@@ -173,7 +173,7 @@ void daObjBlockL_c::kill()
         }
     } else {
         int is_f = (actor_id_value == ACTOR_BLOCK_L);
-        if (is_f || is11) {
+        if (is_f || is_block_ll) {
             if (m_linked_actor == 0) {
                 coin_pos.x = m_pos.x;
                 coin_pos.y = m_pos.y;
@@ -318,12 +318,12 @@ int daObjBlockL_c::init_resources()
     update_clsn_pos_and_rot();
 
     if (is_actor_id(this, ACTOR_BLOCK_LL)) {
-        int byte1;
+        int marker_param;
         mStarID = create_param;
-        byte1 = (create_param >> OBJ_BLOCK_L_BYTE1_PARAM_SHIFT) & OBJ_BLOCK_L_BYTE1_PARAM_MASK;
+        marker_param = (create_param >> OBJ_BLOCK_L_BYTE1_PARAM_SHIFT) & OBJ_BLOCK_L_BYTE1_PARAM_MASK;
         if (mStarID == STAR_ID_NONE)
             mStarID = 0;
-        if (mStarID != 0 && byte1 == OBJ_BLOCK_L_BYTE1_TRACKED_STAR)
+        if (mStarID != 0 && marker_param == OBJ_BLOCK_L_BYTE1_TRACKED_STAR)
             m_track_star_id = track_star(mStarID, OBJ_BLOCK_L_STAR_MARKER_TYPE);
     }
 

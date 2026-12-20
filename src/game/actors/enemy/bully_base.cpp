@@ -64,7 +64,7 @@ enum {
     HIT_ATTACK_MASK = 0x7c0,
     HIT_MEGA_CHAR = 0x10,
     kHitEgg = 0x2000,
-    HIT_BIT40000 = 0x40000
+    HIT_FIRE = 0x40000
 };
 
 enum {
@@ -77,7 +77,7 @@ enum {
     WALK_SPEED = 0x5000,
     HIT_SPEED_LIGHT = 0x28000,
     HIT_SPEED_HEAVY = 0x32000,
-    HIT_SPEED_BIT40000 = 0x39800,
+    HIT_SPEED_FIRE = 0x39800,
     HURT_RECOIL_SPEED = 0x14000,
     HURT_RECOIL_SPEED_BIG_BULLY = 0xa000,
     HOP_SPEED = 0xf000
@@ -111,7 +111,7 @@ int daOts_c::init_resources_common()
     );
     {
         if (is_actor_id(this, CHILL_BULLY_ACTOR_ID)) {
-            md_cc_ac_c.vuln_flags |= HIT_BIT40000;
+            md_cc_ac_c.vuln_flags |= HIT_FIRE;
         }
     }
     tail().m_home_pos.x = m_pos.x;
@@ -298,9 +298,9 @@ void daOts_c::check_mario_collision()
         }
     }
 
-    if (hit_flags & HIT_BIT40000) {
+    if (hit_flags & HIT_FIRE) {
         this->m_prev_angle.y = hitPlayer->m_angle.y;
-        this->m_horz_speed = HIT_SPEED_BIT40000;
+        this->m_horz_speed = HIT_SPEED_FIRE;
         this->m_anm_model.set_anim(
                 (BCAFile*)m_file_table->files[ANIM_HIT]->file_ptr, ANIM_LOOP, kAnimSpeedNormal, 0
         );
@@ -569,7 +569,7 @@ int daOts_c::turn_toward_player(short step)
     return 0;
 }
 
-void daOts_c::spawn_hit_particles(char* a1)
+void daOts_c::spawn_hit_particles(char* attacker)
 {
     FxVec3 scratch;
     FxVec3 pos0;
@@ -585,7 +585,7 @@ void daOts_c::spawn_hit_particles(char* a1)
     int* p1;
     int tmpy;
 
-    p1 = &((dActor_c*)a1)->m_pos.x;
+    p1 = &((dActor_c*)attacker)->m_pos.x;
     pos0.x = this->m_pos.x;
     y0 = this->m_pos.y;
     pos0.y = y0;

@@ -30,8 +30,8 @@ struct daObjBlockS_c : dBgActor_c {
 
     Mat4x3 m_shadow_mtx;
     s32 m_state;
-    dCcAcPos_c md_cc_ac_pos_c1;
-    dCcAcPos_c md_cc_ac_pos_c2;
+    dCcAcPos_c m_body_clsn;
+    dCcAcPos_c m_interact_clsn;
 
     daPly_c* m_holding_player;
 

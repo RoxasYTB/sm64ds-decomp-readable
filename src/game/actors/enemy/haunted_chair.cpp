@@ -89,16 +89,16 @@ s32 daChair_c::behavior()
     make_vanish_luigi_work_by_ptr(&m_cylinder);
     switch (m_state) {
         case CHAIR_STATE_INIT:
-            state0();
+            update_init();
             break;
         case CHAIR_STATE_WAIT:
-            state1();
+            update_wait();
             break;
         case CHAIR_STATE_LAUNCH:
-            state2();
+            update_launch();
             break;
         case CHAIR_STATE_TIP_OVER:
-            state3();
+            update_tip_over();
             break;
     }
     update_model();
@@ -158,7 +158,7 @@ int daChair_c::approach_state_value(s16* pos, s16* vel, s32 goal, s16 thresh, s1
     return 0;
 }
 
-void daChair_c::state0()
+void daChair_c::update_init()
 {
     dActor_c* piano;
 
@@ -178,7 +178,7 @@ void daChair_c::state0()
     }
 }
 
-void daChair_c::state1()
+void daChair_c::update_wait()
 {
     FxVec3 target_pos;
     dActor_c* goal;
@@ -254,7 +254,7 @@ void daChair_c::state1()
     m_state_timer = 0;
 }
 
-void daChair_c::state2()
+void daChair_c::update_launch()
 {
     d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
     m_state_timer++;
@@ -345,7 +345,7 @@ void daChair_c::state2()
     }
 }
 
-void daChair_c::state3()
+void daChair_c::update_tip_over()
 {
     s16* tracked = m_tracked_angle;
     int angle;

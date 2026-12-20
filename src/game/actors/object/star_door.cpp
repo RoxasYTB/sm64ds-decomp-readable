@@ -251,7 +251,7 @@ bool daStarGate_c::st_open_close_init(daPly_c*)
 {
     show_area((s8)m_angle.x);
     show_area((s8)m_angle.z);
-    g_camera->set_flag_3();
+    g_camera->hold_for_script();
     m_terminal_velocity = -FX32_CONST(138);
     play_bank3_sound_at_position(NCS_SE_SCT_AUTODOOR_OPEN, &m_cam_space_pos);
     return true;

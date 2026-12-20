@@ -34,10 +34,10 @@ struct daChair_c : dActor_c {
     virtual s32 behavior();
     virtual s32 render();
 
-    void state0();
-    void state1();
-    void state2();
-    void state3();
+    void update_init();
+    void update_wait();
+    void update_launch();
+    void update_tip_over();
 
     int approach_state_value(
             s16* value, s16* velocity, s32 target, s16 threshold, s16 acceleration, s16 multiplier

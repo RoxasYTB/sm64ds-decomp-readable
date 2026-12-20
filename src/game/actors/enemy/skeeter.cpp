@@ -334,10 +334,10 @@ int daMenbo_c::st_patrol_main()
     int self_y;
     FxVec3 a, b, input, output;
     int angle_set;
-    s16* p39a;
+    s16* target_angle_y;
     int sh;
     s16 ha;
-    s32* p390;
+    s32* anim_loops;
 
     rnd = (u32)random_int_internal(&g_actor_rng.value) >> 8;
     dist = vec3_dist(&m_pos, &m_anchor_pos);
@@ -388,9 +388,9 @@ int daMenbo_c::st_patrol_main()
             ha = vec3_horz_angle(&m_pos, &m_anchor_pos);
             sh = (rnd & MENBO_HEADING_RAND_MASK) << 0xc;
             m_target_angle_y = ha;
-            p39a = &m_target_angle_y;
+            target_angle_y = &m_target_angle_y;
             angle_set = 1;
-            *p39a = *p39a + (MENBO_HEADING_BIAS - sh);
+            *target_angle_y = *target_angle_y + (MENBO_HEADING_BIAS - sh);
             m_pos.x = m_prev_pos.x;
             m_pos.y = m_prev_pos.y;
             m_pos.z = m_prev_pos.z;
@@ -419,9 +419,9 @@ int daMenbo_c::st_patrol_main()
             ha = vec3_horz_angle(&m_pos, &m_anchor_pos);
             sh = (rnd & MENBO_HEADING_RAND_MASK) << 0xc;
             m_target_angle_y = ha;
-            p39a = &m_target_angle_y;
+            target_angle_y = &m_target_angle_y;
             angle_set = 1;
-            *p39a = *p39a + (MENBO_HEADING_BIAS - sh);
+            *target_angle_y = *target_angle_y + (MENBO_HEADING_BIAS - sh);
             m_pos.x = m_prev_pos.x;
             m_pos.y = m_prev_pos.y;
             m_pos.z = m_prev_pos.z;
@@ -433,8 +433,8 @@ int daMenbo_c::st_patrol_main()
 
     if (m_wander_timer == 0 && m_wall_latch == 0 && m_far_latch == 0 && m_probe_latch == 0) {
         m_wander_timer = (u16)((rnd + MENBO_ST_PATROL_INIT_WANDER_TIMER_FRAMES) & MENBO_WANDER_RAND_MASK);
-        p39a = &m_target_angle_y;
-        *p39a = *p39a + (MENBO_HEADING_BIAS - ((rnd & MENBO_HEADING_RAND_MASK) << 0xc));
+        target_angle_y = &m_target_angle_y;
+        *target_angle_y = *target_angle_y + (MENBO_HEADING_BIAS - ((rnd & MENBO_HEADING_RAND_MASK) << 0xc));
     }
 
     if (angle_set == 1) {
@@ -459,8 +459,8 @@ int daMenbo_c::st_patrol_main()
     }
 
     if (((u32)(m_anm_model.curr_frame << 4) >> 0x10) >= MENBO_PATROL_LOOP_FRAME) {
-        p390 = &m_anim_loops;
-        *p390 = *p390 + 1;
+        anim_loops = &m_anim_loops;
+        *anim_loops = *anim_loops + 1;
     }
 
     if (m_anim_loops > MENBO_PATROL_MAX_LOOPS && m_far_latch == 0) {

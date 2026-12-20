@@ -27,19 +27,19 @@ void fBase_c::SceneTreeNode::reset()
 }
 
 namespace SceneTreeLink {
-struct N {
-    struct N* parent;
-    struct N* first_child;
-    struct N* prev_sibling;
-    struct N* next_sibling;
+struct Node {
+    struct Node* parent;
+    struct Node* first_child;
+    struct Node* prev_sibling;
+    struct Node* next_sibling;
 
-    int add_tree_node(struct N* child, struct N* new_parent);
+    int add_tree_node(struct Node* child, struct Node* new_parent);
 };
 
-int N::add_tree_node(struct N* child, struct N* new_parent)
+int Node::add_tree_node(struct Node* child, struct Node* new_parent)
 {
-    struct N* last;
-    struct N* node;
+    struct Node* last;
+    struct Node* node;
     if (child != 0) {
         if (new_parent != 0) {
             child->parent = new_parent;

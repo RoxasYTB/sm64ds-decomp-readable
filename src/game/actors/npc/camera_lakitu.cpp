@@ -143,7 +143,7 @@ int daC_Jugem_c::state_intro_main()
 {
     dCamera_c* cam = g_camera;
     FxVec3 look, pos;
-    cam->set_flag_3();
+    cam->hold_for_script();
     look.x = -FX32_CONST(1200);
     look.y = FX32_CONST(415);
     look.z = FX32_CONST(6800);
@@ -191,7 +191,7 @@ int daC_Jugem_c::state_approach_main()
     int len;
 
     cam = g_camera;
-    cam->set_flag_3();
+    cam->hold_for_script();
     m_sfx_handle = Audio::play_long(m_sfx_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, m_cam_space_pos, 0);
     approach_linear(
             m_angle.y, ::vec3_horz_angle(&m_pos, (const FxVec3*)&s_jugem_approach_target), DEG(2.812)
@@ -234,7 +234,7 @@ int daC_Jugem_c::state_approach_init()
     m_aux_counter = 0;
     m_unused_approach_word = 0;
     cam = g_camera;
-    cam->set_flag_3();
+    cam->hold_for_script();
     m_cam_look.x = -FX32_CONST(921);
     m_cam_look.y = FX32_CONST(1770);
     m_cam_look.z = FX32_CONST(4626);
@@ -271,10 +271,10 @@ int daC_Jugem_c::state_bob_main()
     m_angle.y = DEG(135);
     m_prev_angle.y = m_angle.y;
     {
-        int a1 = JUGEM_BOB_SPEED_LOW;
+        int bob_speed = JUGEM_BOB_SPEED_LOW;
         if (m_timer >= JUGEM_BOB_SPEED_UP_FRAME)
-            a1 = JUGEM_BOB_SPEED_HIGH;
-        approach_linear(m_horz_speed, a1, FX32_ONE);
+            bob_speed = JUGEM_BOB_SPEED_HIGH;
+        approach_linear(m_horz_speed, bob_speed, FX32_ONE);
     }
 
     m_sfx_handle = Audio::play_long(m_sfx_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, m_cam_space_pos, 0);
@@ -300,7 +300,7 @@ int daC_Jugem_c::state_bob_init()
     m_target.y = m_pos.y;
     m_target.z = m_pos.z;
     cam = g_camera;
-    cam->set_flag_3();
+    cam->hold_for_script();
     look.x = -FX32_CONST(772);
     look.y = FX32_CONST(961);
     look.z = FX32_CONST(7287);
@@ -393,7 +393,7 @@ int daC_Jugem_c::state_turn_init()
     m_talk_player = 0;
     m_angle.z = 0;
     cam = g_camera;
-    cam->set_flag_3();
+    cam->hold_for_script();
     look.x = -FX32_CONST(1315);
     look.y = FX32_CONST(382);
     look.z = FX32_CONST(6697);
@@ -456,7 +456,7 @@ int daC_Jugem_c::state_arrive_init()
         player->fall_asleep();
     }
     cam = g_camera;
-    cam->set_flag_3();
+    cam->hold_for_script();
     look.x = -FX32_CONST(1917);
     look.y = FX32_CONST(751);
     look.z = FX32_CONST(6710);
@@ -709,7 +709,7 @@ void daC_Jugem_c::update_shadow_player()
     FxVec3 pp;
     FxVec3 t;
     daPly_c* pl;
-    int p1, p2;
+    int shadow_height, shadow_radius;
     signed char lvl;
     FxVec3* ps;
 
@@ -763,10 +763,10 @@ void daC_Jugem_c::update_shadow_player()
     cursor.z = cursor.z + offset_vec.z;
     matrix4_x3_from_translation(&g_scratch_mtx, cursor.x >> 3, cursor.y >> 3, cursor.z >> 3);
 
-    pl->get_shadow_size(&p1, &p2);
+    pl->get_shadow_size(&shadow_height, &shadow_radius);
 
     m_shadow_mat2 = g_scratch_mtx;
-    drop_shadow_rad_height(m_shadow_model2, m_shadow_mat2, p2, p1, JUGEM_SHADOW_ALPHA);
+    drop_shadow_rad_height(m_shadow_model2, m_shadow_mat2, shadow_radius, shadow_height, JUGEM_SHADOW_ALPHA);
 }
 
 int daC_Jugem_c::cleanup_resources()

@@ -16,9 +16,9 @@ enum DaObjTboxCAssetId {
 
 #define OBJ_TBOX_STAR_MARKER_TYPE 2
 
-#define OBJ_TBOX_STATE0_STATE_TIMER_FRAMES_LIMIT 88
-#define OBJ_TBOX_STATE0_STATE_TIMER_FRAMES 90
-#define OBJ_TBOX_INIT_STATE1_STATE_TIMER_FRAMES 45
+#define OBJ_TBOX_BUZZER_FRAME 88
+#define OBJ_TBOX_WRONG_ORDER_FRAMES 90
+#define OBJ_TBOX_STAR_DELAY_FRAMES 45
 
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
@@ -101,16 +101,16 @@ void daObjTbox_c::set_state(s32 state)
     (this->*s_tbox_states[index][0])();
 }
 
-void daObjTbox_c::init_state0()
+void daObjTbox_c::init_closed()
 {
     m_anm_model.curr_frame = 0;
 }
 
-void daObjTbox_c::state0()
+void daObjTbox_c::update_closed()
 {
     dec_if_above0_short(&m_state_timer);
 
-    if (m_state_timer == OBJ_TBOX_STATE0_STATE_TIMER_FRAMES_LIMIT)
+    if (m_state_timer == OBJ_TBOX_BUZZER_FRAME)
         sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
 
     u32 id = m_cylinder.other_owner;
@@ -163,7 +163,7 @@ void daObjTbox_c::state0()
                     play_bank3_sound_at_position(NCS_SE_SCT_BOXOPEN, &m_cam_space_pos);
                 set_state(TBOX_STATE_OPENING);
             } else {
-                m_state_timer = OBJ_TBOX_STATE0_STATE_TIMER_FRAMES;
+                m_state_timer = OBJ_TBOX_WRONG_ORDER_FRAMES;
                 if (player->m_is_metal != 0)
                     player->shock(0);
                 else
@@ -181,15 +181,15 @@ void daObjTbox_c::state0()
     }
 }
 
-void daObjTbox_c::init_state1()
+void daObjTbox_c::init_opening()
 {
     if (m_is_last_chest != 0)
-        m_state_timer = OBJ_TBOX_INIT_STATE1_STATE_TIMER_FRAMES;
+        m_state_timer = OBJ_TBOX_STAR_DELAY_FRAMES;
 
     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
 }
 
-void daObjTbox_c::state1()
+void daObjTbox_c::update_opening()
 {
     m_anm_model.advance();
     if (((u32)(m_anm_model.curr_frame << 4) >> 0x10) == OBJ_TBOX_REVEAL_FRAME) {
@@ -221,13 +221,13 @@ void daObjTbox_c::state1()
         set_state(TBOX_STATE_OPEN);
 }
 
-void daObjTbox_c::init_state2()
+void daObjTbox_c::init_open()
 {
     if (m_is_last_chest == 0)
         m_flags |= MFLAG_CLIP_BEHAVIOR;
 }
 
-void daObjTbox_c::state2()
+void daObjTbox_c::update_open()
 {
     if (m_is_last_chest == 0)
         return;
@@ -260,7 +260,7 @@ ModelFileRef g_t_box_model_file(ASSET_T_BOX_BMD);
 AnimationFileRef g_t_box_open_animation_file(ASSET_T_BOX_OPEN_BCA);
 
 daObjTbox_c::state_func s_tbox_states[3][2] = {
-    { &daObjTbox_c::init_state0, &daObjTbox_c::state0 },
-    { &daObjTbox_c::init_state1, &daObjTbox_c::state1 },
-    { &daObjTbox_c::init_state2, &daObjTbox_c::state2 },
+    { &daObjTbox_c::init_closed, &daObjTbox_c::update_closed },
+    { &daObjTbox_c::init_opening, &daObjTbox_c::update_opening },
+    { &daObjTbox_c::init_open, &daObjTbox_c::update_open },
 };

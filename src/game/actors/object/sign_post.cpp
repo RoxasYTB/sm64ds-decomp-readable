@@ -695,16 +695,16 @@ void daObjTatefuda_c::attach_to_holder()
     FxVec3 lo;
     dExtAnmModel_c* body = (dExtAnmModel_c*)m_holding_player->get_body_model();
     Mat4x3* bones = body->data.transforms;
-    int r4 = 0;
+    int pose = 0;
 
     if (m_holding_player->is_front_sliding())
-        r4 = 1;
+        pose = 1;
     if (m_holding_player->lost_grabbed_object()) {
         if ((unsigned int)(body->curr_frame << 4) >> 0x10 < OBJ_TATEFUDA_LOST_FRAME)
-            r4 = 1;
+            pose = 1;
     }
 
-    approach_linear(m_angle.x, s_tatefuda_held_pose_angles_x[r4], DEG(22.5));
+    approach_linear(m_angle.x, s_tatefuda_held_pose_angles_x[pose], DEG(22.5));
 
     v.x = 0;
     v.y = 0;
@@ -724,9 +724,9 @@ void daObjTatefuda_c::attach_to_holder()
     matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, -FX32_CONST(8.75), 0);
     matrix4_x3_apply_in_place_to_translation(
             &g_scratch_mtx,
-            s_tatefuda_held_pose_offsets[r4].x,
-            s_tatefuda_held_pose_offsets[r4].y,
-            s_tatefuda_held_pose_offsets[r4].z
+            s_tatefuda_held_pose_offsets[pose].x,
+            s_tatefuda_held_pose_offsets[pose].y,
+            s_tatefuda_held_pose_offsets[pose].z
     );
 
     m_pos.x = g_scratch_mtx.t.x;

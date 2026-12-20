@@ -20,7 +20,7 @@ struct daBombking_c : dEnemyBase_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtBlendAnmModel_c m_blend_anm_model;
     dCcAcPos_c md_cc_ac_pos_c;
-    dCcAcPos_c md_cc_ac_pos_c2;
+    dCcAcPos_c m_hurt_clsn;
     dExtCommonModel_c m_common_model;
     dExtShadowModel_c m_shadow_model;
 

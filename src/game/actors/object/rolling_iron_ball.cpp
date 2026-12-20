@@ -198,76 +198,76 @@ void daIbl_c::update_model_matrix()
 
 int daIbl_c::advance_path()
 {
-    int px = m_next_node_pos.x;
-    int ax = m_pos.x;
-    int prevx = m_prev_node_pos.x;
-    int coef_a = px - prevx;
-    int pz = m_next_node_pos.z;
-    int az = m_pos.z;
-    int prevz = m_prev_node_pos.z;
-    int py = m_next_node_pos.y;
-    int prevy = m_prev_node_pos.y;
-    int coef_b = py - prevy;
-    int coef_c8 = pz - prevz;
-    int ay = m_pos.y;
-    int coef_c7 = py - ay;
-    int coef_c6 = px - ax;
-    int coef_csl = pz - az;
-    int sin_a, s_b, s8, sign_7, sign_6, sign_sl;
+    int next_x = m_next_node_pos.x;
+    int cur_x = m_pos.x;
+    int prev_x = m_prev_node_pos.x;
+    int seg_x = next_x - prev_x;
+    int next_z = m_next_node_pos.z;
+    int cur_z = m_pos.z;
+    int prev_z = m_prev_node_pos.z;
+    int next_y = m_next_node_pos.y;
+    int prev_y = m_prev_node_pos.y;
+    int seg_y = next_y - prev_y;
+    int seg_z = next_z - prev_z;
+    int cur_y = m_pos.y;
+    int to_next_y = next_y - cur_y;
+    int to_next_x = next_x - cur_x;
+    int to_next_z = next_z - cur_z;
+    int to_next_sign_x, to_next_sign_z, seg_sign_z, seg_sign_y, seg_sign_x, to_next_sign_y;
     int dot;
 
-    m_heading_to_node = CoreLib::atan2(coef_c6, coef_csl);
+    m_heading_to_node = CoreLib::atan2(to_next_x, to_next_z);
 
-    if (coef_a != 0) {
-        if (coef_a < 0)
-            sign_6 = -1;
+    if (seg_x != 0) {
+        if (seg_x < 0)
+            seg_sign_x = -1;
         else
-            sign_6 = 1;
+            seg_sign_x = 1;
     } else {
-        sign_6 = 0;
+        seg_sign_x = 0;
     }
-    if (coef_b != 0) {
-        if (coef_b < 0)
-            sign_7 = -1;
+    if (seg_y != 0) {
+        if (seg_y < 0)
+            seg_sign_y = -1;
         else
-            sign_7 = 1;
+            seg_sign_y = 1;
     } else {
-        sign_7 = 0;
+        seg_sign_y = 0;
     }
-    if (coef_c8 != 0) {
-        if (coef_c8 < 0)
-            s8 = -1;
+    if (seg_z != 0) {
+        if (seg_z < 0)
+            seg_sign_z = -1;
         else
-            s8 = 1;
+            seg_sign_z = 1;
     } else {
-        s8 = 0;
+        seg_sign_z = 0;
     }
-    if (coef_c6 != 0) {
-        if (coef_c6 < 0)
-            sin_a = -1;
+    if (to_next_x != 0) {
+        if (to_next_x < 0)
+            to_next_sign_x = -1;
         else
-            sin_a = 1;
+            to_next_sign_x = 1;
     } else {
-        sin_a = 0;
+        to_next_sign_x = 0;
     }
-    if (coef_c7 != 0) {
-        if (coef_c7 < 0)
-            sign_sl = -1;
+    if (to_next_y != 0) {
+        if (to_next_y < 0)
+            to_next_sign_y = -1;
         else
-            sign_sl = 1;
+            to_next_sign_y = 1;
     } else {
-        sign_sl = 0;
+        to_next_sign_y = 0;
     }
-    if (coef_csl != 0) {
-        if (coef_csl < 0)
-            s_b = -1;
+    if (to_next_z != 0) {
+        if (to_next_z < 0)
+            to_next_sign_z = -1;
         else
-            s_b = 1;
+            to_next_sign_z = 1;
     } else {
-        s_b = 0;
+        to_next_sign_z = 0;
     }
 
-    dot = sign_6 * sin_a + sign_7 * sign_sl + s8 * s_b;
+    dot = seg_sign_x * to_next_sign_x + seg_sign_y * to_next_sign_y + seg_sign_z * to_next_sign_z;
     if (dot <= 0) {
         int v = m_next_node_pos.x;
         m_prev_node_pos.x = v;

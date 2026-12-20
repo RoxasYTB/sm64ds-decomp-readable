@@ -10,7 +10,7 @@
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 
-#define PROPELLER_HEYHO_FIRE_INIT_STATE0_STATE_TIMER_FRAMES 200
+#define PROPELLER_HEYHO_FIRE_LIFETIME_FRAMES 200
 
 #define PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK 0xff
 
@@ -75,7 +75,7 @@ void daPropeller_Heyho_Fire_c::check_player_hit()
     player->hurt(v, 1, FX32_CONST(12), 1, 0, 1);
 }
 
-int daPropeller_Heyho_Fire_c::state0()
+int daPropeller_Heyho_Fire_c::update_fly()
 {
     if (m_state_timer == 0 || m_with_mesh_clsn.is_on_ground() || m_with_mesh_clsn.is_on_wall()) {
         small_poof_dust();
@@ -88,9 +88,9 @@ int daPropeller_Heyho_Fire_c::state0()
     return 1;
 }
 
-int daPropeller_Heyho_Fire_c::init_state0()
+int daPropeller_Heyho_Fire_c::init_fly()
 {
-    m_state_timer = PROPELLER_HEYHO_FIRE_INIT_STATE0_STATE_TIMER_FRAMES;
+    m_state_timer = PROPELLER_HEYHO_FIRE_LIFETIME_FRAMES;
     return 1;
 }
 
@@ -176,6 +176,6 @@ daPropeller_Heyho_Fire_c* da_propeller_heyho_fire_c_class_init(void)
 }
 
 daPropeller_Heyho_Fire_c::MachineState s_propeller_heyho_fire_state = {
-    &daPropeller_Heyho_Fire_c::init_state0,
-    &daPropeller_Heyho_Fire_c::state0,
+    &daPropeller_Heyho_Fire_c::init_fly,
+    &daPropeller_Heyho_Fire_c::update_fly,
 };

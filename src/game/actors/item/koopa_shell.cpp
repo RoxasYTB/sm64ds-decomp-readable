@@ -219,15 +219,15 @@ int daShl_c::st_sliding_init()
     m_angle.y = m_prev_angle.y;
     m_horz_speed = FX32_CONST(30);
     m_vert_accel = -FX32_CONST(2);
-    md_cc_c2.init(this, FX32_CONST(40), FX32_CONST(60), DCC_CHAR_MOVEMENT | DCC_EGG | DCC_COLLECTABLE, 0);
+    m_slide_clsn.init(this, FX32_CONST(40), FX32_CONST(60), DCC_CHAR_MOVEMENT | DCC_EGG | DCC_COLLECTABLE, 0);
     return 1;
 }
 
 int daShl_c::st_sliding_main()
 {
     m_angle.y += DEG(22.5);
-    md_cc_c2.clear();
-    md_cc_c2.refresh_frame();
+    m_slide_clsn.clear();
+    m_slide_clsn.refresh_frame();
     return 1;
 }
 

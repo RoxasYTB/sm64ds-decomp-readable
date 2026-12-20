@@ -36,7 +36,7 @@ enum DaKingDonketuCAssetId {
 #define KING_DONKETU_COINS_FOR_MUSHROOM 30
 #define KING_DONKETU_MAX_LEAP_HOPS 7
 #define KING_DONKETU_TURN_WAIT_FRAMES 30
-#define KING_DONKETU_TALK_CAMERA_FLAG_3 2
+#define KING_DONKETU_TALK_CAMERA_HOLD_SCRIPT 2
 #define KING_DONKETU_FOOT_JOINT 2
 #define KING_DONKETU_DROP_RAND_MASK 7
 #define KING_DONKETU_DROP_COUNT_MASK 3
@@ -111,11 +111,11 @@ enum KingDonketuSound {
     SND_POOF = 0xbb
 };
 
-struct C;
-typedef int (C::*PMF)();
-struct C {
+struct ChiefChillyStateView;
+typedef int (ChiefChillyStateView::*PMF)();
+struct ChiefChillyStateView {
     char pad[0x37c];
-    PMF* pp;
+    PMF* current_state;
 };
 
 enum Bool {
@@ -167,7 +167,7 @@ extern void vec3_sub(FxVec3* output, const FxVec3* a, const FxVec3* b);
 extern fx32 vec3_horz_len(const FxVec3* v);
 extern int vec3_approach_horz(FxVec3*, FxVec3*, int);
 }
-int chief_chilly_change_state(C* c, PMF* p);
+int chief_chilly_change_state(ChiefChillyStateView* c, PMF* p);
 extern void play_bank3_sound_at_position(unsigned int a, const FxVec3* b);
 extern "C" {
 extern void matrix4_x3_apply_in_place_to_rotation_x(union Mat4x3* m, short ang_x);
@@ -396,7 +396,7 @@ s32 daKing_Donketu_c::handle_hit()
         {
             void* anim = m_state;
             if (anim != &s_edge_wobble_state && anim != &s_hit_reaction_state) {
-                chief_chilly_change_state((C*)(this), (PMF*)&s_hit_reaction_state);
+                chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_hit_reaction_state);
             }
         }
         return 1;
@@ -415,7 +415,7 @@ s32 daKing_Donketu_c::handle_hit()
         }
         m_prev_angle.y += DEG(180);
         play_bank3_sound_at_position(SND_REVERSE_AFTER_HURT, &m_cam_space_pos);
-        chief_chilly_change_state((C*)(this), (PMF*)&s_king_donketu_chase_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_king_donketu_chase_state);
         m_blend_anm_model.set_anim(
                 *(BCAFile*)g_king_ice_donketu_hit_animation_file.file_ptr,
                 KING_DONKETU_BLEND_FRAMES,
@@ -440,7 +440,7 @@ int daKing_Donketu_c::update_defeat()
     volatile struct Vector316 rot;
     struct FxVec3 pos;
     cam = g_camera;
-    cam->set_flag_3();
+    cam->hold_for_script();
     approach_linear(m_scale.x, 0, FX32_CONST(0.03125));
     m_scale.z = m_scale.x;
     m_scale.y = m_scale.z;
@@ -495,10 +495,10 @@ int daKing_Donketu_c::update_defeat_cutscene3()
     daPly_c* pl = m_talk_player;
     m_sound_handle
             = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
-    g_camera->set_flag_3();
+    g_camera->hold_for_script();
     renew_looped_particles();
     if (pl->get_talk_state() == PLAYER_TALK_NONE) {
-        chief_chilly_change_state((C*)(this), (PMF*)&s_defeat_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_defeat_state);
     }
     return 1;
 }
@@ -534,7 +534,7 @@ int daKing_Donketu_c::update_defeat_cutscene2()
     msgpos[1].y = m_pos.y;
     msgpos[1].z = m_pos.z;
 
-    cam->set_flag_3();
+    cam->hold_for_script();
 
     input.x = 0;
     input.y = 0;
@@ -570,10 +570,12 @@ int daKing_Donketu_c::update_defeat_cutscene2()
         Audio::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
         DialogMessage::prepare_talk();
         if (m_talk_player->start_talk(*this, 1)) {
-            cam->set_flag_3();
-            if (m_talk_player->show_message(*this, msg, &msgpos[1], 0, KING_DONKETU_TALK_CAMERA_FLAG_3)) {
+            cam->hold_for_script();
+            if (m_talk_player->show_message(
+                        *this, msg, &msgpos[1], 0, KING_DONKETU_TALK_CAMERA_HOLD_SCRIPT
+                )) {
                 play_bank3_sound_at_position(SND_TALK_DONE, &m_cam_space_pos);
-                chief_chilly_change_state((C*)(this), (PMF*)(&s_defeat_cutscene3_state));
+                chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)(&s_defeat_cutscene3_state));
             }
         }
     }
@@ -607,7 +609,7 @@ int daKing_Donketu_c::update_defeat_cutscene1()
     renew_looped_particles();
 
     cam = g_camera;
-    cam->set_flag_3();
+    cam->hold_for_script();
 
     input.x = 0;
     input.y = 0;
@@ -637,7 +639,7 @@ int daKing_Donketu_c::update_defeat_cutscene1()
     cam->set_pos(pos);
 
     if (m_state_timer == 0) {
-        chief_chilly_change_state((C*)(this), (PMF*)&s_defeat_cutscene2_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_defeat_cutscene2_state);
     }
     return 1;
 }
@@ -659,7 +661,7 @@ int daKing_Donketu_c::update_jump_end()
 {
     if (m_blend_anm_model.finished()) {
         m_landed_waypoint = KING_DONKETU_LANDED_WAYPOINT;
-        chief_chilly_change_state((C*)(this), (PMF*)&s_king_donketu_chase_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_king_donketu_chase_state);
     }
     return 1;
 }
@@ -764,7 +766,7 @@ int daKing_Donketu_c::update_leap_to_spawn()
                 return 1;
             }
         }
-        chief_chilly_change_state((C*)this, (PMF*)&s_jump_end_state);
+        chief_chilly_change_state((ChiefChillyStateView*)this, (PMF*)&s_jump_end_state);
     }
     m_angle.y = m_prev_angle.y;
     return 1;
@@ -834,9 +836,9 @@ int daKing_Donketu_c::update_waypoint_hop()
         play_bank3_sound_at_position(SND_HOP_LANDING, &m_cam_space_pos);
         m_jump_count++;
         if (m_jump_count > KING_DONKETU_MAX_LEAP_HOPS) {
-            chief_chilly_change_state((C*)this, (PMF*)&s_leap_to_spawn_state);
+            chief_chilly_change_state((ChiefChillyStateView*)this, (PMF*)&s_leap_to_spawn_state);
         } else {
-            chief_chilly_change_state((C*)this, (PMF*)&s_waypoint_hop_state);
+            chief_chilly_change_state((ChiefChillyStateView*)this, (PMF*)&s_waypoint_hop_state);
         }
     }
     m_angle.y = m_prev_angle.y;
@@ -907,7 +909,7 @@ int daKing_Donketu_c::update_first_waypoint_hop()
         spawn_landing_effects(FX32_CONST(2000));
         play_bank3_sound_at_position(SND_HOP_LANDING, &m_cam_space_pos);
         m_jump_count = 1;
-        chief_chilly_change_state((C*)(this), (PMF*)&s_waypoint_hop_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_waypoint_hop_state);
     }
     m_angle.y = m_prev_angle.y;
     return 1;
@@ -931,7 +933,7 @@ int daKing_Donketu_c::update_defeat_fall()
         spawn_landing_effects(FX32_CONST(2000));
         play_bank3_sound_at_position(SND_BIG_LANDING, &m_cam_space_pos);
         m_horz_speed = 0;
-        chief_chilly_change_state((C*)(this), (PMF*)&s_defeat_cutscene1_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_defeat_cutscene1_state);
     }
     return 1;
 }
@@ -958,7 +960,7 @@ int daKing_Donketu_c::update_edge_wobble()
 
     if (m_state_timer == 0) {
         m_hits_remaining = 1;
-        chief_chilly_change_state((C*)(this), (PMF*)&s_leap_to_spawn_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_leap_to_spawn_state);
         m_edge_recovered = 1;
         m_prev_angle.y = m_angle.y;
         return 1;
@@ -986,7 +988,7 @@ int daKing_Donketu_c::update_edge_wobble()
     m_state_scratch += DEG(7.03125);
     approach_linear(m_angle.x, FX_MUL(m_state_param, FX_SinIdx((u16)(s16)m_state_scratch >> 4)), DEG(5.625));
     if (handle_hit()) {
-        chief_chilly_change_state((C*)(this), (PMF*)&s_defeat_fall_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_defeat_fall_state);
     }
     return 1;
 }
@@ -1027,7 +1029,7 @@ int daKing_Donketu_c::update_knocked_off_edge()
             m_prev_angle.y = vec3_horz_angle(&m_pos, &m_spawn_pos);
             m_angle.y = m_prev_angle.y;
             play_bank3_sound_at_position(SND_BIG_LANDING, &m_cam_space_pos);
-            chief_chilly_change_state((C*)(this), (PMF*)&s_first_waypoint_hop_state);
+            chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_first_waypoint_hop_state);
         }
     }
     return 1;
@@ -1066,9 +1068,9 @@ int daKing_Donketu_c::update_hit_reaction()
     if (m_no_ground_ahead == 1) {
         m_hits_remaining -= 1;
         if (m_hits_remaining != 0)
-            chief_chilly_change_state((C*)(this), (PMF*)&s_knocked_off_edge_state);
+            chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_knocked_off_edge_state);
         else
-            chief_chilly_change_state((C*)(this), (PMF*)&s_edge_wobble_state);
+            chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_edge_wobble_state);
         return 1;
     }
     approach_linear(m_horz_speed, 0, FX32_ONE);
@@ -1079,7 +1081,7 @@ int daKing_Donketu_c::update_hit_reaction()
         if (b < KING_DONKETU_SLIDE_SPEED) {
             m_horz_speed = 0;
             m_prev_angle.y = m_angle.y;
-            chief_chilly_change_state((C*)(this), (PMF*)&s_king_donketu_chase_state);
+            chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_king_donketu_chase_state);
         }
     }
     return 1;
@@ -1111,7 +1113,7 @@ int daKing_Donketu_c::update_turn_to_spawn()
 {
     approach_linear(m_prev_angle.y, m_target_angle, DEG(7.03125));
     if (angle_delta(m_target_angle, m_angle.y) < DEG(1.40625)) {
-        chief_chilly_change_state((C*)(this), (PMF*)&s_king_donketu_chase_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_king_donketu_chase_state);
         m_state_timer = KING_DONKETU_UPDATE_TURN_TO_SPAWN_STATE_TIMER_FRAMES;
     }
     m_angle.x = m_prev_angle.x;
@@ -1144,7 +1146,7 @@ static inline int is_no_control(daPly_c* player)
 int daKing_Donketu_c::update_chase()
 {
     if (m_no_ground_ahead == 1) {
-        chief_chilly_change_state((C*)(this), (PMF*)&s_turn_to_spawn_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_turn_to_spawn_state);
         return 1;
     }
 
@@ -1280,7 +1282,7 @@ int daKing_Donketu_c::update_intro_talk_end()
 
     cam = g_camera;
     player = m_talk_player;
-    cam->set_flag_3();
+    cam->hold_for_script();
 
     la.x = m_pos.x;
     la.y = m_pos.y;
@@ -1301,7 +1303,7 @@ int daKing_Donketu_c::update_intro_talk_end()
         cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         Audio::load_and_set_music_layer3(NCS_BGM_BOSS);
         sound_set_range7();
-        chief_chilly_change_state((C*)(this), (PMF*)&s_king_donketu_chase_state);
+        chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_king_donketu_chase_state);
     }
     return 1;
 }
@@ -1338,7 +1340,7 @@ int daKing_Donketu_c::update_intro_talk()
     vmsg.y = m_pos.y;
     vmsg.z = m_pos.z;
 
-    cam->set_flag_3();
+    cam->hold_for_script();
 
     la.x = m_pos.x;
     la.y = m_pos.y;
@@ -1367,9 +1369,9 @@ int daKing_Donketu_c::update_intro_talk()
             m_phase = 0;
         }
 
-        if (m_talk_player->show_message(*this, msg, &vmsg, 0, KING_DONKETU_TALK_CAMERA_FLAG_3)) {
+        if (m_talk_player->show_message(*this, msg, &vmsg, 0, KING_DONKETU_TALK_CAMERA_HOLD_SCRIPT)) {
             play_bank3_sound_at_position(SND_TALK_DONE, &m_cam_space_pos);
-            chief_chilly_change_state((C*)(this), (PMF*)&s_intro_talk_end_state);
+            chief_chilly_change_state((ChiefChillyStateView*)(this), (PMF*)&s_intro_talk_end_state);
         }
     }
     return 1;
@@ -1388,10 +1390,10 @@ int daKing_Donketu_c::enter_intro_talk()
     return 1;
 }
 
-int chief_chilly_change_state(C* c, PMF* p)
+int chief_chilly_change_state(ChiefChillyStateView* c, PMF* p)
 {
-    c->pp = p;
-    PMF* q = c->pp;
+    c->current_state = p;
+    PMF* q = c->current_state;
     if (*q == 0)
         return 1;
     return (c->**q)();
@@ -1640,7 +1642,7 @@ int daKing_Donketu_c::init_resources()
     m_scale.x = FX32_ONE;
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
-    chief_chilly_change_state((C*)this, (PMF*)&s_king_donketu_intro_talk_state);
+    chief_chilly_change_state((ChiefChillyStateView*)this, (PMF*)&s_king_donketu_intro_talk_state);
     return 1;
 }
 

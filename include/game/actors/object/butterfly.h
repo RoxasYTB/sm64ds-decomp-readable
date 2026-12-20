@@ -44,14 +44,14 @@ struct daBtfly_c : dActor_c {
     virtual int render();
     virtual void on_pending_destroy();
 
-    void state0();
-    void state1();
-    void state2();
-    void state3();
-    void state4();
-    void state5();
-    void state6();
-    void state7();
+    void update_spawn_swarm();
+    void update_wait();
+    void update_follow_player();
+    void update_return_home();
+    void update_release();
+    void update_wander();
+    void update_transform();
+    void update_bomb_chase();
 #endif
 };
 

@@ -290,7 +290,7 @@ void daGmch_c::update_draw_matrices()
     drop_shadow_rad_height(m_shadow_model, m_matrix, FX32_CONST(120), dh, GMCH_SHADOW_ALPHA);
 }
 
-int daGmch_c::update_state8()
+int daGmch_c::update_knocked_away()
 {
     m_angle.x = m_angle.x - DEG(22.5);
     m_anm_model.advance();
@@ -302,7 +302,7 @@ int daGmch_c::update_state8()
     return 1;
 }
 
-int daGmch_c::enter_state8()
+int daGmch_c::enter_knocked_away()
 {
     extern AnimationFileRef g_gamaguchi_walk_animation_file;
 
@@ -321,7 +321,7 @@ int daGmch_c::enter_state8()
     return 1;
 }
 
-int daGmch_c::update_state7()
+int daGmch_c::update_spat_out()
 {
     m_with_mesh_clsn.update_discrete_no_lava2_veneer();
     m_angle.x = m_angle.x + DEG(22.5);
@@ -345,7 +345,7 @@ int daGmch_c::update_state7()
     return 1;
 }
 
-int daGmch_c::enter_state7()
+int daGmch_c::enter_spat_out()
 {
     FxVec3 ray_start;
     dActor_c* holder;
@@ -397,7 +397,7 @@ int daGmch_c::enter_state7()
     return 1;
 }
 
-int daGmch_c::update_state6()
+int daGmch_c::update_eaten()
 {
     int flag_set;
     flag_set = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
@@ -422,7 +422,7 @@ int daGmch_c::update_state6()
     return 1;
 }
 
-int daGmch_c::enter_state6()
+int daGmch_c::enter_eaten()
 {
     m_horz_speed = 0;
     md_cc_ac_c.clear();
@@ -430,7 +430,7 @@ int daGmch_c::enter_state6()
     return 1;
 }
 
-int daGmch_c::update_state5()
+int daGmch_c::update_return_home()
 {
     fx32 dist_to_spawn = vec3_dist(&m_pos, &m_spawn_pos);
     if (dist_to_spawn < m_horz_speed) {
@@ -453,7 +453,7 @@ int daGmch_c::update_state5()
     return 1;
 }
 
-int daGmch_c::enter_state5()
+int daGmch_c::enter_return_home()
 {
     extern AnimationFileRef g_gamaguchi_walk_animation_file;
 
@@ -464,7 +464,7 @@ int daGmch_c::enter_state5()
     return 1;
 }
 
-int daGmch_c::update_state4()
+int daGmch_c::update_hop_end()
 {
     m_anm_model.advance();
     if (m_anm_model.finished()) {
@@ -477,7 +477,7 @@ int daGmch_c::update_state4()
     return 1;
 }
 
-int daGmch_c::enter_state4()
+int daGmch_c::enter_hop_end()
 {
     extern AnimationFileRef g_gamaguchi_jump_end_animation_file;
 
@@ -488,7 +488,7 @@ int daGmch_c::enter_state4()
     return 1;
 }
 
-int daGmch_c::update_state3()
+int daGmch_c::update_hop()
 {
     switch (m_phase) {
         case 0:
@@ -515,7 +515,7 @@ int daGmch_c::update_state3()
     return 1;
 }
 
-int daGmch_c::enter_state3()
+int daGmch_c::enter_hop()
 {
     extern AnimationFileRef g_gamaguchi_jump_animation_file;
     extern int g_actor_rng[];
@@ -531,7 +531,7 @@ int daGmch_c::enter_state3()
     return 1;
 }
 
-int daGmch_c::update_state2()
+int daGmch_c::update_walk_end()
 {
     if (m_anm_model.finished()) {
         set_state(m_next_state);
@@ -543,7 +543,7 @@ int daGmch_c::update_state2()
     return 1;
 }
 
-int daGmch_c::enter_state2()
+int daGmch_c::enter_walk_end()
 {
     extern AnimationFileRef g_gamaguchi_walk_end_animation_file;
 
@@ -554,7 +554,7 @@ int daGmch_c::enter_state2()
     return 1;
 }
 
-int daGmch_c::update_state1()
+int daGmch_c::update_walk()
 {
     approach_linear(m_angle.y, m_target_angle_y, DEG(3.845));
     m_prev_angle.y = m_angle.y;
@@ -570,7 +570,7 @@ int daGmch_c::update_state1()
     return 1;
 }
 
-void daGmch_c::enter_state1()
+void daGmch_c::enter_walk()
 {
     extern AnimationFileRef g_gamaguchi_walk_animation_file;
     extern int g_actor_rng[];
@@ -583,7 +583,7 @@ void daGmch_c::enter_state1()
     m_state_index = GMCH_STATE_WALK;
 }
 
-int daGmch_c::update_state0()
+int daGmch_c::update_hidden()
 {
     switch (m_phase) {
         case GMCH_HIDDEN_PHASE_SINK:
@@ -618,7 +618,7 @@ int daGmch_c::update_state0()
     return 1;
 }
 
-int daGmch_c::enter_state0()
+int daGmch_c::enter_hidden()
 {
     extern AnimationFileRef g_gamaguchi_jump_end_animation_file;
 
@@ -765,15 +765,15 @@ SharedFileRef* const s_gamaguchi_animation_files[4] = {
 };
 
 StatePair s_gmch_states[9] = {
-    { &daGmch_c::enter_state0, &daGmch_c::update_state0 },
-    { (state_pmf)&daGmch_c::enter_state1, &daGmch_c::update_state1 },
-    { &daGmch_c::enter_state2, &daGmch_c::update_state2 },
-    { &daGmch_c::enter_state3, &daGmch_c::update_state3 },
-    { &daGmch_c::enter_state4, &daGmch_c::update_state4 },
-    { &daGmch_c::enter_state5, &daGmch_c::update_state5 },
-    { &daGmch_c::enter_state6, &daGmch_c::update_state6 },
-    { &daGmch_c::enter_state7, &daGmch_c::update_state7 },
-    { &daGmch_c::enter_state8, &daGmch_c::update_state8 },
+    { &daGmch_c::enter_hidden, &daGmch_c::update_hidden },
+    { (state_pmf)&daGmch_c::enter_walk, &daGmch_c::update_walk },
+    { &daGmch_c::enter_walk_end, &daGmch_c::update_walk_end },
+    { &daGmch_c::enter_hop, &daGmch_c::update_hop },
+    { &daGmch_c::enter_hop_end, &daGmch_c::update_hop_end },
+    { &daGmch_c::enter_return_home, &daGmch_c::update_return_home },
+    { &daGmch_c::enter_eaten, &daGmch_c::update_eaten },
+    { &daGmch_c::enter_spat_out, &daGmch_c::update_spat_out },
+    { &daGmch_c::enter_knocked_away, &daGmch_c::update_knocked_away },
 };
 
 extern FxVec3 s_gmch_draw_pivot;

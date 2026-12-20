@@ -104,7 +104,7 @@ enum {
 };
 
 enum {
-    SAVE_FLAGS1_BIT31 = 0x80000000
+    HATENA_SWITCH_PRESSED_FLAG = 0x80000000
 };
 
 extern "C" {
@@ -349,7 +349,7 @@ int daObjHatenaBlock_c::behavior()
         if (m_mesh_collider.is_enabled() != 0) {
             m_mesh_collider.disable();
         }
-    } else if ((g_save_block.file.file_flags & SAVE_FLAGS1_BIT31) == 0
+    } else if ((g_save_block.file.file_flags & HATENA_SWITCH_PRESSED_FLAG) == 0
                && is_actor_id(this, ACTOR_HATENA_BLOCK)) {
         m_anm_model.advance();
         if (m_mesh_collider.is_enabled() != 0) {
@@ -372,7 +372,8 @@ int daObjHatenaBlock_c::behavior()
 int daObjHatenaBlock_c::render()
 {
     if (m_state != STATE_POPPED) {
-        if ((g_save_block.file.file_flags & SAVE_FLAGS1_BIT31) == 0 && is_actor_id(this, ACTOR_HATENA_BLOCK))
+        if ((g_save_block.file.file_flags & HATENA_SWITCH_PRESSED_FLAG) == 0
+            && is_actor_id(this, ACTOR_HATENA_BLOCK))
             m_anm_model.render(0);
         else
             m_model.render(&m_scale);
@@ -455,7 +456,7 @@ void daObjHatenaBlock_c::update_model_matrix()
     m_model.mat4x3.t.x = m_pos.x >> 3;
     m_model.mat4x3.t.y = (m_pos.y + m_bounce_y_offs) >> 3;
     m_model.mat4x3.t.z = m_pos.z >> 3;
-    if (g_save_block.file.file_flags & SAVE_FLAGS1_BIT31)
+    if (g_save_block.file.file_flags & HATENA_SWITCH_PRESSED_FLAG)
         return;
     if (!is_actor_id(this, ACTOR_HATENA_BLOCK))
         return;
@@ -529,7 +530,7 @@ void daObjHatenaBlock_c::enter_idle()
 void daObjHatenaBlock_c::update_idle()
 {
     daPly_c* player;
-    if (!(g_save_block.file.file_flags & SAVE_FLAGS1_BIT31)) {
+    if (!(g_save_block.file.file_flags & HATENA_SWITCH_PRESSED_FLAG)) {
         if (is_actor_id(this, ACTOR_HATENA_BLOCK))
             return;
     }
@@ -741,14 +742,14 @@ int daObjHatenaBlock_c::get_floor_y()
     return r;
 }
 
-void daObjHatenaBlock_c::spawn_prize_mario_cap(int p1, int p2)
+void daObjHatenaBlock_c::spawn_prize_mario_cap(int character, int cap_param)
 {
     FxVec3 pos;
     int rnd;
     dActor_c* o;
     dCamera_c* g;
     get_prize_spawn_pos(&pos, this);
-    o = dActor_c::spawn(ACTOR_OBJ_MARIO_CAP, p2 | (p1 << 8), pos, 0, m_area_id, -1);
+    o = dActor_c::spawn(ACTOR_OBJ_MARIO_CAP, cap_param | (character << 8), pos, 0, m_area_id, -1);
     if (o == 0)
         return;
     g = g_camera;

@@ -124,8 +124,8 @@ int daPkn_c::init_resources()
         return 0;
     if (m_model.set_file((BMDFile*)g_abuku_model_file.file_ptr, 1, -1) == 0)
         return 0;
-    md_cc_ac_c1.init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, PKN_VULN_FLAGS);
-    md_cc_ac_c2.init(this, FX32_CONST(130), FX32_CONST(100), DCC_CHAR_MOVEMENT, PKN_VULN_FLAGS);
+    m_head_clsn.init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, PKN_VULN_FLAGS);
+    m_body_clsn.init(this, FX32_CONST(130), FX32_CONST(100), DCC_CHAR_MOVEMENT, PKN_VULN_FLAGS);
     v.x = 0;
     v.y = 0;
     v.z = 0;
@@ -188,7 +188,7 @@ int daPkn_c::behavior()
         }
         return 1;
     }
-    make_vanish_luigi_work(md_cc_ac_c1);
+    make_vanish_luigi_work(m_head_clsn);
     m_anm_model.advance();
     track_closest_player();
     old = m_state;
@@ -203,12 +203,12 @@ int daPkn_c::behavior()
         m_loop_sound_handle = 0;
     }
     update_pose();
-    md_cc_ac_c1.clear();
-    md_cc_ac_c2.clear();
+    m_head_clsn.clear();
+    m_body_clsn.clear();
     md_cc_ac_pos_c.clear();
     if (m_clsn_enabled != 0) {
-        md_cc_ac_c1.refresh_frame();
-        md_cc_ac_c2.refresh_frame();
+        m_head_clsn.refresh_frame();
+        m_body_clsn.refresh_frame();
         if (m_state == STATE_BITE) {
             md_cc_ac_pos_c.set_pos_relative_to_actor(m_head_clsn_offset);
             md_cc_ac_pos_c.refresh_frame();
@@ -321,11 +321,11 @@ void daPkn_c::state_bite()
             m_anm_model.curr_frame = 0;
     }
 
-    if (md_cc_ac_c1.other_owner != 0) {
-        actor = dActor_c::find_with_id(md_cc_ac_c1.other_owner);
+    if (m_head_clsn.other_owner != 0) {
+        actor = dActor_c::find_with_id(m_head_clsn.other_owner);
         if (actor != 0) {
             if (is_player_actor(actor)) {
-                flags = md_cc_ac_c1.hit_flags;
+                flags = m_head_clsn.hit_flags;
                 if (flags & DCC_MEGA_CHARACTER) {
                     ((daPly_c*)actor)->inc_mega_kill_count();
                     play_bank3_sound_at_position(NCS_SE_SCT_HIT_SMALL, &m_cam_space_pos);
@@ -348,7 +348,7 @@ void daPkn_c::state_bite()
                 die();
                 return;
             }
-            if ((md_cc_ac_c1.hit_flags & DCC_EGG) != 0) {
+            if ((m_head_clsn.hit_flags & DCC_EGG) != 0) {
                 if (is_actor_id(actor, ACTOR_YOSHI_EGG)) {
                     die();
                     return;
@@ -357,11 +357,11 @@ void daPkn_c::state_bite()
         }
     }
 
-    if (md_cc_ac_c2.other_owner != 0) {
-        actor = dActor_c::find_with_id(md_cc_ac_c2.other_owner);
+    if (m_body_clsn.other_owner != 0) {
+        actor = dActor_c::find_with_id(m_body_clsn.other_owner);
         if (actor != 0) {
             if (is_player_actor(actor)) {
-                if ((md_cc_ac_c1.hit_flags & DCC_MEGA_CHARACTER) != 0) {
+                if ((m_head_clsn.hit_flags & DCC_MEGA_CHARACTER) != 0) {
                     ((daPly_c*)actor)->inc_mega_kill_count();
                     play_bank3_sound_at_position(NCS_SE_SCT_HIT_SMALL, &m_cam_space_pos);
                     die();
@@ -371,12 +371,12 @@ void daPkn_c::state_bite()
                     die();
                     return;
                 }
-                if ((md_cc_ac_c2.hit_flags & DCC_FIRE) == 0)
+                if ((m_body_clsn.hit_flags & DCC_FIRE) == 0)
                     return;
                 die();
                 return;
             }
-            if ((md_cc_ac_c2.hit_flags & DCC_EGG) != 0) {
+            if ((m_body_clsn.hit_flags & DCC_EGG) != 0) {
                 if (is_actor_id(actor, ACTOR_YOSHI_EGG)) {
                     die();
                     return;
@@ -558,12 +558,12 @@ int daPkn_c::check_hits()
     u32 flags;
     u32 id;
 
-    id = md_cc_ac_c1.other_owner;
+    id = m_head_clsn.other_owner;
     if (id != 0) {
         actor = static_cast<daPly_c*>(dActor_c::find_with_id(id));
         if (actor != 0) {
             if (is_player_actor(actor)) {
-                flags = md_cc_ac_c1.hit_flags & PKN_HIT_MASK;
+                flags = m_head_clsn.hit_flags & PKN_HIT_MASK;
                 if (flags != 0) {
                     if (flags & DCC_MEGA_CHARACTER) {
                         actor->inc_mega_kill_count();
@@ -571,10 +571,10 @@ int daPkn_c::check_hits()
                     }
                     play_landing_sound(flags);
                     die();
-                } else if (jumped_on_by_player(md_cc_ac_c1, *actor) != 0) {
+                } else if (jumped_on_by_player(m_head_clsn, *actor) != 0) {
                     actor->bounce_off(FX32_CONST(40));
                     die();
-                } else if (md_cc_ac_c1.hit_flags & DCC_FIRE) {
+                } else if (m_head_clsn.hit_flags & DCC_FIRE) {
                     die();
                 } else {
                     FxVec3 v;
@@ -591,7 +591,7 @@ int daPkn_c::check_hits()
                     return 0;
                 }
                 return 1;
-            } else if (md_cc_ac_c1.hit_flags & DCC_EGG) {
+            } else if (m_head_clsn.hit_flags & DCC_EGG) {
                 if (is_actor_id(actor, ACTOR_YOSHI_EGG)) {
                     die();
                     return 1;
@@ -600,12 +600,12 @@ int daPkn_c::check_hits()
         }
     }
 
-    id = md_cc_ac_c2.other_owner;
+    id = m_body_clsn.other_owner;
     if (id != 0) {
         actor = static_cast<daPly_c*>(dActor_c::find_with_id(id));
         if (actor != 0) {
             if (is_player_actor(actor)) {
-                flags = md_cc_ac_c2.hit_flags & PKN_HIT_MASK;
+                flags = m_body_clsn.hit_flags & PKN_HIT_MASK;
                 if (flags != 0) {
                     if (flags & DCC_MEGA_CHARACTER) {
                         actor->inc_mega_kill_count();
@@ -615,16 +615,16 @@ int daPkn_c::check_hits()
                     die();
                     return 1;
                 }
-                if (jumped_on_by_player(md_cc_ac_c1, *actor) != 0) {
+                if (jumped_on_by_player(m_head_clsn, *actor) != 0) {
                     actor->bounce_off(FX32_CONST(40));
                     die();
                     return 1;
                 }
-                if (md_cc_ac_c2.hit_flags & DCC_FIRE) {
+                if (m_body_clsn.hit_flags & DCC_FIRE) {
                     die();
                     return 1;
                 }
-            } else if (md_cc_ac_c2.hit_flags & DCC_EGG) {
+            } else if (m_body_clsn.hit_flags & DCC_EGG) {
                 if (is_actor_id(actor, ACTOR_YOSHI_EGG)) {
                     die();
                     return 1;

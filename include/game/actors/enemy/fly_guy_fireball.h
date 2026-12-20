@@ -33,8 +33,8 @@ struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
     void on_pending_destroy();
     int render();
     void check_player_hit();
-    int state0();
-    int init_state0();
+    int update_fly();
+    int init_fly();
     int set_state(MachineState*);
     void update_model_matrix();
 };

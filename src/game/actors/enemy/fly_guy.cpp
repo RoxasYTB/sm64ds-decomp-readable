@@ -49,7 +49,7 @@ SpawnInfo<daPropeller_Heyho_c> g_profile_propeller_heyho = { da_propeller_heyho_
                                                              0x01000000,
                                                              0x01000000 };
 
-struct V3W {
+struct Vec3Words {
     int w[3];
 };
 
@@ -572,7 +572,7 @@ int daPropeller_Heyho_c::st_dive_main()
         return 1;
     }
 
-    *(V3W*)&above_player = *(V3W*)&player->m_pos.x;
+    *(Vec3Words*)&above_player = *(Vec3Words*)&player->m_pos.x;
     z = 0;
     v.x = z;
     v.y = z;
@@ -661,7 +661,7 @@ int daPropeller_Heyho_c::st_fire_main()
     pl = closest_player();
     if ((unsigned)(m_anm_model.curr_frame << 4) >> 0x10 < FIRE_FRAME) {
         if (pl != 0) {
-            *(V3W*)&posbuf = *(V3W*)&pl->m_pos.x;
+            *(Vec3Words*)&posbuf = *(Vec3Words*)&pl->m_pos.x;
             target.x = posbuf.x;
             target.y = posbuf.y;
             target.z = posbuf.z;

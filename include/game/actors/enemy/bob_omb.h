@@ -59,12 +59,12 @@ struct daBmb_c : dEnemyBase_c {
     int init_resources();
     int render();
 
-    void state0();
-    void state1();
-    void state3();
-    int state4();
-    void state5();
-    void state2();
+    void update_walk();
+    void update_turn();
+    void update_carried();
+    int update_thrown();
+    void update_respawn();
+    void update_notice_hop();
     void begin_turn();
     void update_state();
     void notice_player();

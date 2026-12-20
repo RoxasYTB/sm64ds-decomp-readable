@@ -26,12 +26,12 @@ struct daObjTbox_c : dActor_c {
     virtual int behavior();
     virtual int render();
 
-    void init_state0();
-    void state0();
-    void init_state1();
-    void state1();
-    void init_state2();
-    void state2();
+    void init_closed();
+    void update_closed();
+    void init_opening();
+    void update_opening();
+    void init_open();
+    void update_open();
 
     void update_model_transform();
     void set_state(s32 state);

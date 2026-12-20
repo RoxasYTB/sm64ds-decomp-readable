@@ -104,7 +104,7 @@ void daMoray_c::update_hit_cylinders()
     FxVec3 vec_b;
     FxVec3 output;
     FxVec3 hv;
-    int r4;
+    int body_radius;
     dActor_c* p;
     int t;
     u32 id;
@@ -122,7 +122,7 @@ void daMoray_c::update_hit_cylinders()
     output.y = 0;
     output.z = 0;
 
-    r4 = FX32_CONST(82);
+    body_radius = FX32_CONST(82);
 
     if (g_current_star_id == 1 && this->m_state != &s_path_swim_state) {
         vec_b.y = -FX32_CONST(296);
@@ -135,11 +135,11 @@ void daMoray_c::update_hit_cylinders()
         va.x = va.x + output.x;
         va.y = va.y + output.y;
         va.z = va.z + output.z;
-        this->md_cc_ac_pos_c2.pos.x = va.x;
-        this->md_cc_ac_pos_c2.pos.y = va.y;
-        this->md_cc_ac_pos_c2.pos.z = va.z;
-        this->md_cc_ac_pos_c2.radius = FX32_CONST(200);
-        this->md_cc_ac_pos_c2.height = FX32_CONST(240);
+        this->m_head_clsn.pos.x = va.x;
+        this->m_head_clsn.pos.y = va.y;
+        this->m_head_clsn.pos.z = va.z;
+        this->m_head_clsn.radius = FX32_CONST(200);
+        this->m_head_clsn.height = FX32_CONST(240);
     }
 
     this->m_cyl_segment++;
@@ -148,7 +148,7 @@ void daMoray_c::update_hit_cylinders()
 
     idx = this->m_cyl_segment;
     if (idx == MORAY_HEAD_CYL_SEGMENT)
-        r4 = FX32_CONST(184);
+        body_radius = FX32_CONST(184);
     vec_b.y = 0;
     vec_b.x = 0;
     vec_b.z = 0;
@@ -163,29 +163,29 @@ void daMoray_c::update_hit_cylinders()
     MTX_MultVec43(&vec_b, &g_scratch_mtx, &output);
 
     {
-        int* p448 = &this->m_segment_pos[0].x;
-        int* p44c = &this->m_segment_pos[0].y;
-        int* p450 = &this->m_segment_pos[0].z;
+        int* segment_x = &this->m_segment_pos[0].x;
+        int* segment_y = &this->m_segment_pos[0].y;
+        int* segment_z = &this->m_segment_pos[0].z;
         int idx2 = this->m_cyl_segment;
-        ((int*)((char*)p448 + idx2 * sizeof(FxVec3)))[0]
-                = ((int*)((char*)p448 + idx2 * sizeof(FxVec3)))[0] + output.x;
+        ((int*)((char*)segment_x + idx2 * sizeof(FxVec3)))[0]
+                = ((int*)((char*)segment_x + idx2 * sizeof(FxVec3)))[0] + output.x;
         idx2 = this->m_cyl_segment;
-        ((int*)((char*)p44c + idx2 * sizeof(FxVec3)))[0]
-                = ((int*)((char*)p44c + idx2 * sizeof(FxVec3)))[0] + output.y;
+        ((int*)((char*)segment_y + idx2 * sizeof(FxVec3)))[0]
+                = ((int*)((char*)segment_y + idx2 * sizeof(FxVec3)))[0] + output.y;
         idx2 = this->m_cyl_segment;
-        ((int*)((char*)p450 + idx2 * sizeof(FxVec3)))[0]
-                = ((int*)((char*)p450 + idx2 * sizeof(FxVec3)))[0] + output.z;
+        ((int*)((char*)segment_z + idx2 * sizeof(FxVec3)))[0]
+                = ((int*)((char*)segment_z + idx2 * sizeof(FxVec3)))[0] + output.z;
         idx2 = this->m_cyl_segment;
-        px = (int*)((char*)p448 + idx2 * sizeof(FxVec3));
-        this->md_cc_ac_pos_c1.pos.x = px[0];
-        this->md_cc_ac_pos_c1.pos.y = px[1];
-        this->md_cc_ac_pos_c1.pos.z = px[2];
+        px = (int*)((char*)segment_x + idx2 * sizeof(FxVec3));
+        this->m_body_clsn.pos.x = px[0];
+        this->m_body_clsn.pos.y = px[1];
+        this->m_body_clsn.pos.z = px[2];
     }
 
-    this->md_cc_ac_pos_c1.radius = r4;
-    this->md_cc_ac_pos_c1.height = FX32_CONST(112);
+    this->m_body_clsn.radius = body_radius;
+    this->m_body_clsn.height = FX32_CONST(112);
 
-    id = this->md_cc_ac_pos_c1.other_owner;
+    id = this->m_body_clsn.other_owner;
     if (id == 0)
         return;
 
@@ -558,7 +558,7 @@ s32 daMoray_c::behavior()
     dec_if_above0_short(&m_state_timer);
     if (m_state->execute)
         (this->*m_state->execute)();
-    update_pos(&md_cc_ac_pos_c1);
+    update_pos(&m_body_clsn);
     m_angle.x = m_prev_angle.x;
     m_angle.y = m_prev_angle.y;
     m_angle.z = m_prev_angle.z;
@@ -588,11 +588,11 @@ s32 daMoray_c::behavior()
     }
 
     update_hit_cylinders();
-    md_cc_ac_pos_c1.clear();
-    md_cc_ac_pos_c1.refresh_frame();
+    m_body_clsn.clear();
+    m_body_clsn.refresh_frame();
     if (g_current_star_id == 1 && m_state != &s_path_swim_state) {
-        md_cc_ac_pos_c2.clear();
-        md_cc_ac_pos_c2.refresh_frame();
+        m_head_clsn.clear();
+        m_head_clsn.refresh_frame();
     }
     m_blend_anm_model.advance();
     return 1;
@@ -634,13 +634,13 @@ s32 daMoray_c::init_resources()
     cyl_offset1.x = s_moray_cylinder_offset.x;
     cyl_offset1.y = s_moray_cylinder_offset.y;
     cyl_offset1.z = s_moray_cylinder_offset.z;
-    md_cc_ac_pos_c1.init(
+    m_body_clsn.init(
             this, cyl_offset1, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0
     );
     cyl_offset2.x = s_moray_cylinder_offset.x;
     cyl_offset2.y = s_moray_cylinder_offset.y;
     cyl_offset2.z = s_moray_cylinder_offset.z;
-    md_cc_ac_pos_c2.init(this, cyl_offset2, FX32_CONST(50), FX32_CONST(80), DCC_ENEMY, 0);
+    m_head_clsn.init(this, cyl_offset2, FX32_CONST(50), FX32_CONST(80), DCC_ENEMY, 0);
 
     {
         PathRef path;

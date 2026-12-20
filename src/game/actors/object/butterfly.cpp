@@ -80,7 +80,7 @@ static inline int is_player_actor(dActor_c* actor)
     return actor->actor_id_value == ACTOR_PLAYER;
 }
 
-void daBtfly_c::state7()
+void daBtfly_c::update_bomb_chase()
 {
     int has_contact;
     int v;
@@ -141,7 +141,7 @@ void daBtfly_c::state7()
     md_cc_ac_pos_c.refresh_frame();
 }
 
-void daBtfly_c::state6()
+void daBtfly_c::update_transform()
 {
     if (m_state_timer == BTFLY_TRANSFORM_FRAMES) {
         if (m_kind != BTFLY_KIND_ONE_UP) {
@@ -164,7 +164,7 @@ void daBtfly_c::state6()
     m_state = BTFLY_STATE_BOMB_CHASE;
 }
 
-void daBtfly_c::state5()
+void daBtfly_c::update_wander()
 {
     s16 h_angle;
 
@@ -208,7 +208,7 @@ void daBtfly_c::state5()
     );
 }
 
-void daBtfly_c::state4()
+void daBtfly_c::update_release()
 {
     int typ = create_param & 0xff;
     if ((typ & BTFLY_PARAM_KIND_MASK) != 0) {
@@ -250,7 +250,7 @@ void daBtfly_c::state4()
     m_state = BTFLY_STATE_WANDER;
 }
 
-void daBtfly_c::state3()
+void daBtfly_c::update_return_home()
 {
     approach_linear(m_prev_angle.y, vec3_horz_angle(&m_pos, &m_home_pos), DEG(11.25));
     approach_linear(m_prev_angle.x, vec3_vert_angle(&m_pos, &m_home_pos), DEG(0.44));
@@ -272,7 +272,7 @@ void daBtfly_c::state3()
     m_state = BTFLY_STATE_WAIT;
 }
 
-void daBtfly_c::state2()
+void daBtfly_c::update_follow_player()
 {
     daPly_c* player;
     FxVec3 v;
@@ -325,7 +325,7 @@ void daBtfly_c::state2()
     m_pos.z = m_prev_pos.z;
 }
 
-void daBtfly_c::state1()
+void daBtfly_c::update_wait()
 {
     if (is_player_in_range(BTFLY_WAKE_RANGE) == 0)
         return;
@@ -334,7 +334,7 @@ void daBtfly_c::state1()
     m_prev_angle.y = vec3_horz_angle(&m_pos, &p->m_pos);
 }
 
-void daBtfly_c::state0()
+void daBtfly_c::update_spawn_swarm()
 {
     int n;
     int i;
@@ -494,6 +494,7 @@ ModelFileRef g_butterfly_model_file(ASSET_BUTTERFLY_BMD);
 AnimationFileRef g_butterfly_fly_animation_file(ASSET_BUTTERFLY_FLY_BCA);
 
 butterfly_state s_btfly_states[8] = {
-    &daBtfly_c::state0, &daBtfly_c::state1, &daBtfly_c::state2, &daBtfly_c::state3,
-    &daBtfly_c::state4, &daBtfly_c::state5, &daBtfly_c::state6, &daBtfly_c::state7,
+    &daBtfly_c::update_spawn_swarm, &daBtfly_c::update_wait,       &daBtfly_c::update_follow_player,
+    &daBtfly_c::update_return_home, &daBtfly_c::update_release,    &daBtfly_c::update_wander,
+    &daBtfly_c::update_transform,   &daBtfly_c::update_bomb_chase,
 };

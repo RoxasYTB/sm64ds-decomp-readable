@@ -37,7 +37,7 @@
 #define TGZ_DROWN_DEPTH FX32_CONST(200)
 #define TGZ_TURN_RATE 0x64
 #define TGZ_WALK_SPEED 0x1b33
-#define TGZ_PROFILE_FLAG_10000000 0x10000000
+#define TGZ_FLAG_EGG_TARGET 0x10000000
 
 #pragma defer_codegen off
 
@@ -635,7 +635,7 @@ int daTgz_c::st_spin_main()
             m_angle.y = m_prev_angle.y;
             m_angle.z = m_prev_angle.z;
             m_with_mesh_clsn.clear_lim_mov_flag();
-            m_flags |= TGZ_PROFILE_FLAG_10000000;
+            m_flags |= TGZ_FLAG_EGG_TARGET;
             this->set_state(STATE_WALK);
         } else {
             x = m_pos.x;

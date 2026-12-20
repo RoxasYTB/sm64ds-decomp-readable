@@ -131,7 +131,7 @@ struct dCamera_c : dView_c {
     int is_underwater() const;
     void save_camera_state_before_talk();
     void look_at_exit(dActor_c& actor);
-    void set_flag_3();
+    void hold_for_script();
     void set_look_at(const FxVec3& look_at_);
     void set_pos(const FxVec3& pos_);
 

@@ -56,7 +56,7 @@ struct daObjHatenaBlock_c : dBgActor_c {
     void spawn_prize1_up();
     void spawn_prize_star();
     void spawn_prize_coins();
-    void spawn_prize_mario_cap(int p1, int p2);
+    void spawn_prize_mario_cap(int character, int cap_param);
     int get_floor_y();
     void update_popped();
     void enter_popped();

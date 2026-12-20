@@ -30,13 +30,13 @@ void daWater_Suikomi_c::check_contact()
         return;
 }
 
-int daWater_Suikomi_c::state0()
+int daWater_Suikomi_c::update_suck()
 {
     check_contact();
     return 1;
 }
 
-int daWater_Suikomi_c::init_state0()
+int daWater_Suikomi_c::init_suck()
 {
     return 1;
 }

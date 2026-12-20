@@ -208,10 +208,10 @@ int daDoor_c::st_char_intro_main(int p)
     return 1;
 }
 
-int daDoor_c::st_wait_main(int a1)
+int daDoor_c::st_wait_main(int state_arg)
 {
     if (daDoor_c::fade_out_kuppa_msg_bgm()) {
-        set_state(&s_stay_closed_state, a1);
+        set_state(&s_stay_closed_state, state_arg);
     }
     return 1;
 }
@@ -540,17 +540,17 @@ void daDoor_c::place_player(daPly_c* pl, FxVec3* a, FxVec3* b)
     vec3_rotate_y_and_translate(&pl->m_pos, &m_pos, m_angle.y, v);
 }
 
-int daDoor_c::try_open_door(void* r5, daPly_c* r4)
+int daDoor_c::try_open_door(void* state, daPly_c* player)
 {
-    if (r5 == 0) {
-        r5 = &s_open_close_state;
-    } else if (r4->can_enter_door(m_scale.z <= 0) == 0) {
+    if (state == 0) {
+        state = &s_open_close_state;
+    } else if (player->can_enter_door(m_scale.z <= 0) == 0) {
         return 0;
     }
     static FxVec3 s_enter_pos(0, 0, FX32_CONST(100));
     static FxVec3 s_enter_neg(0, 0, -FX32_CONST(100));
-    place_player(r4, &s_enter_pos, &s_enter_neg);
-    set_state(r5, (int)r4);
+    place_player(player, &s_enter_pos, &s_enter_neg);
+    set_state(state, (int)player);
     set_touch_screen_delay();
     return 1;
 }
@@ -579,19 +579,19 @@ int daDoor_c::is_in_front_of_player(daPly_c* r1)
 daPly_c* daDoor_c::calculate_relative_player_pos()
 {
     FxVec3 v;
-    daPly_c* r5 = g_players[g_local_player_id];
-    vec3_sub(&v, &r5->m_pos, &m_pos);
+    daPly_c* player = g_players[g_local_player_id];
+    vec3_sub(&v, &player->m_pos, &m_pos);
     vec3_rotate_y_and_translate(&m_scale, &g_zero_vector3, (-m_angle.y), &v);
-    return r5;
+    return player;
 }
 
-int daDoor_c::set_state(void* p, int a2)
+int daDoor_c::set_state(void* state, int state_arg)
 {
-    m_state = p;
-    DaDoorStateRecord* q = (DaDoorStateRecord*)m_state;
-    if (q->enter == 0)
+    m_state = state;
+    DaDoorStateRecord* record = (DaDoorStateRecord*)m_state;
+    if (record->enter == 0)
         return 1;
-    return (this->*q->enter)(a2);
+    return (this->*record->enter)(state_arg);
 }
 
 s32 daDoor_c::cleanup_resources()
@@ -653,7 +653,7 @@ s32 daDoor_c::init_resources()
     void* f;
     void* an;
     FxVec3 scaled_pos;
-    int r4;
+    int player_arg;
     int b;
     int x;
     int y;
@@ -718,16 +718,16 @@ s32 daDoor_c::init_resources()
         {
             unsigned char bi = g_local_player_id;
             m_speed.z = z;
-            r4 = (int)g_players[bi];
+            player_arg = (int)g_players[bi];
         }
     }
     calculate_relative_player_pos();
 
     if (Abs(m_scale.x) <= FX32_CONST(75) && Abs(m_scale.y) <= FX32_CONST(50)
         && Abs(m_scale.z) <= FX32_CONST(500))
-        set_state(&s_open_close_near_end_state, r4);
+        set_state(&s_open_close_near_end_state, player_arg);
     else
-        set_state(&s_stay_closed_state, r4);
+        set_state(&s_stay_closed_state, player_arg);
     return 1;
 }
 

@@ -15,7 +15,7 @@ struct daShl_c : dEnemyBase_c {
     dBgCh_Actr m_mesh_clsn;
     dExtSimpleModel_c m_model;
     dExtShadowModel_c m_shadow_model;
-    dCcAc_c md_cc_c2;
+    dCcAc_c m_slide_clsn;
 
     ShlState* m_state;
 

@@ -456,16 +456,16 @@ int daTrsTrap_c::init_resources()
 
     if (m_index == TRAP_BOOKSHELF) {
         FxVec3 base;
-        Vector316 v16;
+        Vector316 spawn_angle;
         int j, even, odd, actorId, neg1;
         base.x = m_home_pos.x;
         base.y = m_home_pos.y;
         j = 0;
         base.z = m_home_pos.z;
-        v16.x = 0;
+        spawn_angle.x = 0;
         even = j;
-        v16.y = TRAP_BOOK_FACING;
-        v16.z = 0;
+        spawn_angle.y = TRAP_BOOK_FACING;
+        spawn_angle.z = 0;
         odd = 1;
         actorId = ACTOR_BOOK_SWITCH;
         neg1 = -1;
@@ -473,7 +473,7 @@ int daTrsTrap_c::init_resources()
             base.x = m_home_pos.x - s_book_switch_spawn_offsets[even];
             base.y = m_home_pos.y + s_book_switch_spawn_offsets[odd];
             base.z = m_home_pos.z - FX32_CONST(180);
-            sp = dActor_c::spawn(actorId, j, base, &v16, m_area_id, neg1);
+            sp = dActor_c::spawn(actorId, j, base, &spawn_angle, m_area_id, neg1);
             ((daBook_c*)sp)->m_linked_actor_id = unique_id;
             even += BOOKSHELF_OFFSET_STRIDE;
             odd += BOOKSHELF_OFFSET_STRIDE;

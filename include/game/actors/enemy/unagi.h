@@ -14,8 +14,8 @@ struct daMoray_c : dEnemyBase_c {
         int (daMoray_c::*execute)();
     };
 
-    dCcAcPos_c md_cc_ac_pos_c1;
-    dCcAcPos_c md_cc_ac_pos_c2;
+    dCcAcPos_c m_body_clsn;
+    dCcAcPos_c m_head_clsn;
     dBgCh_Actr m_with_mesh_clsn;
     const MachineState* m_state;
     dExtBlendAnmModel_c m_blend_anm_model;

@@ -12,8 +12,8 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daJango_c : dEnemyBase_c {
-    dCcAc_c md_cc_ac_c1;
-    dCcAc_c md_cc_ac_c2;
+    dCcAc_c m_body_clsn;
+    dCcAc_c m_grab_clsn;
     dBgCh_Actr m_with_mesh_clsn;
     dExtBlendAnmModel_c m_blend_anm_model;
     dExtShadowModel_c m_shadow_model;

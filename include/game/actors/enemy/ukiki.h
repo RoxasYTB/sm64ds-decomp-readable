@@ -46,17 +46,17 @@ struct daMky_c : dActor_c {
     u8 m_anim_idx;
     u8 m_reset_timer;
 
-    s32 enter_state0();
-    s32 enter_state1();
-    s32 enter_state2();
-    s32 enter_state3();
-    s32 enter_state4();
-    s32 enter_state5();
-    s32 enter_state6();
-    s32 enter_state7();
-    s32 enter_state8();
-    s32 enter_state9();
-    s32 enter_state10();
+    s32 st_follow_init();
+    s32 st_keep_away_init();
+    s32 st_jump_init();
+    s32 st_thief_grabbed_init();
+    s32 st_star_grabbed_init();
+    s32 st_thief_eaten_init();
+    s32 st_star_eaten_init();
+    s32 st_leave_mouth_init();
+    s32 st_push_cage_init();
+    s32 st_wait_init();
+    s32 st_flee_init();
 
     void return_to_perch();
     void play_run_footstep_sound();

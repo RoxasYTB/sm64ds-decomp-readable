@@ -589,7 +589,7 @@ void daRedBombhei_c::update_cannon_opening()
                     this->m_saved_cam_pos.x = pos->x;
                     this->m_saved_cam_pos.y = pos->y;
                     this->m_saved_cam_pos.z = pos->z;
-                    cam->set_flag_3();
+                    cam->hold_for_script();
                     this->m_flags &= ~MFLAG_CLIP_BEHAVIOR;
                     this->m_cutscene_step += 1;
                     return;

@@ -103,7 +103,7 @@ int daObjFloatBoard_c::behavior()
     short atanRes;
     short angleDiff;
     short s, co;
-    short val1, val2;
+    short tilt_x, tilt_z;
 
     m_mesh_collider.set_clip_radius(FX32_CONST(768));
 
@@ -114,8 +114,8 @@ int daObjFloatBoard_c::behavior()
         }
 
         if (m_rider == 0) {
-            val2 = 0;
-            val1 = val2;
+            tilt_z = 0;
+            tilt_x = tilt_z;
         } else {
             FxVec3* rider_pos = &m_rider->m_pos;
             tpos.x = rider_pos->x;
@@ -126,12 +126,12 @@ int daObjFloatBoard_c::behavior()
             angleDiff = atanRes - m_angle.y;
             s = FX_SinIdx((u16)angleDiff >> 4);
             co = FX_CosIdx((u16)angleDiff >> 4);
-            val1 = (short)((-dist * co) / OBJ_FLOAT_BOARD_TILT_DIV_X);
-            val2 = (short)((dist * s) / OBJ_FLOAT_BOARD_TILT_DIV_Z);
+            tilt_x = (short)((-dist * co) / OBJ_FLOAT_BOARD_TILT_DIV_X);
+            tilt_z = (short)((dist * s) / OBJ_FLOAT_BOARD_TILT_DIV_Z);
         }
 
-        approach_linear(m_angle.x, val1, OBJ_FLOAT_BOARD_TILT_STEP);
-        approach_linear(m_angle.z, val2, OBJ_FLOAT_BOARD_TILT_STEP);
+        approach_linear(m_angle.x, tilt_x, OBJ_FLOAT_BOARD_TILT_STEP);
+        approach_linear(m_angle.z, tilt_z, OBJ_FLOAT_BOARD_TILT_STEP);
 
         m_pos.y = m_water_y + m_sink_offset + m_bob_offset;
     } else {

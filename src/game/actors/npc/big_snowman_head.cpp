@@ -54,10 +54,10 @@ extern SharedFileRef* const s_big_snowman_texture_sequence_files[2] = {
 };
 
 daBgSnmHed_c::StateStep g_bg_snm_hed_states[4] = {
-    { &daBgSnmHed_c::init_state0, &daBgSnmHed_c::state0 },
-    { &daBgSnmHed_c::init_state1, &daBgSnmHed_c::state1 },
-    { &daBgSnmHed_c::init_state2, &daBgSnmHed_c::state2 },
-    { &daBgSnmHed_c::init_state3, &daBgSnmHed_c::state3 },
+    { &daBgSnmHed_c::init_cry, &daBgSnmHed_c::update_cry },
+    { &daBgSnmHed_c::init_talk, &daBgSnmHed_c::update_talk },
+    { &daBgSnmHed_c::init_jump_on_body, &daBgSnmHed_c::update_jump_on_body },
+    { &daBgSnmHed_c::init_give_star, &daBgSnmHed_c::update_give_star },
 };
 
 daBgSnmHed_c::~daBgSnmHed_c()
@@ -71,7 +71,7 @@ void daBgSnmHed_c::update_model()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daBgSnmHed_c::state3()
+int daBgSnmHed_c::update_give_star()
 {
     FxVec3 pos;
     pos.x = m_pos.x;
@@ -105,7 +105,7 @@ int daBgSnmHed_c::state3()
     return 1;
 }
 
-int daBgSnmHed_c::init_state3()
+int daBgSnmHed_c::init_give_star()
 {
     m_texture_sequence.set_file(
             *(BTPFile*)g_big_snowman_smile_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
@@ -117,7 +117,7 @@ int daBgSnmHed_c::init_state3()
     return 1;
 }
 
-int daBgSnmHed_c::state2()
+int daBgSnmHed_c::update_jump_on_body()
 {
     FxVec3 pos;
     switch (m_substate) {
@@ -145,7 +145,7 @@ int daBgSnmHed_c::state2()
     return 1;
 }
 
-int daBgSnmHed_c::init_state2()
+int daBgSnmHed_c::init_jump_on_body()
 {
     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
     m_vert_accel = -FX32_CONST(2);
@@ -157,7 +157,7 @@ int daBgSnmHed_c::init_state2()
     return 1;
 }
 
-int daBgSnmHed_c::state1()
+int daBgSnmHed_c::update_talk()
 {
     switch (m_substate) {
         case 0: {
@@ -181,7 +181,7 @@ int daBgSnmHed_c::state1()
     return 1;
 }
 
-int daBgSnmHed_c::init_state1()
+int daBgSnmHed_c::init_talk()
 {
     m_substate = 0;
     m_state_timer = SNM_HED_TALK_WAIT;
@@ -189,7 +189,7 @@ int daBgSnmHed_c::init_state1()
     return 1;
 }
 
-int daBgSnmHed_c::state0()
+int daBgSnmHed_c::update_cry()
 {
     approach_linear(m_angle.y, DEG(-90), SNM_HED_TURN_STEP);
     m_texture_sequence.advance();
@@ -208,7 +208,7 @@ int daBgSnmHed_c::state0()
     return 1;
 }
 
-int daBgSnmHed_c::init_state0()
+int daBgSnmHed_c::init_cry()
 {
     m_texture_sequence.set_file(
             *(BTPFile*)g_big_snowman_cry_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0

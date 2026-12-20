@@ -83,7 +83,7 @@ struct daOts_c : dEnemyBase_c {
 
     int init_resources_common();
     int behavior_common();
-    void spawn_hit_particles(char* a1);
+    void spawn_hit_particles(char* attacker);
     int turn_toward_player(short step);
     int update_death_sink();
     void update_model_and_shadow();

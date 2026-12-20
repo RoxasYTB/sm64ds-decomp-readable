@@ -29,13 +29,13 @@ struct Node {
 };
 }
 namespace SceneTreeLink {
-struct N {
-    struct N* parent;
-    struct N* first_child;
-    struct N* prev_sibling;
-    struct N* next_sibling;
+struct Node {
+    struct Node* parent;
+    struct Node* first_child;
+    struct Node* prev_sibling;
+    struct Node* next_sibling;
 
-    int add_tree_node(N* node, N* parent);
+    int add_tree_node(Node* node, Node* parent);
 };
 }
 extern "C" {
@@ -97,9 +97,9 @@ static inline int owner_actor_id_differs(FLiNdBaC* node, unsigned int id)
 }
 
 namespace PriorityList {
-struct N {
-    struct N* prev;
-    struct N* next;
+struct Node {
+    struct Node* prev;
+    struct Node* next;
     int pad_8;
     unsigned short priority;
 
@@ -108,20 +108,20 @@ struct N {
         return priority;
     }
 };
-struct L {
-    struct N* head;
-    struct N* tail;
+struct List {
+    struct Node* head;
+    struct Node* tail;
 
     int insert_by_priority(void* nodep);
 };
 }
 
-int PriorityList::L::insert_by_priority(void* nodep)
+int PriorityList::List::insert_by_priority(void* nodep)
 {
-    PriorityList::L* l = (PriorityList::L*)this;
-    PriorityList::N* n = (PriorityList::N*)nodep;
-    PriorityList::N* node;
-    PriorityList::N* next;
+    PriorityList::List* l = (PriorityList::List*)this;
+    PriorityList::Node* n = (PriorityList::Node*)nodep;
+    PriorityList::Node* node;
+    PriorityList::Node* next;
     node = l->head;
     if (n == 0)
         return 0;
@@ -202,9 +202,9 @@ fBase_c::fBase_c()
     actor_id_value = m_pending_actor_id;
     m_group_type = m_pending_group_type;
 
-    ((SceneTreeLink::N*)&FManagerC::m_connect_manage)
+    ((SceneTreeLink::Node*)&FManagerC::m_connect_manage)
             ->add_tree_node(
-                    (SceneTreeLink::N*)&manager.scene_node, (SceneTreeLink::N*)m_pending_parent
+                    (SceneTreeLink::Node*)&manager.scene_node, (SceneTreeLink::Node*)m_pending_parent
             );
 
     FBaseActorInfo* info = g_actor_info_table[actor_id_value];
@@ -261,8 +261,8 @@ void fBase_c::after_init_resources(u32 vf_success)
         m_defer_execute = 1;
         return;
     }
-    ((PriorityList::L*)&FManagerC::m_execute_manage)->insert_by_priority(&manager.behavior_node);
-    ((PriorityList::L*)&FManagerC::m_draw_manage)->insert_by_priority(&manager.render_node);
+    ((PriorityList::List*)&FManagerC::m_execute_manage)->insert_by_priority(&manager.behavior_node);
+    ((PriorityList::List*)&FManagerC::m_draw_manage)->insert_by_priority(&manager.render_node);
     alive_state = FBASE_STATE_ALIVE;
 }
 
@@ -365,7 +365,7 @@ int fBase_c::connect_proc()
                     linked_list_remove(&FManagerC::m_execute_manage, &manager.behavior_node);
                     m = (&manager.behavior_node);
                     m->current_priority = m->next_priority;
-                    ((PriorityList::L*)&FManagerC::m_execute_manage)->insert_by_priority(m);
+                    ((PriorityList::List*)&FManagerC::m_execute_manage)->insert_by_priority(m);
                 }
             }
             {
@@ -375,7 +375,7 @@ int fBase_c::connect_proc()
                     linked_list_remove(&FManagerC::m_draw_manage, &manager.render_node);
                     m = (&manager.render_node);
                     m->current_priority = m->next_priority;
-                    ((PriorityList::L*)&FManagerC::m_draw_manage)->insert_by_priority(m);
+                    ((PriorityList::List*)&FManagerC::m_draw_manage)->insert_by_priority(m);
                 }
             }
         } else if (!is_dying_state(state)) {
@@ -384,9 +384,9 @@ int fBase_c::connect_proc()
                 linked_list_push_back(&FManagerC::m_create_manage, &manager.behavior_node);
             } else if (m_defer_execute != 0) {
                 m_defer_execute = 0;
-                ((PriorityList::L*)&FManagerC::m_execute_manage)
+                ((PriorityList::List*)&FManagerC::m_execute_manage)
                         ->insert_by_priority(&manager.behavior_node);
-                ((PriorityList::L*)&FManagerC::m_draw_manage)->insert_by_priority(&manager.render_node);
+                ((PriorityList::List*)&FManagerC::m_draw_manage)->insert_by_priority(&manager.render_node);
                 alive_state = FBASE_STATE_ALIVE;
             }
         }

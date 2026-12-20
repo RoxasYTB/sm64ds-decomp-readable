@@ -23,10 +23,10 @@ enum DaTorCAssetId {
 
 #define TOR_SAND_TORNADO_POLYGON_ID 0x15
 
-#define TOR_STATE2_STATE_TIMER_FRAMES_LIMIT 360
-#define TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT 900
-#define TOR_STATE0_CHASE_TIMER_FRAMES_LIMIT 900
-#define TOR_STATE0_STATE_TIMER_FRAMES_LIMIT 60
+#define TOR_VANISH_MAX_FRAMES 360
+#define TOR_CHASE_MAX_FRAMES 900
+#define TOR_WAIT_RESET_CHASE_FRAMES 900
+#define TOR_WAIT_GROW_FRAMES 60
 #define TOR_SPIN_FRAME_SCALE 0x666
 #define TOR_SPIN_RADIUS_GAIN 0x4cc
 #define TOR_SPIN_HEIGHT_BASE 0x800
@@ -77,7 +77,7 @@ void daTor_c::update_spin(s32 scale)
 #define TOR_STATE_CHASE 1
 #define TOR_STATE_VANISH 2
 
-void daTor_c::state2()
+void daTor_c::update_vanish()
 {
     s32 scale = (TOR_GROW_FRAMES - m_state_timer) << 12;
     if (scale >= 0) {
@@ -92,14 +92,14 @@ void daTor_c::state2()
         dActor_c* actor = (dActor_c*)player;
         if (vec3_horz_dist(&m_home_pos, &actor->m_pos) > FX32_CONST(2500))
             m_state = TOR_STATE_WAIT;
-        if (m_state_timer > TOR_STATE2_STATE_TIMER_FRAMES_LIMIT)
+        if (m_state_timer > TOR_VANISH_MAX_FRAMES)
             m_state = TOR_STATE_WAIT;
         return;
     }
     m_state = TOR_STATE_WAIT;
 }
 
-void daTor_c::state1()
+void daTor_c::update_chase()
 {
     FxVec3 player_pos;
     s16 angle;
@@ -122,7 +122,7 @@ void daTor_c::state1()
         }
 
         if (vec3_horz_dist(&m_home_pos, &player_pos) < m_chase_range && m_trigger_count == 0
-            && m_chase_timer < TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT) {
+            && m_chase_timer < TOR_CHASE_MAX_FRAMES) {
             angle = vec3_horz_angle(&m_pos, &player_pos);
             m_angle_to_player = angle;
             approach_linear(m_prev_angle.y, m_angle_to_player, DEG(2.8125));
@@ -139,7 +139,7 @@ void daTor_c::state1()
     }
 
     if (vec3_dist(&m_pos, &player_pos) > FX32_CONST(3000)
-        || m_chase_timer >= TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT)
+        || m_chase_timer >= TOR_CHASE_MAX_FRAMES)
         m_state = TOR_STATE_VANISH;
 
     update_pos(0);
@@ -159,9 +159,9 @@ void daTor_c::state1()
             = ParticleFx::EffectSystem::New(m_particle_handle1, PTCL_TORNADO_B, m_pos.x, m_pos.y, m_pos.z, 0, 0);
 }
 
-void daTor_c::state0()
+void daTor_c::update_wait()
 {
-    if (m_chase_timer >= TOR_STATE0_CHASE_TIMER_FRAMES_LIMIT) {
+    if (m_chase_timer >= TOR_WAIT_RESET_CHASE_FRAMES) {
         m_pos.x = m_home_pos.x;
         m_pos.y = m_home_pos.y;
         m_pos.z = m_home_pos.z;
@@ -184,7 +184,7 @@ void daTor_c::state0()
                 m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, m_cam_space_pos, 0
         );
         update_spin((m_state_timer << 12) / TOR_GROW_FRAMES);
-        if (m_state_timer >= TOR_STATE0_STATE_TIMER_FRAMES_LIMIT)
+        if (m_state_timer >= TOR_WAIT_GROW_FRAMES)
             m_state = TOR_STATE_CHASE;
     }
 }
@@ -208,13 +208,13 @@ int daTor_c::behavior()
     int s = m_state;
     switch (s) {
         case TOR_STATE_WAIT:
-            state0();
+            update_wait();
             break;
         case TOR_STATE_CHASE:
-            state1();
+            update_chase();
             break;
         case TOR_STATE_VANISH:
-            state2();
+            update_vanish();
             break;
     }
     ++m_state_timer;

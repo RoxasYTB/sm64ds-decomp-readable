@@ -150,7 +150,7 @@ dActor_c::dActor_c()
         }
     }
     if (0) {
-        ShortVec3 tmp[2];
+        ShortVec3 stack_reserve[2];
     }
 }
 

@@ -14,8 +14,8 @@ struct daPkn_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
     dExtSimpleModel_c m_model;
     dBgCh_Actr m_with_mesh_clsn;
-    dCcAc_c md_cc_ac_c1;
-    dCcAc_c md_cc_ac_c2;
+    dCcAc_c m_head_clsn;
+    dCcAc_c m_body_clsn;
     dCcAcPos_c md_cc_ac_pos_c;
     FxVec3 m_bubble_scale;
     FxVec3 m_bubble_pos;

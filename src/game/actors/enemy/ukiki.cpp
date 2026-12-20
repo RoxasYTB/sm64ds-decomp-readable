@@ -52,18 +52,18 @@
 #define MKY_CHOICE_DECLINE 2
 #define MKY_CAP_TYPE_TOUCH_WAIT 2
 #define MKY_CAP_TYPE_SLIDE_TIMED 5
-#define MKY_TALK_CAMERA_FLAG_3 2
+#define MKY_TALK_CAMERA_HOLD_SCRIPT 2
 #define MKY_NUM_PLAYABLE_CAP_OWNERS 3
 
 #define MKY_NUM_MONKEY_ANIM_FILES 10
 
 #define MKY_RETURN_TO_PERCH_RESET_TIMER_FRAMES 150
-#define MKY_ENTER_STATE10_ACTION_TIMER_FRAMES 30
+#define MKY_FLEE_ACTION_FRAMES 30
 #define MKY_ST_PUSH_CAGE_MAIN_ACTION_TIMER_FRAMES 120
 #define MKY_ST_STAR_EATEN_MAIN_ACTION_TIMER_FRAMES 60
-#define MKY_ENTER_STATE6_ACTION_TIMER_FRAMES 60
+#define MKY_STAR_EATEN_ACTION_FRAMES 60
 #define MKY_ST_STAR_GRABBED_MAIN_ACTION_TIMER_FRAMES 60
-#define MKY_ENTER_STATE4_ACTION_TIMER_FRAMES 60
+#define MKY_STAR_GRABBED_ACTION_FRAMES 60
 #define MKY_INIT_RESOURCES_RESET_TIMER_FRAMES 150
 
 #define MKY_MSG_ST_PUSH_CAGE_MAIN 0xbd
@@ -499,12 +499,12 @@ int daMky_c::st_flee_main()
     play_run_footstep_sound();
     return 1;
 }
-int daMky_c::enter_state10()
+int daMky_c::st_flee_init()
 {
     m_anm_model.set_anim((BCAFile*)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     this->m_anm_model.speed = FX32_ONE;
     m_horz_speed = FX32_CONST(19);
-    m_action_timer = MKY_ENTER_STATE10_ACTION_TIMER_FRAMES;
+    m_action_timer = MKY_FLEE_ACTION_FRAMES;
     m_state = STATE_FLEE;
     return 1;
 }
@@ -535,7 +535,7 @@ int daMky_c::st_wait_main()
     }
     return 1;
 }
-int daMky_c::enter_state9()
+int daMky_c::st_wait_init()
 {
     m_horz_speed = 0;
     m_state = STATE_WAIT;
@@ -665,7 +665,7 @@ int daMky_c::st_push_cage_main()
     this->md_cc_ac_c.clear();
     return 1;
 }
-int daMky_c::enter_state8()
+int daMky_c::st_push_cage_init()
 {
     this->m_anm_model.set_anim((BCAFile*)g_monkey_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     this->m_anm_model.speed = FX32_ONE;
@@ -704,7 +704,7 @@ int daMky_c::st_leave_mouth_main()
     this->md_cc_ac_c.clear();
     return 1;
 }
-int daMky_c::enter_state7()
+int daMky_c::st_leave_mouth_init()
 {
     typedef unsigned char u8;
     typedef unsigned short u16;
@@ -818,7 +818,7 @@ int daMky_c::st_star_eaten_main()
     }
     return 1;
 }
-int daMky_c::enter_state6()
+int daMky_c::st_star_eaten_init()
 {
     this->m_flags &= ~ACTOR_FLAG_SPAT_OUT;
     if (vec3_dist(&this->m_perch_pos, &this->m_pos) < FX32_CONST(1300)
@@ -829,7 +829,7 @@ int daMky_c::enter_state6()
         m_sub_state = STAR_EATEN_STEP_WAIT_ASK_AGAIN;
     }
     m_horz_speed = 0;
-    m_action_timer = MKY_ENTER_STATE6_ACTION_TIMER_FRAMES;
+    m_action_timer = MKY_STAR_EATEN_ACTION_FRAMES;
     this->md_cc_ac_c.clear();
     m_prev_state = m_state;
     m_state = STATE_STAR_EATEN;
@@ -898,7 +898,7 @@ int daMky_c::st_thief_eaten_main()
 
     return 1;
 }
-int daMky_c::enter_state5()
+int daMky_c::st_thief_eaten_init()
 {
     this->m_flags &= ~ACTOR_FLAG_SPAT_OUT;
     m_sub_state = THIEF_EATEN_STEP_WAIT_IN_MOUTH;
@@ -966,7 +966,7 @@ int daMky_c::st_star_grabbed_main()
                     msg_pos.y = this->m_pos.y + FX32_CONST(100);
 
                     if (this->m_player->show_message(
-                                *this, MKY_MSG_ST_STAR_GRABBED_MAIN, &msg_pos, 0, MKY_TALK_CAMERA_FLAG_3
+                                *this, MKY_MSG_ST_STAR_GRABBED_MAIN, &msg_pos, 0, MKY_TALK_CAMERA_HOLD_SCRIPT
                         )
                         != 0) {
                         play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
@@ -997,7 +997,7 @@ int daMky_c::st_star_grabbed_main()
     this->md_cc_ac_c.clear();
     return 1;
 }
-int daMky_c::enter_state4()
+int daMky_c::st_star_grabbed_init()
 {
     this->m_anm_model.set_anim((BCAFile*)g_monkey_hold_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     this->m_anm_model.speed = FX32_ONE;
@@ -1008,7 +1008,7 @@ int daMky_c::enter_state4()
     } else {
         m_sub_state = STAR_GRAB_STEP_WAIT_ASK_AGAIN;
     }
-    m_action_timer = MKY_ENTER_STATE4_ACTION_TIMER_FRAMES;
+    m_action_timer = MKY_STAR_GRABBED_ACTION_FRAMES;
     m_state = STATE_STAR_GRABBED;
     return 1;
 }
@@ -1090,7 +1090,8 @@ int daMky_c::st_thief_grabbed_main()
                 msg_pos.y = my;
                 msg_pos.z = mz;
                 msg_pos.y = this->m_pos.y + FX32_CONST(100);
-                if (this->m_player->show_message(*this, msg_arg, &msg_pos, 0, MKY_TALK_CAMERA_FLAG_3) != 0) {
+                if (this->m_player->show_message(*this, msg_arg, &msg_pos, 0, MKY_TALK_CAMERA_HOLD_SCRIPT)
+                    != 0) {
                     play_bank3_sound_at(NCS_SE_SCT_UKY_VOICE0, &this->m_cam_space_pos);
                     this->m_sub_state++;
                 }
@@ -1156,7 +1157,7 @@ int daMky_c::st_thief_grabbed_main()
     this->md_cc_ac_c.clear();
     return 1;
 }
-int daMky_c::enter_state3()
+int daMky_c::st_thief_grabbed_init()
 {
     this->m_anm_model.set_anim((BCAFile*)g_monkey_hold_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     this->m_anm_model.speed = FX32_ONE;
@@ -1191,7 +1192,7 @@ int daMky_c::st_jump_main()
     handle_contact();
     return 1;
 }
-int daMky_c::enter_state2()
+int daMky_c::st_jump_init()
 {
     typedef short s16;
 
@@ -1303,7 +1304,7 @@ int daMky_c::st_keep_away_main()
     play_run_footstep_sound();
     return 1;
 }
-int daMky_c::enter_state1()
+int daMky_c::st_keep_away_init()
 {
     m_sub_state = KEEP_STEP_FLEE;
     m_state = STATE_KEEP_AWAY;
@@ -1341,7 +1342,7 @@ int daMky_c::st_follow_main()
     play_run_footstep_sound();
     return 1;
 }
-int daMky_c::enter_state0()
+int daMky_c::st_follow_init()
 {
     m_state = STATE_FOLLOW;
     return 1;
@@ -1528,17 +1529,17 @@ AnimationFileRef g_monkey_wait3_animation_file(ASSET_MONKEY_WAIT3_BCA);
 AnimationFileRef g_monkey_wait4_animation_file(ASSET_MONKEY_WAIT4_BCA);
 
 extern "C" daMky_c::StateProcs s_mky_states[11] = {
-    { &daMky_c::enter_state0, &daMky_c::st_follow_main },
-    { &daMky_c::enter_state1, &daMky_c::st_keep_away_main },
-    { &daMky_c::enter_state2, &daMky_c::st_jump_main },
-    { &daMky_c::enter_state3, &daMky_c::st_thief_grabbed_main },
-    { &daMky_c::enter_state4, &daMky_c::st_star_grabbed_main },
-    { &daMky_c::enter_state5, &daMky_c::st_thief_eaten_main },
-    { &daMky_c::enter_state6, &daMky_c::st_star_eaten_main },
-    { &daMky_c::enter_state7, &daMky_c::st_leave_mouth_main },
-    { &daMky_c::enter_state8, &daMky_c::st_push_cage_main },
-    { &daMky_c::enter_state9, &daMky_c::st_wait_main },
-    { &daMky_c::enter_state10, &daMky_c::st_flee_main },
+    { &daMky_c::st_follow_init, &daMky_c::st_follow_main },
+    { &daMky_c::st_keep_away_init, &daMky_c::st_keep_away_main },
+    { &daMky_c::st_jump_init, &daMky_c::st_jump_main },
+    { &daMky_c::st_thief_grabbed_init, &daMky_c::st_thief_grabbed_main },
+    { &daMky_c::st_star_grabbed_init, &daMky_c::st_star_grabbed_main },
+    { &daMky_c::st_thief_eaten_init, &daMky_c::st_thief_eaten_main },
+    { &daMky_c::st_star_eaten_init, &daMky_c::st_star_eaten_main },
+    { &daMky_c::st_leave_mouth_init, &daMky_c::st_leave_mouth_main },
+    { &daMky_c::st_push_cage_init, &daMky_c::st_push_cage_main },
+    { &daMky_c::st_wait_init, &daMky_c::st_wait_main },
+    { &daMky_c::st_flee_init, &daMky_c::st_flee_main },
 };
 
 inline MkyOff::MkyOff(int px, int py, int pz, int)

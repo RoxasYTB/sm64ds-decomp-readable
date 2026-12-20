@@ -31,16 +31,16 @@ struct daStar_c : dEnemyBase_c {
     };
 
     enum Variety {
-        KIND_0 = 0,
-        KIND_1 = 1,
-        KIND_2 = 2,
-        KIND_3 = 3,
-        KIND_4 = 4,
-        KIND_5 = 5,
-        KIND_6 = 6,
-        KIND_7 = 7,
-        KIND_8 = 8,
-        KIND_9 = 9
+        KIND_PLACED = 0,
+        KIND_BOUNCE = 1,
+        KIND_LAUNCH = 2,
+        KIND_WAIT_MARKER = 3,
+        KIND_LAUNCH_TO_MARKER = 4,
+        KIND_HELD = 5,
+        KIND_SILVER_STARS = 6,
+        KIND_HIDDEN = 7,
+        KIND_OPEN_ANIM = 8,
+        KIND_GET_ANIM = 9
     };
 
     enum PowerStarFlag {
@@ -149,8 +149,8 @@ struct daStar_c : dEnemyBase_c {
     int render();
 
     void reset_appearance();
-    void init_kind9();
-    void init_kind8();
+    void init_get_anim();
+    void init_open_anim();
     void spawn_collect_sound_obj(int arg);
     void check_ice_block();
     void collect_no_pose(daPly_c* arg);

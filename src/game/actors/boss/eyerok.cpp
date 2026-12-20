@@ -1880,7 +1880,7 @@ int daIwante_c::body_talk_execute()
 
     cam = g_camera;
     if (m_sub_state == 0) {
-        cam->set_flag_3();
+        cam->hold_for_script();
         m_talk_player = closest_player();
         if (m_talk_player != 0)
             m_talk_player->set_no_control_state(PLAYER_NOCTRL_WATCH_EVENT, -1, 0);

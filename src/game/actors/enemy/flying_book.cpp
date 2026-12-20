@@ -480,8 +480,8 @@ void daBook_c::state_wait()
     m_horz_speed = FX32_CONST(5);
     m_state_timer = 0;
     {
-        u32* p234 = &md_cc_ac_pos_c.flags;
-        *p234 = *p234 & ~1;
+        u32* clsn_flags = &md_cc_ac_pos_c.flags;
+        *clsn_flags = *clsn_flags & ~1;
     }
     play_bank3_sound_at(SFX_TAKE_OFF, &m_cam_space_pos);
 }

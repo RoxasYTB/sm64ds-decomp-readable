@@ -770,15 +770,15 @@ void daTrs_c::update_cage_chase()
         chase_mario(TRS_CHASE_DY_UNITS, TRS_CAGE_CHASE_TURN_RATE, FX32_CONST(0.5));
     }
     {
-        int r5 = get_attack_status();
+        int attack_status = get_attack_status();
         if (should_be_stopped() != 0) {
             this->m_state = BOO_STATE_INACTIVE;
         }
-        if (r5 == -1) {
+        if (attack_status == -1) {
             this->m_state = BOO_STATE_BOUNCED_ON;
             return;
         }
-        if (r5 != 1)
+        if (attack_status != 1)
             return;
     }
     if (this->m_boo_flags.hit_by_param3_player) {
@@ -819,7 +819,7 @@ int daTrs_c::update_cage_inactive()
 void daTrs_c::update_scripted_path_boo()
 {
     FxVec3 target = this->m_home_pos;
-    s16 r4 = TRS_LEASH_TURN_RATE;
+    s16 turn_rate = TRS_LEASH_TURN_RATE;
 
     this->m_clsn_scale = FX32_CONST(1.0);
 
@@ -850,7 +850,7 @@ void daTrs_c::update_scripted_path_boo()
             approach_linear(this->m_horz_speed, 0, FX32_CONST(9));
             target = FxVec3(-FX32_CONST(1000), 0, -FX32_CONST(4000));
             this->m_target_angle_y = vec3_horz_angle(&this->m_pos, &target);
-            r4 = FX32_CONST(1);
+            turn_rate = FX32_CONST(1);
             if (this->m_angle.y == this->m_target_angle_y && this->m_horz_speed == 0) {
                 this->m_state++;
             }
@@ -871,7 +871,7 @@ void daTrs_c::update_scripted_path_boo()
         case PATH_BOO_STATE_FLY_AWAY:
             approach_linear(this->m_horz_speed, FX32_CONST(58), FX32_CONST(1.5));
             target = FxVec3(-FX32_CONST(1000), 0, -FX32_CONST(5500));
-            r4 = FX32_CONST(1);
+            turn_rate = FX32_CONST(1);
             if (this->m_pos.z < -FX32_CONST(5000)) {
                 this->m_state++;
             }
@@ -887,7 +887,7 @@ void daTrs_c::update_scripted_path_boo()
         this->m_speed.y = 0;
         this->m_target_angle_y = vec3_horz_angle(&this->m_pos, &target);
     }
-    approach_linear(this->m_prev_angle.y, this->m_target_angle_y, r4);
+    approach_linear(this->m_prev_angle.y, this->m_target_angle_y, turn_rate);
     oscillate(1);
 }
 
@@ -1092,7 +1092,7 @@ void daTrs_c::update_key_boo_hit()
             }
         } else {
             this->m_boo_flags.cam_held = 1;
-            cam->set_flag_3();
+            cam->hold_for_script();
         }
 
         if (update_during_death() == 0)
@@ -1216,7 +1216,7 @@ void daTrs_c::update_key_boo_intro()
             if (this->m_talk_player->start_talk(*this, 1) == 0) {
                 return;
             }
-            cam->set_flag_3();
+            cam->hold_for_script();
             this->m_talk_cam_pos.x = w.x;
             this->m_talk_cam_pos.y = w.y;
             this->m_talk_cam_pos.z = w.z;
@@ -1458,25 +1458,25 @@ void daTrs_c::update_key_boo_attack()
 
 void daTrs_c::update_key_boo_chase()
 {
-    short a;
-    int b;
+    short turn_rate;
+    int speed_factor;
     int r;
     u8 st = this->m_hit_points;
     if (st == TRS_KEY_BOO_FULL_HP) {
-        a = TRS_KEY_BOO_TURN_FULL_HP;
-        b = TRS_KEY_BOO_SPEED_FULL_HP;
+        turn_rate = TRS_KEY_BOO_TURN_FULL_HP;
+        speed_factor = TRS_KEY_BOO_SPEED_FULL_HP;
     } else if (st == TRS_KEY_BOO_HALF_HP) {
-        a = TRS_KEY_BOO_TURN_HALF_HP;
-        b = FX32_CONST(1.0);
+        turn_rate = TRS_KEY_BOO_TURN_HALF_HP;
+        speed_factor = FX32_CONST(1.0);
     } else {
-        a = TRS_KEY_BOO_TURN_LOW_HP;
-        b = FX32_CONST(1.5);
+        turn_rate = TRS_KEY_BOO_TURN_LOW_HP;
+        speed_factor = FX32_CONST(1.5);
     }
     if (this->m_chase_delay != 0) {
-        a = 0;
-        b = 0;
+        turn_rate = 0;
+        speed_factor = 0;
     }
-    chase_mario(-TRS_CHASE_DY_UNITS, a, b);
+    chase_mario(-TRS_CHASE_DY_UNITS, turn_rate, speed_factor);
     r = get_attack_status();
     if (r == -1) {
         this->m_state = KEY_BOO_STATE_BOUNCED_ON;
@@ -1743,29 +1743,29 @@ void daTrs_c::update_big_boo_bounced_on()
 
 void daTrs_c::update_big_boo_chase()
 {
-    short a2;
-    int a3;
-    int r5v;
+    short turn_rate;
+    int speed_factor;
+    int attack_status;
     unsigned char mode;
 
     this->m_boo_flags.hit_by_param3_player = 0;
     mode = this->m_hit_points;
     if (mode == TRS_KEY_BOO_FULL_HP) {
-        a2 = TRS_KEY_BOO_TURN_FULL_HP;
-        a3 = TRS_KEY_BOO_SPEED_FULL_HP;
+        turn_rate = TRS_KEY_BOO_TURN_FULL_HP;
+        speed_factor = TRS_KEY_BOO_SPEED_FULL_HP;
     } else if (mode == TRS_KEY_BOO_HALF_HP) {
-        a2 = TRS_KEY_BOO_TURN_HALF_HP;
-        a3 = FX32_CONST(1.0);
+        turn_rate = TRS_KEY_BOO_TURN_HALF_HP;
+        speed_factor = FX32_CONST(1.0);
     } else {
-        a2 = TRS_KEY_BOO_TURN_LOW_HP;
-        a3 = FX32_CONST(1.5);
+        turn_rate = TRS_KEY_BOO_TURN_LOW_HP;
+        speed_factor = FX32_CONST(1.5);
     }
     if (this->m_chase_delay != 0) {
-        a2 = 0;
-        a3 = 0;
+        turn_rate = 0;
+        speed_factor = 0;
     }
-    chase_mario(-TRS_CHASE_DY_UNITS, a2, a3);
-    r5v = get_attack_status();
+    chase_mario(-TRS_CHASE_DY_UNITS, turn_rate, speed_factor);
+    attack_status = get_attack_status();
     if (this->m_variant == TRS_VARIANT_BIG_MERRY_GO_ROUND) {
         if (is_trap_occupied() == 0) {
             this->m_state = BIG_BOO_STATE_INACTIVE;
@@ -1775,11 +1775,11 @@ void daTrs_c::update_big_boo_chase()
             this->m_state = BIG_BOO_STATE_INACTIVE;
         }
     }
-    if (r5v == -1) {
+    if (attack_status == -1) {
         this->m_state = BIG_BOO_STATE_BOUNCED_ON;
         return;
     }
-    if (r5v != 1) {
+    if (attack_status != 1) {
         return;
     }
     this->m_state = BIG_BOO_STATE_HIT;
@@ -1895,11 +1895,11 @@ void daTrs_c::update_boo()
 
 void daTrs_c::update_defeated()
 {
-    void* r4;
+    void* talker;
     u8 st;
 
-    r4 = this->m_talk_player;
-    if (r4 == 0 || this->m_variant != TRS_VARIANT_GHOST_HUNT) {
+    talker = this->m_talk_player;
+    if (talker == 0 || this->m_variant != TRS_VARIANT_GHOST_HUNT) {
         kill_and_track_in_death_table();
         play_bank3_sound_at(NCS_SE_SCT_CHO_DOWN, &this->m_cam_space_pos);
         if ((this->m_cap_id & TRS_CAP_ID_MASK) >= TRS_NO_CAP)
@@ -1931,7 +1931,7 @@ void daTrs_c::update_defeated()
     st = this->m_sub_state;
     switch (st) {
         case DEFEATED_STEP_START_TALK:
-            if (((daPly_c*)r4)->start_talk(*this, 1) == 0)
+            if (((daPly_c*)talker)->start_talk(*this, 1) == 0)
                 return;
             this->m_sub_state++;
             return;
@@ -1946,12 +1946,12 @@ void daTrs_c::update_defeated()
             }
             found = this->m_found_actor;
             if (found != 0 && ((daTrs_c*)found)->m_boo_defeat_count == TRS_BOOS_TO_DEFEAT) {
-                ((daPly_c*)r4)
+                ((daPly_c*)talker)
                         ->show_message(
                                 *this, TRS_MSG_UPDATE_DEFEATED, &this->m_pos, 0, TRS_SHOW_MESSAGE_LAST
                         );
             } else {
-                ((daPly_c*)r4)
+                ((daPly_c*)talker)
                         ->show_message(
                                 *this, TRS_MSG_UPDATE_DEFEATED_2, &this->m_pos, 0, TRS_SHOW_MESSAGE_LAST
                         );
@@ -2079,11 +2079,11 @@ void daTrs_c::update_leashed_chase()
 {
     this->m_boo_flags.hit_by_param3_player = 0;
     if (this->m_state_timer == 0) {
-        unsigned r0 = random_int_internal(&g_actor_rng.value);
-        this->m_speed_jitter = ((r0 >> 16) & TRS_SPEED_JITTER_MASK) * TRS_SPEED_JITTER_STEP;
-        r0 = random_int_internal(&g_actor_rng.value);
+        unsigned random = random_int_internal(&g_actor_rng.value);
+        this->m_speed_jitter = ((random >> 16) & TRS_SPEED_JITTER_MASK) * TRS_SPEED_JITTER_STEP;
+        random = random_int_internal(&g_actor_rng.value);
         {
-            int x = (r0 >> 16) & TRS_SPEED_JITTER_MASK;
+            int x = (random >> 16) & TRS_SPEED_JITTER_MASK;
             this->m_turn_jitter = FX_MUL(x, TRS_TURN_JITTER_SCALE);
         }
     }
@@ -2099,8 +2099,8 @@ void daTrs_c::update_chase()
 {
     this->m_trs_flags &= ~BOO_FLAG_HIT_BY_PARAM3_PLAYER;
     if (this->m_state_timer == 0) {
-        u32 r0 = random_int_internal(&g_actor_rng.value);
-        this->m_speed_jitter = ((r0 >> 16) & TRS_SPEED_JITTER_MASK) * TRS_SPEED_JITTER_STEP;
+        u32 random = random_int_internal(&g_actor_rng.value);
+        this->m_speed_jitter = ((random >> 16) & TRS_SPEED_JITTER_MASK) * TRS_SPEED_JITTER_STEP;
         u32 ri = random_int_internal(&g_actor_rng.value);
         int x = TRS_SPEED_JITTER_MASK & (ri >> 16);
         this->m_turn_jitter = FX_MUL(x, TRS_TURN_JITTER_SCALE);
@@ -2152,14 +2152,14 @@ void daTrs_c::update_carried_item_pos()
 
 void daTrs_c::handle_attack_status()
 {
-    int r4 = get_attack_status();
+    int attack_status = get_attack_status();
     if (should_be_stopped() != 0)
         this->m_state = BOO_STATE_INACTIVE;
-    if (r4 == -1) {
+    if (attack_status == -1) {
         this->m_state = BOO_STATE_BOUNCED_ON;
         return;
     }
-    if (r4 != 1)
+    if (attack_status != 1)
         return;
     begin_defeat();
 }
@@ -2259,7 +2259,7 @@ void daTrs_c::chase_mario_on_leash(int unused, s16 a2, int a3)
     }
 }
 
-void daTrs_c::chase_mario(int a1, short a2, int a3)
+void daTrs_c::chase_mario(int min_dy_units, short turn_rate, int speed_factor)
 {
     int thresh;
     short angle;
@@ -2293,7 +2293,7 @@ void daTrs_c::chase_mario(int a1, short a2, int a3)
                 angle = vec3_horz_angle(&this->m_pos, &this->m_home_pos);
         }
 
-        approach_linear(this->m_prev_angle.y, angle, a2);
+        approach_linear(this->m_prev_angle.y, angle, turn_rate);
         this->m_speed.y = 0;
 
         {
@@ -2302,14 +2302,14 @@ void daTrs_c::chase_mario(int a1, short a2, int a3)
                 int my_y = this->m_pos.y;
                 int other_y = p->m_pos.y;
                 int dy = my_y - other_y;
-                if ((a1 << 0xc) < dy && dy < FX32_CONST(500)
+                if ((min_dy_units << 0xc) < dy && dy < FX32_CONST(500)
                     && (this->m_home_pos.y - my_y) < FX32_CONST(250)) {
                     this->m_speed.y = this->deadband_step(my_y, other_y, FX32_CONST(10), FX32_CONST(2));
                 }
             }
         }
 
-        set_vel_from_player_vel(FX32_CONST(10) - this->m_speed_jitter, a3);
+        set_vel_from_player_vel(FX32_CONST(10) - this->m_speed_jitter, speed_factor);
         if (this->m_horz_speed != 0) {
             oscillate(0);
             return;
@@ -2323,30 +2323,30 @@ void daTrs_c::chase_mario(int a1, short a2, int a3)
     empty_oscillate_step();
 }
 
-void daTrs_c::set_vel_from_player_vel(int a, int b)
+void daTrs_c::set_vel_from_player_vel(int min_speed, int speed_factor)
 {
-    int h = b >> 1;
-    int pv = this->m_closest_player->m_horz_speed;
-    int m = FX_MUL(a, h);
-    if (pv < m) {
-        this->m_horz_speed = m;
+    int half_factor = speed_factor >> 1;
+    int player_speed = this->m_closest_player->m_horz_speed;
+    int scaled_min = FX_MUL(min_speed, half_factor);
+    if (player_speed < scaled_min) {
+        this->m_horz_speed = scaled_min;
         return;
     }
-    this->m_horz_speed = FX_MUL(pv, h);
+    this->m_horz_speed = FX_MUL(player_speed, half_factor);
 }
 
-int daTrs_c::deadband_step(int a1, int a2, int a3, int a4)
+int daTrs_c::deadband_step(int value, int target, int deadband, int step)
 {
-    int diff = a1 - a2;
+    int diff = value - target;
     if (diff > 0) {
-        if (diff < a3)
+        if (diff < deadband)
             return 0;
-        return -a4;
+        return -step;
     } else {
-        a3 = -a3;
-        if (diff > a3)
+        deadband = -deadband;
+        if (diff > deadband)
             return 0;
-        return a4;
+        return step;
     }
 }
 
@@ -2582,11 +2582,11 @@ void daTrs_c::set_move_yaw_for_during_hit(int cond)
 
 int daTrs_c::vanish_or_appear()
 {
-    int r6 = get_subtraction(this->m_angle_to_player, this->m_prev_angle.y);
-    int r0 = get_subtraction(this->m_prev_angle.y, this->m_closest_player->m_angle.y);
+    int bearing_to_player = get_subtraction(this->m_angle_to_player, this->m_prev_angle.y);
+    int facing_diff = get_subtraction(this->m_prev_angle.y, this->m_closest_player->m_angle.y);
     int ret = 0;
     this->m_speed.y = 0;
-    if (r6 > TRS_STARED_AT_MAX_BEARING || r0 < TRS_STARED_AT_MIN_FACING) {
+    if (bearing_to_player > TRS_STARED_AT_MAX_BEARING || facing_diff < TRS_STARED_AT_MIN_FACING) {
         if (this->m_opacity == TRS_OPACITY_FADED) {
             this->m_target_opacity = TRS_OPACITY_FULL;
             if (this->m_variant != TRS_VARIANT_BIG_KEY)
@@ -2692,16 +2692,16 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
 
 int daTrs_c::should_be_active()
 {
-    int r4;
+    int active_dist;
     int v;
     if (is_actor_id(this, BOO_SPAWN_BOSS_TERESA) && this->m_variant != TRS_VARIANT_BIG_KEY) {
-        r4 = FX32_CONST(742);
+        active_dist = FX32_CONST(742);
     } else {
         v = this->m_variant;
         if (v == TRS_VARIANT_PLAIN_BOO)
-            r4 = TRS_ALWAYS_NEAR_DIST;
+            active_dist = TRS_ALWAYS_NEAR_DIST;
         else
-            r4 = FX32_CONST(1500);
+            active_dist = FX32_CONST(1500);
     }
     v = this->m_variant;
     if (v == TRS_VARIANT_BIG_MERRY_GO_ROUND || v == 1) {
@@ -2710,7 +2710,7 @@ int daTrs_c::should_be_active()
         return 0;
     }
     if (should_be_stopped() == 0) {
-        if (this->m_dist_to_player < r4)
+        if (this->m_dist_to_player < active_dist)
             return 1;
     }
     return 0;
@@ -2833,7 +2833,7 @@ int daTrs_c::behavior()
     void* p;
     char* q;
     Vector316* prev;
-    s32* p19c;
+    s32* unused_ptr;
     u8* bp;
     s32 y;
     s32 w;

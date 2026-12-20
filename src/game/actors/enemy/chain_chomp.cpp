@@ -814,7 +814,7 @@ void daWanwan_c::state_escape_demo_main()
                     m_horz_speed = FX32_CONST(30);
                     m_speed.y = CHAIN_SLACK;
                 }
-                camera->set_flag_3();
+                camera->hold_for_script();
                 m_release_step++;
             }
             break;

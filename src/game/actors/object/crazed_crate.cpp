@@ -116,8 +116,8 @@ void daBttBk_c::update_model_transform()
         return;
     dActor_c* carrier = m_carrier;
     if (carrier != 0) {
-        int has_bit14 = (flags & ACTOR_FLAG_CARRIED) != 0;
-        if (has_bit14 != false) {
+        int is_carried = (flags & ACTOR_FLAG_CARRIED) != 0;
+        if (is_carried != false) {
             if (carrier->m_carry_matrix != 0) {
                 int tx = FX32_CONST(12), ty = FX32_CONST(2), tz = 0;
                 t.x = tx;

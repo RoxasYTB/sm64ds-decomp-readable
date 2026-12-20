@@ -59,9 +59,9 @@ int daDkk_c::init_resources()
         vb.y = y + FX32_CONST(2000);
         ray.set_obj_and_line(va, vb, this);
         if (ray.detect_clsn()) {
-            FxVec3 p1 = ray.get_clsn_pos();
-            FxVec3 p2 = ray.get_clsn_pos();
-            m_rise_y = p2.y - FX32_CONST(400);
+            FxVec3 ceiling_pos_again = ray.get_clsn_pos();
+            FxVec3 ceiling_pos = ray.get_clsn_pos();
+            m_rise_y = ceiling_pos.y - FX32_CONST(400);
         }
     }
     return r;

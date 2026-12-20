@@ -160,7 +160,7 @@ void daFPkn_c::update_clsn_offset()
 {
     ShortVec3 rot;
     FxVec3 pos;
-    int scaled_sin_acc0, sinAcc1, cosAcc1, scaled_cos_acc0, is_firepakun;
+    int scaled_sin_pitch, sin_yaw, cos_yaw, scaled_cos_pitch, is_firepakun;
 
     matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
     m_anm_model.mat4x3.t.x = m_pos.x >> 3;
@@ -199,22 +199,22 @@ void daFPkn_c::update_clsn_offset()
     vec3_lsl_in_place(&m_clsn_offset, PKN_POS_SHIFT);
     VEC_Subtract(&m_clsn_offset, &m_pos, &m_clsn_offset);
 
-    scaled_sin_acc0 = FX_SinIdx((u16)rot.x >> 4) * PKN_CLSN_OFFSET;
-    sinAcc1 = FX_SinIdx((u16)rot.y >> 4);
+    scaled_sin_pitch = FX_SinIdx((u16)rot.x >> 4) * PKN_CLSN_OFFSET;
+    sin_yaw = FX_SinIdx((u16)rot.y >> 4);
 
-    m_clsn_offset.x = m_clsn_offset.x + FX_MUL(scaled_sin_acc0, sinAcc1);
+    m_clsn_offset.x = m_clsn_offset.x + FX_MUL(scaled_sin_pitch, sin_yaw);
 
     is_firepakun = (actor_id_value == ACTOR_FIREPAKUN);
     if (is_firepakun != false) {
-        scaled_cos_acc0 = FX_CosIdx((u16)rot.x >> 4) * PKN_CLSN_OFFSET;
-        m_clsn_offset.y = m_clsn_offset.y - (FX32_CONST(25.0) - scaled_cos_acc0);
+        scaled_cos_pitch = FX_CosIdx((u16)rot.x >> 4) * PKN_CLSN_OFFSET;
+        m_clsn_offset.y = m_clsn_offset.y - (FX32_CONST(25.0) - scaled_cos_pitch);
     } else {
-        scaled_cos_acc0 = FX_CosIdx((u16)rot.x >> 4) * PKN_CLSN_OFFSET;
-        m_clsn_offset.y = m_clsn_offset.y - (FX32_CONST(50.0) - scaled_cos_acc0);
+        scaled_cos_pitch = FX_CosIdx((u16)rot.x >> 4) * PKN_CLSN_OFFSET;
+        m_clsn_offset.y = m_clsn_offset.y - (FX32_CONST(50.0) - scaled_cos_pitch);
     }
 
-    cosAcc1 = FX_CosIdx((u16)rot.y >> 4);
-    m_clsn_offset.z = m_clsn_offset.z + FX_MUL(scaled_sin_acc0, cosAcc1);
+    cos_yaw = FX_CosIdx((u16)rot.y >> 4);
+    m_clsn_offset.z = m_clsn_offset.z + FX_MUL(scaled_sin_pitch, cos_yaw);
 
     m_clsn_offset.x = FX_MUL(m_clsn_offset.x, m_scale);
     m_clsn_offset.y = FX_MUL(m_clsn_offset.y, m_scale);

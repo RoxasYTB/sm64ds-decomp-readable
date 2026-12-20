@@ -37,14 +37,14 @@ struct daBgSnmHed_c : dActor_c {
     virtual void on_pending_destroy();
 
     void update_model();
-    int init_state0();
-    int state0();
-    int init_state1();
-    int state1();
-    int init_state2();
-    int state2();
-    int init_state3();
-    int state3();
+    int init_cry();
+    int update_cry();
+    int init_talk();
+    int update_talk();
+    int init_jump_on_body();
+    int update_jump_on_body();
+    int init_give_star();
+    int update_give_star();
     void call_state_behavior();
     void call_state_init();
     void set_state(int state);

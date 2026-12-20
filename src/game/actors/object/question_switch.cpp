@@ -27,7 +27,7 @@ enum DAObjHatenaSwitchAssetId {
 #define OBJ_HATENA_SWITCH_MSG_BEHAVIOR 0x183
 #define OBJ_HATENA_SWITCH_BGM_RATE 0x8777
 #define OBJ_HATENA_SWITCH_TALK_AFTER_HELD 1
-#define OBJ_HATENA_SWITCH_TALK_CAMERA_FLAG_3 2
+#define OBJ_HATENA_SWITCH_TALK_CAMERA_HOLD_SCRIPT 2
 #define OBJ_HATENA_SWITCH_CHOICE_SKIP 2
 
 #define OBJ_HATENA_SWITCH_CLSN_SCALE 0x199
@@ -149,7 +149,7 @@ s32 daObjHatenaSwitch_c::behavior()
                                 OBJ_HATENA_SWITCH_MSG_BEHAVIOR,
                                 0,
                                 OBJ_HATENA_SWITCH_TALK_AFTER_HELD,
-                                OBJ_HATENA_SWITCH_TALK_CAMERA_FLAG_3
+                                OBJ_HATENA_SWITCH_TALK_CAMERA_HOLD_SCRIPT
                         );
                     }
                     break;

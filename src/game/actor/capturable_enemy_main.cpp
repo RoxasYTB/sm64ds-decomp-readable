@@ -35,7 +35,7 @@ static inline int is_off_screen(dActor_c* actor)
 dCapEnemy_c::dCapEnemy_c()
 { }
 
-void pin_d1(dCapEnemy_c* self)
+void force_destructor_emission(dCapEnemy_c* self)
 {
     self->~dCapEnemy_c();
 }

@@ -33,14 +33,14 @@ int daObjKumo_c::init_resources()
 
 int daObjKumo_c::behavior()
 {
-    int d = vec3_dist(&m_cam_space_pos, &m_pos);
+    int dist_to_camera = vec3_dist(&m_cam_space_pos, &m_pos);
     int rank = 1;
     int poly_id = OBJ_KUMO_POLY_ID_BASE;
     dActor_c* actor = find_with_actor_id(ACTOR_OBJ_KUMO, 0);
     while (actor) {
         if (actor != this) {
-            int d2 = vec3_dist(&m_cam_space_pos, &actor->m_pos);
-            if (d > d2)
+            int other_dist = vec3_dist(&m_cam_space_pos, &actor->m_pos);
+            if (dist_to_camera > other_dist)
                 rank++;
         }
         actor = find_with_actor_id(ACTOR_OBJ_KUMO, actor);

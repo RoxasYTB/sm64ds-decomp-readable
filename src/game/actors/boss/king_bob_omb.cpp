@@ -161,12 +161,12 @@ daBombking_c::~daBombking_c()
 
 int daBombking_c::check_knockback_hit()
 {
-    unsigned int v = this->md_cc_ac_pos_c2.other_owner;
+    unsigned int v = this->m_hurt_clsn.other_owner;
     if (v == 0)
         return 0;
     if (dActor_c::find_with_id(v) == 0)
         return 0;
-    if ((this->md_cc_ac_pos_c2.hit_flags & DCC_EXPLOSION) == 0)
+    if ((this->m_hurt_clsn.hit_flags & DCC_EXPLOSION) == 0)
         return 0;
     king_bob_omb_set_state(s_knockback_state);
     return 1;
@@ -193,7 +193,7 @@ int daBombking_c::tick_defeated()
     FxVec3 u;
 
     if (this->m_talking_player->get_talk_state() != PLAYER_TALK_NONE) {
-        cam->set_flag_3();
+        cam->hold_for_script();
         return 1;
     }
 
@@ -713,7 +713,7 @@ int daBombking_c::tick_return_home()
             m = pl2->m_state_flags & PLAYER_SF_HELD_BY_MESSAGE;
             if (m == 0) {
                 if (pl2->show_message(*this, BK_MSG_RETURN_HOME, &E, 0, 0) != 0) {
-                    g_camera->set_flag_3();
+                    g_camera->hold_for_script();
                     play_bank3_sound_at_position(NCS_SE_SCT_BMK_MESSAGE, &this->m_cam_space_pos);
                     king_bob_omb_set_state(&s_home_talk_state);
                 }
@@ -1001,7 +1001,7 @@ int daBombking_c::tick_chase()
     int empty;
     int z;
     unsigned int id;
-    int v4a0;
+    int phase;
     int slot;
 
     if (this->m_sound_cooldown == 0) {
@@ -1036,7 +1036,7 @@ int daBombking_c::tick_chase()
             this->m_flags &= ~ACTOR_FLAG_GRABBABLE;
         }
 
-        id = this->md_cc_ac_pos_c2.other_owner;
+        id = this->m_hurt_clsn.other_owner;
         if (id != 0) {
             a = dActor_c::find_with_id(id);
             if (a != 0) {
@@ -1044,7 +1044,7 @@ int daBombking_c::tick_chase()
                 if (is_type != 0) {
                     daPly_c* player = static_cast<daPly_c*>(a);
                     if (angle_delta(this->horz_angle_to_c_player(), this->m_angle.y) > DEG(56.25)) {
-                        if ((this->md_cc_ac_pos_c2.hit_flags & DCC_GRAB) != 0) {
+                        if ((this->m_hurt_clsn.hit_flags & DCC_GRAB) != 0) {
                             this->m_flags |= ACTOR_FLAG_GRABBABLE;
                             if (player->try_grab(*this) != 0) {
                                 this->m_held_actor = player;
@@ -1083,9 +1083,9 @@ int daBombking_c::tick_chase()
                                     this->m_phase ^= 3;
                             }
                         }
-                        v4a0 = this->m_phase;
-                        if ((v4a0 == 2 && this->m_spawned_id[1] == 0)
-                            || (v4a0 == 1 && empty == BK_NUM_BOMB_SLOTS)) {
+                        phase = this->m_phase;
+                        if ((phase == 2 && this->m_spawned_id[1] == 0)
+                            || (phase == 1 && empty == BK_NUM_BOMB_SLOTS)) {
                             king_bob_omb_set_state(s_throw_bomb_state);
                             return 1;
                         }
@@ -1452,12 +1452,12 @@ int daBombking_c::behavior()
         v.x = s_collision_sphere_offset.x;
         v.y = s_collision_sphere_offset.y;
         v.z = s_collision_sphere_offset.z;
-        md_cc_ac_pos_c2.set_pos_relative_to_actor(v);
+        m_hurt_clsn.set_pos_relative_to_actor(v);
     }
     md_cc_ac_pos_c.clear();
     md_cc_ac_pos_c.refresh_frame();
-    md_cc_ac_pos_c2.clear();
-    md_cc_ac_pos_c2.refresh_frame();
+    m_hurt_clsn.clear();
+    m_hurt_clsn.refresh_frame();
 
     update_hand_matrix();
     update_shadow();
@@ -1501,7 +1501,7 @@ int daBombking_c::init_resources()
     v1.x = s_collision_sphere_offset.x;
     v1.y = s_collision_sphere_offset.y;
     v1.z = s_collision_sphere_offset.z;
-    md_cc_ac_pos_c2.init(
+    m_hurt_clsn.init(
             this,
             v1,
             FX32_CONST(200),

@@ -192,7 +192,7 @@ int daObjSwitch_c::init_resources()
 int daObjSwitch_c::behavior()
 {
     dActor_c* a;
-    int id344;
+    int target_id;
     int v;
 
     if (is_area_showing(m_home_area_id) == 0) {
@@ -216,8 +216,8 @@ int daObjSwitch_c::behavior()
     }
 
     if (is_star_switch(this)) {
-        id344 = m_target_actor_id;
-        if (id344 == 0) {
+        target_id = m_target_actor_id;
+        if (target_id == 0) {
             scale_over_time(OBJ_SWITCH_SCALE_Y, OBJ_SWITCH_SCALE_ANIM_FRAMES, FX32_CONST(0.2), FX32_ONE);
             update_model_pos_and_rot_y();
             if (is_clsn_in_range(0, 0) != 0) {
@@ -225,7 +225,7 @@ int daObjSwitch_c::behavior()
             }
             return 1;
         }
-        if (dActor_c::find_with_id(id344) == 0) {
+        if (dActor_c::find_with_id(target_id) == 0) {
             m_target_actor_id = 0;
             m_area_id = m_home_area_id;
             return 1;

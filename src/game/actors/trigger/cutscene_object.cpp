@@ -112,16 +112,6 @@ typedef void (daDemo_c::*PMF3)(unsigned char*, int, int);
 typedef void (StaffRollState::*staff_roll_step)(int);
 typedef void (StaffRollState::*staff_roll_cue)();
 
-struct Ent {
-    s32 out0;
-    s32 out4;
-    char pad8[8];
-    int vx;
-    char pad14[0x1a];
-    u16 angle;
-    char pad30[0x1c];
-};
-
 struct BMDFile;
 
 typedef int s32;
@@ -643,12 +633,13 @@ void StaffRollState::draw_sparkles()
     }
 }
 
-void StaffRollState::spawn_sparkle(int p1, int p2, int p3, s16 p4)
+void StaffRollState::spawn_sparkle(int x, int y, int definition_param, s16 system_param)
 {
-    kira.m_definition_callback_param = p3;
-    kira.m_system_callback_param = p4;
-    kira_particle
-            = ParticleFx::EffectSystem::New(kira_particle, PTCL_ENDING_STAR_SPARKLE, p1 << 12, p2 << 12, 0, 0, &kira);
+    kira.m_definition_callback_param = definition_param;
+    kira.m_system_callback_param = system_param;
+    kira_particle = ParticleFx::EffectSystem::New(
+            kira_particle, PTCL_ENDING_STAR_SPARKLE, x << 12, y << 12, 0, 0, &kira
+    );
 }
 
 int StaffRollState::update_burst()
@@ -1212,16 +1203,16 @@ void StaffRollState::fly_star_to_target(int index)
 
     idx_value = this->stars[index].heading >> 4;
     {
-        short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+        short trig = FX_SinCosTable_[idx_value * 2 + 1];
         int speed_value = this->stars[index].speed;
-        this->stars[index].x += FX_MUL(temp_vec, speed_value);
+        this->stars[index].x += FX_MUL(trig, speed_value);
     }
 
     idx_value = this->stars[index].heading >> 4;
     {
-        short temp_vec = FX_SinCosTable_[idx_value * 2];
+        short trig = FX_SinCosTable_[idx_value * 2];
         int speed_value = this->stars[index].speed;
-        this->stars[index].y += FX_MUL(temp_vec, speed_value);
+        this->stars[index].y += FX_MUL(trig, speed_value);
     }
 
     this->stars[index].speed += STAR_SWOOP_ACCEL;
@@ -1292,16 +1283,16 @@ void StaffRollState::star_step8_fly_in_and_orbit(int index)
     if (this->stars[index].phase == 0) {
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+            short trig = FX_SinCosTable_[idx_value * 2 + 1];
             int speed_value = this->stars[index].speed;
-            this->stars[index].x += FX_MUL(temp_vec, speed_value);
+            this->stars[index].x += FX_MUL(trig, speed_value);
         }
 
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2];
+            short trig = FX_SinCosTable_[idx_value * 2];
             int speed_value = this->stars[index].speed;
-            this->stars[index].y += FX_MUL(temp_vec, speed_value);
+            this->stars[index].y += FX_MUL(trig, speed_value);
         }
 
         if (this->stars[index].speed >= FX32_CONST(2))
@@ -1336,15 +1327,15 @@ void StaffRollState::star_step8_fly_in_and_orbit(int index)
 
     idx_value = this->stars[index].heading >> 4;
     {
-        short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+        short trig = FX_SinCosTable_[idx_value * 2 + 1];
         int speed_value = this->stars[index].radius;
-        this->stars[index].x = FX_MUL(temp_vec, speed_value) + FX32_CONST(128.0);
+        this->stars[index].x = FX_MUL(trig, speed_value) + FX32_CONST(128.0);
     }
     idx_value = this->stars[index].heading >> 4;
     {
-        short temp_vec = FX_SinCosTable_[idx_value * 2];
+        short trig = FX_SinCosTable_[idx_value * 2];
         int speed_value = this->stars[index].radius;
-        this->stars[index].y = FX_MUL(temp_vec, speed_value) + FX32_CONST(96.0);
+        this->stars[index].y = FX_MUL(trig, speed_value) + FX32_CONST(96.0);
     }
     this->stars[index].heading += this->stars[index].ang_speed;
     this->stars[index].orbit_travel += this->stars[index].ang_speed;
@@ -1379,15 +1370,15 @@ void StaffRollState::star_step7_orbit_and_leave(int index)
         int idx_value;
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+            short trig = FX_SinCosTable_[idx_value * 2 + 1];
             int speed_value = this->stars[index].radius;
-            this->stars[index].x = FX_MUL(temp_vec, speed_value) + FX32_CONST(128.0);
+            this->stars[index].x = FX_MUL(trig, speed_value) + FX32_CONST(128.0);
         }
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2];
+            short trig = FX_SinCosTable_[idx_value * 2];
             int speed_value = this->stars[index].radius;
-            this->stars[index].y = FX_MUL(temp_vec, speed_value) + FX32_CONST(96.0);
+            this->stars[index].y = FX_MUL(trig, speed_value) + FX32_CONST(96.0);
         }
 
         this->stars[index].heading -= this->stars[index].ang_speed;
@@ -1456,19 +1447,19 @@ void StaffRollState::star_step6_fly_in_and_orbit(int idx_value)
     }
     if (this->stars[idx_value].phase == 0) {
         int idxa;
-        short temp_vec;
+        short trig;
         int speed_value;
         idxa = this->stars[idx_value].heading >> 4;
         {
-            temp_vec = FX_SinCosTable_[idxa * 2 + 1];
+            trig = FX_SinCosTable_[idxa * 2 + 1];
             speed_value = this->stars[idx_value].speed;
-            this->stars[idx_value].x += FX_MUL(temp_vec, speed_value);
+            this->stars[idx_value].x += FX_MUL(trig, speed_value);
         }
         idxa = this->stars[idx_value].heading >> 4;
         {
-            temp_vec = FX_SinCosTable_[idxa * 2];
+            trig = FX_SinCosTable_[idxa * 2];
             speed_value = this->stars[idx_value].speed;
-            this->stars[idx_value].y += FX_MUL(temp_vec, speed_value);
+            this->stars[idx_value].y += FX_MUL(trig, speed_value);
         }
         if (this->stars[idx_value].speed <= -FX32_CONST(2))
             this->stars[idx_value].speed += STAR_APPROACH_DECEL;
@@ -1507,19 +1498,19 @@ void StaffRollState::star_step6_fly_in_and_orbit(int idx_value)
     }
     {
         int idxa;
-        short temp_vec;
+        short trig;
         int speed_value;
         idxa = this->stars[idx_value].heading >> 4;
         {
-            temp_vec = FX_SinCosTable_[idxa * 2 + 1];
+            trig = FX_SinCosTable_[idxa * 2 + 1];
             speed_value = this->stars[idx_value].radius;
-            this->stars[idx_value].x = FX_MUL(temp_vec, speed_value) + FX32_CONST(128.0);
+            this->stars[idx_value].x = FX_MUL(trig, speed_value) + FX32_CONST(128.0);
         }
         idxa = this->stars[idx_value].heading >> 4;
         {
-            temp_vec = FX_SinCosTable_[idxa * 2];
+            trig = FX_SinCosTable_[idxa * 2];
             speed_value = this->stars[idx_value].radius;
-            this->stars[idx_value].y = FX_MUL(temp_vec, speed_value) + FX32_CONST(96.0);
+            this->stars[idx_value].y = FX_MUL(trig, speed_value) + FX32_CONST(96.0);
         }
         this->stars[idx_value].heading -= this->stars[idx_value].ang_speed;
         this->stars[idx_value].orbit_travel += this->stars[idx_value].ang_speed;
@@ -1554,16 +1545,16 @@ void StaffRollState::star_step5_orbit_and_leave(int index)
 
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+            short trig = FX_SinCosTable_[idx_value * 2 + 1];
             int speed_value = this->stars[index].radius;
-            this->stars[index].x = FX_MUL(temp_vec, speed_value) + FX32_CONST(128.0);
+            this->stars[index].x = FX_MUL(trig, speed_value) + FX32_CONST(128.0);
         }
 
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2];
+            short trig = FX_SinCosTable_[idx_value * 2];
             int speed_value = this->stars[index].radius;
-            this->stars[index].y = FX_MUL(temp_vec, speed_value) + FX32_CONST(96.0);
+            this->stars[index].y = FX_MUL(trig, speed_value) + FX32_CONST(96.0);
         }
 
         this->stars[index].heading -= this->stars[index].ang_speed;
@@ -1652,16 +1643,16 @@ void StaffRollState::star_step4_fly_in_and_orbit(int index)
     if (this->stars[index].phase == 0) {
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+            short trig = FX_SinCosTable_[idx_value * 2 + 1];
             int speed_value = this->stars[index].speed;
-            this->stars[index].x += FX_MUL(temp_vec, speed_value);
+            this->stars[index].x += FX_MUL(trig, speed_value);
         }
 
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2];
+            short trig = FX_SinCosTable_[idx_value * 2];
             int speed_value = this->stars[index].speed;
-            this->stars[index].y += FX_MUL(temp_vec, speed_value);
+            this->stars[index].y += FX_MUL(trig, speed_value);
         }
 
         if (this->stars[index].speed <= -FX32_CONST(2))
@@ -1704,16 +1695,16 @@ void StaffRollState::star_step4_fly_in_and_orbit(int index)
 
     idx_value = this->stars[index].heading >> 4;
     {
-        short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+        short trig = FX_SinCosTable_[idx_value * 2 + 1];
         int speed_value = this->stars[index].radius;
-        this->stars[index].x = FX_MUL(temp_vec, speed_value) + FX32_CONST(128.0);
+        this->stars[index].x = FX_MUL(trig, speed_value) + FX32_CONST(128.0);
     }
 
     idx_value = this->stars[index].heading >> 4;
     {
-        short temp_vec = FX_SinCosTable_[idx_value * 2];
+        short trig = FX_SinCosTable_[idx_value * 2];
         int speed_value = this->stars[index].radius;
-        this->stars[index].y = FX_MUL(temp_vec, speed_value) + FX32_CONST(96.0);
+        this->stars[index].y = FX_MUL(trig, speed_value) + FX32_CONST(96.0);
     }
 
     this->stars[index].heading -= this->stars[index].ang_speed;
@@ -1755,16 +1746,16 @@ void StaffRollState::star_step3_orbit_and_leave(int index)
 
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+            short trig = FX_SinCosTable_[idx_value * 2 + 1];
             int speed_value = this->stars[index].radius;
-            this->stars[index].x = FX_MUL(temp_vec, speed_value) + FX32_CONST(128.0);
+            this->stars[index].x = FX_MUL(trig, speed_value) + FX32_CONST(128.0);
         }
 
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2];
+            short trig = FX_SinCosTable_[idx_value * 2];
             int speed_value = this->stars[index].radius;
-            this->stars[index].y = FX_MUL(temp_vec, speed_value) + FX32_CONST(96.0);
+            this->stars[index].y = FX_MUL(trig, speed_value) + FX32_CONST(96.0);
         }
 
         this->stars[index].heading += this->stars[index].ang_speed;
@@ -1837,16 +1828,16 @@ void StaffRollState::star_step2_fly_in_and_orbit(int index)
     if (this->stars[index].phase == 0) {
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+            short trig = FX_SinCosTable_[idx_value * 2 + 1];
             int speed_value = this->stars[index].speed;
-            this->stars[index].x += FX_MUL(temp_vec, speed_value);
+            this->stars[index].x += FX_MUL(trig, speed_value);
         }
 
         idx_value = this->stars[index].heading >> 4;
         {
-            short temp_vec = FX_SinCosTable_[idx_value * 2];
+            short trig = FX_SinCosTable_[idx_value * 2];
             int speed_value = this->stars[index].speed;
-            this->stars[index].y += FX_MUL(temp_vec, speed_value);
+            this->stars[index].y += FX_MUL(trig, speed_value);
         }
 
         if (this->stars[index].speed >= FX32_CONST(2))
@@ -1889,16 +1880,16 @@ void StaffRollState::star_step2_fly_in_and_orbit(int index)
 
     idx_value = this->stars[index].heading >> 4;
     {
-        short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+        short trig = FX_SinCosTable_[idx_value * 2 + 1];
         int speed_value = this->stars[index].radius;
-        this->stars[index].x = FX_MUL(temp_vec, speed_value) + FX32_CONST(128.0);
+        this->stars[index].x = FX_MUL(trig, speed_value) + FX32_CONST(128.0);
     }
 
     idx_value = this->stars[index].heading >> 4;
     {
-        short temp_vec = FX_SinCosTable_[idx_value * 2];
+        short trig = FX_SinCosTable_[idx_value * 2];
         int speed_value = this->stars[index].radius;
-        this->stars[index].y = FX_MUL(temp_vec, speed_value) + FX32_CONST(96.0);
+        this->stars[index].y = FX_MUL(trig, speed_value) + FX32_CONST(96.0);
     }
 
     this->stars[index].heading += this->stars[index].ang_speed;
@@ -1930,15 +1921,15 @@ void StaffRollState::star_step1_orbit_and_leave(int index)
         int idx_value;
         {
             idx_value = this->stars[index].heading >> 4;
-            short temp_vec = FX_SinCosTable_[idx_value * 2 + 1];
+            short trig = FX_SinCosTable_[idx_value * 2 + 1];
             int speed_value = this->stars[index].radius;
-            this->stars[index].x = FX_MUL(temp_vec, speed_value) + FX32_CONST(128.0);
+            this->stars[index].x = FX_MUL(trig, speed_value) + FX32_CONST(128.0);
         }
         {
             idx_value = this->stars[index].heading >> 4;
-            short temp_vec = FX_SinCosTable_[idx_value * 2];
+            short trig = FX_SinCosTable_[idx_value * 2];
             int speed_value = this->stars[index].radius;
-            this->stars[index].y = FX_MUL(temp_vec, speed_value) + FX32_CONST(96.0);
+            this->stars[index].y = FX_MUL(trig, speed_value) + FX32_CONST(96.0);
         }
 
         this->stars[index].heading += this->stars[index].ang_speed;
@@ -2295,7 +2286,7 @@ void StaffRollState::activate_stars()
         this->stars[index].active = 1;
         this->stars[index].visible = 0;
         this->stars[index].heading = 0;
-        this->stars[index].pad_38 = 0;
+        this->stars[index].spare = 0;
         this->stars[index].x = FX32_CONST(128);
         this->stars[index].y = FX32_CONST(96);
         this->stars[index].delay = index << 6;
@@ -2304,7 +2295,7 @@ void StaffRollState::activate_stars()
         this->stars[index].kira_periods = 0;
         this->stars[index].kira_def_param = KIRA_PARAM_START;
         this->stars[index].kira_sys_param = KIRA_PARAM_START;
-        this->stars[index].pad_38 = 0;
+        this->stars[index].spare = 0;
         this->stars[index].state = 0;
         this->stars[index].step = 0;
         this->stars[index].sparkling = 0;
@@ -2408,7 +2399,7 @@ int StaffRollState::refresh_frame()
 void StaffRollState::init()
 {
     void* f;
-    void* r5;
+    void* asset;
 
     set_sub_bg0_offset(0, 0);
     set_sub_bg1_offset(0, 0);
@@ -2467,28 +2458,28 @@ void StaffRollState::init()
     );
 
     if (get_owner_language() == OS_LANGUAGE_SPANISH) {
-        r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_S_NCG_BIN);
+        asset = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_S_NCG_BIN);
     } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
-        r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_I_NCG_BIN);
+        asset = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_I_NCG_BIN);
     } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
-        r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_G_NCG_BIN);
+        asset = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_G_NCG_BIN);
     } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
-        r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_F_NCG_BIN);
+        asset = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_F_NCG_BIN);
     } else {
-        r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_NCG_BIN);
+        asset = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_NCG_BIN);
     }
 
-    decompress_lz16(r5, (void*)G2S_GetBG3CharPtr());
-    deallocate(r5);
+    decompress_lz16(asset, (void*)G2S_GetBG3CharPtr());
+    deallocate(asset);
 
-    r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_NCL_BIN);
-    DC_FlushRange(r5, PALETTE_BYTES);
+    asset = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_NCL_BIN);
+    DC_FlushRange(asset, PALETTE_BYTES);
     GX_SetBankForSubBGExtPltt(GX_VRAM_SUB_BGEXTPLTT_0123_H);
     GXS_BeginLoadBGExtPltt();
-    GXS_LoadBGExtPltt(r5, STAFF_BG_EXTPLTT_SLOT2, PALETTE_BYTES);
-    GXS_LoadBGExtPltt(r5, STAFF_BG_EXTPLTT_SLOT3, PALETTE_BYTES);
+    GXS_LoadBGExtPltt(asset, STAFF_BG_EXTPLTT_SLOT2, PALETTE_BYTES);
+    GXS_LoadBGExtPltt(asset, STAFF_BG_EXTPLTT_SLOT3, PALETTE_BYTES);
     GXS_EndLoadBGExtPltt();
-    deallocate(r5);
+    deallocate(asset);
 
     f = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_BRIGHT_NSC_BIN);
     GXS_LoadBG3Scr(f, 0, SCREEN_DATA_BYTES);
@@ -2506,12 +2497,12 @@ void StaffRollState::init()
     g_sub_screen_layers |= GX_PLANEMASK_OBJ;
 
     {
-        void* unk_6 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCG_BIN);
-        r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCL_BIN);
-        decompress_lz16(unk_6, G2S_GetOBJCharPtr());
-        GXS_LoadOBJPltt(r5, 0, PALETTE_BYTES);
-        deallocate(unk_6);
-        deallocate(r5);
+        void* doll_chars = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCG_BIN);
+        asset = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCL_BIN);
+        decompress_lz16(doll_chars, G2S_GetOBJCharPtr());
+        GXS_LoadOBJPltt(asset, 0, PALETTE_BYTES);
+        deallocate(doll_chars);
+        deallocate(asset);
     }
 
     star_chars = 0;
@@ -2765,7 +2756,7 @@ int daDemo_c::play_animation_entry(unsigned char* src)
 }
 
 extern "C" {
-inline unsigned int inline_fn(unsigned int value)
+inline unsigned int identity_u32(unsigned int value)
 {
     return value;
 }
@@ -2777,7 +2768,7 @@ int daDemo_c::fly_from_camera(void* src, int first, int last)
     FxVec3 v;
     if (first == g_kuppa_script_frame) {
         if ((*flag) != 0) {
-            int r = (inline_fn(random_int_internal(&g_actor_rng.value)) >> 20) & RAND_FX12_MASK;
+            int r = (identity_u32(random_int_internal(&g_actor_rng.value)) >> 20) & RAND_FX12_MASK;
             int m = FX_MUL(r, FX32_CONST(10));
             this->m_magnitude = m + FX32_CONST(25);
         }
@@ -2995,13 +2986,13 @@ int daDemo_c::update_view_space_slide(unsigned char* src, int first)
 {
     int a = src[0];
     int b = src[1];
-    int unk_1 = a << 0xc;
-    int unk_2 = b << 8;
+    int target_magnitude = a << 0xc;
+    int magnitude_step = b << 8;
     const FxVec3* base;
     int scale;
     FxVec3 delta, diff, scaled, sum;
 
-    if (unk_1 != 0 && first == g_kuppa_script_frame) {
+    if (target_magnitude != 0 && first == g_kuppa_script_frame) {
         this->m_angle.x = DEG(18.28);
         this->m_angle.y = -DEG(161.72);
         this->m_angle.z = DEG(66.094);
@@ -3012,7 +3003,7 @@ int daDemo_c::update_view_space_slide(unsigned char* src, int first)
     static FxVec3 s_view_end(FX32_CONST(3.1875), -FX32_CONST(17.4375), -FX32_CONST(5.875));
     static FxVec3 s_view_idle(FX32_CONST(4.75), -FX32_CONST(15.125), -FX32_CONST(15.9375));
 
-    if (unk_1 != 0) {
+    if (target_magnitude != 0) {
         base = &s_view_start;
         scale = FX32_CONST(1.0);
     } else {
@@ -3036,7 +3027,7 @@ int daDemo_c::update_view_space_slide(unsigned char* src, int first)
     }
     MTX_MultVec43(((anmModel_c*)this->m_anm_model)->m_scale, &g_inv_view_mtx, &this->m_pos);
     vec3_lsl_in_place(&this->m_pos, DEMO_POS_SHIFT);
-    approach_linear(this->m_magnitude, unk_1, unk_2);
+    approach_linear(this->m_magnitude, target_magnitude, magnitude_step);
     this->m_opacity = this->m_magnitude >> 0xc;
     return 1;
 }

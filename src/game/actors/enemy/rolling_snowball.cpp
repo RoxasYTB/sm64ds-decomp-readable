@@ -9,14 +9,14 @@
 #include "engine/math/matrix_stack.h"
 #include "audio/sound_ids.h"
 
-#define SNOWBALL_INIT_STATE0_STATE_TIMER_FRAMES 200
+#define SNOWBALL_LIFETIME_FRAMES 200
 
 #define SNOWBALL_POS_SHIFT 3
 
 extern ModelFileRef g_snow_ball_model_file;
 extern DaSnowballStateRec s_snowball_state;
 
-void play_bank3_sound_at_position(unsigned int a0, const FxVec3* a1);
+void play_bank3_sound_at_position(unsigned int sound_id, const FxVec3* pos);
 
 daSnowball_c::~daSnowball_c()
 { }
@@ -44,8 +44,8 @@ enum {
 };
 
 enum {
-    snowball_hit_bit_0x_10 = 0x10,
-    snowball_hit_bit_0x_40000 = 0x40000
+    SNOWBALL_HIT_MEGA_CHARACTER = 0x10,
+    SNOWBALL_HIT_FIRE = 0x40000
 };
 
 void daSnowball_c::handle_contact()
@@ -59,7 +59,7 @@ void daSnowball_c::handle_contact()
     if (other == 0)
         return;
     flags = md_cc_ac_c.hit_flags;
-    if ((flags & snowball_hit_bit_0x_10) || (flags & snowball_hit_bit_0x_40000)) {
+    if ((flags & SNOWBALL_HIT_MEGA_CHARACTER) || (flags & SNOWBALL_HIT_FIRE)) {
         ParticleFx::EffectSystem::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
         mark_for_destruction();
         return;
@@ -90,7 +90,7 @@ void daSnowball_c::handle_contact()
     }
 }
 
-int daSnowball_c::state0()
+int daSnowball_c::update_fly()
 {
     if (this->m_reached_spawn_y == 0 && this->m_terminal_velocity == -FX32_CONST(60)) {
         if (this->m_spawn_pos.y > this->m_pos.y) {
@@ -110,10 +110,10 @@ int daSnowball_c::state0()
     return 1;
 }
 
-int daSnowball_c::init_state0()
+int daSnowball_c::init_fly()
 {
     this->m_reached_spawn_y = 0;
-    this->m_state_timer = SNOWBALL_INIT_STATE0_STATE_TIMER_FRAMES;
+    this->m_state_timer = SNOWBALL_LIFETIME_FRAMES;
     return 1;
 }
 
@@ -203,6 +203,6 @@ daSnowball_c* da_snowball_c_class_init()
 }
 
 DaSnowballStateRec s_snowball_state = {
-    &daSnowball_c::init_state0,
-    &daSnowball_c::state0,
+    &daSnowball_c::init_fly,
+    &daSnowball_c::update_fly,
 };

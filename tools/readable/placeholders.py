@@ -87,7 +87,8 @@ HELPER = re.compile(r"^(?:helper|helper_?[0-9]+|[a-z0-9_]*_helper[0-9]*|sub_[0-9
                     r"(?:set|clear|clr|get|is|has|test|check)_(?:flag|bit|mode|state)_?[0-9a-f]+)$")
 ADDRESS = re.compile(r"^.*(?:^|[A-Za-z_])0[12][0-9A-Fa-f]{6}(?:[^0-9A-Fa-f].*)?$")
 NUMBERED = re.compile(r"^(?:[A-Z][A-Z0-9]*_)*(?:KIND|TYPE|MODE|STATE|FLAG|CASE|PHASE|STEP|VARIANT|"
-                      r"BIT)_?[0-9]+$|^(?:.*_)?(?:bit|flag)_?(?:0x_?)?[0-9a-f]*_?x?(?=[0-9a-f]*[0-9])[0-9a-f]{2,8}$")
+                      r"BIT)_?[0-9]+$|^(?:.*_)?(?:bit|flag)_?(?:0x_?)?[0-9a-f]*_?x?(?=[0-9a-f]*[0-9])[0-9a-f]{2,8}$|"
+                      r"^(?:init_|enter_|update_|exit_)?(?:state|step|mode|phase)[0-9]+[a-z]?(?:_value)?$")
 ALLOWED = {
     "on_face_1": "terrain edge labels: the face reached through edge 1, 2, 3",
     "on_face_2": "", "on_face_3": "",

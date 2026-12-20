@@ -303,9 +303,9 @@ int daObj_Mip_Key_c::behavior()
     int capped = m_terminal_velocity;
     if (next_speed >= capped)
         capped = next_speed;
-    int unk0_ac_copy = m_speed.z;
+    int saved_speed_z = m_speed.z;
     m_speed.y = capped;
-    m_speed.z = unk0_ac_copy;
+    m_speed.z = saved_speed_z;
     update_pos_with_only_speed(0);
     return 1;
 }
