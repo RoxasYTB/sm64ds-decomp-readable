@@ -1,65 +1,50 @@
 # Super Mario 64 DS, readable decompilation
 
-A fork of the Super Mario 64 DS decompilation that you can read: real names
-instead of `func_ov002_020c1e44` (no function is named after its address any
-more), named states and constants instead of bare
-numbers, files in folders named after what they do, no RAM address written
-in the source, and no comment: the names say it. The linker places everything.
+A fork of the Super Mario 64 DS decompilation, rewritten to be read. No
+function is named after its address (`func_ov002_020c1e44`), numbers that
+mean something are named states and constants, files sit in folders named
+after what they do, and the source holds no RAM address and no comment. The
+linker places everything.
 
-It still builds the European ROM byte for byte. It also builds a second,
-relocatable ROM for mods, where code can grow without breaking the game.
+It builds the European ROM byte for byte. It also builds a relocatable ROM for
+mods, in which code can grow without breaking the game.
 
-It started from a community matching decompilation and has been rewritten
-since: the file tree, the file names, every name that was a free choice, the
-source format, the tools and the build are this repository's own. What it still
-shares with that tree is what the ROM and the compiler fix, measured in
-[notes/rewrite-audit.md](notes/rewrite-audit.md). See [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
-No ROM and no Nintendo assets are in this repository.
+The starting point was a community matching decompilation. Since then the file
+tree, the file names, every name that was a free choice, the source format, the
+tools and the build have been rewritten. What is still shared with that tree is
+what the ROM and the compiler impose; [notes/rewrite-audit.md](notes/rewrite-audit.md)
+measures it. Credits are in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md). This
+repository contains no ROM and no Nintendo assets.
 
-- [Why a readable decomp](#why-a-readable-decomp)
-- [Before and after](#before-and-after)
-- [C vs C++](#c-vs-c)
-- [Two targets, one source tree](#two-targets-one-source-tree)
-- [Build](#build)
-- [The numbers](#the-numbers)
-- [What was rewritten, with examples](#what-was-rewritten-with-examples)
-- [Shiftable: what it means and what it caught](#shiftable-what-it-means-and-what-it-caught)
-- [Duplicated code](#duplicated-code)
-- [For video makers](#for-video-makers)
-- [Showing this in a video](#showing-this-in-a-video)
-- [AI-assisted, not vibe coded](#ai-assisted-not-vibe-coded)
-
-## Why a readable decomp
+## Why
 
 A matching decomp proves that C can rebuild the ROM. It does not have to be
-code you can work in: functions named after their address, numbers nobody
-decoded, comments that say what the code should have said. This fork is the
-same game, written the way its authors would have written it.
+pleasant to work in: functions named after their address, numbers nobody
+decoded, comments explaining what the names should have said. This fork is the
+same game, written the way its authors might have written it.
 
-- **Explicit code, the way Nintendo wrote it.** Classes, states and fields
-  carry the names the game's own tables, debug strings and assets give them
-  (`daPly_c::st_wall_slide`, `dBgW_Kc::detect_clsn`). A state is a named enum
-  value, a speed is `FX32_CONST(2.5)`, an angle is `DEG(90)`. There are no
-  comments left in `src/` and `include/`: when a line needed one, the line was
-  wrong.
-- **No address written anywhere.** Not in a name, not in a number, not in the
-  linker script. Every function and every piece of data is a link symbol, so
-  the linker decides where it goes.
-- **Shiftable.** Because of that, code can grow. `./build.sh shift` moves
-  everything by 0x40 bytes on every merge and boots the result: anything that
-  still assumes a retail address breaks there, not in your mod.
-- **A base for mods and for the co-op.** The `mod` target is a relocatable ROM
-  with room to grow, and `mod --opt` drops what only the byte match needed
-  (duplicate functions, repeated work in the hot loops). The 4-player co-op is
-  built on it.
+Classes, states and fields carry the names that the game's own tables, debug
+strings and assets give them (`daPly_c::st_wall_slide`, `dBgW_Kc::detect_clsn`).
+A state is an enum value, a speed is `FX32_CONST(2.5)`, an angle is `DEG(90)`.
+`src/` and `include/` have no comments; where a line seemed to need one, it got
+a better name instead.
+
+No address is written anywhere, in a name, a number or the linker script. Every
+function and every piece of data is a link symbol, and the linker decides where
+it goes. That makes the code shiftable: `./build.sh shift` moves everything by
+0x40 bytes on every merge and boots the result, so anything that still assumes a
+retail address breaks there rather than in a mod.
+
+The `mod` target is a relocatable ROM with room to grow. `mod --opt` also drops
+what only the byte match needed (duplicate functions, repeated work in the hot
+loops). The 4-player co-op is built on it.
 
 ## Before and after
 
-Against the original decomp this fork started from.
-Every line is measured by [tools/readable/stats.py](tools/readable/stats.py),
-from git, on both trees alike (see [The numbers](#the-numbers) for what each
-line counts). Upstream builds the retail ROM only, so its size is the retail
-size.
+Compared with the original decomp this fork started from. Every row is measured
+by [tools/readable/stats.py](tools/readable/stats.py) from git, the same way on
+both trees; [The numbers](#the-numbers) says what each row counts. Upstream only
+builds the retail ROM, so its size is the retail size.
 
 <!-- stats.py:before-after:begin (generated by tools/readable/stats.py --readme, do not edit by hand) -->
 
@@ -82,27 +67,29 @@ size.
 ## C vs C++
 
 Nintendo wrote the game in C++ and linked it with libraries written in C. The ROM
-has no symbols, so the bytes decide the language of every translation unit:
+has no symbols, so the compiled bytes decide the language of each translation
+unit.
 
-- **C++, the game code.** The ROM carries the proof: vtables and RTTI names
-  (`_ZTV`, `_ZTS`, `_ZTI`), constructors and destructors that return `this`,
-  `__sinit_*` static initialisers, and struct assignments copied member by member,
-  which is how mwcc compiles `a = b;` in C++.
-- **C, the libraries.** NitroSDK (OS, GX, FX, MI, FS, CARD, CTRDG, SND, PXI, SPI,
-  WM, MB, WBT), the particle library (SPL), the IS-NITRO debugger library, MSL's
-  libc and the soft-float and division runtime. 37 SDK files that were compiled as
-  C++ here went back to C, with the same bytes.
-- **C, where the game code proves it.** 22 game files copy a struct as one block
-  (`ldm`/`stm`), which mwcc only does in C: 21 in the overlay 7 menu library and
-  `read_touch_panel`. They stay C.
-- **C++, the runtime.** MSL's exception handling (`NMWException`, `__cxa_vec_*`,
-  `typeinfo`) was C++ and stays C++.
+The game code is C++. The ROM shows it: vtables and RTTI names (`_ZTV`, `_ZTS`,
+`_ZTI`), constructors and destructors that return `this`, `__sinit_*` static
+initialisers, and struct assignments copied member by member, which is how mwcc
+compiles `a = b;` in C++.
 
-Free functions of the game keep C linkage. Their names are ours, the ROM has
-none, and each one is declared once in the header of its module. Class members
-carry the name the compiler mangles for them: 111 overlay 7 functions that took
-their struct as a first argument are methods now (`Ov007BgLayer::scroll`,
-`Ov007Sprite::Draw`).
+The libraries are C: NitroSDK (OS, GX, FX, MI, FS, CARD, CTRDG, SND, PXI, SPI,
+WM, MB, WBT), the particle library (SPL), the IS-NITRO debugger library, MSL's
+libc and the soft-float and division runtime. 37 SDK files that had been
+compiled as C++ went back to C with the same bytes.
+
+22 game files are C as well, because they copy a struct as one block
+(`ldm`/`stm`), which mwcc only does in C: 21 in the overlay 7 menu library, plus
+`read_touch_panel`. MSL's exception handling (`NMWException`, `__cxa_vec_*`,
+`typeinfo`) was C++ and stays C++.
+
+Free functions of the game keep C linkage. The ROM has no names for them, so the
+names are ours, and each one is declared once, in its module's header. Class
+members carry the name the compiler mangles for them. 111 overlay 7 functions
+that took their struct as first argument are now methods
+(`MenuBgLayer::scroll`, `MenuSprite::draw_self`).
 
 | | before (`c1164ab`) | after |
 |---|---:|---:|
@@ -115,13 +102,14 @@ their struct as a first argument are methods now (`Ov007BgLayer::scroll`,
 | `extern "C"` in `src/` | 1,796 | 1,399 |
 | Module headers in `include/` | | 39 new, 1 moved |
 
-The 43 pragmas left and the 3 `volatile` casts do not come out yet: without them
-each function they wrap changes (register allocation, stack frame size or a literal
-pool offset). [notes/cpp-frontier.md](notes/cpp-frontier.md) lists each one with the
-instruction that changes. The 3 `register` are on the parameters of the asm
-functions in `OS_Context.c`, where CodeWarrior requires them.
+The remaining 43 pragmas and 3 `volatile` casts cannot be removed yet: without
+them the function they wrap compiles differently (register allocation, stack
+frame size or a literal pool offset). [notes/cpp-frontier.md](notes/cpp-frontier.md)
+lists each one with the instruction that changes. The 3 `register` keywords are
+on the parameters of the asm functions in `OS_Context.c`, where CodeWarrior
+requires them.
 
-## Two targets, one source tree
+## Targets
 
 | Target | What it is | Check |
 |---|---|---|
@@ -130,19 +118,19 @@ functions in `OS_Context.c`, where CodeWarrior requires them.
 | `mod --opt` | `mod`, compiled with `SM64DS_MOD_OPT` and with duplicate functions folded at link time | boots and plays; same game, smaller and faster |
 | `shift` | the `mod` link with 0x40 bytes inserted in main and in every overlay | boots and plays: nothing may assume a retail address |
 
-Every rename has to keep `matching` byte-identical, and `shift` has to keep
-booting. The first proves nothing changed. The second proves the code no longer
-depends on where it sits in memory.
+A rename has to keep `matching` byte-identical, which shows that nothing
+changed, and `shift` booting, which shows that the code does not depend on where
+it sits in memory.
 
 ## Build
 
-You need, none of it in git:
+Not in git, bring your own:
 
-- your own EU dump at the repo root, `Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds`
+- an EU dump at the repo root, `Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds`
   (SHA-1 `1367529f2cb23e76ef295cb1727333ae8f0a6cd7`);
 - the toolchain in `tools/mwccarm/` and `tools/bin/` (dsd 0.11.0), see [docs/setup.md](docs/setup.md);
-- Wine (the compiler must run under Wine: wibo changes some `switch` codegen);
-- your own ARM7 BIOS dump, for the cartridge's secure-area CRC.
+- Wine (the compiler has to run under Wine; wibo changes the code of some `switch` statements);
+- an ARM7 BIOS dump, for the cartridge's secure-area CRC.
 
 ```sh
 tools/bin/dsd.exe rom extract -r "Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds" -o extracted/dsd
@@ -150,85 +138,86 @@ cp local.env.example local.env      # Wine, Python, ARM7 BIOS paths (git-ignored
 ./build.sh matching                 # full gate, ~4 min cold, ~20 s after a change
 # ... SHA-1 1367529f2cb23e76ef295cb1727333ae8f0a6cd7 PASS (retail EU)
 ./build.sh mod                      # build/sm64ds-mod.nds, the relocatable ROM
-./build.sh mod --opt                # the same, optimised (after a plain `mod`, which it reuses)
+./build.sh mod --opt                # the same, optimised (reuses a plain `mod` build)
 ./build.sh shift                    # build/sm64ds-shift.nds, and the list of what still assumes an address
 ```
 
-`./build.sh matching` runs [tools/build/make.py](tools/build/make.py) in four steps:
+`./build.sh matching` runs [tools/build/make.py](tools/build/make.py), which
+does four things in order.
 
-1. **compile** ([cc.py](tools/build/cc.py)): every source the module map names,
-   with mwccarm under Wine. An object is cached by the bytes of its source, of
-   every header the compiler read and of the flags, so a change recompiles what
-   it touches and nothing else.
-2. **fit** ([trim.py](tools/build/trim.py)): each object is cut to its unit's
-   address ranges in `config/rom/*/units.txt`. Functions and data are found by
-   name, the rest by the relocations that point at it, and every byte is checked
-   against the ROM with the relocated words masked. A unit the sources do not
-   fill completely fails the build, and so does a reference to a name no ROM
-   symbol has.
-3. **link** ([link.py](tools/build/link.py)): dsd writes the linker script from
-   `config/rom`, mwldarm links the fitted objects with the ROM's own bytes for
+1. Compile ([cc.py](tools/build/cc.py)) every source the module map names, with
+   mwccarm under Wine. Objects are cached by the bytes of the source, of every
+   header the compiler read, and of the flags, so a change recompiles only what
+   it touches.
+2. Fit ([trim.py](tools/build/trim.py)) each object to its unit's address ranges
+   in `config/rom/<module>/units.txt`. Functions and data are found by name, the
+   rest by the relocations that point at it, and every byte is compared with the
+   ROM, relocated words masked. The build fails if the sources do not fill a unit
+   completely, or if they reference a name that no ROM symbol has.
+3. Link ([link.py](tools/build/link.py)). dsd writes the linker script from
+   `config/rom`, and mwldarm links the fitted objects, with the ROM's own bytes in
    the gaps.
-4. **package**: dsd builds the cartridge, and the SHA-1 has to be the retail one.
+4. Package. dsd builds the cartridge, and its SHA-1 must be the retail one.
 
 ## The numbers
 
-Measured by [tools/readable/stats.py](tools/readable/stats.py) against the
-upstream commit this fork started from. It reads both trees from git, so anyone
-gets the same numbers from the same commits. The raw data is in
-[docs/stats/stats.json](docs/stats/stats.json), and the script's docstring says
-exactly what each line counts.
+[tools/readable/stats.py](tools/readable/stats.py) compares this tree with the
+upstream commit the fork started from. It reads both trees from git, so the same
+commits always give the same numbers. The raw data is in
+[docs/stats/stats.json](docs/stats/stats.json), and the script's docstring
+defines each row.
 
 An address in a comment is counted the same way on both sides: 8 hex digits in
-main RAM or ITCM, with or without `0x`, not part of a name, and never
-`0x02000000` itself or a value after `&`, which are masks.
+main RAM or ITCM, with or without `0x`, not part of a name. `0x02000000` itself
+and a value after `&` are masks and are not counted.
 
 A magic number is a numeric literal in a function body that the reader has to
-decode. Not counted, on both sides alike: 0, 1 and -1; a shift count
+decode. These are left out on both sides: 0, 1 and -1; a shift count
 (`x >> 12`); a power-of-two factor, divisor or modulus (`n * 4`, `i / 2`); a
-vector or matrix component index 0 to 3 (`v[2]`); and the numbers inside a unit
-macro of [include/units.h](include/units.h), which write a value in its unit:
-`FX32_CONST(2.5)` is 2.5 units of the 20.12 fixed point (upstream wrote the
-encoded `0x2800`), `DEG(90)` a quarter turn of the 16-bit binary angle (`0x4000`),
-`GX_RGB(31, 16, 0)` a BGR555 colour by channel (`0x21f`). They are counted apart
-in `stats.json` (`trivial_literals_in_function_bodies`), so the definition can be
-checked.
+vector or matrix component index from 0 to 3 (`v[2]`); and the numbers inside a
+unit macro from [include/units.h](include/units.h), which write a value in its
+unit. `FX32_CONST(2.5)` is 2.5 in 20.12 fixed point (upstream wrote the encoded
+`0x2800`), `DEG(90)` is a quarter turn of the 16-bit binary angle (`0x4000`), and
+`GX_RGB(31, 16, 0)` is a BGR555 colour given by channel (`0x21f`). They are
+counted separately in `stats.json` (`trivial_literals_in_function_bodies`), so
+the definition can be checked.
 
-Some numbers are data, not names waiting to be found, and the code already
-says what they are by where they stand. Three places, judged by the code alone
-and never by a comment, so both trees are counted alike:
+Some numbers are data, and where they stand already says what they are. Three
+positions count as data. The rule looks only at the code, never at comments, so
+both trees are judged alike:
 
-- in a local table (`T t[] = { ... }`): a row of data;
-- as the whole value given to a named variable or member
-  (`m_clsn_radius = 0x4a;`): the name on the left is the name of the number;
-- as a whole argument of a call to a named function or macro
-  (`is_wall_ahead(0x3c, 0x78)`): the parameter names it.
+- a row of a local table (`T t[] = { ... }`);
+- the whole value assigned to a named variable or member
+  (`m_clsn_radius = 0x4a;`), which the name on the left describes;
+- a whole argument to a named function or macro (`is_wall_ahead(0x3c, 0x78)`),
+  which the parameter describes.
 
-A placeholder name names nothing: upstream's `unk_10 = 5;` and
-`func_02012345(5)` are still magic numbers. These data numbers are not hidden
-either: the table gives them on their own line, and `stats.json` splits them
-(`data_literals_in_function_bodies`: `local_table`, `named_destination`,
-`named_argument`). Everything else is a magic number, and the table counts it.
+A placeholder name describes nothing, so upstream's `unk_10 = 5;` and
+`func_02012345(5)` still count as magic numbers. Data numbers are not hidden
+either: the table has its own row for them, and `stats.json` splits them by
+position (`data_literals_in_function_bodies`: `local_table`, `named_destination`,
+`named_argument`). Everything else is a magic number.
 
-The rule changed when the comments went: until then a number on a commented
-line counted as data. With no comment left, the 2,181 numbers that rule covered
-were put back under the three rules above, and those the rules do not cover are
-counted as magic numbers again. Upstream is measured with the same rules, which
-is why its figure is lower than the 40,480 of the README before.
+This rule changed when the comments were removed. Before, a number on a
+commented line counted as data. The 2,181 numbers that rule covered were sorted
+again under the three positions above, and those that fit none of them count as
+magic numbers. Upstream is measured with the same rules, which is why its figure
+is lower than the 40,480 given in earlier versions of this README.
 
-Address-named data symbols (`data_...`) are either renamed after their use, with
-the evidence in `symbols/renames/*.tsv`, or, for the labels the extraction had
-put inside an object a source file defines and that nothing references, removed
-([notes/n16-dead-interior-labels.md](notes/n16-dead-interior-labels.md)); the
-table counts the removed ones on their own line.
+Data symbols named after their address (`data_...`) were renamed after their
+use, with the evidence in `symbols/renames/*.tsv`. The exception is labels that
+the extraction had placed inside an object defined by a source file and that
+nothing references; those were removed
+([notes/n16-dead-interior-labels.md](notes/n16-dead-interior-labels.md)) and
+have their own row in the table.
 
-An address literal is a 7-8 digit hex number in the code that points into RAM,
-TCM, the shared area, I/O or VRAM. A named definition outside main RAM is not
-counted: a register or VRAM `#define` (`REG_GXSTAT`), and the flag bits and
-fixed-point distances that only look like I/O addresses (`DCC_TOUCH`,
-`0x04000000`) once they have a name. A named RAM address would still count,
-because RAM moves and only a link symbol follows it; there is none left. A
-negative literal is never an address.
+An address literal is a 7 or 8 digit hex number in the code that points into
+RAM, TCM, the shared area, I/O or VRAM. Named definitions outside main RAM are
+not counted: a register or VRAM `#define` (`REG_GXSTAT`), and flag bits or
+fixed-point distances that only look like I/O addresses once they have a name
+(`DCC_TOUCH`, `0x04000000`). A named RAM address would still count, because RAM
+moves and only a link symbol follows it; none is left. A negative literal is
+never an address.
 
 ![Names](docs/stats/names.png)
 
@@ -299,79 +288,88 @@ The largest groups of written code (destructors and static initialisers left out
 
 <!-- stats.py:end -->
 
-How to count again:
+To count again:
 
 ```sh
 python3 tools/readable/stats.py --readme     # docs/stats/stats.json and the block above
 ```
 
-The charts are drawn by the same Remotion components as the progress bars in
-the videos (a still per section, from `stats.json`). Only the PNGs are in this
+The charts are stills rendered from `stats.json` with the same Remotion
+components as the progress bars in the videos. Only the PNGs are in this
 repository.
 
-## What was rewritten, with examples
+## Examples
 
-Nothing below changes a byte of the ROM. The point is that you can read a
-function and know what it does without looking anything up.
+None of these changes a byte of the ROM.
 
-### The file select: states with names
+### File select: named states
 
-Upstream, the menu's state machine was a switch on bare numbers, and the comment
-had to say what each number meant:
+Upstream, the menu's state machine switched on bare numbers, and a comment had
+to say what each one meant (`src/unnamed/ov007/func_ov007_020b6134.cpp`):
 
 ```cpp
 /* Slot `arg` was tapped: in main state 0 it hands arg + 3 to
- * func_ov007_020aec94; in 3 it becomes the selected slot, in 2 the target; ... */
+ * func_ov007_020aec94; in 3 it becomes the selected slot, in 2 the target;
+ * in 7 the first tap selects, tapping the selection again clears it and any
+ * other slot becomes the target; in 9 it selects only when nothing is. */
 void func_ov007_020b6134(int arg){
-    Ov007Work *w = g_menu_work;
-    switch (w->states[1]->current_state) {
+    Ov007Work *w = gMenuWork;
+    switch (w->states[1]->currentState) {
     case 0:
         func_ov007_020aec94(arg + 3);
         break;
     case 3:
-        w->selected_slot = arg;
+        w->selectedSlot = arg;
+        break;
+    case 2:
+        w->targetSlot = arg;
         break;
     case 7: {
-        int v = w->selected_slot;
+        int v = w->selectedSlot;
 ```
 
-Now (`src/game/dsmt/file_select/file_select_on_slot_tapped.cpp`):
+Here ([src/menu/file_select/file_select_on_slot_tapped.cpp](src/menu/file_select/file_select_on_slot_tapped.cpp)):
 
 ```cpp
-void file_select_on_slot_tapped(int slot){
-    Ov007Work *work = g_menu_work;
+void file_select_on_slot_tapped(int slot)
+{
+    MenuWork* work = g_menu_work;
     switch (work->states[STATES_STEP]->current_state) {
-    case FILE_ACTION_BUTTONS:
-        menu_choose(slot + MENU_CHOICE_FILE_A);
-        break;
-    case FILE_RECORDS_PICK:
-        work->selected_slot = slot;
-        break;
-    case FILE_COPY_PICK: {
-        int source = work->selected_slot;
+        case FILE_ACTION_BUTTONS:
+            menu_choose(slot + MENU_CHOICE_FILE_A);
+            break;
+        case FILE_RECORDS_PICK:
+            work->selected_slot = slot;
+            break;
+        case FILE_RECORDS_WAIT:
+            work->target_slot = slot;
+            break;
+        case FILE_COPY_PICK: {
 ```
 
-Why it is better: `case 7` only means something if you know the table of
-states. `case FILE_COPY_PICK` says it. The `+ 3` was the first file's menu
-choice, so it is now `MENU_CHOICE_FILE_A`. The whole `ov007` overlay moved from
-313 files called `func_ov007_<address>` to `src/game/dsmt/` (menu, title,
-file select, pickers, 2D and 3D layers).
+`case 7` only means something to someone who knows the table of states;
+`case FILE_COPY_PICK` does not need the table. The `+ 3` was the first file's
+menu choice, so it is now `MENU_CHOICE_FILE_A`. The 313 files of the `ov007`
+overlay called `func_ov007_<address>` are now in [src/menu/](src/menu/)
+(`core/`, `title/`, `file_select/`, `item/`, `doodle/`, `gfx2d/`, `gfx3d/`...).
 
 ### The player: states and characters
 
-Upstream, a state change passed a data symbol named after its address:
+Upstream, a state change passed a data symbol named after its address
+(`src/game/player/d_a_ply_methods.cpp`):
 
 ```cpp
     if (param1 == 0) {
-        if (this->is_wall_ahead(0x3c, 0x78))
-            this->change_state(data_ov002_021103ac);
+        if (this->IsWallAhead(0x3c, 0x78))
+            this->ChangeState(data_ov002_021103ac);
     } else {
-        if (this->is_wall_ahead(0x64, 0x96)) {
-            this->m_horz_speed = -0x12000;
-            this->change_state(data_ov002_021101b4);
+        if (this->IsWallAhead(0x64, 0x96)) {
+            this->mHorzSpeed = -0x12000;
+            this->ChangeState(data_ov002_021101b4);
 ```
 
-Now (`src/game/player/d_a_ply_methods.cpp`, `daPly_c::try_enter_wall_slide`):
+Here (`daPly_c::try_enter_wall_slide` in
+[src/game/player/player_states.cpp](src/game/player/player_states.cpp)):
 
 ```cpp
     if (param1 == PLAYER_CHAR_MARIO) {
@@ -379,102 +377,99 @@ Now (`src/game/player/d_a_ply_methods.cpp`, `daPly_c::try_enter_wall_slide`):
             this->change_state(st_wall_slide);
     } else {
         if (this->is_wall_ahead(0x64, 0x96)) {
-            this->m_horz_speed = -0x12000;
+            this->m_horz_speed = -FX32_CONST(18);
             this->change_state(st_fall);
 ```
 
-Why it is better: you can see that only Mario can wall slide, and that the
-others bounce back and fall. Each state is a record of three member functions
-(`st_wall_slide = {&daPly_c::st_wall_slide_init, &daPly_c::st_wall_slide_main, 0}`),
-so from a state's name you find its code. Animations got the same treatment:
-`set_anim(0x43, 0x40000000, ...)` is now `set_anim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, ...)`.
+Only Mario can wall slide; the other characters bounce back and fall. Each
+state is a record of three member functions
+(`st_wall_slide = { &daPly_c::st_wall_slide_init, &daPly_c::st_wall_slide_main, 0 }`),
+so a state's name leads to its code. Animations went the same way:
+`set_anim(0x43, 0x40000000, ...)` is now
+`set_anim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, ...)`.
 
-### Actors: files named after the asset they load
+### Actors: named after the asset they load
 
-Upstream:
+Upstream (`src/game/actors/d_a_bakubaku.cpp`):
 
 ```cpp
 extern AnimFile data_ov032_02113a50;            /* swim anim 0x297 */
 extern AnimFile data_ov032_02113a48;            /* bite anim 0x296 */
 ...
-    m_anm_model.set_anim((BCA_File *)data_ov032_02113a50.file_ptr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)data_ov032_02113a50.filePtr, 0, 0x1000, 0);
 ```
 
-Now:
+Here ([src/game/actors/enemy/bubba.cpp](src/game/actors/enemy/bubba.cpp)):
 
 ```cpp
-extern AnimFile g_bakubaku_swim_animation_file;
-extern AnimFile g_bakubaku_attack_animation_file;
+extern AnimationFileRef g_bakubaku_swim_animation_file;
+extern AnimationFileRef g_bakubaku_attack_animation_file;
 ...
-    m_anm_model.set_anim((BCA_File *)g_bakubaku_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_anm_model.set_anim((BCAFile*)g_bakubaku_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 ...
-AnimFile g_bakubaku_swim_animation_file(ASSET_BAKUBAKU_SWIM_BCA);
+AnimationFileRef g_bakubaku_swim_animation_file(ASSET_BAKUBAKU_SWIM_BCA);
 ```
 
-Why it is better: the name comes from the game's own file table (file 0x297
-is `bakubaku`'s swim animation), so the comment is not needed any more and
-cannot go out of date.
+The name comes from the game's file table (file 0x297 is `bakubaku`'s swim
+animation), so there is no comment to keep up to date.
 
 ### The overlay loader: link symbols instead of addresses
 
 Upstream, `FS_LoadOverlay` checked an overlay against a written-out address and
-against the first function of one overlay:
+against the first function of one overlay (`src/FS_LoadOverlay.c`):
 
 ```c
 /* Only its address is used: 0x020aa420, where the overlay region starts
  * (ov000 loads there too). */
-extern void cap_icon_mgr_dispatch_vs(void);
+extern void CapIconMgr_DispatchVs(void);
 ...
-    if (!(ram >= (unsigned int)cap_icon_mgr_dispatch_vs &&
+    if (!(ram >= (unsigned int)CapIconMgr_DispatchVs &&
           (sum = ram + info.header.ram_size, sum + info.header.bss_size <= 0x214eaa0u)))
         OS_Terminate();
 ```
 
-Now (`src/FS_LoadOverlay.c`):
+Here ([src/lib/nitro/fs/fs_overlay_loader.cpp](src/lib/nitro/fs/fs_overlay_loader.cpp)):
 
 ```c
-extern char ARM9_BSS_END[];
-extern void SDK_MAIN_ARENA_LO(void);
-...
-    if (!(ram >= (unsigned int)ARM9_BSS_END &&
-          (sum = ram + info.header.ram_size, sum + info.header.bss_size <= (unsigned int)SDK_MAIN_ARENA_LO)))
+    if (!(ram >= (unsigned int)ARM9_BSS_END
+          && (sum = ram + info.header.ram_size, sum + info.header.bss_size <= (unsigned int)SDK_MAIN_ARENA_LO)
+        ))
         OS_Terminate();
 ```
 
-Why it is better: the same bytes in the retail ROM, but the bounds now follow
-the layout. With the old code, a mod that made main or ov001 bigger stopped in
-`OS_Terminate` the first time it loaded an overlay. This is one of the bugs the
-shift test found (below).
+The retail bytes are the same, but the bounds now follow the layout. With the
+old code, a mod that made main or ov001 bigger stopped in `OS_Terminate` the
+first time it loaded an overlay. The shift test found this bug, along with the
+others below.
 
-## Shiftable: what it means and what it caught
+## The shift test
 
-A matching decomp only has to be right at one place in memory. Its linker
-script pins 2,814 symbols to their retail address (684 since N16 removed the
-2,130 interior labels nothing references), and upstream some code and
-data still held retail addresses as numbers. Change one function's size and
-everything after it moves, but the pins and the numbers do not: the game
-crashes, often far from the change. The `mod` link makes every pin relative.
+A matching decomp only has to be right at one place in memory. Its linker script
+pins 2,814 symbols to their retail address (684 since N16 removed the 2,130
+interior labels nothing references), and some upstream code and data still held
+retail addresses as numbers. When one function changes size, everything after it
+moves but the pins and the numbers do not, and the game crashes, often far from
+the change. The `mod` link makes every pin relative.
 
-`./build.sh shift` checks this on every merge. It inserts 0x40 bytes in main's
-code and data and in every overlay, links again and lists what did not follow:
+`./build.sh shift` runs on every merge. It inserts 0x40 bytes in main's code and
+data and in every overlay, links again, and reports what did not follow:
 
-- absolute pins in the linker script: **2,814 before, 0 now** (all relative);
-- address words in the built image: **46,783 moved, 0 kept their retail
-  value**;
-- address literals left in the source (`tools/modbuild/srcaddr.py` lists them);
-- relocations that could point into more than one overlay: **0 ambiguous**;
-- pointers between overlays that move apart: **2 at risk, 0 broken**. Both are
-  link symbols, `OV075_BSS_END` and `OV100_TEXT_START`, the bounds of the heap
+- absolute pins in the linker script: 2,814 before, 0 now (all relative);
+- address words in the built image: 46,783 moved, 0 kept their retail value;
+- address literals left in the source (listed by `tools/modbuild/srcaddr.py`);
+- relocations that could point into more than one overlay: 0 ambiguous;
+- pointers between overlays that move apart: 2 at risk, 0 broken. Both are the
+  link symbols `OV075_BSS_END` and `OV100_TEXT_START`, the bounds of the heap
   between ov075 and ov100. The linker defines them, so they are right in every
   layout.
 
-It found four real bugs, all invisible in a matching build:
+It found four bugs that a matching build cannot show:
 
-1. `ACTOR_SPAWN_TABLE`: the CANNON entry was bound to ov006 instead of ov098.
-   The shifted ROM crashed on entering the castle grounds. 233 such ambiguous
-   relocations now name their real overlay.
-2. The level table entry 10 pointed into ov045's profile instead of ov018's:
-   wrong as soon as the two overlays move apart.
+1. In `ACTOR_SPAWN_TABLE`, the CANNON entry was bound to ov006 instead of ov098,
+   and the shifted ROM crashed on entering the castle grounds. 233 such
+   ambiguous relocations now name their real overlay.
+2. Entry 10 of the level table pointed into ov045's profile instead of ov018's,
+   which breaks as soon as the two overlays move apart.
 3. `FS_LoadOverlay` bounded the overlay region by ov001's first function (the
    example above).
 4. ov030's RTTI base pointer to ov022 (`daObjHmMaruta_c`) had no relocation, so
@@ -483,86 +478,87 @@ It found four real bugs, all invisible in a matching build:
 ## Duplicated code
 
 `stats.py` also cuts the retail code at each function and compares the
-instructions, with the words that hold a call or a pointer blanked. The
-matching build has to reproduce the ROM, duplicates included. `mod --opt` does
-not: `tools/modbuild/icf.py` folds the identical ones at link time, inside each
-module (main, ITCM, each overlay), onto one copy (see
-[Before and after](#before-and-after) for what it saves). A function folds only
-when its instructions and every call and data target are the same; a copy whose
-code sits under a pinned address stays.
+instructions, with the words that hold a call or a pointer blanked. The matching
+build has to reproduce the ROM, duplicates included; `mod --opt` does not.
+`tools/modbuild/icf.py` folds identical functions onto one copy at link time,
+within each module (main, ITCM, each overlay); [Before and after](#before-and-after)
+shows the saving. A function is folded only when its instructions and all its
+call and data targets are the same, and a copy whose code sits under a pinned
+address is kept.
 
 ![Duplicated code](docs/stats/duplicated-code.png)
 
-- "Identical": the same instructions and the same call and data targets.
-- "Same code, other addresses": the same instructions, but each copy calls its
-  own functions or reads its own data. One function with a parameter would do.
-- "Near-identical": the same length and at least 90% of the words equal.
+The three groups in the table:
 
-Most of the copies are small actor methods (`render`, `cleanup_resources`,
+- identical: same instructions, same call and data targets;
+- same code, other addresses: same instructions, but each copy calls its own
+  functions or reads its own data, where one function with a parameter would do;
+- near-identical: same length and at least 90% of the words equal.
+
+Most copies are small actor methods (`render`, `cleanup_resources`,
 `update_model_matrix`) that each overlay carries for its own class. A few are
-large: `dBgCh_Actr::update_continuous` and `update_continuous_except_slot0` (1,048
-bytes each), `Message::layout_line` and `layout_line_vs` (1,020 bytes each). The
-full list, biggest first, is in `stats.json` (`duplicates.top_written_groups`).
+large: `dBgCh_Actr::update_continuous` and `update_continuous_except_slot0`
+(1,048 bytes each), `Message::layout_line` and `layout_line_vs` (1,020 bytes
+each). The full list, largest first, is `duplicates.top_written_groups` in
+`stats.json`.
 
-## For video makers
-
-Where to look:
+## Finding your way
 
 | What | Where |
 |---|---|
-| Mario, Luigi, Wario and Yoshi: every state (`st_walk`, `st_jump`, `st_wall_slide`...) and their code | [src/game/player/d_a_ply_methods.cpp](src/game/player/d_a_ply_methods.cpp), the class in [include/daPly_c.h](include/daPly_c.h) |
-| Which overlay each level loads, and its actor banks | `s_level_overlay_ids`, `s_level_actor_banks` in [src/game/stages/d_s_stage_methods.cpp](src/game/stages/d_s_stage_methods.cpp) |
-| Entrances, exits, doors and paths in a level (the warps) | `load_entrance_objects`, `load_exit_objects`, `load_door_objects` in [src/game/stages/LevelObjects.cpp](src/game/stages/LevelObjects.cpp), the format in [include/LVL_Overlay.h](include/LVL_Overlay.h) |
-| Changing area inside a level | `change_area` in [src/game/stages/d_s_stage_methods.cpp](src/game/stages/d_s_stage_methods.cpp) |
-| The title screen, file select and menus | [src/game/dsmt/](src/game/dsmt/) (`menu/`, `title/`, `file_select/`) |
-| Enemies and objects, one file per actor | [src/game/actors/](src/game/actors/) (`d_a_obj_*` are objects) |
-| Minigames | [src/minigames/](src/minigames/) |
+| Mario, Luigi, Wario and Yoshi: every state (`st_walk`, `st_jump`, `st_wall_slide`...) and its code | [src/game/player/player_states.cpp](src/game/player/player_states.cpp), the class in [include/game/player/player_actor.h](include/game/player/player_actor.h) |
+| Which overlay each level loads, and its actor banks | `s_level_overlay_ids`, `s_level_actor_banks` in [src/game/stage/stage_scene.cpp](src/game/stage/stage_scene.cpp) |
+| Entrances, exits, doors and paths in a level (the warps) | `load_entrance_objects`, `load_exit_objects`, `load_door_objects` in [src/game/stage/stage_object_list.cpp](src/game/stage/stage_object_list.cpp), the format in [include/game/stage/course_overlay.h](include/game/stage/course_overlay.h) |
+| Changing area inside a level | `change_area` in [src/game/stage/stage_scene.cpp](src/game/stage/stage_scene.cpp) |
+| Title screen, file select and menus | [src/menu/](src/menu/) |
+| Enemies and objects, one file per actor | [src/game/actors/](src/game/actors/), by kind (`enemy/`, `object/`, `platform/`, `boss/`...) |
+| Minigames | [src/minigame/](src/minigame/) |
 
-How to read a function:
+Reading a function:
 
-- A class's methods are `Class::Method`. Actor classes end in `_c` (`daPly_c`
-  is the player, `daObjFloatBoard_c` a floating board).
-- A state is a record `{init, Main, cleanup}`. `change_state(St_X)` runs the
-  current state's `cleanup` (it can refuse the change), then `St_X_Init`.
-  `daPly_c::behavior` runs the current state's `Main` every frame.
-- Speeds and positions are fixed point: `0x1000` is 1.0, so `0x3000` is 3.0.
-  Angles are 16-bit: `0x4000` is 90 degrees.
-- Every function and every data symbol has a name. None is named after its
-  address any more.
+- Methods are `Class::method`. Actor classes end in `_c`: `daPly_c` is the
+  player, `daObjFloatBoard_c` a floating board.
+- A state is a record `{init, main, cleanup}`. `change_state(st_x)` runs the
+  current state's `cleanup`, which can refuse the change, then `st_x_init`.
+  `daPly_c::behavior` runs the current state's `main` every frame.
+- Speeds and positions are 20.12 fixed point: `0x1000` is 1.0 and `0x3000` is
+  3.0. Angles are 16-bit: `0x4000` is 90 degrees.
+- Every function and data symbol has a name, and none is named after its address.
 
-## Showing this in a video
+## Using this in a video
 
 You can show this code on screen, read it and explain it. Please credit this
-repository with a link (https://github.com/RoxasYTB/sm64ds-decomp-readable).
-A line in the description is enough. It matters: it is how people find the work
-and the people behind it.
+repository with a link (https://github.com/RoxasYTB/sm64ds-decomp-readable); a
+line in the description is enough. That is how people find the work and the
+people behind it.
 
 ## AI-assisted, not vibe coded
 
 I designed the logic and the algorithms: how the code is named and organised,
-the relocatable link, the shift test and what it checks, what these statistics
-measure. I steered an AI to go faster on the repetitive part: thousands of
-renames, each one with its evidence in the ledger. The gates decide, not the
-AI: a change that breaks the matching SHA-1 or the shift test does not get in.
+the relocatable link, the shift test and what it checks, and what these
+statistics measure. I used an AI to go faster on the repetitive part, thousands
+of renames, each with its evidence in the ledger. Nothing gets in on the AI's
+word: a change that breaks the matching SHA-1 or the shift test is rejected.
 
 ## Renaming
 
-`tools/readable/rename.py` renames a symbol by module and address everywhere it is
-spelled (symbols, config, sources, C++ mangling), moves files, and keeps a ledger of
-every rename with its evidence. `tools/readable/owners.py` splits the tree between the
-naming briefs in [docs/briefs/](docs/briefs/). The plan is in [PLAN.md](PLAN.md).
+`tools/readable/rename.py` renames a symbol, given its module and address,
+everywhere it is spelled (symbols, config, sources, C++ mangling), moves files,
+and records every rename and its evidence in a ledger.
+`tools/readable/owners.py` splits the tree between the naming briefs in
+[docs/briefs/](docs/briefs/). The plan is in [PLAN.md](PLAN.md).
 
-The naming convention is applied by `tools/readable/convention.py`: snake_case
-functions, methods, locals and parameters, `g_`/`s_`/`m_` for globals, file
-statics and members, PascalCase types, capitals for macros and enumerators.
-It renames tokens, never touches a name the ROM, the SDK or the compiler fixes,
-and never maps two names onto one. `tools/readable/symsync.py` carries the new
-linkage names into `config/rom` by pairing the objects compiled before and
-after, symbol by symbol. `tools/readable/format.py` applies `.clang-format`
-outside asm bodies.
+`tools/readable/convention.py` applies the naming convention: snake_case for
+functions, methods, locals and parameters; `g_`, `s_` and `m_` prefixes for
+globals, file statics and members; PascalCase for types; capitals for macros
+and enumerators. It renames tokens, never touches a name fixed by the ROM, the
+SDK or the compiler, and never maps two names onto one.
+`tools/readable/symsync.py` carries the new linkage names into `config/rom` by
+pairing the objects compiled before and after, symbol by symbol.
+`tools/readable/format.py` runs `.clang-format` outside asm bodies.
 
 ## Credits
 
 The people whose work this decomp builds on are listed in
-[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md). MIT, see [LICENSE](LICENSE). Not affiliated with or
-endorsed by Nintendo.
+[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md). MIT licence, see [LICENSE](LICENSE).
+Not affiliated with or endorsed by Nintendo.

@@ -509,7 +509,7 @@ def main():
               f"Python standard library, and the LICENSE text (the licence's own wording). The table at the end lists "
               f"each of these with what fixes it.\n")
     h = R["headline"]
-    md.append(f"**Headline: {h['pct']:.1f} % of {h['lines']:,} meaningful lines (code, headers, tools, config, docs) "
+    md.append(f"In total, {h['pct']:.1f} % of {h['lines']:,} meaningful lines (code, headers, tools, config, docs) "
               f"are inside a block copied from the seed; {h['free_pct']:.1f} % ({h['free_in_block']:,} lines) "
               f"hold a word of free choice, the other {h['imposed_in_block']:,} are imposed.**\n")
     md.append("## Lines\n")
